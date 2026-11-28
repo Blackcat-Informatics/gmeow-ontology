@@ -168,10 +168,17 @@ run to fixpoint and write their closure into named graphs. Termination within th
 guaranteed when the contract's `Resource` facet certifies a terminating fragment (weakly-acyclic,
 jointly-acyclic, or other certified-sufficient condition): stratified Datalog rules over a finite
 domain terminate, and the certified-fragment annotation governs existential rules, which outside a
-certified acyclicity condition do not. Phase 1 runs under stratified negation with the no-occurrence
-gate enforced, the runtime enforces the contract's certified-fragment annotation on the termination
-guarantee, and the result, when the phase completes, is a saturated, read-only **extensional
-database (EDB)**.
+certified acyclicity condition do not. The guarantee is per program, not per world inventory: one
+world can hold a chase whose every witness needs a fresh witness. Every forward chase entry, the
+single-world router, the multi-world sweep and the joint native run, applies one admission rule: a
+`ChaseAdmission` certificate runs unbudgeted, an uncertified program runs only under a step budget,
+and an uncertified unbudgeted program is refused as `NonTerminatingExistential`. Phase 1 runs under
+stratified negation; the Worlds-B conformance category checks the no-occurrence gate on its closure.
+When the phase completes it yields a saturated, read-only **extensional database (EDB)**, and the native
+closure result is `complete-for-fragment` only when it reached that fixpoint with every refutation
+family complete and no unsupported construct (`ReasoningResult::from_native_closure`). A budget stop
+yields `budget-exhausted`, `incomplete` and `undetermined`, and contextual requests reading that closure
+are finalized as `incomplete` without evaluation.
 
 **Phase 2 — resolve (native demand evaluation; the query / logic-programming layer).** Backward
 goals read the materialized store through `WorldFactSource`, undergo subsumptive demand
@@ -179,6 +186,13 @@ transformation, and execute over the native stratified semi-naive core. Recursiv
 EDB lookups therefore share the same deterministic plan. Certified fragments terminate by
 construction; a resource budget bounds other supported programs and returns
 `evaluation = budget-exhausted` rather than diverging. Unsupported fragments hard-fail.
+
+A recursive rule that computes a head value with arithmetic from its own recursion invents
+fresh terms on every pass, and a finite stored relation does not bound them. Without a step
+budget such a program is admitted only when each recursive call descends along a stored relation
+at one common argument position, the recursion is direct, and the stored facts of those relations
+are acyclic; otherwise the run is refused as `non-terminating-arithmetic`. Under a step budget the
+same program runs and is cut deterministically.
 
 **Phase 3 — construct (native counterfactual revision; Stratum C only).** When a
 goal reaches a counterfactual predicate — `holds(W_cf, φ)` with
