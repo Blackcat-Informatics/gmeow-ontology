@@ -406,14 +406,25 @@ version without an end.
 ending kinds (amendment, repeal) are a usage contract that no axiom enforces. Savings are stated per
 matter event: a source that saves a class of matters by condition is recorded by naming each matter
 it saves. The rulemap status of an external rule map is not modelled. A legal interpretation that a
-holder withdraws is an authority claim with its own force, not a legal effect event.
+holder withdraws is a `gmeow:InterpretationWithdrawal`, not a legal effect event.
+
+**Withdrawal of an interpretation.** A `gmeow:InterpretationWithdrawal` is the act of the holder of an
+authority claim withdrawing that claim. It names the withdrawn claim (`gmeow:withdrawsClaim`), the
+holder as an associated agent that the claim also names, and the source that reports it
+(`gmeow:withdrawalSource`, with a pinpoint). Its `gmeow:eventTime` is the time of the withdrawal, apart
+from the claim's own time and from the `gmeow:assertedAt` of the source that reports the withdrawal. It is
+disjoint from `gmeow:LegalEffectEvent`: it ends no provision version and changes no norm, and it is neither
+repeal nor treatment of the claim by another authority, which a `gmeow:PropositionDependency` flags. The
+withdrawn claim is neither deleted nor retracted, and it stays tied to the version it read. A claim
+withdrawn after an amendment ended its version carries two distinct events at two times: the
+withdrawal, and the amendment found through `gmeow:versionEndedBy`.
 
 **Interpretations of a version.** `gmeow:interpretsVersion` ties an authority claim to the provision
 version whose text it reads. The change that affected the interpretation is the legal effect event
 that ended that version, found by following `gmeow:versionEndedBy` from the version the claim reads.
 The claim stays recorded, and the current version of the same provision is read beside it. An
-interpretation superseded with `gmeow:displayable false`, and a citation published after the source
-of a version, are not legal effect events and establish no change.
+interpretation superseded with `gmeow:displayable false`, a withdrawal of the interpretation, and a
+citation published after the source of a version, are not legal effect events and establish no change.
 
 The fixture `examples/provision-applicability-canada.ttl` pins one federal provision, the definition
 of "Act" in subsection 35(1) of the Interpretation Act, to the Justice Laws point-in-time pages. The
@@ -423,8 +434,8 @@ repeal as the general savings text, and its saved matter is invented. The header
 each source and what it does and does not establish.
 
 The fixture `examples/provision-applicability.ttl` is synthetic. Its act, sections, dates, sources,
-transition and interpretations are invented to exercise these queries, and they state no law of any
-jurisdiction.
+transition, interpretations and withdrawals are invented to exercise these queries, and they state no
+law of any jurisdiction.
 
 The fixture `examples/provision-repeal.ttl` is synthetic. It holds one provision repealed with no
 replacement version. The claim-affected query reports that repeal with its current column unbound.

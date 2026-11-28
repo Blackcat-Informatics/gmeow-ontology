@@ -2509,7 +2509,7 @@ gmeow:OpinionRole
     logic:subClassOf logic:QualityValue ;
     skos:definition "The value vocabulary of the role of the opinion in which a proposition appears: the reasons of the deciding body, a concurrence or a dissent."@x-gmeow-english ;
     skos:example "gmeow:opinionRoleDissenting a gmeow:OpinionRole ."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid it for the force a claim asserts (use gmeow:AuthorityForce); the role says where the proposition appears, not what status it has."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for the force a claim asserts (use gmeow:AuthorityForce); the role indicates where the proposition appears, not what status it has."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
     gmeow:howToUse "Attach one value to an authority claim with gmeow:opinionRole; a dissenting role cannot carry binding force."@x-gmeow-english ;
     gmeow:useWhen "Use as the value vocabulary for the opinion role of a legal proposition."@x-gmeow-english .
@@ -3076,9 +3076,43 @@ gmeow:interpretsVersion
     gmeow:graphBoxRole gmeow:boxRBox ;
     gmeow:useWhen "Use to tie an interpretation to the exact provision version it reads, so that the amendment or repeal that ended the version can be found from the interpretation."@x-gmeow-english .
 
+gmeow:InterpretationWithdrawal
+    a logic:SubKind ,
+        logic:Class ;
+    logic:disjointWith gmeow:LegalEffectEvent ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/norms> ;
+    rdfs:label "Interpretation Withdrawal"@x-gmeow-english ;
+    logic:subClassOf gmeow:Activity ;
+    skos:definition "The act of the holder of an authority claim withdrawing that claim: the interpretation of a provision version is no longer put forward. It is not a legal effect event and not a treatment by another authority: it ends no provision version, changes no norm, and is neither repeal nor judicial treatment. Its eventTime is the time of the withdrawal, apart from the time the claim was made and from the publication time of the source that reports the withdrawal. The withdrawn claim stays recorded and queryable with the version it read."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    gmeow:avoidWhen "Avoid it for a dispute or treatment of the claim by another party (use gmeow:PropositionDependency), and for any change to the law (use gmeow:LegalEffectEvent)."@x-gmeow-english ;
+    gmeow:useWhen "Use to record that the holder of an interpretation withdrew it, with the time of the withdrawal where the source supplies it, so that the withdrawal is not read as a change to the provision."@x-gmeow-english .
+
+gmeow:withdrawsClaim
+    a logic:ObjectProperty ;
+    logic:domain gmeow:InterpretationWithdrawal ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/norms> ;
+    rdfs:label "withdraws claim"@x-gmeow-english ;
+    logic:range gmeow:AuthorityClaim ;
+    skos:definition "The authority claim that an interpretation withdrawal withdraws. Functional and mandatory. The claim is neither deleted nor retracted by the withdrawal."@x-gmeow-english ;
+    skos:example "ex:withdrawal gmeow:withdrawsClaim ex:claim ."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    gmeow:useWhen "Use to name the exact interpretation a holder withdrew."@x-gmeow-english .
+
+gmeow:withdrawalSource
+    a logic:ObjectProperty ;
+    logic:domain gmeow:InterpretationWithdrawal ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/norms> ;
+    rdfs:label "withdrawal source"@x-gmeow-english ;
+    logic:range gmeow:CitationAct ;
+    skos:definition "The citation act, with its pinpoint selector, that reports an interpretation withdrawal in its source. The act's assertedAt is the publication or assertion time of that report, which is not the time of the withdrawal. A withdrawal without a source is not recorded. Mandatory."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    gmeow:useWhen "Use to point a withdrawal at the pinpoint where its source reports it."@x-gmeow-english .
+
 # Cardinalities. A legal effect event has one kind. A provision version has one identity, one
 # jurisdiction, one beginning, at most one end, and at least one source. A transition rule has one
-# boundary, one saved version, at least one saved matter and one source. An evaluation has one matter.
+# boundary, one saved version, at least one saved matter and one source. An evaluation has one matter. A withdrawal
+# names one withdrawn claim and one source.
 gmeow:LegalEffectEvent logic:subClassOf
     [ a logic:Restriction ; logic:onProperty gmeow:effectKind ;
         logic:allValuesFrom [ a logic:Class ;
@@ -3113,8 +3147,13 @@ gmeow:ApplicabilityEvaluation logic:subClassOf
     [ a logic:Restriction ; logic:onProperty gmeow:evaluatedMatter ; logic:allValuesFrom gmeow:Event ] ,
     [ a logic:Restriction ; logic:onProperty gmeow:evaluatedMatter ; logic:maxQualifiedCardinality 1 ; logic:onClass logic:Thing ] .
 
-# Required paths of provision versions, transition rules and applicability evaluations pair each
-# value restriction with a class-scoped closure entry.
+gmeow:InterpretationWithdrawal logic:subClassOf
+    [ a logic:Restriction ; logic:onProperty gmeow:withdrawsClaim ; logic:allValuesFrom gmeow:AuthorityClaim ] ,
+    [ a logic:Restriction ; logic:onProperty gmeow:withdrawsClaim ; logic:maxQualifiedCardinality 1 ; logic:onClass logic:Thing ] ,
+    [ a logic:Restriction ; logic:onProperty gmeow:withdrawalSource ; logic:allValuesFrom gmeow:CitationAct ] .
+
+# Required paths of provision versions, transition rules, applicability evaluations and interpretation
+# withdrawals pair each value restriction with a class-scoped closure entry.
 [ a logic:ClosureEntry ; logic:onClass gmeow:ProvisionVersion ; logic:closureKey "https://blackcatinformatics.ca/gmeow/versionJurisdiction" ; logic:closureValue logic:ClosedWorldClosure ] .
 [ a logic:ClosureEntry ; logic:onClass gmeow:ProvisionVersion ; logic:closureKey "https://blackcatinformatics.ca/gmeow/versionBeganBy" ; logic:closureValue logic:ClosedWorldClosure ] .
 [ a logic:ClosureEntry ; logic:onClass gmeow:ProvisionVersion ; logic:closureKey "https://blackcatinformatics.ca/gmeow/versionSource" ; logic:closureValue logic:ClosedWorldClosure ] .
@@ -3122,6 +3161,8 @@ gmeow:ApplicabilityEvaluation logic:subClassOf
 [ a logic:ClosureEntry ; logic:onClass gmeow:TransitionRule ; logic:closureKey "https://blackcatinformatics.ca/gmeow/savedMatter" ; logic:closureValue logic:ClosedWorldClosure ] .
 [ a logic:ClosureEntry ; logic:onClass gmeow:TransitionRule ; logic:closureKey "https://blackcatinformatics.ca/gmeow/transitionSource" ; logic:closureValue logic:ClosedWorldClosure ] .
 [ a logic:ClosureEntry ; logic:onClass gmeow:ApplicabilityEvaluation ; logic:closureKey "https://blackcatinformatics.ca/gmeow/evaluatedMatter" ; logic:closureValue logic:ClosedWorldClosure ] .
+[ a logic:ClosureEntry ; logic:onClass gmeow:InterpretationWithdrawal ; logic:closureKey "https://blackcatinformatics.ca/gmeow/withdrawsClaim" ; logic:closureValue logic:ClosedWorldClosure ] .
+[ a logic:ClosureEntry ; logic:onClass gmeow:InterpretationWithdrawal ; logic:closureKey "https://blackcatinformatics.ca/gmeow/withdrawalSource" ; logic:closureValue logic:ClosedWorldClosure ] .
 
 # A provision version and a transition rule each cite their source with a selector that has a
 # populated pinpoint, as an authority claim does.
@@ -3178,3 +3219,52 @@ gmeow:TransitionSourcePinpointConstraint
                         [ a logic:Formula ; logic:relation gmeow:selectorTextQuote ; logic:argument [ logic:termIndex 0 ; logic:termVariable "selector" ], [ logic:termIndex 1 ; logic:termVariable "pin" ] ] ],
                     [ a logic:Formula ; logic:relation logic:termIsLiteral ; logic:argument [ logic:termIndex 0 ; logic:termVariable "pin" ] ],
                     [ a logic:Formula ; logic:relation logic:termRegex ; logic:argument [ logic:termIndex 0 ; logic:termVariable "pin" ], [ logic:termIndex 1 ; logic:termLiteral "\\S" ] ] ] ] ] ] .
+
+gmeow:WithdrawalSourcePinpointConstraint
+    a logic:Constraint ;
+    rdfs:label "Withdrawal source pinpoint constraint"@x-gmeow-english ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/norms> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    skos:definition "A closed-world integrity constraint: every withdrawal source citation has a selector with a populated pinpoint."@x-gmeow-english ;
+    logic:formalizes gmeow:withdrawalSource ;
+    logic:message "A withdrawal source must cite a populated pinpoint selector." ;
+    logic:integrity [
+        a logic:Formula ;
+        logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ], [ logic:termIndex 1 ; logic:termVariable "source" ] ;
+        logic:forall [ a logic:Formula ;
+            logic:antecedent [ a logic:Formula ; logic:and [ a logic:Formula ; logic:relation rdf:type ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ], [ logic:termIndex 1 ; logic:termIri gmeow:InterpretationWithdrawal ] ],
+                [ a logic:Formula ; logic:relation gmeow:withdrawalSource ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ], [ logic:termIndex 1 ; logic:termVariable "source" ] ] ] ;
+            logic:consequent [ a logic:Formula ;
+                logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "selector" ], [ logic:termIndex 1 ; logic:termVariable "pin" ] ;
+                logic:exists [ a logic:Formula ; logic:and
+                    [ a logic:Formula ; logic:relation rdf:type ; logic:argument [ logic:termIndex 0 ; logic:termVariable "source" ], [ logic:termIndex 1 ; logic:termIri gmeow:CitationAct ] ],
+                    [ a logic:Formula ; logic:relation gmeow:viaSelector ; logic:argument [ logic:termIndex 0 ; logic:termVariable "source" ], [ logic:termIndex 1 ; logic:termVariable "selector" ] ],
+                    [ a logic:Formula ; logic:relation rdf:type ; logic:argument [ logic:termIndex 0 ; logic:termVariable "selector" ], [ logic:termIndex 1 ; logic:termIri gmeow:Selector ] ],
+                    [ a logic:Formula ; logic:or [ a logic:Formula ; logic:relation gmeow:selectorLocator ; logic:argument [ logic:termIndex 0 ; logic:termVariable "selector" ], [ logic:termIndex 1 ; logic:termVariable "pin" ] ],
+                        [ a logic:Formula ; logic:relation gmeow:selectorPage ; logic:argument [ logic:termIndex 0 ; logic:termVariable "selector" ], [ logic:termIndex 1 ; logic:termVariable "pin" ] ],
+                        [ a logic:Formula ; logic:relation gmeow:selectorTextPosition ; logic:argument [ logic:termIndex 0 ; logic:termVariable "selector" ], [ logic:termIndex 1 ; logic:termVariable "pin" ] ],
+                        [ a logic:Formula ; logic:relation gmeow:selectorTextQuote ; logic:argument [ logic:termIndex 0 ; logic:termVariable "selector" ], [ logic:termIndex 1 ; logic:termVariable "pin" ] ] ],
+                    [ a logic:Formula ; logic:relation logic:termIsLiteral ; logic:argument [ logic:termIndex 0 ; logic:termVariable "pin" ] ],
+                    [ a logic:Formula ; logic:relation logic:termRegex ; logic:argument [ logic:termIndex 0 ; logic:termVariable "pin" ], [ logic:termIndex 1 ; logic:termLiteral "\\S" ] ] ] ] ] ] .
+
+# The withdrawal of an interpretation is the holder's own act: an agent associated with the withdrawal
+# is also associated with the claim it withdraws. A dispute by another party is not a withdrawal.
+gmeow:WithdrawalHolderConstraint
+    a logic:Constraint ;
+    rdfs:label "Withdrawal holder constraint"@x-gmeow-english ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/norms> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    skos:definition "A closed-world integrity constraint: every interpretation withdrawal is performed by an agent that is also associated with the withdrawn authority claim."@x-gmeow-english ;
+    logic:formalizes gmeow:withdrawsClaim ;
+    logic:message "An interpretation withdrawal must be performed by an agent associated with the withdrawn claim." ;
+    logic:integrity [
+        a logic:Formula ;
+        logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ], [ logic:termIndex 1 ; logic:termVariable "claim" ] ;
+        logic:forall [ a logic:Formula ;
+            logic:antecedent [ a logic:Formula ; logic:and [ a logic:Formula ; logic:relation rdf:type ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ], [ logic:termIndex 1 ; logic:termIri gmeow:InterpretationWithdrawal ] ],
+                [ a logic:Formula ; logic:relation gmeow:withdrawsClaim ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ], [ logic:termIndex 1 ; logic:termVariable "claim" ] ] ] ;
+            logic:consequent [ a logic:Formula ;
+                logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "holder" ] ;
+                logic:exists [ a logic:Formula ; logic:and
+                    [ a logic:Formula ; logic:relation gmeow:wasAssociatedWith ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ], [ logic:termIndex 1 ; logic:termVariable "holder" ] ],
+                    [ a logic:Formula ; logic:relation gmeow:wasAssociatedWith ; logic:argument [ logic:termIndex 0 ; logic:termVariable "claim" ], [ logic:termIndex 1 ; logic:termVariable "holder" ] ] ] ] ] ] .
