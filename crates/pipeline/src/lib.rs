@@ -20,8 +20,8 @@
 //! * [`scheduler`] — completion-driven execution + per-resource serialization (P2).
 //! * [`provenance`] — per-stage `OriginKind` / `UnitId` stamping (P2).
 //! * [`stages`] — the concrete production stages (P3–P5).
-//! * [`docs_measure`] — measured, deterministic per-format documentation byte
-//!   sizes and the three external-distribution design totals.
+//! * `docs_measure` (feature `print`) — measured, deterministic per-format documentation
+//!   byte sizes and the three external-distribution design totals.
 //! * [`medium`] — the MEDIUM axis: the typed registry read off the carrier, the
 //!   corpus selectors, dictionary training, envelope seal/open, and the
 //!   `graph/medium-registry` projection.
@@ -53,6 +53,7 @@ pub mod cli_ops;
 pub mod correspondence_law;
 pub mod docs_distribution;
 pub mod docs_loss_lattice;
+#[cfg(feature = "print")]
 pub mod docs_measure;
 pub mod error;
 pub mod fanout;

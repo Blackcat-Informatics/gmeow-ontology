@@ -341,6 +341,7 @@ fn small_docs_model() -> gmeow_docs::model::DocsModel {
 
 /// A minimal valid BibTeX database, the stand-in for the `stage-export-references`
 /// product's `references.bib` in the print-blob tests.
+#[cfg(feature = "print")]
 fn fixture_bib() -> Vec<u8> {
     b"@article{gmeow2026,\n  title = {The GMEOW Ontology},\n  author = {Audley, Patrick},\n  year = {2026},\n  journal = {Journal of Ontology},\n}\n".to_vec()
 }
@@ -349,6 +350,7 @@ fn fixture_bib() -> Vec<u8> {
 /// reads: `stage-export-references` (the bibliography) and `stage-compile-logic` (the
 /// axiom listings). Each axiom file carries small synthetic bytes — the PDF lists them
 /// verbatim, so their content need not be the real projection for a wiring test.
+#[cfg(feature = "print")]
 fn print_upstream() -> BTreeMap<String, StageProduct> {
     let mut upstream: BTreeMap<String, StageProduct> = BTreeMap::new();
     let mut refs: BTreeMap<String, Vec<u8>> = BTreeMap::new();
@@ -418,6 +420,7 @@ fn build_docs_book_archive_packs_the_mdbook_tree() {
 }
 
 #[test]
+#[cfg(feature = "print")]
 fn build_docs_print_blob_packs_pdf_and_typ() {
     let model = small_docs_model();
     let upstream = print_upstream();
@@ -464,6 +467,7 @@ fn build_docs_print_blob_packs_pdf_and_typ() {
 /// The threaded PDF digest must bind the raw `gmeow.pdf` bytes, not the tar that
 /// packs them. The producer-stage gate owns the corpus-level attestation assertion.
 #[test]
+#[cfg(feature = "print")]
 fn shipped_pdf_attestation_binds_the_raw_pdf_bytes() {
     let model = small_docs_model();
     let upstream = print_upstream();
@@ -485,6 +489,7 @@ fn shipped_pdf_attestation_binds_the_raw_pdf_bytes() {
 }
 
 #[test]
+#[cfg(feature = "print")]
 fn docs_book_and_print_resolve_via_bundle_round_trip() {
     let root = repo_root();
     let model = small_docs_model();
