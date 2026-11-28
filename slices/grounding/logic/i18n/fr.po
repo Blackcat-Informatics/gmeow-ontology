@@ -13986,6 +13986,14 @@ msgctxt "https://blackcatinformatics.ca/logic/ReconciliationResultCarriesVerdict
 msgid "The logic:Constraint rejecting a logic:ReconciliationResult with no logic:ReconciliationVerdict. A probe that completed and recorded nothing is indistinguishable from a probe that never ran, and the difference matters: the first leaves an effect where it was, the second leaves it unprobed and still owing a reconciliation."
 msgstr "La logic:Constraint qui rejette un logic:ReconciliationResult dépourvu de logic:ReconciliationVerdict. Une sonde qui s'est achevée sans rien consigner est indiscernable d'une sonde qui n'a jamais été lancée, et la différence compte : la première laisse un effet là où il était, la seconde le laisse non sondé et devant toujours un rapprochement."
 
+msgctxt "https://blackcatinformatics.ca/logic/EffectKnowledgeMonotonicityConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "effect knowledge never decreases along the knowledge order"
+msgstr "la connaissance d'un effet ne décroît jamais le long de l'ordre de connaissance"
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectKnowledgeMonotonicityConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The logic:Constraint rejecting a logic:ReconciliationResult whose logic:effectKnowledge is neither equal to the logic:effectKnowledge recorded on its logic:resultOfProbe probe nor reachable from it by logic:knowledgePrecedes. The probe records the knowledge standing when it was issued and the result records the knowledge standing after, so the pair is one move of the knowledge axis. Only an upward or unchanged move is admitted: a probe that appears to lower knowledge has contradicted the earlier reading, and that disagreement is recorded as logic:InfoBoth and settled by a logic:ContradictionAdjudication, never as a lower value. The order is read from the authored logic:knowledgePrecedes statements and never from the declaration order of logic:InformationState, so a graph that omits those statements condemns every move that changes the value."
+msgstr "La logic:Constraint qui rejette un logic:ReconciliationResult dont le logic:effectKnowledge n'est ni égal au logic:effectKnowledge consigné sur sa sonde logic:resultOfProbe, ni atteignable depuis celui-ci par logic:knowledgePrecedes. La sonde consigne la connaissance qui prévalait à son émission et le résultat consigne celle qui prévaut ensuite : le couple forme un seul déplacement de l'axe de connaissance. Seul un déplacement ascendant ou nul est admis : une sonde qui semble abaisser la connaissance a contredit la lecture antérieure, et ce désaccord est consigné comme logic:InfoBoth puis tranché par une logic:ContradictionAdjudication, jamais comme une valeur inférieure. L'ordre est lu dans les énoncés logic:knowledgePrecedes rédigés et jamais dans l'ordre de déclaration de logic:InformationState : un graphe qui omet ces énoncés condamne donc tout déplacement qui change la valeur."
+
 msgctxt "https://blackcatinformatics.ca/logic/AbductiveSchema|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "abductive repair schema"
 msgstr "schéma de réparation abductif"
@@ -16307,8 +16315,8 @@ msgid "The depth bound belongs to the fragment declaration, not to the budget. E
 msgstr "La borne de profondeur relève de la déclaration du fragment, non du budget. La dépasser est un refus de répondre hors du fragment admis, affirmation distincte de l'épuisement des étapes : les deux ne doivent pas être signalées de la même manière."
 
 msgctxt "https://blackcatinformatics.ca/logic/FragmentBoundedDepth|http://www.w3.org/2004/02/skos/core#example"
-msgid "ex:episode-3 logic:searchFragment logic:FragmentBoundedDepth ; logic:pathMaxDepth 4 ."
-msgstr "Exemple : ex:episode-3 logic:searchFragment logic:FragmentBoundedDepth ; logic:pathMaxDepth 4 ."
+msgid "ex:episode-3 logic:searchFragment logic:FragmentBoundedDepth ; logic:fragmentMaxDepth 4 ."
+msgstr "Exemple : ex:episode-3 logic:searchFragment logic:FragmentBoundedDepth ; logic:fragmentMaxDepth 4 ."
 
 msgctxt "https://blackcatinformatics.ca/logic/FragmentTotallyOrdered|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The most restrictive admitted fragment and the cheapest to certify, because no interleaving of alternatives is possible. Choosing it is a modelling commitment: a domain with genuinely independent subtasks is misdescribed here, and the search will refuse plans that are in fact valid."
@@ -16987,8 +16995,8 @@ msgid "Authored explicitly because the runtime enumeration order of the informat
 msgstr "Rédigée explicitement parce que l'ordre d'énumération à l'exécution des états d'information est l'ordre de DÉCLARATION et non l'ordre de connaissance. Prendre l'un pour l'autre inverse la loi de monotonie : cette relation soustrait donc l'ordre au hasard de la mise en page du fichier."
 
 msgctxt "https://blackcatinformatics.ca/logic/knowledgePrecedes|http://www.w3.org/2004/02/skos/core#example"
-msgid "logic:EffectAttempted logic:knowledgePrecedes logic:EffectReconciled ."
-msgstr "Exemple : logic:EffectAttempted logic:knowledgePrecedes logic:EffectReconciled ."
+msgid "logic:InfoUndetermined logic:knowledgePrecedes logic:InfoSupported ."
+msgstr "Exemple : logic:InfoUndetermined logic:knowledgePrecedes logic:InfoSupported ."
 
 msgctxt "https://blackcatinformatics.ca/logic/lawAdmits|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Carries the admitted transition relation as a formula rather than as a table, which is what makes the liveness certificate derivable instead of hand-maintained. A table would have to be re-checked by a human whenever an axis value is added; a formula is re-evaluated."
@@ -22160,6 +22168,62 @@ msgctxt "https://blackcatinformatics.ca/logic/BoundedFiniteJournalFragment|http:
 msgid "Example: ex:result logic:resultCertifiedFragment logic:BoundedFiniteJournalFragment ."
 msgstr "Exemple : ex:result logic:resultCertifiedFragment logic:BoundedFiniteJournalFragment ."
 
+msgctxt "https://blackcatinformatics.ca/logic/PositiveBinaryHornFragment|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "positive binary Horn fragment"
+msgstr "fragment de Horn binaire positif"
+
+msgctxt "https://blackcatinformatics.ca/logic/PositiveBinaryHornFragment|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The fragment of binary Horn rules whose bodies are positive atoms, evaluated by weighted model counting over a declared probability model with at most twenty independent probabilistic facts. Negation as failure, builtins and cut are outside it and are refused."
+msgstr "Le fragment des règles de Horn binaires dont les corps sont des atomes positifs, évalué par comptage pondéré de modèles sur un modèle de probabilité déclaré avec au plus vingt faits probabilistes indépendants. La négation par l’échec, les primitives intégrées et la coupure en sont exclues et sont refusées."
+
+msgctxt "https://blackcatinformatics.ca/logic/PositiveBinaryHornFragment|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to identify the fragment a complete probabilistic marginal result is relative to."
+msgstr "Utiliser pour identifier le fragment auquel se rapporte un résultat marginal probabiliste complet."
+
+msgctxt "https://blackcatinformatics.ca/logic/PositiveBinaryHornFragment|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use this fragment to claim completeness for a program with a negated or builtin body literal, or for one that declares no probability model."
+msgstr "Ne pas utiliser ce fragment pour revendiquer la complétude d’un programme comportant un littéral de corps nié ou intégré, ni d’un programme qui ne déclare aucun modèle de probabilité."
+
+msgctxt "https://blackcatinformatics.ca/logic/PositiveBinaryHornFragment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Retain it as the certified fragment of a complete probabilistic result, together with the contract identity that digests the program, the reasoning contract and the enumeration budget."
+msgstr "Le conserver comme fragment certifié d’un résultat probabiliste complet, avec l’identité de contrat qui condense le programme, le contrat de raisonnement et le budget d’énumération."
+
+msgctxt "https://blackcatinformatics.ca/logic/PositiveBinaryHornFragment|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Confidence annotations stay metadata and never become probabilities. A refusal records unsupported evaluation and produces no marginal."
+msgstr "Les annotations de confiance restent des métadonnées et ne deviennent jamais des probabilités. Un refus consigne une évaluation non prise en charge et ne produit aucune marginale."
+
+msgctxt "https://blackcatinformatics.ca/logic/PositiveBinaryHornFragment|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:result logic:resultCertifiedFragment logic:PositiveBinaryHornFragment ."
+msgstr "ex:result logic:resultCertifiedFragment logic:PositiveBinaryHornFragment ."
+
+msgctxt "https://blackcatinformatics.ca/logic/BoundedRevisionFragment|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "bounded revision fragment"
+msgstr "fragment de révision borné"
+
+msgctxt "https://blackcatinformatics.ca/logic/BoundedRevisionFragment|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The fragment of counterfactual construction that revises a base world by a ground antecedent over functional subject and predicate slots, arbitrates an over-determined slot by entrenchment, and resolves the consequent within the nested-depth budget and, under a Lewis profile, the closest-world branch budget of sixteen."
+msgstr "Le fragment de construction contrefactuelle qui révise un monde de base par un antécédent clos sur des emplacements fonctionnels sujet-prédicat, arbitre un emplacement surdéterminé par l’enracinement, et résout le conséquent dans le budget de profondeur imbriquée et, sous un profil de Lewis, dans le budget de branches des mondes les plus proches fixé à seize."
+
+msgctxt "https://blackcatinformatics.ca/logic/BoundedRevisionFragment|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to identify the fragment a complete counterfactual resolution is relative to."
+msgstr "Utiliser pour identifier le fragment auquel se rapporte une résolution contrefactuelle complète."
+
+msgctxt "https://blackcatinformatics.ca/logic/BoundedRevisionFragment|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use this fragment to claim an answer when the revision is an incomparable tie or a budget was reached; those results are unknown or incomplete."
+msgstr "Ne pas utiliser ce fragment pour revendiquer une réponse lorsque la révision est une égalité incomparable ou qu’un budget a été atteint ; ces résultats sont inconnus ou incomplets."
+
+msgctxt "https://blackcatinformatics.ca/logic/BoundedRevisionFragment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Retain it as the certified fragment of a complete counterfactual result, together with the contract identity that digests the program, the reasoning contract and every budget."
+msgstr "Le conserver comme fragment certifié d’un résultat contrefactuel complet, avec l’identité de contrat qui condense le programme, le contrat de raisonnement et chaque budget."
+
+msgctxt "https://blackcatinformatics.ca/logic/BoundedRevisionFragment|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The base world is never modified. The constructed world is transient and isolated, and a budget refusal is incompleteness, never falsity."
+msgstr "Le monde de base n’est jamais modifié. Le monde construit est transitoire et isolé, et un refus budgétaire est une incomplétude, jamais une fausseté."
+
+msgctxt "https://blackcatinformatics.ca/logic/BoundedRevisionFragment|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:result logic:resultCertifiedFragment logic:BoundedRevisionFragment ."
+msgstr "ex:result logic:resultCertifiedFragment logic:BoundedRevisionFragment ."
+
 msgctxt "https://blackcatinformatics.ca/logic/UntilRequiresLeftConstraint|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "until requires its left operand"
 msgstr "jusqu’à exige son opérande gauche"
@@ -24390,3 +24454,155 @@ msgstr "Éviter pour une source qui ne fait qu’attester un enregistrement (uti
 msgctxt "https://blackcatinformatics.ca/logic/historicallyDependsOn|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Assert it from the dependent individual to each individual it requires; read transitivity as the closure. It adds no membership, bearer or occupancy: a consumer reads the present state from the interval-scoped relators and the dependence from this relation."
 msgstr "Affirmer depuis l’individu dépendant vers chaque individu qu’il requiert ; lire la transitivité comme la fermeture. Elle n’ajoute ni adhésion, ni porteur, ni occupation : un consommateur lit l’état présent dans les relateurs bornés par un intervalle et la dépendance dans cette relation."
+
+msgctxt "https://blackcatinformatics.ca/logic/AxisMove|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Axis Move"
+msgstr "Déplacement d'axe"
+
+msgctxt "https://blackcatinformatics.ca/logic/AxisMove|http://www.w3.org/2004/02/skos/core#definition"
+msgid "One recorded move of a record between two positions of a closed lifecycle axis, naming the position it left (logic:moveFromPosition) and the position it reached (logic:moveToPosition). It is the record the axis transition laws judge: a logic:AxisTransitionLaw states the admitted edges, and its enforcing logic:Constraint refuses every move whose pair of positions is not one of them. The axis is read from the positions, and a move never carries values from two axes."
+msgstr "Un déplacement consigné d'un enregistrement entre deux positions d'un axe de cycle de vie fermé, nommant la position qu'il a quittée (logic:moveFromPosition) et celle qu'il a atteinte (logic:moveToPosition). C'est l'enregistrement que jugent les lois de transition d'axe : une logic:AxisTransitionLaw énonce les arêtes admises, et la logic:Constraint qui l'applique refuse tout déplacement dont le couple de positions n'en fait pas partie. L'axe se lit à partir des positions, et un déplacement ne porte jamais des valeurs de deux axes."
+
+msgctxt "https://blackcatinformatics.ca/logic/AxisMove|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:run7Start a logic:AxisMove ; logic:moveFromPosition logic:EnactmentPending ; logic:moveToPosition logic:EnactmentRunning ."
+msgstr "Exemple : ex:run7Start a logic:AxisMove ; logic:moveFromPosition logic:EnactmentPending ; logic:moveToPosition logic:EnactmentRunning ."
+
+msgctxt "https://blackcatinformatics.ca/logic/moveFromPosition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "move from position"
+msgstr "position de départ du déplacement"
+
+msgctxt "https://blackcatinformatics.ca/logic/moveFromPosition|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:AxisMove to the position of a closed lifecycle axis the record occupied before the move. Range a position individual of one axis value class (stated in prose). A move names exactly one origin, and the governing transition law reads the admitted successors from it."
+msgstr "Relie un logic:AxisMove à la position d'un axe de cycle de vie fermé que l'enregistrement occupait avant le déplacement. L'étendue est un individu de position d'une classe de valeurs d'axe (énoncé en prose). Un déplacement nomme exactement une origine, et la loi de transition qui le régit en lit les successeurs admis."
+
+msgctxt "https://blackcatinformatics.ca/logic/moveFromPosition|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:run7Start logic:moveFromPosition logic:EnactmentPending ."
+msgstr "Exemple : ex:run7Start logic:moveFromPosition logic:EnactmentPending ."
+
+msgctxt "https://blackcatinformatics.ca/logic/moveToPosition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "move to position"
+msgstr "position d'arrivée du déplacement"
+
+msgctxt "https://blackcatinformatics.ca/logic/moveToPosition|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:AxisMove to the position of a closed lifecycle axis the record occupied after the move. Range a position individual of one axis value class (stated in prose). A move names exactly one destination, and it is admitted only when the governing transition law lists it among the successors of the origin."
+msgstr "Relie un logic:AxisMove à la position d'un axe de cycle de vie fermé que l'enregistrement occupait après le déplacement. L'étendue est un individu de position d'une classe de valeurs d'axe (énoncé en prose). Un déplacement nomme exactement une destination, et il n'est admis que si la loi de transition qui le régit la compte parmi les successeurs de l'origine."
+
+msgctxt "https://blackcatinformatics.ca/logic/moveToPosition|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:run7Start logic:moveToPosition logic:EnactmentRunning ."
+msgstr "Exemple : ex:run7Start logic:moveToPosition logic:EnactmentRunning ."
+
+msgctxt "https://blackcatinformatics.ca/logic/AxisMoveNamesBothPositionsConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "a move names the position it left and the position it reached"
+msgstr "un déplacement nomme la position qu'il a quittée et celle qu'il a atteinte"
+
+msgctxt "https://blackcatinformatics.ca/logic/AxisMoveNamesBothPositionsConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The logic:Constraint rejecting a logic:AxisMove that names no logic:moveFromPosition or no logic:moveToPosition. The transition laws judge a pair of positions, so a move missing either end would be judged by no law and pass every one of them."
+msgstr "La logic:Constraint qui rejette un logic:AxisMove ne nommant aucune logic:moveFromPosition ou aucune logic:moveToPosition. Les lois de transition jugent un couple de positions : un déplacement dépourvu de l'une des extrémités ne serait jugé par aucune loi et satisferait chacune d'elles."
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentStateTransitionLaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "enactment state transition law"
+msgstr "loi de transition de l'état d'exécution"
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentStateTransitionLaw|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The admitted transition relation of the logic:EnactmentState axis, stated as the formula the production verification path executes through logic:EnactmentStateTransitionConstraint. The only edge a logic:ContinuationResume may traverse is Paused to Running."
+msgstr "La relation de transition admise de l'axe logic:EnactmentState, énoncée comme la formule que le chemin de vérification de production exécute au moyen de logic:EnactmentStateTransitionConstraint. La seule arête qu'une logic:ContinuationResume puisse emprunter est de Paused vers Running."
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentStateTransitionConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "a move along the enactment state axis follows an admitted edge"
+msgstr "un déplacement le long de l'axe de l'état d'exécution suit une arête admise"
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentStateTransitionConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The logic:Constraint rejecting a logic:AxisMove along the logic:EnactmentState axis whose pair of positions is not an admitted edge of logic:EnactmentStateTransitionLaw. Pending may start or be cancelled; Running may pause, complete, fail or be cancelled; Paused may resume, be cancelled or fail; Completed, Cancelled and Failed admit no successor, so a move out of one of them is refused. A repeat is not a move on this axis: it mints a new enactment at Pending."
+msgstr "La logic:Constraint qui rejette un logic:AxisMove le long de l'axe logic:EnactmentState dont le couple de positions n'est pas une arête admise de logic:EnactmentStateTransitionLaw. Pending peut démarrer ou être annulée ; Running peut être suspendue, s'achever, échouer ou être annulée ; Paused peut reprendre, être annulée ou échouer ; Completed, Cancelled et Failed n'admettent aucun successeur, de sorte qu'un déplacement hors de l'une d'elles est refusé. Une répétition n'est pas un déplacement sur cet axe : elle crée une nouvelle exécution à Pending."
+
+msgctxt "https://blackcatinformatics.ca/logic/StepStateTransitionLaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "step state transition law"
+msgstr "loi de transition de l'état d'étape"
+
+msgctxt "https://blackcatinformatics.ca/logic/StepStateTransitionLaw|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The admitted transition relation of the logic:StepState axis, stated as the formula the production verification path executes through logic:StepStateTransitionConstraint."
+msgstr "La relation de transition admise de l'axe logic:StepState, énoncée comme la formule que le chemin de vérification de production exécute au moyen de logic:StepStateTransitionConstraint."
+
+msgctxt "https://blackcatinformatics.ca/logic/StepStateTransitionConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "a move along the step state axis follows an admitted edge"
+msgstr "un déplacement le long de l'axe de l'état d'étape suit une arête admise"
+
+msgctxt "https://blackcatinformatics.ca/logic/StepStateTransitionConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The logic:Constraint rejecting a logic:AxisMove along the logic:StepState axis whose pair of positions is not an admitted edge of logic:StepStateTransitionLaw. A waiting step that resolves re-enters Ready, never Running, so a stale gate verdict cannot authorize execution; Completed, Skipped, Cancelled and Failed admit no successor."
+msgstr "La logic:Constraint qui rejette un logic:AxisMove le long de l'axe logic:StepState dont le couple de positions n'est pas une arête admise de logic:StepStateTransitionLaw. Une étape en attente qui se résout rentre à Ready, jamais à Running, de sorte qu'un verdict de porte périmé ne puisse autoriser l'exécution ; Completed, Skipped, Cancelled et Failed n'admettent aucun successeur."
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalStateTransitionLaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "approval state transition law"
+msgstr "loi de transition de l'état d'approbation"
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalStateTransitionLaw|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The admitted transition relation of the logic:ApprovalState axis, stated as the formula the production verification path executes through logic:ApprovalStateTransitionConstraint."
+msgstr "La relation de transition admise de l'axe logic:ApprovalState, énoncée comme la formule que le chemin de vérification de production exécute au moyen de logic:ApprovalStateTransitionConstraint."
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalStateTransitionConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "a move along the approval state axis follows an admitted edge"
+msgstr "un déplacement le long de l'axe de l'état d'approbation suit une arête admise"
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalStateTransitionConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The logic:Constraint rejecting a logic:AxisMove along the logic:ApprovalState axis whose pair of positions is not an admitted edge of logic:ApprovalStateTransitionLaw. Once an approval is Detached its antecedent has been satisfied, so withdrawal is a violation and never a cancellation: Detached to Cancelled is refused while Detached to Released, the creditor's waiver, is admitted. Discharged, Expired, Violated, Cancelled and Released admit no successor."
+msgstr "La logic:Constraint qui rejette un logic:AxisMove le long de l'axe logic:ApprovalState dont le couple de positions n'est pas une arête admise de logic:ApprovalStateTransitionLaw. Une fois une approbation Detached, son antécédent est satisfait : le retrait est alors une violation et jamais une annulation, si bien que Detached vers Cancelled est refusé alors que Detached vers Released, la renonciation du créancier, est admis. Discharged, Expired, Violated, Cancelled et Released n'admettent aucun successeur."
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectProtocolPositionTransitionLaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "effect protocol position transition law"
+msgstr "loi de transition de la position de protocole d'effet"
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectProtocolPositionTransitionLaw|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The admitted transition relation of the logic:EffectProtocolPosition axis, stated as the formula the production verification path executes through logic:EffectProtocolPositionTransitionConstraint."
+msgstr "La relation de transition admise de l'axe logic:EffectProtocolPosition, énoncée comme la formule que le chemin de vérification de production exécute au moyen de logic:EffectProtocolPositionTransitionConstraint."
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectProtocolPositionTransitionConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "a move along the effect protocol position axis follows an admitted edge"
+msgstr "un déplacement le long de l'axe de la position de protocole d'effet suit une arête admise"
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectProtocolPositionTransitionConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The logic:Constraint rejecting a logic:AxisMove along the logic:EffectProtocolPosition axis whose pair of positions is not an admitted edge of logic:EffectProtocolPositionTransitionLaw. Receipted and Reconciled owe nothing further yet admit a newly motivated compensation; a compensation whose own outcome is unknown re-enters Reconciling. Compensated and Abandoned admit no successor."
+msgstr "La logic:Constraint qui rejette un logic:AxisMove le long de l'axe logic:EffectProtocolPosition dont le couple de positions n'est pas une arête admise de logic:EffectProtocolPositionTransitionLaw. Receipted et Reconciled ne doivent plus rien et admettent pourtant une compensation nouvellement motivée ; une compensation dont l'issue est elle-même inconnue rentre à Reconciling. Compensated et Abandoned n'admettent aucun successeur."
+
+msgctxt "https://blackcatinformatics.ca/logic/RecurrenceStateTransitionLaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "recurrence state transition law"
+msgstr "loi de transition de l'état de récurrence"
+
+msgctxt "https://blackcatinformatics.ca/logic/RecurrenceStateTransitionLaw|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The admitted transition relation of the logic:RecurrenceState axis, stated as the formula the production verification path executes through logic:RecurrenceStateTransitionConstraint."
+msgstr "La relation de transition admise de l'axe logic:RecurrenceState, énoncée comme la formule que le chemin de vérification de production exécute au moyen de logic:RecurrenceStateTransitionConstraint."
+
+msgctxt "https://blackcatinformatics.ca/logic/RecurrenceStateTransitionConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "a move along the recurrence state axis follows an admitted edge"
+msgstr "un déplacement le long de l'axe de l'état de récurrence suit une arête admise"
+
+msgctxt "https://blackcatinformatics.ca/logic/RecurrenceStateTransitionConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The logic:Constraint rejecting a logic:AxisMove along the logic:RecurrenceState axis whose pair of positions is not an admitted edge of logic:RecurrenceStateTransitionLaw. The axis belongs to the recurrence schedule, never to an occurrence it generates. Skipped and Ended admit no successor."
+msgstr "La logic:Constraint qui rejette un logic:AxisMove le long de l'axe logic:RecurrenceState dont le couple de positions n'est pas une arête admise de logic:RecurrenceStateTransitionLaw. L'axe appartient au calendrier de récurrence, jamais à une occurrence qu'il engendre. Skipped et Ended n'admettent aucun successeur."
+
+msgctxt "https://blackcatinformatics.ca/logic/fragmentMaxDepth|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fragment maximum depth"
+msgstr "profondeur maximale du fragment"
+
+msgctxt "https://blackcatinformatics.ca/logic/fragmentMaxDepth|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The maximum decomposition depth a logic:RefinementEpisode declares under logic:FragmentBoundedDepth, counted in chained method applications: a direct subtask of the refined step is depth one, and a subtask of that subtask is depth two. Depth is the length of the longest chain of method applications that repeats no task, so a method cycle adds no depth by itself and a cyclic method set within the maximum is admitted. Refinement reads the maximum and refuses a method set containing a longer chain as an out-of-fragment condition rather than as budget exhaustion. A bounded-depth episode with no declared maximum, a value that is not an integer of at least one, or two disagreeing values is a malformed request."
+msgstr "La profondeur maximale de décomposition qu'un logic:RefinementEpisode déclare sous logic:FragmentBoundedDepth, comptée en applications de méthodes enchaînées : une sous-tâche directe de l'étape raffinée est à la profondeur un, et une sous-tâche de celle-ci à la profondeur deux. La profondeur est la longueur de la plus longue chaîne d'applications de méthodes qui ne répète aucune tâche : un cycle de méthodes n'ajoute donc aucune profondeur à lui seul, et un ensemble de méthodes cyclique dans la limite du maximum est admis. Le raffinement lit le maximum et refuse, comme condition hors fragment et non comme épuisement du budget, un ensemble de méthodes contenant une chaîne plus longue. Un épisode à profondeur bornée sans maximum déclaré, une valeur qui n'est pas un entier d'au moins un, ou deux valeurs discordantes constitue une requête malformée."
+
+msgctxt "https://blackcatinformatics.ca/logic/fragmentMaxDepth|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:episode-3 logic:searchFragment logic:FragmentBoundedDepth ; logic:fragmentMaxDepth 4 ."
+msgstr "Exemple : ex:episode-3 logic:searchFragment logic:FragmentBoundedDepth ; logic:fragmentMaxDepth 4 ."
+
+msgctxt "https://blackcatinformatics.ca/logic/fragmentMaxDepth|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The bound is part of the fragment declaration, so it is stated on the episode that declares the fragment and is independent of the step budget. It states what the search is entitled to explore, not what the engine could afford."
+msgstr "La borne fait partie de la déclaration du fragment ; elle est donc énoncée sur l'épisode qui déclare le fragment et reste indépendante du budget d'étapes. Elle dit ce que la recherche a le droit d'explorer, non ce que le moteur pouvait se permettre."
+
+msgctxt "https://blackcatinformatics.ca/logic/fragmentMaxDepth|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on a refinement episode declared under logic:FragmentBoundedDepth to state how deep its decomposition may run."
+msgstr "Utiliser sur un épisode de raffinement déclaré sous logic:FragmentBoundedDepth pour énoncer jusqu'où sa décomposition peut descendre."
+
+msgctxt "https://blackcatinformatics.ca/logic/fragmentMaxDepth|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it to express a performance limit: a budget is a resource policy, and a depth stated here makes a method set that runs deeper an inadmissible question."
+msgstr "Éviter de s'en servir pour exprimer une limite de performance : un budget est une politique de ressources, et une profondeur énoncée ici fait d'un ensemble de méthodes plus profond une question inadmissible."
+
+msgctxt "https://blackcatinformatics.ca/logic/fragmentMaxDepth|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert one positive integer on the episode, alongside logic:searchFragment logic:FragmentBoundedDepth and logic:refinesStep for the step being refined."
+msgstr "Affirmer un entier positif sur l'épisode, avec logic:searchFragment logic:FragmentBoundedDepth et logic:refinesStep pour l'étape raffinée."

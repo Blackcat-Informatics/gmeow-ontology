@@ -128,9 +128,8 @@ gmeow-conformance = { path = "../conformance" }
 # (gmeow_docs::DocsModel::discover / to_gmeow_rdf / render_site) — no port.
 gmeow-docs = { path = "../docs" }
 # The `docs-print` crate renders the deterministic Typst source and compiles the
-# byte-reproducible print PDF, folded into the `docs-print` bundle blob alongside
-# the mdbook `docs-book` tree.
-docs-print = { path = "../docs-print" }
+# byte-reproducible print PDF. It is enabled only by the `print` feature.
+docs-print = { path = "../docs-print", optional = true }
 # The slice-quality advisor kernel, exposed as an MCP tool so agents can
 # measure → act → re-measure a slice's quality in one loop.
 gmeow-slice-quality = { path = "../slice-quality" }
@@ -192,6 +191,12 @@ tempfile.workspace = true
 # and never a gate — the events surface only when a subscriber (e.g. the CLI's
 # `init_tracing`) is installed and the level is enabled.
 tracing.workspace = true
+
+[features]
+# The print documentation path: the Typst-rendered print PDF and the `docs_measure`
+# module that measures it. Off by default, so a library consumer of the pipeline does
+# not compile the Typst stack.
+print = ["dep:docs-print"]
 
 [build-dependencies]
 gmeow-build-inputs = { path = "../build-inputs" }

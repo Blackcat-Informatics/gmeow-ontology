@@ -42,6 +42,7 @@ use crate::stages::archive_blobs::{
 // member list `axioms-archive` folds, so the two can never disagree about which
 // projections a consumer sees.
 #[cfg(test)]
+#[cfg(feature = "print")]
 use crate::stages::archive_blobs::AXIOM_FILES;
 
 use gmeow_ns::GMEOW_NS;
@@ -229,6 +230,7 @@ pub(crate) use crate::bundle_blobs::REP_DOCS_BOOK;
 /// blob (the `docs-print` archive). Re-exported from the reader-side definition in
 /// [`crate::bundle_blobs`] so the producer and reader share ONE constant.
 #[cfg(test)]
+#[cfg(feature = "print")]
 pub(crate) use crate::bundle_blobs::REP_DOCS_PRINT;
 /// The by-reference blob `representation` under which `stage-source-load` carries its
 /// authored subject→source-position [`SpanIndex`](crate::ingest::SpanIndex) (raw JSON)

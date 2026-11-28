@@ -10457,11 +10457,23 @@ logic:knowledgePrecedes
     rdfs:label "knowledge precedes"@x-gmeow-english ;
     skos:definition "The explicit knowledge order the kernel's monotonicity law ranges over: a is below b when b settles strictly more than a does. Authored explicitly because the runtime enumeration order of logic:InformationState is DECLARATION order, not the knowledge order, and reading one for the other inverts the lattice. The admitted chain is logic:InfoNotEvaluated below logic:InfoUndetermined below each of logic:InfoSupported and logic:InfoOpposed, both below logic:InfoBoth. A reconciliation may only move effect knowledge upward along it."@x-gmeow-english ;
     skos:scopeNote "Authored explicitly because the runtime enumeration order of the information states is DECLARATION order, not the knowledge order. Reading one for the other inverts the monotonicity law, so this relation exists to keep the ordering out of accidental control of the file layout."@x-gmeow-english ;
-    skos:example "logic:EffectAttempted logic:knowledgePrecedes logic:EffectReconciled ."@x-gmeow-english ;
+    skos:example "logic:InfoUndetermined logic:knowledgePrecedes logic:InfoSupported ."@x-gmeow-english ;
     gmeow:useWhen "Use to state that one information state settles strictly less than another, so the monotonicity law has an order to range over."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid relying on declaration order in its place: that order is an artifact of the file, and the law would silently follow whatever an editor last did."@x-gmeow-english ;
     gmeow:howToUse "Author the full order explicitly between the information states, and let the monotonicity check read it rather than an enumeration."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
+
+# The authored strict knowledge order over the five information states an external
+# effect may carry. It is stated in full - every pair, not a generating chain - because
+# the monotonicity law reads exactly these statements and never closes them. The order
+# is a diamond: nothing is known below, a probe that returned no verdict above that,
+# proof alone and counterproof alone above that and incomparable with each other, and
+# proof together with counterproof at the top. logic:InfoNeither is absent by design: it
+# is the conclusive closed-world reading, which external commitment never has.
+logic:InfoNotEvaluated logic:knowledgePrecedes logic:InfoUndetermined , logic:InfoSupported , logic:InfoOpposed , logic:InfoBoth .
+logic:InfoUndetermined logic:knowledgePrecedes logic:InfoSupported , logic:InfoOpposed , logic:InfoBoth .
+logic:InfoSupported logic:knowledgePrecedes logic:InfoBoth .
+logic:InfoOpposed logic:knowledgePrecedes logic:InfoBoth .
 
 logic:AxisTransitionLaw
     a logic:Class ;
@@ -10501,6 +10513,342 @@ logic:lawAdmits
     gmeow:avoidWhen "Avoid enumerating pairs in its place: an enumeration cannot be re-evaluated when a value is added, and the certificate would quietly go stale."@x-gmeow-english ;
     gmeow:howToUse "Author the relation as a formula and let the deadlock and reachability certificates be derived from it rather than asserted beside it."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:AxisMove
+    a logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "Axis Move"@x-gmeow-english ;
+    skos:definition "One recorded move of a record between two positions of a closed lifecycle axis, naming the position it left (logic:moveFromPosition) and the position it reached (logic:moveToPosition). It is the record the axis transition laws judge: a logic:AxisTransitionLaw states the admitted edges, and its enforcing logic:Constraint refuses every move whose pair of positions is not one of them. The axis is read from the positions, and a move never carries values from two axes."@x-gmeow-english ;
+    skos:example "ex:run7Start a logic:AxisMove ; logic:moveFromPosition logic:EnactmentPending ; logic:moveToPosition logic:EnactmentRunning ."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+logic:moveFromPosition
+    a logic:ObjectProperty ;
+    logic:domain logic:AxisMove ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "move from position"@x-gmeow-english ;
+    skos:definition "Relates a logic:AxisMove to the position of a closed lifecycle axis the record occupied before the move. Range a position individual of one axis value class (stated in prose). A move names exactly one origin, and the governing transition law reads the admitted successors from it."@x-gmeow-english ;
+    skos:example "ex:run7Start logic:moveFromPosition logic:EnactmentPending ."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:moveToPosition
+    a logic:ObjectProperty ;
+    logic:domain logic:AxisMove ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "move to position"@x-gmeow-english ;
+    skos:definition "Relates a logic:AxisMove to the position of a closed lifecycle axis the record occupied after the move. Range a position individual of one axis value class (stated in prose). A move names exactly one destination, and it is admitted only when the governing transition law lists it among the successors of the origin."@x-gmeow-english ;
+    skos:example "ex:run7Start logic:moveToPosition logic:EnactmentRunning ."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:AxisMoveNamesBothPositionsConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "a move names the position it left and the position it reached"@x-gmeow-english ;
+    skos:definition "The logic:Constraint rejecting a logic:AxisMove that names no logic:moveFromPosition or no logic:moveToPosition. The transition laws judge a pair of positions, so a move missing either end would be judged by no law and pass every one of them."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    gmeow:enforcesFailureClass logic:EnactmentIntegrityViolation ;
+    logic:severity "Violation" ;
+    logic:message "A logic:AxisMove must name both a logic:moveFromPosition and a logic:moveToPosition; a move missing either end is judged by no transition law." ;
+    logic:integrity logic:amnForall .
+logic:amnForall a logic:Formula ;
+    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
+    logic:forall logic:amnImpl .
+logic:amnImpl a logic:Formula ; logic:antecedent logic:amnGuard ; logic:consequent logic:amnCons .
+logic:amnGuard a logic:Formula ; logic:relation <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:AxisMove ] .
+logic:amnCons a logic:Formula ; logic:and logic:amnFrom , logic:amnTo .
+logic:amnFrom a logic:Formula ; logic:relation logic:moveFromPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "origin" ] .
+logic:amnTo a logic:Formula ; logic:relation logic:moveToPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "destination" ] .
+
+logic:EnactmentStateTransitionLaw
+    a logic:AxisTransitionLaw ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "enactment state transition law"@x-gmeow-english ;
+    skos:definition "The admitted transition relation of the logic:EnactmentState axis, stated as the formula the production verification path executes through logic:EnactmentStateTransitionConstraint. The only edge a logic:ContinuationResume may traverse is Paused to Running."@x-gmeow-english ;
+    logic:lawGovernsAxis logic:EnactmentState ;
+    logic:lawAdmits logic:estForall .
+
+logic:EnactmentStateTransitionConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "a move along the enactment state axis follows an admitted edge"@x-gmeow-english ;
+    skos:definition "The logic:Constraint rejecting a logic:AxisMove along the logic:EnactmentState axis whose pair of positions is not an admitted edge of logic:EnactmentStateTransitionLaw. Pending may start or be cancelled; Running may pause, complete, fail or be cancelled; Paused may resume, be cancelled or fail; Completed, Cancelled and Failed admit no successor, so a move out of one of them is refused. A repeat is not a move on this axis: it mints a new enactment at Pending."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    gmeow:enforcesFailureClass logic:EnactmentIntegrityViolation ;
+    logic:severity "Violation" ;
+    logic:message "A logic:AxisMove between logic:EnactmentState positions must follow an edge the logic:EnactmentStateTransitionLaw admits; a move from a quiescent position, or to a position the law does not admit, is refused." ;
+    logic:integrity logic:estForall .
+logic:estForall a logic:Formula ;
+    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "to" ] ;
+    logic:forall logic:estImpl .
+logic:estImpl a logic:Formula ; logic:antecedent logic:estGuard ; logic:consequent logic:estCons .
+logic:estGuard a logic:Formula ; logic:and logic:estIsMove , logic:estTo .
+logic:estIsMove a logic:Formula ; logic:relation <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:AxisMove ] .
+logic:estTo a logic:Formula ; logic:relation logic:moveToPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "to" ] .
+logic:estCons a logic:Formula ; logic:and logic:estEdgeEnactmentPending , logic:estEdgeEnactmentRunning , logic:estEdgeEnactmentPaused , logic:estEdgeEnactmentCompleted , logic:estEdgeEnactmentCancelled , logic:estEdgeEnactmentFailed .
+logic:estFromEnactmentPending a logic:Formula ; logic:relation logic:moveFromPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:EnactmentPending ] .
+logic:estEdgeEnactmentPending a logic:Formula ; logic:antecedent logic:estFromEnactmentPending ; logic:consequent logic:estToEnactmentPending .
+logic:estToEnactmentPending a logic:Formula ; logic:relation logic:termIn ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "to" ] , [ logic:termIndex 1 ; logic:termIri logic:EnactmentRunning ] , [ logic:termIndex 2 ; logic:termIri logic:EnactmentCancelled ] .
+logic:estFromEnactmentRunning a logic:Formula ; logic:relation logic:moveFromPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:EnactmentRunning ] .
+logic:estEdgeEnactmentRunning a logic:Formula ; logic:antecedent logic:estFromEnactmentRunning ; logic:consequent logic:estToEnactmentRunning .
+logic:estToEnactmentRunning a logic:Formula ; logic:relation logic:termIn ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "to" ] , [ logic:termIndex 1 ; logic:termIri logic:EnactmentPaused ] , [ logic:termIndex 2 ; logic:termIri logic:EnactmentCompleted ] , [ logic:termIndex 3 ; logic:termIri logic:EnactmentFailed ] , [ logic:termIndex 4 ; logic:termIri logic:EnactmentCancelled ] .
+logic:estFromEnactmentPaused a logic:Formula ; logic:relation logic:moveFromPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:EnactmentPaused ] .
+logic:estEdgeEnactmentPaused a logic:Formula ; logic:antecedent logic:estFromEnactmentPaused ; logic:consequent logic:estToEnactmentPaused .
+logic:estToEnactmentPaused a logic:Formula ; logic:relation logic:termIn ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "to" ] , [ logic:termIndex 1 ; logic:termIri logic:EnactmentRunning ] , [ logic:termIndex 2 ; logic:termIri logic:EnactmentCancelled ] , [ logic:termIndex 3 ; logic:termIri logic:EnactmentFailed ] .
+logic:estFromEnactmentCompleted a logic:Formula ; logic:relation logic:moveFromPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:EnactmentCompleted ] .
+logic:estEdgeEnactmentCompleted a logic:Formula ; logic:not logic:estFromEnactmentCompleted .
+logic:estFromEnactmentCancelled a logic:Formula ; logic:relation logic:moveFromPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:EnactmentCancelled ] .
+logic:estEdgeEnactmentCancelled a logic:Formula ; logic:not logic:estFromEnactmentCancelled .
+logic:estFromEnactmentFailed a logic:Formula ; logic:relation logic:moveFromPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:EnactmentFailed ] .
+logic:estEdgeEnactmentFailed a logic:Formula ; logic:not logic:estFromEnactmentFailed .
+
+logic:StepStateTransitionLaw
+    a logic:AxisTransitionLaw ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "step state transition law"@x-gmeow-english ;
+    skos:definition "The admitted transition relation of the logic:StepState axis, stated as the formula the production verification path executes through logic:StepStateTransitionConstraint."@x-gmeow-english ;
+    logic:lawGovernsAxis logic:StepState ;
+    logic:lawAdmits logic:stpForall .
+
+logic:StepStateTransitionConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "a move along the step state axis follows an admitted edge"@x-gmeow-english ;
+    skos:definition "The logic:Constraint rejecting a logic:AxisMove along the logic:StepState axis whose pair of positions is not an admitted edge of logic:StepStateTransitionLaw. A waiting step that resolves re-enters Ready, never Running, so a stale gate verdict cannot authorize execution; Completed, Skipped, Cancelled and Failed admit no successor."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    gmeow:enforcesFailureClass logic:EnactmentIntegrityViolation ;
+    logic:severity "Violation" ;
+    logic:message "A logic:AxisMove between logic:StepState positions must follow an edge the logic:StepStateTransitionLaw admits; a move from a quiescent position, or to a position the law does not admit, is refused." ;
+    logic:integrity logic:stpForall .
+logic:stpForall a logic:Formula ;
+    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "to" ] ;
+    logic:forall logic:stpImpl .
+logic:stpImpl a logic:Formula ; logic:antecedent logic:stpGuard ; logic:consequent logic:stpCons .
+logic:stpGuard a logic:Formula ; logic:and logic:stpIsMove , logic:stpTo .
+logic:stpIsMove a logic:Formula ; logic:relation <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:AxisMove ] .
+logic:stpTo a logic:Formula ; logic:relation logic:moveToPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "to" ] .
+logic:stpCons a logic:Formula ; logic:and logic:stpEdgeStepPending , logic:stpEdgeStepReady , logic:stpEdgeStepRunning , logic:stpEdgeStepWaiting , logic:stpEdgeStepCompleted , logic:stpEdgeStepSkipped , logic:stpEdgeStepCancelled , logic:stpEdgeStepFailed .
+logic:stpFromStepPending a logic:Formula ; logic:relation logic:moveFromPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:StepPending ] .
+logic:stpEdgeStepPending a logic:Formula ; logic:antecedent logic:stpFromStepPending ; logic:consequent logic:stpToStepPending .
+logic:stpToStepPending a logic:Formula ; logic:relation logic:termIn ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "to" ] , [ logic:termIndex 1 ; logic:termIri logic:StepReady ] , [ logic:termIndex 2 ; logic:termIri logic:StepSkipped ] , [ logic:termIndex 3 ; logic:termIri logic:StepCancelled ] .
+logic:stpFromStepReady a logic:Formula ; logic:relation logic:moveFromPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:StepReady ] .
+logic:stpEdgeStepReady a logic:Formula ; logic:antecedent logic:stpFromStepReady ; logic:consequent logic:stpToStepReady .
+logic:stpToStepReady a logic:Formula ; logic:relation logic:termIn ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "to" ] , [ logic:termIndex 1 ; logic:termIri logic:StepRunning ] , [ logic:termIndex 2 ; logic:termIri logic:StepWaiting ] , [ logic:termIndex 3 ; logic:termIri logic:StepSkipped ] , [ logic:termIndex 4 ; logic:termIri logic:StepCancelled ] .
+logic:stpFromStepRunning a logic:Formula ; logic:relation logic:moveFromPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:StepRunning ] .
+logic:stpEdgeStepRunning a logic:Formula ; logic:antecedent logic:stpFromStepRunning ; logic:consequent logic:stpToStepRunning .
+logic:stpToStepRunning a logic:Formula ; logic:relation logic:termIn ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "to" ] , [ logic:termIndex 1 ; logic:termIri logic:StepWaiting ] , [ logic:termIndex 2 ; logic:termIri logic:StepCompleted ] , [ logic:termIndex 3 ; logic:termIri logic:StepFailed ] , [ logic:termIndex 4 ; logic:termIri logic:StepCancelled ] .
+logic:stpFromStepWaiting a logic:Formula ; logic:relation logic:moveFromPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:StepWaiting ] .
+logic:stpEdgeStepWaiting a logic:Formula ; logic:antecedent logic:stpFromStepWaiting ; logic:consequent logic:stpToStepWaiting .
+logic:stpToStepWaiting a logic:Formula ; logic:relation logic:termIn ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "to" ] , [ logic:termIndex 1 ; logic:termIri logic:StepReady ] , [ logic:termIndex 2 ; logic:termIri logic:StepCancelled ] , [ logic:termIndex 3 ; logic:termIri logic:StepFailed ] .
+logic:stpFromStepCompleted a logic:Formula ; logic:relation logic:moveFromPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:StepCompleted ] .
+logic:stpEdgeStepCompleted a logic:Formula ; logic:not logic:stpFromStepCompleted .
+logic:stpFromStepSkipped a logic:Formula ; logic:relation logic:moveFromPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:StepSkipped ] .
+logic:stpEdgeStepSkipped a logic:Formula ; logic:not logic:stpFromStepSkipped .
+logic:stpFromStepCancelled a logic:Formula ; logic:relation logic:moveFromPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:StepCancelled ] .
+logic:stpEdgeStepCancelled a logic:Formula ; logic:not logic:stpFromStepCancelled .
+logic:stpFromStepFailed a logic:Formula ; logic:relation logic:moveFromPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:StepFailed ] .
+logic:stpEdgeStepFailed a logic:Formula ; logic:not logic:stpFromStepFailed .
+
+logic:ApprovalStateTransitionLaw
+    a logic:AxisTransitionLaw ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "approval state transition law"@x-gmeow-english ;
+    skos:definition "The admitted transition relation of the logic:ApprovalState axis, stated as the formula the production verification path executes through logic:ApprovalStateTransitionConstraint."@x-gmeow-english ;
+    logic:lawGovernsAxis logic:ApprovalState ;
+    logic:lawAdmits logic:aprForall .
+
+logic:ApprovalStateTransitionConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "a move along the approval state axis follows an admitted edge"@x-gmeow-english ;
+    skos:definition "The logic:Constraint rejecting a logic:AxisMove along the logic:ApprovalState axis whose pair of positions is not an admitted edge of logic:ApprovalStateTransitionLaw. Once an approval is Detached its antecedent has been satisfied, so withdrawal is a violation and never a cancellation: Detached to Cancelled is refused while Detached to Released, the creditor's waiver, is admitted. Discharged, Expired, Violated, Cancelled and Released admit no successor."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    gmeow:enforcesFailureClass logic:EnactmentIntegrityViolation ;
+    logic:severity "Violation" ;
+    logic:message "A logic:AxisMove between logic:ApprovalState positions must follow an edge the logic:ApprovalStateTransitionLaw admits; a move from a quiescent position, or to a position the law does not admit such as Detached to Cancelled, is refused." ;
+    logic:integrity logic:aprForall .
+logic:aprForall a logic:Formula ;
+    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "to" ] ;
+    logic:forall logic:aprImpl .
+logic:aprImpl a logic:Formula ; logic:antecedent logic:aprGuard ; logic:consequent logic:aprCons .
+logic:aprGuard a logic:Formula ; logic:and logic:aprIsMove , logic:aprTo .
+logic:aprIsMove a logic:Formula ; logic:relation <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:AxisMove ] .
+logic:aprTo a logic:Formula ; logic:relation logic:moveToPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "to" ] .
+logic:aprCons a logic:Formula ; logic:and logic:aprEdgeApprovalNull , logic:aprEdgeApprovalCreated , logic:aprEdgeApprovalDetached , logic:aprEdgeApprovalDischarged , logic:aprEdgeApprovalExpired , logic:aprEdgeApprovalViolated , logic:aprEdgeApprovalCancelled , logic:aprEdgeApprovalReleased .
+logic:aprFromApprovalNull a logic:Formula ; logic:relation logic:moveFromPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:ApprovalNull ] .
+logic:aprEdgeApprovalNull a logic:Formula ; logic:antecedent logic:aprFromApprovalNull ; logic:consequent logic:aprToApprovalNull .
+logic:aprToApprovalNull a logic:Formula ; logic:relation logic:termIn ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "to" ] , [ logic:termIndex 1 ; logic:termIri logic:ApprovalCreated ] .
+logic:aprFromApprovalCreated a logic:Formula ; logic:relation logic:moveFromPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:ApprovalCreated ] .
+logic:aprEdgeApprovalCreated a logic:Formula ; logic:antecedent logic:aprFromApprovalCreated ; logic:consequent logic:aprToApprovalCreated .
+logic:aprToApprovalCreated a logic:Formula ; logic:relation logic:termIn ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "to" ] , [ logic:termIndex 1 ; logic:termIri logic:ApprovalDetached ] , [ logic:termIndex 2 ; logic:termIri logic:ApprovalExpired ] , [ logic:termIndex 3 ; logic:termIri logic:ApprovalCancelled ] , [ logic:termIndex 4 ; logic:termIri logic:ApprovalReleased ] .
+logic:aprFromApprovalDetached a logic:Formula ; logic:relation logic:moveFromPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:ApprovalDetached ] .
+logic:aprEdgeApprovalDetached a logic:Formula ; logic:antecedent logic:aprFromApprovalDetached ; logic:consequent logic:aprToApprovalDetached .
+logic:aprToApprovalDetached a logic:Formula ; logic:relation logic:termIn ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "to" ] , [ logic:termIndex 1 ; logic:termIri logic:ApprovalDischarged ] , [ logic:termIndex 2 ; logic:termIri logic:ApprovalViolated ] , [ logic:termIndex 3 ; logic:termIri logic:ApprovalReleased ] .
+logic:aprFromApprovalDischarged a logic:Formula ; logic:relation logic:moveFromPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:ApprovalDischarged ] .
+logic:aprEdgeApprovalDischarged a logic:Formula ; logic:not logic:aprFromApprovalDischarged .
+logic:aprFromApprovalExpired a logic:Formula ; logic:relation logic:moveFromPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:ApprovalExpired ] .
+logic:aprEdgeApprovalExpired a logic:Formula ; logic:not logic:aprFromApprovalExpired .
+logic:aprFromApprovalViolated a logic:Formula ; logic:relation logic:moveFromPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:ApprovalViolated ] .
+logic:aprEdgeApprovalViolated a logic:Formula ; logic:not logic:aprFromApprovalViolated .
+logic:aprFromApprovalCancelled a logic:Formula ; logic:relation logic:moveFromPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:ApprovalCancelled ] .
+logic:aprEdgeApprovalCancelled a logic:Formula ; logic:not logic:aprFromApprovalCancelled .
+logic:aprFromApprovalReleased a logic:Formula ; logic:relation logic:moveFromPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:ApprovalReleased ] .
+logic:aprEdgeApprovalReleased a logic:Formula ; logic:not logic:aprFromApprovalReleased .
+
+logic:EffectProtocolPositionTransitionLaw
+    a logic:AxisTransitionLaw ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "effect protocol position transition law"@x-gmeow-english ;
+    skos:definition "The admitted transition relation of the logic:EffectProtocolPosition axis, stated as the formula the production verification path executes through logic:EffectProtocolPositionTransitionConstraint."@x-gmeow-english ;
+    logic:lawGovernsAxis logic:EffectProtocolPosition ;
+    logic:lawAdmits logic:eppForall .
+
+logic:EffectProtocolPositionTransitionConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "a move along the effect protocol position axis follows an admitted edge"@x-gmeow-english ;
+    skos:definition "The logic:Constraint rejecting a logic:AxisMove along the logic:EffectProtocolPosition axis whose pair of positions is not an admitted edge of logic:EffectProtocolPositionTransitionLaw. Receipted and Reconciled owe nothing further yet admit a newly motivated compensation; a compensation whose own outcome is unknown re-enters Reconciling. Compensated and Abandoned admit no successor."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    gmeow:enforcesFailureClass logic:EnactmentIntegrityViolation ;
+    logic:severity "Violation" ;
+    logic:message "A logic:AxisMove between logic:EffectProtocolPosition positions must follow an edge the logic:EffectProtocolPositionTransitionLaw admits; a move from a final position, or to a position the law does not admit, is refused." ;
+    logic:integrity logic:eppForall .
+logic:eppForall a logic:Formula ;
+    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "to" ] ;
+    logic:forall logic:eppImpl .
+logic:eppImpl a logic:Formula ; logic:antecedent logic:eppGuard ; logic:consequent logic:eppCons .
+logic:eppGuard a logic:Formula ; logic:and logic:eppIsMove , logic:eppTo .
+logic:eppIsMove a logic:Formula ; logic:relation <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:AxisMove ] .
+logic:eppTo a logic:Formula ; logic:relation logic:moveToPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "to" ] .
+logic:eppCons a logic:Formula ; logic:and logic:eppEdgeEffectIntended , logic:eppEdgeEffectAttempted , logic:eppEdgeEffectReceipted , logic:eppEdgeEffectReconciling , logic:eppEdgeEffectReconciled , logic:eppEdgeEffectCompensating , logic:eppEdgeEffectCompensated , logic:eppEdgeEffectAbandoned .
+logic:eppFromEffectIntended a logic:Formula ; logic:relation logic:moveFromPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:EffectIntended ] .
+logic:eppEdgeEffectIntended a logic:Formula ; logic:antecedent logic:eppFromEffectIntended ; logic:consequent logic:eppToEffectIntended .
+logic:eppToEffectIntended a logic:Formula ; logic:relation logic:termIn ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "to" ] , [ logic:termIndex 1 ; logic:termIri logic:EffectAttempted ] , [ logic:termIndex 2 ; logic:termIri logic:EffectAbandoned ] .
+logic:eppFromEffectAttempted a logic:Formula ; logic:relation logic:moveFromPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:EffectAttempted ] .
+logic:eppEdgeEffectAttempted a logic:Formula ; logic:antecedent logic:eppFromEffectAttempted ; logic:consequent logic:eppToEffectAttempted .
+logic:eppToEffectAttempted a logic:Formula ; logic:relation logic:termIn ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "to" ] , [ logic:termIndex 1 ; logic:termIri logic:EffectReceipted ] , [ logic:termIndex 2 ; logic:termIri logic:EffectReconciling ] , [ logic:termIndex 3 ; logic:termIri logic:EffectAbandoned ] .
+logic:eppFromEffectReceipted a logic:Formula ; logic:relation logic:moveFromPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:EffectReceipted ] .
+logic:eppEdgeEffectReceipted a logic:Formula ; logic:antecedent logic:eppFromEffectReceipted ; logic:consequent logic:eppToEffectReceipted .
+logic:eppToEffectReceipted a logic:Formula ; logic:relation logic:termIn ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "to" ] , [ logic:termIndex 1 ; logic:termIri logic:EffectCompensating ] .
+logic:eppFromEffectReconciling a logic:Formula ; logic:relation logic:moveFromPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:EffectReconciling ] .
+logic:eppEdgeEffectReconciling a logic:Formula ; logic:antecedent logic:eppFromEffectReconciling ; logic:consequent logic:eppToEffectReconciling .
+logic:eppToEffectReconciling a logic:Formula ; logic:relation logic:termIn ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "to" ] , [ logic:termIndex 1 ; logic:termIri logic:EffectReconciled ] , [ logic:termIndex 2 ; logic:termIri logic:EffectAbandoned ] .
+logic:eppFromEffectReconciled a logic:Formula ; logic:relation logic:moveFromPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:EffectReconciled ] .
+logic:eppEdgeEffectReconciled a logic:Formula ; logic:antecedent logic:eppFromEffectReconciled ; logic:consequent logic:eppToEffectReconciled .
+logic:eppToEffectReconciled a logic:Formula ; logic:relation logic:termIn ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "to" ] , [ logic:termIndex 1 ; logic:termIri logic:EffectCompensating ] .
+logic:eppFromEffectCompensating a logic:Formula ; logic:relation logic:moveFromPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:EffectCompensating ] .
+logic:eppEdgeEffectCompensating a logic:Formula ; logic:antecedent logic:eppFromEffectCompensating ; logic:consequent logic:eppToEffectCompensating .
+logic:eppToEffectCompensating a logic:Formula ; logic:relation logic:termIn ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "to" ] , [ logic:termIndex 1 ; logic:termIri logic:EffectCompensated ] , [ logic:termIndex 2 ; logic:termIri logic:EffectReconciling ] .
+logic:eppFromEffectCompensated a logic:Formula ; logic:relation logic:moveFromPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:EffectCompensated ] .
+logic:eppEdgeEffectCompensated a logic:Formula ; logic:not logic:eppFromEffectCompensated .
+logic:eppFromEffectAbandoned a logic:Formula ; logic:relation logic:moveFromPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:EffectAbandoned ] .
+logic:eppEdgeEffectAbandoned a logic:Formula ; logic:not logic:eppFromEffectAbandoned .
+
+logic:RecurrenceStateTransitionLaw
+    a logic:AxisTransitionLaw ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "recurrence state transition law"@x-gmeow-english ;
+    skos:definition "The admitted transition relation of the logic:RecurrenceState axis, stated as the formula the production verification path executes through logic:RecurrenceStateTransitionConstraint."@x-gmeow-english ;
+    logic:lawGovernsAxis logic:RecurrenceState ;
+    logic:lawAdmits logic:rcrForall .
+
+logic:RecurrenceStateTransitionConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "a move along the recurrence state axis follows an admitted edge"@x-gmeow-english ;
+    skos:definition "The logic:Constraint rejecting a logic:AxisMove along the logic:RecurrenceState axis whose pair of positions is not an admitted edge of logic:RecurrenceStateTransitionLaw. The axis belongs to the recurrence schedule, never to an occurrence it generates. Skipped and Ended admit no successor."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    gmeow:enforcesFailureClass logic:EnactmentIntegrityViolation ;
+    logic:severity "Violation" ;
+    logic:message "A logic:AxisMove between logic:RecurrenceState positions must follow an edge the logic:RecurrenceStateTransitionLaw admits; a move from a quiescent position, or to a position the law does not admit, is refused." ;
+    logic:integrity logic:rcrForall .
+logic:rcrForall a logic:Formula ;
+    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "to" ] ;
+    logic:forall logic:rcrImpl .
+logic:rcrImpl a logic:Formula ; logic:antecedent logic:rcrGuard ; logic:consequent logic:rcrCons .
+logic:rcrGuard a logic:Formula ; logic:and logic:rcrIsMove , logic:rcrTo .
+logic:rcrIsMove a logic:Formula ; logic:relation <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:AxisMove ] .
+logic:rcrTo a logic:Formula ; logic:relation logic:moveToPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "to" ] .
+logic:rcrCons a logic:Formula ; logic:and logic:rcrEdgeRecurrenceScheduled , logic:rcrEdgeRecurrenceActive , logic:rcrEdgeRecurrenceSuspended , logic:rcrEdgeRecurrenceSkipped , logic:rcrEdgeRecurrenceEnded .
+logic:rcrFromRecurrenceScheduled a logic:Formula ; logic:relation logic:moveFromPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:RecurrenceScheduled ] .
+logic:rcrEdgeRecurrenceScheduled a logic:Formula ; logic:antecedent logic:rcrFromRecurrenceScheduled ; logic:consequent logic:rcrToRecurrenceScheduled .
+logic:rcrToRecurrenceScheduled a logic:Formula ; logic:relation logic:termIn ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "to" ] , [ logic:termIndex 1 ; logic:termIri logic:RecurrenceActive ] , [ logic:termIndex 2 ; logic:termIri logic:RecurrenceSkipped ] , [ logic:termIndex 3 ; logic:termIri logic:RecurrenceSuspended ] , [ logic:termIndex 4 ; logic:termIri logic:RecurrenceEnded ] .
+logic:rcrFromRecurrenceActive a logic:Formula ; logic:relation logic:moveFromPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:RecurrenceActive ] .
+logic:rcrEdgeRecurrenceActive a logic:Formula ; logic:antecedent logic:rcrFromRecurrenceActive ; logic:consequent logic:rcrToRecurrenceActive .
+logic:rcrToRecurrenceActive a logic:Formula ; logic:relation logic:termIn ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "to" ] , [ logic:termIndex 1 ; logic:termIri logic:RecurrenceSuspended ] , [ logic:termIndex 2 ; logic:termIri logic:RecurrenceEnded ] .
+logic:rcrFromRecurrenceSuspended a logic:Formula ; logic:relation logic:moveFromPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:RecurrenceSuspended ] .
+logic:rcrEdgeRecurrenceSuspended a logic:Formula ; logic:antecedent logic:rcrFromRecurrenceSuspended ; logic:consequent logic:rcrToRecurrenceSuspended .
+logic:rcrToRecurrenceSuspended a logic:Formula ; logic:relation logic:termIn ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "to" ] , [ logic:termIndex 1 ; logic:termIri logic:RecurrenceScheduled ] , [ logic:termIndex 2 ; logic:termIri logic:RecurrenceActive ] , [ logic:termIndex 3 ; logic:termIri logic:RecurrenceSkipped ] , [ logic:termIndex 4 ; logic:termIri logic:RecurrenceEnded ] .
+logic:rcrFromRecurrenceSkipped a logic:Formula ; logic:relation logic:moveFromPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:RecurrenceSkipped ] .
+logic:rcrEdgeRecurrenceSkipped a logic:Formula ; logic:not logic:rcrFromRecurrenceSkipped .
+logic:rcrFromRecurrenceEnded a logic:Formula ; logic:relation logic:moveFromPosition ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:RecurrenceEnded ] .
+logic:rcrEdgeRecurrenceEnded a logic:Formula ; logic:not logic:rcrFromRecurrenceEnded .
 
 logic:LivenessCertificate
     a logic:Class ;
@@ -11215,7 +11563,7 @@ logic:FragmentBoundedDepth a logic:NamedIndividual , logic:SearchFragment ;
     rdfs:label "bounded-depth fragment"@x-gmeow-english ;
     skos:definition "Decomposition is admitted to a declared maximum depth, which terminates even where the method graph has cycles. The depth bound is part of the fragment declaration, not a budget: exceeding it is an out-of-fragment refusal, not an exhaustion."@x-gmeow-english ;
     skos:scopeNote "The depth bound belongs to the fragment declaration, not to the budget. Exceeding it is a refusal to answer outside the admitted fragment, which is a different claim from having run out of steps, and the two must not be reported alike."@x-gmeow-english ;
-    skos:example "ex:episode-3 logic:searchFragment logic:FragmentBoundedDepth ; logic:pathMaxDepth 4 ."@x-gmeow-english ;
+    skos:example "ex:episode-3 logic:searchFragment logic:FragmentBoundedDepth ; logic:fragmentMaxDepth 4 ."@x-gmeow-english ;
     gmeow:useWhen "Use when the method graph may contain cycles and termination is obtained by admitting decomposition only to a declared maximum depth."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid using it to express a performance limit: a budget is a resource policy, and stating it as a fragment makes an exhaustion look like an inadmissible question."@x-gmeow-english ;
     gmeow:howToUse "Declare the bound as part of the fragment and report a refusal beyond it as out-of-fragment, keeping the budget free to express what the engine could afford."@x-gmeow-english ;
@@ -11233,6 +11581,20 @@ logic:searchFragment
     gmeow:useWhen "Use on every refinement episode to declare the decidable fragment its search ran within."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid omitting it on an exploratory search: the roster then cannot be read as complete for anything, which is worse than a narrow declared fragment."@x-gmeow-english ;
     gmeow:howToUse "Declare the fragment before searching, so an out-of-fragment input is refused as inadmissible rather than reported as exhausted."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:fragmentMaxDepth
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    logic:domain logic:RefinementEpisode ;
+    logic:range xsd:positiveInteger ;
+    rdfs:label "fragment maximum depth"@x-gmeow-english ;
+    skos:definition "The maximum decomposition depth a logic:RefinementEpisode declares under logic:FragmentBoundedDepth, counted in chained method applications: a direct subtask of the refined step is depth one, and a subtask of that subtask is depth two. Depth is the length of the longest chain of method applications that repeats no task, so a method cycle adds no depth by itself and a cyclic method set within the maximum is admitted. Refinement reads the maximum and refuses a method set containing a longer chain as an out-of-fragment condition rather than as budget exhaustion. A bounded-depth episode with no declared maximum, a value that is not an integer of at least one, or two disagreeing values is a malformed request."@x-gmeow-english ;
+    skos:example "ex:episode-3 logic:searchFragment logic:FragmentBoundedDepth ; logic:fragmentMaxDepth 4 ."@x-gmeow-english ;
+    skos:scopeNote "The bound is part of the fragment declaration, so it is stated on the episode that declares the fragment and is independent of the step budget. It states what the search is entitled to explore, not what the engine could afford."@x-gmeow-english ;
+    gmeow:useWhen "Use on a refinement episode declared under logic:FragmentBoundedDepth to state how deep its decomposition may run."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using it to express a performance limit: a budget is a resource policy, and a depth stated here makes a method set that runs deeper an inadmissible question."@x-gmeow-english ;
+    gmeow:howToUse "Assert one positive integer on the episode, alongside logic:searchFragment logic:FragmentBoundedDepth and logic:refinesStep for the step being refined."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 # --- RQ2/RQ3: means-end expansion is DERIVED, never computed beside the engine ---
@@ -15153,6 +15515,41 @@ logic:rrvGuard a logic:Formula ; logic:relation <http://www.w3.org/1999/02/22-rd
     logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:ReconciliationResult ] .
 logic:rrvCons a logic:Formula ; logic:relation logic:reconciliationVerdict ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "verdict" ] .
+
+# Effect knowledge only moves up the knowledge order. A logic:ReconciliationProbe records the
+# knowledge standing on the attempt when the probe was issued, and the logic:ReconciliationResult
+# it produced records the knowledge standing after. Each move is judged against the authored
+# logic:knowledgePrecedes order plus equality, never against the declaration order of the
+# information-state enumeration. A disagreement that would lower knowledge is recorded as
+# logic:InfoBoth and adjudicated, so the lower reading is never a legal result.
+logic:EffectKnowledgeMonotonicityConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "effect knowledge never decreases along the knowledge order"@x-gmeow-english ;
+    skos:definition "The logic:Constraint rejecting a logic:ReconciliationResult whose logic:effectKnowledge is neither equal to the logic:effectKnowledge recorded on its logic:resultOfProbe probe nor reachable from it by logic:knowledgePrecedes. The probe records the knowledge standing when it was issued and the result records the knowledge standing after, so the pair is one move of the knowledge axis. Only an upward or unchanged move is admitted: a probe that appears to lower knowledge has contradicted the earlier reading, and that disagreement is recorded as logic:InfoBoth and settled by a logic:ContradictionAdjudication, never as a lower value. The order is read from the authored logic:knowledgePrecedes statements and never from the declaration order of logic:InformationState, so a graph that omits those statements condemns every move that changes the value."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    gmeow:enforcesFailureClass logic:EnactmentIntegrityViolation ;
+    logic:severity "Violation" ;
+    logic:message "A logic:ReconciliationResult must carry a logic:effectKnowledge equal to, or above under logic:knowledgePrecedes, the logic:effectKnowledge of its probe; lowering knowledge is a contradiction to adjudicate, not a legal move." ;
+    logic:integrity logic:ekmForall .
+logic:ekmForall a logic:Formula ;
+    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
+    logic:forall logic:ekmImpl .
+logic:ekmImpl a logic:Formula ; logic:antecedent logic:ekmGuard ; logic:consequent logic:ekmCons .
+logic:ekmGuard a logic:Formula ; logic:and logic:ekmIsResult , logic:ekmProbe , logic:ekmPrior , logic:ekmAfter .
+logic:ekmIsResult a logic:Formula ; logic:relation <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:ReconciliationResult ] .
+logic:ekmProbe a logic:Formula ; logic:relation logic:resultOfProbe ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "probe" ] .
+logic:ekmPrior a logic:Formula ; logic:relation logic:effectKnowledge ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "probe" ] , [ logic:termIndex 1 ; logic:termVariable "prior" ] .
+logic:ekmAfter a logic:Formula ; logic:relation logic:effectKnowledge ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "after" ] .
+logic:ekmCons a logic:Formula ; logic:or logic:ekmUnchanged , logic:ekmAdvances .
+logic:ekmUnchanged a logic:Formula ; logic:relation logic:termEqual ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "prior" ] , [ logic:termIndex 1 ; logic:termVariable "after" ] .
+logic:ekmAdvances a logic:Formula ; logic:relation logic:knowledgePrecedes ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "prior" ] , [ logic:termIndex 1 ; logic:termVariable "after" ] .
 
 logic:EnactmentPinsPrescriptionAndSnapshotConstraint
     a logic:Constraint ;
@@ -24055,6 +24452,30 @@ logic:ObservedTemporalPrefix logic:subClassOf [ a logic:Restriction ; logic:onPr
 [ a logic:ClosureEntry ; logic:onClass logic:ObservedTemporalPrefix ; logic:closureKey "https://blackcatinformatics.ca/logic/journalBoundary" ; logic:closureValue logic:ClosedWorldClosure ] .
 logic:TemporalJournalAdmissionExhaustion logic:subClassOf logic:LogicConformanceFailure .
 logic:BoundedFiniteJournalFragment gmeow:enforcesFailureClass logic:TemporalJournalAdmissionExhaustion .
+
+logic:PositiveBinaryHornFragment
+    a logic:NamedIndividual , logic:FormulaFragment ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "positive binary Horn fragment"@x-gmeow-english ;
+    skos:definition "The fragment of binary Horn rules whose bodies are positive atoms, evaluated by weighted model counting over a declared probability model with at most twenty independent probabilistic facts. Negation as failure, builtins and cut are outside it and are refused."@x-gmeow-english ;
+    gmeow:useWhen "Use to identify the fragment a complete probabilistic marginal result is relative to."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not use this fragment to claim completeness for a program with a negated or builtin body literal, or for one that declares no probability model."@x-gmeow-english ;
+    gmeow:howToUse "Retain it as the certified fragment of a complete probabilistic result, together with the contract identity that digests the program, the reasoning contract and the enumeration budget."@x-gmeow-english ;
+    skos:scopeNote "Confidence annotations stay metadata and never become probabilities. A refusal records unsupported evaluation and produces no marginal."@x-gmeow-english ;
+    skos:example "ex:result logic:resultCertifiedFragment logic:PositiveBinaryHornFragment ."@x-gmeow-english .
+
+logic:BoundedRevisionFragment
+    a logic:NamedIndividual , logic:FormulaFragment ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "bounded revision fragment"@x-gmeow-english ;
+    skos:definition "The fragment of counterfactual construction that revises a base world by a ground antecedent over functional subject and predicate slots, arbitrates an over-determined slot by entrenchment, and resolves the consequent within the nested-depth budget and, under a Lewis profile, the closest-world branch budget of sixteen."@x-gmeow-english ;
+    gmeow:useWhen "Use to identify the fragment a complete counterfactual resolution is relative to."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not use this fragment to claim an answer when the revision is an incomparable tie or a budget was reached; those results are unknown or incomplete."@x-gmeow-english ;
+    gmeow:howToUse "Retain it as the certified fragment of a complete counterfactual result, together with the contract identity that digests the program, the reasoning contract and every budget."@x-gmeow-english ;
+    skos:scopeNote "The base world is never modified. The constructed world is transient and isolated, and a budget refusal is incompleteness, never falsity."@x-gmeow-english ;
+    skos:example "ex:result logic:resultCertifiedFragment logic:BoundedRevisionFragment ."@x-gmeow-english .
 
 logic:UntilRequiresLeftConstraint
     a logic:GuardedImplicationConstraint ;
