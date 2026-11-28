@@ -1528,3 +1528,91 @@ msgstr "Contrainte de localisation précise de la source d'une règle de transit
 msgctxt "https://blackcatinformatics.ca/gmeow/TransitionSourcePinpointConstraint|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A closed-world integrity constraint: every transition source citation has a selector with a populated pinpoint."
 msgstr "Contrainte d'intégrité en monde clos : chaque citation de source d'une règle de transition comporte un sélecteur dont la localisation précise est renseignée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/InterpretationWithdrawal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Interpretation Withdrawal"
+msgstr "Retrait d'interprétation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/InterpretationWithdrawal|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The act of the holder of an authority claim withdrawing that claim: the interpretation of a provision version is no longer put forward. It is not a legal effect event and not a treatment by another authority: it ends no provision version, changes no norm, and is neither repeal nor judicial treatment. Its eventTime is the time of the withdrawal, apart from the time the claim was made and from the publication time of the source that reports the withdrawal. The withdrawn claim stays recorded and queryable with the version it read."
+msgstr "L'acte par lequel le titulaire d'une revendication d'autorité la retire : l'interprétation d'une version de disposition n'est plus avancée. Ce n'est ni un événement d'effet juridique ni un traitement par une autre autorité : il ne termine aucune version de disposition, ne modifie aucune norme et n'est ni une abrogation ni un traitement judiciaire. Son eventTime est le moment du retrait, distinct du moment où la revendication a été faite et de la date de publication de la source qui rapporte le retrait. La revendication retirée reste enregistrée et interrogeable avec la version qu'elle lisait."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/InterpretationWithdrawal|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record that the holder of an interpretation withdrew it, with the time of the withdrawal where the source supplies it, so that the withdrawal is not read as a change to the provision."
+msgstr "Utiliser pour enregistrer que le titulaire d'une interprétation l'a retirée, avec le moment du retrait lorsque la source le fournit, afin que le retrait ne soit pas lu comme un changement de la disposition."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/InterpretationWithdrawal|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a dispute or treatment of the claim by another party (use gmeow:PropositionDependency), and for any change to the law (use gmeow:LegalEffectEvent)."
+msgstr "À éviter pour une contestation ou un traitement de la revendication par une autre partie (utiliser gmeow:PropositionDependency), et pour tout changement du droit (utiliser gmeow:LegalEffectEvent)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/withdrawsClaim|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "withdraws claim"
+msgstr "retire la revendication"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/withdrawsClaim|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The authority claim that an interpretation withdrawal withdraws. Functional and mandatory. The claim is neither deleted nor retracted by the withdrawal."
+msgstr "La revendication d'autorité qu'un retrait d'interprétation retire. Fonctionnelle et obligatoire. La revendication n'est ni supprimée ni rétractée par le retrait."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/withdrawsClaim|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:withdrawal gmeow:withdrawsClaim ex:claim ."
+msgstr "ex:withdrawal gmeow:withdrawsClaim ex:claim ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/withdrawsClaim|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the exact interpretation a holder withdrew."
+msgstr "Utiliser pour désigner l'interprétation exacte qu'un titulaire a retirée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/withdrawalSource|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "withdrawal source"
+msgstr "source du retrait"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/withdrawalSource|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The citation act, with its pinpoint selector, that reports an interpretation withdrawal in its source. The act's assertedAt is the publication or assertion time of that report, which is not the time of the withdrawal. A withdrawal without a source is not recorded. Mandatory."
+msgstr "L'acte de citation, avec son sélecteur précis, qui rapporte un retrait d'interprétation dans sa source. Le assertedAt de l'acte est la date de publication ou d'assertion de ce rapport, qui n'est pas le moment du retrait. Un retrait sans source n'est pas enregistré. Obligatoire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/withdrawalSource|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to point a withdrawal at the pinpoint where its source reports it."
+msgstr "Utiliser pour pointer un retrait vers l'endroit précis où sa source le rapporte."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/WithdrawalSourcePinpointConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Withdrawal source pinpoint constraint"
+msgstr "Contrainte de localisation précise de la source d'un retrait"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/WithdrawalSourcePinpointConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: every withdrawal source citation has a selector with a populated pinpoint."
+msgstr "Contrainte d'intégrité en monde clos : chaque citation de source d'un retrait comporte un sélecteur dont la localisation précise est renseignée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/WithdrawalHolderConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Withdrawal holder constraint"
+msgstr "Contrainte du titulaire d'un retrait"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/WithdrawalHolderConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: every interpretation withdrawal is performed by an agent that is also associated with the withdrawn authority claim."
+msgstr "Contrainte d'intégrité en monde clos : chaque retrait d'interprétation est accompli par un agent également associé à la revendication d'autorité retirée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/withdrawsClaimFunctionality|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "withdrawsClaim is functional"
+msgstr "withdrawsClaim est fonctionnelle"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/withdrawsClaimFunctionality|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Asserts on the canonical carrier that gmeow:withdrawsClaim is functional: an interpretation withdrawal withdraws exactly one authority claim, and a second claim would leave the withdrawn interpretation and its time ambiguous. Withdrawing several claims is several withdrawals."
+msgstr "Affirme sur le porteur canonique que gmeow:withdrawsClaim est fonctionnelle : un retrait d'interprétation retire exactement une revendication d'autorité, et une seconde revendication rendrait ambiguës l'interprétation retirée et son moment. Retirer plusieurs revendications correspond à plusieurs retraits."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/withdrawsClaimFunctionality|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the native coherence gate must enforce that gmeow:withdrawsClaim names exactly one value; this record is the canonical carrier the gate joins, so the obligation is reasoned rather than restated on a shape surface."
+msgstr "À utiliser lorsque le portail de cohérence natif doit garantir que gmeow:withdrawsClaim nomme exactement une valeur ; cet enregistrement est le porteur canonique que le portail joint, de sorte que l'obligation est raisonnée plutôt que redite sur une surface de formes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/withdrawsClaimFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
+msgstr "À éviter lorsque une seconde valeur rendrait l'enregistrement ambigu — retirez l'assertion plutôt que de l'affaiblir, et ne la reproduisez jamais sous forme de forme écrite à la main."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/withdrawsClaimFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read together with logic:characteristicSort: the pair (logic:characterizes gmeow:withdrawsClaim, logic:characteristicSort logic:functionalProperty) is the whole obligation, and the OWL grounding view projects the matching characteristic from it."
+msgstr "À lire avec logic:characteristicSort : le couple (logic:characterizes gmeow:withdrawsClaim, logic:characteristicSort logic:functionalProperty) constitue l'obligation entière, et la vue de fondement OWL en projette la caractéristique correspondante."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/withdrawsClaimFunctionality|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:withdrawsClaimFunctionality logic:characterizes gmeow:withdrawsClaim ."
+msgstr "gmeow:withdrawsClaimFunctionality logic:characterizes gmeow:withdrawsClaim ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/withdrawsClaimFunctionality|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this record carries ONE integrity obligation about gmeow:withdrawsClaim and nothing else. It is not a definition of gmeow:withdrawsClaim (that lives on the term itself), not a shape, and not a second place to state the term's meaning — retire the record rather than broaden it."
+msgstr "Portée : cet enregistrement porte UNE seule obligation d'intégrité au sujet de gmeow:withdrawsClaim, et rien d'autre. Ce n'est pas une définition de gmeow:withdrawsClaim (celle-ci figure sur le terme lui-même), ni une forme, ni un second endroit où énoncer le sens du terme — retirez l'enregistrement plutôt que de l'élargir."

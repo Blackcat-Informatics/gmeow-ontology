@@ -314,7 +314,7 @@ ex:rowCanadaChange a gmeow:ExpectedRow ;
 ex:cqCanadaMatterGoverning a gmeow:CompetencyQuestion ;
     gmeow:cqQueryFile "slices/core/norms/queries/competency/provision-canada-matter-governing-version.rq" ;
     gmeow:cqDataFile "examples/provision-applicability-canada.ttl" ;
-    gmeow:cqRationale "A matter dated before the amendment, evaluated later, is governed by the earlier wording. A matter dated after it is governed by the amended wording, unless the synthetic companion transition rule saves the earlier wording for that matter. The evaluation time is reported apart from every material date." ;
+    gmeow:cqRationale "A matter dated before the amendment, evaluated later, is governed by the earlier wording. A matter dated after it is governed by the amended wording, unless the synthetic companion transition rule saves the earlier wording for that matter. A matter with no material date yields no row: its applicability is unestablished. The evaluation time is reported apart from every material date." ;
     gmeow:cqResultShape ex:cqMatterShape ;
     gmeow:cqExactRows true ;
     gmeow:cqExpectRow ex:rowCanadaOlder , ex:rowCanadaSaved , ex:rowCanadaLater .
@@ -390,3 +390,37 @@ ex:cqSignalsShape a logic:ResultShape ;
         [ logic:columnVariable "signal" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
         [ logic:columnVariable "version" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
         [ logic:columnVariable "event" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+
+ex:cqProvisionClaimWithdrawal a gmeow:CompetencyQuestion ;
+    gmeow:cqQueryFile "slices/core/norms/queries/competency/provision-claim-withdrawal.rq" ;
+    gmeow:cqDataFile "examples/provision-applicability.ttl" ;
+    gmeow:cqRationale "A holder withdrawing an interpretation is its own event, apart from the amendment that ended the version the claim read. The section 5 reading is withdrawn after the amendment and reports the amendment and its earlier date beside the withdrawal date. The section 7 reading is withdrawn although no legal effect event ended its version, so its ending columns are unbound: the withdrawal does not establish that the law changed. The publication time of the source that reports each withdrawal is a third, separate time. Both withdrawn claims remain rows with the version they read." ;
+    gmeow:cqResultShape ex:cqWithdrawalShape ;
+    gmeow:cqExactRows true ;
+    gmeow:cqExpectRow ex:rowWithdrawalAfterChange , ex:rowWithdrawalNoChange .
+
+ex:cqWithdrawalShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn
+        [ logic:columnVariable "claim" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "withdrawal" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "withdrawnAt" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "reportedAt" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "version" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "ended" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingOptional ] ,
+        [ logic:columnVariable "endedAt" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingOptional ] .
+
+ex:rowWithdrawalAfterChange a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "claim" ; gmeow:cellValueIri exp:claimSec5 ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "withdrawal" ; gmeow:cellValueIri exp:withdrawalSec5 ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "withdrawnAt" ; gmeow:cellValueLiteral "2012-01-01"^^xsd:date ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "reportedAt" ; gmeow:cellValueLiteral "2012-02-01T00:00:00Z"^^xsd:dateTime ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "version" ; gmeow:cellValueIri exp:sec5v1 ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "ended" ; gmeow:cellValueIri exp:evAmend ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "endedAt" ; gmeow:cellValueLiteral "2010-06-01"^^xsd:date ] .
+ex:rowWithdrawalNoChange a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "claim" ; gmeow:cellValueIri exp:claimSec7Old ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "withdrawal" ; gmeow:cellValueIri exp:withdrawalSec7 ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "withdrawnAt" ; gmeow:cellValueLiteral "2011-06-01"^^xsd:date ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "reportedAt" ; gmeow:cellValueLiteral "2011-07-01T00:00:00Z"^^xsd:dateTime ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "version" ; gmeow:cellValueIri exp:sec7v1 ] .

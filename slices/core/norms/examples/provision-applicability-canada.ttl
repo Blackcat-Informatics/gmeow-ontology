@@ -42,7 +42,8 @@
 #   as the general savings text. Whether section 43 saves any matter under this amendment is not
 #   asserted: the saved matter is an invented event, and the pairing of rule and matter exercises
 #   the query only.
-# - The three matters and their evaluations are invented dates for the test.
+# - The three dated matters and their evaluations are invented dates for the test. A fourth
+#   matter carries no material date: no version is established as governing it.
 #
 # Times are kept apart: a legal effect event's eventTime is the material date; a citation's
 # assertedAt is the time the page was read and asserted, which is not a date of the law; an
@@ -103,7 +104,7 @@ ex:evFirstWording a gmeow:LegalEffectEvent ;
     gmeow:effectKind gmeow:effectAmendment ;
     gmeow:eventTime "2003-04-01"^^xsd:date .
 ex:evAmendment a gmeow:LegalEffectEvent ;
-    rdfs:label "Amendment replacing the wording (version boundary 2014-04-01)"@x-gmeow-english ;
+    rdfs:label "Amendment replacing the wording (boundary between the two versions)"@x-gmeow-english ;
     gmeow:effectKind gmeow:effectAmendment ;
     gmeow:eventTime "2014-04-01"^^xsd:date .
 
@@ -134,6 +135,8 @@ ex:matterSaved a gmeow:Event ;
     gmeow:eventTime "2014-09-01"^^xsd:date .
 ex:matterLater a gmeow:Event ;
     gmeow:eventTime "2016-03-01"^^xsd:date .
+# A matter whose date the source does not supply.
+ex:matterUndated a gmeow:Event .
 
 ex:evalOlder a gmeow:ApplicabilityEvaluation ;
     gmeow:evaluatedMatter ex:matterOlder ;
@@ -143,4 +146,7 @@ ex:evalSaved a gmeow:ApplicabilityEvaluation ;
     gmeow:eventTime "2026-11-26"^^xsd:date .
 ex:evalLater a gmeow:ApplicabilityEvaluation ;
     gmeow:evaluatedMatter ex:matterLater ;
+    gmeow:eventTime "2026-11-26"^^xsd:date .
+ex:evalUndated a gmeow:ApplicabilityEvaluation ;
+    gmeow:evaluatedMatter ex:matterUndated ;
     gmeow:eventTime "2026-11-26"^^xsd:date .
