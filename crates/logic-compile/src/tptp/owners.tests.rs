@@ -356,3 +356,42 @@ fn emitted_owner_ir_does_not_hide_its_compiler_errors() {
         FofProjectionStatus::Blocked
     );
 }
+
+/// A well-formed constraint whose guard the constraint compiler does not lower (a
+/// disjunction) is rejected with warnings only. Source admission grades that as a
+/// skipped unit that blocks the selection, never as malformed input, and names the
+/// skipped code.
+#[test]
+fn a_warnings_only_compiler_rejection_is_blocked_not_malformed() {
+    let theory = compile(
+        r#"
+@prefix logic: <https://blackcatinformatics.ca/logic/> .
+@prefix ex: <https://example.org/> .
+ex:transitionNamesItsTarget a logic:Constraint ;
+    logic:formalizes ex:transitionOf ;
+    logic:message "A transition names the thing it changes." ;
+    logic:integrity [ a logic:Formula ; logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
+        logic:forall [ a logic:Formula ; logic:antecedent [ a logic:Formula ; logic:or
+                [ a logic:Formula ; logic:relation ex:kind ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ], [ logic:termIndex 1 ; logic:termIri ex:Paused ] ],
+                [ a logic:Formula ; logic:relation ex:kind ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ], [ logic:termIndex 1 ; logic:termIri ex:Resumed ] ] ] ;
+            logic:consequent [ a logic:Formula ; logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "target" ] ; logic:exists [ a logic:Formula ; logic:relation ex:transitionOf ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ], [ logic:termIndex 1 ; logic:termVariable "target" ] ] ] ] ] .
+"#,
+    );
+    let admission =
+        SourceAdmission::classical_fof(&theory, SourceSelection::all_classical_roots(&theory));
+    assert!(
+        admission.units.iter().any(|unit| matches!(
+            &unit.disposition,
+            SemanticUnitDisposition::Blocked { code, .. } if code == "SKIPPED_SELECTED_OWNER"
+        )),
+        "{:#?}",
+        admission.units
+    );
+    assert!(
+        !admission
+            .units
+            .iter()
+            .any(|unit| matches!(unit.disposition, SemanticUnitDisposition::Malformed { .. })),
+        "a warnings-only rejection is valid source, not malformed"
+    );
+}

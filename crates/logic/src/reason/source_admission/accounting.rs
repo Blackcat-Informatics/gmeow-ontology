@@ -546,3 +546,7 @@ pub(super) fn equality_drops(inferred: &[crate::reason::InferredAxiom]) -> BTree
         })
         .collect()
 }
+
+#[cfg(test)]
+#[path = "accounting.tests.rs"]
+mod tests;
