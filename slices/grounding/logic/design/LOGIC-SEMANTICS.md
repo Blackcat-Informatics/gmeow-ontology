@@ -448,7 +448,13 @@ conditions and silently forces one to mask another; the compositional shape is *
 
 **`completeness` — relative to what is the answer complete?**
 
-- **complete-for-fragment** — the answer is complete relative to the certified fragment of the contract;
+- **complete-for-fragment** — the answer is complete relative to the certified fragment of the contract.
+  A complete counterfactual result names `logic:BoundedRevisionFragment` and a complete probabilistic
+  result names `logic:PositiveBinaryHornFragment` as `certified_fragment`; result validation refuses
+  `complete-for-fragment` for either kind without it. Their contract identity digests the program,
+  the reasoning contract, the fragment and every budget, so a result computed under one budget never
+  stands for another. A probabilistic program with a negated or builtin body literal is outside its
+  fragment and is refused rather than evaluated with the literal dropped;
 - **incomplete** — the search did not exhaust the answer space (e.g. under `budget-exhausted`, or
   outside any certified fragment);
 - **unknown** — the engine cannot characterize its own completeness for this request.
@@ -809,8 +815,11 @@ conjured from the absence of data. It rests on four things:
    `x` in `w'`. A world that both types `x` a `T` and asserts the non-membership evidences no loss.
    Absence of a typing in a materialized graph is never negative evidence by itself: open world is
    the default.
-4. **The selected contract.** A closure is admissible only when the contract of `w'` permits it: a
-   `logic:ReasoningContract` asserted in `w'` declares, through `logic:closureEntry`, an entry
+4. **The selected contract.** A world is governed by exactly one `logic:ReasoningContract`; a world
+   that asserts two or more is refused, with the contracts named, whether or not their closure
+   entries agree, and no closure is selected by merging them. A closure is admissible only when
+   the governing contract of `w'` permits it: that `logic:ReasoningContract`, asserted in `w'`,
+   declares, through `logic:closureEntry`, an entry
    asserted in `w'` with `logic:closureKey rdf:type`, `logic:closureIndividual x` and
    `logic:closureValue logic:ClosedWorldClosure`. The key is the exact predicate it closes, as for
    every closure entry, and the individual scope closes it only for statements about `x`, so the
