@@ -3077,7 +3077,7 @@ gmeow:interpretsVersion
     gmeow:useWhen "Use to tie an interpretation to the exact provision version it reads, so that the amendment or repeal that ended the version can be found from the interpretation."@x-gmeow-english .
 
 gmeow:InterpretationWithdrawal
-    a logic:SubKind ,
+    a logic:Event ,
         logic:Class ;
     logic:disjointWith gmeow:LegalEffectEvent ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/norms> ;
@@ -3112,7 +3112,7 @@ gmeow:withdrawalSource
 # Cardinalities. A legal effect event has one kind. A provision version has one identity, one
 # jurisdiction, one beginning, at most one end, and at least one source. A transition rule has one
 # boundary, one saved version, at least one saved matter and one source. An evaluation has one matter. A withdrawal
-# names one withdrawn claim and one source.
+# has a source; the one claim it withdraws is stated by a functionality record at the end of this file.
 gmeow:LegalEffectEvent logic:subClassOf
     [ a logic:Restriction ; logic:onProperty gmeow:effectKind ;
         logic:allValuesFrom [ a logic:Class ;
@@ -3149,7 +3149,6 @@ gmeow:ApplicabilityEvaluation logic:subClassOf
 
 gmeow:InterpretationWithdrawal logic:subClassOf
     [ a logic:Restriction ; logic:onProperty gmeow:withdrawsClaim ; logic:allValuesFrom gmeow:AuthorityClaim ] ,
-    [ a logic:Restriction ; logic:onProperty gmeow:withdrawsClaim ; logic:maxQualifiedCardinality 1 ; logic:onClass logic:Thing ] ,
     [ a logic:Restriction ; logic:onProperty gmeow:withdrawalSource ; logic:allValuesFrom gmeow:CitationAct ] .
 
 # Required paths of provision versions, transition rules, applicability evaluations and interpretation
@@ -3268,3 +3267,19 @@ gmeow:WithdrawalHolderConstraint
                 logic:exists [ a logic:Formula ; logic:and
                     [ a logic:Formula ; logic:relation gmeow:wasAssociatedWith ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ], [ logic:termIndex 1 ; logic:termVariable "holder" ] ],
                     [ a logic:Formula ; logic:relation gmeow:wasAssociatedWith ; logic:argument [ logic:termIndex 0 ; logic:termVariable "claim" ], [ logic:termIndex 1 ; logic:termVariable "holder" ] ] ] ] ] ] .
+
+gmeow:withdrawsClaimFunctionality
+    a logic:NamedIndividual ,
+        logic:PropertyCharacteristicAssertion ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/norms> ;
+    rdfs:label "withdrawsClaim is functional"@x-gmeow-english ;
+    skos:definition "Asserts on the canonical carrier that gmeow:withdrawsClaim is functional: an interpretation withdrawal withdraws exactly one authority claim, and a second claim would leave the withdrawn interpretation and its time ambiguous. Withdrawing several claims is several withdrawals."@x-gmeow-english ;
+    logic:characterizes gmeow:withdrawsClaim ;
+    logic:characteristicSort logic:functionalProperty ;
+    logic:formalizes gmeow:withdrawsClaim ;
+    gmeow:useWhen "Use when the native coherence gate must enforce that gmeow:withdrawsClaim names exactly one value; this record is the canonical carrier the gate joins, so the obligation is reasoned rather than restated on a shape surface."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."@x-gmeow-english ;
+    gmeow:howToUse "Read together with logic:characteristicSort: the pair (logic:characterizes gmeow:withdrawsClaim, logic:characteristicSort logic:functionalProperty) is the whole obligation, and the OWL grounding view projects the matching characteristic from it."@x-gmeow-english ;
+    skos:scopeNote "Scope: this record carries ONE integrity obligation about gmeow:withdrawsClaim and nothing else. It is not a definition of gmeow:withdrawsClaim (that lives on the term itself), not a shape, and not a second place to state the term's meaning — retire the record rather than broaden it."@x-gmeow-english ;
+    skos:example "gmeow:withdrawsClaimFunctionality logic:characterizes gmeow:withdrawsClaim ."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxABox .
