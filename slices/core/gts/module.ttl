@@ -2063,6 +2063,26 @@ gmeow:gtsProducerReleaseBundle
     gmeow:graphBoxRole gmeow:boxABox ,
         gmeow:boxConfigBox .
 
+gmeow:gtsProducerContextualResultArtifact
+    a gmeow:GtsProducer ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/gts> ;
+    rdfs:label "GTS producer — the contextual and runtime reasoning result artifacts"@x-gmeow-english ;
+    skos:definition "The reasoning result publisher. It authors a contextual-result snapshot and a runtime reasoning-result segment, each read back and compared with the original before it is returned. Neither carries a payload-schema registry, so one declared medium governs the whole artifact."@x-gmeow-english ;
+    gmeow:producerCallSite "crates/logic/src/result_rdf.rs" ;
+    gmeow:producerMedium gmeow:mediumProfileBaselineL12 ;
+    gmeow:graphBoxRole gmeow:boxABox ,
+        gmeow:boxConfigBox .
+
+gmeow:gtsProducerClosurePublication
+    a gmeow:GtsProducer ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/gts> ;
+    rdfs:label "GTS producer — the reasoning closure publication"@x-gmeow-english ;
+    skos:definition "The closure publisher. It serializes the native closure dataset of one reasoning result as a whole-artifact snapshot and checks that every declared world survives ingestion, so one declared medium governs the artifact."@x-gmeow-english ;
+    gmeow:producerCallSite "crates/logic/src/result_rdf/closure.rs" ;
+    gmeow:producerMedium gmeow:mediumProfileBaselineL12 ;
+    gmeow:graphBoxRole gmeow:boxABox ,
+        gmeow:boxConfigBox .
+
 # --- The losslessness correspondences (meta-level; graph/correspondence-laws) - #
 # Each medium's dec ∘ enc = id claim is a judged crossing, never a boolean. The
 # rung is logic:SectionRetraction (put ∘ get = id_S on the declared content
