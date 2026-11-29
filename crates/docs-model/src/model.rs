@@ -947,7 +947,7 @@ fn manifest_creators(
         }
         creators.push(
             gmeow_errors::SourceAnnotation::new(subject.clone(), predicate.clone(), literal)
-                .map_err(refused)?,
+                .map_err(|error| refused(error.to_string()))?,
         );
     }
     if creators.is_empty() {
