@@ -259,29 +259,26 @@ fn sign_snapshot(
 fn admit_release_source<'a>(
     source: &Path,
     snapshot: &'a [u8],
-) -> Result<gmeow_pipeline::stages::release::ReleaseSource<'a>, String> {
+) -> gmeow_errors::Result<gmeow_pipeline::stages::release::ReleaseSource<'a>> {
     let receipt_path = gmeow_gts_profile::ingestion_receipt_path(source);
-    let admitted = std::fs::read(&receipt_path)
-        .map_err(|e| e.to_string())
-        .and_then(|receipt| {
-            gmeow_pipeline::stages::release::ReleaseSource::admit(snapshot, &receipt)
-                .map_err(|e| e.to_string())
-        })
-        .map_err(|e| {
-            format!(
-                "invalid release input receipt {}: {e}",
-                receipt_path.display()
-            )
-        })?;
+    let invalid_receipt = |cause: &dyn std::fmt::Display| {
+        crate::error::source(format!(
+            "invalid release input receipt {}: {cause}",
+            receipt_path.display()
+        ))
+    };
+    let receipt = std::fs::read(&receipt_path).map_err(|e| invalid_receipt(&e))?;
+    let admitted = gmeow_pipeline::stages::release::ReleaseSource::admit(snapshot, &receipt)
+        .map_err(|e| invalid_receipt(&e))?;
     gmeow_pipeline::medium::inspect::require_current_dictionary_evidence(
         snapshot,
         gmeow_pipeline::medium::rdf::EvidenceRequirement::RequireRecords,
     )
     .map_err(|error| {
-        format!(
+        crate::error::source(format!(
             "source snapshot {} cannot be released: {error}",
             source.display()
-        )
+        ))
     })?;
     Ok(admitted)
 }
