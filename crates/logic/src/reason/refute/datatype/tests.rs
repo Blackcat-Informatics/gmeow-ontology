@@ -799,3 +799,39 @@ fn a_restricting_class_that_can_still_be_asserted_keeps_the_property_waiting() {
         && row.predicate == INSTANCE
         && row.object == TermValue::iri(NOTHING)));
 }
+
+/// The obstruction for an asserted value with no admitted interpretation names the
+/// datatype IRI and the lexical form, so a report identifies the literal it could not
+/// interpret. A long lexical form is reported by its length and leading characters.
+#[test]
+fn an_opaque_asserted_value_names_its_datatype_and_lexical_form() {
+    const UNKNOWN: &str = "urn:unknown:datatype";
+    let unadmitted_details = |lexical: &str| {
+        let mut facts = base();
+        facts.push(fact(R, SOME, STRING));
+        facts.push(literal(S, P, lexical, UNKNOWN));
+        observations(facts)
+            .iter()
+            .flat_map(|ledger| ledger.outcomes.iter())
+            .flat_map(|outcome| outcome.obstructions.iter())
+            .filter(|obstruction| obstruction.kind == NativeObstructionKind::UnsupportedValue)
+            .map(|obstruction| obstruction.detail.clone())
+            .collect::<Vec<_>>()
+    };
+    let short = unadmitted_details("x");
+    assert!(
+        short
+            .iter()
+            .any(|detail| detail.ends_with("datatype <urn:unknown:datatype>, lexical form \"x\"")),
+        "short literal named in {short:?}"
+    );
+    let long_lexical = "y".repeat(200);
+    let long = unadmitted_details(&long_lexical);
+    assert!(
+        long.iter().any(|detail| detail.ends_with(&format!(
+            "datatype <{UNKNOWN}>, lexical form {:?}… (200 characters)",
+            "y".repeat(OPAQUE_LEXICAL_PREVIEW)
+        ))),
+        "long literal summarized in {long:?}"
+    );
+}
