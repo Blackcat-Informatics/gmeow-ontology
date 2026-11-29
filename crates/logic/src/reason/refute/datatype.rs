@@ -723,9 +723,10 @@ const OPAQUE_LEXICAL_PREVIEW: usize = 96;
 
 /// The obstruction detail for an asserted value with no admitted interpretation.
 ///
-/// The detail names the datatype IRI and the lexical form, so a report identifies the
-/// literal it could not interpret. A lexical form longer than `OPAQUE_LEXICAL_PREVIEW`
-/// characters is shown by its character count and its leading characters.
+/// The detail names the datatype IRI, which is shown in full, and the lexical form, so a
+/// report identifies the literal it could not interpret. Only the lexical form is bounded:
+/// a form longer than `OPAQUE_LEXICAL_PREVIEW` characters is shown by its character count
+/// and its leading characters.
 fn opaque_value_detail(value: &TermValue) -> String {
     const PREFIX: &str = "an asserted datatype value has no admitted interpretation";
     match value {

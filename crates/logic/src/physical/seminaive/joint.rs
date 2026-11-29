@@ -1844,14 +1844,17 @@ fn obstruction_kind_counts(obstructions: &[String]) -> String {
                         .contains(&predicate)
                 })
         });
-        let kind = if obstruction.contains("unsupported equivalent expression") {
+        // The family prefix is structural; the detail after it can quote authored
+        // literal text, so a datatype obstruction is classified by its prefix first.
+        let kind = if obstruction.starts_with("obligation Datatype") {
+            3
+        } else if obstruction.contains("unsupported equivalent expression") {
             0
         } else if restriction {
             1
         } else if obstruction.contains("nominal class") {
             2
-        } else if obstruction.starts_with("obligation Datatype")
-            || obstruction.contains("UnsupportedValue")
+        } else if obstruction.contains("UnsupportedValue")
             || obstruction.contains("literal membership")
         {
             3
