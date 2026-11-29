@@ -624,7 +624,7 @@ fn score_with_context(
                     predicate.clone(),
                     literal.clone(),
                 )
-                .map_err(crate::rubric::rubric_err)?,
+                .map_err(|error| crate::rubric::rubric_err(error.message()))?,
             );
         }
         templates.push((axis.iri.clone(), axis.weight, ADVICE_KIND_TEMPLATE, finding));
