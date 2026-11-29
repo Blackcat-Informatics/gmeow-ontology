@@ -410,7 +410,10 @@ jobs:
     # Cold generation A reached stage-reason at 3m and was still correctly
     # executing when the former 60-minute job budget sent SIGTERM. Preserve both
     # independent cold authorities and budget the measured tail explicitly.
-    timeout-minutes: 120
+    # Temporary budget: cold materialization of the generated product has not
+    # completed within 120 minutes on hosted runners. Lower this figure in the
+    # change that reduces cold materialization time.
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
