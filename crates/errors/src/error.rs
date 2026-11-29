@@ -43,6 +43,7 @@ crate::define_diag_kind! {
     code = "errors.rdf.nquads-write";
     grade = Grade::new(Severity::Error, FindingCategory::ModelingDisciplineViolation, Standpoint::Binding);
     message = "write N-Quads output: {}", cause;
+    failure_class = "https://blackcatinformatics.ca/gmeow/PipelineNQuadsWriteRefused";
     source = failure => Some(failure.cause.as_ref());
 }
 

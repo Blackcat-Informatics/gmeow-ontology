@@ -43,3 +43,67 @@ msgstr "所提供字节摘要的准入"
 msgctxt "https://blackcatinformatics.ca/gmeow/CompetencyDigestValueConstraint|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Every supplied byte digest on the selected properties retains an admitted algorithm datatype and its exact lowercase hexadecimal width, without a prefix. This check does not compute a digest or prove that source bytes were verified."
 msgstr "所选属性上的每个所提供字节摘要都保留获准的算法数据类型和精确位数的不带前缀小写十六进制。此检查既不计算摘要，也不证明来源字节已被验证。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentationModelAdmissionRefusal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "documentation model admission refusal"
+msgstr "文档模型准入拒绝"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentationModelAdmissionRefusal|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational refusal of a documentation or fixture model that cannot be admitted, or that cannot form an unambiguous source map. The refusal leaves the content of the model unjudged."
+msgstr "对无法准入、或无法形成无歧义源映射的文档或测试模型的操作性拒绝。拒绝不对模型内容作出判断。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentationModelAdmissionBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "documentation model admission boundary"
+msgstr "文档模型准入边界"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentationModelAdmissionBoundary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational boundary requiring every supplied documentation or fixture model to be admitted, with an unambiguous source map, before rendering."
+msgstr "要求每个提供的文档或测试模型在渲染前完成准入并具有无歧义源映射的操作性边界。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentationLinkDangling|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dangling documentation link"
+msgstr "悬空文档链接"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentationLinkDangling|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational refusal of a render whose internal document or anchor link targets content that is absent from the selected render."
+msgstr "渲染结果中的内部文档或锚点链接指向所选渲染中不存在的内容时的操作性拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentationLinkIntegrityBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "documentation link integrity boundary"
+msgstr "文档链接完整性边界"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentationLinkIntegrityBoundary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational boundary requiring every internal document and anchor target named by a selected render to be present in that render."
+msgstr "要求所选渲染所引用的每个内部文档和锚点目标都存在于该渲染中的操作性边界。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentationPageRealizationRefusal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "documentation page realization refusal"
+msgstr "文档页面实现拒绝"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentationPageRealizationRefusal|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational refusal of a selected template or document embedding that cannot realise a page, because the template fails or an authored heading cannot fit the embedding."
+msgstr "所选模板或文档嵌入无法实现页面时的操作性拒绝，原因是模板失败或撰写的标题无法放入嵌入中。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentationPageRealizationBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "documentation page realization boundary"
+msgstr "文档页面实现边界"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentationPageRealizationBoundary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational boundary requiring the selected template and document embedding to realise every page and heading supplied for rendering."
+msgstr "要求所选模板和文档嵌入实现渲染时提供的每个页面和标题的操作性边界。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentationSyntaxRefusal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "documentation syntax refusal"
+msgstr "文档语法拒绝"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentationSyntaxRefusal|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational refusal of a selected syntax provider that cannot render its worked example faithfully."
+msgstr "所选语法提供者无法忠实渲染其示例时的操作性拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentationSyntaxFidelityBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "documentation syntax fidelity boundary"
+msgstr "文档语法保真边界"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentationSyntaxFidelityBoundary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational boundary requiring the selected syntax provider to render each worked example it is given faithfully."
+msgstr "要求所选语法提供者忠实渲染其接收到的每个示例的操作性边界。"

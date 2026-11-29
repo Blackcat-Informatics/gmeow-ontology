@@ -12,6 +12,7 @@ define_diag_kind! {
     code = "docs.fixture.model-admission";
     grade = Grade::new(Severity::Error, FindingCategory::ModelingDisciplineViolation, Standpoint::Binding);
     message = "{}", detail;
+    failure_class = "https://blackcatinformatics.ca/gmeow/DocumentationModelAdmissionRefusal";
 }
 
 define_diag_kind! {
@@ -21,6 +22,7 @@ define_diag_kind! {
     code = "docs.render.template";
     grade = Grade::new(Severity::Error, FindingCategory::ModelingDisciplineViolation, Standpoint::Binding);
     message = "{}", detail;
+    failure_class = "https://blackcatinformatics.ca/gmeow/DocumentationPageRealizationRefusal";
 }
 
 define_diag_kind! {
@@ -30,6 +32,7 @@ define_diag_kind! {
     code = "docs.render.source-map";
     grade = Grade::new(Severity::Error, FindingCategory::ModelingDisciplineViolation, Standpoint::Binding);
     message = "{}", detail;
+    failure_class = "https://blackcatinformatics.ca/gmeow/DocumentationModelAdmissionRefusal";
 }
 
 define_diag_kind! {
@@ -38,6 +41,7 @@ define_diag_kind! {
     code = "docs.render.heading-overflow";
     grade = Grade::new(Severity::Error, FindingCategory::DataShapeViolation, Standpoint::Binding);
     message = "{}", detail;
+    failure_class = "https://blackcatinformatics.ca/gmeow/DocumentationPageRealizationRefusal";
 }
 
 define_diag_kind! {
@@ -46,6 +50,7 @@ define_diag_kind! {
     code = "docs.render.dangling-link";
     grade = Grade::new(Severity::Error, FindingCategory::DataShapeViolation, Standpoint::Binding);
     message = "{}", detail;
+    failure_class = "https://blackcatinformatics.ca/gmeow/DocumentationLinkDangling";
 }
 
 define_diag_kind! {
@@ -55,4 +60,5 @@ define_diag_kind! {
     code = "docs.render.syntax";
     grade = Grade::new(Severity::Error, FindingCategory::ModelingDisciplineViolation, Standpoint::Binding);
     message = "{}", detail;
+    failure_class = "https://blackcatinformatics.ca/gmeow/DocumentationSyntaxRefusal";
 }
