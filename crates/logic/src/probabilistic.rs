@@ -17,6 +17,11 @@
 //! - [`QProbModel::Dependency`] (`logic:DependencyModel`): an explicit joint table over a
 //!   correlated fact set replaces the product for those facts; any `probability(...)`
 //!   fact outside the correlated set stays independent and factorizes as usual.
+//! - [`QProbModel::Artifact`] (`:- probability_model_artifact(...)`): one `math:` joint
+//!   table artifact in the queried world that the query selects by IRI. It is validated
+//!   against the world and lowered to a [`QProbModel::Dependency`] before enumeration;
+//!   a selection that cannot be validated is refused with a [`ModelSelectionFailure`],
+//!   and the answer retains the [`SelectedModel`] identity.
 //!
 //! For each θ we compute the **least Herbrand model** of `(Horn rules ∪ deterministic
 //! facts ∪ the facts θ makes true)`. The **marginal** of a query binding is the sum of
@@ -26,13 +31,15 @@
 //!
 //! # Epistemic hygiene (the named failure mode this prevents)
 //!
-//! Probabilities enter ONLY through `:- probability(...)` / `:- joint(...)`. A
+//! Probabilities enter ONLY through `:- probability(...)` / `:- joint(...)` or the
+//! `logic:jointProbability` masses of an explicitly selected artifact. A
 //! `:- confidence(...)` annotation is treated as metadata on an asserted (deterministic)
 //! fact and is **never** read as a probability — the structural confidence≠probability
 //! guard (LOGIC-SEMANTICS §Confidence, probability, weight, and evidence). And with
 //! probabilistic facts but **no declared model**, inference REFUSES (returns
 //! [`ProbStatus::Unknown`]) rather than silently assuming independence.
 
+mod model_selection;
 #[cfg(test)]
 mod test_support;
 
@@ -42,6 +49,8 @@ use std::simd::{Select, Simd, cmp::SimdPartialEq};
 use crate::profile_gate::is_probabilistic_profile;
 use crate::query_ir::{QAtom, QBodyLit, QGoal, QProbModel, QProgram, QRule, QTerm};
 use crate::store::WorldStore;
+
+pub use model_selection::{ModelSelectionFailure, ModelSelectionFailureKind, SelectedModel};
 
 /// Wrap a probabilistic-inference condition message as a typed diagnostic on the
 /// shared substrate, preserving the authored text verbatim.
@@ -72,7 +81,11 @@ pub const FRAGMENT: &str = "https://blackcatinformatics.ca/logic/PositiveBinaryH
 /// fragment, the reasoning contract, the program (rules, goal, probabilistic
 /// facts, model and confidence annotations), the profile and the enumeration and
 /// rounding budgets.
-fn contract_identity(program: &QProgram, profile: &str) -> String {
+fn contract_identity(
+    program: &QProgram,
+    profile: &str,
+    selected: Option<&SelectedModel>,
+) -> String {
     let mut facts: Vec<String> = program
         .prob_facts
         .iter()
@@ -83,22 +96,14 @@ fn contract_identity(program: &QProgram, profile: &str) -> String {
         None => "model:none".to_owned(),
         Some(QProbModel::FullIndependence) => "model:independence".to_owned(),
         Some(QProbModel::Dependency { joints }) => {
-            let mut rows: Vec<String> = joints
-                .iter()
-                .map(|j| {
-                    let mut atoms: Vec<String> = j
-                        .true_atoms
-                        .iter()
-                        .map(crate::counterfactual::atom_str)
-                        .collect();
-                    atoms.sort();
-                    format!("{} p={}", atoms.join(","), j.prob)
-                })
-                .collect();
-            rows.sort();
-            format!("model:dependency\n{}", rows.join("\n"))
+            format!("model:dependency\n{}", dependency_rows(joints).join("\n"))
+        }
+        Some(QProbModel::Artifact(selection)) => {
+            format!("model:artifact <{}>", selection.artifact)
         }
     };
+    let selected =
+        selected.map(|model| format!("{} {} {}", model.artifact, model.kind, model.digest));
     let mut confidences: Vec<String> = program
         .confidences
         .iter()
@@ -118,20 +123,43 @@ fn contract_identity(program: &QProgram, profile: &str) -> String {
     );
     let budgets =
         format!("max_independent_facts={MAX_INDEPENDENT_FACTS};decimals={ROUND_DECIMALS}");
-    crate::versioning::evaluator_contract_identity(
-        "probabilistic",
-        &[
-            FRAGMENT.as_bytes(),
-            crate::runtime::EngineContract::current()
-                .descriptor_hash
-                .as_bytes(),
-            crate::profile_gate::canonical_profile_identity(profile).as_bytes(),
-            &crate::counterfactual::hash_rules(program),
-            &crate::counterfactual::hash_goal(&program.goal),
-            declarations.as_bytes(),
-            budgets.as_bytes(),
-        ],
-    )
+    let rules = crate::counterfactual::hash_rules(program);
+    let goal = crate::counterfactual::hash_goal(&program.goal);
+    let engine = crate::runtime::EngineContract::current();
+    let profile = crate::profile_gate::canonical_profile_identity(profile);
+    let mut components: Vec<&[u8]> = vec![
+        FRAGMENT.as_bytes(),
+        engine.descriptor_hash.as_bytes(),
+        profile.as_bytes(),
+        &rules[..],
+        &goal[..],
+        declarations.as_bytes(),
+        budgets.as_bytes(),
+    ];
+    // A selected artifact is part of the contract only when the query selects one, so
+    // every other probabilistic contract keeps its identity.
+    if let Some(selected) = &selected {
+        components.push(selected.as_bytes());
+    }
+    crate::versioning::evaluator_contract_identity("probabilistic", &components)
+}
+
+/// The canonical, order-independent rendering of a joint table's rows.
+fn dependency_rows(joints: &[crate::query_ir::QJointOutcome]) -> Vec<String> {
+    let mut rows: Vec<String> = joints
+        .iter()
+        .map(|j| {
+            let mut atoms: Vec<String> = j
+                .true_atoms
+                .iter()
+                .map(crate::counterfactual::atom_str)
+                .collect();
+            atoms.sort();
+            format!("{} p={}", atoms.join(","), j.prob)
+        })
+        .collect();
+    rows.sort();
+    rows
 }
 
 /// A ground RDF fact: `(bare predicate IRI, subject const, object const)`.
@@ -238,6 +266,9 @@ pub struct ProbAnswer {
     /// The typed shared result status — the canonical answer status. The
     /// historical string projects from it via [`prob_status_string`].
     pub result: crate::result::ReasoningResult,
+    /// The model artifact the query explicitly selected and the answer was computed
+    /// under; `None` when the query declares its model inline.
+    pub selected_model: Option<SelectedModel>,
 }
 
 impl ProbAnswer {
@@ -260,6 +291,9 @@ impl ProbAnswer {
 ///
 /// Returns a typed probabilistic diagnostic on a malformed model (bad probability token, joint
 /// probabilities not summing to one, an atom that is both correlated and independent),
+/// on a selected model artifact that is absent, not an evaluable probability model,
+/// malformed or not covering a queried variable (its source is a
+/// [`ModelSelectionFailure`]; no default model replaces the selection),
 /// a program outside the positive binary Horn fragment (cut, default negation, a
 /// builtin literal, or a non-binary atom), an unbound probability variable, or a
 /// [`crate::result_shape::ContractViolation`] when the declared schema does not
@@ -277,9 +311,25 @@ pub fn evaluate(
         )));
     }
 
+    // An explicitly selected artifact is validated against the world and lowered to
+    // the joint table the rest of the evaluation runs under; a model that is merely
+    // present in the world is never read.
+    let lowered;
+    let (program, selected_model) = match &program.prob_model {
+        Some(QProbModel::Artifact(selection)) => {
+            let resolved = model_selection::resolve(store, world, selection)?;
+            lowered = QProgram {
+                prob_model: Some(resolved.model),
+                ..program.clone()
+            };
+            (&lowered, Some(resolved.identity))
+        }
+        _ => (program, None),
+    };
+
     admit_positive_binary_horn(program)?;
 
-    let contract = contract_identity(program, profile);
+    let contract = contract_identity(program, profile, selected_model.as_ref());
 
     // ── Refusal guard: probabilistic facts but no declared model → unknown ────
     // Never silently assume independence over the logic:probability facts.
@@ -300,6 +350,7 @@ pub fn evaluate(
         return Ok(ProbAnswer {
             bindings: vec![],
             result,
+            selected_model,
         });
     }
 
@@ -407,7 +458,11 @@ pub fn evaluate(
     } else {
         result
     };
-    Ok(ProbAnswer { bindings, result })
+    Ok(ProbAnswer {
+        bindings,
+        result,
+        selected_model,
+    })
 }
 
 /// Stream every total choice as `(facts true in the choice, P(choice))`, invoking
@@ -517,6 +572,10 @@ fn for_each_choice(
             }
             Ok(())
         }
+        Some(QProbModel::Artifact(selection)) => Err(probabilistic_err(format!(
+            "the selected artifact <{}> reached enumeration without being lowered to a joint table",
+            selection.artifact
+        ))),
         Some(QProbModel::FullIndependence) | None => {
             // Pure independence (or a degenerate deterministic query with no prob
             // facts → the single empty choice with weight 1.0). Materialize each

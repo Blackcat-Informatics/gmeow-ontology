@@ -1241,11 +1241,24 @@ fn resolve_query(
                 serde_json::Value::Object(obj)
             })
             .collect();
-        return Ok(serde_json::json!({
+        let mut response = serde_json::json!({
             "bindings": bindings,
             "status": answer.status_str(),
             "preservation": serialize::preservation_to_json(&answer.result.preservation),
-        }));
+        });
+        // The selected model artifact is retained in the response only when the query
+        // selected one.
+        if let (Some(model), Some(object)) = (&answer.selected_model, response.as_object_mut()) {
+            object.insert(
+                "model".to_owned(),
+                serde_json::json!({
+                    "artifact": model.artifact,
+                    "kind": model.kind,
+                    "digest": model.digest,
+                }),
+            );
+        }
+        return Ok(response);
     }
 
     let budget = Budget {
