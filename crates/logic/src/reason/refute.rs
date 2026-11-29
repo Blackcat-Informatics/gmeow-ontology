@@ -642,7 +642,7 @@ impl NativeFragmentRegistry {
                         purrdf_core::BaseIri::parse(predicate)?,
                         literal,
                     )
-                    .map_err(|error| registry_error(&error))?;
+                    .map_err(|error| registry_error(error.message()))?;
                     let values = if predicate == admission_requirement {
                         &mut surface.source_admission_requirements
                     } else if predicate == completeness_bound {

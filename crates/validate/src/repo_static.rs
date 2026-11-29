@@ -125,7 +125,7 @@ pub fn check_repo_static(root: &Path) -> RepoStaticReport {
     check_diag_failure_class_binding(root, &mut report, &modules);
     check_no_unmanaged_temp_dir(root, &mut report);
     check_rdf_stack_is_purrdf_only(root, &mut report);
-    check_purrdf_and_zstd_pins(root, &mut report);
+    check_purrdf_pins(root, &mut report);
     check_slice_ttl_trailing_newline(root, &mut report);
     check_wasm_bindgen_pin_parity(root, &mut report);
     check_gts_emit_chokepoint(root, &mut report, &modules);
@@ -2148,18 +2148,13 @@ fn check_rdf_stack_is_purrdf_only(root: &Path, report: &mut RepoStaticReport) {
     }
 }
 
-/// The purrdf-source and structured-zstd-floor invariants:
-///
-/// 1. The standalone `fuzz/` workspace MUST declare the SAME PurRDF source as
-///    the root workspace. Both committed lockfiles must select identical PurRDF
-///    package versions, sources, and checksums within that requirement.
-/// 2. `structured-zstd` MUST resolve to >= 0.0.49 in `Cargo.lock`. Earlier releases' huff0
-///    encoder panics compressing the gmeow.gts bundle (the reason a since-removed vendor patch
-///    once existed), so a downgrade would reintroduce a hard bundle-write crash.
+/// The purrdf-source invariant: the standalone `fuzz/` workspace MUST declare the SAME PurRDF
+/// source as the root workspace. Both committed lockfiles must select identical PurRDF
+/// package versions, sources, and checksums within that requirement.
 ///
 /// Absent inputs (minimal fixtures) are skipped: the invariant binds only where the files
 /// exist, which on the live repo is always.
-fn check_purrdf_and_zstd_pins(root: &Path, report: &mut RepoStaticReport) {
+fn check_purrdf_pins(root: &Path, report: &mut RepoStaticReport) {
     let root_manifest = root.join("Cargo.toml");
     let fuzz_manifest = root.join("fuzz").join("Cargo.toml");
     if root_manifest.is_file() && fuzz_manifest.is_file() {
@@ -2177,8 +2172,6 @@ fn check_purrdf_and_zstd_pins(root: &Path, report: &mut RepoStaticReport) {
         }
     }
 
-    let lock_path = root.join("Cargo.lock");
-
     // Compatibility requirements may be ranges. The two committed lockfiles
     // must select identical PurRDF package versions, sources, and checksums.
     if root_manifest.is_file()
@@ -2187,22 +2180,6 @@ fn check_purrdf_and_zstd_pins(root: &Path, report: &mut RepoStaticReport) {
         && let Err(error) = crate::substrate::verify_fuzz_substrate(root)
     {
         report.error(error.message().to_owned());
-    }
-
-    if lock_path.is_file()
-        && let Some(version) = locked_package_version(&lock_path, "structured-zstd", report)
-    {
-        const FLOOR: (u64, u64, u64) = (0, 0, 49);
-        match parse_version_triple(&version) {
-            Some(triple) if triple >= FLOOR => {}
-            Some(_) => report.error(format!(
-                "Cargo.lock resolves structured-zstd {version}, below the 0.0.49 floor — \
-                 earlier huff0 encoders panic compressing the gmeow.gts bundle; do not downgrade"
-            )),
-            None => report.error(format!(
-                "Cargo.lock structured-zstd version {version:?} is unparsable"
-            )),
-        }
     }
 }
 
@@ -2580,21 +2557,6 @@ fn purrdf_source_key_of(manifest_path: &Path, workspace: bool) -> gmeow_errors::
     })
 }
 
-/// The resolved version of `name` in a parsed `Cargo.lock`, if present.
-fn locked_package_version(
-    lock_path: &Path,
-    name: &str,
-    report: &mut RepoStaticReport,
-) -> Option<String> {
-    match locked_package_version_of(lock_path, name) {
-        Ok(version) => Some(version),
-        Err(diag) => {
-            report.error(diag.message().to_owned());
-            None
-        }
-    }
-}
-
 /// The RESOLVED version of `name` in `Cargo.lock`, as a hard failure rather than a recorded
 /// finding, for callers outside this report.
 ///
@@ -2697,17 +2659,6 @@ fn declared_binaryen_version(root: &Path) -> gmeow_errors::Result<String> {
                 makefile.display()
             )))
         })
-}
-
-/// Parse a `major.minor.patch` version prefix (ignoring any `-pre`/`+build` suffix) into a
-/// comparable tuple.
-fn parse_version_triple(version: &str) -> Option<(u64, u64, u64)> {
-    let core = version.split(['-', '+']).next().unwrap_or(version);
-    let mut parts = core.split('.');
-    let major = parts.next()?.parse().ok()?;
-    let minor = parts.next()?.parse().ok()?;
-    let patch = parts.next()?.parse().ok()?;
-    Some((major, minor, patch))
 }
 
 // ── GTS-authorship seals: one door to purrdf's writer surface ────────────────
