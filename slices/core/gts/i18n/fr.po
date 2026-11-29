@@ -1391,7 +1391,7 @@ msgstr "Producteur GTS — les artefacts de résultat de raisonnement contextuel
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerContextualResultArtifact|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The reasoning result publisher. It authors a contextual-result snapshot and a runtime reasoning-result segment, each read back and compared with the original before it is returned. Neither carries a payload-schema registry, so one declared medium governs the whole artifact."
-msgstr "L’éditeur des résultats de raisonnement. Il compose un instantané de résultat contextuel et un segment de résultat de raisonnement d’exécution, chacun relu et comparé à l’original avant d’être renvoyé. Aucun ne porte de registre de schémas de charge utile ; un seul milieu déclaré régit donc l’ensemble de l’artefact."
+msgstr "L’éditeur des résultats de raisonnement. Il compose un instantané de résultat contextuel et un segment de résultat de raisonnement d’exécution, chacun relu et comparé à l’original avant d’être renvoyé. Aucun ne porte de registre de schémas de charge utile ; un seul médium déclaré régit donc l’ensemble de l’artefact."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerClosurePublication|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "GTS producer — the reasoning closure publication"
@@ -1399,4 +1399,4 @@ msgstr "Producteur GTS — la publication de la clôture de raisonnement"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerClosurePublication|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The closure publisher. It serializes the native closure dataset of one reasoning result as a whole-artifact snapshot and checks that every declared world survives ingestion, so one declared medium governs the artifact."
-msgstr "L’éditeur des clôtures. Il sérialise le jeu de données natif de clôture d’un résultat de raisonnement sous forme d’instantané d’artefact entier et vérifie que chaque monde déclaré survit à l’ingestion ; un seul milieu déclaré régit donc l’artefact."
+msgstr "L’éditeur des clôtures. Il sérialise le jeu de données natif de clôture d’un résultat de raisonnement sous forme d’instantané d’artefact entier et vérifie que chaque monde déclaré survit à l’ingestion ; un seul médium déclaré régit donc l’artefact."
