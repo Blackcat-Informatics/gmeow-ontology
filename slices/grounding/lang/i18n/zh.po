@@ -8831,3 +8831,287 @@ msgstr "math:KullbackLeiblerDivergence 的二元前缀 GMN 具名键形式 `kl_d
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathKullbackLeibler|skos:definition"
 msgid "The meaning assignment from `kl_divergence` to the class math:KullbackLeiblerDivergence; it deliberately carries no executable grapheme."
 msgstr "从 `kl_divergence` 到类 math:KullbackLeiblerDivergence 的意义指派；它有意不携带任何可执行字素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathNerve|skos:definition"
+msgid "The unary prefix GMN named-key form `nerve` for math:NerveComplex; the capital-N glyph remains non-executable display notation because it is overloaded with the natural numbers, a count, a normal subgroup, and a null space, and cannot carry the cover frame of N(𝒰)."
+msgstr "math:NerveComplex 的一元前缀 GMN 具名键形式 `nerve`；大写 N 字形仍是不可执行的显示记法，因为它同时用于自然数、计数、正规子群和零空间，无法承载 N(𝒰) 的覆盖框架。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathNerve|skos:definition"
+msgid "The meaning assignment from `nerve` to the class math:NerveComplex; it deliberately carries no executable grapheme."
+msgstr "从 `nerve` 到 math:NerveComplex 类的意义指派；它有意不携带可执行字素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathVectorBinding|skos:definition"
+msgid "The binary infix GMN named-key form `vsa_bind` for math:VectorBinding; the circled-asterisk glyph remains non-executable display notation because it is overloaded with convolution and the tensor product, and cannot carry the vector-space/basis/capacity/recovery-loss contract."
+msgstr "math:VectorBinding 的二元中缀 GMN 具名键形式 `vsa_bind`；带圈星号字形仍是不可执行的显示记法，因为它同时用于卷积和张量积，无法承载向量空间/基/容量/恢复损失约定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathVectorBinding|skos:definition"
+msgid "The meaning assignment from `vsa_bind` to the class math:VectorBinding; it deliberately carries no executable grapheme."
+msgstr "从 `vsa_bind` 到 math:VectorBinding 类的意义指派；它有意不携带可执行字素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathVectorBundling|skos:definition"
+msgid "The binary infix GMN named-key form `vsa_bundle` for math:VectorBundling; the circled-plus glyph remains non-executable display notation because it is overloaded with the direct sum and XOR addition, and cannot carry the capacity bound on how many items may be superposed."
+msgstr "math:VectorBundling 的二元中缀 GMN 具名键形式 `vsa_bundle`；带圈加号字形仍是不可执行的显示记法，因为它同时用于直和与异或加法，无法承载可叠加条目数量的容量上界。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathVectorBundling|skos:definition"
+msgid "The meaning assignment from `vsa_bundle` to the class math:VectorBundling; it deliberately carries no executable grapheme."
+msgstr "从 `vsa_bundle` 到 math:VectorBundling 类的意义指派；它有意不携带可执行字素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathVectorUnbinding|skos:definition"
+msgid "The binary infix GMN named-key form `vsa_unbind` for math:VectorUnbinding; the circled-slash glyph remains non-executable display notation because it is overloaded with circled division and an annihilated element, and cannot carry the mandatory recovery-loss contract of unbinding."
+msgstr "math:VectorUnbinding 的二元中缀 GMN 具名键形式 `vsa_unbind`；带圈斜线字形仍是不可执行的显示记法，因为它同时用于带圈除法和被湮灭元素，无法承载解绑所必需的恢复损失约定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathVectorUnbinding|skos:definition"
+msgid "The meaning assignment from `vsa_unbind` to the class math:VectorUnbinding; it deliberately carries no executable grapheme."
+msgstr "从 `vsa_unbind` 到 math:VectorUnbinding 类的意义指派；它有意不携带可执行字素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormLogicForall|skos:definition"
+msgid "The prefix GMN named key `fa` for logic:forall; the universal-quantifier glyph remains display notation because it fragments under the pinned BPE."
+msgstr "logic:forall 的前缀 GMN 具名键 `fa`；全称量词字形仍是显示记法，因为它在钉定的 BPE 下会被切碎。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenLogicForall|skos:definition"
+msgid "The meaning assignment from `fa` to logic:forall; it deliberately carries no executable grapheme."
+msgstr "从 `fa` 到 logic:forall 的意义指派；它有意不携带可执行字素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormLogicExists|skos:definition"
+msgid "The prefix GMN named key `ex` for logic:exists; the existential-quantifier glyph remains display notation because it fragments under the pinned BPE."
+msgstr "logic:exists 的前缀 GMN 具名键 `ex`；存在量词字形仍是显示记法，因为它在钉定的 BPE 下会被切碎。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenLogicExists|skos:definition"
+msgid "The meaning assignment from `ex` to logic:exists; it deliberately carries no executable grapheme."
+msgstr "从 `ex` 到 logic:exists 的意义指派；它有意不携带可执行字素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormLogicAnd|skos:definition"
+msgid "The GMN named key `and` for logic:and; the conjunction glyph remains display notation because the ASCII key is cheaper under the pinned BPE."
+msgstr "logic:and 的 GMN 具名键 `and`；合取字形仍是显示记法，因为 ASCII 键在钉定的 BPE 下开销更低。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenLogicAnd|skos:definition"
+msgid "The meaning assignment from `and` to logic:and; it deliberately carries no executable grapheme."
+msgstr "从 `and` 到 logic:and 的意义指派；它有意不携带可执行字素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormLogicOr|skos:definition"
+msgid "The GMN named key `or` for logic:or; the disjunction glyph remains display notation because the ASCII key is cheaper under the pinned BPE."
+msgstr "logic:or 的 GMN 具名键 `or`；析取字形仍是显示记法，因为 ASCII 键在钉定的 BPE 下开销更低。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenLogicOr|skos:definition"
+msgid "The meaning assignment from `or` to logic:or; it deliberately carries no executable grapheme."
+msgstr "从 `or` 到 logic:or 的意义指派；它有意不携带可执行字素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormLogicIff|skos:definition"
+msgid "The GMN named key `iff` for logic:iff; the bidirectional-arrow glyph remains display notation because the ASCII key is cheaper under the pinned BPE."
+msgstr "logic:iff 的 GMN 具名键 `iff`；双向箭头字形仍是显示记法，因为 ASCII 键在钉定的 BPE 下开销更低。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenLogicIff|skos:definition"
+msgid "The meaning assignment from `iff` to logic:iff; it deliberately carries no executable grapheme."
+msgstr "从 `iff` 到 logic:iff 的意义指派；它有意不携带可执行字素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLangUngrammatical|skos:definition"
+msgid "The audited adoption of the scoped linguistic asterisk for lang:Ungrammaticality."
+msgstr "针对 lang:Ungrammaticality 的限定作用域语言学星号的已审定采纳。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLangDenotation|skos:definition"
+msgid "The audited named-key ruling for familiar semantic denotation brackets."
+msgstr "针对常见语义指称括号的已审定具名键裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLangTranslation|skos:definition"
+msgid "The audited named-key ruling for the squiggle translation arrow."
+msgstr "针对波浪形翻译箭头的已审定具名键裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLangMorphemeBoundary|skos:definition"
+msgid "The audited safety ruling that keeps the conventional morpheme-boundary hyphen as display notation and uses the executable `mb` key."
+msgstr "已审定的安全裁定：将常规语素边界连字符保留为显示记法，并使用可执行的 `mb` 键。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathDivision|skos:definition"
+msgid "The audited named-key ruling for math:Division."
+msgstr "针对 math:Division 的已审定具名键裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathSubtraction|skos:definition"
+msgid "The audited structured-constructor ruling for binary math:Subtraction."
+msgstr "针对二元 math:Subtraction 的已审定结构化构造子裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathNegation|skos:definition"
+msgid "The audited structured-constructor ruling for unary math:Negation."
+msgstr "针对一元 math:Negation 的已审定结构化构造子裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLogicForall|skos:definition"
+msgid "The audited named-key ruling for logic:forall."
+msgstr "针对 logic:forall 的已审定具名键裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLogicExists|skos:definition"
+msgid "The audited named-key ruling for logic:exists."
+msgstr "针对 logic:exists 的已审定具名键裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLogicAnd|skos:definition"
+msgid "The audited named-key ruling for logic:and."
+msgstr "针对 logic:and 的已审定具名键裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLogicOr|skos:definition"
+msgid "The audited named-key ruling for logic:or."
+msgstr "针对 logic:or 的已审定具名键裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLogicIff|skos:definition"
+msgid "The audited named-key ruling for logic:iff."
+msgstr "针对 logic:iff 的已审定具名键裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathSheafLaplacian|skos:definition"
+msgid "The audited named-key ruling for the capital-L notation of math:SheafLaplacian, the operator whose kernel is the harmonic component of a Hodge decomposition."
+msgstr "针对 math:SheafLaplacian 的大写 L 记法的已审定具名键裁定；该算子的核是霍奇分解的调和分量。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathEntropy|skos:definition"
+msgid "The audited named-key ruling for the capital-H notation of math:Entropy."
+msgstr "针对 math:Entropy 的大写 H 记法的已审定具名键裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathMutualInformation|skos:definition"
+msgid "The audited named-key ruling for the capital-I notation of math:MutualInformation."
+msgstr "针对 math:MutualInformation 的大写 I 记法的已审定具名键裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathKullbackLeibler|skos:definition"
+msgid "The audited named-key ruling for the D(P‖Q) notation of math:KullbackLeiblerDivergence."
+msgstr "针对 math:KullbackLeiblerDivergence 的 D(P‖Q) 记法的已审定具名键裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathNerve|skos:definition"
+msgid "The audited named-key ruling for the N(𝒰) notation of math:NerveComplex, the simplicial complex a Mapper construction outputs as the nerve of its cover-refined clustering."
+msgstr "针对 math:NerveComplex 的 N(𝒰) 记法的已审定具名键裁定；该单纯复形是 Mapper 构造输出的、由覆盖精化聚类所得的神经。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathVectorBinding|skos:definition"
+msgid "The audited named-key ruling for the a ⊛ b (or a ⊗ b) notation of math:VectorBinding, the vector-symbolic operation combining two representations into a representation of their association."
+msgstr "针对 math:VectorBinding 的 a ⊛ b（或 a ⊗ b）记法的已审定具名键裁定；该向量符号运算把两个表示组合成表示其关联的表示。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathVectorBundling|skos:definition"
+msgid "The audited named-key ruling for the a ⊕ b notation of math:VectorBundling, the vector-symbolic operation superposing several representations into a similarity-preserving aggregate."
+msgstr "针对 math:VectorBundling 的 a ⊕ b 记法的已审定具名键裁定；该向量符号运算把多个表示叠加为保持相似性的聚合。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathVectorUnbinding|skos:definition"
+msgid "The audited named-key ruling for the c ⊘ b (or a ⊛⁻¹) notation of math:VectorUnbinding, the vector-symbolic operation approximately or exactly recovering one bound factor given the other and a declared binding law."
+msgstr "针对 math:VectorUnbinding 的 c ⊘ b（或 a ⊛⁻¹）记法的已审定具名键裁定；该向量符号运算在给定另一因子和已声明的绑定定律时，近似或精确地恢复被绑定的一个因子。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathNaturals|skos:definition"
+msgid "The constant GMN named-key form `nat` for the natural-number system math:naturalNumbers; the ℕ sign is retained as display notation because it fragments under the pinned BPE."
+msgstr "自然数系 math:naturalNumbers 的常量 GMN 具名键形式 `nat`；ℕ 符号保留为显示记法，因为它在钉定的 BPE 下会被切碎。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathNaturals|skos:definition"
+msgid "The meaning assignment from the `nat` named key to math:naturalNumbers; it deliberately carries no executable grapheme."
+msgstr "从具名键 `nat` 到 math:naturalNumbers 的意义指派；它有意不携带可执行字素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathNaturals|skos:definition"
+msgid "The audited named-key ruling for the number-system set math:naturalNumbers rendered ℕ."
+msgstr "针对呈现为 ℕ 的数系集合 math:naturalNumbers 的已审定具名键裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathIntegers|skos:definition"
+msgid "The constant GMN named-key form `int` for the integer system math:integers; the ℤ sign is retained as display notation because it fragments under the pinned BPE."
+msgstr "整数系 math:integers 的常量 GMN 具名键形式 `int`；ℤ 符号保留为显示记法，因为它在钉定的 BPE 下会被切碎。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathIntegers|skos:definition"
+msgid "The meaning assignment from the `int` named key to math:integers; it deliberately carries no executable grapheme."
+msgstr "从具名键 `int` 到 math:integers 的意义指派；它有意不携带可执行字素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathIntegers|skos:definition"
+msgid "The audited named-key ruling for the number-system set math:integers rendered ℤ."
+msgstr "针对呈现为 ℤ 的数系集合 math:integers 的已审定具名键裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathRationals|skos:definition"
+msgid "The constant GMN named-key form `rat` for the rational system math:rationalNumbers; the ℚ sign is retained as display notation because it fragments under the pinned BPE."
+msgstr "有理数系 math:rationalNumbers 的常量 GMN 具名键形式 `rat`；ℚ 符号保留为显示记法，因为它在钉定的 BPE 下会被切碎。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathRationals|skos:definition"
+msgid "The meaning assignment from the `rat` named key to math:rationalNumbers; it deliberately carries no executable grapheme."
+msgstr "从具名键 `rat` 到 math:rationalNumbers 的意义指派；它有意不携带可执行字素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathRationals|skos:definition"
+msgid "The audited named-key ruling for the number-system set math:rationalNumbers rendered ℚ."
+msgstr "针对呈现为 ℚ 的数系集合 math:rationalNumbers 的已审定具名键裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathReals|skos:definition"
+msgid "The constant GMN named-key form `real` for the real system math:realNumbers; the ℝ sign is retained as display notation because it fragments under the pinned BPE."
+msgstr "实数系 math:realNumbers 的常量 GMN 具名键形式 `real`；ℝ 符号保留为显示记法，因为它在钉定的 BPE 下会被切碎。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathReals|skos:definition"
+msgid "The meaning assignment from the `real` named key to math:realNumbers; it deliberately carries no executable grapheme."
+msgstr "从具名键 `real` 到 math:realNumbers 的意义指派；它有意不携带可执行字素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathReals|skos:definition"
+msgid "The audited named-key ruling for the number-system set math:realNumbers rendered ℝ."
+msgstr "针对呈现为 ℝ 的数系集合 math:realNumbers 的已审定具名键裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathComplexNumbers|skos:definition"
+msgid "The constant GMN named-key form `cplx` for the complex system math:complexNumbers; the ℂ sign is retained as display notation because it is confusable with Latin C."
+msgstr "复数系 math:complexNumbers 的常量 GMN 具名键形式 `cplx`；ℂ 符号保留为显示记法，因为它容易与拉丁字母 C 混淆。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathComplexNumbers|skos:definition"
+msgid "The meaning assignment from the `cplx` named key to math:complexNumbers; it deliberately carries no executable grapheme."
+msgstr "从具名键 `cplx` 到 math:complexNumbers 的意义指派；它有意不携带可执行字素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathComplexNumbers|skos:definition"
+msgid "The audited named-key ruling for the number-system set math:complexNumbers rendered ℂ."
+msgstr "针对呈现为 ℂ 的数系集合 math:complexNumbers 的已审定具名键裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathExtendedRealLine|skos:definition"
+msgid "The meaning assignment from the `extreal` named key to math:ExtendedRealLine; it deliberately carries no executable grapheme."
+msgstr "从具名键 `extreal` 到 math:ExtendedRealLine 的意义指派；它有意不携带可执行字素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathPositiveInfinity|skos:definition"
+msgid "The meaning assignment from the `posinf` named key to math:PositiveInfinity; it deliberately carries no executable grapheme."
+msgstr "从具名键 `posinf` 到 math:PositiveInfinity 的意义指派；它有意不携带可执行字素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathNegativeInfinity|skos:definition"
+msgid "The meaning assignment from the `neginf` named key to math:NegativeInfinity; it deliberately carries no executable grapheme."
+msgstr "从具名键 `neginf` 到 math:NegativeInfinity 的意义指派；它有意不携带可执行字素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathMembership|skos:definition"
+msgid "The binary infix GMN named-key form `in` for the extensional membership relation math:hasElement; the ∈ sign is retained as display notation because it fragments under the pinned BPE."
+msgstr "外延属于关系 math:hasElement 的二元中缀 GMN 具名键形式 `in`；∈ 符号保留为显示记法，因为它在钉定的 BPE 下会被切碎。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathMembership|skos:definition"
+msgid "The meaning assignment from the `in` named key to math:hasElement; it deliberately carries no executable grapheme."
+msgstr "从具名键 `in` 到 math:hasElement 的意义指派；它有意不携带可执行字素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathMembership|skos:definition"
+msgid "The audited named-key ruling for the extensional membership relation math:hasElement rendered ∈."
+msgstr "针对呈现为 ∈ 的外延属于关系 math:hasElement 的已审定具名键裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathSubsetOf|skos:definition"
+msgid "The binary infix GMN named-key form `subseteq` for the subset relation math:subsetOf; the ⊆ sign is retained as display notation because it fragments under the pinned BPE."
+msgstr "子集关系 math:subsetOf 的二元中缀 GMN 具名键形式 `subseteq`；⊆ 符号保留为显示记法，因为它在钉定的 BPE 下会被切碎。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathSubsetOf|skos:definition"
+msgid "The meaning assignment from the `subseteq` named key to math:subsetOf; it deliberately carries no executable grapheme."
+msgstr "从具名键 `subseteq` 到 math:subsetOf 的意义指派；它有意不携带可执行字素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathSubsetOf|skos:definition"
+msgid "The audited named-key ruling for the subset relation math:subsetOf rendered ⊆."
+msgstr "针对呈现为 ⊆ 的子集关系 math:subsetOf 的已审定具名键裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathIntersection|skos:definition"
+msgid "The audited structured-constructor ruling for set intersection rendered ∩, an instance of the shared carrier math:SetOperation."
+msgstr "针对呈现为 ∩ 的集合交集的已审定结构化构造子裁定，它是共享载体 math:SetOperation 的实例。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathUnion|skos:definition"
+msgid "The audited structured-constructor ruling for set union rendered ∪, an instance of the shared carrier math:SetOperation."
+msgstr "针对呈现为 ∪ 的集合并集的已审定结构化构造子裁定，它是共享载体 math:SetOperation 的实例。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathSetDifference|skos:definition"
+msgid "The audited structured-constructor ruling for set difference rendered ∖, an instance of the shared carrier math:SetOperation."
+msgstr "针对呈现为 ∖ 的集合差集的已审定结构化构造子裁定，它是共享载体 math:SetOperation 的实例。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathCartesianProduct|skos:definition"
+msgid "The binary infix GMN named-key form `cross` for math:CartesianProduct at the product precedence band."
+msgstr "math:CartesianProduct 在乘积优先级带上的二元中缀 GMN 具名键形式 `cross`。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathCartesianProduct|skos:definition"
+msgid "The meaning assignment from the `cross` named key to the class math:CartesianProduct; it deliberately carries no executable grapheme."
+msgstr "从具名键 `cross` 到 math:CartesianProduct 类的意义指派；它有意不携带可执行字素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathCartesianProduct|skos:definition"
+msgid "The audited named-key ruling for math:CartesianProduct rendered ×."
+msgstr "针对呈现为 × 的 math:CartesianProduct 的已审定具名键裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathLessThan|skos:definition"
+msgid "The binary infix GMN named-key form `lt` for the strict order relation math:lessThanRel at the relational precedence band."
+msgstr "严格序关系 math:lessThanRel 在关系优先级带上的二元中缀 GMN 具名键形式 `lt`。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathLessThan|skos:definition"
+msgid "The meaning assignment from the `lt` named key to math:lessThanRel; it deliberately carries no executable grapheme."
+msgstr "从具名键 `lt` 到 math:lessThanRel 的意义指派；它有意不携带可执行字素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathLessThan|skos:definition"
+msgid "The audited named-key ruling for the strict order relation math:lessThanRel rendered <."
+msgstr "针对呈现为 < 的严格序关系 math:lessThanRel 的已审定具名键裁定。"
