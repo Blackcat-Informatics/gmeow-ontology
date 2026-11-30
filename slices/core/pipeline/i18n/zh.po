@@ -3196,3 +3196,239 @@ msgstr "范围：该记录仅承载关于 gmeow:executesStage 的“一项”完
 msgctxt "https://blackcatinformatics.ca/gmeow/receiptOfExecutionFunctionality|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Scope: this record carries ONE integrity obligation about gmeow:receiptOfExecution and nothing else. It is not a definition of the term (that lives on the term itself), not a shape, and not a second place to state its meaning — retire the record rather than broaden it."
 msgstr "范围：该记录仅承载关于 gmeow:receiptOfExecution 的“一项”完整性义务，别无其他。它既不是该术语的定义（定义位于术语本身），也不是形状，更不是陈述其含义的第二个位置——应撤回该记录，而不是扩大它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Pipeline|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:pipeline-build a gmeow:Pipeline ; gmeow:hasStage gmeow:stage-source-load ."
+msgstr "gmeow:pipeline-build a gmeow:Pipeline ; gmeow:hasStage gmeow:stage-source-load ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PipelineStage|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:stage-reason a gmeow:PipelineStage ; gmeow:stageImpl \"reason\" ; gmeow:requiresResource gmeow:engineResource ."
+msgstr "gmeow:stage-reason a gmeow:PipelineStage ; gmeow:stageImpl \"reason\" ; gmeow:requiresResource gmeow:engineResource ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StageCapability|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:stage-gts-sink gmeow:hasCapability gmeow:sinkCapability ."
+msgstr "gmeow:stage-gts-sink gmeow:hasCapability gmeow:sinkCapability ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Resource|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:engineResource a gmeow:Resource ."
+msgstr "gmeow:engineResource a gmeow:Resource ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/BuildDataFlow|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:pipeline-dataflow-reason-compile-logic a gmeow:BuildDataFlow ; logic:flowFrom gmeow:stage-compile-logic ; logic:flowTo gmeow:stage-reason ."
+msgstr "gmeow:pipeline-dataflow-reason-compile-logic a gmeow:BuildDataFlow ; logic:flowFrom gmeow:stage-compile-logic ; logic:flowTo gmeow:stage-reason ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasStage|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:pipeline-build gmeow:hasStage gmeow:stage-gts-sink ."
+msgstr "gmeow:pipeline-build gmeow:hasStage gmeow:stage-gts-sink ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dataflowConsumes|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:stage-reason gmeow:dataflowConsumes gmeow:stage-statements ."
+msgstr "gmeow:stage-reason gmeow:dataflowConsumes gmeow:stage-statements ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dataflowProduces|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:stage-statements gmeow:dataflowProduces gmeow:stage-reason ."
+msgstr "gmeow:stage-statements gmeow:dataflowProduces gmeow:stage-reason ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCapability|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:stage-gts-sink gmeow:hasCapability gmeow:sinkCapability ."
+msgstr "gmeow:stage-gts-sink gmeow:hasCapability gmeow:sinkCapability ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageImpl|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:stage-reason gmeow:stageImpl \"reason\" ."
+msgstr "gmeow:stage-reason gmeow:stageImpl \"reason\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/producesFormat|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:stage-export-schemas gmeow:producesFormat \"linkml\" ."
+msgstr "gmeow:stage-export-schemas gmeow:producesFormat \"linkml\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requiresResource|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:stage-reason gmeow:requiresResource gmeow:engineResource ."
+msgstr "gmeow:stage-reason gmeow:requiresResource gmeow:engineResource ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/buildFlowFrom|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:pipeline-dataflow-reason-compile-logic gmeow:buildFlowFrom gmeow:stage-compile-logic ."
+msgstr "gmeow:pipeline-dataflow-reason-compile-logic gmeow:buildFlowFrom gmeow:stage-compile-logic ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/buildFlowTo|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:pipeline-dataflow-reason-compile-logic gmeow:buildFlowTo gmeow:stage-reason ."
+msgstr "gmeow:pipeline-dataflow-reason-compile-logic gmeow:buildFlowTo gmeow:stage-reason ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/flowEntity|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:pipeline-dataflow-reason-compile-logic gmeow:flowEntity <https://blackcatinformatics.ca/gmeow/graph/logic> ."
+msgstr "gmeow:pipeline-dataflow-reason-compile-logic gmeow:flowEntity <https://blackcatinformatics.ca/gmeow/graph/logic> ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/attachesGraph|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:stage-reason gmeow:attachesGraph <https://blackcatinformatics.ca/gmeow/graph/reasoning> ."
+msgstr "gmeow:stage-reason gmeow:attachesGraph <https://blackcatinformatics.ca/gmeow/graph/reasoning> ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/attachesBlobRep|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:stage-source-load gmeow:attachesBlobRep \"spans:source-table\" ."
+msgstr "gmeow:stage-source-load gmeow:attachesBlobRep \"spans:source-table\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FanoutExtraction|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:fanout-evals-scores a gmeow:FanoutExtraction ; gmeow:extractsPath \"generated/evals/scores.ttl\" ; gmeow:extractsMatch \"exact\" ; gmeow:extractsGraphFamily \"rdf-fanout\" ; gmeow:extractsForm \"turtle\" ."
+msgstr "gmeow:fanout-evals-scores a gmeow:FanoutExtraction ; gmeow:extractsPath \"generated/evals/scores.ttl\" ; gmeow:extractsMatch \"exact\" ; gmeow:extractsGraphFamily \"rdf-fanout\" ; gmeow:extractsForm \"turtle\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanoutExtracts|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:pipeline-build gmeow:fanoutExtracts gmeow:fanout-evals-scores ."
+msgstr "gmeow:pipeline-build gmeow:fanoutExtracts gmeow:fanout-evals-scores ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/extractsPath|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:fanout-evals-scores gmeow:extractsPath \"generated/evals/scores.ttl\" ."
+msgstr "gmeow:fanout-evals-scores gmeow:extractsPath \"generated/evals/scores.ttl\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/extractsMatch|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:fanout-profiles gmeow:extractsMatch \"prefix\" ."
+msgstr "gmeow:fanout-profiles gmeow:extractsMatch \"prefix\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/extractsSuffix|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:fanout-edoal-projections gmeow:extractsSuffix \".edoal.ttl\" ."
+msgstr "gmeow:fanout-edoal-projections gmeow:extractsSuffix \".edoal.ttl\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/extractsGraphFamily|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:fanout-evals-scores gmeow:extractsGraphFamily \"rdf-fanout\" ."
+msgstr "gmeow:fanout-evals-scores gmeow:extractsGraphFamily \"rdf-fanout\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/extractsForm|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:fanout-shacl-diagnostics gmeow:extractsForm \"nquads-diagnostics\" ."
+msgstr "gmeow:fanout-shacl-diagnostics gmeow:extractsForm \"nquads-diagnostics\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expectsGeneratedOutput|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:pipeline-build gmeow:expectsGeneratedOutput \"generated/catalog/constraint-catalog.nq\" ."
+msgstr "gmeow:pipeline-build gmeow:expectsGeneratedOutput \"generated/catalog/constraint-catalog.nq\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-verify-attestation|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:stage-verify-attestation gmeow:stageCacheDisposition gmeow:cachePersistentContribution ."
+msgstr "gmeow:stage-verify-attestation gmeow:stageCacheDisposition gmeow:cachePersistentContribution ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-archive-blobs|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:stage-archive-blobs a gmeow:PipelineStage ; gmeow:stageImpl \"archive-blobs\" ; gmeow:attachesBlobRep \"cells-archive\" ."
+msgstr "gmeow:stage-archive-blobs a gmeow:PipelineStage ; gmeow:stageImpl \"archive-blobs\" ; gmeow:attachesBlobRep \"cells-archive\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-medium-dictionaries|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:stage-medium-dictionaries a gmeow:PipelineStage ; gmeow:stageImpl \"medium-dictionaries\" ; gmeow:dataflowConsumes gmeow:stage-archive-blobs ."
+msgstr "gmeow:stage-medium-dictionaries a gmeow:PipelineStage ; gmeow:stageImpl \"medium-dictionaries\" ; gmeow:dataflowConsumes gmeow:stage-archive-blobs ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FlowReason|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:edge-x gmeow:flowReason gmeow:flowReasonAuthority ."
+msgstr "gmeow:edge-x gmeow:flowReason gmeow:flowReasonAuthority ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/flowReason|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:edge-annotate-after-canon gmeow:flowReason gmeow:flowReasonAuthority ."
+msgstr "gmeow:edge-annotate-after-canon gmeow:flowReason gmeow:flowReasonAuthority ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StageExecution|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:exec-annotate-42 a gmeow:StageExecution ; gmeow:stageDisposition gmeow:dispositionTypedAbsence ."
+msgstr "gmeow:exec-annotate-42 a gmeow:StageExecution ; gmeow:stageDisposition gmeow:dispositionTypedAbsence ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StageDisposition|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:exec-x gmeow:stageDisposition gmeow:dispositionRetryable ."
+msgstr "gmeow:exec-x gmeow:stageDisposition gmeow:dispositionRetryable ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageDisposition|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:exec-canonicalize gmeow:stageDisposition gmeow:dispositionCompleted ."
+msgstr "gmeow:exec-canonicalize gmeow:stageDisposition gmeow:dispositionCompleted ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StageObligation|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:stage-canon gmeow:stageObligation gmeow:obligationMandatory ."
+msgstr "gmeow:stage-canon gmeow:stageObligation gmeow:obligationMandatory ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageObligation|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:stage-enrich-authority gmeow:stageObligation gmeow:obligationMandatory ."
+msgstr "gmeow:stage-enrich-authority gmeow:stageObligation gmeow:obligationMandatory ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StageStability|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:stage-canon gmeow:stageStability gmeow:stabilityStablePrefix ."
+msgstr "gmeow:stage-canon gmeow:stageStability gmeow:stabilityStablePrefix ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageStability|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:stage-fetch-live gmeow:stageStability gmeow:stabilityPerTurnVariance ."
+msgstr "gmeow:stage-fetch-live gmeow:stageStability gmeow:stabilityPerTurnVariance ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StageOutputFamily|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:stage-export-yaml-ld gmeow:stageOutputFamily gmeow:outputRuntimeProjection ."
+msgstr "gmeow:stage-export-yaml-ld gmeow:stageOutputFamily gmeow:outputRuntimeProjection ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageOutputFamily|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:stage-gts-sink gmeow:stageOutputFamily gmeow:outputGenerated ."
+msgstr "gmeow:stage-gts-sink gmeow:stageOutputFamily gmeow:outputGenerated ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/outputGenerated|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:stage-parse-sources gmeow:stageOutputFamily gmeow:outputGenerated ."
+msgstr "gmeow:stage-parse-sources gmeow:stageOutputFamily gmeow:outputGenerated ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/outputRuntimeProjection|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:stage-export-okf gmeow:stageOutputFamily gmeow:outputRuntimeProjection ."
+msgstr "gmeow:stage-export-okf gmeow:stageOutputFamily gmeow:outputRuntimeProjection ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StageCacheDisposition|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:stage-snapshot gmeow:stageCacheDisposition gmeow:cacheRecomputeAggregate ."
+msgstr "gmeow:stage-snapshot gmeow:stageCacheDisposition gmeow:cacheRecomputeAggregate ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageCacheDisposition|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:stage-mappings gmeow:stageCacheDisposition gmeow:cachePersistentContribution ."
+msgstr "gmeow:stage-mappings gmeow:stageCacheDisposition gmeow:cachePersistentContribution ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StageBudget|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:budget-enrich a gmeow:StageBudget ; gmeow:budgetDeadline \"PT30S\"^^xsd:duration ; gmeow:budgetMaxSteps 1000 ."
+msgstr "gmeow:budget-enrich a gmeow:StageBudget ; gmeow:budgetDeadline \"PT30S\"^^xsd:duration ; gmeow:budgetMaxSteps 1000 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasStageBudget|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:stage-enrich gmeow:hasStageBudget gmeow:budget-enrich ."
+msgstr "gmeow:stage-enrich gmeow:hasStageBudget gmeow:budget-enrich ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/budgetDeadline|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:budget-enrich gmeow:budgetDeadline \"PT30S\"^^xsd:duration ."
+msgstr "gmeow:budget-enrich gmeow:budgetDeadline \"PT30S\"^^xsd:duration ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/budgetMaxSteps|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:budget-enrich gmeow:budgetMaxSteps 1000 ."
+msgstr "gmeow:budget-enrich gmeow:budgetMaxSteps 1000 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/budgetMaxAnswers|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:budget-enrich gmeow:budgetMaxAnswers 50 ."
+msgstr "gmeow:budget-enrich gmeow:budgetMaxAnswers 50 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/budgetMaxInputBytes|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:budget-enrich gmeow:budgetMaxInputBytes 1048576 ."
+msgstr "gmeow:budget-enrich gmeow:budgetMaxInputBytes 1048576 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PipelineRun|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:run-2026-08-05 a gmeow:PipelineRun ; gmeow:hasStageReceipt gmeow:receipt-canon ."
+msgstr "gmeow:run-2026-08-05 a gmeow:PipelineRun ; gmeow:hasStageReceipt gmeow:receipt-canon ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StageReceipt|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:receipt-canon a gmeow:StageReceipt ; gmeow:receiptOfStage gmeow:stage-canon ; gmeow:receiptDigest \"blake3:1f9c…\" ."
+msgstr "gmeow:receipt-canon a gmeow:StageReceipt ; gmeow:receiptOfStage gmeow:stage-canon ; gmeow:receiptDigest \"blake3:1f9c…\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasStageReceipt|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:run-2026-08-05 gmeow:hasStageReceipt gmeow:receipt-canon ."
+msgstr "gmeow:run-2026-08-05 gmeow:hasStageReceipt gmeow:receipt-canon ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptOfStage|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:receipt-canon gmeow:receiptOfStage gmeow:stage-canon ."
+msgstr "gmeow:receipt-canon gmeow:receiptOfStage gmeow:stage-canon ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptDigest|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:receipt-canon gmeow:receiptDigest \"blake3:1f9c0a…\" ."
+msgstr "gmeow:receipt-canon gmeow:receiptDigest \"blake3:1f9c0a…\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/executesStage|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:exec-annotate-42 gmeow:executesStage gmeow:stage-annotate ."
+msgstr "gmeow:exec-annotate-42 gmeow:executesStage gmeow:stage-annotate ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasStageExecution|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:run-2026-08-05 gmeow:hasStageExecution gmeow:exec-annotate-42 ."
+msgstr "gmeow:run-2026-08-05 gmeow:hasStageExecution gmeow:exec-annotate-42 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptOfExecution|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:receipt-canon gmeow:receiptOfExecution gmeow:exec-canon-42 ."
+msgstr "gmeow:receipt-canon gmeow:receiptOfExecution gmeow:exec-canon-42 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/executesStageFunctionality|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:executesStageFunctionality logic:characterizes gmeow:executesStage ."
+msgstr "gmeow:executesStageFunctionality logic:characterizes gmeow:executesStage ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptOfExecutionFunctionality|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:receiptOfExecutionFunctionality logic:characterizes gmeow:receiptOfExecution ."
+msgstr "gmeow:receiptOfExecutionFunctionality logic:characterizes gmeow:receiptOfExecution ."
