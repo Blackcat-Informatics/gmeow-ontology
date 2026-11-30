@@ -1496,3 +1496,279 @@ msgstr "流水线 N-Quads 写入边界"
 msgctxt "https://blackcatinformatics.ca/gmeow/PipelineNQuadsWriteBoundary|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The operational boundary requiring every N-Quads write and flush to reach its output destination, with any refusal retained."
 msgstr "要求每次 N-Quads 写入和刷新都到达其输出目标、并保留任何拒绝的操作性边界。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/attachesGraph|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Declare a named graph a build stage contributes to the carrier, so the dependency order is derivable and the superset gate can map every output to its producer — and so the scheduler can verify at run time that the stage attaches exactly what it declares (no undeclared or unfulfilled attachment)."
+msgstr "声明某个构建阶段向载体贡献的命名图，使依赖顺序可以推导，超集闸门能够把每个输出映射到其生产者——并使调度器能够在运行时核实该阶段恰好附加其所声明的内容（没有未声明或未履行的附加）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/attachesBlobRep|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Declare a representation-keyed blob a stage folds onto its product's by-reference lane (the diagnostics-nodes run-ledger contribution, the source-span table), so the run-time verification covers it."
+msgstr "声明某个阶段折入其产物“按引用”通道的、以表示为键的 blob（诊断节点的运行账本贡献、源跨度表），使运行时核实能够覆盖它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanoutExtracts|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Declare, as data, the reconstruction rule for a committed generated/ RDF path so the superset gate resolves it without a Rust branch."
+msgstr "把已提交的 generated/ RDF 路径的重建规则声明为数据，使超集闸门无需 Rust 分支即可解析它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-verify-attestation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use this stage after gmeow:stage-reason when the build must bind the complete embedded verification battery to the exact reasoning result and object-level EDB that will ship."
+msgstr "当构建必须把完整的内嵌验证套件绑定到将要发布的确切推理结果和对象级 EDB 时，在 gmeow:stage-reason 之后使用该阶段。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-archive-blobs|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a repo-free consumer must be able to extract a whole generated family out of gmeow.gts as one archive, and when that family has to exist MID-DAG so a later stage — the dictionary trainer, the terminal — can read it instead of closing a cycle against the sink."
+msgstr "当不依赖仓库的消费方必须能够把整个已生成的家族作为一个归档从 gmeow.gts 中提取出来，并且该家族必须存在于 DAG“中段”，使后续阶段（字典训练器、终端）可以读取它而不是对汇点闭合成环时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-medium-dictionaries|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the bundle's compression dictionaries must exist as a mid-DAG product — trained once, measured once, and readable by the terminal and by any consumer of graph/medium-registry — rather than as bytes a writer conjures at emission time."
+msgstr "当包的压缩字典必须作为 DAG 中段的产物存在时使用——训练一次、测量一次，并可被终端和 graph/medium-registry 的任何消费方读取——而不是由写入器在发出时临时凭空造出的字节。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/flowReason|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Declare, on every gmeow:BuildDataFlow edge, why the consumer depends on the producer — byte flow, ordering authority, or resource-cost serialization — so admission keeps the edge for the right reason."
+msgstr "在每条 gmeow:BuildDataFlow 边上声明消费方为何依赖生产者——字节流、顺序权威，或资源成本串行化——使准入出于正确的原因保留该边。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageDisposition|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Record on every gmeow:StageExecution how the attempt ended, so the planner can tell a typed absence apart from a retryable failure apart from a candidate-fatal one."
+msgstr "在每个 gmeow:StageExecution 上记录该次尝试如何结束，使规划器能够区分有类型的缺失、可重试的失败与对候选致命的失败。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageObligation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Declare, per stage, whether the run is invalid without this stage's product (mandatory) or may proceed degraded (degradable)."
+msgstr "按阶段声明：没有该阶段的产物，运行是否无效（必需），还是可以降级继续（可降级）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageStability|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Declare, per stage, whether its output is byte-identical across turns (stable prefix) or per-turn variant, so a prefix-cache-aware order is derivable."
+msgstr "按阶段声明其输出在各轮之间是否逐字节相同（稳定前缀）或逐轮变化，使与前缀缓存相容的顺序可以推导。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StageOutputFamily|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use a Stage Output Family to describe the scope roots of a stage without inferring its role from file names or execution timings."
+msgstr "用阶段输出家族来描述阶段的范围根，而不是从文件名或执行时间推断其角色。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageOutputFamily|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use this property to make scope selection readable from the same authored graph that declares the pipeline."
+msgstr "用该属性使范围选择可以从声明流水线的同一个手写图中读出。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/outputGenerated|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use outputGenerated for a stage whose contribution belongs to the generated output branch."
+msgstr "对其贡献属于生成输出分支的阶段使用 outputGenerated。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/outputRuntimeProjection|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use outputRuntimeProjection for a stage dedicated to runtime presentation output selected by the all scope."
+msgstr "对专用于运行时呈现输出、由 all 范围选取的阶段使用 outputRuntimeProjection。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StageCacheDisposition|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use a Stage Cache Disposition when declaring whether a deterministic stage emits an independently bounded cache contribution or reconstructs a cumulative aggregate from the live DAG frontier."
+msgstr "在声明确定性阶段是发出独立有界的缓存贡献，还是从活动 DAG 前沿重建累积聚合时，使用阶段缓存处置。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageCacheDisposition|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Declare whether an unchanged stage product is an independently bounded reusable contribution or an aggregate cheaper to reconstruct from the live DAG frontier."
+msgstr "声明未变化的阶段产物是独立有界的可复用贡献，还是从活动 DAG 前沿重建成本更低的聚合。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasStageBudget|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Attach a budget to a stage whose resource consumption must be bounded — a deadline, a step/answer count, an input size, or a memory peak."
+msgstr "给资源消耗必须受限的阶段附加预算——期限、步数/答案数、输入大小或内存峰值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasStageReceipt|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Attach every stage's content-addressed receipt to the run so the run is a replayable, byte-comparable record."
+msgstr "把每个阶段按内容寻址的回执附加到运行上，使该运行成为可重放、可逐字节比较的记录。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/executesStage|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Record on every gmeow:StageExecution the gmeow:PipelineStage it enacts, so each occurrence joins to its standing stage in the DAG."
+msgstr "在每个 gmeow:StageExecution 上记录其所执行的 gmeow:PipelineStage，使每次出现都连接到其在 DAG 中的常驻阶段。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasStageExecution|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Attach every gmeow:StageExecution to the gmeow:PipelineRun it occurred in, so the run gathers its occurrences alongside their receipts."
+msgstr "把每个 gmeow:StageExecution 附加到其发生所在的 gmeow:PipelineRun，使该运行把其各次出现与回执汇集在一起。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptOfExecution|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Record on a gmeow:StageReceipt the gmeow:StageExecution it is the receipt of, so the content-addressed record joins to the occurrence's disposition."
+msgstr "在 gmeow:StageReceipt 上记录其所属回执的 gmeow:StageExecution，使按内容寻址的记录连接到该次出现的处置。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/executesStageFunctionality|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the native coherence gate must enforce that gmeow:executesStage names exactly one value; this record is the canonical carrier the gate joins, so the obligation is reasoned rather than restated on a shape surface."
+msgstr "当原生一致性闸门必须强制 gmeow:executesStage 恰好指名一个值时使用；该记录是闸门所连接的规范载体，因此该义务是被推理出来的，而不是在形状表面上重述。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptOfExecutionFunctionality|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the native coherence gate must enforce that gmeow:receiptOfExecution names exactly one value; this record is the canonical carrier the gate joins, so the obligation is reasoned rather than restated on a shape surface."
+msgstr "当原生一致性闸门必须强制 gmeow:receiptOfExecution 恰好指名一个值时使用；该记录是闸门所连接的规范载体，因此该义务是被推理出来的，而不是在形状表面上重述。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/attachesGraph|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do NOT list a graph the stage merely carries forward from an upstream product (that is the upstream's attach, not this stage's — the delta subtracts the assembled input). Do NOT use it for the byte-artifact lane (logical paths) or blob-representation lanes; those are gmeow:attachesBlobRep."
+msgstr "不要列出阶段只是从上游产物沿用下来的图（那是上游的附加，而不是本阶段的——差异会减去已汇集的输入）。不要把它用于字节制品通道（逻辑路径）或 blob 表示通道；那些属于 gmeow:attachesBlobRep。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/attachesBlobRep|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do NOT use it for named graphs (gmeow:attachesGraph) or for the byte-artifact lane; do NOT list a record whose representation and content digest the stage merely carries forward from an upstream (the delta subtracts that identity)."
+msgstr "不要把它用于命名图（gmeow:attachesGraph）或字节制品通道；不要列出其表示和内容摘要只是由该阶段从上游沿用的记录（差异会减去该标识）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanoutExtracts|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do NOT hand-author a row for an opaque / byte-decorated output carried as an inline archive blob member: the carrier emits those \"opaque\"-family rows automatically at build time (one per generated-opaque archive member, derived from the exact member set), so a hand-authored opaque row would double-declare a member and break the opaque bijection."
+msgstr "不要为作为内联归档 blob 成员携带的不透明/字节装饰输出手写一行：载体会在构建时自动发出这些“opaque”家族的行（每个已生成的不透明归档成员一行，由确切的成员集合推导），因此手写的不透明行会重复声明某个成员，并破坏不透明的双射。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-verify-attestation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use this stage as an alternate reasoning pass, an optional smoke test, or a way to validate only a convenient subset of the selected battery."
+msgstr "不要把该阶段用作替代的推理遍、可选的冒烟测试，或只验证所选套件中某个便利子集的手段。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-archive-blobs|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid sourcing a generated member from a committed generated/ file (nothing is flushed until the post-run reconcile returns, so the read would race the write), avoid rendering a member here rather than in its producing leaf, and avoid letting an archive fold empty — a missing producer artifact is a HARD FAIL, not a smaller archive."
+msgstr "避免从已提交的 generated/ 文件中获取已生成成员（在运行后协调返回之前不会刷出任何内容，因此读取会与写入竞争），避免在此处而不是在其生产叶子中渲染成员，也避免让归档折叠为空——缺少生产者制品是“硬性失败”，而不是更小的归档。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-medium-dictionaries|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a corpus selector that reaches this stage's own output (a dictionary trained on itself is a cycle, not a better dictionary), avoid a corpus that resolves to nothing or an archive-backed corpus the split holds nothing out of, and avoid writing the trained bytes to a committed generated/ file — their shipping channel is the segment header, so a second on-disk copy obliges the superset gate to reconstruct bytes the bundle already carries in band."
+msgstr "避免使用会触及本阶段自身输出的语料选择器（在自身上训练的字典是环，而不是更好的字典），避免解析为空的语料，或拆分后没有留出任何数据的归档支持语料，也避免把训练出的字节写入已提交的 generated/ 文件——其发布通道是段头，因此第二份磁盘副本会迫使超集闸门去重建包已经在带内携带的字节。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/flowReason|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do NOT leave an authority-only edge with the default gmeow:flowReasonDataflow (that invites a dataflow reducer to drop it because no bytes flow), and do NOT mint a new reason value — the set is closed at three; a genuinely new reason is a vocabulary change, not an inline addition."
+msgstr "不要让仅有顺序权威的边保持默认的 gmeow:flowReasonDataflow（这会诱使数据流归约器因没有字节流动而丢弃它），也不要新建原因值——该集合封闭为三个；真正新的原因是词汇表变更，而不是内联添加。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageDisposition|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do NOT use it to declare a stage's standing failure policy (that is gmeow:stageObligation on the stage) and do NOT mint a seventh outcome — the disposition set is closed at six."
+msgstr "不要用它来声明阶段的常驻失败策略（那是阶段上的 gmeow:stageObligation），也不要新建第七种结果——处置集合封闭为六个。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageObligation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do NOT conflate it with a per-execution outcome (gmeow:stageDisposition) — obligation is the stage's standing policy, independent of any one run — and do NOT add a third level; the set is closed at two."
+msgstr "不要把它与单次执行的结果（gmeow:stageDisposition）混淆——义务是阶段的常驻策略，与任何一次运行无关——也不要增加第三个层级；该集合封闭为二。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageStability|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do NOT declare gmeow:stabilityStablePrefix for a stage whose output depends on turn-varying input (a live fetch, a timestamp) — a false stable-prefix claim corrupts prefix-cache reuse — and do NOT add a third value."
+msgstr "不要为输出依赖逐轮变化输入（实时获取、时间戳）的阶段声明 gmeow:stabilityStablePrefix——虚假的稳定前缀声明会破坏前缀缓存复用——也不要增加第三个值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StageOutputFamily|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use an output family as a success status, cache policy, effect class or permission to omit a dependency."
+msgstr "不要把输出家族用作成功状态、缓存策略、效应类别，或省略依赖的许可。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageOutputFamily|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not omit this property on an internal stage or use it to erase a required producer from a selected scope."
+msgstr "不要在内部阶段上省略该属性，也不要用它从所选范围中抹去必需的生产者。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/outputGenerated|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not infer a committed file path or successful artifact publication from this family value."
+msgstr "不要从该家族值推断已提交的文件路径或成功的制品发布。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/outputRuntimeProjection|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not treat this value as a promise that the stage can never occur in a committed producer closure."
+msgstr "不要把该值当作该阶段永远不会出现在已提交的生产者闭包中的承诺。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StageCacheDisposition|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use a Stage Cache Disposition to suppress an expensive stage, relax one of its outputs, or substitute a weaker computation on a cache miss."
+msgstr "不要用阶段缓存处置来抑制昂贵的阶段、放宽其某个输出，或在缓存未命中时代之以较弱的计算。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageCacheDisposition|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use this declaration to weaken, omit, or substitute a stage; it controls persistence only, and a miss or recompute disposition still executes the exact stage."
+msgstr "不要用该声明来削弱、省略或替换阶段；它只控制持久化，缓存未命中或重新计算的处置仍会执行该确切阶段。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasStageBudget|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do NOT scatter the individual budget literals directly on the stage — group them in one gmeow:StageBudget record so the whole budget is addressable — and do NOT use it to model the exclusive-resource conflict lane (that is gmeow:requiresResource)."
+msgstr "不要把各个预算字面量直接散落在阶段上——把它们归入单个 gmeow:StageBudget 记录，使整个预算可寻址——也不要用它来建模独占资源冲突通道（那是 gmeow:requiresResource）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasStageReceipt|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do NOT rely on receipt ASSERTION order for meaning — the serialized order is TOPOLOGICAL, derived from the DAG, not the order triples happen to be written — and do NOT put run-level state on the standing gmeow:Pipeline plan."
+msgstr "不要依赖回执“断言”的顺序来表达含义——序列化顺序是“拓扑”的，由 DAG 推导，而不是三元组碰巧被写下的顺序——也不要把运行级状态放在常驻的 gmeow:Pipeline 计划上。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/executesStage|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do NOT use it to gather a run's executions (that is gmeow:hasStageExecution on the gmeow:PipelineRun) and do NOT point it at a gmeow:StageReceipt or gmeow:PipelineRun — its range is the standing gmeow:PipelineStage."
+msgstr "不要用它来汇集某次运行的各次执行（那是 gmeow:PipelineRun 上的 gmeow:hasStageExecution），也不要让它指向 gmeow:StageReceipt 或 gmeow:PipelineRun——其值域是常驻的 gmeow:PipelineStage。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasStageExecution|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do NOT put executions on the standing gmeow:Pipeline plan (a run is one enactment) and do NOT conflate it with gmeow:hasStageReceipt — an execution is the occurrence, a receipt is its content-addressed record."
+msgstr "不要把执行放在常驻的 gmeow:Pipeline 计划上（一次运行就是一次具体实施），也不要把它与 gmeow:hasStageReceipt 混淆——执行是出现本身，回执是其按内容寻址的记录。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptOfExecution|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do NOT use it in place of gmeow:receiptOfStage (which anchors the receipt to the standing stage for topological ordering) — a receipt carries both its stage AND its execution."
+msgstr "不要用它代替 gmeow:receiptOfStage（后者把回执锚定到常驻阶段以便拓扑排序）——回执同时携带其阶段“和”其执行。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/executesStageFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
+msgstr "当第二个值会使记录含混时，避免使用该记录——应撤回该断言而不是削弱它，并且绝不把它作为手写形状镜像出来。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptOfExecutionFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
+msgstr "当第二个值会使记录含混时，避免使用该记录——应撤回该断言而不是削弱它，并且绝不把它作为手写形状镜像出来。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/attachesGraph|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert one gmeow:attachesGraph per named-graph IRI the stage's run adds beyond its inputs, matching the Rust impl's attaches_graphs(). Capture the set empirically from a full run's attach delta; a mismatch HARD-fails at load (AttachDeclMismatch) or at run time (AttachDrift)."
+msgstr "为阶段的运行在其输入之外新增的每个命名图 IRI 断言一个 gmeow:attachesGraph，与 Rust 实现的 attaches_graphs() 一致。根据一次完整运行的附加差异凭经验获取该集合；不一致会在加载时（AttachDeclMismatch）或运行时（AttachDrift）硬性失败。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/attachesBlobRep|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert one gmeow:attachesBlobRep per representation label under which the stage adds a content-distinct record beyond its inputs, matching attaches_blob_reps(); captured empirically from a full run's blob-rep delta."
+msgstr "为阶段在其输入之外新增内容相异记录所用的每个表示标签断言一个 gmeow:attachesBlobRep，与 attaches_blob_reps() 一致；根据一次完整运行的 blob 表示差异凭经验获取。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanoutExtracts|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Add one gmeow:FanoutExtraction per named-graph-carried committed path (exact) or path family (prefix); the gate proves the rows are a bijection over the bundle's fanout/EDOAL reconstruction graphs."
+msgstr "为每个由命名图承载的已提交路径（精确）或路径家族（前缀）添加一个 gmeow:FanoutExtraction；闸门证明这些行构成包的 fanout/EDOAL 重建图上的双射。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-verify-attestation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Consume the source, statement, compiled-logic, and typed reason products; evaluate every embedded query; then emit the normalized graph/verify receipt and diagnostics:nodes contribution without constructing another closure."
+msgstr "消费源、语句、已编译逻辑和有类型推理产物；对每条内嵌查询求值；然后发出规范化的 graph/verify 回执和 diagnostics:nodes 贡献，而不构造另一个闭包。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-archive-blobs|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the producing leaf on gmeow:dataflowConsumes, read its product in memory, and attach the tarred result under its own gmeow:attachesBlobRep lane; a rep is the unit a gmeow:CompressionDictionary primes, so give a family its own lane when it is meant to be primed or extracted on its own."
+msgstr "在 gmeow:dataflowConsumes 上声明生产叶子，在内存中读取其产物，并把打包后的结果附加到其自己的 gmeow:attachesBlobRep 通道下；表示是 gmeow:CompressionDictionary 所预置的单元，因此当某个家族要被单独预置或提取时，应给它自己的通道。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-medium-dictionaries|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Let its gmeow:dataflowConsumes edges follow from the shipped corpora rather than picking them: an archive-rep selector implies gmeow:stage-archive-blobs, a sink-folded corpus implies its producing stage, and a named-graph or generated-path selector implies the assembled carrier. Read its product from graph/medium-registry and compare each gmeow:measuredCorpusDigest against the committed sweep evidence before trusting any number taken from it."
+msgstr "让其 gmeow:dataflowConsumes 边由所发布的语料推出，而不是自行挑选：归档表示选择器蕴含 gmeow:stage-archive-blobs，折入汇点的语料蕴含其生产阶段，命名图或生成路径选择器蕴含已汇集的载体。从 graph/medium-registry 读取其产物，并在信任由它得出的任何数字之前，把每个 gmeow:measuredCorpusDigest 与已提交的扫描证据比对。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/flowReason|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert exactly one gmeow:flowReason per edge from {gmeow:flowReasonDataflow, gmeow:flowReasonAuthority, gmeow:flowReasonCost}; an authority edge (gmeow:flowReasonAuthority) is a first-class ordering constraint gmeow:RuntimeDagAdmissionConstraint requires be satisfied on a preceding path."
+msgstr "为每条边从 {gmeow:flowReasonDataflow, gmeow:flowReasonAuthority, gmeow:flowReasonCost} 中断言恰好一个 gmeow:flowReason；权威边（gmeow:flowReasonAuthority）是一等的顺序约束，gmeow:RuntimeDagAdmissionConstraint 要求在先行路径上得到满足。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageDisposition|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert exactly one gmeow:stageDisposition per execution from the closed six; gmeow:dispositionTypedAbsence marks a stage that RAN and produced an explicit typed 'nothing', linking its reason individual — not a stage that failed."
+msgstr "为每次执行从封闭的六个值中断言恰好一个 gmeow:stageDisposition；gmeow:dispositionTypedAbsence 标记“已运行”并产生明确的有类型“无”的阶段，并链接其原因个体——而不是失败的阶段。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageObligation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert exactly one gmeow:stageObligation per stage; combined with a run's gmeow:dispositionTypedAbsence or a failure disposition, it decides whether the run stands or fails."
+msgstr "为每个阶段断言恰好一个 gmeow:stageObligation；与运行的 gmeow:dispositionTypedAbsence 或失败处置相结合，它决定该运行成立还是失败。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageStability|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert exactly one gmeow:stageStability per stage; gmeow:stabilityStablePrefix means byte-identical across turns, the precondition a prefix-cache ordering relies on."
+msgstr "为每个阶段断言恰好一个 gmeow:stageStability；gmeow:stabilityStablePrefix 表示各轮之间逐字节相同，这是前缀缓存排序所依赖的前提。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StageOutputFamily|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare exactly one allowed family for each pipeline stage. Admit its implementation identity and family before filtering, then retain the complete producer closure."
+msgstr "为每个流水线阶段声明恰好一个允许的家族。在过滤之前准入其实现标识和家族，然后保留完整的生产者闭包。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageOutputFamily|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set outputGenerated or outputRuntimeProjection on every stage. Select generated roots for the committed scope and all roots for the all scope, retaining their transitive dataflowConsumes producers."
+msgstr "在每个阶段上设置 outputGenerated 或 outputRuntimeProjection。为已提交范围选取生成根，为 all 范围选取所有根，并保留其传递的 dataflowConsumes 生产者。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/outputGenerated|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare this value explicitly and keep the executable family identical. Retain every declared upstream producer when deriving the committed scope."
+msgstr "显式声明该值，并保持可执行家族与之相同。在推导已提交范围时保留每个已声明的上游生产者。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/outputRuntimeProjection|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare this value explicitly, admit agreement with the selected executable registry and retain the stage whenever a selected root transitively consumes it."
+msgstr "显式声明该值，准入其与所选可执行注册表的一致，并且只要某个所选根传递地消费该阶段，就保留它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StageCacheDisposition|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Choose exactly one declared individual for every gmeow:PipelineStage and keep the RDF declaration identical to the executable Stage registry disposition checked at admission."
+msgstr "为每个 gmeow:PipelineStage 选择恰好一个已声明的个体，并使 RDF 声明与准入时检查的可执行阶段注册表处置保持一致。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageCacheDisposition|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert exactly one value on every pipeline stage and keep the executable Stage twin identical; the DAG loader rejects a missing, unknown, multiple, or divergent declaration before execution."
+msgstr "在每个流水线阶段上断言恰好一个值，并保持可执行阶段孪生一致；DAG 加载器会在执行之前拒绝缺失、未知、多重或不一致的声明。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasStageBudget|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one gmeow:StageBudget per budgeted stage, set the ceilings that apply, and link it with gmeow:hasStageBudget; an unset ceiling means unbounded on that axis."
+msgstr "为每个有预算的阶段创建一个 gmeow:StageBudget，设置适用的上限，并用 gmeow:hasStageBudget 链接它；未设置的上限表示在该轴上无界。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasStageReceipt|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one gmeow:StageReceipt per stage execution with its gmeow:receiptDigest and gmeow:receiptOfStage, and gather them on the gmeow:PipelineRun with gmeow:hasStageReceipt; serialize them in topological order of gmeow:receiptOfStage."
+msgstr "为每次阶段执行创建一个带有 gmeow:receiptDigest 和 gmeow:receiptOfStage 的 gmeow:StageReceipt，并用 gmeow:hasStageReceipt 把它们汇集到 gmeow:PipelineRun 上；按 gmeow:receiptOfStage 的拓扑顺序序列化它们。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/executesStage|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert exactly one gmeow:executesStage per gmeow:StageExecution naming the stage it ran; combined with gmeow:hasStageExecution on the run it links occurrence, run, and standing stage."
+msgstr "为每个 gmeow:StageExecution 断言恰好一个 gmeow:executesStage，指名其所运行的阶段；与运行上的 gmeow:hasStageExecution 相结合，它把该次出现、该次运行和常驻阶段连接起来。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasStageExecution|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one gmeow:StageExecution per stage attempt (with its gmeow:executesStage and gmeow:stageDisposition) and gather them on the gmeow:PipelineRun with gmeow:hasStageExecution."
+msgstr "为每次阶段尝试创建一个 gmeow:StageExecution（带有其 gmeow:executesStage 和 gmeow:stageDisposition），并用 gmeow:hasStageExecution 把它们汇集到 gmeow:PipelineRun 上。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptOfExecution|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert exactly one gmeow:receiptOfExecution per receipt naming the execution it records, alongside gmeow:receiptOfStage and gmeow:receiptDigest."
+msgstr "为每个回执断言恰好一个 gmeow:receiptOfExecution，指名其所记录的执行，并与 gmeow:receiptOfStage 和 gmeow:receiptDigest 并列。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/executesStageFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read together with logic:characteristicSort: the pair (logic:characterizes gmeow:executesStage, logic:characteristicSort logic:functionalProperty) is the whole obligation, and the OWL grounding view projects OWL FunctionalProperty from it."
+msgstr "与 logic:characteristicSort 一并阅读：序对（logic:characterizes gmeow:executesStage，logic:characteristicSort logic:functionalProperty）就是全部义务，OWL 奠基视图据此投影出 OWL FunctionalProperty。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptOfExecutionFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read together with logic:characteristicSort: the pair (logic:characterizes gmeow:receiptOfExecution, logic:characteristicSort logic:functionalProperty) is the whole obligation, and the OWL grounding view projects OWL FunctionalProperty from it."
+msgstr "与 logic:characteristicSort 一并阅读：序对（logic:characterizes gmeow:receiptOfExecution，logic:characteristicSort logic:functionalProperty）就是全部义务，OWL 奠基视图据此投影出 OWL FunctionalProperty。"
