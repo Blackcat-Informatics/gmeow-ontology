@@ -40,3 +40,207 @@ msgstr "gmeow:conceptHoldsForFunctionality logic:characterizes gmeow:conceptHold
 msgctxt "https://blackcatinformatics.ca/gmeow/conceptHoldsForFunctionality|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Scope: this record carries ONE integrity obligation about gmeow:conceptHoldsFor and nothing else. It is not a definition of gmeow:conceptHoldsFor (that lives on the term itself), not a shape, and not a second place to state the term's meaning — retire the record rather than broaden it."
 msgstr "范围：该记录仅承载关于 gmeow:conceptHoldsFor 的一项完整性义务，别无其他。它不是 gmeow:conceptHoldsFor 的定义（定义位于术语自身），不是形状，也不是重述该术语含义的第二处位置——应撤回该记录而非扩大其范围。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Concept|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Concept"
+msgstr "概念"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConceptCategorization|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Concept Categorization"
+msgstr "概念归类"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConceptTenure|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Concept Tenure"
+msgstr "概念存续期"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/composedOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "composed of"
+msgstr "由…组成"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conceptHoldsFor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "concept holds for"
+msgstr "概念适用于"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/instanceOfConcept|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "instance of concept"
+msgstr "概念的实例"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/subsumes|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "subsumes"
+msgstr "涵盖"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/typicality|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "typicality"
+msgstr "典型性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/concepts|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Concepts Module"
+msgstr "GMEOW 概念模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Concept|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A category, schema, or abstraction held by an agent — a socially sustained cognitive representation. This is NOT the gUFO universal (which belongs to the gufo meta-level); a gmeow:Concept is a representational object sustained by agent usage and standpoint-indexed categorization claims."
+msgstr "智能体所持有的类别、模式或抽象——一种由社会维持的认知表征。它不是 gUFO 的共相（共相属于 gufo 元层）；gmeow:Concept 是由智能体的使用和按立场索引的归类主张所维持的表征对象。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConceptCategorization|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A standpoint-indexed claim that an entity is categorized under a concept — the reified form of gmeow:instanceOfConcept. The vantage is the agent or standpoint making the categorization; the observedFeature is the categorized entity; the observationResult is the gmeow:Concept. Typicality, confidence, and accordingTo are reused from the standpoint and provenance layers."
+msgstr "一项按立场索引的主张，说明某实体被归入某个概念——gmeow:instanceOfConcept 的具体化形式。立场是作出归类的智能体或观点；observedFeature 是被归类的实体；observationResult 是 gmeow:Concept。典型性、置信度和 accordingTo 复用自立场层和来源层。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConceptTenure|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The reified, time-scoped fact that a concept had a particular intension over an interval — conceptual change made first-class. When an agent community revises the definition or applicability of a concept, the old intension is retained as a closed tenure suppressed with gmeow:displayable false, never deleted (Principle 10). Carries its scope via gmeow:duringInterval (temporal module) and links to the concept via gmeow:conceptHoldsFor."
+msgstr "具体化的、限定时间的事实：某概念在某个区间内具有特定的内涵——使概念变化成为一等对象。当智能体群体修订概念的定义或适用范围时，旧的内涵作为已关闭的存续期保留，并以 gmeow:displayable false 压制，绝不删除（原则 10）。它通过 gmeow:duringInterval（时间模块）携带其范围，并通过 gmeow:conceptHoldsFor 链接到概念。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/composedOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A compound concept is composed of one or more constituent concepts. Non-functional: a compound may have several decomposition schemes that coexist (Principle 9)."
+msgstr "复合概念由一个或多个组成概念构成。非函数性：复合概念可以有多个并存的分解方案（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conceptHoldsFor|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a gmeow:ConceptTenure to the gmeow:Concept whose intension it time-scopes. Functional: one tenure records the intension of exactly one concept; a concept may have many tenures over time."
+msgstr "把 gmeow:ConceptTenure 关联到它为其内涵限定时间的 gmeow:Concept。函数性：一个存续期记录恰好一个概念的内涵；一个概念随时间可以有多个存续期。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/instanceOfConcept|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A flat shortcut asserting that an entity is categorized under a concept — the cheap 80% surface paired with the reified gmeow:ConceptCategorization claim. Non-functional: an entity may instantiate many concepts, and competing categorizations coexist (Principle 9)."
+msgstr "一个扁平的捷径，断言某实体被归入某个概念——与具体化的 gmeow:ConceptCategorization 主张配对的、成本低廉的 80% 表面。非函数性：一个实体可以实例化多个概念，相互竞争的归类并存（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/subsumes|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A broader concept subsumes a narrower concept. Non-functional, not transitive at the core: a concept hierarchy may be polyhierarchical and source-specific, and any transitive closure is computed by the solver layer (Principle 12). The bridge to skos:broader is authored in the mapping DSL, not as an OWL axiom."
+msgstr "较宽的概念涵盖较窄的概念。非函数性，在核心层不具传递性：概念层级可以是多层级且因来源而异，任何传递闭包都由求解器层计算（原则 12）。到 skos:broader 的桥接在映射 DSL 中编写，而不是作为 OWL 公理。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/typicality|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A graded degree of membership in [0,1] for a prototype-theoretic concept, attached to a reified gmeow:ConceptCategorization. Non-functional: multiple sources may report typicality, and those reports coexist (Principle 9). Solver-layer prototype-theoretic typicality; it is not a reasoner entailment."
+msgstr "对原型理论概念的、取值于 [0,1] 的分级隶属度，附于具体化的 gmeow:ConceptCategorization 上。非函数性：多个来源可以报告典型性，这些报告并存（原则 9）。是求解器层的原型理论典型性；它不是推理机的蕴涵结论。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/concepts|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Concepts Module — categories, schemas, and abstractions held by agents; vantage-indexed categorization; graded membership; concept structure; and conceptual change."
+msgstr "GMEOW 概念模块——智能体所持有的类别、模式和抽象；按立场索引的归类；分级隶属；概念结构；以及概念变化。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Concept|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The distinction from gufo:Universal is explicit: GMEOW Concepts live in the domain of socially sustained representations, not in the foundational ontology layer."
+msgstr "与 gufo:Universal 的区别是明确的：GMEOW 概念属于由社会维持的表征领域，而不属于基础本体层。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Concept|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to model a category, schema, frame, or abstraction that agents hold and apply to entities, when the concept itself — its intension, structure, change over time, or standpoint-indexed application — matters."
+msgstr "用于为智能体所持有并应用于实体的类别、模式、框架或抽象建模，当概念本身——其内涵、结构、随时间的变化或按立场索引的应用——重要时。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConceptCategorization|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a categorization is perspectival, graded, time-scoped, or must carry provenance — the promotion target from the flat gmeow:instanceOfConcept shortcut."
+msgstr "当归类具有视角性、分级、限定时间或必须携带来源时使用——是从扁平捷径 gmeow:instanceOfConcept 提升的目标。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConceptTenure|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the change of a concept's intension, usage, or applicability over time is itself the fact of interest — conceptual drift, definition revision, or paradigm shift."
+msgstr "当概念的内涵、用法或适用范围随时间的变化本身就是关注的事实时使用——概念漂移、定义修订或范式转换。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/composedOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to model the internal structure of a compound concept — the concepts it is built from."
+msgstr "用于为复合概念的内部结构建模——即构成它的各概念。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conceptHoldsFor|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind a ConceptTenure to the concept whose intension was held over the interval."
+msgstr "用于把 ConceptTenure 绑定到其内涵在该区间内成立的概念。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/instanceOfConcept|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the common case where an entity is simply categorized under a concept and no vantage, typicality, or temporal scope needs to be first-class."
+msgstr "用于常见情形：实体仅仅被归入某个概念，而不需要立场、典型性或时间范围成为一等对象。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/subsumes|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to assert a broader/narrower relation between two gmeow:Concept individuals when the concept structure itself is being modelled."
+msgstr "当概念结构本身正被建模时，用于在两个 gmeow:Concept 个体之间断言较宽/较窄关系。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/typicality|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record graded membership of an entity under a prototype-theoretic concept when the degree itself is first-class."
+msgstr "当程度本身是一等对象时，用于记录实体对原型理论概念的分级隶属。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Concept|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it as a gufo:Universal replacement (the gUFO universal is meta-level); avoid asserting one concept as the privileged or primary category for an entity when competing categorizations coexist (Principle 9)."
+msgstr "避免把它用作 gufo:Universal 的替代品（gUFO 共相属于元层）；当相互竞争的归类并存时，避免把某个概念断言为实体的特权类别或主要类别（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConceptCategorization|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the flat case where an entity is simply under a concept with no need for vantage or typicality; do not mint both a flat shortcut and a reified claim for the same holding without reason (Principle 4)."
+msgstr "避免用于扁平情形：实体仅仅属于某个概念，而无需立场或典型性；没有理由时，不要为同一归属既创建扁平捷径又创建具体化主张（原则 4）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConceptTenure|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for timeless concept hierarchies and for the lightweight case where a bare categorization claim with validFrom/validUntil suffices; reify on demand (Principle 4)."
+msgstr "避免用于无时间性的概念层级，以及带有 validFrom/validUntil 的简单归类主张就已足够的轻量情形；按需具体化（原则 4）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/composedOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for class-level mereological parts of physical objects (use gmeow:hasPart / domain-specific component relations) and avoid asserting a single privileged decomposition when several are valid."
+msgstr "避免用于物理对象的类级部分整体关系（请用 gmeow:hasPart / 领域专用的组成关系），也避免在多种分解都有效时断言单一的特权分解。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conceptHoldsFor|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it outside a ConceptTenure; for the categorization link use gmeow:observedFeature / gmeow:observationResult."
+msgstr "避免在 ConceptTenure 之外使用；归类链接请使用 gmeow:observedFeature / gmeow:observationResult。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/instanceOfConcept|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid when the categorization is contested, standpoint-indexed, graded, or time-scoped — promote to gmeow:ConceptCategorization instead (Principle 4)."
+msgstr "当归类有争议、按立场索引、分级或限定时间时避免使用——应改为提升为 gmeow:ConceptCategorization（原则 4）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/subsumes|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid declaring it transitive in OWL (transitive closure is solver work) and avoid asserting skos:broader as an axiom here; the skos mapping lives in the mapping DSL."
+msgstr "避免在 OWL 中把它声明为传递的（传递闭包是求解器的工作），也避免在此把 skos:broader 断言为公理；skos 映射位于映射 DSL 中。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/typicality|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid on the flat gmeow:instanceOfConcept shortcut (promote to a ConceptCategorization first) and avoid conflating it with gmeow:confidence (our certainty about the claim) or gmeow:claimModality (the standpoint's qualitative stance)."
+msgstr "避免用在扁平捷径 gmeow:instanceOfConcept 上（应先提升为 ConceptCategorization），也避免把它与 gmeow:confidence（我们对主张的确定程度）或 gmeow:claimModality（立场的定性态度）混淆。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Concept|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the concept as a gmeow:SocialObject, link entities via gmeow:instanceOfConcept for the flat case, and promote to a gmeow:ConceptCategorization when vantage, typicality, temporal scope, or provenance must be explicit."
+msgstr "把概念创建为 gmeow:SocialObject，对扁平情形通过 gmeow:instanceOfConcept 链接实体，当立场、典型性、时间范围或来源必须明确时，再提升为 gmeow:ConceptCategorization。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConceptCategorization|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one ConceptCategorization per (vantage, entity, concept) tuple; bind the entity via gmeow:observedFeature and the concept via gmeow:observationResult; add gmeow:typicality for graded membership and gmeow:accordingTo / gmeow:confidence from the statement/provenance layers."
+msgstr "为每个（立场，实体，概念）三元组创建一个 ConceptCategorization；通过 gmeow:observedFeature 绑定实体，通过 gmeow:observationResult 绑定概念；对分级隶属添加 gmeow:typicality，并添加来自语句层/来源层的 gmeow:accordingTo / gmeow:confidence。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConceptTenure|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one ConceptTenure per concept-intension interval; bind the concept with gmeow:conceptHoldsFor and the interval with gmeow:duringInterval. On revision, close the interval with gmeow:endedAtTime and set gmeow:displayable false on the tenure; mint a new tenure for the revised intension."
+msgstr "为每个概念内涵区间创建一个 ConceptTenure；通过 gmeow:conceptHoldsFor 绑定概念，通过 gmeow:duringInterval 绑定区间。修订时，用 gmeow:endedAtTime 关闭该区间，并在该存续期上设置 gmeow:displayable false；为修订后的内涵创建新的存续期。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/composedOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the compound concept at each constituent concept; treat each decomposition scheme as a separate set of claims when they coexist."
+msgstr "让复合概念指向每个组成概念；当多个分解方案并存时，把每个分解方案视为独立的一组主张。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conceptHoldsFor|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly once per ConceptTenure, pairing it with gmeow:duringInterval."
+msgstr "每个 ConceptTenure 恰好设置一次，并与 gmeow:duringInterval 配对。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/instanceOfConcept|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the entity at a gmeow:Concept; for a graded or perspectival claim, mint a gmeow:ConceptCategorization with gmeow:vantage, gmeow:observedFeature, gmeow:observationResult, and optional gmeow:typicality."
+msgstr "让实体指向 gmeow:Concept；对分级或有视角的主张，创建带有 gmeow:vantage、gmeow:observedFeature、gmeow:observationResult 以及可选 gmeow:typicality 的 gmeow:ConceptCategorization。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/subsumes|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the broader concept at the narrower concept; for SKOS exports, rely on the mapping projection."
+msgstr "让较宽的概念指向较窄的概念；对于 SKOS 导出，依靠映射投影。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/typicality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one or more xsd:decimal values in [0,1] to a gmeow:ConceptCategorization; pair with gmeow:claimModality on the linked StandpointClaim for qualitative categorization stance."
+msgstr "给 gmeow:ConceptCategorization 附加一个或多个取值于 [0,1] 的 xsd:decimal 值；与关联的 StandpointClaim 上的 gmeow:claimModality 配对，以表示定性的归类态度。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Concept|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:mammal a gmeow:Concept ; rdfs:label \"mammal\"@en ."
+msgstr "ex:mammal a gmeow:Concept ; rdfs:label \"mammal\"@en ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConceptCategorization|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:whaleCategorization a gmeow:ConceptCategorization ; gmeow:vantage ex:marineBiologist ; gmeow:observedFeature ex:whale ; gmeow:observationResult ex:mammal ; gmeow:typicality \"0.95\"^^xsd:decimal ."
+msgstr "ex:whaleCategorization a gmeow:ConceptCategorization ; gmeow:vantage ex:marineBiologist ; gmeow:observedFeature ex:whale ; gmeow:observationResult ex:mammal ; gmeow:typicality \"0.95\"^^xsd:decimal ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConceptTenure|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:mammalTenure a gmeow:ConceptTenure ; gmeow:conceptHoldsFor ex:mammal ; gmeow:duringInterval ex:preDnaEra ."
+msgstr "ex:mammalTenure a gmeow:ConceptTenure ; gmeow:conceptHoldsFor ex:mammal ; gmeow:duringInterval ex:preDnaEra ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/composedOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:internalCombustionEngine gmeow:composedOf ex:piston , ex:cylinder ."
+msgstr "ex:internalCombustionEngine gmeow:composedOf ex:piston , ex:cylinder ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conceptHoldsFor|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:mammalTenure gmeow:conceptHoldsFor ex:mammal ."
+msgstr "ex:mammalTenure gmeow:conceptHoldsFor ex:mammal ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/instanceOfConcept|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:whale gmeow:instanceOfConcept ex:mammal ."
+msgstr "ex:whale gmeow:instanceOfConcept ex:mammal ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/subsumes|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:animal gmeow:subsumes ex:mammal ."
+msgstr "ex:animal gmeow:subsumes ex:mammal ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/typicality|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:whaleCategorization gmeow:typicality \"0.95\"^^xsd:decimal ."
+msgstr "ex:whaleCategorization gmeow:typicality \"0.95\"^^xsd:decimal ."

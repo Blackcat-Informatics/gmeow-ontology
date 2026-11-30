@@ -40,3 +40,207 @@ msgstr "gmeow:conceptHoldsForFunctionality logic:characterizes gmeow:conceptHold
 msgctxt "https://blackcatinformatics.ca/gmeow/conceptHoldsForFunctionality|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Scope: this record carries ONE integrity obligation about gmeow:conceptHoldsFor and nothing else. It is not a definition of gmeow:conceptHoldsFor (that lives on the term itself), not a shape, and not a second place to state the term's meaning — retire the record rather than broaden it."
 msgstr "Portée : cet enregistrement porte UNE seule obligation d'intégrité au sujet de gmeow:conceptHoldsFor, et rien d'autre. Ce n'est pas une définition de gmeow:conceptHoldsFor (celle-ci figure sur le terme lui-même), ni une forme, ni un second endroit où énoncer le sens du terme — retirez l'enregistrement plutôt que de l'élargir."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Concept|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Concept"
+msgstr "Concept"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConceptCategorization|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Concept Categorization"
+msgstr "Catégorisation de concept"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConceptTenure|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Concept Tenure"
+msgstr "Tenure de concept"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/composedOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "composed of"
+msgstr "composé de"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conceptHoldsFor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "concept holds for"
+msgstr "le concept vaut pour"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/instanceOfConcept|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "instance of concept"
+msgstr "instance du concept"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/subsumes|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "subsumes"
+msgstr "subsume"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/typicality|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "typicality"
+msgstr "typicalité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/concepts|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Concepts Module"
+msgstr "Module Concepts GMEOW"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Concept|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A category, schema, or abstraction held by an agent — a socially sustained cognitive representation. This is NOT the gUFO universal (which belongs to the gufo meta-level); a gmeow:Concept is a representational object sustained by agent usage and standpoint-indexed categorization claims."
+msgstr "Une catégorie, un schéma ou une abstraction détenus par un agent — une représentation cognitive socialement entretenue. Ce n’est PAS l’universel gUFO (qui relève du méta-niveau gufo) ; un gmeow:Concept est un objet représentationnel entretenu par l’usage des agents et par des affirmations de catégorisation indexées par point de vue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConceptCategorization|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A standpoint-indexed claim that an entity is categorized under a concept — the reified form of gmeow:instanceOfConcept. The vantage is the agent or standpoint making the categorization; the observedFeature is the categorized entity; the observationResult is the gmeow:Concept. Typicality, confidence, and accordingTo are reused from the standpoint and provenance layers."
+msgstr "Une affirmation indexée par point de vue selon laquelle une entité est catégorisée sous un concept — la forme réifiée de gmeow:instanceOfConcept. Le point de vue est l’agent ou le point de vue qui catégorise ; l’observedFeature est l’entité catégorisée ; l’observationResult est le gmeow:Concept. La typicalité, la confiance et accordingTo sont repris des couches de point de vue et de provenance."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConceptTenure|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The reified, time-scoped fact that a concept had a particular intension over an interval — conceptual change made first-class. When an agent community revises the definition or applicability of a concept, the old intension is retained as a closed tenure suppressed with gmeow:displayable false, never deleted (Principle 10). Carries its scope via gmeow:duringInterval (temporal module) and links to the concept via gmeow:conceptHoldsFor."
+msgstr "Le fait réifié et borné dans le temps qu’un concept a eu une intension particulière sur un intervalle — le changement conceptuel rendu de premier rang. Lorsqu’une communauté d’agents révise la définition ou l’applicabilité d’un concept, l’ancienne intension est conservée comme tenure close, supprimée par gmeow:displayable false, jamais effacée (Principe 10). Elle porte sa portée par gmeow:duringInterval (module temporel) et se lie au concept par gmeow:conceptHoldsFor."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/composedOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A compound concept is composed of one or more constituent concepts. Non-functional: a compound may have several decomposition schemes that coexist (Principle 9)."
+msgstr "Un concept composé est constitué d’un ou de plusieurs concepts constituants. Non fonctionnelle : un composé peut avoir plusieurs schémas de décomposition qui coexistent (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conceptHoldsFor|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a gmeow:ConceptTenure to the gmeow:Concept whose intension it time-scopes. Functional: one tenure records the intension of exactly one concept; a concept may have many tenures over time."
+msgstr "Relie une gmeow:ConceptTenure au gmeow:Concept dont elle borne l’intension dans le temps. Fonctionnelle : une tenure consigne l’intension d’exactement un concept ; un concept peut avoir plusieurs tenures au fil du temps."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/instanceOfConcept|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A flat shortcut asserting that an entity is categorized under a concept — the cheap 80% surface paired with the reified gmeow:ConceptCategorization claim. Non-functional: an entity may instantiate many concepts, and competing categorizations coexist (Principle 9)."
+msgstr "Un raccourci à plat affirmant qu’une entité est catégorisée sous un concept — la surface bon marché des 80 % associée à l’affirmation réifiée gmeow:ConceptCategorization. Non fonctionnelle : une entité peut instancier plusieurs concepts, et des catégorisations concurrentes coexistent (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/subsumes|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A broader concept subsumes a narrower concept. Non-functional, not transitive at the core: a concept hierarchy may be polyhierarchical and source-specific, and any transitive closure is computed by the solver layer (Principle 12). The bridge to skos:broader is authored in the mapping DSL, not as an OWL axiom."
+msgstr "Un concept plus large subsume un concept plus étroit. Non fonctionnelle, non transitive au niveau du noyau : une hiérarchie de concepts peut être polyhiérarchique et propre à une source, et toute clôture transitive est calculée par la couche solveur (Principe 12). Le pont vers skos:broader est rédigé dans le DSL de mappings, non comme un axiome OWL."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/typicality|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A graded degree of membership in [0,1] for a prototype-theoretic concept, attached to a reified gmeow:ConceptCategorization. Non-functional: multiple sources may report typicality, and those reports coexist (Principle 9). Solver-layer prototype-theoretic typicality; it is not a reasoner entailment."
+msgstr "Un degré gradué d’appartenance dans [0,1] pour un concept à la théorie des prototypes, attaché à une gmeow:ConceptCategorization réifiée. Non fonctionnelle : plusieurs sources peuvent rapporter la typicalité, et ces rapports coexistent (Principe 9). Typicalité de théorie des prototypes au niveau du solveur ; ce n’est pas une conséquence d’un raisonneur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/concepts|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Concepts Module — categories, schemas, and abstractions held by agents; vantage-indexed categorization; graded membership; concept structure; and conceptual change."
+msgstr "Le module Concepts GMEOW — catégories, schémas et abstractions détenus par des agents ; catégorisation indexée par point de vue ; appartenance graduée ; structure des concepts ; et changement conceptuel."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Concept|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The distinction from gufo:Universal is explicit: GMEOW Concepts live in the domain of socially sustained representations, not in the foundational ontology layer."
+msgstr "La distinction avec gufo:Universal est explicite : les Concepts GMEOW relèvent du domaine des représentations socialement entretenues, non de la couche d’ontologie fondationnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Concept|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to model a category, schema, frame, or abstraction that agents hold and apply to entities, when the concept itself — its intension, structure, change over time, or standpoint-indexed application — matters."
+msgstr "À utiliser pour modéliser une catégorie, un schéma, un cadre ou une abstraction que des agents détiennent et appliquent à des entités, lorsque le concept lui-même — son intension, sa structure, son évolution dans le temps ou son application indexée par point de vue — importe."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConceptCategorization|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a categorization is perspectival, graded, time-scoped, or must carry provenance — the promotion target from the flat gmeow:instanceOfConcept shortcut."
+msgstr "À utiliser lorsqu’une catégorisation est perspectiviste, graduée, bornée dans le temps ou doit porter une provenance — la cible de promotion depuis le raccourci à plat gmeow:instanceOfConcept."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConceptTenure|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the change of a concept's intension, usage, or applicability over time is itself the fact of interest — conceptual drift, definition revision, or paradigm shift."
+msgstr "À utiliser lorsque le changement d’intension, d’usage ou d’applicabilité d’un concept au fil du temps est lui-même le fait d’intérêt — dérive conceptuelle, révision de définition ou changement de paradigme."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/composedOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to model the internal structure of a compound concept — the concepts it is built from."
+msgstr "À utiliser pour modéliser la structure interne d’un concept composé — les concepts dont il est construit."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conceptHoldsFor|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind a ConceptTenure to the concept whose intension was held over the interval."
+msgstr "À utiliser pour lier une ConceptTenure au concept dont l’intension était tenue sur l’intervalle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/instanceOfConcept|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the common case where an entity is simply categorized under a concept and no vantage, typicality, or temporal scope needs to be first-class."
+msgstr "À utiliser dans le cas courant où une entité est simplement catégorisée sous un concept et où aucun point de vue, aucune typicalité ni portée temporelle n’a besoin d’être de premier rang."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/subsumes|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to assert a broader/narrower relation between two gmeow:Concept individuals when the concept structure itself is being modelled."
+msgstr "À utiliser pour affirmer une relation plus large/plus étroit entre deux individus gmeow:Concept lorsque la structure des concepts elle-même est modélisée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/typicality|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record graded membership of an entity under a prototype-theoretic concept when the degree itself is first-class."
+msgstr "À utiliser pour consigner l’appartenance graduée d’une entité à un concept de théorie des prototypes lorsque le degré lui-même est de premier rang."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Concept|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it as a gufo:Universal replacement (the gUFO universal is meta-level); avoid asserting one concept as the privileged or primary category for an entity when competing categorizations coexist (Principle 9)."
+msgstr "Éviter de s’en servir comme remplacement de gufo:Universal (l’universel gUFO est de méta-niveau) ; éviter d’affirmer un concept comme la catégorie privilégiée ou principale d’une entité lorsque des catégorisations concurrentes coexistent (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConceptCategorization|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the flat case where an entity is simply under a concept with no need for vantage or typicality; do not mint both a flat shortcut and a reified claim for the same holding without reason (Principle 4)."
+msgstr "Éviter pour le cas à plat où une entité relève simplement d’un concept sans besoin de point de vue ni de typicalité ; ne pas créer à la fois un raccourci à plat et une affirmation réifiée pour la même appartenance sans raison (Principe 4)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConceptTenure|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for timeless concept hierarchies and for the lightweight case where a bare categorization claim with validFrom/validUntil suffices; reify on demand (Principle 4)."
+msgstr "Éviter pour les hiérarchies de concepts intemporelles et pour le cas léger où une simple affirmation de catégorisation avec validFrom/validUntil suffit ; réifier à la demande (Principe 4)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/composedOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for class-level mereological parts of physical objects (use gmeow:hasPart / domain-specific component relations) and avoid asserting a single privileged decomposition when several are valid."
+msgstr "Éviter de s’en servir pour les parties méréologiques au niveau de la classe d’objets physiques (utilisez gmeow:hasPart / les relations de composant propres au domaine) et d’affirmer une décomposition privilégiée unique lorsque plusieurs sont valides."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conceptHoldsFor|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it outside a ConceptTenure; for the categorization link use gmeow:observedFeature / gmeow:observationResult."
+msgstr "Éviter de s’en servir hors d’une ConceptTenure ; pour le lien de catégorisation, utiliser gmeow:observedFeature / gmeow:observationResult."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/instanceOfConcept|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid when the categorization is contested, standpoint-indexed, graded, or time-scoped — promote to gmeow:ConceptCategorization instead (Principle 4)."
+msgstr "Éviter lorsque la catégorisation est contestée, indexée par point de vue, graduée ou bornée dans le temps — promouvoir plutôt en gmeow:ConceptCategorization (Principe 4)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/subsumes|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid declaring it transitive in OWL (transitive closure is solver work) and avoid asserting skos:broader as an axiom here; the skos mapping lives in the mapping DSL."
+msgstr "Éviter de la déclarer transitive en OWL (la clôture transitive est un travail de solveur) et d’affirmer ici skos:broader comme axiome ; le mapping skos vit dans le DSL de mappings."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/typicality|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid on the flat gmeow:instanceOfConcept shortcut (promote to a ConceptCategorization first) and avoid conflating it with gmeow:confidence (our certainty about the claim) or gmeow:claimModality (the standpoint's qualitative stance)."
+msgstr "Éviter sur le raccourci à plat gmeow:instanceOfConcept (promouvoir d’abord en ConceptCategorization) et de la confondre avec gmeow:confidence (notre certitude sur l’affirmation) ou gmeow:claimModality (la posture qualitative du point de vue)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Concept|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the concept as a gmeow:SocialObject, link entities via gmeow:instanceOfConcept for the flat case, and promote to a gmeow:ConceptCategorization when vantage, typicality, temporal scope, or provenance must be explicit."
+msgstr "Créer le concept comme gmeow:SocialObject, relier les entités par gmeow:instanceOfConcept pour le cas à plat, et promouvoir en gmeow:ConceptCategorization lorsque le point de vue, la typicalité, la portée temporelle ou la provenance doivent être explicites."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConceptCategorization|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one ConceptCategorization per (vantage, entity, concept) tuple; bind the entity via gmeow:observedFeature and the concept via gmeow:observationResult; add gmeow:typicality for graded membership and gmeow:accordingTo / gmeow:confidence from the statement/provenance layers."
+msgstr "Créer une ConceptCategorization par triplet (point de vue, entité, concept) ; lier l’entité par gmeow:observedFeature et le concept par gmeow:observationResult ; ajouter gmeow:typicality pour l’appartenance graduée et gmeow:accordingTo / gmeow:confidence issus des couches d’énoncés et de provenance."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConceptTenure|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one ConceptTenure per concept-intension interval; bind the concept with gmeow:conceptHoldsFor and the interval with gmeow:duringInterval. On revision, close the interval with gmeow:endedAtTime and set gmeow:displayable false on the tenure; mint a new tenure for the revised intension."
+msgstr "Créer une ConceptTenure par intervalle d’intension de concept ; lier le concept par gmeow:conceptHoldsFor et l’intervalle par gmeow:duringInterval. Lors d’une révision, clore l’intervalle avec gmeow:endedAtTime et poser gmeow:displayable false sur la tenure ; créer une nouvelle tenure pour l’intension révisée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/composedOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the compound concept at each constituent concept; treat each decomposition scheme as a separate set of claims when they coexist."
+msgstr "Faire pointer le concept composé vers chaque concept constituant ; traiter chaque schéma de décomposition comme un ensemble distinct d’affirmations lorsqu’ils coexistent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conceptHoldsFor|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly once per ConceptTenure, pairing it with gmeow:duringInterval."
+msgstr "À fixer exactement une fois par ConceptTenure, en l’associant à gmeow:duringInterval."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/instanceOfConcept|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the entity at a gmeow:Concept; for a graded or perspectival claim, mint a gmeow:ConceptCategorization with gmeow:vantage, gmeow:observedFeature, gmeow:observationResult, and optional gmeow:typicality."
+msgstr "Faire pointer l’entité vers un gmeow:Concept ; pour une affirmation graduée ou perspectiviste, créer une gmeow:ConceptCategorization avec gmeow:vantage, gmeow:observedFeature, gmeow:observationResult et, facultativement, gmeow:typicality."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/subsumes|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the broader concept at the narrower concept; for SKOS exports, rely on the mapping projection."
+msgstr "Faire pointer le concept plus large vers le concept plus étroit ; pour les exports SKOS, s’appuyer sur la projection de mapping."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/typicality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one or more xsd:decimal values in [0,1] to a gmeow:ConceptCategorization; pair with gmeow:claimModality on the linked StandpointClaim for qualitative categorization stance."
+msgstr "Attacher une ou plusieurs valeurs xsd:decimal dans [0,1] à une gmeow:ConceptCategorization ; associer à gmeow:claimModality sur la StandpointClaim liée pour la posture qualitative de catégorisation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Concept|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:mammal a gmeow:Concept ; rdfs:label \"mammal\"@en ."
+msgstr "ex:mammal a gmeow:Concept ; rdfs:label \"mammal\"@en ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConceptCategorization|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:whaleCategorization a gmeow:ConceptCategorization ; gmeow:vantage ex:marineBiologist ; gmeow:observedFeature ex:whale ; gmeow:observationResult ex:mammal ; gmeow:typicality \"0.95\"^^xsd:decimal ."
+msgstr "ex:whaleCategorization a gmeow:ConceptCategorization ; gmeow:vantage ex:marineBiologist ; gmeow:observedFeature ex:whale ; gmeow:observationResult ex:mammal ; gmeow:typicality \"0.95\"^^xsd:decimal ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConceptTenure|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:mammalTenure a gmeow:ConceptTenure ; gmeow:conceptHoldsFor ex:mammal ; gmeow:duringInterval ex:preDnaEra ."
+msgstr "ex:mammalTenure a gmeow:ConceptTenure ; gmeow:conceptHoldsFor ex:mammal ; gmeow:duringInterval ex:preDnaEra ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/composedOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:internalCombustionEngine gmeow:composedOf ex:piston , ex:cylinder ."
+msgstr "ex:internalCombustionEngine gmeow:composedOf ex:piston , ex:cylinder ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conceptHoldsFor|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:mammalTenure gmeow:conceptHoldsFor ex:mammal ."
+msgstr "ex:mammalTenure gmeow:conceptHoldsFor ex:mammal ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/instanceOfConcept|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:whale gmeow:instanceOfConcept ex:mammal ."
+msgstr "ex:whale gmeow:instanceOfConcept ex:mammal ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/subsumes|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:animal gmeow:subsumes ex:mammal ."
+msgstr "ex:animal gmeow:subsumes ex:mammal ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/typicality|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:whaleCategorization gmeow:typicality \"0.95\"^^xsd:decimal ."
+msgstr "ex:whaleCategorization gmeow:typicality \"0.95\"^^xsd:decimal ."
