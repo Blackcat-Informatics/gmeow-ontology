@@ -1182,3 +1182,103 @@ msgstr "Exige que chaque clause sélectionnée d’historique de pulsion soit un
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/agentic|http://www.w3.org/2000/01/rdf-schema#comment"
 msgid "Agentic tool-call provenance — the ModelInvocation idiom one level down.\n\nDOCTRINE.\n  * THE MODELINVOCATION IDIOM, EXACTLY: ToolCall is a gufo:EventType under gmeow:Activity with one functional agent link (usedTool, mirroring usedModel) and verbatim call parameters as datatype properties (mirroring the sampling trio). 'Which tool, called by which invocation, with what arguments, at what time?' is answerable after the fact.\n  * NO FORWARD OUTPUT ENTITY PROPERTY (Principle 5): an entity the call produced — a stored claim, a written file, a minted node — links BACK via gmeow:wasGeneratedBy, exactly as claims link back to their ModelInvocation. gmeow:toolResult records the verbatim PAYLOAD of the event itself, never an entity link.\n  * PAYLOAD REPRESENTATIONS: toolArguments/toolResult retain opaque literals or locators defined by an explicit recording profile. A prefixed locator string is not the generic contentDigest contract. toolArgumentsStructured/toolResultStructured instead link role-bound StructuredValue occurrences; opaque media metadata belongs on the individual payload occurrence. Coexisting representations do not imply equivalence or conversion.\n  * TOOLS ARE SOFTWARE AGENTS — deliberately no Tool subclass: tool-ness is the role the agent plays in this call event, not an identity (roles classify, never reify — the Persona lesson, register/persona design). An MCP tool, a search service, and a code runner are SoftwareAgents that happen to be called.\n  * calledByInvocation IS OPTIONAL: a recording harness may not expose the requesting model invocation; a ToolCall without one is still auditable provenance. The result feeds a LATER invocation — that ordering is temporal (atTime), not a TBox link.\n  * THIN MEANS THIN (Principle 15): the named consumer is the agentic runtime's tool-call mode; the gmeow memory MCP triad is the first live producer (its store/revise calls record themselves). Growth requires a concrete consumer; structured payload companions serve callers that admit native RDF instead of opaque JSON objects. The T6 read-only trajectory audit is the verification consumer that finally exercises a recorded ToolCall SEQUENCE — but it mints NO aggregate term here: a recorded sequence is audited by treating each call as a logic:ActionSchema instance (logic:instantiatesSchema) anchored on the existing logic: mereology, run through the Transaction-Logic engine. The aggregate's structure lives in the logic: core, not as new agentic vocabulary; the aggregate remains in the grounding kernel (worked example: examples/trajectory-audit.ttl).\n  * ALIGNMENTS: ToolCall is prov:Activity by inheritance (the provenance set). OpenAI function-calling, Anthropic tool_use, and MCP tool schemas are JSON specs with no stable RDF namespace — bridging is a projection concern (the Workflow Run Crate worked example and the OpenLineage precedent), recorded in the mapping trailer."
 msgstr "Provenance des appels d’outils agentiques — l’idiome ModelInvocation un niveau plus bas.\n\nDOCTRINE.\n  * L’IDIOME MODELINVOCATION, EXACTEMENT : ToolCall est un gufo:EventType sous gmeow:Activity, avec un lien fonctionnel vers l’agent (usedTool, en miroir de usedModel) et les paramètres d’appel verbatim comme propriétés de données (en miroir du trio d’échantillonnage). « Quel outil, appelé par quelle invocation de modèle, avec quels arguments, à quel moment ? » trouve une réponse après les faits.\n  * AUCUNE PROPRIÉTÉ D’ENTITÉ DE SORTIE VERS L’AVANT (Principe 5) : une entité produite par l’appel — une assertion stockée, un fichier écrit, un nœud créé — renvoie EN ARRIÈRE par gmeow:wasGeneratedBy, exactement comme les assertions renvoient à leur ModelInvocation. gmeow:toolResult enregistre la CHARGE verbatim de l’événement lui-même, jamais un lien vers une entité.\n  * REPRÉSENTATIONS DES CHARGES : toolArguments/toolResult conservent des littéraux opaques ou des localisateurs définis par un profil explicite d’enregistrement. Une chaîne de localisation préfixée n’est pas le contrat générique contentDigest. toolArgumentsStructured/toolResultStructured relient plutôt des occurrences StructuredValue liées à leur rôle ; les métadonnées des médias opaques appartiennent à chaque occurrence de charge. Des représentations coexistantes n’impliquent ni équivalence ni conversion.\n  * LES OUTILS SONT DES AGENTS LOGICIELS — aucune sous-classe Tool, délibérément : le statut d’outil est le rôle joué par l’agent dans cet événement d’appel, pas une identité (les rôles classent sans jamais réifier — la leçon Persona, conception register/persona). Un outil MCP, un service de recherche et un exécuteur de code sont des SoftwareAgents qui sont appelés.\n  * calledByInvocation EST OPTIONNEL : un harnais d’enregistrement peut ne pas exposer l’invocation de modèle demandeuse ; un ToolCall sans elle reste une provenance auditable. Le résultat alimente une invocation ULTÉRIEURE — cet ordre est temporel (atTime), pas un lien TBox.\n  * MINIMAL SIGNIFIE MINIMAL (Principe 15) : le consommateur nommé est le mode d’appel d’outils de l’environnement d’exécution agentique ; la triade MCP de mémoire gmeow est le premier producteur actif (ses appels store/revise s’enregistrent eux-mêmes). Toute extension exige un consommateur concret ; les compagnons de charge structurée servent les appelants qui admettent du RDF natif plutôt que des objets JSON opaques. L’audit T6 des trajectoires en lecture seule est le consommateur de vérification qui exerce enfin une SÉQUENCE enregistrée de ToolCall — mais il ne crée AUCUN terme d’agrégat ici : une séquence enregistrée est auditée en traitant chaque appel comme une instance de logic:ActionSchema (logic:instantiatesSchema) ancrée dans la méréologie logic: existante, exécutée par le moteur Transaction-Logic. La structure de l’agrégat réside dans le cœur logic:, pas dans un nouveau vocabulaire agentique ; l’agrégat reste dans le noyau d’ancrage (exemple détaillé : examples/trajectory-audit.ttl).\n  * ALIGNEMENTS : ToolCall est une prov:Activity par héritage (l’ensemble de provenance). Les appels de fonctions OpenAI, tool_use d’Anthropic et les schémas d’outils MCP sont des spécifications JSON sans espace de noms RDF stable — leur mise en correspondance relève de la projection (l’exemple détaillé Workflow Run Crate et le précédent OpenLineage), consignée par des cellules REFUSED dans la section finale des correspondances."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ActionPolicy|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Action Policy"
+msgstr "Politique d’action"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ToolCall|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Tool Call"
+msgstr "Appel d’outil"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/calledByInvocation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "called by invocation"
+msgstr "appelé par l’invocation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/usedTool|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "used tool"
+msgstr "outil utilisé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/agentic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Agentic Module"
+msgstr "Module agentique GMEOW"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ActionPolicy|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The action theory governing an agent's whole tool surface: one action schema per advertised tool, each carrying the preconditions that must obtain before the tool may run, the effects that obtain after it does, and — for a write — the compensation that undoes it. It is what makes a tool surface REASONED-ABOUT rather than merely listed: a caller can decide whether an action is admissible without invoking it, and an executed turn can be audited against the theory it claimed to follow."
+msgstr "La théorie d’action qui gouverne toute la surface d’outils d’un agent : un schéma d’action par outil annoncé, portant chacun les préconditions qui doivent être réunies avant que l’outil puisse s’exécuter, les effets qui valent après son exécution et — pour une écriture — la compensation qui l’annule. C’est ce qui fait d’une surface d’outils un objet RAISONNÉ plutôt que simplement listé : un appelant peut décider si une action est admissible sans l’invoquer, et un tour exécuté peut être audité au regard de la théorie qu’il prétendait suivre."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ToolCall|http://www.w3.org/2004/02/skos/core#definition"
+msgid "One invocation of a tool by an agent: the tool agent (gmeow:usedTool), the requesting model invocation when known (gmeow:calledByInvocation), and the verbatim arguments/result payloads. The agent's actions join the same provenance graph as its claims — an entity the call produced links back via gmeow:wasGeneratedBy (no forward output property, Principle 5), so 'which tool, called by which invocation, with what arguments?' is answerable after the fact. The ModelInvocation idiom one level down."
+msgstr "Une invocation d’un outil par un agent : l’agent outil (gmeow:usedTool), l’invocation de modèle demandeuse lorsqu’elle est connue (gmeow:calledByInvocation), et les charges utiles d’arguments et de résultat telles quelles. Les actions de l’agent rejoignent le même graphe de provenance que ses affirmations — une entité produite par l’appel renvoie vers lui par gmeow:wasGeneratedBy (pas de propriété de sortie directe, Principe 5), de sorte que « quel outil, appelé par quelle invocation, avec quels arguments ? » reste une question à laquelle on peut répondre après coup. L’idiome ModelInvocation, un niveau plus bas."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/calledByInvocation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The model invocation that requested this tool call. Functional: one requesting invocation per call. Optional: a recording harness may not expose the invocation — a ToolCall without one is still auditable provenance."
+msgstr "L’invocation de modèle qui a demandé cet appel d’outil. Fonctionnelle : une invocation demandeuse par appel. Facultative : un harnais d’enregistrement peut ne pas exposer l’invocation — un ToolCall sans elle reste une provenance auditable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/usedTool|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The tool that was called — a SoftwareAgent (an MCP tool, a search service, a code runner). Deliberately no Tool subclass: tool-ness is the role the agent plays in this call event, not an identity. Functional: one tool per call; a multi-tool turn is several ToolCalls."
+msgstr "L’outil qui a été appelé — un SoftwareAgent (un outil MCP, un service de recherche, un exécuteur de code). Délibérément aucune sous-classe Tool : l’état d’outil est le rôle que joue l’agent dans cet événement d’appel, non une identité. Fonctionnelle : un outil par appel ; un tour à plusieurs outils compte plusieurs ToolCall."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/agentic|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Agentic Module — tool-call provenance: an agent's ACTIONS join the same provenance graph as its claims. DELIBERATELY THIN."
+msgstr "Le module agentique GMEOW — provenance des appels d’outils : les ACTIONS d’un agent rejoignent le même graphe de provenance que ses affirmations. DÉLIBÉRÉMENT MINCE."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ActionPolicy|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: the THEORY of a tool surface, not a record of what was run. A performed call is a gmeow:ToolCall; the schema that call instantiates belongs here."
+msgstr "Portée : la THÉORIE d’une surface d’outils, non le relevé de ce qui a été exécuté. Un appel effectué est un gmeow:ToolCall ; le schéma que cet appel instancie relève d’ici."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ActionPolicy|http://www.w3.org/2004/02/skos/core#example"
+msgid "The engine's own policy, published as the gmeow://ontology/action-policy resource and the action_policy tool: one schema per advertised tool, tied to it by logic:mcpToolName."
+msgstr "La politique propre au moteur, publiée comme ressource gmeow://ontology/action-policy et comme outil action_policy : un schéma par outil annoncé, relié à celui-ci par logic:mcpToolName."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ToolCall|http://www.w3.org/2004/02/skos/core#example"
+msgid "An assistant's MCP store_claim call: the ToolCall records the tool agent, the verbatim JSON arguments, and the stored claim's id as the result payload; the claim itself links back with gmeow:wasGeneratedBy."
+msgstr "Un appel MCP store_claim d’un assistant : le ToolCall consigne l’agent outil, les arguments JSON tels quels et l’identifiant de la revendication stockée comme charge utile de résultat ; la revendication renvoie elle-même vers lui par gmeow:wasGeneratedBy."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ActionPolicy|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when an agent surface must be reasoned about before it is invoked: checking a precondition, planning a compensation, or auditing an executed turn against the theory it declared."
+msgstr "À utiliser lorsqu’une surface d’agent doit être raisonnée avant d’être invoquée : vérifier une précondition, planifier une compensation ou auditer un tour exécuté au regard de la théorie qu’il a déclarée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/derivedBy|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when an assertion an agent emits must remain traceable to the specific tool call that yielded it, so a later reader can audit the answer rather than trusting it."
+msgstr "À utiliser lorsqu’une assertion émise par un agent doit rester traçable jusqu’à l’appel d’outil précis qui l’a produite, afin qu’un lecteur ultérieur puisse auditer la réponse plutôt que de s’y fier."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sessionStoreSegment|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to locate a tool call's audit record inside an append-only session store, when the store is written as a run of segments rather than as one rewritten file."
+msgstr "À utiliser pour situer l’enregistrement d’audit d’un appel d’outil dans un stockage de session en ajout seul, lorsque le stockage est écrit comme une suite de segments plutôt que comme un fichier réécrit."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sessionStoreSegmentFunctionality|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the native coherence gate must enforce that gmeow:sessionStoreSegment names exactly one value; this record is the canonical carrier the gate joins, so the obligation is reasoned rather than restated on a shape surface."
+msgstr "À utiliser lorsque le portail de cohérence natif doit garantir que gmeow:sessionStoreSegment nomme exactement une valeur ; cet enregistrement est le porteur canonique que le portail joint, de sorte que l’obligation est raisonnée plutôt que redite sur une surface de formes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ActionPolicy|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for a single tool's schema — that is one member of the policy, not the policy — and avoid it for an access-control rule, which decides who may call rather than what calling means."
+msgstr "Éviter de s’en servir pour le schéma d’un seul outil — c’est un membre de la politique, non la politique — et pour une règle de contrôle d’accès, qui décide qui peut appeler plutôt que ce que signifie appeler."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/derivedBy|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it where the subject is an entity the call produced rather than an assertion about one — that is gmeow:wasGeneratedBy — and avoid it for a computation with no call event, which is gmeow:derivedByFunction."
+msgstr "Éviter de s’en servir lorsque le sujet est une entité produite par l’appel plutôt qu’une assertion à son sujet — c’est gmeow:wasGeneratedBy — et pour un calcul sans événement d’appel, qui relève de gmeow:derivedByFunction."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sessionStoreSegment|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it to carry the audit payload itself (that is gmeow:toolResult) and avoid re-pointing an existing call at a different segment, which would falsify an append-only record."
+msgstr "Éviter de s’en servir pour porter la charge utile d’audit elle-même (c’est gmeow:toolResult) et de re-pointer un appel existant vers un autre segment, ce qui falsifierait un enregistrement en ajout seul."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sessionStoreSegmentFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
+msgstr "Éviter cet enregistrement lorsqu’une seconde valeur rendrait l’enregistrement ambigu — retirez l’assertion plutôt que de l’affaiblir, et ne la reproduisez jamais sous forme de forme écrite à la main."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ActionPolicy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Publish one policy per agent surface and tie each schema to its tool by logic:mcpToolName, so the advertised surface and the reasoned-about surface cannot drift apart."
+msgstr "Publier une politique par surface d’agent et relier chaque schéma à son outil par logic:mcpToolName, afin que la surface annoncée et la surface raisonnée ne puissent pas diverger."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/derivedBy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Annotate the result statement with the gmeow:ToolCall it came out of, and let the call itself carry the tool, the arguments, and the verbatim payload; a reader recovers the whole provenance chain by following this one edge back."
+msgstr "Annoter l’énoncé de résultat avec le gmeow:ToolCall dont il est issu, et laisser l’appel porter lui-même l’outil, les arguments et la charge utile telle quelle ; un lecteur retrouve toute la chaîne de provenance en remontant cette seule arête."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sessionStoreSegment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record the segment identifier at the moment the audit bytes are appended, so the identifier and the bytes are committed together and the trajectory can be replayed in append order."
+msgstr "Consigner l’identifiant du segment au moment où les octets d’audit sont ajoutés, afin que l’identifiant et les octets soient engagés ensemble et que la trajectoire puisse être rejouée dans l’ordre d’ajout."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sessionStoreSegmentFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read together with logic:characteristicSort: the pair (logic:characterizes gmeow:sessionStoreSegment, logic:characteristicSort logic:functionalProperty) is the whole obligation, and the OWL grounding view projects the matching characteristic from it."
+msgstr "À lire avec logic:characteristicSort : le couple (logic:characterizes gmeow:sessionStoreSegment, logic:characteristicSort logic:functionalProperty) constitue l’obligation entière, et la vue de fondement OWL en projette la caractéristique correspondante."
