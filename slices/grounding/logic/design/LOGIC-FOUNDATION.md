@@ -839,7 +839,10 @@ realizes it* is deliberate rather than implied.
   test. The
   `meta:gate-logic-gufo-superset` gate pins the measured judgments
   (`crates/pipeline/src/stages/conformance/corpus_tests/gufo_superset.rs`); a class-only count is not
-  evidence for the properties.
+  evidence for the properties. The temporary-situation role properties (`logic:concerns*`) and the
+  qualified standing relations (`logic:standsIn` and its five sub-properties) are earned counterparts:
+  the situation classes they connect are replaced by `logic:Fluent`, and the six properties gUFO states
+  as functional carry `logic:functionalProperty`.
 
 **Realized in the engine and the rest of the set:**
 

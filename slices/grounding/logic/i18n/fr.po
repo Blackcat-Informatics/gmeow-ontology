@@ -31422,3 +31422,115 @@ msgstr "logique"
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/logic|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The logic slice (core tier): the home of GMEOW Logic — the maximally expressive, RDF 1.2-native reasoning layer (`logic:`). OWL/RDFS, Datalog, SHACL, Prolog, N3, and gUFO are typed lossy target views; BFO, OBO, and SUMO are commitment-shifting bridge views that never claim equivalence (Principle 17). The normative design is the document set in `design/` (see LOGIC.md § The document set); the foundation vocabulary (UFO+ sorts, foundation relations, semantic profiles, world/modal terms, quantitative axes, and preservation-polarity terms) is minted as bare standalone declarations. The native physical engine is the production reasoning runtime, and the generators emit every projection surface. The manifest is the sole source of slice identity and tier."
 msgstr "La tranche « logic » (niveau cœur) : le siège de GMEOW Logique — la couche de raisonnement `logic:`, maximalement expressive et native RDF 1.2. OWL/RDFS, Datalog, SHACL, Prolog, N3 et gUFO sont des vues cibles typées et avec perte ; BFO, OBO et SUMO sont des vues de pont à changement d’engagement qui ne revendiquent jamais l’équivalence (principe 17). La conception normative est l’ensemble de documents de `design/` (voir LOGIC.md, « L’ensemble des documents ») ; le vocabulaire de fondement (sortes UFO+, relations de fondement, profils sémantiques, termes de monde et de modalité, axes quantitatifs et termes de polarité de préservation) est déclaré sous forme de simples déclarations autonomes. Le moteur physique natif est le runtime de raisonnement de production, et les générateurs émettent toutes les surfaces de projection. Le manifeste est la seule source de l’identité et du niveau de la tranche."
+
+msgctxt "https://blackcatinformatics.ca/logic/standsIn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stands in"
+msgstr "se tient dans"
+
+msgctxt "https://blackcatinformatics.ca/logic/standsIn|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an individual to a logic:Situation in which it stands: the situation records a state of affairs the individual takes part in at a time. The counterpart of gufo:standsIn and the root of the qualified standing relations, each of which narrows the situation to a logic:Fluent that carries one kind of temporary state of affairs. It states no domain, so any individual may stand in a situation; a logic:Fluent reached through a qualified standing relation is thereby also a logic:Situation."
+msgstr "Relie un individu à une logic:Situation dans laquelle il se tient : la situation consigne un état de choses auquel l’individu prend part à un instant donné. Le pendant de gufo:standsIn et la racine des relations de situation qualifiées, dont chacune restreint la situation à un logic:Fluent portant un seul type d’état de choses temporaire. Elle n’énonce aucun domaine, de sorte que tout individu peut se tenir dans une situation ; un logic:Fluent atteint par une relation de situation qualifiée est de ce fait aussi une logic:Situation."
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedAttribution|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stands in qualified attribution"
+msgstr "se tient dans (une valeur de qualité attribuée)"
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedAttribution|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Endurant to the logic:Fluent that records its attributed quality value and in which it stands: a sub-property of logic:standsIn that narrows the situation to one kind of temporary state of affairs, so that a quality value may differ from situation to situation. The counterpart of gufo:standsInQualifiedAttribution; the temporary-situation class gUFO uses (gufo:QualityValueAttributionSituation) is replaced by logic:Fluent, which is read together with logic:concernsQualityType and logic:concernsReifiedQualityValue or logic:concernsQualityValue."
+msgstr "Relie un logic:Endurant au logic:Fluent qui consigne une valeur de qualité attribuée et dans lequel il se tient : une sous-propriété de logic:standsIn qui restreint la situation à un seul type d’état de choses temporaire, de sorte que une valeur de qualité peut différer d’une situation à l’autre. Le pendant de gufo:standsInQualifiedAttribution ; la classe de situation temporaire qu’emploie gUFO (gufo:QualityValueAttributionSituation) est remplacée par logic:Fluent, lu avec logic:concernsQualityType et logic:concernsReifiedQualityValue ou logic:concernsQualityValue."
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedConstitution|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stands in qualified constitution"
+msgstr "se tient dans (une constitution temporaire)"
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedConstitution|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Endurant to the logic:Fluent that records its temporary constitution and in which it stands: a sub-property of logic:standsIn that narrows the situation to one kind of temporary state of affairs, so that what an endurant constitutes may differ from situation to situation. The counterpart of gufo:standsInQualifiedConstitution; the temporary-situation class gUFO uses (gufo:TemporaryConstitutionSituation) is replaced by logic:Fluent, which is read together with logic:concernsConstitutedEndurant."
+msgstr "Relie un logic:Endurant au logic:Fluent qui consigne une constitution temporaire et dans lequel il se tient : une sous-propriété de logic:standsIn qui restreint la situation à un seul type d’état de choses temporaire, de sorte que ce qu’un endurant constitue peut différer d’une situation à l’autre. Le pendant de gufo:standsInQualifiedConstitution ; la classe de situation temporaire qu’emploie gUFO (gufo:TemporaryConstitutionSituation) est remplacée par logic:Fluent, lu avec logic:concernsConstitutedEndurant."
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedInstantiation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stands in qualified instantiation"
+msgstr "se tient dans (une instanciation temporaire d’un type non rigide)"
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedInstantiation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Endurant to the logic:Fluent that records its temporary instantiation of a non-rigid type and in which it stands: a sub-property of logic:standsIn that narrows the situation to one kind of temporary state of affairs, so that the non-rigid type an endurant instantiates may differ from situation to situation. The counterpart of gufo:standsInQualifiedInstantiation; the temporary-situation class gUFO uses (gufo:TemporaryInstantiationSituation) is replaced by logic:Fluent, which is read together with logic:concernsNonRigidType."
+msgstr "Relie un logic:Endurant au logic:Fluent qui consigne une instanciation temporaire d’un type non rigide et dans lequel il se tient : une sous-propriété de logic:standsIn qui restreint la situation à un seul type d’état de choses temporaire, de sorte que le type non rigide qu’un endurant instancie peut différer d’une situation à l’autre. Le pendant de gufo:standsInQualifiedInstantiation ; la classe de situation temporaire qu’emploie gUFO (gufo:TemporaryInstantiationSituation) est remplacée par logic:Fluent, lu avec logic:concernsNonRigidType."
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedParthood|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stands in qualified parthood"
+msgstr "se tient dans (une relation de partie à tout temporaire)"
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedParthood|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Endurant to the logic:Fluent that records its temporary parthood and in which it stands: a sub-property of logic:standsIn that narrows the situation to one kind of temporary state of affairs, so that the whole of which an endurant is a part may differ from situation to situation. The counterpart of gufo:standsInQualifiedParthood; the temporary-situation class gUFO uses (gufo:TemporaryParthoodSituation) is replaced by logic:Fluent, which is read together with logic:concernsTemporaryWhole."
+msgstr "Relie un logic:Endurant au logic:Fluent qui consigne une relation de partie à tout temporaire et dans lequel il se tient : une sous-propriété de logic:standsIn qui restreint la situation à un seul type d’état de choses temporaire, de sorte que le tout dont un endurant est une partie peut différer d’une situation à l’autre. Le pendant de gufo:standsInQualifiedParthood ; la classe de situation temporaire qu’emploie gUFO (gufo:TemporaryParthoodSituation) est remplacée par logic:Fluent, lu avec logic:concernsTemporaryWhole."
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedRelationship|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stands in qualified relationship"
+msgstr "se tient dans (une relation temporaire)"
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedRelationship|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Endurant to the logic:Fluent that records its temporary relationship and in which it stands: a sub-property of logic:standsIn that narrows the situation to one kind of temporary state of affairs, so that the related endurant and the type of relationship may differ from situation to situation. The counterpart of gufo:standsInQualifiedRelationship; the temporary-situation class gUFO uses (gufo:TemporaryRelationshipSituation) is replaced by logic:Fluent, which is read together with logic:concernsRelatedEndurant and logic:concernsRelationshipType."
+msgstr "Relie un logic:Endurant au logic:Fluent qui consigne une relation temporaire et dans lequel il se tient : une sous-propriété de logic:standsIn qui restreint la situation à un seul type d’état de choses temporaire, de sorte que l’endurant en relation et le type de relation peut différer d’une situation à l’autre. Le pendant de gufo:standsInQualifiedRelationship ; la classe de situation temporaire qu’emploie gUFO (gufo:TemporaryRelationshipSituation) est remplacée par logic:Fluent, lu avec logic:concernsRelatedEndurant et logic:concernsRelationshipType."
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsConstitutedEndurant|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "concerns constituted endurant"
+msgstr "concerne l’endurant constitué"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsConstitutedEndurant|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Fluent that records a temporary state of affairs to the constituted logic:Endurant. The counterpart of gufo:concernsConstitutedEndurant; the temporary-situation class gUFO uses as its domain (gufo:TemporaryConstitutionSituation) is replaced by logic:Fluent."
+msgstr "Relie un logic:Fluent qui consigne un état de choses temporaire à le logic:Endurant constitué. Le pendant de gufo:concernsConstitutedEndurant ; la classe de situation temporaire qu’emploie gUFO comme domaine (gufo:TemporaryConstitutionSituation) est remplacée par logic:Fluent."
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsNonRigidType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "concerns non-rigid type"
+msgstr "concerne le type non rigide"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsNonRigidType|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Fluent that records a temporary state of affairs to the logic:NonRigidType that the endurant standing in the fluent instantiates. The counterpart of gufo:concernsNonRigidType; the temporary-situation class gUFO uses as its domain (gufo:TemporaryInstantiationSituation) is replaced by logic:Fluent. It is functional: a fluent of this kind names at most one such value."
+msgstr "Relie un logic:Fluent qui consigne un état de choses temporaire à le logic:NonRigidType qu’instancie l’endurant qui se tient dans le fluent. Le pendant de gufo:concernsNonRigidType ; la classe de situation temporaire qu’emploie gUFO comme domaine (gufo:TemporaryInstantiationSituation) est remplacée par logic:Fluent. Elle est fonctionnelle : un fluent de ce type en désigne au plus un."
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsQualityType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "concerns quality type"
+msgstr "concerne le type de qualité"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsQualityType|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Fluent that records a temporary state of affairs to the quality type (a logic:EndurantType whose instances are qualities) whose value is attributed. The counterpart of gufo:concernsQualityType; the temporary-situation class gUFO uses as its domain (gufo:QualityValueAttributionSituation) is replaced by logic:Fluent. It is functional: a fluent of this kind names at most one such value."
+msgstr "Relie un logic:Fluent qui consigne un état de choses temporaire à le type de qualité (un logic:EndurantType dont les instances sont des qualités) dont la valeur est attribuée. Le pendant de gufo:concernsQualityType ; la classe de situation temporaire qu’emploie gUFO comme domaine (gufo:QualityValueAttributionSituation) est remplacée par logic:Fluent. Elle est fonctionnelle : un fluent de ce type en désigne au plus un."
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsQualityValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "concerns quality value"
+msgstr "concerne la valeur de qualité"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsQualityValue|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Fluent that records a temporary state of affairs to a literal quality value attributed to the individual standing in the fluent. The counterpart of gufo:concernsQualityValue; the temporary-situation class gUFO uses as its domain (gufo:QualityValueAttributionSituation) is replaced by logic:Fluent. Use logic:concernsReifiedQualityValue instead when quality values are reified."
+msgstr "Relie un logic:Fluent qui consigne un état de choses temporaire à une valeur de qualité littérale attribuée à l’individu qui se tient dans le fluent. Le pendant de gufo:concernsQualityValue ; la classe de situation temporaire qu’emploie gUFO comme domaine (gufo:QualityValueAttributionSituation) est remplacée par logic:Fluent. Employer logic:concernsReifiedQualityValue à la place lorsque les valeurs de qualité sont réifiées."
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsReifiedQualityValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "concerns reified quality value"
+msgstr "concerne la valeur de qualité réifiée"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsReifiedQualityValue|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Fluent that records a temporary state of affairs to the logic:QualityValue, the reified quality value, associated with the endurant standing in the fluent. The counterpart of gufo:concernsReifiedQualityValue; the temporary-situation class gUFO uses as its domain (gufo:QualityValueAttributionSituation) is replaced by logic:Fluent. It is functional: a fluent of this kind names at most one such value."
+msgstr "Relie un logic:Fluent qui consigne un état de choses temporaire à le logic:QualityValue, la valeur de qualité réifiée, associé à l’endurant qui se tient dans le fluent. Le pendant de gufo:concernsReifiedQualityValue ; la classe de situation temporaire qu’emploie gUFO comme domaine (gufo:QualityValueAttributionSituation) est remplacée par logic:Fluent. Elle est fonctionnelle : un fluent de ce type en désigne au plus un."
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsRelatedEndurant|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "concerns related endurant"
+msgstr "concerne l’endurant en relation"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsRelatedEndurant|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Fluent that records a temporary state of affairs to the related logic:Endurant. The counterpart of gufo:concernsRelatedEndurant; the temporary-situation class gUFO uses as its domain (gufo:TemporaryRelationshipSituation) is replaced by logic:Fluent. It is functional: a fluent of this kind names at most one such value."
+msgstr "Relie un logic:Fluent qui consigne un état de choses temporaire à le logic:Endurant en relation. Le pendant de gufo:concernsRelatedEndurant ; la classe de situation temporaire qu’emploie gUFO comme domaine (gufo:TemporaryRelationshipSituation) est remplacée par logic:Fluent. Elle est fonctionnelle : un fluent de ce type en désigne au plus un."
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsRelationshipType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "concerns relationship type"
+msgstr "concerne le type de relation"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsRelationshipType|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Fluent that records a temporary state of affairs to the logic:RelationshipType that applies in the fluent. The counterpart of gufo:concernsRelationshipType; the temporary-situation class gUFO uses as its domain (gufo:TemporaryRelationshipSituation) is replaced by logic:Fluent. It is functional: a fluent of this kind names at most one such value."
+msgstr "Relie un logic:Fluent qui consigne un état de choses temporaire à le logic:RelationshipType qui s’applique dans le fluent. Le pendant de gufo:concernsRelationshipType ; la classe de situation temporaire qu’emploie gUFO comme domaine (gufo:TemporaryRelationshipSituation) est remplacée par logic:Fluent. Elle est fonctionnelle : un fluent de ce type en désigne au plus un."
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsTemporaryWhole|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "concerns temporary whole"
+msgstr "concerne le tout temporaire"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsTemporaryWhole|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Fluent that records a temporary state of affairs to the whole, a logic:Endurant, of which the endurant standing in the fluent is a part. The counterpart of gufo:concernsTemporaryWhole; the temporary-situation class gUFO uses as its domain (gufo:TemporaryParthoodSituation) is replaced by logic:Fluent. It is functional: a fluent of this kind names at most one such value."
+msgstr "Relie un logic:Fluent qui consigne un état de choses temporaire à le tout, un logic:Endurant, dont l’endurant qui se tient dans le fluent est une partie. Le pendant de gufo:concernsTemporaryWhole ; la classe de situation temporaire qu’emploie gUFO comme domaine (gufo:TemporaryParthoodSituation) est remplacée par logic:Fluent. Elle est fonctionnelle : un fluent de ce type en désigne au plus un."
