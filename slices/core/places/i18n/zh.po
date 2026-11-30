@@ -2342,3 +2342,751 @@ msgstr "用于 Geocode 上的 what3words 三词地址。"
 msgctxt "https://blackcatinformatics.ca/gmeow/yaw|https://blackcatinformatics.ca/gmeow/useWhen"
 msgid "Use for rotation about the vertical axis in the Euler-angle orientation facet."
 msgstr "用于欧拉角方向侧面中绕垂直轴的旋转。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Axis|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting n separate axes for a finite-dimensional vector space — use one Axis with gmeow:hasCoordinateMatrix encoding the shape (Principle 12)."
+msgstr "不要为有限维向量空间创建 n 个独立的轴——用一个 Axis 配合编码形状的 gmeow:hasCoordinateMatrix（原则 12）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/BiologicalSequenceLocation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for the features themselves (genes, exons, SNPs are gmeow:SequenceFeature instances) and for a terrestrial place."
+msgstr "不要把它用于特征本身（基因、外显子、SNP 是 gmeow:SequenceFeature 的实例），也不要用于陆地地点。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CadastralReference|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the simple flat link from a place to a bare identifier when value/type/authority/jurisdiction need not be separated, and avoid for the parcel place itself (that is a Place)."
+msgstr "当无需区分值、类型、机构和管辖区时，不要用它表示从地点到裸标识符的简单扁平链接；也不要用于地块本身（那是 Place）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CadastralReferenceType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid subclassing CadastralReference for a new kind (Principle 9)."
+msgstr "不要为新的类型而细分 CadastralReference 的子类（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Capacity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid collapsing fire-code vs venue-claim capacities into one (Principle 9) and avoid deleting a post-renovation capacity — suppress with gmeow:displayable false (Principle 10)."
+msgstr "不要把消防规范容量与场所声称容量合并为一个（原则 9），也不要删除翻修后的容量——用 gmeow:displayable false 将其隐去（原则 10）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CelestialCoordinates|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for terrestrial points (GeoCoordinates) and avoid stating RA/Dec without gmeow:coordinateFrame and, for moving bodies, gmeow:celestialEpoch (Principle 11)."
+msgstr "不要用于陆地点（GeoCoordinates），也不要在没有 gmeow:coordinateFrame 的情况下陈述赤经/赤纬；对运动天体还需 gmeow:celestialEpoch（原则 11）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CelestialLocation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for a terrestrial place (Place) and avoid minting a subclass per object kind (kinds are gmeow:celestialObjectType values, Principle 9)."
+msgstr "不要用于陆地地点（Place），也不要为每种天体类型创建子类（类型是 gmeow:celestialObjectType 的值，原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CelestialObjectType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid subclassing CelestialLocation per object kind (Principle 9)."
+msgstr "不要按天体类型细分 CelestialLocation 的子类（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CelestialReferenceOrigin|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid encoding the origin as a frame subclass (Principle 9)."
+msgstr "不要把原点编码为参照系的子类（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ContainmentTenure|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the simple, current case (use flat gmeow:containedInPlace) and avoid deleting an expired containment — keep it with gmeow:displayable false (Principle 10)."
+msgstr "不要用于简单的当前情形（使用扁平的 gmeow:containedInPlace），也不要删除已过期的包含关系——用 gmeow:displayable false 保留它（原则 10）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoordinateObservation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid collapsing competing surveys into one 'the' coordinate (none is privileged, Principle 9) and avoid deleting a superseded survey — suppress it with gmeow:displayable false (Principle 10)."
+msgstr "不要把相互竞争的测量合并为单一的“那个”坐标（没有哪个享有特权，原则 9），也不要删除被取代的测量——用 gmeow:displayable false 将其隐去（原则 10）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FrameKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid encoding the kind as a ReferenceFrame subclass (Principle 9)."
+msgstr "不要把种类编码为 ReferenceFrame 的子类（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FrameRealm|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid encoding the realm as a ReferenceFrame subclass (Principle 9)."
+msgstr "不要把领域编码为 ReferenceFrame 的子类（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GeoCoordinates|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for shapes richer than a point (use Geometry with WKT/GeoJSON) and avoid embedding a frame in the literal — frame travels on the observation (Principle 11)."
+msgstr "不要用于比点更丰富的形状（使用带 WKT/GeoJSON 的 Geometry），也不要把参照系嵌入字面量——参照系随观测一起携带（原则 11）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Geocode|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for decimal lat/long (GeoCoordinates) and avoid asserting conversion to WGS84 as triples — that is a solver computation (Principle 12)."
+msgstr "不要用于十进制经纬度（GeoCoordinates），也不要把向 WGS84 的转换断言为三元组——那是求解器的计算（原则 12）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Geometry|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for a single point (use GeoCoordinates) and avoid carrying the frame in the literal; the frame travels on the CoordinateObservation (Principle 11)."
+msgstr "不要用于单个点（使用 GeoCoordinates），也不要在字面量中携带参照系；参照系随 CoordinateObservation 一起携带（原则 11）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GeometryType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid subclassing Geometry for a shape kind (it is a value, Principle 9)."
+msgstr "不要为形状类型细分 Geometry 的子类（它是一个值，原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/JurisdictionTenure|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the simple, uncontested case (the flat gmeow:containedInPlace is the 80% shortcut) and avoid collapsing contested claims — model each as a standpoint-indexed JurisdictionTenure (Principle 9)."
+msgstr "不要用于简单且无争议的情形（扁平的 gmeow:containedInPlace 是 80% 情形的快捷方式），也不要合并有争议的主张——把每一项建模为按立场索引的 JurisdictionTenure（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LandTenure|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for governance (gmeow:JurisdictionTenure) or regulation (gmeow:RegulatoryOverlay), and avoid deleting an expired tenure — keep it with gmeow:displayable false (Principle 10)."
+msgstr "不要用于治理（gmeow:JurisdictionTenure）或监管（gmeow:RegulatoryOverlay），也不要删除已过期的权属期——用 gmeow:displayable false 保留它（原则 10）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LandTenureType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid subclassing LandTenure for a new kind (Principle 9)."
+msgstr "不要为新的类型而细分 LandTenure 的子类（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Location|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid as a concrete type when a structural specialization fits (Place for geographic, VirtualLocation for online, StorageLocation for digital bytes, CelestialLocation for sky); those differ in structure, not merely in a value."
+msgstr "当存在合适的结构特化时，不要把它用作具体类型（地理用 Place，在线用 VirtualLocation，数字字节用 StorageLocation，天空用 CelestialLocation）；它们的差异在于结构，而不仅仅是某个值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LocationState|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid stating a state without gmeow:stateReferenceFrame and avoid using it for a static located fact (use gmeow:locatedAt)."
+msgstr "不要在没有 gmeow:stateReferenceFrame 的情况下陈述状态，也不要用于静态的位置事实（使用 gmeow:locatedAt）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MetricKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid materialising the computed distances as triples (the metric declares the method; the solver computes, Principle 12) and avoid subclassing for a new metric."
+msgstr "不要把计算出的距离具体化为三元组（度量声明方法，求解器负责计算，原则 12），也不要为新的度量细分子类。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NetworkAddress|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the common case where a bare join URL suffices (use gmeow:accessUrl) and avoid asserting CIDR/DNS containment as triples — that is a solver computation (Principle 12)."
+msgstr "当一个简单的加入 URL 就够用时不要使用（使用 gmeow:accessUrl），也不要把 CIDR/DNS 包含关系断言为三元组——那是求解器的计算（原则 12）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NetworkAddressType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid subclassing NetworkAddress for a new scheme (the schemes share structure; a new scheme is a new individual, Principle 9)."
+msgstr "不要为新方案细分 NetworkAddress 的子类（各方案共享结构；新方案是新个体，原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Occupancy|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it where the solver should derive it from locatedAt / active LocationStates (P12) unless you have a direct count."
+msgstr "不要在求解器应当从 locatedAt / 活动的 LocationState 推导它的地方断言它（P12），除非你有直接的计数。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Orientation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid privileging one representation as canonical (they are co-equal and may coexist) and avoid mixing partial Euler and quaternion components without gmeow:eulerOrder."
+msgstr "不要把某一种表示作为规范表示加以特权化（它们地位平等且可并存），也不要在没有 gmeow:eulerOrder 的情况下混用部分欧拉分量和四元数分量。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Place|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting a Place subclass per granularity (the level is a gmeow:placeType value, never a class) and avoid Place for online or storage loci (use VirtualLocation / StorageLocation)."
+msgstr "不要为每种粒度创建 Place 的子类（层级是 gmeow:placeType 的值，绝不是类），也不要把 Place 用于在线或存储位点（使用 VirtualLocation / StorageLocation）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PlaceType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid subclassing Place for a granularity or feature kind (the kind is a gmeow:placeType value, never a class)."
+msgstr "不要为粒度或要素类型细分 Place 的子类（类型是 gmeow:placeType 的值，绝不是类）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Pose|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid splitting position and orientation across unrelated entities and avoid stating a pose without gmeow:poseFrame (exactly-one frame required)."
+msgstr "不要把位置和方向分散到互不相关的实体上，也不要在没有 gmeow:poseFrame 的情况下陈述位姿（要求恰好一个参照系）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProximityMeasurement|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting the computed distance as a plain triple — proximity is computed by the solver from the metric (Principle 12)."
+msgstr "不要把计算出的距离断言为普通三元组——邻近度由求解器根据度量计算（原则 12）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ReferenceFrame|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid embedding a frame inside a coordinate literal and avoid a frame instance where a coordinate value belongs; the frame is the system, not the position."
+msgstr "不要把参照系嵌入坐标字面量，也不要在应当放置坐标值的地方使用参照系实例；参照系是系统，而不是位置。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RegulatoryOverlay|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for governance/sovereignty (that is gmeow:JurisdictionTenure) and avoid collapsing contested overlays — model each as a standpoint-indexed instance (Principle 9)."
+msgstr "不要用于治理或主权（那是 gmeow:JurisdictionTenure），也不要合并有争议的叠加层——把每一个建模为按立场索引的实例（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RegulatoryOverlayType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid subclassing RegulatoryOverlay for a new kind (Principle 9)."
+msgstr "不要为新的类型而细分 RegulatoryOverlay 的子类（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SequenceCoordinates|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid coordinates without gmeow:inReferenceAssembly (the frame gate requires it) and avoid asserting liftover results as triples — that is solver-layer (Principle 12)."
+msgstr "不要使用没有 gmeow:inReferenceAssembly 的坐标（参照系关卡要求它），也不要把 liftover 结果断言为三元组——那属于求解器层（原则 12）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SequenceFeature|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for the container chromosome (gmeow:BiologicalSequenceLocation) and avoid coordinates without an assembly frame (Principle 11)."
+msgstr "不要用于容器染色体（gmeow:BiologicalSequenceLocation），也不要使用没有装配参照系的坐标（原则 11）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SequenceFeatureType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid subclassing SequenceFeature per type (Principle 9)."
+msgstr "不要按类型细分 SequenceFeature 的子类（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SpatialCoordinates|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid stating coordinates without gmeow:coordinateFrame (the frame gate warns) and avoid it for the simple lat/long point case (GeoCoordinates)."
+msgstr "不要在没有 gmeow:coordinateFrame 的情况下陈述坐标（参照系关卡会发出警告），也不要用于简单的经纬度点情形（GeoCoordinates）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SpatialMeasurement|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it directly when a coordinate/geometry assignment is meant (use the specialization gmeow:CoordinateObservation)."
+msgstr "当意指坐标或几何的指派时，不要直接使用它（使用特化 gmeow:CoordinateObservation）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StorageLocation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the geographic site of the device (link that via gmeow:physicalPlace to a Place) and avoid for an online venue (VirtualLocation); a storage location is where bytes sit, not where people meet."
+msgstr "不要用于设备的地理站点（通过 gmeow:physicalPlace 把它关联到 Place），也不要用于在线场所（VirtualLocation）；存储位置是字节所在之处，而不是人们相聚之处。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StorageMedium|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid subclassing StorageLocation per medium (the kinds share structure; a new medium is a new individual)."
+msgstr "不要按介质细分 StorageLocation 的子类（各类型共享结构；新介质是新个体）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StrandOrientation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid subclassing for strand direction (the set is closed and shares structure)."
+msgstr "不要为链方向细分子类（该集合是封闭的且共享结构）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Trajectory|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid stating a trajectory without gmeow:trajectoryReferenceFrame and avoid duplicating the underlying stream — link derivation via gmeow:wasDerivedFrom."
+msgstr "不要在没有 gmeow:trajectoryReferenceFrame 的情况下陈述轨迹，也不要重复底层数据流——通过 gmeow:wasDerivedFrom 关联其派生关系。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Utilization|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it directly in the canonical core — it is computed by the solver from capacity and occupancy (P12)."
+msgstr "不要在规范内核中直接断言它——它由求解器根据容量和占用计算（P12）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/VirtualLocation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for a physical room hosting a call (that is a Place) and avoid for the bytes' resting place (StorageLocation); a virtual location is the reachable venue, not its server."
+msgstr "不要用于承载通话的物理房间（那是 Place），也不要用于字节的存放之处（StorageLocation）；虚拟位置是可到达的场所，而不是其服务器。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/VirtualLocationType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid creating a VirtualLocation subclass for a new kind (the kinds share all structure; a new kind is a new individual, Principle 9)."
+msgstr "不要为新的类型创建 VirtualLocation 的子类（各类型共享全部结构；新类型是新个体，原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accessUrl|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid when the address needs a frame, provenance, or standpoint — promote to gmeow:hasNetworkAddress / NetworkAddress (Principle 11)."
+msgstr "当地址需要参照系、来源或立场时不要使用——将其提升为 gmeow:hasNetworkAddress / NetworkAddress（原则 11）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/adjacentTo|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for traversable connection (use gmeow:spatiallyConnectsTo) and for containment (gmeow:containedInLocation); RCC-8 EC (gmeow:rcc8ec) is the precise touching relation."
+msgstr "不要用于可通行的连接（使用 gmeow:spatiallyConnectsTo）或包含关系（gmeow:containedInLocation）；RCC-8 EC（gmeow:rcc8ec）才是精确的接触关系。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/asGeoJSON|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid typing the range as geo:geoJSONLiteral in the core (kept rdfs:Literal for OWL 2 DL) and avoid duplicating WKT and GeoJSON when one suffices."
+msgstr "不要在内核中把值域类型设为 geo:geoJSONLiteral（为 OWL 2 DL 保留 rdfs:Literal），也不要在一种足够时重复 WKT 和 GeoJSON。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/asWKT|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid typing the range as geo:wktLiteral in the core (kept rdfs:Literal for OWL 2 DL) and avoid duplicating the same shape as both WKT and GeoJSON when one suffices."
+msgstr "不要在内核中把值域类型设为 geo:wktLiteral（为 OWL 2 DL 保留 rdfs:Literal），也不要在一种足够时把同一形状同时写成 WKT 和 GeoJSON。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bearing|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid conflating it with gmeow:heading when both a facing and a relative bearing are meant."
+msgstr "当同时指朝向和相对方位时，不要将其与 gmeow:heading 混淆。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/capacityOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid several locations per measurement (mint one per location)."
+msgstr "不要让一次测量对应多个位置（每个位置创建一个测量）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/celestialEpoch|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it for moving bodies and avoid confusing it with the temporal slice's observation time."
+msgstr "不要对运动天体省略它，也不要把它与时间切片的观测时间混淆。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/celestialObjectType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid as a single constitutive kind and avoid encoding it as a CelestialLocation subclass."
+msgstr "不要把它用作单一的构成类型，也不要把它编码为 CelestialLocation 的子类。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containedInLocation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the strictly geographic place ladder when gmeow:containedInPlace (its Place-typed refinement) is meant, and avoid it for mere adjacency (gmeow:adjacentTo)."
+msgstr "当意指严格的地理地点阶梯时不要使用它，应使用 gmeow:containedInPlace（其以 Place 为类型的细化）；也不要用于单纯的毗邻（gmeow:adjacentTo）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containedInPlace|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for non-geographic mereology (use gmeow:containedInLocation or gmeow:partOf) and avoid forcing a single parent — contested sovereignty coexists as gmeow:accordingTo-indexed claims (Principle 9)."
+msgstr "不要用于非地理的部分整体关系（使用 gmeow:containedInLocation 或 gmeow:partOf），也不要强求单一父级——有争议的主权以按 gmeow:accordingTo 索引的主张并存（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containmentChild|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid multiple children on one tenure (mint one per child)."
+msgstr "不要在同一权属期上放置多个子级（每个子级创建一个权属期）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containmentParent|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid multiple parents on one tenure — disputed parallel parents are multiple standpoint-indexed tenures (Principle 9)."
+msgstr "不要在同一权属期上放置多个父级——有争议的并行父级是多个按立场索引的权属期（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containsPlace|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it when the child-rooted gmeow:containedInPlace is the natural statement; avoid relying on it for transitive closure, which is a solver concern (Principle 12)."
+msgstr "当以子级为根的 gmeow:containedInPlace 才是自然陈述时不要断言它；也不要依赖它做传递闭包，那属于求解器的职责（原则 12）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coordinateFrame|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it (the frame gate warns) and avoid using it outside SpatialCoordinates."
+msgstr "不要省略它（参照系关卡会发出警告），也不要在 SpatialCoordinates 之外使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coordinateObservationOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it for non-place features (use the broader gmeow:spatialMeasurementOf)."
+msgstr "不要对非地点的特征断言它（使用更宽泛的 gmeow:spatialMeasurementOf）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coordinateResult|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid carrying the frame on the result literal — the frame is on the observation and propagates via the isResultOf chain."
+msgstr "不要在结果字面量上携带参照系——参照系位于观测上，并通过 isResultOf 链传播。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/currencyCode|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid on non-currency frames and avoid multiple codes per frame."
+msgstr "不要用于非货币参照系，也不要为一个参照系设置多个代码。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/declination|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid stating it without gmeow:coordinateFrame and avoid for terrestrial latitude (gmeow:latitude)."
+msgstr "不要在没有 gmeow:coordinateFrame 的情况下陈述它，也不要用于陆地纬度（gmeow:latitude）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/determinacyModel|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for a per-value determinacy (that is gmeow:hasDeterminacy on the value) — this is the frame-level default."
+msgstr "不要用于逐值的确定性（那是该值上的 gmeow:hasDeterminacy）——这是参照系层面的默认值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dimensionCount|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it to assert infinite-dimensional structure (Hilbert/latent spaces declare 1 and carry shape in the matrix, Principle 12)."
+msgstr "不要用它断言无穷维结构（希尔伯特空间和潜在空间声明为 1，并在矩阵中携带形状，原则 12）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/elevation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for a frame-relative vertical bound on an overlay (use gmeow:overlayLowerBound / gmeow:overlayUpperBound with a math:Quantity) and avoid for celestial epoch."
+msgstr "不要用于叠加层上相对于参照系的垂直界限（使用 gmeow:overlayLowerBound / gmeow:overlayUpperBound 配合 math:Quantity），也不要用于天球历元。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/eulerOrder|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it whenever yaw/pitch/roll are present (the angles are ambiguous without it)."
+msgstr "只要存在偏航/俯仰/横滚就不要省略它（没有它这些角度有歧义）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the realm (gmeow:frameRealm)."
+msgstr "不要用于领域（gmeow:frameRealm）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealm|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the structural frame kind (gmeow:frameKind)."
+msgstr "不要用于参照系的结构种类（gmeow:frameKind）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameSolver|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid encoding solver results as asserted triples (Principle 12)."
+msgstr "不要把求解器结果编码为断言的三元组（原则 12）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geocodeFrame|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it and avoid mixing two systems on one Geocode."
+msgstr "不要省略它，也不要在同一 Geocode 上混用两种系统。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geocodeValue|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid putting several distinct codes on one Geocode (it carries exactly one value, by SHACL)."
+msgstr "不要在同一 Geocode 上放置多个不同的代码（按 SHACL，它恰好携带一个值）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geohash|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid mixing a geohash base32 string with another geocoding system (e.g. MGRS) on one Geocode."
+msgstr "不要在同一 Geocode 上把 geohash base32 字符串与其他地理编码系统（例如 MGRS）混用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geometryDeterminacy|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid conflating it with confidence."
+msgstr "不要将其与置信度混淆。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geometryResult|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid carrying the frame on the result — it propagates from the observation via the property chain."
+msgstr "不要在结果上携带参照系——它沿属性链从观测传播而来。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geometryType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid encoding the kind as a subclass (polygon vs multipolygon disagreements coexist as evidence)."
+msgstr "不要把类型编码为子类（多边形与多重多边形的分歧作为证据并存）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/h3|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid mixing an H3 cell index with another geocoding system (e.g. geohash, MGRS) on one Geocode, and avoid emitting a fine (high) resolution index to a public consumer — the 64-bit index encodes its resolution, so coarsen (re-cell to a lower resolution) before disclosure."
+msgstr "不要在同一 Geocode 上把 H3 单元索引与其他地理编码系统（例如 geohash、MGRS）混用，也不要向公开消费者输出精细（高分辨率）索引——64 位索引会编码其分辨率，因此在披露前应先粗化（重新划分为较低分辨率的单元）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/h3Resolution|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid emitting a fine (high) resolution to a public consumer without first coarsening — finer resolutions are precision-bearing derivatives of the underlying coordinates."
+msgstr "不要在未先粗化的情况下向公开消费者输出精细（高）分辨率——精细分辨率是底层坐标中携带精度的派生物。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasAxis|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid enumerating n axes for a finite-dimensional vector space — one axis with a coordinate matrix carries the shape (Principle 12)."
+msgstr "不要为有限维向量空间枚举 n 个轴——一个带坐标矩阵的轴即可携带形状（原则 12）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCadastralReference|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid pointing it at a non-cadastral identifier (use the coreference slice for general external IDs)."
+msgstr "不要让它指向非地籍标识符（一般的外部标识符使用共指切片）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCapacity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it when vantage, confidence, or standpoint matter — read the reified Capacity."
+msgstr "当视角、置信度或立场很重要时不要使用——应读取具体化的 Capacity。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCelestialCoordinates|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for terrestrial coordinates (use gmeow:hasCoordinates) and avoid attaching coordinates without a declared celestial frame on the CelestialCoordinates."
+msgstr "不要用于陆地坐标（使用 gmeow:hasCoordinates），也不要在 CelestialCoordinates 上未声明天球参照系的情况下附加坐标。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCentroid|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it when provenance, frame, or the aggregation method matter — promote to a SpatialAggregation with gmeow:aggregationFunction gmeow:aggCentroid."
+msgstr "当来源、参照系或聚合方法很重要时不要使用——将其提升为带有 gmeow:aggregationFunction gmeow:aggCentroid 的 SpatialAggregation。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCoordinateMatrix|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid spawning n axis individuals for a high-dimensional space — encode the shape in this matrix instead (Principle 12)."
+msgstr "不要为高维空间生成 n 个轴个体——改为在该矩阵中编码形状（原则 12）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCoordinateObservation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid privileging one survey (Principle 9); the flat gmeow:hasCoordinates is derived from this path by property chain."
+msgstr "不要特权化某一次测量（原则 9）；扁平的 gmeow:hasCoordinates 通过属性链从该路径派生。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCoordinates|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid when multiple surveys must coexist or provenance/frame/confidence matter — promote to gmeow:CoordinateObservation with gmeow:coordinateResult; this property is precision-bearing (coarsenGuarded) so do not emit it raw to public consumers."
+msgstr "当多次测量必须并存，或来源、参照系、置信度很重要时不要使用——将其提升为带有 gmeow:coordinateResult 的 gmeow:CoordinateObservation；该属性携带精度（coarsenGuarded），因此不要原样输出给公开消费者。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasGeocode|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for decimal lat/long (gmeow:hasCoordinates) and avoid forcing one system's code as canonical (Principle 9)."
+msgstr "不要用于十进制经纬度（gmeow:hasCoordinates），也不要强求某一系统的代码为规范代码（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasGeometry|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid when surveys must coexist or provenance/frame matter — promote to gmeow:CoordinateObservation with gmeow:geometryResult; precision-bearing (coarsenGuarded), so guard it before public projection."
+msgstr "当多次测量必须并存，或来源、参照系很重要时不要使用——将其提升为带有 gmeow:geometryResult 的 gmeow:CoordinateObservation；它携带精度（coarsenGuarded），因此在公开投影之前应加以保护。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasMetricKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid materialising computed distances as triples (the solver computes, Principle 12)."
+msgstr "不要把计算出的距离具体化为三元组（求解器负责计算，原则 12）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasNetworkAddress|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the human join URL (use gmeow:accessUrl) and avoid asserting CIDR/DNS reachability — that is solver-layer (Principle 12)."
+msgstr "不要用于面向人的加入 URL（使用 gmeow:accessUrl），也不要断言 CIDR/DNS 可达性——那属于求解器层（原则 12）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasOccupancy|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it when vantage, confidence, or standpoint matter — read the reified Occupancy."
+msgstr "当视角、置信度或立场很重要时不要使用——应读取具体化的 Occupancy。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasPose|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for a static located fact (gmeow:locatedAt) and avoid attaching a pose without a Pose-level frame."
+msgstr "不要用于静态的位置事实（gmeow:locatedAt），也不要在没有 Pose 级参照系的情况下附加位姿。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasPoseOrientation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the translational component (gmeow:hasPosePosition)."
+msgstr "不要用于平移分量（gmeow:hasPosePosition）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasPosePosition|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the rotational component (gmeow:hasPoseOrientation)."
+msgstr "不要用于旋转分量（gmeow:hasPoseOrientation）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasReferenceFrame|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it directly when a typed subproperty exists (gmeow:coordinateFrame, gmeow:poseFrame, gmeow:networkAddressFrame, gmeow:inReferenceAssembly) — assert the specific one and read this by inheritance."
+msgstr "当存在带类型的子属性时不要直接断言它（gmeow:coordinateFrame、gmeow:poseFrame、gmeow:networkAddressFrame、gmeow:inReferenceAssembly）——断言具体的那个，并通过继承读取本属性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasReferencePosition|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for terrestrial frame origins and avoid more than one position per frame."
+msgstr "不要用于陆地参照系的原点，也不要为一个参照系设置多个位置。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasSequenceCoordinates|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid forcing one assembly's coordinates as canonical (Principle 9)."
+msgstr "不要强求某一装配的坐标为规范坐标（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasSequenceFeature|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid attaching coordinates here (they live on the feature's gmeow:hasSequenceCoordinates)."
+msgstr "不要在此处附加坐标（它们位于特征的 gmeow:hasSequenceCoordinates 上）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasSpatialMeasurement|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it when vantage, confidence, or standpoint matter — read the reified measurement; promote rather than flatten."
+msgstr "当视角、置信度或立场很重要时不要使用——应读取具体化的测量；应提升而不是扁平化。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasTimeScale|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for civil time zones (that is gmeow:timezone / a civil-time-zone overlay)."
+msgstr "不要用于民用时区（那是 gmeow:timezone / 民用时区叠加层）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasTrajectorySample|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid forcing one sampling rate as canonical (GPS-per-second and radar-per-minute coexist, Principle 9)."
+msgstr "不要强求某一采样率为规范采样率（每秒 GPS 与每分钟雷达并存，原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasUtilization|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it when vantage, confidence, or standpoint matter — read the reified Utilization."
+msgstr "当视角、置信度或立场很重要时不要使用——应读取具体化的 Utilization。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/heading|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid mixing it with a full 3D quaternion/Euler facet when only planar heading is known."
+msgstr "当只知道平面航向时，不要把它与完整的三维四元数/欧拉侧面混用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/inReferenceAssembly|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it and avoid reusing one SequenceCoordinates across assemblies — coordinates in another assembly are a different instance (Principle 11)."
+msgstr "不要省略它，也不要在不同装配之间复用同一个 SequenceCoordinates——另一装配中的坐标是不同的实例（原则 11）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/isHostedBy|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it merely to flag that a host is required (that is gmeow:requiresHost) and avoid forcing a single host for shared frames (Principle 9)."
+msgstr "不要仅为标示需要宿主而使用它（那是 gmeow:requiresHost），也不要强求共享参照系只有单一宿主（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/jurisdictionDeterminacy|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid conflating it with epistemic confidence (a separate axis) — this records the nature of the boundary/claim."
+msgstr "不要将其与认知置信度混淆（那是另一条轴）——它记录的是边界或主张的性质。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/jurisdictionPlace|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid governing several places in one tenure (mint one per place)."
+msgstr "不要让一个权属期治理多个地点（每个地点创建一个权属期）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/jurisdictionPolity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid multiple polities on one tenure — competing sovereignty is multiple standpoint-indexed tenures (Principle 9)."
+msgstr "不要在同一权属期上放置多个政体——相互竞争的主权对应多个按立场索引的权属期（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/latitude|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid on anything but a GeoCoordinates value and avoid for celestial declination (use gmeow:declination)."
+msgstr "不要用于 GeoCoordinates 值以外的任何东西，也不要用于天球赤纬（使用 gmeow:declination）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/locatedAt|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for digital bytes resting in a store (use the narrower gmeow:storedIn) and avoid for mereological place-in-place containment (use gmeow:containedInPlace)."
+msgstr "不要用于存放在存储中的数字字节（使用更窄的 gmeow:storedIn），也不要用于地点内含地点的部分整体包含（使用 gmeow:containedInPlace）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/longitude|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid on anything but a GeoCoordinates value and avoid for celestial right ascension (use gmeow:rightAscension)."
+msgstr "不要用于 GeoCoordinates 值以外的任何东西，也不要用于天球赤经（使用 gmeow:rightAscension）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mgrs|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid mixing an MGRS coordinate with another geocoding system (e.g. geohash) on one Geocode."
+msgstr "不要在同一 Geocode 上把 MGRS 坐标与其他地理编码系统（例如 geohash）混用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mileMarker|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it off a linear feature and avoid omitting unit/direction context (solver-layer or gmeow:unit)."
+msgstr "不要用于线性特征以外，也不要省略单位和方向的上下文（求解器层或 gmeow:unit）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressFrame|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid leaving it absent on a promoted NetworkAddress (the frame gate warns) and avoid giving two frames."
+msgstr "不要在已提升的 NetworkAddress 上缺少它（参照系关卡会发出警告），也不要给出两个参照系。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid encoding the scheme as a NetworkAddress subclass; competing classifications coexist (Principle 9)."
+msgstr "不要把方案编码为 NetworkAddress 的子类；相互竞争的分类并存（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressValue|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid putting several distinct addresses on one NetworkAddress (it is functional); mint a NetworkAddress per address."
+msgstr "不要在同一 NetworkAddress 上放置多个不同的地址（它是函数性的）；每个地址创建一个 NetworkAddress。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/occupancyOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid several locations per Occupancy measurement; an occupancy count is constitutively about exactly one location."
+msgstr "不要让一次 Occupancy 测量对应多个位置；占用计数在构成上恰好针对一个位置。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayAuthority|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid multiple authorities on one overlay (overlapping claims are separate standpoint-indexed overlays, Principle 9)."
+msgstr "不要在同一叠加层上放置多个机构（相互重叠的主张是按立场索引的独立叠加层，原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayDesignator|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for the overlay kind (gmeow:overlayType) and avoid multiple designators per overlay."
+msgstr "不要用于叠加层类型（gmeow:overlayType），也不要为一个叠加层设置多个名称。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayDeterminacy|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid conflating it with confidence; this records the boundary's nature."
+msgstr "不要将其与置信度混淆；它记录的是边界的性质。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayLowerBound|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for purely 2D overlays (leave absent) and avoid a bare number without unit and vertical frame (Principle 11)."
+msgstr "不要用于纯二维叠加层（保持缺省），也不要给出没有单位和垂直参照系的裸数字（原则 11）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayPlace|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid carrying the geometry here (the place carries it) and avoid multiple places per overlay."
+msgstr "不要在此处携带几何（由地点携带），也不要为一个叠加层设置多个地点。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayRegulation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inlining the deontic rules as ad-hoc literals — reference a RightsStatement from the rights slice."
+msgstr "不要把道义规则内联为临时字面量——应引用权利切片中的 RightsStatement。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid encoding a regulatory-overlay kind (e.g. protected area, control zone) as a RegulatoryOverlay subclass; use a gmeow:RegulatoryOverlayType value instead (Principle 9)."
+msgstr "不要把监管叠加层的类型（例如保护区、管制区）编码为 RegulatoryOverlay 的子类；应改用 gmeow:RegulatoryOverlayType 值（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayUpperBound|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for purely 2D overlays and avoid omitting the vertical frame (Principle 11)."
+msgstr "不要用于纯二维叠加层，也不要省略垂直参照系（原则 11）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/parentFrame|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting the homogeneous-transform math here (that is solver-layer, Principle 12) and avoid multiple parents."
+msgstr "不要在此处断言齐次变换的数学计算（那属于求解器层，原则 12），也不要设置多个父级。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/physicalPlace|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for purely cloud storage (leave it absent) and avoid pointing it at a virtual or storage location; its range is Place."
+msgstr "不要用于纯云存储（保持缺省），也不要让它指向虚拟位置或存储位置；其值域是 Place。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitch|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid setting pitch (lateral-axis rotation) without gmeow:eulerOrder to disambiguate the Euler sequence."
+msgstr "不要在没有 gmeow:eulerOrder 来消除欧拉序列歧义的情况下设置俯仰（绕横轴旋转）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeDeterminacy|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid conflating it with confidence; this records the place's nature, not certainty."
+msgstr "不要将其与置信度混淆；它记录的是地点的性质，而不是确定程度。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeSupersedes|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for naming variants (names slice) and avoid deleting predecessors."
+msgstr "不要用于名称变体（名称切片），也不要删除前身。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating it as a single constitutive kind (it is descriptive, unlike the functional gmeow:storageMedium) and avoid encoding the kind as a Place subclass."
+msgstr "不要把它当作单一的构成类型（它是描述性的，不同于函数性的 gmeow:storageMedium），也不要把类型编码为 Place 的子类。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/plusCode|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid storing a non-Plus-Code system here (use the matching accessor) and avoid conflicting values on one Geocode."
+msgstr "不要在此存储 Plus Code 以外的系统（使用相应的访问器），也不要在同一 Geocode 上放置相互冲突的值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/poseFrame|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it (Pose requires exactly one frame) and avoid a frame that differs from the position's frame."
+msgstr "不要省略它（Pose 要求恰好一个参照系），也不要使用与位置的参照系不同的参照系。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/proximity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it when vantage, confidence, temporal scope, or standpoint matter — read the reified Measurement directly."
+msgstr "当视角、置信度、时间范围或立场很重要时不要使用——应直接读取具体化的 Measurement。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/proximityTo|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid measuring to several targets on one measurement (mint one per target)."
+msgstr "不要在一次测量中针对多个目标（每个目标创建一次测量）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/quaternionW|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a partial quaternion; the scalar (real) w-part alone is meaningless without the X/Y/Z vector components."
+msgstr "不要使用不完整的四元数；标量（实部）w 单独存在而没有 X/Y/Z 向量分量是没有意义的。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/quaternionX|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid mixing a partial quaternion with Euler angles without a clear single facet; quaternion needs all four components."
+msgstr "不要在没有明确单一侧面的情况下把不完整的四元数与欧拉角混用；四元数需要全部四个分量。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/quaternionY|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a partial quaternion; the y vector (imaginary) part alone is meaningless without W/X/Z."
+msgstr "不要使用不完整的四元数；向量（虚部）y 单独存在而没有 W/X/Z 是没有意义的。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/quaternionZ|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a partial quaternion; the z vector (imaginary) part alone is meaningless without W/X/Y."
+msgstr "不要使用不完整的四元数；向量（虚部）z 单独存在而没有 W/X/Y 是没有意义的。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8dc|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid mixing RCC-8 relations for one region pair (the set is pairwise-disjoint; exactly one holds) and avoid it where touching (EC) or containment is meant."
+msgstr "不要对同一对区域混用多种 RCC-8 关系（该集合两两互斥，恰好有一个成立），也不要在意指接触（EC）或包含的地方使用它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8ec|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for traversable connection (gmeow:spatiallyConnectsTo) or partial overlap (gmeow:rcc8po)."
+msgstr "不要用于可通行的连接（gmeow:spatiallyConnectsTo）或部分重叠（gmeow:rcc8po）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8eq|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it as identity of the places themselves (use coreference) — it asserts spatial coincidence, not sameAs."
+msgstr "不要把它用作地点本身的同一性（使用共指）——它断言的是空间重合，而不是 sameAs。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8ntpp|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for tangential containment (gmeow:rcc8tpp)."
+msgstr "不要用于相切的包含（gmeow:rcc8tpp）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8ntppi|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it when the part-rooted gmeow:rcc8ntpp is natural."
+msgstr "当以部分为根的 gmeow:rcc8ntpp 较为自然时，不要断言它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8po|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it where one region is a proper part of the other (use gmeow:rcc8tpp / gmeow:rcc8ntpp)."
+msgstr "当一个区域是另一个区域的真部分时不要使用（使用 gmeow:rcc8tpp / gmeow:rcc8ntpp）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8tpp|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for non-tangential containment (gmeow:rcc8ntpp) or equality (gmeow:rcc8eq)."
+msgstr "不要用于非相切的包含（gmeow:rcc8ntpp）或相等（gmeow:rcc8eq）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8tppi|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it when the part-rooted gmeow:rcc8tpp is the natural direction."
+msgstr "当以部分为根的 gmeow:rcc8tpp 是自然方向时，不要断言它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceAuthority|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid multiple authorities per reference."
+msgstr "不要为一个参考设置多个机构。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceJurisdiction|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid multiple jurisdictions per reference."
+msgstr "不要为一个参考设置多个管辖区。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid encoding the kind as a CadastralReference subclass."
+msgstr "不要把类型编码为 CadastralReference 的子类。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceValue|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid several values per reference (mint one CadastralReference per identifier)."
+msgstr "不要为一个参考设置多个值（每个标识符创建一个 CadastralReference）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requiresHost|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid naming the host here (use gmeow:isHostedBy) — this flag only states whether a host is required."
+msgstr "不要在此指明宿主（使用 gmeow:isHostedBy）——该标志只说明是否需要宿主。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rightAscension|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid stating it without gmeow:coordinateFrame and avoid for terrestrial longitude (gmeow:longitude)."
+msgstr "不要在没有 gmeow:coordinateFrame 的情况下陈述它，也不要用于陆地经度（gmeow:longitude）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/roll|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid setting roll (longitudinal-axis rotation) without gmeow:eulerOrder to disambiguate the Euler sequence."
+msgstr "不要在没有 gmeow:eulerOrder 来消除欧拉序列歧义的情况下设置横滚（绕纵轴旋转）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceEnd|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid mixed conventions and avoid omitting the assembly frame."
+msgstr "不要混用约定，也不要省略装配参照系。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceFeatureType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid encoding the type as a subclass (gene-vs-pseudogene disagreements coexist, Principle 9)."
+msgstr "不要把类型编码为子类（基因与假基因的分歧并存，原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceStart|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid 0-based or exclusive conventions silently and avoid omitting the assembly frame (Principle 11)."
+msgstr "不要悄悄采用从 0 起计或不含端点的约定，也不要省略装配参照系（原则 11）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceStrand|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting strand for stranded features (it changes the read direction)."
+msgstr "不要对有链特征省略链（它会改变读取方向）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/spatialCoverage|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for where the work physically resides (use gmeow:locatedAt / gmeow:storedIn) — coverage is aboutness, not location."
+msgstr "不要用于作品实际所在之处（使用 gmeow:locatedAt / gmeow:storedIn）——覆盖范围是“关于什么”，而不是位置。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/spatialMeasurementOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid bypassing the observedFeature spine — assert this so generic consumers can query all observations uniformly."
+msgstr "不要绕过 observedFeature 主干——应断言它，使通用消费者能统一查询所有观测。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/spatiallyConnectsTo|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for mere touching without traversability (gmeow:adjacentTo / RCC-8 EC) and for containment (gmeow:containedInLocation)."
+msgstr "不要用于没有可通行性的单纯接触（gmeow:adjacentTo / RCC-8 EC），也不要用于包含关系（gmeow:containedInLocation）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateAtInstant|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for an interval-scoped state (use gmeow:stateDuringInterval)."
+msgstr "不要用于限定在区间内的状态（使用 gmeow:stateDuringInterval）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateDuringInterval|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for a point-like state at a single instant (use gmeow:stateAtInstant)."
+msgstr "不要用于单个时刻的点状状态（使用 gmeow:stateAtInstant）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateHasAngularVelocity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for linear velocity (use gmeow:stateHasVelocity) and avoid a bare number without unit and frame."
+msgstr "不要用于线速度（使用 gmeow:stateHasVelocity），也不要给出没有单位和参照系的裸数字。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateHasVelocity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for angular velocity (use gmeow:stateHasAngularVelocity) and avoid a bare number without unit and frame."
+msgstr "不要用于角速度（使用 gmeow:stateHasAngularVelocity），也不要给出没有单位和参照系的裸数字。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid attaching one LocationState to several entities (mint one per entity)."
+msgstr "不要把同一个 LocationState 附加到多个实体（每个实体创建一个状态）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateReferenceFrame|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it (the frame gate requires it) and avoid asserting nested-frame transforms as triples (solver-layer, Principle 12)."
+msgstr "不要省略它（参照系关卡要求它），也不要把嵌套参照系的变换断言为三元组（求解器层，原则 12）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storageMedium|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the descriptive, multi-source classification pattern (that is gmeow:placeType) — a store has exactly one medium."
+msgstr "不要用于描述性的多来源分类模式（那是 gmeow:placeType）——一个存储恰好有一种介质。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storagePath|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the geographic device site (gmeow:physicalPlace) and for the service name (gmeow:storageService)."
+msgstr "不要用于设备的地理站点（gmeow:physicalPlace）或服务名称（gmeow:storageService）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storageService|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the medium kind (gmeow:storageMedium) and for the within-service path (gmeow:storagePath)."
+msgstr "不要用于介质类型（gmeow:storageMedium）或服务内的路径（gmeow:storagePath）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storedIn|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for a person or device being somewhere (use gmeow:locatedAt) and avoid pointing it at a geographic Place; its range is StorageLocation."
+msgstr "不要用于处于某处的人或设备（使用 gmeow:locatedAt），也不要让它指向地理 Place；其值域是 StorageLocation。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureDeterminacy|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid conflating it with confidence; this records the claim's nature."
+msgstr "不要将其与置信度混淆；它记录的是主张的性质。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureParty|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid encoding joint ownership as multiple values — model it as multiple co-equal LandTenure instances (Principle 9)."
+msgstr "不要用多个值来编码共同所有权——应将其建模为多个地位平等的 LandTenure 实例（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenurePlace|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid multiple places per tenure (mint one per place)."
+msgstr "不要为一个权属期设置多个地点（每个地点创建一个权属期）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureRights|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inlining deontic rules — reference a RightsStatement from the rights slice."
+msgstr "不要内联道义规则——应引用权利切片中的 RightsStatement。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid encoding a land-tenure kind (e.g. freehold, leasehold) as a LandTenure subclass; use a gmeow:LandTenureType value instead (Principle 9)."
+msgstr "不要把土地权属的类型（例如完全产权、租赁权）编码为 LandTenure 的子类；应改用 gmeow:LandTenureType 值（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/timezone|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the civil-time-zone overlay as a regulated area (model that as a gmeow:RegulatoryOverlay of type gmeow:overlayTypeCivilTimeZone) and avoid asserting one zone for a multi-zone country."
+msgstr "不要把它用于作为受监管区域的民用时区叠加层（应将其建模为类型为 gmeow:overlayTypeCivilTimeZone 的 gmeow:RegulatoryOverlay），也不要为跨多个时区的国家断言单一时区。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/trajectoryOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid sharing one Trajectory across entities (mint one per entity)."
+msgstr "不要在多个实体之间共享同一个 Trajectory（每个实体创建一条轨迹）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/trajectoryReferenceFrame|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it and avoid asserting frame transforms as triples (solver-layer, Principle 12)."
+msgstr "不要省略它，也不要把参照系变换断言为三元组（求解器层，原则 12）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/transformsTo|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid carrying the transform matrix or executing the conversion in the graph — the transform is performed by an external solver (Principle 12)."
+msgstr "不要在图中携带变换矩阵或执行转换——变换由外部求解器完成（原则 12）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/unLocode|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for non-transport places where no LOCODE exists."
+msgstr "不要用于与运输无关、不存在 LOCODE 的地点。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/utilizationOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid several locations per Utilization measurement; a utilization ratio is constitutively about exactly one location."
+msgstr "不要让一次 Utilization 测量对应多个位置；利用率在构成上恰好针对一个位置。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/virtualLocationType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid encoding the kind as a VirtualLocation subclass (Principle 9)."
+msgstr "不要把类型编码为 VirtualLocation 的子类（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/virtualPlatform|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the kind of venue (that is gmeow:virtualLocationType) and avoid for the join URL (gmeow:accessUrl)."
+msgstr "不要用于场所类型（那是 gmeow:virtualLocationType）或加入 URL（gmeow:accessUrl）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/what3words|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid mixing it with another system on the same Geocode."
+msgstr "不要在同一 Geocode 上将其与其他系统混用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/yaw|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid stating Euler angles without gmeow:eulerOrder (the rotation order disambiguates them)."
+msgstr "不要在没有 gmeow:eulerOrder 的情况下陈述欧拉角（旋转顺序可消除其歧义）。"
