@@ -1,0 +1,250 @@
+// SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+// SPDX-License-Identifier: AGPL-3.0-only
+
+//! The accounting tables, exercised through the production source-admission entries
+//! over tiny owned Turtle sources. Nothing here reads a repository corpus.
+
+use super::*;
+use crate::physical::{DomainProfile, LogicalGraph, SelectedDomains, SelectedLogicalWorld};
+use crate::query_ir::Budget;
+use crate::reason::{
+    NativeSourceAdmission, prepare_selected_source_proof, prepare_selected_theory_input,
+    reason_admitted_theory_within,
+};
+use gmeow_logic_compile::frontend::{PreparedLogicSource, SourceSelection};
+use gmeow_logic_compile::ir::TheorySelection;
+use gmeow_logic_compile::source_inventory::SourceInventory;
+
+const PREFIXES: &str = r#"@prefix logic: <https://blackcatinformatics.ca/logic/> .
+@prefix ex:    <https://example.org/accounting/> .
+"#;
+
+const UNBOUNDED: Budget = Budget {
+    max_answers: None,
+    max_steps: None,
+};
+
+#[derive(Debug, PartialEq, Eq)]
+enum Verdict {
+    Consistent,
+    Inconsistent,
+    NotDecided,
+}
+
+/// The verdict `gmeow prove` derives from the native leg: a clash is inconsistent, a
+/// completed clash-free closure whose every unit is accounted is consistent, and
+/// anything else, including an engine refusal, is not decided.
+fn verdict(body: &str) -> Verdict {
+    let dataset =
+        purrdf::parse_dataset(format!("{PREFIXES}{body}").as_bytes(), "text/turtle", None)
+            .expect("the owned source is valid Turtle");
+    let theory = PreparedLogicSource::new(&dataset)
+        .expect("the owned source prepares")
+        .into_compiled(None)
+        .expect("the owned source compiles");
+    let inventory = SourceInventory::new(&theory, SourceSelection::all_classical_roots(&theory));
+    let selection = inventory
+        .resolve_theory_selection(&TheorySelection::top_level_only())
+        .expect("top-level source resolution");
+    let (input, ingress) =
+        prepare_selected_theory_input(&inventory, &LogicalGraph::Default, &selection)
+            .expect("claim ingress");
+    let selected =
+        prepare_selected_source_proof(&inventory, &ingress).expect("selected source lowering");
+    let mut admission =
+        NativeSourceAdmission::inspect_selected(&inventory, ingress.resolved_selection())
+            .expect("source admission");
+    let domains = SelectedDomains::new([SelectedLogicalWorld::new(
+        LogicalGraph::Default,
+        DomainProfile::NonemptyObjectDomainV1,
+        "urn:accounting:test-authority".to_owned(),
+        *input.ingress_contract(),
+    )
+    .expect("the default world is selectable")])
+    .expect("one selected world");
+    let result = match reason_admitted_theory_within(
+        &mut admission,
+        &selected,
+        input,
+        &domains,
+        &ingress,
+        &UNBOUNDED,
+    ) {
+        Ok(result) => result,
+        Err(error)
+            if error
+                .downcast_ref::<crate::error::NativeRefusal>()
+                .is_some() =>
+        {
+            return Verdict::NotDecided;
+        }
+        Err(error) => panic!("the native engine failed to execute: {error}"),
+    };
+    if !result.native_verdict().expect("native verdict").consistent {
+        Verdict::Inconsistent
+    } else if admission
+        .complete_for(&result)
+        .expect("completion of the live result")
+        && admission.drops().next().is_none()
+    {
+        Verdict::Consistent
+    } else {
+        Verdict::NotDecided
+    }
+}
+
+fn local(iri: &str) -> &str {
+    iri.rsplit(['/', '#']).next().expect("a split has a tail")
+}
+
+/// A theory using one table entry in an accounted position beside ordinary
+/// neighbours, and the further statements that contradict it.
+struct Scenario {
+    neighbour: String,
+    conflict: String,
+}
+
+/// Whether the entry's own law text says it has no law to contradict.
+fn lawless(law: &str) -> bool {
+    law.contains("without a law")
+}
+
+/// The statements that contradict a property characteristic, keyed by the
+/// lower-cased local name of its sort. A characteristic that only conflicts through
+/// a second one has that second characteristic declared beside the conflict.
+fn characteristic_conflict(sort: &str) -> Option<&'static str> {
+    Some(match sort {
+        "transitiveproperty" => {
+            "ex:p logic:instanceOf logic:irreflexiveProperty . ex:x ex:p ex:y . ex:y ex:p ex:x ."
+        }
+        "symmetricproperty" => "ex:p logic:instanceOf logic:asymmetricProperty . ex:x ex:p ex:y .",
+        "irreflexiveproperty" => "ex:x ex:p ex:x .",
+        "asymmetricproperty" => "ex:x ex:p ex:y . ex:y ex:p ex:x .",
+        "functionalproperty" => "ex:x ex:p ex:y . ex:x ex:p ex:z . ex:y logic:differentFrom ex:z .",
+        "inversefunctionalproperty" => {
+            "ex:y ex:p ex:x . ex:z ex:p ex:x . ex:y logic:differentFrom ex:z ."
+        }
+        _ => return None,
+    })
+}
+
+/// The scenario for one membership marker that has a law.
+fn marker_scenario(marker: &str) -> Scenario {
+    let sort = local(marker).to_ascii_lowercase();
+    if let Some(conflict) = characteristic_conflict(&sort) {
+        return Scenario {
+            neighbour: format!("ex:p logic:instanceOf <{marker}> ."),
+            conflict: conflict.to_owned(),
+        };
+    }
+    if sort == "nothing" {
+        return Scenario {
+            neighbour: "ex:x logic:instanceOf ex:A .".to_owned(),
+            conflict: format!("ex:x logic:instanceOf <{marker}> ."),
+        };
+    }
+    Scenario {
+        neighbour: format!("ex:x logic:instanceOf <{marker}> ."),
+        conflict: format!("<{marker}> logic:disjointWith ex:B . ex:x logic:instanceOf ex:B ."),
+    }
+}
+
+/// The scenario for one characteristic record sort.
+fn record_scenario(sort: &str) -> Scenario {
+    let conflict = characteristic_conflict(&local(sort).to_ascii_lowercase())
+        .expect("every characteristic record sort has a conflict");
+    Scenario {
+        neighbour: format!(
+            "ex:record logic:characterizes ex:p ; logic:characteristicSort <{sort}> ."
+        ),
+        conflict: conflict.to_owned(),
+    }
+}
+
+/// The scenario for one predicate entry that has a law, written with its full IRI.
+fn predicate_scenario(predicate: &str) -> Scenario {
+    let p = format!("<{predicate}>");
+    let disjoint_class = "ex:B logic:disjointWith ex:C . ex:x logic:instanceOf ex:C .";
+    let asymmetric = "ex:q logic:instanceOf logic:asymmetricProperty . ex:y ex:q ex:x .";
+    let (neighbour, conflict) = match local(predicate) {
+        "type" | "instanceOf" => (
+            format!("ex:x {p} ex:A ."),
+            "ex:A logic:disjointWith ex:B . ex:x logic:instanceOf ex:B .",
+        ),
+        "subClassOf" | "equivalentClass" => (
+            format!("ex:A {p} ex:B . ex:x logic:instanceOf ex:A ."),
+            disjoint_class,
+        ),
+        "disjointWith" => (
+            format!("ex:A {p} ex:B . ex:x logic:instanceOf ex:A ."),
+            "ex:x logic:instanceOf ex:B .",
+        ),
+        "subPropertyOf" | "equivalentProperty" => {
+            (format!("ex:p {p} ex:q . ex:x ex:p ex:y ."), asymmetric)
+        }
+        "inverseOf" => (
+            format!("ex:p {p} ex:q . ex:x ex:p ex:y ."),
+            "ex:p logic:instanceOf logic:asymmetricProperty . ex:x ex:q ex:y .",
+        ),
+        "domain" => (
+            format!("ex:p {p} ex:A . ex:x ex:p ex:y ."),
+            "ex:A logic:disjointWith ex:B . ex:x logic:instanceOf ex:B .",
+        ),
+        "range" => (
+            format!("ex:p {p} ex:A . ex:x ex:p ex:y ."),
+            "ex:A logic:disjointWith ex:B . ex:y logic:instanceOf ex:B .",
+        ),
+        "sameAs" => (
+            format!("ex:x {p} ex:x ."),
+            "ex:x logic:differentFrom ex:x .",
+        ),
+        "differentFrom" => (format!("ex:x {p} ex:y ."), "ex:x logic:sameAs ex:y ."),
+        other => panic!(
+            "accounted predicate {other} has no conflicting-neighbour scenario; add one, or give the entry the law text `without a law`"
+        ),
+    };
+    Scenario {
+        neighbour,
+        conflict: conflict.to_owned(),
+    }
+}
+
+/// PROTECTS: a completed native closure is never `consistent` for a theory that
+/// contradicts an entry of the accounting tables. Every entry that has a law is
+/// used in an accounted position beside ordinary neighbours, and a deliberately
+/// conflicting neighbour then makes the verdict anything but `consistent`. An
+/// entry whose own law text says it has no law is exempt: nothing can contradict it.
+#[test]
+fn a_conflicting_neighbour_is_never_consistent_for_any_accounting_entry() {
+    let scenarios: Vec<(&str, Scenario)> = ACCOUNTED_PREDICATES
+        .iter()
+        .filter(|(_, _, law)| !lawless(law))
+        .map(|(predicate, _, _)| (*predicate, predicate_scenario(predicate)))
+        .chain(
+            ACCOUNTED_MARKERS
+                .iter()
+                .filter(|(_, law)| !lawless(law))
+                .map(|(marker, _)| (*marker, marker_scenario(marker))),
+        )
+        .chain(
+            ACCOUNTED_CHARACTERISTIC_RECORDS
+                .iter()
+                .map(|(sort, _)| (*sort, record_scenario(sort))),
+        )
+        .collect();
+    assert!(!scenarios.is_empty());
+    for (entry, scenario) in scenarios {
+        assert_ne!(
+            verdict(&scenario.neighbour),
+            Verdict::Inconsistent,
+            "{entry}: the neighbour alone must not already be contradictory\n{}",
+            scenario.neighbour
+        );
+        let conflicted = format!("{}\n{}", scenario.neighbour, scenario.conflict);
+        assert_ne!(
+            verdict(&conflicted),
+            Verdict::Consistent,
+            "{entry}: a conflicting neighbour must not end consistent\n{conflicted}"
+        );
+    }
+}

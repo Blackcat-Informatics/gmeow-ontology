@@ -718,8 +718,8 @@ msgid "dataflow: compile-logic → gts-sink"
 msgstr "数据流：compile-logic → gts-sink"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-gts-sink-compile-logic|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The dataflow edge from gmeow:stage-compile-logic to gmeow:stage-gts-sink: gts-sink reads the artifact 'generated/cl/gmeow.cgif', the artifact 'generated/cl/gmeow.clif', the artifact 'generated/cl/gmeow.xcl', the artifact 'generated/diagnostics/logic-compile.html', the artifact 'generated/diagnostics/logic-compile.json', the artifact 'generated/diagnostics/logic-compile.sarif', the artifact 'generated/n3/gmeow.n3', the artifact 'generated/shacl-af/gmeow.shacl-af.ttl', the artifact 'generated/shapes/validation-shapes.shex', the artifact 'generated/shapes/validation-shapes.ttl', the artifact 'pipeline/canon-proof-admission.json' of the producer's product."
-msgstr "从 gmeow:stage-compile-logic 到 gmeow:stage-gts-sink 的数据流边：gts-sink 读取生产者产品中的产物“generated/cl/gmeow.cgif”、产物“generated/cl/gmeow.clif”、产物“generated/cl/gmeow.xcl”、产物“generated/diagnostics/logic-compile.html”、产物“generated/diagnostics/logic-compile.json”、产物“generated/diagnostics/logic-compile.sarif”、产物“generated/n3/gmeow.n3”、产物“generated/shacl-af/gmeow.shacl-af.ttl”、产物“generated/shapes/validation-shapes.shex”、产物“generated/shapes/validation-shapes.ttl”、产物“pipeline/canon-proof-admission.json”。"
+msgid "The sink reads the compiler's individual artifacts, including the classical admission report and the separate prepared native canon. This edge does not give the sink access to the compiler's carrier."
+msgstr "终端读取编译器的各项产物，包括经典逻辑准入报告和与之分离的预备原生规范。此边不允许终端访问编译器的载体。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-gts-sink-conformance|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "dataflow: conformance → gts-sink"
@@ -1424,3 +1424,75 @@ msgstr "显式声明此值，核准它与所选可执行注册表的一致性，
 #: tests/structural.ttl
 msgid "Output scope selection must follow the same authored pipeline's family declarations and complete producer closure. A generated root keeps its required runtime projection producer, while an independent runtime exporter remains outside the committed scope. Exact native family admission and explicit closed-world requirements prevent an absent or false declaration from silently dropping work."
 msgstr "输出范围选择必须遵循同一份已编写流水线的输出族声明和完整生产者闭包。生成根保留其必需的运行时投影生产者，而独立的运行时导出阶段仍处于 committed 范围之外。精确的原生输出族准入与显式封闭世界要求可防止缺失或虚假的声明静默丢弃工作。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/budget-pipeline-mappings|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Mappings stage memory budget"
+msgstr "映射阶段的内存预算"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/budget-pipeline-mappings|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The declared memory budget used to reserve work for the mappings stage under an active work ceiling."
+msgstr "在设置活动工作上限时，用于为映射阶段预留资源的已声明内存预算。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/budget-pipeline-reason|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Reasoning stage memory budget"
+msgstr "推理阶段的内存预算"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/budget-pipeline-reason|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The declared memory budget used to reserve work for the reasoning stage under an active work ceiling."
+msgstr "在设置活动工作上限时，用于为推理阶段预留资源的已声明内存预算。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/budgetMaxMemoryBytes|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:budget-enrich gmeow:budgetMaxMemoryBytes \"2147483648\"^^xsd:nonNegativeInteger ."
+msgstr "声明示例。`gmeow:budget-enrich gmeow:budgetMaxMemoryBytes \"2147483648\"^^xsd:nonNegativeInteger .`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/budgetMaxMemoryBytes|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The declared upper bound in bytes on the resident memory of one stage execution. Use it to reserve memory at admission. Detect a runtime breach only with memory observations attributable to that stage. An unset value declares no stage-specific bound. Unlike gmeow:budgetMaxInputBytes, this bound describes runtime residency rather than accepted input size."
+msgstr "一次阶段执行的常驻内存所声明的字节上限。准入时按此值预留内存。只有内存观测可归因于该阶段时，才判定运行时超限。未设置该值表示没有声明阶段专属上限。与 gmeow:budgetMaxInputBytes 不同，此上限描述运行时常驻内存，而非可接受的输入大小。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PipelineCarrierDigestUnavailable|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "pipeline carrier digest unavailable"
+msgstr "流水线载体摘要不可用"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PipelineCarrierDigestUnavailable|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational failure of a stage carrier that cannot acquire the content identity it requires, retaining the original bundle refusal."
+msgstr "阶段载体无法获取其所需内容标识时的操作性故障，保留原始数据包拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PipelineCarrierIdentityBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "pipeline carrier identity boundary"
+msgstr "流水线载体标识边界"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PipelineCarrierIdentityBoundary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational boundary requiring every stage carrier to acquire its required content identity before the stage consumes it."
+msgstr "要求每个阶段载体在阶段消费之前获取其所需内容标识的操作性边界。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PipelineSpanPathIdOverflow|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "pipeline span path identifier overflow"
+msgstr "流水线跨度路径标识溢出"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PipelineSpanPathIdOverflow|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational failure of a source-span path reference whose index exceeds the fixed u32 wire width of its encoding."
+msgstr "源跨度路径引用的索引超出其编码固定 u32 线宽时的操作性故障。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PipelineSpanPathIdWidthBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "pipeline span path identifier width boundary"
+msgstr "流水线跨度路径标识宽度边界"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PipelineSpanPathIdWidthBoundary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational boundary requiring every source-span path reference to fit the fixed u32 wire width of its encoding."
+msgstr "要求每个源跨度路径引用都符合其编码固定 u32 线宽的操作性边界。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PipelineNQuadsWriteRefused|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "pipeline N-Quads write refused"
+msgstr "流水线 N-Quads 写入被拒"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PipelineNQuadsWriteRefused|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational refusal of an output destination that rejects an N-Quads write or flush, retaining the original I/O cause."
+msgstr "输出目标拒绝 N-Quads 写入或刷新时的操作性拒绝，保留原始 I/O 原因。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PipelineNQuadsWriteBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "pipeline N-Quads write boundary"
+msgstr "流水线 N-Quads 写入边界"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PipelineNQuadsWriteBoundary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational boundary requiring every N-Quads write and flush to reach its output destination, with any refusal retained."
+msgstr "要求每次 N-Quads 写入和刷新都到达其输出目标、并保留任何拒绝的操作性边界。"

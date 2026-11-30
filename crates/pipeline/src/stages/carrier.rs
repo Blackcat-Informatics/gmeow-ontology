@@ -42,6 +42,7 @@ use crate::stages::archive_blobs::{
 // member list `axioms-archive` folds, so the two can never disagree about which
 // projections a consumer sees.
 #[cfg(test)]
+#[cfg(feature = "print")]
 use crate::stages::archive_blobs::AXIOM_FILES;
 
 use gmeow_ns::GMEOW_NS;
@@ -229,6 +230,7 @@ pub(crate) use crate::bundle_blobs::REP_DOCS_BOOK;
 /// blob (the `docs-print` archive). Re-exported from the reader-side definition in
 /// [`crate::bundle_blobs`] so the producer and reader share ONE constant.
 #[cfg(test)]
+#[cfg(feature = "print")]
 pub(crate) use crate::bundle_blobs::REP_DOCS_PRINT;
 /// The by-reference blob `representation` under which `stage-source-load` carries its
 /// authored subject→source-position [`SpanIndex`](crate::ingest::SpanIndex) (raw JSON)
@@ -1530,6 +1532,87 @@ fn log_carrier_size(phase: &str, carrier: &purrdf::RdfDataset) {
     );
 }
 
+/// Rows one named graph holds in the owned carrier.
+#[derive(Default, Clone, Copy)]
+struct CarrierGraphRows {
+    quads: usize,
+    reifiers: usize,
+    annotations: usize,
+}
+
+/// Log the rows every graph of the owned carrier holds, one event per graph.
+///
+/// This reads the carrier the terminal serializes, so its table is the authoritative
+/// attribution of the carrier's size: it counts rows after composition, including rows
+/// contributed by parts that name no graph themselves (the OWL/RDFS base projection,
+/// the termination demonstrator worlds, the gate verdicts and the coherence
+/// certificate). Reifier and annotation rows are counted beside ordinary quads because
+/// the flat canonical form serializes all three. A declared graph with no rows appears
+/// with zero counts.
+fn log_carrier_graph_table(carrier: &purrdf::RdfDataset) {
+    if !tracing::enabled!(target: "pipeline_phase", tracing::Level::INFO) {
+        return;
+    }
+    let mut named: Vec<(String, CarrierGraphRows)> = count_carrier_graph_rows(carrier)
+        .into_iter()
+        .map(|(graph, rows)| (carrier_graph_label(carrier, graph), rows))
+        .collect();
+    named.sort_by(|left, right| left.0.cmp(&right.0));
+    let mut total = CarrierGraphRows::default();
+    for (graph, rows) in &named {
+        tracing::info!(
+            target: "pipeline_phase", stage = "stage-snapshot", phase = "carrier-graph-table",
+            graph = graph.as_str(),
+            quads = rows.quads, reifiers = rows.reifiers, annotations = rows.annotations,
+            "carrier graph rows"
+        );
+        total.quads += rows.quads;
+        total.reifiers += rows.reifiers;
+        total.annotations += rows.annotations;
+    }
+    tracing::info!(
+        target: "pipeline_phase", stage = "stage-snapshot", phase = "carrier-graph-table",
+        graphs = named.len(),
+        quads = total.quads, reifiers = total.reifiers, annotations = total.annotations,
+        carrier_quads = carrier.quad_count(),
+        "carrier graph rows total"
+    );
+}
+
+/// Count the rows each graph of the owned carrier holds, keyed by the graph's interned
+/// identity (`None` is the default graph). A declared graph with no rows is present with
+/// zero counts, and two distinct graph terms are two entries even when their labels match.
+fn count_carrier_graph_rows(
+    carrier: &purrdf::RdfDataset,
+) -> BTreeMap<Option<purrdf::TermId>, CarrierGraphRows> {
+    let mut table: BTreeMap<Option<purrdf::TermId>, CarrierGraphRows> = BTreeMap::new();
+    for graph in carrier.named_graphs() {
+        table.entry(Some(graph)).or_default();
+    }
+    for quad in carrier.quads() {
+        table.entry(quad.g).or_default().quads += 1;
+    }
+    for (_, _, graph) in carrier.reifiers_with_graph() {
+        table.entry(graph).or_default().reifiers += 1;
+    }
+    for (_, _, _, graph) in carrier.annotations_with_graph() {
+        table.entry(graph).or_default().annotations += 1;
+    }
+    table
+}
+
+/// The display name of a graph: its IRI, or a fixed placeholder for the default graph and
+/// for a graph name that is not an IRI.
+fn carrier_graph_label(carrier: &purrdf::RdfDataset, graph: Option<purrdf::TermId>) -> String {
+    const DEFAULT_GRAPH: &str = "(default graph)";
+    const NON_IRI_GRAPH: &str = "(non-IRI graph)";
+    match graph.map(|id| carrier.resolve(id)) {
+        None => DEFAULT_GRAPH.to_owned(),
+        Some(purrdf::TermRef::Iri(iri)) => iri.to_owned(),
+        Some(_) => NON_IRI_GRAPH.to_owned(),
+    }
+}
+
 /// The INJECTED issue timestamp the terminal coherence certificate carries. The
 /// regenerate pipeline never samples a clock (the bundle must be byte-stable run to run —
 /// the parity gate), so the certificate's `logic:checkIssuedAt` is pinned to the Unix
@@ -1627,6 +1710,7 @@ fn fold_coherence_certificate(
         || parts.materialize(),
     )?;
     log_carrier_size("materialize-certified-carrier", &certified);
+    log_carrier_graph_table(&certified);
     Ok(certified)
 }
 
@@ -1807,6 +1891,10 @@ pub fn snapshot_reasoning_edb(
 #[path = "carrier.reasoning_edb_projection_tests.rs"]
 #[cfg(test)]
 mod reasoning_edb_projection_tests;
+
+#[path = "carrier.graph_rows_tests.rs"]
+#[cfg(test)]
+mod graph_rows_tests;
 
 /// Project the selected compile-logic named graphs off the stage product and re-root
 /// each into its carrier graph. Only the strictly object-level reasoning subset is
@@ -3092,7 +3180,7 @@ const PREPARED_REASONING_MEMBERS: [(&str, &str, &str); 3] = [
 /// Runtime readers select the small prepared archive independently of the evidence.
 fn build_reasoning_blobs(
     upstream: &BTreeMap<String, StageProduct>,
-) -> Result<[GmeowGtsBlob<'_>; 3], gmeow_errors::Diag> {
+) -> Result<[GmeowGtsBlob<'_>; 4], gmeow_errors::Diag> {
     let get = |stage: &str, artifact: &str| {
         upstream
             .get(stage)
@@ -3139,7 +3227,16 @@ fn build_reasoning_blobs(
         media_type: "application/json".to_owned(),
         rep: gmeow_gts_profile::archive::CANON_ADMISSION_REP.to_owned(),
     };
-    Ok([reports.into(), prepared.into(), canon])
+    let native_canon = GmeowGtsBlob {
+        data: get(
+            "stage-compile-logic",
+            gmeow_logic::reason::prepared_canon::CHANNEL,
+        )?
+        .into(),
+        media_type: gmeow_gts_profile::archive::PREPARED_CANON_MEDIA_TYPE.to_owned(),
+        rep: gmeow_gts_profile::archive::PREPARED_CANON_REP.to_owned(),
+    };
+    Ok([reports.into(), prepared.into(), canon, native_canon])
 }
 
 /// Match documented IRIs in a native RDF 1.2 value without serializing it.

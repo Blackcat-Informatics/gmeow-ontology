@@ -437,6 +437,25 @@ pub enum QProbModel {
         /// The joint table rows.
         joints: Vec<QJointOutcome>,
     },
+    /// An explicitly selected `math:` probability model artifact in the queried world,
+    /// declared by `:- probability_model_artifact(artifact, variable, ...).`
+    Artifact(QModelSelection),
+}
+
+/// The explicit selection of one `math:` probability model artifact.
+///
+/// The selection is the only way a world's model artifact enters a probabilistic
+/// query: a model that is merely present in the world is never used. The evaluator
+/// validates the selection against the world (the artifact exists, is a probability
+/// model it can evaluate, and covers every queried variable) and lowers it to the
+/// joint table it evaluates under.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct QModelSelection {
+    /// The absolute IRI of the selected artifact (no angle brackets).
+    pub artifact: String,
+    /// The ground probabilistic facts the query reads from the model; every one must
+    /// be covered by the artifact's declared scope. At least one.
+    pub variables: Vec<QAtom>,
 }
 
 /// A confidence annotation, declared by `:- confidence(pred(S, O), c).`
@@ -597,6 +616,7 @@ pub fn parse_query_program(src: &str) -> gmeow_errors::Result<QProgram> {
     // joints accumulate from `:- joint(...)` rows; prob_facts/confidences from
     // `:- probability(...)` / `:- confidence(...)`.
     let mut prob_model_kind: Option<String> = None;
+    let mut prob_selection: Option<QModelSelection> = None;
     let mut prob_joints: Vec<QJointOutcome> = Vec::new();
     let mut prob_facts: Vec<QProbFact> = Vec::new();
     let mut confidences: Vec<QConfidence> = Vec::new();
@@ -666,12 +686,19 @@ pub fn parse_query_program(src: &str) -> gmeow_errors::Result<QProgram> {
                 }
                 cf_depth_budget = Some(parse_depth_budget_directive(body)?);
             } else if body.starts_with("probability_model(") {
-                if prob_model_kind.is_some() {
+                if prob_model_kind.is_some() || prob_selection.is_some() {
                     return Err(query_err(
-                        "program has more than one probability_model(...) directive".to_owned(),
+                        "program has more than one probability model declaration".to_owned(),
                     ));
                 }
                 prob_model_kind = Some(parse_probability_model_directive(body)?);
+            } else if body.starts_with("probability_model_artifact(") {
+                if prob_model_kind.is_some() || prob_selection.is_some() {
+                    return Err(query_err(
+                        "program has more than one probability model declaration".to_owned(),
+                    ));
+                }
+                prob_selection = Some(parse_probability_model_artifact_directive(body, &prefixes)?);
             } else if body.starts_with("probability(") {
                 prob_facts.push(parse_probability_directive(body, &prefixes)?);
             } else if body.starts_with("joint(") {
@@ -753,6 +780,16 @@ pub fn parse_query_program(src: &str) -> gmeow_errors::Result<QProgram> {
     };
 
     // ── Assemble the optional probability model ───────────────────────
+    // A selected artifact is the sole source of the distribution: inline marginals
+    // and joint rows beside it would be a second, competing model.
+    if prob_selection.is_some() && (!prob_facts.is_empty() || !prob_joints.is_empty()) {
+        return Err(query_err(
+            "probability(...) and joint(...) directives cannot accompany \
+             probability_model_artifact(...): the selected artifact is the only source of \
+             the distribution"
+                .to_owned(),
+        ));
+    }
     let prob_model = match prob_model_kind.as_deref() {
         Some("full_independence") => {
             // Joints are meaningless without a dependency model: a `joint(...)`
@@ -785,6 +822,7 @@ pub fn parse_query_program(src: &str) -> gmeow_errors::Result<QProgram> {
                  (expected 'full_independence' or 'dependency')"
             )));
         }
+        None if prob_selection.is_some() => prob_selection.map(QProbModel::Artifact),
         None => {
             // A joint(...) without a declared dependency model is malformed: the
             // joints have no model to belong to. (probability(...) facts WITHOUT a
@@ -1011,6 +1049,59 @@ fn parse_probability_model_directive(body: &str) -> gmeow_errors::Result<String>
         )));
     }
     Ok(kind.to_owned())
+}
+
+/// Parse a `probability_model_artifact(artifact, atom, ...)` directive body (the part
+/// after `:-`): the selected artifact IRI followed by at least one ground queried fact.
+fn parse_probability_model_artifact_directive(
+    body: &str,
+    prefixes: &BTreeMap<String, String>,
+) -> gmeow_errors::Result<QModelSelection> {
+    let inner = body
+        .strip_prefix("probability_model_artifact(")
+        .and_then(|s| s.strip_suffix(')'))
+        .ok_or_else(|| {
+            query_err(format!(
+                "malformed probability_model_artifact directive: {body:?}"
+            ))
+        })?;
+    let parts = split_comma_top(inner);
+    let (artifact, variables) = parts.split_first().ok_or_else(|| {
+        query_err(format!(
+            "probability_model_artifact(...) requires an artifact IRI in: {body:?}"
+        ))
+    })?;
+    let QTerm::Const(artifact) = parse_term(artifact, prefixes)? else {
+        return Err(query_err(format!(
+            "probability_model_artifact(...) artifact must be an IRI in: {body:?}"
+        )));
+    };
+    let Some(artifact) = artifact
+        .strip_prefix('<')
+        .and_then(|iri| iri.strip_suffix('>'))
+    else {
+        return Err(query_err(format!(
+            "probability_model_artifact(...) artifact must be an IRI, not a literal, in: {body:?}"
+        )));
+    };
+    if variables.is_empty() {
+        return Err(query_err(format!(
+            "probability_model_artifact(...) must name at least one queried variable (a ground \
+             atom the artifact has to cover) in: {body:?}"
+        )));
+    }
+    let variables = variables
+        .iter()
+        .map(|token| {
+            let atom = parse_atom(token.trim(), prefixes)?;
+            require_ground(&atom, "probability_model_artifact")?;
+            Ok(atom)
+        })
+        .collect::<gmeow_errors::Result<Vec<_>>>()?;
+    Ok(QModelSelection {
+        artifact: artifact.to_owned(),
+        variables,
+    })
 }
 
 /// Parse a `probability(pred(S, O), p)` directive body (the part after `:-`).

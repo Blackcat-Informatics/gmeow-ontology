@@ -60,6 +60,7 @@ struct ModuleFormulaTarget {
 pub(super) struct FormulaEvidenceBinding {
     pub(super) origins: Vec<usize>,
     pub(super) independent_owner: bool,
+    formalization_owner: Option<SyntaxOwner>,
 }
 
 /// Invocation-local masks retain original IR indices and lowering occurrences.
@@ -81,6 +82,7 @@ pub(super) struct SelectionIndex {
     pub(super) formula_occurrences: Vec<bool>,
     pub(super) axioms: Vec<bool>,
     pub(super) rules: Vec<bool>,
+    pub(super) forbidden_patterns: BTreeSet<usize>,
     pub(super) formulas: Vec<bool>,
     pub(super) ordinary: Vec<bool>,
     pub(super) annotations: Vec<bool>,
@@ -489,6 +491,7 @@ impl SelectionIndex {
             formula_occurrences: vec![false; theory.formula_lowerings().len()],
             axioms: vec![false; theory.program().axioms.len()],
             rules: vec![false; theory.program().rules.len()],
+            forbidden_patterns: BTreeSet::new(),
             formulas: vec![false; theory.program().formulas.len()],
             ordinary: Vec::new(), annotations: Vec::new(), reifiers: Vec::new(),
             excluded_rows: BTreeSet::new(),
@@ -524,13 +527,25 @@ impl SelectionIndex {
         index.block_contexts(inventory, |ordinal| {
             formula_provenance.contains_key(&ordinal)
         });
-        for lowering in theory.owner_lowerings() {
+        for (ordinal, lowering) in theory.owner_lowerings().iter().enumerate() {
+            let unit = owner(lowering.source, SyntaxFamily::Owner);
+            if inventory.is_forbidden_pattern(ordinal) {
+                if lowering.record_support.iter().any(|binding| {
+                    !inventory.statement_selected(binding.canonical, binding.carrier)
+                }) {
+                    index.blocked.entry(unit).or_insert_with(|| Boundary {
+                        code: "REQUIRED_SUPPORT_OUTSIDE_THEORY",
+                        detail: "forbidden pattern requires every consumed source field in the selected documents".into(),
+                    });
+                }
+                continue;
+            }
             if !matches!(
                 lowering.family,
                 OwnerFamily::Rule | OwnerFamily::Contract | OwnerFamily::Correspondence
             ) {
                 index.blocked.insert(
-                    owner(lowering.source, SyntaxFamily::Owner),
+                    unit,
                     Boundary {
                         code: "UNSUPPORTED_SELECTED_OWNER",
                         detail: format!(
@@ -565,6 +580,7 @@ impl SelectionIndex {
         // reachability to its otherwise compatible siblings or descendants.
         index.propagate();
         index.bind_formula_evidence(inventory, formula_provenance);
+        index.bind_formula_formalizations(inventory);
         index.lowering_masks(inventory);
         index.stream_masks(inventory);
         index
@@ -899,10 +915,77 @@ impl SelectionIndex {
                     FormulaEvidenceBinding {
                         origins: origins.into_iter().collect(),
                         independent_owner,
+                        formalization_owner: None,
                     },
                 ))
             })
             .collect();
+    }
+
+    /// A direct formalization link describes its own emitted formula, not
+    /// the formula's target as an assertion or a new executable owner.
+    fn bind_formula_formalizations(&mut self, inventory: &SourceInventory<'_>) {
+        let theory = inventory.theory();
+        let source = theory.source();
+        let dataset = source.dataset();
+        let emitted = theory
+            .formula_lowerings()
+            .iter()
+            .enumerate()
+            .filter(|(_, lowering)| {
+                lowering.source.graph.is_none()
+                    && !self
+                        .active
+                        .contains(&owner(lowering.source, SyntaxFamily::Owner))
+                    && matches!(
+                        lowering.disposition,
+                        FormulaDisposition::Formula(_) | FormulaDisposition::Axiom(_)
+                    )
+            })
+            .flat_map(|(ordinal, lowering)| {
+                source
+                    .source_graph()
+                    .outgoing(lowering.source)
+                    .iter()
+                    .map(move |edge| (ordinal, edge))
+            });
+        for (ordinal, edge) in emitted {
+            if edge.carrier != SourceCarrier::Statement
+                || edge.predicate.iri(dataset) != "https://blackcatinformatics.ca/logic/formalizes"
+                || !matches!(dataset.resolve(edge.target), TermRef::Iri(_))
+            {
+                continue;
+            }
+            let SourcePredicate::Stored(predicate) = edge.predicate else {
+                continue;
+            };
+            let binding = SourceStatementBinding {
+                canonical: QuadIds {
+                    s: edge.source.term,
+                    p: predicate,
+                    o: edge.target,
+                    g: None,
+                },
+                carrier: edge.carrier,
+            };
+            if !inventory.statement_selected(binding.canonical, binding.carrier)
+                || self.syntax.rows.contains_key(&binding)
+                || inventory
+                    .correspondence_record_owners(binding)
+                    .next()
+                    .is_some()
+            {
+                continue;
+            }
+            self.formula_evidence.insert(
+                binding,
+                FormulaEvidenceBinding {
+                    origins: vec![ordinal],
+                    independent_owner: false,
+                    formalization_owner: Some(owner(edge.source, SyntaxFamily::Formula)),
+                },
+            );
+        }
     }
 
     fn is_formula_evidence_only(&self, binding: SourceStatementBinding) -> bool {
@@ -924,7 +1007,15 @@ impl SelectionIndex {
                 self.formulas[index] = true;
             }
         }
-        for lowering in theory.owner_lowerings() {
+        for (ordinal, lowering) in theory.owner_lowerings().iter().enumerate() {
+            if inventory.is_forbidden_pattern(ordinal)
+                && matches!(
+                    self.owner_membership(owner(lowering.source, SyntaxFamily::Owner)),
+                    Membership::Included
+                )
+            {
+                self.forbidden_patterns.insert(ordinal);
+            }
             if lowering.family == OwnerFamily::Rule
                 && let OwnerDisposition::Emitted { index } = lowering.disposition
                 && lowering.source.graph.is_none()
@@ -981,6 +1072,7 @@ impl SelectionIndex {
                 !self.selection_metadata.contains_key(&binding)
                     && !self.formula_links.contains_key(&binding)
                     && !self.is_formula_evidence_only(binding)
+                    && inventory.forbidden_pattern_owner(binding).is_none()
                     && inventory
                         .correspondence_record_owners(binding)
                         .next()
@@ -1107,6 +1199,7 @@ impl SelectionIndex {
                         };
                         self.selection_metadata.contains_key(&binding)
                             || self.is_formula_evidence_only(binding)
+                            || inventory.forbidden_pattern_owner(binding).is_some()
                             || inventory
                                 .correspondence_record_owners(binding)
                                 .next()
@@ -1196,6 +1289,17 @@ impl SelectionIndex {
         }
         if let Some(owners) = self.selection_metadata.get(&binding) {
             return self.combine(owners.iter().copied());
+        }
+        if let Some(unit) = self
+            .formula_evidence
+            .get(&binding)
+            .and_then(|evidence| evidence.formalization_owner)
+        {
+            return self.owner_membership(unit);
+        }
+        if let Some(ordinal) = inventory.forbidden_pattern_owner(binding) {
+            let lowering = &inventory.theory().owner_lowerings()[ordinal];
+            return self.owner_membership(owner(lowering.source, SyntaxFamily::Owner));
         }
         if inventory
             .correspondence_record_owners(binding)

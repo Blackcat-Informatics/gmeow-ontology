@@ -10,7 +10,7 @@
 //! Preparation reuse is not a coverage certificate or permission to erase scope: admission
 //! and execution of each selected context remain obligations of the consuming operation.
 
-use std::collections::{BTreeSet, VecDeque};
+use std::collections::{BTreeMap, BTreeSet, VecDeque};
 use std::fmt::Write as _;
 use std::sync::{Arc, Mutex, OnceLock};
 
@@ -40,6 +40,9 @@ pub(crate) struct PreparedProgram {
     /// Each compiler-produced rule identity, with the indices into the program's
     /// formulas of the authored formulas it was clausified from.
     pub(crate) formula_rules: std::collections::BTreeMap<String, std::collections::BTreeSet<usize>>,
+    /// Exact source owner of each selected denial rule, available only to live proof execution.
+    #[serde(skip)]
+    pub(crate) denial_owners: BTreeMap<String, String>,
     /// Formula indices whose selected lowering left a preservation boundary.
     #[serde(skip)]
     pub(crate) incomplete_formulas: BTreeSet<usize>,
@@ -57,6 +60,12 @@ pub(crate) struct PreparedProgram {
 const MAX_SCHEMA_PLANS: usize = 4;
 type SchemaPlans = SchemaCache<NativeOutcome<Arc<JointProgram>>>;
 type SchemaTemplates = SchemaCache<Arc<JointTemplate>>;
+
+#[derive(Clone, Copy)]
+struct SelectedSource<'selection, 'source> {
+    program: gmeow_logic_compile::source_inventory::SelectedProgramView<'selection, 'source>,
+    dataset: &'selection purrdf::RdfDataset,
+}
 
 /// Bounded immutable templates and source-bound plans. No facts or results
 /// or input summaries are retained. Keys are fixed-size digests; retained source and
@@ -149,6 +158,7 @@ impl PreparedProgram {
             existential_rules: self.existential_rules.clone(),
             preservation: self.preservation.clone(),
             formula_rules: self.formula_rules.clone(),
+            denial_owners: self.denial_owners.clone(),
             incomplete_formulas: self.incomplete_formulas.clone(),
             joint: Mutex::new(None),
             reasoning_rules: OnceLock::new(),
@@ -161,16 +171,31 @@ impl PreparedProgram {
         program: &LogicProgram,
         identity: [u8; 32],
         profile: SourceAdmissionProfile,
-        selected: Option<gmeow_logic_compile::source_inventory::SelectedProgramView<'_, '_>>,
+        selected: Option<SelectedSource<'_, '_>>,
     ) -> gmeow_errors::Result<Self> {
-        let (admission, lowering, mut rules) = if let Some(view) = selected {
+        let source_proof = matches!(
+            profile,
+            SourceAdmissionProfile::SelectedSourceProofV2 { .. }
+        );
+        let denials = selected
+            .filter(|_| source_proof)
+            .map_or_else(Vec::new, |source| {
+                crate::reason::selected_denials(source.program, source.dataset)
+            });
+        let denied_formulas: BTreeSet<_> =
+            denials.iter().filter_map(|row| row.formula_index).collect();
+        let (admission, mut lowering, mut rules) = if let Some(source) = selected {
+            let view = source.program;
             (
                 crate::native_semantics::ProgramAdmission::capture_selected(
                     view,
                     profile,
                     program.source_iri.clone(),
                 ),
-                crate::relational_core::lower_indexed_formulas(view.formulas()),
+                crate::relational_core::lower_indexed_formulas(
+                    view.formulas()
+                        .filter(|(index, _)| !denied_formulas.contains(index)),
+                ),
                 view.rules()
                     .map(|(_, rule)| crate::lower::lower_rule(rule))
                     .collect::<gmeow_errors::Result<Vec<_>>>()?,
@@ -183,6 +208,40 @@ impl PreparedProgram {
             )
         };
         rules.extend(lowering.rules);
+        let mut denial_owners = BTreeMap::new();
+        if !denials.is_empty() {
+            let mut rule_ids: BTreeSet<_> =
+                rules.iter().map(|rule| rule.rule_iri.clone()).collect();
+            rule_ids.extend(
+                lowering
+                    .existential_rules
+                    .iter()
+                    .map(|rule| rule.rule_iri.clone()),
+            );
+            rule_ids.extend(
+                crate::reason::dl::structured_dl_rules()
+                    .into_iter()
+                    .map(|rule| rule.rule_iri),
+            );
+            for denial in denials {
+                let rule = denial.rule;
+                if !rule_ids.insert(rule.rule_iri.clone()) {
+                    return Err(gmeow_errors::Diag::of_kind(crate::error::Lower {
+                        detail: format!(
+                            "denial {} shares proof rule identity {} with a selected rule",
+                            denial.owner, rule.rule_iri
+                        ),
+                    }));
+                }
+                if let Some(index) = denial.formula_index {
+                    lowering
+                        .formula_rules
+                        .insert(rule.rule_iri.clone(), BTreeSet::from([index]));
+                }
+                denial_owners.insert(rule.rule_iri.clone(), denial.owner);
+                rules.push(rule);
+            }
+        }
         Ok(Self {
             identity,
             admission,
@@ -190,6 +249,7 @@ impl PreparedProgram {
             existential_rules: lowering.existential_rules,
             preservation: lowering.preservation,
             formula_rules: lowering.formula_rules,
+            denial_owners,
             incomplete_formulas: if selected.is_some() {
                 lowering.incomplete_formulas
             } else {
@@ -233,6 +293,24 @@ impl PreparedProgram {
         let input_facts = facts.values().map(Vec::len).sum::<usize>();
         let trace_large_input = input_facts >= 100_000;
         self.admission.admit()?;
+        // RDF existential definitions arrive after compiler rule preparation.
+        // Their execution identities must remain distinct from denial owners.
+        if !self.denial_owners.is_empty()
+            && let Some((source, owner)) = sources.rules.iter().find_map(|source| {
+                self.denial_owners
+                    .get(&source.rule.rule_iri)
+                    .map(|owner| (source, owner))
+            })
+        {
+            return Err(crate::reason::source_existentials::refusal(
+                &crate::provenance::term_display(&source.source),
+                &source.world,
+                format!(
+                    "rule identity {} belongs to selected denial {owner}",
+                    source.rule.rule_iri
+                ),
+            ));
+        }
         let key = crate::physical::metadata_identity(
             "gmeow-schema-source-domain-selection-v2",
             &(
@@ -438,7 +516,7 @@ pub(crate) fn prepare_program_under(
     program: &LogicProgram,
     profile: SourceAdmissionProfile,
 ) -> gmeow_errors::Result<Arc<PreparedProgram>> {
-    if matches!(profile, SourceAdmissionProfile::ResolvedTheoryV1 { .. }) {
+    if !matches!(profile, SourceAdmissionProfile::WorldLocalTemplatesV1) {
         return Err(gmeow_errors::Diag::of_kind(crate::error::Lower {
             detail: "resolved theory preparation requires the compiler-issued program view".into(),
         }));
@@ -449,13 +527,14 @@ pub(crate) fn prepare_program_under(
 pub(crate) fn prepare_selected_program(
     inventory: &gmeow_logic_compile::source_inventory::SourceInventory<'_>,
     selection: &gmeow_logic_compile::source_inventory::ResolvedTheorySelection,
+    profile: SourceAdmissionProfile,
 ) -> gmeow_errors::Result<Arc<PreparedProgram>> {
-    let view = selection.program_view(inventory)?;
-    prepare_program_view(
-        inventory.theory().program(),
-        selected_profile(selection),
-        Some(view),
-    )
+    let theory = inventory.theory();
+    let source = SelectedSource {
+        program: selection.program_view(inventory)?,
+        dataset: theory.source().dataset(),
+    };
+    prepare_program_view(theory.program(), profile, Some(source))
 }
 
 pub(crate) fn selected_profile(
@@ -467,10 +546,21 @@ pub(crate) fn selected_profile(
     }
 }
 
+pub(crate) fn selected_source_proof_profile(
+    inventory: &gmeow_logic_compile::source_inventory::SourceInventory<'_>,
+    selection: &gmeow_logic_compile::source_inventory::ResolvedTheorySelection,
+) -> SourceAdmissionProfile {
+    SourceAdmissionProfile::SelectedSourceProofV2 {
+        theory: selection.request().clone(),
+        execution_identity: selection.observation().identity.clone(),
+        compiler_trace: inventory.compiler_trace_digest().to_owned(),
+    }
+}
+
 fn prepare_program_view(
     program: &LogicProgram,
     profile: SourceAdmissionProfile,
-    selected: Option<gmeow_logic_compile::source_inventory::SelectedProgramView<'_, '_>>,
+    selected: Option<SelectedSource<'_, '_>>,
 ) -> gmeow_errors::Result<Arc<PreparedProgram>> {
     static CACHE: OnceLock<Mutex<PreparationCache>> = OnceLock::new();
     let cache = CACHE.get_or_init(|| Mutex::new(PreparationCache::default()));
@@ -515,7 +605,8 @@ pub(crate) fn preparation_identity(
     // and so keeps the identity it has always had.
     match profile {
         SourceAdmissionProfile::WorldLocalTemplatesV1 => {}
-        SourceAdmissionProfile::ResolvedTheoryV1 { .. } => {
+        SourceAdmissionProfile::ResolvedTheoryV1 { .. }
+        | SourceAdmissionProfile::SelectedSourceProofV2 { .. } => {
             ciborium::ser::into_writer(profile, &mut digest)
                 .map_err(|error| unidentified(&error))?;
         }

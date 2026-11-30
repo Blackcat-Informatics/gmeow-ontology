@@ -1425,3 +1425,61 @@ gmeow:CompetencyDigestValueConstraint
         logic:forall [ a logic:Formula ;
             logic:antecedent [ a logic:Formula ; logic:relation gmeow:docCompetencyQueryDigest ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ], [ logic:termIndex 1 ; logic:termVariable "value" ] ] ;
             logic:consequent [ a logic:Formula ; logic:or [ a logic:Formula ; logic:and [ a logic:Formula ; logic:relation logic:termSameComponent ; logic:argument [ logic:termIndex 0 ; logic:termVariable "value" ], [ logic:termIndex 1 ; logic:termIri logic:componentDatatype ], [ logic:termIndex 2 ; logic:termIri gmeow:blake3_256Digest ], [ logic:termIndex 3 ; logic:termIri logic:componentWhole ] ], [ a logic:Formula ; logic:relation logic:termRegex ; logic:argument [ logic:termIndex 0 ; logic:termVariable "value" ], [ logic:termIndex 1 ; logic:termLiteral "^[0-9a-f]{64}$" ] ] ], [ a logic:Formula ; logic:and [ a logic:Formula ; logic:relation logic:termSameComponent ; logic:argument [ logic:termIndex 0 ; logic:termVariable "value" ], [ logic:termIndex 1 ; logic:termIri logic:componentDatatype ], [ logic:termIndex 2 ; logic:termIri gmeow:sha256Digest ], [ logic:termIndex 3 ; logic:termIri logic:componentWhole ] ], [ a logic:Formula ; logic:relation logic:termRegex ; logic:argument [ logic:termIndex 0 ; logic:termVariable "value" ], [ logic:termIndex 1 ; logic:termLiteral "^[0-9a-f]{64}$" ] ] ] ] ] ] .
+
+# Failure classes raised by the documentation renderer. Each class is enforced by
+# a boundary individual that names the operation it governs.
+gmeow:DocumentationModelAdmissionRefusal
+    a logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/documentation> ;
+    rdfs:label "documentation model admission refusal"@x-gmeow-english ;
+    skos:definition "The operational refusal of a documentation or fixture model that cannot be admitted, or that cannot form an unambiguous source map. The refusal leaves the content of the model unjudged."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+gmeow:DocumentationModelAdmissionBoundary
+    a logic:NamedIndividual ;
+    gmeow:enforcesFailureClass gmeow:DocumentationModelAdmissionRefusal ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/documentation> ;
+    rdfs:label "documentation model admission boundary"@x-gmeow-english ;
+    skos:definition "The operational boundary requiring every supplied documentation or fixture model to be admitted, with an unambiguous source map, before rendering."@x-gmeow-english .
+
+gmeow:DocumentationLinkDangling
+    a logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/documentation> ;
+    rdfs:label "dangling documentation link"@x-gmeow-english ;
+    skos:definition "The operational refusal of a render whose internal document or anchor link targets content that is absent from the selected render."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+gmeow:DocumentationLinkIntegrityBoundary
+    a logic:NamedIndividual ;
+    gmeow:enforcesFailureClass gmeow:DocumentationLinkDangling ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/documentation> ;
+    rdfs:label "documentation link integrity boundary"@x-gmeow-english ;
+    skos:definition "The operational boundary requiring every internal document and anchor target named by a selected render to be present in that render."@x-gmeow-english .
+
+gmeow:DocumentationPageRealizationRefusal
+    a logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/documentation> ;
+    rdfs:label "documentation page realization refusal"@x-gmeow-english ;
+    skos:definition "The operational refusal of a selected template or document embedding that cannot realise a page, because the template fails or an authored heading cannot fit the embedding."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+gmeow:DocumentationPageRealizationBoundary
+    a logic:NamedIndividual ;
+    gmeow:enforcesFailureClass gmeow:DocumentationPageRealizationRefusal ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/documentation> ;
+    rdfs:label "documentation page realization boundary"@x-gmeow-english ;
+    skos:definition "The operational boundary requiring the selected template and document embedding to realise every page and heading supplied for rendering."@x-gmeow-english .
+
+gmeow:DocumentationSyntaxRefusal
+    a logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/documentation> ;
+    rdfs:label "documentation syntax refusal"@x-gmeow-english ;
+    skos:definition "The operational refusal of a selected syntax provider that cannot render its worked example faithfully."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+gmeow:DocumentationSyntaxFidelityBoundary
+    a logic:NamedIndividual ;
+    gmeow:enforcesFailureClass gmeow:DocumentationSyntaxRefusal ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/documentation> ;
+    rdfs:label "documentation syntax fidelity boundary"@x-gmeow-english ;
+    skos:definition "The operational boundary requiring the selected syntax provider to render each worked example it is given faithfully."@x-gmeow-english .

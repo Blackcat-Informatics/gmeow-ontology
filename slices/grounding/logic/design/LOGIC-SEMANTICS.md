@@ -180,6 +180,30 @@ operation retains its selected-rule refusals, and source-proof execution
 refuses nonexcluded negation-as-failure rules before execution. Neither
 operation interprets procedural absence as classical negation.
 
+### Selected positive denials
+
+An admitted `logic:ForbiddenPatternConstraint` declares a denial over its
+`logic:onClass` guard and its `logic:forbiddenPredicate`. The optional
+`logic:forbiddenValue` pins the prohibited object to an exact IRI or RDF literal.
+The source-proof preparation uses the compiler's integrity formula and accounts
+for the original fields and physical carriers. A focus that satisfies both
+positive premises derives empty-class membership. Each denial has a dedicated
+execution rule identity bound to its authored owner. The witness identifies
+the owner and the two premises. Quotation preserves evidence without supplying
+either premise. Ambiguous scalar fields and unread owner support retain source
+boundaries.
+
+A selected, singly named universal formula also states a positive denial
+when a conjunction of binary atoms implies the explicit negation of a binary
+atom. The source-proof preparation joins the antecedent with the prohibited
+atom in the admitted theory under the operation's source-proof contract.
+Declaring a candidate contract does not select proof execution. Only a
+complete match derives the contradiction witness. Its rule identity names
+the formula owner and the report keeps that witness's matched premises.
+An absent premise does not derive negative data. A shared or anonymous
+formula root, an unbound variable, or a formula outside this lowering retains
+the general formula route and its coverage diagnostics.
+
 ### Explicit module composition
 
 `gmeow prove --module IRI` selects a declared module root; repeating the option
@@ -216,6 +240,12 @@ links its evidence to the original formula obligation IDs after native
 coverage checks. Evidence supplies no object-level premise or context
 selection. Named graphs, invalid resource values and independent contexts
 retain their boundaries.
+
+An ordinary default-graph `logic:formalizes` statement from an emitted
+formula root to an IRI records that formula's formalization target. When
+no other owner consumes the statement, the proof accounts for it as
+evidence of that exact original formula after native lowering. It does
+not make the target a premise or give the link a new assertion route.
 
 The executed selected-theory profile is narrower than this definition in one direction only.
 It may leave an assertion unread, for example a claim over a typed term carrier, a claim
@@ -418,7 +448,13 @@ conditions and silently forces one to mask another; the compositional shape is *
 
 **`completeness` — relative to what is the answer complete?**
 
-- **complete-for-fragment** — the answer is complete relative to the certified fragment of the contract;
+- **complete-for-fragment** — the answer is complete relative to the certified fragment of the contract.
+  A complete counterfactual result names `logic:BoundedRevisionFragment` and a complete probabilistic
+  result names `logic:PositiveBinaryHornFragment` as `certified_fragment`; result validation refuses
+  `complete-for-fragment` for either kind without it. Their contract identity digests the program,
+  the reasoning contract, the fragment and every budget, so a result computed under one budget never
+  stands for another. A probabilistic program with a negated or builtin body literal is outside its
+  fragment and is refused rather than evaluated with the literal dropped;
 - **incomplete** — the search did not exhaust the answer space (e.g. under `budget-exhausted`, or
   outside any certified fragment);
 - **unknown** — the engine cannot characterize its own completeness for this request.
@@ -680,11 +716,23 @@ are context-relativized — `holds(c, type(x, T))` rather than bare `type(x, T)`
 operators are the **standard translation** of modal logic into first-order logic over an explicit,
 *typed* accessibility relation:
 
-- **Rigidity.** `logic:rigidlyAppliesTo(T)` lowers to the integrity constraint *for every individual
-  `x` and every pair of worlds `w`, `w'` in which `x` exists, if `x` is a `T` in `w` then `x` is a
-  `T` in `w'`*. A `Kind` is rigid; a `Role`/`Phase` is anti-rigid — the same constraint *negated*.
-  The solver needs no native ◻ operator: the compiler emits a universally quantified, world-indexed
-  rule evaluated by closure/counting over the world set.
+- **Rigidity.** `logic:rigidlyAppliesTo(T, x)` records that `T` necessarily classifies the
+  individual `x`. It lowers to the integrity constraint *for every pair of worlds `w`, `w'` in which
+  `x` exists and `w'` is admitted from `w` by typed accessibility records (a direct epistemic
+  record, or a chain of temporal succession records, see the admissible-evidence section), if `x`
+  is a `T` in `w` then `x` is a `T` in `w'`*. Rigidity is a property of each typing, and the type
+  definitions state how a type's instances distribute over it: `logic:RigidType` applies necessarily to each instance,
+  `logic:AntiRigidType` applies contingently to **every** instance, and `logic:SemiRigidType` is
+  permanent for **some** instances and contingent for others. The stereotype fixes the distribution
+  where its definition does. `Kind`, `SubKind` and `Category` are rigid types, so every instance is
+  held. `Role`, `Phase`, `RoleMixin` and `PhaseMixin` are anti-rigid types — the same constraint
+  *negated* — so every instance owes the anti-rigidity witness, and a `logic:rigidlyAppliesTo`
+  record on one of them contradicts its definition and is refused. `Mixin` is the semi-rigid
+  stereotype: the data decides it, so an instance with a `logic:rigidlyAppliesTo` record is held
+  and the others are contingent. A `Mixin` with one permanently typed instance and one contingently
+  typed instance is therefore semi-rigid, holds only the permanent typing across worlds and owes no
+  witness. The solver needs no native ◻ operator: the compiler emits a universally quantified,
+  world-indexed rule evaluated by closure/counting over the world set.
 - **Boundedness.** Because the world set is the *finite, materialized* contextual index — not the
   unbounded space of all logically possible worlds — evaluation is bounded universal quantification,
   not full modal theorem proving.
@@ -719,7 +767,7 @@ counter-world has been materialized. A policy must be chosen:
 
 | Policy | Meaning | Tradeoff |
 |---|---|---|
-| Witness-required | anti-rigid instantiation is invalid unless a counter-world exists | strict but heavy |
+| Witness-required | anti-rigid instantiation is invalid unless an accessible counter-world admissibly evidences the loss | strict but heavy |
 | Witness-obligation | the solver emits an obligation to construct or cite such a world | practical |
 | Schema-only anti-rigidity | anti-rigidity constrains the type hierarchy, not each token instance | closest to a structural check |
 | Context-dependent | finite-context reasoning uses obligation; generative reasoning may construct witnesses | most flexible |
@@ -732,10 +780,68 @@ counter-world has been materialized. A policy must be chosen:
 
 The three policy values are enforced by a dedicated anti-rigidity pass: `witness-obligation` (default,
 emits a discharge obligation), `schema-only` (emits nothing at the instance level), and
-`witness-required` (emits a witness-required violation absent a materialized counter-world). The policy
-governs **only** the obligation/witness facet; the `logic:violation` and rigidity-violation findings
-are computed by separate passes and are identical across all three policy values (the non-suppression
-invariant).
+`witness-required` (emits a witness-required violation absent an admissible counter-world). The
+policy governs **only** the obligation/witness facet; the `logic:violation` and rigidity-violation
+findings are computed by separate passes and are identical across all three policy values (the
+non-suppression invariant). The obligation applies only to a type with an anti-rigid stereotype; a
+semi-rigid `Mixin` owes no witness.
+
+### Admissible evidence for a cross-world judgment
+
+A cross-world judgment — a `logic:rigidityViolation`, or the discharge of an anti-rigidity witness —
+binds the same individual `x` and the same type `T` in both worlds, and a counter-world cannot be
+conjured from the absence of data. It rests on four things:
+
+1. **A permitted world.** `w'` is judged from `w` only along typed accessibility records, each
+   asserted in the graph of its own subject: `w logic:epistemicallyPossible w'` asserted in `w`, or
+   a chain of records `w1 logic:temporallySucceeds w`, `w2 logic:temporallySucceeds w1`, ...,
+   `w' logic:temporallySucceeds wn`, each asserted in its own subject's graph. The evaluator reads a
+   temporal record from its object to its subject: the later state names its predecessor, temporal
+   succession is a strict order, so a later state is reached from an earlier one at any number of
+   steps, and never the reverse. A cycle of temporal records, including a state that succeeds
+   itself, is malformed evidence and is refused rather than judged. An epistemic record does not
+   chain: it admits only the world it names. A record asserted in any other
+   graph (a doxastic context reporting the record, for example), the bare `logic:accessibleFrom`
+   superproperty, the doxastic, deontic, counterfactual and standpoint relations, and the absence
+   of any record license nothing. The kernel defines no world-to-world context transport, so a
+   direct epistemic record and a chain of temporal records are the only ways a world is permitted;
+   an inaccessible world neither fires a violation nor discharges a witness.
+2. **Continued existence.** `x` is the subject of a statement in `w'` other than its own
+   non-membership assertion. A world that never mentions `x` says nothing about it.
+3. **Negative membership.** `x` is not a `T` in `w'`, that is, no asserted typing of `x` in `w'`
+   is `T` or a subclass of `T` under the `logic:subClassOf` triples asserted in `w'`, and that is
+   evidenced: an explicit
+   `x logic:notInstanceOf T` assertion in `w'`, or a closed-world closure of the type statements of
+   `x` in `w'`. A world that both types `x` a `T` and asserts the non-membership evidences no loss.
+   Absence of a typing in a materialized graph is never negative evidence by itself: open world is
+   the default.
+4. **The selected contract.** A world is governed by exactly one `logic:ReasoningContract`; a world
+   that asserts two or more is refused, with the contracts named, whether or not their closure
+   entries agree, and no closure is selected by merging them. A closure is admissible only when
+   the governing contract of `w'` permits it: that `logic:ReasoningContract`, asserted in `w'`,
+   declares, through `logic:closureEntry`, an entry
+   asserted in `w'` with `logic:closureKey rdf:type`, `logic:closureIndividual x` and
+   `logic:closureValue logic:ClosedWorldClosure`. The key is the exact predicate it closes, as for
+   every closure entry, and the individual scope closes it only for statements about `x`, so the
+   absence of `x a T` in `w'` is then evidence for every type `T` that no asserted type of `x` in
+   `w'` reaches through the `logic:subClassOf` triples asserted in `w'`. An entry over another
+   individual or another predicate, an open-world value, an entry no contract of `w'` declares and an entry
+   authored in another world do not apply. An individual-scoped entry with several distinct keys,
+   values or individuals, an entry missing its key or value, and two entries of one world that
+   assign different values to the type statements of one individual are refused. A compiled
+   reasoning contract binds each key for the whole contract, so the compiler refuses an
+   individual-scoped entry in a contract source rather than widening it.
+
+The worked case is a board's minutes that identify Alice as a board member, modelled as a
+`gmeow:Membership` (organization) with its role (`gmeow:hasRole`), founded on the bylaws
+(agreements), according to the minutes' standpoint (standpoint), held over a term interval whose
+start instant the minutes record (`gmeow:duringInterval`, `gmeow:hasStartInstant`; temporal), in a
+record attributed to the secretary (provenance). An address register that mentions Alice and says
+nothing about her role leaves the witness obligation open, because it gives no evidence that she
+lost the role. A later record that is accessible from the minutes, shows Alice still present and
+carries either the explicit non-membership or the contract's closure discharges the obligation; it
+is attributed to its own author and records the end instant of the term (`gmeow:hasEndInstant`)
+without rewriting the minutes, which keep their attribution and the start of the term.
 
 ## Worlds, Modality, and Counterfactuals — a typed context algebra
 
@@ -819,19 +925,27 @@ is a thing one says, not a thing one omits.
 
 ### Three strata of context reasoning
 
-**Frame-indexed contexts (finite, decidable).** A finite set of materialized named contexts, truth by
-`gmeow:accordingTo`, accessibility by the typed relation appropriate to the context type. Contested
-facts coexist without collapse — a place is `conceivable`-ly contained in one polity per one standpoint
-and `refuted` per another, both first-class. Deception lives here: a `gmeow:heldStandpoint` (an
-`EpistemicContext`) and a `gmeow:projectedStandpoint` (an assertoric context) are two claims whose gap
-*is* the deceptive act.
+**Frame-indexed contexts (finite attributed modal fragment).** A finite set of materialized named
+contexts, truth by `gmeow:accordingTo`, accessibility by the typed relation appropriate to the context
+type. Contested facts coexist without collapse — a place is `conceivable`-ly contained in one polity per
+one standpoint and `refuted` per another, both first-class. Deception lives here: a
+`gmeow:heldStandpoint` (an `EpistemicContext`) and a `gmeow:projectedStandpoint` (an assertoric
+context) are two claims whose gap *is* the deceptive act. The admitted fragment is
+`logic:FiniteAttributedModalFragment`: ground world-indexed binary atoms, strong negation,
+conjunction, disjunction, implication, equivalence, nested typed necessity and possibility over a
+selected successor inventory, and strong next, until, eventually and globally over explicitly selected
+finite journal observations. A non-ground atom or a general first-order quantifier is outside it and is
+refused as `logic:ContextualFragmentRefusal` (`evaluation = unsupported`,
+`information = not-evaluated`), never interpreted over the listed contexts.
 
-**Type-level / dispositional modality, the no-occurrence gate (decidable).** The risk doctrine: *the
+**Type-level / dispositional modality under the no-occurrence gate.** The risk doctrine: *the
 counterfactual problem dissolves at the type level.* A disposition is real whether or not it manifests;
 causal links relate event *types*, never event *tokens*; a goal is a *described* state realized by a
-situation; a norm prescribes conduct *types*. The **no-occurrence gate** is an enforced invariant —
-such reasoning entails zero event tokens. Counterfactual *force* with no generative machinery, fully
-decidable.
+situation; a norm prescribes conduct *types*. The **no-occurrence gate** requires that such reasoning
+entail zero event tokens: no derivation asserts an occurrence of an event type, and the Worlds-B
+conformance category checks the materialized closure for it. It gives counterfactual *force* without
+constructing a context. It constrains what is derived; it is not a termination argument, and
+decidability comes from the fragment the program is evaluated in, as stated below.
 
 **Generative counterfactual contexts (the frontier).** Genuine Lewis/Stalnaker counterfactuals: *if A
 had been, C would follow*, where the A-context must be **constructed**. This is what an AI agent does
@@ -910,14 +1024,61 @@ standpoint-indexed claim. A different declared closeness yields a different coun
 
 ### Decidability across the context strata
 
-Frame-indexed and type-level reasoning are **certified-decidable** — the former because the context
-set is finite and materialized, the latter because the no-occurrence gate keeps everything type-level.
-Generative counterfactual reasoning is undecidable in general; it is enabled but governed — contexts
-are constructed **lazily per query** (only the closest-`A`-context the goal needs), under the resource
-budget, with certified fragments for the structured revision patterns the slices use (a lapsed
-mitigation, a single counterfactual antecedent, a one-step belief update). The no-occurrence gate is
-itself a reusable certified invariant: a contract may assert that a derivation introduces no token
-occurrences, keeping type-level counterfactual reasoning inside the decidable region.
+A finite set of contexts bounds **iteration over contexts**. It does not bound what happens inside one
+context: a single world can carry an unrestricted first-order theory, a value-generating recursion, or
+an existential rule whose every witness needs a fresh witness. The no-occurrence gate bounds **token
+occurrences**; it does not bound witness generation by existential rules over types. Neither fact is a
+decidability argument by itself, so each stratum states its own admitted fragment and the condition
+under which a result is `complete-for-fragment`.
+
+- **Frame-indexed contexts.** Evaluation of a `logic:FiniteAttributedModalFragment` formula memoizes
+  one judgment per formula node and context, and both sets are finite, so it terminates. Termination is
+  not completeness. A judgment is complete only when every atom it read lies in a context declaring
+  `logic:evidenceClosure logic:ClosedWorldClosure`, every modal step it took read a successor inventory
+  carrying an explicit `logic:successorClosure` witness, and the evaluation was not interrupted. An open
+  evidence closure or an open inventory leaves the result `incomplete`, and absence of support is then
+  `undetermined`, never `neither`. The evidence itself is the closure of the context's world: in the
+  native run a contextual request reads attributed claims only after the producers that write them have
+  completed, and a run stopped by its budget or by a blocked read finalizes every unvisited request as
+  `incomplete` without evaluating it. A world whose closure does not terminate therefore never supplies
+  complete contextual evidence.
+- **Type-level reasoning.** The program runs in the fragment its contract's `Resource` facet certifies.
+  Function-free stratified Datalog terminates over the finite active domain. An existential rule runs
+  without a budget only under a `ChaseAdmission` termination certificate (weak, joint, super-weak,
+  restricted joint or model-summarizing acyclicity); without one it is refused rather than run. Under a
+  step budget an uncertified program runs, and the budget stopping it yields `budget-exhausted`,
+  `incomplete` and `undetermined` with the committed witnesses retained. In every case the result is
+  `complete-for-fragment` only when the closure reached its fixpoint, every refutation family completed,
+  and the lowering left no unsupported construct. This holds for a program confined to one world.
+- **Generative counterfactual contexts.** Undecidable in general; enabled but governed. Contexts are
+  constructed **lazily per query** (only the closest-`A`-context the goal needs), under the resource
+  budget. The structured revision patterns the slices use (a lapsed mitigation, a single counterfactual
+  antecedent, a one-step belief update) construct one context by deterministic revision. Resolution in
+  the constructed context is `complete-for-fragment` only when it reaches its fixpoint within the
+  inference and answer budgets; a depth, branch, inference or answer budget that stops it yields
+  `incomplete`, and an incomparable entrenchment tie yields completeness `unknown`.
+
+A `complete-for-fragment` result is bound to what warrants it. A contextual result names
+`logic:FiniteAttributedModalFragment` as its certified fragment, and its contract identity digests the
+fragment, the engine contract, the selected formula, the selected context and its coordinates, the step
+allowance, and the evidence basis (every admitted context with its closure declaration, every attributed
+claim, and every successor inventory with its closure witness). The same formula over a context that
+differs only in its declared closure has a different identity, so a completeness claim never transfers
+to it. A native closure result carries its prepared input contract, the termination certificate of each
+world's chase, and its execution evidence. A coherence certificate over such a result takes its
+fragment from that evidence; a count of contexts or worlds is never fragment evidence.
+
+A consumer reads four distinct non-positive outcomes for one named query under one contract:
+
+| Outcome | `evaluation` | `completeness` | `information` |
+|---|---|---|---|
+| Silence: no support in an open context | `completed` | `incomplete` | `undetermined` |
+| Explicit negation: an attributed counter-claim | `completed` | `complete-for-fragment` or `incomplete` | `opposed` |
+| Unfinished proof search | `budget-exhausted` | `incomplete` | `undetermined` |
+| Certified non-entailment | `completed` | `complete-for-fragment` | `neither` |
+
+Only the last licenses "not entailed under this contract and fragment"; silence and an unfinished search
+establish nothing, and explicit negation is evidence for the negation, not the absence of evidence.
 
 ---
 

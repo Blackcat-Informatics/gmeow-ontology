@@ -27,7 +27,7 @@ clap = { workspace = true, features = ["derive"] }
 gmeow-ns = { path = "../ns" }
 gmeow-errors = { path = "../errors" }
 # The repo-maintenance engines the dev toolchain drives (default features, no python).
-gmeow-pipeline = { path = "../pipeline" }
+gmeow-pipeline = { path = "../pipeline", features = ["print"] }
 # The conformance runner and its golden writer, for `conformance-bless`.
 gmeow-conformance = { path = "../conformance" }
 # The DEVELOPER MCP surface `gmeow-dev mcp` serves: the consumer engine (pulled in

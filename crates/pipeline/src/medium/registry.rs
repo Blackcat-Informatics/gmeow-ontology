@@ -8,7 +8,7 @@
 //! read the committed tree, which is not flushed until the post-run reconcile
 //! returns, so a source edit could never reach the dictionaries in one pass: the
 //! same stale-disk-fold class every stage in this crate refuses (see
-//! [`crate::docs_measure`]).
+//! `crate::docs_measure`).
 //!
 //! # Every field is exactly-one, and absence is a hard fail
 //!

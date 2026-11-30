@@ -2271,6 +2271,200 @@ ex:Opposition logic:disjointWith ex:Dst .
     }
 }
 
+/// A selected positive denial refutes the theory with both asserted premises.
+/// An excluded owner and an unasserted quote each leave the theory consistent.
+/// The authored owner can also name a resource reserved for native assertions.
+#[test]
+fn selected_forbidden_pattern_refutes_only_on_asserted_matching_premises() {
+    let body = r#"
+ex:Chosen a logic:Module .
+ex:Other a logic:Module .
+logic:assert a logic:ForbiddenPatternConstraint ;
+    logic:onClass ex:Guard ; logic:forbiddenPredicate ex:edge ;
+    logic:forbiddenValue ex:blocked ; logic:formalizes ex:Guard ;
+    logic:inModule ex:Chosen .
+ex:a a ex:Guard ; ex:edge ex:permitted .
+ex:quote rdf:reifies <<( ex:a ex:edge ex:blocked )>> .
+"#;
+    let asserted = format!("{body}\nex:a ex:edge ex:blocked .");
+    for (module, source, verdict, disposition) in [
+        ("Chosen", asserted.as_str(), "inconsistent", "Accounted"),
+        ("Chosen", body, "consistent", "Accounted"),
+        (
+            "Other",
+            asserted.as_str(),
+            "consistent",
+            "OutsideRequestedTheory",
+        ),
+    ] {
+        let root = format!("https://example.org/prove/{module}");
+        let (report, _) = prove_json("forbidden.ttl", source, &["--module", &root]);
+        assert_eq!(report["verdict"], verdict, "{report:#}");
+        let units = report["native_admission"]["units"]
+            .as_array()
+            .expect("source units");
+        let owner = units
+            .iter()
+            .find(|unit| {
+                unit["kind"] == "Owner"
+                    && unit["anchor"]
+                        .as_str()
+                        .is_some_and(|anchor| anchor.contains("/assert"))
+            })
+            .expect("compiler owner of the denial");
+        assert!(!owner["disposition"][disposition].is_null(), "{owner:#}");
+        if verdict == "inconsistent" {
+            let witness = report["refutations"]
+                .as_array()
+                .expect("witnesses")
+                .iter()
+                .find(|row| {
+                    row["engine"] == "native"
+                        && row["law"] == "https://blackcatinformatics.ca/logic/assert"
+                })
+                .expect("witness attributed to the selected owner");
+            let premises = witness["premises"]
+                .as_array()
+                .expect("positive join premises");
+            assert_eq!(premises.len(), 2, "{witness:#}");
+            assert!(
+                premises.iter().any(|row| {
+                    row[1] == "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+                        && row[2]
+                            .as_str()
+                            .is_some_and(|object| object.contains("/Guard"))
+                }),
+                "{witness:#}"
+            );
+            assert!(
+                premises.iter().any(|row| {
+                    row[1] == "https://example.org/prove/edge"
+                        && row[2]
+                            .as_str()
+                            .is_some_and(|object| object.contains("/blocked"))
+                }),
+                "{witness:#}"
+            );
+        }
+    }
+}
+
+/// An authored classical denial keeps its owner and the exact, scoped join
+/// premises in the native source proof. Neither absence nor quotation fires it.
+#[test]
+fn selected_formula_denial_refutes_the_join_without_assuming_absence() {
+    let body = r#"
+ex:Chosen a logic:Module .
+ex:Other a logic:Module .
+ex:law a logic:Formula ; logic:inModule ex:Chosen ; logic:formalizes ex:Policy ;
+    logic:quantifiedVariable ex:eventVar, ex:claimVar ; logic:forall ex:implication .
+ex:eventVar a logic:TermCarrier ; logic:termIndex 0 ; logic:termVariable "event" .
+ex:claimVar a logic:TermCarrier ; logic:termIndex 1 ; logic:termVariable "claim" .
+ex:implication a logic:Formula ; logic:antecedent ex:guard ; logic:consequent ex:denial .
+ex:guard a logic:Formula ; logic:and ex:projected, ex:licensed .
+ex:projected a logic:Formula ; logic:relation ex:projectedClaim ; logic:argument ex:eventVar, ex:claimVar .
+ex:licensed a logic:Formula ; logic:relation ex:veridicality ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "claim" ],
+        [ logic:termIndex 1 ; logic:termIri ex:LicensedFalsehood ] .
+ex:denial a logic:Formula ; logic:not ex:deception .
+ex:deception a logic:Formula ; logic:relation ex:eventType ;
+    logic:argument ex:eventVar, [ logic:termIndex 1 ; logic:termIri ex:Deception ] .
+ex:one ex:projectedClaim ex:c .
+ex:other ex:veridicality ex:LicensedFalsehood .
+ex:quote rdf:reifies <<( ex:one ex:eventType ex:Deception )>> .
+"#;
+    let assertion = "ex:one ex:eventType ex:Deception .";
+    let joined = "ex:c ex:veridicality ex:LicensedFalsehood .";
+    for (module, extra, expected_clash) in [
+        ("Chosen", format!("{joined}\n{assertion}"), true),
+        ("Chosen", assertion.to_owned(), false),
+        ("Chosen", joined.to_owned(), false),
+        ("Other", format!("{joined}\n{assertion}"), false),
+    ] {
+        let includes_law = module == "Chosen";
+        let root = format!("https://example.org/prove/{module}");
+        let (report, _) = prove_json(
+            "formula-denial.ttl",
+            &format!("{body}\n{extra}"),
+            &["--module", &root],
+        );
+        let expected_verdict = if expected_clash {
+            "inconsistent"
+        } else {
+            "consistent"
+        };
+        assert_eq!(report["verdict"], expected_verdict, "{report:#}");
+        let law = report["native_admission"]["units"]
+            .as_array()
+            .expect("source units")
+            .iter()
+            .find(|unit| {
+                unit["kind"] == "Formula"
+                    && unit["anchor"]
+                        .as_str()
+                        .is_some_and(|anchor| anchor.ends_with("/law|0:"))
+            })
+            .expect("the authored law remains in the account");
+        let disposition = if includes_law {
+            "Accounted"
+        } else {
+            "OutsideRequestedTheory"
+        };
+        assert!(!law["disposition"][disposition].is_null(), "{law:#}");
+        let formalization = report["native_admission"]["units"]
+            .as_array()
+            .expect("source units")
+            .iter()
+            .find(|unit| {
+                unit["anchor"]
+                    .as_str()
+                    .is_some_and(|anchor| anchor.contains("/law") && anchor.contains("/formalizes"))
+            })
+            .expect("the documentary link remains in the source account");
+        if includes_law {
+            assert_eq!(
+                formalization["disposition"]["FormulaEvidence"]["formula_origins"],
+                serde_json::json!([law["id"].clone()]),
+                "{formalization:#}"
+            );
+        } else {
+            assert!(
+                !formalization["disposition"]["OutsideRequestedTheory"].is_null(),
+                "{formalization:#}"
+            );
+        }
+        if expected_clash {
+            let witness = report["refutations"]
+                .as_array()
+                .expect("contradiction witnesses")
+                .iter()
+                .find(|row| {
+                    row["engine"] == "native" && row["law"] == "https://example.org/prove/law"
+                })
+                .expect("witness attributed to the authored formula");
+            assert_eq!(witness["world"], gmeow_logic::reason::rl::DEFAULT_WORLD);
+            let premises = witness["premises"].as_array().expect("asserted premises");
+            assert_eq!(premises.len(), 3, "{witness:#}");
+            for (subject, predicate, object) in [
+                ("one", "projectedClaim", "c"),
+                ("c", "veridicality", "LicensedFalsehood"),
+                ("one", "eventType", "Deception"),
+            ] {
+                assert!(
+                    premises.contains(&serde_json::json!([
+                        format!("https://example.org/prove/{subject}"),
+                        format!("https://example.org/prove/{predicate}"),
+                        format!("<https://example.org/prove/{object}>"),
+                    ])),
+                    "{witness:#}"
+                );
+            }
+        } else {
+            assert_eq!(report["refutations"], serde_json::json!([]), "{report:#}");
+        }
+    }
+}
+
 /// A consequent that conjoins a unary atom with an atom of arity three is one
 /// dependency the native engine executes: the run is decided, not an execution
 /// failure, and no drop names the formula.

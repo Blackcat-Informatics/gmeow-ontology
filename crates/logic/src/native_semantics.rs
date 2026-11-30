@@ -231,6 +231,12 @@ pub(crate) enum SourceAdmissionProfile {
         theory: TheorySelection,
         execution_identity: String,
     },
+    /// Selected source proof additionally prepares the admitted denial rules.
+    SelectedSourceProofV2 {
+        theory: TheorySelection,
+        execution_identity: String,
+        compiler_trace: String,
+    },
 }
 
 /// Bare-program execution is explicitly a world-local template operation. It does
@@ -319,7 +325,8 @@ impl ProgramAdmission {
                 "world-local template",
                 self.outside(|source| !source.scope.selects_no_context()),
             ),
-            SourceAdmissionProfile::ResolvedTheoryV1 { .. } => (
+            SourceAdmissionProfile::ResolvedTheoryV1 { .. }
+            | SourceAdmissionProfile::SelectedSourceProofV2 { .. } => (
                 "resolved-theory",
                 self.outside(|source| {
                     !matches!(source.owner, SourceOwner::Axiom(_))

@@ -718,8 +718,8 @@ msgid "dataflow: compile-logic → gts-sink"
 msgstr "flux de données : compile-logic → gts-sink"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-gts-sink-compile-logic|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The dataflow edge from gmeow:stage-compile-logic to gmeow:stage-gts-sink: gts-sink reads the artifact 'generated/cl/gmeow.cgif', the artifact 'generated/cl/gmeow.clif', the artifact 'generated/cl/gmeow.xcl', the artifact 'generated/diagnostics/logic-compile.html', the artifact 'generated/diagnostics/logic-compile.json', the artifact 'generated/diagnostics/logic-compile.sarif', the artifact 'generated/n3/gmeow.n3', the artifact 'generated/shacl-af/gmeow.shacl-af.ttl', the artifact 'generated/shapes/validation-shapes.shex', the artifact 'generated/shapes/validation-shapes.ttl', the artifact 'pipeline/canon-proof-admission.json' of the producer's product."
-msgstr "L'arête de flux de données de gmeow:stage-compile-logic à gmeow:stage-gts-sink : gts-sink lit l'artefact « generated/cl/gmeow.cgif », l'artefact « generated/cl/gmeow.clif », l'artefact « generated/cl/gmeow.xcl », l'artefact « generated/diagnostics/logic-compile.html », l'artefact « generated/diagnostics/logic-compile.json », l'artefact « generated/diagnostics/logic-compile.sarif », l'artefact « generated/n3/gmeow.n3 », l'artefact « generated/shacl-af/gmeow.shacl-af.ttl », l'artefact « generated/shapes/validation-shapes.shex », l'artefact « generated/shapes/validation-shapes.ttl », l'artefact « pipeline/canon-proof-admission.json » du produit du producteur."
+msgid "The sink reads the compiler's individual artifacts, including the classical admission report and the separate prepared native canon. This edge does not give the sink access to the compiler's carrier."
+msgstr "Le terminal lit les artefacts individuels du compilateur, notamment le rapport d’admission classique et le canon natif préparé, qui reste distinct. Cette arête ne donne pas au terminal accès au support du compilateur."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-gts-sink-conformance|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "dataflow: conformance → gts-sink"
@@ -1424,3 +1424,75 @@ msgstr "Déclarer explicitement cette valeur, admettre sa concordance avec le re
 #: tests/structural.ttl
 msgid "Output scope selection must follow the same authored pipeline's family declarations and complete producer closure. A generated root keeps its required runtime projection producer, while an independent runtime exporter remains outside the committed scope. Exact native family admission and explicit closed-world requirements prevent an absent or false declaration from silently dropping work."
 msgstr "La sélection de portée de sortie doit suivre les déclarations de famille et la fermeture complète des producteurs du même pipeline rédigé. Une racine générée conserve le producteur de projection d’exécution dont elle a besoin, tandis qu’un exportateur d’exécution indépendant reste hors de la portée committed. L’admission exacte des familles natives et les exigences explicites de monde clos empêchent qu’une déclaration absente ou fausse supprime silencieusement du travail."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/budget-pipeline-mappings|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Mappings stage memory budget"
+msgstr "Budget mémoire de l’étape de mise en correspondance"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/budget-pipeline-mappings|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The declared memory budget used to reserve work for the mappings stage under an active work ceiling."
+msgstr "Le budget mémoire déclaré qui sert à réserver des ressources pour l’étape de mise en correspondance sous un plafond de travail actif."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/budget-pipeline-reason|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Reasoning stage memory budget"
+msgstr "Budget mémoire de l’étape de raisonnement"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/budget-pipeline-reason|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The declared memory budget used to reserve work for the reasoning stage under an active work ceiling."
+msgstr "Le budget mémoire déclaré qui sert à réserver des ressources pour l’étape de raisonnement sous un plafond de travail actif."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/budgetMaxMemoryBytes|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:budget-enrich gmeow:budgetMaxMemoryBytes \"2147483648\"^^xsd:nonNegativeInteger ."
+msgstr "Exemple de déclaration : `gmeow:budget-enrich gmeow:budgetMaxMemoryBytes \"2147483648\"^^xsd:nonNegativeInteger .`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/budgetMaxMemoryBytes|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The declared upper bound in bytes on the resident memory of one stage execution. Use it to reserve memory at admission. Detect a runtime breach only with memory observations attributable to that stage. An unset value declares no stage-specific bound. Unlike gmeow:budgetMaxInputBytes, this bound describes runtime residency rather than accepted input size."
+msgstr "La borne supérieure déclarée, en octets, de la mémoire résidente d’une exécution d’étape. L’utiliser pour réserver la mémoire à l’admission. Ne détecter un dépassement à l’exécution qu’à partir d’observations de mémoire attribuables à cette étape. En l’absence de valeur, aucune borne propre à l’étape n’est déclarée. Contrairement à gmeow:budgetMaxInputBytes, cette borne décrit la mémoire résidente à l’exécution plutôt que la taille des entrées acceptées."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PipelineCarrierDigestUnavailable|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "pipeline carrier digest unavailable"
+msgstr "empreinte de vecteur de pipeline indisponible"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PipelineCarrierDigestUnavailable|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational failure of a stage carrier that cannot acquire the content identity it requires, retaining the original bundle refusal."
+msgstr "Défaillance opérationnelle d’un vecteur d’étape qui ne peut pas acquérir l’identité de contenu requise, en conservant le refus d’origine du bundle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PipelineCarrierIdentityBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "pipeline carrier identity boundary"
+msgstr "frontière d’identité de vecteur de pipeline"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PipelineCarrierIdentityBoundary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational boundary requiring every stage carrier to acquire its required content identity before the stage consumes it."
+msgstr "Frontière opérationnelle exigeant que chaque vecteur d’étape acquière son identité de contenu requise avant que l’étape ne le consomme."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PipelineSpanPathIdOverflow|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "pipeline span path identifier overflow"
+msgstr "débordement d’identifiant de chemin d’étendue de pipeline"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PipelineSpanPathIdOverflow|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational failure of a source-span path reference whose index exceeds the fixed u32 wire width of its encoding."
+msgstr "Défaillance opérationnelle d’une référence de chemin d’étendue source dont l’index dépasse la largeur de fil u32 fixe de son encodage."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PipelineSpanPathIdWidthBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "pipeline span path identifier width boundary"
+msgstr "frontière de largeur d’identifiant de chemin d’étendue de pipeline"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PipelineSpanPathIdWidthBoundary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational boundary requiring every source-span path reference to fit the fixed u32 wire width of its encoding."
+msgstr "Frontière opérationnelle exigeant que chaque référence de chemin d’étendue source tienne dans la largeur de fil u32 fixe de son encodage."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PipelineNQuadsWriteRefused|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "pipeline N-Quads write refused"
+msgstr "écriture N-Quads de pipeline refusée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PipelineNQuadsWriteRefused|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational refusal of an output destination that rejects an N-Quads write or flush, retaining the original I/O cause."
+msgstr "Refus opérationnel d’une destination de sortie qui rejette une écriture ou un vidage N-Quads, en conservant la cause E/S d’origine."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PipelineNQuadsWriteBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "pipeline N-Quads write boundary"
+msgstr "frontière d’écriture N-Quads de pipeline"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PipelineNQuadsWriteBoundary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational boundary requiring every N-Quads write and flush to reach its output destination, with any refusal retained."
+msgstr "Frontière opérationnelle exigeant que chaque écriture et chaque vidage N-Quads atteigne sa destination de sortie, tout refus étant conservé."

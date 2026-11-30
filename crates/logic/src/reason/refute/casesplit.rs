@@ -24,6 +24,7 @@ pub(crate) mod execution;
 pub use execution::ClassExecutionOutcome;
 mod admission;
 mod receipt_cbor;
+mod restriction;
 pub use admission::{
     ClassAdmissionObservation, ClassAdmissionSourceWorld, ClassAdmissionWorld, ClassSourceRefusal,
     PreparedClassAnalysis,
@@ -59,6 +60,7 @@ const RDF_REST: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest";
 const RDF_NIL: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#nil";
 
 const RDFS_SUBCLASSOF: &str = "http://www.w3.org/2000/01/rdf-schema#subClassOf";
+const RDFS_SUBPROPERTYOF: &str = "http://www.w3.org/2000/01/rdf-schema#subPropertyOf";
 const RDFS_LABEL: &str = "http://www.w3.org/2000/01/rdf-schema#label";
 const RDFS_COMMENT: &str = "http://www.w3.org/2000/01/rdf-schema#comment";
 const RDFS_SEE_ALSO: &str = "http://www.w3.org/2000/01/rdf-schema#seeAlso";
@@ -103,7 +105,7 @@ const EXPRESSION_DEFINITION_PREDICATES: &[&str] = &[
 /// Operators requiring another model family when connected to a selected class
 /// obligation. Independent components keep their own family ownership. These
 /// obstructions remain visible alongside every positive closing argument.
-const CONSISTENT_BLOCKING_PREDICATES: &[&str] = &[
+pub(crate) const CONSISTENT_BLOCKING_PREDICATES: &[&str] = &[
     "http://www.w3.org/2002/07/owl#onProperty",
     "http://www.w3.org/2002/07/owl#onClass",
     "http://www.w3.org/2002/07/owl#onDataRange",
@@ -123,7 +125,6 @@ const CONSISTENT_BLOCKING_PREDICATES: &[&str] = &[
     "http://www.w3.org/2002/07/owl#hasKey",
     "http://www.w3.org/2002/07/owl#equivalentProperty",
     "http://www.w3.org/2002/07/owl#propertyDisjointWith",
-    "http://www.w3.org/2002/07/owl#equivalentClass",
     "http://www.w3.org/2002/07/owl#withRestrictions",
     "http://www.w3.org/2002/07/owl#datatypeComplementOf",
     RDFS_DOMAIN,
@@ -733,6 +734,7 @@ impl Scan {
                 predicate.as_str(),
                 RDF_TYPE
                     | RDFS_SUBCLASSOF
+                    | RDFS_SUBPROPERTYOF
                     | OWL_EQUIVALENT_CLASS
                     | OWL_DISJOINT_WITH
                     | OWL_DISJOINT_UNION_OF
@@ -1146,19 +1148,45 @@ impl Ctx {
                     .push((concept, support));
             }
         }
+        // An equivalence is two subsumptions. A named side carries the other side as a told
+        // subsumer; an expression side is never the label of an individual, so its
+        // subsumption holds as a general axiom over every inhabitant.
+        let mut general = Vec::<(Concept, Support)>::new();
         for (a, b) in &w.equivalent_named {
-            if resolver.is_expression(a) || resolver.is_expression(b) {
-                if scope.contains(a) || scope.contains(b) {
-                    obstructions
-                        .entry(format!("class expression equivalence <{a}> to <{b}>"))
-                        .or_default()
-                        .extend(&w.support(a, OWL_EQUIVALENT_CLASS, b));
-                }
-            } else {
-                subsumers.entry(b.clone()).or_default().push((
-                    Concept::Pos(a.clone()),
-                    w.support(a, OWL_EQUIVALENT_CLASS, b),
+            let (a_concept, a_definition) = resolver.resolve_supported(a, 0);
+            let (b_concept, b_definition) = resolver.resolve_supported(b, 0);
+            let support =
+                a_definition
+                    .merge(&b_definition)
+                    .merge(&w.support(a, OWL_EQUIVALENT_CLASS, b));
+            let a_expression = resolver.is_expression(a);
+            let b_expression = resolver.is_expression(b);
+            if (a_expression || b_expression)
+                && (concept_contains_blocked(&a_concept) || concept_contains_blocked(&b_concept))
+                && (scope.contains(a) || scope.contains(b))
+            {
+                obstructions
+                    .entry(format!("unsupported equivalent expression <{a}> to <{b}>"))
+                    .or_default()
+                    .extend(&support);
+            }
+            if a_expression {
+                general.push((
+                    Concept::Or(vec![negate(a_concept.clone()), b_concept.clone()]),
+                    support.clone(),
                 ));
+            }
+            if b_expression {
+                general.push((
+                    Concept::Or(vec![negate(b_concept), a_concept.clone()]),
+                    support.clone(),
+                ));
+            }
+            if !b_expression {
+                subsumers
+                    .entry(b.clone())
+                    .or_default()
+                    .push((a_concept, support));
             }
         }
         for (a, b) in &w.disjoint_with {
@@ -1247,8 +1275,17 @@ impl Ctx {
                 }
             }
         }
+        let decided = w.decided_restrictions(&resolver);
         for ((subject, predicate, object), support) in &w.source_premises {
             if !scope.contains(subject) {
+                continue;
+            }
+            // A decided restriction is an exact atom of the class model, so its own
+            // premises and its declaration complete.
+            if decided.contains(subject)
+                && (restriction::is_structural(predicate)
+                    || (predicate == RDF_TYPE && object.as_iri() == Some(OWL_RESTRICTION)))
+            {
                 continue;
             }
             if CONSISTENT_BLOCKING_PREDICATES.contains(&predicate.as_str()) {
@@ -1298,6 +1335,7 @@ impl Ctx {
             }
         }
         let mut universal = subsumers.remove(OWL_THING).unwrap_or_default();
+        universal.extend(general);
         for (owner, is_empty) in [(OWL_THING, false), (OWL_NOTHING, true)] {
             if resolver.is_expression(owner) {
                 let (definition, support) = resolver.resolve_node(owner, 0, false);

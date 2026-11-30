@@ -534,7 +534,7 @@ impl Obligation {
             if matches!(interpreted.meaning, LiteralMeaning::Opaque(_)) {
                 output.obstruct(
                     NativeObstructionKind::UnsupportedValue,
-                    "an asserted datatype value has no admitted interpretation",
+                    opaque_value_detail(&fact.object),
                     model.input.support(std::slice::from_ref(fact), ledger)?,
                 );
             }
@@ -716,6 +716,36 @@ pub(crate) fn analyze(
         ledger.outcomes.push(outcome);
     }
     Ok(())
+}
+
+/// Lexical forms longer than this many characters are reported by length and prefix.
+const OPAQUE_LEXICAL_PREVIEW: usize = 96;
+
+/// The obstruction detail for an asserted value with no admitted interpretation.
+///
+/// The detail names the datatype IRI, which is shown in full, and the lexical form, so a
+/// report identifies the literal it could not interpret. Only the lexical form is bounded:
+/// a form longer than `OPAQUE_LEXICAL_PREVIEW` characters is shown by its character count
+/// and its leading characters.
+fn opaque_value_detail(value: &TermValue) -> String {
+    const PREFIX: &str = "an asserted datatype value has no admitted interpretation";
+    match value {
+        TermValue::Literal {
+            lexical_form,
+            datatype,
+            ..
+        } => {
+            let characters = lexical_form.chars().count();
+            let shown = if characters > OPAQUE_LEXICAL_PREVIEW {
+                let prefix: String = lexical_form.chars().take(OPAQUE_LEXICAL_PREVIEW).collect();
+                format!("{prefix:?}… ({characters} characters)")
+            } else {
+                format!("{lexical_form:?}")
+            };
+            format!("{PREFIX}: datatype <{datatype}>, lexical form {shown}")
+        }
+        other => format!("{PREFIX}: {other:?}"),
+    }
 }
 
 #[cfg(test)]

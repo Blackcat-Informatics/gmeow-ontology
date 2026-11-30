@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 // SPDX-License-Identifier: AGPL-3.0-only
 
-//! `gmeow-dev logic {query,compile}` — the logic-stack developer surface.
+//! The logic-stack developer commands.
 //!
 //! `logic query` resolves a backward `.logic` goal over a materialized world
 //! through the native dispatcher (`gmeow_logic::dispatch`); `logic compile` emits
@@ -17,7 +17,7 @@ use std::path::Path;
 use clap::builder::{StringValueParser, TypedValueParser};
 use gmeow_logic::counterfactual;
 use gmeow_logic::dispatch::dispatch_query;
-use gmeow_logic::probabilistic;
+use gmeow_logic::probabilistic::{self, SelectedModel};
 use gmeow_logic::profile_gate;
 use gmeow_logic::query_ir::{Budget, parse_query_program};
 use gmeow_logic::seam::WorldFactSnapshot;
@@ -73,13 +73,16 @@ pub fn query(
         max_answers,
         max_steps,
     ) {
-        Ok((answers, status)) => render_query(&answers, &status, as_json),
+        Ok((answers, status, model)) => render_query(&answers, &status, model.as_ref(), as_json),
         Err(e) => fail(format!("query failed: {e}")),
     }
 }
 
 /// The native resolution path — a faithful Rust twin of the `gmeow_logic.query`
 /// PyO3 surface (probabilistic / counterfactual / plain backward-goal routing).
+///
+/// The third element is the model artifact the query selected, present only on the
+/// probabilistic path and only when the query names one.
 fn resolve_query(
     nquads: &str,
     program_src: &str,
@@ -87,7 +90,7 @@ fn resolve_query(
     world_iri: Option<&str>,
     max_answers: Option<usize>,
     max_steps: Option<u64>,
-) -> gmeow_errors::Result<(Vec<Answer>, String)> {
+) -> gmeow_errors::Result<(Vec<Answer>, String, Option<SelectedModel>)> {
     let store = WorldStore::new()?;
     store.load_nquads(nquads).map_err(error::logic)?;
 
@@ -119,7 +122,11 @@ fn resolve_query(
                 probability: Some(b.probability),
             })
             .collect();
-        return Ok((answers, answer.status_str().to_owned()));
+        return Ok((
+            answers,
+            answer.status_str().to_owned(),
+            answer.selected_model,
+        ));
     }
 
     let budget = Budget {
@@ -155,11 +162,15 @@ fn resolve_query(
             probability: None,
         })
         .collect();
-    Ok((answers, status))
+    Ok((answers, status, None))
 }
 
 /// Complete compact response; the caller supplies its stdout newline.
-fn query_json(answers: &[Answer], status: &str) -> std::io::Result<String> {
+fn query_json(
+    answers: &[Answer],
+    status: &str,
+    model: Option<&SelectedModel>,
+) -> std::io::Result<String> {
     use purrdf_lex::json::{self, Number, Object, Value};
     let bindings = answers
         .iter()
@@ -176,10 +187,19 @@ fn query_json(answers: &[Answer], status: &str) -> std::io::Result<String> {
             Value::Object(row)
         })
         .collect::<Vec<_>>();
-    let mut response: Value = Object::new()
+    let mut response = Object::new()
         .with("bindings", bindings)
-        .with("status", status)
-        .into();
+        .with("status", status);
+    // The selected model is retained in the response only when the query selected one.
+    if let Some(model) = model {
+        let identity: Value = Object::new()
+            .with("artifact", model.artifact.as_str())
+            .with("kind", model.kind.as_str())
+            .with("digest", model.digest.as_str())
+            .into();
+        response = response.with("model", identity);
+    }
+    let mut response: Value = response.into();
     json::record::sorted_last_wins(&mut response);
     let mut resident = purrdf_lex::allocation::Resident;
     let mut memory = purrdf_lex::allocation::Memory::new(&mut resident);
@@ -188,9 +208,14 @@ fn query_json(answers: &[Answer], status: &str) -> std::io::Result<String> {
 }
 
 /// Product results → stdout: a JSON `{bindings,status}` blob, or a per-answer table.
-fn render_query(answers: &[Answer], status: &str, as_json: bool) -> i32 {
+fn render_query(
+    answers: &[Answer],
+    status: &str,
+    model: Option<&SelectedModel>,
+    as_json: bool,
+) -> i32 {
     if as_json {
-        match query_json(answers, status) {
+        match query_json(answers, status, model) {
             Ok(s) => println!("{s}"),
             Err(e) => return fail(format!("cannot serialize JSON: {e}")),
         }
@@ -210,6 +235,15 @@ fn render_query(answers: &[Answer], status: &str, as_json: bool) -> i32 {
                 println!("{}", rendered.join(", "));
             }
         }
+    }
+    if let Some(model) = model {
+        note(
+            "gmeow-dev.logic-query.model",
+            format!(
+                "model={} kind={} digest={}",
+                model.artifact, model.kind, model.digest
+            ),
+        );
     }
     note(
         "gmeow-dev.logic-query.status",
@@ -313,6 +347,60 @@ fn mode_path(mode: &str) -> &'static str {
         "xcl" => XCL_PATH,
         _ => PROJECTION_REPORT_PATH,
     }
+}
+
+/// Inspect the producer's portable native lowering without admitting it for proof.
+pub fn prepared_canon(path: &Path) -> i32 {
+    use std::io::Read as _;
+
+    use gmeow_gts_profile::archive::{MAX_PREPARED_CANON_BYTES, read_prepared_canon};
+    use gmeow_logic::reason::prepared_canon::PreparedCanonProof;
+    use purrdf::gts::reader::GtsReadLimits;
+    use purrdf_hash::hex::Digest32;
+
+    // Production bundles can exceed the generic encoded and aggregate limits.
+    // Bound their whole read separately from the smaller selected proof payload.
+    const LIMITS: GtsReadLimits = GtsReadLimits {
+        encoded_input_bytes: 512 * 1024 * 1024,
+        encoded_frame_bytes: 256 * 1024 * 1024,
+        decoded_frame_bytes: 1024 * 1024 * 1024,
+        decoded_blob_bytes: 1024 * 1024 * 1024,
+        total_decoded_bytes: 3 * 1024 * 1024 * 1024,
+        terms: 8_000_000,
+        rows: 32_000_000,
+        work: 4_000_000_000,
+        ..GtsReadLimits::DEFAULT
+    };
+
+    let report = match (|| {
+        let input = std::fs::File::open(path)
+            .map_err(|error| fail(format!("open {}: {error}", path.display())))?;
+        let mut bytes = Vec::new();
+        input
+            .take(LIMITS.encoded_input_bytes as u64 + 1)
+            .read_to_end(&mut bytes)
+            .map_err(|error| fail(format!("read {}: {error}", path.display())))?;
+        let bundle_digest = Digest32::new(*purrdf_hash::blake3::hash(&bytes).as_bytes());
+        let payload = read_prepared_canon(&bytes, LIMITS).map_err(fail)?;
+        drop(bytes);
+        let prepared =
+            PreparedCanonProof::decode(&payload, MAX_PREPARED_CANON_BYTES).map_err(fail)?;
+        let report = serde_json::json!({
+            "bundle_blake3": bundle_digest.to_hex(),
+            "prepared_blake3": Digest32::new(*purrdf_hash::blake3::hash(&payload).as_bytes()).to_hex(),
+            "prepared_bytes": payload.len(),
+            "producer_preparation": prepared.preparation_identity().to_hex(),
+            "binding": prepared.binding(),
+            "incomplete_formulas": prepared.incomplete_formulas().len(),
+            "execution_authority": false,
+        });
+        Ok::<_, i32>(report)
+    })() {
+        Ok(report) => report,
+        Err(code) => return code,
+    };
+    println!("{report}");
+    0
 }
 
 #[path = "dev_logic.query_tests.rs"]

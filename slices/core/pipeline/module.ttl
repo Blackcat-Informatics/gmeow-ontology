@@ -1136,7 +1136,7 @@ gmeow:pipeline-dataflow-gts-sink-compile-logic
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
     rdfs:label "dataflow: compile-logic → gts-sink"@x-gmeow-english ;
     gmeow:flowReason gmeow:flowReasonDataflow ;
-    skos:definition "The dataflow edge from gmeow:stage-compile-logic to gmeow:stage-gts-sink: gts-sink reads the artifact 'generated/cl/gmeow.cgif', the artifact 'generated/cl/gmeow.clif', the artifact 'generated/cl/gmeow.xcl', the artifact 'generated/diagnostics/logic-compile.html', the artifact 'generated/diagnostics/logic-compile.json', the artifact 'generated/diagnostics/logic-compile.sarif', the artifact 'generated/n3/gmeow.n3', the artifact 'generated/shacl-af/gmeow.shacl-af.ttl', the artifact 'generated/shapes/validation-shapes.shex', the artifact 'generated/shapes/validation-shapes.ttl', the artifact 'pipeline/canon-proof-admission.json' of the producer's product."@x-gmeow-english ;
+    skos:definition "The sink reads the compiler's individual artifacts, including the classical admission report and the separate prepared native canon. This edge does not give the sink access to the compiler's carrier."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxABox ;
     gmeow:buildFlowFrom gmeow:stage-compile-logic ;
     gmeow:buildFlowTo gmeow:stage-gts-sink ;
@@ -1150,7 +1150,8 @@ gmeow:pipeline-dataflow-gts-sink-compile-logic
     gmeow:flowReadsArtifact "generated/shacl-af/gmeow.shacl-af.ttl" ;
     gmeow:flowReadsArtifact "generated/shapes/validation-shapes.shex" ;
     gmeow:flowReadsArtifact "generated/shapes/validation-shapes.ttl" ;
-    gmeow:flowReadsArtifact "pipeline/canon-proof-admission.json" .
+    gmeow:flowReadsArtifact "pipeline/canon-proof-admission.json" ;
+    gmeow:flowReadsArtifact "pipeline/prepared-native-canon.cbor" .
 
 gmeow:pipeline-dataflow-gts-sink-conformance
     a gmeow:BuildDataFlow ;
@@ -4198,9 +4199,28 @@ gmeow:budgetMaxMemoryBytes
     rdfs:label "budget max memory bytes"@x-gmeow-english ;
     rdfs:domain gmeow:StageBudget ;
     rdfs:range xsd:nonNegativeInteger ;
-    skos:definition "The maximum resident memory, in bytes, a stage's execution may occupy before it is stopped — an xsd:nonNegativeInteger peak-residency ceiling, the per-stage analogue of the whole-dataset gmeow:serializationBufferResource peak the build DAG guards. An unset value means unbounded. It caps peak resident memory, distinct from gmeow:budgetMaxInputBytes, which caps accepted input size, not runtime residency."@x-gmeow-english ;
-    skos:example "gmeow:budget-enrich gmeow:budgetMaxMemoryBytes 2147483648 ."@x-gmeow-english ;
+    skos:definition "The declared upper bound in bytes on the resident memory of one stage execution. Use it to reserve memory at admission. Detect a runtime breach only with memory observations attributable to that stage. An unset value declares no stage-specific bound. Unlike gmeow:budgetMaxInputBytes, this bound describes runtime residency rather than accepted input size."@x-gmeow-english ;
+    skos:example "gmeow:budget-enrich gmeow:budgetMaxMemoryBytes \"2147483648\"^^xsd:nonNegativeInteger ."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
+
+gmeow:stage-mappings gmeow:hasStageBudget gmeow:budget-pipeline-mappings .
+gmeow:stage-reason gmeow:hasStageBudget gmeow:budget-pipeline-reason .
+
+gmeow:budget-pipeline-mappings
+    a gmeow:StageBudget ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "Mappings stage memory budget"@x-gmeow-english ;
+    skos:definition "The declared memory budget used to reserve work for the mappings stage under an active work ceiling."@x-gmeow-english ;
+    gmeow:budgetMaxMemoryBytes "8365936640"^^xsd:nonNegativeInteger ;
+    gmeow:graphBoxRole gmeow:boxABox .
+
+gmeow:budget-pipeline-reason
+    a gmeow:StageBudget ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "Reasoning stage memory budget"@x-gmeow-english ;
+    skos:definition "The declared memory budget used to reserve work for the reasoning stage under an active work ceiling."@x-gmeow-english ;
+    gmeow:budgetMaxMemoryBytes "10126553088"^^xsd:nonNegativeInteger ;
+    gmeow:graphBoxRole gmeow:boxABox .
 
 # ── (5) Run receipts — content-addressed, topologically ordered ────────────── #
 
@@ -4693,3 +4713,47 @@ gmeow:pipeline-build gmeow:expectsGeneratedOutput "generated/queries/math-projec
 
 gmeow:pipeline-build gmeow:expectsGeneratedOutput "generated/projections/math/mathml-de8939b2eeedfa5c3c9cdce35c4ac4d00a2434ac883d3558b1f980f36baa02cc.mml" .
 gmeow:pipeline-build gmeow:expectsGeneratedOutput "generated/projections/math/openmath-afe42ee45d1234475e655935b18b8841ac0ba751b09d5b66f2544c7a35e733d9.omobj" .
+
+# Failure classes raised by the pipeline's carriers, span encoding and RDF output.
+# Each class is enforced by a boundary individual that names the operation it governs.
+gmeow:PipelineCarrierDigestUnavailable
+    a logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "pipeline carrier digest unavailable"@x-gmeow-english ;
+    skos:definition "The operational failure of a stage carrier that cannot acquire the content identity it requires, retaining the original bundle refusal."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+gmeow:PipelineCarrierIdentityBoundary
+    a logic:NamedIndividual ;
+    gmeow:enforcesFailureClass gmeow:PipelineCarrierDigestUnavailable ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "pipeline carrier identity boundary"@x-gmeow-english ;
+    skos:definition "The operational boundary requiring every stage carrier to acquire its required content identity before the stage consumes it."@x-gmeow-english .
+
+gmeow:PipelineSpanPathIdOverflow
+    a logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "pipeline span path identifier overflow"@x-gmeow-english ;
+    skos:definition "The operational failure of a source-span path reference whose index exceeds the fixed u32 wire width of its encoding."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+gmeow:PipelineSpanPathIdWidthBoundary
+    a logic:NamedIndividual ;
+    gmeow:enforcesFailureClass gmeow:PipelineSpanPathIdOverflow ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "pipeline span path identifier width boundary"@x-gmeow-english ;
+    skos:definition "The operational boundary requiring every source-span path reference to fit the fixed u32 wire width of its encoding."@x-gmeow-english .
+
+gmeow:PipelineNQuadsWriteRefused
+    a logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "pipeline N-Quads write refused"@x-gmeow-english ;
+    skos:definition "The operational refusal of an output destination that rejects an N-Quads write or flush, retaining the original I/O cause."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+gmeow:PipelineNQuadsWriteBoundary
+    a logic:NamedIndividual ;
+    gmeow:enforcesFailureClass gmeow:PipelineNQuadsWriteRefused ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "pipeline N-Quads write boundary"@x-gmeow-english ;
+    skos:definition "The operational boundary requiring every N-Quads write and flush to reach its output destination, with any refusal retained."@x-gmeow-english .

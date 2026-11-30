@@ -8,7 +8,11 @@
 //! are observations and have no constructor that can restore that authority.
 
 mod accounting;
+mod forbidden_pattern;
 mod governance;
+
+use forbidden_pattern::lower_forbidden_pattern;
+pub(crate) use forbidden_pattern::selected_denials;
 
 use std::collections::BTreeSet;
 
@@ -811,6 +815,25 @@ fn classify_selected(
         _ => None,
     };
     let view = selection.program_view(inventory)?;
+    if matches!(membership, TheoryUnitSelection::Included) {
+        if view.forbidden_pattern_support(unit)? {
+            return Ok(Disposition::support(
+                "exact compiler field of a selected forbidden-pattern owner",
+            ));
+        }
+        if let SourceObligationOrigin::Owner(ordinal) = unit.origin()
+            && let Some(constraint) = view.forbidden_pattern(ordinal)
+        {
+            return Ok(match lower_forbidden_pattern(constraint) {
+                Ok(_) => Disposition::accounted(
+                    "selected positive denial; native contradiction rule and its premises",
+                ),
+                Err(reason) => {
+                    Disposition::blocked("UNSUPPORTED_FORBIDDEN_PATTERN", reason.message())
+                }
+            });
+        }
+    }
     let axiom_sources = axiom_index
         .map(|index| {
             view.axiom_sources_at(index)
@@ -837,7 +860,7 @@ fn classify_selected(
 fn unread_formula_evidence() -> Disposition {
     Disposition::blocked(
         FORMULA_EVIDENCE_BOUNDARY,
-        "source provenance requires an accounted original formula and complete native lowering",
+        "source formula evidence requires an accounted original formula and complete native lowering",
     )
 }
 
@@ -885,13 +908,13 @@ fn account_formula_evidence(
         for &ordinal in origins {
             let Some(&is_accounted) = accounted.get(ordinal) else {
                 return Err(reason_err(
-                    "selected formula provenance has no original formula occurrence".into(),
+                    "selected formula evidence has no original formula occurrence".into(),
                 ));
             };
             if is_accounted {
                 let id = inventory.formula_obligation_id(ordinal).ok_or_else(|| {
                     reason_err(
-                        "accounted formula provenance has no original obligation identity".into(),
+                        "accounted formula evidence has no original obligation identity".into(),
                     )
                 })?;
                 formula_origins.push(id);
@@ -1070,7 +1093,10 @@ pub fn reason_admitted_theory_within(
     }
     let expected = crate::program_analysis::preparation_identity(
         theory.program(),
-        &crate::program_analysis::selected_profile(ingress.resolved_selection()),
+        &crate::program_analysis::selected_source_proof_profile(
+            admission.inventory,
+            ingress.resolved_selection(),
+        ),
     )?;
     if selected.prepared.identity != expected {
         return Err(reason_err(
@@ -1170,6 +1196,17 @@ pub fn reason_admitted_theory_within(
         ));
     };
     reachability.validate_preparation(&selected.prepared)?;
+    let view = admission.selection.program_view(admission.inventory)?;
+    for denial in selected_denials(view, theory.source().dataset()) {
+        if !selected.prepared.rules.contains(&denial.rule)
+            || selected.authored_denial_owner(&denial.rule.rule_iri) != Some(denial.owner.as_str())
+        {
+            return Err(reason_err(format!(
+                "selected proof preparation omitted the exact rule for {}",
+                denial.owner
+            )));
+        }
+    }
     let verdict = result.native_verdict()?;
     if result.evaluation == EvaluationStatus::Completed {
         account_formula_evidence(admission, selected)?;

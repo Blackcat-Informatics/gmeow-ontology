@@ -2703,3 +2703,39 @@ msgstr "Éviter de supposer une origine à zéro, une origine à un, une borne n
 msgctxt "https://blackcatinformatics.ca/lang/reportedSentenceIndex|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Retain the supplied integer unchanged and keep it scoped through parseInAnalysis. Do not create a sentence object, coordinate conversion or index convention to fill missing information."
 msgstr "Conserver l’entier fourni sans modification et maintenir sa portée par parseInAnalysis. Ne pas créer d’objet phrase, de conversion de coordonnées ou de convention d’indice pour combler une information manquante."
+
+msgctxt "https://blackcatinformatics.ca/lang/GrammarFormalism|rdfs:label"
+msgid "Grammar Formalism"
+msgstr "Formalisme grammatical"
+
+msgctxt "https://blackcatinformatics.ca/lang/grammarFormalism|rdfs:label"
+msgid "grammar formalism"
+msgstr "formalisme grammatical"
+
+msgctxt "https://blackcatinformatics.ca/lang/cfgFormalism|rdfs:label"
+msgid "context-free"
+msgstr "hors contexte"
+
+msgctxt "https://blackcatinformatics.ca/lang/pegFormalism|rdfs:label"
+msgid "PEG"
+msgstr "PEG"
+
+msgctxt "https://blackcatinformatics.ca/lang/regularFormalism|rdfs:label"
+msgid "regular"
+msgstr "régulier"
+
+msgctxt "https://blackcatinformatics.ca/lang/abnfFormalism|rdfs:label"
+msgid "ABNF"
+msgstr "ABNF"
+
+msgctxt "https://blackcatinformatics.ca/lang/ebnfFormalism|rdfs:label"
+msgid "EBNF"
+msgstr "EBNF"
+
+msgctxt "https://blackcatinformatics.ca/lang/gbnfFormalism|rdfs:label"
+msgid "GBNF"
+msgstr "GBNF"
+
+msgctxt "https://blackcatinformatics.ca/lang/larkFormalism|rdfs:label"
+msgid "Lark"
+msgstr "Lark"

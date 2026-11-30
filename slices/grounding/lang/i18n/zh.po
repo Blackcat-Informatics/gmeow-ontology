@@ -2703,3 +2703,39 @@ msgstr "避免假定索引从零或从一开始、具有非负界限、连续编
 msgctxt "https://blackcatinformatics.ca/lang/reportedSentenceIndex|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Retain the supplied integer unchanged and keep it scoped through parseInAnalysis. Do not create a sentence object, coordinate conversion or index convention to fill missing information."
 msgstr "原样保留所提供的整数，并通过 parseInAnalysis 限定其上下文。不要为补足缺失信息而创建句子对象、坐标转换或索引约定。"
+
+msgctxt "https://blackcatinformatics.ca/lang/GrammarFormalism|rdfs:label"
+msgid "Grammar Formalism"
+msgstr "语法形式体系"
+
+msgctxt "https://blackcatinformatics.ca/lang/grammarFormalism|rdfs:label"
+msgid "grammar formalism"
+msgstr "语法形式体系"
+
+msgctxt "https://blackcatinformatics.ca/lang/cfgFormalism|rdfs:label"
+msgid "context-free"
+msgstr "上下文无关"
+
+msgctxt "https://blackcatinformatics.ca/lang/pegFormalism|rdfs:label"
+msgid "PEG"
+msgstr "PEG"
+
+msgctxt "https://blackcatinformatics.ca/lang/regularFormalism|rdfs:label"
+msgid "regular"
+msgstr "正则"
+
+msgctxt "https://blackcatinformatics.ca/lang/abnfFormalism|rdfs:label"
+msgid "ABNF"
+msgstr "ABNF"
+
+msgctxt "https://blackcatinformatics.ca/lang/ebnfFormalism|rdfs:label"
+msgid "EBNF"
+msgstr "EBNF"
+
+msgctxt "https://blackcatinformatics.ca/lang/gbnfFormalism|rdfs:label"
+msgid "GBNF"
+msgstr "GBNF"
+
+msgctxt "https://blackcatinformatics.ca/lang/larkFormalism|rdfs:label"
+msgid "Lark"
+msgstr "Lark"

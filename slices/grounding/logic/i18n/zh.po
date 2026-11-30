@@ -1082,6 +1082,10 @@ msgctxt "https://blackcatinformatics.ca/logic/closureEntry|http://www.w3.org/200
 msgid "closure entry"
 msgstr "闭包条目"
 
+msgctxt "https://blackcatinformatics.ca/logic/closureIndividual|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "closure individual"
+msgstr "闭包个体"
+
 msgctxt "https://blackcatinformatics.ca/logic/closureKey|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "closure key"
 msgstr "闭包键"
@@ -5603,8 +5607,8 @@ msgid "The deliberate-non-assertion formalization candidate carrying the standin
 msgstr "该蓄意不断言型形式化候选项承载如下长驻承诺:欺骗性意图绝不可被蕴涵:gmeow:deceptiveIntentClaim 是一项被归属的、可废止的立场主张,因此持有≠投影的结构性缺口是意图的证据,而绝非其蕴涵,基础绝不可派生该谓词。它实现为 logic:NonEntailmentObligation logic:IntentNotFromDeceptionObligation,并由 A 臂对规则头部的句法可达性,加上 B 臂对已物化派生图的有限闭包共同强制执行。经审查接受(logic:reviewedBy logic:reviewerLogicFoundation)。其语义风险会污染核心:若一次错误形式化闭合了此推理,便会以一个被蕴涵的意图腐蚀被推理的核心,因此该护栏保护的是核心,而不仅仅是一个投影。其采集反向链接(logic:candidateFormalizes gmeow:deceptiveIntentClaim,logic:candidateSourceField logic:ProseFieldAvoidWhen)将其绑定到禁止该蕴涵的确切散文,而 logic:candidateSourceHash 是该 gmeow:avoidWhen 文本的 sha256,因此后续的编辑会以漂移形式显现。"
 
 msgctxt "https://blackcatinformatics.ca/logic/candidateLicensedFalsehoodNotDeception|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The necessary-condition formalization candidate governing logic:licensedFalsehoodNotDeception: a gmeow:Event whose projected standpoint is gmeow:veridicalityLicensedFalsehood is excluded from gmeow:eventTypeDeception — the fiction/satire/sarcasm safety property that separates harmless non-truth-asserting frames from deception. Realized in the OWL / full-FOL projection (strong negation), non-monotone, disclosed in the loss ledger — NOT natively enforced. Harvested from gmeow:veridicalityLicensedFalsehood's skos:definition. Accepted through review with a positive case (logic:cqLicensedFalsehoodSafeHolds) and a negative countermodel (logic:cqLicensedFalsehoodDeceptionRejected)."
-msgstr "该必要条件型形式化候选项规约 logic:licensedFalsehoodNotDeception:一个投影立场为 gmeow:veridicalityLicensedFalsehood 的 gmeow:Event 被排除于 gmeow:eventTypeDeception 之外——即把无害的、不作真值断言的框架与欺骗区分开的虚构/讽刺/反讽安全性质。实现于 OWL / 完整 FOL 投影(强否定),非单调,在损失账本中披露——并非原生强制。采集自 gmeow:veridicalityLicensedFalsehood 的 skos:definition。经审查接受,配有一个正例(logic:cqLicensedFalsehoodSafeHolds)和一个负向反模型(logic:cqLicensedFalsehoodDeceptionRejected)。"
+msgid "The formalization candidate for logic:licensedFalsehoodNotDeception. An event whose projected claim carries gmeow:veridicalityLicensedFalsehood cannot have gmeow:eventTypeDeception as its event type. The selected native source proof checks this necessary condition as a denial and reports the joined premises of a contradiction. Ordinary materialization does not derive a negative classification."
+msgstr "logic:licensedFalsehoodNotDeception 的形式化候选项。如果事件的投影主张带有 gmeow:veridicalityLicensedFalsehood，该事件的类型就不能是 gmeow:eventTypeDeception。基于选定来源的原生证明将这一必要条件作为否认约束来检验，并报告联结后构成矛盾的各项前提。普通物化不派生否定分类。"
 
 msgctxt "https://blackcatinformatics.ca/logic/candidateLifecycle|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Relates a logic:FormalizationCandidate to its current logic:CandidateLifecycleState. Single-valued. logic:CandidateAccepted is the canonical state and is legitimate only with a recorded logic:reviewedBy decision. Domain logic:FormalizationCandidate, range logic:CandidateLifecycleState."
@@ -5843,12 +5847,16 @@ msgid "Relates a logic:ClosureAcceptanceWitness to a serialized atom (xsd:string
 msgstr "将一个 logic:ClosureAcceptanceWitness 关联到一个序列化原子(xsd:string,例如 `A subClassOf C`),该原子被 EL→RL→DL 闭包蕴涵但断言的 EDB 并不包含。定义域为 logic:ClosureAcceptanceWitness(以散文给出)。至少需要一个:一个在其输入之外不蕴涵任何东西的闭包见证并不展示任何推理。"
 
 msgctxt "https://blackcatinformatics.ca/logic/ClosureEntry|http://www.w3.org/2004/02/skos/core#definition"
-msgid "A reified entry of the Closure facet map: it binds a predicate or context key (logic:closureKey) to an open- or closed-world value (logic:closureValue). The Closure facet is a map, not a global flag; WorldBoundary-scoped closed-world is the per-key value, open-world the default for unlisted keys."
-msgstr "Closure 面映射的一个具体化条目:它将一个谓词或上下文键(logic:closureKey)绑定到一个开放世界或封闭世界取值(logic:closureValue)。Closure 面是一个映射,而非全局标志;受 WorldBoundary 界定的封闭世界是按键取值,开放世界是未列出键的默认值。"
+msgid "A reified entry of the Closure facet map: it binds a predicate or context key (logic:closureKey) to an open- or closed-world value (logic:closureValue). The Closure facet is a map, not a global flag; WorldBoundary-scoped closed-world is the per-key value, open-world the default for unlisted keys. An entry may be scoped to one individual through logic:closureIndividual, so that it closes its key predicate only for the statements whose subject is that individual, in the context whose reasoning contract declares the entry."
+msgstr "Closure 面映射的一个具体化条目:它将一个谓词或上下文键(logic:closureKey)绑定到一个开放世界或封闭世界取值(logic:closureValue)。Closure 面是一个映射,而非全局标志;受 WorldBoundary 界定的封闭世界是按键取值,开放世界是未列出键的默认值。条目可通过 logic:closureIndividual 限定到某一个个体,使其仅对以该个体为主语的陈述封闭其键谓词,且仅在其推理契约声明该条目的上下文中生效。"
 
 msgctxt "https://blackcatinformatics.ca/logic/closureEntry|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Relates a logic:ReasoningContract to a logic:ClosureEntry — a per-key override of the closure map binding a predicate or context key to an open- or closed-world value. The closure facet is a map, not a global flag: logic:defaultClosure gives the default for unlisted keys, while each logic:closureEntry overrides one key. Domain logic:ReasoningContract, range logic:ClosureEntry (stated in prose, matching the module's convention)."
 msgstr "将一个 logic:ReasoningContract 关联到一个 logic:ClosureEntry——闭包映射的一个按键覆盖,将谓词或上下文键绑定到开放世界或封闭世界取值。闭包面是一个映射,而非全局标志:logic:defaultClosure 给出未列出键的默认值,而每个 logic:closureEntry 覆盖一个键。定义域为 logic:ReasoningContract,值域为 logic:ClosureEntry(以散文给出,符合模块惯例)。"
+
+msgctxt "https://blackcatinformatics.ca/logic/closureIndividual|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:ClosureEntry to the individual its closure is scoped to: the entry closes its key predicate only for the statements whose subject is that individual. An entry keyed on rdf:type, scoped to an individual x and valued logic:ClosedWorldClosure, that a logic:ReasoningContract asserted in a context declares through logic:closureEntry, closes the type statements of x in that context: there, the absence of a typing of x by a type T, or by a subclass of T under the logic:subClassOf triples asserted in that context, is negative membership evidence that x is not a T. Such an entry has one key, one value and one individual; distinct repetitions are ambiguous and refused, and entries of one context that assign different values to the type statements of one individual conflict and are refused. An entry with no individual scope, an entry that no contract of the context declares, and an entry keyed on another predicate supply no negative membership evidence to a cross-world rigidity judgment or an anti-rigidity witness. A compiled reasoning contract binds each key for the whole contract, so the compiler refuses an individual-scoped entry in a contract source. Domain logic:ClosureEntry, range logic:Individual."
+msgstr "将一个 logic:ClosureEntry 关联到其闭包所限定的个体：该条目仅对以该个体为主语的陈述封闭其键谓词。若某条目以 rdf:type 为键、限定到个体 x、取值为 logic:ClosedWorldClosure，并由某上下文中断言的 logic:ReasoningContract 通过 logic:closureEntry 声明，则它封闭 x 在该上下文中的类型陈述：在其中，x 缺少某类型 T 的类型化，且缺少依据该上下文中断言的 logic:subClassOf 三元组所得 T 的子类的类型化，即成为 x 并非 T 的否定性成员资格证据。这样的条目只有一个键、一个取值和一个个体；互不相同的重复是含糊的并被拒绝，同一上下文中为同一个体的类型陈述指定不同取值的条目相互冲突并被拒绝。没有个体限定的条目、该上下文中没有任何契约声明的条目以及以其他谓词为键的条目，都不会为跨世界刚性判断或反刚性见证提供否定性成员资格证据。编译后的推理契约对整个契约绑定每个键，因此编译器拒绝契约源中限定到个体的条目。定义域为 logic:ClosureEntry，值域为 logic:Individual。"
 
 msgctxt "https://blackcatinformatics.ca/logic/closureKey|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Relates a logic:ClosureEntry to the exact predicate or context name it scopes. Each entry requires one distinct key term: an IRI or an untagged native-valid xsd:string or xsd:token literal. Identical repetitions are harmless; distinct RDF terms cannot select one key even when their semantic names agree. An IRI contributes its IRI text; a literal contributes its supplied lexical text, including empty text, without trimming, case folding or expanding prefixes inside literal codes. Original RDF terms remain in source evidence; the semantic closure map and its export use text keys. Domain logic:ClosureEntry is stated in prose. The key together with logic:closureValue forms one binding of the closure map."
@@ -6371,8 +6379,8 @@ msgid "The positive competency case the WEMI-instantiation rule must satisfy: gi
 msgstr "WEMI-实例化规则必须满足的正向胜任案例：给定一个 Item，它 gmeow:exemplifies 一个 Manifestation，后者 gmeow:embodies 一个 Expression，后者 gmeow:realizes 一个 Work，推理机必须从该 Item 向该 Work 派生 gmeow:instantiatesWork——即所采收散文所承诺的副本-到-Work 复合。"
 
 msgctxt "https://blackcatinformatics.ca/logic/cqLicensedFalsehoodDeceptionRejected|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The negative countermodel the licensed-falsehood safety partition must respect: classifying a socially-licensed non-truth-asserting projection (a novel, a satire) as deception is rejected — the audience understands the non-asserting frame. HONEST SCOPE: the exclusion is realized in the OWL / full-FOL projection (strong negation in the head); the native monotone chase does not enforce it, disclosed in the loss ledger."
-msgstr "被许可-虚假安全分区必须尊重的负向反模型：将一个受社会许可、不作真理断言的投射（一部小说、一则讽刺作品）归类为欺骗将被拒绝——受众理解其不作断言的框架。诚实范围：该排除在 OWL / 全-FOL 投影中实现（头部中的强否定）；原生单调追逐并不强制它，此点在损失账本中披露。"
+msgid "The countermodel for classifying a socially licensed projection that makes no truth assertion as deception. The selected native source proof reports a contradiction when an event is asserted as deception and its projected claim carries licensed falsehood. Ordinary materialization does not derive a negative classification."
+msgstr "反驳将受社会许可且不作真值断言的投影归为欺骗的反模型。若某事件被断言为欺骗，而它的投影主张又带有许可虚假，基于选定来源的原生证明便报告矛盾。普通物化不派生否定分类。"
 
 msgctxt "https://blackcatinformatics.ca/logic/cqLicensedFalsehoodSafeHolds|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The positive competency case the licensed-falsehood safety partition must satisfy: a gmeow:Event whose gmeow:projectedStandpoint carries gmeow:claimVeridicality gmeow:veridicalityLicensedFalsehood (fiction, satire, sarcasm) is NOT a gmeow:eventTypeDeception, even though it carries a held/projected gap. The well-formed case the exclusion admits."
@@ -6683,8 +6691,8 @@ msgid "The discharge condition holding when a finite materialized derivation gra
 msgstr "当一个有限的、已物化的推导图可用且完备时成立的履行条件:通过核查被禁止的谓词不在该闭包中来履行义务。有引擎支撑(在对抗性夹具上的基础追逐)。线值 `finite-closure`。"
 
 msgctxt "https://blackcatinformatics.ca/logic/dischargeObligation|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Relates an individual to an anti-rigid type it instantiates contingently, carrying the standing obligation to construct or cite a world of existence in which the individual lacks that type (the anti-rigidity witness). The instance-level diagnostic the anti-rigidity lowering emits under the witness-obligation policy (the default; LOGIC-SEMANTICS.md §Anti-rigidity needs a witness policy): for an individual x typed by an anti-rigid Role or Phase T in a world, a logic:dischargeObligation fact is entailed in that world. It is an obligation, NOT a violation — anti-rigid instantiation is licensed on the promise that the counter-world is satisfiable on demand (its construction happens on demand); the lighter schema-only policy emits nothing instance-level, the stricter witness-required policy emits logic:witnessRequiredViolation instead. Like the other derived diagnostics it is never asserted by hand."
-msgstr "将一个个体关联到它偶然实例化的一个反刚性类型,携带常设义务,以构造或引用一个该个体缺乏此类型的存在世界(反刚性见证)。反刚性下降在见证义务策略(默认;LOGIC-SEMANTICS.md §Anti-rigidity needs a witness policy)下发出的实例级诊断:对于在某世界中被反刚性 Role 或 Phase T 类型化的个体 x,一个 logic:dischargeObligation 事实在该世界中被蕴涵。它是一项义务,而非一项违反——反刚性实例化在“反世界可按需满足”(其构造按需发生)的承诺上被许可;较轻的仅模式策略在实例级不发出任何东西,较严的要求见证策略则代之以发出 logic:witnessRequiredViolation。如同其他导出诊断,它绝不由手工断言。"
+msgid "Relates an individual to an anti-rigid type it instantiates contingently, carrying the standing obligation to construct or cite a world of existence in which the individual lacks that type (the anti-rigidity witness). The instance-level diagnostic the anti-rigidity lowering emits under the witness-obligation policy (the default; LOGIC-SEMANTICS.md §Anti-rigidity needs a witness policy): for an individual x typed in a world by a type T with an anti-rigid stereotype (logic:Role, logic:Phase, logic:RoleMixin or logic:PhaseMixin, each contingent for every instance), a logic:dischargeObligation fact is entailed in that world; a type with the semi-rigid logic:Mixin stereotype owes none. It is an obligation, NOT a violation — anti-rigid instantiation is licensed on the promise that the counter-world is satisfiable on demand (its construction happens on demand); the lighter schema-only policy emits nothing instance-level, the stricter witness-required policy emits logic:witnessRequiredViolation instead. Like the other derived diagnostics it is never asserted by hand."
+msgstr "将一个个体关联到它偶然实例化的一个反刚性类型,携带常设义务,以构造或引用一个该个体缺乏此类型的存在世界(反刚性见证)。反刚性下降在见证义务策略(默认;LOGIC-SEMANTICS.md §Anti-rigidity needs a witness policy)下发出的实例级诊断:对于在某世界中被具有反刚性构造型(logic:Role、logic:Phase、logic:RoleMixin 或 logic:PhaseMixin,各自对每个实例都是偶然的)的类型 T 类型化的个体 x,一个 logic:dischargeObligation 事实在该世界中被蕴涵;具有半刚性构造型 logic:Mixin 的类型不欠任何见证。它是一项义务,而非一项违反——反刚性实例化在“反世界可按需满足”(其构造按需发生)的承诺上被许可;较轻的仅模式策略在实例级不发出任何东西,较严的要求见证策略则代之以发出 logic:witnessRequiredViolation。如同其他导出诊断,它绝不由手工断言。"
 
 msgctxt "https://blackcatinformatics.ca/logic/dischargesSectionObligation|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Relates a logic:SectionAcceptanceWitness to the section obligation (an IRI) its executed get/put round-trip discharges. Domain logic:SectionAcceptanceWitness (stated in prose). Exactly the edge whose absence makes the discharge unfalsifiable: a section witness that names no obligation asserts a round-trip without saying which law it satisfies."
@@ -9231,12 +9239,12 @@ msgid "Relates a binary transaction-program combinator (for example a logic:Seri
 msgstr "将一个二元事务程序组合子（例如一个 logic:SerialConjunction）关联到其右/后缀操作数——即在执行路径的后缀上成立的那个程序。值域为一个事务程序节点（以散文形式给出）。与 logic:leftOperand 配对。"
 
 msgctxt "https://blackcatinformatics.ca/logic/rigidityViolation|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Relates an individual to a rigid type it fails to persist as across worlds: the derived diagnostic of the positive cross-world rigidity discipline (the fourth OntoUML discipline, the one the type-only lint cannot express). For an individual x and a rigid type T, if x instantiates T in some world but still exists in another world where it is NOT typed T, a logic:rigidityViolation fact is entailed in that other world. Unlike logic:violation it is not produced by an in-world Datalog rule — rigidity quantifies over pairs of worlds and the chase is world-local, so it is evaluated by bounded closure over the finite materialized world set (LOGIC-SEMANTICS.md §Operational semantics). It is never asserted by hand; its presence is a machine-checkable proof that a rigid type's instantiation did not carry over to a world where the individual persists."
-msgstr "将一个个体关联到它未能跨世界持续所属的一个刚性类型：即正向跨世界刚性纪律（第四条 OntoUML 纪律，也是纯类型静态检查无法表达的那一条）的派生诊断。对于一个个体 x 与一个刚性类型 T，若 x 在某个世界中实例化 T，却在另一个世界中仍然存在而不被定型为 T，则在那另一个世界中蕴涵出一个 logic:rigidityViolation 事实。与 logic:violation 不同，它并非由世界内的 Datalog 规则产生——刚性对成对的世界进行量化，而 chase 是世界局部的，因此它通过在有限的已物化世界集合上的有界闭包来求值（LOGIC-SEMANTICS.md §Operational semantics）。它绝不由人手断言；它的存在是一份可由机器核查的证明，表明某个刚性类型的实例化未能延续到该个体持续存在的一个世界。"
+msgid "Relates an individual to a rigid type it fails to persist as across worlds: the derived diagnostic of the positive cross-world rigidity discipline (the fourth OntoUML discipline, the one the type-only lint cannot express). For an individual x and a type T that necessarily classifies x, if x instantiates T in a world w1, a world w2 is admitted from w1 by typed accessibility records, each asserted in the graph of its own subject (w1 logic:epistemicallyPossible w2 asserted in w1, or a chain of logic:temporallySucceeds records from w1 to w2, each later state naming its predecessor and asserted in its own graph), x still exists in w2 (it is the subject of a statement there other than its own non-membership assertion), and w2 carries admissible evidence that x is NOT a T (x is not a T in w2, since no type of x in w2 is T or a subclass of T under the logic:subClassOf triples asserted in w2, and w2 holds an explicit logic:notInstanceOf assertion or a closed-world closure of the type statements of x that a logic:ReasoningContract of w2 declares, see logic:closureIndividual), a logic:rigidityViolation fact is entailed in w2. The mere absence of a T typing in a world, a world that no admitted record reaches, and an accessibility record asserted in any other graph entail nothing. Unlike logic:violation it is not produced by an in-world Datalog rule — rigidity quantifies over pairs of worlds and the chase is world-local, so it is evaluated by bounded closure over the finite materialized world set (LOGIC-SEMANTICS.md §Operational semantics). It is never asserted by hand; its presence is a machine-checkable proof that a rigid type's instantiation did not carry over to a world where the individual persists."
+msgstr "将一个个体关联到它未能跨世界持续所属的一个刚性类型：即正向跨世界刚性纪律（第四条 OntoUML 纪律，也是纯类型静态检查无法表达的那一条）的派生诊断。对于一个个体 x 与一个必然分类 x 的类型 T，若 x 在世界 w1 中实例化 T，世界 w2 由各自断言于其主语所在图中的类型化可达性记录从 w1 准入（在 w1 中断言的 w1 logic:epistemicallyPossible w2，或从 w1 到 w2 的一条 logic:temporallySucceeds 记录链，其中每个较晚状态指名其前驱，且各记录断言于其自身所在图中），x 在 w2 中仍然存在（它是 w2 中除自身的非成员断言之外某条陈述的主语），且 w2 带有 x 在其中并非 T 的可采纳证据（x 在 w2 中并非 T（x 在 w2 中的任何类型都不是 T，也不是依据 w2 中断言的 logic:subClassOf 三元组的 T 的子类），且 w2 含有显式的 logic:notInstanceOf 断言，或含有 w2 的某个 logic:ReasoningContract 所声明的、对 x 类型陈述的封闭世界闭包，见 logic:closureIndividual），则在 w2 中蕴涵出一个 logic:rigidityViolation 事实。某个世界中仅仅缺少 T 类型化、没有准入记录到达的世界，以及断言于任何其他图中的可达性记录，都不蕴涵任何东西。与 logic:violation 不同，它并非由世界内的 Datalog 规则产生——刚性对成对的世界进行量化，而 chase 是世界局部的，因此它通过在有限的已物化世界集合上的有界闭包来求值（LOGIC-SEMANTICS.md §Operational semantics）。它绝不由人手断言；它的存在是一份可由机器核查的证明，表明某个刚性类型的实例化未能延续到该个体持续存在的一个世界。"
 
 msgctxt "https://blackcatinformatics.ca/logic/rigidlyAppliesTo|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Relates a rigid type to the individuals it necessarily classifies: for every individual and every pair of worlds in which the individual exists, if it instantiates the type in one world it instantiates it in the other. The modal rigidity constraint; a Kind rigidly applies to its instances, an anti-rigid Role or Phase does not (the same constraint negated). Lowered to a universally quantified, world-indexed rule evaluated by closure over the finite materialized world set, needing no native modal operator."
-msgstr "将一个刚性类型关联到它必然分类的那些个体：对于每一个个体以及该个体存在于其中的每一对世界，若它在一个世界中实例化该类型，则它在另一个世界中也实例化它。这是模态刚性约束；一个 Kind 刚性地应用于其实例，而一个反刚性的 Role 或 Phase 则不然（即同一约束的否定）。被下降为一条全称量化的、按世界索引的规则，通过在有限的已物化世界集合上的闭包来求值，无需任何原生模态算子。"
+msgid "Relates a type to one individual it necessarily classifies: for every pair of worlds in which the individual exists, if it instantiates the type in one world it instantiates it in the other. The modal rigidity constraint, stated per instance: a Kind, SubKind or Category rigidly applies to every instance by its stereotype; a record for one individual makes that typing permanent without making the type rigid for its other instances, so a Mixin with one permanently typed and one contingently typed instance is a logic:SemiRigidType; a type with an anti-rigid stereotype (Role, Phase, RoleMixin or PhaseMixin) rigidly applies to none of its instances (the same constraint negated), so a record for one of them contradicts the stereotype and the foundation evaluator refuses it. Lowered to a universally quantified, world-indexed rule evaluated by closure over the finite materialized world set, needing no native modal operator."
+msgstr "将一个类型关联到它必然分类的某一个个体：对于该个体存在于其中的每一对世界，若它在一个世界中实例化该类型，则它在另一个世界中也实例化它。这是按实例陈述的模态刚性约束：Kind、SubKind 或 Category 凭其构造型刚性地应用于每个实例；针对某个个体的记录使该类型化成为永久的，却不使该类型对其其他实例刚性，因此拥有一个永久类型化实例和一个偶然类型化实例的 Mixin 是 logic:SemiRigidType；具有反刚性构造型（Role、Phase、RoleMixin 或 PhaseMixin）的类型不刚性地应用于其任何实例（即同一约束的否定），因此针对其中某个实例的记录与该构造型相矛盾，基础求值器会拒绝它。被下降为一条全称量化的、按世界索引的规则，通过在有限的已物化世界集合上的闭包来求值，无需任何原生模态算子。"
 
 msgctxt "https://blackcatinformatics.ca/logic/RigidType|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A logic:Type that applies necessarily to each of its instances — in every world in which an instance exists it instantiates the type (logic:rigidlyAppliesTo holds for all its instances). The counterpart of gufo:RigidType; the meta-type whose instances are the rigid sorts: logic:Kind and logic:SubKind are each a logic:RigidType and a logic:Sortal, logic:Category is a logic:RigidType and a logic:NonSortal. Stated in prose, not as a subclass edge. Contrast logic:AntiRigidType."
@@ -10183,8 +10191,8 @@ msgid "A premise that participated in the contradiction a logic:ContradictionWit
 msgstr "参与了 logic:ContradictionWitness 所记录矛盾的一个前提——每个值一条序列化三元组（主语 谓语 宾语），因一次反驳通常依赖若干共同不一致的事实而为多值。这些前提合在一起即读者可重放的最小推导，以看清为何该公式从该立场被反驳。多值，xsd:string。定义域 logic:ContradictionWitness。"
 
 msgctxt "https://blackcatinformatics.ca/logic/witnessRequiredViolation|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Relates an individual to an anti-rigid type it instantiates with no materialized counter-world to witness the anti-rigidity: the instance-level diagnostic the anti-rigidity lowering emits under the strict witness-required policy (LOGIC-SEMANTICS.md §Anti-rigidity needs a witness policy). For an individual x typed by an anti-rigid Role or Phase T in a world, if there is no other materialized world in which x exists but is NOT typed T, a logic:witnessRequiredViolation fact is entailed in the typing world; a counter-world that witnesses x existing untyped by T discharges the obligation and no violation is emitted. Unlike the default witness-obligation policy (which emits logic:dischargeObligation, an obligation rather than a violation) this policy treats a missing counter-world as a hard failure; the construction of the witness world itself happens on demand. It is never asserted by hand; its presence is a machine-checkable proof that an anti-rigid instantiation lacks the world of existence its anti-rigidity requires."
-msgstr "将一个个体关联到它所实例化的、却没有物化反世界来见证其反刚性的反刚性类型：即反刚性下沉在严格的见证者必需策略下发出的实例级诊断（LOGIC-SEMANTICS.md §Anti-rigidity needs a witness policy）。对于在某世界中由反刚性角色或相位 T 定型的个体 x，若不存在另一个 x 存在但未被 T 定型的物化世界，则在定型世界中蕴含一条 logic:witnessRequiredViolation 事实；一个见证 x 存在且未被 T 定型的反世界会清偿该义务，从而不发出违反。与默认的见证-义务策略（它发出 logic:dischargeObligation，是义务而非违反）不同，此策略将缺失的反世界视为硬失败；见证世界本身的构造按需发生。它绝不由手工断言；其存在是一份机器可核验的证明，表明某个反刚性实例化缺少其反刚性所要求的存在世界。"
+msgid "Relates an individual to an anti-rigid type it instantiates with no admissible counter-world to witness the anti-rigidity: the instance-level diagnostic the anti-rigidity lowering emits under the strict witness-required policy (LOGIC-SEMANTICS.md §Anti-rigidity needs a witness policy). For an individual x typed in a world w by a type T with an anti-rigid stereotype (logic:Role, logic:Phase, logic:RoleMixin or logic:PhaseMixin), if no world w2 admitted from w by typed accessibility records, each asserted in the graph of its own subject (w logic:epistemicallyPossible w2 asserted in w, or a chain of logic:temporallySucceeds records from w to w2, each later state naming its predecessor and asserted in its own graph) both shows x existing and carries admissible evidence that x is NOT a T there, a logic:witnessRequiredViolation fact is entailed in w. Admissible evidence is that x is not a T in w2, since no type of x in w2 is T or a subclass of T under the logic:subClassOf triples asserted in w2, and that w2 holds an explicit logic:notInstanceOf assertion or a closed-world closure of the type statements of x that a logic:ReasoningContract of w2 declares (see logic:closureIndividual); a world that merely mentions x, or that no admitted record reaches, discharges nothing. A counter-world that qualifies discharges the obligation and no violation is emitted. Unlike the default witness-obligation policy (which emits logic:dischargeObligation, an obligation rather than a violation) this policy treats a missing counter-world as a hard failure; the construction of the witness world itself happens on demand. It is never asserted by hand; its presence is a machine-checkable proof that an anti-rigid instantiation lacks the world of existence its anti-rigidity requires."
+msgstr "将一个个体关联到它所实例化的、却没有可采纳的反世界来见证其反刚性的反刚性类型：即反刚性下沉在严格的见证者必需策略下发出的实例级诊断（LOGIC-SEMANTICS.md §Anti-rigidity needs a witness policy）。对于在世界 w 中由具有反刚性构造型（logic:Role、logic:Phase、logic:RoleMixin 或 logic:PhaseMixin）的类型 T 定型的个体 x，若没有任何由各自断言于其主语所在图中的类型化可达性记录从 w 准入的世界 w2（在 w 中断言的 w logic:epistemicallyPossible w2，或从 w 到 w2 的一条 logic:temporallySucceeds 记录链，其中每个较晚状态指名其前驱，且各记录断言于其自身所在图中）既表明 x 存在、又带有 x 在其中并非 T 的可采纳证据，则在 w 中蕴含一条 logic:witnessRequiredViolation 事实。可采纳的证据是：x 在 w2 中并非 T（x 在 w2 中的任何类型都不是 T，也不是依据 w2 中断言的 logic:subClassOf 三元组的 T 的子类），且 w2 含有显式的 logic:notInstanceOf 断言，或含有 w2 的某个 logic:ReasoningContract 所声明的、对 x 类型陈述的封闭世界闭包（见 logic:closureIndividual）；仅仅提及 x 的世界，或没有准入记录到达的世界，不清偿任何义务。符合条件的反世界会清偿该义务，从而不发出违反。与默认的见证-义务策略（它发出 logic:dischargeObligation，是义务而非违反）不同，此策略将缺失的反世界视为硬失败；见证世界本身的构造按需发生。它绝不由手工断言；其存在是一份机器可核验的证明，表明某个反刚性实例化缺少其反刚性所要求的存在世界。"
 
 msgctxt "https://blackcatinformatics.ca/logic/witnessWorld|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The world IRI the logic:ContradictionWitness was found in — the modal/context world within the conjecture's standpoint where the contradiction was realized, so the refutation stays world-scoped rather than asserted across all worlds. Single-valued, the world IRI as an object. Domain logic:ContradictionWitness."
@@ -10602,6 +10610,10 @@ msgctxt "https://blackcatinformatics.ca/logic/notFunctionality|http://www.w3.org
 msgid "not is functional"
 msgstr "not 具有函数性"
 
+msgctxt "https://blackcatinformatics.ca/logic/notInstanceOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "not instance of"
+msgstr "非实例"
+
 msgctxt "https://blackcatinformatics.ca/logic/objectiveValueFunctionality|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "objectiveValue is functional"
 msgstr "objectiveValue 具有函数性"
@@ -10849,6 +10861,10 @@ msgstr "在规范载体上断言 logic:lifecycleStatus 是函数式的:一次目
 msgctxt "https://blackcatinformatics.ca/logic/notFunctionality|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Asserts on the canonical carrier that logic:not is functional: a strong-negation formula negates exactly one sub-formula — explicit classical negation over a single operand — kept distinct from negation-as-failure, which is a body-literal flag (logic:negatedBody) and never a formula-level connective."
 msgstr "在规范载体上断言 logic:not 是函数式的:一个强否定公式恰好否定一个子公式——即对单一操作数施加的显式经典否定——它与失败即否定保持区分,后者是一个体字面量标志(logic:negatedBody),绝非公式层面的联结词。"
+
+msgctxt "https://blackcatinformatics.ca/logic/notInstanceOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an individual to a type it is explicitly asserted NOT to instantiate in the context that asserts the statement: an explicit non-membership assertion, the typed counterpart of logic:instanceOf. It is negative membership evidence for a cross-world rigidity judgment and for an anti-rigidity witness, and it is not evidence that the individual exists in that context: continued existence needs a positive statement about the individual. An assertion that contradicts a positive typing of the same individual by the same type in the same context is not admissible evidence."
+msgstr "将一个个体关联到它在作出该陈述的上下文中被显式断言并不实例化的一个类型：即显式的非成员断言，是 logic:instanceOf 的类型化对应物。它是跨世界刚性判断与反刚性见证的否定性成员资格证据，但并非该个体在该上下文中存在的证据：持续存在需要一条关于该个体的肯定陈述。与同一上下文中同一类型对同一个体的肯定类型化相矛盾的断言不是可采纳的证据。"
 
 msgctxt "https://blackcatinformatics.ca/logic/objectiveValueFunctionality|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Asserts on the canonical carrier that logic:objectiveValue is functional: a goal evaluation carries exactly one objective value — the single measured quantity an optimization goal extremizes, read against the direction and unit-frame on logic:objectiveDirection — never folded together with a truth value or an uncertainty measure."
@@ -13970,6 +13986,14 @@ msgctxt "https://blackcatinformatics.ca/logic/ReconciliationResultCarriesVerdict
 msgid "The logic:Constraint rejecting a logic:ReconciliationResult with no logic:ReconciliationVerdict. A probe that completed and recorded nothing is indistinguishable from a probe that never ran, and the difference matters: the first leaves an effect where it was, the second leaves it unprobed and still owing a reconciliation."
 msgstr "拒斥无 logic:ReconciliationVerdict 之 logic:ReconciliationResult 的 logic:Constraint。一次完成却什么也未记录的探询，与一次从未运行的探询无从分辨，而这一区别至关紧要：前者使效应停留在原处，后者则使它仍未被探询，且仍欠着一次核实。"
 
+msgctxt "https://blackcatinformatics.ca/logic/EffectKnowledgeMonotonicityConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "effect knowledge never decreases along the knowledge order"
+msgstr "外部效应的认知状态沿认知序永不下降"
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectKnowledgeMonotonicityConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The logic:Constraint rejecting a logic:ReconciliationResult whose logic:effectKnowledge is neither equal to the logic:effectKnowledge recorded on its logic:resultOfProbe probe nor reachable from it by logic:knowledgePrecedes. The probe records the knowledge standing when it was issued and the result records the knowledge standing after, so the pair is one move of the knowledge axis. Only an upward or unchanged move is admitted: a probe that appears to lower knowledge has contradicted the earlier reading, and that disagreement is recorded as logic:InfoBoth and settled by a logic:ContradictionAdjudication, never as a lower value. The order is read from the authored logic:knowledgePrecedes statements and never from the declaration order of logic:InformationState, so a graph that omits those statements condemns every move that changes the value."
+msgstr "拒斥这样的 logic:ReconciliationResult 的 logic:Constraint：其 logic:effectKnowledge 既不等于其 logic:resultOfProbe 探针上所记录的 logic:effectKnowledge，也不能由后者经 logic:knowledgePrecedes 到达。探针记录其发出时所处的认知状态，结果记录其后所处的认知状态，二者合为认知轴上的一次移动。只允许上行或不变的移动：看似降低认知的探针其实与先前的读数相矛盾，这种分歧应记为 logic:InfoBoth 并由 logic:ContradictionAdjudication 裁决，绝不记为更低的值。次序读取自已撰写的 logic:knowledgePrecedes 陈述，而不是 logic:InformationState 的声明顺序，因此省略这些陈述的图会对每一次改变取值的移动定罪。"
+
 msgctxt "https://blackcatinformatics.ca/logic/AbductiveSchema|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "abductive repair schema"
 msgstr "溯因修复模式"
@@ -16291,8 +16315,8 @@ msgid "The depth bound belongs to the fragment declaration, not to the budget. E
 msgstr "深度界限属于片段声明，而非预算。越过它意味着拒绝在所准入的片段之外作答，这与步数耗尽是不同的论断，二者不可等同上报。"
 
 msgctxt "https://blackcatinformatics.ca/logic/FragmentBoundedDepth|http://www.w3.org/2004/02/skos/core#example"
-msgid "ex:episode-3 logic:searchFragment logic:FragmentBoundedDepth ; logic:pathMaxDepth 4 ."
-msgstr "示例：ex:episode-3 logic:searchFragment logic:FragmentBoundedDepth ; logic:pathMaxDepth 4 。"
+msgid "ex:episode-3 logic:searchFragment logic:FragmentBoundedDepth ; logic:fragmentMaxDepth 4 ."
+msgstr "示例：ex:episode-3 logic:searchFragment logic:FragmentBoundedDepth ; logic:fragmentMaxDepth 4 。"
 
 msgctxt "https://blackcatinformatics.ca/logic/FragmentTotallyOrdered|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The most restrictive admitted fragment and the cheapest to certify, because no interleaving of alternatives is possible. Choosing it is a modelling commitment: a domain with genuinely independent subtasks is misdescribed here, and the search will refuse plans that are in fact valid."
@@ -16971,8 +16995,8 @@ msgid "Authored explicitly because the runtime enumeration order of the informat
 msgstr "之所以要显式撰写，是因为信息状态在运行时的枚举顺序乃是声明顺序，而非知识顺序。若以此为彼，单调性定律便会被颠倒，故设此关系，使该顺序不再受制于文件排布的偶然。"
 
 msgctxt "https://blackcatinformatics.ca/logic/knowledgePrecedes|http://www.w3.org/2004/02/skos/core#example"
-msgid "logic:EffectAttempted logic:knowledgePrecedes logic:EffectReconciled ."
-msgstr "示例：logic:EffectAttempted logic:knowledgePrecedes logic:EffectReconciled 。"
+msgid "logic:InfoUndetermined logic:knowledgePrecedes logic:InfoSupported ."
+msgstr "示例：logic:InfoUndetermined logic:knowledgePrecedes logic:InfoSupported 。"
 
 msgctxt "https://blackcatinformatics.ca/logic/lawAdmits|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Carries the admitted transition relation as a formula rather than as a table, which is what makes the liveness certificate derivable instead of hand-maintained. A table would have to be re-checked by a human whenever an axis value is added; a formula is re-evaluated."
@@ -22144,6 +22168,62 @@ msgctxt "https://blackcatinformatics.ca/logic/BoundedFiniteJournalFragment|http:
 msgid "Example: ex:result logic:resultCertifiedFragment logic:BoundedFiniteJournalFragment ."
 msgstr "示例：ex:result logic:resultCertifiedFragment logic:BoundedFiniteJournalFragment ."
 
+msgctxt "https://blackcatinformatics.ca/logic/PositiveBinaryHornFragment|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "positive binary Horn fragment"
+msgstr "正二元 Horn 片段"
+
+msgctxt "https://blackcatinformatics.ca/logic/PositiveBinaryHornFragment|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The fragment of binary Horn rules whose bodies are positive atoms, evaluated by weighted model counting over a declared probability model with at most twenty independent probabilistic facts. Negation as failure, builtins and cut are outside it and are refused."
+msgstr "规则体均为正原子的二元 Horn 规则片段，在已声明的概率模型上以加权模型计数求值，且独立概率事实至多二十个。失败即否定、内置谓词与截断不属于该片段，会被拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PositiveBinaryHornFragment|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to identify the fragment a complete probabilistic marginal result is relative to."
+msgstr "用于标识完整概率边缘结果所相对的片段。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PositiveBinaryHornFragment|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use this fragment to claim completeness for a program with a negated or builtin body literal, or for one that declares no probability model."
+msgstr "不要用该片段为含有否定或内置规则体文字的程序，或未声明概率模型的程序声称完备性。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PositiveBinaryHornFragment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Retain it as the certified fragment of a complete probabilistic result, together with the contract identity that digests the program, the reasoning contract and the enumeration budget."
+msgstr "将其保留为完整概率结果的已认证片段，并附带对程序、推理契约与枚举预算作摘要的契约标识。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PositiveBinaryHornFragment|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Confidence annotations stay metadata and never become probabilities. A refusal records unsupported evaluation and produces no marginal."
+msgstr "置信度标注始终是元数据，绝不会变成概率。拒绝记录的是不受支持的求值，且不产生任何边缘值。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PositiveBinaryHornFragment|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:result logic:resultCertifiedFragment logic:PositiveBinaryHornFragment ."
+msgstr "ex:result logic:resultCertifiedFragment logic:PositiveBinaryHornFragment ."
+
+msgctxt "https://blackcatinformatics.ca/logic/BoundedRevisionFragment|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "bounded revision fragment"
+msgstr "有界修订片段"
+
+msgctxt "https://blackcatinformatics.ca/logic/BoundedRevisionFragment|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The fragment of counterfactual construction that revises a base world by a ground antecedent over functional subject and predicate slots, arbitrates an over-determined slot by entrenchment, and resolves the consequent within the nested-depth budget and, under a Lewis profile, the closest-world branch budget of sixteen."
+msgstr "反事实构造的片段：以基础前件在函数式的主语与谓词槽位上修订基础世界，以稳固度裁决过度确定的槽位，并在嵌套深度预算内（在 Lewis 配置下还须在十六个最近世界的分支预算内）求解后件。"
+
+msgctxt "https://blackcatinformatics.ca/logic/BoundedRevisionFragment|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to identify the fragment a complete counterfactual resolution is relative to."
+msgstr "用于标识完整反事实求解所相对的片段。"
+
+msgctxt "https://blackcatinformatics.ca/logic/BoundedRevisionFragment|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use this fragment to claim an answer when the revision is an incomparable tie or a budget was reached; those results are unknown or incomplete."
+msgstr "当修订出现不可比较的平局或已触及预算时，不要用该片段声称得到答案；这些结果是未知或不完整的。"
+
+msgctxt "https://blackcatinformatics.ca/logic/BoundedRevisionFragment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Retain it as the certified fragment of a complete counterfactual result, together with the contract identity that digests the program, the reasoning contract and every budget."
+msgstr "将其保留为完整反事实结果的已认证片段，并附带对程序、推理契约与各项预算作摘要的契约标识。"
+
+msgctxt "https://blackcatinformatics.ca/logic/BoundedRevisionFragment|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The base world is never modified. The constructed world is transient and isolated, and a budget refusal is incompleteness, never falsity."
+msgstr "基础世界绝不被修改。构造出的世界是临时且隔离的，预算拒绝表示不完整，绝非虚假。"
+
+msgctxt "https://blackcatinformatics.ca/logic/BoundedRevisionFragment|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:result logic:resultCertifiedFragment logic:BoundedRevisionFragment ."
+msgstr "ex:result logic:resultCertifiedFragment logic:BoundedRevisionFragment ."
+
 msgctxt "https://blackcatinformatics.ca/logic/UntilRequiresLeftConstraint|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "until requires its left operand"
 msgstr "直到运算需要左操作数"
@@ -24342,3 +24422,243 @@ msgstr "闭包叶节点具有一个已完成的分段，不包含应用二进制
 msgctxt "https://blackcatinformatics.ca/logic/resultClosureBlob|http://www.w3.org/2004/02/skos/core#example"
 msgid "A reasoned document preserves a caller graph named graph/reasoning inside the isolated closure while its outer aggregate binds the required closure address."
 msgstr "经推理的文档在隔离闭包中保留调用者命名为 graph/reasoning 的图，同时其外层聚合绑定必需的闭包地址。"
+
+msgctxt "https://blackcatinformatics.ca/logic/historicallyDependsOnTransitivity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "historical dependence transitivity"
+msgstr "历史依赖的传递性"
+
+msgctxt "https://blackcatinformatics.ca/logic/historicallyDependsOnTransitivity|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Asserts that historical dependence is transitive: dependence on an antecedent that itself depends historically on a further antecedent is dependence on that further antecedent."
+msgstr "声明历史依赖具有传递性：如果所依赖的先行者本身又历史依赖于另一个先行者，那么也依赖于后一个先行者。"
+
+msgctxt "https://blackcatinformatics.ca/logic/historicallyDependsOn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "historically depends on"
+msgstr "历史依赖于"
+
+msgctxt "https://blackcatinformatics.ca/logic/historicallyDependsOn|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a concrete individual to a concrete individual whose having come to be at or before its own beginning it requires: the dependent could not have come to be, as it did, unless the other had. The dependence is rigid and past-directed: once it holds it holds at every later time, so it survives the end of the individual depended on and the end of the dependent — a membership that has ended still depends historically on the appointment that began it. Transitive: what a dependent requires of its history, its own dependents inherit. Deliberately not functional (an individual has many antecedents), and not asserted asymmetric or irreflexive, because an instantaneous founding event coincides with the beginning of what it founds. It entails nothing about the present: the antecedent need not still exist and the dependent need not still hold. Neither provenance, evidence, derivation, temporal order nor statistical dependence supplies it, and it supplies none of them. The counterpart of gufo:historicallyDependsOn, with the modal and permanent reading made explicit."
+msgstr "将一个具体个体关联到另一个具体个体：前者要求后者至迟在前者开始时已经产生，否则前者不可能以其实际方式产生。该依赖是刚性的且指向过去：一旦成立，在之后的每一时刻都成立，因此在被依赖个体终止之后以及依赖者终止之后依然成立——一项已结束的成员资格仍然历史依赖于开启它的任命。具有传递性：依赖者对其历史的要求，其自身的依赖者也继承。刻意不设为函数性，也不声明为非对称或非自反，因为瞬时的奠基事件与其所奠基之物的开始相重合。它不蕴含任何关于当下的结论：先行者可以不再存在，依赖者可以不再成立。来源证据、溯源、派生、时间顺序与统计依赖都不能提供它，它也不提供这些。对应 gufo:historicallyDependsOn，并明确其模态性与永久性的读法。"
+
+msgctxt "https://blackcatinformatics.ca/logic/historicallyDependsOn|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:membership logic:historicallyDependsOn ex:appointment ."
+msgstr "ex:membership logic:historicallyDependsOn ex:appointment ."
+
+msgctxt "https://blackcatinformatics.ca/logic/historicallyDependsOn|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when an individual, in particular an event or a relator, could not have come to be without an earlier individual having come to be, and that fact must outlive both of them — an appointment that began a membership, an ancestor of a person, an event that enabled a later one."
+msgstr "当某个个体（尤其是事件或关系体）若无更早个体的产生便不可能产生，且这一事实必须在二者之后继续成立时使用——开启成员资格的任命、某人的祖先、使后一事件成为可能的事件。"
+
+msgctxt "https://blackcatinformatics.ca/logic/historicallyDependsOn|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a source that merely evidences a record (use provenance), for temporal order alone (use the Allen relations), for a present bearer or a present party (use the bearer and relator properties), and for statistical dependence between facts (use a logic:DependencyModel)."
+msgstr "不要用于仅为记录提供证据的来源（用溯源）、仅有时间顺序的情形（用 Allen 关系）、当下的承载者或当下的当事方（用承载者与关系体属性），以及事实之间的统计依赖（用 logic:DependencyModel）。"
+
+msgctxt "https://blackcatinformatics.ca/logic/historicallyDependsOn|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert it from the dependent individual to each individual it requires; read transitivity as the closure. It adds no membership, bearer or occupancy: a consumer reads the present state from the interval-scoped relators and the dependence from this relation."
+msgstr "从依赖个体指向它所要求的每个个体来断言；将传递性理解为闭包。它不增加成员资格、承载者或占据：使用者从受区间限定的关系体读取当下状态，从该关系读取依赖。"
+
+msgctxt "https://blackcatinformatics.ca/logic/AxisMove|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Axis Move"
+msgstr "轴移动"
+
+msgctxt "https://blackcatinformatics.ca/logic/AxisMove|http://www.w3.org/2004/02/skos/core#definition"
+msgid "One recorded move of a record between two positions of a closed lifecycle axis, naming the position it left (logic:moveFromPosition) and the position it reached (logic:moveToPosition). It is the record the axis transition laws judge: a logic:AxisTransitionLaw states the admitted edges, and its enforcing logic:Constraint refuses every move whose pair of positions is not one of them. The axis is read from the positions, and a move never carries values from two axes."
+msgstr "一条已记录的移动：某条记录在一个封闭生命周期轴的两个位置之间移动，并指明其离开的位置（logic:moveFromPosition）与到达的位置（logic:moveToPosition）。它是各轴转换法则所评判的记录：logic:AxisTransitionLaw 陈述被允许的边，而执行它的 logic:Constraint 会拒绝位置对不在其中的每一次移动。轴由位置读出，且一次移动从不携带来自两个轴的值。"
+
+msgctxt "https://blackcatinformatics.ca/logic/AxisMove|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:run7Start a logic:AxisMove ; logic:moveFromPosition logic:EnactmentPending ; logic:moveToPosition logic:EnactmentRunning ."
+msgstr "示例：ex:run7Start a logic:AxisMove ; logic:moveFromPosition logic:EnactmentPending ; logic:moveToPosition logic:EnactmentRunning ."
+
+msgctxt "https://blackcatinformatics.ca/logic/moveFromPosition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "move from position"
+msgstr "移动的起始位置"
+
+msgctxt "https://blackcatinformatics.ca/logic/moveFromPosition|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:AxisMove to the position of a closed lifecycle axis the record occupied before the move. Range a position individual of one axis value class (stated in prose). A move names exactly one origin, and the governing transition law reads the admitted successors from it."
+msgstr "将 logic:AxisMove 关联到记录在移动之前所处的封闭生命周期轴的位置。值域为某个轴取值类的位置个体（以文字陈述）。一次移动恰好指明一个起点，支配它的转换法则据此读出被允许的后继。"
+
+msgctxt "https://blackcatinformatics.ca/logic/moveFromPosition|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:run7Start logic:moveFromPosition logic:EnactmentPending ."
+msgstr "示例：ex:run7Start logic:moveFromPosition logic:EnactmentPending ."
+
+msgctxt "https://blackcatinformatics.ca/logic/moveToPosition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "move to position"
+msgstr "移动的到达位置"
+
+msgctxt "https://blackcatinformatics.ca/logic/moveToPosition|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:AxisMove to the position of a closed lifecycle axis the record occupied after the move. Range a position individual of one axis value class (stated in prose). A move names exactly one destination, and it is admitted only when the governing transition law lists it among the successors of the origin."
+msgstr "将 logic:AxisMove 关联到记录在移动之后所处的封闭生命周期轴的位置。值域为某个轴取值类的位置个体（以文字陈述）。一次移动恰好指明一个终点，只有当支配它的转换法则将其列为起点的后继之一时，它才被允许。"
+
+msgctxt "https://blackcatinformatics.ca/logic/moveToPosition|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:run7Start logic:moveToPosition logic:EnactmentRunning ."
+msgstr "示例：ex:run7Start logic:moveToPosition logic:EnactmentRunning ."
+
+msgctxt "https://blackcatinformatics.ca/logic/AxisMoveNamesBothPositionsConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "a move names the position it left and the position it reached"
+msgstr "移动须指明其离开的位置与到达的位置"
+
+msgctxt "https://blackcatinformatics.ca/logic/AxisMoveNamesBothPositionsConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The logic:Constraint rejecting a logic:AxisMove that names no logic:moveFromPosition or no logic:moveToPosition. The transition laws judge a pair of positions, so a move missing either end would be judged by no law and pass every one of them."
+msgstr "拒绝未指明 logic:moveFromPosition 或未指明 logic:moveToPosition 的 logic:AxisMove 的 logic:Constraint。转换法则评判的是一个位置对，因此缺少任一端的移动不会被任何法则评判，却会通过每一条法则。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentStateTransitionLaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "enactment state transition law"
+msgstr "执行状态转换法则"
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentStateTransitionLaw|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The admitted transition relation of the logic:EnactmentState axis, stated as the formula the production verification path executes through logic:EnactmentStateTransitionConstraint. The only edge a logic:ContinuationResume may traverse is Paused to Running."
+msgstr "logic:EnactmentState 轴被允许的转换关系，表述为生产验证路径通过 logic:EnactmentStateTransitionConstraint 所执行的公式。logic:ContinuationResume 唯一可经过的边是从 Paused 到 Running。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentStateTransitionConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "a move along the enactment state axis follows an admitted edge"
+msgstr "沿执行状态轴的移动须遵循被允许的边"
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentStateTransitionConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The logic:Constraint rejecting a logic:AxisMove along the logic:EnactmentState axis whose pair of positions is not an admitted edge of logic:EnactmentStateTransitionLaw. Pending may start or be cancelled; Running may pause, complete, fail or be cancelled; Paused may resume, be cancelled or fail; Completed, Cancelled and Failed admit no successor, so a move out of one of them is refused. A repeat is not a move on this axis: it mints a new enactment at Pending."
+msgstr "拒绝沿 logic:EnactmentState 轴、其位置对不是 logic:EnactmentStateTransitionLaw 所允许的边的 logic:AxisMove 的 logic:Constraint。Pending 可以启动或被取消；Running 可以暂停、完成、失败或被取消；Paused 可以恢复、被取消或失败；Completed、Cancelled 与 Failed 不允许任何后继，因此从它们出发的移动一律被拒绝。重复不是该轴上的移动：它会在 Pending 创建一个新的执行。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StepStateTransitionLaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "step state transition law"
+msgstr "步骤状态转换法则"
+
+msgctxt "https://blackcatinformatics.ca/logic/StepStateTransitionLaw|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The admitted transition relation of the logic:StepState axis, stated as the formula the production verification path executes through logic:StepStateTransitionConstraint."
+msgstr "logic:StepState 轴被允许的转换关系，表述为生产验证路径通过 logic:StepStateTransitionConstraint 所执行的公式。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StepStateTransitionConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "a move along the step state axis follows an admitted edge"
+msgstr "沿步骤状态轴的移动须遵循被允许的边"
+
+msgctxt "https://blackcatinformatics.ca/logic/StepStateTransitionConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The logic:Constraint rejecting a logic:AxisMove along the logic:StepState axis whose pair of positions is not an admitted edge of logic:StepStateTransitionLaw. A waiting step that resolves re-enters Ready, never Running, so a stale gate verdict cannot authorize execution; Completed, Skipped, Cancelled and Failed admit no successor."
+msgstr "拒绝沿 logic:StepState 轴、其位置对不是 logic:StepStateTransitionLaw 所允许的边的 logic:AxisMove 的 logic:Constraint。已解除等待的步骤重新进入 Ready 而绝不直接进入 Running，从而使过期的门控裁决无法授权执行；Completed、Skipped、Cancelled 与 Failed 不允许任何后继。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalStateTransitionLaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "approval state transition law"
+msgstr "批准状态转换法则"
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalStateTransitionLaw|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The admitted transition relation of the logic:ApprovalState axis, stated as the formula the production verification path executes through logic:ApprovalStateTransitionConstraint."
+msgstr "logic:ApprovalState 轴被允许的转换关系，表述为生产验证路径通过 logic:ApprovalStateTransitionConstraint 所执行的公式。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalStateTransitionConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "a move along the approval state axis follows an admitted edge"
+msgstr "沿批准状态轴的移动须遵循被允许的边"
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalStateTransitionConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The logic:Constraint rejecting a logic:AxisMove along the logic:ApprovalState axis whose pair of positions is not an admitted edge of logic:ApprovalStateTransitionLaw. Once an approval is Detached its antecedent has been satisfied, so withdrawal is a violation and never a cancellation: Detached to Cancelled is refused while Detached to Released, the creditor's waiver, is admitted. Discharged, Expired, Violated, Cancelled and Released admit no successor."
+msgstr "拒绝沿 logic:ApprovalState 轴、其位置对不是 logic:ApprovalStateTransitionLaw 所允许的边的 logic:AxisMove 的 logic:Constraint。批准一旦处于 Detached，其前件已被满足，撤回便是违约而绝不是取消：Detached 到 Cancelled 被拒绝，而 Detached 到 Released（债权人的放弃）被允许。Discharged、Expired、Violated、Cancelled 与 Released 不允许任何后继。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectProtocolPositionTransitionLaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "effect protocol position transition law"
+msgstr "效应协议位置转换法则"
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectProtocolPositionTransitionLaw|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The admitted transition relation of the logic:EffectProtocolPosition axis, stated as the formula the production verification path executes through logic:EffectProtocolPositionTransitionConstraint."
+msgstr "logic:EffectProtocolPosition 轴被允许的转换关系，表述为生产验证路径通过 logic:EffectProtocolPositionTransitionConstraint 所执行的公式。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectProtocolPositionTransitionConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "a move along the effect protocol position axis follows an admitted edge"
+msgstr "沿效应协议位置轴的移动须遵循被允许的边"
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectProtocolPositionTransitionConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The logic:Constraint rejecting a logic:AxisMove along the logic:EffectProtocolPosition axis whose pair of positions is not an admitted edge of logic:EffectProtocolPositionTransitionLaw. Receipted and Reconciled owe nothing further yet admit a newly motivated compensation; a compensation whose own outcome is unknown re-enters Reconciling. Compensated and Abandoned admit no successor."
+msgstr "拒绝沿 logic:EffectProtocolPosition 轴、其位置对不是 logic:EffectProtocolPositionTransitionLaw 所允许的边的 logic:AxisMove 的 logic:Constraint。Receipted 与 Reconciled 不再亏欠任何事项，却仍允许新近触发的补偿；结果本身未知的补偿会重新进入 Reconciling。Compensated 与 Abandoned 不允许任何后继。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RecurrenceStateTransitionLaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "recurrence state transition law"
+msgstr "重复状态转换法则"
+
+msgctxt "https://blackcatinformatics.ca/logic/RecurrenceStateTransitionLaw|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The admitted transition relation of the logic:RecurrenceState axis, stated as the formula the production verification path executes through logic:RecurrenceStateTransitionConstraint."
+msgstr "logic:RecurrenceState 轴被允许的转换关系，表述为生产验证路径通过 logic:RecurrenceStateTransitionConstraint 所执行的公式。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RecurrenceStateTransitionConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "a move along the recurrence state axis follows an admitted edge"
+msgstr "沿重复状态轴的移动须遵循被允许的边"
+
+msgctxt "https://blackcatinformatics.ca/logic/RecurrenceStateTransitionConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The logic:Constraint rejecting a logic:AxisMove along the logic:RecurrenceState axis whose pair of positions is not an admitted edge of logic:RecurrenceStateTransitionLaw. The axis belongs to the recurrence schedule, never to an occurrence it generates. Skipped and Ended admit no successor."
+msgstr "拒绝沿 logic:RecurrenceState 轴、其位置对不是 logic:RecurrenceStateTransitionLaw 所允许的边的 logic:AxisMove 的 logic:Constraint。该轴属于重复计划，而绝不属于它所生成的某次发生。Skipped 与 Ended 不允许任何后继。"
+
+msgctxt "https://blackcatinformatics.ca/logic/fragmentMaxDepth|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fragment maximum depth"
+msgstr "片段最大深度"
+
+msgctxt "https://blackcatinformatics.ca/logic/fragmentMaxDepth|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The maximum decomposition depth a logic:RefinementEpisode declares under logic:FragmentBoundedDepth, counted in chained method applications: a direct subtask of the refined step is depth one, and a subtask of that subtask is depth two. Depth is the length of the longest chain of method applications that repeats no task, so a method cycle adds no depth by itself and a cyclic method set within the maximum is admitted. Refinement reads the maximum and refuses a method set containing a longer chain as an out-of-fragment condition rather than as budget exhaustion. A bounded-depth episode with no declared maximum, a value that is not an integer of at least one, or two disagreeing values is a malformed request."
+msgstr "logic:RefinementEpisode 在 logic:FragmentBoundedDepth 之下声明的最大分解深度，以链式方法应用的次数计：被细化步骤的直接子任务深度为一，该子任务的子任务深度为二。深度是不重复任何任务的最长方法应用链的长度，因此方法环本身不增加深度，最大值之内的带环方法集会被准入。细化读取该最大值，并把包含更长链的方法集，作为超出片段的情形予以拒绝，而不是当作预算耗尽。有界深度的 episode 若未声明最大值、取值不是不小于一的整数、或存在两个相互矛盾的取值，则属于畸形请求。"
+
+msgctxt "https://blackcatinformatics.ca/logic/fragmentMaxDepth|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:episode-3 logic:searchFragment logic:FragmentBoundedDepth ; logic:fragmentMaxDepth 4 ."
+msgstr "示例：ex:episode-3 logic:searchFragment logic:FragmentBoundedDepth ; logic:fragmentMaxDepth 4 。"
+
+msgctxt "https://blackcatinformatics.ca/logic/fragmentMaxDepth|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The bound is part of the fragment declaration, so it is stated on the episode that declares the fragment and is independent of the step budget. It states what the search is entitled to explore, not what the engine could afford."
+msgstr "该界限属于片段声明，因此写在声明该片段的 episode 上，与步数预算相互独立。它表明搜索有权探索的范围，而非引擎负担得起的范围。"
+
+msgctxt "https://blackcatinformatics.ca/logic/fragmentMaxDepth|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on a refinement episode declared under logic:FragmentBoundedDepth to state how deep its decomposition may run."
+msgstr "用于在 logic:FragmentBoundedDepth 之下声明的细化 episode，说明其分解最多可以深入到多深。"
+
+msgctxt "https://blackcatinformatics.ca/logic/fragmentMaxDepth|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it to express a performance limit: a budget is a resource policy, and a depth stated here makes a method set that runs deeper an inadmissible question."
+msgstr "避免用它表达性能上限：预算是资源策略，而在此声明深度会使更深的方法集成为不可受理的问题。"
+
+msgctxt "https://blackcatinformatics.ca/logic/fragmentMaxDepth|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert one positive integer on the episode, alongside logic:searchFragment logic:FragmentBoundedDepth and logic:refinesStep for the step being refined."
+msgstr "在 episode 上断言一个正整数，并与 logic:searchFragment logic:FragmentBoundedDepth 以及被细化步骤的 logic:refinesStep 一并给出。"
+
+msgctxt "https://blackcatinformatics.ca/logic/AbductiveSchema|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the governed term, select a supported repair strategy, and attach the schema-owned completeness formula; inspect each returned addition and its warrant before applying it."
+msgstr "指定受治理的术语，选择一个受支持的修复策略，并附加由模式拥有的完备性公式；在应用每个返回的新增内容之前，检查它及其依据。"
+
+msgctxt "https://blackcatinformatics.ca/logic/AbductiveRepairStrategy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Choose the existing relatum, chain, sortal, or frame strategy that matches the schema's formula structure; keep domain-specific guards and required relations in the formula."
+msgstr "选择与模式公式结构相符的现有关系项、链、sortal 或框架策略；将领域特定的守卫和所需关系保留在公式中。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StrategyRelatumCompletion|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read the required relations from the completeness conjunction and keep each fresh-witness candidate paired with the warrant for that one conjunct."
+msgstr "从完备性合取式中读取所需关系，并将每个新鲜见证候选与该单一合取项的依据配对保存。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StrategyChainCompletion|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Use the chain schema's guard and consequent to identify the absent link; review the proposed target witness before recording a real relation."
+msgstr "利用链模式的守卫和结论识别缺失的链接；在记录真实关系之前，审查建议的目标见证。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StrategySortalSpecialization|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Compare the subject's supplied types with the offered sortals' disjointness sets, then present the remaining candidates only when at least one offered sortal is refuted."
+msgstr "比较主体提供的类型与所提供 sortal 的不相交集，只有在至少一个所提供的 sortal 被反驳时，才呈现剩余候选。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StrategyFrameDeclaration|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Take the required frame predicate from the schema formula and review the frame's intended interpretation before replacing a proposal with an asserted declaration."
+msgstr "从模式公式中取得所需的框架谓词，并在以声明取代提议之前审查该框架的预期解释。"
+
+msgctxt "https://blackcatinformatics.ca/logic/repairsDiscipline|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Link the schema to the discipline or violation term it repairs and keep the candidate's completeness target on logic:completenessFormula."
+msgstr "将模式与其修复的讨论或违例术语相连，并将候选的完备性目标保留在 logic:completenessFormula 上。"
+
+msgctxt "https://blackcatinformatics.ca/logic/repairStrategy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point to one of the existing strategy individuals and make the formula's guard and consequent express the actual subject and missing structure."
+msgstr "指向一个现有的策略个体，并使公式的守卫和结论表达实际主体与缺失的结构。"
+
+msgctxt "https://blackcatinformatics.ca/logic/completenessFormula|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the subject through the formula's this variable, declare the guard and consequent explicitly, and let the advice producer read the supported conjunctive or disjunctive structure."
+msgstr "通过公式的 this 变量绑定主体，显式声明守卫和结论，并让建议生成器读取所支持的合取或析取结构。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RelatorMediationAbductiveSchema|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Inspect committedAgent, commitmentBeneficiary, and intentionGoal independently; present each missing relation's fresh-witness candidate with its own warrant."
+msgstr "分别检查 committedAgent、commitmentBeneficiary 和 intentionGoal；对每个缺失关系，连同其各自的依据呈现新鲜见证候选。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ReferenceFrameAbductiveSchema|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Match the Expression type guard and inspect gmeow:hasReferenceFrame; review a proposed frame witness against the expression's actual language or notation."
+msgstr "匹配 Expression 类型守卫并检查 gmeow:hasReferenceFrame；对照表达式实际的语言或记号审查提议的框架见证。"
+
+msgctxt "https://blackcatinformatics.ca/logic/MeasurementFrameAbductiveSchema|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Match presence of logic:unit, check the supplied graph for logic:referenceFrame, and review the proposed frame independently of the unit."
+msgstr "匹配 logic:unit 的存在，在所提供的图中检查 logic:referenceFrame，并独立于单位审查提议的框架。"
+
+msgctxt "https://blackcatinformatics.ca/logic/BareEntitySortalAbductiveSchema|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read the offered sortals from besSortalCandidateForall, compare them against the subject's supplied type information, and retain only compatible candidates after a genuine discrimination."
+msgstr "读取 besSortalCandidateForall 提供的 sortal，将其与主体所提供的类型信息比较，并且只在经过真正区分后保留兼容的候选。"
+
+msgctxt "https://blackcatinformatics.ca/logic/WemiChainAbductiveSchema|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Match the Item guard, check gmeow:exemplifies in the supplied graph, and review the suggested manifestation target before asserting the link."
+msgstr "匹配 Item 守卫，检查所提供图中的 gmeow:exemplifies，并在断言该链接之前审查建议的表现目标。"
