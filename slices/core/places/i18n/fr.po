@@ -2404,3 +2404,751 @@ msgstr "Utiliser pour une adresse what3words à trois mots sur un Geocode."
 msgctxt "https://blackcatinformatics.ca/gmeow/yaw|https://blackcatinformatics.ca/gmeow/useWhen"
 msgid "Use for rotation about the vertical axis in the Euler-angle orientation facet."
 msgstr "Utiliser pour la rotation autour de l’axe vertical dans la facette d’orientation en angles d’Euler."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Axis|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting n separate axes for a finite-dimensional vector space — use one Axis with gmeow:hasCoordinateMatrix encoding the shape (Principle 12)."
+msgstr "Ne pas créer n axes distincts pour un espace vectoriel de dimension finie — utiliser un seul Axis avec gmeow:hasCoordinateMatrix qui encode la forme (Principe 12)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/BiologicalSequenceLocation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for the features themselves (genes, exons, SNPs are gmeow:SequenceFeature instances) and for a terrestrial place."
+msgstr "Ne pas l’employer pour les caractéristiques elles-mêmes (gènes, exons, SNP sont des instances de gmeow:SequenceFeature) ni pour un lieu terrestre."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CadastralReference|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the simple flat link from a place to a bare identifier when value/type/authority/jurisdiction need not be separated, and avoid for the parcel place itself (that is a Place)."
+msgstr "Ne pas l’employer pour le simple lien à plat d’un lieu vers un identifiant brut lorsque valeur, type, autorité et juridiction n’ont pas à être séparés, ni pour la parcelle elle-même (c’est un Place)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CadastralReferenceType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid subclassing CadastralReference for a new kind (Principle 9)."
+msgstr "Ne pas sous-classer CadastralReference pour un nouveau genre (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Capacity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid collapsing fire-code vs venue-claim capacities into one (Principle 9) and avoid deleting a post-renovation capacity — suppress with gmeow:displayable false (Principle 10)."
+msgstr "Ne pas fusionner en une seule les capacités du code de prévention des incendies et celles revendiquées par le lieu (Principe 9), ni supprimer une capacité postérieure à une rénovation — la supprimer de l’affichage avec gmeow:displayable false (Principe 10)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CelestialCoordinates|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for terrestrial points (GeoCoordinates) and avoid stating RA/Dec without gmeow:coordinateFrame and, for moving bodies, gmeow:celestialEpoch (Principle 11)."
+msgstr "Ne pas l’employer pour des points terrestres (GeoCoordinates), ni énoncer AD/Déc sans gmeow:coordinateFrame et, pour les corps mobiles, gmeow:celestialEpoch (Principe 11)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CelestialLocation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for a terrestrial place (Place) and avoid minting a subclass per object kind (kinds are gmeow:celestialObjectType values, Principle 9)."
+msgstr "Ne pas l’employer pour un lieu terrestre (Place), ni créer une sous-classe par genre d’objet (les genres sont des valeurs gmeow:celestialObjectType, Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CelestialObjectType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid subclassing CelestialLocation per object kind (Principle 9)."
+msgstr "Ne pas sous-classer CelestialLocation par genre d’objet (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CelestialReferenceOrigin|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid encoding the origin as a frame subclass (Principle 9)."
+msgstr "Ne pas encoder l’origine comme une sous-classe de référentiel (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ContainmentTenure|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the simple, current case (use flat gmeow:containedInPlace) and avoid deleting an expired containment — keep it with gmeow:displayable false (Principle 10)."
+msgstr "Ne pas l’employer pour le cas simple et courant (utiliser gmeow:containedInPlace à plat), ni supprimer un confinement échu — le conserver avec gmeow:displayable false (Principe 10)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoordinateObservation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid collapsing competing surveys into one 'the' coordinate (none is privileged, Principle 9) and avoid deleting a superseded survey — suppress it with gmeow:displayable false (Principle 10)."
+msgstr "Ne pas fusionner des relevés concurrents en « la » coordonnée unique (aucune n’est privilégiée, Principe 9), ni supprimer un relevé supplanté — le supprimer de l’affichage avec gmeow:displayable false (Principe 10)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FrameKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid encoding the kind as a ReferenceFrame subclass (Principle 9)."
+msgstr "Ne pas encoder le genre comme une sous-classe de ReferenceFrame (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FrameRealm|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid encoding the realm as a ReferenceFrame subclass (Principle 9)."
+msgstr "Ne pas encoder le domaine comme une sous-classe de ReferenceFrame (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GeoCoordinates|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for shapes richer than a point (use Geometry with WKT/GeoJSON) and avoid embedding a frame in the literal — frame travels on the observation (Principle 11)."
+msgstr "Ne pas l’employer pour des formes plus riches qu’un point (utiliser Geometry avec WKT/GeoJSON), ni intégrer un référentiel dans le littéral — le référentiel voyage avec l’observation (Principe 11)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Geocode|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for decimal lat/long (GeoCoordinates) and avoid asserting conversion to WGS84 as triples — that is a solver computation (Principle 12)."
+msgstr "Ne pas l’employer pour une latitude/longitude décimale (GeoCoordinates), ni affirmer sous forme de triplets la conversion vers WGS84 — c’est un calcul de solveur (Principe 12)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Geometry|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for a single point (use GeoCoordinates) and avoid carrying the frame in the literal; the frame travels on the CoordinateObservation (Principle 11)."
+msgstr "Ne pas l’employer pour un point unique (utiliser GeoCoordinates), ni porter le référentiel dans le littéral ; le référentiel voyage avec la CoordinateObservation (Principe 11)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GeometryType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid subclassing Geometry for a shape kind (it is a value, Principle 9)."
+msgstr "Ne pas sous-classer Geometry pour un genre de forme (c’est une valeur, Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/JurisdictionTenure|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the simple, uncontested case (the flat gmeow:containedInPlace is the 80% shortcut) and avoid collapsing contested claims — model each as a standpoint-indexed JurisdictionTenure (Principle 9)."
+msgstr "Ne pas l’employer pour le cas simple et non contesté (le gmeow:containedInPlace à plat est le raccourci des 80 %), ni fusionner des revendications contestées — modéliser chacune comme une JurisdictionTenure indexée par point de vue (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LandTenure|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for governance (gmeow:JurisdictionTenure) or regulation (gmeow:RegulatoryOverlay), and avoid deleting an expired tenure — keep it with gmeow:displayable false (Principle 10)."
+msgstr "Ne pas l’employer pour la gouvernance (gmeow:JurisdictionTenure) ni la réglementation (gmeow:RegulatoryOverlay), ni supprimer une tenure échue — la conserver avec gmeow:displayable false (Principe 10)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LandTenureType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid subclassing LandTenure for a new kind (Principle 9)."
+msgstr "Ne pas sous-classer LandTenure pour un nouveau genre (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Location|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid as a concrete type when a structural specialization fits (Place for geographic, VirtualLocation for online, StorageLocation for digital bytes, CelestialLocation for sky); those differ in structure, not merely in a value."
+msgstr "Ne pas l’employer comme type concret lorsqu’une spécialisation structurelle convient (Place pour le géographique, VirtualLocation pour l’en ligne, StorageLocation pour les octets numériques, CelestialLocation pour le ciel) ; elles diffèrent par la structure, pas seulement par une valeur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LocationState|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid stating a state without gmeow:stateReferenceFrame and avoid using it for a static located fact (use gmeow:locatedAt)."
+msgstr "Ne pas énoncer un état sans gmeow:stateReferenceFrame, ni l’employer pour un fait de localisation statique (utiliser gmeow:locatedAt)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MetricKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid materialising the computed distances as triples (the metric declares the method; the solver computes, Principle 12) and avoid subclassing for a new metric."
+msgstr "Ne pas matérialiser en triplets les distances calculées (la métrique déclare la méthode ; le solveur calcule, Principe 12), ni sous-classer pour une nouvelle métrique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NetworkAddress|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the common case where a bare join URL suffices (use gmeow:accessUrl) and avoid asserting CIDR/DNS containment as triples — that is a solver computation (Principle 12)."
+msgstr "Ne pas l’employer lorsqu’une simple URL de participation suffit (utiliser gmeow:accessUrl), ni affirmer sous forme de triplets l’inclusion CIDR/DNS — c’est un calcul de solveur (Principe 12)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NetworkAddressType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid subclassing NetworkAddress for a new scheme (the schemes share structure; a new scheme is a new individual, Principle 9)."
+msgstr "Ne pas sous-classer NetworkAddress pour un nouveau schéma (les schémas partagent la structure ; un nouveau schéma est un nouvel individu, Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Occupancy|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it where the solver should derive it from locatedAt / active LocationStates (P12) unless you have a direct count."
+msgstr "Ne pas l’affirmer là où le solveur devrait la dériver de locatedAt / des LocationStates actifs (P12), sauf si vous disposez d’un décompte direct."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Orientation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid privileging one representation as canonical (they are co-equal and may coexist) and avoid mixing partial Euler and quaternion components without gmeow:eulerOrder."
+msgstr "Ne pas privilégier une représentation comme canonique (elles sont à égalité et peuvent coexister), ni mêler des composantes partielles d’Euler et de quaternion sans gmeow:eulerOrder."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Place|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting a Place subclass per granularity (the level is a gmeow:placeType value, never a class) and avoid Place for online or storage loci (use VirtualLocation / StorageLocation)."
+msgstr "Ne pas créer une sous-classe de Place par granularité (le niveau est une valeur gmeow:placeType, jamais une classe), ni employer Place pour des loci en ligne ou de stockage (utiliser VirtualLocation / StorageLocation)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PlaceType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid subclassing Place for a granularity or feature kind (the kind is a gmeow:placeType value, never a class)."
+msgstr "Ne pas sous-classer Place pour une granularité ou un genre de caractéristique (le genre est une valeur gmeow:placeType, jamais une classe)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Pose|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid splitting position and orientation across unrelated entities and avoid stating a pose without gmeow:poseFrame (exactly-one frame required)."
+msgstr "Ne pas répartir position et orientation entre des entités sans rapport, ni énoncer une pose sans gmeow:poseFrame (un référentiel exactement est requis)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProximityMeasurement|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting the computed distance as a plain triple — proximity is computed by the solver from the metric (Principle 12)."
+msgstr "Ne pas affirmer la distance calculée comme un simple triplet — la proximité est calculée par le solveur à partir de la métrique (Principe 12)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ReferenceFrame|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid embedding a frame inside a coordinate literal and avoid a frame instance where a coordinate value belongs; the frame is the system, not the position."
+msgstr "Ne pas intégrer un référentiel dans un littéral de coordonnées, ni employer une instance de référentiel là où une valeur de coordonnée a sa place ; le référentiel est le système, non la position."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RegulatoryOverlay|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for governance/sovereignty (that is gmeow:JurisdictionTenure) and avoid collapsing contested overlays — model each as a standpoint-indexed instance (Principle 9)."
+msgstr "Ne pas l’employer pour la gouvernance ou la souveraineté (c’est gmeow:JurisdictionTenure), ni fusionner des surcouches contestées — modéliser chacune comme une instance indexée par point de vue (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RegulatoryOverlayType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid subclassing RegulatoryOverlay for a new kind (Principle 9)."
+msgstr "Ne pas sous-classer RegulatoryOverlay pour un nouveau genre (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SequenceCoordinates|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid coordinates without gmeow:inReferenceAssembly (the frame gate requires it) and avoid asserting liftover results as triples — that is solver-layer (Principle 12)."
+msgstr "Ne pas employer des coordonnées sans gmeow:inReferenceAssembly (la barrière de référentiel l’exige), ni affirmer sous forme de triplets des résultats de liftover — c’est la couche solveur (Principe 12)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SequenceFeature|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for the container chromosome (gmeow:BiologicalSequenceLocation) and avoid coordinates without an assembly frame (Principle 11)."
+msgstr "Ne pas l’employer pour le chromosome conteneur (gmeow:BiologicalSequenceLocation), ni pour des coordonnées sans référentiel d’assemblage (Principe 11)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SequenceFeatureType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid subclassing SequenceFeature per type (Principle 9)."
+msgstr "Ne pas sous-classer SequenceFeature par type (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SpatialCoordinates|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid stating coordinates without gmeow:coordinateFrame (the frame gate warns) and avoid it for the simple lat/long point case (GeoCoordinates)."
+msgstr "Ne pas énoncer des coordonnées sans gmeow:coordinateFrame (la barrière de référentiel avertit), ni l’employer pour le simple cas d’un point lat/long (GeoCoordinates)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SpatialMeasurement|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it directly when a coordinate/geometry assignment is meant (use the specialization gmeow:CoordinateObservation)."
+msgstr "Ne pas l’employer directement lorsqu’une attribution de coordonnées ou de géométrie est visée (utiliser la spécialisation gmeow:CoordinateObservation)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StorageLocation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the geographic site of the device (link that via gmeow:physicalPlace to a Place) and avoid for an online venue (VirtualLocation); a storage location is where bytes sit, not where people meet."
+msgstr "Ne pas l’employer pour le site géographique de l’appareil (le relier par gmeow:physicalPlace à un Place) ni pour un lieu en ligne (VirtualLocation) ; un lieu de stockage est où résident les octets, non où des gens se rencontrent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StorageMedium|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid subclassing StorageLocation per medium (the kinds share structure; a new medium is a new individual)."
+msgstr "Ne pas sous-classer StorageLocation par support (les genres partagent la structure ; un nouveau support est un nouvel individu)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StrandOrientation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid subclassing for strand direction (the set is closed and shares structure)."
+msgstr "Ne pas sous-classer pour le sens du brin (l’ensemble est fermé et partage la structure)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Trajectory|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid stating a trajectory without gmeow:trajectoryReferenceFrame and avoid duplicating the underlying stream — link derivation via gmeow:wasDerivedFrom."
+msgstr "Ne pas énoncer une trajectoire sans gmeow:trajectoryReferenceFrame, ni dupliquer le flux sous-jacent — lier la dérivation par gmeow:wasDerivedFrom."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Utilization|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it directly in the canonical core — it is computed by the solver from capacity and occupancy (P12)."
+msgstr "Ne pas l’affirmer directement dans le noyau canonique — le solveur la calcule à partir de la capacité et de l’occupation (P12)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/VirtualLocation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for a physical room hosting a call (that is a Place) and avoid for the bytes' resting place (StorageLocation); a virtual location is the reachable venue, not its server."
+msgstr "Ne pas l’employer pour une salle physique qui héberge un appel (c’est un Place), ni pour le lieu de repos des octets (StorageLocation) ; un lieu virtuel est le lieu atteignable, non son serveur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/VirtualLocationType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid creating a VirtualLocation subclass for a new kind (the kinds share all structure; a new kind is a new individual, Principle 9)."
+msgstr "Ne pas créer une sous-classe de VirtualLocation pour un nouveau genre (les genres partagent toute la structure ; un nouveau genre est un nouvel individu, Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accessUrl|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid when the address needs a frame, provenance, or standpoint — promote to gmeow:hasNetworkAddress / NetworkAddress (Principle 11)."
+msgstr "Ne pas l’employer lorsque l’adresse requiert un référentiel, une provenance ou un point de vue — la promouvoir en gmeow:hasNetworkAddress / NetworkAddress (Principe 11)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/adjacentTo|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for traversable connection (use gmeow:spatiallyConnectsTo) and for containment (gmeow:containedInLocation); RCC-8 EC (gmeow:rcc8ec) is the precise touching relation."
+msgstr "Ne pas l’employer pour une connexion parcourable (utiliser gmeow:spatiallyConnectsTo) ni pour le confinement (gmeow:containedInLocation) ; RCC-8 EC (gmeow:rcc8ec) est la relation de contact précise."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/asGeoJSON|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid typing the range as geo:geoJSONLiteral in the core (kept rdfs:Literal for OWL 2 DL) and avoid duplicating WKT and GeoJSON when one suffices."
+msgstr "Ne pas typer le codomaine comme geo:geoJSONLiteral dans le noyau (rdfs:Literal est conservé pour OWL 2 DL), ni dupliquer WKT et GeoJSON lorsqu’un seul suffit."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/asWKT|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid typing the range as geo:wktLiteral in the core (kept rdfs:Literal for OWL 2 DL) and avoid duplicating the same shape as both WKT and GeoJSON when one suffices."
+msgstr "Ne pas typer le codomaine comme geo:wktLiteral dans le noyau (rdfs:Literal est conservé pour OWL 2 DL), ni dupliquer la même forme en WKT et en GeoJSON lorsqu’un seul suffit."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bearing|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid conflating it with gmeow:heading when both a facing and a relative bearing are meant."
+msgstr "Ne pas le confondre avec gmeow:heading lorsque l’on vise à la fois une orientation de face et un relèvement relatif."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/capacityOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid several locations per measurement (mint one per location)."
+msgstr "Ne pas associer plusieurs lieux à une même mesure (créer une mesure par lieu)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/celestialEpoch|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it for moving bodies and avoid confusing it with the temporal slice's observation time."
+msgstr "Ne pas l’omettre pour les corps mobiles, ni le confondre avec le moment d’observation de la tranche temporelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/celestialObjectType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid as a single constitutive kind and avoid encoding it as a CelestialLocation subclass."
+msgstr "Ne pas l’employer comme genre constitutif unique, ni l’encoder comme sous-classe de CelestialLocation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containedInLocation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the strictly geographic place ladder when gmeow:containedInPlace (its Place-typed refinement) is meant, and avoid it for mere adjacency (gmeow:adjacentTo)."
+msgstr "Ne pas l’employer pour l’échelle strictement géographique de lieux lorsque gmeow:containedInPlace (son raffinement typé Place) est visé, ni pour une simple adjacence (gmeow:adjacentTo)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containedInPlace|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for non-geographic mereology (use gmeow:containedInLocation or gmeow:partOf) and avoid forcing a single parent — contested sovereignty coexists as gmeow:accordingTo-indexed claims (Principle 9)."
+msgstr "Ne pas l’employer pour une méréologie non géographique (utiliser gmeow:containedInLocation ou gmeow:partOf), ni imposer un parent unique — une souveraineté contestée coexiste en revendications indexées par gmeow:accordingTo (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containmentChild|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid multiple children on one tenure (mint one per child)."
+msgstr "Ne pas placer plusieurs enfants sur une même tenure (créer une tenure par enfant)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containmentParent|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid multiple parents on one tenure — disputed parallel parents are multiple standpoint-indexed tenures (Principle 9)."
+msgstr "Ne pas placer plusieurs parents sur une même tenure — des parents parallèles contestés sont plusieurs tenures indexées par point de vue (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containsPlace|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it when the child-rooted gmeow:containedInPlace is the natural statement; avoid relying on it for transitive closure, which is a solver concern (Principle 12)."
+msgstr "Ne pas l’affirmer lorsque gmeow:containedInPlace, enraciné dans l’enfant, est l’énoncé naturel ; ne pas s’y fier pour la fermeture transitive, qui relève du solveur (Principe 12)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coordinateFrame|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it (the frame gate warns) and avoid using it outside SpatialCoordinates."
+msgstr "Ne pas l’omettre (la barrière de référentiel avertit), ni l’employer hors de SpatialCoordinates."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coordinateObservationOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it for non-place features (use the broader gmeow:spatialMeasurementOf)."
+msgstr "Ne pas l’affirmer pour des caractéristiques non géographiques (utiliser gmeow:spatialMeasurementOf, plus large)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coordinateResult|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid carrying the frame on the result literal — the frame is on the observation and propagates via the isResultOf chain."
+msgstr "Ne pas porter le référentiel sur le littéral de résultat — il se trouve sur l’observation et se propage par la chaîne isResultOf."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/currencyCode|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid on non-currency frames and avoid multiple codes per frame."
+msgstr "Ne pas l’employer sur des référentiels non monétaires, ni attribuer plusieurs codes à un référentiel."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/declination|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid stating it without gmeow:coordinateFrame and avoid for terrestrial latitude (gmeow:latitude)."
+msgstr "Ne pas l’énoncer sans gmeow:coordinateFrame, ni l’employer pour la latitude terrestre (gmeow:latitude)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/determinacyModel|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for a per-value determinacy (that is gmeow:hasDeterminacy on the value) — this is the frame-level default."
+msgstr "Ne pas l’employer pour une déterminacité par valeur (c’est gmeow:hasDeterminacy sur la valeur) — ceci est le défaut au niveau du référentiel."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dimensionCount|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it to assert infinite-dimensional structure (Hilbert/latent spaces declare 1 and carry shape in the matrix, Principle 12)."
+msgstr "Ne pas l’employer pour affirmer une structure de dimension infinie (les espaces de Hilbert et latents déclarent 1 et portent la forme dans la matrice, Principe 12)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/elevation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for a frame-relative vertical bound on an overlay (use gmeow:overlayLowerBound / gmeow:overlayUpperBound with a math:Quantity) and avoid for celestial epoch."
+msgstr "Ne pas l’employer pour une borne verticale relative à un référentiel sur une surcouche (utiliser gmeow:overlayLowerBound / gmeow:overlayUpperBound avec une math:Quantity), ni pour l’époque céleste."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/eulerOrder|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it whenever yaw/pitch/roll are present (the angles are ambiguous without it)."
+msgstr "Ne pas l’omettre dès que lacet/tangage/roulis sont présents (les angles sont ambigus sans lui)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the realm (gmeow:frameRealm)."
+msgstr "Ne pas l’employer pour le domaine (gmeow:frameRealm)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealm|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the structural frame kind (gmeow:frameKind)."
+msgstr "Ne pas l’employer pour le genre structurel de référentiel (gmeow:frameKind)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameSolver|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid encoding solver results as asserted triples (Principle 12)."
+msgstr "Ne pas encoder des résultats de solveur sous forme de triplets affirmés (Principe 12)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geocodeFrame|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it and avoid mixing two systems on one Geocode."
+msgstr "Ne pas l’omettre, ni mêler deux systèmes sur un même Geocode."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geocodeValue|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid putting several distinct codes on one Geocode (it carries exactly one value, by SHACL)."
+msgstr "Ne pas placer plusieurs codes distincts sur un même Geocode (il porte exactement une valeur, par SHACL)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geohash|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid mixing a geohash base32 string with another geocoding system (e.g. MGRS) on one Geocode."
+msgstr "Ne pas mêler une chaîne geohash en base 32 à un autre système de géocodage (p. ex. MGRS) sur un même Geocode."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geometryDeterminacy|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid conflating it with confidence."
+msgstr "Ne pas le confondre avec la confiance."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geometryResult|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid carrying the frame on the result — it propagates from the observation via the property chain."
+msgstr "Ne pas porter le référentiel sur le résultat — il se propage depuis l’observation par la chaîne de propriétés."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geometryType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid encoding the kind as a subclass (polygon vs multipolygon disagreements coexist as evidence)."
+msgstr "Ne pas encoder le genre comme sous-classe (les désaccords polygone/multipolygone coexistent comme preuves)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/h3|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid mixing an H3 cell index with another geocoding system (e.g. geohash, MGRS) on one Geocode, and avoid emitting a fine (high) resolution index to a public consumer — the 64-bit index encodes its resolution, so coarsen (re-cell to a lower resolution) before disclosure."
+msgstr "Ne pas mêler un index de cellule H3 à un autre système de géocodage (p. ex. geohash, MGRS) sur un même Geocode, ni émettre vers un consommateur public un index de résolution fine (élevée) — l’index sur 64 bits encode sa résolution ; l’amincir (re-cellulariser à une résolution plus basse) avant divulgation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/h3Resolution|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid emitting a fine (high) resolution to a public consumer without first coarsening — finer resolutions are precision-bearing derivatives of the underlying coordinates."
+msgstr "Ne pas émettre une résolution fine (élevée) vers un consommateur public sans l’avoir d’abord amincie — les résolutions fines sont des dérivés porteurs de précision des coordonnées sous-jacentes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasAxis|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid enumerating n axes for a finite-dimensional vector space — one axis with a coordinate matrix carries the shape (Principle 12)."
+msgstr "Ne pas énumérer n axes pour un espace vectoriel de dimension finie — un axe avec une matrice de coordonnées porte la forme (Principe 12)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCadastralReference|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid pointing it at a non-cadastral identifier (use the coreference slice for general external IDs)."
+msgstr "Ne pas le pointer vers un identifiant non cadastral (utiliser la tranche de coréférence pour les identifiants externes généraux)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCapacity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it when vantage, confidence, or standpoint matter — read the reified Capacity."
+msgstr "Ne pas l’employer lorsque le point de vue, la confiance ou la perspective comptent — lire la Capacity réifiée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCelestialCoordinates|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for terrestrial coordinates (use gmeow:hasCoordinates) and avoid attaching coordinates without a declared celestial frame on the CelestialCoordinates."
+msgstr "Ne pas l’employer pour des coordonnées terrestres (utiliser gmeow:hasCoordinates), ni rattacher des coordonnées sans référentiel céleste déclaré sur les CelestialCoordinates."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCentroid|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it when provenance, frame, or the aggregation method matter — promote to a SpatialAggregation with gmeow:aggregationFunction gmeow:aggCentroid."
+msgstr "Ne pas l’employer lorsque la provenance, le référentiel ou la méthode d’agrégation comptent — le promouvoir en SpatialAggregation avec gmeow:aggregationFunction gmeow:aggCentroid."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCoordinateMatrix|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid spawning n axis individuals for a high-dimensional space — encode the shape in this matrix instead (Principle 12)."
+msgstr "Ne pas créer n individus d’axes pour un espace de grande dimension — encoder plutôt la forme dans cette matrice (Principe 12)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCoordinateObservation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid privileging one survey (Principle 9); the flat gmeow:hasCoordinates is derived from this path by property chain."
+msgstr "Ne pas privilégier un seul relevé (Principe 9) ; gmeow:hasCoordinates à plat est dérivée de ce chemin par chaîne de propriétés."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCoordinates|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid when multiple surveys must coexist or provenance/frame/confidence matter — promote to gmeow:CoordinateObservation with gmeow:coordinateResult; this property is precision-bearing (coarsenGuarded) so do not emit it raw to public consumers."
+msgstr "Ne pas l’employer lorsque plusieurs relevés doivent coexister ou que la provenance, le référentiel ou la confiance comptent — le promouvoir en gmeow:CoordinateObservation avec gmeow:coordinateResult ; cette propriété porte de la précision (coarsenGuarded) : ne pas l’émettre brute vers des consommateurs publics."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasGeocode|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for decimal lat/long (gmeow:hasCoordinates) and avoid forcing one system's code as canonical (Principle 9)."
+msgstr "Ne pas l’employer pour une latitude/longitude décimale (gmeow:hasCoordinates), ni imposer le code d’un système comme canonique (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasGeometry|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid when surveys must coexist or provenance/frame matter — promote to gmeow:CoordinateObservation with gmeow:geometryResult; precision-bearing (coarsenGuarded), so guard it before public projection."
+msgstr "Ne pas l’employer lorsque des relevés doivent coexister ou que la provenance ou le référentiel comptent — le promouvoir en gmeow:CoordinateObservation avec gmeow:geometryResult ; porteuse de précision (coarsenGuarded), la protéger avant toute projection publique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasMetricKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid materialising computed distances as triples (the solver computes, Principle 12)."
+msgstr "Ne pas matérialiser en triplets les distances calculées (le solveur calcule, Principe 12)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasNetworkAddress|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the human join URL (use gmeow:accessUrl) and avoid asserting CIDR/DNS reachability — that is solver-layer (Principle 12)."
+msgstr "Ne pas l’employer pour l’URL de participation destinée aux humains (utiliser gmeow:accessUrl), ni affirmer l’atteignabilité CIDR/DNS — c’est la couche solveur (Principe 12)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasOccupancy|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it when vantage, confidence, or standpoint matter — read the reified Occupancy."
+msgstr "Ne pas l’employer lorsque le point de vue, la confiance ou la perspective comptent — lire l’Occupancy réifiée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasPose|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for a static located fact (gmeow:locatedAt) and avoid attaching a pose without a Pose-level frame."
+msgstr "Ne pas l’employer pour un fait de localisation statique (gmeow:locatedAt), ni rattacher une pose sans référentiel au niveau de la Pose."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasPoseOrientation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the translational component (gmeow:hasPosePosition)."
+msgstr "Ne pas l’employer pour la composante de translation (gmeow:hasPosePosition)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasPosePosition|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the rotational component (gmeow:hasPoseOrientation)."
+msgstr "Ne pas l’employer pour la composante rotationnelle (gmeow:hasPoseOrientation)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasReferenceFrame|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it directly when a typed subproperty exists (gmeow:coordinateFrame, gmeow:poseFrame, gmeow:networkAddressFrame, gmeow:inReferenceAssembly) — assert the specific one and read this by inheritance."
+msgstr "Ne pas l’affirmer directement lorsqu’une sous-propriété typée existe (gmeow:coordinateFrame, gmeow:poseFrame, gmeow:networkAddressFrame, gmeow:inReferenceAssembly) — affirmer la propriété précise et lire celle-ci par héritage."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasReferencePosition|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for terrestrial frame origins and avoid more than one position per frame."
+msgstr "Ne pas l’employer pour les origines de référentiels terrestres, ni attribuer plus d’une position à un référentiel."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasSequenceCoordinates|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid forcing one assembly's coordinates as canonical (Principle 9)."
+msgstr "Ne pas imposer les coordonnées d’un seul assemblage comme canoniques (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasSequenceFeature|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid attaching coordinates here (they live on the feature's gmeow:hasSequenceCoordinates)."
+msgstr "Ne pas y rattacher des coordonnées (elles résident sur le gmeow:hasSequenceCoordinates de la caractéristique)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasSpatialMeasurement|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it when vantage, confidence, or standpoint matter — read the reified measurement; promote rather than flatten."
+msgstr "Ne pas l’employer lorsque le point de vue, la confiance ou la perspective comptent — lire la mesure réifiée ; promouvoir plutôt qu’aplatir."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasTimeScale|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for civil time zones (that is gmeow:timezone / a civil-time-zone overlay)."
+msgstr "Ne pas l’employer pour les fuseaux horaires civils (c’est gmeow:timezone / une surcouche de fuseau horaire civil)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasTrajectorySample|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid forcing one sampling rate as canonical (GPS-per-second and radar-per-minute coexist, Principle 9)."
+msgstr "Ne pas imposer une seule fréquence d’échantillonnage comme canonique (GPS à la seconde et radar à la minute coexistent, Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasUtilization|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it when vantage, confidence, or standpoint matter — read the reified Utilization."
+msgstr "Ne pas l’employer lorsque le point de vue, la confiance ou la perspective comptent — lire l’Utilization réifiée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/heading|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid mixing it with a full 3D quaternion/Euler facet when only planar heading is known."
+msgstr "Ne pas le mêler à une facette quaternion/Euler 3D complète lorsque seul le cap plan est connu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/inReferenceAssembly|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it and avoid reusing one SequenceCoordinates across assemblies — coordinates in another assembly are a different instance (Principle 11)."
+msgstr "Ne pas l’omettre, ni réutiliser une même SequenceCoordinates entre assemblages — des coordonnées dans un autre assemblage sont une instance différente (Principe 11)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/isHostedBy|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it merely to flag that a host is required (that is gmeow:requiresHost) and avoid forcing a single host for shared frames (Principle 9)."
+msgstr "Ne pas l’employer simplement pour signaler qu’un hôte est requis (c’est gmeow:requiresHost), ni imposer un hôte unique aux référentiels partagés (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/jurisdictionDeterminacy|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid conflating it with epistemic confidence (a separate axis) — this records the nature of the boundary/claim."
+msgstr "Ne pas le confondre avec la confiance épistémique (un axe distinct) — il consigne la nature de la frontière ou de la revendication."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/jurisdictionPlace|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid governing several places in one tenure (mint one per place)."
+msgstr "Ne pas faire gouverner plusieurs lieux par une même tenure (créer une tenure par lieu)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/jurisdictionPolity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid multiple polities on one tenure — competing sovereignty is multiple standpoint-indexed tenures (Principle 9)."
+msgstr "Ne pas placer plusieurs entités politiques sur une même tenure — une souveraineté concurrente correspond à plusieurs tenures indexées par point de vue (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/latitude|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid on anything but a GeoCoordinates value and avoid for celestial declination (use gmeow:declination)."
+msgstr "Ne pas l’employer pour autre chose qu’une valeur GeoCoordinates, ni pour la déclinaison céleste (utiliser gmeow:declination)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/locatedAt|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for digital bytes resting in a store (use the narrower gmeow:storedIn) and avoid for mereological place-in-place containment (use gmeow:containedInPlace)."
+msgstr "Ne pas l’employer pour des octets numériques au repos dans un stockage (utiliser gmeow:storedIn, plus étroite), ni pour l’inclusion méréologique lieu-dans-lieu (utiliser gmeow:containedInPlace)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/longitude|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid on anything but a GeoCoordinates value and avoid for celestial right ascension (use gmeow:rightAscension)."
+msgstr "Ne pas l’employer pour autre chose qu’une valeur GeoCoordinates, ni pour l’ascension droite céleste (utiliser gmeow:rightAscension)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mgrs|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid mixing an MGRS coordinate with another geocoding system (e.g. geohash) on one Geocode."
+msgstr "Ne pas mêler une coordonnée MGRS à un autre système de géocodage (p. ex. geohash) sur un même Geocode."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mileMarker|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it off a linear feature and avoid omitting unit/direction context (solver-layer or gmeow:unit)."
+msgstr "Ne pas l’employer hors d’une caractéristique linéaire, ni omettre le contexte d’unité et de direction (couche solveur ou gmeow:unit)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressFrame|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid leaving it absent on a promoted NetworkAddress (the frame gate warns) and avoid giving two frames."
+msgstr "Ne pas le laisser absent sur un NetworkAddress promu (la barrière de référentiel avertit), ni donner deux référentiels."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid encoding the scheme as a NetworkAddress subclass; competing classifications coexist (Principle 9)."
+msgstr "Ne pas encoder le schéma comme sous-classe de NetworkAddress ; des classifications concurrentes coexistent (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressValue|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid putting several distinct addresses on one NetworkAddress (it is functional); mint a NetworkAddress per address."
+msgstr "Ne pas placer plusieurs adresses distinctes sur un même NetworkAddress (il est fonctionnel) ; créer un NetworkAddress par adresse."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/occupancyOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid several locations per Occupancy measurement; an occupancy count is constitutively about exactly one location."
+msgstr "Ne pas associer plusieurs lieux à une même mesure Occupancy ; un décompte d’occupation porte constitutivement sur exactement un lieu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayAuthority|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid multiple authorities on one overlay (overlapping claims are separate standpoint-indexed overlays, Principle 9)."
+msgstr "Ne pas placer plusieurs autorités sur une même surcouche (des revendications qui se chevauchent sont des surcouches distinctes indexées par point de vue, Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayDesignator|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for the overlay kind (gmeow:overlayType) and avoid multiple designators per overlay."
+msgstr "Ne pas l’employer pour le genre de surcouche (gmeow:overlayType), ni attribuer plusieurs désignations à une surcouche."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayDeterminacy|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid conflating it with confidence; this records the boundary's nature."
+msgstr "Ne pas le confondre avec la confiance ; il consigne la nature de la frontière."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayLowerBound|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for purely 2D overlays (leave absent) and avoid a bare number without unit and vertical frame (Principle 11)."
+msgstr "Ne pas l’employer pour des surcouches purement 2D (le laisser absent), ni donner un nombre nu sans unité ni référentiel vertical (Principe 11)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayPlace|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid carrying the geometry here (the place carries it) and avoid multiple places per overlay."
+msgstr "Ne pas y porter la géométrie (c’est le lieu qui la porte), ni attribuer plusieurs lieux à une surcouche."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayRegulation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inlining the deontic rules as ad-hoc literals — reference a RightsStatement from the rights slice."
+msgstr "Ne pas intégrer les règles déontiques en littéraux ad hoc — référencer un RightsStatement de la tranche des droits."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid encoding a regulatory-overlay kind (e.g. protected area, control zone) as a RegulatoryOverlay subclass; use a gmeow:RegulatoryOverlayType value instead (Principle 9)."
+msgstr "Ne pas encoder un genre de surcouche réglementaire (p. ex. aire protégée, zone de contrôle) comme sous-classe de RegulatoryOverlay ; employer plutôt une valeur gmeow:RegulatoryOverlayType (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayUpperBound|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for purely 2D overlays and avoid omitting the vertical frame (Principle 11)."
+msgstr "Ne pas l’employer pour des surcouches purement 2D, ni omettre le référentiel vertical (Principe 11)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/parentFrame|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting the homogeneous-transform math here (that is solver-layer, Principle 12) and avoid multiple parents."
+msgstr "Ne pas y affirmer le calcul de transformation homogène (couche solveur, Principe 12), ni attribuer plusieurs parents."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/physicalPlace|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for purely cloud storage (leave it absent) and avoid pointing it at a virtual or storage location; its range is Place."
+msgstr "Ne pas l’employer pour un stockage purement infonuagique (le laisser absent), ni le pointer vers un lieu virtuel ou de stockage ; son codomaine est Place."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitch|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid setting pitch (lateral-axis rotation) without gmeow:eulerOrder to disambiguate the Euler sequence."
+msgstr "Ne pas fixer le tangage (rotation autour de l’axe latéral) sans gmeow:eulerOrder pour lever l’ambiguïté de la séquence d’Euler."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeDeterminacy|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid conflating it with confidence; this records the place's nature, not certainty."
+msgstr "Ne pas le confondre avec la confiance ; il consigne la nature du lieu, non la certitude."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeSupersedes|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for naming variants (names slice) and avoid deleting predecessors."
+msgstr "Ne pas l’employer pour des variantes de nom (tranche des noms), ni supprimer les prédécesseurs."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating it as a single constitutive kind (it is descriptive, unlike the functional gmeow:storageMedium) and avoid encoding the kind as a Place subclass."
+msgstr "Ne pas le traiter comme un genre constitutif unique (il est descriptif, contrairement à gmeow:storageMedium, fonctionnelle), ni encoder le genre comme sous-classe de Place."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/plusCode|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid storing a non-Plus-Code system here (use the matching accessor) and avoid conflicting values on one Geocode."
+msgstr "Ne pas y stocker un système autre que Plus Code (utiliser l’accesseur correspondant), ni des valeurs conflictuelles sur un même Geocode."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/poseFrame|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it (Pose requires exactly one frame) and avoid a frame that differs from the position's frame."
+msgstr "Ne pas l’omettre (Pose exige exactement un référentiel), ni employer un référentiel différent de celui de la position."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/proximity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it when vantage, confidence, temporal scope, or standpoint matter — read the reified Measurement directly."
+msgstr "Ne pas l’employer lorsque le point de vue, la confiance, la portée temporelle ou la perspective comptent — lire directement la Measurement réifiée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/proximityTo|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid measuring to several targets on one measurement (mint one per target)."
+msgstr "Ne pas mesurer vers plusieurs cibles dans une même mesure (créer une mesure par cible)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/quaternionW|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a partial quaternion; the scalar (real) w-part alone is meaningless without the X/Y/Z vector components."
+msgstr "Ne pas employer un quaternion partiel ; la partie scalaire (réelle) w seule n’a aucun sens sans les composantes vectorielles X/Y/Z."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/quaternionX|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid mixing a partial quaternion with Euler angles without a clear single facet; quaternion needs all four components."
+msgstr "Ne pas mêler un quaternion partiel à des angles d’Euler sans une facette unique claire ; un quaternion exige les quatre composantes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/quaternionY|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a partial quaternion; the y vector (imaginary) part alone is meaningless without W/X/Z."
+msgstr "Ne pas employer un quaternion partiel ; la partie vectorielle (imaginaire) y seule n’a aucun sens sans W/X/Z."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/quaternionZ|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a partial quaternion; the z vector (imaginary) part alone is meaningless without W/X/Y."
+msgstr "Ne pas employer un quaternion partiel ; la partie vectorielle (imaginaire) z seule n’a aucun sens sans W/X/Y."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8dc|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid mixing RCC-8 relations for one region pair (the set is pairwise-disjoint; exactly one holds) and avoid it where touching (EC) or containment is meant."
+msgstr "Ne pas mêler des relations RCC-8 pour une même paire de régions (l’ensemble est disjoint deux à deux ; exactement une est vraie), ni l’employer lorsque le contact (EC) ou le confinement est visé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8ec|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for traversable connection (gmeow:spatiallyConnectsTo) or partial overlap (gmeow:rcc8po)."
+msgstr "Ne pas l’employer pour une connexion parcourable (gmeow:spatiallyConnectsTo) ni pour un chevauchement partiel (gmeow:rcc8po)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8eq|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it as identity of the places themselves (use coreference) — it asserts spatial coincidence, not sameAs."
+msgstr "Ne pas l’employer comme identité des lieux eux-mêmes (utiliser la coréférence) — elle affirme une coïncidence spatiale, non un sameAs."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8ntpp|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for tangential containment (gmeow:rcc8tpp)."
+msgstr "Ne pas l’employer pour un confinement tangentiel (gmeow:rcc8tpp)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8ntppi|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it when the part-rooted gmeow:rcc8ntpp is natural."
+msgstr "Ne pas l’affirmer lorsque gmeow:rcc8ntpp, enracinée dans la partie, est naturelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8po|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it where one region is a proper part of the other (use gmeow:rcc8tpp / gmeow:rcc8ntpp)."
+msgstr "Ne pas l’employer lorsqu’une région est une partie propre de l’autre (utiliser gmeow:rcc8tpp / gmeow:rcc8ntpp)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8tpp|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for non-tangential containment (gmeow:rcc8ntpp) or equality (gmeow:rcc8eq)."
+msgstr "Ne pas l’employer pour un confinement non tangentiel (gmeow:rcc8ntpp) ni pour l’égalité (gmeow:rcc8eq)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8tppi|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it when the part-rooted gmeow:rcc8tpp is the natural direction."
+msgstr "Ne pas l’affirmer lorsque gmeow:rcc8tpp, enracinée dans la partie, est la direction naturelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceAuthority|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid multiple authorities per reference."
+msgstr "Ne pas attribuer plusieurs autorités à une référence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceJurisdiction|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid multiple jurisdictions per reference."
+msgstr "Ne pas attribuer plusieurs juridictions à une référence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid encoding the kind as a CadastralReference subclass."
+msgstr "Ne pas encoder le genre comme sous-classe de CadastralReference."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceValue|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid several values per reference (mint one CadastralReference per identifier)."
+msgstr "Ne pas attribuer plusieurs valeurs à une référence (créer une CadastralReference par identifiant)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requiresHost|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid naming the host here (use gmeow:isHostedBy) — this flag only states whether a host is required."
+msgstr "Ne pas nommer l’hôte ici (utiliser gmeow:isHostedBy) — ce drapeau indique seulement si un hôte est requis."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rightAscension|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid stating it without gmeow:coordinateFrame and avoid for terrestrial longitude (gmeow:longitude)."
+msgstr "Ne pas l’énoncer sans gmeow:coordinateFrame, ni l’employer pour la longitude terrestre (gmeow:longitude)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/roll|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid setting roll (longitudinal-axis rotation) without gmeow:eulerOrder to disambiguate the Euler sequence."
+msgstr "Ne pas fixer le roulis (rotation autour de l’axe longitudinal) sans gmeow:eulerOrder pour lever l’ambiguïté de la séquence d’Euler."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceEnd|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid mixed conventions and avoid omitting the assembly frame."
+msgstr "Ne pas mêler les conventions, ni omettre le référentiel d’assemblage."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceFeatureType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid encoding the type as a subclass (gene-vs-pseudogene disagreements coexist, Principle 9)."
+msgstr "Ne pas encoder le type comme sous-classe (les désaccords gène/pseudogène coexistent, Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceStart|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid 0-based or exclusive conventions silently and avoid omitting the assembly frame (Principle 11)."
+msgstr "Ne pas recourir silencieusement à des conventions base 0 ou exclusives, ni omettre le référentiel d’assemblage (Principe 11)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceStrand|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting strand for stranded features (it changes the read direction)."
+msgstr "Ne pas omettre le brin pour les caractéristiques bicaténaires (il change le sens de lecture)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/spatialCoverage|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for where the work physically resides (use gmeow:locatedAt / gmeow:storedIn) — coverage is aboutness, not location."
+msgstr "Ne pas l’employer pour l’endroit où l’œuvre réside physiquement (utiliser gmeow:locatedAt / gmeow:storedIn) — la couverture est un propos, non une localisation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/spatialMeasurementOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid bypassing the observedFeature spine — assert this so generic consumers can query all observations uniformly."
+msgstr "Ne pas contourner l’épine observedFeature — l’affirmer pour que les consommateurs génériques interrogent uniformément toutes les observations."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/spatiallyConnectsTo|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for mere touching without traversability (gmeow:adjacentTo / RCC-8 EC) and for containment (gmeow:containedInLocation)."
+msgstr "Ne pas l’employer pour un simple contact sans parcourabilité (gmeow:adjacentTo / RCC-8 EC) ni pour le confinement (gmeow:containedInLocation)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateAtInstant|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for an interval-scoped state (use gmeow:stateDuringInterval)."
+msgstr "Ne pas l’employer pour un état borné à un intervalle (utiliser gmeow:stateDuringInterval)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateDuringInterval|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for a point-like state at a single instant (use gmeow:stateAtInstant)."
+msgstr "Ne pas l’employer pour un état ponctuel à un seul instant (utiliser gmeow:stateAtInstant)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateHasAngularVelocity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for linear velocity (use gmeow:stateHasVelocity) and avoid a bare number without unit and frame."
+msgstr "Ne pas l’employer pour la vitesse linéaire (utiliser gmeow:stateHasVelocity), ni donner un nombre nu sans unité ni référentiel."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateHasVelocity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for angular velocity (use gmeow:stateHasAngularVelocity) and avoid a bare number without unit and frame."
+msgstr "Ne pas l’employer pour la vitesse angulaire (utiliser gmeow:stateHasAngularVelocity), ni donner un nombre nu sans unité ni référentiel."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid attaching one LocationState to several entities (mint one per entity)."
+msgstr "Ne pas rattacher un même LocationState à plusieurs entités (créer un état par entité)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateReferenceFrame|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it (the frame gate requires it) and avoid asserting nested-frame transforms as triples (solver-layer, Principle 12)."
+msgstr "Ne pas l’omettre (la barrière de référentiel l’exige), ni affirmer sous forme de triplets des transformations de référentiels imbriqués (couche solveur, Principe 12)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storageMedium|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the descriptive, multi-source classification pattern (that is gmeow:placeType) — a store has exactly one medium."
+msgstr "Ne pas l’employer pour le schéma descriptif de classification multi-source (c’est gmeow:placeType) — un stockage a exactement un support."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storagePath|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the geographic device site (gmeow:physicalPlace) and for the service name (gmeow:storageService)."
+msgstr "Ne pas l’employer pour le site géographique de l’appareil (gmeow:physicalPlace) ni pour le nom du service (gmeow:storageService)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storageService|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the medium kind (gmeow:storageMedium) and for the within-service path (gmeow:storagePath)."
+msgstr "Ne pas l’employer pour le genre de support (gmeow:storageMedium) ni pour le chemin au sein du service (gmeow:storagePath)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storedIn|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for a person or device being somewhere (use gmeow:locatedAt) and avoid pointing it at a geographic Place; its range is StorageLocation."
+msgstr "Ne pas l’employer pour une personne ou un appareil se trouvant quelque part (utiliser gmeow:locatedAt), ni le pointer vers un Place géographique ; son codomaine est StorageLocation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureDeterminacy|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid conflating it with confidence; this records the claim's nature."
+msgstr "Ne pas le confondre avec la confiance ; il consigne la nature de la revendication."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureParty|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid encoding joint ownership as multiple values — model it as multiple co-equal LandTenure instances (Principle 9)."
+msgstr "Ne pas encoder une copropriété par plusieurs valeurs — la modéliser par plusieurs instances LandTenure à égalité (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenurePlace|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid multiple places per tenure (mint one per place)."
+msgstr "Ne pas attribuer plusieurs lieux à une tenure (créer une tenure par lieu)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureRights|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inlining deontic rules — reference a RightsStatement from the rights slice."
+msgstr "Ne pas intégrer des règles déontiques — référencer un RightsStatement de la tranche des droits."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid encoding a land-tenure kind (e.g. freehold, leasehold) as a LandTenure subclass; use a gmeow:LandTenureType value instead (Principle 9)."
+msgstr "Ne pas encoder un genre de tenure foncière (p. ex. propriété pleine, bail) comme sous-classe de LandTenure ; employer plutôt une valeur gmeow:LandTenureType (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/timezone|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the civil-time-zone overlay as a regulated area (model that as a gmeow:RegulatoryOverlay of type gmeow:overlayTypeCivilTimeZone) and avoid asserting one zone for a multi-zone country."
+msgstr "Ne pas l’employer pour la surcouche de fuseau horaire civil en tant que zone réglementée (la modéliser comme gmeow:RegulatoryOverlay de type gmeow:overlayTypeCivilTimeZone), ni affirmer un seul fuseau pour un pays à plusieurs fuseaux."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/trajectoryOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid sharing one Trajectory across entities (mint one per entity)."
+msgstr "Ne pas partager une même Trajectory entre plusieurs entités (créer une trajectoire par entité)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/trajectoryReferenceFrame|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it and avoid asserting frame transforms as triples (solver-layer, Principle 12)."
+msgstr "Ne pas l’omettre, ni affirmer sous forme de triplets des transformations de référentiels (couche solveur, Principe 12)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/transformsTo|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid carrying the transform matrix or executing the conversion in the graph — the transform is performed by an external solver (Principle 12)."
+msgstr "Ne pas porter la matrice de transformation ni exécuter la conversion dans le graphe — la transformation est effectuée par un solveur externe (Principe 12)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/unLocode|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for non-transport places where no LOCODE exists."
+msgstr "Ne pas l’employer pour des lieux non liés au transport où aucun LOCODE n’existe."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/utilizationOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid several locations per Utilization measurement; a utilization ratio is constitutively about exactly one location."
+msgstr "Ne pas associer plusieurs lieux à une même mesure Utilization ; un taux d’utilisation porte constitutivement sur exactement un lieu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/virtualLocationType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid encoding the kind as a VirtualLocation subclass (Principle 9)."
+msgstr "Ne pas encoder le genre comme sous-classe de VirtualLocation (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/virtualPlatform|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the kind of venue (that is gmeow:virtualLocationType) and avoid for the join URL (gmeow:accessUrl)."
+msgstr "Ne pas l’employer pour le genre de lieu (c’est gmeow:virtualLocationType) ni pour l’URL de participation (gmeow:accessUrl)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/what3words|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid mixing it with another system on the same Geocode."
+msgstr "Ne pas le mêler à un autre système sur un même Geocode."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/yaw|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid stating Euler angles without gmeow:eulerOrder (the rotation order disambiguates them)."
+msgstr "Ne pas énoncer des angles d’Euler sans gmeow:eulerOrder (l’ordre de rotation lève leur ambiguïté)."
