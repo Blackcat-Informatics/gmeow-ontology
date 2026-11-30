@@ -3842,3 +3842,747 @@ msgstr "在 gmeow:geocodeFrame 为 gmeow:referenceFrameWhat3Words 的 Geocode �
 msgctxt "https://blackcatinformatics.ca/gmeow/yaw|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Set gmeow:yaw with gmeow:pitch, gmeow:roll, and gmeow:eulerOrder on the Orientation."
 msgstr "在 Orientation 上把 gmeow:yaw 与 gmeow:pitch、gmeow:roll 和 gmeow:eulerOrder 一起设置。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Axis|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:xAxis a gmeow:Axis ; gmeow:hasCoordinateMatrix \"[[1,0,0]]\" ."
+msgstr "ex:xAxis a gmeow:Axis ; gmeow:hasCoordinateMatrix \"[[1,0,0]]\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/BiologicalSequenceLocation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:chr7 a gmeow:BiologicalSequenceLocation ; gmeow:hasSequenceFeature ex:brca1 ."
+msgstr "ex:chr7 a gmeow:BiologicalSequenceLocation ; gmeow:hasSequenceFeature ex:brca1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CadastralReference|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:cr a gmeow:CadastralReference ; gmeow:referenceValue \"Lot 42, Plan 12345\" ; gmeow:referenceAuthority ex:landRegistry ."
+msgstr "ex:cr a gmeow:CadastralReference ; gmeow:referenceValue \"Lot 42, Plan 12345\" ; gmeow:referenceAuthority ex:landRegistry ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CadastralReferenceType|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:referenceTypeStrataPlan a gmeow:CadastralReferenceType ."
+msgstr "ex:referenceTypeStrataPlan a gmeow:CadastralReferenceType ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Capacity|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:cap a gmeow:Capacity ; gmeow:capacityOf ex:hall ; gmeow:observationResult ex:scalar500 ."
+msgstr "ex:cap a gmeow:Capacity ; gmeow:capacityOf ex:hall ; gmeow:observationResult ex:scalar500 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CelestialCoordinates|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:vegaCoords a gmeow:CelestialCoordinates ; gmeow:rightAscension 279.23 ; gmeow:declination 38.78 ; gmeow:coordinateFrame gmeow:referenceFrameICRS ."
+msgstr "ex:vegaCoords a gmeow:CelestialCoordinates ; gmeow:rightAscension 279.23 ; gmeow:declination 38.78 ; gmeow:coordinateFrame gmeow:referenceFrameICRS ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CelestialLocation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:vega a gmeow:CelestialLocation ; gmeow:celestialObjectType gmeow:celestialObjectTypeStar ; gmeow:hasCelestialCoordinates ex:vegaCoords ."
+msgstr "ex:vega a gmeow:CelestialLocation ; gmeow:celestialObjectType gmeow:celestialObjectTypeStar ; gmeow:hasCelestialCoordinates ex:vegaCoords ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CelestialObjectType|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:celestialObjectTypeQuasar a gmeow:CelestialObjectType ."
+msgstr "ex:celestialObjectTypeQuasar a gmeow:CelestialObjectType ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CelestialReferenceOrigin|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:refOriginHeliocentric a gmeow:CelestialReferenceOrigin ."
+msgstr "ex:refOriginHeliocentric a gmeow:CelestialReferenceOrigin ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ContainmentTenure|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ct a gmeow:ContainmentTenure ; gmeow:containmentChild ex:cityX ; gmeow:containmentParent ex:countyOld ; gmeow:duringInterval ex:pre1974 ."
+msgstr "ex:ct a gmeow:ContainmentTenure ; gmeow:containmentChild ex:cityX ; gmeow:containmentParent ex:countyOld ; gmeow:duringInterval ex:pre1974 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoordinateObservation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:obs2023 a gmeow:CoordinateObservation ; gmeow:coordinateObservationOf ex:edinburgh ; gmeow:coordinateResult ex:pt ; gmeow:hasReferenceFrame gmeow:referenceFrameWGS84 ."
+msgstr "ex:obs2023 a gmeow:CoordinateObservation ; gmeow:coordinateObservationOf ex:edinburgh ; gmeow:coordinateResult ex:pt ; gmeow:hasReferenceFrame gmeow:referenceFrameWGS84 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FrameKind|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:frameKindGrid a gmeow:FrameKind ."
+msgstr "ex:frameKindGrid a gmeow:FrameKind ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FrameRealm|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:frameRealmTerrestrial a gmeow:FrameRealm ."
+msgstr "ex:frameRealmTerrestrial a gmeow:FrameRealm ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GeoCoordinates|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:pt a gmeow:GeoCoordinates ; gmeow:latitude 55.95 ; gmeow:longitude -3.19 ."
+msgstr "ex:pt a gmeow:GeoCoordinates ; gmeow:latitude 55.95 ; gmeow:longitude -3.19 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Geocode|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:loc a gmeow:Geocode ; gmeow:plusCode \"9F4W9C8C+W4\" ; gmeow:geocodeFrame gmeow:referenceFramePlusCode ."
+msgstr "ex:loc a gmeow:Geocode ; gmeow:plusCode \"9F4W9C8C+W4\" ; gmeow:geocodeFrame gmeow:referenceFramePlusCode ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Geometry|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:shape a gmeow:Geometry ; gmeow:geometryType gmeow:geometryTypePolygon ; gmeow:asWKT \"POLYGON((...))\" ."
+msgstr "ex:shape a gmeow:Geometry ; gmeow:geometryType gmeow:geometryTypePolygon ; gmeow:asWKT \"POLYGON((...))\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GeometryType|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:geometryTypeCircle a gmeow:GeometryType ."
+msgstr "ex:geometryTypeCircle a gmeow:GeometryType ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/JurisdictionTenure|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:jt a gmeow:JurisdictionTenure ; gmeow:jurisdictionPlace ex:crimea ; gmeow:jurisdictionPolity ex:stateA ; gmeow:accordingTo ex:standpointA ."
+msgstr "ex:jt a gmeow:JurisdictionTenure ; gmeow:jurisdictionPlace ex:crimea ; gmeow:jurisdictionPolity ex:stateA ; gmeow:accordingTo ex:standpointA ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LandTenure|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lt a gmeow:LandTenure ; gmeow:tenurePlace ex:parcel42 ; gmeow:tenureParty ex:owner ; gmeow:tenureType gmeow:tenureTypeOwnership ."
+msgstr "ex:lt a gmeow:LandTenure ; gmeow:tenurePlace ex:parcel42 ; gmeow:tenureParty ex:owner ; gmeow:tenureType gmeow:tenureTypeOwnership ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LandTenureType|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:tenureTypeCommonhold a gmeow:LandTenureType ."
+msgstr "ex:tenureTypeCommonhold a gmeow:LandTenureType ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Location|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:office a gmeow:Location ; gmeow:containedInLocation ex:building ."
+msgstr "ex:office a gmeow:Location ; gmeow:containedInLocation ex:building ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LocationState|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:s1 a gmeow:LocationState ; gmeow:stateOf ex:rover ; gmeow:stateAtInstant ex:t1 ; gmeow:stateReferenceFrame ex:siteGrid ."
+msgstr "ex:s1 a gmeow:LocationState ; gmeow:stateOf ex:rover ; gmeow:stateAtInstant ex:t1 ; gmeow:stateReferenceFrame ex:siteGrid ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MetricKind|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:metricGeodesic a gmeow:MetricKind ."
+msgstr "ex:metricGeodesic a gmeow:MetricKind ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NetworkAddress|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:siteAddr a gmeow:NetworkAddress ; gmeow:networkAddressType gmeow:networkAddressTypeIPv4 ; gmeow:networkAddressValue \"192.0.2.1\" ; gmeow:networkAddressFrame gmeow:referenceFrameIPv4 ."
+msgstr "ex:siteAddr a gmeow:NetworkAddress ; gmeow:networkAddressType gmeow:networkAddressTypeIPv4 ; gmeow:networkAddressValue \"192.0.2.1\" ; gmeow:networkAddressFrame gmeow:referenceFrameIPv4 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NetworkAddressType|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:networkAddressTypeIPv4 a gmeow:NetworkAddressType ."
+msgstr "ex:networkAddressTypeIPv4 a gmeow:NetworkAddressType ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Occupancy|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:occ a gmeow:Occupancy ; gmeow:occupancyOf ex:hall ; gmeow:observationResult ex:scalar120 ."
+msgstr "ex:occ a gmeow:Occupancy ; gmeow:occupancyOf ex:hall ; gmeow:observationResult ex:scalar120 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Orientation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ori a gmeow:Orientation ; gmeow:quaternionX 0.0 ; gmeow:quaternionY 0.0 ; gmeow:quaternionZ 0.0 ; gmeow:quaternionW 1.0 ."
+msgstr "ex:ori a gmeow:Orientation ; gmeow:quaternionX 0.0 ; gmeow:quaternionY 0.0 ; gmeow:quaternionZ 0.0 ; gmeow:quaternionW 1.0 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Place|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:edinburgh a gmeow:Place ; gmeow:placeType gmeow:placeTypeCity ; gmeow:containedInPlace ex:scotland ."
+msgstr "ex:edinburgh a gmeow:Place ; gmeow:placeType gmeow:placeTypeCity ; gmeow:containedInPlace ex:scotland ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PlaceType|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:placeTypeHamletPlace a gmeow:PlaceType ."
+msgstr "ex:placeTypeHamletPlace a gmeow:PlaceType ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Pose|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:roverPose a gmeow:Pose ; gmeow:hasPosePosition ex:pos ; gmeow:hasPoseOrientation ex:ori ; gmeow:poseFrame ex:siteGrid ."
+msgstr "ex:roverPose a gmeow:Pose ; gmeow:hasPosePosition ex:pos ; gmeow:hasPoseOrientation ex:ori ; gmeow:poseFrame ex:siteGrid ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProximityMeasurement|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:dist a gmeow:ProximityMeasurement ; gmeow:observedFeature ex:a ; gmeow:proximityTo ex:b ; gmeow:observationResult ex:scalar ."
+msgstr "ex:dist a gmeow:ProximityMeasurement ; gmeow:observedFeature ex:a ; gmeow:proximityTo ex:b ; gmeow:observationResult ex:scalar ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ReferenceFrame|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:siteGrid a gmeow:ReferenceFrame ; gmeow:frameRealm gmeow:frameRealmTerrestrial ; gmeow:frameKind gmeow:frameKindGrid ."
+msgstr "ex:siteGrid a gmeow:ReferenceFrame ; gmeow:frameRealm gmeow:frameRealmTerrestrial ; gmeow:frameKind gmeow:frameKindGrid ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RegulatoryOverlay|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ov a gmeow:RegulatoryOverlay ; gmeow:overlayPlace ex:zoneArea ; gmeow:overlayAuthority ex:caa ; gmeow:overlayType gmeow:overlayTypeRestrictedAirspace ."
+msgstr "ex:ov a gmeow:RegulatoryOverlay ; gmeow:overlayPlace ex:zoneArea ; gmeow:overlayAuthority ex:caa ; gmeow:overlayType gmeow:overlayTypeRestrictedAirspace ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RegulatoryOverlayType|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:overlayTypeFloodZone a gmeow:RegulatoryOverlayType ."
+msgstr "ex:overlayTypeFloodZone a gmeow:RegulatoryOverlayType ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SequenceCoordinates|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:brca1Coords a gmeow:SequenceCoordinates ; gmeow:sequenceStart 43044295 ; gmeow:sequenceEnd 43125483 ; gmeow:inReferenceAssembly gmeow:referenceFrameGRCh38 ."
+msgstr "ex:brca1Coords a gmeow:SequenceCoordinates ; gmeow:sequenceStart 43044295 ; gmeow:sequenceEnd 43125483 ; gmeow:inReferenceAssembly gmeow:referenceFrameGRCh38 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SequenceFeature|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:brca1 a gmeow:SequenceFeature ; gmeow:sequenceFeatureType gmeow:sequenceFeatureTypeGene ; gmeow:hasSequenceCoordinates ex:brca1Coords ."
+msgstr "ex:brca1 a gmeow:SequenceFeature ; gmeow:sequenceFeatureType gmeow:sequenceFeatureTypeGene ; gmeow:hasSequenceCoordinates ex:brca1Coords ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SequenceFeatureType|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:sequenceFeatureTypePromoter a gmeow:SequenceFeatureType ."
+msgstr "ex:sequenceFeatureTypePromoter a gmeow:SequenceFeatureType ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SpatialCoordinates|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:pos a gmeow:SpatialCoordinates ; gmeow:coordinateFrame gmeow:referenceFrameWGS84 ."
+msgstr "ex:pos a gmeow:SpatialCoordinates ; gmeow:coordinateFrame gmeow:referenceFrameWGS84 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SpatialMeasurement|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:m a gmeow:SpatialMeasurement ; gmeow:spatialMeasurementOf ex:place ; gmeow:vantage ex:surveyor ."
+msgstr "ex:m a gmeow:SpatialMeasurement ; gmeow:spatialMeasurementOf ex:place ; gmeow:vantage ex:surveyor ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StorageLocation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:bucket a gmeow:StorageLocation ; gmeow:storageMedium gmeow:storageMediumObjectStore ; gmeow:storagePath \"s3://corpus/2026/\" ."
+msgstr "ex:bucket a gmeow:StorageLocation ; gmeow:storageMedium gmeow:storageMediumObjectStore ; gmeow:storagePath \"s3://corpus/2026/\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StorageMedium|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:storageMediumTape a gmeow:StorageMedium ."
+msgstr "ex:storageMediumTape a gmeow:StorageMedium ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StrandOrientation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:strandForward a gmeow:StrandOrientation ."
+msgstr "ex:strandForward a gmeow:StrandOrientation ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Trajectory|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:path a gmeow:Trajectory ; gmeow:trajectoryOf ex:rover ; gmeow:trajectoryReferenceFrame ex:siteGrid ."
+msgstr "ex:path a gmeow:Trajectory ; gmeow:trajectoryOf ex:rover ; gmeow:trajectoryReferenceFrame ex:siteGrid ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Utilization|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:util a gmeow:Utilization ; gmeow:utilizationOf ex:hall ; gmeow:observationResult ex:ratio024 ."
+msgstr "ex:util a gmeow:Utilization ; gmeow:utilizationOf ex:hall ; gmeow:observationResult ex:ratio024 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/VirtualLocation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:standup a gmeow:VirtualLocation ; gmeow:virtualLocationType gmeow:virtualLocationTypeVideoConference ; gmeow:accessUrl \"https://meet.example/standup\"^^xsd:anyURI ."
+msgstr "ex:standup a gmeow:VirtualLocation ; gmeow:virtualLocationType gmeow:virtualLocationTypeVideoConference ; gmeow:accessUrl \"https://meet.example/standup\"^^xsd:anyURI ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/VirtualLocationType|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:virtualLocationTypeWebinar a gmeow:VirtualLocationType ."
+msgstr "ex:virtualLocationTypeWebinar a gmeow:VirtualLocationType ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accessUrl|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:standup gmeow:accessUrl \"https://meet.example/standup\"^^xsd:anyURI ."
+msgstr "ex:standup gmeow:accessUrl \"https://meet.example/standup\"^^xsd:anyURI ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/adjacentTo|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:room101 gmeow:adjacentTo ex:room102 ."
+msgstr "ex:room101 gmeow:adjacentTo ex:room102 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/asGeoJSON|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:shape gmeow:asGeoJSON \"{\\\"type\\\":\\\"Polygon\\\",...}\" ."
+msgstr "ex:shape gmeow:asGeoJSON \"{\\\"type\\\":\\\"Polygon\\\",...}\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/asWKT|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:shape gmeow:asWKT \"POLYGON((-3.2 55.9,...))\" ."
+msgstr "ex:shape gmeow:asWKT \"POLYGON((-3.2 55.9,...))\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bearing|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ori gmeow:bearing 45.0 ."
+msgstr "ex:ori gmeow:bearing 45.0 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/capacityOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:cap gmeow:capacityOf ex:hall ."
+msgstr "ex:cap gmeow:capacityOf ex:hall ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/celestialEpoch|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:vegaCoords gmeow:celestialEpoch 2000.0 ."
+msgstr "ex:vegaCoords gmeow:celestialEpoch 2000.0 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/celestialObjectType|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:vega gmeow:celestialObjectType gmeow:celestialObjectTypeStar ."
+msgstr "ex:vega gmeow:celestialObjectType gmeow:celestialObjectTypeStar ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containedInLocation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:office gmeow:containedInLocation ex:building ."
+msgstr "ex:office gmeow:containedInLocation ex:building ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containedInPlace|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:room101 gmeow:containedInPlace ex:edinburgh ."
+msgstr "ex:room101 gmeow:containedInPlace ex:edinburgh ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containmentChild|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ct gmeow:containmentChild ex:cityX ."
+msgstr "ex:ct gmeow:containmentChild ex:cityX ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containmentParent|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ct gmeow:containmentParent ex:countyOld ."
+msgstr "ex:ct gmeow:containmentParent ex:countyOld ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containsPlace|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:scotland gmeow:containsPlace ex:edinburgh ."
+msgstr "ex:scotland gmeow:containsPlace ex:edinburgh ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coordinateFrame|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:pos gmeow:coordinateFrame gmeow:referenceFrameWGS84 ."
+msgstr "ex:pos gmeow:coordinateFrame gmeow:referenceFrameWGS84 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coordinateObservationOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:obs2023 gmeow:coordinateObservationOf ex:edinburgh ."
+msgstr "ex:obs2023 gmeow:coordinateObservationOf ex:edinburgh ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coordinateResult|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:obs2023 gmeow:coordinateResult ex:pt ."
+msgstr "ex:obs2023 gmeow:coordinateResult ex:pt ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/currencyCode|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:referenceFrameUSD gmeow:currencyCode \"USD\" ."
+msgstr "gmeow:referenceFrameUSD gmeow:currencyCode \"USD\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/declination|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:vegaCoords gmeow:declination 38.78 ."
+msgstr "ex:vegaCoords gmeow:declination 38.78 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/determinacyModel|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:slamFrame gmeow:determinacyModel gmeow:determinacyProbabilistic ."
+msgstr "ex:slamFrame gmeow:determinacyModel gmeow:determinacyProbabilistic ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dimensionCount|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:siteGrid gmeow:dimensionCount \"3\"^^xsd:nonNegativeInteger ."
+msgstr "ex:siteGrid gmeow:dimensionCount \"3\"^^xsd:nonNegativeInteger ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/elevation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:pt gmeow:elevation 47.0 ."
+msgstr "ex:pt gmeow:elevation 47.0 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/eulerOrder|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ori gmeow:eulerOrder \"ZYX\" ."
+msgstr "ex:ori gmeow:eulerOrder \"ZYX\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKind|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:siteGrid gmeow:frameKind gmeow:frameKindGrid ."
+msgstr "ex:siteGrid gmeow:frameKind gmeow:frameKindGrid ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealm|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:siteGrid gmeow:frameRealm gmeow:frameRealmTerrestrial ."
+msgstr "ex:siteGrid gmeow:frameRealm gmeow:frameRealmTerrestrial ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameSolver|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:siteGrid gmeow:frameSolver \"proj:EPSG:4326\" ."
+msgstr "ex:siteGrid gmeow:frameSolver \"proj:EPSG:4326\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geocodeFrame|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:plusLoc gmeow:geocodeFrame gmeow:referenceFramePlusCode ."
+msgstr "ex:plusLoc gmeow:geocodeFrame gmeow:referenceFramePlusCode ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geocodeValue|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:plusLoc gmeow:geocodeValue \"9F4W9C8C+W4\" ."
+msgstr "ex:plusLoc gmeow:geocodeValue \"9F4W9C8C+W4\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geohash|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ghLoc gmeow:geohash \"u4pruydqqvj\" ."
+msgstr "ex:ghLoc gmeow:geohash \"u4pruydqqvj\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geometryDeterminacy|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:shape gmeow:geometryDeterminacy gmeow:determinacyVague ."
+msgstr "ex:shape gmeow:geometryDeterminacy gmeow:determinacyVague ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geometryResult|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:obs2023 gmeow:geometryResult ex:shape ."
+msgstr "ex:obs2023 gmeow:geometryResult ex:shape ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geometryType|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:shape gmeow:geometryType gmeow:geometryTypePolygon ."
+msgstr "ex:shape gmeow:geometryType gmeow:geometryTypePolygon ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/h3|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:h3Loc gmeow:h3 \"8928308280fffff\" ."
+msgstr "ex:h3Loc gmeow:h3 \"8928308280fffff\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/h3Resolution|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:h3Loc gmeow:h3Resolution \"9\"^^xsd:nonNegativeInteger ."
+msgstr "ex:h3Loc gmeow:h3Resolution \"9\"^^xsd:nonNegativeInteger ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasAxis|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:siteGrid gmeow:hasAxis ex:xAxis, ex:yAxis ."
+msgstr "ex:siteGrid gmeow:hasAxis ex:xAxis, ex:yAxis ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCadastralReference|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:parcel42 gmeow:hasCadastralReference ex:cr ."
+msgstr "ex:parcel42 gmeow:hasCadastralReference ex:cr ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCapacity|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:hall gmeow:hasCapacity ex:cap ."
+msgstr "ex:hall gmeow:hasCapacity ex:cap ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCelestialCoordinates|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:vega gmeow:hasCelestialCoordinates ex:vegaCoords ."
+msgstr "ex:vega gmeow:hasCelestialCoordinates ex:vegaCoords ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCentroid|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:scotland gmeow:hasCentroid ex:centroidPt ."
+msgstr "ex:scotland gmeow:hasCentroid ex:centroidPt ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCoordinateMatrix|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:latentPos gmeow:hasCoordinateMatrix \"[[0.12,0.88,...]]\" ."
+msgstr "ex:latentPos gmeow:hasCoordinateMatrix \"[[0.12,0.88,...]]\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCoordinateObservation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:edinburgh gmeow:hasCoordinateObservation ex:obs2023, ex:obs2024 ."
+msgstr "ex:edinburgh gmeow:hasCoordinateObservation ex:obs2023, ex:obs2024 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCoordinates|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:edinburgh gmeow:hasCoordinates ex:pt ."
+msgstr "ex:edinburgh gmeow:hasCoordinates ex:pt ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasGeocode|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:edinburgh gmeow:hasGeocode ex:plusLoc ."
+msgstr "ex:edinburgh gmeow:hasGeocode ex:plusLoc ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasGeometry|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:edinburgh gmeow:hasGeometry ex:shape ."
+msgstr "ex:edinburgh gmeow:hasGeometry ex:shape ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasMetricKind|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:latentFrame gmeow:hasMetricKind gmeow:metricCosine ."
+msgstr "ex:latentFrame gmeow:hasMetricKind gmeow:metricCosine ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasNetworkAddress|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:standup gmeow:hasNetworkAddress ex:siteAddr ."
+msgstr "ex:standup gmeow:hasNetworkAddress ex:siteAddr ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasOccupancy|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:hall gmeow:hasOccupancy ex:occ ."
+msgstr "ex:hall gmeow:hasOccupancy ex:occ ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasPose|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:rover gmeow:hasPose ex:roverPose ."
+msgstr "ex:rover gmeow:hasPose ex:roverPose ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasPoseOrientation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:roverPose gmeow:hasPoseOrientation ex:ori ."
+msgstr "ex:roverPose gmeow:hasPoseOrientation ex:ori ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasPosePosition|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:roverPose gmeow:hasPosePosition ex:pos ."
+msgstr "ex:roverPose gmeow:hasPosePosition ex:pos ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasReferenceFrame|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:pos gmeow:hasReferenceFrame gmeow:referenceFrameWGS84 ."
+msgstr "ex:pos gmeow:hasReferenceFrame gmeow:referenceFrameWGS84 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasReferencePosition|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:icrsFrame gmeow:hasReferencePosition gmeow:refOriginBarycentric ."
+msgstr "ex:icrsFrame gmeow:hasReferencePosition gmeow:refOriginBarycentric ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasSequenceCoordinates|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:brca1 gmeow:hasSequenceCoordinates ex:brca1Coords ."
+msgstr "ex:brca1 gmeow:hasSequenceCoordinates ex:brca1Coords ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasSequenceFeature|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:chr7 gmeow:hasSequenceFeature ex:brca1 ."
+msgstr "ex:chr7 gmeow:hasSequenceFeature ex:brca1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasSpatialMeasurement|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:edinburgh gmeow:hasSpatialMeasurement ex:m ."
+msgstr "ex:edinburgh gmeow:hasSpatialMeasurement ex:m ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasTimeScale|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:icrsFrame gmeow:hasTimeScale ex:timeScaleTDB ."
+msgstr "ex:icrsFrame gmeow:hasTimeScale ex:timeScaleTDB ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasTrajectorySample|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:path gmeow:hasTrajectorySample ex:s1, ex:s2 ."
+msgstr "ex:path gmeow:hasTrajectorySample ex:s1, ex:s2 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasUtilization|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:hall gmeow:hasUtilization ex:util ."
+msgstr "ex:hall gmeow:hasUtilization ex:util ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/heading|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ori gmeow:heading 270.0 ."
+msgstr "ex:ori gmeow:heading 270.0 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/inReferenceAssembly|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:brca1Coords gmeow:inReferenceAssembly gmeow:referenceFrameGRCh38 ."
+msgstr "ex:brca1Coords gmeow:inReferenceAssembly gmeow:referenceFrameGRCh38 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/isHostedBy|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:siteGrid gmeow:isHostedBy ex:building ."
+msgstr "ex:siteGrid gmeow:isHostedBy ex:building ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/jurisdictionDeterminacy|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:jt gmeow:jurisdictionDeterminacy gmeow:determinacyDisputed ."
+msgstr "ex:jt gmeow:jurisdictionDeterminacy gmeow:determinacyDisputed ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/jurisdictionPlace|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:jt gmeow:jurisdictionPlace ex:crimea ."
+msgstr "ex:jt gmeow:jurisdictionPlace ex:crimea ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/jurisdictionPolity|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:jt gmeow:jurisdictionPolity ex:stateA ."
+msgstr "ex:jt gmeow:jurisdictionPolity ex:stateA ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/latitude|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:pt gmeow:latitude 55.95 ."
+msgstr "ex:pt gmeow:latitude 55.95 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/locatedAt|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lillith gmeow:locatedAt ex:office ."
+msgstr "ex:lillith gmeow:locatedAt ex:office ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/longitude|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:pt gmeow:longitude -3.19 ."
+msgstr "ex:pt gmeow:longitude -3.19 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mgrs|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:mgrsLoc gmeow:mgrs \"33TWN00020001\" ."
+msgstr "ex:mgrsLoc gmeow:mgrs \"33TWN00020001\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mileMarker|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:mmLoc gmeow:mileMarker \"42.3\" ."
+msgstr "ex:mmLoc gmeow:mileMarker \"42.3\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressFrame|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:siteAddr gmeow:networkAddressFrame gmeow:referenceFrameIPv4 ."
+msgstr "ex:siteAddr gmeow:networkAddressFrame gmeow:referenceFrameIPv4 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressType|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:siteAddr gmeow:networkAddressType gmeow:networkAddressTypeIPv4 ."
+msgstr "ex:siteAddr gmeow:networkAddressType gmeow:networkAddressTypeIPv4 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressValue|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:siteAddr gmeow:networkAddressValue \"192.0.2.1\" ."
+msgstr "ex:siteAddr gmeow:networkAddressValue \"192.0.2.1\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/occupancyOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:occ gmeow:occupancyOf ex:hall ."
+msgstr "ex:occ gmeow:occupancyOf ex:hall ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayAuthority|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ov gmeow:overlayAuthority ex:caa ."
+msgstr "ex:ov gmeow:overlayAuthority ex:caa ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayDesignator|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ov gmeow:overlayDesignator \"EGR313\" ."
+msgstr "ex:ov gmeow:overlayDesignator \"EGR313\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayDeterminacy|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ov gmeow:overlayDeterminacy gmeow:determinacyVague ."
+msgstr "ex:ov gmeow:overlayDeterminacy gmeow:determinacyVague ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayLowerBound|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ov gmeow:overlayLowerBound ex:fl100 ."
+msgstr "ex:ov gmeow:overlayLowerBound ex:fl100 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayPlace|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ov gmeow:overlayPlace ex:zoneArea ."
+msgstr "ex:ov gmeow:overlayPlace ex:zoneArea ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayRegulation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ov gmeow:overlayRegulation ex:rights ."
+msgstr "ex:ov gmeow:overlayRegulation ex:rights ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayType|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ov gmeow:overlayType gmeow:overlayTypeProtectedArea ."
+msgstr "ex:ov gmeow:overlayType gmeow:overlayTypeProtectedArea ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayUpperBound|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ov gmeow:overlayUpperBound ex:fl200 ."
+msgstr "ex:ov gmeow:overlayUpperBound ex:fl200 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/parentFrame|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:referenceFrameIPv4 gmeow:parentFrame gmeow:referenceFrameInternet ."
+msgstr "gmeow:referenceFrameIPv4 gmeow:parentFrame gmeow:referenceFrameInternet ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/physicalPlace|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:disk gmeow:physicalPlace ex:serverRoom ."
+msgstr "ex:disk gmeow:physicalPlace ex:serverRoom ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitch|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ori gmeow:pitch 0.0 ; gmeow:eulerOrder \"ZYX\" ."
+msgstr "ex:ori gmeow:pitch 0.0 ; gmeow:eulerOrder \"ZYX\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeDeterminacy|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:edinburgh gmeow:placeDeterminacy gmeow:determinacyCrisp ."
+msgstr "ex:edinburgh gmeow:placeDeterminacy gmeow:determinacyCrisp ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeType|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:edinburgh gmeow:placeType gmeow:placeTypeCity, gmeow:placeTypeAdministrativeArea ."
+msgstr "ex:edinburgh gmeow:placeType gmeow:placeTypeCity, gmeow:placeTypeAdministrativeArea ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/plusCode|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:plusLoc gmeow:plusCode \"9F4W9C8C+W4\" ."
+msgstr "ex:plusLoc gmeow:plusCode \"9F4W9C8C+W4\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/poseFrame|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:roverPose gmeow:poseFrame ex:siteGrid ."
+msgstr "ex:roverPose gmeow:poseFrame ex:siteGrid ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/proximity|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:a gmeow:proximity ex:dist ."
+msgstr "ex:a gmeow:proximity ex:dist ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/proximityTo|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:dist gmeow:proximityTo ex:b ."
+msgstr "ex:dist gmeow:proximityTo ex:b ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/quaternionW|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ori gmeow:quaternionW 1.0 ."
+msgstr "ex:ori gmeow:quaternionW 1.0 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/quaternionX|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ori gmeow:quaternionX 0.0 ."
+msgstr "ex:ori gmeow:quaternionX 0.0 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/quaternionY|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ori gmeow:quaternionY 0.0 ."
+msgstr "ex:ori gmeow:quaternionY 0.0 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/quaternionZ|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ori gmeow:quaternionZ 0.0 ."
+msgstr "ex:ori gmeow:quaternionZ 0.0 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8dc|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:a gmeow:rcc8dc ex:b ."
+msgstr "ex:a gmeow:rcc8dc ex:b ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8ec|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:a gmeow:rcc8ec ex:b ."
+msgstr "ex:a gmeow:rcc8ec ex:b ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8eq|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:a gmeow:rcc8eq ex:b ."
+msgstr "ex:a gmeow:rcc8eq ex:b ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8ntpp|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:a gmeow:rcc8ntpp ex:b ."
+msgstr "ex:a gmeow:rcc8ntpp ex:b ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8ntppi|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:b gmeow:rcc8ntppi ex:a ."
+msgstr "ex:b gmeow:rcc8ntppi ex:a ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8po|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:a gmeow:rcc8po ex:b ."
+msgstr "ex:a gmeow:rcc8po ex:b ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8tpp|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:a gmeow:rcc8tpp ex:b ."
+msgstr "ex:a gmeow:rcc8tpp ex:b ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8tppi|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:b gmeow:rcc8tppi ex:a ."
+msgstr "ex:b gmeow:rcc8tppi ex:a ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceAuthority|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:cr gmeow:referenceAuthority ex:landRegistry ."
+msgstr "ex:cr gmeow:referenceAuthority ex:landRegistry ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceJurisdiction|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:cr gmeow:referenceJurisdiction ex:ontario ."
+msgstr "ex:cr gmeow:referenceJurisdiction ex:ontario ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceType|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:cr gmeow:referenceType gmeow:referenceTypeFolio ."
+msgstr "ex:cr gmeow:referenceType gmeow:referenceTypeFolio ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceValue|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:cr gmeow:referenceValue \"Folio 67890\" ."
+msgstr "ex:cr gmeow:referenceValue \"Folio 67890\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requiresHost|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:referenceFrameRobotArm6DOF gmeow:requiresHost true ."
+msgstr "gmeow:referenceFrameRobotArm6DOF gmeow:requiresHost true ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rightAscension|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:vegaCoords gmeow:rightAscension 279.23 ."
+msgstr "ex:vegaCoords gmeow:rightAscension 279.23 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/roll|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ori gmeow:roll 0.0 ; gmeow:eulerOrder \"ZYX\" ."
+msgstr "ex:ori gmeow:roll 0.0 ; gmeow:eulerOrder \"ZYX\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceEnd|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:brca1Coords gmeow:sequenceEnd 43125483 ."
+msgstr "ex:brca1Coords gmeow:sequenceEnd 43125483 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceFeatureType|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:brca1 gmeow:sequenceFeatureType gmeow:sequenceFeatureTypeGene ."
+msgstr "ex:brca1 gmeow:sequenceFeatureType gmeow:sequenceFeatureTypeGene ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceStart|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:brca1Coords gmeow:sequenceStart 43044295 ."
+msgstr "ex:brca1Coords gmeow:sequenceStart 43044295 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceStrand|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:brca1Coords gmeow:sequenceStrand gmeow:strandForward ."
+msgstr "ex:brca1Coords gmeow:sequenceStrand gmeow:strandForward ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/spatialCoverage|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:work gmeow:spatialCoverage ex:scotland ."
+msgstr "ex:work gmeow:spatialCoverage ex:scotland ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/spatialMeasurementOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:m gmeow:spatialMeasurementOf ex:edinburgh ."
+msgstr "ex:m gmeow:spatialMeasurementOf ex:edinburgh ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/spatiallyConnectsTo|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:stationA gmeow:spatiallyConnectsTo ex:stationB ."
+msgstr "ex:stationA gmeow:spatiallyConnectsTo ex:stationB ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateAtInstant|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:s1 gmeow:stateAtInstant ex:t1 ."
+msgstr "ex:s1 gmeow:stateAtInstant ex:t1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateDuringInterval|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:s1 gmeow:stateDuringInterval ex:interval ."
+msgstr "ex:s1 gmeow:stateDuringInterval ex:interval ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateHasAngularVelocity|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:s1 gmeow:stateHasAngularVelocity ex:omega ."
+msgstr "ex:s1 gmeow:stateHasAngularVelocity ex:omega ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateHasVelocity|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:s1 gmeow:stateHasVelocity ex:vel ."
+msgstr "ex:s1 gmeow:stateHasVelocity ex:vel ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:s1 gmeow:stateOf ex:rover ."
+msgstr "ex:s1 gmeow:stateOf ex:rover ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateReferenceFrame|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:s1 gmeow:stateReferenceFrame ex:siteGrid ."
+msgstr "ex:s1 gmeow:stateReferenceFrame ex:siteGrid ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storageMedium|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:bucket gmeow:storageMedium gmeow:storageMediumObjectStore ."
+msgstr "ex:bucket gmeow:storageMedium gmeow:storageMediumObjectStore ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storagePath|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:bucket gmeow:storagePath \"s3://corpus/2026/\" ."
+msgstr "ex:bucket gmeow:storagePath \"s3://corpus/2026/\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storageService|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:bucket gmeow:storageService \"AWS S3\" ."
+msgstr "ex:bucket gmeow:storageService \"AWS S3\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storedIn|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:report gmeow:storedIn ex:bucket ."
+msgstr "ex:report gmeow:storedIn ex:bucket ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureDeterminacy|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lt gmeow:tenureDeterminacy gmeow:determinacyDisputed ."
+msgstr "ex:lt gmeow:tenureDeterminacy gmeow:determinacyDisputed ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureParty|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lt gmeow:tenureParty ex:owner ."
+msgstr "ex:lt gmeow:tenureParty ex:owner ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenurePlace|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lt gmeow:tenurePlace ex:parcel42 ."
+msgstr "ex:lt gmeow:tenurePlace ex:parcel42 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureRights|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lt gmeow:tenureRights ex:rights ."
+msgstr "ex:lt gmeow:tenureRights ex:rights ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureType|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lt gmeow:tenureType gmeow:tenureTypeLeasehold ."
+msgstr "ex:lt gmeow:tenureType gmeow:tenureTypeLeasehold ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/timezone|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:edinburgh gmeow:timezone \"Europe/London\" ."
+msgstr "ex:edinburgh gmeow:timezone \"Europe/London\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/trajectoryOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:path gmeow:trajectoryOf ex:rover ."
+msgstr "ex:path gmeow:trajectoryOf ex:rover ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/trajectoryReferenceFrame|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:path gmeow:trajectoryReferenceFrame ex:siteGrid ."
+msgstr "ex:path gmeow:trajectoryReferenceFrame ex:siteGrid ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/transformsTo|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:referenceFrameFK5 gmeow:transformsTo gmeow:referenceFrameICRS ."
+msgstr "gmeow:referenceFrameFK5 gmeow:transformsTo gmeow:referenceFrameICRS ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/unLocode|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:locodeLoc gmeow:unLocode \"GBLHR\" ."
+msgstr "ex:locodeLoc gmeow:unLocode \"GBLHR\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/utilizationOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:util gmeow:utilizationOf ex:hall ."
+msgstr "ex:util gmeow:utilizationOf ex:hall ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/virtualLocationType|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:standup gmeow:virtualLocationType gmeow:virtualLocationTypeVideoConference ."
+msgstr "ex:standup gmeow:virtualLocationType gmeow:virtualLocationTypeVideoConference ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/virtualPlatform|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:standup gmeow:virtualPlatform \"Zoom\" ."
+msgstr "ex:standup gmeow:virtualPlatform \"Zoom\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/what3words|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:w3wLoc gmeow:what3words \"filled.county.limes\" ."
+msgstr "ex:w3wLoc gmeow:what3words \"filled.county.limes\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/yaw|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ori gmeow:yaw 90.0 ; gmeow:eulerOrder \"ZYX\" ."
+msgstr "ex:ori gmeow:yaw 90.0 ; gmeow:eulerOrder \"ZYX\" ."
