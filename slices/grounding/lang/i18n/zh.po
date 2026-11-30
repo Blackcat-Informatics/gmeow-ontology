@@ -3379,3 +3379,243 @@ msgstr "特征值"
 msgctxt "https://blackcatinformatics.ca/lang/featureLayer|rdfs:label"
 msgid "feature layer"
 msgstr "特征层"
+
+msgctxt "https://blackcatinformatics.ca/lang/compositionLevel|rdfs:label"
+msgid "composition level"
+msgstr "组合层级"
+
+msgctxt "https://blackcatinformatics.ca/lang/formSlot|rdfs:label"
+msgid "form slot"
+msgstr "形式槽位"
+
+msgctxt "https://blackcatinformatics.ca/lang/slotIndex|rdfs:label"
+msgid "slot index"
+msgstr "槽位索引"
+
+msgctxt "https://blackcatinformatics.ca/lang/slotForm|rdfs:label"
+msgid "slot form"
+msgstr "槽位形式"
+
+msgctxt "https://blackcatinformatics.ca/lang/slotRole|rdfs:label"
+msgid "slot role"
+msgstr "槽位角色"
+
+msgctxt "https://blackcatinformatics.ca/lang/dependencyRelation|rdfs:label"
+msgid "dependency relation"
+msgstr "依存关系"
+
+msgctxt "https://blackcatinformatics.ca/lang/dependsOn|rdfs:label"
+msgid "depends on"
+msgstr "依存于"
+
+msgctxt "https://blackcatinformatics.ca/lang/inAnalysis|rdfs:label"
+msgid "in analysis"
+msgstr "所属分析"
+
+msgctxt "https://blackcatinformatics.ca/lang/formHead|rdfs:label"
+msgid "form head"
+msgstr "形式中心语"
+
+msgctxt "https://blackcatinformatics.ca/lang/licensedBy|rdfs:label"
+msgid "licensed by"
+msgstr "由其许可"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnwiredFlagshipScenario|rdfs:label"
+msgid "Unwired Flagship Scenario"
+msgstr "未接通的旗舰场景"
+
+msgctxt "https://blackcatinformatics.ca/lang/Sense|rdfs:label"
+msgid "Sense"
+msgstr "词义"
+
+msgctxt "https://blackcatinformatics.ca/lang/LexicalConcept|rdfs:label"
+msgid "Lexical Concept"
+msgstr "词汇概念"
+
+msgctxt "https://blackcatinformatics.ca/lang/DenotationKind|rdfs:label"
+msgid "Denotation Kind"
+msgstr "指称类型"
+
+msgctxt "https://blackcatinformatics.ca/lang/Intension|rdfs:label"
+msgid "Intension"
+msgstr "内涵"
+
+msgctxt "https://blackcatinformatics.ca/lang/IndexicalAnchor|rdfs:label"
+msgid "Indexical Anchor"
+msgstr "指示锚点"
+
+msgctxt "https://blackcatinformatics.ca/lang/IndexicalAnchorKind|rdfs:label"
+msgid "Indexical Anchor Kind"
+msgstr "指示锚点类型"
+
+msgctxt "https://blackcatinformatics.ca/lang/DiscourseReferent|rdfs:label"
+msgid "Discourse Referent"
+msgstr "话语指称对象"
+
+msgctxt "https://blackcatinformatics.ca/lang/CommunicativeAct|rdfs:label"
+msgid "Communicative Act"
+msgstr "交际行为"
+
+msgctxt "https://blackcatinformatics.ca/lang/CommunicativeForce|rdfs:label"
+msgid "Communicative Force"
+msgstr "交际力"
+
+msgctxt "https://blackcatinformatics.ca/lang/SenseRelation|rdfs:label"
+msgid "Sense Relation"
+msgstr "词义关系"
+
+msgctxt "https://blackcatinformatics.ca/lang/SenseRelationKind|rdfs:label"
+msgid "Sense Relation Kind"
+msgstr "词义关系类型"
+
+msgctxt "https://blackcatinformatics.ca/lang/CompositionRule|rdfs:label"
+msgid "Composition Rule"
+msgstr "组合规则"
+
+msgctxt "https://blackcatinformatics.ca/lang/FregeDisjointnessAxiom|rdfs:label"
+msgid "Frege-triangle disjointness axiom"
+msgstr "弗雷格三角不相交公理"
+
+msgctxt "https://blackcatinformatics.ca/lang/ActObservationDisjointnessAxiom|rdfs:label"
+msgid "interpretation-act and observation disjointness axiom"
+msgstr "解释行为与观察不相交公理"
+
+msgctxt "https://blackcatinformatics.ca/lang/denotesEntity|rdfs:label"
+msgid "denotes entity"
+msgstr "指称实体"
+
+msgctxt "https://blackcatinformatics.ca/lang/denotesClass|rdfs:label"
+msgid "denotes class"
+msgstr "指称类"
+
+msgctxt "https://blackcatinformatics.ca/lang/denotesLogicFormula|rdfs:label"
+msgid "denotes logic formula"
+msgstr "指称逻辑公式"
+
+msgctxt "https://blackcatinformatics.ca/lang/denotesLogicTerm|rdfs:label"
+msgid "denotes logic term"
+msgstr "指称逻辑项"
+
+msgctxt "https://blackcatinformatics.ca/lang/denotesLogicType|rdfs:label"
+msgid "denotes logic type"
+msgstr "指称逻辑类型"
+
+msgctxt "https://blackcatinformatics.ca/lang/denotesByDescription|rdfs:label"
+msgid "denotes by description"
+msgstr "通过描述指称"
+
+msgctxt "https://blackcatinformatics.ca/lang/denotesQuery|rdfs:label"
+msgid "denotes query"
+msgstr "指称查询"
+
+msgctxt "https://blackcatinformatics.ca/lang/hypernymy|rdfs:label"
+msgid "hypernymy"
+msgstr "上位关系"
+
+msgctxt "https://blackcatinformatics.ca/lang/hyponymy|rdfs:label"
+msgid "hyponymy"
+msgstr "下位关系"
+
+msgctxt "https://blackcatinformatics.ca/lang/personDeixis|rdfs:label"
+msgid "person deixis"
+msgstr "人称指示"
+
+msgctxt "https://blackcatinformatics.ca/lang/timeDeixis|rdfs:label"
+msgid "time deixis"
+msgstr "时间指示"
+
+msgctxt "https://blackcatinformatics.ca/lang/placeDeixis|rdfs:label"
+msgid "place deixis"
+msgstr "处所指示"
+
+msgctxt "https://blackcatinformatics.ca/lang/discourseDeixis|rdfs:label"
+msgid "discourse deixis"
+msgstr "话语指示"
+
+msgctxt "https://blackcatinformatics.ca/lang/socialDeixis|rdfs:label"
+msgid "social deixis"
+msgstr "社会指示"
+
+msgctxt "https://blackcatinformatics.ca/lang/assertForce|rdfs:label"
+msgid "assert"
+msgstr "断言"
+
+msgctxt "https://blackcatinformatics.ca/lang/askForce|rdfs:label"
+msgid "ask"
+msgstr "询问"
+
+msgctxt "https://blackcatinformatics.ca/lang/orderForce|rdfs:label"
+msgid "order"
+msgstr "命令"
+
+msgctxt "https://blackcatinformatics.ca/lang/promiseForce|rdfs:label"
+msgid "promise"
+msgstr "承诺"
+
+msgctxt "https://blackcatinformatics.ca/lang/defineForce|rdfs:label"
+msgid "define"
+msgstr "定义"
+
+msgctxt "https://blackcatinformatics.ca/lang/FregeConflation|rdfs:label"
+msgid "Frege Conflation"
+msgstr "弗雷格混淆"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnderspecifiedDenotation|rdfs:label"
+msgid "Underspecified Denotation"
+msgstr "指称欠明确"
+
+msgctxt "https://blackcatinformatics.ca/lang/SurfaceLevelDenotation|rdfs:label"
+msgid "Surface-Level Denotation"
+msgstr "表层指称"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnroutedAmbiguousDenotation|rdfs:label"
+msgid "Unrouted Ambiguous Denotation"
+msgstr "未路由的歧义指称"
+
+msgctxt "https://blackcatinformatics.ca/lang/DenotationKindMismatch|rdfs:label"
+msgid "Denotation Kind Mismatch"
+msgstr "指称类型不匹配"
+
+msgctxt "https://blackcatinformatics.ca/lang/ActObservationConflation|rdfs:label"
+msgid "Act–Observation Conflation"
+msgstr "行为与观察混淆"
+
+msgctxt "https://blackcatinformatics.ca/lang/UngroundedReadingClaim|rdfs:label"
+msgid "Ungrounded Reading Claim"
+msgstr "无依据的解读主张"
+
+msgctxt "https://blackcatinformatics.ca/lang/SilentDisambiguation|rdfs:label"
+msgid "Silent Disambiguation"
+msgstr "静默消歧"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnanchoredIndexical|rdfs:label"
+msgid "Unanchored Indexical"
+msgstr "未锚定的指示词"
+
+msgctxt "https://blackcatinformatics.ca/lang/ConfidenceAsProbability|rdfs:label"
+msgid "Confidence As Probability"
+msgstr "将置信度当作概率"
+
+msgctxt "https://blackcatinformatics.ca/lang/UndeclaredLoweringStage|rdfs:label"
+msgid "Undeclared Lowering Stage"
+msgstr "未声明的降级阶段"
+
+msgctxt "https://blackcatinformatics.ca/lang/senseOf|rdfs:label"
+msgid "sense of"
+msgstr "词义所属"
+
+msgctxt "https://blackcatinformatics.ca/lang/evokes|rdfs:label"
+msgid "evokes"
+msgstr "唤起"
+
+msgctxt "https://blackcatinformatics.ca/lang/relatesSense|rdfs:label"
+msgid "relates sense"
+msgstr "关联词义"
+
+msgctxt "https://blackcatinformatics.ca/lang/senseRelationKind|rdfs:label"
+msgid "sense relation kind"
+msgstr "词义关系类型"
+
+msgctxt "https://blackcatinformatics.ca/lang/denotedForm|rdfs:label"
+msgid "denoted form"
+msgstr "被指称形式"
