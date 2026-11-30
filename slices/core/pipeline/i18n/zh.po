@@ -3152,3 +3152,47 @@ msgstr "在规范载体上断言 gmeow:executesStage 是函数性的：一个 gm
 msgctxt "https://blackcatinformatics.ca/gmeow/receiptOfExecutionFunctionality|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Asserts on the canonical carrier that gmeow:receiptOfExecution is functional: a gmeow:StageReceipt records exactly one gmeow:StageExecution — the single occurrence whose product it content-addresses, so a receipt bound to two executions is two receipts, not one. This record is not a definition of the term and never a shape: the obligation is reasoned from the record, not restated elsewhere."
 msgstr "在规范载体上断言 gmeow:receiptOfExecution 是函数性的：一个 gmeow:StageReceipt 恰好记录一个 gmeow:StageExecution——即其按内容寻址产物所对应的那唯一出现，因此绑定到两个执行的回执是两个回执，而不是一个。该记录既不是该术语的定义，也绝不是形状：该义务从记录中推理得出，而不在别处重述。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-verify-attestation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this stage evaluates the embedded reasoned bad-example battery against the one upstream native reasoning result and emits its bounded attestation. It does not construct, replace, or weaken that reasoning result."
+msgstr "范围：该阶段将内嵌的已推理反例套件针对唯一的上游原生推理结果求值，并发出其有界证明。它不构造、不替换，也不削弱该推理结果。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-archive-blobs|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this stage covers the FOLD of the eleven by-reference TAR archives onto its own product's blob-representation lanes, and nothing else. It does not render any member — every generated member arrives from its producing leaf's in-memory product, so rendering one here would be a second producer of those bytes — it does not train or pin dictionaries and does not seal envelopes (gmeow:stage-medium-dictionaries and gmeow:stage-gts-sink own those), and it does not write gmeow.gts: the terminal READS these archives rather than re-folding them."
+msgstr "范围：该阶段仅涵盖把十一个按引用 TAR 归档折叠到其自身产物的 blob 表示通道上这一工作，此外别无其他。它不渲染任何成员——每个已生成成员都来自其生产叶子的内存产物，在此渲染即会成为这些字节的第二个生产者——它不训练也不固定字典，不封存信封（那些由 gmeow:stage-medium-dictionaries 和 gmeow:stage-gts-sink 负责），也不写入 gmeow.gts：终端读取这些归档，而不是重新折叠它们。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-medium-dictionaries|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this stage covers TRAINING and MEASURING the declared dictionaries into the graph/medium-registry named graph — what the shipped dictionaries ARE. It does not decide which payload rep uses which dictionary (that is authored on gmeow:PayloadSchema, never derived here), it does not pin them into the shipped segment header or seal a gmeow:MediumEnvelope (gmeow:stage-gts-sink does both), and it does not price them: whether a dictionary pays for itself is measured at the terminal into graph/medium-measurement, because only there does the whole emitted frame set exist."
+msgstr "范围：该阶段涵盖把已声明的字典训练并测量到 graph/medium-registry 命名图中——即所发布字典“是”什么。它不决定哪个载荷表示使用哪个字典（那由 gmeow:PayloadSchema 手写决定，此处绝不推导），不把它们固定进所发布的段头，也不封存 gmeow:MediumEnvelope（那两件事由 gmeow:stage-gts-sink 完成），同时也不为它们计价：字典是否值回成本，是在终端被测量并写入 graph/medium-measurement 的，因为只有在那里才存在完整的已发出帧集合。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StageOutputFamily|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: output selection for a declared pipeline stage. A runtime projection can still be required by a generated stage; the two profile values do not close this class globally."
+msgstr "范围：为已声明流水线阶段选择输出。某个生成阶段仍可能需要运行时投影；两个轮廓值并不在全局上关闭这一类别。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageOutputFamily|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: the declared output selection role of one stage, separate from its cache disposition, dependencies and execution outcome."
+msgstr "范围：某个阶段已声明的输出选择角色，有别于其缓存处置、依赖和执行结果。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/outputGenerated|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: selection of generated output roots, including internal work in that family. This value does not assert that every member writes a file."
+msgstr "范围：生成输出根的选择，包括该家族内部的工作。该取值并不断言每个成员都会写出一个文件。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/outputRuntimeProjection|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: direct runtime projection roots. The current independent runtime exporters are omitted from committed selection because no generated root needs them."
+msgstr "范围：直接的运行时投影根。当前独立的运行时导出器未被纳入已提交的选择，因为没有生成根需要它们。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StageCacheDisposition|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this closed value class classifies how one deterministic stage output is materialized between runs. It does not classify correctness, completion, or feature selection."
+msgstr "范围：该封闭值类别对一个确定性阶段输出在各次运行之间如何物化进行分类。它不对正确性、完成情况或功能选择进行分类。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageCacheDisposition|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property records only the persistence policy for a declared pipeline stage's exact output contribution; execution outcome remains on gmeow:stageDisposition."
+msgstr "范围：该属性仅记录已声明流水线阶段确切输出贡献的持久化策略；执行结果仍保留在 gmeow:stageDisposition 上。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/executesStageFunctionality|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this record carries ONE integrity obligation about gmeow:executesStage and nothing else. It is not a definition of the term (that lives on the term itself), not a shape, and not a second place to state its meaning — retire the record rather than broaden it."
+msgstr "范围：该记录仅承载关于 gmeow:executesStage 的“一项”完整性义务，别无其他。它既不是该术语的定义（定义位于术语本身），也不是形状，更不是陈述其含义的第二个位置——应撤回该记录，而不是扩大它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptOfExecutionFunctionality|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this record carries ONE integrity obligation about gmeow:receiptOfExecution and nothing else. It is not a definition of the term (that lives on the term itself), not a shape, and not a second place to state its meaning — retire the record rather than broaden it."
+msgstr "范围：该记录仅承载关于 gmeow:receiptOfExecution 的“一项”完整性义务，别无其他。它既不是该术语的定义（定义位于术语本身），也不是形状，更不是陈述其含义的第二个位置——应撤回该记录，而不是扩大它。"
