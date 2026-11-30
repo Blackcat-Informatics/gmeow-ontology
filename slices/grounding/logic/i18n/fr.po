@@ -24662,3 +24662,115 @@ msgstr "Lisez les sortals offerts depuis besSortalCandidateForall, comparez-les 
 msgctxt "https://blackcatinformatics.ca/logic/WemiChainAbductiveSchema|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Match the Item guard, check gmeow:exemplifies in the supplied graph, and review the suggested manifestation target before asserting the link."
 msgstr "Vérifiez la garde de type Item, contrôlez gmeow:exemplifies dans le graphe fourni, et examinez la cible de manifestation suggérée avant d'affirmer le lien."
+
+msgctxt "https://blackcatinformatics.ca/logic/AbductiveSchema|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare constructive repair advice for a subject whose modeled structure leaves a named completeness condition unsatisfied."
+msgstr "Utiliser pour déclarer un conseil de réparation constructif pour un sujet dont la structure modélisée laisse insatisfaite une condition de complétude nommée."
+
+msgctxt "https://blackcatinformatics.ca/logic/AbductiveRepairStrategy|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to classify the supported way a schema derives additions from its completeness structure."
+msgstr "Utiliser pour classer la manière prise en charge dont un schéma dérive des ajouts à partir de sa structure de complétude."
+
+msgctxt "https://blackcatinformatics.ca/logic/StrategyRelatumCompletion|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when each absent participant or goal relation is a separately actionable addition to a relator."
+msgstr "Utiliser lorsque chaque relation de participant ou de but absente est un ajout séparément exploitable à un relateur."
+
+msgctxt "https://blackcatinformatics.ca/logic/StrategyChainCompletion|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to suggest the missing relation that connects an otherwise detached subject to its declared realization chain."
+msgstr "Utiliser pour suggérer la relation manquante qui relie un sujet par ailleurs détaché à sa chaîne de réalisation déclarée."
+
+msgctxt "https://blackcatinformatics.ca/logic/StrategySortalSpecialization|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to offer a more specific top-sortal type when the subject's supplied assertions discriminate among the schema's candidates."
+msgstr "Utiliser pour proposer un type sortal supérieur plus spécifique lorsque les assertions fournies pour le sujet permettent de discriminer entre les candidats du schéma."
+
+msgctxt "https://blackcatinformatics.ca/logic/StrategyFrameDeclaration|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a schema's completeness condition requires an absent frame relation on an expression or unit-bearing value."
+msgstr "Utiliser lorsque la condition de complétude d’un schéma exige une relation de référentiel absente sur une expression ou une valeur porteuse d’unité."
+
+msgctxt "https://blackcatinformatics.ca/logic/repairsDiscipline|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record which modeling discipline a constructive repair schema addresses."
+msgstr "Utiliser pour consigner la discipline de modélisation qu’aborde un schéma de réparation constructif."
+
+msgctxt "https://blackcatinformatics.ca/logic/repairStrategy|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on a schema to select the supported candidate-derivation mechanism appropriate to its declared completeness structure."
+msgstr "Utiliser sur un schéma pour choisir le mécanisme de dérivation de candidats pris en charge qui convient à sa structure de complétude déclarée."
+
+msgctxt "https://blackcatinformatics.ca/logic/completenessFormula|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to attach a schema-owned formula describing the condition that the modeled subject should satisfy after repair."
+msgstr "Utiliser pour rattacher une formule propre au schéma décrivant la condition que le sujet modélisé devrait satisfaire après réparation."
+
+msgctxt "https://blackcatinformatics.ca/logic/RelatorMediationAbductiveSchema|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to advise which declared participant or goal relation is missing from a commitment individual."
+msgstr "Utiliser pour indiquer quelle relation de participant ou de but déclarée manque à un individu d’engagement."
+
+msgctxt "https://blackcatinformatics.ca/logic/ReferenceFrameAbductiveSchema|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for an expression individual whose realizing language or notation is left without a declared reference frame."
+msgstr "Utiliser pour un individu d’expression dont la langue ou la notation de réalisation reste sans référentiel déclaré."
+
+msgctxt "https://blackcatinformatics.ca/logic/MeasurementFrameAbductiveSchema|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a subject carries a unit but leaves the measurement's reference frame undeclared."
+msgstr "Utiliser lorsqu’un sujet porte une unité mais laisse le référentiel de la mesure non déclaré."
+
+msgctxt "https://blackcatinformatics.ca/logic/BareEntitySortalAbductiveSchema|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to offer discriminating top-sortal specializations for an under-specified entity individual."
+msgstr "Utiliser pour proposer des spécialisations sortales supérieures discriminantes pour un individu d’entité sous-spécifié."
+
+msgctxt "https://blackcatinformatics.ca/logic/WemiChainAbductiveSchema|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to identify an item individual missing the manifestation link required by its realization-chain target."
+msgstr "Utiliser pour repérer un individu d’item auquel manque le lien de manifestation exigé par la cible de sa chaîne de réalisation."
+
+msgctxt "https://blackcatinformatics.ca/logic/AbductiveSchema|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating a repair suggestion as an asserted fact, an authorization to edit, or a constraint that rejects the live graph."
+msgstr "Ne pas traiter une suggestion de réparation comme un fait affirmé, une autorisation de modifier ou une contrainte qui rejette le graphe vivant."
+
+msgctxt "https://blackcatinformatics.ca/logic/AbductiveRepairStrategy|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inventing a strategy value and assuming that naming it implements a new repair mechanism."
+msgstr "Ne pas inventer une valeur de stratégie en supposant que la nommer implémente un nouveau mécanisme de réparation."
+
+msgctxt "https://blackcatinformatics.ca/logic/StrategyRelatumCompletion|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid presenting one missing-relatum suggestion as proof that every other required relatum is already present."
+msgstr "Ne pas présenter une suggestion de relatum manquant comme la preuve que tous les autres relata requis sont déjà présents."
+
+msgctxt "https://blackcatinformatics.ca/logic/StrategyChainCompletion|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating a suggested chain link as reconstruction of every upstream work, expression, and manifestation."
+msgstr "Ne pas traiter un lien de chaîne suggéré comme la reconstruction de chaque œuvre, expression et manifestation en amont."
+
+msgctxt "https://blackcatinformatics.ca/logic/StrategySortalSpecialization|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid interpreting silence as proof that a bare entity already has an adequate sortal; a wholly unconstrained candidate menu is suppressed."
+msgstr "Ne pas interpréter le silence comme la preuve qu’une entité nue possède déjà un sortal adéquat ; un menu de candidats entièrement non contraint est supprimé."
+
+msgctxt "https://blackcatinformatics.ca/logic/StrategyFrameDeclaration|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid assuming that a fresh proposed frame witness establishes a language, notation, calibration, or coordinate system."
+msgstr "Ne pas supposer qu’un témoin de référentiel proposé établit une langue, une notation, un étalonnage ou un système de coordonnées."
+
+msgctxt "https://blackcatinformatics.ca/logic/repairsDiscipline|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid following this provenance link as a substitute for the schema's completeness formula or assuming the linked discipline has an integrity formula."
+msgstr "Ne pas suivre ce lien de provenance comme substitut de la formule de complétude du schéma, ni supposer que la discipline liée possède une formule d’intégrité."
+
+msgctxt "https://blackcatinformatics.ca/logic/repairStrategy|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reading the strategy link as the repair itself or as an instruction to assert every possible candidate."
+msgstr "Ne pas lire le lien de stratégie comme la réparation elle-même ni comme une instruction d’affirmer tous les candidats possibles."
+
+msgctxt "https://blackcatinformatics.ca/logic/completenessFormula|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting the formula as a live-model axiom or confusing satisfaction of one repaired conjunct with satisfaction of an entire multi-part target."
+msgstr "Ne pas affirmer la formule comme axiome du modèle vivant ni confondre la satisfaction d’un conjoint réparé avec celle d’une cible entière à plusieurs parties."
+
+msgctxt "https://blackcatinformatics.ca/logic/RelatorMediationAbductiveSchema|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid collapsing several missing relata into one suggestion whose warrant would imply that the whole commitment is complete."
+msgstr "Ne pas fondre plusieurs relata manquants en une seule suggestion dont la justification laisserait entendre que tout l’engagement est complet."
+
+msgctxt "https://blackcatinformatics.ca/logic/ReferenceFrameAbductiveSchema|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using this expression schema to infer a measurement frame merely because a numeric value is present."
+msgstr "Ne pas utiliser ce schéma d’expression pour inférer un référentiel de mesure du simple fait qu’une valeur numérique est présente."
+
+msgctxt "https://blackcatinformatics.ca/logic/MeasurementFrameAbductiveSchema|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid limiting the schema to a particular measurement class or treating the unit alone as a complete frame declaration."
+msgstr "Ne pas limiter le schéma à une classe de mesure particulière ni traiter l’unité seule comme une déclaration de référentiel complète."
+
+msgctxt "https://blackcatinformatics.ca/logic/BareEntitySortalAbductiveSchema|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid replacing the general bare-entity advice guard with this schema's finite candidate list; the two serve different coverage requirements."
+msgstr "Ne pas remplacer la garde générale de conseil pour entité nue par la liste finie de candidats de ce schéma ; les deux répondent à des exigences de couverture différentes."
+
+msgctxt "https://blackcatinformatics.ca/logic/WemiChainAbductiveSchema|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating the candidate manifestation witness as a catalogued edition or claiming that one link completes every WEMI level."
+msgstr "Ne pas traiter le témoin de manifestation candidat comme une édition cataloguée, ni prétendre qu’un seul lien complète tous les niveaux WEMI."
