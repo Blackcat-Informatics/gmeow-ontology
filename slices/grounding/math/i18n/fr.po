@@ -18689,7 +18689,7 @@ msgstr "un opérande homogène porte une dimension"
 
 msgctxt "https://blackcatinformatics.ca/math/IntegrandDimensionedConstraint|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Dimensional integral's integrand carries a dimension"
-msgstr "L’intégrande d’une intégrale dimensionnelle porte une dimension"
+msgstr "L’intégrande de l’intégrale dimensionnelle porte une dimension"
 
 msgctxt "https://blackcatinformatics.ca/math/integrandDimensionedLaw|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "a dimensional integral's integrand carries a dimension"
@@ -18697,7 +18697,7 @@ msgstr "l’intégrande d’une intégrale dimensionnelle porte une dimension"
 
 msgctxt "https://blackcatinformatics.ca/math/WithRespectToDimensionedConstraint|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Dimensional integral's measure carries a dimension"
-msgstr "La mesure d’une intégrale dimensionnelle porte une dimension"
+msgstr "La mesure de l’intégrale dimensionnelle porte une dimension"
 
 msgctxt "https://blackcatinformatics.ca/math/withRespectToDimensionedLaw|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "a dimensional integral's measure carries a dimension"

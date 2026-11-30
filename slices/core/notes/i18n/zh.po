@@ -645,7 +645,7 @@ msgstr "书签标记"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/motivationCommenting|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "commenting"
-msgstr "评论"
+msgstr "添加评论"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/motivationDescribing|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "describing"
@@ -653,7 +653,7 @@ msgstr "描述"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/motivationHighlighting|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "highlighting"
-msgstr "高亮"
+msgstr "添加高亮"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/motivationLinking|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "linking"

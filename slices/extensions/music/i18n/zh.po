@@ -3283,7 +3283,7 @@ msgstr "约束文本"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/controlPointOfTrajectory|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "control point of trajectory"
-msgstr "轨迹控制点"
+msgstr "控制点所属轨迹"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/controlPointOrder|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "control point order"
@@ -3815,7 +3815,7 @@ msgstr "算法式"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/generativeProcessKindPhasing|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "phasing"
-msgstr "相位移动"
+msgstr "相位渐移"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/generativeProcessKindRuleBased|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "rule-based"
@@ -4479,7 +4479,7 @@ msgstr "力度"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/musicalParameterInstrumentation|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "instrumentation"
-msgstr "乐器配置"
+msgstr "配器"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/musicalParameterLocation|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "location"
@@ -5051,7 +5051,7 @@ msgstr "咆哮音"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/playingTechniqueHarmonics|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "harmonics"
-msgstr "泛音"
+msgstr "泛音奏法"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/playingTechniqueKonnakol|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "konnakol"
@@ -5211,7 +5211,7 @@ msgstr "持续音"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/segmentKindFragment|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "fragment"
-msgstr "片段"
+msgstr "碎片"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/segmentKindLoop|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "loop"
@@ -5579,7 +5579,7 @@ msgstr "纯律"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/tuningSystemKindSpectralDerived|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "spectral-derived"
-msgstr "源自频谱"
+msgstr "频谱衍生"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/tuningSystemKindTablatureRelative|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "tablature-relative"
