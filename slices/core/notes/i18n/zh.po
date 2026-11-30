@@ -570,3 +570,287 @@ msgstr "其他条目上的引用不能满足本条目的确切陈述绑定。"
 msgctxt "https://blackcatinformatics.ca/gmeow/NotebookStatementConstraint|https://blackcatinformatics.ca/logic/message"
 msgid "Each notebookStatement shares its exact same native RDF 1.2 triple term with rdf:reifies on that entry. Quotation is neither assertion nor a generic triple-term validator."
 msgstr "每个 notebookStatement 与该条目上的 rdf:reifies 共享完全相同的原生 RDF 1.2 三元组项。引用既不是断言，也不是通用三元组项验证器。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Annotation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Annotation"
+msgstr "注释"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AnnotationMotivation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Annotation Motivation"
+msgstr "注释动机"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Bookmark|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Bookmark"
+msgstr "书签"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Comment|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Comment"
+msgstr "评论"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Highlight|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Highlight"
+msgstr "高亮"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Note|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Note"
+msgstr "笔记"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/annotationBody|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "annotation body"
+msgstr "注释主体"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/annotationMotivation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "annotation motivation"
+msgstr "注释动机"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/annotationTarget|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "annotation target"
+msgstr "注释目标"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/annotationTargetSpan|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "annotation target span"
+msgstr "注释目标片段"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/commentParent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "comment parent"
+msgstr "评论父项"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasDirectReply|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has direct reply"
+msgstr "有直接回复"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasReply|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has reply"
+msgstr "有回复"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasWikilink|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has wikilink"
+msgstr "有维基链接"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mentionedIn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mentioned in"
+msgstr "被提及于"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mentions|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mentions"
+msgstr "提及"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationAssessing|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "assessing"
+msgstr "评估"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationBookmarking|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "bookmarking"
+msgstr "书签标记"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationCommenting|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "commenting"
+msgstr "评论"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationDescribing|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "describing"
+msgstr "描述"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationHighlighting|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "highlighting"
+msgstr "高亮"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationLinking|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "linking"
+msgstr "链接"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationModerating|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "moderating"
+msgstr "审核"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationQuestioning|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "questioning"
+msgstr "提问"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationReplying|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "replying"
+msgstr "回复"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationTagging|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tagging"
+msgstr "标签标注"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/noteAuthor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "note author"
+msgstr "笔记作者"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/noteContent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "note content"
+msgstr "笔记内容"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/noteCreatedAt|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "note created at"
+msgstr "笔记创建时间"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/noteModifiedAt|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "note modified at"
+msgstr "笔记修改时间"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relatedNote|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "related note"
+msgstr "相关笔记"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/notes|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Notes & Annotation Module"
+msgstr "GMEOW 笔记与注释模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CommentParentSuppressionConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Comment parent-suppression constraint"
+msgstr "评论父项屏蔽显示约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NoteContentConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Note has content or label constraint"
+msgstr "笔记具有内容或标签约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Annotation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A reified binding of a body to a target with a motivation — the W3C Web Annotation idiom expressed as a gufo:Relator. Mediates annotationBody (the note or literal), annotationTarget (the annotated entity), and annotationMotivation (the purpose). A highlight is an Annotation with a target span but no body; a bookmark is an Annotation motivated by bookmarking. Standpoint, confidence, and suppression are carried by the relator's provenance layer (accordingTo, displayable) or by RDF-star annotations on the shortcut."
+msgstr "以动机将主体绑定到目标的具体化绑定——以 gufo:Relator 表达的 W3C Web Annotation 惯用法。它连接 annotationBody（笔记或字面量）、annotationTarget（被注释的实体）和 annotationMotivation（用途）。高亮是带有目标片段但没有主体的 Annotation；书签是以书签标记为动机的 Annotation。立场、置信度和屏蔽显示由关系体的来源层（accordingTo、displayable）承载，或由快捷属性上的 RDF-star 注释承载。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AnnotationMotivation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The purpose for which an annotation is created — a VALUE vocabulary (individuals, never subclasses) aligned to the W3C Web Annotation motivation set. Co-equal: no motivation is primary or default. The set is open."
+msgstr "创建注释的用途——一个与 W3C Web Annotation 动机集对齐的值词汇表（由个体构成，绝不使用子类）。同等地位：没有任何动机是主要的或默认的。该集合是开放的。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Bookmark|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An annotation that records a target resource for later retrieval, motivated by bookmarking. Typically has no body and no selector (the target entity itself is the bookmarked resource)."
+msgstr "记录目标资源以便日后检索的注释，以书签标记为动机。通常没有主体也没有选择器（目标实体本身就是被加入书签的资源）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Comment|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A note that replies to an annotation or another comment — a threaded discussion node. Every Comment has exactly one commentParent (the annotation or comment being replied to). The transitive hasReply reaches all descendants in the thread. A note without a parent is a plain Note, not a Comment."
+msgstr "回复某条注释或另一条评论的笔记——即一个线程式讨论节点。每个 Comment 恰好有一个 commentParent（被回复的注释或评论）。传递性的 hasReply 可以到达该线程中的所有后代。没有父项的笔记是普通的 Note，而不是 Comment。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Highlight|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An annotation that marks an anchored span within a target and carries no body — a pure target+selector binding motivated by highlighting."
+msgstr "在目标中标记一个锚定片段且不携带主体的注释——一种以高亮为动机的纯粹的目标+选择器绑定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Note|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A piece of content in a personal or collective knowledge graph — an annotation body, a Zettelkasten card, a comment, or a standalone thought. Grounded as an information object whose authorship is mediated by Participation / wasAttributedTo, whose temporal scope is carried by the four clocks, and whose standpoint is indexed by accordingTo. Reuses isAbout and hasTag / Tagging for topic and tagging; does not mint parallel properties."
+msgstr "个人或集体知识图谱中的一段内容——注释主体、Zettelkasten 卡片、评论或独立的想法。它作为信息对象建立：其作者身份通过 Participation / wasAttributedTo 中介，其时间范围由四个时钟承载，其立场由 accordingTo 索引。复用 isAbout 和 hasTag / Tagging 表示主题与标签；不另建平行属性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/annotationBody|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The note that serves as the body of an annotation — the content being attached. Functional per relator: one body per Annotation. Optional: a highlight or bookmark has no body."
+msgstr "作为注释主体的笔记——即被附加的内容。每个关系体是函数性的：每个 Annotation 只有一个主体。可选：高亮或书签没有主体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/annotationMotivation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The motivation of an annotation — the purpose for which the body is attached to the target. Functional per relator: one motivation per Annotation. An open value vocabulary of individuals (Principle 9); no motivation is privileged as primary."
+msgstr "注释的动机——即将主体附加到目标的用途。每个关系体是函数性的：每个 Annotation 只有一个动机。它是由个体构成的开放值词汇表（原则 9）；没有任何动机被视为主要动机而享有特权。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/annotationTarget|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The entity that is annotated — the target of the annotation. Functional per relator: one target per Annotation."
+msgstr "被注释的实体——即注释的目标。每个关系体是函数性的：每个 Annotation 只有一个目标。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/annotationTargetSpan|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An optional anchored span within the annotation target — a text quote, position, or fragment selector. Non-functional: an annotation may reference multiple spans (e.g. several disjoint highlights in the same document). Reuses EvidenceSpan and its selector properties; no second selector model is minted."
+msgstr "注释目标中一个可选的锚定片段——文本引用、位置或片段选择器。非函数性：一个注释可以引用多个片段（例如同一文档中几处不相连的高亮）。复用 EvidenceSpan 及其选择器属性；不另建第二套选择器模型。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/commentParent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The annotation or comment that this comment replies to. Every Comment has exactly one commentParent. The range is gmeow:Entity (encompassing Annotation and Comment) so that a comment may reply to any annotatable entity without identity clash."
+msgstr "本评论所回复的注释或评论。每个 Comment 恰好有一个 commentParent。值域为 gmeow:Entity（涵盖 Annotation 和 Comment），使评论可以回复任何可注释的实体而不产生身份冲突。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasDirectReply|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an annotation or comment to its immediate reply comment. Non-transitive inverse of commentParent. HasReply is the transitive superproperty that reaches the full reply tree."
+msgstr "将注释或评论关联到其直接回复评论。是 commentParent 的非传递性逆属性。HasReply 是可到达完整回复树的传递性上位属性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasReply|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an annotation or comment to a reply comment. Transitive: the full reply tree is reachable. Superproperty of hasDirectReply. Intentionally kept free of OWL cardinality so that deep thread trees remain DL-regular (no cardinality explosion)."
+msgstr "将注释或评论关联到一条回复评论。传递性：完整的回复树都可到达。是 hasDirectReply 的上位属性。有意不设 OWL 基数约束，使深层线程树保持 DL 正则（不会出现基数爆炸）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasWikilink|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A directed wikilink edge projected from mentions or relatedNote for Markdown / PKM round-trip. Not asserted in the canonical graph; materialized by the markdown projection (queries/projections/markdown.rq)."
+msgstr "从 mentions 或 relatedNote 投影出的有向维基链接边，用于 Markdown / PKM 往返转换。不在规范图中断言；由 Markdown 投影（queries/projections/markdown.rq）物化。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mentionedIn|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The inverse of mentions: an entity is mentioned in a note — the backlink view. Materialized by projection or inference, never hand-maintained."
+msgstr "mentions 的逆属性：某实体被某条笔记提及——即反向链接视图。由投影或推理物化，绝不手工维护。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mentions|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A note mentions another entity (typically another note or a resource) — the source of a directed backlink edge. Non-functional: a note may mention many entities. Kept cardinality-free for DL regularity; the inverse mentionedIn provides the backlink view."
+msgstr "一条笔记提及另一个实体（通常是另一条笔记或某个资源）——即有向反向链接边的源端。非函数性：一条笔记可以提及多个实体。为保持 DL 正则性而不设基数约束；其逆属性 mentionedIn 提供反向链接视图。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationAssessing|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The annotation assesses or evaluates the target."
+msgstr "该注释对目标进行评估或评价。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationBookmarking|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The annotation bookmarks the target for later retrieval."
+msgstr "该注释将目标加入书签以便日后检索。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationCommenting|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The annotation comments on the target."
+msgstr "该注释对目标进行评论。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationDescribing|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The annotation describes the target."
+msgstr "该注释描述目标。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationHighlighting|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The annotation highlights a span within the target."
+msgstr "该注释高亮目标中的一个片段。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationLinking|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The annotation links the target to another resource."
+msgstr "该注释将目标链接到另一个资源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationModerating|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The annotation moderates or curates the target."
+msgstr "该注释对目标进行审核或整理。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationQuestioning|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The annotation poses a question about the target."
+msgstr "该注释就目标提出问题。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationReplying|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The annotation replies to another annotation or comment."
+msgstr "该注释回复另一条注释或评论。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationTagging|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The annotation tags the target with a label or topic."
+msgstr "该注释为目标加上标签或主题。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/noteAuthor|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The agent who authored a note — the flat 80% shortcut. Non-functional: a note may have multiple co-authors. Promote to a reified gmeow:Participation or prov:wasAttributedTo when the authorship act itself must carry period, confidence, or standpoint (Principle 9)."
+msgstr "撰写某条笔记的主体——即覆盖 80% 情形的扁平快捷属性。非函数性：一条笔记可以有多位合著者。当撰写行为本身需要携带期间、置信度或立场时，应提升为具体化的 gmeow:Participation 或 prov:wasAttributedTo（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/noteContent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The textual or markdown content of a note. The flat 80% case; promote to a structured CreativeWork or a reified annotation when provenance, versioning, or multipart structure is needed."
+msgstr "笔记的文本或 Markdown 内容。这是覆盖 80% 情形的扁平用法；当需要来源、版本管理或多部分结构时，应提升为结构化的 CreativeWork 或具体化的注释。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/noteCreatedAt|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The creation timestamp of a note — a lightweight four-clock shortcut. The heavy case uses a reified gmeow:Participation or prov:wasAttributedTo with full temporal scope."
+msgstr "笔记的创建时间戳——一种轻量的四时钟快捷属性。完整情形使用带有完整时间范围的具体化 gmeow:Participation 或 prov:wasAttributedTo。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/noteModifiedAt|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The last-modification timestamp of a note — a lightweight four-clock shortcut."
+msgstr "笔记的最后修改时间戳——一种轻量的四时钟快捷属性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relatedNote|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An undirected associative link between two notes — the semantic sibling of relatedTag, applied to the note graph. Symmetric. Optional: the note graph stays flat-first."
+msgstr "两条笔记之间的无向关联链接——即 relatedTag 在笔记图上的语义对应物。对称。可选：笔记图以扁平为先。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CommentParentSuppressionConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:Comment whose gmeow:commentParent is suppressed (gmeow:displayable false) should itself set gmeow:displayable false — suppressed from display, never deleted (Principle 10)."
+msgstr "闭世界完整性约束：若某个 gmeow:Comment 的 gmeow:commentParent 已被屏蔽显示（gmeow:displayable false），则该评论本身也应设置 gmeow:displayable false——屏蔽显示，绝不删除（原则 10）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NoteContentConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:Note carries gmeow:noteContent or at least one rdfs:label."
+msgstr "闭世界完整性约束：gmeow:Note 携带 gmeow:noteContent 或至少一个 rdfs:label。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/notes|http://www.w3.org/2000/01/rdf-schema#comment"
+msgid "First-class annotation and personal-knowledge-management layer — notes, highlights, bookmarks, comments, and the bidirectional backlink graph (the RDF gap GMEOW fills). Reuses, never duplicates: EvidenceSpan/Selector for anchored targets (EvidenceSpan audit machinery), aboutness/Tagging for topics, accordingTo for standpoint (standpoint facility), displayable for suppression (P10). Grounded in gUFO; aligned to W3C Web Annotation, schema.org, ActivityStreams, and SIOC by reference (P5)."
+msgstr "一等的注释与个人知识管理层——笔记、高亮、书签、评论以及双向反向链接图（GMEOW 所填补的 RDF 空白）。复用而绝不重复：以 EvidenceSpan/Selector 表示锚定目标（EvidenceSpan 审计机制），以 aboutness/Tagging 表示主题，以 accordingTo 表示立场（立场机制），以 displayable 表示屏蔽显示（P10）。以 gUFO 为基础；通过引用与 W3C Web Annotation、schema.org、ActivityStreams 和 SIOC 对齐（P5）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/purposeAsWritten|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to retain an unresolved source purpose on a Note."
+msgstr "用于在 Note 上保留尚未解析的来源用途。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/purposeAsWritten|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid substituting the words for an established motivation or choosing a preferred purpose."
+msgstr "不要用这些措辞替代已确立的动机，也不要用于选定某个首选用途。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/purposeAsWritten|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Keep the original text and supplied language and direction; assert an established purpose or motivation separately when justified."
+msgstr "保留原始文本以及所提供的语言和书写方向；在有充分理由时，另行断言已确立的用途或动机。"
