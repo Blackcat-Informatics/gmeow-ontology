@@ -9115,3 +9115,195 @@ msgstr "从具名键 `lt` 到 math:lessThanRel 的意义指派；它有意不携
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathLessThan|skos:definition"
 msgid "The audited named-key ruling for the strict order relation math:lessThanRel rendered <."
 msgstr "针对呈现为 < 的严格序关系 math:lessThanRel 的已审定具名键裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathGreaterThan|skos:definition"
+msgid "The binary infix GMN named-key form `gt` for the strict order relation math:greaterThanRel at the relational precedence band."
+msgstr "严格序关系 math:greaterThanRel 在关系优先级带上的二元中缀 GMN 具名键形式 `gt`。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathGreaterThan|skos:definition"
+msgid "The meaning assignment from the `gt` named key to math:greaterThanRel; it deliberately carries no executable grapheme."
+msgstr "从具名键 `gt` 到 math:greaterThanRel 的意义指派；它有意不携带可执行字素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathGreaterThan|skos:definition"
+msgid "The audited named-key ruling for the strict order relation math:greaterThanRel rendered >."
+msgstr "针对呈现为 > 的严格序关系 math:greaterThanRel 的已审定具名键裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathClosedEndpoint|skos:definition"
+msgid "The audited structured-constructor ruling for the closed interval-endpoint inclusion math:closedEndpoint written with square brackets [a,b]."
+msgstr "针对以方括号 [a,b] 书写的闭区间端点包含 math:closedEndpoint 的已审定结构化构造子裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathOpenEndpoint|skos:definition"
+msgid "The audited structured-constructor ruling for the open interval-endpoint inclusion math:openEndpoint written with parentheses (a,b)."
+msgstr "针对以圆括号 (a,b) 书写的开区间端点包含 math:openEndpoint 的已审定结构化构造子裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathSupersetOf|skos:definition"
+msgid "The meaning assignment from the `supseteq` named key to math:supersetRel; it deliberately carries no executable grapheme."
+msgstr "从具名键 `supseteq` 到 math:supersetRel 的意义指派；它有意不携带可执行字素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathLessOrEqual|skos:definition"
+msgid "The meaning assignment from the `leq` named key to math:lessOrEqualRel; it deliberately carries no executable grapheme."
+msgstr "从具名键 `leq` 到 math:lessOrEqualRel 的意义指派；它有意不携带可执行字素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathGreaterOrEqual|skos:definition"
+msgid "The meaning assignment from the `geq` named key to math:greaterOrEqualRel; it deliberately carries no executable grapheme."
+msgstr "从具名键 `geq` 到 math:greaterOrEqualRel 的意义指派；它有意不携带可执行字素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphMathMorphismArrow|skos:definition"
+msgid "The NFC → grapheme (U+2192) in the @μ scope, adopted as the executable GMN sign for math:Morphism after the pinned BPE measured it at one token. Its @μ sigil scope keeps it distinct from the logic plane's → implication reading under @ℒ."
+msgstr "@μ 作用域中的 NFC → 字素（U+2192），在钉定的 BPE 将其测得为一个词元后，被采纳为 math:Morphism 的可执行 GMN 符号。其 @μ 印记作用域使它有别于 @ℒ 下逻辑平面中 → 的蕴涵读法。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathMorphismArrow|skos:definition"
+msgid "The binary infix GMN form rendered by → and denoting math:Morphism (the source→target arrow of f: A → B) in the mathematical glyph context; a functor is written with the same arrow because math:Functor is a subclass of math:Morphism."
+msgstr "在数学字形上下文中由 → 呈现并指称 math:Morphism（f: A → B 中从源到目标的箭头）的二元中缀 GMN 形式；函子用同一箭头书写，因为 math:Functor 是 math:Morphism 的子类。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathMorphismArrow|skos:definition"
+msgid "The executable scoped meaning assignment from the GMN → form to the class math:Morphism in the mathematical glyph context."
+msgstr "在数学字形上下文中，从 GMN → 形式到 math:Morphism 类的可执行限定作用域意义指派。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathMorphismArrow|skos:definition"
+msgid "The audited adoption record for rendering math:Morphism (and, via subsumption, math:Functor) as → in @μ records."
+msgstr "针对在 @μ 记录中将 math:Morphism（并经由包含关系将 math:Functor）渲染为 → 的已审定采纳记录。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathComposition|skos:definition"
+msgid "The binary infix GMN named-key form `compose` for math:functionComposition; it binds at the tight composition precedence band. Composition is non-commutative — f compose g applies the inner map g then the outer map f (math:compositionInner then math:compositionOuter) — so the ordered reading is carried by the operand order, and the ∘ sign is retained only as display notation because it fragments under the pinned BPE."
+msgstr "math:functionComposition 的二元中缀 GMN 具名键形式 `compose`；它在紧密的复合优先级带上结合。复合不可交换——f compose g 先应用内层映射 g，再应用外层映射 f（先 math:compositionInner，后 math:compositionOuter）——因此有序读法由操作数顺序承载，∘ 符号仅作为显示记法保留，因为它在钉定的 BPE 下会被切碎。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathComposition|skos:definition"
+msgid "The meaning assignment from the `compose` named key to math:functionComposition; it deliberately carries no executable grapheme."
+msgstr "从具名键 `compose` 到 math:functionComposition 的意义指派；它有意不携带可执行字素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathComposition|skos:definition"
+msgid "The audited named-key ruling for math:functionComposition rendered ∘."
+msgstr "针对呈现为 ∘ 的 math:functionComposition 的已审定具名键裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathNaturalTransformation|skos:definition"
+msgid "The binary infix GMN named-key form `nt` for math:NaturalTransformation (the double arrow η: F ⇒ G between two functors) at the type-arrow precedence band; the ⇒ sign is retained as display notation because it fragments under the pinned BPE."
+msgstr "math:NaturalTransformation（两个函子之间的双箭头 η: F ⇒ G）在类型箭头优先级带上的二元中缀 GMN 具名键形式 `nt`；⇒ 符号作为显示记法保留，因为它在钉定的 BPE 下会被切碎。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathNaturalTransformation|skos:definition"
+msgid "The meaning assignment from the `nt` named key to the class math:NaturalTransformation; it deliberately carries no executable grapheme."
+msgstr "从具名键 `nt` 到 math:NaturalTransformation 类的意义指派；它有意不携带可执行字素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathNaturalTransformation|skos:definition"
+msgid "The audited named-key ruling for math:NaturalTransformation rendered ⇒."
+msgstr "针对呈现为 ⇒ 的 math:NaturalTransformation 的已审定具名键裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathComplement|skos:definition"
+msgid "The audited structured-constructor ruling for set complement rendered ∁, targeting math:Complement."
+msgstr "针对呈现为 ∁ 的集合补集、以 math:Complement 为目标的已审定结构化构造子裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathLengthDimension|skos:definition"
+msgid "The constant GMN named-key form `len` for the base dimension math:lengthDimension (L)."
+msgstr "基本量纲 math:lengthDimension (L) 的常量 GMN 具名键形式 `len`。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathLengthDimension|skos:definition"
+msgid "The meaning assignment from the `len` named key to math:lengthDimension; it deliberately carries no executable grapheme."
+msgstr "从具名键 `len` 到 math:lengthDimension 的意义指派；它有意不携带可执行字素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathLengthDimension|skos:definition"
+msgid "The audited named-key ruling for the base dimension math:lengthDimension rendered L."
+msgstr "针对呈现为 L 的基本量纲 math:lengthDimension 的已审定具名键裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathMassDimension|skos:definition"
+msgid "The constant GMN named-key form `mass` for the base dimension math:massDimension (M)."
+msgstr "基本量纲 math:massDimension (M) 的常量 GMN 具名键形式 `mass`。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathMassDimension|skos:definition"
+msgid "The meaning assignment from the `mass` named key to math:massDimension; it deliberately carries no executable grapheme."
+msgstr "从具名键 `mass` 到 math:massDimension 的意义指派；它有意不携带可执行字素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathMassDimension|skos:definition"
+msgid "The audited named-key ruling for the base dimension math:massDimension rendered M."
+msgstr "针对呈现为 M 的基本量纲 math:massDimension 的已审定具名键裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathTimeDimension|skos:definition"
+msgid "The constant GMN named-key form `time` for the base dimension math:timeDimension (T)."
+msgstr "基本量纲 math:timeDimension (T) 的常量 GMN 具名键形式 `time`。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathTimeDimension|skos:definition"
+msgid "The meaning assignment from the `time` named key to math:timeDimension; it deliberately carries no executable grapheme."
+msgstr "从具名键 `time` 到 math:timeDimension 的意义指派；它有意不携带可执行字素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathTimeDimension|skos:definition"
+msgid "The audited named-key ruling for the base dimension math:timeDimension rendered T."
+msgstr "针对呈现为 T 的基本量纲 math:timeDimension 的已审定具名键裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathElectricCurrentDimension|skos:definition"
+msgid "The constant GMN named-key form `curr` for the base dimension math:electricCurrentDimension (I)."
+msgstr "基本量纲 math:electricCurrentDimension (I) 的常量 GMN 具名键形式 `curr`。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathElectricCurrentDimension|skos:definition"
+msgid "The meaning assignment from the `curr` named key to math:electricCurrentDimension; it deliberately carries no executable grapheme."
+msgstr "从具名键 `curr` 到 math:electricCurrentDimension 的意义指派；它有意不携带可执行字素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathElectricCurrentDimension|skos:definition"
+msgid "The audited named-key ruling for the base dimension math:electricCurrentDimension rendered I."
+msgstr "针对呈现为 I 的基本量纲 math:electricCurrentDimension 的已审定具名键裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathAmountDimension|skos:definition"
+msgid "The constant GMN named-key form `amount` for the base dimension math:amountOfSubstanceDimension (N)."
+msgstr "基本量纲 math:amountOfSubstanceDimension (N) 的常量 GMN 具名键形式 `amount`。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathAmountDimension|skos:definition"
+msgid "The meaning assignment from the `amount` named key to math:amountOfSubstanceDimension; it deliberately carries no executable grapheme."
+msgstr "从具名键 `amount` 到 math:amountOfSubstanceDimension 的意义指派；它有意不携带可执行字素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathAmountDimension|skos:definition"
+msgid "The audited named-key ruling for the base dimension math:amountOfSubstanceDimension rendered N."
+msgstr "针对呈现为 N 的基本量纲 math:amountOfSubstanceDimension 的已审定具名键裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathLuminousDimension|skos:definition"
+msgid "The constant GMN named-key form `lumin` for the base dimension math:luminousIntensityDimension (J)."
+msgstr "基本量纲 math:luminousIntensityDimension (J) 的常量 GMN 具名键形式 `lumin`。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathLuminousDimension|skos:definition"
+msgid "The meaning assignment from the `lumin` named key to math:luminousIntensityDimension; it deliberately carries no executable grapheme."
+msgstr "从具名键 `lumin` 到 math:luminousIntensityDimension 的意义指派；它有意不携带可执行字素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathLuminousDimension|skos:definition"
+msgid "The audited named-key ruling for the base dimension math:luminousIntensityDimension rendered J."
+msgstr "针对呈现为 J 的基本量纲 math:luminousIntensityDimension 的已审定具名键裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathTemperatureDimension|skos:definition"
+msgid "The constant GMN named-key form `temp` for the base dimension math:temperatureDimension (Θ)."
+msgstr "基本量纲 math:temperatureDimension (Θ) 的常量 GMN 具名键形式 `temp`。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathTemperatureDimension|skos:definition"
+msgid "The meaning assignment from the `temp` named key to math:temperatureDimension; it deliberately carries no executable grapheme."
+msgstr "从具名键 `temp` 到 math:temperatureDimension 的意义指派；它有意不携带可执行字素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathTemperatureDimension|skos:definition"
+msgid "The audited named-key ruling for the base dimension math:temperatureDimension rendered Θ."
+msgstr "针对呈现为 Θ 的基本量纲 math:temperatureDimension 的已审定具名键裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathDimensionVector|skos:definition"
+msgid "The audited structured-constructor ruling for the derived-dimension exponent vector (e.g. force L¹M¹T⁻²) targeting math:DerivedDimension."
+msgstr "针对导出量纲的指数向量（例如力 L¹M¹T⁻²）、以 math:DerivedDimension 为目标的已审定结构化构造子裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathMeasureSymbol|skos:definition"
+msgid "The constant GMN named-key form `measure` for the in-record symbol μ denoting math:Measure. The Greek small mu is retained only as display notation: inside a record μ is an ordinary measure/mean/micro symbol, never the record-initial @μ math sigil, so it adopts no executable grapheme and cannot collide with the sigil string."
+msgstr "表示 math:Measure 的记录内符号 μ 的常量 GMN 具名键形式 `measure`。希腊小写字母 mu 仅作显示记法保留：在记录内部，μ 是普通的测度、均值或微前缀符号，绝不是记录首位的 @μ 数学印记，因此它不采用可执行字形，也不会与印记字符串冲突。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathMeasureSymbol|skos:definition"
+msgid "The meaning assignment from the `measure` named key to the class math:Measure; it deliberately carries no executable grapheme, keeping the in-record μ symbol out of the sigil-scoped glyph registry."
+msgstr "从具名键 `measure` 到 math:Measure 类的意义指派；它有意不携带可执行字素，使记录内的 μ 符号不进入印记作用域的字形注册表。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathMeasureSymbol|skos:definition"
+msgid "The audited named-key ruling that the grapheme μ inside a record is an ordinary symbol for math:Measure (equally a mean or the micro prefix), NOT the record-initial @μ math sigil. The collision is ruled out by construction by the sigil's record-initial-only discipline (gmeow:gmnSigilMath): μ opens a @μ record only at position zero, so an in-record μ is content, and this ruling keeps it a NamedKey that adopts no glyph."
+msgstr "已审定具名键裁定：记录内的字素 μ 是 math:Measure 的普通符号（同样可表示均值或微前缀），而不是记录首位的 @μ 数学印记。由于印记仅在记录首位有效的纪律（gmeow:gmnSigilMath），冲突在构造上即被排除：μ 仅在位置零处开启 @μ 记录，故记录内的 μ 是内容，本裁定使它保持为不采用字形的 NamedKey。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateIpaStress|skos:definition"
+msgid "The explicit rejection of the IPA stress mark as a flattened GMN reference alias."
+msgstr "明确否决将国际音标重音标记用作扁平化的 GMN 引用别名。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateIpaK|skos:definition"
+msgid "The explicit rejection of IPA k as a flattened GMN reference alias."
+msgstr "明确否决将国际音标 k 用作扁平化的 GMN 引用别名。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateIpaAe|skos:definition"
+msgid "The explicit rejection of IPA ae as a flattened GMN reference alias."
+msgstr "明确否决将国际音标 ae 用作扁平化的 GMN 引用别名。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateIpaT|skos:definition"
+msgid "The explicit rejection of IPA t as a flattened GMN reference alias."
+msgstr "明确否决将国际音标 t 用作扁平化的 GMN 引用别名。"
