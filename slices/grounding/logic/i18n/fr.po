@@ -30638,3 +30638,779 @@ msgstr "Porter la caractéristique fonctionnelle sur logic:lawGovernsAxis et pr�
 msgctxt "https://blackcatinformatics.ca/logic/lensGovernsFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Bind the characteristic to logic:lensGoverns, keep each lens's law evidence separately identified, and name the selected lens when interpreting a revision or restore."
 msgstr "Lier la caractéristique à logic:lensGoverns, garder la preuve de loi de chaque lentille identifiée séparément, et nommer la lentille choisie lors de l’interprétation d’une révision ou d’une restauration."
+
+msgctxt "https://blackcatinformatics.ca/logic/CorrespondenceProgram|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Correspondence Program"
+msgstr "Programme de correspondance"
+
+msgctxt "https://blackcatinformatics.ca/logic/CorrespondenceComposition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Correspondence Composition"
+msgstr "Composition de correspondances"
+
+msgctxt "https://blackcatinformatics.ca/logic/compositionFirst|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "composition first"
+msgstr "première composante de la composition"
+
+msgctxt "https://blackcatinformatics.ca/logic/compositionSecond|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "composition second"
+msgstr "seconde composante de la composition"
+
+msgctxt "https://blackcatinformatics.ca/logic/compositionResult|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "composition result"
+msgstr "résultat de la composition"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasComposition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has composition"
+msgstr "a pour composition"
+
+msgctxt "https://blackcatinformatics.ca/logic/FinitePresentation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Finite Presentation"
+msgstr "Présentation finie"
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationContext|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Presentation Context"
+msgstr "Contexte de présentation"
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationSymbol|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Presentation Symbol"
+msgstr "Symbole de présentation"
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationSentence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Presentation Sentence"
+msgstr "Phrase de présentation"
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationEvidence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Presentation Evidence"
+msgstr "Preuve de présentation"
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Presentation Map"
+msgstr "Application de présentation"
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationMerge|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Presentation Merge"
+msgstr "Fusion de présentations"
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationSentenceKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Presentation Sentence Kind"
+msgstr "Genre de phrase de présentation"
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationSupportSign|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Presentation Support Sign"
+msgstr "Signe de soutien de présentation"
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationContract|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "presentation Contract"
+msgstr "contrat de présentation"
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationContext|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "presentation Context"
+msgstr "contexte de présentation"
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationSymbol|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "presentation Symbol"
+msgstr "symbole de présentation"
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationSentence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "presentation Sentence"
+msgstr "phrase de présentation"
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationWorld|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "presentation World"
+msgstr "monde de présentation"
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationStandpoint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "presentation Standpoint"
+msgstr "point de vue de présentation"
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationTime|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "presentation Time"
+msgstr "temps de présentation"
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationPath|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "presentation Path"
+msgstr "chemin de présentation"
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationModule|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "presentation Module"
+msgstr "module de présentation"
+
+msgctxt "https://blackcatinformatics.ca/logic/symbolContext|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "symbol Context"
+msgstr "contexte du symbole"
+
+msgctxt "https://blackcatinformatics.ca/logic/symbolName|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "symbol Name"
+msgstr "nom du symbole"
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationFormula|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "presentation Formula"
+msgstr "formule de présentation"
+
+msgctxt "https://blackcatinformatics.ca/logic/sentenceContext|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sentence Context"
+msgstr "contexte de la phrase"
+
+msgctxt "https://blackcatinformatics.ca/logic/sentenceSign|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sentence Sign"
+msgstr "signe de la phrase"
+
+msgctxt "https://blackcatinformatics.ca/logic/sentenceKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sentence Kind"
+msgstr "genre de la phrase"
+
+msgctxt "https://blackcatinformatics.ca/logic/sentenceEvidence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sentence Evidence"
+msgstr "preuve de la phrase"
+
+msgctxt "https://blackcatinformatics.ca/logic/sentenceBinding|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sentence Binding"
+msgstr "liaison de la phrase"
+
+msgctxt "https://blackcatinformatics.ca/logic/bindingName|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "binding Name"
+msgstr "nom de la liaison"
+
+msgctxt "https://blackcatinformatics.ca/logic/bindingSymbol|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "binding Symbol"
+msgstr "symbole de la liaison"
+
+msgctxt "https://blackcatinformatics.ca/logic/evidenceOrigin|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "evidence Origin"
+msgstr "origine de la preuve"
+
+msgctxt "https://blackcatinformatics.ca/logic/mapSource|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "map Source"
+msgstr "source de l’application"
+
+msgctxt "https://blackcatinformatics.ca/logic/mapTarget|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "map Target"
+msgstr "cible de l’application"
+
+msgctxt "https://blackcatinformatics.ca/logic/generatorBinding|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "generator Binding"
+msgstr "liaison du générateur"
+
+msgctxt "https://blackcatinformatics.ca/logic/bindingSource|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "binding Source"
+msgstr "source de la liaison"
+
+msgctxt "https://blackcatinformatics.ca/logic/bindingTarget|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "binding Target"
+msgstr "cible de la liaison"
+
+msgctxt "https://blackcatinformatics.ca/logic/mergeLeft|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "merge Left"
+msgstr "fusion gauche"
+
+msgctxt "https://blackcatinformatics.ca/logic/mergeRight|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "merge Right"
+msgstr "fusion droite"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasPresentationMerge|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has Presentation Merge"
+msgstr "a pour fusion de présentations"
+
+msgctxt "https://blackcatinformatics.ca/logic/individualSymbolRole|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "individual Symbol Role"
+msgstr "rôle de symbole individuel"
+
+msgctxt "https://blackcatinformatics.ca/logic/variadicRelationSymbolRole|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "variadic Relation Symbol Role"
+msgstr "rôle de symbole de relation variadique"
+
+msgctxt "https://blackcatinformatics.ca/logic/variadicFunctionSymbolRole|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "variadic Function Symbol Role"
+msgstr "rôle de symbole de fonction variadique"
+
+msgctxt "https://blackcatinformatics.ca/logic/relationSymbolArity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "relation Symbol Arity"
+msgstr "arité du symbole de relation"
+
+msgctxt "https://blackcatinformatics.ca/logic/functionSymbolArity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "function Symbol Arity"
+msgstr "arité du symbole de fonction"
+
+msgctxt "https://blackcatinformatics.ca/logic/PositiveSupport|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Positive Support"
+msgstr "Soutien positif"
+
+msgctxt "https://blackcatinformatics.ca/logic/NegativeSupport|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Negative Support"
+msgstr "Soutien négatif"
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationAxiom|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Presentation Axiom"
+msgstr "Axiome de présentation"
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationCaveat|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Presentation Caveat"
+msgstr "Réserve de présentation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FlagshipScenarioFailureSingleValueConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Flagship scenario single failure class constraint"
+msgstr "Contrainte de valeur unique de la classe d’échec du scénario phare"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FlagshipScenarioFailureIriConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Flagship scenario failure class IRI constraint"
+msgstr "Contrainte d’IRI de la classe d’échec du scénario phare"
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericAdd|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "finite RDF numeric sum"
+msgstr "somme numérique RDF finie"
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericSubtract|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "finite RDF numeric difference"
+msgstr "différence numérique RDF finie"
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericMultiply|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "finite RDF numeric product"
+msgstr "produit numérique RDF fini"
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericDivide|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "finite RDF numeric quotient"
+msgstr "quotient numérique RDF fini"
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericEqual|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "finite RDF numeric value equality"
+msgstr "égalité de valeur numérique RDF finie"
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericNotEqual|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "finite RDF numeric value inequality"
+msgstr "inégalité de valeur numérique RDF finie"
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericLess|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "finite RDF numeric strict ascending order"
+msgstr "ordre croissant strict numérique RDF fini"
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericLessOrEqual|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "finite RDF numeric ascending order"
+msgstr "ordre croissant numérique RDF fini"
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericGreater|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "finite RDF numeric strict descending order"
+msgstr "ordre décroissant strict numérique RDF fini"
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericGreaterOrEqual|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "finite RDF numeric descending order"
+msgstr "ordre décroissant numérique RDF fini"
+
+msgctxt "https://blackcatinformatics.ca/logic/RelationalCoreNumeric|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "relational numeric instruction"
+msgstr "instruction numérique relationnelle"
+
+msgctxt "https://blackcatinformatics.ca/logic/rcNumeric|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "relational numeric instruction occurrence"
+msgstr "occurrence d’instruction numérique relationnelle"
+
+msgctxt "https://blackcatinformatics.ca/logic/rcNumericOperator|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "relational numeric operator"
+msgstr "opérateur numérique relationnel"
+
+msgctxt "https://blackcatinformatics.ca/logic/rcNumericLeft|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "relational numeric left input"
+msgstr "entrée gauche numérique relationnelle"
+
+msgctxt "https://blackcatinformatics.ca/logic/rcNumericRight|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "relational numeric right input"
+msgstr "entrée droite numérique relationnelle"
+
+msgctxt "https://blackcatinformatics.ca/logic/rcNumericResult|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "relational numeric result"
+msgstr "résultat numérique relationnel"
+
+msgctxt "https://blackcatinformatics.ca/logic/compositionAxisRule|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Composition axis rule"
+msgstr "Règle d’axe de composition"
+
+msgctxt "https://blackcatinformatics.ca/logic/confidenceIndependenceEvidence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Confidence independence evidence"
+msgstr "Preuve d’indépendance de la confiance"
+
+msgctxt "https://blackcatinformatics.ca/logic/probabilityIndependenceEvidence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Probability independence evidence"
+msgstr "Preuve d’indépendance de la probabilité"
+
+msgctxt "https://blackcatinformatics.ca/logic/evidenceSource|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Evidence source"
+msgstr "Source de la preuve"
+
+msgctxt "https://blackcatinformatics.ca/logic/evidenceScale|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Evidence scale"
+msgstr "Échelle de la preuve"
+
+msgctxt "https://blackcatinformatics.ca/logic/crossChainProbabilityModel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Cross-chain probability model"
+msgstr "Modèle de probabilité inter-chaînes"
+
+msgctxt "https://blackcatinformatics.ca/logic/IndependentCorrespondenceProbabilities|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Independent correspondence probabilities"
+msgstr "Probabilités de correspondance indépendantes"
+
+msgctxt "https://blackcatinformatics.ca/logic/composedConfidence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Composed Confidence"
+msgstr "Confiance composée"
+
+msgctxt "https://blackcatinformatics.ca/logic/composedEvidenceStrength|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Composed EvidenceStrength"
+msgstr "Force de preuve composée"
+
+msgctxt "https://blackcatinformatics.ca/logic/composedWeight|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Composed Weight"
+msgstr "Poids composé"
+
+msgctxt "https://blackcatinformatics.ca/logic/composedProbability|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Composed Probability"
+msgstr "Probabilité composée"
+
+msgctxt "https://blackcatinformatics.ca/logic/composeConfidenceProduct|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "composeConfidenceProduct"
+msgstr "composition de confiance par produit"
+
+msgctxt "https://blackcatinformatics.ca/logic/composeConfidenceMinimum|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "composeConfidenceMinimum"
+msgstr "composition de confiance par minimum"
+
+msgctxt "https://blackcatinformatics.ca/logic/composeConfidenceLukasiewicz|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "composeConfidenceLukasiewicz"
+msgstr "composition de confiance de Łukasiewicz"
+
+msgctxt "https://blackcatinformatics.ca/logic/composeEvidenceMinimum|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "composeEvidenceMinimum"
+msgstr "composition de preuve par minimum"
+
+msgctxt "https://blackcatinformatics.ca/logic/composeWeightAdd|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "composeWeightAdd"
+msgstr "composition de poids par addition"
+
+msgctxt "https://blackcatinformatics.ca/logic/composeIndependentProbability|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "composeIndependentProbability"
+msgstr "composition de probabilité indépendante"
+
+msgctxt "https://blackcatinformatics.ca/logic/Callable|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "callable operation"
+msgstr "opération appelable"
+
+msgctxt "https://blackcatinformatics.ca/logic/CallableSignature|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "callable signature"
+msgstr "signature d’opération appelable"
+
+msgctxt "https://blackcatinformatics.ca/logic/CallParameter|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "call input parameter"
+msgstr "paramètre d’entrée d’appel"
+
+msgctxt "https://blackcatinformatics.ca/logic/CallResult|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "call output parameter"
+msgstr "paramètre de sortie d’appel"
+
+msgctxt "https://blackcatinformatics.ca/logic/inputParameters|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "input parameters"
+msgstr "paramètres d’entrée"
+
+msgctxt "https://blackcatinformatics.ca/logic/outputParameters|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "output parameters"
+msgstr "paramètres de sortie"
+
+msgctxt "https://blackcatinformatics.ca/logic/parameterPredicate|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "parameter predicate"
+msgstr "prédicat du paramètre"
+
+msgctxt "https://blackcatinformatics.ca/logic/parameterValueType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "parameter value type"
+msgstr "type de valeur du paramètre"
+
+msgctxt "https://blackcatinformatics.ca/logic/parameterRequired|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "parameter required"
+msgstr "paramètre requis"
+
+msgctxt "https://blackcatinformatics.ca/logic/CorrespondenceProgram|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A selected collection of correspondence individuals, their executable legs and their named composition obligations, with an explicit preservation judgment. Membership and operand order participate in its content identity. Program construction retains the obligations; it does not certify their laws, scope, execution or admissibility of optimization."
+msgstr "Collection choisie d’individus de correspondance, de leurs branches exécutables et de leurs obligations de composition nommées, avec un jugement de préservation explicite. L’appartenance et l’ordre des opérandes participent à son identité de contenu. La construction du programme conserve les obligations ; elle ne certifie ni leurs lois, ni leur portée, ni leur exécution, ni l’admissibilité d’une optimisation."
+
+msgctxt "https://blackcatinformatics.ca/logic/CorrespondenceComposition|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A named sequential composition obligation: acquisition executes compositionFirst followed by compositionSecond, and updates execute in reverse order. compositionResult names the independently declared resulting correspondence. Each member retains its own endpoints, standpoint, laws, provenance, complement and loss evidence. The declaration requires checking; it is neither an executed verdict nor a certificate authorizing a rewrite."
+msgstr "Obligation de composition séquentielle nommée : l’acquisition exécute compositionFirst puis compositionSecond, et les mises à jour s’exécutent dans l’ordre inverse. compositionResult nomme la correspondance résultante déclarée indépendamment. Chaque membre conserve ses propres extrémités, son point de vue, ses lois, sa provenance, son complément et sa preuve de perte. La déclaration exige une vérification ; ce n’est ni un verdict exécuté ni un certificat autorisant une réécriture."
+
+msgctxt "https://blackcatinformatics.ca/logic/compositionFirst|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The first correspondence in the acquisition order of a sequential correspondence composition. Exactly one named correspondence reference is required. Its target endpoint must match the second member's source endpoint under the admitted composition context."
+msgstr "Première correspondance, dans l’ordre d’acquisition, d’une composition séquentielle de correspondances. Exactement une référence de correspondance nommée est requise. Son extrémité cible doit coïncider avec l’extrémité source du second membre sous le contexte de composition admis."
+
+msgctxt "https://blackcatinformatics.ca/logic/compositionSecond|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The second correspondence in the acquisition order of a sequential correspondence composition. Exactly one named correspondence reference is required. Reverse update execution visits this member before the first member, preserving both complements and stage contracts."
+msgstr "Seconde correspondance, dans l’ordre d’acquisition, d’une composition séquentielle de correspondances. Exactement une référence de correspondance nommée est requise. L’exécution inverse des mises à jour visite ce membre avant le premier, en préservant les deux compléments et les contrats d’étape."
+
+msgctxt "https://blackcatinformatics.ca/logic/compositionResult|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The independently declared result of a sequential correspondence composition. Exactly one named correspondence reference is required. Its endpoints and standpoint must agree with the admitted chain; its own law claims require their own evidence and matching premise bounds. Merely naming this result proves no law or optimization theorem."
+msgstr "Résultat déclaré indépendamment d’une composition séquentielle de correspondances. Exactement une référence de correspondance nommée est requise. Ses extrémités et son point de vue doivent s’accorder avec la chaîne admise ; ses propres revendications de lois exigent leur propre preuve et des bornes de prémisses concordantes. Nommer simplement ce résultat ne prouve aucune loi ni aucun théorème d’optimisation."
+
+msgctxt "https://blackcatinformatics.ca/logic/hasComposition|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Membership of a named sequential composition obligation in a correspondence program. Every selected member is mandatory and participates in the program's content identity and gate report. Source documents may author standalone composition declarations; the compiled program records their membership."
+msgstr "Appartenance d’une obligation de composition séquentielle nommée à un programme de correspondances. Chaque membre choisi est obligatoire et participe à l’identité de contenu du programme et à son rapport de porte. Les documents sources peuvent rédiger des déclarations de composition autonomes ; le programme compilé en consigne l’appartenance."
+
+msgctxt "https://blackcatinformatics.ca/logic/FinitePresentation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A finite context-indexed typed signature and selected signed canonical Formula sentences with exact original evidence. Generators belong to this presentation; equal historical names alone do not identify generators across presentations. Its selected reasoning contract is retained without claiming that its theory has been evaluated."
+msgstr "Signature typée finie indexée par contexte et phrases de Formule canoniques signées choisies, avec leur preuve d’origine exacte. Les générateurs appartiennent à cette présentation ; des noms historiques égaux ne suffisent pas à identifier des générateurs d’une présentation à l’autre. Son contrat de raisonnement choisi est conservé sans prétendre que sa théorie a été évaluée."
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationContext|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The fixed world, standpoint, time, path, module and modality coordinates of a finite presentation. World and an explicit modality selector are mandatory. Absent coordinates are unspecified, not universal. Declared empty contexts remain part of the presentation."
+msgstr "Coordonnées fixes de monde, de point de vue, de temps, de chemin, de module et de modalité d’une présentation finie. Le monde et un sélecteur de modalité explicite sont obligatoires. Les coordonnées absentes sont non spécifiées, non universelles. Les contextes vides déclarés restent partie de la présentation."
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationSymbol|http://www.w3.org/2004/02/skos/core#definition"
+msgid "One context-indexed signature generator with co-equal historical resource names and an explicit complete set of individual, relation and function roles. Identity is local to a presentation; equal names on separate generators do not identify them."
+msgstr "Un générateur de signature indexé par contexte, avec des noms de ressource historiques à égalité et un ensemble complet explicite de rôles d’individu, de relation et de fonction. L’identité est locale à une présentation ; des noms égaux sur des générateurs distincts ne les identifient pas."
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationSentence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed canonical Formula with an explicit total symbol binding, context, axiom-or-caveat kind, positive-or-negative support and exact evidence publication. Ownership keeps the sentence out of the global assertion set. Opposing support coexists even at one standpoint."
+msgstr "Formule canonique close avec une liaison de symboles totale explicite, un contexte, un genre axiome-ou-réserve, un soutien positif-ou-négatif et la publication exacte de sa preuve. L’appartenance garde la phrase hors de l’ensemble d’assertions global. Des soutiens opposés coexistent même à un seul point de vue."
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationEvidence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An original evidence record with an origin, declared preservation polarities and unsupported constructs. Its immutable native source publication retains provenance, complements, graph declarations and statement metadata. A separate record with the same origin label cannot replace its identity."
+msgstr "Enregistrement de preuve d’origine avec une origine, des polarités de préservation déclarées et des constructions non prises en charge. Sa publication source native immuable conserve la provenance, les compléments, les déclarations de graphe et les métadonnées d’énoncé. Un enregistrement distinct portant la même étiquette d’origine ne peut en remplacer l’identité."
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A total map between selected finite presentations preserving exact generator roles, context coordinates, source names and decorated signed sentences under canonical alpha and connective normalization. General maps may identify generators; a merge span requires embeddings. This syntactic map asserts no arbitrary theory entailment."
+msgstr "Application totale entre des présentations finies choisies, préservant exactement les rôles de générateurs, les coordonnées de contexte, les noms sources et les phrases signées décorées, sous normalisation canonique alpha et des connecteurs. Des applications générales peuvent identifier des générateurs ; une span de fusion requiert des plongements. Cette application syntaxique n’affirme aucun entailment arbitraire de théorie."
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationMerge|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An explicit pair of typed presentation embeddings with one exact shared apex. Native execution constructs their finite indexed pushout, identifies only paired apex images and retains every signed claim and evidence record. Independent checking establishes the commuting square, generator coverage and unique induced factorization, without unrestricted rewrite authority."
+msgstr "Paire explicite de plongements de présentation typés partageant un même apex exact. L’exécution native construit leur pushout indexé fini, n’identifie que les images appariées de l’apex et conserve chaque affirmation signée et chaque enregistrement de preuve. Une vérification indépendante établit le carré commutatif, la couverture des générateurs et la factorisation induite unique, sans autorité de réécriture illimitée."
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationSentenceKind|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The independent axiom-or-caveat classification of a signed finite presentation sentence. Both kinds are retained by presentation maps and merges."
+msgstr "Classification indépendante axiome-ou-réserve d’une phrase de présentation finie signée. Les deux genres sont conservés par les applications et les fusions de présentations."
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationSupportSign|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The independent positive or negative support of a finite presentation sentence. Negative support is explicit evidence, never negation as failure or permission to delete positive support."
+msgstr "Soutien positif ou négatif indépendant d’une phrase de présentation finie. Le soutien négatif est une preuve explicite, jamais une négation par l’échec ni une permission de supprimer le soutien positif."
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationContract|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The exact named, successfully compiled reasoning contract selected by a finite presentation. Maps retain it unchanged; structural admission does not execute its reasoning semantics."
+msgstr "Contrat de raisonnement exact, nommé et compilé avec succès, choisi par une présentation finie. Les applications le conservent inchangé ; l’admission structurelle n’exécute pas sa sémantique de raisonnement."
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationContext|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Membership of an explicitly declared context in a finite presentation, including contexts with no symbols or sentences."
+msgstr "Appartenance d’un contexte explicitement déclaré à une présentation finie, y compris les contextes sans symboles ni phrases."
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationSymbol|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Membership of a local signature generator. Every sentence binding and map image must resolve inside its selected presentation signature."
+msgstr "Appartenance d’un générateur de signature local. Chaque liaison de phrase et chaque image d’application doit se résoudre à l’intérieur de la signature de la présentation choisie."
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationSentence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Membership of a signed axiom or caveat whose syntax, binding, context, sign, kind and original evidence are mandatory."
+msgstr "Appartenance d’un axiome ou d’une réserve signés dont la syntaxe, la liaison, le contexte, le signe, le genre et la preuve d’origine sont obligatoires."
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationWorld|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The mandatory named world coordinate of a finite presentation context. A graph label never supplies it implicitly."
+msgstr "Coordonnée de monde nommée obligatoire d’un contexte de présentation finie. Une étiquette de graphe ne la fournit jamais implicitement."
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationStandpoint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The named standpoint coordinate of a finite presentation context. Absence is unspecified and grants no universal applicability."
+msgstr "Coordonnée de point de vue nommée d’un contexte de présentation finie. L’absence est non spécifiée et n’accorde aucune applicabilité universelle."
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationTime|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The named temporal coordinate of a finite presentation context. The resource may carry a temporal description in the retained source; transport does not replace it by a lexical timestamp."
+msgstr "Coordonnée temporelle nommée d’un contexte de présentation finie. La ressource peut porter une description temporelle dans la source conservée ; le transport ne la remplace pas par un horodatage lexical."
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationPath|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The named path coordinate preserved exactly through presentation maps and merges."
+msgstr "Coordonnée de chemin nommée préservée exactement à travers les applications et les fusions de présentations."
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationModule|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The named module coordinate of a finite presentation context. Membership alone grants no imports or cross-module entailment."
+msgstr "Coordonnée de module nommée d’un contexte de présentation finie. L’appartenance seule n’accorde ni importations ni entailment inter-modules."
+
+msgctxt "https://blackcatinformatics.ca/logic/symbolContext|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The unique context of a signature generator, required to belong to its containing finite presentation."
+msgstr "Contexte unique d’un générateur de signature, qui doit appartenir à la présentation finie qui le contient."
+
+msgctxt "https://blackcatinformatics.ca/logic/symbolName|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A co-equal native resource name of one signature generator. Several names may accompany a generator; equal names on separate generators create no identification."
+msgstr "Nom de ressource natif à égalité d’un générateur de signature. Plusieurs noms peuvent accompagner un générateur ; des noms égaux sur des générateurs distincts ne créent aucune identification."
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationFormula|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The canonical Formula root owned by a presentation sentence. The shared compiler retains its original source binding without asserting it globally."
+msgstr "Racine de Formule canonique détenue par une phrase de présentation. Le compilateur partagé conserve sa liaison source d’origine sans l’affirmer globalement."
+
+msgctxt "https://blackcatinformatics.ca/logic/sentenceContext|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The unique declared context of a signed sentence. Each bound generator must inhabit this same context."
+msgstr "Contexte déclaré unique d’une phrase signée. Chaque générateur lié doit habiter ce même contexte."
+
+msgctxt "https://blackcatinformatics.ca/logic/sentenceSign|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The mandatory positive or negative support of a presentation sentence, independent of connectives inside its Formula."
+msgstr "Soutien positif ou négatif obligatoire d’une phrase de présentation, indépendant des connecteurs à l’intérieur de sa Formule."
+
+msgctxt "https://blackcatinformatics.ca/logic/sentenceKind|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The mandatory axiom-or-caveat classification retained independently of support sign and evidence."
+msgstr "Classification axiome-ou-réserve obligatoire, conservée indépendamment du signe de soutien et de la preuve."
+
+msgctxt "https://blackcatinformatics.ca/logic/sentenceEvidence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The exact original evidence record of a signed sentence. Another record with an equal origin label does not preserve its identity."
+msgstr "Enregistrement de preuve d’origine exact d’une phrase signée. Un autre enregistrement portant une étiquette d’origine égale n’en préserve pas l’identité."
+
+msgctxt "https://blackcatinformatics.ca/logic/sentenceBinding|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An explicit original-symbol binding, given by bindingName and bindingSymbol. Bindings must be total and contain no duplicate or unused original names."
+msgstr "Liaison explicite de symbole d’origine, donnée par bindingName et bindingSymbol. Les liaisons doivent être totales et ne contenir aucun nom d’origine dupliqué ou inutilisé."
+
+msgctxt "https://blackcatinformatics.ca/logic/bindingName|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The original named Formula symbol selected by a sentence binding. Literal datatypes and lexical evidence cannot be renamed by a signature binding."
+msgstr "Symbole de Formule nommé d’origine choisi par une liaison de phrase. Les datatypes littéraux et les preuves lexicales ne peuvent être renommés par une liaison de signature."
+
+msgctxt "https://blackcatinformatics.ca/logic/bindingSymbol|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The local target generator of a sentence binding. Its declared roles must include every role used by the original Formula symbol."
+msgstr "Générateur cible local d’une liaison de phrase. Ses rôles déclarés doivent inclure chaque rôle utilisé par le symbole de Formule d’origine."
+
+msgctxt "https://blackcatinformatics.ca/logic/evidenceOrigin|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The native resource identifying the original assertion or record behind presentation evidence. Original provenance and complements stay in the retained source publication."
+msgstr "Ressource native identifiant l’assertion ou l’enregistrement d’origine derrière une preuve de présentation. La provenance d’origine et les compléments restent dans la publication source conservée."
+
+msgctxt "https://blackcatinformatics.ca/logic/mapSource|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The exact source presentation of a declared map. Every source generator requires one image."
+msgstr "Présentation source exacte d’une application déclarée. Chaque générateur source requiert une image."
+
+msgctxt "https://blackcatinformatics.ca/logic/mapTarget|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The exact target presentation of a declared map. Every image must belong to this target and preserve source roles, names and context."
+msgstr "Présentation cible exacte d’une application déclarée. Chaque image doit appartenir à cette cible et préserver les rôles, les noms et le contexte de la source."
+
+msgctxt "https://blackcatinformatics.ca/logic/generatorBinding|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An explicit generator image given by bindingSource and bindingTarget. Missing or duplicate source images invalidate the map."
+msgstr "Image de générateur explicite donnée par bindingSource et bindingTarget. Des images sources manquantes ou dupliquées invalident l’application."
+
+msgctxt "https://blackcatinformatics.ca/logic/bindingSource|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The source-local signature generator selected by an explicit generator image."
+msgstr "Générateur de signature local à la source choisi par une image de générateur explicite."
+
+msgctxt "https://blackcatinformatics.ca/logic/bindingTarget|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The target-local signature generator selected by an explicit generator image."
+msgstr "Générateur de signature local à la cible choisi par une image de générateur explicite."
+
+msgctxt "https://blackcatinformatics.ca/logic/mergeLeft|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The first embedding of a finite presentation merge. It must have the exact same source apex as the second embedding."
+msgstr "Premier plongement d’une fusion de présentations finies. Il doit avoir exactement le même apex source que le second plongement."
+
+msgctxt "https://blackcatinformatics.ca/logic/mergeRight|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The second embedding of a finite presentation merge. Its target remains separately indexed until the explicit common-apex identifications are made."
+msgstr "Second plongement d’une fusion de présentations finies. Sa cible reste indexée séparément jusqu’à ce que les identifications explicites de l’apex commun soient faites."
+
+msgctxt "https://blackcatinformatics.ca/logic/hasPresentationMerge|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An explicitly selected finite presentation merge. A missing, mistyped or malformed selected member is a failure, never an empty successful merge set."
+msgstr "Fusion de présentations finies explicitement choisie. Un membre choisi manquant, mal typé ou malformé est un échec, jamais un ensemble de fusions vide réussi."
+
+msgctxt "https://blackcatinformatics.ca/logic/individualSymbolRole|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The explicit true selector declaring that a signature generator may occur as an individual. A selected false or non-boolean value is not an admitted role."
+msgstr "Sélecteur explicite à vrai déclarant qu’un générateur de signature peut figurer comme individu. Une valeur choisie fausse ou non booléenne n’est pas un rôle admis."
+
+msgctxt "https://blackcatinformatics.ca/logic/variadicRelationSymbolRole|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The explicit true selector declaring a variadic relation role whose argument sequence may contain a bound sequence marker."
+msgstr "Sélecteur explicite à vrai déclarant un rôle de relation variadique dont la séquence d’arguments peut contenir un marqueur de séquence lié."
+
+msgctxt "https://blackcatinformatics.ca/logic/variadicFunctionSymbolRole|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The explicit true selector declaring a variadic function role whose argument sequence may contain a bound sequence marker."
+msgstr "Sélecteur explicite à vrai déclarant un rôle de fonction variadique dont la séquence d’arguments peut contenir un marqueur de séquence lié."
+
+msgctxt "https://blackcatinformatics.ca/logic/relationSymbolArity|http://www.w3.org/2004/02/skos/core#definition"
+msgid "One nonnegative fixed relation arity of a signature generator. Every declared arity participates in its exact role set."
+msgstr "Une arité de relation fixe non négative d’un générateur de signature. Chaque arité déclarée participe à son ensemble exact de rôles."
+
+msgctxt "https://blackcatinformatics.ca/logic/functionSymbolArity|http://www.w3.org/2004/02/skos/core#definition"
+msgid "One positive fixed function arity of a signature generator. A nullary term uses the individual role. Every declared arity participates in map admission."
+msgstr "Une arité de fonction fixe positive d’un générateur de signature. Un terme nullaire emploie le rôle d’individu. Chaque arité déclarée participe à l’admission des applications."
+
+msgctxt "https://blackcatinformatics.ca/logic/PositiveSupport|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Explicit positive support of a presentation sentence, independent of caveat kind and logical negation inside its Formula."
+msgstr "Soutien positif explicite d’une phrase de présentation, indépendant du genre de réserve et de la négation logique à l’intérieur de sa Formule."
+
+msgctxt "https://blackcatinformatics.ca/logic/NegativeSupport|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Explicit negative support of a presentation sentence, coexisting with positive support and never interpreted as absence of a positive assertion."
+msgstr "Soutien négatif explicite d’une phrase de présentation, coexistant avec le soutien positif et jamais interprété comme l’absence d’une assertion positive."
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationAxiom|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The axiom classification of a signed finite presentation sentence, independent of support sign and evidence."
+msgstr "Classification d’axiome d’une phrase de présentation finie signée, indépendante du signe de soutien et de la preuve."
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationCaveat|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The caveat classification of a signed finite presentation sentence, independent of support sign and evidence."
+msgstr "Classification de réserve d’une phrase de présentation finie signée, indépendante du signe de soutien et de la preuve."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FlagshipScenarioFailureSingleValueConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A FlagshipScenario names at most one enforcing failure class in its annotation metadata; distinct class IRIs are distinct annotation values regardless of logical equality."
+msgstr "Un FlagshipScenario nomme au plus une classe d’échec d’application dans ses métadonnées d’annotation ; des IRI de classe distincts sont des valeurs d’annotation distinctes, quelle que soit l’égalité logique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FlagshipScenarioFailureIriConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Every enforcing failure-class annotation on a FlagshipScenario names a class by IRI without turning annotation metadata into a logical object role."
+msgstr "Chaque annotation de classe d’échec d’application d’un FlagshipScenario nomme une classe par IRI sans transformer les métadonnées d’annotation en rôle d’objet logique."
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericAdd|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The third operand is the promoted sum of the first two operands. An explicitly interpreted relation over finite RDF integer, decimal, float and double values, with the numeric promotion of the RDF scalar kernel. Both inputs must be bound in a positive Formula antecedent. Arithmetic binds an unbound result or checks a bound result by numeric equality. Malformed values, unsupported precision, overflow and nonfinite results fail the entire selected operation. It is not an asserted tuple, a general mathematical function application or an inverse arithmetic solver; value-creating producers require a termination certificate."
+msgstr "Le troisième opérande est la somme promue des deux premiers opérandes. Relation explicitement interprétée sur des valeurs RDF finies entières, décimales, flottantes et doubles, avec la promotion numérique du noyau scalaire RDF. Les deux entrées doivent être liées dans un antécédent de Formule positif. L’arithmétique lie un résultat non lié ou vérifie un résultat lié par égalité numérique. Les valeurs malformées, la précision non prise en charge, le dépassement de capacité et les résultats non finis font échouer toute l’opération choisie. Ce n’est ni un n-uplet affirmé, ni une application générale de fonction mathématique, ni un solveur arithmétique inverse ; les producteurs créant des valeurs exigent un certificat de terminaison."
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericSubtract|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The third operand is the promoted difference of the first two operands. An explicitly interpreted relation over finite RDF integer, decimal, float and double values, with the numeric promotion of the RDF scalar kernel. Both inputs must be bound in a positive Formula antecedent. Arithmetic binds an unbound result or checks a bound result by numeric equality. Malformed values, unsupported precision, overflow and nonfinite results fail the entire selected operation. It is not an asserted tuple, a general mathematical function application or an inverse arithmetic solver; value-creating producers require a termination certificate."
+msgstr "Le troisième opérande est la différence promue des deux premiers opérandes. Relation explicitement interprétée sur des valeurs RDF finies entières, décimales, flottantes et doubles, avec la promotion numérique du noyau scalaire RDF. Les deux entrées doivent être liées dans un antécédent de Formule positif. L’arithmétique lie un résultat non lié ou vérifie un résultat lié par égalité numérique. Les valeurs malformées, la précision non prise en charge, le dépassement de capacité et les résultats non finis font échouer toute l’opération choisie. Ce n’est ni un n-uplet affirmé, ni une application générale de fonction mathématique, ni un solveur arithmétique inverse ; les producteurs créant des valeurs exigent un certificat de terminaison."
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericMultiply|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The third operand is the promoted product of the first two operands. An explicitly interpreted relation over finite RDF integer, decimal, float and double values, with the numeric promotion of the RDF scalar kernel. Both inputs must be bound in a positive Formula antecedent. Arithmetic binds an unbound result or checks a bound result by numeric equality. Malformed values, unsupported precision, overflow and nonfinite results fail the entire selected operation. It is not an asserted tuple, a general mathematical function application or an inverse arithmetic solver; value-creating producers require a termination certificate."
+msgstr "Le troisième opérande est le produit promu des deux premiers opérandes. Relation explicitement interprétée sur des valeurs RDF finies entières, décimales, flottantes et doubles, avec la promotion numérique du noyau scalaire RDF. Les deux entrées doivent être liées dans un antécédent de Formule positif. L’arithmétique lie un résultat non lié ou vérifie un résultat lié par égalité numérique. Les valeurs malformées, la précision non prise en charge, le dépassement de capacité et les résultats non finis font échouer toute l’opération choisie. Ce n’est ni un n-uplet affirmé, ni une application générale de fonction mathématique, ni un solveur arithmétique inverse ; les producteurs créant des valeurs exigent un certificat de terminaison."
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericDivide|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The third operand is the promoted quotient of the first two operands; an undefined quotient fails the selected operation. An explicitly interpreted relation over finite RDF integer, decimal, float and double values, with the numeric promotion of the RDF scalar kernel. Both inputs must be bound in a positive Formula antecedent. Arithmetic binds an unbound result or checks a bound result by numeric equality. Malformed values, unsupported precision, overflow and nonfinite results fail the entire selected operation. It is not an asserted tuple, a general mathematical function application or an inverse arithmetic solver; value-creating producers require a termination certificate."
+msgstr "Le troisième opérande est le quotient promu des deux premiers opérandes ; un quotient indéfini fait échouer l’opération choisie. Relation explicitement interprétée sur des valeurs RDF finies entières, décimales, flottantes et doubles, avec la promotion numérique du noyau scalaire RDF. Les deux entrées doivent être liées dans un antécédent de Formule positif. L’arithmétique lie un résultat non lié ou vérifie un résultat lié par égalité numérique. Les valeurs malformées, la précision non prise en charge, le dépassement de capacité et les résultats non finis font échouer toute l’opération choisie. Ce n’est ni un n-uplet affirmé, ni une application générale de fonction mathématique, ni un solveur arithmétique inverse ; les producteurs créant des valeurs exigent un certificat de terminaison."
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericEqual|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The two operands denote equal numeric values, independently of RDF lexical or datatype identity. An explicitly interpreted relation over finite RDF integer, decimal, float and double values, with the numeric promotion of the RDF scalar kernel. Both inputs must be bound in a positive Formula antecedent. Arithmetic binds an unbound result or checks a bound result by numeric equality. Malformed values, unsupported precision, overflow and nonfinite results fail the entire selected operation. It is not an asserted tuple, a general mathematical function application or an inverse arithmetic solver; value-creating producers require a termination certificate."
+msgstr "Les deux opérandes désignent des valeurs numériques égales, indépendamment de l’identité lexicale ou de datatype RDF. Relation explicitement interprétée sur des valeurs RDF finies entières, décimales, flottantes et doubles, avec la promotion numérique du noyau scalaire RDF. Les deux entrées doivent être liées dans un antécédent de Formule positif. L’arithmétique lie un résultat non lié ou vérifie un résultat lié par égalité numérique. Les valeurs malformées, la précision non prise en charge, le dépassement de capacité et les résultats non finis font échouer toute l’opération choisie. Ce n’est ni un n-uplet affirmé, ni une application générale de fonction mathématique, ni un solveur arithmétique inverse ; les producteurs créant des valeurs exigent un certificat de terminaison."
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericNotEqual|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The two operands denote unequal numeric values. An explicitly interpreted relation over finite RDF integer, decimal, float and double values, with the numeric promotion of the RDF scalar kernel. Both inputs must be bound in a positive Formula antecedent. Arithmetic binds an unbound result or checks a bound result by numeric equality. Malformed values, unsupported precision, overflow and nonfinite results fail the entire selected operation. It is not an asserted tuple, a general mathematical function application or an inverse arithmetic solver; value-creating producers require a termination certificate."
+msgstr "Les deux opérandes désignent des valeurs numériques inégales. Relation explicitement interprétée sur des valeurs RDF finies entières, décimales, flottantes et doubles, avec la promotion numérique du noyau scalaire RDF. Les deux entrées doivent être liées dans un antécédent de Formule positif. L’arithmétique lie un résultat non lié ou vérifie un résultat lié par égalité numérique. Les valeurs malformées, la précision non prise en charge, le dépassement de capacité et les résultats non finis font échouer toute l’opération choisie. Ce n’est ni un n-uplet affirmé, ni une application générale de fonction mathématique, ni un solveur arithmétique inverse ; les producteurs créant des valeurs exigent un certificat de terminaison."
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericLess|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The first numeric value is strictly less than the second. An explicitly interpreted relation over finite RDF integer, decimal, float and double values, with the numeric promotion of the RDF scalar kernel. Both inputs must be bound in a positive Formula antecedent. Arithmetic binds an unbound result or checks a bound result by numeric equality. Malformed values, unsupported precision, overflow and nonfinite results fail the entire selected operation. It is not an asserted tuple, a general mathematical function application or an inverse arithmetic solver; value-creating producers require a termination certificate."
+msgstr "La première valeur numérique est strictement inférieure à la seconde. Relation explicitement interprétée sur des valeurs RDF finies entières, décimales, flottantes et doubles, avec la promotion numérique du noyau scalaire RDF. Les deux entrées doivent être liées dans un antécédent de Formule positif. L’arithmétique lie un résultat non lié ou vérifie un résultat lié par égalité numérique. Les valeurs malformées, la précision non prise en charge, le dépassement de capacité et les résultats non finis font échouer toute l’opération choisie. Ce n’est ni un n-uplet affirmé, ni une application générale de fonction mathématique, ni un solveur arithmétique inverse ; les producteurs créant des valeurs exigent un certificat de terminaison."
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericLessOrEqual|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The first numeric value is less than or equal to the second. An explicitly interpreted relation over finite RDF integer, decimal, float and double values, with the numeric promotion of the RDF scalar kernel. Both inputs must be bound in a positive Formula antecedent. Arithmetic binds an unbound result or checks a bound result by numeric equality. Malformed values, unsupported precision, overflow and nonfinite results fail the entire selected operation. It is not an asserted tuple, a general mathematical function application or an inverse arithmetic solver; value-creating producers require a termination certificate."
+msgstr "La première valeur numérique est inférieure ou égale à la seconde. Relation explicitement interprétée sur des valeurs RDF finies entières, décimales, flottantes et doubles, avec la promotion numérique du noyau scalaire RDF. Les deux entrées doivent être liées dans un antécédent de Formule positif. L’arithmétique lie un résultat non lié ou vérifie un résultat lié par égalité numérique. Les valeurs malformées, la précision non prise en charge, le dépassement de capacité et les résultats non finis font échouer toute l’opération choisie. Ce n’est ni un n-uplet affirmé, ni une application générale de fonction mathématique, ni un solveur arithmétique inverse ; les producteurs créant des valeurs exigent un certificat de terminaison."
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericGreater|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The first numeric value is strictly greater than the second. An explicitly interpreted relation over finite RDF integer, decimal, float and double values, with the numeric promotion of the RDF scalar kernel. Both inputs must be bound in a positive Formula antecedent. Arithmetic binds an unbound result or checks a bound result by numeric equality. Malformed values, unsupported precision, overflow and nonfinite results fail the entire selected operation. It is not an asserted tuple, a general mathematical function application or an inverse arithmetic solver; value-creating producers require a termination certificate."
+msgstr "La première valeur numérique est strictement supérieure à la seconde. Relation explicitement interprétée sur des valeurs RDF finies entières, décimales, flottantes et doubles, avec la promotion numérique du noyau scalaire RDF. Les deux entrées doivent être liées dans un antécédent de Formule positif. L’arithmétique lie un résultat non lié ou vérifie un résultat lié par égalité numérique. Les valeurs malformées, la précision non prise en charge, le dépassement de capacité et les résultats non finis font échouer toute l’opération choisie. Ce n’est ni un n-uplet affirmé, ni une application générale de fonction mathématique, ni un solveur arithmétique inverse ; les producteurs créant des valeurs exigent un certificat de terminaison."
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericGreaterOrEqual|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The first numeric value is greater than or equal to the second. An explicitly interpreted relation over finite RDF integer, decimal, float and double values, with the numeric promotion of the RDF scalar kernel. Both inputs must be bound in a positive Formula antecedent. Arithmetic binds an unbound result or checks a bound result by numeric equality. Malformed values, unsupported precision, overflow and nonfinite results fail the entire selected operation. It is not an asserted tuple, a general mathematical function application or an inverse arithmetic solver; value-creating producers require a termination certificate."
+msgstr "La première valeur numérique est supérieure ou égale à la seconde. Relation explicitement interprétée sur des valeurs RDF finies entières, décimales, flottantes et doubles, avec la promotion numérique du noyau scalaire RDF. Les deux entrées doivent être liées dans un antécédent de Formule positif. L’arithmétique lie un résultat non lié ou vérifie un résultat lié par égalité numérique. Les valeurs malformées, la précision non prise en charge, le dépassement de capacité et les résultats non finis font échouer toute l’opération choisie. Ce n’est ni un n-uplet affirmé, ni une application générale de fonction mathématique, ni un solveur arithmétique inverse ; les producteurs créant des valeurs exigent un certificat de terminaison."
+
+msgctxt "https://blackcatinformatics.ca/logic/RelationalCoreNumeric|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A typed interpreted numeric relation in a relational dependency body. Its operator, ordered operand records, arithmetic result and binding-schedule index survive identity, projection and hydration."
+msgstr "Relation numérique interprétée typée dans le corps d’une dépendance relationnelle. Son opérateur, ses enregistrements d’opérandes ordonnés, son résultat arithmétique et son indice de plan de liaison survivent à l’identité, à la projection et à l’hydratation."
+
+msgctxt "https://blackcatinformatics.ca/logic/rcNumeric|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Links a relational dependency to a numeric instruction occurrence; rcIndex records the validated dependency order separately from its relational body atoms."
+msgstr "Relie une dépendance relationnelle à une occurrence d’instruction numérique ; rcIndex consigne l’ordre de dépendance validé séparément de ses atomes de corps relationnels."
+
+msgctxt "https://blackcatinformatics.ca/logic/rcNumericOperator|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The canonical interpreted finite RDF numeric relation selected by an instruction. An unrecognized relation is a hard admission error."
+msgstr "Relation numérique RDF finie interprétée canonique choisie par une instruction. Une relation non reconnue est une erreur d’admission fatale."
+
+msgctxt "https://blackcatinformatics.ca/logic/rcNumericLeft|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The typed left operand record of a numeric instruction, retaining its variable identity or all RDF literal components."
+msgstr "Enregistrement d’opérande gauche typé d’une instruction numérique, conservant son identité de variable ou tous les composants du littéral RDF."
+
+msgctxt "https://blackcatinformatics.ca/logic/rcNumericRight|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The typed right operand record of a numeric instruction, retaining its variable identity or all RDF literal components."
+msgstr "Enregistrement d’opérande droit typé d’une instruction numérique, conservant son identité de variable ou tous les composants du littéral RDF."
+
+msgctxt "https://blackcatinformatics.ca/logic/rcNumericResult|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The typed result operand of a ternary arithmetic relation. An unbound variable receives the computed value; a bound operand requires numeric value equality. Comparison instructions have no result field."
+msgstr "Opérande résultat typé d’une relation arithmétique ternaire. Une variable non liée reçoit la valeur calculée ; un opérande lié exige l’égalité de valeur numérique. Les instructions de comparaison n’ont pas de champ résultat."
+
+msgctxt "https://blackcatinformatics.ca/logic/compositionAxisRule|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The named canonical Formula selected to compute quantitative results for this exact composition. Selection does not certify the rule as a universal algebraic law."
+msgstr "Formule canonique nommée choisie pour calculer les résultats quantitatifs de cette composition exacte. Le choix ne certifie pas la règle comme une loi algébrique universelle."
+
+msgctxt "https://blackcatinformatics.ca/logic/confidenceIndependenceEvidence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Source evidence declaring the independence assumption for the exact first and second correspondences of this composition in their shared standpoint. A declaration is an assumption, not a discharged probability or optic law."
+msgstr "Preuve source déclarant l’hypothèse d’indépendance pour la première et la seconde correspondances exactes de cette composition dans leur point de vue partagé. Une déclaration est une hypothèse, non une probabilité déchargée ni une loi optique."
+
+msgctxt "https://blackcatinformatics.ca/logic/probabilityIndependenceEvidence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Source evidence declaring independence of the exact correspondence probability events composed here, under their declared shared cross-chain probability model."
+msgstr "Preuve source déclarant l’indépendance des événements de probabilité des correspondances exactes composées ici, sous leur modèle de probabilité inter-chaînes partagé déclaré."
+
+msgctxt "https://blackcatinformatics.ca/logic/evidenceSource|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A named qualitative justification or evidence source, retained independently of a numerical evidence-strength coordinate. A local name never determines a numeric score."
+msgstr "Justification qualitative nommée ou source de preuve, conservée indépendamment d’une coordonnée numérique de force de preuve. Un nom local ne détermine jamais un score numérique."
+
+msgctxt "https://blackcatinformatics.ca/logic/evidenceScale|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The explicitly authored shared numerical warrant scale under which evidence-strength values can be compared. A scale name alone does not assign ranks to qualitative justifications."
+msgstr "Échelle de garantie numérique partagée explicitement rédigée, sous laquelle les valeurs de force de preuve sont comparables. Un nom d’échelle seul n’attribue aucun rang aux justifications qualitatives."
+
+msgctxt "https://blackcatinformatics.ca/logic/crossChainProbabilityModel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The declared dependency model for correspondence probability composition. The model is distinct from epistemic confidence and the fact-level ProbabilityModel machinery; its name alone does not license multiplication."
+msgstr "Modèle de dépendance déclaré pour la composition des probabilités de correspondance. Le modèle est distinct de la confiance épistémique et de la machinerie ProbabilityModel au niveau des faits ; son nom seul n’autorise pas la multiplication."
+
+msgctxt "https://blackcatinformatics.ca/logic/IndependentCorrespondenceProbabilities|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The selected cross-chain event model whose joint probability is the product of member probabilities, only with composition-owned probabilityIndependenceEvidence. It is not the fact-level FullIndependence model."
+msgstr "Modèle d’événements inter-chaînes choisi dont la probabilité conjointe est le produit des probabilités des membres, uniquement avec une probabilityIndependenceEvidence détenue par la composition. Ce n’est pas le modèle FullIndependence au niveau des faits."
+
+msgctxt "https://blackcatinformatics.ca/logic/composedConfidence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The computed Confidence coordinate owned by a named correspondence composition, separate from the independently authored coordinate on its result correspondence. Native derivations retain rule and source support; this numerical observation is not an optic-law or rewrite certificate."
+msgstr "Coordonnée Confidence calculée détenue par une composition de correspondances nommée, distincte de la coordonnée rédigée indépendamment sur sa correspondance résultat. Les dérivations natives conservent la règle et le soutien de la source ; cette observation numérique n’est ni une loi optique ni un certificat de réécriture."
+
+msgctxt "https://blackcatinformatics.ca/logic/composedEvidenceStrength|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The computed EvidenceStrength coordinate owned by a named correspondence composition, separate from the independently authored coordinate on its result correspondence. Native derivations retain rule and source support; this numerical observation is not an optic-law or rewrite certificate."
+msgstr "Coordonnée EvidenceStrength calculée détenue par une composition de correspondances nommée, distincte de la coordonnée rédigée indépendamment sur sa correspondance résultat. Les dérivations natives conservent la règle et le soutien de la source ; cette observation numérique n’est ni une loi optique ni un certificat de réécriture."
+
+msgctxt "https://blackcatinformatics.ca/logic/composedWeight|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The computed Weight coordinate owned by a named correspondence composition, separate from the independently authored coordinate on its result correspondence. Native derivations retain rule and source support; this numerical observation is not an optic-law or rewrite certificate."
+msgstr "Coordonnée Weight calculée détenue par une composition de correspondances nommée, distincte de la coordonnée rédigée indépendamment sur sa correspondance résultat. Les dérivations natives conservent la règle et le soutien de la source ; cette observation numérique n’est ni une loi optique ni un certificat de réécriture."
+
+msgctxt "https://blackcatinformatics.ca/logic/composedProbability|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The computed Probability coordinate owned by a named correspondence composition, separate from the independently authored coordinate on its result correspondence. Native derivations retain rule and source support; this numerical observation is not an optic-law or rewrite certificate."
+msgstr "Coordonnée Probability calculée détenue par une composition de correspondances nommée, distincte de la coordonnée rédigée indépendamment sur sa correspondance résultat. Les dérivations natives conservent la règle et le soutien de la source ; cette observation numérique n’est ni une loi optique ni un certificat de réécriture."
+
+msgctxt "https://blackcatinformatics.ca/logic/composeConfidenceProduct|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Selected correspondence confidence composition rule, conditional on its explicit input and model premises. See design/LOGIC-CORRESPONDENCE.md."
+msgstr "Règle de composition de confiance de correspondance choisie, conditionnée par ses prémisses explicites d’entrée et de modèle. Voir design/LOGIC-CORRESPONDENCE.md."
+
+msgctxt "https://blackcatinformatics.ca/logic/composeConfidenceMinimum|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Selected correspondence confidence composition rule, conditional on its explicit input and model premises. See design/LOGIC-CORRESPONDENCE.md."
+msgstr "Règle de composition de confiance de correspondance choisie, conditionnée par ses prémisses explicites d’entrée et de modèle. Voir design/LOGIC-CORRESPONDENCE.md."
+
+msgctxt "https://blackcatinformatics.ca/logic/composeConfidenceLukasiewicz|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Selected correspondence confidence composition rule, conditional on its explicit input and model premises. See design/LOGIC-CORRESPONDENCE.md."
+msgstr "Règle de composition de confiance de correspondance choisie, conditionnée par ses prémisses explicites d’entrée et de modèle. Voir design/LOGIC-CORRESPONDENCE.md."
+
+msgctxt "https://blackcatinformatics.ca/logic/composeEvidenceMinimum|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Selected correspondence evidenceStrength composition rule, conditional on its explicit input and model premises. See design/LOGIC-CORRESPONDENCE.md."
+msgstr "Règle de composition d’evidenceStrength de correspondance choisie, conditionnée par ses prémisses explicites d’entrée et de modèle. Voir design/LOGIC-CORRESPONDENCE.md."
+
+msgctxt "https://blackcatinformatics.ca/logic/composeWeightAdd|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Selected correspondence weight composition rule, conditional on its explicit input and model premises. See design/LOGIC-CORRESPONDENCE.md."
+msgstr "Règle de composition de poids de correspondance choisie, conditionnée par ses prémisses explicites d’entrée et de modèle. Voir design/LOGIC-CORRESPONDENCE.md."
+
+msgctxt "https://blackcatinformatics.ca/logic/composeIndependentProbability|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Selected correspondence probability composition rule, conditional on its explicit input and model premises. See design/LOGIC-CORRESPONDENCE.md."
+msgstr "Règle de composition de probabilité de correspondance choisie, conditionnée par ses prémisses explicites d’entrée et de modèle. Voir design/LOGIC-CORRESPONDENCE.md."
+
+msgctxt "https://blackcatinformatics.ca/logic/Callable|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A named callable operation. Its identity alone asserts neither an executable implementation nor a complete argument signature. A logic:CallableSignature specializes it with explicit ordered input and output slots."
+msgstr "Opération appelable nommée. Son identité seule n’affirme ni une implémentation exécutable ni une signature d’arguments complète. Un logic:CallableSignature la spécialise avec des emplacements d’entrée et de sortie ordonnés explicites."
+
+msgctxt "https://blackcatinformatics.ca/logic/CallableSignature|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A declarative callable interface whose ordered input and output slots have persistent identities. A signature asserts no executable implementation or entailment law."
+msgstr "Interface appelable déclarative dont les emplacements d’entrée et de sortie ordonnés ont des identités persistantes. Une signature n’affirme ni implémentation exécutable ni loi d’entailment."
+
+msgctxt "https://blackcatinformatics.ca/logic/CallParameter|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A named input slot in a callable signature, with a predicate role, value type and explicit requiredness."
+msgstr "Emplacement d’entrée nommé dans une signature appelable, avec un rôle de prédicat, un type de valeur et un caractère obligatoire explicite."
+
+msgctxt "https://blackcatinformatics.ca/logic/CallResult|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A named output slot in a callable signature, with a predicate role and declared value type."
+msgstr "Emplacement de sortie nommé dans une signature appelable, avec un rôle de prédicat et un type de valeur déclaré."
+
+msgctxt "https://blackcatinformatics.ca/logic/inputParameters|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The finite ordered RDF list of named input slots of a callable interface. Position and repeated occurrences are significant."
+msgstr "Liste RDF ordonnée finie des emplacements d’entrée nommés d’une interface appelable. La position et les occurrences répétées sont significatives."
+
+msgctxt "https://blackcatinformatics.ca/logic/outputParameters|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The finite ordered RDF list of named output slots of a callable interface. A target profile must refuse a result count it cannot represent."
+msgstr "Liste RDF ordonnée finie des emplacements de sortie nommés d’une interface appelable. Un profil cible doit refuser un nombre de résultats qu’il ne peut représenter."
+
+msgctxt "https://blackcatinformatics.ca/logic/parameterPredicate|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The predicate role through which a named callable input or output is presented."
+msgstr "Rôle de prédicat par lequel une entrée ou une sortie appelable nommée est présentée."
+
+msgctxt "https://blackcatinformatics.ca/logic/parameterValueType|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The explicit declared value type of a callable slot; it is not inferred from positional order or from an unrelated ontology range."
+msgstr "Type de valeur déclaré explicitement d’un emplacement appelable ; il n’est inféré ni de l’ordre positionnel ni d’un codomaine d’ontologie sans rapport."
+
+msgctxt "https://blackcatinformatics.ca/logic/parameterRequired|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Whether a named callable input is required by its declared interface. Both truth values are explicit; omission is not false."
+msgstr "Indique si une entrée appelable nommée est requise par son interface déclarée. Les deux valeurs de vérité sont explicites ; l’omission n’est pas « faux »."
+
+msgctxt "https://blackcatinformatics.ca/logic/ruleAttributionContestedByOpposingVantage|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:nestedAttribution rdf:reifies <<( ex:a ex:p <<( ex:c ex:q ex:d )>> )>> ; logic:expressivenessBoundary logic:FirstOrder ."
+msgstr "ex:nestedAttribution rdf:reifies <<( ex:a ex:p <<( ex:c ex:q ex:d )>> )>> ; logic:expressivenessBoundary logic:FirstOrder ."
+
+msgctxt "https://blackcatinformatics.ca/logic/ruleAttributionContestedByOpposingVantage|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Two withholds, not one, and they fail for different reasons: a nested triple term has no non-term component to decompose into, while the statement's term identity is absent from every lowering however flat the statement is. Reporting either as the other would misdescribe what a rule may quantify over."
+msgstr "Deux rétentions, et non une, qui échouent pour des raisons différentes : un triplet imbriqué n’a aucune composante non terme en laquelle se décomposer, tandis que l’identité de terme de l’énoncé est absente de tout abaissement, aussi plat que soit l’énoncé. Rapporter l’une comme l’autre décrirait mal ce sur quoi une règle peut quantifier."

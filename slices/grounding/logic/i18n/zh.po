@@ -30638,3 +30638,779 @@ msgstr "在 logic:lawGovernsAxis 上携带函数性特征，并在解释转移�
 msgctxt "https://blackcatinformatics.ca/logic/lensGovernsFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Bind the characteristic to logic:lensGoverns, keep each lens's law evidence separately identified, and name the selected lens when interpreting a revision or restore."
 msgstr "把该特征绑定到 logic:lensGoverns，使每个透镜的定律证据保持单独标识，并在解释修订或恢复时指明所选的透镜。"
+
+msgctxt "https://blackcatinformatics.ca/logic/CorrespondenceProgram|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Correspondence Program"
+msgstr "对应程序"
+
+msgctxt "https://blackcatinformatics.ca/logic/CorrespondenceComposition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Correspondence Composition"
+msgstr "对应复合"
+
+msgctxt "https://blackcatinformatics.ca/logic/compositionFirst|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "composition first"
+msgstr "复合的第一部分"
+
+msgctxt "https://blackcatinformatics.ca/logic/compositionSecond|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "composition second"
+msgstr "复合的第二部分"
+
+msgctxt "https://blackcatinformatics.ca/logic/compositionResult|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "composition result"
+msgstr "复合结果"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasComposition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has composition"
+msgstr "具有复合"
+
+msgctxt "https://blackcatinformatics.ca/logic/FinitePresentation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Finite Presentation"
+msgstr "有限表示"
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationContext|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Presentation Context"
+msgstr "表示上下文"
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationSymbol|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Presentation Symbol"
+msgstr "表示符号"
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationSentence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Presentation Sentence"
+msgstr "表示句子"
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationEvidence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Presentation Evidence"
+msgstr "表示证据"
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Presentation Map"
+msgstr "表示映射"
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationMerge|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Presentation Merge"
+msgstr "表示合并"
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationSentenceKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Presentation Sentence Kind"
+msgstr "表示句子种类"
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationSupportSign|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Presentation Support Sign"
+msgstr "表示支持符号"
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationContract|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "presentation Contract"
+msgstr "表示契约"
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationContext|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "presentation Context"
+msgstr "表示上下文"
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationSymbol|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "presentation Symbol"
+msgstr "表示符号"
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationSentence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "presentation Sentence"
+msgstr "表示句子"
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationWorld|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "presentation World"
+msgstr "表示世界"
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationStandpoint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "presentation Standpoint"
+msgstr "表示立场"
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationTime|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "presentation Time"
+msgstr "表示时间"
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationPath|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "presentation Path"
+msgstr "表示路径"
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationModule|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "presentation Module"
+msgstr "表示模块"
+
+msgctxt "https://blackcatinformatics.ca/logic/symbolContext|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "symbol Context"
+msgstr "符号上下文"
+
+msgctxt "https://blackcatinformatics.ca/logic/symbolName|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "symbol Name"
+msgstr "符号名称"
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationFormula|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "presentation Formula"
+msgstr "表示公式"
+
+msgctxt "https://blackcatinformatics.ca/logic/sentenceContext|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sentence Context"
+msgstr "句子上下文"
+
+msgctxt "https://blackcatinformatics.ca/logic/sentenceSign|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sentence Sign"
+msgstr "句子符号"
+
+msgctxt "https://blackcatinformatics.ca/logic/sentenceKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sentence Kind"
+msgstr "句子种类"
+
+msgctxt "https://blackcatinformatics.ca/logic/sentenceEvidence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sentence Evidence"
+msgstr "句子证据"
+
+msgctxt "https://blackcatinformatics.ca/logic/sentenceBinding|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sentence Binding"
+msgstr "句子绑定"
+
+msgctxt "https://blackcatinformatics.ca/logic/bindingName|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "binding Name"
+msgstr "绑定名称"
+
+msgctxt "https://blackcatinformatics.ca/logic/bindingSymbol|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "binding Symbol"
+msgstr "绑定符号"
+
+msgctxt "https://blackcatinformatics.ca/logic/evidenceOrigin|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "evidence Origin"
+msgstr "证据来源"
+
+msgctxt "https://blackcatinformatics.ca/logic/mapSource|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "map Source"
+msgstr "映射源"
+
+msgctxt "https://blackcatinformatics.ca/logic/mapTarget|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "map Target"
+msgstr "映射目标"
+
+msgctxt "https://blackcatinformatics.ca/logic/generatorBinding|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "generator Binding"
+msgstr "生成元绑定"
+
+msgctxt "https://blackcatinformatics.ca/logic/bindingSource|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "binding Source"
+msgstr "绑定源"
+
+msgctxt "https://blackcatinformatics.ca/logic/bindingTarget|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "binding Target"
+msgstr "绑定目标"
+
+msgctxt "https://blackcatinformatics.ca/logic/mergeLeft|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "merge Left"
+msgstr "合并左侧"
+
+msgctxt "https://blackcatinformatics.ca/logic/mergeRight|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "merge Right"
+msgstr "合并右侧"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasPresentationMerge|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has Presentation Merge"
+msgstr "具有表示合并"
+
+msgctxt "https://blackcatinformatics.ca/logic/individualSymbolRole|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "individual Symbol Role"
+msgstr "个体符号角色"
+
+msgctxt "https://blackcatinformatics.ca/logic/variadicRelationSymbolRole|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "variadic Relation Symbol Role"
+msgstr "可变长关系符号角色"
+
+msgctxt "https://blackcatinformatics.ca/logic/variadicFunctionSymbolRole|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "variadic Function Symbol Role"
+msgstr "可变长函数符号角色"
+
+msgctxt "https://blackcatinformatics.ca/logic/relationSymbolArity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "relation Symbol Arity"
+msgstr "关系符号元数"
+
+msgctxt "https://blackcatinformatics.ca/logic/functionSymbolArity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "function Symbol Arity"
+msgstr "函数符号元数"
+
+msgctxt "https://blackcatinformatics.ca/logic/PositiveSupport|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Positive Support"
+msgstr "正向支持"
+
+msgctxt "https://blackcatinformatics.ca/logic/NegativeSupport|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Negative Support"
+msgstr "负向支持"
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationAxiom|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Presentation Axiom"
+msgstr "表示公理"
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationCaveat|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Presentation Caveat"
+msgstr "表示保留说明"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FlagshipScenarioFailureSingleValueConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Flagship scenario single failure class constraint"
+msgstr "旗舰场景单一失败类约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FlagshipScenarioFailureIriConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Flagship scenario failure class IRI constraint"
+msgstr "旗舰场景失败类 IRI 约束"
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericAdd|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "finite RDF numeric sum"
+msgstr "有限 RDF 数值和"
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericSubtract|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "finite RDF numeric difference"
+msgstr "有限 RDF 数值差"
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericMultiply|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "finite RDF numeric product"
+msgstr "有限 RDF 数值积"
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericDivide|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "finite RDF numeric quotient"
+msgstr "有限 RDF 数值商"
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericEqual|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "finite RDF numeric value equality"
+msgstr "有限 RDF 数值相等"
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericNotEqual|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "finite RDF numeric value inequality"
+msgstr "有限 RDF 数值不等"
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericLess|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "finite RDF numeric strict ascending order"
+msgstr "有限 RDF 数值严格升序"
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericLessOrEqual|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "finite RDF numeric ascending order"
+msgstr "有限 RDF 数值升序"
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericGreater|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "finite RDF numeric strict descending order"
+msgstr "有限 RDF 数值严格降序"
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericGreaterOrEqual|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "finite RDF numeric descending order"
+msgstr "有限 RDF 数值降序"
+
+msgctxt "https://blackcatinformatics.ca/logic/RelationalCoreNumeric|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "relational numeric instruction"
+msgstr "关系数值指令"
+
+msgctxt "https://blackcatinformatics.ca/logic/rcNumeric|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "relational numeric instruction occurrence"
+msgstr "关系数值指令发生"
+
+msgctxt "https://blackcatinformatics.ca/logic/rcNumericOperator|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "relational numeric operator"
+msgstr "关系数值运算符"
+
+msgctxt "https://blackcatinformatics.ca/logic/rcNumericLeft|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "relational numeric left input"
+msgstr "关系数值左输入"
+
+msgctxt "https://blackcatinformatics.ca/logic/rcNumericRight|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "relational numeric right input"
+msgstr "关系数值右输入"
+
+msgctxt "https://blackcatinformatics.ca/logic/rcNumericResult|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "relational numeric result"
+msgstr "关系数值结果"
+
+msgctxt "https://blackcatinformatics.ca/logic/compositionAxisRule|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Composition axis rule"
+msgstr "复合轴规则"
+
+msgctxt "https://blackcatinformatics.ca/logic/confidenceIndependenceEvidence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Confidence independence evidence"
+msgstr "置信度独立性证据"
+
+msgctxt "https://blackcatinformatics.ca/logic/probabilityIndependenceEvidence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Probability independence evidence"
+msgstr "概率独立性证据"
+
+msgctxt "https://blackcatinformatics.ca/logic/evidenceSource|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Evidence source"
+msgstr "证据来源"
+
+msgctxt "https://blackcatinformatics.ca/logic/evidenceScale|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Evidence scale"
+msgstr "证据尺度"
+
+msgctxt "https://blackcatinformatics.ca/logic/crossChainProbabilityModel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Cross-chain probability model"
+msgstr "跨链概率模型"
+
+msgctxt "https://blackcatinformatics.ca/logic/IndependentCorrespondenceProbabilities|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Independent correspondence probabilities"
+msgstr "独立的对应概率"
+
+msgctxt "https://blackcatinformatics.ca/logic/composedConfidence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Composed Confidence"
+msgstr "复合置信度"
+
+msgctxt "https://blackcatinformatics.ca/logic/composedEvidenceStrength|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Composed EvidenceStrength"
+msgstr "复合证据强度"
+
+msgctxt "https://blackcatinformatics.ca/logic/composedWeight|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Composed Weight"
+msgstr "复合权重"
+
+msgctxt "https://blackcatinformatics.ca/logic/composedProbability|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Composed Probability"
+msgstr "复合概率"
+
+msgctxt "https://blackcatinformatics.ca/logic/composeConfidenceProduct|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "composeConfidenceProduct"
+msgstr "置信度乘积复合"
+
+msgctxt "https://blackcatinformatics.ca/logic/composeConfidenceMinimum|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "composeConfidenceMinimum"
+msgstr "置信度最小值复合"
+
+msgctxt "https://blackcatinformatics.ca/logic/composeConfidenceLukasiewicz|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "composeConfidenceLukasiewicz"
+msgstr "卢卡西维茨置信度复合"
+
+msgctxt "https://blackcatinformatics.ca/logic/composeEvidenceMinimum|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "composeEvidenceMinimum"
+msgstr "证据最小值复合"
+
+msgctxt "https://blackcatinformatics.ca/logic/composeWeightAdd|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "composeWeightAdd"
+msgstr "权重加法复合"
+
+msgctxt "https://blackcatinformatics.ca/logic/composeIndependentProbability|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "composeIndependentProbability"
+msgstr "独立概率复合"
+
+msgctxt "https://blackcatinformatics.ca/logic/Callable|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "callable operation"
+msgstr "可调用操作"
+
+msgctxt "https://blackcatinformatics.ca/logic/CallableSignature|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "callable signature"
+msgstr "可调用签名"
+
+msgctxt "https://blackcatinformatics.ca/logic/CallParameter|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "call input parameter"
+msgstr "调用输入参数"
+
+msgctxt "https://blackcatinformatics.ca/logic/CallResult|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "call output parameter"
+msgstr "调用输出参数"
+
+msgctxt "https://blackcatinformatics.ca/logic/inputParameters|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "input parameters"
+msgstr "输入参数"
+
+msgctxt "https://blackcatinformatics.ca/logic/outputParameters|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "output parameters"
+msgstr "输出参数"
+
+msgctxt "https://blackcatinformatics.ca/logic/parameterPredicate|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "parameter predicate"
+msgstr "参数谓词"
+
+msgctxt "https://blackcatinformatics.ca/logic/parameterValueType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "parameter value type"
+msgstr "参数值类型"
+
+msgctxt "https://blackcatinformatics.ca/logic/parameterRequired|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "parameter required"
+msgstr "参数必需"
+
+msgctxt "https://blackcatinformatics.ca/logic/CorrespondenceProgram|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A selected collection of correspondence individuals, their executable legs and their named composition obligations, with an explicit preservation judgment. Membership and operand order participate in its content identity. Program construction retains the obligations; it does not certify their laws, scope, execution or admissibility of optimization."
+msgstr "所选对应个体、其可执行分支及其具名复合义务的集合，附带显式的保持性判断。成员关系和操作数顺序参与其内容标识。程序构造保留这些义务；它并不认证其定律、范围、执行情况或优化的可接受性。"
+
+msgctxt "https://blackcatinformatics.ca/logic/CorrespondenceComposition|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A named sequential composition obligation: acquisition executes compositionFirst followed by compositionSecond, and updates execute in reverse order. compositionResult names the independently declared resulting correspondence. Each member retains its own endpoints, standpoint, laws, provenance, complement and loss evidence. The declaration requires checking; it is neither an executed verdict nor a certificate authorizing a rewrite."
+msgstr "具名的顺序复合义务：获取时先执行 compositionFirst，再执行 compositionSecond，更新则按相反顺序执行。compositionResult 指明独立声明的结果对应。每个成员保留其自身的端点、立场、定律、来源、补集和损失证据。该声明需要经过检查；它既不是已执行的裁定，也不是授权改写的证书。"
+
+msgctxt "https://blackcatinformatics.ca/logic/compositionFirst|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The first correspondence in the acquisition order of a sequential correspondence composition. Exactly one named correspondence reference is required. Its target endpoint must match the second member's source endpoint under the admitted composition context."
+msgstr "顺序对应复合中按获取顺序的第一个对应。必须恰好有一个具名对应引用。在被许可的复合上下文下，其目标端点必须与第二个成员的源端点相匹配。"
+
+msgctxt "https://blackcatinformatics.ca/logic/compositionSecond|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The second correspondence in the acquisition order of a sequential correspondence composition. Exactly one named correspondence reference is required. Reverse update execution visits this member before the first member, preserving both complements and stage contracts."
+msgstr "顺序对应复合中按获取顺序的第二个对应。必须恰好有一个具名对应引用。反向更新执行时先访问该成员再访问第一个成员，同时保留两个补集和阶段契约。"
+
+msgctxt "https://blackcatinformatics.ca/logic/compositionResult|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The independently declared result of a sequential correspondence composition. Exactly one named correspondence reference is required. Its endpoints and standpoint must agree with the admitted chain; its own law claims require their own evidence and matching premise bounds. Merely naming this result proves no law or optimization theorem."
+msgstr "顺序对应复合中独立声明的结果。必须恰好有一个具名对应引用。其端点和立场必须与被许可的链一致；它自身的定律主张需要各自的证据和相匹配的前提界限。仅仅指明该结果并不能证明任何定律或优化定理。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasComposition|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Membership of a named sequential composition obligation in a correspondence program. Every selected member is mandatory and participates in the program's content identity and gate report. Source documents may author standalone composition declarations; the compiled program records their membership."
+msgstr "具名顺序复合义务对对应程序的成员关系。每个被选定的成员都是必需的，并参与程序的内容标识及其门禁报告。源文档可以撰写独立的复合声明；已编译的程序会记录其成员关系。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FinitePresentation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A finite context-indexed typed signature and selected signed canonical Formula sentences with exact original evidence. Generators belong to this presentation; equal historical names alone do not identify generators across presentations. Its selected reasoning contract is retained without claiming that its theory has been evaluated."
+msgstr "有限的、按上下文索引的有类型签名，以及所选的带符号规范公式句子及其精确的原始证据。生成元属于该表示；仅凭相同的历史名称不能在不同表示之间识别生成元。其所选的推理契约被保留，但并不声称其理论已被求值。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationContext|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The fixed world, standpoint, time, path, module and modality coordinates of a finite presentation. World and an explicit modality selector are mandatory. Absent coordinates are unspecified, not universal. Declared empty contexts remain part of the presentation."
+msgstr "有限表示的固定世界、立场、时间、路径、模块和模态坐标。世界和显式的模态选择器是必需的。缺失的坐标是未指定的，而不是全称的。已声明的空上下文仍然是该表示的一部分。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationSymbol|http://www.w3.org/2004/02/skos/core#definition"
+msgid "One context-indexed signature generator with co-equal historical resource names and an explicit complete set of individual, relation and function roles. Identity is local to a presentation; equal names on separate generators do not identify them."
+msgstr "一个按上下文索引的签名生成元，带有地位平等的历史资源名称，以及个体、关系和函数角色的显式完整集合。标识局限于某个表示；不同生成元上的相同名称并不使它们得到识别。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationSentence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed canonical Formula with an explicit total symbol binding, context, axiom-or-caveat kind, positive-or-negative support and exact evidence publication. Ownership keeps the sentence out of the global assertion set. Opposing support coexists even at one standpoint."
+msgstr "封闭的规范公式，带有显式的全符号绑定、上下文、公理或保留说明的种类、正向或负向支持，以及精确的证据发布。归属使该句子不进入全局断言集。相反的支持即使在同一立场下也并存。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationEvidence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An original evidence record with an origin, declared preservation polarities and unsupported constructs. Its immutable native source publication retains provenance, complements, graph declarations and statement metadata. A separate record with the same origin label cannot replace its identity."
+msgstr "带有来源、已声明的保持极性和不受支持构造的原始证据记录。其不可变的原生源发布保留来源、补集、图声明和语句元数据。另一条带有相同来源标签的记录不能取代其标识。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A total map between selected finite presentations preserving exact generator roles, context coordinates, source names and decorated signed sentences under canonical alpha and connective normalization. General maps may identify generators; a merge span requires embeddings. This syntactic map asserts no arbitrary theory entailment."
+msgstr "所选有限表示之间的全映射，在规范 α 规范化和连接词规范化之下，精确保持生成元角色、上下文坐标、源名称和带修饰的带符号句子。一般映射可以识别生成元；合并跨度则需要嵌入。此句法映射不断言任意的理论蕴涵。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationMerge|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An explicit pair of typed presentation embeddings with one exact shared apex. Native execution constructs their finite indexed pushout, identifies only paired apex images and retains every signed claim and evidence record. Independent checking establishes the commuting square, generator coverage and unique induced factorization, without unrestricted rewrite authority."
+msgstr "由一个精确共享顶点的显式类型化表示嵌入对。原生执行构造它们的有限索引推出，仅识别成对的顶点像，并保留每个带符号的主张和证据记录。独立检查确立交换方块、生成元覆盖和唯一的诱导分解，而不赋予不受限制的改写权限。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationSentenceKind|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The independent axiom-or-caveat classification of a signed finite presentation sentence. Both kinds are retained by presentation maps and merges."
+msgstr "对有限表示中带符号句子按公理或保留说明所作的独立分类。两种类别都会被表示映射和合并所保留。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationSupportSign|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The independent positive or negative support of a finite presentation sentence. Negative support is explicit evidence, never negation as failure or permission to delete positive support."
+msgstr "对有限表示句子的独立正向或负向支持。负向支持是显式证据，绝不是失败即否定，也不是删除正向支持的许可。"
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationContract|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The exact named, successfully compiled reasoning contract selected by a finite presentation. Maps retain it unchanged; structural admission does not execute its reasoning semantics."
+msgstr "由有限表示选定的、精确具名且成功编译的推理契约。映射保持其不变；结构性准入并不执行其推理语义。"
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationContext|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Membership of an explicitly declared context in a finite presentation, including contexts with no symbols or sentences."
+msgstr "显式声明的上下文对有限表示的成员关系，包括没有符号或句子的上下文。"
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationSymbol|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Membership of a local signature generator. Every sentence binding and map image must resolve inside its selected presentation signature."
+msgstr "本地签名生成元的成员关系。每个句子绑定和每个映射像都必须在所选表示的签名之内得到解析。"
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationSentence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Membership of a signed axiom or caveat whose syntax, binding, context, sign, kind and original evidence are mandatory."
+msgstr "带符号公理或保留说明的成员关系，其语法、绑定、上下文、符号、种类和原始证据均为必需。"
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationWorld|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The mandatory named world coordinate of a finite presentation context. A graph label never supplies it implicitly."
+msgstr "有限表示上下文必需的具名世界坐标。图标签绝不会隐式地提供它。"
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationStandpoint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The named standpoint coordinate of a finite presentation context. Absence is unspecified and grants no universal applicability."
+msgstr "有限表示上下文的具名立场坐标。缺失表示未指定，并不赋予任何全称适用性。"
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationTime|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The named temporal coordinate of a finite presentation context. The resource may carry a temporal description in the retained source; transport does not replace it by a lexical timestamp."
+msgstr "有限表示上下文的具名时间坐标。该资源可在所保留的源中携带时间描述；传输不会用词法时间戳取代它。"
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationPath|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The named path coordinate preserved exactly through presentation maps and merges."
+msgstr "在表示映射和合并中被精确保持的具名路径坐标。"
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationModule|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The named module coordinate of a finite presentation context. Membership alone grants no imports or cross-module entailment."
+msgstr "有限表示上下文的具名模块坐标。仅凭成员关系不会授予任何导入或跨模块蕴涵。"
+
+msgctxt "https://blackcatinformatics.ca/logic/symbolContext|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The unique context of a signature generator, required to belong to its containing finite presentation."
+msgstr "签名生成元的唯一上下文，必须属于包含它的有限表示。"
+
+msgctxt "https://blackcatinformatics.ca/logic/symbolName|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A co-equal native resource name of one signature generator. Several names may accompany a generator; equal names on separate generators create no identification."
+msgstr "签名生成元的一个地位平等的原生资源名称。一个生成元可以带有多个名称；不同生成元上的相同名称不会产生任何识别。"
+
+msgctxt "https://blackcatinformatics.ca/logic/presentationFormula|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The canonical Formula root owned by a presentation sentence. The shared compiler retains its original source binding without asserting it globally."
+msgstr "表示句子所拥有的规范公式根。共享编译器保留其原始源绑定，而不在全局断言它。"
+
+msgctxt "https://blackcatinformatics.ca/logic/sentenceContext|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The unique declared context of a signed sentence. Each bound generator must inhabit this same context."
+msgstr "带符号句子唯一的已声明上下文。每个被绑定的生成元都必须位于这同一上下文中。"
+
+msgctxt "https://blackcatinformatics.ca/logic/sentenceSign|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The mandatory positive or negative support of a presentation sentence, independent of connectives inside its Formula."
+msgstr "表示句子必需的正向或负向支持，与其公式内部的连接词无关。"
+
+msgctxt "https://blackcatinformatics.ca/logic/sentenceKind|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The mandatory axiom-or-caveat classification retained independently of support sign and evidence."
+msgstr "必需的公理或保留说明分类，独立于支持符号和证据而被保留。"
+
+msgctxt "https://blackcatinformatics.ca/logic/sentenceEvidence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The exact original evidence record of a signed sentence. Another record with an equal origin label does not preserve its identity."
+msgstr "带符号句子精确的原始证据记录。另一条带有相同来源标签的记录并不保持其标识。"
+
+msgctxt "https://blackcatinformatics.ca/logic/sentenceBinding|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An explicit original-symbol binding, given by bindingName and bindingSymbol. Bindings must be total and contain no duplicate or unused original names."
+msgstr "由 bindingName 和 bindingSymbol 给出的显式原始符号绑定。绑定必须是全的，且不含重复或未使用的原始名称。"
+
+msgctxt "https://blackcatinformatics.ca/logic/bindingName|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The original named Formula symbol selected by a sentence binding. Literal datatypes and lexical evidence cannot be renamed by a signature binding."
+msgstr "由句子绑定所选定的原始具名公式符号。字面量数据类型和词法证据不能被签名绑定重命名。"
+
+msgctxt "https://blackcatinformatics.ca/logic/bindingSymbol|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The local target generator of a sentence binding. Its declared roles must include every role used by the original Formula symbol."
+msgstr "句子绑定的本地目标生成元。其已声明的角色必须包含原始公式符号所使用的每一个角色。"
+
+msgctxt "https://blackcatinformatics.ca/logic/evidenceOrigin|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The native resource identifying the original assertion or record behind presentation evidence. Original provenance and complements stay in the retained source publication."
+msgstr "标识表示证据背后原始断言或记录的原生资源。原始来源和补集保留在所保留的源发布中。"
+
+msgctxt "https://blackcatinformatics.ca/logic/mapSource|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The exact source presentation of a declared map. Every source generator requires one image."
+msgstr "所声明映射的精确源表示。每个源生成元都需要一个像。"
+
+msgctxt "https://blackcatinformatics.ca/logic/mapTarget|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The exact target presentation of a declared map. Every image must belong to this target and preserve source roles, names and context."
+msgstr "所声明映射的精确目标表示。每个像都必须属于该目标，并保持源的角色、名称和上下文。"
+
+msgctxt "https://blackcatinformatics.ca/logic/generatorBinding|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An explicit generator image given by bindingSource and bindingTarget. Missing or duplicate source images invalidate the map."
+msgstr "由 bindingSource 和 bindingTarget 给出的显式生成元像。缺失或重复的源像会使该映射无效。"
+
+msgctxt "https://blackcatinformatics.ca/logic/bindingSource|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The source-local signature generator selected by an explicit generator image."
+msgstr "由显式生成元像所选定的、局限于源的签名生成元。"
+
+msgctxt "https://blackcatinformatics.ca/logic/bindingTarget|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The target-local signature generator selected by an explicit generator image."
+msgstr "由显式生成元像所选定的、局限于目标的签名生成元。"
+
+msgctxt "https://blackcatinformatics.ca/logic/mergeLeft|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The first embedding of a finite presentation merge. It must have the exact same source apex as the second embedding."
+msgstr "有限表示合并的第一个嵌入。它必须与第二个嵌入具有完全相同的源顶点。"
+
+msgctxt "https://blackcatinformatics.ca/logic/mergeRight|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The second embedding of a finite presentation merge. Its target remains separately indexed until the explicit common-apex identifications are made."
+msgstr "有限表示合并的第二个嵌入。其目标保持单独索引，直到作出显式的公共顶点识别为止。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasPresentationMerge|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An explicitly selected finite presentation merge. A missing, mistyped or malformed selected member is a failure, never an empty successful merge set."
+msgstr "显式选定的有限表示合并。缺失、类型错误或格式错误的选定成员是失败，绝不是成功的空合并集。"
+
+msgctxt "https://blackcatinformatics.ca/logic/individualSymbolRole|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The explicit true selector declaring that a signature generator may occur as an individual. A selected false or non-boolean value is not an admitted role."
+msgstr "显式取真的选择器，声明签名生成元可以作为个体出现。被选定的假值或非布尔值不是被接受的角色。"
+
+msgctxt "https://blackcatinformatics.ca/logic/variadicRelationSymbolRole|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The explicit true selector declaring a variadic relation role whose argument sequence may contain a bound sequence marker."
+msgstr "显式取真的选择器，声明一个可变长关系角色，其参数序列可以包含被绑定的序列标记。"
+
+msgctxt "https://blackcatinformatics.ca/logic/variadicFunctionSymbolRole|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The explicit true selector declaring a variadic function role whose argument sequence may contain a bound sequence marker."
+msgstr "显式取真的选择器，声明一个可变长函数角色，其参数序列可以包含被绑定的序列标记。"
+
+msgctxt "https://blackcatinformatics.ca/logic/relationSymbolArity|http://www.w3.org/2004/02/skos/core#definition"
+msgid "One nonnegative fixed relation arity of a signature generator. Every declared arity participates in its exact role set."
+msgstr "签名生成元的一个非负固定关系元数。每个已声明的元数都参与其精确的角色集合。"
+
+msgctxt "https://blackcatinformatics.ca/logic/functionSymbolArity|http://www.w3.org/2004/02/skos/core#definition"
+msgid "One positive fixed function arity of a signature generator. A nullary term uses the individual role. Every declared arity participates in map admission."
+msgstr "签名生成元的一个正的固定函数元数。零元项使用个体角色。每个已声明的元数都参与映射准入。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PositiveSupport|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Explicit positive support of a presentation sentence, independent of caveat kind and logical negation inside its Formula."
+msgstr "表示句子的显式正向支持，与保留说明的种类以及其公式内部的逻辑否定无关。"
+
+msgctxt "https://blackcatinformatics.ca/logic/NegativeSupport|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Explicit negative support of a presentation sentence, coexisting with positive support and never interpreted as absence of a positive assertion."
+msgstr "表示句子的显式负向支持，与正向支持并存，绝不被解释为缺少某个正向断言。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationAxiom|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The axiom classification of a signed finite presentation sentence, independent of support sign and evidence."
+msgstr "带符号有限表示句子的公理分类，独立于支持符号和证据。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PresentationCaveat|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The caveat classification of a signed finite presentation sentence, independent of support sign and evidence."
+msgstr "带符号有限表示句子的保留说明分类，独立于支持符号和证据。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FlagshipScenarioFailureSingleValueConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A FlagshipScenario names at most one enforcing failure class in its annotation metadata; distinct class IRIs are distinct annotation values regardless of logical equality."
+msgstr "FlagshipScenario 在其注释元数据中至多指明一个执行失败类；不同的类 IRI 即是不同的注释值，而不论逻辑上是否相等。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FlagshipScenarioFailureIriConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Every enforcing failure-class annotation on a FlagshipScenario names a class by IRI without turning annotation metadata into a logical object role."
+msgstr "FlagshipScenario 上的每个执行失败类注释都以 IRI 指明一个类，而不会把注释元数据变成逻辑客体角色。"
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericAdd|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The third operand is the promoted sum of the first two operands. An explicitly interpreted relation over finite RDF integer, decimal, float and double values, with the numeric promotion of the RDF scalar kernel. Both inputs must be bound in a positive Formula antecedent. Arithmetic binds an unbound result or checks a bound result by numeric equality. Malformed values, unsupported precision, overflow and nonfinite results fail the entire selected operation. It is not an asserted tuple, a general mathematical function application or an inverse arithmetic solver; value-creating producers require a termination certificate."
+msgstr "第三个操作数是前两个操作数经提升后的和。这是在有限 RDF 整数、十进制数、浮点数和双精度值上显式解释的关系，采用 RDF 标量内核的数值提升规则。两个输入都必须在正向公式前件中被绑定。算术运算会绑定未绑定的结果，或通过数值相等检查已绑定的结果。格式错误的值、不受支持的精度、溢出和非有限结果会使整个所选操作失败。它既不是被断言的元组，也不是一般的数学函数应用，更不是逆向算术求解器；创造值的生产者需要终止证书。"
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericSubtract|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The third operand is the promoted difference of the first two operands. An explicitly interpreted relation over finite RDF integer, decimal, float and double values, with the numeric promotion of the RDF scalar kernel. Both inputs must be bound in a positive Formula antecedent. Arithmetic binds an unbound result or checks a bound result by numeric equality. Malformed values, unsupported precision, overflow and nonfinite results fail the entire selected operation. It is not an asserted tuple, a general mathematical function application or an inverse arithmetic solver; value-creating producers require a termination certificate."
+msgstr "第三个操作数是前两个操作数经提升后的差。这是在有限 RDF 整数、十进制数、浮点数和双精度值上显式解释的关系，采用 RDF 标量内核的数值提升规则。两个输入都必须在正向公式前件中被绑定。算术运算会绑定未绑定的结果，或通过数值相等检查已绑定的结果。格式错误的值、不受支持的精度、溢出和非有限结果会使整个所选操作失败。它既不是被断言的元组，也不是一般的数学函数应用，更不是逆向算术求解器；创造值的生产者需要终止证书。"
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericMultiply|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The third operand is the promoted product of the first two operands. An explicitly interpreted relation over finite RDF integer, decimal, float and double values, with the numeric promotion of the RDF scalar kernel. Both inputs must be bound in a positive Formula antecedent. Arithmetic binds an unbound result or checks a bound result by numeric equality. Malformed values, unsupported precision, overflow and nonfinite results fail the entire selected operation. It is not an asserted tuple, a general mathematical function application or an inverse arithmetic solver; value-creating producers require a termination certificate."
+msgstr "第三个操作数是前两个操作数经提升后的积。这是在有限 RDF 整数、十进制数、浮点数和双精度值上显式解释的关系，采用 RDF 标量内核的数值提升规则。两个输入都必须在正向公式前件中被绑定。算术运算会绑定未绑定的结果，或通过数值相等检查已绑定的结果。格式错误的值、不受支持的精度、溢出和非有限结果会使整个所选操作失败。它既不是被断言的元组，也不是一般的数学函数应用，更不是逆向算术求解器；创造值的生产者需要终止证书。"
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericDivide|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The third operand is the promoted quotient of the first two operands; an undefined quotient fails the selected operation. An explicitly interpreted relation over finite RDF integer, decimal, float and double values, with the numeric promotion of the RDF scalar kernel. Both inputs must be bound in a positive Formula antecedent. Arithmetic binds an unbound result or checks a bound result by numeric equality. Malformed values, unsupported precision, overflow and nonfinite results fail the entire selected operation. It is not an asserted tuple, a general mathematical function application or an inverse arithmetic solver; value-creating producers require a termination certificate."
+msgstr "第三个操作数是前两个操作数经提升后的商；未定义的商会使所选操作失败。这是在有限 RDF 整数、十进制数、浮点数和双精度值上显式解释的关系，采用 RDF 标量内核的数值提升规则。两个输入都必须在正向公式前件中被绑定。算术运算会绑定未绑定的结果，或通过数值相等检查已绑定的结果。格式错误的值、不受支持的精度、溢出和非有限结果会使整个所选操作失败。它既不是被断言的元组，也不是一般的数学函数应用，更不是逆向算术求解器；创造值的生产者需要终止证书。"
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericEqual|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The two operands denote equal numeric values, independently of RDF lexical or datatype identity. An explicitly interpreted relation over finite RDF integer, decimal, float and double values, with the numeric promotion of the RDF scalar kernel. Both inputs must be bound in a positive Formula antecedent. Arithmetic binds an unbound result or checks a bound result by numeric equality. Malformed values, unsupported precision, overflow and nonfinite results fail the entire selected operation. It is not an asserted tuple, a general mathematical function application or an inverse arithmetic solver; value-creating producers require a termination certificate."
+msgstr "两个操作数表示相等的数值，与 RDF 词法或数据类型标识无关。这是在有限 RDF 整数、十进制数、浮点数和双精度值上显式解释的关系，采用 RDF 标量内核的数值提升规则。两个输入都必须在正向公式前件中被绑定。算术运算会绑定未绑定的结果，或通过数值相等检查已绑定的结果。格式错误的值、不受支持的精度、溢出和非有限结果会使整个所选操作失败。它既不是被断言的元组，也不是一般的数学函数应用，更不是逆向算术求解器；创造值的生产者需要终止证书。"
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericNotEqual|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The two operands denote unequal numeric values. An explicitly interpreted relation over finite RDF integer, decimal, float and double values, with the numeric promotion of the RDF scalar kernel. Both inputs must be bound in a positive Formula antecedent. Arithmetic binds an unbound result or checks a bound result by numeric equality. Malformed values, unsupported precision, overflow and nonfinite results fail the entire selected operation. It is not an asserted tuple, a general mathematical function application or an inverse arithmetic solver; value-creating producers require a termination certificate."
+msgstr "两个操作数表示不相等的数值。这是在有限 RDF 整数、十进制数、浮点数和双精度值上显式解释的关系，采用 RDF 标量内核的数值提升规则。两个输入都必须在正向公式前件中被绑定。算术运算会绑定未绑定的结果，或通过数值相等检查已绑定的结果。格式错误的值、不受支持的精度、溢出和非有限结果会使整个所选操作失败。它既不是被断言的元组，也不是一般的数学函数应用，更不是逆向算术求解器；创造值的生产者需要终止证书。"
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericLess|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The first numeric value is strictly less than the second. An explicitly interpreted relation over finite RDF integer, decimal, float and double values, with the numeric promotion of the RDF scalar kernel. Both inputs must be bound in a positive Formula antecedent. Arithmetic binds an unbound result or checks a bound result by numeric equality. Malformed values, unsupported precision, overflow and nonfinite results fail the entire selected operation. It is not an asserted tuple, a general mathematical function application or an inverse arithmetic solver; value-creating producers require a termination certificate."
+msgstr "第一个数值严格小于第二个。这是在有限 RDF 整数、十进制数、浮点数和双精度值上显式解释的关系，采用 RDF 标量内核的数值提升规则。两个输入都必须在正向公式前件中被绑定。算术运算会绑定未绑定的结果，或通过数值相等检查已绑定的结果。格式错误的值、不受支持的精度、溢出和非有限结果会使整个所选操作失败。它既不是被断言的元组，也不是一般的数学函数应用，更不是逆向算术求解器；创造值的生产者需要终止证书。"
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericLessOrEqual|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The first numeric value is less than or equal to the second. An explicitly interpreted relation over finite RDF integer, decimal, float and double values, with the numeric promotion of the RDF scalar kernel. Both inputs must be bound in a positive Formula antecedent. Arithmetic binds an unbound result or checks a bound result by numeric equality. Malformed values, unsupported precision, overflow and nonfinite results fail the entire selected operation. It is not an asserted tuple, a general mathematical function application or an inverse arithmetic solver; value-creating producers require a termination certificate."
+msgstr "第一个数值小于或等于第二个。这是在有限 RDF 整数、十进制数、浮点数和双精度值上显式解释的关系，采用 RDF 标量内核的数值提升规则。两个输入都必须在正向公式前件中被绑定。算术运算会绑定未绑定的结果，或通过数值相等检查已绑定的结果。格式错误的值、不受支持的精度、溢出和非有限结果会使整个所选操作失败。它既不是被断言的元组，也不是一般的数学函数应用，更不是逆向算术求解器；创造值的生产者需要终止证书。"
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericGreater|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The first numeric value is strictly greater than the second. An explicitly interpreted relation over finite RDF integer, decimal, float and double values, with the numeric promotion of the RDF scalar kernel. Both inputs must be bound in a positive Formula antecedent. Arithmetic binds an unbound result or checks a bound result by numeric equality. Malformed values, unsupported precision, overflow and nonfinite results fail the entire selected operation. It is not an asserted tuple, a general mathematical function application or an inverse arithmetic solver; value-creating producers require a termination certificate."
+msgstr "第一个数值严格大于第二个。这是在有限 RDF 整数、十进制数、浮点数和双精度值上显式解释的关系，采用 RDF 标量内核的数值提升规则。两个输入都必须在正向公式前件中被绑定。算术运算会绑定未绑定的结果，或通过数值相等检查已绑定的结果。格式错误的值、不受支持的精度、溢出和非有限结果会使整个所选操作失败。它既不是被断言的元组，也不是一般的数学函数应用，更不是逆向算术求解器；创造值的生产者需要终止证书。"
+
+msgctxt "https://blackcatinformatics.ca/logic/rdfNumericGreaterOrEqual|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The first numeric value is greater than or equal to the second. An explicitly interpreted relation over finite RDF integer, decimal, float and double values, with the numeric promotion of the RDF scalar kernel. Both inputs must be bound in a positive Formula antecedent. Arithmetic binds an unbound result or checks a bound result by numeric equality. Malformed values, unsupported precision, overflow and nonfinite results fail the entire selected operation. It is not an asserted tuple, a general mathematical function application or an inverse arithmetic solver; value-creating producers require a termination certificate."
+msgstr "第一个数值大于或等于第二个。这是在有限 RDF 整数、十进制数、浮点数和双精度值上显式解释的关系，采用 RDF 标量内核的数值提升规则。两个输入都必须在正向公式前件中被绑定。算术运算会绑定未绑定的结果，或通过数值相等检查已绑定的结果。格式错误的值、不受支持的精度、溢出和非有限结果会使整个所选操作失败。它既不是被断言的元组，也不是一般的数学函数应用，更不是逆向算术求解器；创造值的生产者需要终止证书。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RelationalCoreNumeric|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A typed interpreted numeric relation in a relational dependency body. Its operator, ordered operand records, arithmetic result and binding-schedule index survive identity, projection and hydration."
+msgstr "关系依赖主体中有类型的已解释数值关系。其运算符、有序操作数记录、算术结果和绑定调度索引在标识、投影和水合过程中得以保留。"
+
+msgctxt "https://blackcatinformatics.ca/logic/rcNumeric|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Links a relational dependency to a numeric instruction occurrence; rcIndex records the validated dependency order separately from its relational body atoms."
+msgstr "将关系依赖链接到某个数值指令的发生；rcIndex 单独记录已验证的依赖顺序，而与其关系主体原子分开。"
+
+msgctxt "https://blackcatinformatics.ca/logic/rcNumericOperator|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The canonical interpreted finite RDF numeric relation selected by an instruction. An unrecognized relation is a hard admission error."
+msgstr "由指令选定的规范的、已解释的有限 RDF 数值关系。无法识别的关系是致命的准入错误。"
+
+msgctxt "https://blackcatinformatics.ca/logic/rcNumericLeft|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The typed left operand record of a numeric instruction, retaining its variable identity or all RDF literal components."
+msgstr "数值指令的有类型左操作数记录，保留其变量标识或 RDF 字面量的所有组成部分。"
+
+msgctxt "https://blackcatinformatics.ca/logic/rcNumericRight|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The typed right operand record of a numeric instruction, retaining its variable identity or all RDF literal components."
+msgstr "数值指令的有类型右操作数记录，保留其变量标识或 RDF 字面量的所有组成部分。"
+
+msgctxt "https://blackcatinformatics.ca/logic/rcNumericResult|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The typed result operand of a ternary arithmetic relation. An unbound variable receives the computed value; a bound operand requires numeric value equality. Comparison instructions have no result field."
+msgstr "三元算术关系的有类型结果操作数。未绑定的变量会接收计算出的值；已绑定的操作数则要求数值相等。比较指令没有结果字段。"
+
+msgctxt "https://blackcatinformatics.ca/logic/compositionAxisRule|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The named canonical Formula selected to compute quantitative results for this exact composition. Selection does not certify the rule as a universal algebraic law."
+msgstr "为计算此精确复合的定量结果而选定的具名规范公式。选定并不将该规则认证为普遍的代数定律。"
+
+msgctxt "https://blackcatinformatics.ca/logic/confidenceIndependenceEvidence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Source evidence declaring the independence assumption for the exact first and second correspondences of this composition in their shared standpoint. A declaration is an assumption, not a discharged probability or optic law."
+msgstr "在共享立场下，为此复合中精确的第一个和第二个对应声明独立性假设的源证据。声明只是假设，而不是已解除的概率或光学定律。"
+
+msgctxt "https://blackcatinformatics.ca/logic/probabilityIndependenceEvidence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Source evidence declaring independence of the exact correspondence probability events composed here, under their declared shared cross-chain probability model."
+msgstr "在其所声明的共享跨链概率模型之下，为此处所复合的精确对应概率事件声明独立性的源证据。"
+
+msgctxt "https://blackcatinformatics.ca/logic/evidenceSource|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A named qualitative justification or evidence source, retained independently of a numerical evidence-strength coordinate. A local name never determines a numeric score."
+msgstr "具名的定性理由或证据来源，独立于数值证据强度坐标而保留。本地名称绝不决定数值分数。"
+
+msgctxt "https://blackcatinformatics.ca/logic/evidenceScale|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The explicitly authored shared numerical warrant scale under which evidence-strength values can be compared. A scale name alone does not assign ranks to qualitative justifications."
+msgstr "显式撰写的共享数值保证尺度，证据强度值可在其下相互比较。仅有尺度名称并不为定性理由指派等级。"
+
+msgctxt "https://blackcatinformatics.ca/logic/crossChainProbabilityModel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The declared dependency model for correspondence probability composition. The model is distinct from epistemic confidence and the fact-level ProbabilityModel machinery; its name alone does not license multiplication."
+msgstr "为对应概率复合所声明的依赖模型。该模型有别于认知置信度和事实层面的 ProbabilityModel 机制；仅凭其名称并不许可做乘法。"
+
+msgctxt "https://blackcatinformatics.ca/logic/IndependentCorrespondenceProbabilities|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The selected cross-chain event model whose joint probability is the product of member probabilities, only with composition-owned probabilityIndependenceEvidence. It is not the fact-level FullIndependence model."
+msgstr "所选的跨链事件模型，其联合概率为各成员概率之积，且仅在复合所拥有的 probabilityIndependenceEvidence 之下成立。它不是事实层面的 FullIndependence 模型。"
+
+msgctxt "https://blackcatinformatics.ca/logic/composedConfidence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The computed Confidence coordinate owned by a named correspondence composition, separate from the independently authored coordinate on its result correspondence. Native derivations retain rule and source support; this numerical observation is not an optic-law or rewrite certificate."
+msgstr "由具名对应复合所拥有的已计算 Confidence 坐标，与其结果对应上独立撰写的坐标分开。原生推导保留规则和来源支持；此数值观测并不是光学定律或改写证书。"
+
+msgctxt "https://blackcatinformatics.ca/logic/composedEvidenceStrength|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The computed EvidenceStrength coordinate owned by a named correspondence composition, separate from the independently authored coordinate on its result correspondence. Native derivations retain rule and source support; this numerical observation is not an optic-law or rewrite certificate."
+msgstr "由具名对应复合所拥有的已计算 EvidenceStrength 坐标，与其结果对应上独立撰写的坐标分开。原生推导保留规则和来源支持；此数值观测并不是光学定律或改写证书。"
+
+msgctxt "https://blackcatinformatics.ca/logic/composedWeight|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The computed Weight coordinate owned by a named correspondence composition, separate from the independently authored coordinate on its result correspondence. Native derivations retain rule and source support; this numerical observation is not an optic-law or rewrite certificate."
+msgstr "由具名对应复合所拥有的已计算 Weight 坐标，与其结果对应上独立撰写的坐标分开。原生推导保留规则和来源支持；此数值观测并不是光学定律或改写证书。"
+
+msgctxt "https://blackcatinformatics.ca/logic/composedProbability|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The computed Probability coordinate owned by a named correspondence composition, separate from the independently authored coordinate on its result correspondence. Native derivations retain rule and source support; this numerical observation is not an optic-law or rewrite certificate."
+msgstr "由具名对应复合所拥有的已计算 Probability 坐标，与其结果对应上独立撰写的坐标分开。原生推导保留规则和来源支持；此数值观测并不是光学定律或改写证书。"
+
+msgctxt "https://blackcatinformatics.ca/logic/composeConfidenceProduct|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Selected correspondence confidence composition rule, conditional on its explicit input and model premises. See design/LOGIC-CORRESPONDENCE.md."
+msgstr "所选的对应置信度复合规则，以其显式的输入前提和模型前提为条件。参见 design/LOGIC-CORRESPONDENCE.md。"
+
+msgctxt "https://blackcatinformatics.ca/logic/composeConfidenceMinimum|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Selected correspondence confidence composition rule, conditional on its explicit input and model premises. See design/LOGIC-CORRESPONDENCE.md."
+msgstr "所选的对应置信度复合规则，以其显式的输入前提和模型前提为条件。参见 design/LOGIC-CORRESPONDENCE.md。"
+
+msgctxt "https://blackcatinformatics.ca/logic/composeConfidenceLukasiewicz|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Selected correspondence confidence composition rule, conditional on its explicit input and model premises. See design/LOGIC-CORRESPONDENCE.md."
+msgstr "所选的对应置信度复合规则，以其显式的输入前提和模型前提为条件。参见 design/LOGIC-CORRESPONDENCE.md。"
+
+msgctxt "https://blackcatinformatics.ca/logic/composeEvidenceMinimum|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Selected correspondence evidenceStrength composition rule, conditional on its explicit input and model premises. See design/LOGIC-CORRESPONDENCE.md."
+msgstr "所选的对应 evidenceStrength 复合规则，以其显式的输入前提和模型前提为条件。参见 design/LOGIC-CORRESPONDENCE.md。"
+
+msgctxt "https://blackcatinformatics.ca/logic/composeWeightAdd|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Selected correspondence weight composition rule, conditional on its explicit input and model premises. See design/LOGIC-CORRESPONDENCE.md."
+msgstr "所选的对应权重复合规则，以其显式的输入前提和模型前提为条件。参见 design/LOGIC-CORRESPONDENCE.md。"
+
+msgctxt "https://blackcatinformatics.ca/logic/composeIndependentProbability|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Selected correspondence probability composition rule, conditional on its explicit input and model premises. See design/LOGIC-CORRESPONDENCE.md."
+msgstr "所选的对应概率复合规则，以其显式的输入前提和模型前提为条件。参见 design/LOGIC-CORRESPONDENCE.md。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Callable|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A named callable operation. Its identity alone asserts neither an executable implementation nor a complete argument signature. A logic:CallableSignature specializes it with explicit ordered input and output slots."
+msgstr "具名的可调用操作。仅凭其标识并不断言可执行的实现或完整的参数签名。logic:CallableSignature 以显式有序的输入与输出槽位对其特化。"
+
+msgctxt "https://blackcatinformatics.ca/logic/CallableSignature|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A declarative callable interface whose ordered input and output slots have persistent identities. A signature asserts no executable implementation or entailment law."
+msgstr "声明式的可调用接口，其有序的输入与输出槽位具有持久标识。签名不断言可执行的实现或蕴涵定律。"
+
+msgctxt "https://blackcatinformatics.ca/logic/CallParameter|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A named input slot in a callable signature, with a predicate role, value type and explicit requiredness."
+msgstr "可调用签名中具名的输入槽位，带有谓词角色、值类型和显式的必需性。"
+
+msgctxt "https://blackcatinformatics.ca/logic/CallResult|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A named output slot in a callable signature, with a predicate role and declared value type."
+msgstr "可调用签名中具名的输出槽位，带有谓词角色和已声明的值类型。"
+
+msgctxt "https://blackcatinformatics.ca/logic/inputParameters|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The finite ordered RDF list of named input slots of a callable interface. Position and repeated occurrences are significant."
+msgstr "可调用接口具名输入槽位的有限有序 RDF 列表。位置和重复出现均有意义。"
+
+msgctxt "https://blackcatinformatics.ca/logic/outputParameters|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The finite ordered RDF list of named output slots of a callable interface. A target profile must refuse a result count it cannot represent."
+msgstr "可调用接口具名输出槽位的有限有序 RDF 列表。目标画像必须拒绝其无法表示的结果数量。"
+
+msgctxt "https://blackcatinformatics.ca/logic/parameterPredicate|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The predicate role through which a named callable input or output is presented."
+msgstr "具名可调用输入或输出据以呈现的谓词角色。"
+
+msgctxt "https://blackcatinformatics.ca/logic/parameterValueType|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The explicit declared value type of a callable slot; it is not inferred from positional order or from an unrelated ontology range."
+msgstr "可调用槽位显式声明的值类型；它既不从位置顺序推断，也不从无关本体的值域推断。"
+
+msgctxt "https://blackcatinformatics.ca/logic/parameterRequired|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Whether a named callable input is required by its declared interface. Both truth values are explicit; omission is not false."
+msgstr "表示某个具名可调用输入是否为其所声明接口所必需。两个真值都是显式的；省略并不等于假。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ruleAttributionContestedByOpposingVantage|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:nestedAttribution rdf:reifies <<( ex:a ex:p <<( ex:c ex:q ex:d )>> )>> ; logic:expressivenessBoundary logic:FirstOrder ."
+msgstr "ex:nestedAttribution rdf:reifies <<( ex:a ex:p <<( ex:c ex:q ex:d )>> )>> ; logic:expressivenessBoundary logic:FirstOrder ."
+
+msgctxt "https://blackcatinformatics.ca/logic/ruleAttributionContestedByOpposingVantage|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Two withholds, not one, and they fail for different reasons: a nested triple term has no non-term component to decompose into, while the statement's term identity is absent from every lowering however flat the statement is. Reporting either as the other would misdescribe what a rule may quantify over."
+msgstr "有两处搁置而不是一处，并且失败的原因各不相同：嵌套的三元组没有可供分解的非项成分，而无论语句多么扁平，该语句的项标识都不会出现在任何降级之中。把其中一种报告为另一种，会错误描述规则可以对什么进行量化。"
