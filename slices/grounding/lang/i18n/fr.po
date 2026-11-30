@@ -8831,3 +8831,287 @@ msgstr "La forme GMN binaire préfixe à clé nommée `kl_divergence` pour math:
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathKullbackLeibler|skos:definition"
 msgid "The meaning assignment from `kl_divergence` to the class math:KullbackLeiblerDivergence; it deliberately carries no executable grapheme."
 msgstr "L'attribution de sens de `kl_divergence` à la classe math:KullbackLeiblerDivergence ; elle ne porte délibérément aucun graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathNerve|skos:definition"
+msgid "The unary prefix GMN named-key form `nerve` for math:NerveComplex; the capital-N glyph remains non-executable display notation because it is overloaded with the natural numbers, a count, a normal subgroup, and a null space, and cannot carry the cover frame of N(𝒰)."
+msgstr "La forme GMN unaire préfixe à clé nommée `nerve` pour math:NerveComplex ; le glyphe N majuscule reste une notation d'affichage non exécutable parce qu'il est surchargé par les entiers naturels, un dénombrement, un sous-groupe distingué et un espace nul, et ne peut porter le cadre de recouvrement de N(𝒰)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathNerve|skos:definition"
+msgid "The meaning assignment from `nerve` to the class math:NerveComplex; it deliberately carries no executable grapheme."
+msgstr "L'attribution de sens de `nerve` à la classe math:NerveComplex ; elle ne porte délibérément aucun graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathVectorBinding|skos:definition"
+msgid "The binary infix GMN named-key form `vsa_bind` for math:VectorBinding; the circled-asterisk glyph remains non-executable display notation because it is overloaded with convolution and the tensor product, and cannot carry the vector-space/basis/capacity/recovery-loss contract."
+msgstr "La forme GMN binaire infixe à clé nommée `vsa_bind` pour math:VectorBinding ; le glyphe astérisque cerclé reste une notation d'affichage non exécutable parce qu'il est surchargé par la convolution et le produit tensoriel, et ne peut porter le contrat espace vectoriel/base/capacité/perte de récupération."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathVectorBinding|skos:definition"
+msgid "The meaning assignment from `vsa_bind` to the class math:VectorBinding; it deliberately carries no executable grapheme."
+msgstr "L'attribution de sens de `vsa_bind` à la classe math:VectorBinding ; elle ne porte délibérément aucun graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathVectorBundling|skos:definition"
+msgid "The binary infix GMN named-key form `vsa_bundle` for math:VectorBundling; the circled-plus glyph remains non-executable display notation because it is overloaded with the direct sum and XOR addition, and cannot carry the capacity bound on how many items may be superposed."
+msgstr "La forme GMN binaire infixe à clé nommée `vsa_bundle` pour math:VectorBundling ; le glyphe plus cerclé reste une notation d'affichage non exécutable parce qu'il est surchargé par la somme directe et l'addition XOR, et ne peut porter la borne de capacité sur le nombre d'éléments pouvant être superposés."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathVectorBundling|skos:definition"
+msgid "The meaning assignment from `vsa_bundle` to the class math:VectorBundling; it deliberately carries no executable grapheme."
+msgstr "L'attribution de sens de `vsa_bundle` à la classe math:VectorBundling ; elle ne porte délibérément aucun graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathVectorUnbinding|skos:definition"
+msgid "The binary infix GMN named-key form `vsa_unbind` for math:VectorUnbinding; the circled-slash glyph remains non-executable display notation because it is overloaded with circled division and an annihilated element, and cannot carry the mandatory recovery-loss contract of unbinding."
+msgstr "La forme GMN binaire infixe à clé nommée `vsa_unbind` pour math:VectorUnbinding ; le glyphe barre oblique cerclée reste une notation d'affichage non exécutable parce qu'il est surchargé par la division cerclée et un élément annihilé, et ne peut porter le contrat obligatoire de perte de récupération du déliage."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathVectorUnbinding|skos:definition"
+msgid "The meaning assignment from `vsa_unbind` to the class math:VectorUnbinding; it deliberately carries no executable grapheme."
+msgstr "L'attribution de sens de `vsa_unbind` à la classe math:VectorUnbinding ; elle ne porte délibérément aucun graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormLogicForall|skos:definition"
+msgid "The prefix GMN named key `fa` for logic:forall; the universal-quantifier glyph remains display notation because it fragments under the pinned BPE."
+msgstr "La clé nommée GMN préfixe `fa` pour logic:forall ; le glyphe du quantificateur universel reste une notation d'affichage parce qu'il se fragmente sous le BPE épinglé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenLogicForall|skos:definition"
+msgid "The meaning assignment from `fa` to logic:forall; it deliberately carries no executable grapheme."
+msgstr "L'attribution de sens de `fa` à logic:forall ; elle ne porte délibérément aucun graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormLogicExists|skos:definition"
+msgid "The prefix GMN named key `ex` for logic:exists; the existential-quantifier glyph remains display notation because it fragments under the pinned BPE."
+msgstr "La clé nommée GMN préfixe `ex` pour logic:exists ; le glyphe du quantificateur existentiel reste une notation d'affichage parce qu'il se fragmente sous le BPE épinglé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenLogicExists|skos:definition"
+msgid "The meaning assignment from `ex` to logic:exists; it deliberately carries no executable grapheme."
+msgstr "L'attribution de sens de `ex` à logic:exists ; elle ne porte délibérément aucun graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormLogicAnd|skos:definition"
+msgid "The GMN named key `and` for logic:and; the conjunction glyph remains display notation because the ASCII key is cheaper under the pinned BPE."
+msgstr "La clé nommée GMN `and` pour logic:and ; le glyphe de la conjonction reste une notation d'affichage parce que la clé ASCII est moins coûteuse sous le BPE épinglé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenLogicAnd|skos:definition"
+msgid "The meaning assignment from `and` to logic:and; it deliberately carries no executable grapheme."
+msgstr "L'attribution de sens de `and` à logic:and ; elle ne porte délibérément aucun graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormLogicOr|skos:definition"
+msgid "The GMN named key `or` for logic:or; the disjunction glyph remains display notation because the ASCII key is cheaper under the pinned BPE."
+msgstr "La clé nommée GMN `or` pour logic:or ; le glyphe de la disjonction reste une notation d'affichage parce que la clé ASCII est moins coûteuse sous le BPE épinglé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenLogicOr|skos:definition"
+msgid "The meaning assignment from `or` to logic:or; it deliberately carries no executable grapheme."
+msgstr "L'attribution de sens de `or` à logic:or ; elle ne porte délibérément aucun graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormLogicIff|skos:definition"
+msgid "The GMN named key `iff` for logic:iff; the bidirectional-arrow glyph remains display notation because the ASCII key is cheaper under the pinned BPE."
+msgstr "La clé nommée GMN `iff` pour logic:iff ; le glyphe de la flèche bidirectionnelle reste une notation d'affichage parce que la clé ASCII est moins coûteuse sous le BPE épinglé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenLogicIff|skos:definition"
+msgid "The meaning assignment from `iff` to logic:iff; it deliberately carries no executable grapheme."
+msgstr "L'attribution de sens de `iff` à logic:iff ; elle ne porte délibérément aucun graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLangUngrammatical|skos:definition"
+msgid "The audited adoption of the scoped linguistic asterisk for lang:Ungrammaticality."
+msgstr "L'adoption auditée de l'astérisque linguistique à portée limitée pour lang:Ungrammaticality."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLangDenotation|skos:definition"
+msgid "The audited named-key ruling for familiar semantic denotation brackets."
+msgstr "La décision auditée d'utiliser une clé nommée pour les crochets de dénotation sémantique usuels."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLangTranslation|skos:definition"
+msgid "The audited named-key ruling for the squiggle translation arrow."
+msgstr "La décision auditée d'utiliser une clé nommée pour la flèche de traduction en tilde."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLangMorphemeBoundary|skos:definition"
+msgid "The audited safety ruling that keeps the conventional morpheme-boundary hyphen as display notation and uses the executable `mb` key."
+msgstr "La décision de sûreté auditée qui conserve le trait d'union conventionnel de frontière de morphème comme notation d'affichage et utilise la clé exécutable `mb`."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathDivision|skos:definition"
+msgid "The audited named-key ruling for math:Division."
+msgstr "La décision auditée d'utiliser une clé nommée pour math:Division."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathSubtraction|skos:definition"
+msgid "The audited structured-constructor ruling for binary math:Subtraction."
+msgstr "La décision auditée d'utiliser un constructeur structuré pour math:Subtraction binaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathNegation|skos:definition"
+msgid "The audited structured-constructor ruling for unary math:Negation."
+msgstr "La décision auditée d'utiliser un constructeur structuré pour math:Negation unaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLogicForall|skos:definition"
+msgid "The audited named-key ruling for logic:forall."
+msgstr "La décision auditée d'utiliser une clé nommée pour logic:forall."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLogicExists|skos:definition"
+msgid "The audited named-key ruling for logic:exists."
+msgstr "La décision auditée d'utiliser une clé nommée pour logic:exists."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLogicAnd|skos:definition"
+msgid "The audited named-key ruling for logic:and."
+msgstr "La décision auditée d'utiliser une clé nommée pour logic:and."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLogicOr|skos:definition"
+msgid "The audited named-key ruling for logic:or."
+msgstr "La décision auditée d'utiliser une clé nommée pour logic:or."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLogicIff|skos:definition"
+msgid "The audited named-key ruling for logic:iff."
+msgstr "La décision auditée d'utiliser une clé nommée pour logic:iff."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathSheafLaplacian|skos:definition"
+msgid "The audited named-key ruling for the capital-L notation of math:SheafLaplacian, the operator whose kernel is the harmonic component of a Hodge decomposition."
+msgstr "La décision auditée d'utiliser une clé nommée pour la notation en L majuscule de math:SheafLaplacian, l'opérateur dont le noyau est la composante harmonique d'une décomposition de Hodge."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathEntropy|skos:definition"
+msgid "The audited named-key ruling for the capital-H notation of math:Entropy."
+msgstr "La décision auditée d'utiliser une clé nommée pour la notation en H majuscule de math:Entropy."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathMutualInformation|skos:definition"
+msgid "The audited named-key ruling for the capital-I notation of math:MutualInformation."
+msgstr "La décision auditée d'utiliser une clé nommée pour la notation en I majuscule de math:MutualInformation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathKullbackLeibler|skos:definition"
+msgid "The audited named-key ruling for the D(P‖Q) notation of math:KullbackLeiblerDivergence."
+msgstr "La décision auditée d'utiliser une clé nommée pour la notation D(P‖Q) de math:KullbackLeiblerDivergence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathNerve|skos:definition"
+msgid "The audited named-key ruling for the N(𝒰) notation of math:NerveComplex, the simplicial complex a Mapper construction outputs as the nerve of its cover-refined clustering."
+msgstr "La décision auditée d'utiliser une clé nommée pour la notation N(𝒰) de math:NerveComplex, le complexe simplicial qu'une construction Mapper produit comme nerf du partitionnement raffiné par le recouvrement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathVectorBinding|skos:definition"
+msgid "The audited named-key ruling for the a ⊛ b (or a ⊗ b) notation of math:VectorBinding, the vector-symbolic operation combining two representations into a representation of their association."
+msgstr "La décision auditée d'utiliser une clé nommée pour la notation a ⊛ b (ou a ⊗ b) de math:VectorBinding, l'opération vectorielle symbolique qui combine deux représentations en une représentation de leur association."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathVectorBundling|skos:definition"
+msgid "The audited named-key ruling for the a ⊕ b notation of math:VectorBundling, the vector-symbolic operation superposing several representations into a similarity-preserving aggregate."
+msgstr "La décision auditée d'utiliser une clé nommée pour la notation a ⊕ b de math:VectorBundling, l'opération vectorielle symbolique qui superpose plusieurs représentations en un agrégat préservant la similarité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathVectorUnbinding|skos:definition"
+msgid "The audited named-key ruling for the c ⊘ b (or a ⊛⁻¹) notation of math:VectorUnbinding, the vector-symbolic operation approximately or exactly recovering one bound factor given the other and a declared binding law."
+msgstr "La décision auditée d'utiliser une clé nommée pour la notation c ⊘ b (ou a ⊛⁻¹) de math:VectorUnbinding, l'opération vectorielle symbolique qui retrouve, approximativement ou exactement, un facteur lié à partir de l'autre et d'une loi de liaison déclarée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathNaturals|skos:definition"
+msgid "The constant GMN named-key form `nat` for the natural-number system math:naturalNumbers; the ℕ sign is retained as display notation because it fragments under the pinned BPE."
+msgstr "La forme GMN constante à clé nommée `nat` pour le système des entiers naturels math:naturalNumbers ; le signe ℕ est conservé comme notation d'affichage parce qu'il se fragmente sous le BPE épinglé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathNaturals|skos:definition"
+msgid "The meaning assignment from the `nat` named key to math:naturalNumbers; it deliberately carries no executable grapheme."
+msgstr "L'attribution de sens de la clé nommée `nat` à math:naturalNumbers ; elle ne porte délibérément aucun graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathNaturals|skos:definition"
+msgid "The audited named-key ruling for the number-system set math:naturalNumbers rendered ℕ."
+msgstr "La décision auditée d'utiliser une clé nommée pour l'ensemble de nombres math:naturalNumbers rendu ℕ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathIntegers|skos:definition"
+msgid "The constant GMN named-key form `int` for the integer system math:integers; the ℤ sign is retained as display notation because it fragments under the pinned BPE."
+msgstr "La forme GMN constante à clé nommée `int` pour le système des entiers relatifs math:integers ; le signe ℤ est conservé comme notation d'affichage parce qu'il se fragmente sous le BPE épinglé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathIntegers|skos:definition"
+msgid "The meaning assignment from the `int` named key to math:integers; it deliberately carries no executable grapheme."
+msgstr "L'attribution de sens de la clé nommée `int` à math:integers ; elle ne porte délibérément aucun graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathIntegers|skos:definition"
+msgid "The audited named-key ruling for the number-system set math:integers rendered ℤ."
+msgstr "La décision auditée d'utiliser une clé nommée pour l'ensemble de nombres math:integers rendu ℤ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathRationals|skos:definition"
+msgid "The constant GMN named-key form `rat` for the rational system math:rationalNumbers; the ℚ sign is retained as display notation because it fragments under the pinned BPE."
+msgstr "La forme GMN constante à clé nommée `rat` pour le système des rationnels math:rationalNumbers ; le signe ℚ est conservé comme notation d'affichage parce qu'il se fragmente sous le BPE épinglé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathRationals|skos:definition"
+msgid "The meaning assignment from the `rat` named key to math:rationalNumbers; it deliberately carries no executable grapheme."
+msgstr "L'attribution de sens de la clé nommée `rat` à math:rationalNumbers ; elle ne porte délibérément aucun graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathRationals|skos:definition"
+msgid "The audited named-key ruling for the number-system set math:rationalNumbers rendered ℚ."
+msgstr "La décision auditée d'utiliser une clé nommée pour l'ensemble de nombres math:rationalNumbers rendu ℚ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathReals|skos:definition"
+msgid "The constant GMN named-key form `real` for the real system math:realNumbers; the ℝ sign is retained as display notation because it fragments under the pinned BPE."
+msgstr "La forme GMN constante à clé nommée `real` pour le système des réels math:realNumbers ; le signe ℝ est conservé comme notation d'affichage parce qu'il se fragmente sous le BPE épinglé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathReals|skos:definition"
+msgid "The meaning assignment from the `real` named key to math:realNumbers; it deliberately carries no executable grapheme."
+msgstr "L'attribution de sens de la clé nommée `real` à math:realNumbers ; elle ne porte délibérément aucun graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathReals|skos:definition"
+msgid "The audited named-key ruling for the number-system set math:realNumbers rendered ℝ."
+msgstr "La décision auditée d'utiliser une clé nommée pour l'ensemble de nombres math:realNumbers rendu ℝ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathComplexNumbers|skos:definition"
+msgid "The constant GMN named-key form `cplx` for the complex system math:complexNumbers; the ℂ sign is retained as display notation because it is confusable with Latin C."
+msgstr "La forme GMN constante à clé nommée `cplx` pour le système des complexes math:complexNumbers ; le signe ℂ est conservé comme notation d'affichage parce qu'il est confondable avec le C latin."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathComplexNumbers|skos:definition"
+msgid "The meaning assignment from the `cplx` named key to math:complexNumbers; it deliberately carries no executable grapheme."
+msgstr "L'attribution de sens de la clé nommée `cplx` à math:complexNumbers ; elle ne porte délibérément aucun graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathComplexNumbers|skos:definition"
+msgid "The audited named-key ruling for the number-system set math:complexNumbers rendered ℂ."
+msgstr "La décision auditée d'utiliser une clé nommée pour l'ensemble de nombres math:complexNumbers rendu ℂ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathExtendedRealLine|skos:definition"
+msgid "The meaning assignment from the `extreal` named key to math:ExtendedRealLine; it deliberately carries no executable grapheme."
+msgstr "L'attribution de sens de la clé nommée `extreal` à math:ExtendedRealLine ; elle ne porte délibérément aucun graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathPositiveInfinity|skos:definition"
+msgid "The meaning assignment from the `posinf` named key to math:PositiveInfinity; it deliberately carries no executable grapheme."
+msgstr "L'attribution de sens de la clé nommée `posinf` à math:PositiveInfinity ; elle ne porte délibérément aucun graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathNegativeInfinity|skos:definition"
+msgid "The meaning assignment from the `neginf` named key to math:NegativeInfinity; it deliberately carries no executable grapheme."
+msgstr "L'attribution de sens de la clé nommée `neginf` à math:NegativeInfinity ; elle ne porte délibérément aucun graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathMembership|skos:definition"
+msgid "The binary infix GMN named-key form `in` for the extensional membership relation math:hasElement; the ∈ sign is retained as display notation because it fragments under the pinned BPE."
+msgstr "La forme GMN binaire infixe à clé nommée `in` pour la relation d'appartenance extensionnelle math:hasElement ; le signe ∈ est conservé comme notation d'affichage parce qu'il se fragmente sous le BPE épinglé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathMembership|skos:definition"
+msgid "The meaning assignment from the `in` named key to math:hasElement; it deliberately carries no executable grapheme."
+msgstr "L'attribution de sens de la clé nommée `in` à math:hasElement ; elle ne porte délibérément aucun graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathMembership|skos:definition"
+msgid "The audited named-key ruling for the extensional membership relation math:hasElement rendered ∈."
+msgstr "La décision auditée d'utiliser une clé nommée pour la relation d'appartenance extensionnelle math:hasElement rendue ∈."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathSubsetOf|skos:definition"
+msgid "The binary infix GMN named-key form `subseteq` for the subset relation math:subsetOf; the ⊆ sign is retained as display notation because it fragments under the pinned BPE."
+msgstr "La forme GMN binaire infixe à clé nommée `subseteq` pour la relation d'inclusion math:subsetOf ; le signe ⊆ est conservé comme notation d'affichage parce qu'il se fragmente sous le BPE épinglé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathSubsetOf|skos:definition"
+msgid "The meaning assignment from the `subseteq` named key to math:subsetOf; it deliberately carries no executable grapheme."
+msgstr "L'attribution de sens de la clé nommée `subseteq` à math:subsetOf ; elle ne porte délibérément aucun graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathSubsetOf|skos:definition"
+msgid "The audited named-key ruling for the subset relation math:subsetOf rendered ⊆."
+msgstr "La décision auditée d'utiliser une clé nommée pour la relation d'inclusion math:subsetOf rendue ⊆."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathIntersection|skos:definition"
+msgid "The audited structured-constructor ruling for set intersection rendered ∩, an instance of the shared carrier math:SetOperation."
+msgstr "La décision auditée d'utiliser un constructeur structuré pour l'intersection d'ensembles rendue ∩, une instance du support partagé math:SetOperation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathUnion|skos:definition"
+msgid "The audited structured-constructor ruling for set union rendered ∪, an instance of the shared carrier math:SetOperation."
+msgstr "La décision auditée d'utiliser un constructeur structuré pour la réunion d'ensembles rendue ∪, une instance du support partagé math:SetOperation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathSetDifference|skos:definition"
+msgid "The audited structured-constructor ruling for set difference rendered ∖, an instance of the shared carrier math:SetOperation."
+msgstr "La décision auditée d'utiliser un constructeur structuré pour la différence d'ensembles rendue ∖, une instance du support partagé math:SetOperation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathCartesianProduct|skos:definition"
+msgid "The binary infix GMN named-key form `cross` for math:CartesianProduct at the product precedence band."
+msgstr "La forme GMN binaire infixe à clé nommée `cross` pour math:CartesianProduct à la bande de précédence du produit."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathCartesianProduct|skos:definition"
+msgid "The meaning assignment from the `cross` named key to the class math:CartesianProduct; it deliberately carries no executable grapheme."
+msgstr "L'attribution de sens de la clé nommée `cross` à la classe math:CartesianProduct ; elle ne porte délibérément aucun graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathCartesianProduct|skos:definition"
+msgid "The audited named-key ruling for math:CartesianProduct rendered ×."
+msgstr "La décision auditée d'utiliser une clé nommée pour math:CartesianProduct rendu ×."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathLessThan|skos:definition"
+msgid "The binary infix GMN named-key form `lt` for the strict order relation math:lessThanRel at the relational precedence band."
+msgstr "La forme GMN binaire infixe à clé nommée `lt` pour la relation d'ordre strict math:lessThanRel à la bande de précédence relationnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathLessThan|skos:definition"
+msgid "The meaning assignment from the `lt` named key to math:lessThanRel; it deliberately carries no executable grapheme."
+msgstr "L'attribution de sens de la clé nommée `lt` à math:lessThanRel ; elle ne porte délibérément aucun graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathLessThan|skos:definition"
+msgid "The audited named-key ruling for the strict order relation math:lessThanRel rendered <."
+msgstr "La décision auditée d'utiliser une clé nommée pour la relation d'ordre strict math:lessThanRel rendue <."
