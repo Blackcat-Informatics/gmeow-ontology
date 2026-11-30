@@ -7031,3 +7031,651 @@ msgstr "莱比锡标注 PRS"
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossPrsDenotation|rdfs:label"
 msgid "denotation of Leipzig PRS"
 msgstr "莱比锡 PRS 的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossThird|rdfs:label"
+msgid "Leipzig gloss 3"
+msgstr "莱比锡注释 3"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossThirdDenotation|rdfs:label"
+msgid "denotation of Leipzig 3"
+msgstr "莱比锡 3 的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGloss3Sg|rdfs:label"
+msgid "Leipzig gloss 3SG"
+msgstr "莱比锡注释 3SG"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGloss3SgDenotation|rdfs:label"
+msgid "denotation of Leipzig 3SG"
+msgstr "莱比锡 3SG 的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMorphemeBoundary|rdfs:label"
+msgid "the Leipzig morpheme-boundary named key `mb`"
+msgstr "莱比锡语素边界命名键 `mb`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMorphemeBoundary|rdfs:label"
+msgid "denotation of the Leipzig morpheme-boundary named key `mb`"
+msgstr "莱比锡语素边界命名键 `mb` 的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathDivision|rdfs:label"
+msgid "the GMN division named key `div`"
+msgstr "GMN 除法命名键 `div`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathDivision|rdfs:label"
+msgid "denotation of the GMN division key"
+msgstr "GMN 除法键的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathSheafLaplacian|rdfs:label"
+msgid "the GMN sheaf-Laplacian key `sheaf_laplacian`"
+msgstr "GMN 层拉普拉斯算子键 `sheaf_laplacian`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathSheafLaplacian|rdfs:label"
+msgid "denotation of the GMN sheaf-Laplacian key"
+msgstr "GMN 层拉普拉斯算子键的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathEntropy|rdfs:label"
+msgid "the GMN entropy key `entropy`"
+msgstr "GMN 熵键 `entropy`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathEntropy|rdfs:label"
+msgid "denotation of the GMN entropy key"
+msgstr "GMN 熵键的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathMutualInformation|rdfs:label"
+msgid "the GMN mutual-information key `mutual_information`"
+msgstr "GMN 互信息键 `mutual_information`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathMutualInformation|rdfs:label"
+msgid "denotation of the GMN mutual-information key"
+msgstr "GMN 互信息键的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathKullbackLeibler|rdfs:label"
+msgid "the GMN KL-divergence key `kl_divergence`"
+msgstr "GMN KL 散度键 `kl_divergence`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathKullbackLeibler|rdfs:label"
+msgid "denotation of the GMN KL-divergence key"
+msgstr "GMN KL 散度键的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathNerve|rdfs:label"
+msgid "the GMN nerve key `nerve`"
+msgstr "GMN 神经键 `nerve`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathNerve|rdfs:label"
+msgid "denotation of the GMN nerve key"
+msgstr "GMN 神经键的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathVectorBinding|rdfs:label"
+msgid "the GMN vector-binding key `vsa_bind`"
+msgstr "GMN 向量绑定键 `vsa_bind`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathVectorBinding|rdfs:label"
+msgid "denotation of the GMN vector-binding key"
+msgstr "GMN 向量绑定键的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathVectorBundling|rdfs:label"
+msgid "the GMN vector-bundling key `vsa_bundle`"
+msgstr "GMN 向量捆绑键 `vsa_bundle`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathVectorBundling|rdfs:label"
+msgid "denotation of the GMN vector-bundling key"
+msgstr "GMN 向量捆绑键的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathVectorUnbinding|rdfs:label"
+msgid "the GMN vector-unbinding key `vsa_unbind`"
+msgstr "GMN 向量解绑键 `vsa_unbind`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathVectorUnbinding|rdfs:label"
+msgid "denotation of the GMN vector-unbinding key"
+msgstr "GMN 向量解绑键的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormLogicForall|rdfs:label"
+msgid "the GMN universal-quantifier key `fa`"
+msgstr "GMN 全称量词键 `fa`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenLogicForall|rdfs:label"
+msgid "denotation of the GMN universal-quantifier key"
+msgstr "GMN 全称量词键的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormLogicExists|rdfs:label"
+msgid "the GMN existential-quantifier key `ex`"
+msgstr "GMN 存在量词键 `ex`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenLogicExists|rdfs:label"
+msgid "denotation of the GMN existential-quantifier key"
+msgstr "GMN 存在量词键的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormLogicAnd|rdfs:label"
+msgid "the GMN conjunction key `and`"
+msgstr "GMN 合取键 `and`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenLogicAnd|rdfs:label"
+msgid "denotation of the GMN conjunction key"
+msgstr "GMN 合取键的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormLogicOr|rdfs:label"
+msgid "the GMN disjunction key `or`"
+msgstr "GMN 析取键 `or`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenLogicOr|rdfs:label"
+msgid "denotation of the GMN disjunction key"
+msgstr "GMN 析取键的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormLogicIff|rdfs:label"
+msgid "the GMN biconditional key `iff`"
+msgstr "GMN 双条件键 `iff`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenLogicIff|rdfs:label"
+msgid "denotation of the GMN biconditional key"
+msgstr "GMN 双条件键的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLangUngrammatical|rdfs:label"
+msgid "GMN candidate: ungrammaticality as asterisk"
+msgstr "GMN 候选：以星号表示的不合语法性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLangDenotation|rdfs:label"
+msgid "GMN candidate: denotation brackets"
+msgstr "GMN 候选：指称括号"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLangTranslation|rdfs:label"
+msgid "GMN candidate: translation arrow"
+msgstr "GMN 候选：翻译箭头"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLangMorphemeBoundary|rdfs:label"
+msgid "GMN candidate: morpheme-boundary hyphen"
+msgstr "GMN 候选：语素边界连字符"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathDivision|rdfs:label"
+msgid "GMN candidate: division sign"
+msgstr "GMN 候选：除号"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathSubtraction|rdfs:label"
+msgid "GMN candidate: binary subtraction minus"
+msgstr "GMN 候选：二元减号"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathNegation|rdfs:label"
+msgid "GMN candidate: unary negation minus"
+msgstr "GMN 候选：一元取负减号"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLogicForall|rdfs:label"
+msgid "GMN candidate: universal quantifier"
+msgstr "GMN 候选：全称量词"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLogicExists|rdfs:label"
+msgid "GMN candidate: existential quantifier"
+msgstr "GMN 候选：存在量词"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLogicAnd|rdfs:label"
+msgid "GMN candidate: conjunction"
+msgstr "GMN 候选：合取"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLogicOr|rdfs:label"
+msgid "GMN candidate: disjunction"
+msgstr "GMN 候选：析取"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLogicIff|rdfs:label"
+msgid "GMN candidate: biconditional"
+msgstr "GMN 候选：双条件"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathSheafLaplacian|rdfs:label"
+msgid "GMN candidate: sheaf Laplacian"
+msgstr "GMN 候选：层拉普拉斯算子"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathEntropy|rdfs:label"
+msgid "GMN candidate: Shannon entropy H"
+msgstr "GMN 候选：香农熵 H"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathMutualInformation|rdfs:label"
+msgid "GMN candidate: mutual information I"
+msgstr "GMN 候选：互信息 I"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathKullbackLeibler|rdfs:label"
+msgid "GMN candidate: Kullback–Leibler divergence D"
+msgstr "GMN 候选：Kullback–Leibler 散度 D"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathNerve|rdfs:label"
+msgid "GMN candidate: nerve of a cover N"
+msgstr "GMN 候选：覆盖的神经 N"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathVectorBinding|rdfs:label"
+msgid "GMN candidate: vector-symbolic binding ⊛"
+msgstr "GMN 候选：向量符号绑定 ⊛"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathVectorBundling|rdfs:label"
+msgid "GMN candidate: vector-symbolic bundling ⊕"
+msgstr "GMN 候选：向量符号捆绑 ⊕"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathVectorUnbinding|rdfs:label"
+msgid "GMN candidate: vector-symbolic unbinding ⊘"
+msgstr "GMN 候选：向量符号解绑 ⊘"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathNaturals|rdfs:label"
+msgid "the GMN naturals named key `nat`"
+msgstr "GMN 自然数命名键 `nat`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathNaturals|rdfs:label"
+msgid "denotation of the GMN naturals key"
+msgstr "GMN 自然数键的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathNaturals|rdfs:label"
+msgid "GMN candidate: naturals ℕ"
+msgstr "GMN 候选：自然数 ℕ"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathIntegers|rdfs:label"
+msgid "the GMN integers named key `int`"
+msgstr "GMN 整数命名键 `int`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathIntegers|rdfs:label"
+msgid "denotation of the GMN integers key"
+msgstr "GMN 整数键的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathIntegers|rdfs:label"
+msgid "GMN candidate: integers ℤ"
+msgstr "GMN 候选：整数 ℤ"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathRationals|rdfs:label"
+msgid "the GMN rationals named key `rat`"
+msgstr "GMN 有理数命名键 `rat`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathRationals|rdfs:label"
+msgid "denotation of the GMN rationals key"
+msgstr "GMN 有理数键的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathRationals|rdfs:label"
+msgid "GMN candidate: rationals ℚ"
+msgstr "GMN 候选：有理数 ℚ"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathReals|rdfs:label"
+msgid "the GMN reals named key `real`"
+msgstr "GMN 实数命名键 `real`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathReals|rdfs:label"
+msgid "denotation of the GMN reals key"
+msgstr "GMN 实数键的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathReals|rdfs:label"
+msgid "GMN candidate: reals ℝ"
+msgstr "GMN 候选：实数 ℝ"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathComplexNumbers|rdfs:label"
+msgid "the GMN complex-numbers named key `cplx`"
+msgstr "GMN 复数命名键 `cplx`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathComplexNumbers|rdfs:label"
+msgid "denotation of the GMN complex-numbers key"
+msgstr "GMN 复数键的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathComplexNumbers|rdfs:label"
+msgid "GMN candidate: complex numbers ℂ"
+msgstr "GMN 候选：复数 ℂ"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathExtendedRealLine|rdfs:label"
+msgid "denotation of the GMN extended-real-line key"
+msgstr "GMN 扩展实数轴键的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathPositiveInfinity|rdfs:label"
+msgid "denotation of the GMN positive-infinity key"
+msgstr "GMN 正无穷键的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathNegativeInfinity|rdfs:label"
+msgid "denotation of the GMN negative-infinity key"
+msgstr "GMN 负无穷键的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathMembership|rdfs:label"
+msgid "the GMN membership named key `in`"
+msgstr "GMN 属于命名键 `in`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathMembership|rdfs:label"
+msgid "denotation of the GMN membership key"
+msgstr "GMN 属于键的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathMembership|rdfs:label"
+msgid "GMN candidate: membership ∈"
+msgstr "GMN 候选：属于 ∈"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathSubsetOf|rdfs:label"
+msgid "the GMN subset named key `subseteq`"
+msgstr "GMN 子集命名键 `subseteq`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathSubsetOf|rdfs:label"
+msgid "denotation of the GMN subset key"
+msgstr "GMN 子集键的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathSubsetOf|rdfs:label"
+msgid "GMN candidate: subset ⊆"
+msgstr "GMN 候选：子集 ⊆"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathIntersection|rdfs:label"
+msgid "GMN candidate: intersection ∩"
+msgstr "GMN 候选：交集 ∩"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathUnion|rdfs:label"
+msgid "GMN candidate: union ∪"
+msgstr "GMN 候选：并集 ∪"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathSetDifference|rdfs:label"
+msgid "GMN candidate: set difference ∖"
+msgstr "GMN 候选：集合差 ∖"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathCartesianProduct|rdfs:label"
+msgid "the GMN Cartesian-product named key `cross`"
+msgstr "GMN 笛卡儿积命名键 `cross`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathCartesianProduct|rdfs:label"
+msgid "denotation of the GMN Cartesian-product key"
+msgstr "GMN 笛卡儿积键的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathCartesianProduct|rdfs:label"
+msgid "GMN candidate: Cartesian product ×"
+msgstr "GMN 候选：笛卡儿积 ×"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathLessThan|rdfs:label"
+msgid "the GMN less-than named key `lt`"
+msgstr "GMN 小于命名键 `lt`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathLessThan|rdfs:label"
+msgid "denotation of the GMN less-than key"
+msgstr "GMN 小于键的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathLessThan|rdfs:label"
+msgid "GMN candidate: less-than <"
+msgstr "GMN 候选：小于 <"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathGreaterThan|rdfs:label"
+msgid "the GMN greater-than named key `gt`"
+msgstr "GMN 大于命名键 `gt`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathGreaterThan|rdfs:label"
+msgid "denotation of the GMN greater-than key"
+msgstr "GMN 大于键的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathGreaterThan|rdfs:label"
+msgid "GMN candidate: greater-than >"
+msgstr "GMN 候选：大于 >"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathClosedEndpoint|rdfs:label"
+msgid "GMN candidate: closed interval endpoint [ ]"
+msgstr "GMN 候选：闭区间端点 [ ]"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathOpenEndpoint|rdfs:label"
+msgid "GMN candidate: open interval endpoint ( )"
+msgstr "GMN 候选：开区间端点 ( )"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathSupersetOf|rdfs:label"
+msgid "denotation of the GMN superset key"
+msgstr "GMN 超集键的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathLessOrEqual|rdfs:label"
+msgid "denotation of the GMN less-or-equal key"
+msgstr "GMN 小于等于键的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathGreaterOrEqual|rdfs:label"
+msgid "denotation of the GMN greater-or-equal key"
+msgstr "GMN 大于等于键的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphMathMorphismArrow|rdfs:label"
+msgid "GMN morphism-arrow glyph"
+msgstr "GMN 态射箭头字形"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathMorphismArrow|rdfs:label"
+msgid "the GMN morphism-arrow operator"
+msgstr "GMN 态射箭头算子"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathMorphismArrow|rdfs:label"
+msgid "denotation of the GMN morphism arrow"
+msgstr "GMN 态射箭头的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathMorphismArrow|rdfs:label"
+msgid "GMN candidate: morphism arrow →"
+msgstr "GMN 候选：态射箭头 →"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathComposition|rdfs:label"
+msgid "the GMN composition named key `compose`"
+msgstr "GMN 复合命名键 `compose`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathComposition|rdfs:label"
+msgid "denotation of the GMN composition key"
+msgstr "GMN 复合键的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathComposition|rdfs:label"
+msgid "GMN candidate: composition ∘"
+msgstr "GMN 候选：复合 ∘"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathNaturalTransformation|rdfs:label"
+msgid "the GMN natural-transformation named key `nt`"
+msgstr "GMN 自然变换命名键 `nt`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathNaturalTransformation|rdfs:label"
+msgid "denotation of the GMN natural-transformation key"
+msgstr "GMN 自然变换键的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathNaturalTransformation|rdfs:label"
+msgid "GMN candidate: natural transformation ⇒"
+msgstr "GMN 候选：自然变换 ⇒"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathComplement|rdfs:label"
+msgid "GMN candidate: set complement ∁"
+msgstr "GMN 候选：集合补集 ∁"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathLengthDimension|rdfs:label"
+msgid "the GMN length-dimension named key `len`"
+msgstr "GMN 长度量纲命名键 `len`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathLengthDimension|rdfs:label"
+msgid "denotation of the GMN length-dimension key"
+msgstr "GMN 长度量纲键的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathLengthDimension|rdfs:label"
+msgid "GMN candidate: length dimension L"
+msgstr "GMN 候选：长度量纲 L"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathMassDimension|rdfs:label"
+msgid "the GMN mass-dimension named key `mass`"
+msgstr "GMN 质量量纲命名键 `mass`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathMassDimension|rdfs:label"
+msgid "denotation of the GMN mass-dimension key"
+msgstr "GMN 质量量纲键的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathMassDimension|rdfs:label"
+msgid "GMN candidate: mass dimension M"
+msgstr "GMN 候选：质量量纲 M"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathTimeDimension|rdfs:label"
+msgid "the GMN time-dimension named key `time`"
+msgstr "GMN 时间量纲命名键 `time`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathTimeDimension|rdfs:label"
+msgid "denotation of the GMN time-dimension key"
+msgstr "GMN 时间量纲键的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathTimeDimension|rdfs:label"
+msgid "GMN candidate: time dimension T"
+msgstr "GMN 候选：时间量纲 T"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathElectricCurrentDimension|rdfs:label"
+msgid "the GMN electric-current-dimension named key `curr`"
+msgstr "GMN 电流量纲命名键 `curr`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathElectricCurrentDimension|rdfs:label"
+msgid "denotation of the GMN electric-current-dimension key"
+msgstr "GMN 电流量纲键的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathElectricCurrentDimension|rdfs:label"
+msgid "GMN candidate: electric-current dimension I"
+msgstr "GMN 候选：电流量纲 I"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathAmountDimension|rdfs:label"
+msgid "the GMN amount-of-substance-dimension named key `amount`"
+msgstr "GMN 物质的量量纲命名键 `amount`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathAmountDimension|rdfs:label"
+msgid "denotation of the GMN amount-of-substance-dimension key"
+msgstr "GMN 物质的量量纲键的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathAmountDimension|rdfs:label"
+msgid "GMN candidate: amount-of-substance dimension N"
+msgstr "GMN 候选：物质的量量纲 N"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathLuminousDimension|rdfs:label"
+msgid "the GMN luminous-intensity-dimension named key `lumin`"
+msgstr "GMN 发光强度量纲命名键 `lumin`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathLuminousDimension|rdfs:label"
+msgid "denotation of the GMN luminous-intensity-dimension key"
+msgstr "GMN 发光强度量纲键的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathLuminousDimension|rdfs:label"
+msgid "GMN candidate: luminous-intensity dimension J"
+msgstr "GMN 候选：发光强度量纲 J"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathTemperatureDimension|rdfs:label"
+msgid "the GMN temperature-dimension named key `temp`"
+msgstr "GMN 温度量纲命名键 `temp`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathTemperatureDimension|rdfs:label"
+msgid "denotation of the GMN temperature-dimension key"
+msgstr "GMN 温度量纲键的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathTemperatureDimension|rdfs:label"
+msgid "GMN candidate: temperature dimension Θ"
+msgstr "GMN 候选：温度量纲 Θ"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathDimensionVector|rdfs:label"
+msgid "GMN candidate: dimension vector L¹M¹T⁻²"
+msgstr "GMN 候选：量纲向量 L¹M¹T⁻²"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathMeasureSymbol|rdfs:label"
+msgid "the GMN measure named key `measure`"
+msgstr "GMN 测度命名键 `measure`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathMeasureSymbol|rdfs:label"
+msgid "denotation of the GMN `measure` named key"
+msgstr "GMN 命名键 `measure` 的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathMeasureSymbol|rdfs:label"
+msgid "GMN candidate: in-record μ as the measure symbol"
+msgstr "GMN 候选：记录内的 μ 作为测度符号"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateIpaK|rdfs:label"
+msgid "GMN candidate: IPA k as a term alias"
+msgstr "GMN 候选：IPA k 作为术语别名"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateIpaAe|rdfs:label"
+msgid "GMN candidate: IPA ae as a term alias"
+msgstr "GMN 候选：IPA ae 作为术语别名"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateIpaT|rdfs:label"
+msgid "GMN candidate: IPA t as a term alias"
+msgstr "GMN 候选：IPA t 作为术语别名"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateIpaStress|rdfs:label"
+msgid "GMN candidate: IPA stress as a term alias"
+msgstr "GMN 候选：IPA 重音作为术语别名"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSecurityRingClosure|rdfs:label"
+msgid "gmn envelope security-ring closure"
+msgstr "gmn 信封安全环闭合"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnEnvelopeCorrespondenceClosure|rdfs:label"
+msgid "gmn envelope correspondence closure"
+msgstr "gmn 信封对应闭合"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingLevelClosure|rdfs:label"
+msgid "gmn ring level closure"
+msgstr "gmn 环级别闭合"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryConceptFunctionality|rdfs:label"
+msgid "glossaryConcept is functional"
+msgstr "glossaryConcept 具有函数性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryLanguageFunctionality|rdfs:label"
+msgid "glossaryLanguage is functional"
+msgstr "glossaryLanguage 具有函数性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryPredicateFunctionality|rdfs:label"
+msgid "glossaryPredicate is functional"
+msgstr "glossaryPredicate 具有函数性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossarySenseFunctionality|rdfs:label"
+msgid "glossarySense is functional"
+msgstr "glossarySense 具有函数性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossarySliceFunctionality|rdfs:label"
+msgid "glossarySlice is functional"
+msgstr "glossarySlice 具有函数性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossarySourceFunctionality|rdfs:label"
+msgid "glossarySource is functional"
+msgstr "glossarySource 具有函数性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryTermFunctionality|rdfs:label"
+msgid "glossaryTerm is functional"
+msgstr "glossaryTerm 具有函数性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryTranslationFunctionality|rdfs:label"
+msgid "glossaryTranslation is functional"
+msgstr "glossaryTranslation 具有函数性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryUnitFunctionality|rdfs:label"
+msgid "glossaryUnit is functional"
+msgstr "glossaryUnit 具有函数性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnArityFunctionality|rdfs:label"
+msgid "gmnArity is functional"
+msgstr "gmnArity 具有函数性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnAsciiFallbackFunctionality|rdfs:label"
+msgid "gmnAsciiFallback is functional"
+msgstr "gmnAsciiFallback 具有函数性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateDenotationFunctionality|rdfs:label"
+msgid "gmnCandidateDenotation is functional"
+msgstr "gmnCandidateDenotation 具有函数性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateGlyphFunctionality|rdfs:label"
+msgid "gmnCandidateGlyph is functional"
+msgstr "gmnCandidateGlyph 具有函数性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateTargetFunctionality|rdfs:label"
+msgid "gmnCandidateTarget is functional"
+msgstr "gmnCandidateTarget 具有函数性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenotationGraphemeFunctionality|rdfs:label"
+msgid "gmnDenotationGrapheme is functional"
+msgstr "gmnDenotationGrapheme 具有函数性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryEntryAliasFunctionality|rdfs:label"
+msgid "gmnDictionaryEntryAlias is functional"
+msgstr "gmnDictionaryEntryAlias 具有函数性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryEntryTermFunctionality|rdfs:label"
+msgid "gmnDictionaryEntryTerm is functional"
+msgstr "gmnDictionaryEntryTerm 具有函数性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionBasisFunctionality|rdfs:label"
+msgid "gmnDispositionBasis is functional"
+msgstr "gmnDispositionBasis 具有函数性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionRationaleFunctionality|rdfs:label"
+msgid "gmnDispositionRationale is functional"
+msgstr "gmnDispositionRationale 具有函数性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingLevelFunctionality|rdfs:label"
+msgid "gmnRingLevel is functional"
+msgstr "gmnRingLevel 具有函数性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSpokenLabelFunctionality|rdfs:label"
+msgid "gmnSpokenLabel is functional"
+msgstr "gmnSpokenLabel 具有函数性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSymbolDispositionFunctionality|rdfs:label"
+msgid "gmnSymbolDisposition is functional"
+msgstr "gmnSymbolDisposition 具有函数性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSecurityRingFunctionality|rdfs:label"
+msgid "gmnSecurityRing is functional"
+msgstr "gmnSecurityRing 具有函数性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/linearRegex|rdfs:label"
+msgid "linear regex version one"
+msgstr "线性正则表达式版本一"
