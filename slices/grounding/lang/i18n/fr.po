@@ -2899,3 +2899,243 @@ msgstr "Phone"
 msgctxt "https://blackcatinformatics.ca/lang/Morpheme|rdfs:label"
 msgid "Morpheme"
 msgstr "Morphème"
+
+msgctxt "https://blackcatinformatics.ca/lang/Morph|rdfs:label"
+msgid "Morph"
+msgstr "Morphe"
+
+msgctxt "https://blackcatinformatics.ca/lang/MorphemeBoundary|rdfs:label"
+msgid "Morpheme Boundary"
+msgstr "Frontière de morphème"
+
+msgctxt "https://blackcatinformatics.ca/lang/Lexeme|rdfs:label"
+msgid "Lexeme"
+msgstr "Lexème"
+
+msgctxt "https://blackcatinformatics.ca/lang/WordForm|rdfs:label"
+msgid "Word Form"
+msgstr "Forme de mot"
+
+msgctxt "https://blackcatinformatics.ca/lang/OrthographicWord|rdfs:label"
+msgid "Orthographic Word"
+msgstr "Mot orthographique"
+
+msgctxt "https://blackcatinformatics.ca/lang/SyntacticWord|rdfs:label"
+msgid "Syntactic Word"
+msgstr "Mot syntaxique"
+
+msgctxt "https://blackcatinformatics.ca/lang/FormSlot|rdfs:label"
+msgid "Form Slot"
+msgstr "Emplacement de forme"
+
+msgctxt "https://blackcatinformatics.ca/lang/FormRole|rdfs:label"
+msgid "Form Role"
+msgstr "Rôle de forme"
+
+msgctxt "https://blackcatinformatics.ca/lang/CovertForm|rdfs:label"
+msgid "Covert Form"
+msgstr "Forme implicite"
+
+msgctxt "https://blackcatinformatics.ca/lang/Analysis|rdfs:label"
+msgid "Analysis"
+msgstr "Analyse"
+
+msgctxt "https://blackcatinformatics.ca/lang/PartOfSpeech|rdfs:label"
+msgid "Part of Speech"
+msgstr "Partie du discours"
+
+msgctxt "https://blackcatinformatics.ca/lang/CompositionLevel|rdfs:label"
+msgid "Composition Level"
+msgstr "Niveau de composition"
+
+msgctxt "https://blackcatinformatics.ca/lang/AnalysisLevel|rdfs:label"
+msgid "Analysis Level"
+msgstr "Niveau d'analyse"
+
+msgctxt "https://blackcatinformatics.ca/lang/FeatureInventory|rdfs:label"
+msgid "Feature Inventory"
+msgstr "Inventaire de traits"
+
+msgctxt "https://blackcatinformatics.ca/lang/FeatureKey|rdfs:label"
+msgid "Feature Key"
+msgstr "Clé de trait"
+
+msgctxt "https://blackcatinformatics.ca/lang/FeatureValue|rdfs:label"
+msgid "Feature Value"
+msgstr "Valeur de trait"
+
+msgctxt "https://blackcatinformatics.ca/lang/OffsetSpace|rdfs:label"
+msgid "Offset Space"
+msgstr "Espace de décalage"
+
+msgctxt "https://blackcatinformatics.ca/lang/subjectRole|rdfs:label"
+msgid "subject"
+msgstr "sujet"
+
+msgctxt "https://blackcatinformatics.ca/lang/predicateRole|rdfs:label"
+msgid "predicate"
+msgstr "prédicat"
+
+msgctxt "https://blackcatinformatics.ca/lang/objectRole|rdfs:label"
+msgid "object"
+msgstr "objet"
+
+msgctxt "https://blackcatinformatics.ca/lang/modifierRole|rdfs:label"
+msgid "modifier"
+msgstr "modifieur"
+
+msgctxt "https://blackcatinformatics.ca/lang/noun|rdfs:label"
+msgid "noun"
+msgstr "nom"
+
+msgctxt "https://blackcatinformatics.ca/lang/verb|rdfs:label"
+msgid "verb"
+msgstr "verbe"
+
+msgctxt "https://blackcatinformatics.ca/lang/morphWordLevel|rdfs:label"
+msgid "morphological word"
+msgstr "mot morphologique"
+
+msgctxt "https://blackcatinformatics.ca/lang/phraseLevel|rdfs:label"
+msgid "phrase"
+msgstr "syntagme"
+
+msgctxt "https://blackcatinformatics.ca/lang/clauseLevel|rdfs:label"
+msgid "clause"
+msgstr "proposition"
+
+msgctxt "https://blackcatinformatics.ca/lang/sentenceLevel|rdfs:label"
+msgid "sentence"
+msgstr "phrase"
+
+msgctxt "https://blackcatinformatics.ca/lang/paragraphLevel|rdfs:label"
+msgid "paragraph"
+msgstr "paragraphe"
+
+msgctxt "https://blackcatinformatics.ca/lang/sectionLevel|rdfs:label"
+msgid "section"
+msgstr "section"
+
+msgctxt "https://blackcatinformatics.ca/lang/textLevel|rdfs:label"
+msgid "text"
+msgstr "texte"
+
+msgctxt "https://blackcatinformatics.ca/lang/rawLevel|rdfs:label"
+msgid "raw"
+msgstr "brut"
+
+msgctxt "https://blackcatinformatics.ca/lang/segmentedLevel|rdfs:label"
+msgid "segmented"
+msgstr "segmenté"
+
+msgctxt "https://blackcatinformatics.ca/lang/tokenizedLevel|rdfs:label"
+msgid "tokenized"
+msgstr "segmenté en unités lexicales"
+
+msgctxt "https://blackcatinformatics.ca/lang/morphAnalyzedLevel|rdfs:label"
+msgid "morph-analyzed"
+msgstr "analysé morphologiquement"
+
+msgctxt "https://blackcatinformatics.ca/lang/parsedLevel|rdfs:label"
+msgid "parsed"
+msgstr "analysé syntaxiquement"
+
+msgctxt "https://blackcatinformatics.ca/lang/byteOffset|rdfs:label"
+msgid "byte offset"
+msgstr "décalage en octets"
+
+msgctxt "https://blackcatinformatics.ca/lang/codepointOffset|rdfs:label"
+msgid "codepoint offset"
+msgstr "décalage en points de code"
+
+msgctxt "https://blackcatinformatics.ca/lang/graphemeClusterOffset|rdfs:label"
+msgid "grapheme cluster offset"
+msgstr "décalage en grappes de graphèmes"
+
+msgctxt "https://blackcatinformatics.ca/lang/udUniversalFeatures|rdfs:label"
+msgid "UD universal features"
+msgstr "traits universels UD"
+
+msgctxt "https://blackcatinformatics.ca/lang/featNumber|rdfs:label"
+msgid "Number"
+msgstr "Nombre"
+
+msgctxt "https://blackcatinformatics.ca/lang/featCase|rdfs:label"
+msgid "Case"
+msgstr "Cas"
+
+msgctxt "https://blackcatinformatics.ca/lang/featTense|rdfs:label"
+msgid "Tense"
+msgstr "Temps"
+
+msgctxt "https://blackcatinformatics.ca/lang/featPerson|rdfs:label"
+msgid "Person"
+msgstr "Personne"
+
+msgctxt "https://blackcatinformatics.ca/lang/valPlur|rdfs:label"
+msgid "Plur"
+msgstr "Plur"
+
+msgctxt "https://blackcatinformatics.ca/lang/valSing|rdfs:label"
+msgid "Sing"
+msgstr "Sing"
+
+msgctxt "https://blackcatinformatics.ca/lang/valPast|rdfs:label"
+msgid "Past"
+msgstr "Past"
+
+msgctxt "https://blackcatinformatics.ca/lang/valPres|rdfs:label"
+msgid "Pres"
+msgstr "Pres"
+
+msgctxt "https://blackcatinformatics.ca/lang/valNom|rdfs:label"
+msgid "Nom"
+msgstr "Nom"
+
+msgctxt "https://blackcatinformatics.ca/lang/valAcc|rdfs:label"
+msgid "Acc"
+msgstr "Acc"
+
+msgctxt "https://blackcatinformatics.ca/lang/LangConformanceFailure|rdfs:label"
+msgid "Lang Conformance Failure"
+msgstr "Échec de conformité lang"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnsituatedForm|rdfs:label"
+msgid "Unsituated Form"
+msgstr "Forme non située"
+
+msgctxt "https://blackcatinformatics.ca/lang/MisdeclaredAnalysis|rdfs:label"
+msgid "Misdeclared Analysis"
+msgstr "Analyse mal déclarée"
+
+msgctxt "https://blackcatinformatics.ca/lang/DuplicateSlotIndex|rdfs:label"
+msgid "Duplicate Slot Index"
+msgstr "Indice d'emplacement dupliqué"
+
+msgctxt "https://blackcatinformatics.ca/lang/NonContiguousSlots|rdfs:label"
+msgid "Non-Contiguous Slots"
+msgstr "Emplacements non contigus"
+
+msgctxt "https://blackcatinformatics.ca/lang/DanglingDependency|rdfs:label"
+msgid "Dangling Dependency"
+msgstr "Dépendance pendante"
+
+msgctxt "https://blackcatinformatics.ca/lang/UntypedMorphology|rdfs:label"
+msgid "Untyped Morphology"
+msgstr "Morphologie non typée"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnhashableSurface|rdfs:label"
+msgid "Unhashable Surface"
+msgstr "Surface non hachable"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnanchoredOffset|rdfs:label"
+msgid "Unanchored Offset"
+msgstr "Décalage non ancré"
+
+msgctxt "https://blackcatinformatics.ca/lang/StringOnlyForm|rdfs:label"
+msgid "String-Only Form"
+msgstr "Forme à chaîne seule"
+
+msgctxt "https://blackcatinformatics.ca/lang/UngroundedGrapheme|rdfs:label"
+msgid "Ungrounded Grapheme"
+msgstr "Graphème non fondé"
