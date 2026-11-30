@@ -60,6 +60,7 @@ const RDF_REST: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest";
 const RDF_NIL: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#nil";
 
 const RDFS_SUBCLASSOF: &str = "http://www.w3.org/2000/01/rdf-schema#subClassOf";
+const RDFS_SUBPROPERTYOF: &str = "http://www.w3.org/2000/01/rdf-schema#subPropertyOf";
 const RDFS_LABEL: &str = "http://www.w3.org/2000/01/rdf-schema#label";
 const RDFS_COMMENT: &str = "http://www.w3.org/2000/01/rdf-schema#comment";
 const RDFS_SEE_ALSO: &str = "http://www.w3.org/2000/01/rdf-schema#seeAlso";
@@ -733,6 +734,7 @@ impl Scan {
                 predicate.as_str(),
                 RDF_TYPE
                     | RDFS_SUBCLASSOF
+                    | RDFS_SUBPROPERTYOF
                     | OWL_EQUIVALENT_CLASS
                     | OWL_DISJOINT_WITH
                     | OWL_DISJOINT_UNION_OF
