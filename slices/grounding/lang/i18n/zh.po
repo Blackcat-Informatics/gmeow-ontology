@@ -10747,3 +10747,255 @@ msgstr "与 logic:characteristicSort 一并阅读：二元组（logic:characteri
 msgctxt "https://blackcatinformatics.ca/gmeow/linearRegex|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Retain the typed lexical form and explicit inline flags. A conforming matcher must validate syntax, reject every possible zero-width match and preserve original text positions; a check against only the empty input is insufficient."
 msgstr "保留有类型的词法形式和显式的内联标志。符合规范的匹配器必须验证语法、拒绝一切可能的零宽匹配并保持原文位置；仅针对空输入的检查是不够的。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSigilRole|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gmnSigilClaim a gmeow:GmnSigilRole ; gmeow:gmnSigilGlyph \"@c\" ."
+msgstr "gmeow:gmnSigilClaim a gmeow:GmnSigilRole ; gmeow:gmnSigilGlyph \"@c\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnFixity|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:gmnSubsumesOp gmeow:gmnFixity gmeow:gmnFixityInfix ; gmeow:gmnPrecedence 40 ."
+msgstr "ex:gmnSubsumesOp gmeow:gmnFixity gmeow:gmnFixityInfix ; gmeow:gmnPrecedence 40 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSort|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gmnFormLogicNecessarily gmeow:gmnResultSort gmeow:gmnSortFormula ."
+msgstr "gmeow:gmnFormLogicNecessarily gmeow:gmnResultSort gmeow:gmnSortFormula ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnAssociativity|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:gmnAndOp gmeow:gmnAssociativity gmeow:gmnAssocAssociative ."
+msgstr "ex:gmnAndOp gmeow:gmnAssociativity gmeow:gmnAssocAssociative ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnArityKind|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gmnFormLogicForall gmeow:gmnArityKind gmeow:gmnArityKindBinder ."
+msgstr "gmeow:gmnFormLogicForall gmeow:gmnArityKind gmeow:gmnArityKindBinder ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnArgRole|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:implSlot0 gmeow:gmnArgRole gmeow:gmnArgRoleAntecedent ."
+msgstr "ex:implSlot0 gmeow:gmnArgRole gmeow:gmnArgRoleAntecedent ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnArgSlot|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:implSlot0 a gmeow:GmnArgSlot ; gmeow:gmnArgIndex 0 ; gmeow:gmnArgSort gmeow:gmnSortFormula ; gmeow:gmnArgRole gmeow:gmnArgRoleAntecedent ."
+msgstr "ex:implSlot0 a gmeow:GmnArgSlot ; gmeow:gmnArgIndex 0 ; gmeow:gmnArgSort gmeow:gmnSortFormula ; gmeow:gmnArgRole gmeow:gmnArgRoleAntecedent ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSymbolCandidate|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gmnCandidateMathAddition a gmeow:GmnSymbolCandidate ; gmeow:gmnCandidateTarget math:Addition ; gmeow:gmnSymbolDisposition gmeow:gmnDispositionAdoptedGlyph ."
+msgstr "gmeow:gmnCandidateMathAddition a gmeow:GmnSymbolCandidate ; gmeow:gmnCandidateTarget math:Addition ; gmeow:gmnSymbolDisposition gmeow:gmnDispositionAdoptedGlyph ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSymbolDisposition|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gmnCandidateLogicNot gmeow:gmnSymbolDisposition gmeow:gmnDispositionAdoptedGlyph ."
+msgstr "gmeow:gmnCandidateLogicNot gmeow:gmnSymbolDisposition gmeow:gmnDispositionAdoptedGlyph ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnDispositionBasis|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gmnCandidateMathAddition gmeow:gmnDispositionBasis gmeow:gmnBasisTokenCost ."
+msgstr "gmeow:gmnCandidateMathAddition gmeow:gmnDispositionBasis gmeow:gmnBasisTokenCost ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSecurityRing|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:envelope gmeow:gmnSecurityRing gmeow:gmnRingTrusted ."
+msgstr "ex:envelope gmeow:gmnSecurityRing gmeow:gmnRingTrusted ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRingLevel|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gmnLevelCore a gmeow:GmnRingLevel ; gmeow:gmnRingLevelDominates gmeow:gmnLevelTrusted ."
+msgstr "gmeow:gmnLevelCore a gmeow:GmnRingLevel ; gmeow:gmnRingLevelDominates gmeow:gmnLevelTrusted ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnCompartment|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gmnRingNato gmeow:gmnRingCompartment gmeow:gmnCompartmentNato ."
+msgstr "gmeow:gmnRingNato gmeow:gmnRingCompartment gmeow:gmnCompartmentNato ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRingCriterion|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gmnRingCore gmeow:gmnRingAdmits gmeow:gmnCriterionHumanReviewed ."
+msgstr "gmeow:gmnRingCore gmeow:gmnRingAdmits gmeow:gmnCriterionHumanReviewed ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRingPreset|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gmnRingPresetDefault a gmeow:GmnRingPreset ; gmeow:gmnRingPresetMember gmeow:gmnRingCore ."
+msgstr "gmeow:gmnRingPresetDefault a gmeow:GmnRingPreset ; gmeow:gmnRingPresetMember gmeow:gmnRingCore ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnEnvelope|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:env a gmeow:GmnEnvelope ; gmeow:gmnSchemaVersion \"1\" ; gmeow:gmnSecurityRing gmeow:gmnRingCore ; gmeow:gmnEnvelopeCorrespondence ex:corr ."
+msgstr "ex:env a gmeow:GmnEnvelope ; gmeow:gmnSchemaVersion \"1\" ; gmeow:gmnSecurityRing gmeow:gmnRingCore ; gmeow:gmnEnvelopeCorrespondence ex:corr ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnCompaction|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:cmp a gmeow:GmnCompaction ; gmeow:gmnCompacts ex:claim1 , ex:claim2 ."
+msgstr "ex:cmp a gmeow:GmnCompaction ; gmeow:gmnCompacts ex:claim1 , ex:claim2 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnCodebook|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gmnCodebookCurrent a gmeow:GmnCodebook ; gmeow:gmnDeclaredRate gmeow:gmnRateTokensPerStatement ."
+msgstr "gmeow:gmnCodebookCurrent a gmeow:GmnCodebook ; gmeow:gmnDeclaredRate gmeow:gmnRateTokensPerStatement ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnConformancePack|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:pack a gmeow:GmnConformancePack ; gmeow:references gmeow:gmnCodebookCurrent ; gmeow:gmnPackRoot \"blake3:af1349b9f5f9a1a6a0404dea36dcc949\" ."
+msgstr "ex:pack a gmeow:GmnConformancePack ; gmeow:references gmeow:gmnCodebookCurrent ; gmeow:gmnPackRoot \"blake3:af1349b9f5f9a1a6a0404dea36dcc949\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnErr|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:err a gmeow:GmnErr ; gmeow:gmnRepairId \"r-0007\" ; gmeow:gmnRepairClass lang:GmnMalformedNumber ."
+msgstr "ex:err a gmeow:GmnErr ; gmeow:gmnRepairId \"r-0007\" ; gmeow:gmnRepairClass lang:GmnMalformedNumber ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnPatch|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:patch a gmeow:GmnPatch ; gmeow:gmnRepairId \"r-0007\" ."
+msgstr "ex:patch a gmeow:GmnPatch ; gmeow:gmnRepairId \"r-0007\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRetract|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ret a gmeow:GmnRetract ; gmeow:gmnRepairId \"r-0007\" ."
+msgstr "ex:ret a gmeow:GmnRetract ; gmeow:gmnRepairId \"r-0007\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCodebookDigest|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:env gmeow:gmnCodebookDigest \"blake3:af1349b9f5f9a1a6a0404dea36dcc949\" ."
+msgstr "ex:env gmeow:gmnCodebookDigest \"blake3:af1349b9f5f9a1a6a0404dea36dcc949\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGrammarDigest|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gmnGrammar gmeow:gmnGrammarDigest \"af1349b9f5f9a1a6a0404dea36dcc949af1349b9f5f9a1a6a0404dea36dcc949\" ."
+msgstr "gmeow:gmnGrammar gmeow:gmnGrammarDigest \"af1349b9f5f9a1a6a0404dea36dcc949af1349b9f5f9a1a6a0404dea36dcc949\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnPackRoot|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:pack gmeow:gmnPackRoot \"blake3:af1349b9f5f9a1a6a0404dea36dcc949\" ."
+msgstr "ex:pack gmeow:gmnPackRoot \"blake3:af1349b9f5f9a1a6a0404dea36dcc949\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRepairId|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:patch gmeow:gmnRepairId \"r-0007\" ."
+msgstr "ex:patch gmeow:gmnRepairId \"r-0007\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRepairClass|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:err gmeow:gmnRepairClass lang:GmnMalformedNumber ."
+msgstr "ex:err gmeow:gmnRepairClass lang:GmnMalformedNumber ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnArity|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gmnFormMathAddition gmeow:gmnArity 2 ."
+msgstr "gmeow:gmnFormMathAddition gmeow:gmnArity 2 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnResultSort|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gmnFormLogicNecessarily gmeow:gmnResultSort gmeow:gmnSortFormula ."
+msgstr "gmeow:gmnFormLogicNecessarily gmeow:gmnResultSort gmeow:gmnSortFormula ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnOperandSorts|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gmnFormLogicImplies gmeow:gmnOperandSorts ex:implSlot0 , ex:implSlot1 ."
+msgstr "gmeow:gmnFormLogicImplies gmeow:gmnOperandSorts ex:implSlot0 , ex:implSlot1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnArgSort|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:implSlot0 gmeow:gmnArgSort gmeow:gmnSortFormula ."
+msgstr "ex:implSlot0 gmeow:gmnArgSort gmeow:gmnSortFormula ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnArgIndex|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:implSlot1 gmeow:gmnArgIndex 1 ."
+msgstr "ex:implSlot1 gmeow:gmnArgIndex 1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnArgRole|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:implSlot1 gmeow:gmnArgRole gmeow:gmnArgRoleConsequent ."
+msgstr "ex:implSlot1 gmeow:gmnArgRole gmeow:gmnArgRoleConsequent ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnAssociativity|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:gmnAndOp gmeow:gmnAssociativity gmeow:gmnAssocAssociative ."
+msgstr "ex:gmnAndOp gmeow:gmnAssociativity gmeow:gmnAssocAssociative ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnArityKind|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gmnFormLogicForall gmeow:gmnArityKind gmeow:gmnArityKindBinder ."
+msgstr "gmeow:gmnFormLogicForall gmeow:gmnArityKind gmeow:gmnArityKindBinder ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMaximalScope|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gmnFormLogicForall gmeow:gmnMaximalScope true ."
+msgstr "gmeow:gmnFormLogicForall gmeow:gmnMaximalScope true ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphInScope|http://www.w3.org/2004/02/skos/core#example"
+msgid "logic:necessarily gmeow:gmnGlyphInScope true ."
+msgstr "logic:necessarily gmeow:gmnGlyphInScope true ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphNamedKeyRuled|http://www.w3.org/2004/02/skos/core#example"
+msgid "logic:InfoUndetermined gmeow:gmnGlyphNamedKeyRuled true ."
+msgstr "logic:InfoUndetermined gmeow:gmnGlyphNamedKeyRuled true ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenotationGrapheme|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gmnDenMathAddition gmeow:gmnDenotationGrapheme gmeow:gmnGlyphMathAddition ."
+msgstr "gmeow:gmnDenMathAddition gmeow:gmnDenotationGrapheme gmeow:gmnGlyphMathAddition ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateTarget|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gmnCandidateLogicNot gmeow:gmnCandidateTarget logic:not ."
+msgstr "gmeow:gmnCandidateLogicNot gmeow:gmnCandidateTarget logic:not ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSymbolDisposition|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gmnCandidateMathPi gmeow:gmnSymbolDisposition gmeow:gmnDispositionAdoptedGlyph ."
+msgstr "gmeow:gmnCandidateMathPi gmeow:gmnSymbolDisposition gmeow:gmnDispositionAdoptedGlyph ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionBasis|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gmnCandidateMathSubtraction gmeow:gmnDispositionBasis gmeow:gmnBasisAmbiguity ."
+msgstr "gmeow:gmnCandidateMathSubtraction gmeow:gmnDispositionBasis gmeow:gmnBasisAmbiguity ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateDenotation|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gmnCandidateMathPi gmeow:gmnCandidateDenotation gmeow:gmnDenMathPi ."
+msgstr "gmeow:gmnCandidateMathPi gmeow:gmnCandidateDenotation gmeow:gmnDenMathPi ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateGlyph|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gmnCandidateLogicNot gmeow:gmnCandidateGlyph \"¬\" ."
+msgstr "gmeow:gmnCandidateLogicNot gmeow:gmnCandidateGlyph \"¬\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnAsciiFallback|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gmnCandidateMathAddition gmeow:gmnAsciiFallback \"add\" ."
+msgstr "gmeow:gmnCandidateMathAddition gmeow:gmnAsciiFallback \"add\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSpokenLabel|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gmnCandidateMathMultiplication gmeow:gmnSpokenLabel \"multiply\" ."
+msgstr "gmeow:gmnCandidateMathMultiplication gmeow:gmnSpokenLabel \"multiply\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionRationale|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gmnCandidateMathSubtraction gmeow:gmnDispositionRationale \"The same minus sign denotes unary negation and binary subtraction, so the flat glyph is not injective without an arity-bearing constructor.\" ."
+msgstr "gmeow:gmnCandidateMathSubtraction gmeow:gmnDispositionRationale \"The same minus sign denotes unary negation and binary subtraction, so the flat glyph is not injective without an arity-bearing constructor.\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnContentRing|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:claimAlpha gmeow:gmnContentRing gmeow:gmnRingCore ."
+msgstr "ex:claimAlpha gmeow:gmnContentRing gmeow:gmnRingCore ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingWithin|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gmnRingCore gmeow:gmnRingWithin gmeow:gmnRingTrusted ."
+msgstr "gmeow:gmnRingCore gmeow:gmnRingWithin gmeow:gmnRingTrusted ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingLevelDominates|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gmnLevelCore gmeow:gmnRingLevelDominates gmeow:gmnLevelTrusted ."
+msgstr "gmeow:gmnLevelCore gmeow:gmnRingLevelDominates gmeow:gmnLevelTrusted ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnDictionary|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gmnDictV2 a gmeow:GmnDictionary ; gmeow:gmnDictionaryVersion \"2\" ; gmeow:gmnDictionaryEntry gmeow:gmnDictV1EntryEnvelope ."
+msgstr "gmeow:gmnDictV2 a gmeow:GmnDictionary ; gmeow:gmnDictionaryVersion \"2\" ; gmeow:gmnDictionaryEntry gmeow:gmnDictV1EntryEnvelope ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnDictionaryEntry|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gmnDictV1EntryEnvelope a gmeow:GmnDictionaryEntry ; gmeow:gmnDictionaryEntryTerm gmeow:GmnEnvelope ; gmeow:gmnDictionaryEntryAlias \"genv\" ."
+msgstr "gmeow:gmnDictV1EntryEnvelope a gmeow:GmnDictionaryEntry ; gmeow:gmnDictionaryEntryTerm gmeow:GmnEnvelope ; gmeow:gmnDictionaryEntryAlias \"genv\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Glossary|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:glossLangFr a gmeow:Glossary ; gmeow:glossarySlice <https://blackcatinformatics.ca/gmeow/slices/lang> ; gmeow:glossaryLanguage \"fr\" ; gmeow:glossaryEntry ex:gEntryComposedForm ."
+msgstr "ex:glossLangFr a gmeow:Glossary ; gmeow:glossarySlice <https://blackcatinformatics.ca/gmeow/slices/lang> ; gmeow:glossaryLanguage \"fr\" ; gmeow:glossaryEntry ex:gEntryComposedForm ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GlossaryEntry|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:gEntryComposedForm a gmeow:GlossaryEntry ; gmeow:glossaryTerm lang:ComposedForm ; gmeow:glossaryPredicate \"rdfs:label\" ; gmeow:glossarySource \"Composed Form\" ; gmeow:glossaryTranslation \"Forme composée\" ; gmeow:glossarySense ex:senseComposedForm ; gmeow:glossaryConcept ex:conceptComposedForm ."
+msgstr "ex:gEntryComposedForm a gmeow:GlossaryEntry ; gmeow:glossaryTerm lang:ComposedForm ; gmeow:glossaryPredicate \"rdfs:label\" ; gmeow:glossarySource \"Composed Form\" ; gmeow:glossaryTranslation \"Forme composée\" ; gmeow:glossarySense ex:senseComposedForm ; gmeow:glossaryConcept ex:conceptComposedForm ."
+
+msgctxt "https://blackcatinformatics.ca/lang/DeclaredTerminologyHomograph|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:homographRead a lang:DeclaredTerminologyHomograph ; lang:homographSource \"read\" ; lang:homographConcept ex:conceptReadPresent , ex:conceptReadPast ."
+msgstr "ex:homographRead a lang:DeclaredTerminologyHomograph ; lang:homographSource \"read\" ; lang:homographConcept ex:conceptReadPresent , ex:conceptReadPast ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnMigrationRewrite|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:renameOplus a gmeow:GmnMigrationRewrite ; gmeow:gmnRewriteTerm math:Addition ; gmeow:gmnRewriteFromGlyph \"+\" ; gmeow:gmnRewriteToGlyph \"⊕\" ; gmeow:gmnRewriteFromPrecedence 50 ; gmeow:gmnRewriteToPrecedence 60 ."
+msgstr "ex:renameOplus a gmeow:GmnMigrationRewrite ; gmeow:gmnRewriteTerm math:Addition ; gmeow:gmnRewriteFromGlyph \"+\" ; gmeow:gmnRewriteToGlyph \"⊕\" ; gmeow:gmnRewriteFromPrecedence 50 ; gmeow:gmnRewriteToPrecedence 60 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnTrainingExample|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:example-0 a gmeow:GmnTrainingExample ; gmeow:gmnTrainingTask \"verbalize\" ; gmeow:gmnTrainingInput \"…\" ; gmeow:gmnTrainingTarget \"@gmn{…}\" ; gmeow:gmnVerdictParsed true ; gmeow:gmnTrainingProofDerivation ex:deriv-0 ."
+msgstr "ex:example-0 a gmeow:GmnTrainingExample ; gmeow:gmnTrainingTask \"verbalize\" ; gmeow:gmnTrainingInput \"…\" ; gmeow:gmnTrainingTarget \"@gmn{…}\" ; gmeow:gmnVerdictParsed true ; gmeow:gmnTrainingProofDerivation ex:deriv-0 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRejectedCandidate|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:rejected-3 a gmeow:GmnRejectedCandidate ; gmeow:gmnRejectionStage \"typecheck\" ; gmeow:gmnRejectionReason lang:GmnRingLeak ."
+msgstr "ex:rejected-3 a gmeow:GmnRejectedCandidate ; gmeow:gmnRejectionStage \"typecheck\" ; gmeow:gmnRejectionReason lang:GmnRingLeak ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnNotationView|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gmnViewEbnf a gmeow:GmnNotationView ; gmeow:gmnViewOf gmeow:gmnModelNotation ; gmeow:gmnViewSurface \"ebnf\" ."
+msgstr "gmeow:gmnViewEbnf a gmeow:GmnNotationView ; gmeow:gmnViewOf gmeow:gmnModelNotation ; gmeow:gmnViewSurface \"ebnf\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewSurface|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gmnViewAbnf gmeow:gmnViewSurface \"abnf\" ."
+msgstr "gmeow:gmnViewAbnf gmeow:gmnViewSurface \"abnf\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCoheresView|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gmnCorrNotationCoherence gmeow:gmnCoheresView gmeow:gmnViewEbnf ."
+msgstr "gmeow:gmnCorrNotationCoherence gmeow:gmnCoheresView gmeow:gmnViewEbnf ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSecurityRingFunctionality|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gmnSecurityRingFunctionality logic:characterizes gmeow:gmnSecurityRing ."
+msgstr "gmeow:gmnSecurityRingFunctionality logic:characterizes gmeow:gmnSecurityRing ."
+
+msgctxt "https://blackcatinformatics.ca/lang/CanonicalizationProfile|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Comparability is IRI-and-version equality, never structural coincidence: equal profile IRI AND equal lang:profileVersion entails the outputs share a substrate and are directly comparable; any mismatch of IRI or version is a distinct substrate whose outputs may be related ONLY by an explicit correspondence carrying its preservation judgment. A profile is versioned, not mutated in place: changing any frame value or stage mints a new version (or a new profile), so a cited (IRI, version) pin resolves to exactly one substrate forever."
+msgstr "可比性取决于 IRI 与版本相等，绝不取决于结构上的巧合：相同的档案 IRI 且相同的 lang:profileVersion 意味着各输出共享同一基底，可直接比较；IRI 或版本的任何不一致都表示不同的基底，其输出只能通过携带保持性判断的显式对应建立联系。档案是带版本的，而不是原地修改的：更改任何框架取值或阶段都会创建新版本（或新档案），因此被引用的（IRI，版本）钉子永远只对应唯一的基底。"
