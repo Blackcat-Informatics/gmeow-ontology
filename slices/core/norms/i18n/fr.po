@@ -1616,3 +1616,563 @@ msgstr "gmeow:withdrawsClaimFunctionality logic:characterizes gmeow:withdrawsCla
 msgctxt "https://blackcatinformatics.ca/gmeow/withdrawsClaimFunctionality|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Scope: this record carries ONE integrity obligation about gmeow:withdrawsClaim and nothing else. It is not a definition of gmeow:withdrawsClaim (that lives on the term itself), not a shape, and not a second place to state the term's meaning — retire the record rather than broaden it."
 msgstr "Portée : cet enregistrement porte UNE seule obligation d'intégrité au sujet de gmeow:withdrawsClaim, et rien d'autre. Ce n'est pas une définition de gmeow:withdrawsClaim (celle-ci figure sur le terme lui-même), ni une forme, ni un second endroit où énoncer le sens du terme — retirez l'enregistrement plutôt que de l'élargir."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AuthorityLevel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Authority Level"
+msgstr "Niveau d’autorité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ComplianceAssessment|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Compliance Assessment"
+msgstr "Évaluation de conformité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionEvaluation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Condition Evaluation"
+msgstr "Évaluation de condition"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionExpression|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Condition Expression"
+msgstr "Expression de condition"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionGroup|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Condition Group"
+msgstr "Groupe de conditions"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionParameter|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Condition Parameter"
+msgstr "Paramètre de condition"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CriterionDomain|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Criterion Domain"
+msgstr "Domaine de critère"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CriterionPole|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Criterion Pole"
+msgstr "Pôle de critère"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DeonticModality|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Deontic Modality"
+msgstr "Modalité déontique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Exemplar|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Exemplar"
+msgstr "Exemplaire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ExemplarPolarity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Exemplar Polarity"
+msgstr "Polarité de l’exemplaire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ExpressionLanguage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Expression Language"
+msgstr "Langage d’expression"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GroupOperator|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Group Operator"
+msgstr "Opérateur de groupe"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Norm|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Norm"
+msgstr "Norme"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NormativeSystem|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Normative System"
+msgstr "Système normatif"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Persona|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Persona"
+msgstr "Persona"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PrecedenceTenure|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Precedence Tenure"
+msgstr "Durée de préséance"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ScoreAnchor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Score Anchor"
+msgstr "Ancre de score"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ScoreScale|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Score Scale"
+msgstr "Échelle de score"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StyleGuide|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Style Guide"
+msgstr "Guide de style"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/activatedIn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "activated in"
+msgstr "activée dans"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/anchorExemplar|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "anchor exemplar"
+msgstr "exemplaire d’ancrage"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/anchorMeaning|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "anchor meaning"
+msgstr "sens de l’ancre"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/anchorRangeMax|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "anchor range maximum"
+msgstr "maximum de l’intervalle d’ancrage"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/anchorRangeMin|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "anchor range minimum"
+msgstr "minimum de l’intervalle d’ancrage"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assessedEvent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "assessed event"
+msgstr "événement évalué"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assessedNorm|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "assessed norm"
+msgstr "norme évaluée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/authorityAbsolute|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "absolute"
+msgstr "absolue"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/authorityConditional|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "conditional"
+msgstr "conditionnelle"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/authorityHigh|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "high"
+msgstr "élevée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/authorityMedium|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "medium"
+msgstr "moyenne"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/complianceVerdict|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "compliance verdict"
+msgstr "verdict de conformité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/complies|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "complies with"
+msgstr "se conforme à"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conditionParameter|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "condition parameter"
+msgstr "paramètre de condition"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conditionText|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "condition text"
+msgstr "texte de condition"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/criterionDomain|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "criterion domain"
+msgstr "domaine de critère"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/criterionDomainAesthetic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "aesthetic"
+msgstr "esthétique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/criterionDomainFactual|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "factual"
+msgstr "factuel"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/criterionDomainRelational|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "relational"
+msgstr "relationnel"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/criterionDomainSafety|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "safety"
+msgstr "sécurité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/criterionDomainStylistic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stylistic"
+msgstr "stylistique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/deonticModality|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "deontic modality"
+msgstr "modalité déontique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/deonticObligation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "obligation (must)"
+msgstr "obligation (doit)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/deonticPermission|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "permission (may)"
+msgstr "permission (peut)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/deonticProhibition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "prohibition (must not)"
+msgstr "interdiction (ne doit pas)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/deonticRecommendation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "recommendation (should)"
+msgstr "recommandation (devrait)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evaluatedCondition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "evaluated condition"
+msgstr "condition évaluée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evaluationVerdict|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "evaluation verdict"
+msgstr "verdict d’évaluation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemplarPolarity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "exemplar polarity"
+msgstr "polarité de l’exemplaire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemplarRationale|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "exemplar rationale"
+msgstr "justification de l’exemplaire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemplarRedirect|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "redirects to"
+msgstr "redirige vers"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemplarSubject|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "exemplar subject"
+msgstr "sujet de l’exemplaire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/voiceExemplifiedBy|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "voice exemplified by"
+msgstr "voix illustrée par"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exprLangCedar|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Cedar"
+msgstr "Cedar"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exprLangCel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "CEL"
+msgstr "CEL"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exprLangProse|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "prose"
+msgstr "prose"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exprLangRego|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Rego (OPA)"
+msgstr "Rego (OPA), langage de politiques"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exprLangShacl|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "SHACL"
+msgstr "SHACL"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exprLangSparqlAsk|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "SPARQL ASK"
+msgstr "SPARQL ASK"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exprLangXacml|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "XACML"
+msgstr "XACML"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressesNorm|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "expresses norm"
+msgstr "exprime la norme"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressionLanguage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "expression language"
+msgstr "langage d’expression"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressionText|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "expression text"
+msgstr "texte d’expression"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/formalizedAs|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "formalized as"
+msgstr "formalisée en"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/groupMember|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "group member"
+msgstr "membre du groupe"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/groupOperator|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "group operator"
+msgstr "opérateur de groupe"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasAuthorityLevel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has authority level"
+msgstr "a pour niveau d’autorité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCriterion|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has criterion"
+msgstr "a pour critère"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasScoreAnchor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has score anchor"
+msgstr "a pour ancre de score"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/normBearer|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "norm bearer"
+msgstr "porteur de la norme"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/normCondition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "norm condition"
+msgstr "condition de la norme"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/normIssuer|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "norm issuer"
+msgstr "émetteur de la norme"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/operatorAll|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "all of (and)"
+msgstr "tous de (et)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/operatorAny|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "any of (or)"
+msgstr "l’un de (ou)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/operatorNone|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "none of (not)"
+msgstr "aucun de (non)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overrides|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "overrides"
+msgstr "prévaut sur"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/parameterEntity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "parameter entity"
+msgstr "entité de paramètre"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/parameterName|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "parameter name"
+msgstr "nom du paramètre"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/parameterValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "parameter value"
+msgstr "valeur du paramètre"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/penaltyPole|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "penalty pole"
+msgstr "pôle de sanction"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/personaBearer|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "persona bearer"
+msgstr "porteur de la persona"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/personaRegister|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "persona register"
+msgstr "registre de la persona"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/polarityCautionary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "cautionary"
+msgstr "de mise en garde"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/polarityNegative|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "negative"
+msgstr "négative"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/polarityPositive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "positive"
+msgstr "positive"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/precedenceHigher|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "precedence higher"
+msgstr "préséance supérieure"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/precedenceLower|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "precedence lower"
+msgstr "préséance inférieure"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/precedenceScope|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "precedence scope"
+msgstr "portée de la préséance"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/prescribedConduct|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "prescribed conduct"
+msgstr "conduite prescrite"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/registerBrandVoice|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "brand voice"
+msgstr "voix de marque"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/registerCeremonial|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ceremonial"
+msgstr "cérémoniel"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/registerClinical|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "clinical"
+msgstr "clinique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/registerPrivate|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "private"
+msgstr "privé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/registerPublic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "public"
+msgstr "public"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rewardPole|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "reward pole"
+msgstr "pôle de récompense"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scaleMax|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "scale maximum"
+msgstr "maximum de l’échelle"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scaleMin|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "scale minimum"
+msgstr "minimum de l’échelle"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scaleStep|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "scale step"
+msgstr "pas de l’échelle"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/strongerThan|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stronger than"
+msgstr "plus fort que"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/styleGuideFor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "style guide for"
+msgstr "guide de style pour"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/systemIssuer|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "system issuer"
+msgstr "émetteur du système"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/usesScale|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "uses scale"
+msgstr "utilise l’échelle"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmeowBestPracticeRecommendations|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW best-practice recommendations"
+msgstr "recommandations de bonnes pratiques GMEOW"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/violates|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "violates"
+msgstr "enfreint"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/norms|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Norms Module"
+msgstr "Module Normes GMEOW"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ComplianceAssessmentVantageConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Compliance-assessment vantage constraint"
+msgstr "Contrainte de point de vue de l’évaluation de conformité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ComplianceAssessmentVerdictConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Compliance-assessment verdict constraint"
+msgstr "Contrainte de verdict de l’évaluation de conformité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ComplianceAssessmentAssessedEventConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Compliance-assessment assessed-event constraint"
+msgstr "Contrainte d’événement évalué de l’évaluation de conformité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ComplianceAssessmentAssessedNormConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Compliance-assessment assessed-norm constraint"
+msgstr "Contrainte de norme évaluée de l’évaluation de conformité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NormIssuerPresenceConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Norm issuer presence constraint"
+msgstr "Contrainte de présence de l’émetteur de la norme"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GraftPermissionModalityConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Permission modality coherence constraint"
+msgstr "Contrainte de cohérence de la modalité de permission"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AssessmentMethodConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Assessment method presence constraint"
+msgstr "Contrainte de présence de la méthode d’évaluation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionParameterMutexConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Condition parameter mutual-exclusion constraint"
+msgstr "Contrainte d’exclusion mutuelle des paramètres de condition"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ScoreScaleOrderConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Score scale ordering constraint"
+msgstr "Contrainte d’ordre de l’échelle de score"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PersonaRegisterNodeKindConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Persona register node-kind constraint"
+msgstr "Contrainte de nature de nœud du registre de persona"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ExemplarRedirectConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Exemplar non-self-redirect constraint"
+msgstr "Contrainte de non-redirection de l’exemplaire vers lui-même"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ExemplarEvidenceConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Exemplar evidence constraint"
+msgstr "Contrainte de preuve de l’exemplaire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StyleGuideVoiceDigestConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Style guide voice-digest constraint"
+msgstr "Contrainte de condensé de voix du guide de style"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/UsesScaleFunctionalConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Uses-scale functional constraint"
+msgstr "Contrainte fonctionnelle d’utilisation d’échelle"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ScoreAnchorRangeWithinScaleConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Score-anchor range within scale constraint"
+msgstr "Contrainte d’intervalle d’ancrage dans l’échelle"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionGroupMemberCountConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ConditionGroup member-count constraint"
+msgstr "Contrainte de nombre de membres du groupe de conditions"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionGroupOperatorConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ConditionGroup operator-present constraint"
+msgstr "Contrainte de présence de l’opérateur du groupe de conditions"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionEvaluationVerdictConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ConditionEvaluation verdict-present constraint"
+msgstr "Contrainte de présence du verdict d’évaluation de condition"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PrecedenceTenureScopeConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "PrecedenceTenure scope-present constraint"
+msgstr "Contrainte de présence de la portée de la durée de préséance"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NormDeonticModalityCardinalityConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Norm deontic-modality at-most-one constraint"
+msgstr "Contrainte d’au plus une modalité déontique par norme"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CriterionRewardPoleConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Criterion reward-pole constraint"
+msgstr "Contrainte de pôle de récompense du critère"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CriterionPenaltyPoleConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Criterion penalty-pole constraint"
+msgstr "Contrainte de pôle de sanction du critère"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ScoreAnchorMeaningConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ScoreAnchor meaning-present constraint"
+msgstr "Contrainte de présence du sens de l’ancre de score"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ScoreAnchorRangeMinConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ScoreAnchor range-min-present constraint"
+msgstr "Contrainte de présence du minimum de l’intervalle d’ancrage"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ScoreAnchorRangeMaxConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ScoreAnchor range-max-present constraint"
+msgstr "Contrainte de présence du maximum de l’intervalle d’ancrage"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ScoreAnchorRangeOrderConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ScoreAnchor range-order constraint"
+msgstr "Contrainte d’ordre de l’intervalle d’ancrage"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ExemplarPolarityConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Exemplar polarity-present constraint"
+msgstr "Contrainte de présence de la polarité de l’exemplaire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PersonaBearerConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Persona bearer-present constraint"
+msgstr "Contrainte de présence du porteur de la persona"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PersonaRegisterPresenceConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Persona register-present constraint"
+msgstr "Contrainte de présence du registre de la persona"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StyleGuideForConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "StyleGuide target-present constraint"
+msgstr "Contrainte de présence de la cible du guide de style"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProhibitionModalityConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Prohibition modality invariant constraint"
+msgstr "Contrainte d’invariant de la modalité d’interdiction"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DutyModalityConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Duty modality invariant constraint"
+msgstr "Contrainte d’invariant de la modalité d’obligation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ScoreAnchorMeaningUniqueLangConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ScoreAnchor meaning unique-language constraint"
+msgstr "Contrainte de langue unique du sens de l’ancre de score"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionExpressionTextConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ConditionExpression text-present constraint"
+msgstr "Contrainte de présence du texte de l’expression de condition"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionParameterNameConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ConditionParameter name-present constraint"
+msgstr "Contrainte de présence du nom du paramètre de condition"

@@ -1616,3 +1616,563 @@ msgstr "gmeow:withdrawsClaimFunctionality logic:characterizes gmeow:withdrawsCla
 msgctxt "https://blackcatinformatics.ca/gmeow/withdrawsClaimFunctionality|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Scope: this record carries ONE integrity obligation about gmeow:withdrawsClaim and nothing else. It is not a definition of gmeow:withdrawsClaim (that lives on the term itself), not a shape, and not a second place to state the term's meaning — retire the record rather than broaden it."
 msgstr "范围：该记录仅承载关于 gmeow:withdrawsClaim 的一项完整性义务，别无其他。它不是 gmeow:withdrawsClaim 的定义（定义位于术语自身），不是形状，也不是重述该术语含义的第二处位置——应撤回该记录而非扩大其范围。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AuthorityLevel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Authority Level"
+msgstr "权威等级"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ComplianceAssessment|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Compliance Assessment"
+msgstr "合规评估"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionEvaluation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Condition Evaluation"
+msgstr "条件评估"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionExpression|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Condition Expression"
+msgstr "条件表达式"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionGroup|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Condition Group"
+msgstr "条件组"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionParameter|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Condition Parameter"
+msgstr "条件参数"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CriterionDomain|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Criterion Domain"
+msgstr "标准领域"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CriterionPole|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Criterion Pole"
+msgstr "标准极性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DeonticModality|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Deontic Modality"
+msgstr "义务情态"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Exemplar|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Exemplar"
+msgstr "范例"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ExemplarPolarity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Exemplar Polarity"
+msgstr "范例极性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ExpressionLanguage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Expression Language"
+msgstr "表达语言"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GroupOperator|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Group Operator"
+msgstr "组运算符"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Norm|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Norm"
+msgstr "规范"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NormativeSystem|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Normative System"
+msgstr "规范体系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Persona|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Persona"
+msgstr "人设"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PrecedenceTenure|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Precedence Tenure"
+msgstr "优先期"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ScoreAnchor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Score Anchor"
+msgstr "分值锚点"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ScoreScale|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Score Scale"
+msgstr "分值量表"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StyleGuide|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Style Guide"
+msgstr "风格指南"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/activatedIn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "activated in"
+msgstr "激活于"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/anchorExemplar|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "anchor exemplar"
+msgstr "锚定范例"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/anchorMeaning|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "anchor meaning"
+msgstr "锚点含义"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/anchorRangeMax|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "anchor range maximum"
+msgstr "锚点范围上限"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/anchorRangeMin|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "anchor range minimum"
+msgstr "锚点范围下限"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assessedEvent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "assessed event"
+msgstr "被评估事件"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assessedNorm|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "assessed norm"
+msgstr "被评估规范"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/authorityAbsolute|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "absolute"
+msgstr "绝对"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/authorityConditional|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "conditional"
+msgstr "有条件"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/authorityHigh|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "high"
+msgstr "高"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/authorityMedium|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "medium"
+msgstr "中"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/complianceVerdict|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "compliance verdict"
+msgstr "合规裁定"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/complies|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "complies with"
+msgstr "遵从"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conditionParameter|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "condition parameter"
+msgstr "条件参数"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conditionText|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "condition text"
+msgstr "条件文本"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/criterionDomain|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "criterion domain"
+msgstr "标准领域"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/criterionDomainAesthetic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "aesthetic"
+msgstr "审美"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/criterionDomainFactual|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "factual"
+msgstr "事实"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/criterionDomainRelational|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "relational"
+msgstr "关系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/criterionDomainSafety|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "safety"
+msgstr "安全"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/criterionDomainStylistic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stylistic"
+msgstr "文体"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/deonticModality|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "deontic modality"
+msgstr "义务情态"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/deonticObligation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "obligation (must)"
+msgstr "义务（须）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/deonticPermission|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "permission (may)"
+msgstr "许可（可）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/deonticProhibition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "prohibition (must not)"
+msgstr "禁止（不得）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/deonticRecommendation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "recommendation (should)"
+msgstr "建议（应）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evaluatedCondition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "evaluated condition"
+msgstr "被评估条件"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evaluationVerdict|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "evaluation verdict"
+msgstr "评估裁定"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemplarPolarity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "exemplar polarity"
+msgstr "范例极性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemplarRationale|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "exemplar rationale"
+msgstr "范例理据"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemplarRedirect|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "redirects to"
+msgstr "重定向至"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemplarSubject|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "exemplar subject"
+msgstr "范例主体"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/voiceExemplifiedBy|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "voice exemplified by"
+msgstr "语态由……示范"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exprLangCedar|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Cedar"
+msgstr "Cedar（策略语言）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exprLangCel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "CEL"
+msgstr "CEL（通用表达式语言）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exprLangProse|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "prose"
+msgstr "散文"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exprLangRego|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Rego (OPA)"
+msgstr "Rego（OPA，策略语言）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exprLangShacl|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "SHACL"
+msgstr "SHACL（形状约束语言）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exprLangSparqlAsk|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "SPARQL ASK"
+msgstr "SPARQL ASK（询问查询）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exprLangXacml|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "XACML"
+msgstr "XACML（访问控制标记语言）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressesNorm|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "expresses norm"
+msgstr "表达规范"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressionLanguage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "expression language"
+msgstr "表达语言"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressionText|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "expression text"
+msgstr "表达文本"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/formalizedAs|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "formalized as"
+msgstr "形式化为"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/groupMember|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "group member"
+msgstr "组成员"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/groupOperator|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "group operator"
+msgstr "组运算符"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasAuthorityLevel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has authority level"
+msgstr "具有权威等级"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCriterion|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has criterion"
+msgstr "具有标准"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasScoreAnchor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has score anchor"
+msgstr "具有分值锚点"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/normBearer|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "norm bearer"
+msgstr "规范承载者"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/normCondition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "norm condition"
+msgstr "规范条件"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/normIssuer|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "norm issuer"
+msgstr "规范发布者"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/operatorAll|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "all of (and)"
+msgstr "全部（与）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/operatorAny|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "any of (or)"
+msgstr "任一（或）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/operatorNone|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "none of (not)"
+msgstr "皆非（非）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overrides|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "overrides"
+msgstr "覆盖"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/parameterEntity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "parameter entity"
+msgstr "参数实体"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/parameterName|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "parameter name"
+msgstr "参数名"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/parameterValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "parameter value"
+msgstr "参数值"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/penaltyPole|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "penalty pole"
+msgstr "惩罚极"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/personaBearer|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "persona bearer"
+msgstr "人设承载者"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/personaRegister|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "persona register"
+msgstr "人设语域"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/polarityCautionary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "cautionary"
+msgstr "警示"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/polarityNegative|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "negative"
+msgstr "负向"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/polarityPositive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "positive"
+msgstr "正向"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/precedenceHigher|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "precedence higher"
+msgstr "较高优先"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/precedenceLower|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "precedence lower"
+msgstr "较低优先"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/precedenceScope|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "precedence scope"
+msgstr "优先范围"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/prescribedConduct|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "prescribed conduct"
+msgstr "规定行为"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/registerBrandVoice|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "brand voice"
+msgstr "品牌语态"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/registerCeremonial|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ceremonial"
+msgstr "仪式性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/registerClinical|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "clinical"
+msgstr "临床"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/registerPrivate|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "private"
+msgstr "私密"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/registerPublic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "public"
+msgstr "公开"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rewardPole|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "reward pole"
+msgstr "奖励极"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scaleMax|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "scale maximum"
+msgstr "量表上限"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scaleMin|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "scale minimum"
+msgstr "量表下限"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scaleStep|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "scale step"
+msgstr "量表步长"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/strongerThan|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stronger than"
+msgstr "强于"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/styleGuideFor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "style guide for"
+msgstr "风格指南适用于"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/systemIssuer|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "system issuer"
+msgstr "体系发布者"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/usesScale|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "uses scale"
+msgstr "使用量表"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmeowBestPracticeRecommendations|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW best-practice recommendations"
+msgstr "GMEOW 最佳实践建议"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/violates|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "violates"
+msgstr "违反"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/norms|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Norms Module"
+msgstr "GMEOW 规范模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ComplianceAssessmentVantageConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Compliance-assessment vantage constraint"
+msgstr "合规评估立场约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ComplianceAssessmentVerdictConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Compliance-assessment verdict constraint"
+msgstr "合规评估裁定约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ComplianceAssessmentAssessedEventConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Compliance-assessment assessed-event constraint"
+msgstr "合规评估被评估事件约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ComplianceAssessmentAssessedNormConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Compliance-assessment assessed-norm constraint"
+msgstr "合规评估被评估规范约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NormIssuerPresenceConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Norm issuer presence constraint"
+msgstr "规范发布者存在性约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GraftPermissionModalityConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Permission modality coherence constraint"
+msgstr "许可情态一致性约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AssessmentMethodConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Assessment method presence constraint"
+msgstr "评估方法存在性约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionParameterMutexConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Condition parameter mutual-exclusion constraint"
+msgstr "条件参数互斥约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ScoreScaleOrderConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Score scale ordering constraint"
+msgstr "分值量表排序约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PersonaRegisterNodeKindConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Persona register node-kind constraint"
+msgstr "人设语域节点类型约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ExemplarRedirectConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Exemplar non-self-redirect constraint"
+msgstr "范例不得自我重定向约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ExemplarEvidenceConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Exemplar evidence constraint"
+msgstr "范例证据约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StyleGuideVoiceDigestConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Style guide voice-digest constraint"
+msgstr "风格指南语态摘要约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/UsesScaleFunctionalConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Uses-scale functional constraint"
+msgstr "使用量表函数性约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ScoreAnchorRangeWithinScaleConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Score-anchor range within scale constraint"
+msgstr "分值锚点范围位于量表内约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionGroupMemberCountConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ConditionGroup member-count constraint"
+msgstr "条件组成员数约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionGroupOperatorConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ConditionGroup operator-present constraint"
+msgstr "条件组运算符存在性约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionEvaluationVerdictConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ConditionEvaluation verdict-present constraint"
+msgstr "条件评估裁定存在性约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PrecedenceTenureScopeConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "PrecedenceTenure scope-present constraint"
+msgstr "优先期范围存在性约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NormDeonticModalityCardinalityConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Norm deontic-modality at-most-one constraint"
+msgstr "规范义务情态至多一个约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CriterionRewardPoleConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Criterion reward-pole constraint"
+msgstr "标准奖励极约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CriterionPenaltyPoleConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Criterion penalty-pole constraint"
+msgstr "标准惩罚极约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ScoreAnchorMeaningConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ScoreAnchor meaning-present constraint"
+msgstr "分值锚点含义存在性约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ScoreAnchorRangeMinConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ScoreAnchor range-min-present constraint"
+msgstr "分值锚点范围下限存在性约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ScoreAnchorRangeMaxConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ScoreAnchor range-max-present constraint"
+msgstr "分值锚点范围上限存在性约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ScoreAnchorRangeOrderConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ScoreAnchor range-order constraint"
+msgstr "分值锚点范围顺序约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ExemplarPolarityConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Exemplar polarity-present constraint"
+msgstr "范例极性存在性约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PersonaBearerConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Persona bearer-present constraint"
+msgstr "人设承载者存在性约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PersonaRegisterPresenceConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Persona register-present constraint"
+msgstr "人设语域存在性约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StyleGuideForConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "StyleGuide target-present constraint"
+msgstr "风格指南目标存在性约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProhibitionModalityConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Prohibition modality invariant constraint"
+msgstr "禁止情态不变式约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DutyModalityConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Duty modality invariant constraint"
+msgstr "义务情态不变式约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ScoreAnchorMeaningUniqueLangConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ScoreAnchor meaning unique-language constraint"
+msgstr "分值锚点含义单语言约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionExpressionTextConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ConditionExpression text-present constraint"
+msgstr "条件表达式文本存在性约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionParameterNameConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ConditionParameter name-present constraint"
+msgstr "条件参数名称存在性约束"
