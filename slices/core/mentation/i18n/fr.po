@@ -236,3 +236,131 @@ msgstr "Participation ontologique : relie un processus mental à un gmeow:Mental
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/mentation|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The GMEOW Mentation Module — the occurrent (perdurant) half of mind: mental processes and experiences that unfold in time (perceiving, reasoning, imagining, remembering, dreaming), the companion to the endurant mental-moment stack."
 msgstr "Transition diachronique : relie un processus mental à une gmeow:TimeScopedRelation (un état ou une tenure détenue et bornée dans le temps) que le processus MODIFIE — le processus révise, étend ou clôt une tenure de croyance, une tenure de connaissance ou toute autre possession mentale bornée dans le temps. NON fonctionnelle — un processus peut mettre à jour plusieurs tenures."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Experience|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the phenomenally-conscious, qualia-bearing subset of mental processing — an episode there is something it is like to undergo (a felt perception, an emotion-episode, a dream) — when the first-person character is what distinguishes it."
+msgstr "À utiliser pour le sous-ensemble phénoménalement conscient et porteur de qualia de l’activité mentale — un épisode dont il est quelque chose que de le vivre (une perception ressentie, un épisode émotionnel, un rêve) — lorsque le caractère de première personne est ce qui le distingue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MentalProcess|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the umbrella for any mental OCCURRENCE that unfolds in time — a perceiving, reasoning, imagining, recollecting, or dreaming episode — so an agent's mental timeline is queryable as a single occurrent stream; the kind is a gmeow:mentalProcessType value."
+msgstr "À utiliser comme parapluie pour toute occurrence mentale qui se déploie dans le temps — un épisode de perception, de raisonnement, d’imagination, de remémoration ou de rêve — de sorte que la chronologie mentale d’un agent soit interrogeable comme un flux occurrent unique ; le genre est une valeur de gmeow:mentalProcessType."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MentalProcessType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the value vocabulary for the kind of a mental process — referenced from gmeow:mentalProcessType to tag an episode as perception, reasoning, imagining, dreaming, and so on (the gmeow:EventType idiom)."
+msgstr "À utiliser comme vocabulaire de valeurs du genre d’un processus mental — référencé depuis gmeow:mentalProcessType pour étiqueter un épisode comme perception, raisonnement, imagination, rêve, etc. (l’idiome de gmeow:EventType)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/experiencer|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind the single agent who undergoes a gmeow:MentalProcess — the bearer of the perceiving, reasoning, or dreaming episode."
+msgstr "À utiliser pour lier l’unique agent qui éprouve un gmeow:MentalProcess — le porteur de l’épisode de perception, de raisonnement ou de rêve."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mentalProcessType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to tag the kind(s) of a gmeow:MentalProcess with gmeow:MentalProcessType values — the value-vocabulary alternative to subclassing, mirroring gmeow:eventType."
+msgstr "À utiliser pour étiqueter le ou les genres d’un gmeow:MentalProcess par des valeurs gmeow:MentalProcessType — l’alternative par vocabulaire de valeurs au sous-classement, en miroir de gmeow:eventType."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/producesMentalMoment|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the mental process is the causal origin of a NEW mental moment — a reasoning that settles a fresh belief, an abductive inference that produces a hypothesis, a perception that generates a new claim. The moment did not exist before the process ran."
+msgstr "À utiliser lorsque le processus mental est l’origine causale d’un NOUVEAU moment mental — un raisonnement qui établit une croyance nouvelle, une inférence abductive qui produit une hypothèse, une perception qui engendre une affirmation nouvelle. Le moment n’existait pas avant que le processus ne s’exécute."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/realizesMentalMoment|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the mental process MANIFESTS (makes present, actualises) an existing capacity or state — a perceiving that brings a latent perceptual faculty into actuation, a dreaming that expresses a creative capacity. The process is the occurrent face of something already in the agent's dispositional repertoire."
+msgstr "À utiliser lorsque le processus mental MANIFESTE (rend présent, actualise) une capacité ou un état existant — une perception qui met en actuation une faculté perceptuelle latente, un rêve qui exprime une capacité créative. Le processus est la face occurrente de quelque chose qui figure déjà dans le répertoire dispositionnel de l’agent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/updatesMentalTenure|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the mental process revises, extends, or closes an existing time-scoped holding — a deliberation that updates a belief tenure, a learning episode that revises a knowledge tenure, a recollection that reopens a suppressed tenure. The tenure already existed; the process changes its bounds or content."
+msgstr "À utiliser lorsque le processus mental révise, étend ou clôt une possession existante bornée dans le temps — une délibération qui met à jour une tenure de croyance, un épisode d’apprentissage qui révise une tenure de connaissance, un souvenir qui rouvre une tenure supprimée. La tenure existait déjà ; le processus en modifie les bornes ou le contenu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Experience|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for sub-personal processing that carries no first-person character (type that plain gmeow:MentalProcess) and avoid subclassing Experience to mark a finer kind; the kind stays a gmeow:mentalProcessType value (Principle 9)."
+msgstr "À éviter pour le traitement subpersonnel dépourvu de caractère de première personne (typer alors le simple gmeow:MentalProcess) et à éviter de sous-classer Experience pour marquer un genre plus fin ; le genre reste une valeur de gmeow:mentalProcessType (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MentalProcess|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for an enduring mental STATE (knowing, believing, desiring — those are endurant gmeow:MentalMoment modes, not occurrents) and avoid subclassing it to record a kind of process; the kind is a gmeow:mentalProcessType value, never a subclass (Principle 9). Only gmeow:Experience and own-slice reparents (gmeow:InferenceProcess, gmeow:LearningEvent) subclass it."
+msgstr "À éviter pour un ÉTAT mental durable (savoir, croire, désirer — ce sont des modes endurants gmeow:MentalMoment, non des occurrents) et à éviter de le sous-classer pour consigner un genre de processus ; le genre est une valeur de gmeow:mentalProcessType, jamais une sous-classe (Principe 9). Seuls gmeow:Experience et les reparentages propres à une tranche (gmeow:InferenceProcess, gmeow:LearningEvent) le sous-classent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MentalProcessType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid expressing the kind as a subclass of gmeow:MentalProcess (kinds are individuals of this class, never subclasses — Principle 9, no overtyping) and avoid using it for the phenomenal/sub-personal distinction, which is the gmeow:Experience subclass."
+msgstr "À éviter d’exprimer le genre comme sous-classe de gmeow:MentalProcess (les genres sont des individus de cette classe, jamais des sous-classes — Principe 9, pas de surtypage) et à éviter de l’utiliser pour la distinction phénoménal/subpersonnel, qui relève de la sous-classe gmeow:Experience."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/experiencer|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it to model two agents sharing one episode (a mental occurrent inheres in exactly one agent — model two processes instead) and avoid it as a generic participant link; it is functional and constitutive of the process."
+msgstr "À éviter pour modéliser deux agents partageant un même épisode (une occurrence mentale appartient à exactement un agent — modéliser plutôt deux processus) et à éviter comme lien de participant générique ; elle est fonctionnelle et constitutive du processus."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mentalProcessType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid expecting it to be single-valued (it is NOT functional — a reverie may be both imagining and mind-wandering) and avoid encoding the kind as a subclass of gmeow:MentalProcess (Principle 9, no overtyping)."
+msgstr "À éviter de s’attendre à une valeur unique (elle n’est PAS fonctionnelle — une rêverie peut être à la fois imagination et vagabondage mental) et à éviter d’encoder le genre comme sous-classe de gmeow:MentalProcess (Principe 9, pas de surtypage)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/producesMentalMoment|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it when the process merely manifests an existing capacity (use gmeow:realizesMentalMoment) and avoid it when the process transitions a held time-scoped tenure (use gmeow:updatesMentalTenure). Do not expect functional behaviour — one process may produce several distinct moments."
+msgstr "À éviter lorsque le processus ne fait que manifester une capacité existante (utiliser gmeow:realizesMentalMoment) et lorsque le processus fait transiter une tenure bornée dans le temps déjà détenue (utiliser gmeow:updatesMentalTenure). Ne pas s’attendre à un comportement fonctionnel — un processus peut produire plusieurs moments distincts."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/realizesMentalMoment|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it when the process creates something genuinely new (use gmeow:producesMentalMoment) and avoid it when the process changes a held time-scoped tenure (use gmeow:updatesMentalTenure). Do not confuse with the creative-works gmeow:realizes (Expression to Work — Principle 4)."
+msgstr "À éviter lorsque le processus crée quelque chose de réellement nouveau (utiliser gmeow:producesMentalMoment) et lorsque le processus modifie une tenure bornée dans le temps déjà détenue (utiliser gmeow:updatesMentalTenure). Ne pas confondre avec gmeow:realizes des œuvres de création (Expression vers Œuvre — Principe 4)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/updatesMentalTenure|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it when the process creates something entirely new (use gmeow:producesMentalMoment) and avoid it when the process merely manifests an existing capacity (use gmeow:realizesMentalMoment). Not functional — a single episode may update several concurrent tenures."
+msgstr "À éviter lorsque le processus crée quelque chose de tout à fait nouveau (utiliser gmeow:producesMentalMoment) et lorsque le processus manifeste simplement une capacité existante (utiliser gmeow:realizesMentalMoment). Non fonctionnelle — un seul épisode peut mettre à jour plusieurs tenures concurrentes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Experience|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the episode gmeow:Experience (it inherits gmeow:experiencer and gmeow:mentalProcessType from gmeow:MentalProcess), tag its kind with gmeow:mentalProcessType, and reserve the type for occurrences with genuine phenomenal character."
+msgstr "Typer l’épisode gmeow:Experience (il hérite de gmeow:experiencer et de gmeow:mentalProcessType depuis gmeow:MentalProcess), étiqueter son genre par gmeow:mentalProcessType, et réserver ce type aux occurrences au caractère phénoménal véritable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MentalProcess|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the episode gmeow:MentalProcess, bind its bearer with gmeow:experiencer (functional), tag its kind(s) with gmeow:mentalProcessType, and link the endurant moment it settles via gmeow:realizesMentalMoment (manifest), gmeow:producesMentalMoment (create), or gmeow:updatesMentalTenure (transition); subclass it only from an owning slice (the inference / learning reparent hooks)."
+msgstr "Typer l’épisode gmeow:MentalProcess, lier son porteur par gmeow:experiencer (fonctionnelle), étiqueter son ou ses genres par gmeow:mentalProcessType, et relier le moment endurant qu’il établit par gmeow:realizesMentalMoment (manifester), gmeow:producesMentalMoment (créer) ou gmeow:updatesMentalTenure (transiter) ; ne le sous-classer que depuis une tranche propriétaire (les reparentages des tranches inférence et apprentissage)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MentalProcessType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint each kind as a gmeow:MentalProcessType individual and cite it from gmeow:mentalProcessType (non-functional — one reverie may be both imagining and mind-wandering); extend with new individuals rather than subclasses when a domain needs a finer kind."
+msgstr "Créer chaque genre comme individu gmeow:MentalProcessType et le citer depuis gmeow:mentalProcessType (non fonctionnelle — une rêverie peut être à la fois imagination et vagabondage mental) ; étendre par de nouveaux individus plutôt que par des sous-classes lorsqu’un domaine a besoin d’un genre plus fin."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/experiencer|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:experiencer once per process (functional); mint a separate gmeow:MentalProcess per agent when several agents reason about the same subject, and tag each with gmeow:mentalProcessType."
+msgstr "Fixer gmeow:experiencer une fois par processus (fonctionnelle) ; créer un gmeow:MentalProcess distinct par agent lorsque plusieurs agents raisonnent sur un même sujet, et étiqueter chacun par gmeow:mentalProcessType."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mentalProcessType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one or more gmeow:MentalProcessType individuals to the process; combine several values when an episode genuinely spans kinds, and reserve true subclassing for gmeow:Experience and own-slice reparents."
+msgstr "Attacher un ou plusieurs individus gmeow:MentalProcessType au processus ; combiner plusieurs valeurs lorsqu’un épisode couvre réellement plusieurs genres, et réserver le véritable sous-classement à gmeow:Experience et aux reparentages propres aux tranches."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/producesMentalMoment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:producesMentalMoment from a gmeow:MentalProcess to the gmeow:MentalMoment it creates; pair with gmeow:experiencer so the produced moment and the originating episode share a bearer."
+msgstr "Affirmer gmeow:producesMentalMoment d’un gmeow:MentalProcess vers le gmeow:MentalMoment qu’il crée ; l’associer à gmeow:experiencer afin que le moment produit et l’épisode d’origine partagent un même porteur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/realizesMentalMoment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:realizesMentalMoment from a gmeow:MentalProcess to the gmeow:MentalMoment it manifests; pair with gmeow:experiencer so the manifested moment and the producing episode share a bearer."
+msgstr "Affirmer gmeow:realizesMentalMoment d’un gmeow:MentalProcess vers le gmeow:MentalMoment qu’il manifeste ; l’associer à gmeow:experiencer afin que le moment manifesté et l’épisode producteur partagent un même porteur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/updatesMentalTenure|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:updatesMentalTenure from a gmeow:MentalProcess to the gmeow:TimeScopedRelation whose bounds or content it changes; track the before/after state by reifying separate tenure individuals."
+msgstr "Affirmer gmeow:updatesMentalTenure d’un gmeow:MentalProcess vers le gmeow:TimeScopedRelation dont il modifie les bornes ou le contenu ; suivre l’état avant/après en réifiant des individus de tenure distincts."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Experience|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:theDream a gmeow:Experience ; gmeow:experiencer ex:lillith ; gmeow:mentalProcessType gmeow:processDreaming ."
+msgstr "ex:theDream a gmeow:Experience ; gmeow:experiencer ex:lillith ; gmeow:mentalProcessType gmeow:processDreaming ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MentalProcess|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:morningReasoning a gmeow:MentalProcess ; gmeow:experiencer ex:lillith ; gmeow:mentalProcessType gmeow:processReasoning ."
+msgstr "ex:morningReasoning a gmeow:MentalProcess ; gmeow:experiencer ex:lillith ; gmeow:mentalProcessType gmeow:processReasoning ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MentalProcessType|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:processReasoning a gmeow:MentalProcessType ."
+msgstr "gmeow:processReasoning a gmeow:MentalProcessType ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/experiencer|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:morningReasoning gmeow:experiencer ex:lillith ."
+msgstr "ex:morningReasoning gmeow:experiencer ex:lillith ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mentalProcessType|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:morningReasoning gmeow:mentalProcessType gmeow:processReasoning, gmeow:processDeliberation ."
+msgstr "ex:morningReasoning gmeow:mentalProcessType gmeow:processReasoning, gmeow:processDeliberation ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/producesMentalMoment|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:solvingTheProof gmeow:producesMentalMoment ex:beliefQEDholds ."
+msgstr "ex:solvingTheProof gmeow:producesMentalMoment ex:beliefQEDholds ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/realizesMentalMoment|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:morningPerception gmeow:realizesMentalMoment ex:perceivedMorningLight ."
+msgstr "ex:morningPerception gmeow:realizesMentalMoment ex:perceivedMorningLight ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/updatesMentalTenure|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:revisionEpisode gmeow:updatesMentalTenure ex:beliefTenureQEDholds ."
+msgstr "ex:revisionEpisode gmeow:updatesMentalTenure ex:beliefTenureQEDholds ."
