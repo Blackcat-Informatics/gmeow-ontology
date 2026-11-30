@@ -106,7 +106,7 @@ msgstr "翻译单元"
 
 msgctxt "https://blackcatinformatics.ca/lang/TranslationUnit|skos:definition"
 msgid "A reified source-form-to-target-form pairing — the atom of a translation. Names its source form through lang:translationSource, its target form through lang:translationTarget, and the sibling unit it aligns with through lang:translationOf, and it carries the law-spine of the crossing by pointing — through lang:translationCorrespondence — at exactly one logic:Correspondence node. That Correspondence, not the unit, holds the logic:preservationKind, the logic:morphismClass, the logic:correspondenceRelation, the logic:mnemomorphic witness enumerating any untranslatable residue, the logic:hasDeterminacy, and any logic:hasLawClaim. A unit whose target is inadequate is marked through lang:translationGap; the enumerated residue itself lives on the carried Correspondence's mnemomorphic witness, never on the unit."
-msgstr "一种具体化的源形式—目标形式配对，是翻译的原子。它通过 lang:translationSource 命名源形式，通过 lang:translationTarget 命名目标形式，通过 lang:translationOf 命名与之对齐的同级单元，并通过 lang:translationCorrespondence 指向恰好一个 logic:Correspondence 节点，以承载转换的法则主干。保存 logic:preservationKind、logic:morphismClass、logic:correspondenceRelation、枚举不可翻译残余的 logic:mnemomorphic 见证、logic:hasDeterminacy 以及任何 logic:hasLawClaim 的是该对应关系，而不是翻译单元。目标不充分的单元通过 lang:translationGap 标记；枚举出的残余本身存在于所携对应关系的 logic:mnemomorphic 见证上，绝不直接放在单元上。"
+msgstr "一种具体化的源形式—目标形式配对，是翻译的原子。它通过 lang:translationSource 命名源形式，通过 lang:translationTarget 命名目标形式，通过 lang:translationOf 命名与之对齐的同级单元，并通过 lang:translationCorrespondence 指向恰好一个 logic:Correspondence 节点，以承载转换的定律骨架。保存 logic:preservationKind、logic:morphismClass、logic:correspondenceRelation、枚举不可翻译残余的 logic:mnemomorphic 见证、logic:hasDeterminacy 以及任何 logic:hasLawClaim 的是该对应关系，而不是翻译单元。目标不充分的单元通过 lang:translationGap 标记；枚举出的残余本身存在于所携对应关系的 logic:mnemomorphic 见证上，绝不直接放在单元上。"
 
 msgctxt "https://blackcatinformatics.ca/lang/paraphraseForm|rdfs:label"
 msgid "paraphrase form"
@@ -547,7 +547,7 @@ msgstr "术语表词条"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/GlossaryEntry|skos:definition"
 msgid "One term-grain binding in a glossary: relates one term's English source literal (gmeow:glossarySource) for one predicate (gmeow:glossaryPredicate) on one term (gmeow:glossaryTerm) to its target-language rendering (gmeow:glossaryTranslation), carrying the OntoLex Frege triangle — a lang:Sense (gmeow:glossarySense) that lang:evokes the entry's lang:LexicalConcept (gmeow:glossaryConcept) — and the crossing's law-spine through gmeow:glossaryUnit (a lang:TranslationUnit whose logic:Correspondence holds the honest logic:preservationKind). A gmeow:Glossary holds zero or more entries through gmeow:glossaryEntry. Two distinct terms the projection assigns one concept carry two distinct senses that both evoke that concept, so synonymy is DERIVED (two senses evoking one concept) rather than asserted flat. The consistency invariant is stated over gmeow:glossaryConcept, so two entries the projection assigns one concept must agree on their translation; a declared homograph (lang:DeclaredTerminologyHomograph) is projected onto DISTINCT concepts (its senses evoke distinct concepts) and legitimately renders each differently."
-msgstr "术语表中一条术语粒度的绑定：它把一个术语的英文源字面量（gmeow:glossarySource）针对某一术语（gmeow:glossaryTerm）上的某一谓词（gmeow:glossaryPredicate），关联到其目标语言渲染（gmeow:glossaryTranslation），并承载 OntoLex 弗雷格三角——一个通过 lang:evokes 唤起条目 lang:LexicalConcept（gmeow:glossaryConcept）的 lang:Sense（gmeow:glossarySense）——以及通过 gmeow:glossaryUnit（一个其 logic:Correspondence 持有诚实 logic:preservationKind 的 lang:TranslationUnit）承载的转换法则主干。一个 gmeow:Glossary 通过 gmeow:glossaryEntry 容纳零个或多个条目。投影赋予同一概念的两个相异术语携带两个相异的义项，二者都唤起该概念，因此同义性是派生的（两个义项唤起一个概念），而非扁平地断言。一致性不变式陈述于 gmeow:glossaryConcept 之上，因此投影赋予同一概念的两个条目必须在其翻译上一致；而一个已声明的同形异义词（lang:DeclaredTerminologyHomograph）被投影到相异的概念上（其义项唤起相异的概念），可合理地对各自作出不同渲染。"
+msgstr "术语表中一条术语粒度的绑定：它把一个术语的英文源字面量（gmeow:glossarySource）针对某一术语（gmeow:glossaryTerm）上的某一谓词（gmeow:glossaryPredicate），关联到其目标语言渲染（gmeow:glossaryTranslation），并承载 OntoLex 弗雷格三角——一个通过 lang:evokes 唤起条目 lang:LexicalConcept（gmeow:glossaryConcept）的 lang:Sense（gmeow:glossarySense）——以及通过 gmeow:glossaryUnit（一个其 logic:Correspondence 持有诚实 logic:preservationKind 的 lang:TranslationUnit）承载的转换定律骨架。一个 gmeow:Glossary 通过 gmeow:glossaryEntry 容纳零个或多个条目。投影赋予同一概念的两个相异术语携带两个相异的义项，二者都唤起该概念，因此同义性是派生的（两个义项唤起一个概念），而非扁平地断言。一致性不变式陈述于 gmeow:glossaryConcept 之上，因此投影赋予同一概念的两个条目必须在其翻译上一致；而一个已声明的同形异义词（lang:DeclaredTerminologyHomograph）被投影到相异的概念上（其义项唤起相异的概念），可合理地对各自作出不同渲染。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/glossarySlice|rdfs:label"
 msgid "glossary ontology"
@@ -627,7 +627,7 @@ msgstr "术语表单元"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/glossaryUnit|skos:definition"
 msgid "The lang:TranslationUnit carrying the law-spine of a glossary entry's crossing — the attachment point of the entry's logic:Correspondence, its logic:preservationKind, and any lang:translationGap or logic:mnemomorphic residue. Functional: one unit per entry. Domain gmeow:GlossaryEntry, range lang:TranslationUnit. The glossary reuses the translation corpus's honest preservation judgment rather than minting a second grade."
-msgstr "承载一个术语表条目转换之法则主干的 lang:TranslationUnit——该条目 logic:Correspondence、其 logic:preservationKind 以及任何 lang:translationGap 或 logic:mnemomorphic 残余的挂载点。函数性：每个条目一个单元。定义域 gmeow:GlossaryEntry，值域 lang:TranslationUnit。术语表复用翻译语料库诚实的保留判断，而不铸造第二套等级。"
+msgstr "承载一个术语表条目转换之定律骨架的 lang:TranslationUnit——该条目 logic:Correspondence、其 logic:preservationKind 以及任何 lang:translationGap 或 logic:mnemomorphic 残余的挂载点。函数性：每个条目一个单元。定义域 gmeow:GlossaryEntry，值域 lang:TranslationUnit。术语表复用翻译语料库诚实的保留判断，而不铸造第二套等级。"
 
 msgctxt "https://blackcatinformatics.ca/lang/DeclaredTerminologyHomograph|rdfs:label"
 msgid "Declared Terminology Homograph"
@@ -725,7 +725,7 @@ msgstr "GMN 候选：超集 ⊇"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathSupersetOf|skos:definition"
 msgid "The audited named-key ruling for the non-strict superset relation math:supersetRel rendered ⊇."
-msgstr "针对非严格超集关系 math:supersetRel（呈现为 ⊇）的已审定命名键裁定。"
+msgstr "针对非严格超集关系 math:supersetRel（呈现为 ⊇）的已审定具名键裁定。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathLessOrEqual|rdfs:label"
 msgid "GMN candidate: less-or-equal ≤"
@@ -733,7 +733,7 @@ msgstr "GMN 候选：小于或等于 ≤"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathLessOrEqual|skos:definition"
 msgid "The audited named-key ruling for the non-strict order relation math:lessOrEqualRel rendered ≤."
-msgstr "针对非严格序关系 math:lessOrEqualRel（呈现为 ≤）的已审定命名键裁定。"
+msgstr "针对非严格序关系 math:lessOrEqualRel（呈现为 ≤）的已审定具名键裁定。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathGreaterOrEqual|rdfs:label"
 msgid "GMN candidate: greater-or-equal ≥"
@@ -741,7 +741,7 @@ msgstr "GMN 候选：大于或等于 ≥"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathGreaterOrEqual|skos:definition"
 msgid "The audited named-key ruling for the non-strict converse-order relation math:greaterOrEqualRel rendered ≥."
-msgstr "针对非严格逆序关系 math:greaterOrEqualRel（呈现为 ≥）的已审定命名键裁定。"
+msgstr "针对非严格逆序关系 math:greaterOrEqualRel（呈现为 ≥）的已审定具名键裁定。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathProperSubset|rdfs:label"
 msgid "GMN candidate: proper subset ⊂"
@@ -765,7 +765,7 @@ msgstr "GMN 候选：扩展实数轴 ℝ̄"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathExtendedRealLine|skos:definition"
 msgid "The audited named-key ruling for the signed extended real line math:ExtendedRealLine rendered ℝ̄."
-msgstr "针对带符号扩展实数轴 math:ExtendedRealLine（呈现为 ℝ̄）的已审定命名键裁定。"
+msgstr "针对带符号扩展实数轴 math:ExtendedRealLine（呈现为 ℝ̄）的已审定具名键裁定。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathPositiveInfinity|rdfs:label"
 msgid "GMN candidate: positive infinity +∞"
@@ -773,7 +773,7 @@ msgstr "GMN 候选：正无穷 +∞"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathPositiveInfinity|skos:definition"
 msgid "The audited named-key ruling for the positive pole math:PositiveInfinity rendered +∞."
-msgstr "针对正极 math:PositiveInfinity（呈现为 +∞）的已审定命名键裁定。"
+msgstr "针对正极 math:PositiveInfinity（呈现为 +∞）的已审定具名键裁定。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathNegativeInfinity|rdfs:label"
 msgid "GMN candidate: negative infinity −∞"
@@ -781,55 +781,55 @@ msgstr "GMN 候选：负无穷 −∞"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathNegativeInfinity|skos:definition"
 msgid "The audited named-key ruling for the negative pole math:NegativeInfinity rendered −∞."
-msgstr "针对负极 math:NegativeInfinity（呈现为 −∞）的已审定命名键裁定。"
+msgstr "针对负极 math:NegativeInfinity（呈现为 −∞）的已审定具名键裁定。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathSupersetOf|rdfs:label"
 msgid "the GMN superset named key `supseteq`"
-msgstr "GMN 超集命名键 “supseteq”"
+msgstr "GMN 超集具名键 “supseteq”"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathSupersetOf|skos:definition"
 msgid "The binary infix GMN named-key form `supseteq` for the non-strict superset relation math:supersetRel at the relational precedence band; the ⊇ sign is retained as display notation because it fragments under the pinned BPE."
-msgstr "用于非严格超集关系 math:supersetRel 的二元中缀 GMN 命名键形式 “supseteq”，位于关系优先级带；⊇ 记号因在固定 BPE 下会碎裂，故保留为显示记法。"
+msgstr "用于非严格超集关系 math:supersetRel 的二元中缀 GMN 具名键形式 “supseteq”，位于关系优先级带；⊇ 记号因在固定 BPE 下会碎裂，故保留为显示记法。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathLessOrEqual|rdfs:label"
 msgid "the GMN less-or-equal named key `leq`"
-msgstr "GMN 小于或等于命名键 “leq”"
+msgstr "GMN 小于或等于具名键 “leq”"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathLessOrEqual|skos:definition"
 msgid "The binary infix GMN named-key form `leq` for the non-strict order relation math:lessOrEqualRel at the relational precedence band."
-msgstr "用于非严格序关系 math:lessOrEqualRel 的二元中缀 GMN 命名键形式 “leq”，位于关系优先级带。"
+msgstr "用于非严格序关系 math:lessOrEqualRel 的二元中缀 GMN 具名键形式 “leq”，位于关系优先级带。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathGreaterOrEqual|rdfs:label"
 msgid "the GMN greater-or-equal named key `geq`"
-msgstr "GMN 大于或等于命名键 “geq”"
+msgstr "GMN 大于或等于具名键 “geq”"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathGreaterOrEqual|skos:definition"
 msgid "The binary infix GMN named-key form `geq` for the non-strict converse-order relation math:greaterOrEqualRel at the relational precedence band."
-msgstr "用于非严格逆序关系 math:greaterOrEqualRel 的二元中缀 GMN 命名键形式 “geq”，位于关系优先级带。"
+msgstr "用于非严格逆序关系 math:greaterOrEqualRel 的二元中缀 GMN 具名键形式 “geq”，位于关系优先级带。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathExtendedRealLine|rdfs:label"
 msgid "the GMN extended-real-line named key `extreal`"
-msgstr "GMN 扩展实数轴命名键 “extreal”"
+msgstr "GMN 扩展实数轴具名键 “extreal”"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathExtendedRealLine|skos:definition"
 msgid "The constant GMN named-key form `extreal` for the signed extended real line math:ExtendedRealLine; the ℝ̄ sign is retained as display notation because it fragments under the pinned BPE."
-msgstr "用于带符号扩展实数轴 math:ExtendedRealLine 的常量 GMN 命名键形式 “extreal”；ℝ̄ 记号因在固定 BPE 下会碎裂，故保留为显示记法。"
+msgstr "用于带符号扩展实数轴 math:ExtendedRealLine 的常量 GMN 具名键形式 “extreal”；ℝ̄ 记号因在固定 BPE 下会碎裂，故保留为显示记法。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathPositiveInfinity|rdfs:label"
 msgid "the GMN positive-infinity named key `posinf`"
-msgstr "GMN 正无穷命名键 “posinf”"
+msgstr "GMN 正无穷具名键 “posinf”"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathPositiveInfinity|skos:definition"
 msgid "The constant GMN named-key form `posinf` for the positive pole math:PositiveInfinity; the signed +∞ sign is retained as display notation because it fragments under the pinned BPE."
-msgstr "用于正极 math:PositiveInfinity 的常量 GMN 命名键形式 “posinf”；带符号的 +∞ 记号因在固定 BPE 下会碎裂，故保留为显示记法。"
+msgstr "用于正极 math:PositiveInfinity 的常量 GMN 具名键形式 “posinf”；带符号的 +∞ 记号因在固定 BPE 下会碎裂，故保留为显示记法。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathNegativeInfinity|rdfs:label"
 msgid "the GMN negative-infinity named key `neginf`"
-msgstr "GMN 负无穷命名键 “neginf”"
+msgstr "GMN 负无穷具名键 “neginf”"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathNegativeInfinity|skos:definition"
 msgid "The constant GMN named-key form `neginf` for the negative pole math:NegativeInfinity; the signed −∞ sign is retained as display notation because it fragments under the pinned BPE."
-msgstr "用于负极 math:NegativeInfinity 的常量 GMN 命名键形式 “neginf”；带符号的 −∞ 记号因在固定 BPE 下会碎裂，故保留为显示记法。"
+msgstr "用于负极 math:NegativeInfinity 的常量 GMN 具名键形式 “neginf”；带符号的 −∞ 记号因在固定 BPE 下会碎裂，故保留为显示记法。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/glossaryConceptFunctionality|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "glossaryConcept is functional"
@@ -949,7 +949,7 @@ msgstr "在规范载体上断言 gmeow:glossaryTranslation 是函数性的：每
 
 msgctxt "https://blackcatinformatics.ca/gmeow/glossaryUnitFunctionality|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Asserts on the canonical carrier that gmeow:glossaryUnit is functional: each entry attaches to exactly one lang:TranslationUnit, the single law-spine carrying its logic:Correspondence and preservation judgment, so the entry reuses one honest preservation grade rather than shadowing a second."
-msgstr "在规范载体上断言 gmeow:glossaryUnit 是函数性的：每条条目恰好附着于一个 lang:TranslationUnit，即承载其 logic:Correspondence 与保真判定的唯一法则主干，因此该条目复用同一个如实的保真等级，而不会暗中隐藏第二个。"
+msgstr "在规范载体上断言 gmeow:glossaryUnit 是函数性的：每条条目恰好附着于一个 lang:TranslationUnit，即承载其 logic:Correspondence 与保真判定的唯一定律骨架，因此该条目复用同一个如实的保真等级，而不会暗中隐藏第二个。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnArityFunctionality|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Asserts on the canonical carrier that gmeow:gmnArity is functional: an operator form or symbol candidate has exactly one non-negative operand count, so a glyph naming both unary and binary operations (notably minus) is split into distinct arity-bearing constructors rather than carrying two arities on one form."
@@ -961,7 +961,7 @@ msgstr "在规范载体上断言 gmeow:gmnAsciiFallback 是函数性的：每个
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateDenotationFunctionality|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Asserts on the canonical carrier that gmeow:gmnCandidateDenotation is functional: an adopted-glyph or named-key candidate points at exactly one lang:Denotation binding its form to its semantic target, so the candidate-to-sign-to-meaning chain resolves to a single denotation record. This record is not a definition of that term and never a shape: the obligation is reasoned from the record, not restated elsewhere."
-msgstr "在规范载体上断言 gmeow:gmnCandidateDenotation 是函数性的：一个已采纳字形或命名键候选恰好指向一个 lang:Denotation，将其形式绑定到其语义目标，因此候选-符号-意义这一链条会解析为单一的指称记录。该记录不是该术语的定义，也绝不是形状：义务由该记录推理得出，而非在别处重述。"
+msgstr "在规范载体上断言 gmeow:gmnCandidateDenotation 是函数性的：一个已采纳字形或具名键候选恰好指向一个 lang:Denotation，将其形式绑定到其语义目标，因此候选-符号-意义这一链条会解析为单一的指称记录。该记录不是该术语的定义，也绝不是形状：义务由该记录推理得出，而非在别处重述。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateGlyphFunctionality|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Asserts on the canonical carrier that gmeow:gmnCandidateGlyph is functional: each symbol audit considers exactly one canonical NFC Unicode rendering, the single measured proposal whose BPE cost and rejection evidence must stay reproducible even when it loses. This record is not a definition of that term and never a shape: the obligation is reasoned from the record, not restated elsewhere."
@@ -1703,7 +1703,7 @@ msgstr "GMN 候选：falsum ⊥"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLogicBottom|skos:definition"
 msgid "The audited named-key ruling for the falsum constant logic:Bottom rendered ⊥."
-msgstr "针对 falsum 常量 logic:Bottom（呈现为 ⊥）的已审定命名键裁定。"
+msgstr "针对 falsum 常量 logic:Bottom（呈现为 ⊥）的已审定具名键裁定。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLogicCompose|rdfs:label"
 msgid "GMN candidate: lens composition ∘"
@@ -1711,7 +1711,7 @@ msgstr "GMN 候选：透镜复合 ∘"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLogicCompose|skos:definition"
 msgid "The audited named-key ruling for lens / correspondence composition logic:compose rendered ∘, kept distinct from math:functionComposition by its @ℒ scope and `after` key."
-msgstr "针对透镜／对应复合 logic:compose（呈现为 ∘）的已审定命名键裁定，通过其 @ℒ 范围与「after」键而与 math:functionComposition 保持相异。"
+msgstr "针对透镜／对应复合 logic:compose（呈现为 ∘）的已审定具名键裁定，通过其 @ℒ 范围与「after」键而与 math:functionComposition 保持相异。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLogicConceptIntersection|rdfs:label"
 msgid "GMN candidate: concept intersection ⊓"
@@ -1719,7 +1719,7 @@ msgstr "GMN 候选：概念交 ⊓"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLogicConceptIntersection|skos:definition"
 msgid "The audited named-key ruling for the DL concept-intersection constructor logic:conceptIntersection rendered ⊓, kept distinct from the sentence connective logic:and."
-msgstr "针对描述逻辑概念交构造子 logic:conceptIntersection（呈现为 ⊓）的已审定命名键裁定，与语句连接词 logic:and 保持相异。"
+msgstr "针对描述逻辑概念交构造子 logic:conceptIntersection（呈现为 ⊓）的已审定具名键裁定，与语句连接词 logic:and 保持相异。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLogicConceptUnion|rdfs:label"
 msgid "GMN candidate: concept union ⊔"
@@ -1727,7 +1727,7 @@ msgstr "GMN 候选：概念并 ⊔"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLogicConceptUnion|skos:definition"
 msgid "The audited named-key ruling for the DL concept-union constructor logic:conceptUnion rendered ⊔, kept distinct from the sentence connective logic:or."
-msgstr "针对描述逻辑概念并构造子 logic:conceptUnion（呈现为 ⊔）的已审定命名键裁定，与语句连接词 logic:or 保持相异。"
+msgstr "针对描述逻辑概念并构造子 logic:conceptUnion（呈现为 ⊔）的已审定具名键裁定，与语句连接词 logic:or 保持相异。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLogicDerives|rdfs:label"
 msgid "GMN candidate: derivability turnstile ⊢"
@@ -1735,7 +1735,7 @@ msgstr "GMN 候选：可推导性断定符号 ⊢"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLogicDerives|skos:definition"
 msgid "The audited named-key ruling for the syntactic derivability turnstile logic:derives rendered ⊢, kept distinct from the semantic ⊨."
-msgstr "针对语法可推导性断定符号 logic:derives（呈现为 ⊢）的已审定命名键裁定，与语义的 ⊨ 保持相异。"
+msgstr "针对语法可推导性断定符号 logic:derives（呈现为 ⊢）的已审定具名键裁定，与语义的 ⊨ 保持相异。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLogicEntails|rdfs:label"
 msgid "GMN candidate: entailment turnstile ⊨"
@@ -1743,7 +1743,7 @@ msgstr "GMN 候选：蕴涵断定符号 ⊨"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLogicEntails|skos:definition"
 msgid "The audited named-key ruling for the semantic entailment turnstile logic:entails rendered ⊨, kept distinct from the syntactic ⊢."
-msgstr "针对语义蕴涵断定符号 logic:entails（呈现为 ⊨）的已审定命名键裁定，与语法的 ⊢ 保持相异。"
+msgstr "针对语义蕴涵断定符号 logic:entails（呈现为 ⊨）的已审定具名键裁定，与语法的 ⊢ 保持相异。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLogicEquivalent|rdfs:label"
 msgid "GMN candidate: logic:equivalentClass as ≡"
@@ -1799,7 +1799,7 @@ msgstr "GMN 候选：必然 □"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLogicNecessarily|skos:definition"
 msgid "The audited named-key ruling for the type-parameterized necessity modality logic:necessarily rendered □."
-msgstr "针对按类型参数化的必然模态 logic:necessarily（呈现为 □）的已审定命名键裁定。"
+msgstr "针对按类型参数化的必然模态 logic:necessarily（呈现为 □）的已审定具名键裁定。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLogicPossibly|rdfs:label"
 msgid "GMN candidate: possibility ◇"
@@ -1807,7 +1807,7 @@ msgstr "GMN 候选：可能 ◇"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLogicPossibly|skos:definition"
 msgid "The audited named-key ruling for the type-parameterized possibility modality logic:possibly rendered ◇."
-msgstr "针对按类型参数化的可能模态 logic:possibly（呈现为 ◇）的已审定命名键裁定。"
+msgstr "针对按类型参数化的可能模态 logic:possibly（呈现为 ◇）的已审定具名键裁定。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLogicTop|rdfs:label"
 msgid "GMN candidate: verum ⊤"
@@ -1815,7 +1815,7 @@ msgstr "GMN 候选：verum ⊤"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLogicTop|skos:definition"
 msgid "The audited named-key ruling for the verum constant logic:Top rendered ⊤."
-msgstr "针对 verum 常量 logic:Top（呈现为 ⊤）的已审定命名键裁定。"
+msgstr "针对 verum 常量 logic:Top（呈现为 ⊤）的已审定具名键裁定。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCl100kBaseTokenizerWork|rdfs:label"
 msgid "cl100k_base tokenizer vocabulary"
@@ -6970,19 +6970,19 @@ msgstr "不合语法算符的指称"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormDenotation|rdfs:label"
 msgid "the GMN denotation named key `den`"
-msgstr "GMN 指称命名键 `den`"
+msgstr "GMN 指称具名键 `den`"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenDenotation|rdfs:label"
 msgid "denotation of the `den` named key"
-msgstr "命名键 `den` 的指称"
+msgstr "具名键 `den` 的指称"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormTranslationLeg|rdfs:label"
 msgid "the GMN translation-leg named key `xl`"
-msgstr "GMN 翻译分支命名键 `xl`"
+msgstr "GMN 翻译分支具名键 `xl`"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenTranslationLeg|rdfs:label"
 msgid "denotation of the `xl` named key"
-msgstr "命名键 `xl` 的指称"
+msgstr "具名键 `xl` 的指称"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossNom|rdfs:label"
 msgid "Leipzig gloss NOM"
@@ -7050,15 +7050,15 @@ msgstr "莱比锡 3SG 的指称"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMorphemeBoundary|rdfs:label"
 msgid "the Leipzig morpheme-boundary named key `mb`"
-msgstr "莱比锡语素边界命名键 `mb`"
+msgstr "莱比锡语素边界具名键 `mb`"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMorphemeBoundary|rdfs:label"
 msgid "denotation of the Leipzig morpheme-boundary named key `mb`"
-msgstr "莱比锡语素边界命名键 `mb` 的指称"
+msgstr "莱比锡语素边界具名键 `mb` 的指称"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathDivision|rdfs:label"
 msgid "the GMN division named key `div`"
-msgstr "GMN 除法命名键 `div`"
+msgstr "GMN 除法具名键 `div`"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathDivision|rdfs:label"
 msgid "denotation of the GMN division key"
@@ -7250,7 +7250,7 @@ msgstr "GMN 候选：向量符号解绑 ⊘"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathNaturals|rdfs:label"
 msgid "the GMN naturals named key `nat`"
-msgstr "GMN 自然数命名键 `nat`"
+msgstr "GMN 自然数具名键 `nat`"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathNaturals|rdfs:label"
 msgid "denotation of the GMN naturals key"
@@ -7262,7 +7262,7 @@ msgstr "GMN 候选：自然数 ℕ"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathIntegers|rdfs:label"
 msgid "the GMN integers named key `int`"
-msgstr "GMN 整数命名键 `int`"
+msgstr "GMN 整数具名键 `int`"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathIntegers|rdfs:label"
 msgid "denotation of the GMN integers key"
@@ -7274,7 +7274,7 @@ msgstr "GMN 候选：整数 ℤ"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathRationals|rdfs:label"
 msgid "the GMN rationals named key `rat`"
-msgstr "GMN 有理数命名键 `rat`"
+msgstr "GMN 有理数具名键 `rat`"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathRationals|rdfs:label"
 msgid "denotation of the GMN rationals key"
@@ -7286,7 +7286,7 @@ msgstr "GMN 候选：有理数 ℚ"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathReals|rdfs:label"
 msgid "the GMN reals named key `real`"
-msgstr "GMN 实数命名键 `real`"
+msgstr "GMN 实数具名键 `real`"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathReals|rdfs:label"
 msgid "denotation of the GMN reals key"
@@ -7298,7 +7298,7 @@ msgstr "GMN 候选：实数 ℝ"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathComplexNumbers|rdfs:label"
 msgid "the GMN complex-numbers named key `cplx`"
-msgstr "GMN 复数命名键 `cplx`"
+msgstr "GMN 复数具名键 `cplx`"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathComplexNumbers|rdfs:label"
 msgid "denotation of the GMN complex-numbers key"
@@ -7322,7 +7322,7 @@ msgstr "GMN 负无穷键的指称"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathMembership|rdfs:label"
 msgid "the GMN membership named key `in`"
-msgstr "GMN 属于命名键 `in`"
+msgstr "GMN 属于具名键 `in`"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathMembership|rdfs:label"
 msgid "denotation of the GMN membership key"
@@ -7334,7 +7334,7 @@ msgstr "GMN 候选：属于 ∈"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathSubsetOf|rdfs:label"
 msgid "the GMN subset named key `subseteq`"
-msgstr "GMN 子集命名键 `subseteq`"
+msgstr "GMN 子集具名键 `subseteq`"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathSubsetOf|rdfs:label"
 msgid "denotation of the GMN subset key"
@@ -7358,7 +7358,7 @@ msgstr "GMN 候选：集合差 ∖"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathCartesianProduct|rdfs:label"
 msgid "the GMN Cartesian-product named key `cross`"
-msgstr "GMN 笛卡儿积命名键 `cross`"
+msgstr "GMN 笛卡儿积具名键 `cross`"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathCartesianProduct|rdfs:label"
 msgid "denotation of the GMN Cartesian-product key"
@@ -7370,7 +7370,7 @@ msgstr "GMN 候选：笛卡儿积 ×"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathLessThan|rdfs:label"
 msgid "the GMN less-than named key `lt`"
-msgstr "GMN 小于命名键 `lt`"
+msgstr "GMN 小于具名键 `lt`"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathLessThan|rdfs:label"
 msgid "denotation of the GMN less-than key"
@@ -7382,7 +7382,7 @@ msgstr "GMN 候选：小于 <"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathGreaterThan|rdfs:label"
 msgid "the GMN greater-than named key `gt`"
-msgstr "GMN 大于命名键 `gt`"
+msgstr "GMN 大于具名键 `gt`"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathGreaterThan|rdfs:label"
 msgid "denotation of the GMN greater-than key"
@@ -7430,7 +7430,7 @@ msgstr "GMN 候选：态射箭头 →"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathComposition|rdfs:label"
 msgid "the GMN composition named key `compose`"
-msgstr "GMN 复合命名键 `compose`"
+msgstr "GMN 复合具名键 `compose`"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathComposition|rdfs:label"
 msgid "denotation of the GMN composition key"
@@ -7442,7 +7442,7 @@ msgstr "GMN 候选：复合 ∘"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathNaturalTransformation|rdfs:label"
 msgid "the GMN natural-transformation named key `nt`"
-msgstr "GMN 自然变换命名键 `nt`"
+msgstr "GMN 自然变换具名键 `nt`"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathNaturalTransformation|rdfs:label"
 msgid "denotation of the GMN natural-transformation key"
@@ -7458,7 +7458,7 @@ msgstr "GMN 候选：集合补集 ∁"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathLengthDimension|rdfs:label"
 msgid "the GMN length-dimension named key `len`"
-msgstr "GMN 长度量纲命名键 `len`"
+msgstr "GMN 长度量纲具名键 `len`"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathLengthDimension|rdfs:label"
 msgid "denotation of the GMN length-dimension key"
@@ -7470,7 +7470,7 @@ msgstr "GMN 候选：长度量纲 L"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathMassDimension|rdfs:label"
 msgid "the GMN mass-dimension named key `mass`"
-msgstr "GMN 质量量纲命名键 `mass`"
+msgstr "GMN 质量量纲具名键 `mass`"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathMassDimension|rdfs:label"
 msgid "denotation of the GMN mass-dimension key"
@@ -7482,7 +7482,7 @@ msgstr "GMN 候选：质量量纲 M"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathTimeDimension|rdfs:label"
 msgid "the GMN time-dimension named key `time`"
-msgstr "GMN 时间量纲命名键 `time`"
+msgstr "GMN 时间量纲具名键 `time`"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathTimeDimension|rdfs:label"
 msgid "denotation of the GMN time-dimension key"
@@ -7494,7 +7494,7 @@ msgstr "GMN 候选：时间量纲 T"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathElectricCurrentDimension|rdfs:label"
 msgid "the GMN electric-current-dimension named key `curr`"
-msgstr "GMN 电流量纲命名键 `curr`"
+msgstr "GMN 电流量纲具名键 `curr`"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathElectricCurrentDimension|rdfs:label"
 msgid "denotation of the GMN electric-current-dimension key"
@@ -7506,7 +7506,7 @@ msgstr "GMN 候选：电流量纲 I"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathAmountDimension|rdfs:label"
 msgid "the GMN amount-of-substance-dimension named key `amount`"
-msgstr "GMN 物质的量量纲命名键 `amount`"
+msgstr "GMN 物质的量量纲具名键 `amount`"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathAmountDimension|rdfs:label"
 msgid "denotation of the GMN amount-of-substance-dimension key"
@@ -7518,7 +7518,7 @@ msgstr "GMN 候选：物质的量量纲 N"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathLuminousDimension|rdfs:label"
 msgid "the GMN luminous-intensity-dimension named key `lumin`"
-msgstr "GMN 发光强度量纲命名键 `lumin`"
+msgstr "GMN 发光强度量纲具名键 `lumin`"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathLuminousDimension|rdfs:label"
 msgid "denotation of the GMN luminous-intensity-dimension key"
@@ -7530,7 +7530,7 @@ msgstr "GMN 候选：发光强度量纲 J"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathTemperatureDimension|rdfs:label"
 msgid "the GMN temperature-dimension named key `temp`"
-msgstr "GMN 温度量纲命名键 `temp`"
+msgstr "GMN 温度量纲具名键 `temp`"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathTemperatureDimension|rdfs:label"
 msgid "denotation of the GMN temperature-dimension key"
@@ -7546,11 +7546,11 @@ msgstr "GMN 候选：量纲向量 L¹M¹T⁻²"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathMeasureSymbol|rdfs:label"
 msgid "the GMN measure named key `measure`"
-msgstr "GMN 测度命名键 `measure`"
+msgstr "GMN 测度具名键 `measure`"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathMeasureSymbol|rdfs:label"
 msgid "denotation of the GMN `measure` named key"
-msgstr "GMN 命名键 `measure` 的指称"
+msgstr "GMN 具名键 `measure` 的指称"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathMeasureSymbol|rdfs:label"
 msgid "GMN candidate: in-record μ as the measure symbol"
@@ -8302,7 +8302,7 @@ msgstr "从 GMN-0 窄腰范式到其 GTS 编码的已判定跨越：一个精确
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnUnitNormalToGts|skos:definition"
 msgid "The dialect crossing from the GMN-0 normal form to the GTS encoding, a grammar-directed conversion carrying its law-spine on gmeow:gmnCorrNormalToGts."
-msgstr "从 GMN-0 范式到 GTS 编码的方言跨越，是一种由文法驱动的转换，其法则主干载于 gmeow:gmnCorrNormalToGts。"
+msgstr "从 GMN-0 范式到 GTS 编码的方言跨越，是一种由文法驱动的转换，其定律骨架载于 gmeow:gmnCorrNormalToGts。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCorrNormalToNQuads|skos:definition"
 msgid "The judged crossing from the GMN-0 narrow-waist normal form to its canonical N-Quads encoding: an isomorphism with exact preservation and a retained mnemomorphic witness. The claim is discharged by the RDFC-1.0 canonicalization round-trip: canonicalizing the parsed N-Quads reproduces the normal form's canonical labeling and quad order byte-for-byte, so the crossing's inverse is an executed computation rather than an assertion."
@@ -8310,7 +8310,7 @@ msgstr "从 GMN-0 窄腰范式到其规范 N-Quads 编码的已判定跨越：�
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnUnitNormalToNQuads|skos:definition"
 msgid "The dialect crossing from the GMN-0 normal form to the canonical N-Quads encoding, a grammar-directed conversion carrying its law-spine on gmeow:gmnCorrNormalToNQuads."
-msgstr "从 GMN-0 范式到规范 N-Quads 编码的方言跨越，是一种由文法驱动的转换，其法则主干载于 gmeow:gmnCorrNormalToNQuads。"
+msgstr "从 GMN-0 范式到规范 N-Quads 编码的方言跨越，是一种由文法驱动的转换，其定律骨架载于 gmeow:gmnCorrNormalToNQuads。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCorrNormalToGmn|skos:definition"
 msgid "The judged crossing from the GMN-0 normal form to the GMN-1 model notation: a section/retraction with exact preservation and a retained mnemomorphic witness — put ∘ get = id_S on the normal form, NOT the top logic:Isomorphism rung, because GMN-1 need not recover the exact GMN-0 BYTE serialization, only the underlying model (get ∘ put is idempotent on the view plus its in-band complement, not required to reproduce byte-identical GMN-1 text). The drop list from the prior lossy-lens declaration is ELIMINATED, not merely reduced: full IRIs invert through the codebook's version-pinned alias bijection (gmeow:gmnDictionaryVersion witnesses which alias table an alias resolves through); confidence and every annotation (per-term guidance prose, changelog and provenance notes) ride BY REFERENCE — the record carries an alias or record identifier pointing at the canonical confidence- or annotation-bearing statement, never inlined digits or prose, so the crossing's losslessness never rests on the two-fractional-digit assertion policy (a canon-precision quantization alone would not make the crossing lossless: the product t-norm of two 2-digit confidences is 4-digit, and re-quantizing a derived confidence breaks associativity). The only non-image of the crossing is an uncovered term, typed lang:GmnUncoveredTerm — a HARD FAIL at emit time, never a silent drop. Domain of this mnemomorphic-true claim: the ENTIRE GMN-0 normal form, realized as a convergent coverage contract rather than a narrowed claim — the codec + round-trip gate are total over the grounding slices' GMN-0 (logic, lang, math), hard-failing on any uncovered grounding construct; full coverage of every other slice's GMN-0 vocabulary is measured and gated by the GMN-1 coverage slice-quality axis at a committed floor with monotonic non-regression, never silently assumed complete — an uncovered non-grounding term is a MEASURED quality deficit, never a silent drop. This declaration's honesty is discharged by the executed byte-teeth round-trip gate being green, verified at the full make check: a projected LegPath *Step verdict alone is necessary but not sufficient to establish a Section-Retraction — a Step verdict can hold while the retraction it composes into still fails, so only the executed round-trip gate closes that gap. The alias table itself is a BIJECTION over its covered term set: no two distinct terms of one dictionary/alias table share an alias (injectivity, gated structurally — see lang:GmnDictionaryAliasCollision), and an alias is version-pinned, resolving through exactly one gmeow:gmnDictionaryVersion, never interchangeable across versions."
@@ -8318,7 +8318,7 @@ msgstr "从 GMN-0 范式到 GMN-1 模型记法的已判定跨越：一个精确�
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnUnitNormalToGmn|skos:definition"
 msgid "The dialect crossing from the GMN-0 normal form to the GMN-1 model notation, a grammar-directed, codebook-witnessed conversion carrying its law-spine on gmeow:gmnCorrNormalToGmn."
-msgstr "从 GMN-0 范式到 GMN-1 模型记法的方言跨越，是一种由文法驱动、由码本见证的转换，其法则主干载于 gmeow:gmnCorrNormalToGmn。"
+msgstr "从 GMN-0 范式到 GMN-1 模型记法的方言跨越，是一种由文法驱动、由码本见证的转换，其定律骨架载于 gmeow:gmnCorrNormalToGmn。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCorrGmnToCompacted|skos:definition"
 msgid "The judged crossing from GMN-1 to the GMN-2 compacted usage level: a bridge view, validation-only — the module's own honest label for bridge views that constrain but do not reason. Compaction produces a NEW provenance-linked claim (a gmeow:GmnCompaction naming its sources through gmeow:gmnCompacts); the crossing is get-leg-only, with no round-trip obligation and no recoverability witness, and its determinacy is vague because what a compaction keeps is a judgment call held on the compaction's own standpoint."
@@ -8326,11 +8326,11 @@ msgstr "从 GMN-1 到 GMN-2 压缩使用层级的已判定跨越：一个桥接�
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnUnitGmnToCompacted|skos:definition"
 msgid "The dialect crossing from GMN-1 to its GMN-2 compacted usage level, a grammar-directed conversion discipline (individual compaction runs carry their own provenance on their gmeow:GmnCompaction records) carrying its law-spine on gmeow:gmnCorrGmnToCompacted."
-msgstr "从 GMN-1 到其 GMN-2 压缩使用层级的方言跨越，是一种由文法驱动的转换规程（每次压缩运行在其 gmeow:GmnCompaction 记录上携带自己的来源），其法则主干载于 gmeow:gmnCorrGmnToCompacted。"
+msgstr "从 GMN-1 到其 GMN-2 压缩使用层级的方言跨越，是一种由文法驱动的转换规程（每次压缩运行在其 gmeow:GmnCompaction 记录上携带自己的来源），其定律骨架载于 gmeow:gmnCorrGmnToCompacted。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/GmnNotationView|skos:definition"
 msgid "A typed surface view of the ONE GMN-1 glyph signature: a satisfaction-preserving comorphism leg that projects the single graph-derived notation (gmeow:gmnModelNotation — every operator's gmeow:gmnFixity, gmeow:gmnPrecedence, gmeow:gmnArity, and its lang:Denotation) into one concrete surface named through gmeow:gmnViewSurface. The tree-producing legs (codec, EBNF, ABNF, GBNF, Lark) all parse the selected glyph signature back to ONE canonical RuleExpr tree, so any two of them commute on that declared corpus — the bounded cross-surface coherence law gmeow:gmnNotationCoherenceLaw recorded by the logic:SectionLaw claim on gmeow:gmnCorrNotationCoherence. A view is not a rival to lang:SignSystem or logic:Correspondence: the notation stays the one gmeow:gmnModelNotation sign system, and each view's law-spine is an ordinary logic:Correspondence; a GmnNotationView only names one surface leg of that single notation so the fan-out is enumerable and gate-checkable rather than implicit in generator code."
-msgstr "对同一个 GMN-1 字形签名的类型化表层视图：一条保持满足关系的余态射分支，它把唯一的、由图派生的记法（gmeow:gmnModelNotation——每个算符的 gmeow:gmnFixity、gmeow:gmnPrecedence、gmeow:gmnArity 及其 lang:Denotation）投影到由 gmeow:gmnViewSurface 命名的某个具体表层。产生树的各分支（编解码器、EBNF、ABNF、GBNF、Lark）都把所选字形签名解析回同一棵规范 RuleExpr 树，因此其中任意两条在该声明语料上可交换——这就是由 gmeow:gmnCorrNotationCoherence 上的 logic:SectionLaw 主张所记录的、有界的跨表层一致性定律 gmeow:gmnNotationCoherenceLaw。视图并非 lang:SignSystem 或 logic:Correspondence 的竞争者：记法仍是唯一的 gmeow:gmnModelNotation 符号系统，每个视图的法则主干都是普通的 logic:Correspondence；GmnNotationView 只是命名这一唯一记法的一条表层分支，使扇出可枚举、可由闸门检查，而不是隐含在生成器代码中。"
+msgstr "对同一个 GMN-1 字形签名的类型化表层视图：一条保持满足关系的余态射分支，它把唯一的、由图派生的记法（gmeow:gmnModelNotation——每个算符的 gmeow:gmnFixity、gmeow:gmnPrecedence、gmeow:gmnArity 及其 lang:Denotation）投影到由 gmeow:gmnViewSurface 命名的某个具体表层。产生树的各分支（编解码器、EBNF、ABNF、GBNF、Lark）都把所选字形签名解析回同一棵规范 RuleExpr 树，因此其中任意两条在该声明语料上可交换——这就是由 gmeow:gmnCorrNotationCoherence 上的 logic:SectionLaw 主张所记录的、有界的跨表层一致性定律 gmeow:gmnNotationCoherenceLaw。视图并非 lang:SignSystem 或 logic:Correspondence 的竞争者：记法仍是唯一的 gmeow:gmnModelNotation 符号系统，每个视图的定律骨架都是普通的 logic:Correspondence；GmnNotationView 只是命名这一唯一记法的一条表层分支，使扇出可枚举、可由闸门检查，而不是隐含在生成器代码中。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewOf|skos:definition"
 msgid "Relates a gmeow:GmnNotationView to the GMN notation whose one glyph signature it presents. Domain gmeow:GmnNotationView, range lang:SignSystem — in the shipped dialect always gmeow:gmnModelNotation (stated in prose). Every view of one notation names the SAME sign system through this edge; that shared apex is exactly what makes two views' legs a naturality square rather than two unrelated surfaces."
