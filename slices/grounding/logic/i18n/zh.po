@@ -28698,3 +28698,1943 @@ msgstr "不要据此推断每个轴一条定律、各定律版本之间的一致
 msgctxt "https://blackcatinformatics.ca/logic/lensGovernsFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid using a shared plan to merge lens identities, choose a lens, or substitute one lens's revision and restore results for another's."
 msgstr "不要利用共享计划来合并透镜身份、选择透镜，或用一个透镜的修订与恢复结果替代另一个透镜的结果。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ConversionTarget|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the legal target dialect, emit only constructs admitted by it, and carry every rejected source construct as typed residue with a preservation judgment."
+msgstr "指明合法的目标方言，只输出该方言所允许的构造，并把每个被拒绝的源构造作为带保持性判断的类型化残余保留下来。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Relator|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Subclass logic:Relator for every reified relationship kind (gmeow:Agreement, gmeow:Membership, …) and bind each relatum through logic:mediates so a concrete instance reaches at least two distinct entities, either via two distinct mediation roles or via a single non-functional role that reaches two or more on its own."
+msgstr "为每一种具体化的关系类型创建 logic:Relator 的子类（gmeow:Agreement、gmeow:Membership 等），并通过 logic:mediates 绑定每个关系项，使具体实例至少联结两个不同的实体，要么经由两个不同的居间角色，要么经由单个本身就能联结两个或更多实体的非函数性角色。"
+
+msgctxt "https://blackcatinformatics.ca/logic/refinesGoal|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Keep the refinement acyclic, so a goal hierarchy has a top."
+msgstr "保持细化无环，使目标层次结构有一个顶端。"
+
+msgctxt "https://blackcatinformatics.ca/logic/asymmetricProperty|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare a separate owning-slice characteristic record for asymmetry and retain it in canonical reasoning even when an external projection cannot express the combination."
+msgstr "在所属切片中为不对称性声明单独的特征记录，即使外部投影无法表达该组合，也要在规范推理中保留它。"
+
+msgctxt "https://blackcatinformatics.ca/logic/irreflexiveProperty|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach this sort to the property through its owning-slice characteristic record, then state any independent transitivity or asymmetry characteristic separately."
+msgstr "通过所属切片的特征记录把此种类附加到属性上，然后单独陈述任何独立的传递性或不对称性特征。"
+
+msgctxt "https://blackcatinformatics.ca/logic/transitiveProperty|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Author an owning-slice characteristic record naming the relation and this sort, and distinguish any additional asymmetry or irreflexivity obligations."
+msgstr "撰写所属切片的特征记录，指明该关系和此种类，并区分任何额外的不对称性或非自反性义务。"
+
+msgctxt "https://blackcatinformatics.ca/logic/symmetricProperty|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the relation in an owning-slice characteristic record with this sort and review the target projection's loss before relying on reverse-edge entailments outside the canonical model."
+msgstr "在所属切片的特征记录中以此种类指明该关系，并在依赖规范模型之外的逆边蕴涵之前，先审查目标投影的损失。"
+
+msgctxt "https://blackcatinformatics.ca/logic/functionalProperty|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Author the functional characteristic through the property's owning-slice record; state any required presence or explicit target distinction independently."
+msgstr "通过属性所属切片的记录撰写函数性特征；独立陈述任何必需的存在性或显式的目标区分。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PropertyCharacteristicAssertion|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Supply the characterized property, one supported characteristic sort and a formalizes link; keep semantic annotations on the property and derive external views from the record."
+msgstr "提供被刻画的属性、一种受支持的特征种类和一个 formalizes 链接；把语义注释保留在属性上，并从该记录派生外部视图。"
+
+msgctxt "https://blackcatinformatics.ca/logic/characterizes|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Place the governed property IRI on the assertion record and pair it with characteristicSort on that same record; preserve the formalizes link to the property's semantic description."
+msgstr "把所约束属性的 IRI 放在断言记录上，并与同一记录上的 characteristicSort 配对；保留指向属性语义描述的 formalizes 链接。"
+
+msgctxt "https://blackcatinformatics.ca/logic/characteristicSort|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point to the canonical characteristic marker on the same record that characterizes the property; use separate records when asserting independent characteristics."
+msgstr "在刻画该属性的同一记录上指向规范特征标记；断言相互独立的特征时使用单独的记录。"
+
+msgctxt "https://blackcatinformatics.ca/logic/overAccessibilityFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read together with logic:characteristicSort: the pair (logic:characterizes logic:overAccessibility, logic:characteristicSort logic:functionalProperty) is the whole obligation, and the OWL grounding view projects the matching characteristic from it."
+msgstr "与 logic:characteristicSort 一起阅读：配对 (logic:characterizes logic:overAccessibility, logic:characteristicSort logic:functionalProperty) 就是全部义务，OWL 接地视图据此投影出相应的特征。"
+
+msgctxt "https://blackcatinformatics.ca/logic/candidateExtractionProvenance|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Keep every source literal with its supplied language and direction; retain plain strings when no language was stated and established provenance links separately."
+msgstr "保留每个源字面量及其所提供的语言和方向；未指明语言时保留纯字符串，并单独链接已确立的来源。"
+
+msgctxt "https://blackcatinformatics.ca/logic/candidateScope|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Keep all original scope descriptions and any supplied language and direction; preserve a native producer's plain formula identity string unchanged."
+msgstr "保留所有原始范围描述以及所提供的语言和方向；原样保留原生生产者的纯公式标识字符串。"
+
+msgctxt "https://blackcatinformatics.ca/logic/GroundingCorrespondence|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name one grounding source and one external target, then declare the morphism class, morphism kind, and preservation kind explicitly."
+msgstr "指明一个接地来源和一个外部目标，然后显式声明态射类、态射种类和保持种类。"
+
+msgctxt "https://blackcatinformatics.ca/logic/sourceEndpoint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach exactly one source endpoint to the correspondence and pair it with one logic:targetEndpoint."
+msgstr "给对应关系恰好附加一个源端点，并与一个 logic:targetEndpoint 配对。"
+
+msgctxt "https://blackcatinformatics.ca/logic/targetEndpoint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach exactly one target endpoint and record any loss or commitment shift on the same correspondence."
+msgstr "恰好附加一个目标端点，并在同一对应关系上记录任何损失或承诺转移。"
+
+msgctxt "https://blackcatinformatics.ca/logic/TransitionJournal|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one per logic:Enactment, append a logic:JournalEntry per committed transition, and carry the current head on logic:journalHead."
+msgstr "为每个 logic:Enactment 创建一个，为每个已提交的转移追加一个 logic:JournalEntry，并在 logic:journalHead 上携带当前头部。"
+
+msgctxt "https://blackcatinformatics.ca/logic/JournalEntry|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Append one per commit; never mutate a landed entry; verify logic:journalPrevHead against the current head before accepting a submission."
+msgstr "每次提交追加一个；绝不修改已落地的条目；在接受提交之前，对照当前头部检查 logic:journalPrevHead。"
+
+msgctxt "https://blackcatinformatics.ca/logic/journalPrevHead|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "It must equal the predecessor entry's newHead; the chain-integrity law checks exactly that."
+msgstr "它必须等于前驱条目的 newHead；链完整性定律检查的正是这一点。"
+
+msgctxt "https://blackcatinformatics.ca/logic/journalNewHead|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair with prevHead so each entry names both of its ends."
+msgstr "与 prevHead 配对，使每个条目都指明其两端。"
+
+msgctxt "https://blackcatinformatics.ca/logic/journalDeltaIdentity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Address the delta's content, not the time it was written, so a replayed change is recognisable as the same change."
+msgstr "对增量的内容寻址而非其写入时间，使重放的变更能被识别为同一变更。"
+
+msgctxt "https://blackcatinformatics.ca/logic/journalOutcomeTag|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Keep the tag short and stable — it is a marker for scanning a chain, not the outcome itself."
+msgstr "保持标签简短而稳定——它是用于扫描链的标记，而不是结果本身。"
+
+msgctxt "https://blackcatinformatics.ca/logic/journalHead|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Advance the head only by appending an entry whose prevHead equals it."
+msgstr "只有通过追加其 prevHead 等于当前头部的条目，才能推进头部。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SnapshotDelta|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind logic:deltaAddition and logic:deltaSuppression, then content-address the pair; carry the address as the applying entry's logic:journalDeltaIdentity."
+msgstr "绑定 logic:deltaAddition 和 logic:deltaSuppression，然后对这一对做内容寻址；把该地址作为应用它的条目的 logic:journalDeltaIdentity 携带。"
+
+msgctxt "https://blackcatinformatics.ca/logic/deltaAddition|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair it with logic:deltaSuppression so a reader can reconstruct the derived generation from the base plus the two lists alone."
+msgstr "与 logic:deltaSuppression 配对，使读者仅凭基线和这两份列表就能重建派生的代。"
+
+msgctxt "https://blackcatinformatics.ca/logic/deltaSuppression|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record the suppression rather than editing the base, so the earlier generation stays reproducible exactly as it was enacted."
+msgstr "记录撤除而不是修改基线，使更早的代能够完全按其实施时的样子复现。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Exactly one plan per version, so every version of a process is reachable from the process."
+msgstr "每个版本恰好对应一个计划，使流程的每个版本都能从该流程到达。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionDigest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Address the version's bytes, so revising it in place becomes detectable rather than silent."
+msgstr "对版本的字节寻址，使就地修订变得可检测而非无声。"
+
+msgctxt "https://blackcatinformatics.ca/logic/InputSnapshot|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Content-address the closed input set, bind logic:snapshotDigest, and name it from the enactment via logic:enactmentInputSnapshot."
+msgstr "对封闭的输入集做内容寻址，绑定 logic:snapshotDigest，并通过 logic:enactmentInputSnapshot 从实施处引用它。"
+
+msgctxt "https://blackcatinformatics.ca/logic/snapshotDigest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Address the closed content, so 'what changed since last time' is derivable rather than guessed."
+msgstr "对封闭内容寻址，使“自上次以来发生了什么变化”可推导而非靠猜测。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Enactment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind exactly one logic:enactsPrescriptionVersion and one logic:enactmentInputSnapshot, attach a logic:TransitionJournal, and record progress as journal entries and checkpoints."
+msgstr "恰好绑定一个 logic:enactsPrescriptionVersion 和一个 logic:enactmentInputSnapshot，附加一个 logic:TransitionJournal，并把进展记录为日志条目和检查点。"
+
+msgctxt "https://blackcatinformatics.ca/logic/enactsPrescriptionVersion|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pin at start and never move it — the cluster's active-version pointer moves independently, which is what stops a mid-flight revision rewriting this run."
+msgstr "在启动时固定且绝不移动——集群的活动版本指针独立移动，这使运行中途的修订无法改写该次运行。"
+
+msgctxt "https://blackcatinformatics.ca/logic/enactmentInputSnapshot|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind exactly one snapshot; together with the version pin it is what makes the occurrence reproducible."
+msgstr "恰好绑定一个快照；与版本固定一起，这使该次发生可复现。"
+
+msgctxt "https://blackcatinformatics.ca/logic/enactmentJournal|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "One journal per enactment, from which durability, idempotency and no-blind-retry all follow."
+msgstr "每个实施一个日志，由此衍生出持久性、幂等性和不盲目重试。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentCohort|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind logic:cohortMember per enactment; carry the shared generation on the members' own logic:enactmentInputSnapshot rather than on the cohort."
+msgstr "为每个实施绑定 logic:cohortMember；把共享的代携带在成员各自的 logic:enactmentInputSnapshot 上，而不是群组上。"
+
+msgctxt "https://blackcatinformatics.ca/logic/cohortMember|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Membership is by shared version and schedule, not by convenience grouping."
+msgstr "成员资格依据共享的版本和日程，而不是出于方便的分组。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentCheckpoint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind all seven axis digests plus the folded logic:checkpointDescriptorHash and the logic:journalHead; on restore, check integrity, re-materialize, gate on identity, then gate on data generation, in that order."
+msgstr "绑定全部七个轴摘要，以及折叠后的 logic:checkpointDescriptorHash 和 logic:journalHead；恢复时按此顺序依次检查完整性、重新物化、以身份为门禁，再以数据代为门禁。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StepCheckpoint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind logic:checkpointOfStep alongside the seven axis digests, and restore it only within the enactment whose journal head it names."
+msgstr "除七个轴摘要外还要绑定 logic:checkpointOfStep，并且只在其所指明日志头部所属的实施之内恢复它。"
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointDescriptorHash|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Compute it over the same seven axes in the same order every time, or two runs of the same state will disagree."
+msgstr "每次都在相同的七个轴上按相同顺序计算，否则同一状态的两次运行会出现分歧。"
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointDataDigest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Digest the asserted quads as the run saw them, before any view or projection is applied."
+msgstr "对断言的四元组按运行所见的样子计算摘要，在应用任何视图或投影之前。"
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointRulesDigest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Digest every rule in force at checkpoint time, firing or not."
+msgstr "对检查点时刻有效的每条规则计算摘要，无论其是否触发。"
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointSliceDigest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Digest the whole loaded slice inventory, including versions."
+msgstr "对已加载切片的完整清单（含版本）计算摘要。"
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointContractDigest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Digest the declared reasoning contract — profile, budget policy and completeness semantics together."
+msgstr "对所声明的推理契约计算摘要——画像、预算策略和完备性语义一并计入。"
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointEngineDigest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Digest the engine's own source-content identity, which is what moves when its behaviour can move."
+msgstr "对引擎自身的源内容标识计算摘要，当其行为可能变化时，它就会随之变化。"
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointAnnotationDigest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Digest the annotation semantics in force, not merely the annotations present."
+msgstr "对生效的注释语义计算摘要，而不仅仅是现有的注释。"
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointFragmentDigest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Digest the declared decidable fragment, so a completeness claim is only reused where it still holds."
+msgstr "对所声明的可判定片段计算摘要，使完备性断言只在仍然成立的地方被复用。"
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointOfEnactment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Exactly one enactment per checkpoint; a checkpoint spanning two occurrences would restore neither."
+msgstr "每个检查点恰好对应一个实施；跨两次发生的检查点哪一个都无法恢复。"
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointOfStep|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry the same seven identity axes as an enactment checkpoint — a step result reused under changed rules is the same defect at smaller scale."
+msgstr "携带与实施检查点相同的七个身份轴——在规则已变更的情况下复用步骤结果，是同一缺陷的较小规模版本。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ContinuationKind|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select exactly one member and supply that member's required bindings; the disjointness constraint rejects a record carrying two."
+msgstr "恰好选择一个成员并提供该成员所需的绑定；互斥约束会拒绝携带两个成员的记录。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ContinuationResume|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the checkpoint with logic:restoresCheckpoint and let the four integrity faults be evaluated in order, so a refusal reports which gate stopped it rather than a bare failure."
+msgstr "用 logic:restoresCheckpoint 指明检查点，并让四种完整性故障依序被评估，使拒绝时能报告是哪一道门禁拦下了它，而不是笼统的失败。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ContinuationRepeat|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint a fresh enactment, pin the new snapshot with logic:enactmentInputSnapshot, and record the continuation kind so the recurrence series reads as a sequence of comparable occurrences."
+msgstr "创建新的实施，用 logic:enactmentInputSnapshot 固定新的快照，并记录延续种类，使重复系列读起来是一串可比较的发生。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ContinuationRevise|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the new version with its own digest, link the predecessor with logic:supersededTerm, and leave in-flight enactments pinned to the version they started under."
+msgstr "以其自身的摘要创建新版本，用 logic:supersededTerm 链接前一版本，并让进行中的实施继续固定在其启动时的版本上。"
+
+msgctxt "https://blackcatinformatics.ca/logic/continuationKind|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Resume continues a run, repeat mints a new one, revise supersedes the prescription — pick the one that matches the bindings present."
+msgstr "恢复延续一次运行，重复创建新的运行，修订取代规定——选择与现有绑定相符的那一个。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PriorEnactmentRequirement|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the required prescription and the state its enactment must have reached; the frontier reads unmet requirements as a blocking reason."
+msgstr "指明所需的规定及其实施必须达到的状态；前沿把未满足的要求读作阻塞原因。"
+
+msgctxt "https://blackcatinformatics.ca/logic/requiredPriorPrescription|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair it with logic:requiredPriorState, so the requirement says both which plan and how far it had to get."
+msgstr "与 logic:requiredPriorState 配对，使该要求同时说明是哪个计划以及它必须进行到什么程度。"
+
+msgctxt "https://blackcatinformatics.ca/logic/requiredPriorState|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Choose the weakest state that genuinely suffices, so the prerequisite gates on what matters rather than on how far someone happened to go."
+msgstr "选择确实足够的最弱状态，使先决条件取决于真正重要的内容，而不是某人碰巧走到了多远。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Deviation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the step departed from and the authorizing party; the review projection surfaces deviations alongside the steps they alter."
+msgstr "绑定所偏离的步骤和授权方；审查投影会把偏差与其所改动的步骤并列显示。"
+
+msgctxt "https://blackcatinformatics.ca/logic/deviationFromStep|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record the deviation against the step it departs from, so it is auditable alongside what it departed from."
+msgstr "把偏差记录在其所偏离的步骤上，使其能与所偏离之物一同被审计。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PrescriptionKind|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one or more members through logic:prescriptionKind; extend the vocabulary with a new individual rather than a new class."
+msgstr "通过 logic:prescriptionKind 附加一个或多个成员；通过新增个体而不是新增类来扩展词汇。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKind|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pick the closed value that matches how the plan is used, so consumers can filter without inspecting the body."
+msgstr "选择与计划用途相符的封闭取值，使消费者无需检查正文即可过滤。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindAgentFlow|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:prescriptionKind on the plan, so the frontier's approval axis can be read against an agent's dispatches rather than a person's."
+msgstr "在计划上用 logic:prescriptionKind 设置，使前沿的批准轴针对智能体的分派而非个人的分派来读取。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindBusinessProcess|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:prescriptionKind and expect the approval axis to carry real commitments at the named steps."
+msgstr "用 logic:prescriptionKind 设置，并预期批准轴在所指明的步骤上承载真实的承诺。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindCiBuild|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:prescriptionKind and treat publication steps as external effects with their own receipts rather than as internal work."
+msgstr "用 logic:prescriptionKind 设置，并把发布步骤当作带有各自回执的外部效果，而不是内部工作。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindDataPipeline|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:prescriptionKind and pin the input snapshot, so a repeat over the same generation is genuinely comparable."
+msgstr "用 logic:prescriptionKind 设置并固定输入快照，使同一代上的重复运行真正可比较。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindIngestion|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:prescriptionKind and keep the unresolved-claim record as a first-class output rather than a log line."
+msgstr "用 logic:prescriptionKind 设置，并把未解决断言的记录作为一等输出保留，而不是一行日志。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindLabProtocol|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:prescriptionKind and record every deviation, since deviation is what determines admissibility rather than merely quality."
+msgstr "用 logic:prescriptionKind 设置并记录每一次偏差，因为偏差决定的是可接受性，而不仅仅是质量。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindRecipe|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:prescriptionKind and model substitutions as ordinary alternatives rather than as recorded deviations."
+msgstr "用 logic:prescriptionKind 设置，并把替换建模为普通的备选方案，而不是被记录的偏差。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindResearchPlan|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:prescriptionKind and expect goal evaluation to stay open across successful occurrences."
+msgstr "用 logic:prescriptionKind 设置，并预期目标评估在多次成功的发生之间保持开放。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindCurriculum|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:prescriptionKind and express prerequisites as prior-enactment requirements, so attainment rather than sequence gates progression."
+msgstr "用 logic:prescriptionKind 设置，并把先决条件表达为先前实施的要求，使进阶取决于达成而非顺序。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindControlPlan|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:prescriptionKind and pair the plan with a maintenance goal, so completion and goal satisfaction stay visibly separate."
+msgstr "用 logic:prescriptionKind 设置，并让计划与维持型目标配对，使完成与目标满足明显地区分开。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindOrganizationalGuide|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:prescriptionKind and let processes cite it as their governing norm rather than enacting the guide directly."
+msgstr "用 logic:prescriptionKind 设置，并让流程把它引用为其约束规范，而不是直接实施该指南。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindRepeatableGuide|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:prescriptionKind and expect a recurrence series of comparable occurrences rather than a single closing run."
+msgstr "用 logic:prescriptionKind 设置，并预期是一系列可比较发生的重复系列，而不是单次收尾的运行。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentState|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach exactly one member; transitions are governed by the axis transition law rather than by free assignment."
+msgstr "恰好附加一个成员；转移由轴转移定律约束，而不是自由赋值。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentPending|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pin logic:enactsPrescriptionVersion and logic:enactmentInputSnapshot at creation, so the pending state already carries everything a later comparison needs."
+msgstr "创建时固定 logic:enactsPrescriptionVersion 和 logic:enactmentInputSnapshot，使待处理状态已携带后续比较所需的一切。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentRunning|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:enactmentState and pair every operator view of it with logic:hasFrontierEntry, so running is always reported together with what can actually be done next."
+msgstr "用 logic:enactmentState 设置，并让每个操作员视图都与 logic:hasFrontierEntry 配对，使“运行中”总是与接下来实际能做的事一起报告。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentPaused|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Take the checkpoint first and link it with logic:checkpointOfEnactment, so the paused state always has a restorable point behind it rather than a promise of one."
+msgstr "先创建检查点并用 logic:checkpointOfEnactment 链接它，使暂停状态背后总有一个可恢复点，而不是一个承诺。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentCompleted|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:enactmentState and evaluate the goal separately with logic:goalEvaluationStatus, so a completed occurrence of an unmet goal reads correctly."
+msgstr "用 logic:enactmentState 设置，并用 logic:goalEvaluationStatus 单独评估目标，使目标未达成的已完成发生被正确读取。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentCancelled|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:enactmentState and read the frontier afterwards, since cancellation with in-flight effects carries its own label and its own remaining obligations."
+msgstr "用 logic:enactmentState 设置，并随后读取前沿，因为有效果在途的取消带有自己的标签和剩余义务。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentFailed|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Derive it from an empty actionable frontier plus a terminally failed step, so the state is a consequence of the frontier rather than a parallel assertion about it."
+msgstr "由空的可执行前沿加上一个终局性失败的步骤推导它，使该状态是前沿的结果，而不是关于前沿的并行断言。"
+
+msgctxt "https://blackcatinformatics.ca/logic/enactmentState|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Exactly one value from the enactment-state class."
+msgstr "恰好取实施状态类中的一个值。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StepState|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach exactly one member per step per enactment."
+msgstr "每个实施中的每个步骤恰好附加一个成员。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StepPending|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:stepState at enactment start, and let precondition evaluation move it to ready or produce a blocked frontier entry."
+msgstr "在实施开始时用 logic:stepState 设置，并让前置条件评估将其推进到就绪，或产生一个被阻塞的前沿条目。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StepReady|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:stepState and let the frontier combine it with the approval and effect axes before anything is dispatched."
+msgstr "用 logic:stepState 设置，并在任何分派之前让前沿将其与批准轴和效果轴结合。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StepRunning|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:stepState at the start of work and move it to waiting the moment the step blocks on something outside the enactment."
+msgstr "在工作开始时用 logic:stepState 设置，并在步骤被实施之外的事物阻塞时立即将其转为等待。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StepWaiting|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:stepState and name the awaited signal, so a resume can be triggered by the arrival rather than by a timer."
+msgstr "用 logic:stepState 设置并指明所等待的信号，使恢复可由信号到达而非计时器触发。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StepCompleted|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:stepState, and report it alongside the effect position so a reader never mistakes a finished step for a settled effect."
+msgstr "用 logic:stepState 设置，并与效果位置一起报告，使读者绝不会把已完成的步骤误认为已落定的效果。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StepSkipped|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:stepState together with logic:skipReason, so skips can be counted by cause across a recurrence series."
+msgstr "用 logic:stepState 并同时用 logic:skipReason 设置，使跳过可以在重复系列中按原因统计。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StepCancelled|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:stepState and check the effect protocol positions afterwards, since an in-flight effect survives the cancellation and still owes reconciliation."
+msgstr "用 logic:stepState 设置，随后检查效果协议位置，因为在途的效果在取消后仍然存在，仍须对账。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StepFailed|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:stepState only once the frontier offers the step no remaining move, so failure follows from exhausted options rather than from an error message."
+msgstr "仅当前沿不再为该步骤提供任何剩余举措时才用 logic:stepState 设置，使失败源于选项耗尽而不是某条错误信息。"
+
+msgctxt "https://blackcatinformatics.ca/logic/stepState|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it on the occurrence and read dispatch readiness from the frontier, which combines this axis with approval and effect."
+msgstr "把它记录在发生上，并从前沿读取分派就绪度，前沿会把此轴与批准和效果结合起来。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalState|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach exactly one member; a commitment moves null to created to detached, then to exactly one of the four terminal positions."
+msgstr "恰好附加一个成员；承诺依次从空到已创建、已分离，再到四个终止位置中的恰好一个。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalNull|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:approvalState on the record whose approval axis is genuinely vacuous, so the frontier can label the step ready-authorized without inventing a commitment."
+msgstr "在批准轴确实为空的记录上用 logic:approvalState 设置，使前沿无需虚构承诺就能把步骤标记为就绪且已授权。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalCreated|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:approvalState at issue time, and let the antecedent observation drive the move to logic:ApprovalDetached rather than editing the state by hand at dispatch."
+msgstr "在签发时用 logic:approvalState 设置，并让前提的观测驱动向 logic:ApprovalDetached 的转移，而不是在分派时手工修改状态。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalDetached|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:approvalState and check it against the four binding faults before dispatch, so a mismatch of run, digest, window or operator-policy is reported as the specific fault rather than as a bare refusal."
+msgstr "用 logic:approvalState 设置，并在分派前对照四种绑定故障检查，使运行、摘要、窗口或操作员策略不一致时被报告为具体故障，而不是笼统的拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalDischarged|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:approvalState from the receipt that records the authorized act, so the discharge is derived from evidence rather than asserted alongside it."
+msgstr "根据记录了被授权行为的回执用 logic:approvalState 设置，使履行从证据推导，而不是在旁边另行断言。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalExpired|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Derive it from the commitment window and the attributed clock, and report the corresponding logic:FaultExpiredWindow on any dispatch that tried to use it, so the refusal names its reason."
+msgstr "由承诺窗口和有归属的时钟推导，并对任何试图使用它的分派报告对应的 logic:FaultExpiredWindow，使拒绝指明其原因。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalViolated|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Derive it from the commitment window, the attributed clock and the intent digest, and expect it to be read as a finding by the review projection rather than as a step outcome."
+msgstr "由承诺窗口、有归属的时钟和意图摘要推导，并预期审查投影将其读作发现，而不是步骤结果。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalCancelled|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it through logic:approvalState on the commitment and leave the dispatch intent it covered intact: the intent stays recorded and unauthorized, which is what lets a later audit see that something was proposed and refused rather than never proposed."
+msgstr "通过 logic:approvalState 在承诺上设置，并保持其所涵盖的分派意图不变：意图仍被记录且未获授权，这使后来的审计能看出某事曾被提出并遭拒，而不是从未提出。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalReleased|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:approvalState and keep the intent it covered in the journal, so the record shows an authorized act that was deliberately not taken."
+msgstr "用 logic:approvalState 设置，并把其所涵盖的意图保留在日志中，使记录显示出一个已获授权但被有意不执行的行为。"
+
+msgctxt "https://blackcatinformatics.ca/logic/approvalState|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "One value per approval; revocation, expiry and discharge are distinct terminal states."
+msgstr "每个批准一个取值；撤销、到期和履行是不同的终止状态。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectProtocolPosition|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach exactly one member and carry the epistemic reading separately on logic:effectKnowledge."
+msgstr "恰好附加一个成员，并把认知读法单独携带在 logic:effectKnowledge 上。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectIntended|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record the intent with its digest before the call, and let the transition to attempted be written by the caller at the boundary, not inferred afterwards."
+msgstr "在调用之前连同摘要记录意图，并由调用方在边界处写入向“已尝试”的转移，而不是事后推断。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectAttempted|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record the attempt against its intent with logic:attemptOfIntent before the call, so an interrupted enactment can find the attempt and reconcile rather than guess."
+msgstr "在调用之前用 logic:attemptOfIntent 把尝试记录到其意图上，使被中断的实施能找到该尝试并进行对账，而不是靠猜测。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectReceipted|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the receipt to its attempt with logic:receiptOfAttempt, and read commitment knowledge from the combination of receipt and ledger rather than from the receipt alone."
+msgstr "用 logic:receiptOfAttempt 把回执绑定到其尝试上，并从回执与账本的组合而非单独的回执读取提交知识。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectReconciling|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the probe at the attempt with logic:probesAttempt so the verdict, when it arrives, attaches to the exchange it actually investigated."
+msgstr "用 logic:probesAttempt 把探测指向该尝试，使裁定到达时附着于其实际调查的那次交换。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectReconciled|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record the verdict with logic:reconciliationVerdict so the three outcomes committed, not committed and still unknown remain distinguishable downstream."
+msgstr "用 logic:reconciliationVerdict 记录裁定，使已提交、未提交和仍未知这三种结局在下游仍可区分。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectCompensating|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point at the forward effect with logic:compensatesEffect, and let the compensation carry its own approval and receipt rather than inheriting the forward action's."
+msgstr "用 logic:compensatesEffect 指向正向效果，并让补偿携带其自己的批准和回执，而不是继承正向行为的。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectCompensated|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach the compensation receipt with logic:compensationReceipt and keep it typed distinctly from the forward receipt it counteracts, since typing it as its forward receipt is itself a rejected pattern."
+msgstr "用 logic:compensationReceipt 附加补偿回执，并使其类型与其所抵消的正向回执区分开，因为把它类型化为正向回执本身就是被拒绝的模式。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectAbandoned|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:effectProtocolPosition and leave the unknown commitment knowledge in place, so the review projection surfaces an unresolved external state instead of a resolved one."
+msgstr "用 logic:effectProtocolPosition 设置，并保留未知的提交知识，使审查投影呈现未解决的外部状态，而不是已解决的状态。"
+
+msgctxt "https://blackcatinformatics.ca/logic/effectProtocolPosition|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "One position per effect record; the two axes move independently by design."
+msgstr "每个效果记录一个位置；两个轴按设计独立变化。"
+
+msgctxt "https://blackcatinformatics.ca/logic/effectKnowledge|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Move only upward in the knowledge order as evidence arrives; a contradiction routes to adjudication rather than overwriting."
+msgstr "随证据到达只在知识顺序中向上移动；矛盾应交由裁决处理，而不是被覆盖。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RecurrenceState|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach exactly one member to the schedule; a skipped occurrence is recorded on the occurrence, not by suspending the schedule."
+msgstr "给日程恰好附加一个成员；被跳过的发生记录在该发生上，而不是通过挂起日程。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RecurrenceScheduled|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:recurrenceState at definition time and let the first generation move it to active."
+msgstr "在定义时用 logic:recurrenceState 设置，并让第一次生成将其转为活动。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RecurrenceActive|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:recurrenceState on the recurrence, and read occurrence health from the enactments it generated rather than from here."
+msgstr "在重复上用 logic:recurrenceState 设置，并从其所生成的实施而不是从此处读取发生的健康状况。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RecurrenceSkipped|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record the skip against the generation point so the series shows a gap with a reason rather than an unexplained absence."
+msgstr "把跳过记录在生成点上，使系列显示出带原因的间隔，而不是无法解释的缺失。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RecurrenceSuspended|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:recurrenceState and leave in-flight occurrences to finish under their own enactment states."
+msgstr "用 logic:recurrenceState 设置，并让在途的发生在其各自的实施状态下运行完毕。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RecurrenceEnded|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:recurrenceState and leave the generated occurrences untouched, so historical runs stay queryable in their own right."
+msgstr "用 logic:recurrenceState 设置并保持已生成的发生不变，使历史运行本身仍可被查询。"
+
+msgctxt "https://blackcatinformatics.ca/logic/recurrenceState|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Keep the schedule and its occurrences as separate subjects, so a review can report generator health and occurrence health independently."
+msgstr "把日程及其发生保持为不同的主体，使审查能够独立报告生成器的健康与发生的健康。"
+
+msgctxt "https://blackcatinformatics.ca/logic/knowledgePrecedes|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Author the full order explicitly between the information states, and let the monotonicity check read it rather than an enumeration."
+msgstr "显式撰写信息状态之间的完整顺序，并让单调性检查读取它而不是枚举。"
+
+msgctxt "https://blackcatinformatics.ca/logic/AxisTransitionLaw|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind logic:lawGovernsAxis and carry the admitted relation as a logic:Formula through logic:lawAdmits."
+msgstr "绑定 logic:lawGovernsAxis，并通过 logic:lawAdmits 以 logic:Formula 携带所允许的关系。"
+
+msgctxt "https://blackcatinformatics.ca/logic/lawGovernsAxis|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the axis value class and retain the selected law's identity and version when interpreting its admitted transitions or certificate evidence."
+msgstr "指明轴取值类，并在解释所选定律允许的转移或其证书证据时，保留该定律的标识与版本。"
+
+msgctxt "https://blackcatinformatics.ca/logic/lawAdmits|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Author the relation as a formula and let the deadlock and reachability certificates be derived from it rather than asserted beside it."
+msgstr "把关系撰写为公式，并让无死锁与可达性证书由此推导，而不是在旁边另行断言。"
+
+msgctxt "https://blackcatinformatics.ca/logic/LivenessCertificate|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit one per checked axis set, binding the three property flags; a false flag names the offending state."
+msgstr "为每个被检查的轴集合出具一个，绑定三个性质标志；为假的标志会指明有问题的状态。"
+
+msgctxt "https://blackcatinformatics.ca/logic/certifiesDeadlockFreedom|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Derive it from the laws and publish the stuck tuple alongside a false value, so an author can see which combination has no exit."
+msgstr "从定律推导，并在值为假时发布卡住的元组，使作者能看出哪个组合没有出口。"
+
+msgctxt "https://blackcatinformatics.ca/logic/certifiesReachability|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Derive it from the transition laws whenever an axis value is added, since a new value is exactly what most often introduces a trap."
+msgstr "每当增加轴取值时都从转移定律推导，因为新取值恰恰最常引入陷阱。"
+
+msgctxt "https://blackcatinformatics.ca/logic/certifiesNoOrphanIntent|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Derive it over the whole journal and read a false value as a request for a sweep rather than for a schema fix."
+msgstr "对整个日志推导，并把假值读作清扫请求，而不是模式修复请求。"
+
+msgctxt "https://blackcatinformatics.ca/logic/DecompositionMethod|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind logic:methodDecomposes, logic:methodApplicability and logic:methodYields; version it like a prescription and supersede rather than edit."
+msgstr "绑定 logic:methodDecomposes、logic:methodApplicability 和 logic:methodYields；像规定一样为其编制版本，并取代而不是编辑。"
+
+msgctxt "https://blackcatinformatics.ca/logic/methodDecomposes|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "One task per method; several methods may decompose the same task, and each is a genuine alternative."
+msgstr "每个方法对应一个任务；多个方法可以分解同一任务，每一个都是真正的备选方案。"
+
+msgctxt "https://blackcatinformatics.ca/logic/methodApplicability|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State the condition so search can rule the method out rather than proposing it and failing later."
+msgstr "陈述该条件，使搜索可以排除该方法，而不是提出它再在之后失败。"
+
+msgctxt "https://blackcatinformatics.ca/logic/methodYields|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give exactly one rdf:List in execution order, yielding at least one subtask; NAME the list cells whenever the decomposition must be pinned or content-addressed, because a pin cannot freeze a cell it cannot name."
+msgstr "按执行顺序给出恰好一个 rdf:List，至少产出一个子任务；只要该分解需要被固定或内容寻址，就为列表单元命名，因为固定无法冻结它无法命名的单元。"
+
+msgctxt "https://blackcatinformatics.ca/logic/methodDigest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Address the method's content, which is what lets a refinement be replayed."
+msgstr "对方法的内容寻址，这使细化可以被重放。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RefinementEpisode|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the step, the served goal, the world snapshot and a resource policy; produce a closed candidate set and either a pin or a capability-gap proposal."
+msgstr "绑定步骤、所服务目标、世界快照和资源策略；产出封闭的候选集，以及一个固定或一份能力缺口提案。"
+
+msgctxt "https://blackcatinformatics.ca/logic/refinesStep|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "One step per episode, so the decomposition is attributable to what it decomposed."
+msgstr "每个情节一个步骤，使分解可归因于其所分解的对象。"
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementServesGoal|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the goal the candidates are compared against."
+msgstr "绑定用于比较候选的目标。"
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementWorldSnapshot|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the snapshot so a past decision stays interpretable against what was known then."
+msgstr "绑定快照，使过去的决定相对于当时所知的内容仍可解释。"
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementBudget|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair the budget with the resulting completeness status, so a cut is reported rather than hidden."
+msgstr "把预算与由此产生的完备性状态配对，使截断被报告而不是被隐藏。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RefinementCandidateSet|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind every applicable candidate and every rejection; carry the episode's completeness status alongside."
+msgstr "绑定每个适用的候选和每个拒绝；并携带该情节的完备性状态。"
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementCandidate|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "List every candidate considered, including rejected ones, so the choice is reviewable."
+msgstr "列出所考虑的每个候选，包括被拒绝的，使该选择可被复审。"
+
+msgctxt "https://blackcatinformatics.ca/logic/candidateInstantiatesMethod|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind it as the search records each candidate; the pin-derivation rules join through it to reach logic:methodYields and logic:methodDigest."
+msgstr "在搜索记录每个候选时绑定它；固定推导规则通过它连接，从而到达 logic:methodYields 和 logic:methodDigest。"
+
+msgctxt "https://blackcatinformatics.ca/logic/producedCandidateSet|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it once per episode, alongside the episode's fragment, budget and world snapshot."
+msgstr "每个情节记录一次，与该情节的片段、预算和世界快照一同记录。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RejectionKind|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach exactly one member together with the witness that established it."
+msgstr "恰好附加一个成员，并附上确立它的见证。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RejectedPrecondition|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:rejectionKind against the snapshot it was judged in, so a re-run over a newer snapshot is a meaningful retry."
+msgstr "用 logic:rejectionKind 对照其被评判时的快照记录它，使针对更新快照的重新运行成为有意义的重试。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RejectedCapability|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:rejectionKind and name the gap with logic:proposalMissingCapability, so the search reports what would have to be acquired."
+msgstr "用 logic:rejectionKind 记录，并用 logic:proposalMissingCapability 指明缺口，使搜索报告需要获取什么。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RejectedResource|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:rejectionKind and name the exhausted resource, so replenishment is an actionable remedy rather than a guess."
+msgstr "用 logic:rejectionKind 记录并指明已耗尽的资源，使补充成为可操作的补救办法，而不是猜测。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RejectedApproval|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:rejectionKind on the rejection, so the episode's report tells an operator which decision would unblock the search."
+msgstr "在该拒绝上用 logic:rejectionKind 记录，使情节报告告诉操作员哪项决定能解除搜索的阻塞。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RefinementRejection|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the rejected candidate, the kind, and the witness; hang it off the candidate set the episode produced."
+msgstr "绑定被拒绝的候选、种类和见证；将其挂到该情节所产生的候选集上。"
+
+msgctxt "https://blackcatinformatics.ca/logic/rejectionKind|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit one rejection per ground with its own kind and witness, so remedies can be pursued in parallel."
+msgstr "为每个理由发出一个拒绝，带有各自的种类和见证，使补救办法可以并行推进。"
+
+msgctxt "https://blackcatinformatics.ca/logic/rejectedCandidate|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit one rejection per declined candidate and attach it to the roster, so the deliberation is readable candidate by candidate."
+msgstr "为每个被拒绝的候选发出一个拒绝并附加到名单上，使审议可以逐个候选地阅读。"
+
+msgctxt "https://blackcatinformatics.ca/logic/rejectionWitness|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point at the concrete unsatisfied formula, missing capability or exhausted resource, so the rejection can be re-derived rather than re-argued."
+msgstr "指向具体未满足的公式、缺失的能力或已耗尽的资源，使该拒绝可被重新推导，而不是重新争论。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasRejection|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit one rejection per ground, so a candidate blocked on two counts yields two separately actionable remedies."
+msgstr "为每个理由发出一个拒绝，使因两方面受阻的候选产生两个可分别采取行动的补救办法。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PreparationStep|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind logic:preparationOf and emit a logic:PreparationReceipt when it completes."
+msgstr "绑定 logic:preparationOf，并在完成时出具 logic:PreparationReceipt。"
+
+msgctxt "https://blackcatinformatics.ca/logic/preparationOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Specialize it in the domain slice so preparation lands in that slice's activity vocabulary rather than staying a bare kernel edge."
+msgstr "在领域切片中对其特化，使准备落入该切片的活动词汇，而不是停留为内核中的一条裸边。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PreparationReceipt|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind logic:receiptOfPreparation; a restore reads it to skip already-completed readiness work."
+msgstr "绑定 logic:receiptOfPreparation；恢复时读取它，以跳过已完成的就绪工作。"
+
+msgctxt "https://blackcatinformatics.ca/logic/receiptOfPreparation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind each receipt to its preparation step and preserve the source and enactment context needed to decide whether that completion applies to the run being resumed."
+msgstr "把每个回执绑定到其准备步骤，并保留判断该完成状态是否适用于所恢复运行所需的来源与实施上下文。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PinnedExecutableSubgraph|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Freeze the ordered steps on logic:pinnedStepSequence, content-address them on logic:pinDigest, bind the method version it instantiates, and carry the proof term that authorized it on logic:pinAuthority."
+msgstr "在 logic:pinnedStepSequence 上冻结有序步骤，在 logic:pinDigest 上对其内容寻址，绑定其所实例化的方法版本，并在 logic:pinAuthority 上携带授权它的证明项。"
+
+msgctxt "https://blackcatinformatics.ca/logic/pinInstantiatesMethod|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record the method version, so a later revision of that method leaves existing pins interpretable as they were authorized."
+msgstr "记录方法版本，使该方法之后的修订让现有固定仍可按其被授权时的样子解释。"
+
+msgctxt "https://blackcatinformatics.ca/logic/pinAuthority|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the proof first and reference it here, so the pin's licence is checkable rather than attested."
+msgstr "先创建证明并在此引用，使固定的许可可被检验，而不是仅被声明。"
+
+msgctxt "https://blackcatinformatics.ca/logic/pinDigest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Compute it over the pinned fragment and let the approval bind to it, so a revision invalidates the authorization automatically."
+msgstr "对已固定的片段计算，并让批准绑定到它，使修订自动使授权失效。"
+
+msgctxt "https://blackcatinformatics.ca/logic/pinnedStepSequence|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give exactly one rdf:List of NAMED cells in execution order — the same list the instantiated method's logic:methodYields carries, since a pin whose steps differ from the method's is executing something other than what was validated."
+msgstr "按执行顺序给出恰好一个由具名单元组成的 rdf:List——与所实例化方法的 logic:methodYields 所携带的列表相同，因为步骤与方法不同的固定所执行的，不是已被验证的内容。"
+
+msgctxt "https://blackcatinformatics.ca/logic/selectedPin|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record the pin the episode committed to, or a capability-gap proposal in its place, so every episode ends with a readable result."
+msgstr "记录该情节所承诺的固定，或以能力缺口提案代之，使每个情节都以可读的结果结束。"
+
+msgctxt "https://blackcatinformatics.ca/logic/OperationalCapabilityGap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the blocked step and pair it with a logic:CapabilityGapProposal naming what provisioning it would take."
+msgstr "绑定被阻塞的步骤，并与一个指明所需供给内容的 logic:CapabilityGapProposal 配对。"
+
+msgctxt "https://blackcatinformatics.ca/logic/gapBlockedStep|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the concrete blockage, which is what makes the gap answerable by a proposal."
+msgstr "指明具体的阻塞，这使提案能够回应该缺口。"
+
+msgctxt "https://blackcatinformatics.ca/logic/CapabilityGapProposal|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind all eight fields; the completeness constraint rejects a proposal that omits any."
+msgstr "绑定全部八个字段；完备性约束会拒绝遗漏其中任何一个的提案。"
+
+msgctxt "https://blackcatinformatics.ca/logic/proposalMissingCapability|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the capability abstractly enough that more than one implementation could close it."
+msgstr "以足够抽象的方式指明能力，使不止一种实现能够弥补它。"
+
+msgctxt "https://blackcatinformatics.ca/logic/proposalRequiredContract|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State the interface as an obligation on any implementation: what it must accept and what it must guarantee."
+msgstr "把接口陈述为对任何实现的义务：它必须接受什么，必须保证什么。"
+
+msgctxt "https://blackcatinformatics.ca/logic/proposalExpectedInputs|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "List what the deployment can already produce at the blocked step, with the formats and quality bounds that matter."
+msgstr "列出部署在被阻塞步骤上已能产出的内容，以及相关的格式和质量界限。"
+
+msgctxt "https://blackcatinformatics.ca/logic/proposalExpectedOutputs|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Specify exactly what the blocked step needs downstream, and no more."
+msgstr "精确指定被阻塞步骤在下游所需要的内容，不多也不少。"
+
+msgctxt "https://blackcatinformatics.ca/logic/proposalExpectedEffects|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State every effect beyond returning a value, including what it must NOT touch."
+msgstr "陈述除返回值之外的每一种效果，包括它不得触碰的内容。"
+
+msgctxt "https://blackcatinformatics.ca/logic/proposalVerificationMethod|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give a measurable criterion and the corpus it is measured on, so enabling the capability is a decidable event."
+msgstr "给出可度量的标准及其度量所用的语料，使启用该能力成为可判定的事件。"
+
+msgctxt "https://blackcatinformatics.ca/logic/proposalSecurityLifecycle|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State the trust boundary, the retention, and the classification of what it processes."
+msgstr "陈述信任边界、保留期限以及其所处理内容的分级。"
+
+msgctxt "https://blackcatinformatics.ca/logic/proposalBlockedStep|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the exact step whose blockage this proposal would clear, which is how the gap and its remedy stay joined."
+msgstr "指明此提案将解除其阻塞的确切步骤，这使缺口与其补救办法保持关联。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Advisory|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attribute it, bind what it is about, and keep it out of every authority position; the advisory constraint rejects the alternative."
+msgstr "标明其归属，绑定其所涉及的内容，并使其远离任何权威位置；咨询意见约束会拒绝相反的做法。"
+
+msgctxt "https://blackcatinformatics.ca/logic/advisoryAbout|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attribute the advisory, so a later reader can weigh it as evidence rather than read it as a decision."
+msgstr "标明咨询意见的归属，使后来的读者能将其作为证据权衡，而不是读作决定。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SearchFragment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select one member per episode; a method set outside it yields a typed unsupported refusal, not an incomplete result."
+msgstr "每个情节选择一个成员；超出它的方法集会产生有类型的“不支持”拒绝，而不是不完整结果。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FragmentTotallyOrdered|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare it with logic:searchFragment when the sequencing is genuinely inherent, and move to the acyclic fragment as soon as a method yields an unordered set."
+msgstr "当顺序确属固有时用 logic:searchFragment 声明它；一旦某个方法产出无序集合，就转用无环片段。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FragmentAcyclicMethod|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare it with logic:searchFragment on the refinement episode, so a refusal outside the fragment is reported as an out-of-fragment condition rather than as exhaustion."
+msgstr "在细化情节上用 logic:searchFragment 声明，使片段之外的拒绝被报告为片段外条件，而不是耗尽。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FragmentBoundedDepth|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the bound as part of the fragment and report a refusal beyond it as out-of-fragment, keeping the budget free to express what the engine could afford."
+msgstr "把界限声明为片段的一部分，并把超出它的拒绝报告为片段外，使预算保持自由，用于表达引擎能够负担的范围。"
+
+msgctxt "https://blackcatinformatics.ca/logic/searchFragment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the fragment before searching, so an out-of-fragment input is refused as inadmissible rather than reported as exhausted."
+msgstr "在搜索之前声明片段，使片段之外的输入被作为不可接受拒绝，而不是被报告为耗尽。"
+
+msgctxt "https://blackcatinformatics.ca/logic/methodYieldCell|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Let the reasoner derive it from logic:methodYields and rdf:rest; read it to find the cells, and rdf:first to find the step each carries."
+msgstr "让推理器从 logic:methodYields 和 rdf:rest 推导它；读取它以找到各单元，读取 rdf:first 以找到每个单元所携带的步骤。"
+
+msgctxt "https://blackcatinformatics.ca/logic/methodStep|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Join on it for membership; walk logic:methodYields and rdf:rest for the sequence."
+msgstr "成员关系通过它连接；顺序则遍历 logic:methodYields 和 rdf:rest。"
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementExpands|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read it for one level; read logic:refinementReaches for the closure."
+msgstr "读取它得到一层；读取 logic:refinementReaches 得到闭包。"
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementReaches|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read a self-edge as an out-of-fragment method set under logic:FragmentAcyclicMethod, and every other edge as reachable work."
+msgstr "在 logic:FragmentAcyclicMethod 之下，把自环边读作片段外的方法集，把其他每条边读作可到达的工作。"
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementCandidateMethod|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read every member as a real alternative, and read the rejections alongside it to see what stands between each and execution."
+msgstr "把每个成员读作真正的备选方案，并同时读取拒绝，以看清每一个与执行之间还隔着什么。"
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementRejectedOnPrecondition|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read the witness as the condition to establish, and act on the world rather than on the deployment."
+msgstr "把见证读作需要建立的条件，并对世界而不是对部署采取行动。"
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementRejectedOnCapability|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read the witness as the capability to acquire, and the gap's proposal as what acquiring it must deliver."
+msgstr "把见证读作需要获取的能力，把缺口的提案读作获取它所必须交付的内容。"
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementRejectedOnResource|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read the witness lease's owner and expiry to decide between waiting and escalating."
+msgstr "读取见证租约的所有者和到期时间，以决定是等待还是上报。"
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementRejectedOnApproval|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read the witness entry's axis positions to see that the step is simultaneously ready and gated — two axes, not one blended state."
+msgstr "读取见证条目的轴位置，以看出该步骤既已就绪又受门禁约束——是两个轴，而不是一个混合状态。"
+
+msgctxt "https://blackcatinformatics.ca/logic/DispatchIntent|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind all nine fields and persist before attempting; the completeness constraint rejects a partial intent."
+msgstr "绑定全部九个字段，并在尝试之前持久化；完备性约束会拒绝不完整的意图。"
+
+msgctxt "https://blackcatinformatics.ca/logic/intentOfEnactment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "One enactment per intent."
+msgstr "每个意图对应一个实施。"
+
+msgctxt "https://blackcatinformatics.ca/logic/intentOfStep|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "One step per intent, so an effect is traceable to a position in the plan."
+msgstr "每个意图一个步骤，使效果可追溯到计划中的某个位置。"
+
+msgctxt "https://blackcatinformatics.ca/logic/intentActionSchemaVersion|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pin the version, not the schema, so the approved shape is the dispatched shape."
+msgstr "固定版本而非模式，使被批准的形状就是被分派的形状。"
+
+msgctxt "https://blackcatinformatics.ca/logic/intentNormalizedArguments|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pin the recipe, not just the result, so the normalization is reproducible."
+msgstr "固定配方而不仅是结果，使规范化可复现。"
+
+msgctxt "https://blackcatinformatics.ca/logic/intentTarget|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the resource the provider correlates against."
+msgstr "指明提供方据以关联的资源。"
+
+msgctxt "https://blackcatinformatics.ca/logic/intentPolicy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the policy an auditor would check the dispatch against."
+msgstr "绑定审计者据以核查该分派的策略。"
+
+msgctxt "https://blackcatinformatics.ca/logic/intentApprovalRequired|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it from policy, so policy-maximal automation is a derivation rather than a habit."
+msgstr "依据策略设置，使策略所允许的最大自动化是一种推导，而不是一种习惯。"
+
+msgctxt "https://blackcatinformatics.ca/logic/intentDigest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Address the whole intent, so approving it approves exactly it."
+msgstr "对整个意图寻址，使批准它就恰好是批准它本身。"
+
+msgctxt "https://blackcatinformatics.ca/logic/expectedJournalHead|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read the head at intent time and refuse any dispatch whose recorded head no longer matches, so the chain rather than a policy enforces the ordering."
+msgstr "在意图形成时读取头部，并拒绝所记录头部已不匹配的任何分派，使强制顺序的是链而不是某项策略。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ArgumentNormalization|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the recipe under a domain tag; semantically equal arguments must digest equal and materially different ones must not."
+msgstr "在领域标签下指明配方；语义相等的参数必须有相同的摘要，实质不同的参数则不得相同。"
+
+msgctxt "https://blackcatinformatics.ca/logic/normalizationRecipe|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record the recipe identity beside the digest, so the digest can be recomputed by a party that shares no code with the producer."
+msgstr "把配方标识与摘要一并记录，使与生产者不共享任何代码的一方也能重新计算该摘要。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectAttempt|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the intent and the provider's correlation identity; the observed-not-derived constraint rejects an attempt carrying derivation provenance."
+msgstr "绑定意图和提供方的关联标识；“观测而非推导”约束会拒绝带有推导来源的尝试。"
+
+msgctxt "https://blackcatinformatics.ca/logic/attemptOfIntent|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert it from the organ that performed the dispatch, never from inference."
+msgstr "由执行分派的组件断言，绝不通过推断。"
+
+msgctxt "https://blackcatinformatics.ca/logic/providerCorrelationId|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Capture it at the boundary as the attempt is made, since it cannot be recovered afterwards if the call was interrupted."
+msgstr "在尝试发生时于边界处捕获它，因为若调用被中断，事后无法恢复。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ExternalEffectReceipt|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the attempt and the evidence; a receipt without an attempt is rejected."
+msgstr "绑定尝试和证据；没有尝试的回执会被拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/logic/receiptOfAttempt|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert receipts from observation, never derive them."
+msgstr "依据观测断言回执，绝不推导。"
+
+msgctxt "https://blackcatinformatics.ca/logic/receiptEvidence|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Cite provider-side evidence where the provider supplies any."
+msgstr "当提供方给出证据时，引用提供方一侧的证据。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ExternalOutcomeUnknown|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the attempt; the frontier derives reconciliation as the next action, never redispatch."
+msgstr "绑定尝试；前沿将对账推导为下一步行动，绝不是重新分派。"
+
+msgctxt "https://blackcatinformatics.ca/logic/unknownOfAttempt|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the attempt, which is what a reconciliation probe will ask about."
+msgstr "指明尝试，对账探测将就此发问。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ReconciliationImpossible|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the attempt and record why reconciliation is foreclosed; the frontier surfaces it for escalation."
+msgstr "绑定尝试并记录对账为何被排除；前沿会将其呈现以便上报。"
+
+msgctxt "https://blackcatinformatics.ca/logic/impossibleOfAttempt|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it once every probe avenue is closed, and let the frontier derive the escalation label from it."
+msgstr "在所有探测途径都已关闭后记录它，并让前沿据此推导上报标签。"
+
+msgctxt "https://blackcatinformatics.ca/logic/DeliverySemantics|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select one member per provider contract; the retry law reads it together with the retention window."
+msgstr "每个提供方契约选择一个成员；重试定律将其与保留窗口一起读取。"
+
+msgctxt "https://blackcatinformatics.ca/logic/DeliveryAtMostOnce|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it on the idempotency contract and expect the effect protocol to move through reconciliation, since retrying under this value risks losing the effect entirely rather than duplicating it."
+msgstr "把它记录在幂等契约上，并预期效果协议经过对账，因为在此取值下重试有彻底丢失效果的风险，而不是重复效果。"
+
+msgctxt "https://blackcatinformatics.ca/logic/DeliveryAtLeastOnce|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it on the idempotency contract alongside logic:idempotencyRetention, so a retry decision can be checked against the window rather than against the provider's reputation."
+msgstr "与 logic:idempotencyRetention 一起记录在幂等契约上，使重试决定对照窗口而不是提供方的声誉来检验。"
+
+msgctxt "https://blackcatinformatics.ca/logic/DeliveryExactlyOnce|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:idempotencyKey and logic:idempotencyRetention together, so the retry licence can be derived from the window rather than assumed from the label."
+msgstr "与 logic:idempotencyKey 和 logic:idempotencyRetention 一并记录，使重试许可由窗口推导，而不是从标签臆测。"
+
+msgctxt "https://blackcatinformatics.ca/logic/IdempotencyContract|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind all five fields; the retry law reads the retention window and the delivery semantics together."
+msgstr "绑定全部五个字段；重试定律将保留窗口和投递语义一并读取。"
+
+msgctxt "https://blackcatinformatics.ca/logic/idempotencyScope|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State the scope the provider actually enforces uniqueness within."
+msgstr "陈述提供方实际在其中强制唯一性的范围。"
+
+msgctxt "https://blackcatinformatics.ca/logic/idempotencyKey|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Derive it from the intent, so a retry of the same intent carries the same key."
+msgstr "由意图推导，使同一意图的重试携带相同的键。"
+
+msgctxt "https://blackcatinformatics.ca/logic/idempotencyRetention|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read the window before licensing a retry, not after the duplicate appears."
+msgstr "在许可重试之前而不是重复出现之后读取该窗口。"
+
+msgctxt "https://blackcatinformatics.ca/logic/idempotencyDuplicateSemantics|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State the observed behaviour, so the retry licence is sound relative to the provider rather than to hope."
+msgstr "陈述所观察到的行为，使重试许可相对于提供方而不是相对于希望而言是可靠的。"
+
+msgctxt "https://blackcatinformatics.ca/logic/idempotencyProviderEvidence|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Cite the specification or the conformance probe, so the claim is checkable."
+msgstr "引用规范或一致性探测，使该主张可被检验。"
+
+msgctxt "https://blackcatinformatics.ca/logic/intentIdempotency|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the contract before dispatch, not after an outcome goes undetermined."
+msgstr "在分派之前而不是在结果变得未定之后绑定契约。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ReconciliationVerdict|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach exactly one member to the probe result; still-unknown leaves the effect in its prior epistemic position."
+msgstr "给探测结果恰好附加一个成员；“仍未知”会使效果保持在其先前的认知位置。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ReconciledCommitted|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:reconciliationVerdict and let the frontier derive compensation eligibility from it rather than from an operator's judgment."
+msgstr "用 logic:reconciliationVerdict 记录，并让前沿据此而非操作员的判断推导补偿资格。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ReconciledNotCommitted|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:reconciliationVerdict, and let the retry licence be derived from it together with the idempotency contract."
+msgstr "用 logic:reconciliationVerdict 记录，并让重试许可由它连同幂等契约一起推导。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ReconciledStillUnknown|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:reconciliationVerdict and keep the effect in its undetermined position, so a later probe under better conditions remains licensed."
+msgstr "用 logic:reconciliationVerdict 记录，并使效果保持在未定位置，使之后在更好条件下的探测仍被许可。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ReconciliationProbe|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the attempt; record the outcome as a logic:ReconciliationResult carrying one verdict."
+msgstr "绑定尝试；把结果记录为携带一个裁定的 logic:ReconciliationResult。"
+
+msgctxt "https://blackcatinformatics.ca/logic/probesAttempt|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "One attempt per probe, so the verdict resolves a specific undetermined outcome."
+msgstr "每个探测一个尝试，使裁定解决某一特定的未定结果。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ReconciliationResult|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the probe and one verdict; the monotonicity constraint governs the resulting knowledge move."
+msgstr "绑定探测和一个裁定；单调性约束约束由此产生的知识移动。"
+
+msgctxt "https://blackcatinformatics.ca/logic/resultOfProbe|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit the probe first and the result against it, so a later reader can repeat the same investigation."
+msgstr "先发出探测，再针对它发出结果，使后来的读者能重复同样的调查。"
+
+msgctxt "https://blackcatinformatics.ca/logic/reconciliationVerdict|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record committed, not-committed, or still-unknown — still-unknown is a real answer and must not be rounded to either side."
+msgstr "记录已提交、未提交或仍未知——仍未知是一个真实的答案，不得被归并到任何一侧。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ContradictionAdjudication|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the attempt and the resolved reading; keep both original observations, since the adjudication settles what governs, not what was observed."
+msgstr "绑定尝试和已裁定的读法；保留两个原始观测，因为裁决确定的是以何者为准，而不是观测到了什么。"
+
+msgctxt "https://blackcatinformatics.ca/logic/adjudicatesAttempt|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one adjudication per contradictory attempt, so the resolution of each disagreement is separately readable and separately challengeable."
+msgstr "为每个相互矛盾的尝试附加一个裁决，使每次分歧的解决都能被单独阅读和单独质疑。"
+
+msgctxt "https://blackcatinformatics.ca/logic/CompensationAttempt|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the exact forward receipt it addresses; emit its own attempt and receipt as any other effect would."
+msgstr "绑定其所处理的确切正向回执；像其他任何效果一样出具它自己的尝试和回执。"
+
+msgctxt "https://blackcatinformatics.ca/logic/compensatesEffect|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Compensation is a new action with its own attempt, receipt and possibility of failing."
+msgstr "补偿是新的行动，有自己的尝试、回执，也有失败的可能。"
+
+msgctxt "https://blackcatinformatics.ca/logic/CompensationOutcome|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the compensation attempt and its receipt; a failed compensation over a committed forward effect escalates."
+msgstr "绑定补偿尝试及其回执；对已提交正向效果的补偿失败时需上报。"
+
+msgctxt "https://blackcatinformatics.ca/logic/outcomeOfCompensation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit the attempt first and the outcome against it, so the pair reads as an action and its result rather than as a claim."
+msgstr "先发出尝试，再针对它发出结果，使这一对读起来是行动及其结果，而不是一个断言。"
+
+msgctxt "https://blackcatinformatics.ca/logic/compensationReceipt|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Require the receipt before treating the forward effect as undone."
+msgstr "在把正向效果视为已撤销之前，要求有回执。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ResourceLease|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind owner, scope, fencing identity and expiry; the resource rejects any write bearing a fencing identity below the one it has seen."
+msgstr "绑定所有者、范围、围栏标识和到期时间；资源会拒绝任何围栏标识低于其已见值的写入。"
+
+msgctxt "https://blackcatinformatics.ca/logic/leaseOwner|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "One owner per lease."
+msgstr "每个租约一个所有者。"
+
+msgctxt "https://blackcatinformatics.ca/logic/leaseScope|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the resource precisely enough that exclusivity is decidable."
+msgstr "足够精确地指明资源，使排他性可判定。"
+
+msgctxt "https://blackcatinformatics.ca/logic/fencingIdentity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "The token must only ever increase, so a stale writer is recognisable without a clock comparison."
+msgstr "令牌只能单调递增，使过期的写入方无需比较时钟即可被识别。"
+
+msgctxt "https://blackcatinformatics.ca/logic/leaseExpiry|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Evaluate expiry against an attributed clock, since skew is the canonical fencing failure."
+msgstr "依据有归属的时钟评估到期，因为时钟偏差是围栏的典型失败。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ClockAttribution|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the source and the observed instant; the dispatch gate reads it before honouring any validity window."
+msgstr "绑定来源和观测时刻；分派门禁在认可任何有效窗口之前读取它。"
+
+msgctxt "https://blackcatinformatics.ca/logic/clockSource|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the source so provider-consumer skew is visible rather than assumed away."
+msgstr "指明来源，使提供方与消费者之间的时钟偏差可见，而不是被假定不存在。"
+
+msgctxt "https://blackcatinformatics.ca/logic/clockObservedAt|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read the clock at the moment of judgement, and record both together."
+msgstr "在作出判断的时刻读取时钟，并将二者一并记录。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalCommitment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind all six fields and carry a checkable authorization proof; the completeness constraint rejects a partial commitment."
+msgstr "绑定全部六个字段并携带可检验的授权证明；完备性约束会拒绝不完整的承诺。"
+
+msgctxt "https://blackcatinformatics.ca/logic/approvalIntentDigest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the digest, which is what makes 'approve this' mean this and not its neighbour."
+msgstr "绑定摘要，这使“批准此项”指的就是此项，而不是它的邻居。"
+
+msgctxt "https://blackcatinformatics.ca/logic/approvalEnactment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "One enactment per approval."
+msgstr "每个批准对应一个实施。"
+
+msgctxt "https://blackcatinformatics.ca/logic/approvalOperator|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the operator whose authority the policy recognises."
+msgstr "指明其权限被策略认可的操作员。"
+
+msgctxt "https://blackcatinformatics.ca/logic/approvalPolicy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the governing norm, so the approval is reviewable rather than merely recorded."
+msgstr "绑定所约束的规范，使批准可被审查，而不是仅被记录。"
+
+msgctxt "https://blackcatinformatics.ca/logic/approvalDecision|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record refusals as well as grants, so a dispatch blocked by refusal is explicable."
+msgstr "既记录拒绝也记录授予，使因拒绝而被阻止的分派可以得到解释。"
+
+msgctxt "https://blackcatinformatics.ca/logic/approvalValidityWindow|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Evaluate the window against an attributed clock, as with lease expiry."
+msgstr "依据有归属的时钟评估窗口，与租约到期的做法相同。"
+
+msgctxt "https://blackcatinformatics.ca/logic/AuthorizationProof|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind what it establishes; the checker re-derives the conclusion from the premises and rejects a mismatch."
+msgstr "绑定其所确立的内容；检查器会从前提重新推导结论，并拒绝不一致。"
+
+msgctxt "https://blackcatinformatics.ca/logic/proofEstablishes|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one proof per licensed object and reference it from the pin or dispatch, so the licence is checkable at the point of use."
+msgstr "为每个被许可的对象创建一份证明，并从固定或分派处引用它，使许可在使用点可被检验。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalBindingFault|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach exactly one member to the refusal record."
+msgstr "给拒绝记录恰好附加一个成员。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FaultDigestMismatch|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Compare logic:intentDigest against logic:approvalIntentDigest and report the fault rather than re-approving in place, so the revised intent gets its own decision."
+msgstr "比较 logic:intentDigest 与 logic:approvalIntentDigest 并报告故障，而不是就地重新批准，使被修订的意图获得自己的决定。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FaultDifferentEnactment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Report it with logic:approvalBindingFault, and expect the remedy to be a new commitment for this run rather than a widening of the existing one."
+msgstr "用 logic:approvalBindingFault 报告，并预期补救办法是为本次运行创建新的承诺，而不是扩大现有承诺。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FaultExpiredWindow|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the clock with logic:clockSource on the check, so the refusal can be re-derived later against the same time source rather than re-argued."
+msgstr "在检查上用 logic:clockSource 指明时钟，使该拒绝之后可依据同一时间源重新推导，而不是重新争论。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FaultOperatorPolicyMismatch|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Compare logic:approvalOperator and logic:approvalPolicy together as one binding, and report the fault rather than accepting a partial match."
+msgstr "把 logic:approvalOperator 和 logic:approvalPolicy 作为一个绑定一并比较，并报告故障，而不是接受部分匹配。"
+
+msgctxt "https://blackcatinformatics.ca/logic/approvalBindingFault|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pick the specific fault — wrong intent, wrong enactment, expired window, unauthorized operator."
+msgstr "选择具体的故障——意图错误、实施错误、窗口已过期、操作员未获授权。"
+
+msgctxt "https://blackcatinformatics.ca/logic/DeadlineConsumption|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the consuming enactment and the exhaustion flag; evaluate against an attributed clock."
+msgstr "绑定消耗的实施和耗尽标志；依据有归属的时钟评估。"
+
+msgctxt "https://blackcatinformatics.ca/logic/deadlineOfEnactment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one consumption record per draw-down, so the remaining deadline can be recomputed from the records rather than trusted from a running total."
+msgstr "每次扣减附加一条消耗记录，使剩余期限可由记录重新计算，而不是信任运行中的总数。"
+
+msgctxt "https://blackcatinformatics.ca/logic/deadlineExhausted|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Derive it against the attributed clock, so exhaustion is re-checkable later rather than resting on when someone happened to look."
+msgstr "依据有归属的时钟推导，使耗尽状态之后可被重新核查，而不是取决于某人碰巧何时查看。"
+
+msgctxt "https://blackcatinformatics.ca/logic/derivationIdentifier|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Let the derivation write it, and let the observed-not-derived guard read its presence as the test of which side of the boundary a record came from."
+msgstr "让推导来写入它，并让“观测而非推导”守卫把它的存在读作判断记录来自边界哪一侧的测试。"
+
+msgctxt "https://blackcatinformatics.ca/logic/scopeExclusiveHolder|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Advance it exactly when the fencing identity advances, so the holder pointer and the monotonic token tell the same story to the resource."
+msgstr "恰好在围栏标识推进时推进它，使持有者指针与单调令牌向资源讲述同一个故事。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RevisionLens|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind what it governs and assert the two laws; discharge them the way any correspondence law is discharged."
+msgstr "绑定其所约束的对象并断言这两条定律；像任何对应定律一样解除它们。"
+
+msgctxt "https://blackcatinformatics.ca/logic/lensGoverns|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind one plan on each lens, retain each lens's own law evidence, and identify the selected lens when interpreting a revision or restore."
+msgstr "在每个透镜上绑定一个计划，保留每个透镜自己的定律证据，并在解释修订或恢复时指明所选的透镜。"
+
+msgctxt "https://blackcatinformatics.ca/logic/lensPutGetHolds|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Check it by round-tripping a real observed state through revision and re-derivation, and record the result on the lens."
+msgstr "通过让真实观测到的状态经历修订和重新推导来往返检验，并把结果记录在透镜上。"
+
+msgctxt "https://blackcatinformatics.ca/logic/lensGetPutHolds|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Check it by revising with an unchanged input and confirming no new version appears, then record the result on the lens."
+msgstr "通过用未改变的输入进行修订并确认没有新版本出现来检验，然后把结果记录在透镜上。"
+
+msgctxt "https://blackcatinformatics.ca/logic/recoveryWitness|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record the witness when the checkpoint is taken, since it cannot be reconstructed afterwards from the digest alone."
+msgstr "在创建检查点时记录该见证，因为事后无法仅凭摘要重建它。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ActionableFrontier|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Derive it, bind the saturation witness, and carry one entry per candidate action with its axis tuple and label."
+msgstr "对其进行推导，绑定饱和见证，并为每个候选行动携带一个条目，附带其轴元组和标签。"
+
+msgctxt "https://blackcatinformatics.ca/logic/frontierOfEnactment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "One enactment per frontier."
+msgstr "每个前沿对应一个实施。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SaturationWitness|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name every predicate proved final, record the budget it was proved under, and carry the logic:EvaluationStatus the run reached; a witness naming no predicate certifies the closure of nothing."
+msgstr "指明每个已证明为终局的谓词，记录证明时所用的预算，并携带运行所达到的 logic:EvaluationStatus；不指明任何谓词的见证不认证任何事物的闭合。"
+
+msgctxt "https://blackcatinformatics.ca/logic/settledPredicate|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "List every predicate the closure claim depends on — for a frontier, at minimum the roster edge and the label the roster is read through."
+msgstr "列出闭合主张所依赖的每个谓词——对前沿而言，至少包括名单边以及名单所经由读取的标签。"
+
+msgctxt "https://blackcatinformatics.ca/logic/frontierSaturationWitness|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind exactly one logic:SaturationWitness carrying the predicates proved final and the budget they were proved under."
+msgstr "恰好绑定一个 logic:SaturationWitness，携带已证明为终局的谓词及其证明所用的预算。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierEntry|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the action, the axis positions, and exactly one derived label."
+msgstr "绑定行动、轴位置和恰好一个推导出的标签。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasFrontierEntry|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Let the frontier derivation emit the entries, and read an empty frontier as the assertion that nothing is currently actionable."
+msgstr "让前沿推导发出条目，并把空前沿读作当前没有任何可执行事项的断言。"
+
+msgctxt "https://blackcatinformatics.ca/logic/entryAction|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "One action per entry; the same action under two policies is two entries."
+msgstr "每个条目一个行动；同一行动在两种策略下是两个条目。"
+
+msgctxt "https://blackcatinformatics.ca/logic/entryAxisWitness|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry every contributing position, which is what lets an operator ask why an action carries the label it does."
+msgstr "携带每一个起作用的位置，使操作员可以追问某个行动为何带有该标签。"
+
+msgctxt "https://blackcatinformatics.ca/logic/entryAwaits|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the awaited event, instant or input precisely enough that its arrival is recognisable."
+msgstr "足够精确地指明所等待的事件、时刻或输入，使其到来可被识别。"
+
+msgctxt "https://blackcatinformatics.ca/logic/entryExcludes|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it on the withheld candidate and name the candidate that excludes it."
+msgstr "记录在被搁置的候选上，并指明将其排除的候选。"
+
+msgctxt "https://blackcatinformatics.ca/logic/entryLabel|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Let the rule set derive it, and read the axis witnesses to see why it came out that way."
+msgstr "让规则集推导它，并读取轴见证以了解其为何如此得出。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierLabel|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Let the derivation assign it from the axis tuple; carry the tuple alongside as the witness."
+msgstr "让推导依据轴元组来指派它；并把该元组作为见证一同携带。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierReadyAuthorized|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Let the frontier derivation emit it from the four axes, and treat any hand-asserted occurrence as the observed-not-derived violation the kernel guards against."
+msgstr "让前沿推导依据四个轴发出它，并把任何手工断言的出现视为内核所守卫的“观测而非推导”违规。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierReadyApprovalRequired|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Derive it from the four axes together, and surface the commitment that must detach so the approver knows exactly what they are authorizing."
+msgstr "由四个轴一并推导，并呈现必须分离的承诺，使批准者确切知道自己在授权什么。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierBlockedPrecondition|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit it with logic:entryLabel and name the failing precondition, so the operator sees a fact to establish rather than an unexplained refusal."
+msgstr "用 logic:entryLabel 发出，并指明未满足的前置条件，使操作员看到的是需要建立的事实，而不是无法解释的拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierBlockedCapabilityOrResource|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit it with logic:entryLabel and attach the gap through logic:proposalMissingCapability, so the entry names what is missing rather than merely that something is."
+msgstr "用 logic:entryLabel 发出，并通过 logic:proposalMissingCapability 附加缺口，使条目指明缺少什么，而不是仅仅说明有所缺失。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierWaitingOnEventTimeOrInput|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit it with logic:entryLabel and name the awaited signal with logic:entryAwaits, so an operator can see what would unblock it."
+msgstr "用 logic:entryLabel 发出，并用 logic:entryAwaits 指明所等待的信号，使操作员看到什么能解除其阻塞。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierMutuallyExclusive|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Derive it when the local frontiers are glued and name the contested resource, so the operator can see which pair is in conflict rather than only that one exists."
+msgstr "在局部前沿被粘合时推导，并指明被争用的资源，使操作员看到是哪一对发生冲突，而不仅仅知道存在冲突。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierReconciliationRequired|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Derive it from the undetermined commitment knowledge, and let the frontier refuse to offer redispatch or compensation while it holds."
+msgstr "由未定的提交知识推导，并在其成立期间让前沿拒绝提供重新分派或补偿。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierCompensationEligible|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Derive it from a committed forward effect plus the absence of a policy demand, so eligibility is read off the evidence rather than chosen by an author."
+msgstr "由已提交的正向效果以及没有策略要求推导，使资格依据证据读取，而不是由作者选择。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierCompensationRequired|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Derive it from a committed forward effect plus the policy or failure that demands the counteraction, so the obligation has a stated source."
+msgstr "由已提交的正向效果以及要求反向行动的策略或失败推导，使该义务有明确的来源。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierCompleted|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit it with logic:entryLabel and let goal status be read from the goal evaluation, so a completed frontier over an unmet goal remains visible."
+msgstr "用 logic:entryLabel 发出，并让目标状态从目标评估中读取，使目标未达成的已完成前沿仍然可见。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierSkippedWithTypedReason|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit it with logic:entryLabel and attach the typed reason with logic:skipReason, so a later sweep can count skips by cause."
+msgstr "用 logic:entryLabel 发出，并用 logic:skipReason 附加类型化原因，使之后的清扫能按原因统计跳过。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierCancelled|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit it with logic:entryLabel only after checking the effect axis, so a cancellation over an unresolved effect is escalated to the in-flight label instead."
+msgstr "仅在检查效果轴之后才用 logic:entryLabel 发出，使对未解决效果的取消升级为“在途”标签。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierTerminallyFailed|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Derive it from the exhausted continuation set, so the label reports what remains available rather than an author's reading of the error."
+msgstr "由耗尽的延续集推导，使标签报告仍然可用的内容，而不是作者对错误的解读。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierCompensationFailedForwardCommitted|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Derive it from the failed compensation outcome plus the committed forward receipt, and route it to escalation rather than to the retry path."
+msgstr "由失败的补偿结果和已提交的正向回执推导，并将其路由到上报而不是重试路径。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierReconciliationImpossible|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Derive it from the impossibility record on the attempt, and route the entry to escalation rather than leaving it in the probe loop."
+msgstr "由该尝试上的不可能记录推导，并将条目路由到上报，而不是留在探测循环中。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierCancelledWithInFlightEffects|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Derive it from the cancellation together with the effect protocol positions, so the label follows from the effects rather than from an operator's recollection of them."
+msgstr "由取消连同效果协议位置推导，使标签源自这些效果，而不是操作员对它们的回忆。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SkipReason|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach exactly one member to the skipped entry."
+msgstr "给被跳过的条目恰好附加一个成员。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SkipNotApplicable|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:skipReason, and read a high rate of these as a signal that the prescription may be carrying steps for a different case."
+msgstr "用 logic:skipReason 记录，并把此类跳过的高比率读作信号，表明该规定可能携带了针对另一种情形的步骤。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SkipAlreadySatisfied|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:skipReason, and treat a recurring pattern of these skips as evidence for revising the prescription rather than as noise."
+msgstr "用 logic:skipReason 记录，并把此类跳过的反复模式视为应修订规定的证据，而不是噪声。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SkipPolicyExcluded|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:skipReason and name the governing policy, so a reader can challenge the policy rather than the omission."
+msgstr "用 logic:skipReason 记录并指明所约束的策略，使读者可以质疑策略而不是遗漏。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SkipOperatorDeclined|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:skipReason together with the operator, so the decision remains attributable at review time."
+msgstr "连同操作员一起用 logic:skipReason 记录，使该决定在审查时仍可归属。"
+
+msgctxt "https://blackcatinformatics.ca/logic/skipReason|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Choose the ground that actually governed the omission, so a sweep by reason counts causes rather than symptoms."
+msgstr "选择真正支配该遗漏的理由，使按原因的清扫统计的是原因而不是症状。"
+
+msgctxt "https://blackcatinformatics.ca/logic/frontierVantage|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attribute it, so disagreeing classifications coexist as claims rather than conflicting facts."
+msgstr "标明其归属，使相互分歧的分类以主张的形式并存，而不是成为相互冲突的事实。"
+
+msgctxt "https://blackcatinformatics.ca/logic/OperationOutcome|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach exactly one member, plus the typed cause enumeration its value calls for."
+msgstr "恰好附加一个成员，以及其取值所要求的类型化原因枚举。"
+
+msgctxt "https://blackcatinformatics.ca/logic/OutcomeApplied|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:operationOutcome and let a closed-world reading of the result be conditioned on this value alone."
+msgstr "用 logic:operationOutcome 记录，并使对结果的封闭世界读法仅取决于此取值。"
+
+msgctxt "https://blackcatinformatics.ca/logic/OutcomeRequiresFullRebuild|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:operationOutcome and name the reason with logic:rebuildReason, so the cost of the rebuild is attributable to a specific change."
+msgstr "用 logic:operationOutcome 记录，并用 logic:rebuildReason 指明原因，使重建的代价可归因于某项具体变更。"
+
+msgctxt "https://blackcatinformatics.ca/logic/OutcomeUnsupportedFragment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:operationOutcome and name the condition with logic:unsupportedCondition, so the caller can see which construct took the input out of the fragment."
+msgstr "用 logic:operationOutcome 记录，并用 logic:unsupportedCondition 指明条件，使调用方看到是哪个构造使输入超出了片段。"
+
+msgctxt "https://blackcatinformatics.ca/logic/OutcomeIncomplete|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:operationOutcome together with logic:incompleteCause, and forbid closed-world readings of the result downstream."
+msgstr "连同 logic:incompleteCause 一起用 logic:operationOutcome 记录，并禁止下游对结果作封闭世界读取。"
+
+msgctxt "https://blackcatinformatics.ca/logic/OutcomeInvalid|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:operationOutcome and name the fault with logic:integrityFault, so the caller learns which precondition to fix."
+msgstr "用 logic:operationOutcome 记录，并用 logic:integrityFault 指明故障，使调用方知道应修正哪个前置条件。"
+
+msgctxt "https://blackcatinformatics.ca/logic/OutcomeEngineFailure|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:operationOutcome and draw no inference about the query, since the input was never given a verdict."
+msgstr "用 logic:operationOutcome 记录，并且不对该查询作任何推断，因为输入从未得到过裁定。"
+
+msgctxt "https://blackcatinformatics.ca/logic/operationOutcome|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it together with the outcome's own typed detail, so the remedy follows from the record without a second query."
+msgstr "连同结果自身的类型化细节一并记录，使补救办法无需第二次查询即可从记录得出。"
+
+msgctxt "https://blackcatinformatics.ca/logic/IncompleteCause|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach exactly one member whenever the outcome is incomplete."
+msgstr "只要结果不完整，就恰好附加一个成员。"
+
+msgctxt "https://blackcatinformatics.ca/logic/IncompleteStepBudget|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:incompleteCause and report the consumed budget, so raising the allowance is an informed decision rather than a guess."
+msgstr "用 logic:incompleteCause 记录并报告已消耗的预算，使提高额度成为有依据的决定，而不是猜测。"
+
+msgctxt "https://blackcatinformatics.ca/logic/IncompleteCancellation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:incompleteCause on the incomplete outcome, so an operator reading the result knows re-running unchanged may well succeed."
+msgstr "在不完整结果上用 logic:incompleteCause 记录，使读取结果的操作员知道不作任何改变地重新运行很可能会成功。"
+
+msgctxt "https://blackcatinformatics.ca/logic/IncompleteDeadline|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:incompleteCause, and prefer a step budget wherever the result is meant to be comparable across runs."
+msgstr "用 logic:incompleteCause 记录，并在结果需要跨运行可比较的地方优先使用步数预算。"
+
+msgctxt "https://blackcatinformatics.ca/logic/IncompletePageBudget|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:incompleteCause and page the request rather than raising the derivation budget, since the derivation was not the limit."
+msgstr "用 logic:incompleteCause 记录，并对请求分页而不是提高推导预算，因为限制并不在推导。"
+
+msgctxt "https://blackcatinformatics.ca/logic/incompleteCause|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit it together with the incomplete outcome, so a consumer can decide between raising a budget, paging, and rewriting the input."
+msgstr "与不完整结果一并发出，使消费者能在提高预算、分页和重写输入之间作出选择。"
+
+msgctxt "https://blackcatinformatics.ca/logic/IntegrityFault|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach exactly one member, respecting the gate order."
+msgstr "恰好附加一个成员，并遵循门禁顺序。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FaultContentIntegrity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Report it with logic:integrityFault and stop the restore there, since running the identity and generation gates over corrupt bytes produces misleading faults."
+msgstr "用 logic:integrityFault 报告，并在此停止恢复，因为在已损坏的字节上运行身份与数据代门禁会产生误导性的故障。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FaultRematerialization|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Report it with logic:integrityFault and treat it as an engine or rule-set investigation, not a storage one, since the bytes were already shown intact."
+msgstr "用 logic:integrityFault 报告，并将其作为对引擎或规则集而非存储的调查，因为字节已被证明完好。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FaultIdentityMismatch|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Report it with logic:integrityFault and publish the per-axis digests alongside, so the operator can see which axis drifted without re-running the restore."
+msgstr "用 logic:integrityFault 报告，并同时发布各轴的摘要，使操作员无需重新运行恢复就能看到哪个轴发生了漂移。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FaultDataGeneration|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Report it with logic:integrityFault after the first three gates pass, and let an explicit re-authorization rather than a relaxed gate be the way a caller crosses it."
+msgstr "在前三道门禁通过之后用 logic:integrityFault 报告，并使调用方越过它的方式是显式的重新授权，而不是放宽门禁。"
+
+msgctxt "https://blackcatinformatics.ca/logic/integrityFault|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Evaluate the gates in their declared order and record the first fault reached, so the report names a cause rather than a consequence."
+msgstr "按所声明的顺序评估门禁并记录最先遇到的故障，使报告指明的是原因而不是后果。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RebuildReason|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach exactly one member."
+msgstr "恰好附加一个成员。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RebuildRuleSetChanged|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:rebuildReason, so repeated rebuilds can be attributed to rule churn rather than to data volume."
+msgstr "用 logic:rebuildReason 记录，使重复的重建被归因于规则变动，而不是数据量。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RebuildNonIncrementalRetraction|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:rebuildReason so a reader can tell an algebra limit from a governance change in the rules or the fragment."
+msgstr "用 logic:rebuildReason 记录，使读者能区分代数的局限与规则或片段治理上的变化。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RebuildFragmentChanged|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:rebuildReason so the rebuild cost is attributable to the fragment declaration rather than to the data."
+msgstr "用 logic:rebuildReason 记录，使重建代价可归因于片段声明，而不是数据。"
+
+msgctxt "https://blackcatinformatics.ca/logic/rebuildReason|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with the outcome so repeated rebuilds can be attributed to rule churn, fragment churn or retraction shape."
+msgstr "与结果一并记录，使重复的重建可归因于规则变动、片段变动或撤回的形态。"
+
+msgctxt "https://blackcatinformatics.ca/logic/UnsupportedFragmentCondition|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach exactly one member and name the offending construct alongside it."
+msgstr "恰好附加一个成员，并同时指明有问题的构造。"
+
+msgctxt "https://blackcatinformatics.ca/logic/UnsupportedConstruct|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:unsupportedCondition and name the construct, so the caller can rewrite rather than guess at which contract to select."
+msgstr "用 logic:unsupportedCondition 记录并指明构造，使调用方可以改写，而不是猜测该选哪个契约。"
+
+msgctxt "https://blackcatinformatics.ca/logic/UnsupportedNonTerminating|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:unsupportedCondition and refuse rather than budget, so the caller is told to change the input instead of the allowance."
+msgstr "用 logic:unsupportedCondition 记录并予以拒绝而不是设定预算，使调用方被告知应更改输入而不是额度。"
+
+msgctxt "https://blackcatinformatics.ca/logic/UnsupportedMethodSet|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:unsupportedCondition so a reader can tell an inadmissible method set from an under-resourced search."
+msgstr "用 logic:unsupportedCondition 记录，使读者能区分不可接受的方法集与资源不足的搜索。"
+
+msgctxt "https://blackcatinformatics.ca/logic/unsupportedCondition|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with the outcome so the caller is told to rewrite the input or select another contract rather than raise an allowance."
+msgstr "与结果一并记录，使调用方被告知应改写输入或选择另一契约，而不是提高额度。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ContextAssembly|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the enactment served, every inclusion, every exclusion with its reason, and the governing guidance version."
+msgstr "绑定所服务的实施、每个纳入、每个附有原因的排除，以及所约束的指导版本。"
+
+msgctxt "https://blackcatinformatics.ca/logic/assemblyForEnactment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Exactly one enactment per assembly."
+msgstr "每个装配恰好对应一个实施。"
+
+msgctxt "https://blackcatinformatics.ca/logic/assemblyIncluded|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record what reached the decider, which is what a later dissent is weighed against."
+msgstr "记录送达决策者的内容，这正是之后的异议将据以衡量的依据。"
+
+msgctxt "https://blackcatinformatics.ca/logic/assemblyExcluded|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record exclusions alongside inclusions, with a reason."
+msgstr "把排除与纳入一并记录，并附上原因。"
+
+msgctxt "https://blackcatinformatics.ca/logic/assemblyExclusionReason|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give a reason a reviewer could disagree with."
+msgstr "给出审阅者可能不同意的理由。"
+
+msgctxt "https://blackcatinformatics.ca/logic/assemblyGuidanceVersion|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind exactly one version, so the decision and its yardstick stay together."
+msgstr "恰好绑定一个版本，使决策与其衡量标准保持在一起。"
+
+msgctxt "https://blackcatinformatics.ca/logic/CheckpointRestore|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the checkpoint, the enactment being resumed, and the restoring engine's own logic:restoreDescriptorHash computed over its seven current axes; the identity laws compare that value with the checkpoint's."
+msgstr "绑定检查点、被恢复的实施，以及恢复引擎自身基于其当前七个轴计算的 logic:restoreDescriptorHash；身份定律会将该值与检查点的值比较。"
+
+msgctxt "https://blackcatinformatics.ca/logic/restoresCheckpoint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "One checkpoint per restore, so a disagreement names two specific records rather than two populations."
+msgstr "每次恢复一个检查点，使分歧指明的是两条具体记录，而不是两个群体。"
+
+msgctxt "https://blackcatinformatics.ca/logic/restoreDescriptorHash|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Fold the same seven axes in the same order the checkpoint did, then let the identity law compare — never compare in the restoring code and record only the verdict."
+msgstr "按与检查点相同的顺序折叠相同的七个轴，然后让身份定律进行比较——绝不在恢复代码中比较而只记录裁定。"
+
+msgctxt "https://blackcatinformatics.ca/logic/restoreOfEnactment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the same enactment the checkpoint names in logic:checkpointOfEnactment; the identity law checks exactly that."
+msgstr "绑定检查点在 logic:checkpointOfEnactment 中所指明的同一实施；身份定律检查的正是这一点。"
+
+msgctxt "https://blackcatinformatics.ca/logic/enactedPrescriptionDigest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Copy logic:prescriptionDigest once at pin time and never update it; the immutability law reports every enactment whose frozen value no longer matches."
+msgstr "固定时一次性复制 logic:prescriptionDigest 且绝不更新；不可变性定律会报告每个其冻结值已不再匹配的实施。"
+
+msgctxt "https://blackcatinformatics.ca/logic/journalPredecessor|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Append it alongside logic:journalPrevHead at commit time; the chain-integrity law checks the two agree."
+msgstr "在提交时与 logic:journalPrevHead 一并追加；链完整性定律检查二者是否一致。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RetryDispatch|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the attempt being retried and the licence that permits it; the no-blind-retry law checks the licence actually covers that attempt."
+msgstr "绑定被重试的尝试及允许它的许可；不盲目重试定律会检查该许可确实覆盖该尝试。"
+
+msgctxt "https://blackcatinformatics.ca/logic/retryOfAttempt|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "One attempt per retry, so a second retry of the same attempt is a separate, separately-licensed record."
+msgstr "每次重试对应一个尝试，使对同一尝试的第二次重试成为单独的、被单独许可的记录。"
+
+msgctxt "https://blackcatinformatics.ca/logic/retryLicence|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the contract or result, and make sure it carries logic:licenceCoversAttempt for the attempt being retried; the law joins on exactly that."
+msgstr "绑定契约或结果，并确保它为被重试的尝试携带 logic:licenceCoversAttempt；定律恰恰在此处连接。"
+
+msgctxt "https://blackcatinformatics.ca/logic/licenceCoversAttempt|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Add the attempt when the contract is discharged or the reconciliation verdict lands, and never before: a licence recorded in advance licenses the failure it was supposed to prevent."
+msgstr "在契约被履行或对账裁定到达时才加入该尝试，绝不提前：预先记录的许可会许可它本应防止的那种失败。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FunctionTerm|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reify the function symbol as a logic:Type individual on logic:functionSymbol, place each operand in a zero-based logic:argument term-carrier, and reference the whole node from an argument carrier's logic:termApplication."
+msgstr "把函数符号具体化为 logic:functionSymbol 上的 logic:Type 个体，把每个操作数放入从零开始编号的 logic:argument 项载体，并从参数载体的 logic:termApplication 引用整个节点。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ReasoningProgram|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Author one or more logic:clause facts/rules using the existing logic:Formula / logic:antecedent / logic:consequent / logic:not shape, attach exactly one logic:programQuery goal atom, optionally attach logic:verdictProbe atoms, and select exactly one logic:evaluationMode."
+msgstr "使用现有的 logic:Formula / logic:antecedent / logic:consequent / logic:not 形态撰写一个或多个 logic:clause 事实或规则，恰好附加一个 logic:programQuery 目标原子，可选地附加 logic:verdictProbe 原子，并恰好选择一个 logic:evaluationMode。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ConstraintSugar|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select the narrowest sugar subclass, provide its target and pattern parameters, and inspect the compiled logic:Constraint projection."
+msgstr "选择最窄的语法糖子类，提供其目标和模式参数，并检查编译得到的 logic:Constraint 投影。"
+
+msgctxt "https://blackcatinformatics.ca/logic/GuardedImplicationConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the target class, trigger predicate, optional trigger value, and every companion predicate whose existence the guard requires."
+msgstr "指明目标类、触发谓词、可选的触发值，以及守卫要求其存在的每个伴随谓词。"
+
+msgctxt "https://blackcatinformatics.ca/logic/DisjunctiveRequirednessConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Provide one target class and at least two alternative predicates; the compiled condition succeeds when any alternative has a value."
+msgstr "提供一个目标类和至少两个备选谓词；当任一备选有值时，编译后的条件即成立。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PathValueTypeConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the focus class, one value path, and the class every object reached through that path must instantiate."
+msgstr "指明焦点类、一条取值路径，以及经由该路径到达的每个对象都必须实例化的类。"
+
+msgctxt "https://blackcatinformatics.ca/logic/CrossNodeConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Provide the target class, two role predicates, and either co-occur or differ as the comparison mode."
+msgstr "提供目标类、两个角色谓词，并以“共现”或“相异”之一作为比较模式。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ForbiddenPatternConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the target class and forbidden predicate, adding a fixed forbidden value only when other values on that predicate remain legal."
+msgstr "指明目标类和被禁止的谓词，仅当该谓词的其他值仍然合法时才添加固定的禁止值。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ValueRangeConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the target class, the value path, and at least one inclusive literal bound; the compiled condition flags any value outside the closed interval."
+msgstr "指明目标类、取值路径和至少一个包含端点的字面量界限；编译后的条件会标记闭区间之外的任何值。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StringPatternConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the target class (or omit it for a domain-scoped guard), the value path, the string-op mode, and the literal pattern; the compiled condition flags any value failing the regex or prefix test."
+msgstr "指明目标类（对领域范围的守卫可省略）、取值路径、字符串操作模式和字面量模式；编译后的条件会标记未通过正则表达式或前缀测试的任何值。"
+
+msgctxt "https://blackcatinformatics.ca/logic/UniqueLangConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the target class and the localizable-prose value path; the derived sh:uniqueLang true flags any focus carrying two values that share a language tag."
+msgstr "指明目标类和可本地化散文的取值路径；推导出的 sh:uniqueLang true 会标记携带两个共享语言标签的值的任何焦点。"
+
+msgctxt "https://blackcatinformatics.ca/logic/AggregateConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Specify the target, aggregate function, path, comparator, and literal or property-valued right-hand side; request DISTINCT only when duplicate values must collapse."
+msgstr "指定目标、聚合函数、路径、比较符，以及字面量或属性值形式的右侧；仅当重复值必须合并时才请求 DISTINCT。"
+
+msgctxt "https://blackcatinformatics.ca/logic/JoinAggregateConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the focus class, an ordered joinPath of two or more JoinLeg records whose target/source predicates chain the endpoints, the aggregate function, the invariant comparator, and the fixed literal threshold; each leg's legValue predicate carries the numeric leaf multiplied into the group product."
+msgstr "指明焦点类、由至少两条 JoinLeg 记录组成的有序 joinPath（其目标与源谓词将各端点串联）、聚合函数、不变式比较符和固定的字面量阈值；每一跳的 legValue 谓词携带乘入分组乘积的数值叶。"
+
+msgctxt "https://blackcatinformatics.ca/logic/JoinLeg|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give each leg exactly one logic:legSource, one logic:legTarget, and one logic:legValue predicate (and optionally one logic:legRecordType class); place the legs in composition order inside the joinPath rdf:List."
+msgstr "为每一跳恰好给出一个 logic:legSource、一个 logic:legTarget 和一个 logic:legValue 谓词（可选地再给一个 logic:legRecordType 类）；按复合顺序把各跳放入 joinPath 的 rdf:List 中。"
+
+msgctxt "https://blackcatinformatics.ca/logic/AggregateBalanceConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the target class, the posting predicate, the partition predicate and its two debit/credit values, the amount-node predicate, the numeric-value predicate, and the group-key predicate."
+msgstr "指明目标类、过账谓词、分区谓词及其借方与贷方两个取值、金额节点谓词、数值谓词和分组键谓词。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termIn|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Place the tested term first and the allowed constants in the remaining ordered argument carriers."
+msgstr "把被测项放在首位，把允许的常量放入其余有序参数载体中。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termRegex|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Supply the tested term and explicit pattern argument, retaining dialect information in the loss ledger."
+msgstr "提供被测项和显式的模式参数，并在损失账本中保留方言信息。"
+
+msgctxt "https://blackcatinformatics.ca/logic/directType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the focus term and class term in the guard so the SHACL projection can emit a SPARQL target."
+msgstr "在守卫中绑定焦点项与类项，使 SHACL 投影能发出 SPARQL 目标。"
+
+msgctxt "https://blackcatinformatics.ca/logic/sparqlTarget|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Provide a focus variable and SELECT text whose result can be lowered to sh:SPARQLTarget."
+msgstr "提供焦点变量和 SELECT 文本，其结果可降级为 sh:SPARQLTarget。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FormulaConstructorConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Validate every authored formula tree before lowering it; reject a focus node unless exactly one listed constructor predicate is present."
+msgstr "在降级之前验证每一棵所撰写的公式树；除非恰好存在一个列出的构造子谓词，否则拒绝该焦点节点。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ImplicationConsequentConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "When logic:antecedent is present, require one resource-valued logic:consequent before constructing Formula::Implies."
+msgstr "当 logic:antecedent 存在时，在构造 Formula::Implies 之前要求有一个取值为资源的 logic:consequent。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ImplicationAntecedentConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "When logic:consequent is present, require one resource-valued logic:antecedent before constructing Formula::Implies."
+msgstr "当 logic:consequent 存在时，在构造 Formula::Implies 之前要求有一个取值为资源的 logic:antecedent。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ModalNecessityAccessibilityConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "When logic:necessarily is present, require one resource-valued logic:overAccessibility naming a typed accessibility relation."
+msgstr "当 logic:necessarily 存在时，要求有一个取值为资源、指明有类型可达关系的 logic:overAccessibility。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ModalPossibilityAccessibilityConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "When logic:possibly is present, require one resource-valued logic:overAccessibility naming a typed accessibility relation."
+msgstr "当 logic:possibly 存在时，要求有一个取值为资源、指明有类型可达关系的 logic:overAccessibility。"
+
+msgctxt "https://blackcatinformatics.ca/logic/TermCarrierValueConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reject a carrier unless exactly one of the five term-value predicates has exactly one value."
+msgstr "除非五个项值谓词中恰好有一个恰有一个值，否则拒绝该载体。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FunctionSymbolConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Require exactly one logic:Type-valued logic:functionSymbol on each function term before constructing Term::App."
+msgstr "在构造 Term::App 之前，要求每个函数项上恰好有一个取值为 logic:Type 的 logic:functionSymbol。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FunctionTermArityConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Require one or more logic:argument carriers on each function term, then validate the sibling index set as 0 through n minus 1."
+msgstr "要求每个函数项上有一个或多个 logic:argument 载体，然后验证兄弟索引集为 0 到 n−1。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ReasoningProgramClauseConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Require one or more logic:Formula-valued logic:clause edges on each declared reasoning program before constructing its clause set."
+msgstr "在构造子句集之前，要求每个已声明的推理程序上有一条或多条取值为 logic:Formula 的 logic:clause 边。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ReasoningProgramQueryConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Require exactly one logic:Formula-valued logic:programQuery on each declared reasoning program before constructing its goal."
+msgstr "在构造目标之前，要求每个已声明的推理程序上恰好有一个取值为 logic:Formula 的 logic:programQuery。"
+
+msgctxt "https://blackcatinformatics.ca/logic/LiteralDatatypeConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Accept zero or one datatype IRI only on a carrier whose sole value kind is logic:termLiteral."
+msgstr "仅在唯一值类别为 logic:termLiteral 的载体上接受零个或一个数据类型 IRI。"
+
+msgctxt "https://blackcatinformatics.ca/logic/DischargeCondition|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select the narrowest condition the checker actually implements, and retain logic:ObligationUnknown outside that boundary."
+msgstr "选择检查器实际实现的最窄条件，并在该边界之外保留 logic:ObligationUnknown。"
+
+msgctxt "https://blackcatinformatics.ca/logic/DischargeVerdict|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair the verdict with the condition and evidence that delimit its conclusiveness."
+msgstr "把裁定与限定其结论性的条件和证据配对。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Formula|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Choose one constructor family, link its sub-formulae, and place every argument or binding in an indexed logic:TermCarrier."
+msgstr "选择一个构造子族，链接其子公式，并把每个参数或绑定放入带索引的 logic:TermCarrier 中。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FormulaShape|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach every applicable closed-set tag to the projection loss row for the unsupported formula."
+msgstr "把每个适用的封闭集合标签附加到不受支持公式的投影损失行上。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Lens|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Provide typed get and put transaction programs, then discharge only the laws their evidence supports."
+msgstr "提供有类型的 get 与 put 事务程序，然后只解除其证据所支持的定律。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Module|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assign statement reifiers with logic:inModule and connect theory dependencies with logic:imports."
+msgstr "用 logic:inModule 指派语句具体化器，并用 logic:imports 连接理论依赖。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ModuleContextAxis|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Include this facet when a reasoning contract must preserve theory membership independently of epistemic context."
+msgstr "当推理契约必须独立于认知上下文而保留理论成员关系时，纳入此切面。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ProjectionTarget|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name each requested rendering surface and preserve a loss judgment for constructs it cannot express."
+msgstr "指明每个被请求的呈现表面，并为其无法表达的构造保留损失判断。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RelationalCore|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Legalize the Horn-expressible fragment into typed rules and carry every illegal remainder with its preservation judgment."
+msgstr "把可用 Horn 表达的片段合法化为有类型的规则，并携带每个不合法的残余及其保持性判断。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Rule|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Provide one head, the positive and optional stratified-negative body atoms, and any explicit guards or aggregate specification."
+msgstr "提供一个头部、正的以及可选的分层负的主体原子，以及任何显式守卫或聚合规约。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SequenceMarker|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry the marker name through logic:termSequenceMarker on a single indexed term carrier."
+msgstr "通过 logic:termSequenceMarker 在单个带索引的项载体上携带标记名称。"
+
+msgctxt "https://blackcatinformatics.ca/logic/TermCarrier|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assign one contiguous zero-based index and one of the four exclusive term-value predicates."
+msgstr "指派一个从零开始的连续索引，以及四个互斥项值谓词之一。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Type|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reify a universal, state its order where needed, and connect its instances through logic:instanceOf."
+msgstr "具体化一个全称体，必要时陈述其阶，并通过 logic:instanceOf 连接其实例。"
+
+msgctxt "https://blackcatinformatics.ca/logic/and|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Link at least two formula operands; canonicalization flattens nested conjunctions and sorts their keys."
+msgstr "链接至少两个公式操作数；规范化会展平嵌套的合取并对其键排序。"
+
+msgctxt "https://blackcatinformatics.ca/logic/antecedent|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Place exactly one hypothesis formula on the implication node and pair it with exactly one consequent."
+msgstr "在蕴涵节点上恰好放置一个假设公式，并与恰好一个后件配对。"
+
+msgctxt "https://blackcatinformatics.ca/logic/argument|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Link each atomic formula to a logic:TermCarrier whose index set is unique and contiguous from zero."
+msgstr "把每个原子公式链接到索引集唯一且从零开始连续的 logic:TermCarrier。"
+
+msgctxt "https://blackcatinformatics.ca/logic/consequent|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Place exactly one conclusion formula on the implication node after its exactly one antecedent."
+msgstr "在蕴涵节点上，于其唯一的前件之后恰好放置一个结论公式。"
+
+msgctxt "https://blackcatinformatics.ca/logic/exists|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Link exactly one body formula and one or more contiguous logic:quantifiedVariable carriers."
+msgstr "恰好链接一个主体公式和一个或多个连续的 logic:quantifiedVariable 载体。"
+
+msgctxt "https://blackcatinformatics.ca/logic/forall|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Link exactly one body and declare every bound variable in a unique contiguous carrier block."
+msgstr "恰好链接一个主体，并在唯一且连续的载体块中声明每个约束变量。"
+
+msgctxt "https://blackcatinformatics.ca/logic/iff|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Link exactly two formula operands; canonicalization sorts them because the biconditional is commutative."
+msgstr "恰好链接两个公式操作数；规范化会对其排序，因为双条件是可交换的。"
+
+msgctxt "https://blackcatinformatics.ca/logic/imports|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Link the importing logic:Module to the imported module and let the module engine close the import graph."
+msgstr "把导入方 logic:Module 链接到被导入模块，并让模块引擎闭合导入图。"
+
+msgctxt "https://blackcatinformatics.ca/logic/inModule|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach the edge to the statement reifier; omit it only for the explicit top-level unnamed module."
+msgstr "把该边附加到语句具体化器上；仅对显式的无名顶层模块才省略它。"
+
+msgctxt "https://blackcatinformatics.ca/logic/instanceOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Relate an individual or reified type to its next-order type and check logic:orderedType coherence where orders are declared."
+msgstr "把个体或具体化类型与其更高一阶的类型相关联，并在已声明阶的地方检查 logic:orderedType 的一致性。"
+
+msgctxt "https://blackcatinformatics.ca/logic/loadBearing|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set true only when inverse reconstruction or correctness depends on the annotation; otherwise use false or omit it."
+msgstr "仅当逆向重建或正确性依赖于该注释时才设为真；否则使用假或省略。"
+
+msgctxt "https://blackcatinformatics.ca/logic/naryArg0|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit it with logic:instanceOf on the same content-addressed tuple reifier."
+msgstr "与 logic:instanceOf 一起发出，作用于同一个按内容寻址的元组具体化器。"
+
+msgctxt "https://blackcatinformatics.ca/logic/naryArg1|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit exactly the second positional edge on the same reifier used by logic:naryArg0."
+msgstr "恰好发出第二条位置边，作用于 logic:naryArg0 所用的同一个具体化器。"
+
+msgctxt "https://blackcatinformatics.ca/logic/naryArg2|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit it only when a third fixed argument exists; extend the closed positional vocabulary for higher fixed arity."
+msgstr "仅当存在第三个固定参数时才发出；对更高的固定元数应扩展封闭的位置词汇。"
+
+msgctxt "https://blackcatinformatics.ca/logic/not|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Link exactly one formula operand and retain strong-negation residue when a target cannot express it."
+msgstr "恰好链接一个公式操作数，并在目标无法表达强否定时保留强否定残余。"
+
+msgctxt "https://blackcatinformatics.ca/logic/or|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Link at least two formula operands; canonicalization flattens nested disjunctions and sorts their keys."
+msgstr "链接至少两个公式操作数；规范化会展平嵌套的析取并对其键排序。"
+
+msgctxt "https://blackcatinformatics.ca/logic/quantifiedVariable|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Link one or more logic:TermCarrier nodes whose sole values are variable names and whose indices are contiguous."
+msgstr "链接一个或多个 logic:TermCarrier 节点，其唯一的值是变量名，且索引连续。"
+
+msgctxt "https://blackcatinformatics.ca/logic/relation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Provide exactly one reified relation IRI and an ordered, non-empty logic:argument carrier list."
+msgstr "提供恰好一个具体化关系 IRI，以及一个有序且非空的 logic:argument 载体列表。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termIndex|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assign exactly one non-negative integer per carrier and validate siblings as the contiguous set 0 through n minus 1."
+msgstr "为每个载体指派恰好一个非负整数，并验证兄弟节点构成 0 到 n−1 的连续集合。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termIri|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Place exactly one IRI value on a carrier that has no other term-value property."
+msgstr "在没有其他项值属性的载体上恰好放置一个 IRI 值。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termLiteral|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry exactly one lexical literal and optionally one companion datatype IRI."
+msgstr "携带恰好一个词法字面量，并可选地携带一个配套的数据类型 IRI。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termLiteralDatatype|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Add at most one datatype IRI to a literal-valued carrier; omit it for a plain literal."
+msgstr "给字面量取值的载体至多添加一个数据类型 IRI；对纯字面量则省略。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termSequenceMarker|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Place exactly one non-empty marker name on an indexed carrier and disclose variadic residue to fixed-arity targets."
+msgstr "在带索引的载体上恰好放置一个非空的标记名称，并向定元数目标披露可变长残余。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termVariable|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Store one non-empty authored name; the canonicalizer resolves bound names through the quantifier environment."
+msgstr "存放一个非空的撰写名称；规范化器通过量词环境解析被约束的名称。"
+
+msgctxt "https://blackcatinformatics.ca/logic/reifiedStatementSubject|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Author the canonical rdf:reifies <<( s p o )>> form; the lowering supplies this edge, and a rule joins two reifiers by matching all three."
+msgstr "撰写规范形式 rdf:reifies <<( s p o )>>；降级会提供此边，而规则通过匹配三者来连接两个具体化器。"
+
+msgctxt "https://blackcatinformatics.ca/logic/reifiedStatementPredicate|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Match it alongside logic:reifiedStatementSubject and logic:reifiedStatementObject; all three together identify the statement."
+msgstr "与 logic:reifiedStatementSubject 和 logic:reifiedStatementObject 一并匹配；三者合起来才能识别该语句。"
+
+msgctxt "https://blackcatinformatics.ca/logic/reifiedStatementObject|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Match it as the third of the three; the lowering emits all three or none."
+msgstr "把它作为三者中的第三个匹配；降级要么发出全部三个，要么一个也不发出。"
+
+msgctxt "https://blackcatinformatics.ca/logic/contestedByAttribution|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Author the two attributions in canonical RDF 1.2 form with their support statuses; logic:ruleAttributionContestedByOpposingVantage derives the edge."
+msgstr "以规范 RDF 1.2 形式撰写这两条归属及其支持状态；logic:ruleAttributionContestedByOpposingVantage 会推导出该边。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ruleAttributionContestedByOpposingVantage|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read it alongside logic:reifiedStatementSubject / logic:reifiedStatementPredicate / logic:reifiedStatementObject: those three are what the lowering DOES yield, and this is the residue beside them."
+msgstr "与 logic:reifiedStatementSubject / logic:reifiedStatementPredicate / logic:reifiedStatementObject 一起阅读：这三者是降级所产出的内容，而此项是与之并存的残余。"
+
+msgctxt "https://blackcatinformatics.ca/logic/mcpToolNameKey|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read the record's own logic: fields together: they name logic:ActionSchema and the condition asserted over it, and the OWL grounding view projects the matching axiom from them."
+msgstr "一并阅读该记录自身的 logic: 字段：它们指明 logic:ActionSchema 及其上所断言的条件，OWL 接地视图据此投影出相应公理。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentIntegrityViolation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Author the law as a logic:Constraint carrying gmeow:enforcesFailureClass logic:EnactmentIntegrityViolation and a logic:integrity formula of the shape forall this. guard(this) implies obligation; the enactment gate compiles it, types the violating record, and publishes the law's identity on logic:violatedLaw."
+msgstr "把定律撰写为携带 gmeow:enforcesFailureClass logic:EnactmentIntegrityViolation 的 logic:Constraint，以及形如 `forall this. guard(this) implies obligation` 的 logic:integrity 公式；实施门禁会编译它、为违规记录标注类型，并在 logic:violatedLaw 上发布该定律的标识。"
+
+msgctxt "https://blackcatinformatics.ca/logic/violatedLaw|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read it off the finding; it names the logic:Constraint individual, whose logic:message states the obligation in the author's own words."
+msgstr "从发现中读取它；它指明 logic:Constraint 个体，该个体的 logic:message 以作者自己的话陈述该义务。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FlagshipScenario|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Author one gmeow:FlagshipScenario individual per flagship in the slice's examples/flagship-acceptance.ttl, binding gmeow:demonstratedByExample, gmeow:demonstratedByCompetency, gmeow:demonstratedByProducer, gmeow:guardedByCounterExample, and gmeow:enforcesFailureClass (the last pointing at the owning slice's own conformance-failure subclass)."
+msgstr "在切片的 examples/flagship-acceptance.ttl 中，为每个旗舰场景撰写一个 gmeow:FlagshipScenario 个体，绑定 gmeow:demonstratedByExample、gmeow:demonstratedByCompetency、gmeow:demonstratedByProducer、gmeow:guardedByCounterExample 和 gmeow:enforcesFailureClass（最后一个指向所属切片自己的一致性失败子类）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/UnwiredFlagshipScenario|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "In a grounding slice, make <Slice>UnwiredFlagshipScenario a subclass of only its own <Slice>ConformanceFailure root; this spec-layer marker itself is never a subclass target. The shared gmeow:FlagshipScenarioShape (not a per-slice shape) already carries gmeow:enforcesFailureClass gmeow:UnwiredFlagshipScenario, so slice authors do not redeclare that annotation."
+msgstr "在接地切片中，使 <Slice>UnwiredFlagshipScenario 仅成为其自身 <Slice>ConformanceFailure 根的子类；此规约层标记本身绝不作为子类目标。共享的 gmeow:FlagshipScenarioShape（而非每个切片各自的形状）已携带 gmeow:enforcesFailureClass gmeow:UnwiredFlagshipScenario，因此切片作者不必重新声明该注释。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Restriction|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name one logic:onProperty and add the applicable value, unqualified-cardinality, or qualified-cardinality predicate."
+msgstr "指明一个 logic:onProperty，并添加适用的取值、无限定基数或限定基数谓词。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Enumeration|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one logic:oneOf RDF list containing every admitted IRI or literal."
+msgstr "附加一个包含每个被允许的 IRI 或字面量的 logic:oneOf RDF 列表。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Datarange|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the base with logic:onDatatype and supply the facet records through one logic:withRestrictions list."
+msgstr "用 logic:onDatatype 指明基础类型，并通过一个 logic:withRestrictions 列表提供分面记录。"
+
+msgctxt "https://blackcatinformatics.ca/logic/subClassOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Place the narrower class expression as subject and the broader class expression as object."
+msgstr "把较窄的类表达式放在主语位置，把较宽的类表达式放在客体位置。"
+
+msgctxt "https://blackcatinformatics.ca/logic/equivalentClass|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Connect the two class expressions and ensure the projection's preservation judgment licenses equivalence."
+msgstr "连接两个类表达式，并确保投影的保持性判断许可等价。"
+
+msgctxt "https://blackcatinformatics.ca/logic/disjointWith|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Connect two class expressions only after a negative competency case confirms that dual typing is inconsistent."
+msgstr "仅在负向能力用例确认双重类型化不一致之后，才连接两个类表达式。"
+
+msgctxt "https://blackcatinformatics.ca/logic/subPropertyOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Place the narrower property as subject and the entailed broader property as object."
+msgstr "把较窄的属性放在主语位置，把被蕴涵的较宽属性放在客体位置。"
+
+msgctxt "https://blackcatinformatics.ca/logic/equivalentProperty|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Connect the two properties and retain an exact-enough preservation judgment for the target projection."
+msgstr "连接两个属性，并为目标投影保留足够精确的保持性判断。"
+
+msgctxt "https://blackcatinformatics.ca/logic/inverseOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Connect the forward property to its reverse and verify both implication directions."
+msgstr "把正向属性连接到其反向属性，并验证两个蕴涵方向。"
+
+msgctxt "https://blackcatinformatics.ca/logic/domain|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Connect the property to the entailed subject type and use a validation constraint separately when rejection is required."
+msgstr "把属性连接到被蕴涵的主语类型，并在需要拒绝时另行使用验证约束。"
+
+msgctxt "https://blackcatinformatics.ca/logic/range|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Connect the property to the entailed object type and add a separate validation constraint when enforcement is required."
+msgstr "把属性连接到被蕴涵的客体类型，并在需要强制执行时添加单独的验证约束。"
+
+msgctxt "https://blackcatinformatics.ca/logic/inverseFunctionalProperty|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the property with this characteristic and provide an equality competency case for shared objects."
+msgstr "为属性标注此特征类型，并为共享的客体提供等同性能力用例。"
+
+msgctxt "https://blackcatinformatics.ca/logic/reflexiveProperty|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the property with this characteristic and test that a representative self-edge is entailed."
+msgstr "为属性标注此特征类型，并测试一条有代表性的自环边是否被蕴涵。"
+
+msgctxt "https://blackcatinformatics.ca/logic/onProperty|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach exactly one constrained property to the restriction before adding its restriction predicate."
+msgstr "在添加限制谓词之前，给限制恰好附加一个被约束的属性。"
+
+msgctxt "https://blackcatinformatics.ca/logic/someValuesFrom|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair it with logic:onProperty on the same restriction and name the required filler class or datarange."
+msgstr "在同一限制上与 logic:onProperty 配对，并指明所需的填充值类或数据范围。"
+
+msgctxt "https://blackcatinformatics.ca/logic/allValuesFrom|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair it with logic:onProperty and add an existential or minimum-cardinality condition separately when presence is required."
+msgstr "与 logic:onProperty 配对，并在要求存在时另行添加存在性或最小基数条件。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasValue|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair the concrete required value with logic:onProperty on the same restriction."
+msgstr "在同一限制上，把所需的具体值与 logic:onProperty 配对。"
+
+msgctxt "https://blackcatinformatics.ca/logic/minCardinality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair a non-negative integer with logic:onProperty; use logic:minQualifiedCardinality for a qualified count."
+msgstr "把非负整数与 logic:onProperty 配对；对限定计数使用 logic:minQualifiedCardinality。"
+
+msgctxt "https://blackcatinformatics.ca/logic/maxCardinality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair a non-negative integer with logic:onProperty; use logic:maxQualifiedCardinality for a qualified count."
+msgstr "把非负整数与 logic:onProperty 配对；对限定计数使用 logic:maxQualifiedCardinality。"
+
+msgctxt "https://blackcatinformatics.ca/logic/cardinality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair a non-negative integer with logic:onProperty; use logic:qualifiedCardinality when filler type matters."
+msgstr "把非负整数与 logic:onProperty 配对；当填充值类型重要时使用 logic:qualifiedCardinality。"
+
+msgctxt "https://blackcatinformatics.ca/logic/qualifiedCardinality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair the count with logic:onProperty and exactly one of logic:onClass or logic:onDataRange."
+msgstr "把计数与 logic:onProperty 配对，并恰好配以 logic:onClass 或 logic:onDataRange 之一。"
+
+msgctxt "https://blackcatinformatics.ca/logic/minQualifiedCardinality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair the lower bound with logic:onProperty and exactly one of logic:onClass or logic:onDataRange."
+msgstr "把下界与 logic:onProperty 配对，并恰好配以 logic:onClass 或 logic:onDataRange 之一。"
+
+msgctxt "https://blackcatinformatics.ca/logic/maxQualifiedCardinality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair the upper bound with logic:onProperty and exactly one of logic:onClass or logic:onDataRange."
+msgstr "把上界与 logic:onProperty 配对，并恰好配以 logic:onClass 或 logic:onDataRange 之一。"
+
+msgctxt "https://blackcatinformatics.ca/logic/onDataRange|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one datarange beside a qualified-cardinality predicate and logic:onProperty."
+msgstr "在限定基数谓词和 logic:onProperty 旁附加一个数据范围。"
+
+msgctxt "https://blackcatinformatics.ca/logic/oneOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one well-formed RDF list whose member kind matches the class or datarange enumeration."
+msgstr "附加一个良构的 RDF 列表，其成员种类与类或数据范围的枚举相匹配。"
+
+msgctxt "https://blackcatinformatics.ca/logic/onDatatype|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach exactly one base datatype and pair it with a logic:withRestrictions facet list."
+msgstr "恰好附加一个基础数据类型，并与 logic:withRestrictions 分面列表配对。"
+
+msgctxt "https://blackcatinformatics.ca/logic/withRestrictions|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one RDF list of datatype-facet records beside exactly one logic:onDatatype value."
+msgstr "在恰好一个 logic:onDatatype 值旁附加一个由数据类型分面记录组成的 RDF 列表。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Class|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the resource with logic:Class before asserting its subclass, equivalence, or restriction axioms."
+msgstr "在断言其子类、等价或限制公理之前，先用 logic:Class 为资源标注类型。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ObjectProperty|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the relation with logic:ObjectProperty before adding its domain, range, or characteristics."
+msgstr "在添加其定义域、值域或特征之前，先用 logic:ObjectProperty 为关系标注类型。"
+
+msgctxt "https://blackcatinformatics.ca/logic/DatatypeProperty|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the relation with logic:DatatypeProperty and constrain its literal range separately."
+msgstr "用 logic:DatatypeProperty 为关系标注类型，并另行约束其字面量值域。"
+
+msgctxt "https://blackcatinformatics.ca/logic/AnnotationProperty|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the documentation relation with logic:AnnotationProperty so consumers treat its triples as annotations."
+msgstr "用 logic:AnnotationProperty 为文档关系标注类型，使消费者把其三元组当作注释处理。"
+
+msgctxt "https://blackcatinformatics.ca/logic/NamedIndividual|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the individual with logic:NamedIndividual in addition to its domain classes."
+msgstr "除其领域类之外，再用 logic:NamedIndividual 为个体标注类型。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Ontology|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the header resource with logic:Ontology and attach its logic:imports and logic:versionInfo metadata."
+msgstr "用 logic:Ontology 为头部资源标注类型，并附加其 logic:imports 和 logic:versionInfo 元数据。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Thing|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference logic:Thing where a restriction needs the universal class as its qualifier."
+msgstr "当限制需要以全称类作为限定词时，引用 logic:Thing。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Nothing|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Equate the unsatisfiable class expression with logic:Nothing when emptiness is an ontological commitment."
+msgstr "当空性是一项本体承诺时，使不可满足的类表达式与 logic:Nothing 等价。"
+
+msgctxt "https://blackcatinformatics.ca/logic/unionOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one RDF list of the class expressions that compose the union."
+msgstr "附加一个由构成该并集的类表达式组成的 RDF 列表。"
+
+msgctxt "https://blackcatinformatics.ca/logic/intersectionOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one RDF list of the class expressions that compose the intersection."
+msgstr "附加一个由构成该交集的类表达式组成的 RDF 列表。"
+
+msgctxt "https://blackcatinformatics.ca/logic/disjointUnionOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one RDF list of the partition classes after confirming they are disjoint and exhaustive."
+msgstr "在确认各分区类互斥且穷尽之后，附加它们的 RDF 列表。"
+
+msgctxt "https://blackcatinformatics.ca/logic/sameAs|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Relate the coreferent IRIs after a competency case confirms their assertions may be merged."
+msgstr "在能力用例确认其断言可以合并之后，关联这些指称同一对象的 IRI。"
+
+msgctxt "https://blackcatinformatics.ca/logic/differentFrom|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Relate the two individuals to forbid their identification."
+msgstr "关联两个个体，以禁止将它们等同。"
+
+msgctxt "https://blackcatinformatics.ca/logic/propertyChainAxiom|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach the ordered RDF list of chained properties to the entailed head property."
+msgstr "把有序的链式属性 RDF 列表附加到被蕴涵的头部属性上。"
+
+msgctxt "https://blackcatinformatics.ca/logic/propertyDisjointWith|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Relate the two properties after a negative competency case confirms the overlap is contradictory."
+msgstr "在负向能力用例确认重叠自相矛盾之后，关联这两个属性。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasKey|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach the RDF list of identifying properties to the class whose instances they key."
+msgstr "把标识属性的 RDF 列表附加到以它们为键的实例所属的类上。"
+
+msgctxt "https://blackcatinformatics.ca/logic/members|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one RDF list of the mutually disjoint classes or properties to the axiom resource."
+msgstr "把由互斥类或互斥属性组成的 RDF 列表附加到公理资源上。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasSelf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair a boolean value with logic:onProperty on the same restriction."
+msgstr "在同一限制上，把布尔值与 logic:onProperty 配对。"
+
+msgctxt "https://blackcatinformatics.ca/logic/AllDisjointClasses|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the axiom resource and attach the disjoint classes through logic:members."
+msgstr "为公理资源标注类型，并通过 logic:members 附加互斥类。"
+
+msgctxt "https://blackcatinformatics.ca/logic/AllDisjointProperties|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the axiom resource and attach the disjoint properties through logic:members."
+msgstr "为公理资源标注类型，并通过 logic:members 附加互斥属性。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Axiom|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the reifier with logic:Axiom and attach its annotations to it."
+msgstr "用 logic:Axiom 为具体化器标注类型，并向其附加注释。"
+
+msgctxt "https://blackcatinformatics.ca/logic/deprecated|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach a boolean deprecation flag to the term being retired."
+msgstr "给被淘汰的术语附加布尔型弃用标志。"
+
+msgctxt "https://blackcatinformatics.ca/logic/versionInfo|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one version string to the ontology header or annotated term."
+msgstr "给本体头部或被注释的术语附加一个版本字符串。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ExistentialChaseDemonstrand|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Seed at least two named individuals of this class with NO asserted logic:demonstratesChaseWitness edge and run the native existential chase; observe that it invents one distinct gmeow:InventedWitness (Skolem null) per instance to satisfy the ∃demonstratesChaseWitness.ChaseWitnessLeaf obligation, each recorded in the reasoned graph and its diagnostics projection."
+msgstr "为此类预置至少两个具名个体，且不断言 logic:demonstratesChaseWitness 边，然后运行原生存在性 chase；观察它为每个实例生成一个不同的 gmeow:InventedWitness（斯科伦空值）以满足 ∃demonstratesChaseWitness.ChaseWitnessLeaf 义务，每一个都记录在推理图及其诊断投影中。"
+
+msgctxt "https://blackcatinformatics.ca/logic/demonstratesChaseWitness|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Leave it UNasserted on the seeded demonstrand individuals and let the native existential chase materialize it against a freshly invented Skolem witness; read the reasoned edge to walk from a demonstrand to the gmeow:InventedWitness the chase minted for it."
+msgstr "在预置的演示个体上保持不断言，并让原生存在性 chase 对着新生成的斯科伦见证将其物化；读取被推理出的边，即可从某个演示个体走到 chase 为其生成的 gmeow:InventedWitness。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ChaseWitnessLeaf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Use it only as the plain target type of the demonstrator's existential obligation; keep it a sink — no subclass axioms, no disjointness — so the chase-invented witness typed into it stays inert."
+msgstr "仅将其用作演示体存在性义务的普通目标类型；使其保持为汇点——没有子类公理，也没有互斥——使 chase 生成并被标注为此类型的见证保持惰性。"
+
+msgctxt "https://blackcatinformatics.ca/logic/receiptOfPreparationFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert the characteristic through logic:characterizes and logic:characteristicSort; retain each receipt's source and enactment context when deciding which completion it evidences."
+msgstr "通过 logic:characterizes 和 logic:characteristicSort 断言该特征；保留每个回执的来源和实施上下文，以便判断它证明的是哪一次完成。"
+
+msgctxt "https://blackcatinformatics.ca/logic/lawGovernsAxisFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry the functional characteristic on logic:lawGovernsAxis and preserve the governing law's scope and version when interpreting transitions and certificate evidence."
+msgstr "在 logic:lawGovernsAxis 上携带函数性特征，并在解释转移和证书证据时保留所约束定律的范围与版本。"
+
+msgctxt "https://blackcatinformatics.ca/logic/lensGovernsFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the characteristic to logic:lensGoverns, keep each lens's law evidence separately identified, and name the selected lens when interpreting a revision or restore."
+msgstr "把该特征绑定到 logic:lensGoverns，使每个透镜的定律证据保持单独标识，并在解释修订或恢复时指明所选的透镜。"

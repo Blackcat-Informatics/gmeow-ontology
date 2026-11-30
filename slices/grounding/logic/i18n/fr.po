@@ -28698,3 +28698,1943 @@ msgstr "Ne pas en inférer une loi par axe, un accord entre versions de loi, ni 
 msgctxt "https://blackcatinformatics.ca/logic/lensGovernsFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid using a shared plan to merge lens identities, choose a lens, or substitute one lens's revision and restore results for another's."
 msgstr "Ne pas utiliser un plan partagé pour fusionner des identités de lentille, choisir une lentille, ou substituer la révision et les résultats de restauration d’une lentille à ceux d’une autre."
+
+msgctxt "https://blackcatinformatics.ca/logic/ConversionTarget|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the legal target dialect, emit only constructs admitted by it, and carry every rejected source construct as typed residue with a preservation judgment."
+msgstr "Nommer le dialecte cible légal, n’émettre que les constructions qu’il admet, et porter chaque construction source rejetée comme résidu typé avec un jugement de préservation."
+
+msgctxt "https://blackcatinformatics.ca/logic/Relator|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Subclass logic:Relator for every reified relationship kind (gmeow:Agreement, gmeow:Membership, …) and bind each relatum through logic:mediates so a concrete instance reaches at least two distinct entities, either via two distinct mediation roles or via a single non-functional role that reaches two or more on its own."
+msgstr "Sous-classer logic:Relator pour chaque genre de relation réifiée (gmeow:Agreement, gmeow:Membership, …) et lier chaque relatum par logic:mediates de sorte qu’une instance concrète atteigne au moins deux entités distinctes, soit par deux rôles de médiation distincts, soit par un seul rôle non fonctionnel qui en atteint à lui seul deux ou plus."
+
+msgctxt "https://blackcatinformatics.ca/logic/refinesGoal|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Keep the refinement acyclic, so a goal hierarchy has a top."
+msgstr "Garder le raffinement acyclique, afin qu’une hiérarchie de buts ait un sommet."
+
+msgctxt "https://blackcatinformatics.ca/logic/asymmetricProperty|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare a separate owning-slice characteristic record for asymmetry and retain it in canonical reasoning even when an external projection cannot express the combination."
+msgstr "Déclarer un enregistrement de caractéristique distinct dans la tranche propriétaire pour l’asymétrie, et le conserver dans le raisonnement canonique même lorsqu’une projection externe ne peut exprimer la combinaison."
+
+msgctxt "https://blackcatinformatics.ca/logic/irreflexiveProperty|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach this sort to the property through its owning-slice characteristic record, then state any independent transitivity or asymmetry characteristic separately."
+msgstr "Rattacher cette sorte à la propriété par son enregistrement de caractéristique de la tranche propriétaire, puis énoncer séparément toute caractéristique indépendante de transitivité ou d’asymétrie."
+
+msgctxt "https://blackcatinformatics.ca/logic/transitiveProperty|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Author an owning-slice characteristic record naming the relation and this sort, and distinguish any additional asymmetry or irreflexivity obligations."
+msgstr "Rédiger un enregistrement de caractéristique de la tranche propriétaire nommant la relation et cette sorte, et distinguer toute obligation supplémentaire d’asymétrie ou d’irréflexivité."
+
+msgctxt "https://blackcatinformatics.ca/logic/symmetricProperty|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the relation in an owning-slice characteristic record with this sort and review the target projection's loss before relying on reverse-edge entailments outside the canonical model."
+msgstr "Nommer la relation dans un enregistrement de caractéristique de la tranche propriétaire avec cette sorte, et examiner la perte de la projection cible avant de s’appuyer sur les entailments d’arête inverse hors du modèle canonique."
+
+msgctxt "https://blackcatinformatics.ca/logic/functionalProperty|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Author the functional characteristic through the property's owning-slice record; state any required presence or explicit target distinction independently."
+msgstr "Rédiger la caractéristique fonctionnelle par l’enregistrement de la tranche propriétaire de la propriété ; énoncer indépendamment toute présence requise ou distinction explicite des cibles."
+
+msgctxt "https://blackcatinformatics.ca/logic/PropertyCharacteristicAssertion|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Supply the characterized property, one supported characteristic sort and a formalizes link; keep semantic annotations on the property and derive external views from the record."
+msgstr "Fournir la propriété caractérisée, une sorte de caractéristique prise en charge et un lien formalizes ; garder les annotations sémantiques sur la propriété et dériver les vues externes de l’enregistrement."
+
+msgctxt "https://blackcatinformatics.ca/logic/characterizes|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Place the governed property IRI on the assertion record and pair it with characteristicSort on that same record; preserve the formalizes link to the property's semantic description."
+msgstr "Placer l’IRI de la propriété gouvernée sur l’enregistrement d’assertion et l’apparier avec characteristicSort sur ce même enregistrement ; préserver le lien formalizes vers la description sémantique de la propriété."
+
+msgctxt "https://blackcatinformatics.ca/logic/characteristicSort|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point to the canonical characteristic marker on the same record that characterizes the property; use separate records when asserting independent characteristics."
+msgstr "Pointer vers le marqueur de caractéristique canonique sur le même enregistrement que celui qui caractérise la propriété ; utiliser des enregistrements séparés pour affirmer des caractéristiques indépendantes."
+
+msgctxt "https://blackcatinformatics.ca/logic/overAccessibilityFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read together with logic:characteristicSort: the pair (logic:characterizes logic:overAccessibility, logic:characteristicSort logic:functionalProperty) is the whole obligation, and the OWL grounding view projects the matching characteristic from it."
+msgstr "Lire avec logic:characteristicSort : la paire (logic:characterizes logic:overAccessibility, logic:characteristicSort logic:functionalProperty) est toute l’obligation, et la vue de fondement OWL en projette la caractéristique correspondante."
+
+msgctxt "https://blackcatinformatics.ca/logic/candidateExtractionProvenance|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Keep every source literal with its supplied language and direction; retain plain strings when no language was stated and established provenance links separately."
+msgstr "Conserver chaque littéral source avec sa langue et sa direction fournies ; garder les chaînes simples lorsqu’aucune langue n’a été indiquée et relier séparément la provenance établie."
+
+msgctxt "https://blackcatinformatics.ca/logic/candidateScope|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Keep all original scope descriptions and any supplied language and direction; preserve a native producer's plain formula identity string unchanged."
+msgstr "Conserver toutes les descriptions de portée d’origine ainsi que toute langue et direction fournies ; préserver telle quelle la chaîne d’identité de formule simple d’un producteur natif."
+
+msgctxt "https://blackcatinformatics.ca/logic/GroundingCorrespondence|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name one grounding source and one external target, then declare the morphism class, morphism kind, and preservation kind explicitly."
+msgstr "Nommer une source de fondement et une cible externe, puis déclarer explicitement la classe de morphisme, le genre de morphisme et le genre de préservation."
+
+msgctxt "https://blackcatinformatics.ca/logic/sourceEndpoint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach exactly one source endpoint to the correspondence and pair it with one logic:targetEndpoint."
+msgstr "Attacher exactement une extrémité source à la correspondance et l’apparier avec une logic:targetEndpoint."
+
+msgctxt "https://blackcatinformatics.ca/logic/targetEndpoint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach exactly one target endpoint and record any loss or commitment shift on the same correspondence."
+msgstr "Attacher exactement une extrémité cible et consigner toute perte ou tout déplacement d’engagement sur la même correspondance."
+
+msgctxt "https://blackcatinformatics.ca/logic/TransitionJournal|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one per logic:Enactment, append a logic:JournalEntry per committed transition, and carry the current head on logic:journalHead."
+msgstr "En créer un par logic:Enactment, ajouter une logic:JournalEntry par transition validée, et porter la tête courante sur logic:journalHead."
+
+msgctxt "https://blackcatinformatics.ca/logic/JournalEntry|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Append one per commit; never mutate a landed entry; verify logic:journalPrevHead against the current head before accepting a submission."
+msgstr "En ajouter une par validation ; ne jamais modifier une entrée déjà publiée ; vérifier logic:journalPrevHead par rapport à la tête courante avant d’accepter une soumission."
+
+msgctxt "https://blackcatinformatics.ca/logic/journalPrevHead|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "It must equal the predecessor entry's newHead; the chain-integrity law checks exactly that."
+msgstr "Elle doit égaler le newHead de l’entrée prédécesseur ; la loi d’intégrité de chaîne vérifie exactement cela."
+
+msgctxt "https://blackcatinformatics.ca/logic/journalNewHead|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair with prevHead so each entry names both of its ends."
+msgstr "Apparier avec prevHead afin que chaque entrée nomme ses deux extrémités."
+
+msgctxt "https://blackcatinformatics.ca/logic/journalDeltaIdentity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Address the delta's content, not the time it was written, so a replayed change is recognisable as the same change."
+msgstr "Adresser le contenu du delta et non le moment où il a été écrit, de sorte qu’un changement rejoué soit reconnaissable comme le même changement."
+
+msgctxt "https://blackcatinformatics.ca/logic/journalOutcomeTag|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Keep the tag short and stable — it is a marker for scanning a chain, not the outcome itself."
+msgstr "Garder l’étiquette courte et stable — c’est un marqueur pour parcourir une chaîne, non le résultat lui-même."
+
+msgctxt "https://blackcatinformatics.ca/logic/journalHead|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Advance the head only by appending an entry whose prevHead equals it."
+msgstr "Ne faire avancer la tête qu’en ajoutant une entrée dont le prevHead lui est égal."
+
+msgctxt "https://blackcatinformatics.ca/logic/SnapshotDelta|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind logic:deltaAddition and logic:deltaSuppression, then content-address the pair; carry the address as the applying entry's logic:journalDeltaIdentity."
+msgstr "Lier logic:deltaAddition et logic:deltaSuppression, puis adresser la paire par son contenu ; porter l’adresse comme logic:journalDeltaIdentity de l’entrée qui l’applique."
+
+msgctxt "https://blackcatinformatics.ca/logic/deltaAddition|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair it with logic:deltaSuppression so a reader can reconstruct the derived generation from the base plus the two lists alone."
+msgstr "L’apparier avec logic:deltaSuppression afin qu’un lecteur puisse reconstruire la génération dérivée à partir de la base et des deux seules listes."
+
+msgctxt "https://blackcatinformatics.ca/logic/deltaSuppression|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record the suppression rather than editing the base, so the earlier generation stays reproducible exactly as it was enacted."
+msgstr "Consigner la suppression plutôt que de modifier la base, afin que la génération antérieure reste reproductible exactement telle qu’elle a été mise en œuvre."
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Exactly one plan per version, so every version of a process is reachable from the process."
+msgstr "Exactement un plan par version, afin que chaque version d’un processus soit atteignable depuis le processus."
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionDigest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Address the version's bytes, so revising it in place becomes detectable rather than silent."
+msgstr "Adresser les octets de la version, afin que sa révision sur place devienne détectable plutôt que silencieuse."
+
+msgctxt "https://blackcatinformatics.ca/logic/InputSnapshot|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Content-address the closed input set, bind logic:snapshotDigest, and name it from the enactment via logic:enactmentInputSnapshot."
+msgstr "Adresser par son contenu l’ensemble d’entrées clos, lier logic:snapshotDigest, et le nommer depuis l’exécution effective via logic:enactmentInputSnapshot."
+
+msgctxt "https://blackcatinformatics.ca/logic/snapshotDigest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Address the closed content, so 'what changed since last time' is derivable rather than guessed."
+msgstr "Adresser le contenu clos, afin que « ce qui a changé depuis la dernière fois » soit dérivable plutôt que deviné."
+
+msgctxt "https://blackcatinformatics.ca/logic/Enactment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind exactly one logic:enactsPrescriptionVersion and one logic:enactmentInputSnapshot, attach a logic:TransitionJournal, and record progress as journal entries and checkpoints."
+msgstr "Lier exactement un logic:enactsPrescriptionVersion et un logic:enactmentInputSnapshot, attacher un logic:TransitionJournal, et consigner la progression sous forme d’entrées de journal et de points de reprise."
+
+msgctxt "https://blackcatinformatics.ca/logic/enactsPrescriptionVersion|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pin at start and never move it — the cluster's active-version pointer moves independently, which is what stops a mid-flight revision rewriting this run."
+msgstr "Épingler au démarrage et ne jamais le déplacer — le pointeur de version active de la grappe bouge indépendamment, ce qui empêche une révision en cours de vol de réécrire cette exécution."
+
+msgctxt "https://blackcatinformatics.ca/logic/enactmentInputSnapshot|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind exactly one snapshot; together with the version pin it is what makes the occurrence reproducible."
+msgstr "Lier exactement un instantané ; avec l’épinglage de version, c’est ce qui rend l’occurrence reproductible."
+
+msgctxt "https://blackcatinformatics.ca/logic/enactmentJournal|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "One journal per enactment, from which durability, idempotency and no-blind-retry all follow."
+msgstr "Un journal par exécution effective, d’où découlent la durabilité, l’idempotence et l’absence de nouvelle tentative aveugle."
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentCohort|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind logic:cohortMember per enactment; carry the shared generation on the members' own logic:enactmentInputSnapshot rather than on the cohort."
+msgstr "Lier logic:cohortMember par exécution effective ; porter la génération partagée sur le logic:enactmentInputSnapshot propre des membres plutôt que sur la cohorte."
+
+msgctxt "https://blackcatinformatics.ca/logic/cohortMember|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Membership is by shared version and schedule, not by convenience grouping."
+msgstr "L’appartenance se fait par version et calendrier partagés, non par regroupement de commodité."
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentCheckpoint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind all seven axis digests plus the folded logic:checkpointDescriptorHash and the logic:journalHead; on restore, check integrity, re-materialize, gate on identity, then gate on data generation, in that order."
+msgstr "Lier les sept empreintes d’axes ainsi que le logic:checkpointDescriptorHash replié et le logic:journalHead ; à la restauration, vérifier l’intégrité, re-matérialiser, filtrer sur l’identité, puis sur la génération des données, dans cet ordre."
+
+msgctxt "https://blackcatinformatics.ca/logic/StepCheckpoint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind logic:checkpointOfStep alongside the seven axis digests, and restore it only within the enactment whose journal head it names."
+msgstr "Lier logic:checkpointOfStep en plus des sept empreintes d’axes, et ne le restaurer qu’au sein de l’exécution effective dont il nomme la tête de journal."
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointDescriptorHash|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Compute it over the same seven axes in the same order every time, or two runs of the same state will disagree."
+msgstr "Le calculer sur les mêmes sept axes, dans le même ordre, à chaque fois, faute de quoi deux exécutions du même état divergeront."
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointDataDigest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Digest the asserted quads as the run saw them, before any view or projection is applied."
+msgstr "Calculer l’empreinte des quadruplets affirmés tels que l’exécution les a vus, avant l’application de toute vue ou projection."
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointRulesDigest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Digest every rule in force at checkpoint time, firing or not."
+msgstr "Calculer l’empreinte de chaque règle en vigueur au moment du point de reprise, qu’elle se déclenche ou non."
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointSliceDigest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Digest the whole loaded slice inventory, including versions."
+msgstr "Calculer l’empreinte de l’inventaire complet des tranches chargées, versions comprises."
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointContractDigest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Digest the declared reasoning contract — profile, budget policy and completeness semantics together."
+msgstr "Calculer l’empreinte du contrat de raisonnement déclaré — profil, politique de budget et sémantique de complétude ensemble."
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointEngineDigest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Digest the engine's own source-content identity, which is what moves when its behaviour can move."
+msgstr "Calculer l’empreinte de l’identité de contenu source du moteur lui-même, ce qui bouge lorsque son comportement peut bouger."
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointAnnotationDigest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Digest the annotation semantics in force, not merely the annotations present."
+msgstr "Calculer l’empreinte de la sémantique d’annotation en vigueur, et non simplement des annotations présentes."
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointFragmentDigest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Digest the declared decidable fragment, so a completeness claim is only reused where it still holds."
+msgstr "Calculer l’empreinte du fragment décidable déclaré, afin qu’une affirmation de complétude ne soit réutilisée que là où elle tient encore."
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointOfEnactment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Exactly one enactment per checkpoint; a checkpoint spanning two occurrences would restore neither."
+msgstr "Exactement une exécution effective par point de reprise ; un point de reprise couvrant deux occurrences n’en restaurerait aucune."
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointOfStep|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry the same seven identity axes as an enactment checkpoint — a step result reused under changed rules is the same defect at smaller scale."
+msgstr "Porter les mêmes sept axes d’identité qu’un point de reprise d’exécution effective — un résultat d’étape réutilisé sous des règles modifiées est le même défaut à plus petite échelle."
+
+msgctxt "https://blackcatinformatics.ca/logic/ContinuationKind|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select exactly one member and supply that member's required bindings; the disjointness constraint rejects a record carrying two."
+msgstr "Choisir exactement un membre et fournir les liaisons requises de ce membre ; la contrainte de disjonction rejette un enregistrement qui en porte deux."
+
+msgctxt "https://blackcatinformatics.ca/logic/ContinuationResume|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the checkpoint with logic:restoresCheckpoint and let the four integrity faults be evaluated in order, so a refusal reports which gate stopped it rather than a bare failure."
+msgstr "Nommer le point de reprise avec logic:restoresCheckpoint et laisser évaluer les quatre fautes d’intégrité dans l’ordre, afin qu’un refus indique quelle porte l’a arrêté plutôt qu’un simple échec."
+
+msgctxt "https://blackcatinformatics.ca/logic/ContinuationRepeat|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint a fresh enactment, pin the new snapshot with logic:enactmentInputSnapshot, and record the continuation kind so the recurrence series reads as a sequence of comparable occurrences."
+msgstr "Créer une exécution effective neuve, épingler le nouvel instantané avec logic:enactmentInputSnapshot, et consigner le genre de continuation afin que la série de récurrence se lise comme une suite d’occurrences comparables."
+
+msgctxt "https://blackcatinformatics.ca/logic/ContinuationRevise|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the new version with its own digest, link the predecessor with logic:supersededTerm, and leave in-flight enactments pinned to the version they started under."
+msgstr "Créer la nouvelle version avec sa propre empreinte, relier la précédente avec logic:supersededTerm, et laisser les exécutions effectives en cours épinglées à la version sous laquelle elles ont démarré."
+
+msgctxt "https://blackcatinformatics.ca/logic/continuationKind|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Resume continues a run, repeat mints a new one, revise supersedes the prescription — pick the one that matches the bindings present."
+msgstr "La reprise continue une exécution, la répétition en crée une nouvelle, la révision remplace la prescription — choisir celle qui correspond aux liaisons présentes."
+
+msgctxt "https://blackcatinformatics.ca/logic/PriorEnactmentRequirement|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the required prescription and the state its enactment must have reached; the frontier reads unmet requirements as a blocking reason."
+msgstr "Nommer la prescription requise et l’état que son exécution effective doit avoir atteint ; la frontière lit les exigences non satisfaites comme une raison de blocage."
+
+msgctxt "https://blackcatinformatics.ca/logic/requiredPriorPrescription|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair it with logic:requiredPriorState, so the requirement says both which plan and how far it had to get."
+msgstr "L’apparier avec logic:requiredPriorState, afin que l’exigence dise à la fois quel plan et jusqu’où il devait aller."
+
+msgctxt "https://blackcatinformatics.ca/logic/requiredPriorState|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Choose the weakest state that genuinely suffices, so the prerequisite gates on what matters rather than on how far someone happened to go."
+msgstr "Choisir l’état le plus faible qui suffise réellement, afin que le prérequis conditionne ce qui compte plutôt que la distance à laquelle quelqu’un s’est trouvé aller."
+
+msgctxt "https://blackcatinformatics.ca/logic/Deviation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the step departed from and the authorizing party; the review projection surfaces deviations alongside the steps they alter."
+msgstr "Lier l’étape dont on s’écarte et la partie qui autorise ; la projection de revue fait apparaître les écarts à côté des étapes qu’ils modifient."
+
+msgctxt "https://blackcatinformatics.ca/logic/deviationFromStep|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record the deviation against the step it departs from, so it is auditable alongside what it departed from."
+msgstr "Consigner l’écart sur l’étape dont il s’écarte, afin qu’il soit auditable à côté de ce dont il s’écarte."
+
+msgctxt "https://blackcatinformatics.ca/logic/PrescriptionKind|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one or more members through logic:prescriptionKind; extend the vocabulary with a new individual rather than a new class."
+msgstr "Attacher un ou plusieurs membres par logic:prescriptionKind ; étendre le vocabulaire par un nouvel individu plutôt que par une nouvelle classe."
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKind|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pick the closed value that matches how the plan is used, so consumers can filter without inspecting the body."
+msgstr "Choisir la valeur fermée qui correspond à l’usage du plan, afin que les consommateurs puissent filtrer sans inspecter le corps."
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindAgentFlow|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:prescriptionKind on the plan, so the frontier's approval axis can be read against an agent's dispatches rather than a person's."
+msgstr "Le poser avec logic:prescriptionKind sur le plan, afin que l’axe d’approbation de la frontière se lise par rapport aux envois d’un agent plutôt qu’à ceux d’une personne."
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindBusinessProcess|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:prescriptionKind and expect the approval axis to carry real commitments at the named steps."
+msgstr "Le poser avec logic:prescriptionKind et s’attendre à ce que l’axe d’approbation porte de vrais engagements aux étapes nommées."
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindCiBuild|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:prescriptionKind and treat publication steps as external effects with their own receipts rather than as internal work."
+msgstr "Le poser avec logic:prescriptionKind et traiter les étapes de publication comme des effets externes avec leurs propres accusés, plutôt que comme du travail interne."
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindDataPipeline|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:prescriptionKind and pin the input snapshot, so a repeat over the same generation is genuinely comparable."
+msgstr "Le poser avec logic:prescriptionKind et épingler l’instantané d’entrée, afin qu’une répétition sur la même génération soit réellement comparable."
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindIngestion|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:prescriptionKind and keep the unresolved-claim record as a first-class output rather than a log line."
+msgstr "Le poser avec logic:prescriptionKind et garder l’enregistrement des revendications non résolues comme sortie de premier rang plutôt que comme ligne de journal."
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindLabProtocol|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:prescriptionKind and record every deviation, since deviation is what determines admissibility rather than merely quality."
+msgstr "Le poser avec logic:prescriptionKind et consigner chaque écart, puisque l’écart détermine l’admissibilité plutôt que simplement la qualité."
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindRecipe|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:prescriptionKind and model substitutions as ordinary alternatives rather than as recorded deviations."
+msgstr "Le poser avec logic:prescriptionKind et modéliser les substitutions comme des alternatives ordinaires plutôt que comme des écarts consignés."
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindResearchPlan|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:prescriptionKind and expect goal evaluation to stay open across successful occurrences."
+msgstr "Le poser avec logic:prescriptionKind et s’attendre à ce que l’évaluation du but reste ouverte au fil des occurrences réussies."
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindCurriculum|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:prescriptionKind and express prerequisites as prior-enactment requirements, so attainment rather than sequence gates progression."
+msgstr "Le poser avec logic:prescriptionKind et exprimer les prérequis comme des exigences d’exécution effective antérieure, afin que ce soit l’acquisition et non la séquence qui conditionne la progression."
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindControlPlan|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:prescriptionKind and pair the plan with a maintenance goal, so completion and goal satisfaction stay visibly separate."
+msgstr "Le poser avec logic:prescriptionKind et apparier le plan avec un but de maintenance, afin que l’achèvement et la satisfaction du but restent visiblement séparés."
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindOrganizationalGuide|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:prescriptionKind and let processes cite it as their governing norm rather than enacting the guide directly."
+msgstr "Le poser avec logic:prescriptionKind et laisser les processus le citer comme norme gouvernante plutôt que de mettre le guide en œuvre directement."
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindRepeatableGuide|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:prescriptionKind and expect a recurrence series of comparable occurrences rather than a single closing run."
+msgstr "Le poser avec logic:prescriptionKind et s’attendre à une série de récurrence d’occurrences comparables plutôt qu’à une unique exécution de clôture."
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentState|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach exactly one member; transitions are governed by the axis transition law rather than by free assignment."
+msgstr "Attacher exactement un membre ; les transitions sont régies par la loi de transition d’axe et non par une affectation libre."
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentPending|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pin logic:enactsPrescriptionVersion and logic:enactmentInputSnapshot at creation, so the pending state already carries everything a later comparison needs."
+msgstr "Épingler logic:enactsPrescriptionVersion et logic:enactmentInputSnapshot à la création, afin que l’état en attente porte déjà tout ce dont une comparaison ultérieure a besoin."
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentRunning|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:enactmentState and pair every operator view of it with logic:hasFrontierEntry, so running is always reported together with what can actually be done next."
+msgstr "Le poser avec logic:enactmentState et apparier chaque vue d’opérateur avec logic:hasFrontierEntry, afin que « en cours » soit toujours rapporté avec ce qui peut réellement être fait ensuite."
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentPaused|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Take the checkpoint first and link it with logic:checkpointOfEnactment, so the paused state always has a restorable point behind it rather than a promise of one."
+msgstr "Prendre d’abord le point de reprise et le relier avec logic:checkpointOfEnactment, afin que l’état en pause ait toujours un point restaurable derrière lui plutôt qu’une promesse."
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentCompleted|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:enactmentState and evaluate the goal separately with logic:goalEvaluationStatus, so a completed occurrence of an unmet goal reads correctly."
+msgstr "Le poser avec logic:enactmentState et évaluer le but séparément avec logic:goalEvaluationStatus, afin qu’une occurrence achevée d’un but non atteint se lise correctement."
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentCancelled|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:enactmentState and read the frontier afterwards, since cancellation with in-flight effects carries its own label and its own remaining obligations."
+msgstr "Le poser avec logic:enactmentState et lire la frontière ensuite, puisque l’annulation avec effets en vol porte sa propre étiquette et ses propres obligations restantes."
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentFailed|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Derive it from an empty actionable frontier plus a terminally failed step, so the state is a consequence of the frontier rather than a parallel assertion about it."
+msgstr "La dériver d’une frontière actionnable vide plus une étape définitivement échouée, afin que l’état soit une conséquence de la frontière plutôt qu’une affirmation parallèle à son sujet."
+
+msgctxt "https://blackcatinformatics.ca/logic/enactmentState|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Exactly one value from the enactment-state class."
+msgstr "Exactement une valeur de la classe des états d’exécution effective."
+
+msgctxt "https://blackcatinformatics.ca/logic/StepState|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach exactly one member per step per enactment."
+msgstr "Attacher exactement un membre par étape et par exécution effective."
+
+msgctxt "https://blackcatinformatics.ca/logic/StepPending|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:stepState at enactment start, and let precondition evaluation move it to ready or produce a blocked frontier entry."
+msgstr "Le poser avec logic:stepState au démarrage de l’exécution effective, et laisser l’évaluation des préconditions le faire passer à prêt ou produire une entrée de frontière bloquée."
+
+msgctxt "https://blackcatinformatics.ca/logic/StepReady|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:stepState and let the frontier combine it with the approval and effect axes before anything is dispatched."
+msgstr "Le poser avec logic:stepState et laisser la frontière le combiner avec les axes d’approbation et d’effet avant tout envoi."
+
+msgctxt "https://blackcatinformatics.ca/logic/StepRunning|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:stepState at the start of work and move it to waiting the moment the step blocks on something outside the enactment."
+msgstr "Le poser avec logic:stepState au début du travail et le passer à « en attente de signal » dès que l’étape se bloque sur quelque chose hors de l’exécution effective."
+
+msgctxt "https://blackcatinformatics.ca/logic/StepWaiting|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:stepState and name the awaited signal, so a resume can be triggered by the arrival rather than by a timer."
+msgstr "Le poser avec logic:stepState et nommer le signal attendu, afin qu’une reprise puisse être déclenchée par l’arrivée plutôt que par une minuterie."
+
+msgctxt "https://blackcatinformatics.ca/logic/StepCompleted|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:stepState, and report it alongside the effect position so a reader never mistakes a finished step for a settled effect."
+msgstr "Le poser avec logic:stepState, et le rapporter avec la position de l’effet afin qu’un lecteur ne prenne jamais une étape terminée pour un effet réglé."
+
+msgctxt "https://blackcatinformatics.ca/logic/StepSkipped|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:stepState together with logic:skipReason, so skips can be counted by cause across a recurrence series."
+msgstr "Le poser avec logic:stepState avec logic:skipReason, afin que les sauts puissent être comptés par cause sur une série de récurrence."
+
+msgctxt "https://blackcatinformatics.ca/logic/StepCancelled|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:stepState and check the effect protocol positions afterwards, since an in-flight effect survives the cancellation and still owes reconciliation."
+msgstr "Le poser avec logic:stepState puis vérifier les positions du protocole d’effet, car un effet en vol survit à l’annulation et doit encore une réconciliation."
+
+msgctxt "https://blackcatinformatics.ca/logic/StepFailed|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:stepState only once the frontier offers the step no remaining move, so failure follows from exhausted options rather than from an error message."
+msgstr "Ne le poser avec logic:stepState que lorsque la frontière n’offre plus aucune action à l’étape, afin que l’échec découle d’options épuisées plutôt que d’un message d’erreur."
+
+msgctxt "https://blackcatinformatics.ca/logic/stepState|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it on the occurrence and read dispatch readiness from the frontier, which combines this axis with approval and effect."
+msgstr "L’enregistrer sur l’occurrence et lire la disponibilité à l’envoi depuis la frontière, qui combine cet axe avec l’approbation et l’effet."
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalState|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach exactly one member; a commitment moves null to created to detached, then to exactly one of the four terminal positions."
+msgstr "Attacher exactement un membre ; un engagement passe de nul à créé, à détaché, puis à exactement l’une des quatre positions terminales."
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalNull|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:approvalState on the record whose approval axis is genuinely vacuous, so the frontier can label the step ready-authorized without inventing a commitment."
+msgstr "Le poser avec logic:approvalState sur l’enregistrement dont l’axe d’approbation est réellement vide, afin que la frontière puisse étiqueter l’étape « prête-autorisée » sans inventer d’engagement."
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalCreated|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:approvalState at issue time, and let the antecedent observation drive the move to logic:ApprovalDetached rather than editing the state by hand at dispatch."
+msgstr "Le poser avec logic:approvalState à l’émission, et laisser l’observation de l’antécédent piloter le passage à logic:ApprovalDetached plutôt que de modifier l’état à la main à l’envoi."
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalDetached|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:approvalState and check it against the four binding faults before dispatch, so a mismatch of run, digest, window or operator-policy is reported as the specific fault rather than as a bare refusal."
+msgstr "Le poser avec logic:approvalState et le confronter aux quatre fautes de liaison avant l’envoi, afin qu’une non-concordance d’exécution, d’empreinte, de fenêtre ou de politique d’opérateur soit rapportée comme la faute précise plutôt que comme un simple refus."
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalDischarged|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:approvalState from the receipt that records the authorized act, so the discharge is derived from evidence rather than asserted alongside it."
+msgstr "Le poser avec logic:approvalState à partir de l’accusé qui consigne l’acte autorisé, afin que la décharge soit dérivée de la preuve plutôt qu’affirmée à côté."
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalExpired|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Derive it from the commitment window and the attributed clock, and report the corresponding logic:FaultExpiredWindow on any dispatch that tried to use it, so the refusal names its reason."
+msgstr "La dériver de la fenêtre d’engagement et de l’horloge attribuée, et rapporter la logic:FaultExpiredWindow correspondante sur tout envoi qui a tenté de l’utiliser, afin que le refus nomme sa raison."
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalViolated|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Derive it from the commitment window, the attributed clock and the intent digest, and expect it to be read as a finding by the review projection rather than as a step outcome."
+msgstr "La dériver de la fenêtre d’engagement, de l’horloge attribuée et de l’empreinte d’intention, et s’attendre à ce que la projection de revue la lise comme une constatation plutôt que comme un résultat d’étape."
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalCancelled|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it through logic:approvalState on the commitment and leave the dispatch intent it covered intact: the intent stays recorded and unauthorized, which is what lets a later audit see that something was proposed and refused rather than never proposed."
+msgstr "La poser par logic:approvalState sur l’engagement et laisser intacte l’intention d’envoi qu’il couvrait : l’intention reste consignée et non autorisée, ce qui permet à un audit ultérieur de voir que quelque chose a été proposé puis refusé plutôt que jamais proposé."
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalReleased|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:approvalState and keep the intent it covered in the journal, so the record shows an authorized act that was deliberately not taken."
+msgstr "La poser avec logic:approvalState et garder l’intention qu’elle couvrait dans le journal, afin que l’enregistrement montre un acte autorisé délibérément non accompli."
+
+msgctxt "https://blackcatinformatics.ca/logic/approvalState|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "One value per approval; revocation, expiry and discharge are distinct terminal states."
+msgstr "Une valeur par approbation ; la révocation, l’expiration et la décharge sont des états terminaux distincts."
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectProtocolPosition|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach exactly one member and carry the epistemic reading separately on logic:effectKnowledge."
+msgstr "Attacher exactement un membre et porter la lecture épistémique séparément sur logic:effectKnowledge."
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectIntended|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record the intent with its digest before the call, and let the transition to attempted be written by the caller at the boundary, not inferred afterwards."
+msgstr "Consigner l’intention avec son empreinte avant l’appel, et laisser l’appelant écrire la transition vers « tenté » à la frontière plutôt que de l’inférer après coup."
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectAttempted|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record the attempt against its intent with logic:attemptOfIntent before the call, so an interrupted enactment can find the attempt and reconcile rather than guess."
+msgstr "Consigner la tentative contre son intention avec logic:attemptOfIntent avant l’appel, afin qu’une exécution effective interrompue puisse retrouver la tentative et réconcilier plutôt que deviner."
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectReceipted|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the receipt to its attempt with logic:receiptOfAttempt, and read commitment knowledge from the combination of receipt and ledger rather than from the receipt alone."
+msgstr "Lier l’accusé à sa tentative avec logic:receiptOfAttempt, et lire la connaissance de validation à partir de la combinaison de l’accusé et du registre plutôt que de l’accusé seul."
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectReconciling|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the probe at the attempt with logic:probesAttempt so the verdict, when it arrives, attaches to the exchange it actually investigated."
+msgstr "Pointer la sonde vers la tentative avec logic:probesAttempt, afin que le verdict, à son arrivée, se rattache à l’échange qu’elle a réellement examiné."
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectReconciled|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record the verdict with logic:reconciliationVerdict so the three outcomes committed, not committed and still unknown remain distinguishable downstream."
+msgstr "Consigner le verdict avec logic:reconciliationVerdict, afin que les trois issues « validé », « non validé » et « toujours inconnu » restent distinguables en aval."
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectCompensating|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point at the forward effect with logic:compensatesEffect, and let the compensation carry its own approval and receipt rather than inheriting the forward action's."
+msgstr "Pointer vers l’effet direct avec logic:compensatesEffect, et laisser la compensation porter sa propre approbation et son propre accusé plutôt que d’hériter de ceux de l’action directe."
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectCompensated|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach the compensation receipt with logic:compensationReceipt and keep it typed distinctly from the forward receipt it counteracts, since typing it as its forward receipt is itself a rejected pattern."
+msgstr "Attacher l’accusé de compensation avec logic:compensationReceipt et le garder typé distinctement de l’accusé direct qu’il contrecarre, car le typer comme son accusé direct est en soi un motif rejeté."
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectAbandoned|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:effectProtocolPosition and leave the unknown commitment knowledge in place, so the review projection surfaces an unresolved external state instead of a resolved one."
+msgstr "La poser avec logic:effectProtocolPosition et laisser en place la connaissance de validation inconnue, afin que la projection de revue fasse apparaître un état externe non résolu plutôt qu’un état résolu."
+
+msgctxt "https://blackcatinformatics.ca/logic/effectProtocolPosition|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "One position per effect record; the two axes move independently by design."
+msgstr "Une position par enregistrement d’effet ; les deux axes évoluent indépendamment par conception."
+
+msgctxt "https://blackcatinformatics.ca/logic/effectKnowledge|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Move only upward in the knowledge order as evidence arrives; a contradiction routes to adjudication rather than overwriting."
+msgstr "Ne monter que vers le haut dans l’ordre de connaissance à mesure que les preuves arrivent ; une contradiction est routée vers l’arbitrage plutôt qu’écrasée."
+
+msgctxt "https://blackcatinformatics.ca/logic/RecurrenceState|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach exactly one member to the schedule; a skipped occurrence is recorded on the occurrence, not by suspending the schedule."
+msgstr "Attacher exactement un membre au calendrier ; une occurrence sautée est consignée sur l’occurrence, et non en suspendant le calendrier."
+
+msgctxt "https://blackcatinformatics.ca/logic/RecurrenceScheduled|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:recurrenceState at definition time and let the first generation move it to active."
+msgstr "La poser avec logic:recurrenceState à la définition et laisser la première génération la faire passer à « active »."
+
+msgctxt "https://blackcatinformatics.ca/logic/RecurrenceActive|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:recurrenceState on the recurrence, and read occurrence health from the enactments it generated rather than from here."
+msgstr "La poser avec logic:recurrenceState sur la récurrence, et lire la santé des occurrences depuis les exécutions effectives qu’elle a générées plutôt que d’ici."
+
+msgctxt "https://blackcatinformatics.ca/logic/RecurrenceSkipped|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record the skip against the generation point so the series shows a gap with a reason rather than an unexplained absence."
+msgstr "Consigner le saut sur le point de génération, afin que la série montre une lacune assortie d’une raison plutôt qu’une absence inexpliquée."
+
+msgctxt "https://blackcatinformatics.ca/logic/RecurrenceSuspended|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:recurrenceState and leave in-flight occurrences to finish under their own enactment states."
+msgstr "La poser avec logic:recurrenceState et laisser les occurrences en vol s’achever sous leurs propres états d’exécution effective."
+
+msgctxt "https://blackcatinformatics.ca/logic/RecurrenceEnded|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it with logic:recurrenceState and leave the generated occurrences untouched, so historical runs stay queryable in their own right."
+msgstr "La poser avec logic:recurrenceState et laisser intactes les occurrences générées, afin que les exécutions historiques restent interrogeables pour elles-mêmes."
+
+msgctxt "https://blackcatinformatics.ca/logic/recurrenceState|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Keep the schedule and its occurrences as separate subjects, so a review can report generator health and occurrence health independently."
+msgstr "Garder le calendrier et ses occurrences comme sujets distincts, afin qu’une revue puisse rapporter indépendamment la santé du générateur et celle des occurrences."
+
+msgctxt "https://blackcatinformatics.ca/logic/knowledgePrecedes|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Author the full order explicitly between the information states, and let the monotonicity check read it rather than an enumeration."
+msgstr "Rédiger explicitement l’ordre complet entre les états d’information, et laisser le contrôle de monotonie le lire plutôt qu’une énumération."
+
+msgctxt "https://blackcatinformatics.ca/logic/AxisTransitionLaw|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind logic:lawGovernsAxis and carry the admitted relation as a logic:Formula through logic:lawAdmits."
+msgstr "Lier logic:lawGovernsAxis et porter la relation admise comme logic:Formula par logic:lawAdmits."
+
+msgctxt "https://blackcatinformatics.ca/logic/lawGovernsAxis|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the axis value class and retain the selected law's identity and version when interpreting its admitted transitions or certificate evidence."
+msgstr "Nommer la classe de valeurs de l’axe et conserver l’identité et la version de la loi choisie lors de l’interprétation de ses transitions admises ou de la preuve de son certificat."
+
+msgctxt "https://blackcatinformatics.ca/logic/lawAdmits|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Author the relation as a formula and let the deadlock and reachability certificates be derived from it rather than asserted beside it."
+msgstr "Rédiger la relation comme formule et laisser dériver les certificats d’absence d’interblocage et d’accessibilité plutôt que de les affirmer à côté."
+
+msgctxt "https://blackcatinformatics.ca/logic/LivenessCertificate|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit one per checked axis set, binding the three property flags; a false flag names the offending state."
+msgstr "En émettre un par ensemble d’axes vérifié, liant les trois indicateurs de propriété ; un indicateur faux nomme l’état fautif."
+
+msgctxt "https://blackcatinformatics.ca/logic/certifiesDeadlockFreedom|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Derive it from the laws and publish the stuck tuple alongside a false value, so an author can see which combination has no exit."
+msgstr "La dériver des lois et publier le n-uplet bloqué avec une valeur fausse, afin qu’un auteur voie quelle combinaison n’a pas d’issue."
+
+msgctxt "https://blackcatinformatics.ca/logic/certifiesReachability|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Derive it from the transition laws whenever an axis value is added, since a new value is exactly what most often introduces a trap."
+msgstr "La dériver des lois de transition chaque fois qu’une valeur d’axe est ajoutée, car une valeur nouvelle est précisément ce qui introduit le plus souvent un piège."
+
+msgctxt "https://blackcatinformatics.ca/logic/certifiesNoOrphanIntent|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Derive it over the whole journal and read a false value as a request for a sweep rather than for a schema fix."
+msgstr "La dériver sur tout le journal et lire une valeur fausse comme une demande de balayage plutôt que de correction de schéma."
+
+msgctxt "https://blackcatinformatics.ca/logic/DecompositionMethod|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind logic:methodDecomposes, logic:methodApplicability and logic:methodYields; version it like a prescription and supersede rather than edit."
+msgstr "Lier logic:methodDecomposes, logic:methodApplicability et logic:methodYields ; la versionner comme une prescription et la remplacer plutôt que la modifier."
+
+msgctxt "https://blackcatinformatics.ca/logic/methodDecomposes|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "One task per method; several methods may decompose the same task, and each is a genuine alternative."
+msgstr "Une tâche par méthode ; plusieurs méthodes peuvent décomposer la même tâche, et chacune est une véritable alternative."
+
+msgctxt "https://blackcatinformatics.ca/logic/methodApplicability|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State the condition so search can rule the method out rather than proposing it and failing later."
+msgstr "Énoncer la condition afin que la recherche puisse écarter la méthode plutôt que de la proposer et d’échouer plus tard."
+
+msgctxt "https://blackcatinformatics.ca/logic/methodYields|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give exactly one rdf:List in execution order, yielding at least one subtask; NAME the list cells whenever the decomposition must be pinned or content-addressed, because a pin cannot freeze a cell it cannot name."
+msgstr "Donner exactement une rdf:List dans l’ordre d’exécution, produisant au moins une sous-tâche ; NOMMER les cellules de la liste chaque fois que la décomposition doit être épinglée ou adressée par contenu, car un épinglage ne peut figer une cellule qu’il ne peut nommer."
+
+msgctxt "https://blackcatinformatics.ca/logic/methodDigest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Address the method's content, which is what lets a refinement be replayed."
+msgstr "Adresser le contenu de la méthode, ce qui permet de rejouer un raffinement."
+
+msgctxt "https://blackcatinformatics.ca/logic/RefinementEpisode|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the step, the served goal, the world snapshot and a resource policy; produce a closed candidate set and either a pin or a capability-gap proposal."
+msgstr "Lier l’étape, le but servi, l’instantané du monde et une politique de ressources ; produire un ensemble de candidats clos et soit un épinglage, soit une proposition d’écart de capacité."
+
+msgctxt "https://blackcatinformatics.ca/logic/refinesStep|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "One step per episode, so the decomposition is attributable to what it decomposed."
+msgstr "Une étape par épisode, afin que la décomposition soit attribuable à ce qu’elle a décomposé."
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementServesGoal|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the goal the candidates are compared against."
+msgstr "Lier le but contre lequel les candidats sont comparés."
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementWorldSnapshot|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the snapshot so a past decision stays interpretable against what was known then."
+msgstr "Lier l’instantané afin qu’une décision passée reste interprétable au regard de ce qui était connu alors."
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementBudget|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair the budget with the resulting completeness status, so a cut is reported rather than hidden."
+msgstr "Apparier le budget avec le statut de complétude qui en résulte, afin qu’une interruption soit rapportée plutôt que cachée."
+
+msgctxt "https://blackcatinformatics.ca/logic/RefinementCandidateSet|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind every applicable candidate and every rejection; carry the episode's completeness status alongside."
+msgstr "Lier chaque candidat applicable et chaque rejet ; porter à côté le statut de complétude de l’épisode."
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementCandidate|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "List every candidate considered, including rejected ones, so the choice is reviewable."
+msgstr "Lister chaque candidat considéré, rejetés compris, afin que le choix soit réexaminable."
+
+msgctxt "https://blackcatinformatics.ca/logic/candidateInstantiatesMethod|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind it as the search records each candidate; the pin-derivation rules join through it to reach logic:methodYields and logic:methodDigest."
+msgstr "Le lier au fur et à mesure que la recherche consigne chaque candidat ; les règles de dérivation d’épinglage joignent par lui pour atteindre logic:methodYields et logic:methodDigest."
+
+msgctxt "https://blackcatinformatics.ca/logic/producedCandidateSet|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it once per episode, alongside the episode's fragment, budget and world snapshot."
+msgstr "L’enregistrer une fois par épisode, à côté du fragment, du budget et de l’instantané du monde de l’épisode."
+
+msgctxt "https://blackcatinformatics.ca/logic/RejectionKind|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach exactly one member together with the witness that established it."
+msgstr "Attacher exactement un membre avec le témoin qui l’a établi."
+
+msgctxt "https://blackcatinformatics.ca/logic/RejectedPrecondition|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:rejectionKind against the snapshot it was judged in, so a re-run over a newer snapshot is a meaningful retry."
+msgstr "L’enregistrer avec logic:rejectionKind contre l’instantané dans lequel il a été jugé, afin qu’une nouvelle exécution sur un instantané plus récent soit une nouvelle tentative significative."
+
+msgctxt "https://blackcatinformatics.ca/logic/RejectedCapability|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:rejectionKind and name the gap with logic:proposalMissingCapability, so the search reports what would have to be acquired."
+msgstr "L’enregistrer avec logic:rejectionKind et nommer l’écart avec logic:proposalMissingCapability, afin que la recherche rapporte ce qu’il faudrait acquérir."
+
+msgctxt "https://blackcatinformatics.ca/logic/RejectedResource|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:rejectionKind and name the exhausted resource, so replenishment is an actionable remedy rather than a guess."
+msgstr "L’enregistrer avec logic:rejectionKind et nommer la ressource épuisée, afin que le réapprovisionnement soit un remède exploitable plutôt qu’une conjecture."
+
+msgctxt "https://blackcatinformatics.ca/logic/RejectedApproval|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:rejectionKind on the rejection, so the episode's report tells an operator which decision would unblock the search."
+msgstr "L’enregistrer avec logic:rejectionKind sur le rejet, afin que le rapport de l’épisode dise à un opérateur quelle décision débloquerait la recherche."
+
+msgctxt "https://blackcatinformatics.ca/logic/RefinementRejection|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the rejected candidate, the kind, and the witness; hang it off the candidate set the episode produced."
+msgstr "Lier le candidat rejeté, le genre et le témoin ; l’accrocher à l’ensemble de candidats que l’épisode a produit."
+
+msgctxt "https://blackcatinformatics.ca/logic/rejectionKind|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit one rejection per ground with its own kind and witness, so remedies can be pursued in parallel."
+msgstr "Émettre un rejet par motif, avec son propre genre et son propre témoin, afin que les remèdes puissent être poursuivis en parallèle."
+
+msgctxt "https://blackcatinformatics.ca/logic/rejectedCandidate|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit one rejection per declined candidate and attach it to the roster, so the deliberation is readable candidate by candidate."
+msgstr "Émettre un rejet par candidat refusé et le rattacher à la liste, afin que la délibération se lise candidat par candidat."
+
+msgctxt "https://blackcatinformatics.ca/logic/rejectionWitness|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point at the concrete unsatisfied formula, missing capability or exhausted resource, so the rejection can be re-derived rather than re-argued."
+msgstr "Pointer vers la formule concrète non satisfaite, la capacité manquante ou la ressource épuisée, afin que le rejet puisse être re-dérivé plutôt que rediscuté."
+
+msgctxt "https://blackcatinformatics.ca/logic/hasRejection|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit one rejection per ground, so a candidate blocked on two counts yields two separately actionable remedies."
+msgstr "Émettre un rejet par motif, afin qu’un candidat bloqué sur deux plans donne deux remèdes exploitables séparément."
+
+msgctxt "https://blackcatinformatics.ca/logic/PreparationStep|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind logic:preparationOf and emit a logic:PreparationReceipt when it completes."
+msgstr "Lier logic:preparationOf et émettre un logic:PreparationReceipt à l’achèvement."
+
+msgctxt "https://blackcatinformatics.ca/logic/preparationOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Specialize it in the domain slice so preparation lands in that slice's activity vocabulary rather than staying a bare kernel edge."
+msgstr "La spécialiser dans la tranche de domaine afin que la préparation atterrisse dans le vocabulaire d’activité de cette tranche plutôt que de rester une simple arête du noyau."
+
+msgctxt "https://blackcatinformatics.ca/logic/PreparationReceipt|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind logic:receiptOfPreparation; a restore reads it to skip already-completed readiness work."
+msgstr "Lier logic:receiptOfPreparation ; une restauration le lit pour sauter le travail de préparation déjà accompli."
+
+msgctxt "https://blackcatinformatics.ca/logic/receiptOfPreparation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind each receipt to its preparation step and preserve the source and enactment context needed to decide whether that completion applies to the run being resumed."
+msgstr "Lier chaque accusé à son étape de préparation et préserver le contexte de source et d’exécution effective nécessaire pour décider si cet achèvement s’applique à l’exécution reprise."
+
+msgctxt "https://blackcatinformatics.ca/logic/PinnedExecutableSubgraph|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Freeze the ordered steps on logic:pinnedStepSequence, content-address them on logic:pinDigest, bind the method version it instantiates, and carry the proof term that authorized it on logic:pinAuthority."
+msgstr "Figer les étapes ordonnées sur logic:pinnedStepSequence, les adresser par contenu sur logic:pinDigest, lier la version de méthode qu’il instancie, et porter le terme de preuve qui l’a autorisé sur logic:pinAuthority."
+
+msgctxt "https://blackcatinformatics.ca/logic/pinInstantiatesMethod|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record the method version, so a later revision of that method leaves existing pins interpretable as they were authorized."
+msgstr "Consigner la version de méthode, afin qu’une révision ultérieure de cette méthode laisse les épinglages existants interprétables tels qu’ils ont été autorisés."
+
+msgctxt "https://blackcatinformatics.ca/logic/pinAuthority|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the proof first and reference it here, so the pin's licence is checkable rather than attested."
+msgstr "Créer d’abord la preuve et la référencer ici, afin que l’autorisation de l’épinglage soit vérifiable plutôt qu’attestée."
+
+msgctxt "https://blackcatinformatics.ca/logic/pinDigest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Compute it over the pinned fragment and let the approval bind to it, so a revision invalidates the authorization automatically."
+msgstr "Le calculer sur le fragment épinglé et laisser l’approbation s’y lier, afin qu’une révision invalide automatiquement l’autorisation."
+
+msgctxt "https://blackcatinformatics.ca/logic/pinnedStepSequence|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give exactly one rdf:List of NAMED cells in execution order — the same list the instantiated method's logic:methodYields carries, since a pin whose steps differ from the method's is executing something other than what was validated."
+msgstr "Donner exactement une rdf:List de cellules NOMMÉES dans l’ordre d’exécution — la même liste que porte le logic:methodYields de la méthode instanciée, car un épinglage dont les étapes diffèrent de celles de la méthode exécute autre chose que ce qui a été validé."
+
+msgctxt "https://blackcatinformatics.ca/logic/selectedPin|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record the pin the episode committed to, or a capability-gap proposal in its place, so every episode ends with a readable result."
+msgstr "Consigner l’épinglage auquel l’épisode s’est engagé, ou à sa place une proposition d’écart de capacité, afin que chaque épisode se termine par un résultat lisible."
+
+msgctxt "https://blackcatinformatics.ca/logic/OperationalCapabilityGap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the blocked step and pair it with a logic:CapabilityGapProposal naming what provisioning it would take."
+msgstr "Lier l’étape bloquée et l’apparier avec une logic:CapabilityGapProposal nommant ce que l’approvisionnement exigerait."
+
+msgctxt "https://blackcatinformatics.ca/logic/gapBlockedStep|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the concrete blockage, which is what makes the gap answerable by a proposal."
+msgstr "Nommer le blocage concret, ce qui permet à une proposition de répondre à l’écart."
+
+msgctxt "https://blackcatinformatics.ca/logic/CapabilityGapProposal|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind all eight fields; the completeness constraint rejects a proposal that omits any."
+msgstr "Lier les huit champs ; la contrainte de complétude rejette une proposition qui en omet un."
+
+msgctxt "https://blackcatinformatics.ca/logic/proposalMissingCapability|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the capability abstractly enough that more than one implementation could close it."
+msgstr "Nommer la capacité de façon assez abstraite pour que plus d’une implémentation puisse la combler."
+
+msgctxt "https://blackcatinformatics.ca/logic/proposalRequiredContract|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State the interface as an obligation on any implementation: what it must accept and what it must guarantee."
+msgstr "Énoncer l’interface comme une obligation pesant sur toute implémentation : ce qu’elle doit accepter et ce qu’elle doit garantir."
+
+msgctxt "https://blackcatinformatics.ca/logic/proposalExpectedInputs|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "List what the deployment can already produce at the blocked step, with the formats and quality bounds that matter."
+msgstr "Lister ce que le déploiement peut déjà produire à l’étape bloquée, avec les formats et les bornes de qualité qui comptent."
+
+msgctxt "https://blackcatinformatics.ca/logic/proposalExpectedOutputs|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Specify exactly what the blocked step needs downstream, and no more."
+msgstr "Spécifier exactement ce dont l’étape bloquée a besoin en aval, et rien de plus."
+
+msgctxt "https://blackcatinformatics.ca/logic/proposalExpectedEffects|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State every effect beyond returning a value, including what it must NOT touch."
+msgstr "Énoncer chaque effet au-delà du retour d’une valeur, y compris ce qu’elle ne doit PAS toucher."
+
+msgctxt "https://blackcatinformatics.ca/logic/proposalVerificationMethod|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give a measurable criterion and the corpus it is measured on, so enabling the capability is a decidable event."
+msgstr "Donner un critère mesurable et le corpus sur lequel il est mesuré, afin que l’activation de la capacité soit un événement décidable."
+
+msgctxt "https://blackcatinformatics.ca/logic/proposalSecurityLifecycle|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State the trust boundary, the retention, and the classification of what it processes."
+msgstr "Énoncer la frontière de confiance, la rétention et la classification de ce qu’elle traite."
+
+msgctxt "https://blackcatinformatics.ca/logic/proposalBlockedStep|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the exact step whose blockage this proposal would clear, which is how the gap and its remedy stay joined."
+msgstr "Nommer l’étape exacte dont cette proposition lèverait le blocage, ce qui maintient l’écart et son remède joints."
+
+msgctxt "https://blackcatinformatics.ca/logic/Advisory|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attribute it, bind what it is about, and keep it out of every authority position; the advisory constraint rejects the alternative."
+msgstr "L’attribuer, lier ce dont il traite, et le tenir hors de toute position d’autorité ; la contrainte d’avis rejette l’alternative."
+
+msgctxt "https://blackcatinformatics.ca/logic/advisoryAbout|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attribute the advisory, so a later reader can weigh it as evidence rather than read it as a decision."
+msgstr "Attribuer l’avis, afin qu’un lecteur ultérieur puisse le peser comme une preuve plutôt que le lire comme une décision."
+
+msgctxt "https://blackcatinformatics.ca/logic/SearchFragment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select one member per episode; a method set outside it yields a typed unsupported refusal, not an incomplete result."
+msgstr "Choisir un membre par épisode ; un ensemble de méthodes hors de celui-ci donne un refus typé « non pris en charge », non un résultat incomplet."
+
+msgctxt "https://blackcatinformatics.ca/logic/FragmentTotallyOrdered|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare it with logic:searchFragment when the sequencing is genuinely inherent, and move to the acyclic fragment as soon as a method yields an unordered set."
+msgstr "La déclarer avec logic:searchFragment lorsque la séquence est réellement inhérente, et passer au fragment acyclique dès qu’une méthode produit un ensemble non ordonné."
+
+msgctxt "https://blackcatinformatics.ca/logic/FragmentAcyclicMethod|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare it with logic:searchFragment on the refinement episode, so a refusal outside the fragment is reported as an out-of-fragment condition rather than as exhaustion."
+msgstr "La déclarer avec logic:searchFragment sur l’épisode de raffinement, afin qu’un refus hors fragment soit rapporté comme condition hors fragment plutôt que comme épuisement."
+
+msgctxt "https://blackcatinformatics.ca/logic/FragmentBoundedDepth|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the bound as part of the fragment and report a refusal beyond it as out-of-fragment, keeping the budget free to express what the engine could afford."
+msgstr "Déclarer la borne comme partie du fragment et rapporter un refus au-delà comme hors fragment, en gardant le budget libre d’exprimer ce que le moteur pouvait se permettre."
+
+msgctxt "https://blackcatinformatics.ca/logic/searchFragment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the fragment before searching, so an out-of-fragment input is refused as inadmissible rather than reported as exhausted."
+msgstr "Déclarer le fragment avant de chercher, afin qu’une entrée hors fragment soit refusée comme inadmissible plutôt que rapportée comme épuisée."
+
+msgctxt "https://blackcatinformatics.ca/logic/methodYieldCell|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Let the reasoner derive it from logic:methodYields and rdf:rest; read it to find the cells, and rdf:first to find the step each carries."
+msgstr "Laisser le raisonneur la dériver de logic:methodYields et rdf:rest ; la lire pour trouver les cellules, et rdf:first pour trouver l’étape que chacune porte."
+
+msgctxt "https://blackcatinformatics.ca/logic/methodStep|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Join on it for membership; walk logic:methodYields and rdf:rest for the sequence."
+msgstr "Joindre par elle pour l’appartenance ; parcourir logic:methodYields et rdf:rest pour la séquence."
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementExpands|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read it for one level; read logic:refinementReaches for the closure."
+msgstr "La lire pour un niveau ; lire logic:refinementReaches pour la fermeture."
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementReaches|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read a self-edge as an out-of-fragment method set under logic:FragmentAcyclicMethod, and every other edge as reachable work."
+msgstr "Lire une arête réflexive comme un ensemble de méthodes hors fragment sous logic:FragmentAcyclicMethod, et toute autre arête comme du travail atteignable."
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementCandidateMethod|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read every member as a real alternative, and read the rejections alongside it to see what stands between each and execution."
+msgstr "Lire chaque membre comme une véritable alternative, et lire à côté les rejets pour voir ce qui sépare chacun de l’exécution."
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementRejectedOnPrecondition|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read the witness as the condition to establish, and act on the world rather than on the deployment."
+msgstr "Lire le témoin comme la condition à établir, et agir sur le monde plutôt que sur le déploiement."
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementRejectedOnCapability|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read the witness as the capability to acquire, and the gap's proposal as what acquiring it must deliver."
+msgstr "Lire le témoin comme la capacité à acquérir, et la proposition de l’écart comme ce que son acquisition doit livrer."
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementRejectedOnResource|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read the witness lease's owner and expiry to decide between waiting and escalating."
+msgstr "Lire le propriétaire et l’expiration du bail témoin pour choisir entre attendre et escalader."
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementRejectedOnApproval|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read the witness entry's axis positions to see that the step is simultaneously ready and gated — two axes, not one blended state."
+msgstr "Lire les positions d’axes de l’entrée témoin pour voir que l’étape est à la fois prête et soumise à porte — deux axes, non un état fondu."
+
+msgctxt "https://blackcatinformatics.ca/logic/DispatchIntent|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind all nine fields and persist before attempting; the completeness constraint rejects a partial intent."
+msgstr "Lier les neuf champs et persister avant de tenter ; la contrainte de complétude rejette une intention partielle."
+
+msgctxt "https://blackcatinformatics.ca/logic/intentOfEnactment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "One enactment per intent."
+msgstr "Une exécution effective par intention."
+
+msgctxt "https://blackcatinformatics.ca/logic/intentOfStep|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "One step per intent, so an effect is traceable to a position in the plan."
+msgstr "Une étape par intention, afin qu’un effet soit traçable jusqu’à une position du plan."
+
+msgctxt "https://blackcatinformatics.ca/logic/intentActionSchemaVersion|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pin the version, not the schema, so the approved shape is the dispatched shape."
+msgstr "Épingler la version, non le schéma, afin que la forme approuvée soit la forme envoyée."
+
+msgctxt "https://blackcatinformatics.ca/logic/intentNormalizedArguments|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pin the recipe, not just the result, so the normalization is reproducible."
+msgstr "Épingler la recette, pas seulement le résultat, afin que la normalisation soit reproductible."
+
+msgctxt "https://blackcatinformatics.ca/logic/intentTarget|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the resource the provider correlates against."
+msgstr "Nommer la ressource sur laquelle le fournisseur corrèle."
+
+msgctxt "https://blackcatinformatics.ca/logic/intentPolicy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the policy an auditor would check the dispatch against."
+msgstr "Lier la politique à l’aune de laquelle un auditeur vérifierait l’envoi."
+
+msgctxt "https://blackcatinformatics.ca/logic/intentApprovalRequired|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it from policy, so policy-maximal automation is a derivation rather than a habit."
+msgstr "Le fixer à partir de la politique, afin que l’automatisation maximale permise par la politique soit une dérivation plutôt qu’une habitude."
+
+msgctxt "https://blackcatinformatics.ca/logic/intentDigest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Address the whole intent, so approving it approves exactly it."
+msgstr "Adresser l’intention entière, afin que l’approuver revienne à approuver exactement elle."
+
+msgctxt "https://blackcatinformatics.ca/logic/expectedJournalHead|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read the head at intent time and refuse any dispatch whose recorded head no longer matches, so the chain rather than a policy enforces the ordering."
+msgstr "Lire la tête au moment de l’intention et refuser tout envoi dont la tête consignée ne correspond plus, afin que ce soit la chaîne plutôt qu’une politique qui impose l’ordre."
+
+msgctxt "https://blackcatinformatics.ca/logic/ArgumentNormalization|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the recipe under a domain tag; semantically equal arguments must digest equal and materially different ones must not."
+msgstr "Nommer la recette sous une étiquette de domaine ; des arguments sémantiquement égaux doivent avoir la même empreinte et des arguments matériellement différents ne doivent pas l’avoir."
+
+msgctxt "https://blackcatinformatics.ca/logic/normalizationRecipe|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record the recipe identity beside the digest, so the digest can be recomputed by a party that shares no code with the producer."
+msgstr "Consigner l’identité de la recette à côté de l’empreinte, afin que l’empreinte puisse être recalculée par une partie qui ne partage aucun code avec le producteur."
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectAttempt|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the intent and the provider's correlation identity; the observed-not-derived constraint rejects an attempt carrying derivation provenance."
+msgstr "Lier l’intention et l’identité de corrélation du fournisseur ; la contrainte « observé, non dérivé » rejette une tentative qui porte une provenance de dérivation."
+
+msgctxt "https://blackcatinformatics.ca/logic/attemptOfIntent|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert it from the organ that performed the dispatch, never from inference."
+msgstr "L’affirmer depuis l’organe qui a effectué l’envoi, jamais par inférence."
+
+msgctxt "https://blackcatinformatics.ca/logic/providerCorrelationId|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Capture it at the boundary as the attempt is made, since it cannot be recovered afterwards if the call was interrupted."
+msgstr "La capturer à la frontière au moment où la tentative est faite, car on ne peut la retrouver ensuite si l’appel a été interrompu."
+
+msgctxt "https://blackcatinformatics.ca/logic/ExternalEffectReceipt|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the attempt and the evidence; a receipt without an attempt is rejected."
+msgstr "Lier la tentative et la preuve ; un accusé sans tentative est rejeté."
+
+msgctxt "https://blackcatinformatics.ca/logic/receiptOfAttempt|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert receipts from observation, never derive them."
+msgstr "Affirmer les accusés à partir de l’observation, ne jamais les dériver."
+
+msgctxt "https://blackcatinformatics.ca/logic/receiptEvidence|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Cite provider-side evidence where the provider supplies any."
+msgstr "Citer la preuve côté fournisseur lorsque le fournisseur en fournit une."
+
+msgctxt "https://blackcatinformatics.ca/logic/ExternalOutcomeUnknown|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the attempt; the frontier derives reconciliation as the next action, never redispatch."
+msgstr "Lier la tentative ; la frontière dérive la réconciliation comme action suivante, jamais un nouvel envoi."
+
+msgctxt "https://blackcatinformatics.ca/logic/unknownOfAttempt|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the attempt, which is what a reconciliation probe will ask about."
+msgstr "Nommer la tentative, ce sur quoi une sonde de réconciliation interrogera."
+
+msgctxt "https://blackcatinformatics.ca/logic/ReconciliationImpossible|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the attempt and record why reconciliation is foreclosed; the frontier surfaces it for escalation."
+msgstr "Lier la tentative et consigner pourquoi la réconciliation est forclose ; la frontière la fait remonter pour escalade."
+
+msgctxt "https://blackcatinformatics.ca/logic/impossibleOfAttempt|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it once every probe avenue is closed, and let the frontier derive the escalation label from it."
+msgstr "L’enregistrer une fois toutes les voies de sonde fermées, et laisser la frontière en dériver l’étiquette d’escalade."
+
+msgctxt "https://blackcatinformatics.ca/logic/DeliverySemantics|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select one member per provider contract; the retry law reads it together with the retention window."
+msgstr "Choisir un membre par contrat de fournisseur ; la loi de nouvelle tentative le lit avec la fenêtre de rétention."
+
+msgctxt "https://blackcatinformatics.ca/logic/DeliveryAtMostOnce|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it on the idempotency contract and expect the effect protocol to move through reconciliation, since retrying under this value risks losing the effect entirely rather than duplicating it."
+msgstr "L’enregistrer sur le contrat d’idempotence et s’attendre à ce que le protocole d’effet passe par la réconciliation, car rejouer sous cette valeur risque de perdre complètement l’effet plutôt que de le dupliquer."
+
+msgctxt "https://blackcatinformatics.ca/logic/DeliveryAtLeastOnce|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it on the idempotency contract alongside logic:idempotencyRetention, so a retry decision can be checked against the window rather than against the provider's reputation."
+msgstr "L’enregistrer sur le contrat d’idempotence avec logic:idempotencyRetention, afin qu’une décision de nouvelle tentative soit vérifiée par rapport à la fenêtre plutôt qu’à la réputation du fournisseur."
+
+msgctxt "https://blackcatinformatics.ca/logic/DeliveryExactlyOnce|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:idempotencyKey and logic:idempotencyRetention together, so the retry licence can be derived from the window rather than assumed from the label."
+msgstr "L’enregistrer avec logic:idempotencyKey et logic:idempotencyRetention ensemble, afin que l’autorisation de rejouer soit dérivée de la fenêtre plutôt que supposée à partir de l’étiquette."
+
+msgctxt "https://blackcatinformatics.ca/logic/IdempotencyContract|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind all five fields; the retry law reads the retention window and the delivery semantics together."
+msgstr "Lier les cinq champs ; la loi de nouvelle tentative lit ensemble la fenêtre de rétention et la sémantique de livraison."
+
+msgctxt "https://blackcatinformatics.ca/logic/idempotencyScope|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State the scope the provider actually enforces uniqueness within."
+msgstr "Énoncer la portée dans laquelle le fournisseur impose réellement l’unicité."
+
+msgctxt "https://blackcatinformatics.ca/logic/idempotencyKey|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Derive it from the intent, so a retry of the same intent carries the same key."
+msgstr "La dériver de l’intention, afin qu’une nouvelle tentative de la même intention porte la même clé."
+
+msgctxt "https://blackcatinformatics.ca/logic/idempotencyRetention|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read the window before licensing a retry, not after the duplicate appears."
+msgstr "Lire la fenêtre avant d’autoriser une nouvelle tentative, non après l’apparition du doublon."
+
+msgctxt "https://blackcatinformatics.ca/logic/idempotencyDuplicateSemantics|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State the observed behaviour, so the retry licence is sound relative to the provider rather than to hope."
+msgstr "Énoncer le comportement observé, afin que l’autorisation de rejouer soit fondée relativement au fournisseur et non à l’espoir."
+
+msgctxt "https://blackcatinformatics.ca/logic/idempotencyProviderEvidence|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Cite the specification or the conformance probe, so the claim is checkable."
+msgstr "Citer la spécification ou la sonde de conformité, afin que l’affirmation soit vérifiable."
+
+msgctxt "https://blackcatinformatics.ca/logic/intentIdempotency|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the contract before dispatch, not after an outcome goes undetermined."
+msgstr "Lier le contrat avant l’envoi, et non après qu’un résultat est devenu indéterminé."
+
+msgctxt "https://blackcatinformatics.ca/logic/ReconciliationVerdict|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach exactly one member to the probe result; still-unknown leaves the effect in its prior epistemic position."
+msgstr "Attacher exactement un membre au résultat de sonde ; « toujours inconnu » laisse l’effet dans sa position épistémique antérieure."
+
+msgctxt "https://blackcatinformatics.ca/logic/ReconciledCommitted|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:reconciliationVerdict and let the frontier derive compensation eligibility from it rather than from an operator's judgment."
+msgstr "L’enregistrer avec logic:reconciliationVerdict et laisser la frontière en dériver l’éligibilité à la compensation plutôt que du jugement d’un opérateur."
+
+msgctxt "https://blackcatinformatics.ca/logic/ReconciledNotCommitted|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:reconciliationVerdict, and let the retry licence be derived from it together with the idempotency contract."
+msgstr "L’enregistrer avec logic:reconciliationVerdict, et laisser l’autorisation de rejouer en être dérivée avec le contrat d’idempotence."
+
+msgctxt "https://blackcatinformatics.ca/logic/ReconciledStillUnknown|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:reconciliationVerdict and keep the effect in its undetermined position, so a later probe under better conditions remains licensed."
+msgstr "L’enregistrer avec logic:reconciliationVerdict et garder l’effet dans sa position indéterminée, afin qu’une sonde ultérieure dans de meilleures conditions reste autorisée."
+
+msgctxt "https://blackcatinformatics.ca/logic/ReconciliationProbe|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the attempt; record the outcome as a logic:ReconciliationResult carrying one verdict."
+msgstr "Lier la tentative ; consigner le résultat comme logic:ReconciliationResult portant un verdict."
+
+msgctxt "https://blackcatinformatics.ca/logic/probesAttempt|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "One attempt per probe, so the verdict resolves a specific undetermined outcome."
+msgstr "Une tentative par sonde, afin que le verdict résolve un résultat indéterminé précis."
+
+msgctxt "https://blackcatinformatics.ca/logic/ReconciliationResult|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the probe and one verdict; the monotonicity constraint governs the resulting knowledge move."
+msgstr "Lier la sonde et un verdict ; la contrainte de monotonie régit le déplacement de connaissance qui en résulte."
+
+msgctxt "https://blackcatinformatics.ca/logic/resultOfProbe|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit the probe first and the result against it, so a later reader can repeat the same investigation."
+msgstr "Émettre d’abord la sonde, puis le résultat contre elle, afin qu’un lecteur ultérieur puisse refaire la même investigation."
+
+msgctxt "https://blackcatinformatics.ca/logic/reconciliationVerdict|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record committed, not-committed, or still-unknown — still-unknown is a real answer and must not be rounded to either side."
+msgstr "Consigner « validé », « non validé » ou « toujours inconnu » — « toujours inconnu » est une vraie réponse et ne doit être arrondi d’aucun côté."
+
+msgctxt "https://blackcatinformatics.ca/logic/ContradictionAdjudication|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the attempt and the resolved reading; keep both original observations, since the adjudication settles what governs, not what was observed."
+msgstr "Lier la tentative et la lecture résolue ; garder les deux observations d’origine, car l’arbitrage tranche ce qui fait foi, non ce qui a été observé."
+
+msgctxt "https://blackcatinformatics.ca/logic/adjudicatesAttempt|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one adjudication per contradictory attempt, so the resolution of each disagreement is separately readable and separately challengeable."
+msgstr "Attacher un arbitrage par tentative contradictoire, afin que la résolution de chaque désaccord soit lisible et contestable séparément."
+
+msgctxt "https://blackcatinformatics.ca/logic/CompensationAttempt|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the exact forward receipt it addresses; emit its own attempt and receipt as any other effect would."
+msgstr "Lier l’accusé direct exact qu’elle traite ; émettre sa propre tentative et son propre accusé comme n’importe quel autre effet."
+
+msgctxt "https://blackcatinformatics.ca/logic/compensatesEffect|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Compensation is a new action with its own attempt, receipt and possibility of failing."
+msgstr "La compensation est une action nouvelle, avec sa propre tentative, son propre accusé et sa possibilité d’échouer."
+
+msgctxt "https://blackcatinformatics.ca/logic/CompensationOutcome|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the compensation attempt and its receipt; a failed compensation over a committed forward effect escalates."
+msgstr "Lier la tentative de compensation et son accusé ; une compensation échouée sur un effet direct validé escalade."
+
+msgctxt "https://blackcatinformatics.ca/logic/outcomeOfCompensation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit the attempt first and the outcome against it, so the pair reads as an action and its result rather than as a claim."
+msgstr "Émettre d’abord la tentative, puis le résultat contre elle, afin que la paire se lise comme une action et son résultat plutôt que comme une affirmation."
+
+msgctxt "https://blackcatinformatics.ca/logic/compensationReceipt|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Require the receipt before treating the forward effect as undone."
+msgstr "Exiger l’accusé avant de tenir l’effet direct pour annulé."
+
+msgctxt "https://blackcatinformatics.ca/logic/ResourceLease|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind owner, scope, fencing identity and expiry; the resource rejects any write bearing a fencing identity below the one it has seen."
+msgstr "Lier le propriétaire, la portée, l’identité de barrière et l’expiration ; la ressource rejette toute écriture portant une identité de barrière inférieure à celle qu’elle a déjà vue."
+
+msgctxt "https://blackcatinformatics.ca/logic/leaseOwner|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "One owner per lease."
+msgstr "Un propriétaire par bail."
+
+msgctxt "https://blackcatinformatics.ca/logic/leaseScope|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the resource precisely enough that exclusivity is decidable."
+msgstr "Nommer la ressource avec assez de précision pour que l’exclusivité soit décidable."
+
+msgctxt "https://blackcatinformatics.ca/logic/fencingIdentity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "The token must only ever increase, so a stale writer is recognisable without a clock comparison."
+msgstr "Le jeton ne doit jamais que croître, afin qu’un écrivain périmé soit reconnaissable sans comparaison d’horloge."
+
+msgctxt "https://blackcatinformatics.ca/logic/leaseExpiry|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Evaluate expiry against an attributed clock, since skew is the canonical fencing failure."
+msgstr "Évaluer l’expiration contre une horloge attribuée, car le décalage est la défaillance canonique de barrière."
+
+msgctxt "https://blackcatinformatics.ca/logic/ClockAttribution|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the source and the observed instant; the dispatch gate reads it before honouring any validity window."
+msgstr "Lier la source et l’instant observé ; la porte d’envoi la lit avant d’honorer toute fenêtre de validité."
+
+msgctxt "https://blackcatinformatics.ca/logic/clockSource|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the source so provider-consumer skew is visible rather than assumed away."
+msgstr "Nommer la source afin que le décalage fournisseur-consommateur soit visible plutôt que supposé inexistant."
+
+msgctxt "https://blackcatinformatics.ca/logic/clockObservedAt|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read the clock at the moment of judgement, and record both together."
+msgstr "Lire l’horloge au moment du jugement, et consigner les deux ensemble."
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalCommitment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind all six fields and carry a checkable authorization proof; the completeness constraint rejects a partial commitment."
+msgstr "Lier les six champs et porter une preuve d’autorisation vérifiable ; la contrainte de complétude rejette un engagement partiel."
+
+msgctxt "https://blackcatinformatics.ca/logic/approvalIntentDigest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the digest, which is what makes 'approve this' mean this and not its neighbour."
+msgstr "Lier l’empreinte, ce qui fait que « approuver ceci » signifie ceci et non son voisin."
+
+msgctxt "https://blackcatinformatics.ca/logic/approvalEnactment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "One enactment per approval."
+msgstr "Une exécution effective par approbation."
+
+msgctxt "https://blackcatinformatics.ca/logic/approvalOperator|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the operator whose authority the policy recognises."
+msgstr "Nommer l’opérateur dont l’autorité est reconnue par la politique."
+
+msgctxt "https://blackcatinformatics.ca/logic/approvalPolicy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the governing norm, so the approval is reviewable rather than merely recorded."
+msgstr "Lier la norme gouvernante, afin que l’approbation soit réexaminable plutôt que simplement consignée."
+
+msgctxt "https://blackcatinformatics.ca/logic/approvalDecision|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record refusals as well as grants, so a dispatch blocked by refusal is explicable."
+msgstr "Consigner les refus autant que les octrois, afin qu’un envoi bloqué par un refus soit explicable."
+
+msgctxt "https://blackcatinformatics.ca/logic/approvalValidityWindow|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Evaluate the window against an attributed clock, as with lease expiry."
+msgstr "Évaluer la fenêtre contre une horloge attribuée, comme pour l’expiration d’un bail."
+
+msgctxt "https://blackcatinformatics.ca/logic/AuthorizationProof|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind what it establishes; the checker re-derives the conclusion from the premises and rejects a mismatch."
+msgstr "Lier ce qu’elle établit ; le vérificateur redérive la conclusion à partir des prémisses et rejette toute non-concordance."
+
+msgctxt "https://blackcatinformatics.ca/logic/proofEstablishes|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one proof per licensed object and reference it from the pin or dispatch, so the licence is checkable at the point of use."
+msgstr "Créer une preuve par objet autorisé et la référencer depuis l’épinglage ou l’envoi, afin que l’autorisation soit vérifiable au point d’usage."
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalBindingFault|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach exactly one member to the refusal record."
+msgstr "Attacher exactement un membre à l’enregistrement de refus."
+
+msgctxt "https://blackcatinformatics.ca/logic/FaultDigestMismatch|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Compare logic:intentDigest against logic:approvalIntentDigest and report the fault rather than re-approving in place, so the revised intent gets its own decision."
+msgstr "Comparer logic:intentDigest à logic:approvalIntentDigest et rapporter la faute plutôt que de réapprouver sur place, afin que l’intention révisée reçoive sa propre décision."
+
+msgctxt "https://blackcatinformatics.ca/logic/FaultDifferentEnactment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Report it with logic:approvalBindingFault, and expect the remedy to be a new commitment for this run rather than a widening of the existing one."
+msgstr "La rapporter avec logic:approvalBindingFault, et s’attendre à ce que le remède soit un nouvel engagement pour cette exécution plutôt qu’un élargissement de l’existant."
+
+msgctxt "https://blackcatinformatics.ca/logic/FaultExpiredWindow|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the clock with logic:clockSource on the check, so the refusal can be re-derived later against the same time source rather than re-argued."
+msgstr "Nommer l’horloge avec logic:clockSource sur le contrôle, afin que le refus puisse être redérivé plus tard contre la même source de temps plutôt que rediscuté."
+
+msgctxt "https://blackcatinformatics.ca/logic/FaultOperatorPolicyMismatch|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Compare logic:approvalOperator and logic:approvalPolicy together as one binding, and report the fault rather than accepting a partial match."
+msgstr "Comparer logic:approvalOperator et logic:approvalPolicy ensemble comme une seule liaison, et rapporter la faute plutôt que d’accepter une concordance partielle."
+
+msgctxt "https://blackcatinformatics.ca/logic/approvalBindingFault|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pick the specific fault — wrong intent, wrong enactment, expired window, unauthorized operator."
+msgstr "Choisir la faute précise — mauvaise intention, mauvaise exécution effective, fenêtre expirée, opérateur non autorisé."
+
+msgctxt "https://blackcatinformatics.ca/logic/DeadlineConsumption|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the consuming enactment and the exhaustion flag; evaluate against an attributed clock."
+msgstr "Lier l’exécution effective consommatrice et l’indicateur d’épuisement ; évaluer contre une horloge attribuée."
+
+msgctxt "https://blackcatinformatics.ca/logic/deadlineOfEnactment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one consumption record per draw-down, so the remaining deadline can be recomputed from the records rather than trusted from a running total."
+msgstr "Attacher un enregistrement de consommation par prélèvement, afin que l’échéance restante puisse être recalculée à partir des enregistrements plutôt que d’être crue sur un total courant."
+
+msgctxt "https://blackcatinformatics.ca/logic/deadlineExhausted|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Derive it against the attributed clock, so exhaustion is re-checkable later rather than resting on when someone happened to look."
+msgstr "La dériver contre l’horloge attribuée, afin que l’épuisement soit revérifiable plus tard plutôt que de dépendre du moment où quelqu’un a regardé."
+
+msgctxt "https://blackcatinformatics.ca/logic/derivationIdentifier|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Let the derivation write it, and let the observed-not-derived guard read its presence as the test of which side of the boundary a record came from."
+msgstr "Laisser la dérivation l’écrire, et laisser la garde « observé, non dérivé » lire sa présence comme test du côté de la frontière d’où provient un enregistrement."
+
+msgctxt "https://blackcatinformatics.ca/logic/scopeExclusiveHolder|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Advance it exactly when the fencing identity advances, so the holder pointer and the monotonic token tell the same story to the resource."
+msgstr "La faire avancer exactement quand l’identité de barrière avance, afin que le pointeur de détenteur et le jeton monotone racontent la même histoire à la ressource."
+
+msgctxt "https://blackcatinformatics.ca/logic/RevisionLens|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind what it governs and assert the two laws; discharge them the way any correspondence law is discharged."
+msgstr "Lier ce qu’elle gouverne et affirmer les deux lois ; les décharger comme toute loi de correspondance."
+
+msgctxt "https://blackcatinformatics.ca/logic/lensGoverns|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind one plan on each lens, retain each lens's own law evidence, and identify the selected lens when interpreting a revision or restore."
+msgstr "Lier un plan sur chaque lentille, conserver la preuve de loi propre à chaque lentille, et identifier la lentille choisie lors de l’interprétation d’une révision ou d’une restauration."
+
+msgctxt "https://blackcatinformatics.ca/logic/lensPutGetHolds|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Check it by round-tripping a real observed state through revision and re-derivation, and record the result on the lens."
+msgstr "La vérifier en faisant un aller-retour d’un état réellement observé à travers la révision et la re-dérivation, et consigner le résultat sur la lentille."
+
+msgctxt "https://blackcatinformatics.ca/logic/lensGetPutHolds|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Check it by revising with an unchanged input and confirming no new version appears, then record the result on the lens."
+msgstr "La vérifier en révisant avec une entrée inchangée et en confirmant qu’aucune nouvelle version n’apparaît, puis consigner le résultat sur la lentille."
+
+msgctxt "https://blackcatinformatics.ca/logic/recoveryWitness|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record the witness when the checkpoint is taken, since it cannot be reconstructed afterwards from the digest alone."
+msgstr "Consigner le témoin lorsque le point de reprise est pris, car on ne peut le reconstruire ensuite à partir de la seule empreinte."
+
+msgctxt "https://blackcatinformatics.ca/logic/ActionableFrontier|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Derive it, bind the saturation witness, and carry one entry per candidate action with its axis tuple and label."
+msgstr "La dériver, lier le témoin de saturation, et porter une entrée par action candidate avec son tuple d’axes et son étiquette."
+
+msgctxt "https://blackcatinformatics.ca/logic/frontierOfEnactment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "One enactment per frontier."
+msgstr "Une exécution effective par frontière."
+
+msgctxt "https://blackcatinformatics.ca/logic/SaturationWitness|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name every predicate proved final, record the budget it was proved under, and carry the logic:EvaluationStatus the run reached; a witness naming no predicate certifies the closure of nothing."
+msgstr "Nommer chaque prédicat prouvé final, consigner le budget sous lequel il a été prouvé, et porter le logic:EvaluationStatus atteint par l’exécution ; un témoin ne nommant aucun prédicat ne certifie la clôture de rien."
+
+msgctxt "https://blackcatinformatics.ca/logic/settledPredicate|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "List every predicate the closure claim depends on — for a frontier, at minimum the roster edge and the label the roster is read through."
+msgstr "Lister chaque prédicat dont dépend l’affirmation de clôture — pour une frontière, au minimum l’arête de liste et l’étiquette à travers laquelle la liste est lue."
+
+msgctxt "https://blackcatinformatics.ca/logic/frontierSaturationWitness|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind exactly one logic:SaturationWitness carrying the predicates proved final and the budget they were proved under."
+msgstr "Lier exactement un logic:SaturationWitness portant les prédicats prouvés finaux et le budget sous lequel ils l’ont été."
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierEntry|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the action, the axis positions, and exactly one derived label."
+msgstr "Lier l’action, les positions d’axes et exactement une étiquette dérivée."
+
+msgctxt "https://blackcatinformatics.ca/logic/hasFrontierEntry|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Let the frontier derivation emit the entries, and read an empty frontier as the assertion that nothing is currently actionable."
+msgstr "Laisser la dérivation de frontière émettre les entrées, et lire une frontière vide comme l’affirmation que rien n’est actuellement actionnable."
+
+msgctxt "https://blackcatinformatics.ca/logic/entryAction|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "One action per entry; the same action under two policies is two entries."
+msgstr "Une action par entrée ; la même action sous deux politiques donne deux entrées."
+
+msgctxt "https://blackcatinformatics.ca/logic/entryAxisWitness|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry every contributing position, which is what lets an operator ask why an action carries the label it does."
+msgstr "Porter chaque position contributrice, ce qui permet à un opérateur de demander pourquoi une action porte l’étiquette qu’elle porte."
+
+msgctxt "https://blackcatinformatics.ca/logic/entryAwaits|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the awaited event, instant or input precisely enough that its arrival is recognisable."
+msgstr "Nommer l’événement, l’instant ou l’entrée attendus avec assez de précision pour que leur arrivée soit reconnaissable."
+
+msgctxt "https://blackcatinformatics.ca/logic/entryExcludes|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it on the withheld candidate and name the candidate that excludes it."
+msgstr "L’enregistrer sur le candidat retenu et nommer le candidat qui l’exclut."
+
+msgctxt "https://blackcatinformatics.ca/logic/entryLabel|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Let the rule set derive it, and read the axis witnesses to see why it came out that way."
+msgstr "Laisser le jeu de règles la dériver, et lire les témoins d’axes pour voir pourquoi elle est ainsi ressortie."
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierLabel|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Let the derivation assign it from the axis tuple; carry the tuple alongside as the witness."
+msgstr "Laisser la dérivation l’assigner à partir du tuple d’axes ; porter le tuple à côté comme témoin."
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierReadyAuthorized|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Let the frontier derivation emit it from the four axes, and treat any hand-asserted occurrence as the observed-not-derived violation the kernel guards against."
+msgstr "Laisser la dérivation de frontière l’émettre à partir des quatre axes, et traiter toute occurrence affirmée à la main comme la violation « observé, non dérivé » que le noyau garde."
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierReadyApprovalRequired|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Derive it from the four axes together, and surface the commitment that must detach so the approver knows exactly what they are authorizing."
+msgstr "La dériver des quatre axes ensemble, et faire apparaître l’engagement qui doit se détacher afin que l’approbateur sache exactement ce qu’il autorise."
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierBlockedPrecondition|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit it with logic:entryLabel and name the failing precondition, so the operator sees a fact to establish rather than an unexplained refusal."
+msgstr "L’émettre avec logic:entryLabel et nommer la précondition défaillante, afin que l’opérateur voie un fait à établir plutôt qu’un refus inexpliqué."
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierBlockedCapabilityOrResource|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit it with logic:entryLabel and attach the gap through logic:proposalMissingCapability, so the entry names what is missing rather than merely that something is."
+msgstr "L’émettre avec logic:entryLabel et rattacher l’écart par logic:proposalMissingCapability, afin que l’entrée nomme ce qui manque plutôt que simplement qu’il manque quelque chose."
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierWaitingOnEventTimeOrInput|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit it with logic:entryLabel and name the awaited signal with logic:entryAwaits, so an operator can see what would unblock it."
+msgstr "L’émettre avec logic:entryLabel et nommer le signal attendu avec logic:entryAwaits, afin qu’un opérateur voie ce qui la débloquerait."
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierMutuallyExclusive|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Derive it when the local frontiers are glued and name the contested resource, so the operator can see which pair is in conflict rather than only that one exists."
+msgstr "La dériver lorsque les frontières locales sont recollées et nommer la ressource disputée, afin que l’opérateur voie quelle paire est en conflit plutôt que seulement qu’il y en a une."
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierReconciliationRequired|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Derive it from the undetermined commitment knowledge, and let the frontier refuse to offer redispatch or compensation while it holds."
+msgstr "La dériver de la connaissance de validation indéterminée, et laisser la frontière refuser de proposer un nouvel envoi ou une compensation tant qu’elle tient."
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierCompensationEligible|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Derive it from a committed forward effect plus the absence of a policy demand, so eligibility is read off the evidence rather than chosen by an author."
+msgstr "La dériver d’un effet direct validé et de l’absence d’exigence de politique, afin que l’éligibilité se lise sur les preuves plutôt que d’être choisie par un auteur."
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierCompensationRequired|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Derive it from a committed forward effect plus the policy or failure that demands the counteraction, so the obligation has a stated source."
+msgstr "La dériver d’un effet direct validé et de la politique ou de l’échec qui exige la contre-action, afin que l’obligation ait une source énoncée."
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierCompleted|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit it with logic:entryLabel and let goal status be read from the goal evaluation, so a completed frontier over an unmet goal remains visible."
+msgstr "L’émettre avec logic:entryLabel et laisser le statut du but se lire dans l’évaluation du but, afin qu’une frontière achevée sur un but non atteint reste visible."
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierSkippedWithTypedReason|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit it with logic:entryLabel and attach the typed reason with logic:skipReason, so a later sweep can count skips by cause."
+msgstr "L’émettre avec logic:entryLabel et rattacher le motif typé avec logic:skipReason, afin qu’un balayage ultérieur puisse compter les sauts par cause."
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierCancelled|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit it with logic:entryLabel only after checking the effect axis, so a cancellation over an unresolved effect is escalated to the in-flight label instead."
+msgstr "L’émettre avec logic:entryLabel seulement après avoir vérifié l’axe d’effet, afin qu’une annulation sur un effet non résolu soit escaladée vers l’étiquette « en vol »."
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierTerminallyFailed|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Derive it from the exhausted continuation set, so the label reports what remains available rather than an author's reading of the error."
+msgstr "La dériver de l’ensemble de continuations épuisé, afin que l’étiquette rapporte ce qui reste disponible plutôt que la lecture que fait un auteur de l’erreur."
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierCompensationFailedForwardCommitted|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Derive it from the failed compensation outcome plus the committed forward receipt, and route it to escalation rather than to the retry path."
+msgstr "La dériver du résultat de compensation échoué et de l’accusé direct validé, et l’acheminer vers l’escalade plutôt que vers le chemin de nouvelle tentative."
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierReconciliationImpossible|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Derive it from the impossibility record on the attempt, and route the entry to escalation rather than leaving it in the probe loop."
+msgstr "La dériver de l’enregistrement d’impossibilité sur la tentative, et acheminer l’entrée vers l’escalade plutôt que de la laisser dans la boucle de sonde."
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierCancelledWithInFlightEffects|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Derive it from the cancellation together with the effect protocol positions, so the label follows from the effects rather than from an operator's recollection of them."
+msgstr "La dériver de l’annulation avec les positions du protocole d’effet, afin que l’étiquette découle des effets plutôt que du souvenir qu’en a un opérateur."
+
+msgctxt "https://blackcatinformatics.ca/logic/SkipReason|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach exactly one member to the skipped entry."
+msgstr "Attacher exactement un membre à l’entrée sautée."
+
+msgctxt "https://blackcatinformatics.ca/logic/SkipNotApplicable|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:skipReason, and read a high rate of these as a signal that the prescription may be carrying steps for a different case."
+msgstr "L’enregistrer avec logic:skipReason, et lire un taux élevé de ceux-ci comme un signal que la prescription porte peut-être des étapes pour un autre cas."
+
+msgctxt "https://blackcatinformatics.ca/logic/SkipAlreadySatisfied|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:skipReason, and treat a recurring pattern of these skips as evidence for revising the prescription rather than as noise."
+msgstr "L’enregistrer avec logic:skipReason, et traiter un motif récurrent de tels sauts comme une preuve qu’il faut réviser la prescription plutôt que comme du bruit."
+
+msgctxt "https://blackcatinformatics.ca/logic/SkipPolicyExcluded|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:skipReason and name the governing policy, so a reader can challenge the policy rather than the omission."
+msgstr "L’enregistrer avec logic:skipReason et nommer la politique gouvernante, afin qu’un lecteur puisse contester la politique plutôt que l’omission."
+
+msgctxt "https://blackcatinformatics.ca/logic/SkipOperatorDeclined|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:skipReason together with the operator, so the decision remains attributable at review time."
+msgstr "L’enregistrer avec logic:skipReason ainsi que l’opérateur, afin que la décision reste attribuable au moment de la revue."
+
+msgctxt "https://blackcatinformatics.ca/logic/skipReason|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Choose the ground that actually governed the omission, so a sweep by reason counts causes rather than symptoms."
+msgstr "Choisir le motif qui a réellement gouverné l’omission, afin qu’un balayage par motif compte les causes plutôt que les symptômes."
+
+msgctxt "https://blackcatinformatics.ca/logic/frontierVantage|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attribute it, so disagreeing classifications coexist as claims rather than conflicting facts."
+msgstr "L’attribuer, afin que des classifications en désaccord coexistent comme des affirmations plutôt que comme des faits conflictuels."
+
+msgctxt "https://blackcatinformatics.ca/logic/OperationOutcome|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach exactly one member, plus the typed cause enumeration its value calls for."
+msgstr "Attacher exactement un membre, plus l’énumération de causes typée que sa valeur appelle."
+
+msgctxt "https://blackcatinformatics.ca/logic/OutcomeApplied|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:operationOutcome and let a closed-world reading of the result be conditioned on this value alone."
+msgstr "L’enregistrer avec logic:operationOutcome et laisser une lecture en monde fermé du résultat dépendre de cette seule valeur."
+
+msgctxt "https://blackcatinformatics.ca/logic/OutcomeRequiresFullRebuild|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:operationOutcome and name the reason with logic:rebuildReason, so the cost of the rebuild is attributable to a specific change."
+msgstr "L’enregistrer avec logic:operationOutcome et nommer la raison avec logic:rebuildReason, afin que le coût de la reconstruction soit attribuable à un changement précis."
+
+msgctxt "https://blackcatinformatics.ca/logic/OutcomeUnsupportedFragment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:operationOutcome and name the condition with logic:unsupportedCondition, so the caller can see which construct took the input out of the fragment."
+msgstr "L’enregistrer avec logic:operationOutcome et nommer la condition avec logic:unsupportedCondition, afin que l’appelant voie quelle construction a sorti l’entrée du fragment."
+
+msgctxt "https://blackcatinformatics.ca/logic/OutcomeIncomplete|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:operationOutcome together with logic:incompleteCause, and forbid closed-world readings of the result downstream."
+msgstr "L’enregistrer avec logic:operationOutcome avec logic:incompleteCause, et interdire en aval les lectures en monde fermé du résultat."
+
+msgctxt "https://blackcatinformatics.ca/logic/OutcomeInvalid|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:operationOutcome and name the fault with logic:integrityFault, so the caller learns which precondition to fix."
+msgstr "L’enregistrer avec logic:operationOutcome et nommer la faute avec logic:integrityFault, afin que l’appelant apprenne quelle précondition corriger."
+
+msgctxt "https://blackcatinformatics.ca/logic/OutcomeEngineFailure|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:operationOutcome and draw no inference about the query, since the input was never given a verdict."
+msgstr "L’enregistrer avec logic:operationOutcome et ne tirer aucune inférence sur la requête, puisque l’entrée n’a jamais reçu de verdict."
+
+msgctxt "https://blackcatinformatics.ca/logic/operationOutcome|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it together with the outcome's own typed detail, so the remedy follows from the record without a second query."
+msgstr "L’enregistrer avec le détail typé propre au résultat, afin que le remède découle de l’enregistrement sans seconde requête."
+
+msgctxt "https://blackcatinformatics.ca/logic/IncompleteCause|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach exactly one member whenever the outcome is incomplete."
+msgstr "Attacher exactement un membre chaque fois que le résultat est incomplet."
+
+msgctxt "https://blackcatinformatics.ca/logic/IncompleteStepBudget|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:incompleteCause and report the consumed budget, so raising the allowance is an informed decision rather than a guess."
+msgstr "L’enregistrer avec logic:incompleteCause et rapporter le budget consommé, afin que relever l’allocation soit une décision éclairée plutôt qu’une conjecture."
+
+msgctxt "https://blackcatinformatics.ca/logic/IncompleteCancellation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:incompleteCause on the incomplete outcome, so an operator reading the result knows re-running unchanged may well succeed."
+msgstr "L’enregistrer avec logic:incompleteCause sur le résultat incomplet, afin qu’un opérateur qui lit le résultat sache que relancer sans changement peut bien réussir."
+
+msgctxt "https://blackcatinformatics.ca/logic/IncompleteDeadline|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:incompleteCause, and prefer a step budget wherever the result is meant to be comparable across runs."
+msgstr "L’enregistrer avec logic:incompleteCause, et préférer un budget d’étapes partout où le résultat doit être comparable d’une exécution à l’autre."
+
+msgctxt "https://blackcatinformatics.ca/logic/IncompletePageBudget|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:incompleteCause and page the request rather than raising the derivation budget, since the derivation was not the limit."
+msgstr "L’enregistrer avec logic:incompleteCause et paginer la requête plutôt que relever le budget de dérivation, puisque la dérivation n’était pas la limite."
+
+msgctxt "https://blackcatinformatics.ca/logic/incompleteCause|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit it together with the incomplete outcome, so a consumer can decide between raising a budget, paging, and rewriting the input."
+msgstr "L’émettre avec le résultat incomplet, afin qu’un consommateur puisse choisir entre relever un budget, paginer et réécrire l’entrée."
+
+msgctxt "https://blackcatinformatics.ca/logic/IntegrityFault|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach exactly one member, respecting the gate order."
+msgstr "Attacher exactement un membre, en respectant l’ordre des portes."
+
+msgctxt "https://blackcatinformatics.ca/logic/FaultContentIntegrity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Report it with logic:integrityFault and stop the restore there, since running the identity and generation gates over corrupt bytes produces misleading faults."
+msgstr "La rapporter avec logic:integrityFault et arrêter la restauration là, car exécuter les portes d’identité et de génération sur des octets corrompus produit des fautes trompeuses."
+
+msgctxt "https://blackcatinformatics.ca/logic/FaultRematerialization|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Report it with logic:integrityFault and treat it as an engine or rule-set investigation, not a storage one, since the bytes were already shown intact."
+msgstr "La rapporter avec logic:integrityFault et la traiter comme une investigation du moteur ou du jeu de règles, non du stockage, puisque les octets ont déjà été montrés intacts."
+
+msgctxt "https://blackcatinformatics.ca/logic/FaultIdentityMismatch|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Report it with logic:integrityFault and publish the per-axis digests alongside, so the operator can see which axis drifted without re-running the restore."
+msgstr "La rapporter avec logic:integrityFault et publier à côté les empreintes par axe, afin que l’opérateur voie quel axe a dérivé sans relancer la restauration."
+
+msgctxt "https://blackcatinformatics.ca/logic/FaultDataGeneration|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Report it with logic:integrityFault after the first three gates pass, and let an explicit re-authorization rather than a relaxed gate be the way a caller crosses it."
+msgstr "La rapporter avec logic:integrityFault après le passage des trois premières portes, et faire en sorte qu’une réautorisation explicite, et non une porte relâchée, soit la manière de la franchir."
+
+msgctxt "https://blackcatinformatics.ca/logic/integrityFault|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Evaluate the gates in their declared order and record the first fault reached, so the report names a cause rather than a consequence."
+msgstr "Évaluer les portes dans leur ordre déclaré et consigner la première faute atteinte, afin que le rapport nomme une cause plutôt qu’une conséquence."
+
+msgctxt "https://blackcatinformatics.ca/logic/RebuildReason|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach exactly one member."
+msgstr "Attacher exactement un membre."
+
+msgctxt "https://blackcatinformatics.ca/logic/RebuildRuleSetChanged|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:rebuildReason, so repeated rebuilds can be attributed to rule churn rather than to data volume."
+msgstr "L’enregistrer avec logic:rebuildReason, afin que des reconstructions répétées soient attribuées à l’agitation des règles plutôt qu’au volume de données."
+
+msgctxt "https://blackcatinformatics.ca/logic/RebuildNonIncrementalRetraction|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:rebuildReason so a reader can tell an algebra limit from a governance change in the rules or the fragment."
+msgstr "L’enregistrer avec logic:rebuildReason afin qu’un lecteur distingue une limite d’algèbre d’un changement de gouvernance des règles ou du fragment."
+
+msgctxt "https://blackcatinformatics.ca/logic/RebuildFragmentChanged|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:rebuildReason so the rebuild cost is attributable to the fragment declaration rather than to the data."
+msgstr "L’enregistrer avec logic:rebuildReason afin que le coût de reconstruction soit attribuable à la déclaration du fragment plutôt qu’aux données."
+
+msgctxt "https://blackcatinformatics.ca/logic/rebuildReason|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with the outcome so repeated rebuilds can be attributed to rule churn, fragment churn or retraction shape."
+msgstr "L’enregistrer avec le résultat afin que des reconstructions répétées soient attribuables à l’agitation des règles, à celle du fragment ou à la forme du retrait."
+
+msgctxt "https://blackcatinformatics.ca/logic/UnsupportedFragmentCondition|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach exactly one member and name the offending construct alongside it."
+msgstr "Attacher exactement un membre et nommer à côté la construction fautive."
+
+msgctxt "https://blackcatinformatics.ca/logic/UnsupportedConstruct|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:unsupportedCondition and name the construct, so the caller can rewrite rather than guess at which contract to select."
+msgstr "L’enregistrer avec logic:unsupportedCondition et nommer la construction, afin que l’appelant puisse réécrire plutôt que de deviner quel contrat choisir."
+
+msgctxt "https://blackcatinformatics.ca/logic/UnsupportedNonTerminating|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:unsupportedCondition and refuse rather than budget, so the caller is told to change the input instead of the allowance."
+msgstr "L’enregistrer avec logic:unsupportedCondition et refuser plutôt que budgéter, afin que l’appelant soit invité à changer l’entrée plutôt que l’allocation."
+
+msgctxt "https://blackcatinformatics.ca/logic/UnsupportedMethodSet|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with logic:unsupportedCondition so a reader can tell an inadmissible method set from an under-resourced search."
+msgstr "L’enregistrer avec logic:unsupportedCondition afin qu’un lecteur distingue un ensemble de méthodes inadmissible d’une recherche sous-dotée en ressources."
+
+msgctxt "https://blackcatinformatics.ca/logic/unsupportedCondition|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record it with the outcome so the caller is told to rewrite the input or select another contract rather than raise an allowance."
+msgstr "L’enregistrer avec le résultat afin que l’appelant soit invité à réécrire l’entrée ou à choisir un autre contrat plutôt qu’à relever une allocation."
+
+msgctxt "https://blackcatinformatics.ca/logic/ContextAssembly|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the enactment served, every inclusion, every exclusion with its reason, and the governing guidance version."
+msgstr "Lier l’exécution effective servie, chaque inclusion, chaque exclusion avec sa raison, et la version de consigne gouvernante."
+
+msgctxt "https://blackcatinformatics.ca/logic/assemblyForEnactment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Exactly one enactment per assembly."
+msgstr "Exactement une exécution effective par assemblage."
+
+msgctxt "https://blackcatinformatics.ca/logic/assemblyIncluded|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record what reached the decider, which is what a later dissent is weighed against."
+msgstr "Consigner ce qui est parvenu au décideur, ce contre quoi une dissidence ultérieure sera pesée."
+
+msgctxt "https://blackcatinformatics.ca/logic/assemblyExcluded|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record exclusions alongside inclusions, with a reason."
+msgstr "Consigner les exclusions à côté des inclusions, avec une raison."
+
+msgctxt "https://blackcatinformatics.ca/logic/assemblyExclusionReason|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give a reason a reviewer could disagree with."
+msgstr "Donner une raison avec laquelle un relecteur pourrait être en désaccord."
+
+msgctxt "https://blackcatinformatics.ca/logic/assemblyGuidanceVersion|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind exactly one version, so the decision and its yardstick stay together."
+msgstr "Lier exactement une version, afin que la décision et son étalon restent ensemble."
+
+msgctxt "https://blackcatinformatics.ca/logic/CheckpointRestore|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the checkpoint, the enactment being resumed, and the restoring engine's own logic:restoreDescriptorHash computed over its seven current axes; the identity laws compare that value with the checkpoint's."
+msgstr "Lier le point de reprise, l’exécution effective reprise, et le logic:restoreDescriptorHash propre au moteur restaurant, calculé sur ses sept axes courants ; les lois d’identité comparent cette valeur à celle du point de reprise."
+
+msgctxt "https://blackcatinformatics.ca/logic/restoresCheckpoint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "One checkpoint per restore, so a disagreement names two specific records rather than two populations."
+msgstr "Un point de reprise par restauration, afin qu’un désaccord nomme deux enregistrements précis plutôt que deux populations."
+
+msgctxt "https://blackcatinformatics.ca/logic/restoreDescriptorHash|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Fold the same seven axes in the same order the checkpoint did, then let the identity law compare — never compare in the restoring code and record only the verdict."
+msgstr "Replier les mêmes sept axes dans le même ordre que le point de reprise, puis laisser la loi d’identité comparer — ne jamais comparer dans le code de restauration en ne consignant que le verdict."
+
+msgctxt "https://blackcatinformatics.ca/logic/restoreOfEnactment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the same enactment the checkpoint names in logic:checkpointOfEnactment; the identity law checks exactly that."
+msgstr "Lier la même exécution effective que le point de reprise nomme dans logic:checkpointOfEnactment ; la loi d’identité vérifie exactement cela."
+
+msgctxt "https://blackcatinformatics.ca/logic/enactedPrescriptionDigest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Copy logic:prescriptionDigest once at pin time and never update it; the immutability law reports every enactment whose frozen value no longer matches."
+msgstr "Copier logic:prescriptionDigest une fois au moment de l’épinglage et ne jamais le mettre à jour ; la loi d’immuabilité signale chaque exécution effective dont la valeur figée ne correspond plus."
+
+msgctxt "https://blackcatinformatics.ca/logic/journalPredecessor|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Append it alongside logic:journalPrevHead at commit time; the chain-integrity law checks the two agree."
+msgstr "L’ajouter à côté de logic:journalPrevHead au moment de la validation ; la loi d’intégrité de chaîne vérifie que les deux concordent."
+
+msgctxt "https://blackcatinformatics.ca/logic/RetryDispatch|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the attempt being retried and the licence that permits it; the no-blind-retry law checks the licence actually covers that attempt."
+msgstr "Lier la tentative rejouée et l’autorisation qui le permet ; la loi de non-nouvelle-tentative-aveugle vérifie que l’autorisation couvre bien cette tentative."
+
+msgctxt "https://blackcatinformatics.ca/logic/retryOfAttempt|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "One attempt per retry, so a second retry of the same attempt is a separate, separately-licensed record."
+msgstr "Une tentative par nouvelle tentative, afin qu’une seconde nouvelle tentative de la même tentative soit un enregistrement distinct, séparément autorisé."
+
+msgctxt "https://blackcatinformatics.ca/logic/retryLicence|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the contract or result, and make sure it carries logic:licenceCoversAttempt for the attempt being retried; the law joins on exactly that."
+msgstr "Lier le contrat ou le résultat, et s’assurer qu’il porte logic:licenceCoversAttempt pour la tentative rejouée ; la loi joint exactement sur cela."
+
+msgctxt "https://blackcatinformatics.ca/logic/licenceCoversAttempt|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Add the attempt when the contract is discharged or the reconciliation verdict lands, and never before: a licence recorded in advance licenses the failure it was supposed to prevent."
+msgstr "Ajouter la tentative lorsque le contrat est déchargé ou que le verdict de réconciliation arrive, et jamais avant : une autorisation consignée d’avance autorise l’échec qu’elle devait prévenir."
+
+msgctxt "https://blackcatinformatics.ca/logic/FunctionTerm|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reify the function symbol as a logic:Type individual on logic:functionSymbol, place each operand in a zero-based logic:argument term-carrier, and reference the whole node from an argument carrier's logic:termApplication."
+msgstr "Réifier le symbole fonctionnel comme individu logic:Type sur logic:functionSymbol, placer chaque opérande dans un support de terme logic:argument indexé à partir de zéro, et référencer le nœud entier depuis le logic:termApplication d’un support d’argument."
+
+msgctxt "https://blackcatinformatics.ca/logic/ReasoningProgram|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Author one or more logic:clause facts/rules using the existing logic:Formula / logic:antecedent / logic:consequent / logic:not shape, attach exactly one logic:programQuery goal atom, optionally attach logic:verdictProbe atoms, and select exactly one logic:evaluationMode."
+msgstr "Rédiger un ou plusieurs faits ou règles logic:clause avec la forme existante logic:Formula / logic:antecedent / logic:consequent / logic:not, attacher exactement un atome-but logic:programQuery, éventuellement des atomes logic:verdictProbe, et choisir exactement un logic:evaluationMode."
+
+msgctxt "https://blackcatinformatics.ca/logic/ConstraintSugar|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select the narrowest sugar subclass, provide its target and pattern parameters, and inspect the compiled logic:Constraint projection."
+msgstr "Choisir la sous-classe de sucre la plus étroite, fournir ses paramètres de cible et de motif, et inspecter la projection logic:Constraint compilée."
+
+msgctxt "https://blackcatinformatics.ca/logic/GuardedImplicationConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the target class, trigger predicate, optional trigger value, and every companion predicate whose existence the guard requires."
+msgstr "Nommer la classe cible, le prédicat déclencheur, la valeur déclencheuse facultative, et chaque prédicat compagnon dont la garde exige l’existence."
+
+msgctxt "https://blackcatinformatics.ca/logic/DisjunctiveRequirednessConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Provide one target class and at least two alternative predicates; the compiled condition succeeds when any alternative has a value."
+msgstr "Fournir une classe cible et au moins deux prédicats alternatifs ; la condition compilée réussit lorsqu’une alternative a une valeur."
+
+msgctxt "https://blackcatinformatics.ca/logic/PathValueTypeConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the focus class, one value path, and the class every object reached through that path must instantiate."
+msgstr "Nommer la classe focale, un chemin de valeur, et la classe que tout objet atteint par ce chemin doit instancier."
+
+msgctxt "https://blackcatinformatics.ca/logic/CrossNodeConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Provide the target class, two role predicates, and either co-occur or differ as the comparison mode."
+msgstr "Fournir la classe cible, deux prédicats de rôle, et soit « co-occurrent » soit « diffèrent » comme mode de comparaison."
+
+msgctxt "https://blackcatinformatics.ca/logic/ForbiddenPatternConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the target class and forbidden predicate, adding a fixed forbidden value only when other values on that predicate remain legal."
+msgstr "Nommer la classe cible et le prédicat interdit, en ajoutant une valeur interdite fixe seulement lorsque d’autres valeurs de ce prédicat restent légales."
+
+msgctxt "https://blackcatinformatics.ca/logic/ValueRangeConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the target class, the value path, and at least one inclusive literal bound; the compiled condition flags any value outside the closed interval."
+msgstr "Nommer la classe cible, le chemin de valeur et au moins une borne littérale inclusive ; la condition compilée signale toute valeur hors de l’intervalle fermé."
+
+msgctxt "https://blackcatinformatics.ca/logic/StringPatternConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the target class (or omit it for a domain-scoped guard), the value path, the string-op mode, and the literal pattern; the compiled condition flags any value failing the regex or prefix test."
+msgstr "Nommer la classe cible (ou l’omettre pour une garde à portée de domaine), le chemin de valeur, le mode d’opération sur chaîne et le motif littéral ; la condition compilée signale toute valeur qui échoue au test d’expression régulière ou de préfixe."
+
+msgctxt "https://blackcatinformatics.ca/logic/UniqueLangConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the target class and the localizable-prose value path; the derived sh:uniqueLang true flags any focus carrying two values that share a language tag."
+msgstr "Nommer la classe cible et le chemin de prose localisable ; le sh:uniqueLang true dérivé signale tout foyer portant deux valeurs qui partagent une étiquette de langue."
+
+msgctxt "https://blackcatinformatics.ca/logic/AggregateConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Specify the target, aggregate function, path, comparator, and literal or property-valued right-hand side; request DISTINCT only when duplicate values must collapse."
+msgstr "Préciser la cible, la fonction d’agrégat, le chemin, le comparateur, et le membre de droite littéral ou valeur de propriété ; ne demander DISTINCT que lorsque les valeurs en double doivent se confondre."
+
+msgctxt "https://blackcatinformatics.ca/logic/JoinAggregateConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the focus class, an ordered joinPath of two or more JoinLeg records whose target/source predicates chain the endpoints, the aggregate function, the invariant comparator, and the fixed literal threshold; each leg's legValue predicate carries the numeric leaf multiplied into the group product."
+msgstr "Nommer la classe focale, un joinPath ordonné d’au moins deux enregistrements JoinLeg dont les prédicats cible/source enchaînent les extrémités, la fonction d’agrégat, le comparateur d’invariant et le seuil littéral fixe ; le prédicat legValue de chaque saut porte la feuille numérique multipliée dans le produit du groupe."
+
+msgctxt "https://blackcatinformatics.ca/logic/JoinLeg|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give each leg exactly one logic:legSource, one logic:legTarget, and one logic:legValue predicate (and optionally one logic:legRecordType class); place the legs in composition order inside the joinPath rdf:List."
+msgstr "Donner à chaque saut exactement un prédicat logic:legSource, un logic:legTarget et un logic:legValue (et éventuellement une classe logic:legRecordType) ; placer les sauts dans l’ordre de composition à l’intérieur de la rdf:List du joinPath."
+
+msgctxt "https://blackcatinformatics.ca/logic/AggregateBalanceConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the target class, the posting predicate, the partition predicate and its two debit/credit values, the amount-node predicate, the numeric-value predicate, and the group-key predicate."
+msgstr "Nommer la classe cible, le prédicat d’écriture, le prédicat de partition et ses deux valeurs débit/crédit, le prédicat de nœud de montant, le prédicat de valeur numérique et le prédicat de clé de groupe."
+
+msgctxt "https://blackcatinformatics.ca/logic/termIn|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Place the tested term first and the allowed constants in the remaining ordered argument carriers."
+msgstr "Placer le terme testé en premier et les constantes permises dans les supports d’argument ordonnés restants."
+
+msgctxt "https://blackcatinformatics.ca/logic/termRegex|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Supply the tested term and explicit pattern argument, retaining dialect information in the loss ledger."
+msgstr "Fournir le terme testé et l’argument de motif explicite, en conservant l’information de dialecte dans le registre des pertes."
+
+msgctxt "https://blackcatinformatics.ca/logic/directType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the focus term and class term in the guard so the SHACL projection can emit a SPARQL target."
+msgstr "Lier le terme focal et le terme de classe dans la garde afin que la projection SHACL puisse émettre une cible SPARQL."
+
+msgctxt "https://blackcatinformatics.ca/logic/sparqlTarget|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Provide a focus variable and SELECT text whose result can be lowered to sh:SPARQLTarget."
+msgstr "Fournir une variable focale et un texte SELECT dont le résultat peut être abaissé vers sh:SPARQLTarget."
+
+msgctxt "https://blackcatinformatics.ca/logic/FormulaConstructorConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Validate every authored formula tree before lowering it; reject a focus node unless exactly one listed constructor predicate is present."
+msgstr "Valider chaque arbre de formules rédigé avant de l’abaisser ; rejeter un nœud focal sauf si exactement un prédicat de constructeur listé est présent."
+
+msgctxt "https://blackcatinformatics.ca/logic/ImplicationConsequentConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "When logic:antecedent is present, require one resource-valued logic:consequent before constructing Formula::Implies."
+msgstr "Lorsque logic:antecedent est présent, exiger un logic:consequent à valeur de ressource avant de construire Formula::Implies."
+
+msgctxt "https://blackcatinformatics.ca/logic/ImplicationAntecedentConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "When logic:consequent is present, require one resource-valued logic:antecedent before constructing Formula::Implies."
+msgstr "Lorsque logic:consequent est présent, exiger un logic:antecedent à valeur de ressource avant de construire Formula::Implies."
+
+msgctxt "https://blackcatinformatics.ca/logic/ModalNecessityAccessibilityConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "When logic:necessarily is present, require one resource-valued logic:overAccessibility naming a typed accessibility relation."
+msgstr "Lorsque logic:necessarily est présent, exiger un logic:overAccessibility à valeur de ressource nommant une relation d’accessibilité typée."
+
+msgctxt "https://blackcatinformatics.ca/logic/ModalPossibilityAccessibilityConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "When logic:possibly is present, require one resource-valued logic:overAccessibility naming a typed accessibility relation."
+msgstr "Lorsque logic:possibly est présent, exiger un logic:overAccessibility à valeur de ressource nommant une relation d’accessibilité typée."
+
+msgctxt "https://blackcatinformatics.ca/logic/TermCarrierValueConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reject a carrier unless exactly one of the five term-value predicates has exactly one value."
+msgstr "Rejeter un support sauf si exactement un des cinq prédicats de valeur de terme a exactement une valeur."
+
+msgctxt "https://blackcatinformatics.ca/logic/FunctionSymbolConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Require exactly one logic:Type-valued logic:functionSymbol on each function term before constructing Term::App."
+msgstr "Exiger exactement un logic:functionSymbol de type logic:Type sur chaque terme fonctionnel avant de construire Term::App."
+
+msgctxt "https://blackcatinformatics.ca/logic/FunctionTermArityConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Require one or more logic:argument carriers on each function term, then validate the sibling index set as 0 through n minus 1."
+msgstr "Exiger un ou plusieurs supports logic:argument sur chaque terme fonctionnel, puis valider l’ensemble d’indices frères comme 0 à n moins 1."
+
+msgctxt "https://blackcatinformatics.ca/logic/ReasoningProgramClauseConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Require one or more logic:Formula-valued logic:clause edges on each declared reasoning program before constructing its clause set."
+msgstr "Exiger une ou plusieurs arêtes logic:clause à valeur logic:Formula sur chaque programme de raisonnement déclaré avant de construire son ensemble de clauses."
+
+msgctxt "https://blackcatinformatics.ca/logic/ReasoningProgramQueryConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Require exactly one logic:Formula-valued logic:programQuery on each declared reasoning program before constructing its goal."
+msgstr "Exiger exactement un logic:programQuery à valeur logic:Formula sur chaque programme de raisonnement déclaré avant de construire son but."
+
+msgctxt "https://blackcatinformatics.ca/logic/LiteralDatatypeConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Accept zero or one datatype IRI only on a carrier whose sole value kind is logic:termLiteral."
+msgstr "N’accepter zéro ou un IRI de datatype que sur un support dont l’unique genre de valeur est logic:termLiteral."
+
+msgctxt "https://blackcatinformatics.ca/logic/DischargeCondition|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select the narrowest condition the checker actually implements, and retain logic:ObligationUnknown outside that boundary."
+msgstr "Choisir la condition la plus étroite que le vérificateur implémente réellement, et conserver logic:ObligationUnknown hors de cette frontière."
+
+msgctxt "https://blackcatinformatics.ca/logic/DischargeVerdict|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair the verdict with the condition and evidence that delimit its conclusiveness."
+msgstr "Apparier le verdict avec la condition et la preuve qui délimitent son caractère concluant."
+
+msgctxt "https://blackcatinformatics.ca/logic/Formula|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Choose one constructor family, link its sub-formulae, and place every argument or binding in an indexed logic:TermCarrier."
+msgstr "Choisir une famille de constructeurs, relier ses sous-formules, et placer chaque argument ou liaison dans un logic:TermCarrier indexé."
+
+msgctxt "https://blackcatinformatics.ca/logic/FormulaShape|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach every applicable closed-set tag to the projection loss row for the unsupported formula."
+msgstr "Attacher chaque étiquette d’ensemble fermé applicable à la ligne de perte de projection pour la formule non prise en charge."
+
+msgctxt "https://blackcatinformatics.ca/logic/Lens|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Provide typed get and put transaction programs, then discharge only the laws their evidence supports."
+msgstr "Fournir des programmes de transaction get et put typés, puis ne décharger que les lois que leur preuve soutient."
+
+msgctxt "https://blackcatinformatics.ca/logic/Module|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assign statement reifiers with logic:inModule and connect theory dependencies with logic:imports."
+msgstr "Attribuer les réificateurs d’énoncé avec logic:inModule et relier les dépendances de théorie avec logic:imports."
+
+msgctxt "https://blackcatinformatics.ca/logic/ModuleContextAxis|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Include this facet when a reasoning contract must preserve theory membership independently of epistemic context."
+msgstr "Inclure cette facette lorsqu’un contrat de raisonnement doit préserver l’appartenance à une théorie indépendamment du contexte épistémique."
+
+msgctxt "https://blackcatinformatics.ca/logic/ProjectionTarget|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name each requested rendering surface and preserve a loss judgment for constructs it cannot express."
+msgstr "Nommer chaque surface de rendu demandée et conserver un jugement de perte pour les constructions qu’elle ne peut exprimer."
+
+msgctxt "https://blackcatinformatics.ca/logic/RelationalCore|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Legalize the Horn-expressible fragment into typed rules and carry every illegal remainder with its preservation judgment."
+msgstr "Légaliser le fragment exprimable en Horn en règles typées et porter chaque reste illégal avec son jugement de préservation."
+
+msgctxt "https://blackcatinformatics.ca/logic/Rule|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Provide one head, the positive and optional stratified-negative body atoms, and any explicit guards or aggregate specification."
+msgstr "Fournir une tête, les atomes de corps positifs et éventuellement de négation stratifiée, ainsi que toute garde explicite ou spécification d’agrégat."
+
+msgctxt "https://blackcatinformatics.ca/logic/SequenceMarker|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry the marker name through logic:termSequenceMarker on a single indexed term carrier."
+msgstr "Porter le nom du marqueur par logic:termSequenceMarker sur un unique support de terme indexé."
+
+msgctxt "https://blackcatinformatics.ca/logic/TermCarrier|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assign one contiguous zero-based index and one of the four exclusive term-value predicates."
+msgstr "Attribuer un indice contigu à partir de zéro et l’un des quatre prédicats de valeur de terme exclusifs."
+
+msgctxt "https://blackcatinformatics.ca/logic/Type|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reify a universal, state its order where needed, and connect its instances through logic:instanceOf."
+msgstr "Réifier un universel, énoncer son ordre au besoin, et relier ses instances par logic:instanceOf."
+
+msgctxt "https://blackcatinformatics.ca/logic/and|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Link at least two formula operands; canonicalization flattens nested conjunctions and sorts their keys."
+msgstr "Relier au moins deux opérandes de formule ; la canonicalisation aplatit les conjonctions imbriquées et trie leurs clés."
+
+msgctxt "https://blackcatinformatics.ca/logic/antecedent|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Place exactly one hypothesis formula on the implication node and pair it with exactly one consequent."
+msgstr "Placer exactement une formule d’hypothèse sur le nœud d’implication et l’apparier avec exactement un conséquent."
+
+msgctxt "https://blackcatinformatics.ca/logic/argument|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Link each atomic formula to a logic:TermCarrier whose index set is unique and contiguous from zero."
+msgstr "Relier chaque formule atomique à un logic:TermCarrier dont l’ensemble d’indices est unique et contigu à partir de zéro."
+
+msgctxt "https://blackcatinformatics.ca/logic/consequent|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Place exactly one conclusion formula on the implication node after its exactly one antecedent."
+msgstr "Placer exactement une formule de conclusion sur le nœud d’implication, après son unique antécédent."
+
+msgctxt "https://blackcatinformatics.ca/logic/exists|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Link exactly one body formula and one or more contiguous logic:quantifiedVariable carriers."
+msgstr "Relier exactement une formule de corps et un ou plusieurs supports logic:quantifiedVariable contigus."
+
+msgctxt "https://blackcatinformatics.ca/logic/forall|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Link exactly one body and declare every bound variable in a unique contiguous carrier block."
+msgstr "Relier exactement un corps et déclarer chaque variable liée dans un bloc de support unique et contigu."
+
+msgctxt "https://blackcatinformatics.ca/logic/iff|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Link exactly two formula operands; canonicalization sorts them because the biconditional is commutative."
+msgstr "Relier exactement deux opérandes de formule ; la canonicalisation les trie parce que la bi-implication est commutative."
+
+msgctxt "https://blackcatinformatics.ca/logic/imports|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Link the importing logic:Module to the imported module and let the module engine close the import graph."
+msgstr "Relier le logic:Module importateur au module importé et laisser le moteur de modules fermer le graphe d’importation."
+
+msgctxt "https://blackcatinformatics.ca/logic/inModule|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach the edge to the statement reifier; omit it only for the explicit top-level unnamed module."
+msgstr "Attacher l’arête au réificateur d’énoncé ; ne l’omettre que pour le module de plus haut niveau explicitement sans nom."
+
+msgctxt "https://blackcatinformatics.ca/logic/instanceOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Relate an individual or reified type to its next-order type and check logic:orderedType coherence where orders are declared."
+msgstr "Relier un individu ou un type réifié à son type d’ordre suivant et vérifier la cohérence de logic:orderedType là où des ordres sont déclarés."
+
+msgctxt "https://blackcatinformatics.ca/logic/loadBearing|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set true only when inverse reconstruction or correctness depends on the annotation; otherwise use false or omit it."
+msgstr "Ne le mettre à vrai que lorsque la reconstruction inverse ou la correction dépend de l’annotation ; sinon utiliser faux ou l’omettre."
+
+msgctxt "https://blackcatinformatics.ca/logic/naryArg0|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit it with logic:instanceOf on the same content-addressed tuple reifier."
+msgstr "L’émettre avec logic:instanceOf sur le même réificateur de n-uplet adressé par contenu."
+
+msgctxt "https://blackcatinformatics.ca/logic/naryArg1|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit exactly the second positional edge on the same reifier used by logic:naryArg0."
+msgstr "Émettre exactement la deuxième arête positionnelle sur le même réificateur que celui utilisé par logic:naryArg0."
+
+msgctxt "https://blackcatinformatics.ca/logic/naryArg2|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit it only when a third fixed argument exists; extend the closed positional vocabulary for higher fixed arity."
+msgstr "L’émettre seulement lorsqu’un troisième argument fixe existe ; étendre le vocabulaire positionnel fermé pour une arité fixe supérieure."
+
+msgctxt "https://blackcatinformatics.ca/logic/not|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Link exactly one formula operand and retain strong-negation residue when a target cannot express it."
+msgstr "Relier exactement un opérande de formule et conserver un résidu de négation forte lorsqu’une cible ne peut l’exprimer."
+
+msgctxt "https://blackcatinformatics.ca/logic/or|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Link at least two formula operands; canonicalization flattens nested disjunctions and sorts their keys."
+msgstr "Relier au moins deux opérandes de formule ; la canonicalisation aplatit les disjonctions imbriquées et trie leurs clés."
+
+msgctxt "https://blackcatinformatics.ca/logic/quantifiedVariable|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Link one or more logic:TermCarrier nodes whose sole values are variable names and whose indices are contiguous."
+msgstr "Relier un ou plusieurs nœuds logic:TermCarrier dont les seules valeurs sont des noms de variable et dont les indices sont contigus."
+
+msgctxt "https://blackcatinformatics.ca/logic/relation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Provide exactly one reified relation IRI and an ordered, non-empty logic:argument carrier list."
+msgstr "Fournir exactement un IRI de relation réifiée et une liste ordonnée non vide de supports logic:argument."
+
+msgctxt "https://blackcatinformatics.ca/logic/termIndex|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assign exactly one non-negative integer per carrier and validate siblings as the contiguous set 0 through n minus 1."
+msgstr "Attribuer exactement un entier non négatif par support et valider les frères comme l’ensemble contigu de 0 à n moins 1."
+
+msgctxt "https://blackcatinformatics.ca/logic/termIri|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Place exactly one IRI value on a carrier that has no other term-value property."
+msgstr "Placer exactement une valeur IRI sur un support qui n’a aucune autre propriété de valeur de terme."
+
+msgctxt "https://blackcatinformatics.ca/logic/termLiteral|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry exactly one lexical literal and optionally one companion datatype IRI."
+msgstr "Porter exactement un littéral lexical et, facultativement, un IRI de datatype compagnon."
+
+msgctxt "https://blackcatinformatics.ca/logic/termLiteralDatatype|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Add at most one datatype IRI to a literal-valued carrier; omit it for a plain literal."
+msgstr "Ajouter au plus un IRI de datatype à un support à valeur littérale ; l’omettre pour un littéral simple."
+
+msgctxt "https://blackcatinformatics.ca/logic/termSequenceMarker|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Place exactly one non-empty marker name on an indexed carrier and disclose variadic residue to fixed-arity targets."
+msgstr "Placer exactement un nom de marqueur non vide sur un support indexé et signaler le résidu variadique aux cibles d’arité fixe."
+
+msgctxt "https://blackcatinformatics.ca/logic/termVariable|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Store one non-empty authored name; the canonicalizer resolves bound names through the quantifier environment."
+msgstr "Stocker un nom rédigé non vide ; le canonicaliseur résout les noms liés à travers l’environnement des quantificateurs."
+
+msgctxt "https://blackcatinformatics.ca/logic/reifiedStatementSubject|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Author the canonical rdf:reifies <<( s p o )>> form; the lowering supplies this edge, and a rule joins two reifiers by matching all three."
+msgstr "Rédiger la forme canonique rdf:reifies <<( s p o )>> ; l’abaissement fournit cette arête, et une règle joint deux réificateurs en faisant concorder les trois."
+
+msgctxt "https://blackcatinformatics.ca/logic/reifiedStatementPredicate|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Match it alongside logic:reifiedStatementSubject and logic:reifiedStatementObject; all three together identify the statement."
+msgstr "La faire concorder avec logic:reifiedStatementSubject et logic:reifiedStatementObject ; les trois ensemble identifient l’énoncé."
+
+msgctxt "https://blackcatinformatics.ca/logic/reifiedStatementObject|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Match it as the third of the three; the lowering emits all three or none."
+msgstr "La faire concorder comme troisième des trois ; l’abaissement émet les trois ou aucune."
+
+msgctxt "https://blackcatinformatics.ca/logic/contestedByAttribution|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Author the two attributions in canonical RDF 1.2 form with their support statuses; logic:ruleAttributionContestedByOpposingVantage derives the edge."
+msgstr "Rédiger les deux attributions en forme canonique RDF 1.2 avec leurs statuts de soutien ; logic:ruleAttributionContestedByOpposingVantage dérive l’arête."
+
+msgctxt "https://blackcatinformatics.ca/logic/ruleAttributionContestedByOpposingVantage|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read it alongside logic:reifiedStatementSubject / logic:reifiedStatementPredicate / logic:reifiedStatementObject: those three are what the lowering DOES yield, and this is the residue beside them."
+msgstr "La lire avec logic:reifiedStatementSubject / logic:reifiedStatementPredicate / logic:reifiedStatementObject : ces trois sont ce que l’abaissement PRODUIT, et ceci est le résidu qui les accompagne."
+
+msgctxt "https://blackcatinformatics.ca/logic/mcpToolNameKey|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read the record's own logic: fields together: they name logic:ActionSchema and the condition asserted over it, and the OWL grounding view projects the matching axiom from them."
+msgstr "Lire ensemble les propres champs logic: de l’enregistrement : ils nomment logic:ActionSchema et la condition affirmée sur lui, et la vue de fondement OWL en projette l’axiome correspondant."
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentIntegrityViolation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Author the law as a logic:Constraint carrying gmeow:enforcesFailureClass logic:EnactmentIntegrityViolation and a logic:integrity formula of the shape forall this. guard(this) implies obligation; the enactment gate compiles it, types the violating record, and publishes the law's identity on logic:violatedLaw."
+msgstr "Rédiger la loi comme logic:Constraint portant gmeow:enforcesFailureClass logic:EnactmentIntegrityViolation et une formule logic:integrity de la forme `forall this. guard(this) implies obligation` ; la porte d’exécution effective la compile, type l’enregistrement fautif et publie l’identité de la loi sur logic:violatedLaw."
+
+msgctxt "https://blackcatinformatics.ca/logic/violatedLaw|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read it off the finding; it names the logic:Constraint individual, whose logic:message states the obligation in the author's own words."
+msgstr "La lire sur la constatation ; elle nomme l’individu logic:Constraint, dont logic:message énonce l’obligation dans les mots de l’auteur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FlagshipScenario|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Author one gmeow:FlagshipScenario individual per flagship in the slice's examples/flagship-acceptance.ttl, binding gmeow:demonstratedByExample, gmeow:demonstratedByCompetency, gmeow:demonstratedByProducer, gmeow:guardedByCounterExample, and gmeow:enforcesFailureClass (the last pointing at the owning slice's own conformance-failure subclass)."
+msgstr "Rédiger un individu gmeow:FlagshipScenario par scénario phare dans examples/flagship-acceptance.ttl de la tranche, liant gmeow:demonstratedByExample, gmeow:demonstratedByCompetency, gmeow:demonstratedByProducer, gmeow:guardedByCounterExample et gmeow:enforcesFailureClass (ce dernier pointant vers la sous-classe d’échec de conformité propre à la tranche propriétaire)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/UnwiredFlagshipScenario|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "In a grounding slice, make <Slice>UnwiredFlagshipScenario a subclass of only its own <Slice>ConformanceFailure root; this spec-layer marker itself is never a subclass target. The shared gmeow:FlagshipScenarioShape (not a per-slice shape) already carries gmeow:enforcesFailureClass gmeow:UnwiredFlagshipScenario, so slice authors do not redeclare that annotation."
+msgstr "Dans une tranche de fondement, faire de <Slice>UnwiredFlagshipScenario une sous-classe de son seul <Slice>ConformanceFailure racine ; ce marqueur de couche de spécification n’est lui-même jamais une cible de sous-classe. Le gmeow:FlagshipScenarioShape partagé (et non une forme par tranche) porte déjà gmeow:enforcesFailureClass gmeow:UnwiredFlagshipScenario, si bien que les auteurs de tranche ne redéclarent pas cette annotation."
+
+msgctxt "https://blackcatinformatics.ca/logic/Restriction|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name one logic:onProperty and add the applicable value, unqualified-cardinality, or qualified-cardinality predicate."
+msgstr "Nommer un logic:onProperty et ajouter le prédicat de valeur, de cardinalité non qualifiée ou de cardinalité qualifiée applicable."
+
+msgctxt "https://blackcatinformatics.ca/logic/Enumeration|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one logic:oneOf RDF list containing every admitted IRI or literal."
+msgstr "Attacher une liste RDF logic:oneOf contenant chaque IRI ou littéral admis."
+
+msgctxt "https://blackcatinformatics.ca/logic/Datarange|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the base with logic:onDatatype and supply the facet records through one logic:withRestrictions list."
+msgstr "Nommer la base avec logic:onDatatype et fournir les enregistrements de facettes par une liste logic:withRestrictions."
+
+msgctxt "https://blackcatinformatics.ca/logic/subClassOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Place the narrower class expression as subject and the broader class expression as object."
+msgstr "Placer l’expression de classe la plus étroite comme sujet et la plus large comme objet."
+
+msgctxt "https://blackcatinformatics.ca/logic/equivalentClass|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Connect the two class expressions and ensure the projection's preservation judgment licenses equivalence."
+msgstr "Relier les deux expressions de classe et s’assurer que le jugement de préservation de la projection autorise l’équivalence."
+
+msgctxt "https://blackcatinformatics.ca/logic/disjointWith|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Connect two class expressions only after a negative competency case confirms that dual typing is inconsistent."
+msgstr "Ne relier deux expressions de classe qu’après qu’un cas de compétence négatif a confirmé que le double typage est incohérent."
+
+msgctxt "https://blackcatinformatics.ca/logic/subPropertyOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Place the narrower property as subject and the entailed broader property as object."
+msgstr "Placer la propriété la plus étroite comme sujet et la propriété plus large entraînée comme objet."
+
+msgctxt "https://blackcatinformatics.ca/logic/equivalentProperty|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Connect the two properties and retain an exact-enough preservation judgment for the target projection."
+msgstr "Relier les deux propriétés et conserver un jugement de préservation suffisamment exact pour la projection cible."
+
+msgctxt "https://blackcatinformatics.ca/logic/inverseOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Connect the forward property to its reverse and verify both implication directions."
+msgstr "Relier la propriété directe à son inverse et vérifier les deux sens d’implication."
+
+msgctxt "https://blackcatinformatics.ca/logic/domain|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Connect the property to the entailed subject type and use a validation constraint separately when rejection is required."
+msgstr "Relier la propriété au type de sujet entraîné et utiliser séparément une contrainte de validation lorsque le rejet est requis."
+
+msgctxt "https://blackcatinformatics.ca/logic/range|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Connect the property to the entailed object type and add a separate validation constraint when enforcement is required."
+msgstr "Relier la propriété au type d’objet entraîné et ajouter une contrainte de validation distincte lorsque l’application est requise."
+
+msgctxt "https://blackcatinformatics.ca/logic/inverseFunctionalProperty|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the property with this characteristic and provide an equality competency case for shared objects."
+msgstr "Typer la propriété avec cette caractéristique et fournir un cas de compétence d’égalité pour les objets partagés."
+
+msgctxt "https://blackcatinformatics.ca/logic/reflexiveProperty|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the property with this characteristic and test that a representative self-edge is entailed."
+msgstr "Typer la propriété avec cette caractéristique et tester qu’une arête réflexive représentative est entraînée."
+
+msgctxt "https://blackcatinformatics.ca/logic/onProperty|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach exactly one constrained property to the restriction before adding its restriction predicate."
+msgstr "Attacher exactement une propriété contrainte à la restriction avant d’ajouter son prédicat de restriction."
+
+msgctxt "https://blackcatinformatics.ca/logic/someValuesFrom|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair it with logic:onProperty on the same restriction and name the required filler class or datarange."
+msgstr "L’apparier avec logic:onProperty sur la même restriction et nommer la classe ou le datarange de remplisseur requis."
+
+msgctxt "https://blackcatinformatics.ca/logic/allValuesFrom|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair it with logic:onProperty and add an existential or minimum-cardinality condition separately when presence is required."
+msgstr "L’apparier avec logic:onProperty et ajouter séparément une condition existentielle ou de cardinalité minimale lorsque la présence est requise."
+
+msgctxt "https://blackcatinformatics.ca/logic/hasValue|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair the concrete required value with logic:onProperty on the same restriction."
+msgstr "Apparier la valeur concrète requise avec logic:onProperty sur la même restriction."
+
+msgctxt "https://blackcatinformatics.ca/logic/minCardinality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair a non-negative integer with logic:onProperty; use logic:minQualifiedCardinality for a qualified count."
+msgstr "Apparier un entier non négatif avec logic:onProperty ; utiliser logic:minQualifiedCardinality pour un décompte qualifié."
+
+msgctxt "https://blackcatinformatics.ca/logic/maxCardinality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair a non-negative integer with logic:onProperty; use logic:maxQualifiedCardinality for a qualified count."
+msgstr "Apparier un entier non négatif avec logic:onProperty ; utiliser logic:maxQualifiedCardinality pour un décompte qualifié."
+
+msgctxt "https://blackcatinformatics.ca/logic/cardinality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair a non-negative integer with logic:onProperty; use logic:qualifiedCardinality when filler type matters."
+msgstr "Apparier un entier non négatif avec logic:onProperty ; utiliser logic:qualifiedCardinality lorsque le type du remplisseur compte."
+
+msgctxt "https://blackcatinformatics.ca/logic/qualifiedCardinality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair the count with logic:onProperty and exactly one of logic:onClass or logic:onDataRange."
+msgstr "Apparier le décompte avec logic:onProperty et exactement l’un de logic:onClass ou logic:onDataRange."
+
+msgctxt "https://blackcatinformatics.ca/logic/minQualifiedCardinality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair the lower bound with logic:onProperty and exactly one of logic:onClass or logic:onDataRange."
+msgstr "Apparier la borne inférieure avec logic:onProperty et exactement l’un de logic:onClass ou logic:onDataRange."
+
+msgctxt "https://blackcatinformatics.ca/logic/maxQualifiedCardinality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair the upper bound with logic:onProperty and exactly one of logic:onClass or logic:onDataRange."
+msgstr "Apparier la borne supérieure avec logic:onProperty et exactement l’un de logic:onClass ou logic:onDataRange."
+
+msgctxt "https://blackcatinformatics.ca/logic/onDataRange|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one datarange beside a qualified-cardinality predicate and logic:onProperty."
+msgstr "Attacher un datarange à côté d’un prédicat de cardinalité qualifiée et de logic:onProperty."
+
+msgctxt "https://blackcatinformatics.ca/logic/oneOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one well-formed RDF list whose member kind matches the class or datarange enumeration."
+msgstr "Attacher une liste RDF bien formée dont le genre de membre correspond à l’énumération de classe ou de datarange."
+
+msgctxt "https://blackcatinformatics.ca/logic/onDatatype|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach exactly one base datatype and pair it with a logic:withRestrictions facet list."
+msgstr "Attacher exactement un datatype de base et l’apparier avec une liste de facettes logic:withRestrictions."
+
+msgctxt "https://blackcatinformatics.ca/logic/withRestrictions|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one RDF list of datatype-facet records beside exactly one logic:onDatatype value."
+msgstr "Attacher une liste RDF d’enregistrements de facettes de datatype à côté d’exactement une valeur logic:onDatatype."
+
+msgctxt "https://blackcatinformatics.ca/logic/Class|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the resource with logic:Class before asserting its subclass, equivalence, or restriction axioms."
+msgstr "Typer la ressource avec logic:Class avant d’affirmer ses axiomes de sous-classe, d’équivalence ou de restriction."
+
+msgctxt "https://blackcatinformatics.ca/logic/ObjectProperty|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the relation with logic:ObjectProperty before adding its domain, range, or characteristics."
+msgstr "Typer la relation avec logic:ObjectProperty avant d’ajouter son domaine, son codomaine ou ses caractéristiques."
+
+msgctxt "https://blackcatinformatics.ca/logic/DatatypeProperty|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the relation with logic:DatatypeProperty and constrain its literal range separately."
+msgstr "Typer la relation avec logic:DatatypeProperty et contraindre séparément son codomaine littéral."
+
+msgctxt "https://blackcatinformatics.ca/logic/AnnotationProperty|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the documentation relation with logic:AnnotationProperty so consumers treat its triples as annotations."
+msgstr "Typer la relation de documentation avec logic:AnnotationProperty afin que les consommateurs traitent ses triplets comme des annotations."
+
+msgctxt "https://blackcatinformatics.ca/logic/NamedIndividual|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the individual with logic:NamedIndividual in addition to its domain classes."
+msgstr "Typer l’individu avec logic:NamedIndividual en plus de ses classes de domaine."
+
+msgctxt "https://blackcatinformatics.ca/logic/Ontology|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the header resource with logic:Ontology and attach its logic:imports and logic:versionInfo metadata."
+msgstr "Typer la ressource d’en-tête avec logic:Ontology et lui attacher ses métadonnées logic:imports et logic:versionInfo."
+
+msgctxt "https://blackcatinformatics.ca/logic/Thing|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference logic:Thing where a restriction needs the universal class as its qualifier."
+msgstr "Référencer logic:Thing là où une restriction a besoin de la classe universelle comme qualificatif."
+
+msgctxt "https://blackcatinformatics.ca/logic/Nothing|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Equate the unsatisfiable class expression with logic:Nothing when emptiness is an ontological commitment."
+msgstr "Rendre équivalente l’expression de classe insatisfiable à logic:Nothing lorsque la vacuité est un engagement ontologique."
+
+msgctxt "https://blackcatinformatics.ca/logic/unionOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one RDF list of the class expressions that compose the union."
+msgstr "Attacher une liste RDF des expressions de classe qui composent l’union."
+
+msgctxt "https://blackcatinformatics.ca/logic/intersectionOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one RDF list of the class expressions that compose the intersection."
+msgstr "Attacher une liste RDF des expressions de classe qui composent l’intersection."
+
+msgctxt "https://blackcatinformatics.ca/logic/disjointUnionOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one RDF list of the partition classes after confirming they are disjoint and exhaustive."
+msgstr "Attacher une liste RDF des classes de la partition après avoir confirmé qu’elles sont disjointes et exhaustives."
+
+msgctxt "https://blackcatinformatics.ca/logic/sameAs|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Relate the coreferent IRIs after a competency case confirms their assertions may be merged."
+msgstr "Relier les IRI coréférents après qu’un cas de compétence a confirmé que leurs assertions peuvent être fusionnées."
+
+msgctxt "https://blackcatinformatics.ca/logic/differentFrom|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Relate the two individuals to forbid their identification."
+msgstr "Relier les deux individus pour interdire leur identification."
+
+msgctxt "https://blackcatinformatics.ca/logic/propertyChainAxiom|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach the ordered RDF list of chained properties to the entailed head property."
+msgstr "Attacher la liste RDF ordonnée des propriétés enchaînées à la propriété de tête entraînée."
+
+msgctxt "https://blackcatinformatics.ca/logic/propertyDisjointWith|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Relate the two properties after a negative competency case confirms the overlap is contradictory."
+msgstr "Relier les deux propriétés après qu’un cas de compétence négatif a confirmé que le chevauchement est contradictoire."
+
+msgctxt "https://blackcatinformatics.ca/logic/hasKey|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach the RDF list of identifying properties to the class whose instances they key."
+msgstr "Attacher la liste RDF des propriétés d’identification à la classe dont elles sont les clés des instances."
+
+msgctxt "https://blackcatinformatics.ca/logic/members|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one RDF list of the mutually disjoint classes or properties to the axiom resource."
+msgstr "Attacher une liste RDF des classes ou propriétés mutuellement disjointes à la ressource d’axiome."
+
+msgctxt "https://blackcatinformatics.ca/logic/hasSelf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair a boolean value with logic:onProperty on the same restriction."
+msgstr "Apparier une valeur booléenne avec logic:onProperty sur la même restriction."
+
+msgctxt "https://blackcatinformatics.ca/logic/AllDisjointClasses|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the axiom resource and attach the disjoint classes through logic:members."
+msgstr "Typer la ressource d’axiome et attacher les classes disjointes par logic:members."
+
+msgctxt "https://blackcatinformatics.ca/logic/AllDisjointProperties|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the axiom resource and attach the disjoint properties through logic:members."
+msgstr "Typer la ressource d’axiome et attacher les propriétés disjointes par logic:members."
+
+msgctxt "https://blackcatinformatics.ca/logic/Axiom|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the reifier with logic:Axiom and attach its annotations to it."
+msgstr "Typer le réificateur avec logic:Axiom et lui attacher ses annotations."
+
+msgctxt "https://blackcatinformatics.ca/logic/deprecated|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach a boolean deprecation flag to the term being retired."
+msgstr "Attacher un indicateur booléen de dépréciation au terme retiré."
+
+msgctxt "https://blackcatinformatics.ca/logic/versionInfo|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one version string to the ontology header or annotated term."
+msgstr "Attacher une chaîne de version à l’en-tête de l’ontologie ou au terme annoté."
+
+msgctxt "https://blackcatinformatics.ca/logic/ExistentialChaseDemonstrand|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Seed at least two named individuals of this class with NO asserted logic:demonstratesChaseWitness edge and run the native existential chase; observe that it invents one distinct gmeow:InventedWitness (Skolem null) per instance to satisfy the ∃demonstratesChaseWitness.ChaseWitnessLeaf obligation, each recorded in the reasoned graph and its diagnostics projection."
+msgstr "Amorcer au moins deux individus nommés de cette classe SANS arête logic:demonstratesChaseWitness affirmée et lancer la chase existentielle native ; observer qu’elle invente un gmeow:InventedWitness distinct (null de Skolem) par instance pour satisfaire l’obligation ∃demonstratesChaseWitness.ChaseWitnessLeaf, chacun consigné dans le graphe raisonné et sa projection de diagnostics."
+
+msgctxt "https://blackcatinformatics.ca/logic/demonstratesChaseWitness|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Leave it UNasserted on the seeded demonstrand individuals and let the native existential chase materialize it against a freshly invented Skolem witness; read the reasoned edge to walk from a demonstrand to the gmeow:InventedWitness the chase minted for it."
+msgstr "La laisser NON affirmée sur les individus démonstrateurs amorcés et laisser la chase existentielle native la matérialiser contre un témoin de Skolem fraîchement inventé ; lire l’arête raisonnée pour aller d’un démonstrateur au gmeow:InventedWitness que la chase a créé pour lui."
+
+msgctxt "https://blackcatinformatics.ca/logic/ChaseWitnessLeaf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Use it only as the plain target type of the demonstrator's existential obligation; keep it a sink — no subclass axioms, no disjointness — so the chase-invented witness typed into it stays inert."
+msgstr "L’utiliser seulement comme type cible ordinaire de l’obligation existentielle du démonstrateur ; la garder en puits — sans axiomes de sous-classe ni disjonction — afin que le témoin inventé par la chase et typé dans cette classe reste inerte."
+
+msgctxt "https://blackcatinformatics.ca/logic/receiptOfPreparationFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert the characteristic through logic:characterizes and logic:characteristicSort; retain each receipt's source and enactment context when deciding which completion it evidences."
+msgstr "Affirmer la caractéristique par logic:characterizes et logic:characteristicSort ; conserver la source et le contexte d’exécution effective de chaque accusé pour décider de quel achèvement il témoigne."
+
+msgctxt "https://blackcatinformatics.ca/logic/lawGovernsAxisFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry the functional characteristic on logic:lawGovernsAxis and preserve the governing law's scope and version when interpreting transitions and certificate evidence."
+msgstr "Porter la caractéristique fonctionnelle sur logic:lawGovernsAxis et préserver la portée et la version de la loi gouvernante lors de l’interprétation des transitions et de la preuve du certificat."
+
+msgctxt "https://blackcatinformatics.ca/logic/lensGovernsFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the characteristic to logic:lensGoverns, keep each lens's law evidence separately identified, and name the selected lens when interpreting a revision or restore."
+msgstr "Lier la caractéristique à logic:lensGoverns, garder la preuve de loi de chaque lentille identifiée séparément, et nommer la lentille choisie lors de l’interprétation d’une révision ou d’une restauration."
