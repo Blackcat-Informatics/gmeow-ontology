@@ -68,3 +68,171 @@ msgstr "Relier l’épisode de remémoration ou l’artefact écrit à l’Exper
 msgctxt "https://blackcatinformatics.ca/gmeow/recollects|https://blackcatinformatics.ca/gmeow/useWhen"
 msgid "Use when recall must trace a report, diary entry or recollection episode back to the experience it recalls."
 msgstr "À employer lorsque le rappel doit relier un récit, une entrée de journal ou un épisode de remémoration à l’expérience rappelée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Experience|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Experience"
+msgstr "Expérience"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MentalProcess|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Mental Process"
+msgstr "Processus mental"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MentalProcessType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Mental Process Type"
+msgstr "Type de processus mental"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/experiencer|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "experiencer"
+msgstr "expérienceur"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mentalProcessType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mental process type"
+msgstr "type de processus mental"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processAttention|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "attention"
+msgstr "attention"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processAudit|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "audit"
+msgstr "audit"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processDeliberation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "deliberation"
+msgstr "délibération"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processDreaming|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dreaming"
+msgstr "rêve"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processExport|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export"
+msgstr "export"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processImagining|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "imagining"
+msgstr "imagination"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processLearning|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "learning"
+msgstr "apprentissage"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processMindWandering|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mind-wandering"
+msgstr "vagabondage mental"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processPerception|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "perception"
+msgstr "perception"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processReasoning|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "reasoning"
+msgstr "raisonnement"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processRecollection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "recollection"
+msgstr "remémoration"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processTraining|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "training"
+msgstr "entraînement"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/producesMentalMoment|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "produces mental moment"
+msgstr "produit un moment mental"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/realizesMentalMoment|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "realizes mental moment"
+msgstr "réalise un moment mental"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/updatesMentalTenure|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "updates mental tenure"
+msgstr "met à jour une tenure mentale"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/mentation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Mentation Module"
+msgstr "Module Mentation GMEOW"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Experience|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The phenomenally-conscious, qualia-bearing subset of gmeow:MentalProcess — a mental occurrence there is something it is like to undergo: a perception-as-experienced, a felt emotion-episode, a dream. Distinguished from sub-personal mental processing that carries no first-person character. The one genuine subclass in this slice; finer kinds remain gmeow:mentalProcessType values."
+msgstr "Le sous-ensemble phénoménalement conscient et porteur de qualia de gmeow:MentalProcess — une occurrence mentale dont il est quelque chose que de la vivre : une perception vécue, un épisode émotionnel ressenti, un rêve. Distinct du traitement mental subpersonnel, qui ne porte aucun caractère de première personne. Seule sous-classe véritable de cette tranche ; les genres plus fins restent des valeurs de gmeow:mentalProcessType."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MentalProcess|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A mental occurrence that unfolds in time — the perdurant (occurrent) counterpart of the endurant gmeow:MentalMoment: a perceiving, a reasoning, an imagining, a remembering, a dreaming. The kernel-level umbrella under which every mental event lives, so an agent's mental life can be queried as a single occurrent stream. A gmeow:Event borne by exactly one agent (gmeow:experiencer); the kind of process is a gmeow:mentalProcessType value, never a subclass (Principle 9). gmeow:InferenceProcess (inference slice) and gmeow:LearningEvent (learning slice) reparent under it from their own slices."
+msgstr "Une occurrence mentale qui se déploie dans le temps — la contrepartie perdurante (occurrent) de la gmeow:MentalMoment endurante : une perception, un raisonnement, une imagination, un souvenir, un rêve. Le parapluie de niveau noyau sous lequel vit tout événement mental, de sorte que la vie mentale d’un agent puisse être interrogée comme un flux occurrent unique. Un gmeow:Event porté par exactement un agent (gmeow:experiencer) ; le genre de processus est une valeur de gmeow:mentalProcessType, jamais une sous-classe (Principe 9). gmeow:InferenceProcess (tranche inférence) et gmeow:LearningEvent (tranche apprentissage) se rattachent à lui depuis leurs propres tranches."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MentalProcessType|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The kind of a mental process — a closed-but-open value vocabulary (individuals, never subclasses; the gmeow:EventType idiom): gmeow:processPerception, gmeow:processAttention, gmeow:processReasoning, gmeow:processImagining, gmeow:processDeliberation, gmeow:processRecollection, gmeow:processMindWandering, gmeow:processDreaming, gmeow:processLearning, gmeow:processTraining, gmeow:processAudit, gmeow:processExport. New kinds are minted as individuals, never as subclasses of gmeow:MentalProcess (Principle 9: no overtyping)."
+msgstr "Le genre d’un processus mental — un vocabulaire de valeurs fermé mais ouvert (des individus, jamais des sous-classes ; l’idiome de gmeow:EventType) : gmeow:processPerception, gmeow:processAttention, gmeow:processReasoning, gmeow:processImagining, gmeow:processDeliberation, gmeow:processRecollection, gmeow:processMindWandering, gmeow:processDreaming, gmeow:processLearning, gmeow:processTraining, gmeow:processAudit, gmeow:processExport. Les nouveaux genres s’ajoutent comme individus, jamais comme sous-classes de gmeow:MentalProcess (Principe 9 : pas de surtypage)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/experiencer|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The agent whose mental process this is — the one undergoing the perceiving, reasoning, or dreaming. Functional: one process, one experiencer (a mental occurrent inheres in exactly one agent; two agents reasoning about the same thing are two processes)."
+msgstr "L’agent dont c’est le processus mental — celui qui éprouve la perception, le raisonnement ou le rêve. Fonctionnelle : un processus, un expérienceur (une occurrence mentale appartient à exactement un agent ; deux agents qui raisonnent sur la même chose sont deux processus)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mentalProcessType|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The kind of a mental process — a gmeow:MentalProcessType value (gmeow:processPerception, gmeow:processReasoning, gmeow:processDreaming, …). NOT functional: a single occurrence may carry several type values (a reverie that is both imagining and mind-wandering). Mirrors gmeow:eventType."
+msgstr "Le genre d’un processus mental — une valeur de gmeow:MentalProcessType (gmeow:processPerception, gmeow:processReasoning, gmeow:processDreaming, …). NON fonctionnelle : une même occurrence peut porter plusieurs valeurs de type (une rêverie qui est à la fois imagination et vagabondage mental). Calqué sur gmeow:eventType."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processAttention|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An episode of selective attention — focusing cognitive resources on a subject, sensation, or task while backgrounding the rest."
+msgstr "Un épisode d’attention sélective — concentrer les ressources cognitives sur un sujet, une sensation ou une tâche tout en reléguant le reste à l’arrière-plan."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processAudit|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A metacognitive assessment episode as it unfolds in time — an agent reviewing one or more of its own past mental processes (a training run, an export, a prior reasoning episode) for correctness, calibration, or consequence. The monitor member of the mentation ingest/emit/monitor triple over an information-flow-controlled agent's timeline: gmeow:processTraining ingests, gmeow:processExport emits at a flow label, gmeow:processAudit verifies non-interference over past crossings — a declassification (a crossing that deliberately lowers a flow label to make content disclosable that was not before) is itself an audited act, never a silent one. Principle-4 boundary: this type covers the assessment as it UNFOLDS, an occurrent episode; the metacognition slice's gmeow:eventTypeReflection types the reviewable ACT of reviewing one's own reasoning — use one, not both, for the same individual (mirroring gmeow:eventTypeReflection's own documented boundary)."
+msgstr "Un épisode d’évaluation métacognitive tel qu’il se déploie dans le temps — un agent réexaminant un ou plusieurs de ses propres processus mentaux passés (un entraînement, une exportation, un épisode de raisonnement antérieur) quant à leur exactitude, leur calibrage ou leurs conséquences. Le membre « surveillance » du triplet ingestion/émission/surveillance de la mentation, sur la chronologie d’un agent soumis à un contrôle de flux d’information : gmeow:processTraining ingère, gmeow:processExport émet à une étiquette de flux, gmeow:processAudit vérifie la non-interférence sur les franchissements passés — une déclassification (un franchissement qui abaisse délibérément une étiquette de flux pour rendre divulgable un contenu qui ne l’était pas auparavant) est elle-même un acte audité, jamais un acte silencieux. Limite du Principe 4 : ce type couvre l’évaluation telle qu’elle SE DÉPLOIE, un épisode occurrent ; la tranche métacognition gmeow:eventTypeReflection type l’ACTE révisable consistant à réexaminer son propre raisonnement — utiliser l’un ou l’autre, non les deux, pour un même individu (en miroir de la limite documentée de gmeow:eventTypeReflection)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processDeliberation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A deliberation episode — practical weighing of options, reasons, or consequences toward a choice or intention."
+msgstr "Un épisode de délibération — pesée pratique des options, des raisons ou des conséquences en vue d’un choix ou d’une intention."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processDreaming|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A dreaming episode — an offline, typically sleep-bound gmeow:Experience of imagined content; composed into the dreaming extension with awareness mode and content-origin."
+msgstr "Un épisode de rêve — une gmeow:Experience hors ligne, généralement liée au sommeil, de contenu imaginé ; composée dans l’extension onirique avec son mode de conscience et l’origine du contenu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processExport|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An externalization/communication episode — an agent's mental content crossing outward into a serialized, communicable form (a report, a message, a saved artifact). The emit member of the mentation ingest/emit/monitor triple: it emits content AT a flow label, exactly as gmeow:processTraining ingests and gmeow:processAudit monitors past crossings for non-interference. When an export crosses a serialization boundary its disclosure semantics are governed by the boundary ring the resulting envelope was admitted under (gmeow:GmnSecurityRing, lang slice) — named here by reference only (Principle 5): this slice gains no structural edge on lang, and the binding is exercised by lang's own competency gate over the gmeow:wasGeneratedBy hook already in the envelope's contract."
+msgstr "Un épisode d’externalisation ou de communication — un contenu mental d’agent franchissant vers l’extérieur une forme sérialisée et communicable (un rapport, un message, un artefact sauvegardé). Le membre « émission » du triplet ingestion/émission/surveillance de la mentation : il émet du contenu À une étiquette de flux, exactement comme gmeow:processTraining ingère et gmeow:processAudit surveille les franchissements passés pour la non-interférence. Lorsqu’une exportation franchit une frontière de sérialisation, sa sémantique de divulgation est régie par l’anneau de frontière sous lequel l’enveloppe résultante a été admise (gmeow:GmnSecurityRing, tranche lang) — ici désigné uniquement par référence (Principe 5) : cette tranche n’acquiert aucune arête structurelle vers lang, et la liaison est exercée par la propre porte de compétence de lang sur le crochet gmeow:wasGeneratedBy déjà présent dans le contrat de l’enveloppe."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processImagining|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An episode of imagining — entertaining quasi-perceptual or suppositional content as-if, decoupled from current perception and from belief (the imagination slice's faculty in action)."
+msgstr "L’épisode d’auto-modification paramétrique — l’occurrent de l’entraînement d’un modèle : une mise à jour du tenseur de paramètres sur des entrées et des sorties qui modifie le substrat machine réalisant les facultés de l’agent (la propriété-pont implementationSubstrate de docs/mentation-architecture.md désigne ce substrat — le tenseur de paramètres entraîné, distinct d’un substrat de fenêtre de contexte ou d’index RAG). Le membre « ingestion » du triplet ingestion/émission/surveillance de la mentation : l’entraînement ingère du contenu dans le substrat et ne doit pas faire fuir une étiquette de flux plus élevée vers un tenseur de paramètres d’étiquette inférieure, exactement comme gmeow:processExport émet et gmeow:processAudit surveille. Limite du Principe 4 par rapport à gmeow:processLearning : l’entraînement est spécifiquement l’épisode de mise à jour paramétrique d’un substrat machine ; l’apprentissage est la transition générale d’état de connaissance ou de compétence que subit tout agent, biologique ou machine. Pas de second marqueur redondant — une session d’entraînement PEUT aussi porter gmeow:processLearning lorsqu’elle est à la fois l’épisode général de transition de connaissance, mais le fait paramétrique propre au substrat n’est porté qu’ici."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processLearning|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A learning episode — the occurrent that transitions an agent's knowledge or skill state (acquisition, being-taught, consolidation, transfer, unlearning). The occurrent face of a gmeow:LearningEvent (learning slice); learning events carry it as their gmeow:mentalProcessType so they take a uniform place on the mental timeline alongside reasoning, perception, and dreaming."
+msgstr "Un épisode d’imagination — se représenter un contenu quasi perceptuel ou suppositionnel comme si, découplé de la perception actuelle et de la croyance (la faculté de la tranche imagination en action)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processMindWandering|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A mind-wandering episode — undirected, stimulus-independent thought that drifts without a task goal (daydreaming, spontaneous reverie)."
+msgstr "Un épisode d’apprentissage — l’occurrent qui fait passer l’état de connaissance ou de compétence d’un agent (acquisition, enseignement reçu, consolidation, transfert, désapprentissage). Face occurrente d’un gmeow:LearningEvent (tranche apprentissage) ; les événements d’apprentissage le portent comme leur gmeow:mentalProcessType afin de prendre une place uniforme sur la chronologie mentale, aux côtés du raisonnement, de la perception et du rêve."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processPerception|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A perceptual episode — sensing and registering the environment (or an internal state) as it occurs. The occurrent that typically realizes a perceptual observation or claim."
+msgstr "Un épisode de vagabondage mental — une pensée non dirigée et indépendante de tout stimulus, qui dérive sans but de tâche (rêverie diurne, songerie spontanée)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processReasoning|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A reasoning episode — inference as it unfolds in time, drawing a conclusion from premises. The occurrent face of a gmeow:InferenceProcess (inference slice)."
+msgstr "Un épisode perceptuel — la détection et l’enregistrement de l’environnement (ou d’un état interne) au moment où il se produit. L’occurrent qui réalise typiquement une observation ou une affirmation perceptuelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processRecollection|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A recollection episode — retrieving a stored memory into present awareness (the act, not the stored content). Forgetting is modelled as suppression elsewhere, not as a process here."
+msgstr "Un épisode de raisonnement — l’inférence telle qu’elle se déploie dans le temps, tirant une conclusion de prémisses. Face occurrente d’un gmeow:InferenceProcess (tranche inférence)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processTraining|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The parametric self-modification episode — the occurrent of training a model: a parameter-tensor update over inputs and outputs that changes the machine substrate realizing the agent's faculties (docs/mentation-architecture.md's implementationSubstrate bridge-property concept names this substrate — the trained parameter tensor, as distinct from a context-window or RAG-index substrate). The ingest member of the mentation ingest/emit/monitor triple: training ingests content into the substrate and must not leak a higher flow label into a lower-label parameter tensor, exactly as gmeow:processExport emits and gmeow:processAudit monitors. Principle-4 boundary vs gmeow:processLearning: training is the machine-substrate parametric-update episode specifically; learning is the general knowledge-or-skill state transition (acquisition, being-taught, consolidation, transfer, unlearning) any agent undergoes, biological or machine. Not a redundant second marker — a training run MAY also carry gmeow:processLearning when it is at once the general knowledge-transition episode, but the substrate-specific parametric-update fact is carried only here."
+msgstr "Un épisode de remémoration — ramener un souvenir stocké dans la conscience présente (l’acte, non le contenu stocké). L’oubli est modélisé ailleurs comme une suppression, non comme un processus ici."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/producesMentalMoment|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Creation: relates a mental process to a NEW gmeow:MentalMoment it brings into being — the process is the causal origin of a fresh belief, knowledge-state, or perceptual claim that did not exist beforehand. NOT functional — one process may produce several moments."
+msgstr "Le Module Mentation GMEOW — la moitié occurrente (perdurante) de l’esprit : processus et expériences mentaux qui se déploient dans le temps (percevoir, raisonner, imaginer, se souvenir, rêver), en complément de la pile des moments mentaux endurants."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/realizesMentalMoment|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Ontological participation: relates a mental process to a gmeow:MentalMoment it MANIFESTS — the process expresses or makes-present an already-potential capacity, state, or mode rather than creating a fresh one. NOT functional — one process may manifest several moments."
+msgstr "Création : relie un processus mental à un NOUVEAU gmeow:MentalMoment qu’il fait advenir — le processus est l’origine causale d’une croyance, d’un état de connaissance ou d’une affirmation perceptuelle nouvelle qui n’existait pas auparavant. NON fonctionnelle — un processus peut produire plusieurs moments."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/updatesMentalTenure|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Diachronic transition: relates a mental process to a gmeow:TimeScopedRelation (a held, time-scoped state or tenure) that the process CHANGES — the process revises, extends, or closes a belief tenure, a knowledge tenure, or any other time-scoped mental holding. NOT functional — one process may update several tenures."
+msgstr "Participation ontologique : relie un processus mental à un gmeow:MentalMoment qu’il MANIFESTE — le processus exprime ou rend présent une capacité, un état ou un mode déjà potentiel, au lieu d’en créer un nouveau. NON fonctionnelle — un processus peut manifester plusieurs moments."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/mentation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Mentation Module — the occurrent (perdurant) half of mind: mental processes and experiences that unfold in time (perceiving, reasoning, imagining, remembering, dreaming), the companion to the endurant mental-moment stack."
+msgstr "Transition diachronique : relie un processus mental à une gmeow:TimeScopedRelation (un état ou une tenure détenue et bornée dans le temps) que le processus MODIFIE — le processus révise, étend ou clôt une tenure de croyance, une tenure de connaissance ou toute autre possession mentale bornée dans le temps. NON fonctionnelle — un processus peut mettre à jour plusieurs tenures."

@@ -68,3 +68,171 @@ msgstr "从追忆事件或书面载体指向原始 Experience；区分载体与�
 msgctxt "https://blackcatinformatics.ca/gmeow/recollects|https://blackcatinformatics.ca/gmeow/useWhen"
 msgid "Use when recall must trace a report, diary entry or recollection episode back to the experience it recalls."
 msgstr "当需要从报告、日记条目或追忆事件追溯到被回忆的体验时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Experience|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Experience"
+msgstr "体验"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MentalProcess|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Mental Process"
+msgstr "心理过程"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MentalProcessType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Mental Process Type"
+msgstr "心理过程类型"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/experiencer|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "experiencer"
+msgstr "体验者"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mentalProcessType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mental process type"
+msgstr "心理过程类型"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processAttention|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "attention"
+msgstr "注意"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processAudit|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "audit"
+msgstr "审计"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processDeliberation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "deliberation"
+msgstr "审议"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processDreaming|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dreaming"
+msgstr "做梦"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processExport|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export"
+msgstr "导出"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processImagining|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "imagining"
+msgstr "想象"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processLearning|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "learning"
+msgstr "学习"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processMindWandering|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mind-wandering"
+msgstr "思绪游移"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processPerception|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "perception"
+msgstr "知觉"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processReasoning|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "reasoning"
+msgstr "推理"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processRecollection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "recollection"
+msgstr "回忆"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processTraining|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "training"
+msgstr "训练"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/producesMentalMoment|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "produces mental moment"
+msgstr "产生心智时刻"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/realizesMentalMoment|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "realizes mental moment"
+msgstr "实现心智时刻"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/updatesMentalTenure|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "updates mental tenure"
+msgstr "更新心智任期"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/mentation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Mentation Module"
+msgstr "GMEOW 心智过程模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Experience|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The phenomenally-conscious, qualia-bearing subset of gmeow:MentalProcess — a mental occurrence there is something it is like to undergo: a perception-as-experienced, a felt emotion-episode, a dream. Distinguished from sub-personal mental processing that carries no first-person character. The one genuine subclass in this slice; finer kinds remain gmeow:mentalProcessType values."
+msgstr "gmeow:MentalProcess 中具有现象意识、承载感受质（qualia）的子集——对它而言，经历其发生就像“是某种体验”：一次被亲身体会的知觉、一段有感受的情绪片段、一场梦。与不具第一人称特征的次人格心智处理有别。这是本切片中唯一真正的子类；更细的种类仍是 gmeow:mentalProcessType 的值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MentalProcess|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A mental occurrence that unfolds in time — the perdurant (occurrent) counterpart of the endurant gmeow:MentalMoment: a perceiving, a reasoning, an imagining, a remembering, a dreaming. The kernel-level umbrella under which every mental event lives, so an agent's mental life can be queried as a single occurrent stream. A gmeow:Event borne by exactly one agent (gmeow:experiencer); the kind of process is a gmeow:mentalProcessType value, never a subclass (Principle 9). gmeow:InferenceProcess (inference slice) and gmeow:LearningEvent (learning slice) reparent under it from their own slices."
+msgstr "在时间中展开的心智发生——是持存性 gmeow:MentalMoment 的持续（occurrent）对应物：一次知觉、一次推理、一次想象、一次回忆、一场梦。它是内核层级的总括概念，每个心智事件都归于其下，使行为体的心智生活可作为单一的发生流加以查询。它是由且仅由一个行为体（gmeow:experiencer）承载的 gmeow:Event；过程的种类是 gmeow:mentalProcessType 的值，绝不是子类（原则 9）。gmeow:InferenceProcess（推理切片）与 gmeow:LearningEvent（学习切片）各自从其所属切片重新挂接到它之下。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MentalProcessType|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The kind of a mental process — a closed-but-open value vocabulary (individuals, never subclasses; the gmeow:EventType idiom): gmeow:processPerception, gmeow:processAttention, gmeow:processReasoning, gmeow:processImagining, gmeow:processDeliberation, gmeow:processRecollection, gmeow:processMindWandering, gmeow:processDreaming, gmeow:processLearning, gmeow:processTraining, gmeow:processAudit, gmeow:processExport. New kinds are minted as individuals, never as subclasses of gmeow:MentalProcess (Principle 9: no overtyping)."
+msgstr "心智过程的种类——一个封闭但可扩展的值词汇表（个体，绝不是子类；采用 gmeow:EventType 的惯用法）：gmeow:processPerception、gmeow:processAttention、gmeow:processReasoning、gmeow:processImagining、gmeow:processDeliberation、gmeow:processRecollection、gmeow:processMindWandering、gmeow:processDreaming、gmeow:processLearning、gmeow:processTraining、gmeow:processAudit、gmeow:processExport。新的种类以个体形式新增，绝不作为 gmeow:MentalProcess 的子类（原则 9：不做过度类型化）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/experiencer|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The agent whose mental process this is — the one undergoing the perceiving, reasoning, or dreaming. Functional: one process, one experiencer (a mental occurrent inheres in exactly one agent; two agents reasoning about the same thing are two processes)."
+msgstr "心智过程所属的行为体——即经历知觉、推理或做梦的那一方。函数式：一个过程对应一个体验者（心智发生恰好归属于一个行为体；两个对同一事物进行推理的行为体对应两个过程）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mentalProcessType|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The kind of a mental process — a gmeow:MentalProcessType value (gmeow:processPerception, gmeow:processReasoning, gmeow:processDreaming, …). NOT functional: a single occurrence may carry several type values (a reverie that is both imagining and mind-wandering). Mirrors gmeow:eventType."
+msgstr "心智过程的种类——一个 gmeow:MentalProcessType 值（gmeow:processPerception、gmeow:processReasoning、gmeow:processDreaming 等）。非函数式：同一发生可以带有多个类型值（一段既是想象又是思绪游移的幻想）。与 gmeow:eventType 对应。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processAttention|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An episode of selective attention — focusing cognitive resources on a subject, sensation, or task while backgrounding the rest."
+msgstr "一段选择性注意的发生——将认知资源集中于某一主题、感觉或任务，同时把其余内容置于背景之中。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processAudit|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A metacognitive assessment episode as it unfolds in time — an agent reviewing one or more of its own past mental processes (a training run, an export, a prior reasoning episode) for correctness, calibration, or consequence. The monitor member of the mentation ingest/emit/monitor triple over an information-flow-controlled agent's timeline: gmeow:processTraining ingests, gmeow:processExport emits at a flow label, gmeow:processAudit verifies non-interference over past crossings — a declassification (a crossing that deliberately lowers a flow label to make content disclosable that was not before) is itself an audited act, never a silent one. Principle-4 boundary: this type covers the assessment as it UNFOLDS, an occurrent episode; the metacognition slice's gmeow:eventTypeReflection types the reviewable ACT of reviewing one's own reasoning — use one, not both, for the same individual (mirroring gmeow:eventTypeReflection's own documented boundary)."
+msgstr "心智过程中的一段元认知评估发生——行为体在时间中重新审视自己过去的一个或多个心智过程（一次训练、一次导出、先前的推理片段），检验其正确性、校准度或后果。它是在受信息流控制的行为体时间线上，心智切片摄入／输出／监控三元组中的监控成员：gmeow:processTraining 摄入，gmeow:processExport 在某一流标签处输出，gmeow:processAudit 验证过去跨越边界的非干扰性——降密（有意降低流标签、使此前不可披露的内容变得可披露的跨越）本身是一项受审计的行为，绝不是静默发生的。原则 4 的边界：此类型涵盖评估的展开过程，即发生体片段；元认知切片的 gmeow:eventTypeReflection 则为审查自身推理的可审查行为加以类型化——对同一个体应只用其一，不可两者兼用（与 gmeow:eventTypeReflection 自身记载的边界一致）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processDeliberation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A deliberation episode — practical weighing of options, reasons, or consequences toward a choice or intention."
+msgstr "一段审议发生——为做出选择或形成意图而对选项、理由或后果进行的实践性权衡。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processDreaming|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A dreaming episode — an offline, typically sleep-bound gmeow:Experience of imagined content; composed into the dreaming extension with awareness mode and content-origin."
+msgstr "一段做梦发生——离线的、通常与睡眠相关的 gmeow:Experience，其内容为想象之物；在梦境扩展中与意识模式及内容来源一同组合。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processExport|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An externalization/communication episode — an agent's mental content crossing outward into a serialized, communicable form (a report, a message, a saved artifact). The emit member of the mentation ingest/emit/monitor triple: it emits content AT a flow label, exactly as gmeow:processTraining ingests and gmeow:processAudit monitors past crossings for non-interference. When an export crosses a serialization boundary its disclosure semantics are governed by the boundary ring the resulting envelope was admitted under (gmeow:GmnSecurityRing, lang slice) — named here by reference only (Principle 5): this slice gains no structural edge on lang, and the binding is exercised by lang's own competency gate over the gmeow:wasGeneratedBy hook already in the envelope's contract."
+msgstr "外化或交流发生——行为体的心智内容跨出边界，进入可序列化、可交流的形式（报告、消息、保存的制品）。它是心智切片摄入／输出／监控三元组中的输出成员：它在某一流标签处输出内容，与 gmeow:processTraining 摄入、gmeow:processAudit 监控过去的跨越以验证非干扰性完全一样。当导出跨越某一序列化边界时，其披露语义由所得封套被准入时所处的边界环（gmeow:GmnSecurityRing，lang 切片）支配——此处仅以引用方式命名（原则 5）：本切片不获得对 lang 的任何结构性边，该绑定由 lang 自身的能力门通过封套契约中已有的 gmeow:wasGeneratedBy 钩子加以行使。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processImagining|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An episode of imagining — entertaining quasi-perceptual or suppositional content as-if, decoupled from current perception and from belief (the imagination slice's faculty in action)."
+msgstr "参数化自我修改发生——训练模型的发生体：在输入与输出上更新参数张量，从而改变实现行为体各项能力的机器底层（docs/mentation-architecture.md 中的 implementationSubstrate 桥接属性概念即指此底层——已训练的参数张量，区别于上下文窗口或 RAG 索引底层）。它是心智切片摄入／输出／监控三元组中的摄入成员：训练将内容摄入底层，且不得将更高的流标签泄漏至较低标签的参数张量中，与 gmeow:processExport 输出、gmeow:processAudit 监控完全一样。与 gmeow:processLearning 的原则 4 边界：训练专指机器底层的参数化更新发生；学习则是任何行为体（无论生物或机器）都会经历的一般知识或技能状态转变（习得、受教、巩固、迁移、忘却学习）。这不是冗余的第二标记——同时属于一般知识转变发生的训练运行，可以也带有 gmeow:processLearning，但只有此处承载底层特有的参数化更新事实。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processLearning|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A learning episode — the occurrent that transitions an agent's knowledge or skill state (acquisition, being-taught, consolidation, transfer, unlearning). The occurrent face of a gmeow:LearningEvent (learning slice); learning events carry it as their gmeow:mentalProcessType so they take a uniform place on the mental timeline alongside reasoning, perception, and dreaming."
+msgstr "一段想象发生——将准知觉性或假设性内容当作如此来设想，与当前知觉和信念脱钩（想象切片所述能力的实际运作）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processMindWandering|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A mind-wandering episode — undirected, stimulus-independent thought that drifts without a task goal (daydreaming, spontaneous reverie)."
+msgstr "一段学习发生——使行为体的知识或技能状态发生转变的发生体（习得、受教、巩固、迁移、忘却学习）。它是 gmeow:LearningEvent（学习切片）的发生体一面；学习事件以之作为其 gmeow:mentalProcessType，从而与推理、知觉和做梦一道在心智时间线上占据统一位置。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processPerception|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A perceptual episode — sensing and registering the environment (or an internal state) as it occurs. The occurrent that typically realizes a perceptual observation or claim."
+msgstr "一段思绪游移发生——无指向、不依赖刺激的思维，在没有任务目标的情况下漫游（白日梦、自发的幻想）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processReasoning|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A reasoning episode — inference as it unfolds in time, drawing a conclusion from premises. The occurrent face of a gmeow:InferenceProcess (inference slice)."
+msgstr "一段知觉发生——在环境（或某一内部状态）发生之际将其感知并记录下来。它通常是实现某一知觉观察或主张的发生体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processRecollection|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A recollection episode — retrieving a stored memory into present awareness (the act, not the stored content). Forgetting is modelled as suppression elsewhere, not as a process here."
+msgstr "一段推理发生——在时间中展开的推断，由前提得出结论。它是 gmeow:InferenceProcess（推理切片）的发生体一面。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processTraining|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The parametric self-modification episode — the occurrent of training a model: a parameter-tensor update over inputs and outputs that changes the machine substrate realizing the agent's faculties (docs/mentation-architecture.md's implementationSubstrate bridge-property concept names this substrate — the trained parameter tensor, as distinct from a context-window or RAG-index substrate). The ingest member of the mentation ingest/emit/monitor triple: training ingests content into the substrate and must not leak a higher flow label into a lower-label parameter tensor, exactly as gmeow:processExport emits and gmeow:processAudit monitors. Principle-4 boundary vs gmeow:processLearning: training is the machine-substrate parametric-update episode specifically; learning is the general knowledge-or-skill state transition (acquisition, being-taught, consolidation, transfer, unlearning) any agent undergoes, biological or machine. Not a redundant second marker — a training run MAY also carry gmeow:processLearning when it is at once the general knowledge-transition episode, but the substrate-specific parametric-update fact is carried only here."
+msgstr "一段回忆发生——将已存储的记忆调回当前意识（是行为本身，而非所存内容）。遗忘在别处建模为屏蔽，而不是此处的一个过程。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/producesMentalMoment|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Creation: relates a mental process to a NEW gmeow:MentalMoment it brings into being — the process is the causal origin of a fresh belief, knowledge-state, or perceptual claim that did not exist beforehand. NOT functional — one process may produce several moments."
+msgstr "GMEOW 心智过程模块——心智的发生（持续）一半：在时间中展开的心智过程与体验（感知、推理、想象、回忆、做梦），与持存性心智时刻栈相互补充。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/realizesMentalMoment|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Ontological participation: relates a mental process to a gmeow:MentalMoment it MANIFESTS — the process expresses or makes-present an already-potential capacity, state, or mode rather than creating a fresh one. NOT functional — one process may manifest several moments."
+msgstr "创造：将心智过程与其所带来的一个全新 gmeow:MentalMoment 相连——该过程是此前并不存在的新信念、知识状态或知觉主张的因果起源。非函数式——一个过程可以产生多个时刻。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/updatesMentalTenure|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Diachronic transition: relates a mental process to a gmeow:TimeScopedRelation (a held, time-scoped state or tenure) that the process CHANGES — the process revises, extends, or closes a belief tenure, a knowledge tenure, or any other time-scoped mental holding. NOT functional — one process may update several tenures."
+msgstr "本体论参与：将心智过程与其所显现的一个 gmeow:MentalMoment 相连——该过程表达或使呈现一种已属潜在的能力、状态或模式，而非创造新的。非函数式——一个过程可以显现多个时刻。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/mentation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Mentation Module — the occurrent (perdurant) half of mind: mental processes and experiences that unfold in time (perceiving, reasoning, imagining, remembering, dreaming), the companion to the endurant mental-moment stack."
+msgstr "历时转变：将心智过程与其所改变的一个 gmeow:TimeScopedRelation（一种持有的、有时间范围的状态或任期）相连——该过程修订、延伸或结束一项信念任期、一项知识任期或其他有时间范围的心智持有。非函数式——一个过程可以更新多个任期。"
