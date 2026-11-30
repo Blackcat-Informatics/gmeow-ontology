@@ -31414,3 +31414,11 @@ msgstr "ex:nestedAttribution rdf:reifies <<( ex:a ex:p <<( ex:c ex:q ex:d )>> )>
 msgctxt "https://blackcatinformatics.ca/logic/ruleAttributionContestedByOpposingVantage|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Two withholds, not one, and they fail for different reasons: a nested triple term has no non-term component to decompose into, while the statement's term identity is absent from every lowering however flat the statement is. Reporting either as the other would misdescribe what a rule may quantify over."
 msgstr "有两处搁置而不是一处，并且失败的原因各不相同：嵌套的三元组没有可供分解的非项成分，而无论语句多么扁平，该语句的项标识都不会出现在任何降级之中。把其中一种报告为另一种，会错误描述规则可以对什么进行量化。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/logic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "logic"
+msgstr "逻辑"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/logic|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The logic slice (core tier): the home of GMEOW Logic — the maximally expressive, RDF 1.2-native reasoning layer (`logic:`). OWL/RDFS, Datalog, SHACL, Prolog, N3, and gUFO are typed lossy target views; BFO, OBO, and SUMO are commitment-shifting bridge views that never claim equivalence (Principle 17). The normative design is the document set in `design/` (see LOGIC.md § The document set); the foundation vocabulary (UFO+ sorts, foundation relations, semantic profiles, world/modal terms, quantitative axes, and preservation-polarity terms) is minted as bare standalone declarations. The native physical engine is the production reasoning runtime, and the generators emit every projection surface. The manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的 logic 切片（核心层）：GMEOW 逻辑的归属——最大表达力、原生 RDF 1.2 的推理层（`logic:`）。OWL/RDFS、Datalog、SHACL、Prolog、N3 与 gUFO 是有损的类型化目标视图；BFO、OBO 与 SUMO 是改变承诺的桥接视图，从不主张等价（原则 17）。规范设计是 `design/` 中的文档集（参见 LOGIC.md 的“文档集”一节）；基础词汇（UFO+ 的类别、基础关系、语义配置、世界与模态术语、定量轴以及保留极性术语）以独立的裸声明形式给出。原生物理引擎是生产环境的推理运行时，生成器输出全部投影界面。本清单是切片身份与层级的唯一来源。"

@@ -8654,3 +8654,11 @@ msgstr "封闭世界完整性约束：gmeow:ProximityMeasurement 指明一个目
 msgctxt "https://blackcatinformatics.ca/gmeow/ProximityResultPresentConstraint|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A closed-world integrity constraint: a gmeow:ProximityMeasurement yields a gmeow:observationResult."
 msgstr "封闭世界完整性约束：gmeow:ProximityMeasurement 产生一个 gmeow:observationResult。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/places|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "places"
+msgstr "地点集"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/places|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The places slice of the GMEOW ontology (core tier): GMEOW Locations Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的 places 切片（核心层）：GMEOW 地点模块。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"

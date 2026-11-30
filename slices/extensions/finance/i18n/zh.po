@@ -1397,3 +1397,19 @@ msgstr "持有期收益分母操作数槽"
 msgctxt "urn:gmeow:finance:return:recipe:1|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The index-one operand slot of the canonical holding-period-return division, referencing the same opening-amount leaf used by the subtraction."
 msgstr "规范持有期收益除法中索引为一的操作数槽，引用减法所用的同一个期初金额叶节点。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/finance|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "finance"
+msgstr "金融"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/finance|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Finance Module"
+msgstr "GMEOW 金融模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/finance|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The finance slice of the GMEOW ontology (extension tier): GMEOW Finance Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的 finance 切片（扩展层）：GMEOW 金融模块。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/finance|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Finance Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "GMEOW 金融模块——GMEOW 超级词汇表中的类、属性与个体。"

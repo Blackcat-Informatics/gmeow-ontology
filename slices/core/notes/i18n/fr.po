@@ -854,3 +854,11 @@ msgstr "À éviter pour substituer les mots à une motivation établie ou pour c
 msgctxt "https://blackcatinformatics.ca/gmeow/purposeAsWritten|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Keep the original text and supplied language and direction; assert an established purpose or motivation separately when justified."
 msgstr "Conserver le texte original ainsi que la langue et la direction fournies ; affirmer séparément une finalité ou une motivation établie lorsque cela est justifié."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/notes|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "notes"
+msgstr "notes"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/notes|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Notes & Annotation Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "Module GMEOW des notes et annotations — classes, propriétés et individus du super-vocabulaire GMEOW."

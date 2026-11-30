@@ -268,3 +268,19 @@ msgstr "ex:lillith gmeow:hasCreationEvent ex:lillithBirth . ex:lillithBirth a gm
 msgctxt "https://blackcatinformatics.ca/gmeow/hasDestructionEvent|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:sovietUnion gmeow:hasDestructionEvent ex:dissolution1991 . ex:dissolution1991 a gmeow:Event ; gmeow:hasEventType gmeow:eventTypeDeath ."
 msgstr "ex:sovietUnion gmeow:hasDestructionEvent ex:dissolution1991 . ex:dissolution1991 a gmeow:Event ; gmeow:hasEventType gmeow:eventTypeDeath ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/lifecycle|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "lifecycle"
+msgstr "cycle de vie"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/lifecycle|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Lifecycle Module"
+msgstr "Module GMEOW Cycle de vie"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/lifecycle|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The lifecycle slice of the GMEOW ontology (core tier): GMEOW Lifecycle Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "La tranche « lifecycle » de l’ontologie GMEOW (niveau cœur) : Module GMEOW Cycle de vie. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/lifecycle|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Lifecycle Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "Module GMEOW Cycle de vie — classes, propriétés et individus du super-vocabulaire GMEOW."

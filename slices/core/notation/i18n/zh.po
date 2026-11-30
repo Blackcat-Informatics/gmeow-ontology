@@ -920,3 +920,11 @@ msgstr "ex:braille gmeow:symbolicSystemKind gmeow:symbolicKindTranscription, gme
 msgctxt "https://blackcatinformatics.ca/gmeow/writingSystemAsNotation|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:braille gmeow:writingSystemAsNotation ex:brailleNotation ."
 msgstr "ex:braille gmeow:writingSystemAsNotation ex:brailleNotation ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/notation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "notation"
+msgstr "记法"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/notation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The notation slice of the GMEOW ontology (core tier): foundational symbolic-system and notation-projection classes, the NotationSystem and NotationProjectionProfile taxonomies, and the ProjectionLoss vocabulary. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的 notation 切片（核心层）：符号系统与记法投影配置的基础类、NotationSystem 与 NotationProjectionProfile 分类，以及 ProjectionLoss 词汇。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"

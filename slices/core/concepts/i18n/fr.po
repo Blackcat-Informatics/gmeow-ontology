@@ -244,3 +244,11 @@ msgstr "ex:animal gmeow:subsumes ex:mammal ."
 msgctxt "https://blackcatinformatics.ca/gmeow/typicality|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:whaleCategorization gmeow:typicality \"0.95\"^^xsd:decimal ."
 msgstr "ex:whaleCategorization gmeow:typicality \"0.95\"^^xsd:decimal ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/concepts|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "concepts"
+msgstr "concepts"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/concepts|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The concepts slice of the GMEOW ontology (core tier): GMEOW Concepts Module — categories, schemas, and abstractions held by agents; vantage-indexed categorization; graded membership; concept structure; conceptual change."
+msgstr "La tranche « concepts » de l’ontologie GMEOW (niveau cœur) : Module GMEOW Concepts — catégories, schémas et abstractions détenus par les agents ; catégorisation indexée par point de vue ; appartenance graduelle ; structure conceptuelle ; changement conceptuel."

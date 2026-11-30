@@ -660,3 +660,11 @@ msgstr "ex:lillith gmeow:remembers ex:firstConference ."
 msgctxt "https://blackcatinformatics.ca/gmeow/understands|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:lillith gmeow:understands ex:descriptionLogic ."
 msgstr "ex:lillith gmeow:understands ex:descriptionLogic ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/cognition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "cognition"
+msgstr "认知"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/cognition|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The cognition slice of the GMEOW ontology (core tier): GMEOW Cognition Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的 cognition 切片（核心层）：GMEOW 认知模块。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"

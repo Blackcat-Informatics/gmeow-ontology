@@ -384,3 +384,11 @@ msgstr "ex:lesson1 gmeow:teacher ex:mentor ."
 msgctxt "https://blackcatinformatics.ca/gmeow/toLevel|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:lesson gmeow:toLevel gmeow:dreyfusAdvancedBeginner ."
 msgstr "ex:lesson gmeow:toLevel gmeow:dreyfusAdvancedBeginner ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/learning|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "learning"
+msgstr "学习"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/learning|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The learning slice of the GMEOW ontology (core tier): GMEOW Learning Module — learning as PROCESS, the occurrent that transitions an agent along the cognition knowledge spectrum or the expertise proficiency scale. Memory-as-storage is not learning; the cognition and expertise slices model knowledge STATES, and this slice models the gmeow:LearningEvent that changes them — acquisition, being-taught, consolidation, transfer, and unlearning — the dynamic complement to the state-heavy mental layer. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的 learning 切片（核心层）：GMEOW 学习模块——作为过程的学习，即沿认知的知识谱系或专长的熟练度量表推进智能体的发生过程。作为存储的记忆不是学习：cognition 与 expertise 切片建模的是知识状态，而本切片建模改变这些状态的 gmeow:LearningEvent——习得、受教、巩固、迁移与遗忘，是以状态为主的心理层的动态补充。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"

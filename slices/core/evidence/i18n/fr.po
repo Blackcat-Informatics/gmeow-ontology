@@ -535,3 +535,11 @@ msgstr "ex:citation gmeow:sourceTier gmeow:sourceTierSecondary ."
 msgctxt "https://blackcatinformatics.ca/gmeow/supportsNotability|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:citation gmeow:supportsNotability true ."
 msgstr "ex:citation gmeow:supportsNotability true ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/evidence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "evidence"
+msgstr "preuves"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/evidence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The evidence slice of the GMEOW ontology (core tier): GMEOW Evidence Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "La tranche « evidence » de l’ontologie GMEOW (niveau cœur) : Module GMEOW Preuves. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."

@@ -236,3 +236,19 @@ msgstr "Ne pas rattacher la propriété à un littéral d’adresse ou à une pe
 msgctxt "https://blackcatinformatics.ca/gmeow/addressNormalizationPolicy|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Link the EmailAddress to its supplied policy IRI and retain the existing functional gmeow:addressValue in the same selected identity context. Keep occurrence spelling on MessageParticipant through gmeow:rawAddressValue or retain other exact source evidence. Record any source-to-store correspondence explicitly; do not add transformations or change policy meaning during lookup."
 msgstr "Relier l’EmailAddress à l’IRI de politique fournie et conserver la valeur gmeow:addressValue fonctionnelle existante dans le même contexte d’identité sélectionné. Garder la graphie de l’occurrence sur MessageParticipant par gmeow:rawAddressValue ou conserver d’autres éléments probants exacts de source. Enregistrer explicitement toute correspondance de la source au magasin ; ne pas ajouter de transformations ni modifier le sens de la politique lors d’une recherche."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/contacts|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "contacts"
+msgstr "contacts"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/contacts|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Contacts Module"
+msgstr "Module GMEOW Contacts"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/contacts|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The contacts slice of the GMEOW ontology (core tier): GMEOW Contacts Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "La tranche « contacts » de l’ontologie GMEOW (niveau cœur) : Module GMEOW Contacts. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/contacts|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Contacts Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "Module GMEOW Contacts — classes, propriétés et individus du super-vocabulaire GMEOW."

@@ -812,3 +812,19 @@ msgstr "以每个提供的 dayPartBoundary 关系作为守卫，要求其主语�
 msgctxt "https://blackcatinformatics.ca/gmeow/DayPartBoundaryFrameConstraint|https://blackcatinformatics.ca/logic/message"
 msgid "Every configuration supplying a dayPartBoundary entry retains an actual reckoningFrame companion on that same configuration."
 msgstr "每个提供 dayPartBoundary 条目的配置都必须在同一配置上保留实际的 reckoningFrame 配套关系。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/temporal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "temporal"
+msgstr "时间"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/temporal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Temporal Module"
+msgstr "GMEOW 时间模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/temporal|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The temporal slice of the GMEOW ontology (core tier): GMEOW Temporal — intervals, instants, temporal frames, time-scoped relations. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的 temporal 切片（核心层）：GMEOW 时间——区间、瞬时、时间框架、有时间范围的关系。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/temporal|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Temporal Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "GMEOW 时间模块——GMEOW 超级词汇表中的类、属性与个体。"

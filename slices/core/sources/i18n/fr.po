@@ -125,3 +125,19 @@ msgstr "Renseigner l'instant de l'acquisition sous forme d'xsd:dateTime sur le g
 msgctxt "https://blackcatinformatics.ca/gmeow/retrievedAt|https://blackcatinformatics.ca/gmeow/useWhen"
 msgid "Use to record when a source was fetched, so a cited passage can be tied to the moment the source was seen reading that way."
 msgstr "À utiliser pour consigner quand une source a été obtenue, afin de relier un passage cité au moment où la source a été vue sous cette forme."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/sources|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sources"
+msgstr "sources"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/sources|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Sources Module"
+msgstr "Module GMEOW Sources"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/sources|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The sources slice of the GMEOW ontology (core tier): GMEOW Sources Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "La tranche « sources » de l’ontologie GMEOW (niveau cœur) : Module GMEOW Sources. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/sources|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Sources Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "Module GMEOW Sources — classes, propriétés et individus du super-vocabulaire GMEOW."

@@ -1099,3 +1099,15 @@ msgstr "Un artefact d’étiquette de même rang que les autres, pas une catégo
 msgctxt "https://blackcatinformatics.ca/gmeow/toneWeary|http://www.w3.org/2004/02/skos/core#example"
 msgid "The refiner selects weary words: ex:reading gmeow:readTone gmeow:toneWeary ."
 msgstr "Le processus retient des paroles lasses : ex:reading gmeow:readTone gmeow:toneWeary ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/affect|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "affect"
+msgstr "affect"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/affect|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Affect Module"
+msgstr "Module GMEOW des affects"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/affect|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The affect slice of the GMEOW ontology (core tier): GMEOW Affect Module — emotions, appraisals, and the occurrent affective-experience branch. Core because Principle 14 makes affective memory load-bearing for grounded agent memory. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "La tranche « affect » de l’ontologie GMEOW (niveau cœur) : Module GMEOW des affects — émotions, évaluations cognitives et branche de l’expérience affective vécue. Elle est au cœur parce que le principe 14 rend la mémoire affective indispensable à une mémoire d’agent fondée. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."

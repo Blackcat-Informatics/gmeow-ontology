@@ -3432,3 +3432,19 @@ msgstr "gmeow:executesStageFunctionality logic:characterizes gmeow:executesStage
 msgctxt "https://blackcatinformatics.ca/gmeow/receiptOfExecutionFunctionality|http://www.w3.org/2004/02/skos/core#example"
 msgid "gmeow:receiptOfExecutionFunctionality logic:characterizes gmeow:receiptOfExecution ."
 msgstr "gmeow:receiptOfExecutionFunctionality logic:characterizes gmeow:receiptOfExecution ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/pipeline|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "pipeline"
+msgstr "流水线"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/pipeline|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Pipeline Module"
+msgstr "GMEOW 流水线模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/pipeline|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The pipeline slice of the GMEOW ontology (core tier): GMEOW Build Pipeline Module — the dogfooded build graph. It introduces gmeow:Pipeline and gmeow:PipelineStage so the project's own build is authored as data: a directed acyclic graph of typed stages that exchange an in-memory RDF dataset rather than re-parsing the GTS bundle per generator. The gmeow-pipeline Rust executor reads these individuals back, validates them (acyclic, complete, exactly one Sink, engine-lock derived), and runs them. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的 pipeline 切片（核心层）：GMEOW 构建流水线模块——自我消费的构建图。它引入 gmeow:Pipeline 与 gmeow:PipelineStage，使项目自身的构建以数据形式编写：类型化阶段构成的有向无环图，各阶段交换内存中的 RDF 数据集，而不是为每个生成器重新解析 GTS 包。Rust 的 gmeow-pipeline 执行器读回这些个体，进行校验（无环、完备、恰有一个 Sink、由引擎锁推导），然后执行。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/pipeline|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Pipeline Module — the dogfooded build DAG: gmeow:Pipeline / gmeow:PipelineStage individuals describing the DAG-driven single-pass executor (crates/pipeline), read back by the loader so the build is a first-class ontological citizen. One gmeow:stage-gts-sink is the narrow-waist serialization exit."
+msgstr "GMEOW 流水线模块——自我消费的构建有向无环图：gmeow:Pipeline 与 gmeow:PipelineStage 个体描述由 DAG 驱动的单遍执行器（crates/pipeline），由加载器读回，使构建成为一等本体公民。唯一的 gmeow:stage-gts-sink 是窄腰序列化出口。"

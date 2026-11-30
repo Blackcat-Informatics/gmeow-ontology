@@ -1232,3 +1232,19 @@ msgstr "使用普通 logic:Formula 编写条件：measurementMetric(this, metric
 msgctxt "https://blackcatinformatics.ca/gmeow/MeasurementMetricIriConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:reading gmeow:measurementMetric ex:metricA satisfies the IRI condition; a blank node or literal value does not."
 msgstr "ex:reading gmeow:measurementMetric ex:metricA 满足 IRI 条件；空白节点或字面量值不满足该条件。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/observations|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "observations"
+msgstr "观察"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/observations|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Observations Module"
+msgstr "GMEOW 观察模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/observations|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The observations slice of the GMEOW ontology (core tier): GMEOW Observations Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的 observations 切片（核心层）：GMEOW 观察模块。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/observations|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Observations Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "GMEOW 观察模块——GMEOW 超级词汇表中的类、属性与个体。"

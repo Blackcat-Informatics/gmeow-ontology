@@ -478,3 +478,19 @@ msgstr "缺失记录单一原因约束"
 msgctxt "https://blackcatinformatics.ca/gmeow/AbsenceRecordReasonUniqueConstraint|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A closed-world integrity constraint: a direct gmeow:AbsenceRecord gives at most one gmeow:absenceReason, never two distinct values. Competing reasons for the same question are separate records from separate vantages."
 msgstr "封闭世界完整性约束：直接的 gmeow:AbsenceRecord 至多给出一个 gmeow:absenceReason，绝不能是两个不同的值。针对同一问题的相互竞争的原因是来自不同视角的独立记录。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/inquiry|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "inquiry"
+msgstr "探究"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/inquiry|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Inquiry Module"
+msgstr "GMEOW 探究模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/inquiry|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The inquiry slice of the GMEOW ontology (core tier): GMEOW Inquiry Module — erotetic content, introducing gmeow:Question as the third content sibling of gmeow:Proposition (assertoric) and gmeow:Goal (optative), individuated by its answerhood condition rather than a truth- or satisfaction-condition. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的 inquiry 切片（核心层）：GMEOW 探究模块——疑问性内容，将 gmeow:Question 引入为与 gmeow:Proposition（断言性）和 gmeow:Goal（祈使性）并列的第三类内容，由其答案条件而非真值或满足条件个体化。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/inquiry|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Inquiry Module — erotetic content: gmeow:Question as the third content sibling of gmeow:Proposition (assertoric) and gmeow:Goal (optative), individuated by its answerhood condition, together with the question-type value vocabulary, the presupposition / answer relations, and the flat inquiry-attitude spine."
+msgstr "GMEOW 探究模块——疑问性内容：gmeow:Question 作为与 gmeow:Proposition（断言性）和 gmeow:Goal（祈使性）并列的第三类内容，由其答案条件个体化，并包含问题类型值词汇、预设与答案关系以及扁平的探究态度骨架。"

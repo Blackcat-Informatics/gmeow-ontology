@@ -540,3 +540,11 @@ msgstr "ex:policyV2 gmeow:supersedes ex:policyV1 ."
 msgctxt "https://blackcatinformatics.ca/gmeow/versionOf|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:gmeow_1_0_1 gmeow:versionOf ex:gmeowProject ."
 msgstr "ex:gmeow_1_0_1 gmeow:versionOf ex:gmeowProject ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/coreference|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "coreference"
+msgstr "coréférence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/coreference|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The coreference slice of the GMEOW ontology (core tier): GMEOW Coreference Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "La tranche « coreference » de l’ontologie GMEOW (niveau cœur) : Module GMEOW Coréférence. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."

@@ -238,6 +238,7 @@ fn translations_lookup_indexes_by_full_predicate() {
         (
             "https://blackcatinformatics.ca/gmeow/Foo".to_string(),
             "http://www.w3.org/2000/01/rdf-schema#label".to_string(),
+            "foo".to_string(),
             "fr".to_string(),
         ),
         TranslatedValue {
@@ -250,6 +251,7 @@ fn translations_lookup_indexes_by_full_predicate() {
         (
             "https://blackcatinformatics.ca/gmeow/Fuzzy".to_string(),
             "http://www.w3.org/2000/01/rdf-schema#label".to_string(),
+            "fuzzy".to_string(),
             "fr".to_string(),
         ),
         TranslatedValue {
@@ -267,6 +269,7 @@ fn translations_lookup_indexes_by_full_predicate() {
         t.lookup(
             "https://blackcatinformatics.ca/gmeow/Foo",
             "http://www.w3.org/2000/01/rdf-schema#label",
+            "foo",
             "FR"
         ),
         Some("Fou")
@@ -276,6 +279,7 @@ fn translations_lookup_indexes_by_full_predicate() {
         t.lookup(
             "https://blackcatinformatics.ca/gmeow/Fuzzy",
             "http://www.w3.org/2000/01/rdf-schema#label",
+            "fuzzy",
             "fr"
         ),
         None
@@ -285,6 +289,7 @@ fn translations_lookup_indexes_by_full_predicate() {
         t.lookup(
             "https://blackcatinformatics.ca/gmeow/Foo",
             "http://www.w3.org/2000/01/rdf-schema#label",
+            "foo",
             ENGLISH
         ),
         None
@@ -295,6 +300,56 @@ fn translations_lookup_indexes_by_full_predicate() {
     assert_eq!(t.internal_tag(ENGLISH), "x-gmeow-english");
 }
 
+/// INVARIANT: a subject with two English values for one predicate (a slice IRI
+/// carries a manifest label and a module label) keeps a translation for each.
+/// Each lookup returns the translation of the English value it names, and an
+/// English value without a catalog entry gets none.
+#[test]
+fn two_english_sources_for_one_predicate_keep_their_own_translations() {
+    let iri = "https://blackcatinformatics.ca/gmeow/slices/notes";
+    let label = "http://www.w3.org/2000/01/rdf-schema#label";
+    let t = Translations {
+        by_key: BTreeMap::from([
+            (
+                (
+                    iri.to_string(),
+                    label.to_string(),
+                    "notes".to_string(),
+                    "fr".to_string(),
+                ),
+                TranslatedValue {
+                    value: "notes (manifeste)".to_string(),
+                    fuzzy: false,
+                },
+            ),
+            (
+                (
+                    iri.to_string(),
+                    label.to_string(),
+                    "GMEOW Notes Module".to_string(),
+                    "fr".to_string(),
+                ),
+                TranslatedValue {
+                    value: "Module des notes".to_string(),
+                    fuzzy: false,
+                },
+            ),
+        ]),
+        fixtures: BTreeMap::new(),
+        languages: vec!["fr".to_string()],
+        internal_tag: BTreeMap::new(),
+    };
+    assert_eq!(
+        t.lookup(iri, label, "notes", "fr"),
+        Some("notes (manifeste)")
+    );
+    assert_eq!(
+        t.lookup(iri, label, "GMEOW Notes Module", "fr"),
+        Some("Module des notes")
+    );
+    assert_eq!(t.lookup(iri, label, "Notes", "fr"), None);
+}
+
 #[test]
 fn translations_serde_round_trip_is_identity() {
     let mut by_key = BTreeMap::new();
@@ -302,6 +357,7 @@ fn translations_serde_round_trip_is_identity() {
         (
             "https://blackcatinformatics.ca/gmeow/Foo".to_string(),
             "http://www.w3.org/2000/01/rdf-schema#label".to_string(),
+            "foo".to_string(),
             "fr".to_string(),
         ),
         TranslatedValue {

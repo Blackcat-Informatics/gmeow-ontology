@@ -36,3 +36,19 @@ msgstr "在仪器读数上使用 sensoryProperty 并提供有框架的 SensoryQu
 msgctxt "https://blackcatinformatics.ca/gmeow/observablePropertyOdor|https://blackcatinformatics.ca/gmeow/useWhen"
 msgid "Use when a sensing record concerns smell rather than light, sound or another observable property."
 msgstr "当感测记录涉及气味而非光线、声音或其他可观测属性时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/sensory|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sensory"
+msgstr "感官"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/sensory|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Sensory Module"
+msgstr "GMEOW 感官模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/sensory|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The sensory slice of the GMEOW ontology (extension tier): GMEOW Sensory Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的 sensory 切片（扩展层）：GMEOW 感官模块。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/sensory|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Sensory Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "GMEOW 感官模块——GMEOW 超级词汇表中的类、属性与个体。"

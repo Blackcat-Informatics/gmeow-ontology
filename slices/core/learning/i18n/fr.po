@@ -384,3 +384,11 @@ msgstr "ex:lesson1 gmeow:teacher ex:mentor ."
 msgctxt "https://blackcatinformatics.ca/gmeow/toLevel|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:lesson gmeow:toLevel gmeow:dreyfusAdvancedBeginner ."
 msgstr "ex:lesson gmeow:toLevel gmeow:dreyfusAdvancedBeginner ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/learning|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "learning"
+msgstr "apprentissage"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/learning|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The learning slice of the GMEOW ontology (core tier): GMEOW Learning Module — learning as PROCESS, the occurrent that transitions an agent along the cognition knowledge spectrum or the expertise proficiency scale. Memory-as-storage is not learning; the cognition and expertise slices model knowledge STATES, and this slice models the gmeow:LearningEvent that changes them — acquisition, being-taught, consolidation, transfer, and unlearning — the dynamic complement to the state-heavy mental layer. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "La tranche « learning » de l’ontologie GMEOW (niveau cœur) : Module GMEOW Apprentissage — l’apprentissage comme PROCESSUS, l’occurrent qui fait passer un agent le long du spectre de connaissance de la cognition ou de l’échelle de compétence de l’expertise. La mémoire comme stockage n’est pas un apprentissage : les tranches cognition et expertise modélisent des ÉTATS de connaissance, tandis que cette tranche modélise le gmeow:LearningEvent qui les modifie — acquisition, enseignement reçu, consolidation, transfert et désapprentissage, complément dynamique de la couche mentale centrée sur les états. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."

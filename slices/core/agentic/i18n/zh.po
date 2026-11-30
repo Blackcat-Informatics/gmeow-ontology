@@ -1282,3 +1282,11 @@ msgstr "在追加审计字节的那一刻记录段标识，使标识与字节一
 msgctxt "https://blackcatinformatics.ca/gmeow/sessionStoreSegmentFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Read together with logic:characteristicSort: the pair (logic:characterizes gmeow:sessionStoreSegment, logic:characteristicSort logic:functionalProperty) is the whole obligation, and the OWL grounding view projects the matching characteristic from it."
 msgstr "与 logic:characteristicSort 一并阅读：(logic:characterizes gmeow:sessionStoreSegment, logic:characteristicSort logic:functionalProperty) 这一对构成完整义务，OWL 基础视图据此投影出相应特征。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/agentic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "agentic"
+msgstr "智能体"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/agentic|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The agentic slice of the GMEOW ontology (core tier): GMEOW Agentic Module. Core by flagship load (Principle 14) — the gmeow memory MCP triad records its own store/revise calls here as ToolCall provenance, so tool-call attribution is a spine every consumer meets rather than an opt-in domain. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的智能体切片（核心层）：GMEOW 智能体模块。因其承载的负载（原则 14），属于核心层：GMEOW 的记忆 MCP 三件套会把自身的 store/revise 调用记录为工具调用来源，因此工具调用归属是每个消费者都会遇到的基础结构，而非可选领域。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"

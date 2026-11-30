@@ -1282,3 +1282,11 @@ msgstr "Consigner l’identifiant du segment au moment où les octets d’audit 
 msgctxt "https://blackcatinformatics.ca/gmeow/sessionStoreSegmentFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Read together with logic:characteristicSort: the pair (logic:characterizes gmeow:sessionStoreSegment, logic:characteristicSort logic:functionalProperty) is the whole obligation, and the OWL grounding view projects the matching characteristic from it."
 msgstr "À lire avec logic:characteristicSort : le couple (logic:characterizes gmeow:sessionStoreSegment, logic:characteristicSort logic:functionalProperty) constitue l’obligation entière, et la vue de fondement OWL en projette la caractéristique correspondante."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/agentic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "agentic"
+msgstr "agentique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/agentic|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The agentic slice of the GMEOW ontology (core tier): GMEOW Agentic Module. Core by flagship load (Principle 14) — the gmeow memory MCP triad records its own store/revise calls here as ToolCall provenance, so tool-call attribution is a spine every consumer meets rather than an opt-in domain. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "La tranche « agentic » de l’ontologie GMEOW (niveau cœur) : Module GMEOW agentique. Elle est au cœur par la charge qu’elle porte (principe 14) : la triade mémoire MCP de GMEOW y consigne ses propres appels store et revise comme provenance d’appels d’outils. L’attribution des appels d’outils est donc une structure que chaque consommateur rencontre, et non une option. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."

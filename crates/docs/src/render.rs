@@ -2055,13 +2055,17 @@ fn localize_model(model: &DocsModel, lang: &str) -> DocsModel {
     let tr = &model.translations;
     let mut out = model.clone();
 
-    // Translate a value for (iri, predicate); definition tries skos:definition
-    // then rdfs:comment, mirroring the model's English fallback chain.
-    let tr_one = |iri: &str, predicate: &str| -> Option<String> {
-        tr.lookup(iri, predicate, lang).map(str::to_string)
+    // Translate a value for (iri, predicate) whose English source is `english`:
+    // a subject can carry two English values for one predicate, and each has its
+    // own translation. Definition tries skos:definition then rdfs:comment,
+    // mirroring the model's English fallback chain.
+    let tr_one = |iri: &str, predicate: &str, english: Option<&str>| -> Option<String> {
+        english
+            .and_then(|english| tr.lookup(iri, predicate, english, lang))
+            .map(str::to_string)
     };
-    let tr_def = |iri: &str| -> Option<String> {
-        tr_one(iri, SKOS_DEFINITION).or_else(|| tr_one(iri, RDFS_COMMENT))
+    let tr_def = |iri: &str, english: Option<&str>| -> Option<String> {
+        tr_one(iri, SKOS_DEFINITION, english).or_else(|| tr_one(iri, RDFS_COMMENT, english))
     };
 
     for term in &mut out.terms {
@@ -2074,30 +2078,30 @@ fn localize_model(model: &DocsModel, lang: &str) -> DocsModel {
         // preserved even when only one of the two carriers has a translation.
         term.canonical_label = term.label.clone();
         term.canonical_definition = term.definition.clone();
-        if let Some(v) = tr_one(&term.iri, RDFS_LABEL) {
+        if let Some(v) = tr_one(&term.iri, RDFS_LABEL, term.label.as_deref()) {
             term.label = Some(v);
         }
-        if let Some(v) = tr_def(&term.iri) {
+        if let Some(v) = tr_def(&term.iri, term.definition.as_deref()) {
             term.definition = Some(v);
         }
     }
 
     for slice in &mut out.slices {
-        if let Some(v) = tr_one(&slice.iri, RDFS_LABEL) {
+        if let Some(v) = tr_one(&slice.iri, RDFS_LABEL, slice.label.as_deref()) {
             slice.label = Some(v);
         }
         // Slice display prefers `title`; translate it from dcterms:title, else
         // promote a translated label / skos:definition is not a title source.
-        if let Some(v) = tr_one(&slice.iri, DCTERMS_TITLE) {
+        if let Some(v) = tr_one(&slice.iri, DCTERMS_TITLE, slice.title.as_deref()) {
             slice.title = Some(v);
         }
     }
 
     for concern in &mut out.concerns {
-        if let Some(v) = tr_one(&concern.iri, RDFS_LABEL) {
+        if let Some(v) = tr_one(&concern.iri, RDFS_LABEL, concern.label.as_deref()) {
             concern.label = Some(v);
         }
-        if let Some(v) = tr_def(&concern.iri) {
+        if let Some(v) = tr_def(&concern.iri, concern.definition.as_deref()) {
             concern.definition = Some(v);
         }
     }
@@ -2112,22 +2116,28 @@ fn localize_model(model: &DocsModel, lang: &str) -> DocsModel {
     let guide_iri = |slug: &str| format!("{GMEOW_NS}{slug}");
     for recipe in &mut out.recipes {
         let iri = guide_iri(&recipe.slug);
-        if let Some(v) = tr_one(&iri, GMEOW_GUIDE_TITLE).or_else(|| tr_one(&iri, RDFS_LABEL)) {
+        let title = Some(recipe.title.as_str());
+        if let Some(v) =
+            tr_one(&iri, GMEOW_GUIDE_TITLE, title).or_else(|| tr_one(&iri, RDFS_LABEL, title))
+        {
             recipe.title = v;
         }
-        if let Some(v) = tr_one(&iri, GMEOW_GUIDE_GOAL) {
+        if let Some(v) = tr_one(&iri, GMEOW_GUIDE_GOAL, Some(recipe.goal.as_str())) {
             recipe.goal = v;
         }
     }
     for path in &mut out.learning_paths {
         let iri = guide_iri(&path.slug);
-        if let Some(v) = tr_one(&iri, GMEOW_GUIDE_TITLE).or_else(|| tr_one(&iri, RDFS_LABEL)) {
+        let title = Some(path.title.as_str());
+        if let Some(v) =
+            tr_one(&iri, GMEOW_GUIDE_TITLE, title).or_else(|| tr_one(&iri, RDFS_LABEL, title))
+        {
             path.title = v;
         }
-        if let Some(v) = tr_one(&iri, GMEOW_GUIDE_GOAL) {
+        if let Some(v) = tr_one(&iri, GMEOW_GUIDE_GOAL, Some(path.goal.as_str())) {
             path.goal = v;
         }
-        if let Some(v) = tr_one(&iri, GMEOW_LEARNING_AUDIENCE) {
+        if let Some(v) = tr_one(&iri, GMEOW_LEARNING_AUDIENCE, Some(path.audience.as_str())) {
             path.audience = v;
         }
     }

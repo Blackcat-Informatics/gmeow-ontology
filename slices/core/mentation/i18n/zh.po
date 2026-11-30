@@ -364,3 +364,11 @@ msgstr "ex:morningPerception gmeow:realizesMentalMoment ex:perceivedMorningLight
 msgctxt "https://blackcatinformatics.ca/gmeow/updatesMentalTenure|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:revisionEpisode gmeow:updatesMentalTenure ex:beliefTenureQEDholds ."
 msgstr "ex:revisionEpisode gmeow:updatesMentalTenure ex:beliefTenureQEDholds ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/mentation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mentation"
+msgstr "心理活动"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/mentation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The mentation slice of the GMEOW ontology (core tier): GMEOW Mentation Module — the occurrent/experiential half of mind (gmeow:MentalProcess / gmeow:Experience as perdurants under gmeow:Event), the kernel-level sibling of the endurant gmeow:MentalMoment umbrella. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的 mentation 切片（核心层）：GMEOW 心理活动模块——心智中属于进程与体验的一半（作为 gmeow:Event 下的持续体的 gmeow:MentalProcess 与 gmeow:Experience），与恒常体伞形概念 gmeow:MentalMoment 处于核心层的并列位置。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"

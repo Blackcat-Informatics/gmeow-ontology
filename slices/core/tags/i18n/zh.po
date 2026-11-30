@@ -262,3 +262,19 @@ msgstr "通用打标签构件：开放的民众分类、主题关系和类型划
 msgctxt "https://blackcatinformatics.ca/gmeow/taggingInterval|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Link the Tagging to its gmeow:TimeInterval. Record the supplied end on that interval. Record the tagger's explicit withdrawal as a separate activity using gmeow:retractsClaim."
 msgstr "将 Tagging 关联到其 gmeow:TimeInterval。在该区间上记录提供的结束时间。使用 gmeow:retractsClaim 将标记者的明确撤回记录为独立活动。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/tags|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tags"
+msgstr "标签集"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/tags|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Tags Module"
+msgstr "GMEOW 标签模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/tags|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The tags slice of the GMEOW ontology (core tier): GMEOW Tags Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的 tags 切片（核心层）：GMEOW 标签模块。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/tags|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Tags Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "GMEOW 标签模块——GMEOW 超级词汇表中的类、属性与个体。"

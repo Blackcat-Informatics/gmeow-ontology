@@ -63,11 +63,21 @@ fn bilingual_model() -> DocsModel {
     let translations = Translations::from_entries(
         [
             (
-                (iri("Alpha"), RDFS_LABEL.to_string(), "fr".to_string()),
+                (
+                    iri("Alpha"),
+                    RDFS_LABEL.to_string(),
+                    "ALPHALABELEN".to_string(),
+                    "fr".to_string(),
+                ),
                 "ALPHALABELFR".to_string(),
             ),
             (
-                (iri("Alpha"), SKOS_DEFINITION.to_string(), "fr".to_string()),
+                (
+                    iri("Alpha"),
+                    SKOS_DEFINITION.to_string(),
+                    "ALPHADEFEN".to_string(),
+                    "fr".to_string(),
+                ),
                 "ALPHADEFFR".to_string(),
             ),
         ],

@@ -107,3 +107,19 @@ msgstr "文档语法保真边界"
 msgctxt "https://blackcatinformatics.ca/gmeow/DocumentationSyntaxFidelityBoundary|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The operational boundary requiring the selected syntax provider to render each worked example it is given faithfully."
 msgstr "要求所选语法提供者忠实渲染其接收到的每个示例的操作性边界。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/documentation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "documentation"
+msgstr "文档"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/documentation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Documentation Module"
+msgstr "GMEOW 文档模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/documentation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The documentation slice of the GMEOW ontology (core tier): GMEOW Documentation Module. It owns — as TBox — the gmeow:doc* projection vocabulary that the self-hosting documentation projection (crates/docs) emits into the gmeow:graph/documentation named graph: the documentation-entry record classes (gmeow:DocumentedTerm / gmeow:DocumentedSlice / gmeow:DocumentedConcern / gmeow:DocumentedMappingSet), the uniform gmeow:DocEvidence justification node and its gmeow:DocEvidenceKind value vocabulary, and the doc-projection predicates. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的 documentation 切片（核心层）：GMEOW 文档模块。作为 TBox，它拥有 gmeow:doc* 投影词汇，即自托管文档投影（crates/docs）输出到 gmeow:graph/documentation 命名图中的内容：文档条目记录类（gmeow:DocumentedTerm、gmeow:DocumentedSlice、gmeow:DocumentedConcern、gmeow:DocumentedMappingSet）、统一的论证节点 gmeow:DocEvidence 及其值词汇 gmeow:DocEvidenceKind，以及文档投影谓词。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/documentation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Documentation Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "GMEOW 文档模块——GMEOW 超级词汇表中的类、属性与个体。"

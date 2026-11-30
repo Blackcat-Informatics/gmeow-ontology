@@ -3432,3 +3432,19 @@ msgstr "gmeow:executesStageFunctionality logic:characterizes gmeow:executesStage
 msgctxt "https://blackcatinformatics.ca/gmeow/receiptOfExecutionFunctionality|http://www.w3.org/2004/02/skos/core#example"
 msgid "gmeow:receiptOfExecutionFunctionality logic:characterizes gmeow:receiptOfExecution ."
 msgstr "gmeow:receiptOfExecutionFunctionality logic:characterizes gmeow:receiptOfExecution ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/pipeline|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "pipeline"
+msgstr "pipeline"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/pipeline|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Pipeline Module"
+msgstr "Module GMEOW Pipeline"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/pipeline|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The pipeline slice of the GMEOW ontology (core tier): GMEOW Build Pipeline Module — the dogfooded build graph. It introduces gmeow:Pipeline and gmeow:PipelineStage so the project's own build is authored as data: a directed acyclic graph of typed stages that exchange an in-memory RDF dataset rather than re-parsing the GTS bundle per generator. The gmeow-pipeline Rust executor reads these individuals back, validates them (acyclic, complete, exactly one Sink, engine-lock derived), and runs them. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "La tranche « pipeline » de l’ontologie GMEOW (niveau cœur) : Module GMEOW Pipeline de construction — le graphe de construction autoconsommé. Elle introduit gmeow:Pipeline et gmeow:PipelineStage pour que la construction du projet soit écrite comme données : un graphe orienté acyclique d’étapes typées qui échangent un jeu de données RDF en mémoire au lieu de réanalyser le bundle GTS pour chaque générateur. L’exécuteur Rust gmeow-pipeline relit ces individus, les valide (acyclicité, complétude, exactement un Sink, verrou de moteur dérivé) et les exécute. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/pipeline|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Pipeline Module — the dogfooded build DAG: gmeow:Pipeline / gmeow:PipelineStage individuals describing the DAG-driven single-pass executor (crates/pipeline), read back by the loader so the build is a first-class ontological citizen. One gmeow:stage-gts-sink is the narrow-waist serialization exit."
+msgstr "Module GMEOW Pipeline — le graphe de construction autoconsommé : des individus gmeow:Pipeline et gmeow:PipelineStage décrivent l’exécuteur à passage unique piloté par le DAG (crates/pipeline), relus par le chargeur afin que la construction soit un citoyen ontologique de premier rang. Un seul gmeow:stage-gts-sink constitue la sortie de sérialisation à taille minimale."

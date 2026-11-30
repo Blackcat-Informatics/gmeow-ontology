@@ -125,3 +125,19 @@ msgstr "在 gmeow:SourceSnapshot 上以 xsd:dateTime 设置取得时刻；gmeow:
 msgctxt "https://blackcatinformatics.ca/gmeow/retrievedAt|https://blackcatinformatics.ca/gmeow/useWhen"
 msgid "Use to record when a source was fetched, so a cited passage can be tied to the moment the source was seen reading that way."
 msgstr "用于记录来源何时被取得，使所引段落可对应到见到该来源呈现此内容的时刻。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/sources|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sources"
+msgstr "来源"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/sources|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Sources Module"
+msgstr "GMEOW 来源模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/sources|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The sources slice of the GMEOW ontology (core tier): GMEOW Sources Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的 sources 切片（核心层）：GMEOW 来源模块。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/sources|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Sources Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "GMEOW 来源模块——GMEOW 超级词汇表中的类、属性与个体。"

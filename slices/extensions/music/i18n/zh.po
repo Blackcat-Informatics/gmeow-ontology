@@ -8812,3 +8812,11 @@ msgstr "FnO 参数角色：生成过程实现函数的 Expression 输出。"
 msgctxt "https://blackcatinformatics.ca/gmeow/fnOutputEvaluatedPitchValue|http://www.w3.org/2004/02/skos/core#definition"
 msgid "FnO argument role: a PitchValue output of fnEvaluateTrajectory."
 msgstr "FnO 参数角色：fnEvaluateTrajectory 的 PitchValue 输出。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/music|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "music"
+msgstr "音乐"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/music|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The music slice of the GMEOW ontology (extension tier): frame-relative musical content and every notation as a lossy projection. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的 music 切片（扩展层）：相对于框架的音乐内容，以及作为有损投影的每一种记谱法。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"

@@ -1099,3 +1099,15 @@ msgstr "这是与其他标签地位相同的信息对象，不是情绪类别、
 msgctxt "https://blackcatinformatics.ca/gmeow/toneWeary|http://www.w3.org/2004/02/skos/core#example"
 msgid "The refiner selects weary words: ex:reading gmeow:readTone gmeow:toneWeary ."
 msgstr "精炼过程选中疲惫话语标签：ex:reading gmeow:readTone gmeow:toneWeary ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/affect|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "affect"
+msgstr "情感"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/affect|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Affect Module"
+msgstr "GMEOW 情感模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/affect|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The affect slice of the GMEOW ontology (core tier): GMEOW Affect Module — emotions, appraisals, and the occurrent affective-experience branch. Core because Principle 14 makes affective memory load-bearing for grounded agent memory. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的情感切片（核心层）：GMEOW 情感模块——情绪、评价与体验性情感经历分支。因原则 14 要求情感记忆对有据可依的智能体记忆至关重要，故其属于核心层。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"
