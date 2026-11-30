@@ -208,3 +208,179 @@ msgstr "Un gmeow:LearningEvent porte gmeow:mentalProcessType gmeow:processLearni
 msgctxt "https://blackcatinformatics.ca/gmeow/fromLevel|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Trajectory, not mutation (Principle 10): gmeow:fromLevel / gmeow:toLevel record the endpoints of one learning event; the agent's standing over time is a sequence of cognition gmeow:KnowledgeProficiency / expertise gmeow:SkillProficiency tenures, each scoped by its own interval (the temporal gmeow:TimeScopedRelation idiom), the prior tenure kept with gmeow:displayable false rather than overwritten."
 msgstr "Trajectoire, non mutation (Principe 10) : gmeow:fromLevel / gmeow:toLevel consignent les extrémités d’un événement d’apprentissage ; la position de l’agent au fil du temps est une séquence de tenures cognition gmeow:KnowledgeProficiency / expertise gmeow:SkillProficiency, chacune délimitée par son propre intervalle (l’idiome temporel gmeow:TimeScopedRelation), la tenure antérieure étant conservée avec gmeow:displayable false plutôt qu’écrasée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LearningEvent|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the EVENT that grew an agent's knowledge or skill — when, from whom, and how it came to know something — so a belief-acquisition log can show not just the current state but the transition that produced it (Principle 14)."
+msgstr "À utiliser pour consigner l’ÉVÉNEMENT qui a accru la connaissance ou la compétence d’un agent — quand, auprès de qui et comment il en est venu à savoir quelque chose — afin qu’un journal d’acquisition des croyances montre non seulement l’état actuel mais aussi la transition qui l’a produit (Principe 14)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LearningEventType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the value vocabulary for the variety of a gmeow:LearningEvent — the open set of learning kinds (acquisition, being-taught, consolidation, transfer, unlearning, concept-formation) that gmeow:learningType draws from; mint a fresh individual for a variety not seeded."
+msgstr "À utiliser comme vocabulaire de valeurs pour la variété d’un gmeow:LearningEvent — l’ensemble ouvert des genres d’apprentissage (acquisition, enseignement reçu, consolidation, transfert, désapprentissage, formation de concept) dans lequel puise gmeow:learningType ; créer un nouvel individu pour une variété non prévue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Teaching|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reify a teaching relation when the roles, period, or evidence of instruction matter — an instructor and the learners they taught, the subject covered — the being-taught complement of a learner's gmeow:LearningEvent."
+msgstr "À utiliser pour réifier une relation d’enseignement lorsque les rôles, la période ou les preuves de l’instruction comptent — un instructeur et les apprenants qu’il a instruits, le sujet couvert — le complément « enseignement reçu » du gmeow:LearningEvent d’un apprenant."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fromLevel|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the level an agent held before a learning event — the start of the proficiency / knowledge trajectory the event traversed."
+msgstr "À utiliser pour consigner le niveau qu’un agent détenait avant un événement d’apprentissage — le début de la trajectoire de maîtrise ou de connaissance parcourue par l’événement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/learnedFrom|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the provenance of acquired knowledge — the document, corpus, teacher, or evidence a learning event drew on — so the belief-acquisition log can show from-whom and from-what an agent came to know something."
+msgstr "À utiliser pour consigner la provenance d’une connaissance acquise — le document, le corpus, l’enseignant ou la preuve dont un événement d’apprentissage s’est nourri — afin que le journal d’acquisition des croyances montre auprès de qui et à partir de quoi un agent en est venu à savoir quelque chose."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/learner|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind a gmeow:Teaching to each gmeow:Agent receiving instruction — non-functional, so a class taught together is one Teaching with several learners."
+msgstr "À utiliser pour lier un gmeow:Teaching à chaque gmeow:Agent recevant une instruction — non fonctionnelle, de sorte qu’une classe instruite ensemble constitue un seul Teaching avec plusieurs apprenants."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/learningType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to tag the variety(ies) of a gmeow:LearningEvent with gmeow:LearningEventType values — the value-vocabulary alternative to subclassing the event."
+msgstr "À utiliser pour marquer la ou les variétés d’un gmeow:LearningEvent avec des valeurs gmeow:LearningEventType — l’alternative par vocabulaire de valeurs à la création de sous-classes de l’événement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/produces|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to link a gmeow:LearningEvent to the enduring knowledge state it raised — the cognition gmeow:KnowledgeProficiency, expertise gmeow:SkillProficiency, or gmeow:CognitiveState the event settled — so the state's acquisition event is queryable."
+msgstr "À utiliser pour relier un gmeow:LearningEvent à l’état de connaissance durable qu’il a élevé — la gmeow:KnowledgeProficiency de la cognition, la gmeow:SkillProficiency de l’expertise ou le gmeow:CognitiveState que l’événement a établi — afin que l’événement d’acquisition de l’état puisse être interrogé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/subjectTaught|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record what a gmeow:Teaching conveyed — the topic, skill, or proposition taught — so instruction can be queried by subject."
+msgstr "À utiliser pour consigner ce qu’un gmeow:Teaching a transmis — le thème, la compétence ou la proposition enseignés — afin que l’instruction puisse être interrogée par sujet."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/teacher|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind a gmeow:Teaching to the single gmeow:Agent giving instruction — the mandatory, functional teacher player of the relator."
+msgstr "À utiliser pour lier un gmeow:Teaching à l’unique gmeow:Agent qui dispense l’instruction — le participant enseignant obligatoire et fonctionnel du relateur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/toLevel|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the level an agent reached after a learning event — the end of the proficiency / knowledge trajectory; equal to gmeow:fromLevel for a consolidation that stabilises rather than raises."
+msgstr "À utiliser pour consigner le niveau qu’un agent a atteint après un événement d’apprentissage — la fin de la trajectoire de maîtrise ou de connaissance ; égal à gmeow:fromLevel pour une consolidation qui stabilise plutôt qu’elle n’élève."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LearningEvent|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the enduring knowledge STATE itself (that is cognition's gmeow:KnowledgeProficiency or expertise's gmeow:SkillProficiency, endurant relators, not occurrents) and avoid subclassing it to record a kind of learning; the variety is a gmeow:learningType value, never a subclass (Principle 9)."
+msgstr "À éviter pour l’ÉTAT de connaissance durable lui-même (c’est la gmeow:KnowledgeProficiency de la cognition ou la gmeow:SkillProficiency de l’expertise, des relateurs endurants, non des occurrents) et à éviter d’en créer des sous-classes pour consigner un genre d’apprentissage ; la variété est une valeur gmeow:learningType, jamais une sous-classe (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LearningEventType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid subclassing it to add a variety — its members are individuals and the set is extended by minting, not subclassing (Principle 9) — and avoid forcing exactly one variety onto every event; a transfer that also consolidates is both gmeow:learningTransfer and gmeow:learningConsolidation (gmeow:learningType is non-functional)."
+msgstr "À éviter d’en créer des sous-classes pour ajouter une variété — ses membres sont des individus et l’ensemble s’étend par création d’individus, non par sous-classes (Principe 9) — et à éviter d’imposer exactement une variété à chaque événement ; un transfert qui consolide aussi est à la fois gmeow:learningTransfer et gmeow:learningConsolidation (gmeow:learningType est non fonctionnelle)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Teaching|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the 80% case where only the learner's acquisition matters (use a bare gmeow:LearningEvent with gmeow:learnedFrom the teacher) and never give the same agent both the gmeow:teacher and gmeow:learner role on one Teaching (gmeow:TeachingShape forbids it)."
+msgstr "À éviter pour les 80 % de cas où seule compte l’acquisition par l’apprenant (utiliser un simple gmeow:LearningEvent avec gmeow:learnedFrom l’enseignant) et ne jamais donner au même agent à la fois le rôle de gmeow:teacher et celui de gmeow:learner dans un même Teaching (gmeow:TeachingShape l’interdit)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fromLevel|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid expecting a fixed range (a gmeow:KnowledgeLevel or a gmeow:ProficiencyLevel are both admitted) and avoid mutating one proficiency relator to model a rise; mint a new proficiency tenure and suppress the prior one (Principle 10)."
+msgstr "À éviter de s’attendre à un codomaine fixe (un gmeow:KnowledgeLevel comme un gmeow:ProficiencyLevel sont admis) et à éviter de modifier un relateur de maîtrise unique pour modéliser une progression ; créer une nouvelle tenure de maîtrise et masquer la précédente (Principe 10)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/learnedFrom|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid expecting a fixed range (it is open by design — a gmeow:CreativeWork, an gmeow:Agent, or a corpus) and avoid reviving the retired gmeow:Source class as its object; point at a gmeow:CreativeWork plus a source-role instead."
+msgstr "À éviter de s’attendre à un codomaine fixe (il est ouvert par conception — une gmeow:CreativeWork, un gmeow:Agent ou un corpus) et à éviter de ressusciter la classe retirée gmeow:Source comme objet ; pointer plutôt vers une gmeow:CreativeWork plus un rôle de source."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/learner|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid pointing it at the same agent as gmeow:teacher (gmeow:TeachingShape forbids teacher = learner) and avoid splitting a co-taught group into one Teaching per learner when the instruction was joint; several learners share one Teaching."
+msgstr "À éviter de la faire pointer vers le même agent que gmeow:teacher (gmeow:TeachingShape interdit enseignant = apprenant) et à éviter de scinder un groupe co-instruit en un Teaching par apprenant lorsque l’instruction était commune ; plusieurs apprenants partagent un même Teaching."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/learningType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid forcing exactly one variety per event — it is non-functional, and several varieties may co-apply — and avoid pointing it at anything outside the gmeow:LearningEventType vocabulary."
+msgstr "À éviter d’imposer exactement une variété par événement — elle est non fonctionnelle, et plusieurs variétés peuvent s’appliquer conjointement — et à éviter de la faire pointer vers quoi que ce soit hors du vocabulaire gmeow:LearningEventType."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/produces|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid expecting a fixed range (cognition, expertise, and the forthcoming concepts targets are all admitted) and avoid using it for the level endpoints (those are gmeow:fromLevel / gmeow:toLevel); gmeow:produces names the resulting STATE, not the trajectory."
+msgstr "À éviter de s’attendre à un codomaine fixe (les cibles de la cognition, de l’expertise et de la future tranche des concepts sont toutes admises) et à éviter de l’utiliser pour les extrémités de niveau (ce sont gmeow:fromLevel / gmeow:toLevel) ; gmeow:produces nomme l’ÉTAT résultant, non la trajectoire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/subjectTaught|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid expecting a fixed range (a concept, a gmeow:Skill, or a gmeow:Proposition are all admitted, pending the concepts slice) and avoid collapsing a multi-topic lesson to one subject; it is non-functional."
+msgstr "À éviter de s’attendre à un codomaine fixe (un concept, une gmeow:Skill ou une gmeow:Proposition sont tous admis, en attendant la tranche des concepts) et à éviter de réduire une leçon à plusieurs thèmes à un seul sujet ; elle est non fonctionnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/teacher|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid more than one teacher per Teaching (it is functional — co-teaching is several Teachings) and never point it at an agent that is also a gmeow:learner of the same Teaching (gmeow:TeachingShape forbids teacher = learner)."
+msgstr "À éviter plus d’un enseignant par Teaching (elle est fonctionnelle — le co-enseignement correspond à plusieurs Teachings) et ne jamais la faire pointer vers un agent qui est aussi un gmeow:learner du même Teaching (gmeow:TeachingShape interdit enseignant = apprenant)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/toLevel|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid expecting a fixed range (a gmeow:KnowledgeLevel or a gmeow:ProficiencyLevel are both admitted) and avoid reading it as the agent's permanent standing; the durable state is a reified proficiency tenure, opened and closed over intervals (Principle 10)."
+msgstr "À éviter de s’attendre à un codomaine fixe (un gmeow:KnowledgeLevel comme un gmeow:ProficiencyLevel sont admis) et à éviter de la lire comme la position permanente de l’agent ; l’état durable est une tenure de maîtrise réifiée, ouverte et close sur des intervalles (Principe 10)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LearningEvent|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the episode gmeow:LearningEvent, bind its learner with the inherited gmeow:experiencer (functional), tag it gmeow:mentalProcessType gmeow:processLearning so it joins the mental timeline uniformly, tag its variety with gmeow:learningType, record where it was learned from with gmeow:learnedFrom, its trajectory with gmeow:fromLevel / gmeow:toLevel, and the state it raised with gmeow:produces; model a proficiency rise as a SEQUENCE of cognition / expertise proficiency tenures, never the mutation of one relator (Principle 10)."
+msgstr "Typer l’épisode gmeow:LearningEvent, lier son apprenant par le gmeow:experiencer hérité (fonctionnel), le marquer gmeow:mentalProcessType gmeow:processLearning afin qu’il rejoigne uniformément la chronologie mentale, marquer sa variété par gmeow:learningType, consigner sa source d’apprentissage par gmeow:learnedFrom, sa trajectoire par gmeow:fromLevel / gmeow:toLevel et l’état qu’il a élevé par gmeow:produces ; modéliser une progression de maîtrise comme une SÉQUENCE de tenures de maîtrise de la cognition ou de l’expertise, jamais comme la mutation d’un relateur unique (Principe 10)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LearningEventType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference the seeded gmeow:LearningEventType individuals from a gmeow:LearningEvent via gmeow:learningType, attaching as many as genuinely apply; treat the bridges (gmeow:learningTransfer → inference gmeow:Analogy, gmeow:learningConceptFormation → the concepts slice) as documented routing rather than new axioms."
+msgstr "Référencer les individus gmeow:LearningEventType prévus depuis un gmeow:LearningEvent via gmeow:learningType, en en attachant autant qu’il s’en applique réellement ; traiter les ponts (gmeow:learningTransfer → gmeow:Analogy de l’inférence, gmeow:learningConceptFormation → la tranche des concepts) comme des acheminements documentés plutôt que comme de nouveaux axiomes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Teaching|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one gmeow:Teaching per teaching relation, bind the single gmeow:teacher (functional), one or more gmeow:learner, and the gmeow:subjectTaught; pair it with each learner's gmeow:LearningEvent (variety gmeow:learningBeingTaught) and retract a withdrawn role with gmeow:displayable false rather than deletion (Principle 10)."
+msgstr "Créer un gmeow:Teaching par relation d’enseignement, lier l’unique gmeow:teacher (fonctionnel), un ou plusieurs gmeow:learner et le gmeow:subjectTaught ; l’associer au gmeow:LearningEvent de chaque apprenant (variété gmeow:learningBeingTaught) et retirer un rôle abandonné par gmeow:displayable false plutôt que par effacement (Principe 10)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fromLevel|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the event at the gmeow:KnowledgeLevel or gmeow:ProficiencyLevel the agent held before it; pair with gmeow:toLevel for the level reached, and reify the standing as a proficiency tenure when the trajectory over time is itself the fact."
+msgstr "Faire pointer l’événement vers le gmeow:KnowledgeLevel ou le gmeow:ProficiencyLevel que l’agent détenait avant lui ; l’associer à gmeow:toLevel pour le niveau atteint, et réifier la position comme tenure de maîtrise lorsque la trajectoire dans le temps est elle-même le fait."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/learnedFrom|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the gmeow:LearningEvent at one or more sources (a gmeow:CreativeWork, a teaching gmeow:Agent, or evidence); for instruction, the teacher is also bound through the gmeow:Teaching relator the event participates in."
+msgstr "Faire pointer le gmeow:LearningEvent vers une ou plusieurs sources (une gmeow:CreativeWork, un gmeow:Agent qui enseigne ou des preuves) ; pour l’instruction, l’enseignant est aussi lié par le relateur gmeow:Teaching auquel l’événement participe."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/learner|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind each learning agent with gmeow:learner, pair each with its own gmeow:LearningEvent (variety gmeow:learningBeingTaught), and keep every learner distinct from the gmeow:teacher."
+msgstr "Lier chaque agent apprenant par gmeow:learner, associer chacun à son propre gmeow:LearningEvent (variété gmeow:learningBeingTaught), et garder chaque apprenant distinct du gmeow:teacher."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/learningType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one or more gmeow:LearningEventType individuals to the event; read a gmeow:learningTransfer value to route the mapping to an inference gmeow:Analogy and a gmeow:learningConceptFormation value to route the product to the concepts slice."
+msgstr "Attacher un ou plusieurs individus gmeow:LearningEventType à l’événement ; lire une valeur gmeow:learningTransfer pour acheminer la mise en correspondance vers une gmeow:Analogy de l’inférence et une valeur gmeow:learningConceptFormation pour acheminer le produit vers la tranche des concepts."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/produces|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the event at the enduring state(s) it settled; pair with gmeow:fromLevel / gmeow:toLevel for the trajectory, and model the state itself as a cognition / expertise proficiency tenure scoped by interval (Principle 10)."
+msgstr "Faire pointer l’événement vers le ou les états durables qu’il a établis ; l’associer à gmeow:fromLevel / gmeow:toLevel pour la trajectoire, et modéliser l’état lui-même comme une tenure de maîtrise de la cognition ou de l’expertise délimitée par un intervalle (Principe 10)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/subjectTaught|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the Teaching at one or more subjects taught; once the concepts slice lands, a taught concept is the same gmeow:Concept a gmeow:learningConceptFormation event produces."
+msgstr "Faire pointer le Teaching vers un ou plusieurs sujets enseignés ; une fois la tranche des concepts intégrée, un concept enseigné est le même gmeow:Concept que produit un événement gmeow:learningConceptFormation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/teacher|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the Teaching at exactly one gmeow:Agent as teacher; bind the learner(s) with gmeow:learner and the content with gmeow:subjectTaught, keeping teacher and learner distinct."
+msgstr "Faire pointer le Teaching vers exactement un gmeow:Agent en tant qu’enseignant ; lier le ou les apprenants par gmeow:learner et le contenu par gmeow:subjectTaught, en gardant enseignant et apprenant distincts."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/toLevel|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the event at the gmeow:KnowledgeLevel or gmeow:ProficiencyLevel the agent reached; pair with gmeow:fromLevel for the starting level, and record the raised state via gmeow:produces."
+msgstr "Faire pointer l’événement vers le gmeow:KnowledgeLevel ou le gmeow:ProficiencyLevel que l’agent a atteint ; l’associer à gmeow:fromLevel pour le niveau de départ, et consigner l’état élevé via gmeow:produces."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LearningEvent|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lesson a gmeow:LearningEvent ; gmeow:experiencer ex:lillith ; gmeow:mentalProcessType gmeow:processLearning ; gmeow:learningType gmeow:learningSkillAcquisition ."
+msgstr "ex:lesson a gmeow:LearningEvent ; gmeow:experiencer ex:lillith ; gmeow:mentalProcessType gmeow:processLearning ; gmeow:learningType gmeow:learningSkillAcquisition ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LearningEventType|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:learningSkillAcquisition a gmeow:LearningEventType ."
+msgstr "gmeow:learningSkillAcquisition a gmeow:LearningEventType ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Teaching|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lesson1 a gmeow:Teaching ; gmeow:teacher ex:mentor ; gmeow:learner ex:lillith ; gmeow:subjectTaught ex:cycling ."
+msgstr "ex:lesson1 a gmeow:Teaching ; gmeow:teacher ex:mentor ; gmeow:learner ex:lillith ; gmeow:subjectTaught ex:cycling ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fromLevel|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lesson gmeow:fromLevel gmeow:dreyfusNovice ."
+msgstr "ex:lesson gmeow:fromLevel gmeow:dreyfusNovice ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/learnedFrom|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lesson gmeow:learnedFrom ex:textbook ."
+msgstr "ex:lesson gmeow:learnedFrom ex:textbook ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/learner|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lesson1 gmeow:learner ex:lillith ."
+msgstr "ex:lesson1 gmeow:learner ex:lillith ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/learningType|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lesson gmeow:learningType gmeow:learningSkillAcquisition ."
+msgstr "ex:lesson gmeow:learningType gmeow:learningSkillAcquisition ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/produces|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lesson gmeow:produces ex:cycling ."
+msgstr "ex:lesson gmeow:produces ex:cycling ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/subjectTaught|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lesson1 gmeow:subjectTaught ex:cycling ."
+msgstr "ex:lesson1 gmeow:subjectTaught ex:cycling ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/teacher|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lesson1 gmeow:teacher ex:mentor ."
+msgstr "ex:lesson1 gmeow:teacher ex:mentor ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/toLevel|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lesson gmeow:toLevel gmeow:dreyfusAdvancedBeginner ."
+msgstr "ex:lesson gmeow:toLevel gmeow:dreyfusAdvancedBeginner ."
