@@ -1772,3 +1772,699 @@ msgstr "与 logic:characteristicSort 一并阅读：序对（logic:characterizes
 msgctxt "https://blackcatinformatics.ca/gmeow/receiptOfExecutionFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Read together with logic:characteristicSort: the pair (logic:characterizes gmeow:receiptOfExecution, logic:characteristicSort logic:functionalProperty) is the whole obligation, and the OWL grounding view projects OWL FunctionalProperty from it."
 msgstr "与 logic:characteristicSort 一并阅读：序对（logic:characterizes gmeow:receiptOfExecution，logic:characteristicSort logic:functionalProperty）就是全部义务，OWL 奠基视图据此投影出 OWL FunctionalProperty。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Pipeline|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Pipeline"
+msgstr "流水线"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PipelineStage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Pipeline Stage"
+msgstr "流水线阶段"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StageCapability|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Stage Capability"
+msgstr "阶段能力"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Resource|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Resource"
+msgstr "资源"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/BuildDataFlow|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Build Data Flow"
+msgstr "构建数据流"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasStage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has stage"
+msgstr "含阶段"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dataflowConsumes|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dataflow consumes"
+msgstr "数据流消费"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dataflowProduces|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dataflow produces"
+msgstr "数据流产出"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCapability|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has capability"
+msgstr "具备能力"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageImpl|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stage impl"
+msgstr "阶段实现"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/producesFormat|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "produces format"
+msgstr "产出格式"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requiresResource|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "requires resource"
+msgstr "需要资源"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/buildFlowFrom|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "build flow from"
+msgstr "构建流自"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/buildFlowTo|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "build flow to"
+msgstr "构建流至"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/flowEntity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "flow entity"
+msgstr "流实体"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/attachesGraph|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "attaches graph"
+msgstr "附加图"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/attachesBlobRep|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "attaches blob rep"
+msgstr "附加 blob 表示"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FanoutExtraction|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Fanout Extraction"
+msgstr "fanout 提取"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanoutExtracts|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout extracts"
+msgstr "fanout 提取项"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/extractsPath|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "extracts path"
+msgstr "提取路径"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/extractsMatch|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "extracts match"
+msgstr "提取匹配"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/extractsSuffix|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "extracts suffix"
+msgstr "提取后缀"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/extractsGraphFamily|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "extracts graph family"
+msgstr "提取图家族"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/extractsForm|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "extracts form"
+msgstr "提取形式"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expectsGeneratedOutput|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "expects generated output"
+msgstr "期望生成输出"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sinkCapability|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sink capability"
+msgstr "汇点能力"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceOrigin|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "source origin"
+msgstr "来源出处"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/engineResource|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "reasoning engine"
+msgstr "推理引擎"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/serializationBufferResource|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "carrier materialization buffer"
+msgstr "载体物化缓冲区"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageInputsAvailable|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stage inputs available"
+msgstr "阶段输入可用"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageExecutorCapability|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stage executor capability"
+msgstr "阶段执行器能力"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-compile-logic-parse-sources|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dataflow: parse-sources → compile-logic"
+msgstr "数据流：parse-sources → compile-logic"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-reason-compile-logic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dataflow: compile-logic → reason"
+msgstr "数据流：compile-logic → reason"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-verify-compile-logic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dataflow: compile-logic → verify attestation"
+msgstr "数据流：compile-logic → 验证证明"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-validate-compile-logic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dataflow: compile-logic → validate"
+msgstr "数据流：compile-logic → validate"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-json-schema-compile-logic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dataflow: compile-logic → json-schema"
+msgstr "数据流：compile-logic → json-schema"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-validate-reason|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dataflow: reason → validate"
+msgstr "数据流：reason → validate"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-goal-directed-reason|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dataflow: reason → goal-directed"
+msgstr "数据流：reason → goal-directed"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/goalShippableBundle|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "shippable bundle goal"
+msgstr "可发布包目标"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-build|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW build pipeline"
+msgstr "GMEOW 构建流水线"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-parse-sources|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "parse native source catalog"
+msgstr "解析原生源目录"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-source-load|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "source load"
+msgstr "源加载"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-statements|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "statements"
+msgstr "语句"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-compile-logic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "compile logic"
+msgstr "编译逻辑"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-mappings|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mappings"
+msgstr "映射"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-math-producers|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "math-producers"
+msgstr "数学生产者"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-gmn-training-corpus|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "gmn-training-corpus"
+msgstr "GMN 训练语料"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-slice-brief|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "slice-brief"
+msgstr "切片简报"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-reason|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "reason"
+msgstr "推理"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-goal-directed|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "goal directed"
+msgstr "目标导向"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-validate|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "validate"
+msgstr "校验"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-conformance|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "conformance"
+msgstr "一致性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-docs-render|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "docs render"
+msgstr "文档渲染"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-constraint-catalog|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "constraint catalog"
+msgstr "约束目录"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-term-manifest|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "term content manifest"
+msgstr "术语内容清单"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-snapshot|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "snapshot"
+msgstr "快照"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-json-schema|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: json schema"
+msgstr "导出：JSON Schema"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-pydantic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: pydantic models"
+msgstr "导出：Pydantic 模型"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-schemas|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: schemas"
+msgstr "导出：模式"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-catalog|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: catalog"
+msgstr "导出：目录"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-profiles|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: profiles"
+msgstr "导出：配置"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-export|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: flat views"
+msgstr "导出：扁平视图"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-okf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: OKF"
+msgstr "导出：OKF"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-apache|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: apache headers"
+msgstr "导出：Apache 头"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-frame-shapes|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: frame shapes"
+msgstr "导出：框架形状"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-constraint-shapes|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: constraint shapes"
+msgstr "导出：约束形状"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-governance-floors|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: governance floors"
+msgstr "导出：治理下限"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-projection-ceilings|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: projection ceilings"
+msgstr "导出：投影上限"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-result-shapes|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: result shapes"
+msgstr "导出：结果形状"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-validate-result-shape-composition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "validate: result-shape composition"
+msgstr "校验：结果形状组合"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-matrix|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: matrix"
+msgstr "导出：矩阵"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-glossary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: glossary"
+msgstr "导出：术语表"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-skos-surface|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: skos surface"
+msgstr "导出：SKOS 表面"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-metadata|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: metadata"
+msgstr "导出：元数据"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-research-objects|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: research objects"
+msgstr "导出：研究对象"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-references|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: references"
+msgstr "导出：参考文献"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-evals|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: evals"
+msgstr "导出：评测"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-bench|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: bench"
+msgstr "导出：基准"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-cost-ledger|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: cost ledger"
+msgstr "导出：成本账本"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-agreement|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: agreement matrix"
+msgstr "导出：协议矩阵"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-lpg|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: LPG"
+msgstr "导出：LPG"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-yaml-ld|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: yaml ld"
+msgstr "导出：YAML-LD"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-archive-blobs|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "archive blobs"
+msgstr "归档 blob"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-medium-dictionaries|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "medium dictionaries"
+msgstr "介质字典"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-gts-sink|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "gts sink"
+msgstr "gts 汇点"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-briefs-authoring-packets|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout briefs authoring packets"
+msgstr "扇出：简报撰写包"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-catalog-constraint-catalog|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout catalog constraint catalog"
+msgstr "扇出：约束目录"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-catalog-term-content-manifest|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout catalog term content manifest"
+msgstr "扇出：术语内容清单"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-diagnostics-logic-compile|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout diagnostics logic compile"
+msgstr "扇出：逻辑编译诊断"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-diagnostics-shacl|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout diagnostics shacl"
+msgstr "扇出：SHACL 诊断"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-evals-scores|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout evals scores"
+msgstr "扇出：评测分数"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-foundation-gufo|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout foundation gufo"
+msgstr "扇出：gUFO 奠基"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-logic-correspondence-laws|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout logic correspondence laws"
+msgstr "扇出：逻辑对应律"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-logic-correspondence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout logic correspondence"
+msgstr "扇出：逻辑对应"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-logic-relational-core|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout logic relational core"
+msgstr "扇出：逻辑关系核心"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-logic-projection-report|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout logic projection report"
+msgstr "扇出：逻辑投影报告"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-logic-shape-grounding-ledger|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout logic shape grounding ledger"
+msgstr "扇出：逻辑形状奠基账本"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-projections-core-prefixes|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout projections core prefixes"
+msgstr "扇出：投影核心前缀"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-projections-functions-fno|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout projections functions fno"
+msgstr "扇出：投影函数 FnO"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-projections-glossary-vartrans|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout projections glossary vartrans"
+msgstr "扇出：投影术语表 VarTrans"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-skos-surface|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout skos surface"
+msgstr "扇出：SKOS 表面"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-projections-list-functions-fno|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout projections list functions fno"
+msgstr "扇出：投影函数列表 FnO"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-quality-assessment|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout quality assessment"
+msgstr "扇出：质量评估"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-profiles|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout profiles"
+msgstr "扇出：配置"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-research-objects|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout research objects"
+msgstr "扇出：研究对象"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-edoal-projections|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout edoal projections"
+msgstr "扇出：EDOAL 投影"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-medium-dictionary-effect|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout medium dictionary effect"
+msgstr "扇出：介质字典效应"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-medium-gmeow-core-v1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout medium dictionary gmeow-core-v1"
+msgstr "扇出：介质字典 gmeow-core-v1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-medium-gmeow-lang-ast-v1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout medium dictionary gmeow-lang-ast-v1"
+msgstr "扇出：介质字典 gmeow-lang-ast-v1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-medium-gmeow-logic-v1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout medium dictionary gmeow-logic-v1"
+msgstr "扇出：介质字典 gmeow-logic-v1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-medium-gmeow-memory-compact-v1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout medium dictionary gmeow-memory-compact-v1"
+msgstr "扇出：介质字典 gmeow-memory-compact-v1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-medium-gmeow-memory-hot-v1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout medium dictionary gmeow-memory-hot-v1"
+msgstr "扇出：介质字典 gmeow-memory-hot-v1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-medium-gmeow-prooftrace-v1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout medium dictionary gmeow-prooftrace-v1"
+msgstr "扇出：介质字典 gmeow-prooftrace-v1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FlowReason|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Flow Reason"
+msgstr "流原因"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/flowReason|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "flow reason"
+msgstr "流原因"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/flowReasonDataflow|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "flow reason: dataflow"
+msgstr "流原因：数据流"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/flowReasonAuthority|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "flow reason: authority"
+msgstr "流原因：权威"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/flowReasonCost|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "flow reason: cost"
+msgstr "流原因：成本"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StageExecution|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Stage Execution"
+msgstr "阶段执行"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StageDisposition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Stage Disposition"
+msgstr "阶段处置"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageDisposition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stage disposition"
+msgstr "阶段处置"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dispositionCompleted|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "disposition: completed"
+msgstr "处置：已完成"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dispositionTypedAbsence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "disposition: typed absence"
+msgstr "处置：有类型的缺失"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dispositionRejectedCandidate|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "disposition: rejected candidate"
+msgstr "处置：候选被拒"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dispositionRetryable|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "disposition: retryable"
+msgstr "处置：可重试"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dispositionFatalToCandidate|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "disposition: fatal to candidate"
+msgstr "处置：对候选致命"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dispositionTimedOut|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "disposition: timed out"
+msgstr "处置：已超时"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StageObligation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Stage Obligation"
+msgstr "阶段义务"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageObligation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stage obligation"
+msgstr "阶段义务"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/obligationMandatory|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "obligation: mandatory"
+msgstr "义务：必需"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/obligationDegradable|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "obligation: degradable"
+msgstr "义务：可降级"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StageStability|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Stage Stability"
+msgstr "阶段稳定性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageStability|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stage stability"
+msgstr "阶段稳定性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stabilityStablePrefix|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stability: stable prefix"
+msgstr "稳定性：稳定前缀"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stabilityPerTurnVariance|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stability: per-turn variance"
+msgstr "稳定性：逐轮变化"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StageOutputFamily|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Stage Output Family"
+msgstr "阶段输出家族"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageOutputFamily|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stage output family"
+msgstr "阶段输出家族"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/outputGenerated|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "output: generated"
+msgstr "输出：生成"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/outputRuntimeProjection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "output: runtime projection"
+msgstr "输出：运行时投影"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/cachePersistentContribution|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "cache: persistent contribution"
+msgstr "缓存：持久贡献"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/cacheRecomputeAggregate|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "cache: recompute aggregate"
+msgstr "缓存：重新计算聚合"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StageBudget|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Stage Budget"
+msgstr "阶段预算"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasStageBudget|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has stage budget"
+msgstr "含阶段预算"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/budgetDeadline|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "budget deadline"
+msgstr "预算期限"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/budgetMaxSteps|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "budget max steps"
+msgstr "预算：最大步数"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/budgetMaxAnswers|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "budget max answers"
+msgstr "预算：最大答案数"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/budgetMaxInputBytes|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "budget max input bytes"
+msgstr "预算：最大输入字节数"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/budgetMaxMemoryBytes|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "budget max memory bytes"
+msgstr "预算：最大内存字节数"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PipelineRun|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Pipeline Run"
+msgstr "流水线运行"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StageReceipt|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Stage Receipt"
+msgstr "阶段回执"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasStageReceipt|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has stage receipt"
+msgstr "含阶段回执"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptOfStage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "receipt of stage"
+msgstr "阶段的回执"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptDigest|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "receipt digest"
+msgstr "回执摘要"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/executesStage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "executes stage"
+msgstr "执行阶段"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasStageExecution|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has stage execution"
+msgstr "含阶段执行"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptOfExecution|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "receipt of execution"
+msgstr "执行的回执"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RuntimeDagAdmissionConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Runtime-DAG admission constraint"
+msgstr "运行时 DAG 准入约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/radConj|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Runtime-DAG admission core conjunction"
+msgstr "运行时 DAG 准入核心合取"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/radDataflowForall|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Dataflow producer-membership universal"
+msgstr "数据流生产者成员资格全称量词"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/radDataflowImpl|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Dataflow producer-membership implication"
+msgstr "数据流生产者成员资格蕴含"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/radConsumes|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Dataflow-consumes antecedent atom"
+msgstr "数据流消费前件原子"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/radProducerMember|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Producer pipeline-membership existential"
+msgstr "生产者流水线成员资格存在量词"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/radProducerHasStage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Producer gmeow:hasStage atom"
+msgstr "生产者 gmeow:hasStage 原子"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/radAuthorityForall|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Authority-edge retention universal"
+msgstr "权威边保留全称量词"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/radAuthorityImpl|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Authority-edge retention implication"
+msgstr "权威边保留蕴含"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/radAuthorityGuard|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Authority-edge guard conjunction"
+msgstr "权威边守卫合取"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/radEdgeType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Authority-edge type atom"
+msgstr "权威边类型原子"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/radEdgeAuthority|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Authority-edge reason atom"
+msgstr "权威边原因原子"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/radEdgeFrom|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Authority-edge producer atom"
+msgstr "权威边生产者原子"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/radAuthorityConsumer|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Authority-edge consumer existential"
+msgstr "权威边消费方存在量词"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/radEdgeTo|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Authority-edge consumer atom"
+msgstr "权威边消费方原子"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/runtimeDagAdmissionBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "runtime-DAG acyclicity/connectivity: an honest transitive-closure boundary"
+msgstr "运行时 DAG 无环性/连通性：诚实的传递闭包边界"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/executesStageFunctionality|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "executesStage is functional"
+msgstr "executesStage 是函数性的"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptOfExecutionFunctionality|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "receiptOfExecution is functional"
+msgstr "receiptOfExecution 是函数性的"

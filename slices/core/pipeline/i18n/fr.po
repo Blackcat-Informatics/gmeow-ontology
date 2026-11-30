@@ -1772,3 +1772,699 @@ msgstr "À lire avec logic:characteristicSort : le couple (logic:characterizes g
 msgctxt "https://blackcatinformatics.ca/gmeow/receiptOfExecutionFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Read together with logic:characteristicSort: the pair (logic:characterizes gmeow:receiptOfExecution, logic:characteristicSort logic:functionalProperty) is the whole obligation, and the OWL grounding view projects OWL FunctionalProperty from it."
 msgstr "À lire avec logic:characteristicSort : le couple (logic:characterizes gmeow:receiptOfExecution, logic:characteristicSort logic:functionalProperty) constitue toute l’obligation, et la vue de fondement OWL en projette OWL FunctionalProperty."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Pipeline|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Pipeline"
+msgstr "pipeline"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PipelineStage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Pipeline Stage"
+msgstr "étape de pipeline"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StageCapability|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Stage Capability"
+msgstr "capacité d’étape"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Resource|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Resource"
+msgstr "ressource"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/BuildDataFlow|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Build Data Flow"
+msgstr "flux de données de construction"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasStage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has stage"
+msgstr "a pour étape"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dataflowConsumes|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dataflow consumes"
+msgstr "consomme du flux de données"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dataflowProduces|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dataflow produces"
+msgstr "produit du flux de données"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCapability|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has capability"
+msgstr "a pour capacité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageImpl|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stage impl"
+msgstr "implémentation d’étape"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/producesFormat|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "produces format"
+msgstr "produit le format"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requiresResource|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "requires resource"
+msgstr "requiert la ressource"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/buildFlowFrom|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "build flow from"
+msgstr "flux de construction depuis"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/buildFlowTo|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "build flow to"
+msgstr "flux de construction vers"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/flowEntity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "flow entity"
+msgstr "entité de flux"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/attachesGraph|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "attaches graph"
+msgstr "rattache le graphe"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/attachesBlobRep|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "attaches blob rep"
+msgstr "rattache la représentation de blob"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FanoutExtraction|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Fanout Extraction"
+msgstr "extraction fanout"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanoutExtracts|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout extracts"
+msgstr "extrait par fanout"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/extractsPath|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "extracts path"
+msgstr "extrait le chemin"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/extractsMatch|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "extracts match"
+msgstr "extrait la correspondance"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/extractsSuffix|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "extracts suffix"
+msgstr "extrait le suffixe"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/extractsGraphFamily|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "extracts graph family"
+msgstr "extrait la famille de graphes"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/extractsForm|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "extracts form"
+msgstr "extrait la forme"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expectsGeneratedOutput|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "expects generated output"
+msgstr "attend une sortie engendrée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sinkCapability|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sink capability"
+msgstr "capacité de puits"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceOrigin|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "source origin"
+msgstr "origine de la source"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/engineResource|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "reasoning engine"
+msgstr "moteur de raisonnement"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/serializationBufferResource|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "carrier materialization buffer"
+msgstr "tampon de matérialisation du porteur"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageInputsAvailable|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stage inputs available"
+msgstr "entrées d’étape disponibles"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageExecutorCapability|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stage executor capability"
+msgstr "capacité d’exécuteur d’étape"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-compile-logic-parse-sources|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dataflow: parse-sources → compile-logic"
+msgstr "flux de données : parse-sources → compile-logic"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-reason-compile-logic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dataflow: compile-logic → reason"
+msgstr "flux de données : compile-logic → reason"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-verify-compile-logic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dataflow: compile-logic → verify attestation"
+msgstr "flux de données : compile-logic → vérification d’attestation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-validate-compile-logic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dataflow: compile-logic → validate"
+msgstr "flux de données : compile-logic → validate"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-json-schema-compile-logic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dataflow: compile-logic → json-schema"
+msgstr "flux de données : compile-logic → json-schema"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-validate-reason|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dataflow: reason → validate"
+msgstr "flux de données : reason → validate"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-goal-directed-reason|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dataflow: reason → goal-directed"
+msgstr "flux de données : reason → goal-directed"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/goalShippableBundle|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "shippable bundle goal"
+msgstr "but : bundle livrable"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-build|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW build pipeline"
+msgstr "pipeline de construction GMEOW"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-parse-sources|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "parse native source catalog"
+msgstr "analyser le catalogue de sources natives"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-source-load|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "source load"
+msgstr "chargement des sources"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-statements|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "statements"
+msgstr "énoncés"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-compile-logic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "compile logic"
+msgstr "compiler la logique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-mappings|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mappings"
+msgstr "correspondances"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-math-producers|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "math-producers"
+msgstr "producteurs math"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-gmn-training-corpus|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "gmn-training-corpus"
+msgstr "corpus d’entraînement GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-slice-brief|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "slice-brief"
+msgstr "brief de tranche"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-reason|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "reason"
+msgstr "raisonnement"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-goal-directed|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "goal directed"
+msgstr "dirigé par le but"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-validate|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "validate"
+msgstr "validation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-conformance|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "conformance"
+msgstr "conformité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-docs-render|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "docs render"
+msgstr "rendu des docs"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-constraint-catalog|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "constraint catalog"
+msgstr "catalogue de contraintes"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-term-manifest|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "term content manifest"
+msgstr "manifeste de contenu des termes"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-snapshot|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "snapshot"
+msgstr "instantané"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-json-schema|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: json schema"
+msgstr "export : schéma JSON"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-pydantic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: pydantic models"
+msgstr "export : modèles Pydantic"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-schemas|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: schemas"
+msgstr "export : schémas"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-catalog|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: catalog"
+msgstr "export : catalogue"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-profiles|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: profiles"
+msgstr "export : profils"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-export|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: flat views"
+msgstr "export : vues à plat"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-okf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: OKF"
+msgstr "export : OKF"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-apache|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: apache headers"
+msgstr "export : en-têtes Apache"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-frame-shapes|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: frame shapes"
+msgstr "export : formes de cadre"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-constraint-shapes|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: constraint shapes"
+msgstr "export : formes de contrainte"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-governance-floors|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: governance floors"
+msgstr "export : planchers de gouvernance"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-projection-ceilings|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: projection ceilings"
+msgstr "export : plafonds de projection"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-result-shapes|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: result shapes"
+msgstr "export : formes de résultat"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-validate-result-shape-composition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "validate: result-shape composition"
+msgstr "validation : composition des formes de résultat"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-matrix|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: matrix"
+msgstr "export : matrice"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-glossary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: glossary"
+msgstr "export : glossaire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-skos-surface|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: skos surface"
+msgstr "export : surface SKOS"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-metadata|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: metadata"
+msgstr "export : métadonnées"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-research-objects|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: research objects"
+msgstr "export : objets de recherche"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-references|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: references"
+msgstr "export : références"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-evals|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: evals"
+msgstr "export : évaluations"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-bench|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: bench"
+msgstr "export : bancs d’essai"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-cost-ledger|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: cost ledger"
+msgstr "export : registre des coûts"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-agreement|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: agreement matrix"
+msgstr "export : matrice d’accord"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-lpg|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: LPG"
+msgstr "export : LPG"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-yaml-ld|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "export: yaml ld"
+msgstr "export : YAML-LD"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-archive-blobs|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "archive blobs"
+msgstr "blobs d’archive"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-medium-dictionaries|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "medium dictionaries"
+msgstr "dictionnaires de médium"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-gts-sink|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "gts sink"
+msgstr "puits gts"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-briefs-authoring-packets|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout briefs authoring packets"
+msgstr "fanout : paquets de rédaction de briefs"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-catalog-constraint-catalog|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout catalog constraint catalog"
+msgstr "fanout : catalogue de contraintes"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-catalog-term-content-manifest|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout catalog term content manifest"
+msgstr "fanout : manifeste de contenu des termes"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-diagnostics-logic-compile|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout diagnostics logic compile"
+msgstr "fanout : diagnostics de compilation logique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-diagnostics-shacl|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout diagnostics shacl"
+msgstr "fanout : diagnostics SHACL"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-evals-scores|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout evals scores"
+msgstr "fanout : scores d’évaluation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-foundation-gufo|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout foundation gufo"
+msgstr "fanout : fondement gUFO"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-logic-correspondence-laws|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout logic correspondence laws"
+msgstr "fanout : lois de correspondance logique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-logic-correspondence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout logic correspondence"
+msgstr "fanout : correspondance logique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-logic-relational-core|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout logic relational core"
+msgstr "fanout : noyau relationnel logique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-logic-projection-report|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout logic projection report"
+msgstr "fanout : rapport de projection logique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-logic-shape-grounding-ledger|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout logic shape grounding ledger"
+msgstr "fanout : registre de fondement des formes logiques"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-projections-core-prefixes|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout projections core prefixes"
+msgstr "fanout : préfixes du noyau des projections"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-projections-functions-fno|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout projections functions fno"
+msgstr "fanout : fonctions de projections FnO"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-projections-glossary-vartrans|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout projections glossary vartrans"
+msgstr "fanout : glossaire VarTrans des projections"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-skos-surface|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout skos surface"
+msgstr "fanout : surface SKOS"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-projections-list-functions-fno|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout projections list functions fno"
+msgstr "fanout : liste des fonctions de projections FnO"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-quality-assessment|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout quality assessment"
+msgstr "fanout : évaluation de la qualité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-profiles|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout profiles"
+msgstr "fanout : profils"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-research-objects|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout research objects"
+msgstr "fanout : objets de recherche"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-edoal-projections|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout edoal projections"
+msgstr "fanout : projections EDOAL"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-medium-dictionary-effect|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout medium dictionary effect"
+msgstr "fanout : effet du dictionnaire de médium"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-medium-gmeow-core-v1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout medium dictionary gmeow-core-v1"
+msgstr "fanout : dictionnaire de médium gmeow-core-v1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-medium-gmeow-lang-ast-v1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout medium dictionary gmeow-lang-ast-v1"
+msgstr "fanout : dictionnaire de médium gmeow-lang-ast-v1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-medium-gmeow-logic-v1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout medium dictionary gmeow-logic-v1"
+msgstr "fanout : dictionnaire de médium gmeow-logic-v1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-medium-gmeow-memory-compact-v1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout medium dictionary gmeow-memory-compact-v1"
+msgstr "fanout : dictionnaire de médium gmeow-memory-compact-v1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-medium-gmeow-memory-hot-v1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout medium dictionary gmeow-memory-hot-v1"
+msgstr "fanout : dictionnaire de médium gmeow-memory-hot-v1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fanout-medium-gmeow-prooftrace-v1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fanout medium dictionary gmeow-prooftrace-v1"
+msgstr "fanout : dictionnaire de médium gmeow-prooftrace-v1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FlowReason|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Flow Reason"
+msgstr "raison de flux"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/flowReason|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "flow reason"
+msgstr "raison de flux"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/flowReasonDataflow|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "flow reason: dataflow"
+msgstr "raison de flux : flux de données"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/flowReasonAuthority|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "flow reason: authority"
+msgstr "raison de flux : autorité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/flowReasonCost|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "flow reason: cost"
+msgstr "raison de flux : coût"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StageExecution|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Stage Execution"
+msgstr "exécution d’étape"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StageDisposition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Stage Disposition"
+msgstr "issue d’étape"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageDisposition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stage disposition"
+msgstr "issue d’étape"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dispositionCompleted|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "disposition: completed"
+msgstr "issue : terminée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dispositionTypedAbsence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "disposition: typed absence"
+msgstr "issue : absence typée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dispositionRejectedCandidate|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "disposition: rejected candidate"
+msgstr "issue : candidat rejeté"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dispositionRetryable|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "disposition: retryable"
+msgstr "issue : réessayable"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dispositionFatalToCandidate|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "disposition: fatal to candidate"
+msgstr "issue : fatale pour le candidat"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dispositionTimedOut|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "disposition: timed out"
+msgstr "issue : délai dépassé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StageObligation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Stage Obligation"
+msgstr "obligation d’étape"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageObligation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stage obligation"
+msgstr "obligation d’étape"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/obligationMandatory|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "obligation: mandatory"
+msgstr "obligation : obligatoire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/obligationDegradable|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "obligation: degradable"
+msgstr "obligation : dégradable"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StageStability|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Stage Stability"
+msgstr "stabilité d’étape"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageStability|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stage stability"
+msgstr "stabilité d’étape"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stabilityStablePrefix|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stability: stable prefix"
+msgstr "stabilité : préfixe stable"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stabilityPerTurnVariance|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stability: per-turn variance"
+msgstr "stabilité : variation par tour"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StageOutputFamily|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Stage Output Family"
+msgstr "famille de sortie d’étape"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageOutputFamily|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stage output family"
+msgstr "famille de sortie d’étape"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/outputGenerated|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "output: generated"
+msgstr "sortie : engendrée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/outputRuntimeProjection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "output: runtime projection"
+msgstr "sortie : projection à l’exécution"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/cachePersistentContribution|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "cache: persistent contribution"
+msgstr "cache : contribution persistante"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/cacheRecomputeAggregate|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "cache: recompute aggregate"
+msgstr "cache : agrégat recalculé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StageBudget|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Stage Budget"
+msgstr "budget d’étape"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasStageBudget|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has stage budget"
+msgstr "a pour budget d’étape"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/budgetDeadline|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "budget deadline"
+msgstr "échéance du budget"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/budgetMaxSteps|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "budget max steps"
+msgstr "budget : nombre maximal d’étapes"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/budgetMaxAnswers|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "budget max answers"
+msgstr "budget : nombre maximal de réponses"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/budgetMaxInputBytes|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "budget max input bytes"
+msgstr "budget : octets d’entrée maximaux"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/budgetMaxMemoryBytes|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "budget max memory bytes"
+msgstr "budget : octets de mémoire maximaux"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PipelineRun|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Pipeline Run"
+msgstr "exécution de pipeline"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StageReceipt|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Stage Receipt"
+msgstr "reçu d’étape"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasStageReceipt|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has stage receipt"
+msgstr "a pour reçu d’étape"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptOfStage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "receipt of stage"
+msgstr "reçu de l’étape"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptDigest|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "receipt digest"
+msgstr "condensat du reçu"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/executesStage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "executes stage"
+msgstr "exécute l’étape"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasStageExecution|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has stage execution"
+msgstr "a pour exécution d’étape"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptOfExecution|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "receipt of execution"
+msgstr "reçu de l’exécution"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RuntimeDagAdmissionConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Runtime-DAG admission constraint"
+msgstr "contrainte d’admission du DAG à l’exécution"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/radConj|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Runtime-DAG admission core conjunction"
+msgstr "conjonction centrale d’admission du DAG à l’exécution"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/radDataflowForall|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Dataflow producer-membership universal"
+msgstr "universel d’appartenance du producteur du flux de données"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/radDataflowImpl|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Dataflow producer-membership implication"
+msgstr "implication d’appartenance du producteur du flux de données"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/radConsumes|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Dataflow-consumes antecedent atom"
+msgstr "atome antécédent de consommation de flux de données"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/radProducerMember|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Producer pipeline-membership existential"
+msgstr "existentiel d’appartenance du producteur au pipeline"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/radProducerHasStage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Producer gmeow:hasStage atom"
+msgstr "atome gmeow:hasStage du producteur"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/radAuthorityForall|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Authority-edge retention universal"
+msgstr "universel de rétention de l’arête d’autorité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/radAuthorityImpl|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Authority-edge retention implication"
+msgstr "implication de rétention de l’arête d’autorité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/radAuthorityGuard|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Authority-edge guard conjunction"
+msgstr "conjonction de garde de l’arête d’autorité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/radEdgeType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Authority-edge type atom"
+msgstr "atome de type de l’arête d’autorité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/radEdgeAuthority|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Authority-edge reason atom"
+msgstr "atome de raison de l’arête d’autorité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/radEdgeFrom|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Authority-edge producer atom"
+msgstr "atome producteur de l’arête d’autorité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/radAuthorityConsumer|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Authority-edge consumer existential"
+msgstr "existentiel consommateur de l’arête d’autorité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/radEdgeTo|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Authority-edge consumer atom"
+msgstr "atome consommateur de l’arête d’autorité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/runtimeDagAdmissionBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "runtime-DAG acyclicity/connectivity: an honest transitive-closure boundary"
+msgstr "acyclicité et connexité du DAG à l’exécution : une frontière honnête de clôture transitive"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/executesStageFunctionality|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "executesStage is functional"
+msgstr "executesStage est fonctionnelle"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptOfExecutionFunctionality|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "receiptOfExecution is functional"
+msgstr "receiptOfExecution est fonctionnelle"
