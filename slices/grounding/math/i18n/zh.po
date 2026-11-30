@@ -22554,3 +22554,699 @@ msgstr "已撤销的 math:MeasureShape 的取值析取的规范落实：math:Mea
 msgctxt "https://blackcatinformatics.ca/math/PersistenceDeathNamedConstraint|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The canonical grounding of the retired math:PersistenceLifetimeShape's death node-kind: a math:PersistenceLifetime's math:diesAt names an IRI individual — the finite math:Quantity death threshold or math:PositiveInfinity — never a blank node or a bare literal (math:UnderspecifiedPersistenceLifetime)."
 msgstr "已撤销的 math:PersistenceLifetimeShape 的死亡节点种类的规范落实：math:PersistenceLifetime 的 math:diesAt 命名一个 IRI 个体——有限的 math:Quantity 死亡阈值或 math:PositiveInfinity——绝不是空白节点或裸字面量（math:UnderspecifiedPersistenceLifetime）。"
+
+msgctxt "https://blackcatinformatics.ca/math/normalForm|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it to point a math:MathematicalExpression at the expression it is claimed to normalize to under SOME identified convention — a computer-algebra canonical form, a Gröbner basis reduction, or plain α-equivalence — whenever an expression's normalized shape needs to be data, not prose."
+msgstr "用于把一个 math:MathematicalExpression 指向它在某种已标识约定下被声称规范化所得的表达式——计算机代数的规范形式、Gröbner 基约化或单纯的 α-等价——凡是表达式的规范化形状需要成为数据而非散文时均适用。"
+
+msgctxt "https://blackcatinformatics.ca/math/structuralKey|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it to compare two expressions for structural (α-)identity by digest — e.g. to decide whether a math:structuralNormalization claim holds — or to give a reasoner-facing consumer a cheap string to join on, in place of the joinable math:AlphaEquivalenceClass individual math:alphaEquivalenceClass names."
+msgstr "用于按摘要比较两个表达式的结构（α-）同一性——例如判定某个 math:structuralNormalization 主张是否成立——或为面向推理器的使用方提供一个可廉价连接的字符串，以代替 math:alphaEquivalenceClass 所指明的可连接 math:AlphaEquivalenceClass 个体。"
+
+msgctxt "https://blackcatinformatics.ca/math/AlphaEquivalenceClass|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it when two or more expressions' shared structural identity needs to be a graph node a query can JOIN on — grouping every expression alpha-equivalent to a given one, or asserting that a family of authored expressions denotes ONE underlying form — rather than a per-pair string comparison of math:structuralKey values."
+msgstr "当两个或多个表达式共享的结构同一性需要成为查询可以 JOIN 的图节点时使用——把与给定表达式 α-等价的所有表达式归为一组，或断言一族所撰写的表达式表示同一个底层形式——而不是逐对比较 math:structuralKey 值的字符串。"
+
+msgctxt "https://blackcatinformatics.ca/math/ClosedFormFunction|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it to state a parameterized curve — such as T(x) = A·x⁻ᵖ − B·(1−x)⁻q + C — natively as an expression AST in one formal argument over tunable parameters, not an opaque string."
+msgstr "用于把参数化曲线——例如 T(x) = A·x⁻ᵖ − B·(1−x)⁻q + C——以原生方式陈述为一个以单个形式参数、基于可调参数的表达式 AST，而不是不透明的字符串。"
+
+msgctxt "https://blackcatinformatics.ca/math/NumberLiteral|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it as the numeric-literal leaf of an expression AST — the 1 in (1 − x) or an exponent in a closed form — that must denote a well-formed math:Number and can fill a math:slotExpression."
+msgstr "用作表达式 AST 的数值字面量叶节点——(1 − x) 中的 1 或闭式中的某个指数——它必须表示一个良构的 math:Number，并可填充一个 math:slotExpression。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedInterval|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it as the typed violation object when a math:Interval omits either of its two endpoints or either of its two endpoint inclusions."
+msgstr "当 math:Interval 省略其两个端点之一或两个端点包含性之一时，用作具有类型的违规对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnframedOperator|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it as the typed violation object when a math:ArithmeticOperation omits either half of its signature — its math:operatorDomain or its math:operatorCodomain."
+msgstr "当 math:ArithmeticOperation 省略其签名的任一半——其 math:operatorDomain 或其 math:operatorCodomain——时，用作具有类型的违规对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnboundClosedForm|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it as the typed violation object when a math:ClosedFormFunction omits its math:definingExpression (body) or its math:formalArgument (abstraction variable)."
+msgstr "当 math:ClosedFormFunction 省略其 math:definingExpression（函数体）或其 math:formalArgument（抽象变量）时，用作具有类型的违规对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/definingExpression|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it to give a closed-form function its body — the explicit math:MathematicalExpression AST it computes, with argument and parameters entering as variable leaves."
+msgstr "用于为闭形式函数提供函数体——它所计算的显式 math:MathematicalExpression AST，其中形式参数与函数参数作为变量叶节点出现。"
+
+msgctxt "https://blackcatinformatics.ca/math/formalArgument|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it to name the abstraction variable a closed-form function is a function OF — the x in f(x)."
+msgstr "用于指明闭形式函数作为其函数的抽象变量——f(x) 中的 x。"
+
+msgctxt "https://blackcatinformatics.ca/math/functionParameter|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it to name a tunable parameter of a closed-form function — one of the A, B, C, p, q that fix a particular curve within the family."
+msgstr "用于指明闭形式函数的一个可调参数——在该族中确定某条特定曲线的 A、B、C、p、q 之一。"
+
+msgctxt "https://blackcatinformatics.ca/math/literalValue|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it to point a math:NumberLiteral leaf at the exact math:Number it denotes, so a formula's syntactic literal names a real numeric object."
+msgstr "用于把 math:NumberLiteral 叶节点指向它所表示的确切 math:Number，使公式中的句法字面量指明一个真实的数值对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/DuplicateArgumentSlotIndex|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it as the typed violation object when two distinct math:argumentSlot cells of the same parent carry the same math:slotIndex."
+msgstr "当同一父节点的两个不同 math:argumentSlot 单元携带相同的 math:slotIndex 时，用作具有类型的违规对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/NonContiguousArgumentSlots|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it as the typed violation object when a mathematical expression's math:argumentSlot indexes skip a value — a leading gap (no slot at index 0) or an interior gap (e.g. indexes 0, 1, 3 with no 2) under one parent."
+msgstr "当数学表达式在同一父节点下的 math:argumentSlot 索引跳过某个值——开头缺口（索引 0 处没有槽位）或内部缺口（例如索引为 0、1、3 而没有 2）——时，用作具有类型的违规对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnresolvedSymbolReference|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it as the typed violation object when a math:SymbolReference leaf carries zero math:hasMathematicalSymbol edges, more than one, or one whose target is not a math:MathematicalSymbol."
+msgstr "当 math:SymbolReference 叶节点携带零条、多于一条 math:hasMathematicalSymbol 边，或仅有一条但其目标不是 math:MathematicalSymbol 时，用作具有类型的违规对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/UntypedFreeVariable|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it as the typed violation object when a math:FreeVariableDeclaration omits its math:variableDomain — the declared type/domain context a free variable must carry since it is not introduced by a binder."
+msgstr "当 math:FreeVariableDeclaration 省略其 math:variableDomain——自由变量因不由约束子引入而必须携带的已声明类型或定义域语境——时，用作具有类型的违规对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/CyclicExpressionGraph|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it as the typed violation object when an application or binding expression's math:argumentSlot/math:slotExpression chain loops back to a node still being lowered — the expression graph is not acyclic."
+msgstr "当应用表达式或绑定表达式的 math:argumentSlot/math:slotExpression 链回绕到一个仍在降级中的节点——即表达式图不是无环的——时，用作具有类型的违规对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExpressionDepthExceeded|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it as the typed violation object when an application or binding expression's math:argumentSlot/math:slotExpression nesting recurses past the native lowering's maximum supported depth."
+msgstr "当应用表达式或绑定表达式的 math:argumentSlot/math:slotExpression 嵌套递归超出原生降级所支持的最大深度时，用作具有类型的违规对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/StringOnlyComputableExpression|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it as the typed violation object when a math:MathematicalExpression that carries a math:normalForm, math:compilesToLogicFormula, or math:expressionType edge has no math:argumentSlot, math:boundVariable, math:hasMathematicalSymbol, or math:literalValue child — i.e. it is represented only by a string literal."
+msgstr "当携带 math:normalForm、math:compilesToLogicFormula 或 math:expressionType 边的 math:MathematicalExpression 没有任何 math:argumentSlot、math:boundVariable、math:hasMathematicalSymbol 或 math:literalValue 子节点——即它仅由字符串字面量表示——时，用作具有类型的违规对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/NormalizationDeclaration|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it whenever a math:normalForm edge needs an attributed reason: mint one per (source, target) pair, name the strength the claim is held at, and — for anything coarser than structural — the procedure, vantage, and preservation kind that license it."
+msgstr "凡是 math:normalForm 边需要一个有归属的理由时使用：为每个（源，目标）对创建一个，指明该主张所持有的强度，并且——对任何比结构级更粗的情形——指明许可它的过程、视点与保持类型。"
+
+msgctxt "https://blackcatinformatics.ca/math/normalizes|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it on a math:NormalizationDeclaration to name the SAME source expression its sibling math:normalForm edge already carries — the (source, target) pair the declaration attributes."
+msgstr "在 math:NormalizationDeclaration 上使用，用于指明其同级 math:normalForm 边已携带的同一个源表达式——即该声明所归属的（源，目标）对。"
+
+msgctxt "https://blackcatinformatics.ca/math/normalizesTo|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it on a math:NormalizationDeclaration to name the SAME target expression its source's math:normalForm edge already points at — never a second, competing target."
+msgstr "在 math:NormalizationDeclaration 上使用，用于指明其源的 math:normalForm 边已指向的同一个目标表达式——绝不是第二个相互竞争的目标。"
+
+msgctxt "https://blackcatinformatics.ca/math/normalizationStrength|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it on EVERY math:NormalizationDeclaration to grade how strong its equivalence claim is — one of the four closed math:NormalizationStrength rungs, from math:structuralNormalization (finest) to math:semanticNormalization (coarsest)."
+msgstr "在每个 math:NormalizationDeclaration 上使用，用于分级其等价主张的强度——四个封闭的 math:NormalizationStrength 层级之一，从 math:structuralNormalization（最细）到 math:semanticNormalization（最粗）。"
+
+msgctxt "https://blackcatinformatics.ca/math/NormalizationProcedure|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it when a math:NormalizationDeclaration held at any strength coarser than math:structuralNormalization needs to name the specific convention or algorithm that licenses the claim."
+msgstr "当以比 math:structuralNormalization 更粗的任一强度持有的 math:NormalizationDeclaration 需要指明许可该主张的具体约定或算法时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/UndeclaredNormalForm|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it as the typed violation object when a math:normalForm edge (source, target) has no node typed math:NormalizationDeclaration whose math:normalizes names the source and whose math:normalizesTo names the same target."
+msgstr "当一条 math:normalForm 边（源，目标）没有任何类型为 math:NormalizationDeclaration、其 math:normalizes 指明该源且其 math:normalizesTo 指明同一目标的节点时，用作具有类型的违规对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/UndeclaredNormalizationStrength|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it as the typed violation object when a math:NormalizationDeclaration does not name exactly one of the four ladder rungs — whether it omits math:normalizationStrength, repeats it, or points it at an IRI that is not one of math:structuralNormalization, math:commutativeNormalization, math:algebraicNormalization, or math:semanticNormalization. The rung is mandatory regardless of how well-formed the math:normalizes/math:normalizesTo pair is."
+msgstr "当 math:NormalizationDeclaration 未恰好指明阶梯四个层级之一——无论是省略 math:normalizationStrength、重复它，还是把它指向一个既非 math:structuralNormalization、math:commutativeNormalization、math:algebraicNormalization 也非 math:semanticNormalization 的 IRI——时，用作具有类型的违规对象。无论 math:normalizes/math:normalizesTo 对的构造多么良好，该层级都是必需的。"
+
+msgctxt "https://blackcatinformatics.ca/math/FalseStructuralNormalizationClaim|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it as the typed violation object when a math:NormalizationDeclaration's math:normalizationStrength is math:structuralNormalization yet its source and target expressions' math:structuralKey values differ, or either is missing."
+msgstr "当 math:NormalizationDeclaration 的 math:normalizationStrength 为 math:structuralNormalization，但其源表达式与目标表达式的 math:structuralKey 值不同或其一缺失时，用作具有类型的违规对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnattributedNormalization|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it as the typed violation object when a math:NormalizationDeclaration's math:normalizationStrength is anything other than math:structuralNormalization and it omits its math:normalizationProcedure, its holding gmeow:Observation/gmeow:vantage pair, or its logic:preservationKind."
+msgstr "当 math:NormalizationDeclaration 的 math:normalizationStrength 不是 math:structuralNormalization，且它省略其 math:normalizationProcedure、持有它的 gmeow:Observation/gmeow:vantage 对或其 logic:preservationKind 时，用作具有类型的违规对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnrecognizedExpressionType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it as the typed violation object when an operand or slot target carries a math: type the expression grammar does not recognize, including a blank node with no recognized expression type."
+msgstr "当操作数或槽位目标携带表达式语法不识别的 math: 类型，包括没有已识别表达式类型的空白节点时，用作具有类型的违规对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/NumberLiteralMissingValue|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it as the typed violation object when a math:NumberLiteral node carries no math:literalValue at all."
+msgstr "当 math:NumberLiteral 节点完全不携带 math:literalValue 时，用作具有类型的违规对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedStructuralKey|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it as the typed violation object when a math:MathematicalExpression's math:structuralKey predicate carries two or more asserted values (of any kind), or a single value that is not a literal — any usage that is not a clean singleton literal."
+msgstr "当 math:MathematicalExpression 的 math:structuralKey 谓词携带两个或更多（任何种类的）已断言值，或单个非字面量值——任何不是干净单例字面量的用法——时，用作具有类型的违规对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/StructuralKeyDrift|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it as the typed violation object when a math:MathematicalExpression carries a single, well-formed math:structuralKey literal whose value disagrees with the digest the math: expression lowering recomputes from that same expression's own structure."
+msgstr "当 math:MathematicalExpression 携带单个良构的 math:structuralKey 字面量，而其值与 math: 表达式降级根据该表达式自身结构重新计算的摘要不一致时，用作具有类型的违规对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/SurfaceLeakInNormalForm|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it as the typed violation object when a math:NormalizationDeclaration's structural-identity computation is reached by math:rendersAs — carried directly by the declaration itself, by its math:normalizes source, or by its math:normalizesTo target."
+msgstr "当 math:NormalizationDeclaration 的结构同一性计算被 math:rendersAs 触及——由声明本身、其 math:normalizes 源或其 math:normalizesTo 目标直接携带——时，用作具有类型的违规对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/StructuralKeyOnRejectedExpression|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it as the typed violation object when a math:MathematicalExpression carries an authored math:structuralKey but the math: expression lowering rejects its own AST as ill-formed — a malformed argument-slot family, an unscoped variable occurrence, a cyclic or over-deep math:slotExpression graph, or another construct the grammar refutes."
+msgstr "当 math:MathematicalExpression 携带一个撰写的 math:structuralKey，而 math: 表达式降级却把其自身 AST 拒为不良构造——参数槽位族不良构、变量出现未限定作用域、math:slotExpression 图有环或过深，或语法所驳斥的其他构造——时，用作具有类型的违规对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/Compactification|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it to record embedding an unbounded space into a bounded one with its points at infinity adjoined as a boundary — the general four-role record any such construction instantiates."
+msgstr "用于记录把一个无界空间嵌入到有界空间、并把其无穷远点作为边界添加进去——即任何此类构造所实例化的通用四角色记录。"
+
+msgctxt "https://blackcatinformatics.ca/math/ConformalCompactification|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it when the embedding is angle-preserving and a conformal factor Ω rescales the metric so infinity sits at a finite conformal boundary — the general home for a radial chart's infinity."
+msgstr "当嵌入保角，且共形因子 Ω 重新缩放度量使无穷远位于有限的共形边界上时使用——这是径向坐标图之无穷远的通用归宿。"
+
+msgctxt "https://blackcatinformatics.ca/math/BoundaryAtInfinity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it to make the ideal points a compactification adjoins at infinity a first-class object rather than an informal edge."
+msgstr "用于把紧化在无穷远处添加的理想点作为一等对象，而不是一条非正式的边缘。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedCompactification|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it as the typed violation object when a math:Compactification omits any of its four roles, or a math:ConformalCompactification additionally omits math:conformalFactor."
+msgstr "当 math:Compactification 省略其四个角色中的任何一个，或 math:ConformalCompactification 另外还省略 math:conformalFactor 时，用作具有类型的违规对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/originalSpace|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it to name the unbounded space a compactification embeds — the space whose points at infinity are adjoined as a boundary."
+msgstr "用于指明紧化所嵌入的无界空间——其无穷远点作为边界被添加的那个空间。"
+
+msgctxt "https://blackcatinformatics.ca/math/compactifyingMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it to name the embedding that takes a compactification's original space into the compactified one — angle-preserving for a conformal compactification."
+msgstr "用于指明把紧化的原空间映入紧化空间的嵌入——对共形紧化而言它保角。"
+
+msgctxt "https://blackcatinformatics.ca/math/compactifiedSpace|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it to name the resulting bounded (compact) space a compactification lands in — the image together with the adjoined boundary at infinity."
+msgstr "用于指明紧化最终落入的有界（紧）空间——像连同所添加的无穷远边界。"
+
+msgctxt "https://blackcatinformatics.ca/math/boundaryAtInfinity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it to name the math:BoundaryAtInfinity a compactification adjoins — the ideal points at infinity the original space approaches but never reaches."
+msgstr "用于指明紧化所添加的 math:BoundaryAtInfinity——原空间趋近却永远达不到的无穷远理想点。"
+
+msgctxt "https://blackcatinformatics.ca/math/conformalFactor|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it to name the conformal rescaling Ω of a math:ConformalCompactification — the positive factor multiplying the metric so unbounded distance becomes finite at the boundary while angles are preserved."
+msgstr "用于指明 math:ConformalCompactification 的共形重缩放 Ω——乘到度量上的正因子，使无界距离在边界处变为有限，同时保持角度。"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorShape|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use whenever a tensor's per-axis extents are stated by the source or by the author, so the shape is queryable axis by axis rather than readable only from a label."
+msgstr "当张量各轴的范围由来源或作者陈述时使用，使形状可以逐轴查询，而不是只能从标签中读出。"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorAxis|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for each axis of a math:TensorShape, so an extent is addressable by its position instead of by its place in a rendered bracket list."
+msgstr "用于 math:TensorShape 的每个轴，使某个范围可按其位置寻址，而不是按其在渲染出的方括号列表中的位置寻址。"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorElementType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use whenever a tensor's element format is stated, so the format is a shared, queryable node rather than a substring of a type rendering."
+msgstr "当张量的元素格式被陈述时使用，使该格式成为共享、可查询的节点，而不是类型渲染中的子字符串。"
+
+msgctxt "https://blackcatinformatics.ca/math/tensorShape|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use whenever a tensor's extents are stated, so a consumer reads the shape from the graph rather than by parsing a label."
+msgstr "当张量的各范围被陈述时使用，使使用方从图中读取形状，而不是通过解析标签获得。"
+
+msgctxt "https://blackcatinformatics.ca/math/tensorRank|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on every math:TensorShape, including the rank-0 scalar shape, so the rank claim is explicit rather than inferred from an absence."
+msgstr "在每个 math:TensorShape 上使用，包括秩为 0 的标量形状，使秩的主张是显式的，而不是从缺失中推断出来的。"
+
+msgctxt "https://blackcatinformatics.ca/math/shapeAxis|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on every math:TensorShape of non-zero rank, once per axis."
+msgstr "在每个秩非零的 math:TensorShape 上使用，每个轴一次。"
+
+msgctxt "https://blackcatinformatics.ca/math/axisIndex|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on every math:TensorAxis; an axis without a position is not an axis of any particular shape."
+msgstr "在每个 math:TensorAxis 上使用；没有位置的轴不是任何特定形状的轴。"
+
+msgctxt "https://blackcatinformatics.ca/math/axisExtent|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use whenever the source fixes an axis's length to a concrete number."
+msgstr "当来源把某个轴的长度固定为具体数值时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/symbolicExtent|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use whenever an axis's length is a named, unresolved parameter rather than a number."
+msgstr "当某个轴的长度是一个具名的未解析参数而不是数值时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/tensorElementType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use whenever a tensor's element format is stated by the source or fixed by the author."
+msgstr "当张量的元素格式由来源陈述或由作者固定时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/retainedSource|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use whenever a lift claims logic:mnemomorphic true — that flag is what discharges the section law, and it is only true if the source is actually retained."
+msgstr "当某次提升主张 logic:mnemomorphic 为真时使用——正是该标志消解截面定律，而且只有在来源确实被保留时它才为真。"
+
+msgctxt "https://blackcatinformatics.ca/math/sourceDigest|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use whenever a source is blob-scale binary, so inlining it would put a payload in the bundle that the lift's own residue says did not cross."
+msgstr "当来源是 blob 规模的二进制数据时使用，因为内联它会把一个载荷放进包，而该提升自身的残余却声明此载荷并未越过边界。"
+
+msgctxt "https://blackcatinformatics.ca/math/unmappedConstruct|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use whenever a lift's correspondence declares a rung weaker than logic:ExactPreservation, so the declared loss is accompanied by its actual content."
+msgstr "当某次提升的对应声明了比 logic:ExactPreservation 更弱的层级时使用，使所声明的损失附带其实际内容。"
+
+msgctxt "https://blackcatinformatics.ca/math/SourceAnnotation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use whenever an ingested artifact carries its own key/value metadata that the lift reads but that no domain term in the codomain denotes."
+msgstr "当被摄入的制品携带其自身的键/值元数据，提升会读取它们，但上域中没有任何领域术语表示它们时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/sourceAnnotation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use whenever an ingested artifact declares free-form metadata about itself and the lift reads it."
+msgstr "当被摄入的制品声明关于自身的自由格式元数据且提升读取它们时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/annotationKey|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on every math:SourceAnnotation; an annotation without a key is an unattributable string."
+msgstr "在每个 math:SourceAnnotation 上使用；没有键的注解是无法归属的字符串。"
+
+msgctxt "https://blackcatinformatics.ca/math/annotationValue|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on every math:SourceAnnotation, paired with its math:annotationKey."
+msgstr "在每个 math:SourceAnnotation 上使用，并与其 math:annotationKey 配对。"
+
+msgctxt "https://blackcatinformatics.ca/math/StatisticalPopulation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one whenever an estimate or sample must name WHO it speaks about, so coverage and selection bias against who-was-measured become evaluable rather than assumed away."
+msgstr "凡是估计或样本必须指明其所谈论的对象是谁时，创建一个对象，使相对于被测者的覆盖与选择偏差变得可评估，而不是被假定掉。"
+
+msgctxt "https://blackcatinformatics.ca/math/SamplingFrame|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one to name the concrete list or procedure units are actually drawn from, so under-coverage and over-coverage against the population are first-class quantities."
+msgstr "创建一个对象以指明单元实际被抽取所依据的具体名单或程序，使相对于总体的覆盖不足与覆盖过度成为一等量。"
+
+msgctxt "https://blackcatinformatics.ca/math/Sample|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one to name the units actually drawn and measured, the data you hold, kept distinct from the population it stands in for."
+msgstr "创建一个对象以指明实际被抽取并测量的单元，即你所持有的数据，并使其与它所代表的总体保持区分。"
+
+msgctxt "https://blackcatinformatics.ca/math/ObservationUnit|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one to fix the grain of the data, what a single row denotes, so a person-level and a household-level analysis of the same study stay distinct."
+msgstr "创建一个对象以确定数据的粒度，即单独一行所表示的内容，使同一研究在个人层面与住户层面的分析保持区分。"
+
+msgctxt "https://blackcatinformatics.ca/math/StatisticalVariable|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one for each measured or derived column, carrying its role, scale, unit policy, and missing-value encoding as first-class structure rather than a bare column name."
+msgstr "为每个测量或派生的列创建一个对象，把其角色、尺度、单位策略和缺失值编码作为一等结构来携带，而不是一个裸列名。"
+
+msgctxt "https://blackcatinformatics.ca/math/VariableRole|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one to state the analytical part a variable plays in a specific model: outcome, predictor, covariate, weight, stratum, cluster, or offset."
+msgstr "创建一个对象以陈述变量在特定模型中所起的分析作用：结局、预测变量、协变量、权重、层、整群或偏移量。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnitPolicy|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one to record how present values are dimensioned and encoded: the unit of measure, rounding, and coding convention the numbers follow, so a value is never a bare number."
+msgstr "创建一个对象以记录现有值如何确定量纲与编码：数值所遵循的计量单位、舍入和编码约定，使一个值绝不是裸数字。"
+
+msgctxt "https://blackcatinformatics.ca/math/MissingValueCode|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one to name the sentinel a variable uses for an absent value, such as a coded NA or a minus ninety-nine, so it is not silently treated as data."
+msgstr "创建一个对象以指明变量用于表示缺失值的哨兵值，例如编码的 NA 或负九十九，使它不会被悄然当作数据处理。"
+
+msgctxt "https://blackcatinformatics.ca/math/MissingnessIndicator|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one for the per-unit flag marking whether a variable value is present or absent, the R indicator of the missing-data literature."
+msgstr "为标记变量值存在或缺失的逐单元标志创建一个对象，即缺失数据文献中的 R 指示变量。"
+
+msgctxt "https://blackcatinformatics.ca/math/SamplingWeight|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one to record the design weight of a unit, the number of population units it represents under the survey design."
+msgstr "创建一个对象以记录单元的设计权重，即在调查设计下它所代表的总体单元数。"
+
+msgctxt "https://blackcatinformatics.ca/math/Stratum|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one for a mutually exclusive subgroup of the frame within which sampling is carried out independently under a stratified design."
+msgstr "为抽样框中一个互斥的子组创建一个对象，在分层设计下该子组内部独立进行抽样。"
+
+msgctxt "https://blackcatinformatics.ca/math/Cluster|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one for a group of units selected together as a primary sampling unit under a multi-stage design, such as a school, block, or clinic."
+msgstr "为在多阶段设计下作为初级抽样单元被一同选中的一组单元创建一个对象，例如一所学校、一个街区或一家诊所。"
+
+msgctxt "https://blackcatinformatics.ca/math/SurveyDesign|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one to declare the sampling scheme, its stratification, clustering, and weighting, that makes a sample analyzable as more than a simple random sample."
+msgstr "创建一个对象以声明抽样方案及其分层、整群和加权，使样本能够作为比简单随机样本更多的东西来分析。"
+
+msgctxt "https://blackcatinformatics.ca/math/DataTransformation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one to record the declared operation producing a derived variable, a log, standardization, recode, or ratio, as an expression rather than an opaque recipe."
+msgstr "创建一个对象以记录产生派生变量的已声明运算——对数、标准化、重新编码或比率——将其作为表达式而不是不透明的配方。"
+
+msgctxt "https://blackcatinformatics.ca/math/DerivedVariable|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one for a variable that is the declared result of a transformation over other variables, such as a log-income or a standardized score, rather than a directly measured column."
+msgstr "为作为其他变量之变换的已声明结果的变量创建一个对象，例如对数收入或标准化得分，而不是直接测量的列。"
+
+msgctxt "https://blackcatinformatics.ca/math/MissingnessMechanism|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one to declare the assumption about WHY values are absent that an incomplete-data analysis rests on: MCAR, MAR, or MNAR."
+msgstr "创建一个对象以声明不完整数据分析所依据的、关于值为何缺失的假设：MCAR、MAR 或 MNAR。"
+
+msgctxt "https://blackcatinformatics.ca/math/population|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind a math:Sample or math:Estimate to the target of inference it speaks about, keeping who-we-care-about distinct from who-we-measured."
+msgstr "用于把 math:Sample 或 math:Estimate 绑定到其所谈论的推断目标，使我们所关心的对象与我们所测量的对象保持区分。"
+
+msgctxt "https://blackcatinformatics.ca/math/samplingFrame|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to relate a population to the concrete list operationalizing it, making under-coverage and over-coverage first-class."
+msgstr "用于把总体关联到将其操作化的具体名单，使覆盖不足与覆盖过度成为一等概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/sampleOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to relate a sample to the operational list its units were actually selected out of, so selection bias is traced to the frame."
+msgstr "用于把样本关联到其单元实际从中选出的操作名单，使选择偏差可追溯到抽样框。"
+
+msgctxt "https://blackcatinformatics.ca/math/observationUnit|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the entity a single row of a sample or dataset denotes, fixing the grain of the data."
+msgstr "用于指明样本或数据集中单独一行所表示的实体，从而确定数据的粒度。"
+
+msgctxt "https://blackcatinformatics.ca/math/statisticalVariable|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to relate a sample or dataset to a column it records, as a first-class object carrying role, scale, unit policy, and missing-value encoding."
+msgstr "用于把样本或数据集关联到它所记录的某一列，并把该列作为携带角色、尺度、单位策略和缺失值编码的一等对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasMissingnessIndicator|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to attach the per-unit present/absent flag to the variable it marks, the detectable sign that the variable encodes absence."
+msgstr "用于把逐单元的存在/缺失标志附加到它所标记的变量上，这是该变量编码了缺失的可检测标志。"
+
+msgctxt "https://blackcatinformatics.ca/math/missingnessMechanism|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare, on a variable whose values encode absence, the MCAR/MAR/MNAR assumption an analysis depending on it rests on."
+msgstr "用于在其值编码了缺失的变量上声明依赖它的分析所依据的 MCAR/MAR/MNAR 假设。"
+
+msgctxt "https://blackcatinformatics.ca/math/dependencyGraphOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use whenever a proof-assistant or prover dependency DAG is lifted beside the proof it records, so the pair is queryable as one structure."
+msgstr "当证明助手或证明器的依赖 DAG 与其所记录的证明一同被提升时使用，使这一对可以作为单一结构被查询。"
+
+msgctxt "https://blackcatinformatics.ca/math/usesInferenceRule|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use whenever a lifted derivation records WHICH rule fired at a step, so a proof DAG is queryable by inference rule rather than only by shape."
+msgstr "当被提升的推导记录了某一步触发的是哪条规则时使用，使证明 DAG 可以按推理规则查询，而不只是按形状查询。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnscopedStatementRole|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it as the typed violation object when a math:MathematicalStatement names a math:statementRole but omits the math:roleInTheory that scopes that role to a named, versioned theory."
+msgstr "当 math:MathematicalStatement 指明了 math:statementRole，却省略了把该角色限定到某个具名、有版本的理论上的 math:roleInTheory 时，用作具有类型的违规对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnreadableIngestSource|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name an artifact a textual bridge could not decode into characters at all."
+msgstr "用于指明文本桥接完全无法解码为字符的制品。"
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedRScript|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name an R source the statistical-subset grammar rejected."
+msgstr "用于指明被统计子集语法拒绝的 R 源。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnliftableRComputation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name a well-formed R script whose content the lift map does not reach."
+msgstr "用于指明一个良构的 R 脚本，其内容未被提升映射触及。"
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedONNXWireFormat|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name an .onnx artifact the protobuf reader rejected."
+msgstr "用于指明被 protobuf 读取器拒绝的 .onnx 制品。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnliftableTensorGraph|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name a decoded ONNX model whose graph the lift map does not reach."
+msgstr "用于指明一个已解码的 ONNX 模型，其图未被提升映射触及。"
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedTSTPDerivation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name a TSTP artifact the derivation grammar rejected."
+msgstr "用于指明被推导语法拒绝的 TSTP 制品。"
+
+msgctxt "https://blackcatinformatics.ca/math/IllFoundedProofDerivation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name a parsed TSTP derivation whose dependency structure does not stand up."
+msgstr "用于指明一个已解析的 TSTP 推导，其依赖结构站不住脚。"
+
+msgctxt "https://blackcatinformatics.ca/math/ImplicitMissingness|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "This failure is raised when an analysis depends on a variable that encodes absence but declares no missingness mechanism, assuming MCAR/MAR/MNAR silently."
+msgstr "当某项分析依赖一个编码了缺失的变量，却未声明任何缺失机制、而悄然假定 MCAR/MAR/MNAR 时，引发此失败。"
+
+msgctxt "https://blackcatinformatics.ca/math/PiecewiseFunction|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it when a function's behaviour is a case-split — a family of pieces each over its own sub-domain, such as f(x) = {x² for x < 0; e⁻ˣ for x ≥ 0} — so the split is data rather than prose."
+msgstr "当函数的行为是分情形的——一族各自定义在其子定义域上的分段，例如 f(x) = {x² 当 x < 0；e⁻ˣ 当 x ≥ 0}——时使用，使分情形成为数据而不是散文。"
+
+msgctxt "https://blackcatinformatics.ca/math/FunctionPiece|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it to model one cell of a case-split — a sub-domain paired with the behaviour that holds on it, whether an explicit form or a qualitative marker."
+msgstr "用于建模分情形中的一个单元——与在其上成立的行为配对的子定义域，无论该行为是显式形式还是定性标记。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasPiece|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it to attach a math:FunctionPiece cell to a math:PiecewiseFunction — one per case of the split."
+msgstr "用于把 math:FunctionPiece 单元附加到 math:PiecewiseFunction 上——分情形的每种情形一个。"
+
+msgctxt "https://blackcatinformatics.ca/math/pieceDomain|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it to name the math:Interval a math:FunctionPiece governs — the sub-domain over which the piece's behaviour holds."
+msgstr "用于指明 math:FunctionPiece 所管辖的 math:Interval——该分段行为在其上成立的子定义域。"
+
+msgctxt "https://blackcatinformatics.ca/math/pieceExpression|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it to give a math:FunctionPiece the closed form it takes on its cell — the explicit behaviour over that sub-domain."
+msgstr "用于为 math:FunctionPiece 提供它在其单元上所取的闭形式——在该子定义域上的显式行为。"
+
+msgctxt "https://blackcatinformatics.ca/math/MonotonicityKind|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it as the type of a function's or piece's monotonic behaviour over an ordered domain — increasing, decreasing, or constant, in strict or weak form."
+msgstr "用作函数或分段在有序定义域上的单调行为的类型——递增、递减或常值，严格或非严格形式。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasMonotonicity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it to declare the monotonic behaviour of a function or a math:FunctionPiece over its ordered domain — the checkable bearer of a monotonicity claim."
+msgstr "用于声明函数或 math:FunctionPiece 在其有序定义域上的单调行为——单调性主张的可检验承载者。"
+
+msgctxt "https://blackcatinformatics.ca/math/AnalyticProperty|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it to attach a qualitative analytic claim to a function — non-affinity, convexity, boundedness, or smoothness — as a law-backed statement rather than a flag."
+msgstr "用于把定性的解析主张附加到函数上——非仿射性、凸性、有界性或光滑性——作为有定律支撑的陈述而不是一个标志。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasAnalyticProperty|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it to declare a qualitative analytic property of a function or piece — its non-affinity, convexity, boundedness, or smoothness."
+msgstr "用于声明函数或分段的定性解析性质——其非仿射性、凸性、有界性或光滑性。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasBound|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it to declare the bound ε on a function's or piece's magnitude — the value such that |f(x)| ≤ ε over a declared interval, the ε of the boundedness law."
+msgstr "用于声明函数或分段量值的界 ε——使 |f(x)| ≤ ε 在已声明区间上成立的值，即有界性定律中的 ε。"
+
+msgctxt "https://blackcatinformatics.ca/math/boundOnInterval|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it to scope a magnitude bound to the math:Interval it holds on — the region over which math:hasBound ε applies."
+msgstr "用于把量值界限定到其成立的 math:Interval——math:hasBound ε 适用的区域。"
+
+msgctxt "https://blackcatinformatics.ca/math/CellOrientation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it as the type of a cell's chosen orientation — the reference (+) sense or its reversal (−)."
+msgstr "用作胞腔所选定向的类型——参考（+）方向或其反向（−）。"
+
+msgctxt "https://blackcatinformatics.ca/math/ArrowDirection|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it as the type of a zigzag structure map's orientation — a forward map or a backward map."
+msgstr "用作之字形结构映射定向的类型——前向映射或后向映射。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedPiecewiseFunction|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it as the typed violation object when a math:PiecewiseFunction declares no math:hasPiece."
+msgstr "当 math:PiecewiseFunction 未声明任何 math:hasPiece 时，用作具有类型的违规对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnbackedAnalyticProperty|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it as the typed violation object when a math:AnalyticProperty carries no math:definingLaw — no edge to a first-order logic:Formula nor to a recorded expressiveness boundary."
+msgstr "当 math:AnalyticProperty 不携带任何 math:definingLaw——既没有指向一阶 logic:Formula 的边，也没有指向已记录的表达能力边界的边——时，用作具有类型的违规对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/MissingPreservationKind|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it as the typed violation object when a math:ProjectionRecord carries no logic:preservationKind at all."
+msgstr "当 math:ProjectionRecord 完全不携带 logic:preservationKind 时，用作具有类型的违规对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/UndeclaredUnsupportedConstruct|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it as the typed violation object when a lossy math:ProjectionRecord (preservation kind other than logic:ExactPreservation) names no logic:unsupportedConstruct entry."
+msgstr "当有损的 math:ProjectionRecord（保持类型不是 logic:ExactPreservation）未指明任何 logic:unsupportedConstruct 条目时，用作具有类型的违规对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnrecordedProjectionLoss|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Reach for it as the typed violation object when a lossy math:ProjectionRecord's math:projectionSource is a math:MathematicalExpression whose AST structure is not named among the record's logic:unsupportedConstruct entries."
+msgstr "当有损 math:ProjectionRecord 的 math:projectionSource 是一个 math:MathematicalExpression，而其 AST 结构未在该记录的 logic:unsupportedConstruct 条目中被指明时，用作具有类型的违规对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/FrequentistResult|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the family for result objects whose semantics rest on procedure behaviour under repeated sampling: p-values, sampling distributions, confidence intervals, power, and error rates."
+msgstr "用作其语义依赖于重复抽样下程序行为的结果对象族：p 值、抽样分布、置信区间、功效和错误率。"
+
+msgctxt "https://blackcatinformatics.ca/math/BayesianResult|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the family for result objects whose semantics rest on a posterior from updating a prior with a likelihood: credible intervals, Bayes factors, and posterior probabilities."
+msgstr "用作其语义依赖于以似然更新先验所得后验的结果对象族：可信区间、贝叶斯因子和后验概率。"
+
+msgctxt "https://blackcatinformatics.ca/math/Hypothesis|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one for a first-class claim about a population, parameter, or process that a test weighs, so what is being tested is inspectable."
+msgstr "为检验所权衡的、关于总体、参数或过程的一等主张创建一个对象，使被检验的内容可以审视。"
+
+msgctxt "https://blackcatinformatics.ca/math/NullHypothesis|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one for the tested default a test presumes and a p-value is computed under, the no-effect or no-difference claim."
+msgstr "为检验所预设、并据以计算 p 值的被检验默认假设创建一个对象，即无效应或无差异的主张。"
+
+msgctxt "https://blackcatinformatics.ca/math/AlternativeHypothesis|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one for the complement of the null a test weighs the evidence toward, the effect-present claim whose direction fixes the p-value sidedness."
+msgstr "为检验将证据朝其权衡的零假设之补创建一个对象，即存在效应的主张，其方向决定 p 值的单侧或双侧。"
+
+msgctxt "https://blackcatinformatics.ca/math/HypothesisTest|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one to bind a null, an alternative, and a test statistic and to produce a p-value, the frame within which a p-value is well-defined."
+msgstr "创建一个对象以绑定零假设、备择假设和检验统计量并产出 p 值，即 p 值在其中有良好定义的框架。"
+
+msgctxt "https://blackcatinformatics.ca/math/SamplingDistribution|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one for the distribution of a statistic under repeated sampling, the law its value would follow across replications of the study."
+msgstr "为统计量在重复抽样下的分布创建一个对象，即其取值在研究的各次重复中所遵循的规律。"
+
+msgctxt "https://blackcatinformatics.ca/math/PValue|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one for the probability, under the null, of a statistic as or more extreme than observed, carrying its full test frame so it is unambiguous."
+msgstr "为在零假设下统计量至少与观测值同样极端的概率创建一个对象，并携带其完整的检验框架，使之无歧义。"
+
+msgctxt "https://blackcatinformatics.ca/math/StatisticalPower|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one for the probability a test correctly rejects the null when a specified alternative holds, one minus beta, the test detection ability."
+msgstr "为当指定备择假设成立时检验正确拒绝零假设的概率创建一个对象，即一减 β，检验的检测能力。"
+
+msgctxt "https://blackcatinformatics.ca/math/TypeIErrorRate|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one for alpha, the probability a test rejects a true null, the false-positive rate a significance threshold controls."
+msgstr "为 α 创建一个对象，即检验拒绝真零假设的概率，显著性阈值所控制的假阳性率。"
+
+msgctxt "https://blackcatinformatics.ca/math/TypeIIErrorRate|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one for beta, the probability a test fails to reject a false null under a specified alternative, the false-negative rate."
+msgstr "为 β 创建一个对象，即在指定备择假设下检验未能拒绝假零假设的概率，即假阴性率。"
+
+msgctxt "https://blackcatinformatics.ca/math/Sidedness|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use the enumerated value to fix HOW the extremity of a test statistic is measured, part of what makes a p-value unambiguous."
+msgstr "使用该枚举值来确定如何度量检验统计量的极端程度，这是使 p 值无歧义的一部分。"
+
+msgctxt "https://blackcatinformatics.ca/math/oneSidedAlternative|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the extremity is measured in a single direction of the sampling distribution tail."
+msgstr "当极端程度在抽样分布尾部的单一方向上度量时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/twoSidedAlternative|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a departure in either direction counts against the null, so extremity is measured in both tails."
+msgstr "当任一方向的偏离都构成反对零假设的证据，因而在两侧尾部度量极端程度时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/greaterAlternative|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a one-sided upper-tail alternative where the parameter exceeds its null value."
+msgstr "用于参数超过其零假设值的单侧上尾备择假设。"
+
+msgctxt "https://blackcatinformatics.ca/math/lessAlternative|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a one-sided lower-tail alternative where the parameter falls below its null value."
+msgstr "用于参数低于其零假设值的单侧下尾备择假设。"
+
+msgctxt "https://blackcatinformatics.ca/math/exactTail|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the p-value uses the exact, typically discrete, tail probability rather than a continuous approximation."
+msgstr "当 p 值使用精确的（通常为离散的）尾部概率而非连续近似时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/midPTail|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the p-value uses the mid-p correction, counting half the probability of the observed value to reduce the conservativeness of an exact discrete test."
+msgstr "当 p 值使用中p 校正，即只计入观测值概率的一半以降低精确离散检验的保守性时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/nullHypothesis|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to relate a test or a p-value to the tested default it presumes, the H0 a p-value is computed under."
+msgstr "用于把检验或 p 值关联到其所预设的被检验默认假设，即据以计算 p 值的 H0。"
+
+msgctxt "https://blackcatinformatics.ca/math/alternativeHypothesis|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to relate a test to the complement of the null it weighs the evidence toward."
+msgstr "用于把检验关联到它将证据朝其权衡的零假设之补。"
+
+msgctxt "https://blackcatinformatics.ca/math/testStatistic|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to relate a test or a p-value to the function of the data whose observed value drives the test."
+msgstr "用于把检验或 p 值关联到数据的某个函数，该函数的观测值驱动该检验。"
+
+msgctxt "https://blackcatinformatics.ca/math/nullDistribution|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to relate a p-value to the distribution of its statistic UNDER the null, the frame the observed extremity is measured against."
+msgstr "用于把 p 值关联到其统计量在零假设下的分布，即度量所观测极端程度时所参照的框架。"
+
+msgctxt "https://blackcatinformatics.ca/math/tailDefinition|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to relate a p-value to the object defining which tail or tails of its null distribution the extremity is measured over."
+msgstr "用于把 p 值关联到定义在其零分布的哪一侧或哪两侧尾部上度量极端程度的对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/alternativeSidedness|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to relate a p-value to its enumerated sidedness value, fixing whether the extremity is one-sided, two-sided, greater, less, exact, or mid-p."
+msgstr "用于把 p 值关联到其枚举的侧向性值，确定极端程度是单侧、双侧、上侧、下侧、精确还是中p。"
+
+msgctxt "https://blackcatinformatics.ca/math/pValueAdjustment|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to relate a p-value to the multiplicity adjustment applied to it, a Bonferroni, Holm, or Benjamini-Hochberg correction."
+msgstr "用于把 p 值关联到对其施加的多重性调整，即 Bonferroni、Holm 或 Benjamini-Hochberg 校正。"
+
+msgctxt "https://blackcatinformatics.ca/math/multipleComparisonFamily|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to relate a p-value to the family of comparisons its multiplicity adjustment is taken over, the set within which its error rate is controlled."
+msgstr "用于把 p 值关联到其多重性调整所针对的比较族，即在其中控制其错误率的集合。"
+
+msgctxt "https://blackcatinformatics.ca/math/pValue|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to carry the magnitude of a p-value as a framed probability in the unit interval, or to relate a test to the p-value it produces."
+msgstr "用于把 p 值的大小作为单位区间内带框架的概率来携带，或把检验关联到它所产出的 p 值。"
+
+msgctxt "https://blackcatinformatics.ca/math/IllFramedPValue|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "This failure is raised for a p-value that lacks the frame making its tail probability well-defined, so consumers can reject it."
+msgstr "对于缺少使其尾部概率有良好定义之框架的 p 值，引发此失败，以便使用方可以拒绝它。"
+
+msgctxt "https://blackcatinformatics.ca/math/ConfidenceInterval|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one for a frequentist interval whose coverage is a property of the PROCEDURE under repeated sampling."
+msgstr "为一个频率学派区间创建一个对象，其覆盖率是重复抽样下该程序的性质。"
+
+msgctxt "https://blackcatinformatics.ca/math/ConfidenceRegion|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one for the multivariate generalization of a confidence interval, a region in parameter space with stated frequentist coverage for a vector-valued parameter."
+msgstr "为置信区间的多元推广创建一个对象，即参数空间中针对向量值参数、具有所陈述频率学派覆盖率的区域。"
+
+msgctxt "https://blackcatinformatics.ca/math/CredibleInterval|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one for a Bayesian interval carrying a stated posterior probability mass that the parameter lies within it, given prior, likelihood, and data."
+msgstr "为一个贝叶斯区间创建一个对象，它携带在给定先验、似然和数据时参数位于其中的所陈述后验概率质量。"
+
+msgctxt "https://blackcatinformatics.ca/math/CredibleRegion|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one for the multivariate generalization of a credible interval, a region in parameter space carrying a stated posterior mass for a vector-valued parameter."
+msgstr "为可信区间的多元推广创建一个对象，即参数空间中针对向量值参数、携带所陈述后验质量的区域。"
+
+msgctxt "https://blackcatinformatics.ca/math/BayesFactor|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one for the ratio of marginal likelihoods of two models under the data, the evidence FOR one model OVER another, the update from prior to posterior odds."
+msgstr "为两个模型在数据下的边际似然之比创建一个对象，即支持一个模型胜过另一个模型的证据，从先验几率到后验几率的更新。"
+
+msgctxt "https://blackcatinformatics.ca/math/PosteriorProbability|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one for the probability of a hypothesis or parameter event AFTER the data, P of H given data, the direct Bayesian answer."
+msgstr "为在获得数据之后某一假设或参数事件的概率创建一个对象，即给定数据时 H 的概率，直接的贝叶斯答案。"
+
+msgctxt "https://blackcatinformatics.ca/math/PredictionInterval|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one for an interval expected to contain a FUTURE observation, wider than a confidence interval because it carries the uncertainty of a new draw."
+msgstr "为预期包含一个未来观测值的区间创建一个对象，它比置信区间更宽，因为它携带新一次抽取的不确定性。"
+
+msgctxt "https://blackcatinformatics.ca/math/ToleranceInterval|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one for an interval that, with stated confidence, contains at least a stated PROPORTION of the population, a two-parameter uncertainty."
+msgstr "为一个以所陈述置信度至少包含总体中所陈述比例的区间创建一个对象，这是一种双参数的不确定性。"
+
+msgctxt "https://blackcatinformatics.ca/math/Prediction|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one for a model forecast value of the outcome at a given input, a point prediction."
+msgstr "为模型在给定输入下对结局的预测值创建一个对象，即点预测。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasIntervalBound|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name a lower or upper endpoint of an interval, so an interval carries the bounds that make it an interval estimate."
+msgstr "用于指明区间的下端点或上端点，使区间携带使其成为区间估计的界。"
+
+msgctxt "https://blackcatinformatics.ca/math/confidenceLevel|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to carry the frequentist coverage of a confidence interval or region, the proportion of such intervals containing the true parameter under repeated sampling."
+msgstr "用于携带置信区间或置信区域的频率学派覆盖率，即在重复抽样下此类区间包含真实参数的比例。"
+
+msgctxt "https://blackcatinformatics.ca/math/credibleMass|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to carry the posterior mass of a credible interval or region, the posterior probability that the parameter lies within it given prior and data."
+msgstr "用于携带可信区间或可信区域的后验质量，即在给定先验和数据时参数位于其中的后验概率。"
+
+msgctxt "https://blackcatinformatics.ca/math/predictionTarget|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name what a prediction or prediction interval forecasts, the outcome, unit, or future observation it speaks about."
+msgstr "用于指明预测或预测区间所预测的内容，即它所谈论的结局、单元或未来观测值。"
+
+msgctxt "https://blackcatinformatics.ca/math/IntervalKindConflation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "This failure is raised when one resource is typed both a confidence interval and a credible interval, mixing procedure coverage with posterior mass."
+msgstr "当同一资源同时被标注为置信区间和可信区间，从而混淆程序覆盖率与后验质量时，引发此失败。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteConfidenceInterval|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "This failure is raised when a confidence interval lacks the structure that makes it an interval estimate, its bounds or its coverage level."
+msgstr "当置信区间缺少使其成为区间估计的结构——其界或其覆盖水平——时，引发此失败。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteCredibleInterval|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "This failure is raised when a credible interval lacks the structure that makes it a Bayesian interval estimate, its posterior context or its mass."
+msgstr "当可信区间缺少使其成为贝叶斯区间估计的结构——其后验语境或其质量——时，引发此失败。"
+
+msgctxt "https://blackcatinformatics.ca/math/ModelComparison|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one to weigh two or more fitted models against one another, a likelihood-ratio test, an information-criterion difference, or a cross-validated score comparison."
+msgstr "创建一个对象以权衡两个或多个已拟合模型，例如似然比检验、信息准则之差或交叉验证得分比较。"
+
+msgctxt "https://blackcatinformatics.ca/math/InformationCriterion|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one for a penalized-fit score trading goodness-of-fit against complexity, an AIC, BIC, WAIC, DIC, or leave-one-out score."
+msgstr "为在拟合优度与复杂度之间权衡的惩罚拟合得分创建一个对象，例如 AIC、BIC、WAIC、DIC 或留一法得分。"
+
+msgctxt "https://blackcatinformatics.ca/math/CrossValidationResult|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one for an out-of-sample performance estimate a resampling scheme produces for a fitted model, a held-out score with its resampling structure."
+msgstr "为重采样方案针对已拟合模型产出的样本外性能估计创建一个对象，即附带其重采样结构的留出集得分。"
+
+msgctxt "https://blackcatinformatics.ca/math/CalibrationDiagnostic|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one for the STATISTICAL sense of calibration, how well a model predicted probabilities match observed frequencies over held-out data."
+msgstr "为统计意义上的校准创建一个对象，即模型预测的概率与留出数据上的观测频率相符的程度。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExperimentalDesign|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one for the first-class record of how a study units were structured and assigned, a completely randomized, block, factorial, crossover, or split-plot design."
+msgstr "为研究单元如何被组织与分配的一等记录创建一个对象，例如完全随机化设计、区组设计、析因设计、交叉设计或裂区设计。"
+
+msgctxt "https://blackcatinformatics.ca/math/RandomizationScheme|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one for the first-class rule by which units were assigned to conditions, simple, blocked, stratified, cluster, or adaptive randomization with its allocation ratio."
+msgstr "为单元被分配到各条件所依据的一等规则创建一个对象，即带分配比的简单、区组、分层、整群或自适应随机化。"
+
+msgctxt "https://blackcatinformatics.ca/math/AnalysisPlan|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Mint one for the pre-specified plan a result claims to follow, its endpoints, estimand, model, and decision rule fixed before the data were seen."
+msgstr "为结果声称遵循的预先指定计划创建一个对象，即在看到数据之前就已确定的终点、估计目标、模型和决策规则。"
+
+msgctxt "https://blackcatinformatics.ca/math/analysisPlanVersion|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to fix WHICH revision of a pre-specified plan a result followed, distinguishing a pre-registration from a later amendment."
+msgstr "用于确定结果遵循的是预先指定计划的哪一个修订版，以区分预注册与后来的修正。"
+
+msgctxt "https://blackcatinformatics.ca/math/usedAnalysisPlan|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to trace an inference run to the plan it followed, so which plan at which version an analysis ran under is queryable."
+msgstr "用于把一次推断运行追溯到它所遵循的计划，使分析运行时依据的是哪个计划的哪个版本可以被查询。"
+
+msgctxt "https://blackcatinformatics.ca/math/CalibrationSenseConflation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "This failure is raised when one node is typed both a calibration diagnostic and a stability calibration record, mixing the statistical and topological senses of calibration."
+msgstr "当同一节点同时被标注为校准诊断和稳定性校准记录，从而混淆校准的统计意义与拓扑意义时，引发此失败。"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorRankNonNegativeConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reject negative tensorRank values in declared tensor metadata."
+msgstr "用于拒绝已声明张量元数据中为负的 tensorRank 值。"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorAxisIndexNonNegativeConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reject negative axisIndex values in declared tensor metadata."
+msgstr "用于拒绝已声明张量元数据中为负的 axisIndex 值。"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorAxisExtentNonNegativeConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reject negative axisExtent values in declared tensor metadata."
+msgstr "用于拒绝已声明张量元数据中为负的 axisExtent 值。"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorShapeCountConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reject disagreement between rank and the declared axis family."
+msgstr "用于拒绝秩与所声明轴族之间的不一致。"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorPositiveRankAxisConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a positive rank would otherwise escape an aggregate query because it has no axes."
+msgstr "当正秩因没有轴而原本会逃过聚合查询时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorAxisIndexRangeConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reject an axis index outside the declared shape rank."
+msgstr "用于拒绝超出所声明形状秩范围的轴索引。"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorAxisIndexUniquenessConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reject duplicate numeric positions within one shape, including alternate integer lexical forms."
+msgstr "用于拒绝同一形状内重复的数值位置，包括替代的整数词法形式。"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorAxisExtentChoiceConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reject simultaneous concrete and symbolic claims about the same axis extent."
+msgstr "用于拒绝关于同一轴范围的同时具体又符号化的主张。"
