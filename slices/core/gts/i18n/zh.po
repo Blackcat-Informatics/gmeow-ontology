@@ -1434,3 +1434,563 @@ msgstr "介质语料身份一致性约束"
 msgctxt "https://blackcatinformatics.ca/logic/MediumDictionaryRetentionConstraint|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Medium dictionary-retention constraint"
 msgstr "介质字典保留约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OpacityReason|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Why a frame is opaque to a given reader (spec §7.6) — a missing capability or damage. An open value vocabulary; opacity is vantage-relative, so the reason is a fact about a reader-frame pair, not about the bytes."
+msgstr "某一帧对给定读取方不透明的原因（规范 §7.6）——能力缺失或损坏。这是一个开放的值词汇；不透明性相对于观察视角而言，因此该原因是关于读取方与帧这一对的事实，而不是关于字节的事实。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OpaqueFrame|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A sealed or undecodable region of a GTS segment, surfaced by the reader as a first-class object rather than dropped (spec §7.6): an encrypted frame the reader holds no key for, a frame using a codec the reader lacks, or a damaged frame. Opacity is VANTAGE-RELATIVE epistemic state, not a property of the bytes — the same frame is transparent to a recipient holding the key (standpoint/privacy, Principle 9). The frame's bytes remain present, hash-linked, and chain-verifiable."
+msgstr "GTS 段中被封存或无法解码的区域，读取方将其作为一等对象呈现而不是丢弃（规范 §7.6）：读取方没有密钥的加密帧、使用读取方所缺编解码器的帧，或已损坏的帧。不透明性是相对于观察视角的认知状态，而不是字节的属性——同一帧对持有密钥的接收方是透明的（立场/隐私，原则 9）。帧的字节依然存在、经哈希链接并可进行链验证。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TransformCodec|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A payload transform from the durable GTS catalog (spec §8): a named, stackable codec separating structure durability (CBOR + the spec, forever) from density and confidentiality (swappable codecs). An OPEN value vocabulary tagged by gmeow:codecClass."
+msgstr "来自持久 GTS 目录的载荷变换（规范 §8）：一个命名的、可叠加的编解码器，它把结构的持久性（CBOR 加规范，永久有效）与密度和机密性（可互换的编解码器）分离开来。这是一个开放的值词汇，由 gmeow:codecClass 标记。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecBase64|http://www.w3.org/2004/02/skos/core#definition"
+msgid "RFC 4648 base64 re-encoding, for payloads that must transit text-only channels."
+msgstr "RFC 4648 的 base64 重新编码，用于必须经由纯文本通道传输的载荷。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecBase85|http://www.w3.org/2004/02/skos/core#definition"
+msgid "base85 (Ascii85/Z85-family) re-encoding — denser than base64 for text-only channels."
+msgstr "base85 重新编码（Ascii85/Z85 系列）——对纯文本通道而言比 base64 更紧凑。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecClass|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The capability class of a transform codec (spec §8): what a reader must hold to reverse it — a library (encode, compress) or a key (encrypt)."
+msgstr "变换编解码器的能力类别（规范 §8）：读取方要逆转它所必须持有的东西——一个库（编码、压缩），或一把密钥（加密）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecClassCompress|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A lossless compression transform (gzip, zstd, lzma2): reversal needs only a library."
+msgstr "无损压缩变换（gzip、zstd、lzma2）：逆转时只需要一个库。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecClassEncode|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A reversible re-encoding (identity, base64, base85): reversal needs only a library; no information is hidden or removed."
+msgstr "可逆的重新编码（恒等、base64、base85）：逆转时只需要一个库；不隐藏也不移除任何信息。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecClassEncrypt|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A confidentiality transform (COSE encryption): reversal needs a key; without one the frame degrades to missing-key opacity for that reader."
+msgstr "机密性变换（COSE 加密）：逆转时需要密钥；没有密钥时，该读取方看到的帧会退化为缺失密钥的不透明状态。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecCoseEncrypt0|http://www.w3.org/2004/02/skos/core#definition"
+msgid "RFC 9052 COSE_Encrypt0 sealing: the payload is encrypted to declared recipients; readers without a key see a missing-key opaque frame."
+msgstr "RFC 9052 的 COSE_Encrypt0 封存：载荷加密给已声明的接收方；没有密钥的读取方会看到缺失密钥的不透明帧。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecGzip|http://www.w3.org/2004/02/skos/core#definition"
+msgid "RFC 1952 gzip compression."
+msgstr "RFC 1952 的 gzip 压缩。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecIdentity|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The identity transform: payload bytes pass through unchanged."
+msgstr "恒等变换：载荷字节原样通过，不作改变。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecLzma2|http://www.w3.org/2004/02/skos/core#definition"
+msgid "LZMA2 (xz) compression — higher ratio, slower, for archival density."
+msgstr "LZMA2（xz）压缩——压缩率更高但速度更慢，适合归档密度。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecZstd|http://www.w3.org/2004/02/skos/core#definition"
+msgid "RFC 8878 Zstandard compression — the GTS workhorse compressor."
+msgstr "RFC 8878 的 Zstandard 压缩——GTS 的主力压缩器。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsHeadId|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The chain head of a segment — the content-id of its last frame, written 'blake3:<hex>'. Transitively commits to the segment's entire history (spec §9.1), making it a version fingerprint of the segment rather than a digest of its bytes: hence a subproperty of gmeow:versionFingerprint, distinct from gmeow:contentDigest (which is byte-exact identity and applies to the file or a blob as a whole). Functional: a segment has exactly one head. It is also the key of a gmeow:GTSSegment (carried by the logic:KeyAssertion gmeow:gtsSegmentHeadKey): the head is a BLAKE3 content-id committing transitively to the segment's whole frame history, so two distinct segments sharing a head would be a full-history BLAKE3 collision — impossible by construction; the head therefore uniquely identifies its segment (content-addressing IS the identity). The datatype key is carried by a logic:KeyAssertion (the logic: analogue of OWL hasKey, OWL 2 DL) rather than an inverse-functional characteristic (which on a datatype property would be OWL 2 Full)."
+msgstr "段的链头——其最后一帧的内容标识，写作 `blake3:<hex>`。它传递性地承诺整个段的历史（规范 §9.1），因此是段的版本指纹，而不是其字节的摘要：这就是它是 gmeow:versionFingerprint 子属性的原因，有别于 gmeow:contentDigest（后者是字节级精确身份，适用于整个文件或 blob）。函数性：一个段恰有一个链头。它也是 gmeow:GTSSegment 的键（由 logic:KeyAssertion gmeow:gtsSegmentHeadKey 承载）：链头是传递性承诺整个帧历史的 BLAKE3 内容标识，因此两个不同段共享同一链头就意味着完整历史上的 BLAKE3 碰撞——按构造不可能；因此链头唯一标识其段（内容寻址即身份）。数据类型键由 logic:KeyAssertion（即 OWL hasKey 在 logic: 中的对应物，OWL 2 DL）承载，而不是由反函数性特征承载（后者在数据类型属性上将属于 OWL 2 Full）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProfile|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The declared profile of a segment (spec §13) — a value vocabulary individual naming the segment's purpose and requirement set. Functional per segment; a multi-segment DOCUMENT's effective requirement set is the union of its segments' profiles (spec §3.1) and is derived, never asserted."
+msgstr "段的已声明轮廓（规范 §13）——一个值词汇个体，命名该段的用途及其需求集。每段函数性；多段文档的有效需求集是其各段轮廓的并集（规范 §3.1），它是推导出的，从不被断言。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProfileAiPackage|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Agent-memory package profile: grounded knowledge plus provenance and standpoints, packaged for AI-agent consumption — the GMEOW dogfood profile."
+msgstr "智能体记忆包轮廓：有依据的知识，附带出处与立场，打包供 AI 智能体使用——即 GMEOW 自用轮廓。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProfileBundle|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Composition profile: a document whose payloads include nested, independently sealed GTS documents (matryoshka, spec §12.1)."
+msgstr "组合轮廓：载荷中包含嵌套、独立封存的 GTS 文档的文档（套娃式，规范 §12.1）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProfileDist|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Distribution snapshot profile: a statement-complete, reasoned graph packaged for consumption — the shipping form of an ontology or dataset."
+msgstr "分发快照轮廓：一个语句完备且经过推理的图，打包供使用——即本体或数据集的发布形式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProfileEvidence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Evidentiary profile: every frame signed, chain of custody preserved; the package is an attestation-bearing exhibit. Compaction is contraindicated (see shapes) — re-authoring the ordering would detach the third-party transport attestation."
+msgstr "证据轮廓：每一帧都经签名，保持保管链；该包是携带证明的证物。压缩被禁止（见形状）——重写顺序会使第三方传输证明脱离。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProfileGeneric|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The default GTS profile: no requirements beyond the baseline reader contract."
+msgstr "默认 GTS 轮廓：除基础读取契约外没有其他要求。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProfileImage|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Media-carriage profile: content-addressed media blobs with graph-side descriptions and progressive (catalog-before-bytes) delivery ordering (spec §3.2)."
+msgstr "媒体承载轮廓：按内容寻址的媒体 blob，配有图侧描述，并采用渐进式交付顺序（目录先于字节，规范 §3.2）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProfileOpaque|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Selective-disclosure profile: substantive payloads sealed to named recipients; the describing reader sees structure, signers, and recipients but not content."
+msgstr "选择性披露轮廓：实质性载荷封存给指定接收方；描述型读取方可以看到结构、签名者和接收方，但看不到内容。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsSegment|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A segment of this GTS document — the inverse of gmeow:gtsSegmentOf. Non-functional: a document holds one or more segments, ordered by gmeow:gtsSegmentIndex."
+msgstr "本 GTS 文档的一个段——gmeow:gtsSegmentOf 的逆。非函数性：一个文档包含一个或多个段，按 gmeow:gtsSegmentIndex 排序。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsSegmentIndex|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The zero-based position of a segment within its document's file order. The ordered list of segment heads — gmeow:gtsHeadId taken in gmeow:gtsSegmentIndex order — IS the document's composite identity (spec §3.1)."
+msgstr "段在其文档文件顺序中的从零开始的位置。按 gmeow:gtsSegmentIndex 顺序排列的段链头列表——即 gmeow:gtsHeadId 按该顺序取值——就是文档的复合身份（规范 §3.1）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsSegmentOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GTS document a segment is part of. Functional: a segment instance belongs to one document (the same bytes appearing in another file are a different segment instance of the same content). A subproperty of gmeow:partOf, so disclosure coarsening walks it by default."
+msgstr "段所属的 GTS 文档。函数性：一个段实例属于一个文档（同样的字节出现在另一文件中，是同一内容的另一个段实例）。它是 gmeow:partOf 的子属性，因此披露粗化默认会沿其遍历。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/opacityDamaged|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The frame failed its self-hash check or its payload would not decode — content corruption, detected and surfaced rather than dropped."
+msgstr "该帧未通过自哈希校验，或其载荷无法解码——内容损坏，被检测并呈现而非丢弃。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/opacityMissingKey|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The frame is sealed with an encrypt-class codec and the reader holds no key for it; the declared recipients (gmeow:sealedRecipient) can decrypt it."
+msgstr "该帧以加密类编解码器封存，而读取方没有其密钥；已声明的接收方（gmeow:sealedRecipient）可以解密它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/opacityReason|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Why a frame is opaque to the describing reader (spec §7.6): an encrypt-class codec without a key, a codec the reader lacks, or damage. Functional and REQUIRED (see shapes): opacity without a stated reason is indistinguishable from data loss."
+msgstr "某帧对描述型读取方不透明的原因（规范 §7.6）：加密类编解码器却无密钥、读取方缺少该编解码器，或已损坏。函数性且必需（见形状）：没有说明原因的不透明性与数据丢失无法区分。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/opacityUnknownCodec|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The frame's transform chain names a codec the reader has no library for."
+msgstr "该帧的变换链指名了一个读取方没有对应库的编解码器。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/opaqueFrameIn|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GTS segment an opaque frame belongs to. Functional: a frame occupies one position in one segment's chain."
+msgstr "不透明帧所属的 GTS 段。函数性：一帧在一个段的链中占据一个位置。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sealedRecipient|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An agent for whom a sealed (encrypted) opaque frame is decryptable — the frame's declared audience (spec §9.3 recipients). Non-functional: a frame may be sealed to several recipients. The vantage-relativity of opacity made explicit: for these agents the frame is not opaque at all."
+msgstr "一个能够解密某个封存的不透明帧的智能体——即该帧声明的受众（接收方，规范 §9.3）。非函数性：一帧可以封存给多个接收方。它使不透明性的观察视角相对性显式化：对这些智能体而言，该帧根本不是不透明的。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/usesTransformCodec|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A transform codec declared in a segment's catalog and used by at least one of its frames (spec §8). Non-functional: payloads carry stackable codec chains."
+msgstr "在段目录中声明、并被其至少一帧使用的变换编解码器（规范 §8）。非函数性：载荷携带可叠加的编解码器链。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/gts|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW GTS Transport Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "GMEOW GTS 传输模块——GMEOW 超词汇的类、属性和个体。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SealedFrameRecipientConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a missing-key gmeow:OpaqueFrame names at least one gmeow:sealedRecipient — opacity is vantage-relative, so sealed content carries a declared audience (GTS spec §9.3)."
+msgstr "一个封闭世界完整性约束：缺失密钥的 gmeow:OpaqueFrame 至少指名一个 gmeow:sealedRecipient——不透明性相对于观察视角，因此被封存的内容带有已声明的受众（GTS 规范 §9.3）。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EvidenceCompactionConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity warning: an evidence-profile gmeow:GTSDocument should not be generated by a gmeow:GTSCompaction — compaction re-authors the segment ordering and detaches the third-party transport attestation (GTS spec §12.1)."
+msgstr "一个封闭世界完整性警告：证据轮廓的 gmeow:GTSDocument 不应由 gmeow:GTSCompaction 生成——压缩会重写段的顺序，并使第三方传输证明脱离（GTS 规范 §12.1）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecZstdRsyncable|http://www.w3.org/2004/02/skos/core#definition"
+msgid "RFC 8878 Zstandard compression in rsyncable mode: content-defined block boundaries so a local edit perturbs only nearby blocks and delta transfer stays cheap. GTS spec §8.4 classifies it as NON-baseline, so a segment using it raises the reader contract (declared with gmeow:requiresReaderCapability, never assumed)."
+msgstr "RFC 8878 的 Zstandard 压缩，采用 rsyncable 模式：块边界由内容决定，因此局部修改只扰动邻近的块，增量传输仍然廉价。GTS 规范 §8.4 将其归为非基础项，因此使用它的段会提高读取契约（以 gmeow:requiresReaderCapability 声明，绝不假定）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictStrategyRawContent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The dictionary is a chosen byte range used verbatim as content, with no trainer pass — the honest record when a corpus is too small for the COVER trainer to beat raw content."
+msgstr "字典是一段被选中的字节范围，按原样用作内容，不经过训练步骤——当语料太小、COVER 训练器无法胜过原始内容时，这是如实的记录。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictStrategyTermTable|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The dictionary is synthesized from the ontology's own term vocabulary — IRIs, prefixes, and predicate names in frequency order — rather than sampled from serialized payloads."
+msgstr "字典由本体自身的术语词汇合成——IRI、前缀和谓词名称按频率排序——而不是从序列化载荷中采样。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictStrategyTrained|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The dictionary is produced by the zstd COVER / fastCover trainer over the declared corpus — the default strategy for a corpus large enough to train on."
+msgstr "字典由 zstd COVER / fastCover 训练器在已声明的语料上生成——对足够大、可供训练的语料而言的默认策略。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumSourceHeaderDict|http://www.w3.org/2004/02/skos/core#definition"
+msgid "One dictionary is declared in the segment header and every frame of the segment primes with it — the whole-segment resolution rule."
+msgstr "一个字典声明在段头中，段的每一帧都以它预置——即整段的解析规则。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumSourcePerRep|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Each registered gmeow:PayloadSchema selects its own dictionary from the medium's declared gmeow:mediumDictionary set — the resolution rule that makes the rep-to-dictionary map total and derivable."
+msgstr "每个已注册的 gmeow:PayloadSchema 从介质声明的 gmeow:mediumDictionary 集合中选择自己的字典——使“表示到字典”的映射全域且可推导的解析规则。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumSourceWholeArtifact|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The medium applies to the finished artifact as a unit with no per-frame dictionary selection — the rule a whole-artifact producer and the runtime store use."
+msgstr "介质作为一个整体应用于最终制品，不做逐帧字典选择——整体制品生产者和运行时存储所采用的规则。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stratumPayloadExcludingMediumEnvelope|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The snapshot payload MINUS the medium-envelope subgraph. The stratum the snapshot envelope's gmeow:strataDigest is taken over: because the digest's region excludes the envelope, adding the envelope cannot change the digest, so a two-pass emission (digest the stratum, then write the envelope) provably reaches a fixed point in exactly two passes — where a whole-payload digest would not converge at all."
+msgstr "快照载荷减去介质信封子图。快照信封的 gmeow:strataDigest 所覆盖的分层：由于摘要的区域排除了信封，加入信封不能改变摘要，因此两遍发射（先对分层取摘要，再写入信封）可被证明恰好两遍达到不动点——而整个载荷的摘要根本不会收敛。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stratumWholePayload|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The entire frame payload. Legal only for an envelope that is NOT itself carried inside the payload it digests — a non-self-referential frame, where no stratification is needed."
+msgstr "整个帧载荷。仅适用于本身不被包含在其所摘要的载荷之中的信封——即非自指的帧，此时无需分层。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumProfileBaselineL12|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The EXPLICITLY DECLARED no-dictionary medium: zstd-rsyncable at level 12 with an empty gmeow:mediumDictionary set. It exists to make the rep-to-medium assignment TOTAL — 'no dictionary' is a named selection a producer makes, not an absence a frame falls through into, so there is no state in which a payload has no declared medium. LEGAL for whole-artifact producers and for the runtime store, whose payloads are written once and never re-primed. ILLEGAL for the gmeow:gtsProfileDist profile: a distribution snapshot is the shipped deliverable, its reps are exactly the ones the shipped dictionaries were trained for, and emitting it unprimed silently discards the density the dictionaries exist to provide while still demanding the same non-baseline reader."
+msgstr "显式声明的无字典介质：zstd-rsyncable 第 12 级，gmeow:mediumDictionary 集合为空。它的存在是为了使“表示到介质”的分配全域化——“无字典”是生产者作出的命名选择，而不是帧会落入的缺失状态，因此不存在载荷没有已声明介质的状态。对整体制品生产者和运行时存储合法，因为其载荷只写一次、从不重新预置。对 gmeow:gtsProfileDist 轮廓非法：分发快照是交付物，其表示正是发布字典所训练的那些，若不预置就发出，会悄悄丢弃字典本应提供的密度，同时仍要求同样的非基础读取方。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumProfileDistL12|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The MANDATED dictionary-primed production medium: zstd-rsyncable at level 12, resolving a dictionary per registered gmeow:PayloadSchema from the shipped dictionary inventory. It is the medium the gmeow:gtsProfileDist distribution snapshot is written through; gmeow:mediumProfileBaselineL12 is illegal there. It demands two non-baseline reader capabilities — rsyncable framing (GTS spec §8.4) and dictionary priming — and declares both, because raising the reader contract is a property of the deliverable (Principle 13), never a discovery a consumer makes mid-decode."
+msgstr "受字典预置的生产介质（强制使用）：zstd-rsyncable 第 12 级，按每个已注册的 gmeow:PayloadSchema 从已发布的字典清单中解析字典。分发快照 gmeow:gtsProfileDist 通过它写出；gmeow:mediumProfileBaselineL12 在此非法。它要求两项非基础读取能力——rsyncable 分帧（GTS 规范 §8.4）和字典预置——并同时声明二者，因为提高读取契约是交付物的属性（原则 13），绝非消费者在解码途中才发现的事。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumProfileStoreL12|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The medium the APPEND-ONLY RUNTIME STORES are written through: zstd-rsyncable at level 12, resolving its dictionary from the entry the SEGMENT HEADER pins (gmeow:mediumSourceHeaderDict) rather than per registered payload schema. A store carries no gmeow:PayloadSchema registry and no graph/medium-registry — it cites bundle dictionaries by id, obtained from the shipped pack's in-band \"dct\" map — so a per-rep rule would be unresolvable there and the dictionary-less gmeow:mediumProfileBaselineL12 would silently discard the priming an agent-memory record most benefits from (a few hundred bytes of claim against a shared vocabulary). Its gmeow:mediumDictionary bound is exactly the two memory dictionaries: a store primed with a dictionary the bundle does not ship could never be re-primed by a consumer holding only that bundle."
+msgstr "只追加运行时存储所使用的介质：zstd-rsyncable 第 12 级，其字典从段头固定的条目解析（gmeow:mediumSourceHeaderDict），而不是按已注册的载荷模式解析。存储不携带 gmeow:PayloadSchema 注册表，也不携带 graph/medium-registry——它按标识引用包中的字典，这些字典取自已发布包的带内“dct”映射——因此按表示的规则在那里无法解析；而无字典的 gmeow:mediumProfileBaselineL12 会悄悄丢掉智能体记忆记录最受益的预置（几百字节的断言对比共享词汇）。其 gmeow:mediumDictionary 边界恰好是两个记忆字典：若存储由包未发布的字典预置，只持有该包的消费者永远无法重新预置它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumPopulationEmittedBlobFrames|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Every payload-bearing BLOB frame the terminal emission authors into gmeow.gts, grouped by the dictionary its gmeow:PayloadSchema selects. The SNAPSHOT frame is DECLARED-excluded: the dictionary-effect measurement is folded into the snapshot payload, so that frame's compressed length is a function of the very numbers being recorded, and pricing it would make the reading self-referential. The exclusion is a THEOREM, not a concession, and the gmeow:envelopeDigestStratum two-pass fixpoint cannot repair it: that fixpoint converges because gmeow:strataDigest is taken over a REGION (gmeow:stratumPayloadExcludingMediumEnvelope) that excludes the records being added, so adding them cannot move the digest. gmeow:measurementBytesOnDisk has no such region — it is the compressed length of the WHOLE frame, and compression is not additive over regions, so no proper sub-region's compressed length equals the frame's; a 'payload minus the measurement subgraph' length would be a number produced by a codec the bundle does not write, which gmeow:measurementBytesOnDiskBaseline already forbids for the same reason. It is also MOOT for the inventory: gmeow:payloadSchemaDictionary is maxQualifiedCardinality 1 and gmeow:payloadSchemaSnapshotWire binds gmeow:dictGmeowCoreV1, so admitting the snapshot frame could only move that one dictionary's numbers and could never give any other dictionary a frame. A frame assigned the dictionary-less gmeow:mediumProfileBaselineL12 belongs to no dictionary's population — it has no dictionary to pay for. The dictionary's in-band cost is counted ONCE here, because a pack pins each dictionary in a single segment header."
+msgstr "终端发射写入 gmeow.gts 的每一个承载载荷的 BLOB 帧，按其 gmeow:PayloadSchema 所选的字典分组。快照帧按声明被排除：字典效应测量折叠进快照载荷，因此该帧的压缩长度是所记录数字本身的函数，为其定价会使读数自指。这一排除是定理而非让步，gmeow:envelopeDigestStratum 两遍不动点也无法修复它：该不动点之所以收敛，是因为 gmeow:strataDigest 取自排除所添加记录的区域（gmeow:stratumPayloadExcludingMediumEnvelope），因此添加它们不能移动摘要。gmeow:measurementBytesOnDisk 没有这样的区域——它是整个帧的压缩长度，而压缩对区域不具可加性，因此没有任何真子区域的压缩长度等于该帧的长度；“载荷减去测量子图”的长度将是包从不写出的编解码器所产生的数字，gmeow:measurementBytesOnDiskBaseline 出于同样原因已禁止这种做法。对清单而言这也无关紧要：gmeow:payloadSchemaDictionary 是最大限定基数 1，gmeow:payloadSchemaSnapshotWire 绑定 gmeow:dictGmeowCoreV1，因此纳入快照帧只能移动该一个字典的数字，永远无法为其他字典提供帧。被分配到无字典 gmeow:mediumProfileBaselineL12 的帧不属于任何字典的总体——它没有可以偿还的字典。字典的带内成本只在此计算一次，因为一个包把每个字典固定在单个段头中。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumPopulationRuntimeStoreSegments|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The append-only runtime store files a CONSUMER writes with a dictionary obtained from the shipped pack's in-band \"dct\" map, replayed over a declared, bundle-derived corpus through the real store-write paths. The dictionary's in-band cost is counted ONCE PER SEGMENT HEADER, not once per file: a store that opened a header per record would re-pin the whole dictionary each time, so whether a store dictionary pays for itself is a pure function of the record count. The corpus cardinality is therefore recorded beside every reading. Its byte counts are a projection of the committed bench/medium-baseline.json evidence rather than a per-build measurement, because a runtime store's records carry a wall clock and are not a function of the build; the LIVE gate over real store files is the whole-bundle medium test."
+msgstr "消费者写入的只追加运行时存储文件，使用从已发布包的带内“dct”映射获得的字典，通过真实的存储写入路径，在由该包推导出的已声明语料上回放。字典的带内成本按每个段头计算一次，而不是每个文件一次：若存储为每条记录都打开一个段头，就会每次重新固定整个字典，因此存储字典是否值回成本，纯粹是记录数的函数。因此语料基数与每个读数并列记录。其字节计数是对已提交 bench/medium-baseline.json 证据的投影，而非逐次构建的测量，因为运行时存储的记录带有挂钟时间，并不是构建的函数；对真实存储文件的实时门禁是整包介质测试。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerDistBundle|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The terminal carrier that emits generated/dist/gmeow.gts. It is the ONLY producer that writes through a per-rep medium, because it is the only one that carries a gmeow:PayloadSchema registry and a graph/medium-registry for a reader to resolve reps against."
+msgstr "发出 generated/dist/gmeow.gts 的终端载体。它是唯一按每表示介质写出的生产者，因为它是唯一携带 gmeow:PayloadSchema 注册表和 graph/medium-registry 的生产者，读取方可据此解析各表示。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerRuntimeStores|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The MCP agent-memory, conjecture-library and compaction lanes. They carry no graph/medium-registry — they cite bundle dictionaries by id, read out of the shipped pack's in-band \"dct\" map — so they resolve their dictionary from the segment header, which is what gmeow:mediumProfileStoreL12 declares."
+msgstr "MCP 智能体记忆、猜想库和压缩通道。它们不携带 graph/medium-registry——按标识引用包内字典，从已发布包带内的“dct”映射读取——因此从段头解析其字典，这正是 gmeow:mediumProfileStoreL12 所声明的。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerRuntimeStoreSegments|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The storage backend that opens a runtime store's segment when the store's tail does not already pin the medium the server resolved. A segment declares exactly ONE codec catalog, so a store whose tail predates the current medium needs a boundary before anything is appended into it; without one the appended record names a catalog that tail never declared and the store stops reconstructing. It authors a segment HEADER only — the records themselves are written by gmeow:gtsProducerRuntimeStores through the same gmeow:mediumProfileStoreL12."
+msgstr "当存储的队尾尚未固定服务器所解析的介质时，为运行时存储打开段的存储后端。一个段恰好声明一个编解码器目录，因此在任何内容被追加之前，若队尾早于当前介质，就需要一个边界；否则追加的记录会指向该队尾从未声明过的目录，存储便无法继续重建。它只写入段头——记录本身由 gmeow:gtsProducerRuntimeStores 通过同一个 gmeow:mediumProfileStoreL12 写入。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerFeedbackBundle|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The gmeow-dev feedback bundle: a small, self-contained artifact assembled from a session's findings. It carries no payload-schema registry, so the whole artifact is written through one declared medium."
+msgstr "gmeow-dev 反馈包：由一次会话的发现汇集而成的小型自包含制品。它不携带载荷模式注册表，因此整个制品通过一个已声明的介质写出。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerMathBundle|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The math producer's on-demand bundle. A whole-artifact deliverable with no rep registry of its own, so one declared medium governs every frame."
+msgstr "数学生产者的按需包。整体制品交付物，没有自己的表示注册表，因此一个已声明的介质管辖每一帧。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerMusicBundle|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The music producer's on-demand bundle, the twin of the math one: a whole-artifact deliverable governed by a single declared medium."
+msgstr "音乐生产者的按需包，与数学包对应：由单一已声明介质管辖的整体制品交付物。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerConvertExit|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The transformed-consumer-output door: `gmeow convert --to gts` serializes a frozen carrier straight to GTS bytes. The output describes whatever the consumer handed in, so it carries no registry of its own and one declared medium governs the whole artifact."
+msgstr "经转换的消费者输出出口：`gmeow convert --to gts` 将冻结的载体直接序列化为 GTS 字节。输出描述的是消费者所提供的内容，因此它不携带自己的注册表，由一个已声明的介质管辖整个制品。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerTransformOutput|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The native MAXIMAL(G) transform's GTS emission. Its output is a single saturated graph with no blob-rep registry, so one declared medium governs it end to end."
+msgstr "原生 MAXIMAL(G) 变换的 GTS 发射。其输出是单一饱和图，没有 blob 表示注册表，因此一个已声明的介质端到端地管辖它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerDocsMeasure|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The docs-distribution byte measurement, which emits candidate bundles solely to weigh them. Its bytes are never shipped — but it is still a production authorship site, and a producer whose output is discarded is exactly the kind of site an exemption list would quietly swallow, so it declares its medium like any other."
+msgstr "文档分发的字节测量，它仅为称量而发出候选包。其字节从不发布——但它仍是一个生产性的编写站点，而输出被丢弃的生产者正是豁免列表会悄悄放过的那类站点；因此它像其他生产者一样声明自己的介质。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerReleaseBundle|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The release lane's signed re-emission. It re-authors an already-assembled carrier under a signing key rather than re-running the terminal's rep→medium assignment, so it is a whole-artifact producer: one medium governs the artifact it signs."
+msgstr "发布通道的签名重新发出。它在签名密钥下重写一个已组装的载体，而不是重新运行终端的表示到介质分配；因此它是整体制品生产者：一个介质管辖其所签名的制品。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumCorrBaselineL12|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The judged crossing realized by gmeow:mediumProfileBaselineL12: decoding an unprimed zstd-rsyncable level-12 payload recovers the declared content domain exactly (dec ∘ enc = id). The preservation judgment is identity; the rung is a section/retraction because the recovery claim is over the CONTENT domain, not over every byte string the codec could emit."
+msgstr "由 gmeow:mediumProfileBaselineL12 实现的经判定的跨越：对未预置的 zstd-rsyncable 第 12 级载荷解码，可精确恢复已声明的内容域（dec ∘ enc = id）。保持判断是恒等；该级为截面/收缩，因为恢复主张针对的是内容域，而不是编解码器可能输出的每一个字节串。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumCorrDistL12|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The judged crossing realized by gmeow:mediumProfileDistL12: decoding a dictionary-primed zstd-rsyncable level-12 payload, with the dictionary the frame declares, recovers the declared content domain exactly (dec ∘ enc = id). Priming changes the CODE, never the content: the same content domain is recovered, which is why the preservation judgment is identity and the dictionary appears as a coordinate of the crossing rather than as a caveat on it. The claim is conditional on holding the cited dictionary — a decoder that cannot resolve it raises gmeow:MediumUnknownDictionary and refuses, so the law is never silently weakened to a dictionary-less decode."
+msgstr "由 gmeow:mediumProfileDistL12 实现的经判定的跨越：用帧所声明的字典，对受字典预置的 zstd-rsyncable 第 12 级载荷解码，可精确恢复已声明的内容域（dec ∘ enc = id）。预置改变的是编码，绝不是内容：恢复的是同一内容域，因此保持判断是恒等，字典作为跨越的一个坐标出现，而不是作为附注。该主张以持有所引用字典为条件——无法解析它的解码器会抛出 gmeow:MediumUnknownDictionary 并拒绝，因此该法则绝不会被悄悄削弱为无字典解码。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumCorrStoreL12|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The judged crossing realized by gmeow:mediumProfileStoreL12: decoding a payload primed with the dictionary the SEGMENT HEADER pins recovers the declared content domain exactly (dec ∘ enc = id). It differs from gmeow:mediumCorrDistL12 only in where the dictionary is resolved from — one entry per segment rather than one per registered payload schema — which is why it is a separate judged crossing rather than a caveat on that one: a store carries no gmeow:PayloadSchema registry, so its recovery claim is conditional on the segment header alone."
+msgstr "由 gmeow:mediumProfileStoreL12 实现的经判定的跨越：对由段头固定的字典预置的载荷解码，可精确恢复已声明的内容域（dec ∘ enc = id）。它与 gmeow:mediumCorrDistL12 的区别仅在于字典在何处解析——每段一个条目，而非每个已注册载荷模式一个——这就是它是独立的经判定跨越而不是对那一项的附注的原因：存储不携带 gmeow:PayloadSchema 注册表，因此其恢复主张仅以段头为条件。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusTrainingSplitV1|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The shipped held-out split: rank a corpus's archive members by their own canonical blake3: digest and withhold every 8th, starting at rank 0. It governs EVERY archive-backed gmeow:DictionaryCorpus uniformly; there is no per-dictionary variant and no exemption. One in eight rather than a larger share leaves the trainer the repeated structure a dictionary exists to capture, and the rank-stride form guarantees that even the four-member claim corpus holds exactly one member out — a value-residue rule would have held nothing out of it on most builds."
+msgstr "已发布的留出划分：按每个归档成员自身的规范 blake3: 摘要对语料的归档成员排序，并扣留从秩 0 开始的每第 8 个。它统一管辖每一个以归档为基础的 gmeow:DictionaryCorpus，没有按字典的变体，也没有豁免。取八分之一而非更大份额，使训练器保留字典意图捕获的重复结构；而按秩步长的形式保证即使四成员的主张语料也恰好扣留一个成员——按值残差的规则在大多数构建中什么也不会扣留。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusGmeowCoreV1|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The bundle-internal core-tier corpus: the cell/projection TTL sources the carrier folds as cells-archive, plus the authored core slice tree except the gts module, which declares this corpus and the dictionaries trained over it and is therefore excluded so that editing a declared training point does not move the corpus the committed sweep evidence describes. Bundle-internal — the archive rep is owned by gmeow:stage-archive-blobs and the prefix is in-repo."
+msgstr "包内部的核心层语料：载体折叠为 cells-archive 的单元和投影 TTL 源，加上手写的核心切片树，但排除 gts 模块——该模块声明本语料及在其上训练的字典，因此被排除，使得修改已声明的训练点不会移动已提交扫描证据所描述的语料。仅限包内部——归档表示由 gmeow:stage-archive-blobs 所有，前缀在仓库内。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusGmeowLangAstV1|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The bundle-internal LINGUISTIC corpus: the whole lang: deliverable family the carrier folds as lang-projections-archive — the EBNF/ABNF/GBNF/Lark grammars, the GMN1 example corpus, the CoNLL-U readings, the TEI XML, the SEMAF AMR, the Web-Annotation JSON-LD, the ISO-30042 TBX termbase and the human-readable glossary table — plus the authored lang: slice tree, whose form, grammar, and rendering vocabulary dominates their byte profile. Bundle-internal: the archive rep is owned by gmeow:stage-archive-blobs and the prefix is in-repo."
+msgstr "包内部的语言语料：载体折叠为 lang-projections-archive 的整个 lang: 交付物家族——EBNF/ABNF/GBNF/Lark 语法、GMN1 示例语料、CoNLL-U 读本、TEI XML、SEMAF AMR、Web Annotation JSON-LD、ISO-30042 TBX 术语库和人可读的词汇表——加上手写的 lang: 切片树，其形式、语法和渲染词汇主导着它们的字节特征。仅限包内部：归档表示由 gmeow:stage-archive-blobs 所有，前缀在仓库内。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusGmeowLogicV1|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The bundle-internal logic corpus: the compiled logic/DL projection surface the carrier folds as axioms-archive, plus the authored logic: slice tree. Bundle-internal — the archive rep is owned by gmeow:stage-archive-blobs and the prefix is in-repo."
+msgstr "包内部的逻辑语料：载体折叠为 axioms-archive 的已编译逻辑/DL 投影表面，加上手写的 logic: 切片树。仅限包内部——归档表示由 gmeow:stage-archive-blobs 所有，前缀在仓库内。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusGmeowMemoryCompactV1|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The bundle-internal SMALL-STORE memory corpus: the shipped authoring-packet graph and its committed projection. It trains on BUNDLE-SHIPPED claim material, NEVER on a user's runtime ~/.gmeow/memory.gts — a zstd dictionary carries verbatim substrings of its corpus, so training on live user memory would publish private claim fragments in the bundle, would hard-fail on a fresh install whose store is empty, and would not be a projection of the repository. What the dictionary learns is the SHAPE of shipped claims, not anyone's content."
+msgstr "包内部的小型存储记忆语料：已发布的编写包图及其已提交投影。它只在随包发布的主张材料上训练，绝不在用户运行时的 ~/.gmeow/memory.gts 上训练——zstd 字典携带其语料的逐字子串；若在用户的活动记忆上训练，将在包中发布私人主张片段，在存储为空的全新安装上硬性失败，而且不会是仓库的投影。字典学到的是已发布主张的形式，而非任何人的内容。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusGmeowMemoryHotV1|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The bundle-internal HOT-PATH memory corpus: the shipped statement projection plus the authoring-packet graph. It trains on BUNDLE-SHIPPED claim material, NEVER on a user's runtime ~/.gmeow/memory.gts — a zstd dictionary carries verbatim substrings of its corpus, so training on live user memory would publish private claim fragments in the bundle, would hard-fail on a fresh install whose store is empty, and would not be a projection of the repository. What the dictionary learns is the SHAPE of shipped claims, not anyone's content."
+msgstr "包内部的热路径记忆语料：已发布的语句投影加上编写包图。它只在随包发布的主张材料上训练，绝不在用户运行时的 ~/.gmeow/memory.gts 上训练——zstd 字典携带其语料的逐字子串；若在用户的活动记忆上训练，将在包中发布私人主张片段，在存储为空的全新安装上硬性失败，而且不会是仓库的投影。字典学到的是已发布主张的形式，而非任何人的内容。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusGmeowProoftraceV1|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The bundle-internal reasoning-report corpus. The reasoning archive (reasoning-archive) is SINK-FOLDED from exactly the native explanation, DL/EL cross-check, and performance-ledger artifacts. The corpus names those three in-memory generated paths explicitly, so it trains over the same reports without accidentally admitting the much larger inferred-closure projection that already rides the snapshot graph."
+msgstr "包内部的推理报告语料。推理归档（reasoning-archive）恰好由原生解释、DL/EL 交叉检查和性能账本三类制品汇入汇点折叠而成。该语料明确指名这三条内存中生成的路径，因此它在同样的报告上训练，而不会误纳入已随快照图发布的、规模大得多的推断闭包投影。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictGmeowCoreV1|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The shipped dictionary for core-tier payloads: the gmeow: namespace stem, the SKOS/RDFS annotation predicates, and the core class and property names dominate their byte profile. It is the WIDEST population of the shipped inventory — the cells / generated-opaque / mappings / queries / schemas / tests / models-python archives, the snapshot wire schema, and the mathematical named graphs that ride inside it — and it is re-swept over exactly the frame set it holds rather than assumed to survive a change to that set."
+msgstr "用于核心层载荷的已发布字典：gmeow: 命名空间词干、SKOS/RDFS 注释谓词，以及核心类和属性名称主导着它们的字节特征。它是已发布清单中“最广”的总体——cells / generated-opaque / mappings / queries / schemas / tests / models-python 归档、快照线格式模式，以及其中携带的数学命名图——并且它在其所持有的确切帧集合上被重新扫描，而不是假定在该集合变化后仍然有效。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictGmeowLangAstV1|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The shipped dictionary for linguistic-surface payloads: lang: form, grammar, and rendering structures plus the natural-language term inventory dominate their byte profile. It primes gmeow:payloadSchemaLangProjectionsArchive — the whole lang: deliverable family, terminology surfaces included — and gmeow:payloadSchemaLangSurfaceBlob, the document-scale English literals."
+msgstr "用于语言表面载荷的已发布字典：lang: 的形式、语法和渲染结构，加上自然语言术语清单，主导着它们的字节特征。它预置 gmeow:payloadSchemaLangProjectionsArchive——整个 lang: 交付物家族，包括术语表面——以及 gmeow:payloadSchemaLangSurfaceBlob，即文档规模的英文字面量。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictGmeowLogicV1|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The shipped dictionary for compiled logic payloads: logic: formula, restriction, and constraint structures plus the DL projection vocabulary dominate their byte profile."
+msgstr "用于已编译逻辑载荷的已发布字典：logic: 的公式、限制和约束结构，加上 DL 投影词汇，主导着它们的字节特征。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictGmeowMemoryCompactV1|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The shipped SMALL-STORE memory dictionary, built by the COVER trainer at the smallest gridded target length. The training point is the MEASURED two-part-code argmin over the committed sweep, not a prior about what a compact store can support: the earlier term-table declaration rested on the expectation that too few bytes are available for the trainer to beat the ontology's own term vocabulary, and the sweep falsified it — the trained dictionary codes the same runtime-store population in fewer total bytes, its own in-band bytes included. Trained ONLY on bundle-shipped claim material (see gmeow:corpusGmeowMemoryCompactV1) — never on a user's runtime store."
+msgstr "已发布的小型存储记忆字典，由 COVER 训练器在最小的网格化目标长度上构建。训练点是对已提交扫描的测得两部分编码取 argmin，而不是对紧凑存储能支持什么的先验假设：先前的词表声明依赖于“可用字节太少，训练器无法胜过本体自身术语词汇”的预期，而扫描证伪了这一预期——经训练的字典以更少的总字节（包括其自身的带内字节）编码同一运行时存储总体。它仅在随包发布的主张材料上训练（见 gmeow:corpusGmeowMemoryCompactV1）——绝不在用户的运行时存储上训练。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictGmeowMemoryHotV1|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The shipped HOT-PATH memory dictionary for frequently rewritten agent-memory segments. Trained ONLY on bundle-shipped claim material (see gmeow:corpusGmeowMemoryHotV1) — never on a user's runtime store; what it learns is the SHAPE of shipped claims, not anyone's content."
+msgstr "用于频繁重写的智能体记忆段的已发布热路径记忆字典。它仅在随包发布的主张材料上训练（见 gmeow:corpusGmeowMemoryHotV1）——绝不在用户的运行时存储上训练；它学到的是已发布主张的形式，而非任何人的内容。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictGmeowProoftraceV1|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The shipped dictionary for reasoning-report payloads: explanation step records, rule identifiers, and the DL/EL crosscheck ledger dominate their byte profile."
+msgstr "用于推理报告载荷的已发布字典：解释步骤记录、规则标识符和 DL/EL 交叉检查账本主导着它们的字节特征。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaAxiomsArchive|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The compiled logic/DL projection surface, keyed by repo-relative path."
+msgstr "已编译的逻辑/DL 投影表面，按相对仓库的路径索引。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaCellsArchive|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The cell/projection TTL sources, keyed by repo-relative path."
+msgstr "单元和投影 TTL 源，按相对仓库的路径索引。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaDiagnosticsNodes|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A diagnostics producer's forward-projected run-ledger nodes (raw JSON, not a tar). Build-time only: absent from a shipped gmeow.gts, but still a rep the carrier can emit and therefore a registered schema."
+msgstr "诊断生产者前向投影的运行账本节点（原始 JSON，不是 tar 归档）。仅在构建时存在：不出现在已发布的 gmeow.gts 中，但仍是载体可以发出的一种表示，因此是已注册的模式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaDocsBook|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The mdbook source tree, every member prefixed with the English internal tag."
+msgstr "mdbook 源树，每个成员都带有英文内部标签前缀。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaDocsPrint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The print documentation projection: the byte-reproducible PDF and its deterministic Typst source."
+msgstr "可打印文档投影：字节可复现的 PDF 及其确定性的 Typst 源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaGeneratedOpaqueArchive|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The opaque generated-fanout archive: the committed generated/ byte projections the superset gate reconstructs the tree from."
+msgstr "已生成的不透明 fanout 归档：超集闸门据以重建树的已提交 generated/ 字节投影。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaLangProjectionsArchive|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The WHOLE lang: deliverable family, keyed by repo-relative path: everything under generated/projections/lang/ (the EBNF/ABNF/GBNF/Lark grammars, the GMN1 example corpus, the CoNLL-U readings, the TEI XML, the SEMAF AMR, the Web-Annotation JSON-LD, and the RDF side formats — a NIF stand-off .nt, the bcp47-tags.ttl tag set) plus the two NON-RDF terminology surfaces the same export leaf projects from the same reviewed .po fold: the ISO-30042 TBX termbase generated/projections/glossary.tbx and the human-readable table generated/catalog/glossary.md. Every one of them is a STANDALONE external-format file a consumer reads, and none reconstructs from a canonical named-graph fold — so they were already opaque byte projections. They ride THIS rep, and no longer the generated-opaque archive, because a rep is the unit a dictionary primes and these deliverables are one external-format family a consumer extracts on its own; the split costs ZERO ontological use, since their lang:ProjectionEmission and graph/lang-glossary-corpus semantics keep riding their named graphs independently. The RDF sibling generated/projections/glossary.vartrans.ttl is deliberately NOT a member: it rides its RDF-fanout named graph, and a named graph is never de-folded into bytes to widen a dictionary's population. It is primed by gmeow:dictGmeowLangAstV1, whose corpus is exactly this rep plus the authored lang: slice tree."
+msgstr "整个 lang: 交付物家族，按相对仓库的路径索引：generated/projections/lang/ 下的一切（EBNF/ABNF/GBNF/Lark 语法、GMN1 示例语料、CoNLL-U 读本、TEI XML、SEMAF AMR、Web-Annotation JSON-LD，以及 RDF 旁路格式——一个 NIF 独立 .nt 文件、bcp47-tags.ttl 标签集），外加同一导出叶子从同一份经审阅 .po 折叠投影出的两个非 RDF 术语表面：ISO-30042 TBX 术语库 generated/projections/glossary.tbx 和人可读表 generated/catalog/glossary.md。它们每一个都是消费者读取的独立外部格式文件，且没有一个是从规范命名图折叠重建的——因此它们早已是不透明字节投影。它们现在位于本表示中，而不再位于生成的不透明归档中，因为表示是字典预置的单元，而这些交付物构成消费者可单独提取的一个外部格式家族；此次拆分不产生任何本体使用上的损失，因为它们的 lang:ProjectionEmission 和 graph/lang-glossary-corpus 语义继续独立地依附于各自的命名图。RDF 同类文件 generated/projections/glossary.vartrans.ttl 有意不列为成员：它依附于其 RDF-fanout 命名图，而命名图绝不会为扩大字典的总体而被反折叠为字节。它由 gmeow:dictGmeowLangAstV1 预置，该字典的语料正是本表示加上手写的 lang: 切片树。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaLangSurfaceBlob|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The lifted linguistic-surface blob: one frame per @x-gmeow-english source literal over the document-scale threshold. SINK-FOLDED — assembled only at the terminal snapshot, which is why gmeow:corpusGmeowLangAstV1 selects gmeow:payloadSchemaLangProjectionsArchive's rep and the authored lang: tree rather than this one. It is primed by gmeow:dictGmeowLangAstV1, the same dictionary that rep selects: both are linguistic surface, and a dictionary is measured over the whole frame set it primes."
+msgstr "提升后的语言表面 blob：超过文档规模阈值的每个 @x-gmeow-english 源字面量对应一帧。由汇点折叠——仅在终端快照时组装，这就是 gmeow:corpusGmeowLangAstV1 选择 gmeow:payloadSchemaLangProjectionsArchive 的表示和手写的 lang: 树、而非本表示的原因。它由 gmeow:dictGmeowLangAstV1 预置，即该表示所选的同一字典：二者都属于语言表面，而字典是在其预置的整个帧集合上测量的。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaMappingsArchive|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The generated SSSOM lift maps."
+msgstr "已生成的 SSSOM 提升映射表。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaModelsPython|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The generated Pydantic model package, keyed by package-relative member path."
+msgstr "已生成的 Pydantic 模型包，按相对包的成员路径索引。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaOkfExport|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The Open Knowledge Format bundle."
+msgstr "开放知识格式包。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaOntologyDocs|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The rendered ontology-docs static site, with per-language member paths."
+msgstr "渲染后的本体文档静态站点，带有按语言划分的成员路径。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaQueriesArchive|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The compiled projection queries."
+msgstr "已编译的投影查询。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaSchemasArchive|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The generated JSON Schema and OpenAPI documents."
+msgstr "已生成的 JSON Schema 和 OpenAPI 文档。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaShaclFindings|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The SHACL validation findings report the carrier attaches beside the graph."
+msgstr "载体附在图旁的 SHACL 验证发现报告。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaShaclSarif|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The SHACL validation report in SARIF form."
+msgstr "SARIF 形式的 SHACL 验证报告。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaShapesArchive|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The full derived SHACL shape surface, keyed by repo-relative path."
+msgstr "完整的派生 SHACL 形状表面，按相对仓库的路径索引。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaSnapshotWire|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The snapshot wire schema: the structured multi-named-graph CBOR payload of the terminal gmeow.gts itself, as distinct from any blob it carries. This is the schema whose envelope is SELF-REFERENTIAL — its digest folds the graph the envelope lives in — and therefore the one that requires gmeow:stratumPayloadExcludingMediumEnvelope."
+msgstr "快照线格式模式：终端 gmeow.gts 本身的结构化多命名图 CBOR 载荷，有别于它所携带的任何 blob。这是信封自指的模式——其摘要折叠了信封所在的图——因此它是唯一需要 gmeow:stratumPayloadExcludingMediumEnvelope 的模式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaSpansSourceTable|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The authored subject-to-source-position span index (raw JSON, not a tar). Build-time only: dropped before the carrier assembles, but still a rep the carrier can emit."
+msgstr "手写的主体到源位置跨度索引（原始 JSON，不是 tar 归档）。仅在构建时存在：在载体组装之前丢弃，但仍是载体可以发出的一种表示。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaStatementsArchive|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The RDF 1.2 statement layer's two committed byte projections, keyed by repo-relative path: the OWL downcast generated/statements/gmeow-statements.owl.ttl and the RDF-1.2 lead generated/statements/gmeow.rdf12.ttl, compiled once by gmeow:stage-statements and only tarred by gmeow:stage-archive-blobs. Both are BYTE-DECORATED RDF — their committed form carries generated banners and section markers that are not graph data — so they cannot reconstruct from a canonical named-graph fold and have always travelled as bytes. They ride THIS rep, and no longer the generated-opaque archive, because a rep is the unit a dictionary primes and welding them into the general archive made their medium assignment an accident of packaging. Nothing that was a graph becomes bytes — the queryable statement semantics keep riding the graph/statements named graph — so only the medium assignment of bytes that were already bytes changed. It carries NO gmeow:payloadSchemaDictionary: the claim dictionary the rep was separated out for was retired once the sweep priced it, because over this population its own in-band bytes cost more than the frames it saved, and gmeow:payloadSchemaDictionary is optional precisely so a rep may ride the mandated medium unprimed rather than carry a dictionary that does not pay."
+msgstr "RDF 1.2 语句层的两个已提交字节投影，按相对仓库的路径索引：OWL 下转 generated/statements/gmeow-statements.owl.ttl 和 RDF-1.2 主线 generated/statements/gmeow.rdf12.ttl，由 gmeow:stage-statements 编译一次，仅由 gmeow:stage-archive-blobs 打包。二者都是带字节装饰的 RDF——其已提交形式包含生成横幅和章节标记，并非图数据——因此它们无法从规范命名图折叠重建，一直都是以字节形式传输的。它们现在位于本表示中，而不再位于生成的不透明归档中，因为表示是字典预置的单元，而把它们焊接进通用归档，使其介质分配成为打包偶然的结果。任何原本是图的东西都没有变成字节——可查询的语句语义继续依附于 graph/statements 命名图——因此只有原本就是字节的部分的介质分配发生了变化。它不携带 gmeow:payloadSchemaDictionary：为其分离出来的主张字典，在扫描计价之后已退役，因为在该总体上它自身的带内字节比它节省的帧还多；而 gmeow:payloadSchemaDictionary 之所以可选，正是为了让一个表示可以在强制介质上无预置地传输，而不是携带一个无法回本的字典。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaTestsArchive|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The slice test-DSL specs, keyed by repo-relative path."
+msgstr "切片测试 DSL 规范，按相对仓库的路径索引。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaExamplesArchive|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The slices' example Turtle sources, keyed by repo-relative path. The bytes travel with the bundle while the statements stay out of the object-level closure, on the same terms as the mapping and test-DSL sources."
+msgstr "各切片的示例 Turtle 源，按相对仓库的路径索引。字节随包一同传输，而语句则保持在对象级闭包之外，与映射源和测试 DSL 源适用相同的条件。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaTransformDenied|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The saturation refusal set — the alignment-lint ERROR rows (raw JSON, not a tar)."
+msgstr "饱和拒绝集——对齐 lint 的错误行（原始 JSON，不是 tar 归档）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaValidationShapesShacl|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The derived SHACL Core validation-shape surface, folded as its own content-addressed sidecar so a repo-free consumer reads it under gmeow:RdfLookasideKind Shacl without re-running the compiler. Its wire label is the surface's repo-relative path, which is what the media-type classifier keys the typed lookaside on."
+msgstr "派生的 SHACL Core 验证形状表面，作为其自身的内容寻址旁路文件折叠进来，使不依赖仓库的消费者无需重新运行编译器即可在 gmeow:RdfLookasideKind Shacl 下读取它。其线格式标签是该表面的相对仓库路径，媒体类型分类器据此为有类型旁路建立索引。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaValidationShapesShex|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The derived ShExC validation-shape surface, folded as its own content-addressed sidecar so a repo-free consumer reads it under gmeow:RdfLookasideKind Shex without re-running the compiler. Its wire label is the surface's repo-relative path, exactly as its SHACL twin's is."
+msgstr "派生的 ShExC 验证形状表面，作为其自身的内容寻址旁路文件折叠进来，使不依赖仓库的消费者无需重新运行编译器即可在 gmeow:RdfLookasideKind Shex 下读取它。其线格式标签是该表面的相对仓库路径，与其 SHACL 对应物完全一致。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaYamlLdArchive|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The CLAIM CORPUS's JSON-LD-star and YAML-LD-star projections: the RDF 1.2 statement layer rendered into the JSON-LD family, tarred by gmeow:stage-archive-blobs off gmeow:stage-statements' rendered surface so a JSON-LD-family consumer reads the reified statement layer straight out of the bundle. NOT the whole carrier — that document is the make build deliverable dist/gmeow.jsonld, which rides no frame. Its members carry no committed generated/ path, so it appears in no gmeow:FanoutExtraction row: the archive is a bundle-only deliverable, not a reconstruction target. It carries NO gmeow:payloadSchemaDictionary. A claim dictionary once primed it together with gmeow:payloadSchemaStatementsArchive, on the reasoning that this frame alone — roughly nine kilobytes — is too small a population for any cell of the (strategy × target-length) grid to pay for. Measured over the whole two-frame claim corpus it still did not pay: the frames coded 2,635 B smaller while the dictionary's own in-band bytes cost 4,094 B, so it was retired rather than shipped as dead weight."
+msgstr "主张语料的 JSON-LD-star 和 YAML-LD-star 投影：RDF 1.2 语句层渲染为 JSON-LD 家族，由 gmeow:stage-archive-blobs 从 gmeow:stage-statements 的渲染表面打包，使 JSON-LD 家族的消费者能直接从包中读取被具体化的语句层。它不是整个载体——该文档是 make 构建交付物 dist/gmeow.jsonld，不承载于任何帧中。其成员不携带已提交的 generated/ 路径，因此它不出现在任何 gmeow:FanoutExtraction 行中：该归档是仅限包内的交付物，而不是重建目标。它不携带 gmeow:payloadSchemaDictionary。一度有主张字典与 gmeow:payloadSchemaStatementsArchive 一起预置了它，理由是仅这一帧（约九千字节）对网格（策略 × 目标长度）中的任何一格而言总体都太小，无法回本。在整个两帧主张语料上测量，它仍然不回本：帧编码减少了 2,635 B，而字典自身的带内字节耗费了 4,094 B，因此它被退役，而不是作为无用负担发布。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gdsForall|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The top-level forall-implies-exists integrity formula of gmeow:GtsDocumentSegmentedConstraint."
+msgstr "gmeow:GtsDocumentSegmentedConstraint 的顶层“对所有蕴涵存在”完整性公式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gdsImpl|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The implication of the GTS document segmented constraint: every gmeow:GTSDocument (the antecedent gmeow:gdsGuard) satisfies the existential consequent gmeow:gdsCons."
+msgstr "GTS 文档分段约束的蕴涵：每个 gmeow:GTSDocument（前件 gmeow:gdsGuard）都满足存在性后件 gmeow:gdsCons。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gdsGuard|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The antecedent of gmeow:gdsImpl: the guarded subject is a gmeow:GTSDocument. It selects what the constraint ranges over, so a subject outside this class discharges the implication vacuously rather than violating it."
+msgstr "gmeow:gdsImpl 的前件：受守卫的主体是 gmeow:GTSDocument。它选定约束所作用的范围；该类之外的主体会空真地满足蕴涵，而不是违反它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gdsCons|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The consequent of gmeow:gdsImpl: there EXISTS a value v satisfying gmeow:gdsAtom. The quantifier is what makes the constraint a cardinality claim rather than a claim about one named value."
+msgstr "gmeow:gdsImpl 的后件：存在一个值 v 满足 gmeow:gdsAtom。正是这个量词使该约束成为基数断言，而不是关于某个具名值的断言。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gdsAtom|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The disjunction under gmeow:gdsCons's existential: the document and the quantified segment are linked, in WHICHEVER direction the link is asserted. gmeow:gtsSegment and gmeow:gtsSegmentOf are OWL inverseOf, so the two operands say the same thing about the reasoned graph; naming only one of them would make the constraint an assertion about authoring style rather than about content, and would red an example that models the pair from the segment side."
+msgstr "gmeow:gdsCons 存在量词下的析取：文档与被量化的段以断言的任一方向相连。gmeow:gtsSegment 与 gmeow:gtsSegmentOf 是 OWL inverseOf，因此两个操作数对已推理图说的是同一件事；只命名其中一个会使约束成为关于编写风格而非内容的断言，并使从段一侧建模该对的示例失败。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gdsAtomForward|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The document names the segment: the guarded subject stands in gmeow:gtsSegment to the quantified value v."
+msgstr "文档指名段：受守卫的主体与被量化的值 v 处于 gmeow:gtsSegment 关系。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gdsAtomInverse|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The segment names the document: the quantified value v stands in gmeow:gtsSegmentOf to the guarded subject, which is the same claim as its inverse operand."
+msgstr "段指名文档：被量化的值 v 与受守卫的主体处于 gmeow:gtsSegmentOf 关系，这与其逆操作数是同一断言。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gshForall|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The top-level forall-implies-exists integrity formula of gmeow:GtsSegmentHeadedConstraint."
+msgstr "gmeow:GtsSegmentHeadedConstraint 的顶层“对所有蕴涵存在”完整性公式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gshImpl|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The implication of the GTS segment headed constraint: every gmeow:GTSSegment (the antecedent gmeow:gshGuard) satisfies the existential consequent gmeow:gshCons."
+msgstr "GTS 段头部约束的蕴涵：每个 gmeow:GTSSegment（前件 gmeow:gshGuard）都满足存在性后件 gmeow:gshCons。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gshGuard|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The antecedent of gmeow:gshImpl: the guarded subject is a gmeow:GTSSegment. It selects what the constraint ranges over, so a subject outside this class discharges the implication vacuously rather than violating it."
+msgstr "gmeow:gshImpl 的前件：受守卫的主体是 gmeow:GTSSegment。它选定约束所作用的范围；该类之外的主体会空真地满足蕴涵，而不是违反它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gshCons|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The consequent of gmeow:gshImpl: there EXISTS a value v satisfying gmeow:gshAtom. The quantifier is what makes the constraint a cardinality claim rather than a claim about one named value."
+msgstr "gmeow:gshImpl 的后件：存在一个值 v 满足 gmeow:gshAtom。正是这个量词使该约束成为基数断言，而不是关于某个具名值的断言。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gshAtom|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The atom under gmeow:gshCons's existential: the guarded subject stands in gmeow:gtsHeadId to the quantified value v."
+msgstr "gmeow:gshCons 存在量词下的原子：受守卫的主体与被量化的值 v 处于 gmeow:gtsHeadId 关系。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gspForall|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The top-level forall-implies-exists integrity formula of gmeow:GtsSegmentProfiledConstraint."
+msgstr "gmeow:GtsSegmentProfiledConstraint 的顶层“对所有蕴涵存在”完整性公式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gspImpl|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The implication of the GTS segment profiled constraint: every gmeow:GTSSegment (the antecedent gmeow:gspGuard) satisfies the existential consequent gmeow:gspCons."
+msgstr "GTS 段轮廓约束的蕴涵：每个 gmeow:GTSSegment（前件 gmeow:gspGuard）都满足存在性后件 gmeow:gspCons。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gspGuard|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The antecedent of gmeow:gspImpl: the guarded subject is a gmeow:GTSSegment. It selects what the constraint ranges over, so a subject outside this class discharges the implication vacuously rather than violating it."
+msgstr "gmeow:gspImpl 的前件：受守卫的主体是 gmeow:GTSSegment。它选定约束所作用的范围；该类之外的主体会空真地满足蕴涵，而不是违反它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gspCons|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The consequent of gmeow:gspImpl: there EXISTS a value v satisfying gmeow:gspAtom. The quantifier is what makes the constraint a cardinality claim rather than a claim about one named value."
+msgstr "gmeow:gspImpl 的后件：存在一个值 v 满足 gmeow:gspAtom。正是这个量词使该约束成为基数断言，而不是关于某个具名值的断言。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gspAtom|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The atom under gmeow:gspCons's existential: the guarded subject stands in gmeow:gtsProfile to the quantified value v."
+msgstr "gmeow:gspCons 存在量词下的原子：受守卫的主体与被量化的值 v 处于 gmeow:gtsProfile 关系。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/cdiForall|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The top-level forall-implies-exists integrity formula of gmeow:CompressionDictionaryIdentifiedConstraint."
+msgstr "gmeow:CompressionDictionaryIdentifiedConstraint 的顶层“对所有蕴涵存在”完整性公式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/cdiImpl|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The implication of the compression-dictionary-identified constraint: every gmeow:CompressionDictionary (the antecedent gmeow:cdiGuard) satisfies the existential consequent gmeow:cdiCons."
+msgstr "压缩字典标识约束的蕴涵：每个 gmeow:CompressionDictionary（前件 gmeow:cdiGuard）都满足存在性后件 gmeow:cdiCons。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/cdiGuard|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The antecedent of gmeow:cdiImpl: the guarded subject is a gmeow:CompressionDictionary. It selects what the constraint ranges over, so a subject outside this class discharges the implication vacuously rather than violating it."
+msgstr "gmeow:cdiImpl 的前件：受守卫的主体是 gmeow:CompressionDictionary。它选定约束所作用的范围；该类之外的主体会空真地满足蕴涵，而不是违反它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/cdiCons|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The consequent of gmeow:cdiImpl: there EXISTS a value v satisfying gmeow:cdiAtom. The quantifier is what makes the constraint a cardinality claim rather than a claim about one named value."
+msgstr "gmeow:cdiImpl 的后件：存在一个值 v 满足 gmeow:cdiAtom。正是这个量词使该约束成为基数断言，而不是关于某个具名值的断言。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/cdiAtom|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The atom under gmeow:cdiCons's existential: the guarded subject stands in gmeow:dictionaryId to the quantified value v."
+msgstr "gmeow:cdiCons 存在量词下的原子：受守卫的主体与被量化的值 v 处于 gmeow:dictionaryId 关系。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumUnpinnedStoreDictionary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure raised when a CONSUMER's runtime store — agent memory, the conjecture library, the candidate library — must be primed with a shipped dictionary the loaded gmeow.gts pins no in-band bytes for. The bundle is the dictionary's distribution channel: it pins every declared dictionary in its segment header precisely so a consumer writes the exact bytes the build trained, never a re-derivation that could differ under the same id and never an out-of-band artifact a wheel-mode install would not have. HARD FAIL: there is no weaker unprimed store to fall back to, because the store's OWN header is what makes it decodable, and writing it unprimed would silently discard the density the dictionary exists to provide. It is a READ-SIDE failure of the shipped artifact, which is what distinguishes it from gmeow:MediumUndeclaredDictionary (an authoring-side omission — a rep or envelope that never wrote its contract down) and from gmeow:MediumUnknownDictionary (a declaration that resolves to no registered gmeow:CompressionDictionary): here the declaration is fine and the BUNDLE is short."
+msgstr "当消费者的运行时存储——智能体记忆、猜想库、候选库——必须由已发布字典预置，而已加载的 gmeow.gts 没有为该字典固定任何带内字节时，所引发的失败。包就是字典的分发通道：它把每个已声明字典固定在其段头中，正是为了让消费者写入构建所训练出的确切字节，而不是可能在同一标识下有所不同的重新推导，也不是轮式安装本来不会有的带外制品。硬性失败：不存在可以回退的更弱的未预置存储，因为正是存储自身的头部使其可解码，而以未预置方式写入将悄悄丢弃字典本应提供的密度。它是已发布制品的读取侧失败，这使它区别于 gmeow:MediumUndeclaredDictionary（编写侧遗漏——从未写下契约的表示或信封）和 gmeow:MediumUnknownDictionary（解析不到任何已注册 gmeow:CompressionDictionary 的声明）：这里的声明没有问题，而是包不完整。"
+
+msgctxt "https://blackcatinformatics.ca/logic/MediumReaderCapabilityConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:Medium whose gmeow:mediumCodec is the non-baseline gmeow:codecZstdRsyncable names at least one gmeow:requiresReaderCapability. Raising the reader contract is a declared property of the deliverable (Principle 13), never a discovery a consumer makes mid-decode."
+msgstr "一个封闭世界完整性约束：其 gmeow:mediumCodec 为非基础的 gmeow:codecZstdRsyncable 的 gmeow:Medium 至少指名一个 gmeow:requiresReaderCapability。提高读取契约是交付物已声明的属性（原则 13），绝非消费者在解码途中才发现的事。"
+
+msgctxt "https://blackcatinformatics.ca/logic/MediumMandatedFrameProfileConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:Medium whose gmeow:mediumCodec is the mandated gmeow:codecZstdRsyncable must declare its gmeow:mediumZstdLevel. The mandated authorship profile is the PAIR (transform, level) — a medium naming the transform while leaving its level unstated claims conformance to a profile it does not pin, and the wire audit reading the emitted catalog cannot distinguish the mandated level from any other. HARD FAIL: the transform contract is a distribution invariant, never a preference."
+msgstr "一个封闭世界完整性约束：其 gmeow:mediumCodec 为强制的 gmeow:codecZstdRsyncable 的 gmeow:Medium 必须声明其 gmeow:mediumZstdLevel。强制的编写轮廓是二元组（变换，级别）——只命名变换而不说明级别的介质声称符合一个它并未固定的轮廓，而读取已发出目录的线格式审计无法把强制级别与其他任何级别区分开。硬性失败：变换契约是分发不变式，绝非偏好。"
+
+msgctxt "https://blackcatinformatics.ca/logic/MediumEnvelopeDictionaryConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:MediumEnvelope whose gmeow:envelopeMedium is the dictionary-declaring gmeow:mediumProfileDistL12 names a gmeow:envelopeDictionary. An undeclared dictionary is undiscoverable, so the payload is permanently undecodable even though its bytes are intact. It is deliberately GUARDED rather than unconditional: gmeow:mediumProfileBaselineL12 declares an empty gmeow:mediumDictionary set, and under that medium naming NO dictionary is the selection, not an omission."
+msgstr "一个封闭世界完整性约束：其 gmeow:envelopeMedium 为声明字典的 gmeow:mediumProfileDistL12 的 gmeow:MediumEnvelope 至少指名一个 gmeow:envelopeDictionary。未声明的字典是不可发现的，因此即使载荷字节完好，该载荷也永远无法解码。它是刻意有条件的而非无条件的：gmeow:mediumProfileBaselineL12 声明空的 gmeow:mediumDictionary 集合，在该介质下不指名任何字典正是其选择，而非遗漏。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PayloadSchemaDictionaryConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:PayloadSchema whose gmeow:payloadSchemaMedium is the dictionary-declaring gmeow:mediumProfileDistL12 names a gmeow:payloadSchemaDictionary. Under gmeow:mediumSourcePerRep each registered schema selects its own dictionary from the medium's declared bound, so a rep with no selection would leave that choice to the encoder — the silent per-call decision the medium axis removes. A schema assigned the dictionary-less gmeow:mediumProfileBaselineL12 is untouched: naming none IS its selection."
+msgstr "一个封闭世界完整性约束：其 gmeow:payloadSchemaMedium 为声明字典的 gmeow:mediumProfileDistL12 的 gmeow:PayloadSchema 指名一个 gmeow:payloadSchemaDictionary。在 gmeow:mediumSourcePerRep 下，每个已注册模式都从介质声明的边界中选择自己的字典，因此没有选择的表示会把该选择留给编码器——即介质轴所消除的逐次调用决定。分配到无字典 gmeow:mediumProfileBaselineL12 的模式不受影响：不指名任何字典正是其选择。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopeDictionaryRangeClosure|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The property-global closed-world authority reading gmeow:envelopeDictionary's rdfs:range gmeow:CompressionDictionary as a validation obligation: every dictionary an envelope names is a REGISTERED gmeow:CompressionDictionary, not merely inferable as one — an unregistered dictionary is gmeow:MediumUnknownDictionary, a hard fail."
+msgstr "对 gmeow:envelopeDictionary 的全局封闭世界权威读解，其 rdfs:range gmeow:CompressionDictionary 成为验证义务：信封所指名的每个字典都是已注册的 gmeow:CompressionDictionary，而不仅仅是可推断为之；未注册的字典即 gmeow:MediumUnknownDictionary，是硬性失败。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopeSchemaRangeClosure|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The property-global closed-world authority reading gmeow:envelopeSchema's rdfs:range gmeow:PayloadSchema as a validation obligation: every payload rep an envelope names is a REGISTERED gmeow:PayloadSchema — an unregistered rep is gmeow:MediumUnknownSchema, a hard fail rather than an unclassified blob."
+msgstr "对 gmeow:envelopeSchema 的全局封闭世界权威读解，其 rdfs:range gmeow:PayloadSchema 成为验证义务：信封所指名的每个载荷表示都是已注册的 gmeow:PayloadSchema — 未注册的表示即 gmeow:MediumUnknownSchema，是硬性失败，而不是未分类的 blob。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumCorrespondenceRangeClosure|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The property-global closed-world authority reading gmeow:mediumCorrespondence's rdfs:range logic:Correspondence as a validation obligation: the losslessness judgment a medium points at is a declared logic:Correspondence, never an untyped node standing in for one — which is what keeps the round-trip claim a judged, dischargeable crossing instead of a flag."
+msgstr "对 gmeow:mediumCorrespondence 的全局封闭世界权威读解，其 rdfs:range logic:Correspondence 成为验证义务：介质所指向的无损判断是已声明的 logic:Correspondence，绝不是代替它的无类型节点——这使往返主张保持为可判定、可证明的跨越，而不是一个标记。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/trainsOverCorpusRangeClosure|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The property-global closed-world authority reading gmeow:trainsOverCorpus's rdfs:range gmeow:DictionaryCorpus as a validation obligation: the corpus a dictionary trains over is a declared gmeow:DictionaryCorpus, so the bundle-internal guarantee is stated somewhere a validator can reach."
+msgstr "对 gmeow:trainsOverCorpus 的全局封闭世界权威读解，其 rdfs:range gmeow:DictionaryCorpus 成为验证义务：字典所训练的语料是已声明的 gmeow:DictionaryCorpus，使包内部的保证陈述在验证器可以触及的地方。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaMediumRangeClosure|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The property-global closed-world authority reading gmeow:payloadSchemaMedium's rdfs:range gmeow:Medium as a validation obligation: the medium a registered payload rep is assigned is a DECLARED gmeow:Medium, never an untyped node standing in for one — an unresolvable assignment leaves the rep's round-trip law unstated, which is exactly the silent per-call decision the medium axis exists to remove."
+msgstr "对 gmeow:payloadSchemaMedium 的全局封闭世界权威读解，其 rdfs:range gmeow:Medium 成为验证义务：分配给已注册载荷表示的介质是已声明的 gmeow:Medium，绝非代替它的无类型节点——不可解析的分配会使该表示的往返法则未被声明，这正是介质轴存在要消除的逐次调用决定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaDictionaryRangeClosure|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The property-global closed-world authority reading gmeow:payloadSchemaDictionary's rdfs:range gmeow:CompressionDictionary as a validation obligation: the dictionary a registered payload rep selects is a REGISTERED gmeow:CompressionDictionary — an unregistered one is gmeow:MediumUnknownDictionary, a hard fail, never a fallback to a dictionary-less encode."
+msgstr "对 gmeow:payloadSchemaDictionary 的全局封闭世界权威读解，其 rdfs:range gmeow:CompressionDictionary 成为验证义务：已注册的载荷表示所选的字典是已注册的 gmeow:CompressionDictionary——未注册的字典即 gmeow:MediumUnknownDictionary，是硬性失败，绝不回退到无字典编码。"
+
+msgctxt "https://blackcatinformatics.ca/logic/DictionaryCorpusSelectorConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: every gmeow:DictionaryCorpus declares at least one selector — a blob rep, a named graph, a path prefix, or a stage product. A corpus with no selector leaves its dictionary's training set undefined, so neither the reviewer nor the bundle-internal check has anything to read."
+msgstr "一个封闭世界完整性约束：每个 gmeow:DictionaryCorpus 至少声明一个选择器——一个 blob 表示、一个命名图、一个路径前缀或一个阶段产物。没有选择器的语料使其字典的训练集未定义，因此审阅者和包内部检查都无从读取。"
+
+msgctxt "https://blackcatinformatics.ca/logic/MediumDictionaryResolutionConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: every dictionary a gmeow:MediumEnvelope declares resolves to a registered gmeow:CompressionDictionary. HARD FAIL — an unresolvable dictionary makes the payload undecodable, and decoding it unprimed would yield corrupt output rather than degraded output, so there is no fallback."
+msgstr "一个封闭世界完整性约束：每个 gmeow:MediumEnvelope 声明的字典都解析为已注册的 gmeow:CompressionDictionary。硬性失败——无法解析的字典使载荷不可解码，而以未预置方式解码会得到损坏的输出而非降级的输出，因此不存在回退。"
+
+msgctxt "https://blackcatinformatics.ca/logic/MediumSchemaMediumFunctionalityConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: no two gmeow:MediumEnvelope records over the SAME gmeow:PayloadSchema may name different media. The rep-to-medium map is a function — 'which medium applies to this rep' must be derivable from the declaration, not decided per call."
+msgstr "一个封闭世界完整性约束：针对同一个 gmeow:PayloadSchema 的两条 gmeow:MediumEnvelope 记录不能指名不同的介质。表示到介质的映射是一个函数——“哪种介质适用于此表示”必须能从声明中推导出来，而不是逐次调用决定。"
+
+msgctxt "https://blackcatinformatics.ca/logic/MediumCorpusIdentityAgreementConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: no two gmeow:CompressionDictionaryRealization records of the SAME gmeow:CompressionDictionary may carry different gmeow:measuredCorpusDigest values. A dictionary's shipped bytes are a function of one corpus resolution, so two identities for one definition means at least one of them describes material those bytes did not come from — and the committed sweep evidence is compared against exactly that literal."
+msgstr "一个封闭世界完整性约束：同一个 gmeow:CompressionDictionary 的两条 gmeow:CompressionDictionaryRealization 记录不能带有不同的 gmeow:measuredCorpusDigest 值。字典的已发布字节是单次语料解析的函数，因此同一定义的两个标识意味着其中至少一个描述的材料并非这些字节的来源——而已提交的扫描证据正是与这一字面量做比较的。"
+
+msgctxt "https://blackcatinformatics.ca/logic/MediumDictionaryRetentionConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: every gmeow:CompressionDictionaryRealization's gmeow:dictionaryVersion is still declared by the gmeow:CompressionDictionary it gmeow:realizesDictionary. A version present in an emitted realization but absent from its authored definition has been RETIRED underneath shipped artifacts, and every payload primed with it is now undecodable."
+msgstr "一个封闭世界完整性约束：每个 gmeow:CompressionDictionaryRealization 的 gmeow:dictionaryVersion 仍由其 gmeow:realizesDictionary 所指的 gmeow:CompressionDictionary 声明。出现在已发出实现中、却不在其编写定义里的版本，已在已发布制品之下被退役，而以它预置的每个载荷现已无法解码。"
