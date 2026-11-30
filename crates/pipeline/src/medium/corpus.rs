@@ -352,11 +352,12 @@ fn require_exclusions_to_remove_material(
         };
         let on_disk = !exclusion.starts_with("generated/") && {
             let path = sources.root.join(exclusion);
-            if exclusion.ends_with('/') {
+            let kind_matches = if exclusion.ends_with('/') {
                 path.is_dir()
             } else {
                 path.is_file()
-            }
+            };
+            kind_matches && contributes_authored_material(&path)
         };
         if !(in_memory || on_disk || upstream()?) {
             return Err(invalid_declaration(format!(
@@ -368,6 +369,24 @@ fn require_exclusions_to_remove_material(
         }
     }
     Ok(())
+}
+
+/// Whether the authored tree at `path` holds material the corpus walk admits: a
+/// non-empty regular file, or a directory containing one. The walk
+/// ([`collect_authored_files`]) never admits a symlink or an empty file, so an
+/// exclusion naming only those removes nothing.
+fn contributes_authored_material(path: &Path) -> bool {
+    if path.is_symlink() {
+        return false;
+    }
+    if path.is_file() {
+        return path.metadata().is_ok_and(|metadata| metadata.len() > 0);
+    }
+    std::fs::read_dir(path).is_ok_and(|entries| {
+        entries
+            .filter_map(Result::ok)
+            .any(|entry| contributes_authored_material(&entry.path()))
+    })
 }
 
 /// Whether a logical path is removed by one of a corpus's declared exclusions. An

@@ -50,8 +50,11 @@
 //! A corpus is a SELECTOR, so an archive that gains or loses a member moves the corpus
 //! without moving the table. Every row therefore carries `corpus_digest`, the identity
 //! of the whole resolution the grid was searched over, and [`grade_dictionary`]
-//! compares it with the corpus this build resolved. The table grades a build only when
-//! the two are equal. A RELEASE build refuses a mismatch (`gmeow:MediumCorpusDrift`),
+//! compares it with the corpus this build resolved. The declared-point check runs on
+//! every build whether or not the two are equal, so a stale table still refuses a
+//! declared cell that is absent from its grid, above the near-tie margin of its
+//! winner, or not below the no-dictionary baseline. The corpus comparison decides only
+//! whether the evidence is current. A RELEASE build refuses a mismatch (`gmeow:MediumCorpusDrift`),
 //! because a release must ship dictionaries chosen by measurements of their own
 //! material. An ordinary build trains at the declared point, warns, and records both
 //! digests on the shipped realization (`gmeow:evidenceCorpusDigest`,

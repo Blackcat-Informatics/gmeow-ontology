@@ -849,7 +849,8 @@ pub fn per_graph_axiom_hashes<D: purrdf::DatasetView<ReadError = std::convert::I
             }
         }
         spans.sort_unstable_by(|a, b| text[a.0..a.1].cmp(&text[b.0..b.1]));
-        let mut joined = String::with_capacity(text.len());
+        // The spans tile `text`, and the join adds one newline between neighbours.
+        let mut joined = String::with_capacity(text.len() + spans.len().saturating_sub(1));
         for (index, &(start, end)) in spans.iter().enumerate() {
             if index != 0 {
                 joined.push('\n');

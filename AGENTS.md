@@ -320,6 +320,11 @@ says a gate enforces something. A false claim in help text or a comment is itsel
 * `SYNC_OUTPUTS` selects the scope: `generated` (default: the bundle and the `generated/` tree),
   `docs`, or `all` (adds runtime projections such as JSON-LD, YAML-LD and OKF). Narrowing the scope
   never weakens the selected profile's gates. `SYNC_VERBOSE=1` streams stages.
+* `SYNC_PROFILE` selects the build profile (`ordinary` by default, `release` in the release
+  targets). It changes one gate: a release refuses committed dictionary sweep evidence measured
+  over a corpus other than the one it resolved, where an ordinary build warns and records the
+  stale evidence. The declared-point check runs under both. Details: the build-profile section of
+  [docs/GATE-AND-PIPELINE.md](./docs/GATE-AND-PIPELINE.md).
 * Update mode writes only changed files and removes stale owned outputs; check mode renders and
   validates without touching files. CI uses check mode, so it fails on drift.
 * A clean manifest makes a warm run skip the pipeline. The pipeline uses every CPU unless

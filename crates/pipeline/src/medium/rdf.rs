@@ -523,6 +523,18 @@ pub enum EvidenceRequirement {
     RequireRecords,
 }
 
+/// The value of an `xsd:boolean` lexical form: `true` and `1` are true, `false` and `0`
+/// are false, and anything else is not a boolean. Both evidence readers use it, so a
+/// stale flag means the same thing to the tolerant and the strict form.
+#[must_use]
+fn xsd_boolean(lexical: &str) -> Option<bool> {
+    match lexical {
+        "true" | "1" => Some(true),
+        "false" | "0" => Some(false),
+        _ => None,
+    }
+}
+
 /// Describe every realization the bundle itself flags `gmeow:evidenceCorpusStale true`,
 /// read tolerantly (only the flag and the two digests, as recorded) so a bundle that
 /// predates part of the record shape is never misread as stale.
@@ -544,7 +556,9 @@ fn positively_stale(dataset: &purrdf::RdfDataset) -> Vec<String> {
     let mut stale: Vec<String> = quads
         .iter()
         .filter(|q| q.predicate == gm("evidenceCorpusStale"))
-        .filter(|q| matches!(&q.object, T::Literal(l) if l.lexical_form == "true"))
+        .filter(
+            |q| matches!(&q.object, T::Literal(l) if xsd_boolean(&l.lexical_form) == Some(true)),
+        )
         .map(|q| {
             let dictionary = quads
                 .iter()
@@ -724,14 +738,10 @@ pub fn realizations(
             zstd_dictionary_id: u32::try_from(number("zstdDictionaryId")?).unwrap_or(u32::MAX),
         };
         let stale = required(literal_of("evidenceCorpusStale"), "evidenceCorpusStale")?;
-        let stale = match stale.as_str() {
-            "true" => true,
-            "false" => false,
-            other => {
-                return Err(super::invalid_declaration(format!(
-                    "<{subject}> gmeow:evidenceCorpusStale {other:?} is not an xsd:boolean"
-                )));
-            }
+        let Some(stale) = xsd_boolean(&stale) else {
+            return Err(super::invalid_declaration(format!(
+                "<{subject}> gmeow:evidenceCorpusStale {stale:?} is not an xsd:boolean"
+            )));
         };
         if stale != realization.evidence_stale() {
             return Err(super::invalid_declaration(format!(

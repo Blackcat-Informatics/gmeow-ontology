@@ -172,8 +172,9 @@ pub enum RunOutputScope {
 
 /// Which kind of build a run is: an ordinary build or a release.
 ///
-/// A release is selected EXPLICITLY by its caller (`gmeow-dev sync --profile release`,
-/// which the `release` and `full-release` Make targets pass), never inferred from an
+/// A release is selected EXPLICITLY by its caller (`gmeow-dev sync --profile release`
+/// through `SYNC_PROFILE=release` in the `release` and `full-release` Make targets,
+/// and `gmeow-dev compile-gts --profile release` in `release-sign-gts`), never inferred from an
 /// output scope, a mode, or the environment. It changes one behaviour today: a
 /// release refuses committed dictionary sweep evidence measured over a corpus other
 /// than the one the build resolved ([`crate::medium::sweep::grade_dictionary`]), where
