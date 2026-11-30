@@ -7967,3 +7967,291 @@ msgstr "gmeow:GmnTrainingExample 的往返结论——当且仅当对候选的 G
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictTypechecked|skos:definition"
 msgid "The typecheck verdict of a gmeow:GmnTrainingExample — true iff the decoded candidate typechecked against the ontology's constraints. Domain gmeow:GmnTrainingExample, range a boolean literal. One of the five acceptance verdicts; true on every kept pair (a type error is a gmeow:GmnRejectedCandidate)."
 msgstr "gmeow:GmnTrainingExample 的类型检查结论——当且仅当解码后的候选依据本体的约束通过类型检查时为真。定义域为 gmeow:GmnTrainingExample，值域为布尔字面量。五项验收结论之一；在每个被保留的训练对上为真（类型错误则成为 gmeow:GmnRejectedCandidate）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictProofObligation|skos:definition"
+msgid "The proof-obligation verdict of a gmeow:GmnTrainingExample — true iff the candidate's Curry–Howard proof obligation was discharged by a checked derivation. Domain gmeow:GmnTrainingExample, range a boolean literal. One of the five acceptance verdicts; true on every kept pair, and the discharged derivation it certifies is named through gmeow:gmnTrainingProofDerivation."
+msgstr "gmeow:GmnTrainingExample 的证明义务判定：当且仅当该候选的 Curry–Howard 证明义务已由经检查的推导履行时为真。定义域为 gmeow:GmnTrainingExample，值域为布尔字面量。五项接受判定之一；对每个保留的配对皆为真，其所证明的已履行推导通过 gmeow:gmnTrainingProofDerivation 指明。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictRingClean|skos:definition"
+msgid "The ring-clean verdict of a gmeow:GmnTrainingExample — true iff the candidate carries no security-ring leak (no unclassified or out-of-ring content that would trip lang:GmnRingLeak). Domain gmeow:GmnTrainingExample, range a boolean literal. One of the five acceptance verdicts; true on every kept pair (a ring leak is a gmeow:GmnRejectedCandidate)."
+msgstr "gmeow:GmnTrainingExample 的环洁净判定：当且仅当该候选不含安全环泄漏（没有会触发 lang:GmnRingLeak 的未分类或环外内容）时为真。定义域为 gmeow:GmnTrainingExample，值域为布尔字面量。五项接受判定之一；对每个保留的配对皆为真（环泄漏属于 gmeow:GmnRejectedCandidate）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTrainingProofDerivation|skos:definition"
+msgid "Relates a gmeow:GmnTrainingExample to the checked Curry–Howard derivation that discharged its proof obligation. Domain gmeow:GmnTrainingExample, range a derivation individual (stated in prose). Exactly one per kept pair: the derivation is the evidence backing gmeow:gmnVerdictProofObligation, so a training example is never merely asserted verified but carries the derivation that verified it."
+msgstr "将 gmeow:GmnTrainingExample 关联到履行其证明义务的、经检查的 Curry–Howard 推导。定义域为 gmeow:GmnTrainingExample，值域为推导个体（行文中说明）。每个保留的配对恰有一个：该推导是 gmeow:gmnVerdictProofObligation 的依据，因此训练样例绝不仅是被断言为已验证，而是带有验证它的推导。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRejectionReason|skos:definition"
+msgid "Relates a gmeow:GmnRejectedCandidate to the typed lang: failure class it triggered — the named cause of the drop (e.g. lang:GmnRingLeak). Domain gmeow:GmnRejectedCandidate, range a lang: failure class (stated in prose). Exactly one per rejection: the typed reason is what makes the drop auditable rather than a silent discard, the twin of gmeow:gmnRejectionStage's WHERE with the failure class's WHY."
+msgstr "将 gmeow:GmnRejectedCandidate 关联到其触发的、带类型的 lang: 失败类——丢弃的具名原因（例如 lang:GmnRingLeak）。定义域为 gmeow:GmnRejectedCandidate，值域为 lang: 失败类（行文中说明）。每次拒绝恰有一个：带类型的原因使丢弃可审计，而非悄然舍弃，它与失败类的“为何”共同补足 gmeow:gmnRejectionStage 的“何处”。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteTerm|skos:definition"
+msgid "The version-STABLE GMEOW term (the operator's lang:denotationTarget — a class, property, or individual IRI) one migration rewrite re-surfaces. Functional: exactly one term per rewrite. Domain gmeow:GmnMigrationRewrite, range any GMEOW term (stated in prose, deliberately unconstrained — an operator may denote a logic, math, or core term). The term is the identity anchor the executor matches a source occurrence against, precisely because the term survives the migration even when its glyph or precedence does not."
+msgstr "一次迁移重写所重新呈现的、跨版本稳定的 GMEOW 术语（该算符的 lang:denotationTarget——类、属性或个体的 IRI）。函数性：每次重写恰有一个术语。定义域为 gmeow:GmnMigrationRewrite，值域为任意 GMEOW 术语（行文中说明，有意不加约束——算符可指称 logic、math 或 core 术语）。该术语是执行器用来匹配源出现的身份锚点，正因为即使其字形或优先级不能留存，术语本身也能在迁移中留存。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteFromGlyph|skos:definition"
+msgid "The source-major glyph spelling of the operator a migration rewrite re-surfaces — the token the executor finds in the stored source-version GMN document. Functional: exactly one source glyph per rewrite. Domain gmeow:GmnMigrationRewrite, range xsd:string or xsd:token. A rewrite is a glyph RENAME exactly when this differs from gmeow:gmnRewriteToGlyph."
+msgstr "一次迁移重写所重新呈现的算符在源主版本中的字形写法——执行器在已存储的源版本 GMN 文档中查找的词元。函数性：每次重写恰有一个源字形。定义域为 gmeow:GmnMigrationRewrite，值域为 xsd:string 或 xsd:token。当且仅当该值不同于 gmeow:gmnRewriteToGlyph 时，重写才是字形重命名。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteToGlyph|skos:definition"
+msgid "The target-major glyph spelling of the operator a migration rewrite re-surfaces — the token the executor writes in place of gmeow:gmnRewriteFromGlyph when re-emitting the document at the target version. Functional: exactly one target glyph per rewrite. Domain gmeow:GmnMigrationRewrite, range xsd:string or xsd:token. A rewrite is a glyph RENAME exactly when this differs from gmeow:gmnRewriteFromGlyph."
+msgstr "一次迁移重写所重新呈现的算符在目标主版本中的字形写法——执行器在目标版本重新输出文档时，用以取代 gmeow:gmnRewriteFromGlyph 的词元。函数性：每次重写恰有一个目标字形。定义域为 gmeow:GmnMigrationRewrite，值域为 xsd:string 或 xsd:token。当且仅当该值不同于 gmeow:gmnRewriteFromGlyph 时，重写才是字形重命名。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteFromPrecedence|skos:definition"
+msgid "The source-major binding strength (gmeow:gmnPrecedence value) of the operator a migration rewrite re-surfaces. Functional (at most one) per rewrite; omitted when the operator's binding strength is unchanged and only its glyph is renamed. Domain gmeow:GmnMigrationRewrite, range xsd:integer. A rewrite is a precedence CHANGE exactly when this is present and differs from gmeow:gmnRewriteToPrecedence; carried alongside the glyph legs so one rewrite record captures the operator's whole cross-version surface delta."
+msgstr "一次迁移重写所重新呈现的算符在源主版本中的结合强度（gmeow:gmnPrecedence 的取值）。每次重写函数性（至多一个）；当算符的结合强度不变、仅字形被重命名时省略。定义域为 gmeow:GmnMigrationRewrite，值域为 xsd:integer。当且仅当该值存在且不同于 gmeow:gmnRewriteToPrecedence 时，重写才是优先级变更；它与字形两端并列携带，使一条重写记录即可涵盖该算符跨版本的全部表面差异。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteToPrecedence|skos:definition"
+msgid "The target-major binding strength (gmeow:gmnPrecedence value) of the operator a migration rewrite re-surfaces — the strength the re-emitted document parses under at the target version. Functional (at most one) per rewrite; omitted when only the glyph is renamed. Domain gmeow:GmnMigrationRewrite, range xsd:integer. A rewrite is a precedence CHANGE exactly when this is present and differs from gmeow:gmnRewriteFromPrecedence."
+msgstr "一次迁移重写所重新呈现的算符在目标主版本中的结合强度（gmeow:gmnPrecedence 的取值）——重新输出的文档在目标版本下据以解析的强度。每次重写函数性（至多一个）；仅字形被重命名时省略。定义域为 gmeow:GmnMigrationRewrite，值域为 xsd:integer。当且仅当该值存在且不同于 gmeow:gmnRewriteFromPrecedence 时，重写才是优先级变更。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVersionDefinesOperator|skos:definition"
+msgid "Relates a GMN dialect major (the version entity a gmeow:gmnMigratesFrom / gmeow:gmnMigratesTo edge points at) to a version-STABLE operator term the major defines NATIVELY — a class, property, or individual IRI (an operator's lang:denotationTarget, the same anchor gmeow:gmnRewriteTerm uses). Domain the dialect version entity, range any GMEOW term (stated in prose, deliberately unconstrained). This is the graph-native operator inventory the migration executor reads for the target major: a source operator absent from the target major's inventory with NO covering gmeow:GmnMigrationRewrite is the lang:GmnUnbridgedGlyphDrop hard fail, and a source operator present here with no rewrite SURVIVES the crossing unchanged. Authored, never a Rust constant."
+msgstr "将 GMN 方言的一个主版本（gmeow:gmnMigratesFrom / gmeow:gmnMigratesTo 边所指向的版本实体）关联到该主版本原生定义的、跨版本稳定的算符术语——类、属性或个体的 IRI（算符的 lang:denotationTarget，与 gmeow:gmnRewriteTerm 所用的锚点相同）。定义域为方言版本实体，值域为任意 GMEOW 术语（行文中说明，有意不加约束）。这是迁移执行器为目标主版本读取的图原生算符清单：源算符若不在目标主版本的清单中，且没有覆盖它的 gmeow:GmnMigrationRewrite，即为 lang:GmnUnbridgedGlyphDrop 硬性失败；而此处存在、却没有重写的源算符则在跨越中原样留存。由人工撰写，绝非 Rust 常量。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnAcceptWindow|skos:definition"
+msgid "The acceptance window of the GMN dialect lineage: how many prior majors a conforming reader accepts via migration, counted behind the current major. Domain the dialect's gmeow:VersionSet, range xsd:integer (stated in prose). A value of 1 means the reader accepts the current major plus one prior — current + N−1 in general — with every accepted prior entering only through a judged migration crossing, never through silent tolerance."
+msgstr "GMN 方言谱系的接受窗口：合规读取器通过迁移接受多少个此前的主版本，自当前主版本向前计数。定义域为该方言的 gmeow:VersionSet，值域为 xsd:integer（行文中说明）。取值 1 表示读取器接受当前主版本再加一个此前版本——一般为当前版本加 N−1 个——每个被接受的此前版本都只能经由经过判定的迁移跨越进入，绝不经由悄然容忍。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDeclaredRate|skos:definition"
+msgid "Relates the GMN codebook to the declared expected rate of the code — a math:Quantity whose dimension is math:dimensionless (tokens per statement is a count ratio). Domain gmeow:GmnCodebook, range math:Quantity (stated in prose). The rate is declared, not measured: it is the design expectation the token metrics measure the realized encoding against, the coding-theoretic 'declared rate' of the codebook + rate + fidelity frame."
+msgstr "将 GMN 码本关联到该编码的声明预期码率——一个量纲为 math:dimensionless 的 math:Quantity（每条陈述的词元数是计数之比）。定义域为 gmeow:GmnCodebook，值域为 math:Quantity（行文中说明）。该码率是声明的而非测得的：它是词元度量据以衡量实际编码的设计预期，即编码理论中码本 + 码率 + 保真度框架的“声明码率”。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDeterminismClass|skos:definition"
+msgid "The parsing-determinism class a grammar declares — e.g. \"LL(1)\" — asserting that the grammar is deterministically decidable with the named lookahead and hence prefix-decodable: a reader always knows from the next token which production applies, so a GMN stream decodes incrementally without backtracking. Domain lang:Grammar, range a string literal (stated in prose). Minted here because the existing grammar facets (lang:grammarFormalism names the interchange formalism, not decidability) carry no determinism claim; the claim is checked by the grammar tooling against the grammar object's rules, never taken on faith from the literal."
+msgstr "语法所声明的解析确定性类——例如“LL(1)”——断言该语法在所指明的前瞻下可确定性地判定，因而可按前缀解码：读取器总能从下一个词元知道应用哪条产生式，故 GMN 流可增量解码而无需回溯。定义域为 lang:Grammar，值域为字符串字面量（行文中说明）。在此新设，是因为现有的语法分面（lang:grammarFormalism 指明的是交换形式体系，而非可判定性）不含确定性断言；该断言由语法工具对照语法对象的规则检验，绝不凭字面量轻信。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilClaim|skos:definition"
+msgid "The claim record role, opened by the sigil @c: the record carries an asserted claim. Sigils are record-initial only — @c anywhere but the first position of a record is ordinary content."
+msgstr "断言记录角色，由印记 @c 开启：该记录承载一项被断言的主张。印记仅在记录首位有效——@c 出现在记录首位以外的任何位置都是普通内容。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilEvidence|skos:definition"
+msgid "The evidence record role, opened by the sigil @e: the record carries evidence for or against a claim. Sigils are record-initial only — @e anywhere but the first position of a record is ordinary content."
+msgstr "证据记录角色，由印记 @e 开启：该记录承载支持或反对某项主张的证据。印记仅在记录首位有效——@e 出现在记录首位以外的任何位置都是普通内容。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilStandpoint|skos:definition"
+msgid "The standpoint record role, opened by the sigil @s: the record scopes claims to a vantage. Sigils are record-initial only — @s anywhere but the first position of a record is ordinary content."
+msgstr "立场记录角色，由印记 @s 开启：该记录将主张限定于某一视角。印记仅在记录首位有效——@s 出现在记录首位以外的任何位置都是普通内容。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilProcess|skos:definition"
+msgid "The process record role, opened by the sigil @p: the record carries an activity or process description. Sigils are record-initial only — @p anywhere but the first position of a record is ordinary content."
+msgstr "过程记录角色，由印记 @p 开启：该记录承载对某项活动或过程的描述。印记仅在记录首位有效——@p 出现在记录首位以外的任何位置都是普通内容。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilProof|skos:definition"
+msgid "The proof record role, opened by the sigil @π: the record carries a proof or derivation. Sigils are record-initial only — π anywhere but inside the record-initial sigil is ordinary content, so a proof record may freely mention π the constant."
+msgstr "证明记录角色，由印记 @π 开启：该记录承载一项证明或推导。印记仅在记录首位有效——π 出现在记录首位印记之外的任何位置都是普通内容，因此证明记录可以自由提及常数 π。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilDefeater|skos:definition"
+msgid "The defeater record role, opened by the sigil @d: the record carries a defeater of another record's claim. Sigils are record-initial only — @d anywhere but the first position of a record is ordinary content."
+msgstr "击败者记录角色，由印记 @d 开启：该记录承载对另一记录所述主张的击败者。印记仅在记录首位有效——@d 出现在记录首位以外的任何位置都是普通内容。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilModal|skos:definition"
+msgid "The modal record role, opened by the sigil @m: the record carries a modal qualification (necessity, possibility, obligation). Sigils are record-initial only — @m anywhere but the first position of a record is ordinary content."
+msgstr "模态记录角色，由印记 @m 开启：该记录承载一种模态限定（必然、可能、应然）。印记仅在记录首位有效——@m 出现在记录首位以外的任何位置都是普通内容。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilMath|skos:definition"
+msgid "The math record role, opened by the sigil @μ: the record carries mathematical content. Sigils are record-initial only, which rules the μ collision by construction: μ opens a math record only at position zero, and inside any record μ is an ordinary symbol (a measure, a mean) with its scoped reading pinned through gmeow:gmnSigilScope."
+msgstr "数学记录角色，由印记 @μ 开启：该记录承载数学内容。印记仅在记录首位有效，这从构造上排除了 μ 的冲突：μ 仅在零位置开启数学记录，而在任何记录内部 μ 都是普通符号（度量、均值），其限定作用域的读法由 gmeow:gmnSigilScope 固定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilLangAst|skos:definition"
+msgid "The lang-AST record role, opened by the sigil @λ: the record carries a lang: form-AST fragment. Sigils are record-initial only — λ anywhere but inside the record-initial sigil is ordinary content, so a record may freely mention λ the binder."
+msgstr "语言 AST 记录角色，由印记 @λ 开启：该记录承载一个 lang: 形式 AST 片段。印记仅在记录首位有效——λ 出现在记录首位印记之外的任何位置都是普通内容，因此记录可以自由提及作为约束子的 λ。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilLogic|skos:definition"
+msgid "The logic record role, opened by the sigil @ℒ: the record carries logic: content (a formula, a rule, a type). Sigils are record-initial only — ℒ anywhere but inside the record-initial sigil is ordinary content."
+msgstr "逻辑记录角色，由印记 @ℒ 开启：该记录承载 logic: 内容（公式、规则、类型）。印记仅在记录首位有效——ℒ 出现在记录首位印记之外的任何位置都是普通内容。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFixityPrefix|skos:definition"
+msgid "The prefix fixity: the operator is written before its operands."
+msgstr "前缀算符位置：算符写在其操作数之前。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFixityInfix|skos:definition"
+msgid "The infix fixity: the operator is written between its operands."
+msgstr "中缀算符位置：算符写在其操作数之间。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFixityPostfix|skos:definition"
+msgid "The postfix fixity: the operator is written after its operands."
+msgstr "后缀算符位置：算符写在其操作数之后。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFixityBracketing|skos:definition"
+msgid "The bracketing fixity: the operator is a paired open/close form written around its operands."
+msgstr "包围算符位置：算符是写在其操作数两侧的成对开/闭形式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionAdoptedGlyph|skos:definition"
+msgid "The disposition of a candidate whose Unicode rendering enters the executable scoped glyph registry through a lang:Denotation-to-lang:Grapheme binding."
+msgstr "其 Unicode 渲染通过 lang:Denotation 到 lang:Grapheme 的绑定进入可执行的限定作用域字形注册表的候选之处置。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionNamedKey|skos:definition"
+msgid "The disposition of a meaningful symbol proposal whose ASCII named key wins on measured token cost or Unicode safety; its form has a denotation but no executable grapheme binding."
+msgstr "有意义的符号提案之处置：其 ASCII 具名键在实测词元成本或 Unicode 安全性上胜出；其形式有指称，但没有可执行的字素绑定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionStructuredConstructor|skos:definition"
+msgid "The disposition used when a flat glyph cannot preserve arity, fixity, or another structural distinction and GMN therefore carries an explicit constructor rather than an ambiguous sign denotation."
+msgstr "当扁平字形无法保留元数、算符位置或其他结构区分时采用的处置，此时 GMN 携带显式构造子，而非含糊的符号指称。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionSemanticRejection|skos:definition"
+msgid "The disposition of a proposed symbol whose established meaning does not match the target term closely enough to denote it; the rejected proposal remains in the audit but receives no sign denotation."
+msgstr "所提符号之处置：其既定含义与目标术语的贴合度不足以指称它；被否决的提案保留在审计中，但不获得符号指称。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnBasisTokenCost|skos:definition"
+msgid "The decision basis saying the pinned cl100k_base BPE cost comparison between the Unicode candidate and ASCII fallback decides the disposition."
+msgstr "决策依据：固定的 cl100k_base BPE 对 Unicode 候选与 ASCII 回退所作的成本比较决定处置。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnBasisAmbiguity|skos:definition"
+msgid "The decision basis saying a flat rendering would collapse distinct arity, fixity, scope, or semantic readings, so structure rather than token count decides."
+msgstr "决策依据：扁平渲染会混淆不同的元数、算符位置、作用域或语义读法，因此由结构而非词元数决定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnBasisConfusability|skos:definition"
+msgid "The decision basis saying Unicode confusability, bidi/default-ignorable risk, or delimiter collision makes the proposed glyph unsafe even if short."
+msgstr "决策依据：Unicode 易混淆性、双向文本或默认可忽略字符的风险，或定界符冲突，使所提字形即使简短也不安全。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnBasisSemanticMismatch|skos:definition"
+msgid "The decision basis saying the proposed notation's established meaning does not denote the target term and must be rejected rather than weakened into an approximate alias."
+msgstr "决策依据：所提记法的既定含义并不指称目标术语，必须予以否决，而不是削弱为近似别名。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnLevelCore|skos:definition"
+msgid "The highest-dominance GMN ring level: content classified at core is permitted to flow to every other level. Dominates gmeow:gmnLevelTrusted and gmeow:gmnLevelRestricted (and itself, reflexively)."
+msgstr "支配性最高的 GMN 环级别：分类为 core 的内容可以流向其他所有级别。它支配 gmeow:gmnLevelTrusted 和 gmeow:gmnLevelRestricted（并自反地支配其自身）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnLevelTrusted|skos:definition"
+msgid "The middle GMN ring level: dominates gmeow:gmnLevelRestricted (and itself, reflexively), but is not dominated by it."
+msgstr "居中的 GMN 环级别：支配 gmeow:gmnLevelRestricted（并自反地支配其自身），但不被后者支配。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnLevelRestricted|skos:definition"
+msgid "The lowest-dominance GMN ring level: dominates only itself, reflexively."
+msgstr "支配性最低的 GMN 环级别：仅自反地支配其自身。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCompartmentNato|skos:definition"
+msgid "A NATO-eyes-only distribution compartment: content marked with this compartment is scoped to NATO-affiliated recipients regardless of its classification level."
+msgstr "仅限北约人员查阅的分发隔间：标有此隔间的内容，无论其分类级别如何，均限定于隶属北约的接收方。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCompartmentPartner|skos:definition"
+msgid "A named-partner distribution compartment: content marked with this compartment is scoped to a named external partner organization."
+msgstr "指名合作伙伴分发隔间：标有此隔间的内容限定于一个指名的外部合作伙伴组织。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCriterionHumanReviewed|skos:definition"
+msgid "The admission criterion that content has passed human review before serialization."
+msgstr "准入准则：内容在序列化之前已通过人工审核。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCriterionAutomatedUnreviewed|skos:definition"
+msgid "The exclusion criterion that content was produced by an automated process with no human review step."
+msgstr "排除准则：内容由自动化过程产生，没有人工审核环节。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingCore|skos:definition"
+msgid "The innermost GMN security ring: the strictest admission bar. Content admitted at core is permitted everywhere — it flows to the trusted and restricted rings through the DERIVED gmeow:gmnRingWithin order (its gmeow:gmnRingLevel dominates theirs, and its empty compartment set is contained in theirs)."
+msgstr "最内层的 GMN 安全环：准入门槛最严。在 core 获准的内容在任何地方都被允许——它通过派生的 gmeow:gmnRingWithin 序流向可信环和受限环（其 gmeow:gmnRingLevel 支配它们的级别，其空隔间集合包含于它们的隔间集合）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingTrusted|skos:definition"
+msgid "The middle GMN security ring: content admitted at trusted is permitted in the trusted and restricted rings, but never flows inward to core — the DERIVED gmeow:gmnRingWithin order does not hold core-ward because trusted's level does not dominate core's."
+msgstr "居中的 GMN 安全环：在 trusted 获准的内容在可信环和受限环中被允许，但绝不向内流向 core——派生的 gmeow:gmnRingWithin 序在朝向 core 的方向上不成立，因为 trusted 的级别并不支配 core 的级别。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingRestricted|skos:definition"
+msgid "The outermost GMN security ring: the loosest admission bar and the least flow. Content admitted only at restricted stays in the restricted ring — its level dominates nothing else, so the DERIVED gmeow:gmnRingWithin order gives it no outward edge."
+msgstr "最外层的 GMN 安全环：准入门槛最宽，流动最少。仅在 restricted 获准的内容停留在受限环中——其级别不支配任何其他级别，因此派生的 gmeow:gmnRingWithin 序不给它任何向外的边。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingNato|skos:definition"
+msgid "The compartmented-scope demonstrator ring: the SAME gmeow:gmnRingLevel as gmeow:gmnRingTrusted, but marked with the gmeow:gmnCompartmentNato and gmeow:gmnCompartmentPartner compartments — a distinct lattice point from gmeow:gmnRingTrusted even though the two share a level, demonstrating that scope/compartment is a genuine second axis (the NATO case: same level, different scope, different ring). NOT a member of gmeow:gmnRingPresetDefault."
+msgstr "带隔间作用域的演示环：与 gmeow:gmnRingTrusted 具有相同的 gmeow:gmnRingLevel，但标有 gmeow:gmnCompartmentNato 和 gmeow:gmnCompartmentPartner 隔间——尽管二者共享级别，它却是不同于 gmeow:gmnRingTrusted 的格点，说明作用域/隔间确是真正的第二个轴（北约情形：级别相同，作用域不同，环不同）。它不属于 gmeow:gmnRingPresetDefault。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingPresetDefault|skos:definition"
+msgid "The shipped default ring preset: groups the three original GMN security rings (core, trusted, restricted), now re-expressed with explicit (level, compartment) coordinates instead of a bare hand-chained edge. gmeow:gmnRingNato is a fourth, separately-shipped demonstrator, deliberately NOT a member of this preset."
+msgstr "随附的默认环预设：将最初的三个 GMN 安全环（core、trusted、restricted）归为一组，现以显式的（级别，隔间）坐标重新表达，取代光秃秃的手工链接边。gmeow:gmnRingNato 是单独随附的第四个演示环，有意不属于此预设。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ruleGmnRingCompartmentGap|skos:definition"
+msgid "Derives gmeow:gmnRingCompartmentGap(X, Y) whenever ring Y carries a gmeow:gmnRingCompartment that ring X lacks — the negation guard gmeow:ruleGmnRingWithinDerive tests to decide compartments(X) ⊇ compartments(Y). Positive Horn with one negatedBody atom; X ranges over every ring carrying a gmeow:gmnRingLevel (bound safely by a positive atom) so the guard fires correctly even when X carries no compartments of its own (the default-preset rings)."
+msgstr "每当环 Y 带有环 X 所缺的 gmeow:gmnRingCompartment 时，推导出 gmeow:gmnRingCompartmentGap(X, Y)——gmeow:ruleGmnRingWithinDerive 为判定 compartments(X) ⊇ compartments(Y) 所检验的否定守卫。这是带一个 negatedBody 原子的正 Horn 规则；X 取遍每个带 gmeow:gmnRingLevel 的环（由一个正原子安全绑定），因此即使 X 自身不带任何隔间（默认预设的各环），守卫也能正确触发。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ruleGmnRingWithinDerive|skos:definition"
+msgid "Derives gmeow:gmnRingWithin(X, Y) — X within Y — whenever X's gmeow:gmnRingLevel dominates Y's (gmeow:gmnRingLevelDominates, already reflexive-transitively closed on the level individuals) AND X carries no gmeow:gmnRingCompartmentGap toward Y (the negated guard gmeow:ruleGmnRingCompartmentGap computes — its absence is exactly compartments(X) ⊇ compartments(Y)). Positive Horn with one negatedBody atom; the byte teeth behind gmeow:gmnRingWithin's skos:definition claim that the ring order is computed, never hand-chained. Reflexive: since gmeow:gmnRingLevelDominates is reflexive on the levels and the ⊇ containment test is vacuously true against oneself, every ring is trivially within itself, exactly as a Denning ⊑ dominance order is standardly reflexive; the two-argument flow check (\"the content's ring equals the destination's ring, OR is gmeow:gmnRingWithin it\") already treats equality separately, so the reflexive fact adds no new admission case. No inequality guard is asserted here: the derived order is meant to be reflexive (a ring is trivially within itself), so an irreflexivity requirement is expressed only where it is actually load-bearing — the migration-equivalence competency question's own SPARQL FILTER(?x != ?y), not this rule."
+msgstr "每当 X 的 gmeow:gmnRingLevel 支配 Y 的级别（gmeow:gmnRingLevelDominates，已在级别个体上自反传递闭包），并且 X 不带指向 Y 的 gmeow:gmnRingCompartmentGap（由 gmeow:ruleGmnRingCompartmentGap 计算的被否定守卫——其不存在恰好就是 compartments(X) ⊇ compartments(Y)）时，推导出 gmeow:gmnRingWithin(X, Y)——X 在 Y 之内。这是带一个 negatedBody 原子的正 Horn 规则；它是 gmeow:gmnRingWithin 的 skos:definition 所称环序为计算所得、绝非手工链接这一断言背后的字节级依据。自反：由于 gmeow:gmnRingLevelDominates 在级别上自反，且 ⊇ 包含检验对自身空洞成立，每个环都平凡地在自身之内，正如 Denning ⊑ 支配序通常是自反的那样；双参数流检查（“内容所在环等于目的地所在环，或在其 gmeow:gmnRingWithin 之内”）本已将相等单独处理，故自反事实不增加新的准入情形。此处不断言不等守卫：所推导的序本就应自反（环平凡地在自身之内），因此只在真正起承重作用之处才表达反自反要求——即迁移等价能力问题自身的 SPARQL FILTER(?x != ?y)，而非此规则。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnNormalForm|skos:definition"
+msgid "GMN-0: the EXISTING narrow-waist normal form as a first-class sign system — the RDFC-1.0-canonically blank-node-labeled, content-sorted term-table normal form of the bundle (docs/gts-narrow-waist.md). This individual mints NO new canonical object: it names the normal form GMEOW already computes, so that the dialect stack's crossings can be judged against it. lang:gts and lang:nquads are encodings of this one normal form, never rival canons."
+msgstr "GMN-0：作为一等符号系统的现有窄腰范式——该包的、按 RDFC-1.0 规范标注空白节点并按内容排序的术语表范式（docs/gts-narrow-waist.md）。此个体不新增任何规范对象：它指明 GMEOW 已在计算的范式，以便方言栈的跨越可以对照它来判定。lang:gts 和 lang:nquads 是这同一范式的编码，绝非相互竞争的规范。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnModelNotation|skos:definition"
+msgid "GMN-1: the GMEOW Model Notation — the engineered, token-compact model surface, a first-class sign system of lang:formalLanguageKind in the written modality. Its records open with gmeow:GmnSigilRole sigils, its operators carry gmeow:gmnFixity and gmeow:gmnPrecedence, its glyphs live in gmeow:gmnScript under gmeow:gmnOrthography, and its grammar is gmeow:gmnGrammar. It is a codebook-witnessed, section-retracted view of the GMN-0 normal form — the crossing is judged on gmeow:gmnCorrNormalToGmn, never asserted flat."
+msgstr "GMN-1：GMEOW 模型记法——经过设计、词元紧凑的模型表面，是书面模态下 lang:formalLanguageKind 的一等符号系统。其记录以 gmeow:GmnSigilRole 印记开头，其算符带有 gmeow:gmnFixity 和 gmeow:gmnPrecedence，其字形存在于 gmeow:gmnOrthography 之下的 gmeow:gmnScript 中，其文法为 gmeow:gmnGrammar。它是 GMN-0 范式的一个由码本见证、按截面回缩的视图——该跨越依据 gmeow:gmnCorrNormalToGmn 判定，绝不平白断言。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCompacted|skos:definition"
+msgid "GMN-2: the compacted usage level of GMN-1 — a lang:LanguageVariety of gmeow:gmnModelNotation, NOT a third sign system. Compacted GMN is GMN-1 written under the compaction discipline: shorter records that are new provenance-linked claims about older claims (gmeow:GmnCompaction), each naming its sources through gmeow:gmnCompacts. The variety relation says exactly this: same notation, a usage level."
+msgstr "GMN-2：GMN-1 的压缩使用层级——gmeow:gmnModelNotation 的一个 lang:LanguageVariety，而不是第三个符号系统。压缩 GMN 是按压缩纪律书写的 GMN-1：更短的记录是关于较早主张的、带来源链接的新主张（gmeow:GmnCompaction），每条记录通过 gmeow:gmnCompacts 指明其来源。变体关系恰好表达这一点：记法相同，只是使用层级。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnScript|skos:definition"
+msgid "The GMN script: the codepoint-explicit glyph container of the notation — the lang:Script whose repertoire holds the GMN glyphs, each named codepoint-explicitly (the gmeow:gmnCodepoints projection). The glyph inventories themselves are authored as lang:Grapheme members of this script in their own work; this individual is the container their lang:inScript declarations ground in."
+msgstr "GMN 文字：该记法的码点显式字形容器——其字库收录 GMN 字形的 lang:Script，每个字形都以码点显式方式指明（gmeow:gmnCodepoints 投影）。字形清单本身在各自的工作中作为该文字的 lang:Grapheme 成员撰写；此个体是它们的 lang:inScript 声明所落地的容器。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnOrthography|skos:definition"
+msgid "The GMN orthography: the convention binding the GMN-1 notation to the GMN script — NFC Unicode normalization, the confusables blocklist (the UTS #39 skeleton rule anchored by gmeow:gmnConfusableWith), and the canonical-form norms a conforming GMN surface follows. Serves gmeow:gmnModelNotation through lang:orthographyFor and writes in gmeow:gmnScript through lang:usesScript."
+msgstr "GMN 正字法：将 GMN-1 记法与 GMN 文字相联结的约定——NFC Unicode 规范化、易混淆字符阻止清单（以 gmeow:gmnConfusableWith 为锚的 UTS #39 骨架规则），以及合规 GMN 表面所遵循的规范形式规范。它通过 lang:orthographyFor 服务于 gmeow:gmnModelNotation，并通过 lang:usesScript 以 gmeow:gmnScript 书写。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGrammar|skos:definition"
+msgid "The grammar of the GMN-1 notation, licensing the gmeow:gmnModelNotation sign system. grammars/gmn.ebnf is its authored structural template: the glyphToken production is a deterministic replacement seam whose right-hand side is rendered solely from the graph-derived executable glyph registry before the grammar is parsed or shipped, so the source file carries no duplicate glyph inventory. The realized grammar is LL(1) and hence prefix-decodable (gmeow:gmnDeterminismClass): a reader always knows from the next token which production applies, so a GMN stream decodes incrementally without backtracking."
+msgstr "GMN-1 记法的文法，为 gmeow:gmnModelNotation 符号系统提供许可。grammars/gmn.ebnf 是其人工撰写的结构模板：glyphToken 产生式是一个确定性的替换接缝，其右部在文法被解析或随附之前，仅由图派生的可执行字形注册表渲染而成，因此源文件不含重复的字形清单。所实现的文法为 LL(1)，因而可按前缀解码（gmeow:gmnDeterminismClass）：读取器总能从下一个词元知道应用哪条产生式，故 GMN 流可增量解码而无需回溯。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRateTokensPerStatement|skos:definition"
+msgid "The declared expected rate of the GMN code: 16 tokens per statement — a dimensionless math:Quantity (a count ratio), carried as the design expectation of the codebook. This is a DECLARED value, not a measurement: the token-metrics discipline measures realized encodings against this declared rate, and a sustained divergence is a design finding about the codebook, never a reason to silently edit the declaration."
+msgstr "GMN 编码的声明预期码率：每条陈述 16 个词元——一个无量纲的 math:Quantity（计数之比），作为码本的设计预期携带。这是声明值而非测量值：词元度量纪律以此声明码率衡量实际编码，持续偏离是关于码本的设计发现，绝不是悄然修改该声明的理由。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCodebookCurrent|skos:definition"
+msgid "The current GMN codebook: the coding-theoretic frame of the dialect, linking the GMN script and the ten record-initial sigil roles (through gmeow:references), pinning the alias-table and glyph-table versions, and declaring the expected rate of the code through gmeow:gmnDeclaredRate. A reader that holds this codebook holds everything needed to decode a conforming GMN document."
+msgstr "当前的 GMN 码本：该方言的编码理论框架，它（通过 gmeow:references）关联 GMN 文字与十个记录首位印记角色，固定别名表和字形表的版本，并通过 gmeow:gmnDeclaredRate 声明该编码的预期码率。持有此码本的读取器，便拥有解码合规 GMN 文档所需的一切。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2|skos:definition"
+msgid "Dictionary version 2 of the GMN alias table: the immutable predecessor of the current table, retaining the version-1 qualifier bindings and adding the measured `den`, `xl`, and `mb` named-key rulings. Documents pinned to `dict-v2` remain interpretable through this historical resource; the current codebook references its version-3 successor."
+msgstr "GMN 别名表的字典第 2 版：当前表的不可变前身，保留第 1 版的限定符绑定，并新增实测得出的 `den`、`xl` 和 `mb` 具名键裁定。固定于 `dict-v2` 的文档仍可通过这一历史资源解释；当前码本引用其第 3 版后继。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryEnvelope|skos:definition"
+msgid "The dict-v1 alias binding for gmeow:GmnEnvelope: the compact token genv."
+msgstr "gmeow:GmnEnvelope 的 dict-v1 别名绑定：紧凑词元 genv。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryCodebook|skos:definition"
+msgid "The dict-v1 alias binding for gmeow:GmnCodebook: the compact token gcb."
+msgstr "gmeow:GmnCodebook 的 dict-v1 别名绑定：紧凑词元 gcb。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2EntryDenotation|skos:definition"
+msgid "The version-2 named-key binding for lang:Denotation: `den`, adopted because the Unicode semantic brackets fragment into more pinned BPE tokens."
+msgstr "lang:Denotation 的第 2 版具名键绑定：`den`，之所以采用，是因为 Unicode 语义括号会碎裂成更多固定 BPE 词元。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2EntryTranslation|skos:definition"
+msgid "The version-2 named-key binding for lang:Translation: `xl`, adopted because the Unicode translation arrow fragments into more pinned BPE tokens."
+msgstr "lang:Translation 的第 2 版具名键绑定：`xl`，之所以采用，是因为 Unicode 翻译箭头会碎裂成更多固定 BPE 词元。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2EntryMorphemeBoundary|skos:definition"
+msgid "The version-2 named-key binding for lang:MorphemeBoundary: `mb`, kept distinct from the confusable hyphen, soft-hyphen, and mathematical-minus character family."
+msgstr "lang:MorphemeBoundary 的第 2 版具名键绑定：`mb`，与易混淆的连字符、软连字符和数学减号字符族保持区别。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2EntryMathDivision|skos:definition"
+msgid "The version-2 named-key binding for math:Division: `div`, cheaper than the fragmented division sign under the pinned BPE."
+msgstr "math:Division 的第 2 版具名键绑定：`div`，在固定 BPE 下比碎裂的除号更省。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2EntryLogicForall|skos:definition"
+msgid "The version-2 named-key binding for logic:forall: `fa`, cheaper than the fragmented universal-quantifier sign under the pinned BPE."
+msgstr "logic:forall 的第 2 版具名键绑定：`fa`，在固定 BPE 下比碎裂的全称量词符号更省。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2EntryLogicExists|skos:definition"
+msgid "The version-2 named-key binding for logic:exists: `ex`, cheaper than the fragmented existential-quantifier sign under the pinned BPE."
+msgstr "logic:exists 的第 2 版具名键绑定：`ex`，在固定 BPE 下比碎裂的存在量词符号更省。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2EntryLogicAnd|skos:definition"
+msgid "The version-2 named-key binding for logic:and: `and`, cheaper than the fragmented conjunction sign under the pinned BPE."
+msgstr "logic:and 的第 2 版具名键绑定：`and`，在固定 BPE 下比碎裂的合取符号更省。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2EntryLogicOr|skos:definition"
+msgid "The version-2 named-key binding for logic:or: `or`, cheaper than the fragmented disjunction sign under the pinned BPE."
+msgstr "logic:or 的第 2 版具名键绑定：`or`，在固定 BPE 下比碎裂的析取符号更省。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2EntryLogicIff|skos:definition"
+msgid "The version-2 named-key binding for logic:iff: `iff`, cheaper than the fragmented biconditional sign under the pinned BPE."
+msgstr "logic:iff 的第 2 版具名键绑定：`iff`，在固定 BPE 下比碎裂的双条件符号更省。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryModalNecessary|skos:definition"
+msgid "The dict-v1 alias binding for the standpoint slice's gmeow:modalForceNecessary (the □ alethic register a gmeow:claimModalForce may carry): the compact token nec, the GMN-1 `m` slot value for a claim settled in every admitted precisification."
+msgstr "立场切片的 gmeow:modalForceNecessary（gmeow:claimModalForce 可带的 □ 真势域）的 dict-v1 别名绑定：紧凑词元 nec，即 GMN-1 中对在每个被承认的精确化下都成立的主张所取的 `m` 槽值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryModalActual|skos:definition"
+msgid "The dict-v1 alias binding for the standpoint slice's gmeow:modalForceActual: the compact token act, the GMN-1 `m` slot value for a claim holding in the actual case."
+msgstr "立场切片的 gmeow:modalForceActual 的 dict-v1 别名绑定：紧凑词元 act，即 GMN-1 中对在现实情形下成立的主张所取的 `m` 槽值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryModalPossible|skos:definition"
+msgid "The dict-v1 alias binding for the standpoint slice's gmeow:modalForcePossible (the ◊ alethic register): the compact token poss, the GMN-1 `m` slot value for a claim holding in some admitted precisification."
+msgstr "立场切片的 gmeow:modalForcePossible（◊ 真势域）的 dict-v1 别名绑定：紧凑词元 poss，即 GMN-1 中对在某个被承认的精确化下成立的主张所取的 `m` 槽值。"

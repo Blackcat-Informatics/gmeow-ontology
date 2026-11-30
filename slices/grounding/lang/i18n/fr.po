@@ -7967,3 +7967,291 @@ msgstr "Le verdict d'aller-retour d'un gmeow:GmnTrainingExample — vrai si et s
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictTypechecked|skos:definition"
 msgid "The typecheck verdict of a gmeow:GmnTrainingExample — true iff the decoded candidate typechecked against the ontology's constraints. Domain gmeow:GmnTrainingExample, range a boolean literal. One of the five acceptance verdicts; true on every kept pair (a type error is a gmeow:GmnRejectedCandidate)."
 msgstr "Le verdict de typage d'un gmeow:GmnTrainingExample — vrai si et seulement si le candidat décodé a passé le typage selon les contraintes de l'ontologie. A pour domaine gmeow:GmnTrainingExample, pour codomaine un littéral booléen. L'un des cinq verdicts d'acceptation ; vrai sur chaque paire conservée (une erreur de type donne un gmeow:GmnRejectedCandidate)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictProofObligation|skos:definition"
+msgid "The proof-obligation verdict of a gmeow:GmnTrainingExample — true iff the candidate's Curry–Howard proof obligation was discharged by a checked derivation. Domain gmeow:GmnTrainingExample, range a boolean literal. One of the five acceptance verdicts; true on every kept pair, and the discharged derivation it certifies is named through gmeow:gmnTrainingProofDerivation."
+msgstr "Le verdict d'obligation de preuve d'un gmeow:GmnTrainingExample : vrai si et seulement si l'obligation de preuve de Curry–Howard du candidat a été déchargée par une dérivation vérifiée. Domaine gmeow:GmnTrainingExample, image un littéral booléen. L'un des cinq verdicts d'acceptation ; vrai pour chaque paire retenue, et la dérivation déchargée qu'il certifie est nommée via gmeow:gmnTrainingProofDerivation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictRingClean|skos:definition"
+msgid "The ring-clean verdict of a gmeow:GmnTrainingExample — true iff the candidate carries no security-ring leak (no unclassified or out-of-ring content that would trip lang:GmnRingLeak). Domain gmeow:GmnTrainingExample, range a boolean literal. One of the five acceptance verdicts; true on every kept pair (a ring leak is a gmeow:GmnRejectedCandidate)."
+msgstr "Le verdict d'anneau sans violation d'un gmeow:GmnTrainingExample : vrai si et seulement si le candidat ne comporte aucune fuite d'anneau de sécurité (aucun contenu non classifié ou hors anneau qui déclencherait lang:GmnRingLeak). Domaine gmeow:GmnTrainingExample, image un littéral booléen. L'un des cinq verdicts d'acceptation ; vrai pour chaque paire retenue (une fuite d'anneau est un gmeow:GmnRejectedCandidate)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTrainingProofDerivation|skos:definition"
+msgid "Relates a gmeow:GmnTrainingExample to the checked Curry–Howard derivation that discharged its proof obligation. Domain gmeow:GmnTrainingExample, range a derivation individual (stated in prose). Exactly one per kept pair: the derivation is the evidence backing gmeow:gmnVerdictProofObligation, so a training example is never merely asserted verified but carries the derivation that verified it."
+msgstr "Relie un gmeow:GmnTrainingExample à la dérivation de Curry–Howard vérifiée qui a déchargé son obligation de preuve. Domaine gmeow:GmnTrainingExample, image un individu de dérivation (énoncé en prose). Exactement une par paire retenue : la dérivation est la preuve qui étaye gmeow:gmnVerdictProofObligation, de sorte qu'un exemple d'entraînement n'est jamais simplement déclaré vérifié mais porte la dérivation qui l'a vérifié."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRejectionReason|skos:definition"
+msgid "Relates a gmeow:GmnRejectedCandidate to the typed lang: failure class it triggered — the named cause of the drop (e.g. lang:GmnRingLeak). Domain gmeow:GmnRejectedCandidate, range a lang: failure class (stated in prose). Exactly one per rejection: the typed reason is what makes the drop auditable rather than a silent discard, the twin of gmeow:gmnRejectionStage's WHERE with the failure class's WHY."
+msgstr "Relie un gmeow:GmnRejectedCandidate à la classe d'échec typée de lang: qu'il a déclenchée — la cause nommée de l'abandon (par exemple lang:GmnRingLeak). Domaine gmeow:GmnRejectedCandidate, image une classe d'échec de lang: (énoncée en prose). Exactement une par rejet : la raison typée rend l'abandon auditable au lieu d'un rejet silencieux, jumelle du OÙ de gmeow:gmnRejectionStage avec le POURQUOI de la classe d'échec."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteTerm|skos:definition"
+msgid "The version-STABLE GMEOW term (the operator's lang:denotationTarget — a class, property, or individual IRI) one migration rewrite re-surfaces. Functional: exactly one term per rewrite. Domain gmeow:GmnMigrationRewrite, range any GMEOW term (stated in prose, deliberately unconstrained — an operator may denote a logic, math, or core term). The term is the identity anchor the executor matches a source occurrence against, precisely because the term survives the migration even when its glyph or precedence does not."
+msgstr "Le terme GMEOW STABLE d'une version (le lang:denotationTarget de l'opérateur — un IRI de classe, de propriété ou d'individu) qu'une réécriture de migration fait réapparaître. Fonctionnelle : exactement un terme par réécriture. Domaine gmeow:GmnMigrationRewrite, image tout terme GMEOW (énoncé en prose, volontairement non contraint — un opérateur peut dénoter un terme de logic, de math ou de core). Le terme est l'ancre d'identité à laquelle l'exécuteur fait correspondre une occurrence source, précisément parce que le terme survit à la migration même lorsque son glyphe ou sa préséance ne survit pas."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteFromGlyph|skos:definition"
+msgid "The source-major glyph spelling of the operator a migration rewrite re-surfaces — the token the executor finds in the stored source-version GMN document. Functional: exactly one source glyph per rewrite. Domain gmeow:GmnMigrationRewrite, range xsd:string or xsd:token. A rewrite is a glyph RENAME exactly when this differs from gmeow:gmnRewriteToGlyph."
+msgstr "L'écriture en glyphe, côté version source, de l'opérateur qu'une réécriture de migration fait réapparaître — le jeton que l'exécuteur trouve dans le document GMN stocké à la version source. Fonctionnelle : exactement un glyphe source par réécriture. Domaine gmeow:GmnMigrationRewrite, image xsd:string ou xsd:token. Une réécriture est un RENOMMAGE de glyphe exactement lorsque cette valeur diffère de gmeow:gmnRewriteToGlyph."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteToGlyph|skos:definition"
+msgid "The target-major glyph spelling of the operator a migration rewrite re-surfaces — the token the executor writes in place of gmeow:gmnRewriteFromGlyph when re-emitting the document at the target version. Functional: exactly one target glyph per rewrite. Domain gmeow:GmnMigrationRewrite, range xsd:string or xsd:token. A rewrite is a glyph RENAME exactly when this differs from gmeow:gmnRewriteFromGlyph."
+msgstr "L'écriture en glyphe, côté version cible, de l'opérateur qu'une réécriture de migration fait réapparaître — le jeton que l'exécuteur écrit à la place de gmeow:gmnRewriteFromGlyph en réémettant le document à la version cible. Fonctionnelle : exactement un glyphe cible par réécriture. Domaine gmeow:GmnMigrationRewrite, image xsd:string ou xsd:token. Une réécriture est un RENOMMAGE de glyphe exactement lorsque cette valeur diffère de gmeow:gmnRewriteFromGlyph."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteFromPrecedence|skos:definition"
+msgid "The source-major binding strength (gmeow:gmnPrecedence value) of the operator a migration rewrite re-surfaces. Functional (at most one) per rewrite; omitted when the operator's binding strength is unchanged and only its glyph is renamed. Domain gmeow:GmnMigrationRewrite, range xsd:integer. A rewrite is a precedence CHANGE exactly when this is present and differs from gmeow:gmnRewriteToPrecedence; carried alongside the glyph legs so one rewrite record captures the operator's whole cross-version surface delta."
+msgstr "La force de liaison, côté version source (valeur de gmeow:gmnPrecedence), de l'opérateur qu'une réécriture de migration fait réapparaître. Fonctionnelle (au plus une) par réécriture ; omise lorsque la force de liaison de l'opérateur est inchangée et que seul son glyphe est renommé. Domaine gmeow:GmnMigrationRewrite, image xsd:integer. Une réécriture est un CHANGEMENT de préséance exactement lorsque cette valeur est présente et diffère de gmeow:gmnRewriteToPrecedence ; portée en regard des branches de glyphe afin qu'un seul enregistrement de réécriture capte tout l'écart de surface de l'opérateur entre versions."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteToPrecedence|skos:definition"
+msgid "The target-major binding strength (gmeow:gmnPrecedence value) of the operator a migration rewrite re-surfaces — the strength the re-emitted document parses under at the target version. Functional (at most one) per rewrite; omitted when only the glyph is renamed. Domain gmeow:GmnMigrationRewrite, range xsd:integer. A rewrite is a precedence CHANGE exactly when this is present and differs from gmeow:gmnRewriteFromPrecedence."
+msgstr "La force de liaison, côté version cible (valeur de gmeow:gmnPrecedence), de l'opérateur qu'une réécriture de migration fait réapparaître — la force sous laquelle le document réémis est analysé à la version cible. Fonctionnelle (au plus une) par réécriture ; omise lorsque seul le glyphe est renommé. Domaine gmeow:GmnMigrationRewrite, image xsd:integer. Une réécriture est un CHANGEMENT de préséance exactement lorsque cette valeur est présente et diffère de gmeow:gmnRewriteFromPrecedence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVersionDefinesOperator|skos:definition"
+msgid "Relates a GMN dialect major (the version entity a gmeow:gmnMigratesFrom / gmeow:gmnMigratesTo edge points at) to a version-STABLE operator term the major defines NATIVELY — a class, property, or individual IRI (an operator's lang:denotationTarget, the same anchor gmeow:gmnRewriteTerm uses). Domain the dialect version entity, range any GMEOW term (stated in prose, deliberately unconstrained). This is the graph-native operator inventory the migration executor reads for the target major: a source operator absent from the target major's inventory with NO covering gmeow:GmnMigrationRewrite is the lang:GmnUnbridgedGlyphDrop hard fail, and a source operator present here with no rewrite SURVIVES the crossing unchanged. Authored, never a Rust constant."
+msgstr "Relie une version majeure du dialecte GMN (l'entité de version vers laquelle pointe une arête gmeow:gmnMigratesFrom / gmeow:gmnMigratesTo) à un terme d'opérateur STABLE d'une version que cette version majeure définit NATIVEMENT — un IRI de classe, de propriété ou d'individu (le lang:denotationTarget d'un opérateur, la même ancre que celle de gmeow:gmnRewriteTerm). Domaine l'entité de version du dialecte, image tout terme GMEOW (énoncé en prose, volontairement non contraint). C'est l'inventaire d'opérateurs natif du graphe que l'exécuteur de migration lit pour la version majeure cible : un opérateur source absent de l'inventaire de la version majeure cible SANS gmeow:GmnMigrationRewrite qui le couvre est l'échec dur lang:GmnUnbridgedGlyphDrop, et un opérateur source présent ici sans réécriture SURVIT inchangé au franchissement. Rédigé, jamais une constante Rust."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnAcceptWindow|skos:definition"
+msgid "The acceptance window of the GMN dialect lineage: how many prior majors a conforming reader accepts via migration, counted behind the current major. Domain the dialect's gmeow:VersionSet, range xsd:integer (stated in prose). A value of 1 means the reader accepts the current major plus one prior — current + N−1 in general — with every accepted prior entering only through a judged migration crossing, never through silent tolerance."
+msgstr "La fenêtre d'acceptation de la lignée de dialectes GMN : combien de versions majeures antérieures un lecteur conforme accepte par migration, comptées en arrière de la version majeure courante. Domaine le gmeow:VersionSet du dialecte, image xsd:integer (énoncé en prose). Une valeur de 1 signifie que le lecteur accepte la version majeure courante plus une antérieure — courante + N−1 en général — chaque version antérieure acceptée n'entrant que par un franchissement de migration jugé, jamais par une tolérance silencieuse."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDeclaredRate|skos:definition"
+msgid "Relates the GMN codebook to the declared expected rate of the code — a math:Quantity whose dimension is math:dimensionless (tokens per statement is a count ratio). Domain gmeow:GmnCodebook, range math:Quantity (stated in prose). The rate is declared, not measured: it is the design expectation the token metrics measure the realized encoding against, the coding-theoretic 'declared rate' of the codebook + rate + fidelity frame."
+msgstr "Relie le livre de codes GMN au débit attendu déclaré du code — un math:Quantity dont la dimension est math:dimensionless (des jetons par énoncé forment un rapport de dénombrements). Domaine gmeow:GmnCodebook, image math:Quantity (énoncé en prose). Le débit est déclaré, non mesuré : c'est l'attente de conception à l'aune de laquelle les métriques de jetons mesurent l'encodage réalisé, le « débit déclaré » du cadre livre de codes + débit + fidélité de la théorie du codage."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDeterminismClass|skos:definition"
+msgid "The parsing-determinism class a grammar declares — e.g. \"LL(1)\" — asserting that the grammar is deterministically decidable with the named lookahead and hence prefix-decodable: a reader always knows from the next token which production applies, so a GMN stream decodes incrementally without backtracking. Domain lang:Grammar, range a string literal (stated in prose). Minted here because the existing grammar facets (lang:grammarFormalism names the interchange formalism, not decidability) carry no determinism claim; the claim is checked by the grammar tooling against the grammar object's rules, never taken on faith from the literal."
+msgstr "La classe de déterminisme d'analyse qu'une grammaire déclare — par exemple « LL(1) » — affirmant que la grammaire est décidable de façon déterministe avec la prévision nommée et donc décodable par préfixe : un lecteur sait toujours, d'après le jeton suivant, quelle production s'applique, de sorte qu'un flux GMN se décode de manière incrémentale sans retour arrière. Domaine lang:Grammar, image un littéral chaîne (énoncé en prose). Mintée ici parce que les facettes de grammaire existantes (lang:grammarFormalism nomme le formalisme d'échange, non la décidabilité) ne portent aucune affirmation de déterminisme ; l'affirmation est vérifiée par l'outillage de grammaire contre les règles de l'objet grammaire, jamais prise sur parole d'après le littéral."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilClaim|skos:definition"
+msgid "The claim record role, opened by the sigil @c: the record carries an asserted claim. Sigils are record-initial only — @c anywhere but the first position of a record is ordinary content."
+msgstr "Le rôle d'enregistrement d'affirmation, ouvert par le sigil @c : l'enregistrement porte une affirmation posée. Les sigils valent en tête d'enregistrement uniquement — @c ailleurs qu'en première position d'un enregistrement est un contenu ordinaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilEvidence|skos:definition"
+msgid "The evidence record role, opened by the sigil @e: the record carries evidence for or against a claim. Sigils are record-initial only — @e anywhere but the first position of a record is ordinary content."
+msgstr "Le rôle d'enregistrement de preuve, ouvert par le sigil @e : l'enregistrement porte un élément de preuve pour ou contre une affirmation. Les sigils valent en tête d'enregistrement uniquement — @e ailleurs qu'en première position d'un enregistrement est un contenu ordinaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilStandpoint|skos:definition"
+msgid "The standpoint record role, opened by the sigil @s: the record scopes claims to a vantage. Sigils are record-initial only — @s anywhere but the first position of a record is ordinary content."
+msgstr "Le rôle d'enregistrement de point de vue, ouvert par le sigil @s : l'enregistrement circonscrit des affirmations à un point d'observation. Les sigils valent en tête d'enregistrement uniquement — @s ailleurs qu'en première position d'un enregistrement est un contenu ordinaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilProcess|skos:definition"
+msgid "The process record role, opened by the sigil @p: the record carries an activity or process description. Sigils are record-initial only — @p anywhere but the first position of a record is ordinary content."
+msgstr "Le rôle d'enregistrement de processus, ouvert par le sigil @p : l'enregistrement porte la description d'une activité ou d'un processus. Les sigils valent en tête d'enregistrement uniquement — @p ailleurs qu'en première position d'un enregistrement est un contenu ordinaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilProof|skos:definition"
+msgid "The proof record role, opened by the sigil @π: the record carries a proof or derivation. Sigils are record-initial only — π anywhere but inside the record-initial sigil is ordinary content, so a proof record may freely mention π the constant."
+msgstr "Le rôle d'enregistrement de démonstration, ouvert par le sigil @π : l'enregistrement porte une preuve ou une dérivation. Les sigils valent en tête d'enregistrement uniquement — π ailleurs qu'à l'intérieur du sigil initial est un contenu ordinaire, de sorte qu'un enregistrement de démonstration peut librement mentionner π la constante."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilDefeater|skos:definition"
+msgid "The defeater record role, opened by the sigil @d: the record carries a defeater of another record's claim. Sigils are record-initial only — @d anywhere but the first position of a record is ordinary content."
+msgstr "Le rôle d'enregistrement de réfutateur, ouvert par le sigil @d : l'enregistrement porte un réfutateur de l'affirmation d'un autre enregistrement. Les sigils valent en tête d'enregistrement uniquement — @d ailleurs qu'en première position d'un enregistrement est un contenu ordinaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilModal|skos:definition"
+msgid "The modal record role, opened by the sigil @m: the record carries a modal qualification (necessity, possibility, obligation). Sigils are record-initial only — @m anywhere but the first position of a record is ordinary content."
+msgstr "Le rôle d'enregistrement modal, ouvert par le sigil @m : l'enregistrement porte une qualification modale (nécessité, possibilité, obligation). Les sigils valent en tête d'enregistrement uniquement — @m ailleurs qu'en première position d'un enregistrement est un contenu ordinaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilMath|skos:definition"
+msgid "The math record role, opened by the sigil @μ: the record carries mathematical content. Sigils are record-initial only, which rules the μ collision by construction: μ opens a math record only at position zero, and inside any record μ is an ordinary symbol (a measure, a mean) with its scoped reading pinned through gmeow:gmnSigilScope."
+msgstr "Le rôle d'enregistrement mathématique, ouvert par le sigil @μ : l'enregistrement porte un contenu mathématique. Les sigils valent en tête d'enregistrement uniquement, ce qui écarte par construction la collision de μ : μ n'ouvre un enregistrement mathématique qu'en position zéro, et à l'intérieur de tout enregistrement μ est un symbole ordinaire (une mesure, une moyenne) dont la lecture située est fixée par gmeow:gmnSigilScope."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilLangAst|skos:definition"
+msgid "The lang-AST record role, opened by the sigil @λ: the record carries a lang: form-AST fragment. Sigils are record-initial only — λ anywhere but inside the record-initial sigil is ordinary content, so a record may freely mention λ the binder."
+msgstr "Le rôle d'enregistrement d'AST linguistique, ouvert par le sigil @λ : l'enregistrement porte un fragment d'AST de forme de lang:. Les sigils valent en tête d'enregistrement uniquement — λ ailleurs qu'à l'intérieur du sigil initial est un contenu ordinaire, de sorte qu'un enregistrement peut librement mentionner λ le lieur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilLogic|skos:definition"
+msgid "The logic record role, opened by the sigil @ℒ: the record carries logic: content (a formula, a rule, a type). Sigils are record-initial only — ℒ anywhere but inside the record-initial sigil is ordinary content."
+msgstr "Le rôle d'enregistrement logique, ouvert par le sigil @ℒ : l'enregistrement porte un contenu de logic: (une formule, une règle, un type). Les sigils valent en tête d'enregistrement uniquement — ℒ ailleurs qu'à l'intérieur du sigil initial est un contenu ordinaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFixityPrefix|skos:definition"
+msgid "The prefix fixity: the operator is written before its operands."
+msgstr "La fixité préfixe : l'opérateur s'écrit avant ses opérandes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFixityInfix|skos:definition"
+msgid "The infix fixity: the operator is written between its operands."
+msgstr "La fixité infixe : l'opérateur s'écrit entre ses opérandes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFixityPostfix|skos:definition"
+msgid "The postfix fixity: the operator is written after its operands."
+msgstr "La fixité postfixe : l'opérateur s'écrit après ses opérandes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFixityBracketing|skos:definition"
+msgid "The bracketing fixity: the operator is a paired open/close form written around its operands."
+msgstr "La fixité délimitante : l'opérateur est une forme appariée ouvrante/fermante écrite autour de ses opérandes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionAdoptedGlyph|skos:definition"
+msgid "The disposition of a candidate whose Unicode rendering enters the executable scoped glyph registry through a lang:Denotation-to-lang:Grapheme binding."
+msgstr "La disposition d'un candidat dont le rendu Unicode entre dans le registre de glyphes exécutable à portée par une liaison de lang:Denotation à lang:Grapheme."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionNamedKey|skos:definition"
+msgid "The disposition of a meaningful symbol proposal whose ASCII named key wins on measured token cost or Unicode safety; its form has a denotation but no executable grapheme binding."
+msgstr "La disposition d'une proposition de symbole signifiante dont la clé nommée ASCII l'emporte sur le coût de jetons mesuré ou la sûreté Unicode ; sa forme a une dénotation mais aucune liaison de graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionStructuredConstructor|skos:definition"
+msgid "The disposition used when a flat glyph cannot preserve arity, fixity, or another structural distinction and GMN therefore carries an explicit constructor rather than an ambiguous sign denotation."
+msgstr "La disposition employée lorsqu'un glyphe plat ne peut préserver l'arité, la fixité ou une autre distinction structurelle et que GMN porte donc un constructeur explicite plutôt qu'une dénotation de signe ambiguë."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionSemanticRejection|skos:definition"
+msgid "The disposition of a proposed symbol whose established meaning does not match the target term closely enough to denote it; the rejected proposal remains in the audit but receives no sign denotation."
+msgstr "La disposition d'un symbole proposé dont le sens établi ne correspond pas assez étroitement au terme cible pour le dénoter ; la proposition rejetée demeure dans l'audit mais ne reçoit aucune dénotation de signe."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnBasisTokenCost|skos:definition"
+msgid "The decision basis saying the pinned cl100k_base BPE cost comparison between the Unicode candidate and ASCII fallback decides the disposition."
+msgstr "La base de décision indiquant que la comparaison de coût BPE cl100k_base figée entre le candidat Unicode et son repli ASCII tranche la disposition."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnBasisAmbiguity|skos:definition"
+msgid "The decision basis saying a flat rendering would collapse distinct arity, fixity, scope, or semantic readings, so structure rather than token count decides."
+msgstr "La base de décision indiquant qu'un rendu plat confondrait des lectures distinctes d'arité, de fixité, de portée ou de sens, de sorte que la structure, et non le nombre de jetons, tranche."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnBasisConfusability|skos:definition"
+msgid "The decision basis saying Unicode confusability, bidi/default-ignorable risk, or delimiter collision makes the proposed glyph unsafe even if short."
+msgstr "La base de décision indiquant que la confondabilité Unicode, un risque bidi ou de caractère ignorable par défaut, ou une collision de délimiteur rend le glyphe proposé non sûr, même court."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnBasisSemanticMismatch|skos:definition"
+msgid "The decision basis saying the proposed notation's established meaning does not denote the target term and must be rejected rather than weakened into an approximate alias."
+msgstr "La base de décision indiquant que le sens établi de la notation proposée ne dénote pas le terme cible et qu'elle doit être rejetée plutôt qu'affaiblie en un alias approximatif."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnLevelCore|skos:definition"
+msgid "The highest-dominance GMN ring level: content classified at core is permitted to flow to every other level. Dominates gmeow:gmnLevelTrusted and gmeow:gmnLevelRestricted (and itself, reflexively)."
+msgstr "Le niveau d'anneau GMN de plus forte dominance : le contenu classifié à core peut circuler vers tous les autres niveaux. Domine gmeow:gmnLevelTrusted et gmeow:gmnLevelRestricted (et lui-même, de façon réflexive)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnLevelTrusted|skos:definition"
+msgid "The middle GMN ring level: dominates gmeow:gmnLevelRestricted (and itself, reflexively), but is not dominated by it."
+msgstr "Le niveau d'anneau GMN intermédiaire : domine gmeow:gmnLevelRestricted (et lui-même, de façon réflexive), mais n'est pas dominé par celui-ci."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnLevelRestricted|skos:definition"
+msgid "The lowest-dominance GMN ring level: dominates only itself, reflexively."
+msgstr "Le niveau d'anneau GMN de plus faible dominance : ne domine que lui-même, de façon réflexive."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCompartmentNato|skos:definition"
+msgid "A NATO-eyes-only distribution compartment: content marked with this compartment is scoped to NATO-affiliated recipients regardless of its classification level."
+msgstr "Un compartiment de diffusion réservé aux yeux de l'OTAN : le contenu marqué de ce compartiment est circonscrit aux destinataires affiliés à l'OTAN, quel que soit son niveau de classification."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCompartmentPartner|skos:definition"
+msgid "A named-partner distribution compartment: content marked with this compartment is scoped to a named external partner organization."
+msgstr "Un compartiment de diffusion à partenaire nommé : le contenu marqué de ce compartiment est circonscrit à une organisation partenaire externe nommée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCriterionHumanReviewed|skos:definition"
+msgid "The admission criterion that content has passed human review before serialization."
+msgstr "Le critère d'admission selon lequel le contenu a passé une revue humaine avant la sérialisation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCriterionAutomatedUnreviewed|skos:definition"
+msgid "The exclusion criterion that content was produced by an automated process with no human review step."
+msgstr "Le critère d'exclusion selon lequel le contenu a été produit par un processus automatisé sans étape de revue humaine."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingCore|skos:definition"
+msgid "The innermost GMN security ring: the strictest admission bar. Content admitted at core is permitted everywhere — it flows to the trusted and restricted rings through the DERIVED gmeow:gmnRingWithin order (its gmeow:gmnRingLevel dominates theirs, and its empty compartment set is contained in theirs)."
+msgstr "L'anneau de sécurité GMN le plus intérieur : le seuil d'admission le plus strict. Le contenu admis à core est permis partout — il circule vers les anneaux de confiance et restreint par l'ordre DÉRIVÉ gmeow:gmnRingWithin (son gmeow:gmnRingLevel domine les leurs, et son ensemble de compartiments vide est contenu dans les leurs)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingTrusted|skos:definition"
+msgid "The middle GMN security ring: content admitted at trusted is permitted in the trusted and restricted rings, but never flows inward to core — the DERIVED gmeow:gmnRingWithin order does not hold core-ward because trusted's level does not dominate core's."
+msgstr "L'anneau de sécurité GMN intermédiaire : le contenu admis à trusted est permis dans les anneaux de confiance et restreint, mais ne circule jamais vers l'intérieur jusqu'à core — l'ordre DÉRIVÉ gmeow:gmnRingWithin ne tient pas en direction de core parce que le niveau de trusted ne domine pas celui de core."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingRestricted|skos:definition"
+msgid "The outermost GMN security ring: the loosest admission bar and the least flow. Content admitted only at restricted stays in the restricted ring — its level dominates nothing else, so the DERIVED gmeow:gmnRingWithin order gives it no outward edge."
+msgstr "L'anneau de sécurité GMN le plus extérieur : le seuil d'admission le plus lâche et le moins de circulation. Le contenu admis seulement à restricted reste dans l'anneau restreint — son niveau ne domine rien d'autre, de sorte que l'ordre DÉRIVÉ gmeow:gmnRingWithin ne lui donne aucune arête sortante."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingNato|skos:definition"
+msgid "The compartmented-scope demonstrator ring: the SAME gmeow:gmnRingLevel as gmeow:gmnRingTrusted, but marked with the gmeow:gmnCompartmentNato and gmeow:gmnCompartmentPartner compartments — a distinct lattice point from gmeow:gmnRingTrusted even though the two share a level, demonstrating that scope/compartment is a genuine second axis (the NATO case: same level, different scope, different ring). NOT a member of gmeow:gmnRingPresetDefault."
+msgstr "L'anneau démonstrateur à portée compartimentée : le MÊME gmeow:gmnRingLevel que gmeow:gmnRingTrusted, mais marqué des compartiments gmeow:gmnCompartmentNato et gmeow:gmnCompartmentPartner — un point de treillis distinct de gmeow:gmnRingTrusted bien que les deux partagent un niveau, ce qui démontre que la portée/le compartiment est un véritable second axe (le cas de l'OTAN : même niveau, portée différente, anneau différent). N'est PAS membre de gmeow:gmnRingPresetDefault."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingPresetDefault|skos:definition"
+msgid "The shipped default ring preset: groups the three original GMN security rings (core, trusted, restricted), now re-expressed with explicit (level, compartment) coordinates instead of a bare hand-chained edge. gmeow:gmnRingNato is a fourth, separately-shipped demonstrator, deliberately NOT a member of this preset."
+msgstr "Le préréglage d'anneaux par défaut livré : regroupe les trois anneaux de sécurité GMN d'origine (core, trusted, restricted), désormais réexprimés par des coordonnées (niveau, compartiment) explicites au lieu d'une simple arête chaînée à la main. gmeow:gmnRingNato est un quatrième anneau démonstrateur, livré séparément, volontairement PAS membre de ce préréglage."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ruleGmnRingCompartmentGap|skos:definition"
+msgid "Derives gmeow:gmnRingCompartmentGap(X, Y) whenever ring Y carries a gmeow:gmnRingCompartment that ring X lacks — the negation guard gmeow:ruleGmnRingWithinDerive tests to decide compartments(X) ⊇ compartments(Y). Positive Horn with one negatedBody atom; X ranges over every ring carrying a gmeow:gmnRingLevel (bound safely by a positive atom) so the guard fires correctly even when X carries no compartments of its own (the default-preset rings)."
+msgstr "Dérive gmeow:gmnRingCompartmentGap(X, Y) chaque fois que l'anneau Y porte un gmeow:gmnRingCompartment que l'anneau X n'a pas — la garde de négation que gmeow:ruleGmnRingWithinDerive teste pour décider compartiments(X) ⊇ compartiments(Y). Horn positive avec un atome negatedBody ; X parcourt chaque anneau portant un gmeow:gmnRingLevel (lié sûrement par un atome positif), de sorte que la garde se déclenche correctement même lorsque X ne porte aucun compartiment propre (les anneaux du préréglage par défaut)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ruleGmnRingWithinDerive|skos:definition"
+msgid "Derives gmeow:gmnRingWithin(X, Y) — X within Y — whenever X's gmeow:gmnRingLevel dominates Y's (gmeow:gmnRingLevelDominates, already reflexive-transitively closed on the level individuals) AND X carries no gmeow:gmnRingCompartmentGap toward Y (the negated guard gmeow:ruleGmnRingCompartmentGap computes — its absence is exactly compartments(X) ⊇ compartments(Y)). Positive Horn with one negatedBody atom; the byte teeth behind gmeow:gmnRingWithin's skos:definition claim that the ring order is computed, never hand-chained. Reflexive: since gmeow:gmnRingLevelDominates is reflexive on the levels and the ⊇ containment test is vacuously true against oneself, every ring is trivially within itself, exactly as a Denning ⊑ dominance order is standardly reflexive; the two-argument flow check (\"the content's ring equals the destination's ring, OR is gmeow:gmnRingWithin it\") already treats equality separately, so the reflexive fact adds no new admission case. No inequality guard is asserted here: the derived order is meant to be reflexive (a ring is trivially within itself), so an irreflexivity requirement is expressed only where it is actually load-bearing — the migration-equivalence competency question's own SPARQL FILTER(?x != ?y), not this rule."
+msgstr "Dérive gmeow:gmnRingWithin(X, Y) — X contenu dans Y — chaque fois que le gmeow:gmnRingLevel de X domine celui de Y (gmeow:gmnRingLevelDominates, déjà clos réflexivement-transitivement sur les individus de niveau) ET que X ne porte aucun gmeow:gmnRingCompartmentGap vers Y (la garde niée que calcule gmeow:ruleGmnRingCompartmentGap — son absence est exactement compartiments(X) ⊇ compartiments(Y)). Horn positive avec un atome negatedBody ; le tranchant en octets derrière l'affirmation de skos:definition de gmeow:gmnRingWithin selon laquelle l'ordre des anneaux est calculé, jamais chaîné à la main. Réflexive : puisque gmeow:gmnRingLevelDominates est réflexive sur les niveaux et que le test d'inclusion ⊇ est vacuement vrai face à soi-même, chaque anneau est trivialement contenu dans lui-même, exactement comme un ordre de dominance ⊑ de Denning est classiquement réflexif ; le contrôle de circulation à deux arguments (« l'anneau du contenu est égal à celui de la destination, OU est gmeow:gmnRingWithin celui-ci ») traite déjà l'égalité séparément, de sorte que le fait réflexif n'ajoute aucun nouveau cas d'admission. Aucune garde d'inégalité n'est posée ici : l'ordre dérivé est censé être réflexif (un anneau est trivialement contenu dans lui-même), de sorte qu'une exigence d'irréflexivité n'est exprimée que là où elle est réellement porteuse — le FILTER(?x != ?y) SPARQL propre à la question de compétence d'équivalence de migration, et non cette règle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnNormalForm|skos:definition"
+msgid "GMN-0: the EXISTING narrow-waist normal form as a first-class sign system — the RDFC-1.0-canonically blank-node-labeled, content-sorted term-table normal form of the bundle (docs/gts-narrow-waist.md). This individual mints NO new canonical object: it names the normal form GMEOW already computes, so that the dialect stack's crossings can be judged against it. lang:gts and lang:nquads are encodings of this one normal form, never rival canons."
+msgstr "GMN-0 : la forme normale étroite EXISTANTE comme système de signes de premier rang — la forme normale du lot en table de termes, aux nœuds anonymes étiquetés canoniquement selon RDFC-1.0 et triée par contenu (docs/gts-narrow-waist.md). Cet individu ne crée AUCUN nouvel objet canonique : il nomme la forme normale que GMEOW calcule déjà, afin que les franchissements de la pile de dialectes puissent être jugés par rapport à elle. lang:gts et lang:nquads sont des encodages de cette unique forme normale, jamais des canons rivaux."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnModelNotation|skos:definition"
+msgid "GMN-1: the GMEOW Model Notation — the engineered, token-compact model surface, a first-class sign system of lang:formalLanguageKind in the written modality. Its records open with gmeow:GmnSigilRole sigils, its operators carry gmeow:gmnFixity and gmeow:gmnPrecedence, its glyphs live in gmeow:gmnScript under gmeow:gmnOrthography, and its grammar is gmeow:gmnGrammar. It is a codebook-witnessed, section-retracted view of the GMN-0 normal form — the crossing is judged on gmeow:gmnCorrNormalToGmn, never asserted flat."
+msgstr "GMN-1 : la notation de modèle GMEOW — la surface de modèle conçue, compacte en jetons, un système de signes de premier rang de lang:formalLanguageKind en modalité écrite. Ses enregistrements s'ouvrent par des sigils gmeow:GmnSigilRole, ses opérateurs portent gmeow:gmnFixity et gmeow:gmnPrecedence, ses glyphes vivent dans gmeow:gmnScript sous gmeow:gmnOrthography, et sa grammaire est gmeow:gmnGrammar. C'est une vue de la forme normale GMN-0 attestée par un livre de codes et rétractée par section — le franchissement est jugé sur gmeow:gmnCorrNormalToGmn, jamais affirmé à plat."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCompacted|skos:definition"
+msgid "GMN-2: the compacted usage level of GMN-1 — a lang:LanguageVariety of gmeow:gmnModelNotation, NOT a third sign system. Compacted GMN is GMN-1 written under the compaction discipline: shorter records that are new provenance-linked claims about older claims (gmeow:GmnCompaction), each naming its sources through gmeow:gmnCompacts. The variety relation says exactly this: same notation, a usage level."
+msgstr "GMN-2 : le niveau d'usage compacté de GMN-1 — une lang:LanguageVariety de gmeow:gmnModelNotation, PAS un troisième système de signes. GMN compacté est du GMN-1 écrit sous la discipline de compaction : des enregistrements plus courts qui sont de nouvelles affirmations liées par provenance à propos d'affirmations plus anciennes (gmeow:GmnCompaction), chacun nommant ses sources via gmeow:gmnCompacts. La relation de variété dit exactement cela : même notation, un niveau d'usage."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnScript|skos:definition"
+msgid "The GMN script: the codepoint-explicit glyph container of the notation — the lang:Script whose repertoire holds the GMN glyphs, each named codepoint-explicitly (the gmeow:gmnCodepoints projection). The glyph inventories themselves are authored as lang:Grapheme members of this script in their own work; this individual is the container their lang:inScript declarations ground in."
+msgstr "L'écriture GMN : le conteneur de glyphes à points de code explicites de la notation — le lang:Script dont le répertoire contient les glyphes GMN, chacun nommé de façon explicite par point de code (la projection gmeow:gmnCodepoints). Les inventaires de glyphes eux-mêmes sont rédigés comme membres lang:Grapheme de cette écriture dans leur propre travail ; cet individu est le conteneur dans lequel s'ancrent leurs déclarations lang:inScript."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnOrthography|skos:definition"
+msgid "The GMN orthography: the convention binding the GMN-1 notation to the GMN script — NFC Unicode normalization, the confusables blocklist (the UTS #39 skeleton rule anchored by gmeow:gmnConfusableWith), and the canonical-form norms a conforming GMN surface follows. Serves gmeow:gmnModelNotation through lang:orthographyFor and writes in gmeow:gmnScript through lang:usesScript."
+msgstr "L'orthographe GMN : la convention liant la notation GMN-1 à l'écriture GMN — normalisation Unicode NFC, liste de blocage des confondables (la règle de squelette UTS #39 ancrée par gmeow:gmnConfusableWith) et normes de forme canonique que suit une surface GMN conforme. Sert gmeow:gmnModelNotation via lang:orthographyFor et s'écrit dans gmeow:gmnScript via lang:usesScript."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGrammar|skos:definition"
+msgid "The grammar of the GMN-1 notation, licensing the gmeow:gmnModelNotation sign system. grammars/gmn.ebnf is its authored structural template: the glyphToken production is a deterministic replacement seam whose right-hand side is rendered solely from the graph-derived executable glyph registry before the grammar is parsed or shipped, so the source file carries no duplicate glyph inventory. The realized grammar is LL(1) and hence prefix-decodable (gmeow:gmnDeterminismClass): a reader always knows from the next token which production applies, so a GMN stream decodes incrementally without backtracking."
+msgstr "La grammaire de la notation GMN-1, qui habilite le système de signes gmeow:gmnModelNotation. grammars/gmn.ebnf en est le gabarit structurel rédigé : la production glyphToken est une couture de remplacement déterministe dont le membre droit est rendu uniquement à partir du registre de glyphes exécutable dérivé du graphe avant que la grammaire soit analysée ou livrée, de sorte que le fichier source ne porte aucun inventaire de glyphes en double. La grammaire réalisée est LL(1) et donc décodable par préfixe (gmeow:gmnDeterminismClass) : un lecteur sait toujours, d'après le jeton suivant, quelle production s'applique, de sorte qu'un flux GMN se décode de manière incrémentale sans retour arrière."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRateTokensPerStatement|skos:definition"
+msgid "The declared expected rate of the GMN code: 16 tokens per statement — a dimensionless math:Quantity (a count ratio), carried as the design expectation of the codebook. This is a DECLARED value, not a measurement: the token-metrics discipline measures realized encodings against this declared rate, and a sustained divergence is a design finding about the codebook, never a reason to silently edit the declaration."
+msgstr "Le débit attendu déclaré du code GMN : 16 jetons par énoncé — un math:Quantity sans dimension (un rapport de dénombrements), porté comme attente de conception du livre de codes. C'est une valeur DÉCLARÉE, non une mesure : la discipline de métriques de jetons mesure les encodages réalisés par rapport à ce débit déclaré, et une divergence soutenue est une conclusion de conception sur le livre de codes, jamais une raison de modifier silencieusement la déclaration."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCodebookCurrent|skos:definition"
+msgid "The current GMN codebook: the coding-theoretic frame of the dialect, linking the GMN script and the ten record-initial sigil roles (through gmeow:references), pinning the alias-table and glyph-table versions, and declaring the expected rate of the code through gmeow:gmnDeclaredRate. A reader that holds this codebook holds everything needed to decode a conforming GMN document."
+msgstr "Le livre de codes GMN courant : le cadre de théorie du codage du dialecte, reliant l'écriture GMN et les dix rôles de sigil en tête d'enregistrement (via gmeow:references), figeant les versions de la table d'alias et de la table de glyphes, et déclarant le débit attendu du code via gmeow:gmnDeclaredRate. Un lecteur qui détient ce livre de codes détient tout ce qu'il faut pour décoder un document GMN conforme."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2|skos:definition"
+msgid "Dictionary version 2 of the GMN alias table: the immutable predecessor of the current table, retaining the version-1 qualifier bindings and adding the measured `den`, `xl`, and `mb` named-key rulings. Documents pinned to `dict-v2` remain interpretable through this historical resource; the current codebook references its version-3 successor."
+msgstr "La version 2 du dictionnaire de la table d'alias GMN : le prédécesseur immuable de la table courante, qui conserve les liaisons de qualificateurs de la version 1 et ajoute les décisions de clés nommées mesurées `den`, `xl` et `mb`. Les documents épinglés à `dict-v2` restent interprétables grâce à cette ressource historique ; le livre de codes courant référence son successeur de version 3."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryEnvelope|skos:definition"
+msgid "The dict-v1 alias binding for gmeow:GmnEnvelope: the compact token genv."
+msgstr "La liaison d'alias dict-v1 pour gmeow:GmnEnvelope : le jeton compact genv."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryCodebook|skos:definition"
+msgid "The dict-v1 alias binding for gmeow:GmnCodebook: the compact token gcb."
+msgstr "La liaison d'alias dict-v1 pour gmeow:GmnCodebook : le jeton compact gcb."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2EntryDenotation|skos:definition"
+msgid "The version-2 named-key binding for lang:Denotation: `den`, adopted because the Unicode semantic brackets fragment into more pinned BPE tokens."
+msgstr "La liaison de clé nommée de version 2 pour lang:Denotation : `den`, adoptée parce que les crochets sémantiques Unicode se fragmentent en davantage de jetons BPE figés."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2EntryTranslation|skos:definition"
+msgid "The version-2 named-key binding for lang:Translation: `xl`, adopted because the Unicode translation arrow fragments into more pinned BPE tokens."
+msgstr "La liaison de clé nommée de version 2 pour lang:Translation : `xl`, adoptée parce que la flèche de traduction Unicode se fragmente en davantage de jetons BPE figés."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2EntryMorphemeBoundary|skos:definition"
+msgid "The version-2 named-key binding for lang:MorphemeBoundary: `mb`, kept distinct from the confusable hyphen, soft-hyphen, and mathematical-minus character family."
+msgstr "La liaison de clé nommée de version 2 pour lang:MorphemeBoundary : `mb`, maintenue distincte de la famille de caractères confondables du trait d'union, du trait d'union conditionnel et du moins mathématique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2EntryMathDivision|skos:definition"
+msgid "The version-2 named-key binding for math:Division: `div`, cheaper than the fragmented division sign under the pinned BPE."
+msgstr "La liaison de clé nommée de version 2 pour math:Division : `div`, moins coûteuse que le signe de division fragmenté sous le BPE figé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2EntryLogicForall|skos:definition"
+msgid "The version-2 named-key binding for logic:forall: `fa`, cheaper than the fragmented universal-quantifier sign under the pinned BPE."
+msgstr "La liaison de clé nommée de version 2 pour logic:forall : `fa`, moins coûteuse que le signe du quantificateur universel fragmenté sous le BPE figé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2EntryLogicExists|skos:definition"
+msgid "The version-2 named-key binding for logic:exists: `ex`, cheaper than the fragmented existential-quantifier sign under the pinned BPE."
+msgstr "La liaison de clé nommée de version 2 pour logic:exists : `ex`, moins coûteuse que le signe du quantificateur existentiel fragmenté sous le BPE figé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2EntryLogicAnd|skos:definition"
+msgid "The version-2 named-key binding for logic:and: `and`, cheaper than the fragmented conjunction sign under the pinned BPE."
+msgstr "La liaison de clé nommée de version 2 pour logic:and : `and`, moins coûteuse que le signe de conjonction fragmenté sous le BPE figé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2EntryLogicOr|skos:definition"
+msgid "The version-2 named-key binding for logic:or: `or`, cheaper than the fragmented disjunction sign under the pinned BPE."
+msgstr "La liaison de clé nommée de version 2 pour logic:or : `or`, moins coûteuse que le signe de disjonction fragmenté sous le BPE figé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2EntryLogicIff|skos:definition"
+msgid "The version-2 named-key binding for logic:iff: `iff`, cheaper than the fragmented biconditional sign under the pinned BPE."
+msgstr "La liaison de clé nommée de version 2 pour logic:iff : `iff`, moins coûteuse que le signe de bicondition fragmenté sous le BPE figé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryModalNecessary|skos:definition"
+msgid "The dict-v1 alias binding for the standpoint slice's gmeow:modalForceNecessary (the □ alethic register a gmeow:claimModalForce may carry): the compact token nec, the GMN-1 `m` slot value for a claim settled in every admitted precisification."
+msgstr "La liaison d'alias dict-v1 pour gmeow:modalForceNecessary de la tranche de point de vue (le registre aléthique □ que peut porter un gmeow:claimModalForce) : le jeton compact nec, la valeur de l'emplacement `m` de GMN-1 pour une affirmation établie dans chaque précisification admise."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryModalActual|skos:definition"
+msgid "The dict-v1 alias binding for the standpoint slice's gmeow:modalForceActual: the compact token act, the GMN-1 `m` slot value for a claim holding in the actual case."
+msgstr "La liaison d'alias dict-v1 pour gmeow:modalForceActual de la tranche de point de vue : le jeton compact act, la valeur de l'emplacement `m` de GMN-1 pour une affirmation valant dans le cas actuel."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryModalPossible|skos:definition"
+msgid "The dict-v1 alias binding for the standpoint slice's gmeow:modalForcePossible (the ◊ alethic register): the compact token poss, the GMN-1 `m` slot value for a claim holding in some admitted precisification."
+msgstr "La liaison d'alias dict-v1 pour gmeow:modalForcePossible de la tranche de point de vue (le registre aléthique ◊) : le jeton compact poss, la valeur de l'emplacement `m` de GMN-1 pour une affirmation valant dans au moins une précisification admise."
