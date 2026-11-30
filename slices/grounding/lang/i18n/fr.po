@@ -4099,3 +4099,227 @@ msgstr "clôture de surface par niveau d'analyse"
 msgctxt "https://blackcatinformatics.ca/lang/morphFeatureKeyClosure|rdfs:label"
 msgid "morph-feature key closure"
 msgstr "clôture de clé de trait morphologique"
+
+msgctxt "https://blackcatinformatics.ca/lang/morphFeatureValueClosure|rdfs:label"
+msgid "morph-feature value closure"
+msgstr "clôture de valeur de trait morphologique"
+
+msgctxt "https://blackcatinformatics.ca/lang/surfaceScriptClosure|rdfs:label"
+msgid "surface script closure"
+msgstr "clôture d'écriture de surface"
+
+msgctxt "https://blackcatinformatics.ca/lang/surfaceNormalizationClosure|rdfs:label"
+msgid "surface normalization closure"
+msgstr "clôture de normalisation de surface"
+
+msgctxt "https://blackcatinformatics.ca/lang/surfaceCollationClosure|rdfs:label"
+msgid "surface collation closure"
+msgstr "clôture de collation de surface"
+
+msgctxt "https://blackcatinformatics.ca/lang/anchorSourceClosure|rdfs:label"
+msgid "anchor source closure"
+msgstr "clôture de source d'ancre"
+
+msgctxt "https://blackcatinformatics.ca/lang/anchorStartClosure|rdfs:label"
+msgid "anchor start closure"
+msgstr "clôture de début d'ancre"
+
+msgctxt "https://blackcatinformatics.ca/lang/anchorEndClosure|rdfs:label"
+msgid "anchor end closure"
+msgstr "clôture de fin d'ancre"
+
+msgctxt "https://blackcatinformatics.ca/lang/anchorOffsetSpaceClosure|rdfs:label"
+msgid "anchor offset-space closure"
+msgstr "clôture d'espace de décalage d'ancre"
+
+msgctxt "https://blackcatinformatics.ca/lang/graphemeScriptClosure|rdfs:label"
+msgid "grapheme script closure"
+msgstr "clôture d'écriture de graphème"
+
+msgctxt "https://blackcatinformatics.ca/lang/denotationFormClosure|rdfs:label"
+msgid "denotation form closure"
+msgstr "clôture de forme de dénotation"
+
+msgctxt "https://blackcatinformatics.ca/lang/denotationKindClosure|rdfs:label"
+msgid "denotation kind closure"
+msgstr "clôture de type de dénotation"
+
+msgctxt "https://blackcatinformatics.ca/lang/denotationTargetClosure|rdfs:label"
+msgid "denotation target closure"
+msgstr "clôture de cible de dénotation"
+
+msgctxt "https://blackcatinformatics.ca/lang/denotationContextClosure|rdfs:label"
+msgid "denotation context closure"
+msgstr "clôture de contexte de dénotation"
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingContentClosure|rdfs:label"
+msgid "rendering content closure"
+msgstr "clôture de contenu de rendu"
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingConventionClosure|rdfs:label"
+msgid "rendering convention closure"
+msgstr "clôture de convention de rendu"
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingPreservationClosure|rdfs:label"
+msgid "rendering preservation closure"
+msgstr "clôture de préservation de rendu"
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingKindClosure|rdfs:label"
+msgid "rendering kind closure"
+msgstr "clôture de type de rendu"
+
+msgctxt "https://blackcatinformatics.ca/lang/translationSourceClosure|rdfs:label"
+msgid "translation source closure"
+msgstr "clôture de source de traduction"
+
+msgctxt "https://blackcatinformatics.ca/lang/translationTargetClosure|rdfs:label"
+msgid "translation target closure"
+msgstr "clôture de cible de traduction"
+
+msgctxt "https://blackcatinformatics.ca/lang/translationCorrespondenceClosure|rdfs:label"
+msgid "translation correspondence closure"
+msgstr "clôture de correspondance de traduction"
+
+msgctxt "https://blackcatinformatics.ca/lang/translationMethodClosure|rdfs:label"
+msgid "translation method closure"
+msgstr "clôture de méthode de traduction"
+
+msgctxt "https://blackcatinformatics.ca/lang/paraphraseSamenessClosure|rdfs:label"
+msgid "paraphrase sameness closure"
+msgstr "clôture d'identité de paraphrase"
+
+msgctxt "https://blackcatinformatics.ca/lang/gmnSecurityRingRangeClosure|rdfs:label"
+msgid "gmn security-ring range closure"
+msgstr "clôture de portée d'anneau de sécurité gmn"
+
+msgctxt "https://blackcatinformatics.ca/lang/gmnEnvelopeCorrespondenceRangeClosure|rdfs:label"
+msgid "gmn envelope-correspondence range closure"
+msgstr "clôture de portée de correspondance d'enveloppe gmn"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnEnvelopeStandpointRequiredConstraint|rdfs:label"
+msgid "GMN envelope standpoint requiredness constraint"
+msgstr "Contrainte d'obligation de point de vue d'enveloppe GMN"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnEnvelopeStandpointResourceConstraint|rdfs:label"
+msgid "GMN envelope standpoint resource constraint"
+msgstr "Contrainte de ressource de point de vue d'enveloppe GMN"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnExportRingBindingConstraint|rdfs:label"
+msgid "GMN export-ring binding constraint"
+msgstr "Contrainte de liaison d'anneau d'exportation GMN"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnEnvelopeRingNodeKindConstraint|rdfs:label"
+msgid "GMN envelope ring node-kind constraint"
+msgstr "Contrainte de genre de nœud d'anneau d'enveloppe GMN"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnEnvelopeCorrespondenceNodeKindConstraint|rdfs:label"
+msgid "GMN envelope correspondence node-kind constraint"
+msgstr "Contrainte de genre de nœud de correspondance d'enveloppe GMN"
+
+msgctxt "https://blackcatinformatics.ca/lang/SlotContiguityConstraint|rdfs:label"
+msgid "zero-based contiguous slot-index constraint"
+msgstr "Contrainte d'indice de position contigu à base zéro"
+
+msgctxt "https://blackcatinformatics.ca/lang/GraphemeRepertoireConstraint|rdfs:label"
+msgid "Grapheme repertoire constraint"
+msgstr "Contrainte de répertoire de graphèmes"
+
+msgctxt "https://blackcatinformatics.ca/lang/ConfidenceModelConstraint|rdfs:label"
+msgid "Confidence model constraint"
+msgstr "Contrainte de modèle de confiance"
+
+msgctxt "https://blackcatinformatics.ca/lang/ProfileAttributionConstraint|rdfs:label"
+msgid "Profile attribution constraint"
+msgstr "Contrainte d'attribution de profil"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnConfusableGlyphConstraint|rdfs:label"
+msgid "GMN confusable glyph constraint"
+msgstr "Contrainte de glyphes confondables GMN"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnGlyphCollisionConstraint|rdfs:label"
+msgid "GMN glyph collision constraint"
+msgstr "Contrainte de collision de glyphes GMN"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnCompactionOverclaimConstraint|rdfs:label"
+msgid "GMN compaction overclaim constraint"
+msgstr "Contrainte de surdéclaration de compaction GMN"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnVersionOverclaimConstraint|rdfs:label"
+msgid "GMN version overclaim constraint"
+msgstr "Contrainte de surdéclaration de version GMN"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnmarkedSourceProseConstraint|rdfs:label"
+msgid "Unmarked source-surface prose constraint"
+msgstr "Contrainte de prose de surface source non marquée"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnmarkedSourceOverclaimConstraint|rdfs:label"
+msgid "Unmarked source-surface overclaim constraint"
+msgstr "Contrainte de surdéclaration de surface source non marquée"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnmarkedTargetProseConstraint|rdfs:label"
+msgid "Unmarked target-surface prose constraint"
+msgstr "Contrainte de prose de surface cible non marquée"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnmarkedTargetOverclaimConstraint|rdfs:label"
+msgid "Unmarked target-surface overclaim constraint"
+msgstr "Contrainte de surdéclaration de surface cible non marquée"
+
+msgctxt "https://blackcatinformatics.ca/lang/SurfaceAnalysisStructureConstraint|rdfs:label"
+msgid "Surface analysis-structure constraint"
+msgstr "Contrainte de structure d'analyse de surface"
+
+msgctxt "https://blackcatinformatics.ca/lang/DependencyLeavesAnalysisConstraint|rdfs:label"
+msgid "Dependency leaves-analysis constraint"
+msgstr "Contrainte de sortie d'analyse par dépendance"
+
+msgctxt "https://blackcatinformatics.ca/lang/DenotationNonSurfaceConstraint|rdfs:label"
+msgid "Denotation non-surface constraint"
+msgstr "Contrainte de non-surface de dénotation"
+
+msgctxt "https://blackcatinformatics.ca/lang/AmbiguousDenotationRoutingConstraint|rdfs:label"
+msgid "Ambiguous-denotation routing constraint"
+msgstr "Contrainte d'acheminement de dénotation ambiguë"
+
+msgctxt "https://blackcatinformatics.ca/lang/DenotationKindMatchConstraint|rdfs:label"
+msgid "Denotation kind-match constraint"
+msgstr "Contrainte de concordance de type de dénotation"
+
+msgctxt "https://blackcatinformatics.ca/lang/IndexicalAnchoredConstraint|rdfs:label"
+msgid "Indexical anchored constraint"
+msgstr "Contrainte d'ancrage d'indexical"
+
+msgctxt "https://blackcatinformatics.ca/lang/FregeDisjointSenseConstraint|rdfs:label"
+msgid "Frege disjointness (sense corner) constraint"
+msgstr "Contrainte de disjonction de Frege (sommet du sens)"
+
+msgctxt "https://blackcatinformatics.ca/lang/FregeDisjointDenotationConstraint|rdfs:label"
+msgid "Frege disjointness (denotation corner) constraint"
+msgstr "Contrainte de disjonction de Frege (sommet de la dénotation)"
+
+msgctxt "https://blackcatinformatics.ca/lang/RenderingNotIdentityConstraint|rdfs:label"
+msgid "Rendering non-identity constraint"
+msgstr "Contrainte de non-identité de rendu"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnScriptCodepointPresenceConstraint|rdfs:label"
+msgid "GMN script codepoint-presence constraint"
+msgstr "Contrainte de présence de point de code d'écriture GMN"
+
+msgctxt "https://blackcatinformatics.ca/lang/TokenParseReport|rdfs:label"
+msgid "Token Parse Report"
+msgstr "Rapport d'analyse de jeton"
+
+msgctxt "https://blackcatinformatics.ca/lang/parseInAnalysis|rdfs:label"
+msgid "token parse report in analysis"
+msgstr "rapport d'analyse de jeton dans l'analyse"
+
+msgctxt "https://blackcatinformatics.ca/lang/reportedDependencyLabel|rdfs:label"
+msgid "reported dependency label"
+msgstr "étiquette de dépendance rapportée"
+
+msgctxt "https://blackcatinformatics.ca/lang/reportedHeadText|rdfs:label"
+msgid "reported head wording"
+msgstr "libellé de tête rapporté"
+
+msgctxt "https://blackcatinformatics.ca/lang/reportedSentenceIndex|rdfs:label"
+msgid "reported sentence index"
+msgstr "indice de phrase rapporté"
