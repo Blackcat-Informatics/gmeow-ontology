@@ -1550,28 +1550,16 @@ struct CarrierGraphRows {
 /// the flat canonical form serializes all three. A declared graph with no rows appears
 /// with zero counts.
 fn log_carrier_graph_table(carrier: &purrdf::RdfDataset) {
-    const DEFAULT_GRAPH: &str = "(default graph)";
-    const NON_IRI_GRAPH: &str = "(non-IRI graph)";
-    let label = |graph: Option<purrdf::TermId>| match graph.map(|id| carrier.resolve(id)) {
-        None => DEFAULT_GRAPH.to_owned(),
-        Some(purrdf::TermRef::Iri(iri)) => iri.to_owned(),
-        Some(_) => NON_IRI_GRAPH.to_owned(),
-    };
-    let mut table: BTreeMap<String, CarrierGraphRows> = BTreeMap::new();
-    for graph in carrier.named_graphs() {
-        table.entry(label(Some(graph))).or_default();
+    if !tracing::enabled!(target: "pipeline_phase", tracing::Level::INFO) {
+        return;
     }
-    for quad in carrier.quads() {
-        table.entry(label(quad.g)).or_default().quads += 1;
-    }
-    for (_, _, graph) in carrier.reifiers_with_graph() {
-        table.entry(label(graph)).or_default().reifiers += 1;
-    }
-    for (_, _, _, graph) in carrier.annotations_with_graph() {
-        table.entry(label(graph)).or_default().annotations += 1;
-    }
+    let mut named: Vec<(String, CarrierGraphRows)> = count_carrier_graph_rows(carrier)
+        .into_iter()
+        .map(|(graph, rows)| (carrier_graph_label(carrier, graph), rows))
+        .collect();
+    named.sort_by(|left, right| left.0.cmp(&right.0));
     let mut total = CarrierGraphRows::default();
-    for (graph, rows) in &table {
+    for (graph, rows) in &named {
         tracing::info!(
             target: "pipeline_phase", stage = "stage-snapshot", phase = "carrier-graph-table",
             graph = graph.as_str(),
@@ -1584,11 +1572,45 @@ fn log_carrier_graph_table(carrier: &purrdf::RdfDataset) {
     }
     tracing::info!(
         target: "pipeline_phase", stage = "stage-snapshot", phase = "carrier-graph-table",
-        graphs = table.len(),
+        graphs = named.len(),
         quads = total.quads, reifiers = total.reifiers, annotations = total.annotations,
         carrier_quads = carrier.quad_count(),
         "carrier graph rows total"
     );
+}
+
+/// Count the rows each graph of the owned carrier holds, keyed by the graph's interned
+/// identity (`None` is the default graph). A declared graph with no rows is present with
+/// zero counts, and two distinct graph terms are two entries even when their labels match.
+fn count_carrier_graph_rows(
+    carrier: &purrdf::RdfDataset,
+) -> BTreeMap<Option<purrdf::TermId>, CarrierGraphRows> {
+    let mut table: BTreeMap<Option<purrdf::TermId>, CarrierGraphRows> = BTreeMap::new();
+    for graph in carrier.named_graphs() {
+        table.entry(Some(graph)).or_default();
+    }
+    for quad in carrier.quads() {
+        table.entry(quad.g).or_default().quads += 1;
+    }
+    for (_, _, graph) in carrier.reifiers_with_graph() {
+        table.entry(graph).or_default().reifiers += 1;
+    }
+    for (_, _, _, graph) in carrier.annotations_with_graph() {
+        table.entry(graph).or_default().annotations += 1;
+    }
+    table
+}
+
+/// The display name of a graph: its IRI, or a fixed placeholder for the default graph and
+/// for a graph name that is not an IRI.
+fn carrier_graph_label(carrier: &purrdf::RdfDataset, graph: Option<purrdf::TermId>) -> String {
+    const DEFAULT_GRAPH: &str = "(default graph)";
+    const NON_IRI_GRAPH: &str = "(non-IRI graph)";
+    match graph.map(|id| carrier.resolve(id)) {
+        None => DEFAULT_GRAPH.to_owned(),
+        Some(purrdf::TermRef::Iri(iri)) => iri.to_owned(),
+        Some(_) => NON_IRI_GRAPH.to_owned(),
+    }
 }
 
 /// The INJECTED issue timestamp the terminal coherence certificate carries. The
@@ -1869,6 +1891,10 @@ pub fn snapshot_reasoning_edb(
 #[path = "carrier.reasoning_edb_projection_tests.rs"]
 #[cfg(test)]
 mod reasoning_edb_projection_tests;
+
+#[path = "carrier.graph_rows_tests.rs"]
+#[cfg(test)]
+mod graph_rows_tests;
 
 /// Project the selected compile-logic named graphs off the stage product and re-root
 /// each into its carrier graph. Only the strictly object-level reasoning subset is
