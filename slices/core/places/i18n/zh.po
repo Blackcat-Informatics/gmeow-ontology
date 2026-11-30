@@ -4586,3 +4586,2039 @@ msgstr "ex:w3wLoc gmeow:what3words \"filled.county.limes\" ."
 msgctxt "https://blackcatinformatics.ca/gmeow/yaw|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:ori gmeow:yaw 90.0 ; gmeow:eulerOrder \"ZYX\" ."
 msgstr "ex:ori gmeow:yaw 90.0 ; gmeow:eulerOrder \"ZYX\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Axis|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Axis"
+msgstr "坐标轴"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/BiologicalSequenceLocation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Biological Sequence Location"
+msgstr "生物序列位点"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CadastralReference|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Cadastral Reference"
+msgstr "地籍参考"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CadastralReferenceType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Cadastral Reference Type"
+msgstr "地籍参考类型"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Capacity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Capacity"
+msgstr "容量"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CelestialCoordinates|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Celestial Coordinates"
+msgstr "天球坐标"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CelestialLocation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Celestial Location"
+msgstr "天体位置"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CelestialObjectType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Celestial Object Type"
+msgstr "天体对象类型"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CelestialReferenceOrigin|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Celestial Reference Origin"
+msgstr "天球参考原点"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ContainmentTenure|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Containment Tenure"
+msgstr "包含权属期"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoordinateObservation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Coordinate Observation"
+msgstr "坐标观测"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FrameKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Frame Kind"
+msgstr "参照系种类"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FrameRealm|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Frame Realm"
+msgstr "参照系领域"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GeoCoordinates|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Geo Coordinates"
+msgstr "地理坐标"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Geocode|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Geocode"
+msgstr "地理编码"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Geometry|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Geometry"
+msgstr "几何"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GeometryType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Geometry Type"
+msgstr "几何类型"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/JurisdictionTenure|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Jurisdiction Tenure"
+msgstr "管辖权属期"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LandTenure|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Land Tenure"
+msgstr "土地权属"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LandTenureType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Land Tenure Type"
+msgstr "土地权属类型"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Location|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Location"
+msgstr "位置"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LocationState|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Location State"
+msgstr "位置状态"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MetricKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Metric Kind"
+msgstr "度量种类"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NetworkAddress|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Network Address"
+msgstr "网络地址"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NetworkAddressType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Network Address Type"
+msgstr "网络地址类型"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Occupancy|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Occupancy"
+msgstr "占用"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Orientation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Orientation"
+msgstr "方向"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Place|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Place"
+msgstr "地点"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PlaceType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Place Type"
+msgstr "地点类型"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Pose|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Pose"
+msgstr "位姿"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProximityMeasurement|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Proximity Measurement"
+msgstr "邻近度测量"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ReferenceFrame|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Reference Frame"
+msgstr "参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RegulatoryOverlay|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Regulatory Overlay"
+msgstr "监管叠加层"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RegulatoryOverlayType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Regulatory Overlay Type"
+msgstr "监管叠加层类型"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SequenceCoordinates|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Sequence Coordinates"
+msgstr "序列坐标"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SequenceFeature|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Sequence Feature"
+msgstr "序列特征"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SequenceFeatureType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Sequence Feature Type"
+msgstr "序列特征类型"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SpatialCoordinates|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Spatial Coordinates"
+msgstr "空间坐标"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SpatialMeasurement|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Spatial Measurement"
+msgstr "空间测量"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StorageLocation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Storage Location"
+msgstr "存储位置"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StorageMedium|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Storage Medium"
+msgstr "存储介质"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StrandOrientation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Strand Orientation"
+msgstr "链方向"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Trajectory|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Trajectory"
+msgstr "轨迹"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Utilization|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Utilization"
+msgstr "利用率"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/VirtualLocation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Virtual Location"
+msgstr "虚拟位置"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/VirtualLocationType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Virtual Location Type"
+msgstr "虚拟位置类型"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accessUrl|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "access URL"
+msgstr "访问 URL"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/adjacentTo|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "adjacent to"
+msgstr "毗邻"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/asGeoJSON|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "as GeoJSON"
+msgstr "GeoJSON 表示"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/asWKT|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "as WKT"
+msgstr "WKT 表示"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisAddressLocality|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "address locality axis"
+msgstr "地址地方轴"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisAddressRegion|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "address region axis"
+msgstr "地址区域轴"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisAllocentricX|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "allocentric X"
+msgstr "他者中心 X"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisAllocentricY|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "allocentric Y"
+msgstr "他者中心 Y"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisAltitude|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "altitude"
+msgstr "高度"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisAngularVelocityX|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "angular velocity X axis"
+msgstr "角速度 X 轴"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisAngularVelocityY|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "angular velocity Y axis"
+msgstr "角速度 Y 轴"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisAngularVelocityZ|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "angular velocity Z axis"
+msgstr "角速度 Z 轴"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisArousal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "arousal"
+msgstr "唤醒度"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisAstar|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "CIE a* red-green"
+msgstr "CIE a* 红绿"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisBGPAS|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "BGP autonomous system axis"
+msgstr "BGP 自治系统轴"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisBearing|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "bearing axis"
+msgstr "方位轴"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisBlue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "blue channel"
+msgstr "蓝色通道"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisBstar|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "CIE b* blue-yellow"
+msgstr "CIE b* 蓝黄"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisConceptualSimilarity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "conceptual similarity"
+msgstr "概念相似度"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisConfigurationVector|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "configuration vector axis"
+msgstr "配置向量轴"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisCountryCode|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "country code axis"
+msgstr "国家代码轴"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisCyan|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "cyan channel"
+msgstr "青色通道"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisDNSName|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "DNS name axis"
+msgstr "DNS 名称轴"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisDay|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "day"
+msgstr "日"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisDayOfWeek|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "day of week"
+msgstr "星期几"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisDeclination|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "declination"
+msgstr "赤纬"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisDepth|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "depth"
+msgstr "深度"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisEgocentricForward|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "egocentric forward"
+msgstr "自我中心前向"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisEgocentricLateral|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "egocentric lateral"
+msgstr "自我中心侧向"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisElevation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "elevation"
+msgstr "海拔"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisExtendedAddress|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "extended address axis"
+msgstr "扩展地址轴"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisFlightLevel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "flight level"
+msgstr "飞行高度层"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisFrequency|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "frequency"
+msgstr "频率"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisGalacticLatitude|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "galactic latitude"
+msgstr "银纬"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisGalacticLongitude|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "galactic longitude"
+msgstr "银经"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisGeneralizedCoordinate|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "generalized coordinate"
+msgstr "广义坐标"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisGeneralizedMomentum|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "generalized momentum"
+msgstr "广义动量"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisGeohash|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "geohash string"
+msgstr "geohash 字符串"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisGreen|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "green channel"
+msgstr "绿色通道"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisHeading|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "heading axis"
+msgstr "航向轴"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisHilbertState|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Hilbert state vector"
+msgstr "希尔伯特态矢量"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisHour|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "hour"
+msgstr "时"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisIPv4Address|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "IPv4 address axis"
+msgstr "IPv4 地址轴"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisIPv6Address|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "IPv6 address axis"
+msgstr "IPv6 地址轴"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisImaginedSpaceX|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "imagined space X"
+msgstr "想象空间 X"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisImaginedSpaceY|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "imagined space Y"
+msgstr "想象空间 Y"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisImaginedSpaceZ|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "imagined space Z"
+msgstr "想象空间 Z"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisJointAngle1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "joint angle 1"
+msgstr "关节角 1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisJointAngle2|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "joint angle 2"
+msgstr "关节角 2"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisJointAngle3|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "joint angle 3"
+msgstr "关节角 3"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisJointAngle4|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "joint angle 4"
+msgstr "关节角 4"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisJointAngle5|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "joint angle 5"
+msgstr "关节角 5"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisJointAngle6|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "joint angle 6"
+msgstr "关节角 6"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisKey|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "key (black) channel"
+msgstr "黑色（K）通道"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisLatentVector|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "latent vector"
+msgstr "潜向量"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisLatitude|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "latitude"
+msgstr "纬度"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisLightness|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "CIE L* lightness"
+msgstr "CIE L* 明度"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisLinearVelocityX|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "linear velocity X axis"
+msgstr "线速度 X 轴"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisLinearVelocityY|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "linear velocity Y axis"
+msgstr "线速度 Y 轴"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisLinearVelocityZ|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "linear velocity Z axis"
+msgstr "线速度 Z 轴"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisLongitude|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "longitude"
+msgstr "经度"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisMACAddress|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "MAC address axis"
+msgstr "MAC 地址轴"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisMGRS|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "MGRS grid reference"
+msgstr "MGRS 格网参考"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisMagenta|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "magenta channel"
+msgstr "品红通道"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisMagnitude|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "magnitude"
+msgstr "星等"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisMileMarker|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mile marker / chainage"
+msgstr "里程标 / 桩号"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisMinute|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "minute"
+msgstr "分"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisMomentumX|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "momentum X"
+msgstr "动量 X"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisMomentumY|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "momentum Y"
+msgstr "动量 Y"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisMomentumZ|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "momentum Z"
+msgstr "动量 Z"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisMonth|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "month"
+msgstr "月"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisPitch|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "pitch axis"
+msgstr "俯仰轴"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisPlusCode|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Plus Code cell"
+msgstr "Plus Code 单元"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisPortNumber|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "port number axis"
+msgstr "端口号轴"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisPostOfficeBox|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "post office box axis"
+msgstr "邮政信箱轴"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisPostalCode|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "postal code axis"
+msgstr "邮政编码轴"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisPredictedMeanVote|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "predicted mean vote (PMV)"
+msgstr "预测平均投票（PMV）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisPredictedPercentageDissatisfied|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "predicted percentage dissatisfied (PPD)"
+msgstr "预测不满意百分比（PPD）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisQuaternionW|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "quaternion W axis"
+msgstr "四元数 W 轴"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisQuaternionX|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "quaternion X axis"
+msgstr "四元数 X 轴"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisQuaternionY|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "quaternion Y axis"
+msgstr "四元数 Y 轴"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisQuaternionZ|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "quaternion Z axis"
+msgstr "四元数 Z 轴"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisRed|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "red channel"
+msgstr "红色通道"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisRightAscension|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "right ascension"
+msgstr "赤经"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisRoll|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "roll axis"
+msgstr "横滚轴"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisScalar|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "scalar axis"
+msgstr "标量轴"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisSecond|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "second"
+msgstr "秒"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisSequencePosition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sequence position"
+msgstr "序列位置"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisStreetAddress|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "street address axis"
+msgstr "街道地址轴"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisTime|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "musical time axis"
+msgstr "音乐时间轴"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisTristimulusX|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "CIE X tristimulus"
+msgstr "CIE X 三刺激值"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisTristimulusY|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "CIE Y tristimulus"
+msgstr "CIE Y 三刺激值"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisTristimulusZ|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "CIE Z tristimulus"
+msgstr "CIE Z 三刺激值"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisUNLocode|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "UN/LOCODE code"
+msgstr "UN/LOCODE 代码"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisURL|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "URL axis"
+msgstr "URL 轴"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisValence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "valence"
+msgstr "效价"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisVirtualAddress|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "virtual address axis"
+msgstr "虚拟地址轴"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisWeek|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "week"
+msgstr "周"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisWhat3Words|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "what3words word triple"
+msgstr "what3words 三词组"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisX|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "X axis"
+msgstr "X 轴"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisY|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Y axis"
+msgstr "Y 轴"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisYaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "yaw axis"
+msgstr "偏航轴"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisYear|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "year"
+msgstr "年"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisYellow|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "yellow channel"
+msgstr "黄色通道"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisZ|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Z axis"
+msgstr "Z 轴"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bearing|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "bearing"
+msgstr "方位角"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/capacityOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "capacity of"
+msgstr "容量对象"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/celestialEpoch|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "celestial epoch"
+msgstr "天球历元"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/celestialObjectType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "celestial object type"
+msgstr "天体对象类型"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/celestialObjectTypeAsteroid|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "asteroid"
+msgstr "小行星"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/celestialObjectTypeCluster|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "star cluster"
+msgstr "星团"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/celestialObjectTypeComet|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "comet"
+msgstr "彗星"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/celestialObjectTypeGalaxy|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "galaxy"
+msgstr "星系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/celestialObjectTypeNebula|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "nebula"
+msgstr "星云"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/celestialObjectTypePlanet|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "planet"
+msgstr "行星"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/celestialObjectTypeSpacecraft|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "spacecraft / artificial satellite"
+msgstr "航天器 / 人造卫星"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/celestialObjectTypeStar|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "star"
+msgstr "恒星"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containedInLocation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "contained in location"
+msgstr "包含于位置"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containedInPlace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "contained in place"
+msgstr "包含于地点"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containmentChild|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "containment child"
+msgstr "包含子级"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containmentParent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "containment parent"
+msgstr "包含父级"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containsPlace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "contains place"
+msgstr "包含地点"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coordinateFrame|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "coordinate frame"
+msgstr "坐标参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coordinateObservationOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "coordinate observation of"
+msgstr "坐标观测对象"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coordinateResult|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "coordinate result"
+msgstr "坐标结果"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/currencyCode|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "currency code"
+msgstr "货币代码"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/declination|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "declination"
+msgstr "赤纬"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/determinacyModel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "determinacy model"
+msgstr "确定性模型"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dimensionCount|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dimension count"
+msgstr "维数"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/elevation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "elevation"
+msgstr "海拔"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/eulerOrder|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Euler order"
+msgstr "欧拉顺序"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "frame kind"
+msgstr "参照系种类"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKindCartesian|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "cartesian"
+msgstr "笛卡尔"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKindConfigurationSpace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "configuration space"
+msgstr "构型空间"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKindCylindrical|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "cylindrical"
+msgstr "柱坐标"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKindGeocoding|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "geocoding / discrete location code"
+msgstr "地理编码 / 离散位置码"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKindGeodetic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "geodetic"
+msgstr "大地"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKindGrid|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "grid"
+msgstr "格网"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKindHilbert|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Hilbert space"
+msgstr "希尔伯特空间"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKindLatentSpace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "latent vector space"
+msgstr "潜向量空间"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKindLinear|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "linear referencing / distance-along"
+msgstr "线性参照 / 沿线距离"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKindLinearSequence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "linear sequence"
+msgstr "线性序列"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKindManifold|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "manifold"
+msgstr "流形"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKindNarrative|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "narrative"
+msgstr "叙事"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKindPhaseSpace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "phase space"
+msgstr "相空间"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKindPolar|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "polar"
+msgstr "极坐标"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKindScalar|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "scalar"
+msgstr "标量"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKindTemporal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "temporal"
+msgstr "时间"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKindTopological|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "topological"
+msgstr "拓扑"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealm|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "frame realm"
+msgstr "参照系领域"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealmBiological|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "biological / genomic sequence"
+msgstr "生物 / 基因组序列"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealmCelestial|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "celestial / astronomical"
+msgstr "天球 / 天文"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealmColourspace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "colourspace"
+msgstr "色彩空间"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealmCurrency|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "currency"
+msgstr "货币"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealmIndoor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "indoor"
+msgstr "室内"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealmLinguistic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "linguistic"
+msgstr "语言学"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealmMathematical|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mathematical / n-D"
+msgstr "数学 / n 维"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealmMeasurement|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "measurement"
+msgstr "测量"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealmMusicalPitch|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "musical pitch"
+msgstr "音高"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealmMusicalTime|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "musical time"
+msgstr "音乐时间"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealmNarrative|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "narrative / fictional"
+msgstr "叙事 / 虚构"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealmPerceptual|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "perceptual"
+msgstr "感知"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealmPsychological|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "psychological / cognitive"
+msgstr "心理 / 认知"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealmRobotic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "robotic"
+msgstr "机器人"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealmTemporal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "temporal"
+msgstr "时间"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealmTerrestrial|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "terrestrial"
+msgstr "陆地"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealmVirtual|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "virtual / network"
+msgstr "虚拟 / 网络"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameSolver|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "frame solver"
+msgstr "参照系求解器"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geocodeFrame|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "geocode frame"
+msgstr "地理编码参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geocodeValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "geocode value"
+msgstr "地理编码值"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geohash|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "geohash"
+msgstr "geohash 编码"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geometryDeterminacy|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "geometry determinacy"
+msgstr "几何确定性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geometryResult|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "geometry result"
+msgstr "几何结果"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geometryType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "geometry type"
+msgstr "几何类型"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geometryTypeLineString|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "line string"
+msgstr "折线"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geometryTypeMultiLineString|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "multi-line string"
+msgstr "多重折线"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geometryTypeMultiPoint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "multi-point"
+msgstr "多点"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geometryTypeMultiPolygon|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "multi-polygon"
+msgstr "多重多边形"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geometryTypePoint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "point"
+msgstr "点"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geometryTypePolygon|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "polygon"
+msgstr "多边形"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/granularityAddress|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "address level"
+msgstr "地址级"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/granularityCity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "city level"
+msgstr "城市级"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/granularityCountry|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "country level"
+msgstr "国家级"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/granularityPoint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "point / exact coordinate level"
+msgstr "点 / 精确坐标级"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/granularityRegion|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "region level"
+msgstr "区域级"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasAxis|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has axis"
+msgstr "具有坐标轴"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCadastralReference|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has cadastral reference"
+msgstr "具有地籍参考"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCapacity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has capacity"
+msgstr "具有容量"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCelestialCoordinates|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has celestial coordinates"
+msgstr "具有天球坐标"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCentroid|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has centroid"
+msgstr "具有质心"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCoordinateMatrix|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has coordinate matrix"
+msgstr "具有坐标矩阵"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCoordinateObservation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has coordinate observation"
+msgstr "具有坐标观测"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCoordinates|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has coordinates"
+msgstr "具有坐标"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasGeocode|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has geocode"
+msgstr "具有地理编码"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasGeometry|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has geometry"
+msgstr "具有几何"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasMetricKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has metric kind"
+msgstr "具有度量种类"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasNetworkAddress|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has network address"
+msgstr "具有网络地址"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasOccupancy|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has occupancy"
+msgstr "具有占用"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasPose|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has pose"
+msgstr "具有位姿"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasPoseOrientation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has pose orientation"
+msgstr "具有位姿方向"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasPosePosition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has pose position"
+msgstr "具有位姿位置"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasReferenceFrame|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has reference frame"
+msgstr "具有参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasReferencePosition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has reference position"
+msgstr "具有参考位置"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasSequenceCoordinates|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has sequence coordinates"
+msgstr "具有序列坐标"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasSequenceFeature|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has sequence feature"
+msgstr "具有序列特征"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasSpatialMeasurement|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has spatial measurement"
+msgstr "具有空间测量"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasTimeScale|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has time scale"
+msgstr "具有时间标度"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasTrajectorySample|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has trajectory sample"
+msgstr "具有轨迹采样"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasUtilization|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has utilization"
+msgstr "具有利用率"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/heading|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "heading"
+msgstr "航向"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/inReferenceAssembly|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "in reference assembly"
+msgstr "位于参考装配"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/isHostedBy|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "is hosted by"
+msgstr "承载于"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/jurisdictionDeterminacy|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "jurisdiction determinacy"
+msgstr "管辖确定性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/jurisdictionPlace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "jurisdiction place"
+msgstr "管辖地点"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/jurisdictionPolity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "jurisdiction polity"
+msgstr "管辖政体"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/latitude|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "latitude"
+msgstr "纬度"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/locatedAt|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "located at"
+msgstr "位于"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/longitude|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "longitude"
+msgstr "经度"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/methodGNSSRTK|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GNSS RTK survey"
+msgstr "GNSS RTK 测量"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/methodGPS|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GPS survey"
+msgstr "GPS 测量"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/methodLiDAR|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "LiDAR survey"
+msgstr "LiDAR 测量"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/methodPhotogrammetry|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "photogrammetry"
+msgstr "摄影测量"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/methodTotalStation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "total station survey"
+msgstr "全站仪测量"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/metricCosine|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "cosine similarity"
+msgstr "余弦相似度"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/metricEditDistance|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "edit distance"
+msgstr "编辑距离"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/metricEuclidean|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Euclidean"
+msgstr "欧几里得"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/metricGeodesic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "geodesic"
+msgstr "测地线"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/metricGraphHops|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "graph hops"
+msgstr "图跳数"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/metricPositionalDistance|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "positional distance"
+msgstr "位置距离"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/metricSymplectic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "phase-space Euclidean"
+msgstr "相空间欧几里得"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mgrs|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "MGRS"
+msgstr "MGRS（军事格网参考系统）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mileMarker|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mile marker"
+msgstr "里程标"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressFrame|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "network address frame"
+msgstr "网络地址参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "network address type"
+msgstr "网络地址类型"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressTypeBGP|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "BGP autonomous system"
+msgstr "BGP 自治系统"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressTypeDNS|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "DNS name"
+msgstr "DNS 名称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressTypeIPv4|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "IPv4 address"
+msgstr "IPv4 地址"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressTypeIPv6|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "IPv6 address"
+msgstr "IPv6 地址"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressTypeMAC|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "MAC address"
+msgstr "MAC 地址"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressTypePort|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "port number"
+msgstr "端口号"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressTypeURL|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "URL"
+msgstr "URL 地址"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "network address value"
+msgstr "网络地址值"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/occupancyOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "occupancy of"
+msgstr "占用对象"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayAuthority|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "overlay authority"
+msgstr "叠加层机构"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayDesignator|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "overlay designator"
+msgstr "叠加层名称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayDeterminacy|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "overlay determinacy"
+msgstr "叠加层确定性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayLowerBound|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "overlay lower bound"
+msgstr "叠加层下界"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayPlace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "overlay place"
+msgstr "叠加层地点"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayRegulation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "overlay regulation"
+msgstr "叠加层法规"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "overlay type"
+msgstr "叠加层类型"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeAerodromeTrafficZone|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "aerodrome traffic zone (ATZ)"
+msgstr "机场交通区（ATZ）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeAirway|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "airway"
+msgstr "航路"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeAlertArea|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "alert area"
+msgstr "警戒区"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeCivilTimeZone|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "civil time zone"
+msgstr "民用时区"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeContiguousZone|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "contiguous zone"
+msgstr "毗连区"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeContinentalShelf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "continental shelf"
+msgstr "大陆架"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeControlZone|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "control zone (CTR)"
+msgstr "管制区（CTR）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeCustomsZone|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "customs zone"
+msgstr "海关区"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeElectoralDistrict|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "electoral district"
+msgstr "选区"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeFishingZone|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fishing zone / EEZ"
+msgstr "渔区 / 专属经济区"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeFlightInformationRegion|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "flight information region (FIR)"
+msgstr "飞行情报区（FIR）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeHighSeas|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "high seas"
+msgstr "公海"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeMarineProtectedArea|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "marine protected area"
+msgstr "海洋保护区"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeMilitaryOperationsArea|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "military operations area (MOA)"
+msgstr "军事行动区（MOA）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeNOTAM|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "notice to air missions (NOTAM)"
+msgstr "航行通告（NOTAM）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypePostalZone|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "postal zone"
+msgstr "邮政区"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeProtectedArea|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "protected area"
+msgstr "保护区"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeRestrictedAirspace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "restricted airspace"
+msgstr "限制空域"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeSanctions|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sanctions / embargo"
+msgstr "制裁 / 禁运"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeTaxDistrict|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tax district"
+msgstr "税区"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeTerminalControlArea|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "terminal control area (TMA/TCA)"
+msgstr "终端管制区（TMA/TCA）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeTerritorialSea|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "territorial sea"
+msgstr "领海"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeWarningArea|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "warning area"
+msgstr "警告区"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeZoning|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "zoning / land-use regulation"
+msgstr "分区 / 土地利用法规"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayUpperBound|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "overlay upper bound"
+msgstr "叠加层上界"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/parentFrame|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "parent frame"
+msgstr "父参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/physicalPlace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "physical place"
+msgstr "物理地点"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitch|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "pitch"
+msgstr "俯仰"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeDeterminacy|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "place determinacy"
+msgstr "地点确定性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeSupersededBy|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "place superseded by"
+msgstr "被取代于"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeSupersedes|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "place supersedes"
+msgstr "取代"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "place type"
+msgstr "地点类型"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeTypeAdministrativeArea|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "administrative area"
+msgstr "行政区"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeTypeBuilding|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "building"
+msgstr "建筑"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeTypeCity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "city / populated place"
+msgstr "城市 / 居民点"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeTypeCountry|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "country"
+msgstr "国家"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeTypeFloor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "floor / level"
+msgstr "楼层 / 层级"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeTypeNaturalFeature|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "natural feature"
+msgstr "自然地物"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeTypeNeighborhood|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "neighborhood"
+msgstr "街区"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeTypeParcel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "parcel / lot"
+msgstr "地块 / 地段"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeTypePointOfInterest|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "point of interest"
+msgstr "兴趣点"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeTypePremises|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "premises / address point"
+msgstr "场所 / 地址点"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeTypeRegion|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "region / state / province"
+msgstr "地区 / 州 / 省"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeTypeRoom|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "room"
+msgstr "房间"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeTypeSite|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "site / campus"
+msgstr "场地 / 园区"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeTypeThoroughfare|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "thoroughfare / street"
+msgstr "道路 / 街道"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/plusCode|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Plus Code"
+msgstr "Plus Code（开放位置码）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/poseFrame|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "pose frame"
+msgstr "位姿参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/proximity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "proximity"
+msgstr "邻近度"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/proximityTo|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "proximity to"
+msgstr "邻近目标"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/quaternionW|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "quaternion W"
+msgstr "四元数 W 分量"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/quaternionX|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "quaternion X"
+msgstr "四元数 X 分量"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/quaternionY|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "quaternion Y"
+msgstr "四元数 Y 分量"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/quaternionZ|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "quaternion Z"
+msgstr "四元数 Z 分量"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8dc|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "rcc8 dc"
+msgstr "RCC-8 分离（dc）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8ec|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "rcc8 ec"
+msgstr "RCC-8 外部相连（ec）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8eq|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "rcc8 eq"
+msgstr "RCC-8 相等（eq）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8ntpp|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "rcc8 ntpp"
+msgstr "RCC-8 非相切真部分（ntpp）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8ntppi|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "rcc8 ntppi"
+msgstr "RCC-8 非相切真部分之逆（ntppi）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8po|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "rcc8 po"
+msgstr "RCC-8 部分重叠（po）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8tpp|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "rcc8 tpp"
+msgstr "RCC-8 相切真部分（tpp）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8tppi|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "rcc8 tppi"
+msgstr "RCC-8 相切真部分之逆（tppi）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refOriginBarycentric|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "barycentric (solar system)"
+msgstr "质心（太阳系）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refOriginGeocentric|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "geocentric"
+msgstr "地心"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refOriginHeliocentric|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "heliocentric"
+msgstr "日心"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refOriginTopocentric|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "topocentric (observatory site)"
+msgstr "站心（天文台站点）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceAuthority|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "reference authority"
+msgstr "参考机构"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameAUD|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Australian Dollar Currency Reference Frame"
+msgstr "澳大利亚元货币参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameAltitudeAGL|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Altitude Above Ground Level Reference Frame"
+msgstr "离地高度参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameAltitudeMSL|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Altitude Above Mean Sea Level Reference Frame"
+msgstr "平均海平面以上高度参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameBGP|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "BGP Autonomous System Reference Frame"
+msgstr "BGP 自治系统参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameBTC|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Bitcoin Currency Reference Frame"
+msgstr "比特币货币参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameCAD|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Canadian Dollar Currency Reference Frame"
+msgstr "加拿大元货币参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameCHF|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Swiss Franc Currency Reference Frame"
+msgstr "瑞士法郎货币参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameCMYK|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "CMYK Colourspace Reference Frame"
+msgstr "CMYK 色彩空间参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameCNY|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Chinese Yuan Currency Reference Frame"
+msgstr "人民币货币参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameCelestialEquatorial|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Celestial Equatorial Reference Frame"
+msgstr "天球赤道参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameConfigurationSpace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Robot Configuration-Space Reference Frame"
+msgstr "机器人构型空间参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameDNS|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "DNS Name Space Reference Frame"
+msgstr "DNS 名称空间参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameDepthBelowChartDatum|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Depth Below Chart Datum Reference Frame"
+msgstr "海图基准面以下深度参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameDepthBelowSeaLevel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Depth Below Mean Sea Level Reference Frame"
+msgstr "平均海平面以下深度参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameETH|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Ethereum Currency Reference Frame"
+msgstr "以太坊货币参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameEUR|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Euro Currency Reference Frame"
+msgstr "欧元货币参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameEnglish|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "English Language Reference Frame"
+msgstr "英语语言参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameFK5|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "FK5 Equatorial Reference Frame"
+msgstr "FK5 赤道参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameFlightLevel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ICAO Flight Level Reference Frame"
+msgstr "ICAO 飞行高度层参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameGBP|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "British Pound Currency Reference Frame"
+msgstr "英镑货币参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameGRCh38|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GRCh38 Human Reference Assembly"
+msgstr "GRCh38 人类参考装配"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameGalactic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Galactic Coordinate Reference Frame"
+msgstr "银道坐标参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameGeohash|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Geohash Reference Frame"
+msgstr "Geohash 参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameGregorian|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Gregorian Calendar Reference Frame"
+msgstr "格里高利历参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameHilbertSpace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Hilbert Space Reference Frame"
+msgstr "希尔伯特空间参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameICRS|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ICRS Celestial Reference Frame"
+msgstr "ICRS 天球参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameIPv4|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "IPv4 Address Space Reference Frame"
+msgstr "IPv4 地址空间参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameIPv6|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "IPv6 Address Space Reference Frame"
+msgstr "IPv6 地址空间参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameInternet|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Internet Topology Reference Frame"
+msgstr "互联网拓扑参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameJPY|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Japanese Yen Currency Reference Frame"
+msgstr "日元货币参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameLatentVectorSpace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Latent Vector Space Reference Frame"
+msgstr "潜向量空间参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameLocalGrid|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Local Grid Cartesian Reference Frame"
+msgstr "局部格网笛卡尔参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameMAC|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "MAC Address Space Reference Frame"
+msgstr "MAC 地址空间参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameMGRS|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "MGRS Reference Frame"
+msgstr "MGRS 参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameMileMarker|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Linear Referencing (Mile Marker) Reference Frame"
+msgstr "线性参照（里程标）参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameMusicalTime|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Musical-Time Reference Frame (metrical beats)"
+msgstr "音乐时间参照系（节拍）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameNarrativeSpace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Narrative / Fictional Reference Frame"
+msgstr "叙事 / 虚构参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameNavigationCylindrical|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Cylindrical Navigation Reference Frame"
+msgstr "柱坐标导航参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameOrientationQuaternion|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unit-Quaternion Orientation Reference Frame"
+msgstr "单位四元数方向参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFramePhaseSpace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Hamiltonian Phase-Space Reference Frame (3-DOF)"
+msgstr "哈密顿相空间参照系（3 自由度）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFramePhaseSpace3DOF|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Abstract Phase Space Reference Frame (q,p axes)"
+msgstr "抽象相空间参照系（q、p 轴）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFramePlusCode|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Plus Code (Open Location Code) Reference Frame"
+msgstr "Plus Code（开放位置码）参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFramePort|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Port Number Space Reference Frame"
+msgstr "端口号空间参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFramePostalAddress|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Postal Address Reference Frame"
+msgstr "邮政地址参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameRobotArm6DOF|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "6-DOF Robot Arm Configuration Space"
+msgstr "6 自由度机械臂构型空间"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameRobotBase|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Robot Base Cartesian Reference Frame"
+msgstr "机器人底座笛卡尔参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameRobotCspace6DOF|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "6-DOF Robot Configuration Space Reference Frame"
+msgstr "6 自由度机器人构型空间参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameRobotSLAM|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Robot SLAM Occupancy Grid Reference Frame"
+msgstr "机器人 SLAM 占据栅格参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameRobotTaskSpace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Robot End-Effector Task Space Reference Frame"
+msgstr "机器人末端执行器任务空间参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameRobotVelocity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Robot Velocity Reference Frame"
+msgstr "机器人速度参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameSI|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "SI Measurement Reference Frame"
+msgstr "SI 测量参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameSRGB|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sRGB Colourspace Reference Frame"
+msgstr "sRGB 色彩空间参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameStringEditSpace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "String Edit-Distance Reference Frame"
+msgstr "字符串编辑距离参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameUNLocode|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "UN/LOCODE Reference Frame"
+msgstr "UN/LOCODE 参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameURL|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "URL Space Reference Frame"
+msgstr "URL 空间参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameUSD|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "US Dollar Currency Reference Frame"
+msgstr "美元货币参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameUnixEpoch|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unix Epoch Timestamp Reference Frame"
+msgstr "Unix 纪元时间戳参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameVirtualPlatform|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Virtual Platform Reference Frame"
+msgstr "虚拟平台参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameWGS84|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "WGS 84 Geodetic Reference Frame"
+msgstr "WGS 84 大地参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameWhat3Words|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "what3words Reference Frame"
+msgstr "what3words 参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceJurisdiction|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "reference jurisdiction"
+msgstr "参考管辖区"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "reference type"
+msgstr "参考类型"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceTypeFolio|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "folio number"
+msgstr "册页号"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceTypeLot|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "lot number"
+msgstr "地段号"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceTypeParcelId|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "parcel identifier"
+msgstr "地块标识符"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceTypeSurveyPlan|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "survey plan reference"
+msgstr "测量图参考"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceTypeTitle|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "title number"
+msgstr "权属证书编号"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "reference value"
+msgstr "参考值"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requiresHost|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "requires host"
+msgstr "需要宿主"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rightAscension|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "right ascension"
+msgstr "赤经"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/roll|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "roll"
+msgstr "横滚"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceEnd|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sequence end"
+msgstr "序列终点"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceFeatureType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sequence feature type"
+msgstr "序列特征类型"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceFeatureTypeCDS|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "coding sequence (CDS)"
+msgstr "编码序列（CDS）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceFeatureTypeChromosome|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "chromosome"
+msgstr "染色体"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceFeatureTypeExon|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "exon"
+msgstr "外显子"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceFeatureTypeGene|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "gene"
+msgstr "基因"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceFeatureTypeIntron|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "intron"
+msgstr "内含子"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceFeatureTypeSNP|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "single nucleotide polymorphism (SNP)"
+msgstr "单核苷酸多态性（SNP）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceStart|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sequence start"
+msgstr "序列起点"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceStrand|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sequence strand"
+msgstr "序列链"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/spatialCoverage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "spatial coverage"
+msgstr "空间覆盖范围"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/spatialMeasurementOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "spatial measurement of"
+msgstr "空间测量对象"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/spatiallyConnectsTo|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "spatially connects to"
+msgstr "空间连通至"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateAtInstant|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "state at instant"
+msgstr "某时刻状态"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateDuringInterval|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "state during interval"
+msgstr "区间内状态"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateHasAngularVelocity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "state has angular velocity"
+msgstr "状态具有角速度"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateHasVelocity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "state has velocity"
+msgstr "状态具有速度"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "state of"
+msgstr "状态所属对象"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateReferenceFrame|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "state reference frame"
+msgstr "状态参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storageMedium|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "storage medium"
+msgstr "存储介质"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storageMediumCloudService|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "cloud service"
+msgstr "云服务"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storageMediumContentAddressed|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "content-addressed store"
+msgstr "内容寻址存储"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storageMediumLocalFilesystem|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "local filesystem"
+msgstr "本地文件系统"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storageMediumObjectStore|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "object store"
+msgstr "对象存储"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storageMediumPhysicalDisk|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "physical disk"
+msgstr "物理磁盘"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storageMediumRemovableMedia|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "removable media"
+msgstr "可移动介质"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storagePath|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "storage path"
+msgstr "存储路径"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storageService|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "storage service"
+msgstr "存储服务"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storedIn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stored in"
+msgstr "存储于"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/strandBoth|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "both strands"
+msgstr "双链"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/strandForward|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "forward / Watson strand"
+msgstr "正向 / Watson 链"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/strandReverse|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "reverse / Crick strand"
+msgstr "反向 / Crick 链"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureDeterminacy|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tenure determinacy"
+msgstr "权属期确定性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureParty|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tenure party"
+msgstr "权属期当事方"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenurePlace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tenure place"
+msgstr "权属期地点"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureRights|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tenure rights"
+msgstr "权属期权利"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tenure type"
+msgstr "权属期类型"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureTypeCrownLease|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "crown lease"
+msgstr "王室租约"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureTypeEasement|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "easement"
+msgstr "地役权"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureTypeFreehold|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "freehold"
+msgstr "完全产权"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureTypeLeasehold|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "leasehold"
+msgstr "租赁权"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureTypeMortgage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mortgage"
+msgstr "抵押权"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureTypeOwnership|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ownership"
+msgstr "所有权"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureTypeUsufruct|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "usufruct"
+msgstr "用益权"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/timezone|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "timezone"
+msgstr "时区"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/trajectoryOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "trajectory of"
+msgstr "轨迹所属对象"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/trajectoryReferenceFrame|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "trajectory reference frame"
+msgstr "轨迹参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/transformsTo|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "transforms to"
+msgstr "变换为"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/unLocode|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "UN/LOCODE"
+msgstr "UN/LOCODE（运输地点代码）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/utilizationOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "utilization of"
+msgstr "利用率对象"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/virtualLocationType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "virtual location type"
+msgstr "虚拟位置类型"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/virtualLocationTypeChatSpace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "chat space"
+msgstr "聊天空间"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/virtualLocationTypeMetaverseRoom|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "metaverse room"
+msgstr "元宇宙房间"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/virtualLocationTypeOnlineForum|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "online forum"
+msgstr "在线论坛"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/virtualLocationTypeSocialMediaPage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "social media page"
+msgstr "社交媒体页面"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/virtualLocationTypeStreamingChannel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "streaming channel"
+msgstr "流媒体频道"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/virtualLocationTypeVideoConference|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "video conference"
+msgstr "视频会议"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/virtualLocationTypeVirtualEventSpace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "virtual event space"
+msgstr "虚拟活动空间"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/virtualLocationTypeWebsite|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "website"
+msgstr "网站"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/virtualPlatform|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "virtual platform"
+msgstr "虚拟平台"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/what3words|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "what3words"
+msgstr "what3words（三词地址）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/yaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "yaw"
+msgstr "偏航"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/places|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Locations Module"
+msgstr "GMEOW 位置模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FrameAxisTypeConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Reference-frame axis type constraint"
+msgstr "参照系坐标轴类型约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FrameDimensionCountConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Reference-frame dimension-count constraint"
+msgstr "参照系维数约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoarsenToReachabilityConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "coarsenTo target-level reachability constraint"
+msgstr "coarsenTo 目标层级可达性约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GeocodeCodeChoiceConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Geocode code-value choice constraint"
+msgstr "地理编码代码值选择约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OrientationRepresentationConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Orientation representation constraint"
+msgstr "方向表示约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProximityResultTypeConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Proximity result-type constraint"
+msgstr "邻近度结果类型约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PlaceNamingAppellationBindingConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Place-naming appellation-binding constraint"
+msgstr "地名称谓绑定约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FrameRealmPresentConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Reference-frame realm-present constraint"
+msgstr "参照系领域存在约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FrameAxisPresentConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Reference-frame axis-present constraint"
+msgstr "参照系坐标轴存在约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProximityObservedFeaturePresentConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Proximity observed-feature present constraint"
+msgstr "邻近度被观测要素存在约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProximityToPresentConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Proximity target present constraint"
+msgstr "邻近度目标存在约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProximityResultPresentConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Proximity result present constraint"
+msgstr "邻近度结果存在约束"
