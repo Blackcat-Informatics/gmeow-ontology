@@ -8054,3 +8054,39 @@ msgstr "Rattacher pauseBlocked par pauseCause, en préservant l’attribution de
 msgctxt "https://blackcatinformatics.ca/gmeow/pauseBlocked|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:record gmeow:pauseCause gmeow:pauseBlocked ."
 msgstr "ex:record gmeow:pauseCause gmeow:pauseBlocked ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/defectFixedBy|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to retain the reported fix that makes a recorded defect available for a later revisit."
+msgstr "À utiliser pour conserver la correction signalée qui rend disponible un défaut consigné en vue d’un réexamen ultérieur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/witnessedForIntention|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to retain the intention for which a witness observation was gathered."
+msgstr "À utiliser pour conserver l’intention pour laquelle une observation de témoin a été recueillie."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DefectResolutionAttributionConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to validate the explicitly supplied defectFixedBy evidence."
+msgstr "À utiliser pour valider la preuve defectFixedBy fournie explicitement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/defectFixedBy|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating a proposed remedy as an accomplished fix or confusing a fix artifact with the activity that produced it."
+msgstr "À éviter de traiter une réparation proposée comme une correction accomplie, ou de confondre un artefact de correction avec l’activité qui l’a produit."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/witnessedForIntention|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring a satisfied intention, a truthful observation or a causal motivation merely from this link."
+msgstr "À éviter d’inférer une intention satisfaite, une observation véridique ou une motivation causale du seul fait de ce lien."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DefectResolutionAttributionConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating source integrity as proof of successful execution or an authenticated writer."
+msgstr "À éviter de tenir l’intégrité d’une source pour une preuve d’exécution réussie ou d’un rédacteur authentifié."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/defectFixedBy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Retain the defect record and exact repair resource, attribute the resolution statement to its reporting agent, and keep actual generation or derivation provenance separately."
+msgstr "Conserver l’enregistrement du défaut et la ressource de réparation exacte, attribuer la déclaration de résolution à son agent déclarant, et conserver séparément la provenance réelle de génération ou de dérivation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/witnessedForIntention|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Keep the Observation's actual feature, vantage, method and supplied environment context; name the existing Intention with its bearer and goal separately."
+msgstr "Conserver la caractéristique réelle, le point de vue, la méthode et le contexte d’environnement fourni de l’Observation ; nommer l’Intention existante avec son porteur et son but, séparément."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DefectResolutionAttributionConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Validate the actual source identities and evidence in the selected interpretation; preserve competing attributed records."
+msgstr "Valider les identités réelles des sources et les preuves dans l’interprétation sélectionnée ; conserver les enregistrements attribués concurrents."

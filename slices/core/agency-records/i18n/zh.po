@@ -8054,3 +8054,39 @@ msgstr "通过 pauseCause 附加 pauseBlocked，并保留来源归属和时间�
 msgctxt "https://blackcatinformatics.ca/gmeow/pauseBlocked|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:record gmeow:pauseCause gmeow:pauseBlocked ."
 msgstr "ex:record gmeow:pauseCause gmeow:pauseBlocked ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/defectFixedBy|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to retain the reported fix that makes a recorded defect available for a later revisit."
+msgstr "用于保留所报告的修复，使已记录的缺陷可供之后再次复查。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/witnessedForIntention|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to retain the intention for which a witness observation was gathered."
+msgstr "用于保留收集见证观察时所针对的意图。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DefectResolutionAttributionConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to validate the explicitly supplied defectFixedBy evidence."
+msgstr "用于验证明确提供的 defectFixedBy 证据。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/defectFixedBy|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating a proposed remedy as an accomplished fix or confusing a fix artifact with the activity that produced it."
+msgstr "避免将拟议的补救措施视为已完成的修复，或将修复制品与产生它的活动相混淆。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/witnessedForIntention|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring a satisfied intention, a truthful observation or a causal motivation merely from this link."
+msgstr "避免仅凭这一链接就推断意图已得到满足、观察属实或存在因果动机。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DefectResolutionAttributionConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating source integrity as proof of successful execution or an authenticated writer."
+msgstr "避免将来源的完整性视为执行成功或作者身份已认证的证明。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/defectFixedBy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Retain the defect record and exact repair resource, attribute the resolution statement to its reporting agent, and keep actual generation or derivation provenance separately."
+msgstr "保留缺陷记录与确切的修复资源，将解决声明归属于其报告行为体，并单独保留实际的生成或派生来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/witnessedForIntention|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Keep the Observation's actual feature, vantage, method and supplied environment context; name the existing Intention with its bearer and goal separately."
+msgstr "保留观察的实际要素、视点、方法以及所提供的环境语境；以现有意图及其承载者与目标分别命名该意图。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DefectResolutionAttributionConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Validate the actual source identities and evidence in the selected interpretation; preserve competing attributed records."
+msgstr "在所选解释中验证实际的来源身份与证据；保留相互竞争的归属记录。"
