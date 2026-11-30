@@ -83,3 +83,295 @@ msgstr "auto-description"
 msgctxt "https://blackcatinformatics.ca/gmeow/assertionCategorySelfDescription|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The claim is a description of the subject made by the subject itself. It is the claim-level counterpart of gmeow:evidenceSELF on a citation; gmeow:evidenceSelfControlledSite is a narrower case and gmeow:sourceIndependenceSelfOrIssuerOriginated a broader one, which also covers an issuer or affiliated party. These relations hold between the values, not between a claim and its citations: a self-description that cites an official source carries this category while that citation carries gmeow:evidenceOfficialSource, and gmeow:evidenceSELF on a citation does not by itself make a claim a self-description. A statement or identity facet marked gmeow:selfAsserted true is a self-description; that flag also marks the authority of a subject over its own identity facets (Principle 9), which this category does not assert."
 msgstr "La revendication est une description du sujet faite par le sujet lui-même. C'est l'équivalent, au niveau de la revendication, de gmeow:evidenceSELF sur une citation ; gmeow:evidenceSelfControlledSite en est un cas plus étroit et gmeow:sourceIndependenceSelfOrIssuerOriginated un cas plus large, qui couvre aussi un émetteur ou une partie affiliée. Ces relations valent entre les valeurs, non entre une revendication et ses citations : une auto-description qui cite une source officielle porte cette catégorie tandis que cette citation porte gmeow:evidenceOfficialSource, et gmeow:evidenceSELF sur une citation ne suffit pas à faire d'une revendication une auto-description. Un énoncé ou une facette d'identité marqués gmeow:selfAsserted true sont une auto-description ; cet indicateur marque en outre l'autorité d'un sujet sur ses propres facettes d'identité (Principe 9), ce que cette catégorie n'affirme pas."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoverageDepth|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Coverage Depth"
+msgstr "Profondeur de couverture"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/EvidenceClass|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Evidence Class"
+msgstr "Classe de preuve"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/EvidenceSpan|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Evidence Span"
+msgstr "Étendue de preuve"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SourceIndependence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Source Independence"
+msgstr "Indépendance de la source"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SourceTier|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Source Tier"
+msgstr "Niveau de la source"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coverageDepth|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "coverage depth"
+msgstr "profondeur de couverture"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coverageDepthPassingMention|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "passing mention"
+msgstr "simple mention"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coverageDepthRoutineFiling|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "routine filing"
+msgstr "dépôt de routine"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coverageDepthSignificantCoverage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "significant coverage"
+msgstr "couverture significative"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceANECDOTAL|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "anecdotal evidence"
+msgstr "preuve anecdotique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceFamilyNarrative|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "family narrative evidence"
+msgstr "preuve par récit familial"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceGeneratedReport|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "generated report evidence"
+msgstr "preuve par rapport généré"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceIndependentTradePress|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "independent trade press evidence"
+msgstr "preuve de presse professionnelle indépendante"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceLegalFiling|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "legal filing evidence"
+msgstr "preuve par dépôt juridique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceNewspaperLead|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "newspaper lead evidence"
+msgstr "preuve par information de presse"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceOcrExtract|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "OCR extract evidence"
+msgstr "preuve par extrait OCR"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceOfficialSource|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "official source evidence"
+msgstr "preuve de source officielle"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidencePrivateCorrespondence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "private correspondence evidence"
+msgstr "preuve par correspondance privée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidencePrivateScan|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "private scan evidence"
+msgstr "preuve par numérisation privée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidencePublicRegistry|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "public registry evidence"
+msgstr "preuve par registre public"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceRUMOR|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "rumour evidence"
+msgstr "preuve par rumeur"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceRawArchive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "raw archive evidence"
+msgstr "preuve d’archive brute"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceSELF|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "self evidence"
+msgstr "preuve de soi"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceSelfControlledSite|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "self-controlled site evidence"
+msgstr "preuve par site contrôlé par soi"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceSourceCodeArchive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "source code archive evidence"
+msgstr "preuve par archive de code source"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceVERIFIED|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "verified evidence"
+msgstr "preuve vérifiée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasEvidenceClass|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has evidence class"
+msgstr "a pour classe de preuve"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceIndependence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "source independence"
+msgstr "indépendance de la source"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceIndependenceIndependent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "independent"
+msgstr "indépendante"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceIndependenceSelfOrIssuerOriginated|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "self or issuer originated"
+msgstr "d’origine propre ou de l’émetteur"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceTier|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "source tier"
+msgstr "niveau de la source"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceTierPrimary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "primary"
+msgstr "primaire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceTierSecondary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "secondary"
+msgstr "secondaire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceTierTertiary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tertiary"
+msgstr "tertiaire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/supportsNotability|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "supports notability"
+msgstr "étaye la notabilité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/evidence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Evidence Module"
+msgstr "Module Preuves GMEOW"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoverageDepth|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The depth of coverage a source provides about its subject — a value vocabulary (individuals, never subclasses). Distinguishes significant in-depth treatment from passing mention or routine filing. This axis is orthogonal to source tier and independence."
+msgstr "La profondeur de couverture qu’une source donne sur son sujet — un vocabulaire de valeurs (des individus, jamais des sous-classes). Distingue un traitement approfondi et significatif d’une simple mention ou d’un dépôt de routine. Cet axe est orthogonal au niveau et à l’indépendance de la source."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/EvidenceClass|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The kind and strength of evidence supporting a claim — a value vocabulary (individuals, never subclasses). Distinguishes verified facts from self-assertions, anecdotes, rumours, and refinements such as legal filings, trade press, or archive extracts. Coarse tiers and fine-grained refinements coexist; a claim may carry multiple evidence classes simultaneously (Principle 9)."
+msgstr "La nature et la force de la preuve à l’appui d’une affirmation — un vocabulaire de valeurs (des individus, jamais des sous-classes). Distingue les faits vérifiés des auto-déclarations, anecdotes, rumeurs et raffinements tels que dépôts juridiques, presse professionnelle ou extraits d’archives. Niveaux grossiers et raffinements fins coexistent ; une affirmation peut porter simultanément plusieurs classes de preuve (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/EvidenceSpan|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An anchored target span within a resource — a text quote, character position, fragment identifier, page, or generic locator. Generalized from the citation-selector model to serve both evidentiary claims (GraphRAG provenance design/EvidenceSpan audit machinery) and annotation targets (annotation target span). The selector properties (selectorTextQuote, selectorTextPosition, selectorPage, selectorLocator) are asserted on EvidenceSpan individuals and inherited by Selector instances. No second selector model is minted (Principle 4)."
+msgstr "Une cible ancrée dans une ressource — un extrait de texte, une position de caractère, un identifiant de fragment, une page ou un localisateur générique. Généralisée à partir du modèle de sélecteur des citations pour servir à la fois les affirmations probatoires (provenance GraphRAG, machinerie d’audit EvidenceSpan) et les cibles d’annotation (étendue cible d’annotation). Les propriétés de sélection (selectorTextQuote, selectorTextPosition, selectorPage, selectorLocator) sont affirmées sur les individus EvidenceSpan et héritées par les instances Selector. Aucun second modèle de sélecteur n’est créé (Principe 4)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SourceIndependence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The independence of a source from the subject it covers — a value vocabulary (individuals, never subclasses). Distinguishes sources that are editorially independent from those originated or controlled by the subject. This axis is about notability eligibility, not factual truth (Principle 1)."
+msgstr "L’indépendance d’une source vis-à-vis du sujet qu’elle couvre — un vocabulaire de valeurs (des individus, jamais des sous-classes). Distingue les sources éditorialement indépendantes de celles qui sont issues ou contrôlées par le sujet. Cet axe porte sur l’éligibilité à la notabilité, non sur la vérité factuelle (Principe 1)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SourceTier|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The bibliographic tier of a source — primary, secondary, or tertiary — a value vocabulary (individuals, never subclasses). This is the standard source-tier axis applied to notability assessment (cf. WP:GNG)."
+msgstr "Le niveau bibliographique d’une source — primaire, secondaire ou tertiaire — un vocabulaire de valeurs (des individus, jamais des sous-classes). C’est l’axe standard de niveau de source appliqué à l’évaluation de la notabilité (cf. WP:GNG)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coverageDepth|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The depth of coverage the source provides about the subject of a citation — significant coverage, passing mention, or routine filing. Non-functional: competing depth assessments coexist (Principle 9)."
+msgstr "La profondeur de couverture qu’une source fournit sur le sujet d’une citation — traitement significatif, simple mention ou dépôt de routine. Non fonctionnelle : des évaluations de profondeur concurrentes coexistent (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coverageDepthPassingMention|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The source mentions the subject only in passing — a name in a list, a brief reference, or an incidental citation — without substantive discussion."
+msgstr "La source ne mentionne le sujet qu’en passant — un nom dans une liste, une brève référence ou une citation incidente — sans discussion substantielle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coverageDepthRoutineFiling|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The source is a routine administrative filing, automated entry, or bulk-generated record that mentions the subject only as a matter of standard procedure."
+msgstr "La source est un dépôt administratif de routine, une inscription automatique ou un enregistrement produit en masse, qui ne mentionne le sujet qu’au titre de la procédure courante."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coverageDepthSignificantCoverage|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The source provides substantial, in-depth treatment of the subject — multiple paragraphs, a dedicated article, or a detailed profile — rather than a trivial mention."
+msgstr "La source traite le sujet de façon substantielle et approfondie — plusieurs paragraphes, un article dédié ou un profil détaillé — et non par une simple mention."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceANECDOTAL|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Evidence based on personal accounts, informal narratives, or uncorroborated reports — stronger than rumour but weaker than verified fact."
+msgstr "Preuve fondée sur des témoignages personnels, des récits informels ou des rapports non corroborés — plus forte qu’une rumeur, mais plus faible qu’un fait vérifié."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceFamilyNarrative|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Evidence from oral history, family tradition, or genealogical narrative passed between relatives."
+msgstr "Preuve issue de l’histoire orale, de la tradition familiale ou d’un récit généalogique transmis entre proches."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceGeneratedReport|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Evidence from a machine-generated report, dashboard output, or automated analytics summary."
+msgstr "Preuve issue d’un rapport produit par machine, d’une sortie de tableau de bord ou d’une synthèse analytique automatisée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceIndependentTradePress|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Evidence from a trade or industry publication that is editorially independent of the subject."
+msgstr "Preuve issue d’une publication professionnelle ou sectorielle éditorialement indépendante du sujet."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceLegalFiling|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Evidence from a court filing, patent application, regulatory submission, or other legal document filed with a governmental or judicial body."
+msgstr "Preuve issue d’un dossier judiciaire, d’une demande de brevet, d’une déclaration réglementaire ou de tout autre document juridique déposé auprès d’une autorité gouvernementale ou judiciaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceNewspaperLead|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Evidence from a newspaper article, wire-service dispatch, or journalistic lead — distinct from independent trade press in audience and editorial process."
+msgstr "Preuve issue d’un article de journal, d’une dépêche d’agence ou d’une piste journalistique — distincte de la presse professionnelle indépendante par son lectorat et son processus éditorial."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceOcrExtract|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Evidence extracted from an image or scan by optical character recognition — the extraction step itself is part of the provenance."
+msgstr "Preuve extraite d’une image ou d’une numérisation par reconnaissance optique de caractères — l’étape d’extraction fait elle-même partie de la provenance."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceOfficialSource|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Evidence from an authoritative governmental, intergovernmental, or standards-body source."
+msgstr "Preuve issue d’une source gouvernementale, intergouvernementale ou de normalisation faisant autorité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidencePrivateCorrespondence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Evidence from a letter, email, message, or other direct communication not intended for public distribution."
+msgstr "Preuve issue d’une lettre, d’un courriel, d’un message ou de toute autre communication directe non destinée à une diffusion publique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidencePrivateScan|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Evidence from a privately held document scan, photograph, or digitisation not publicly accessible or independently verifiable."
+msgstr "Preuve issue d’une numérisation, d’une photographie ou d’une reproduction de document détenu en privé, non accessible au public ni vérifiable de façon indépendante."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidencePublicRegistry|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Evidence drawn from a publicly accessible register, database, or gazette maintained by an authority."
+msgstr "Preuve tirée d’un registre, d’une base de données ou d’une gazette accessible au public et tenu par une autorité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceRUMOR|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Evidence whose provenance is unverified, unverifiable, or explicitly speculative — the weakest warrant tier, recorded for audit completeness but not for factual reliance."
+msgstr "Preuve dont la provenance est non vérifiée, invérifiable ou explicitement spéculative — le niveau de garantie le plus faible, consigné pour l’exhaustivité de l’audit mais non pour un appui factuel."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceRawArchive|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Evidence from an unprocessed archival holding — a box, folder, or collection entry before scholarly curation or transcription."
+msgstr "Preuve issue d’un fonds d’archives non traité — une boîte, un dossier ou une entrée de collection avant tout travail de conservation ou de transcription savante."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceSELF|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Evidence originating from the subject of the claim itself — a self-assertion, self-published biography, or press release. High authority for the subject's own standpoint (Principle 9), but low warrant for third-party verification."
+msgstr "Preuve émanant du sujet même de l’affirmation — auto-déclaration, biographie auto-publiée ou communiqué de presse. Forte autorité pour le point de vue propre du sujet (Principe 9), mais faible garantie pour une vérification par un tiers."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceSelfControlledSite|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Evidence from a website, social-media account, or platform profile controlled by the subject of the claim."
+msgstr "Preuve issue d’un site web, d’un compte de réseau social ou d’un profil de plateforme contrôlé par le sujet de l’affirmation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceSourceCodeArchive|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Evidence from a version-controlled software repository, release tarball, or code snapshot."
+msgstr "Preuve issue d’un dépôt logiciel sous gestion de versions, d’une archive de publication ou d’un instantané de code."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceVERIFIED|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Evidence that has been independently checked or corroborated by a trusted authority or process."
+msgstr "Preuve qui a été vérifiée ou corroborée de façon indépendante par une autorité ou un processus de confiance."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasEvidenceClass|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The evidential warrant of a citation — the kind and strength of evidence it provides for the claim it supports. Non-functional: a single citation may carry multiple evidence classes (e.g. both a legal filing and an independent trade-press article about the same filing), and competing classifications coexist rather than collapse (Principle 9)."
+msgstr "La garantie probatoire d’une citation — la nature et la force de la preuve qu’elle apporte à l’affirmation qu’elle soutient. Non fonctionnelle : une même citation peut porter plusieurs classes de preuve (par exemple un dépôt juridique et un article de presse professionnelle indépendante sur ce même dépôt), et des classements concurrents coexistent au lieu de se fondre (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceIndependence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The independence status of the source referenced by a citation — independent or self/issuer originated. Non-functional: competing assessments by different standpoints coexist (Principle 9)."
+msgstr "Le statut d’indépendance de la source citée — indépendante ou d’origine propre ou de l’émetteur. Non fonctionnelle : des évaluations concurrentes selon différents points de vue coexistent (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceIndependenceIndependent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The source is editorially and financially independent of the subject — no employment, ownership, or promotional relationship."
+msgstr "La source est éditorialement et financièrement indépendante du sujet — sans lien d’emploi, de propriété ni de promotion."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceIndependenceSelfOrIssuerOriginated|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The source originates from the subject itself or from an issuer, promoter, or affiliated party — press releases, self-published sites, corporate filings by the subject's own counsel, etc."
+msgstr "La source émane du sujet lui-même ou d’un émetteur, promoteur ou partie affiliée — communiqués de presse, sites auto-publiés, dépôts d’entreprise faits par le conseil du sujet, etc."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceTier|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The bibliographic tier of the source referenced by a citation — primary, secondary, or tertiary. Non-functional: competing tier assessments coexist (Principle 9)."
+msgstr "Le niveau bibliographique de la source citée — primaire, secondaire ou tertiaire. Non fonctionnelle : des évaluations de niveau concurrentes coexistent (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceTierPrimary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A primary source — an original document, artifact, or direct record created at the time of the event or by the subject (a birth certificate, a legal filing, a self-published memoir)."
+msgstr "Une source primaire — un document, un artefact ou un enregistrement direct créé au moment de l’événement ou par le sujet (un acte de naissance, un dépôt juridique, des mémoires auto-publiés)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceTierSecondary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A secondary source — an analysis, commentary, review, or synthesis by an independent party that interprets or builds upon primary sources (a biography, a trade-press article, a scholarly review)."
+msgstr "Une source secondaire — une analyse, un commentaire, une critique ou une synthèse par une partie indépendante qui interprète ou s’appuie sur des sources primaires (une biographie, un article de presse professionnelle, une recension savante)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceTierTertiary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A tertiary source — a compendium, index, encyclopedia, or database that aggregates and summarizes secondary sources without adding original analysis."
+msgstr "Une source tertiaire — un recueil, un index, une encyclopédie ou une base de données qui agrège et résume des sources secondaires sans apporter d’analyse originale."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/supportsNotability|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Whether this citation is asserted to support notability (encyclopedic significance) as distinct from factual verification. A citation may verify a fact (high evidential warrant) without supporting notability (e.g. a primary legal filing or a routine listing). Non-functional: competing notability assessments from different standpoints coexist (Principle 9)."
+msgstr "Indique si cette citation est affirmée comme étayant la notabilité (importance encyclopédique), distincte de la vérification factuelle. Une citation peut vérifier un fait (garantie probatoire élevée) sans étayer la notabilité (par exemple un dépôt juridique primaire ou une inscription de routine). Non fonctionnelle : des évaluations de notabilité concurrentes, issues de points de vue différents, coexistent (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/evidence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Evidence Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "Le module Preuves GMEOW — classes, propriétés et individus du super-vocabulaire GMEOW."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/supportsNotability|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Notability turns on the WP:GNG triad — an independent source (gmeow:sourceIndependence), a secondary tier (gmeow:sourceTier), and significant coverage depth (gmeow:coverageDepth). gmeow:supportsNotability is the summary judgement those three Axis B facets feed; it never follows from evidential warrant (Axis A) alone, so a high-warrant primary legal filing can still carry supportsNotability false."
+msgstr "La notabilité repose sur la triade WP:GNG — une source indépendante (gmeow:sourceIndependence), un niveau secondaire (gmeow:sourceTier) et une profondeur de couverture significative (gmeow:coverageDepth). gmeow:supportsNotability est le jugement de synthèse que nourrissent ces trois facettes de l’axe B ; il ne découle jamais de la seule garantie probatoire (axe A) : ainsi un dépôt juridique primaire à forte garantie peut porter supportsNotability faux."
