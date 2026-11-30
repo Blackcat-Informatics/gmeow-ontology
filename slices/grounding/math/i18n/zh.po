@@ -24646,3 +24646,1123 @@ msgstr "绑定各自的索引值，并在同一个共享形状守卫下用 termE
 msgctxt "https://blackcatinformatics.ca/math/TensorAxisExtentChoiceConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Supply axisExtent, symbolicExtent, or neither; a symbolic declaration also satisfies its complete free-variable owner profile."
 msgstr "提供 axisExtent、symbolicExtent 或两者都不提供；符号声明也满足其完整的自由变量所有者配置。"
+
+msgctxt "https://blackcatinformatics.ca/math/normalForm|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:sumXY math:normalForm exf:sumYX . exf:normDecl a math:NormalizationDeclaration ; math:normalizes exf:sumXY ; math:normalizesTo exf:sumYX ; math:normalizationStrength math:commutativeNormalization ; math:normalizationProcedure exf:commutativeRewrite ."
+msgstr "exf:sumXY math:normalForm exf:sumYX . exf:normDecl a math:NormalizationDeclaration ; math:normalizes exf:sumXY ; math:normalizesTo exf:sumYX ; math:normalizationStrength math:commutativeNormalization ; math:normalizationProcedure exf:commutativeRewrite ."
+
+msgctxt "https://blackcatinformatics.ca/math/structuralKey|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:oneLeaf math:structuralKey \"d41d8cd98f00b204e9800998ecf8427e\" ."
+msgstr "exf:oneLeaf math:structuralKey \"d41d8cd98f00b204e9800998ecf8427e\" ."
+
+msgctxt "https://blackcatinformatics.ca/math/ClosedFormFunction|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:tCurve a math:ClosedFormFunction ; math:formalArgument exf:xArg ; math:definingExpression exf:tBody ; math:functionParameter exf:paramA ."
+msgstr "exf:tCurve a math:ClosedFormFunction ; math:formalArgument exf:xArg ; math:definingExpression exf:tBody ; math:functionParameter exf:paramA ."
+
+msgctxt "https://blackcatinformatics.ca/math/NumberLiteral|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:oneLeaf a math:NumberLiteral ; math:literalValue exf:oneNumber ."
+msgstr "exf:oneLeaf a math:NumberLiteral ; math:literalValue exf:oneNumber ."
+
+msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedInterval|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:i a math:Interval ; math:lowerEndpoint 0 ; math:upperEndpoint 1 . # no inclusions declared -> math:UnderspecifiedInterval"
+msgstr "exf:i a math:Interval ; math:lowerEndpoint 0 ; math:upperEndpoint 1 . # 未声明任何包含性 -> math:UnderspecifiedInterval"
+
+msgctxt "https://blackcatinformatics.ca/math/UnframedOperator|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:plus a math:ArithmeticOperation ; math:operatorDomain math:realNumbers . # no operatorCodomain -> math:UnframedOperator"
+msgstr "exf:plus a math:ArithmeticOperation ; math:operatorDomain math:realNumbers . # 无 operatorCodomain -> math:UnframedOperator"
+
+msgctxt "https://blackcatinformatics.ca/math/UnboundClosedForm|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:c a math:ClosedFormFunction ; math:formalArgument exf:xArg . # no math:definingExpression -> math:UnboundClosedForm"
+msgstr "exf:c a math:ClosedFormFunction ; math:formalArgument exf:xArg . # 无 math:definingExpression -> math:UnboundClosedForm"
+
+msgctxt "https://blackcatinformatics.ca/math/definingExpression|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:tCurve math:definingExpression exf:tBody ."
+msgstr "exf:tCurve math:definingExpression exf:tBody ."
+
+msgctxt "https://blackcatinformatics.ca/math/formalArgument|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:tCurve math:formalArgument exf:xArg ."
+msgstr "exf:tCurve math:formalArgument exf:xArg ."
+
+msgctxt "https://blackcatinformatics.ca/math/functionParameter|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:tCurve math:functionParameter exf:paramA , exf:paramP ."
+msgstr "exf:tCurve math:functionParameter exf:paramA , exf:paramP ."
+
+msgctxt "https://blackcatinformatics.ca/math/literalValue|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:oneLeaf math:literalValue exf:oneNumber ."
+msgstr "exf:oneLeaf math:literalValue exf:oneNumber ."
+
+msgctxt "https://blackcatinformatics.ca/math/DuplicateArgumentSlotIndex|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:app math:argumentSlot [ math:slotIndex 0 ; math:slotExpression exf:a ] , [ math:slotIndex 0 ; math:slotExpression exf:b ] . # duplicate index 0 -> math:DuplicateArgumentSlotIndex"
+msgstr "exf:app math:argumentSlot [ math:slotIndex 0 ; math:slotExpression exf:a ] , [ math:slotIndex 0 ; math:slotExpression exf:b ] . # 索引 0 重复 -> math:DuplicateArgumentSlotIndex"
+
+msgctxt "https://blackcatinformatics.ca/math/NonContiguousArgumentSlots|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:app math:argumentSlot [ math:slotIndex 0 ; math:slotExpression exf:a ] , [ math:slotIndex 2 ; math:slotExpression exf:b ] . # index 1 missing -> math:NonContiguousArgumentSlots"
+msgstr "exf:app math:argumentSlot [ math:slotIndex 0 ; math:slotExpression exf:a ] , [ math:slotIndex 2 ; math:slotExpression exf:b ] . # 缺少索引 1 -> math:NonContiguousArgumentSlots"
+
+msgctxt "https://blackcatinformatics.ca/math/UnresolvedSymbolReference|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:xRef a math:SymbolReference . # no math:hasMathematicalSymbol edge -> math:UnresolvedSymbolReference"
+msgstr "exf:xRef a math:SymbolReference . # 无 math:hasMathematicalSymbol 边 -> math:UnresolvedSymbolReference"
+
+msgctxt "https://blackcatinformatics.ca/math/UntypedFreeVariable|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:xFree a math:FreeVariableDeclaration . # no math:variableDomain -> math:UntypedFreeVariable"
+msgstr "exf:xFree a math:FreeVariableDeclaration . # 无 math:variableDomain -> math:UntypedFreeVariable"
+
+msgctxt "https://blackcatinformatics.ca/math/CyclicExpressionGraph|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:a math:argumentSlot [ math:slotIndex 0 ; math:slotExpression exf:b ] . exf:b math:argumentSlot [ math:slotIndex 0 ; math:slotExpression exf:a ] . # exf:a and exf:b cycle through math:slotExpression -> math:CyclicExpressionGraph"
+msgstr "exf:a math:argumentSlot [ math:slotIndex 0 ; math:slotExpression exf:b ] . exf:b math:argumentSlot [ math:slotIndex 0 ; math:slotExpression exf:a ] . # exf:a 与 exf:b 经由 math:slotExpression 构成环 -> math:CyclicExpressionGraph"
+
+msgctxt "https://blackcatinformatics.ca/math/ExpressionDepthExceeded|http://www.w3.org/2004/02/skos/core#example"
+msgid "A chain of 501 nested math:ApplicationExpression nodes, each naming the next as its sole operand through math:argumentSlot/math:slotExpression — one level deeper than the native lowering's maximum supported depth -> math:ExpressionDepthExceeded"
+msgstr "由 501 个嵌套的 math:ApplicationExpression 节点组成的链，每个节点通过 math:argumentSlot/math:slotExpression 把下一个节点指明为其唯一操作数——比原生降级所支持的最大深度深一层 -> math:ExpressionDepthExceeded"
+
+msgctxt "https://blackcatinformatics.ca/math/StringOnlyComputableExpression|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:normalized math:normalForm exf:nf . # no argumentSlot/boundVariable/hasMathematicalSymbol/literalValue child -> math:StringOnlyComputableExpression"
+msgstr "exf:normalized math:normalForm exf:nf . # 无 argumentSlot/boundVariable/hasMathematicalSymbol/literalValue 子节点 -> math:StringOnlyComputableExpression"
+
+msgctxt "https://blackcatinformatics.ca/math/NormalizationDeclaration|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:sumXY math:normalForm exf:sumYX . exf:normDecl a math:NormalizationDeclaration ; math:normalizes exf:sumXY ; math:normalizesTo exf:sumYX ; math:normalizationStrength math:structuralNormalization ."
+msgstr "exf:sumXY math:normalForm exf:sumYX . exf:normDecl a math:NormalizationDeclaration ; math:normalizes exf:sumXY ; math:normalizesTo exf:sumYX ; math:normalizationStrength math:structuralNormalization ."
+
+msgctxt "https://blackcatinformatics.ca/math/normalizes|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:normDecl math:normalizes exf:sumXY ."
+msgstr "exf:normDecl math:normalizes exf:sumXY ."
+
+msgctxt "https://blackcatinformatics.ca/math/normalizesTo|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:normDecl math:normalizesTo exf:sumYX ."
+msgstr "exf:normDecl math:normalizesTo exf:sumYX ."
+
+msgctxt "https://blackcatinformatics.ca/math/normalizationStrength|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:normDecl math:normalizationStrength math:structuralNormalization ."
+msgstr "exf:normDecl math:normalizationStrength math:structuralNormalization ."
+
+msgctxt "https://blackcatinformatics.ca/math/NormalizationProcedure|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:groebnerBasisReduction a math:NormalizationProcedure ; rdfs:label \"Gröbner basis reduction\"@en ."
+msgstr "ex:groebnerBasisReduction a math:NormalizationProcedure ; rdfs:label \"Gröbner 基约化\"@zh ."
+
+msgctxt "https://blackcatinformatics.ca/math/coarserNormalizationThan|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:algebraicNormalization math:coarserNormalizationThan math:commutativeNormalization ."
+msgstr "math:algebraicNormalization math:coarserNormalizationThan math:commutativeNormalization ."
+
+msgctxt "https://blackcatinformatics.ca/math/UndeclaredNormalForm|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:e math:normalForm exf:nf . # no math:NormalizationDeclaration with math:normalizes exf:e / math:normalizesTo exf:nf -> math:UndeclaredNormalForm"
+msgstr "exf:e math:normalForm exf:nf . # 无带 math:normalizes exf:e / math:normalizesTo exf:nf 的 math:NormalizationDeclaration -> math:UndeclaredNormalForm"
+
+msgctxt "https://blackcatinformatics.ca/math/UndeclaredNormalizationStrength|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:decl a math:NormalizationDeclaration ; math:normalizes exf:e ; math:normalizesTo exf:nf . # no math:normalizationStrength at all -> math:UndeclaredNormalizationStrength"
+msgstr "exf:decl a math:NormalizationDeclaration ; math:normalizes exf:e ; math:normalizesTo exf:nf . # 完全没有 math:normalizationStrength -> math:UndeclaredNormalizationStrength"
+
+msgctxt "https://blackcatinformatics.ca/math/FalseStructuralNormalizationClaim|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:decl a math:NormalizationDeclaration ; math:normalizes exf:e ; math:normalizesTo exf:nf ; math:normalizationStrength math:structuralNormalization . exf:e math:structuralKey \"k1\" . exf:nf math:structuralKey \"k2\" . # k1 != k2 -> math:FalseStructuralNormalizationClaim"
+msgstr "exf:decl a math:NormalizationDeclaration ; math:normalizes exf:e ; math:normalizesTo exf:nf ; math:normalizationStrength math:structuralNormalization . exf:e math:structuralKey \"k1\" . exf:nf math:structuralKey \"k2\" . # k1 != k2 -> math:FalseStructuralNormalizationClaim"
+
+msgctxt "https://blackcatinformatics.ca/math/UnattributedNormalization|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:decl a math:NormalizationDeclaration ; math:normalizes exf:e ; math:normalizesTo exf:nf ; math:normalizationStrength math:algebraicNormalization . # no math:normalizationProcedure, no holding gmeow:Observation, no logic:preservationKind -> math:UnattributedNormalization"
+msgstr "exf:decl a math:NormalizationDeclaration ; math:normalizes exf:e ; math:normalizesTo exf:nf ; math:normalizationStrength math:algebraicNormalization . # 无 math:normalizationProcedure、无持有它的 gmeow:Observation、无 logic:preservationKind -> math:UnattributedNormalization"
+
+msgctxt "https://blackcatinformatics.ca/math/UnrecognizedExpressionType|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:slot math:slotIndex 0 ; math:slotExpression exf:v . exf:v a math:VariableOccurrence . # a well-formed slot pointing at a non-expression -> math:UnrecognizedExpressionType"
+msgstr "exf:slot math:slotIndex 0 ; math:slotExpression exf:v . exf:v a math:VariableOccurrence . # 良构槽位指向非表达式 -> math:UnrecognizedExpressionType"
+
+msgctxt "https://blackcatinformatics.ca/math/NumberLiteralMissingValue|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:n a math:NumberLiteral . # no math:literalValue -> math:NumberLiteralMissingValue"
+msgstr "exf:n a math:NumberLiteral . # 无 math:literalValue -> math:NumberLiteralMissingValue"
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedStructuralKey|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:e math:structuralKey \"k1\" , \"k2\" . # exf:e carries TWO math:structuralKey values -> math:MalformedStructuralKey"
+msgstr "exf:e math:structuralKey \"k1\" , \"k2\" . # exf:e 携带两个 math:structuralKey 值 -> math:MalformedStructuralKey"
+
+msgctxt "https://blackcatinformatics.ca/math/StructuralKeyDrift|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:e math:structuralKey \"k1\" . # exf:e's math: expression lowering recomputes its structural digest as \"k2\" from exf:e's own structure, and k1 != k2 -> math:StructuralKeyDrift"
+msgstr "exf:e math:structuralKey \"k1\" . # exf:e 的 math: 表达式降级根据 exf:e 自身结构把其结构摘要重新计算为 \"k2\"，且 k1 != k2 -> math:StructuralKeyDrift"
+
+msgctxt "https://blackcatinformatics.ca/math/SurfaceLeakInNormalForm|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:decl a math:NormalizationDeclaration ; math:normalizes exf:e ; math:normalizesTo exf:nf ; math:normalizationStrength math:structuralNormalization . exf:e math:rendersAs \"x^2\" . # exf:e, the normalizes source, directly carries math:rendersAs -> math:SurfaceLeakInNormalForm"
+msgstr "exf:decl a math:NormalizationDeclaration ; math:normalizes exf:e ; math:normalizesTo exf:nf ; math:normalizationStrength math:structuralNormalization . exf:e math:rendersAs \"x^2\" . # exf:e（normalizes 源）直接携带 math:rendersAs -> math:SurfaceLeakInNormalForm"
+
+msgctxt "https://blackcatinformatics.ca/math/StructuralKeyOnRejectedExpression|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:a math:structuralKey \"k1\" ; math:argumentSlot [ math:slotIndex 0 ; math:slotExpression exf:b ] . exf:b math:argumentSlot [ math:slotIndex 0 ; math:slotExpression exf:a ] . # exf:a and exf:b cycle through math:slotExpression, so the lowering rejects exf:a, yet exf:a claims math:structuralKey \"k1\" -> math:StructuralKeyOnRejectedExpression"
+msgstr "exf:a math:structuralKey \"k1\" ; math:argumentSlot [ math:slotIndex 0 ; math:slotExpression exf:b ] . exf:b math:argumentSlot [ math:slotIndex 0 ; math:slotExpression exf:a ] . # exf:a 与 exf:b 经由 math:slotExpression 构成环，因此降级拒绝 exf:a，而 exf:a 却主张 math:structuralKey \"k1\" -> math:StructuralKeyOnRejectedExpression"
+
+msgctxt "https://blackcatinformatics.ca/math/Compactification|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:radialCompactification a math:Compactification ; math:originalSpace exf:halfLine ; math:compactifyingMap exf:phi ; math:compactifiedSpace exf:closedUnit ; math:boundaryAtInfinity exf:idealPoint ."
+msgstr "exf:radialCompactification a math:Compactification ; math:originalSpace exf:halfLine ; math:compactifyingMap exf:phi ; math:compactifiedSpace exf:closedUnit ; math:boundaryAtInfinity exf:idealPoint ."
+
+msgctxt "https://blackcatinformatics.ca/math/ConformalCompactification|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:penroseRadial a math:ConformalCompactification ; math:conformalFactor exf:omega ; math:boundaryAtInfinity exf:scri ."
+msgstr "exf:penroseRadial a math:ConformalCompactification ; math:conformalFactor exf:omega ; math:boundaryAtInfinity exf:scri ."
+
+msgctxt "https://blackcatinformatics.ca/math/BoundaryAtInfinity|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:idealPoint a math:BoundaryAtInfinity . exf:radialCompactification math:boundaryAtInfinity exf:idealPoint ."
+msgstr "exf:idealPoint a math:BoundaryAtInfinity . exf:radialCompactification math:boundaryAtInfinity exf:idealPoint ."
+
+msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedCompactification|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:c a math:Compactification ; math:originalSpace exf:halfLine . # three roles unnamed -> math:UnderspecifiedCompactification"
+msgstr "exf:c a math:Compactification ; math:originalSpace exf:halfLine . # 三个角色未指明 -> math:UnderspecifiedCompactification"
+
+msgctxt "https://blackcatinformatics.ca/math/originalSpace|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:radialCompactification math:originalSpace exf:halfLine ."
+msgstr "exf:radialCompactification math:originalSpace exf:halfLine ."
+
+msgctxt "https://blackcatinformatics.ca/math/compactifyingMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:radialCompactification math:compactifyingMap exf:phi ."
+msgstr "exf:radialCompactification math:compactifyingMap exf:phi ."
+
+msgctxt "https://blackcatinformatics.ca/math/compactifiedSpace|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:radialCompactification math:compactifiedSpace exf:closedUnit ."
+msgstr "exf:radialCompactification math:compactifiedSpace exf:closedUnit ."
+
+msgctxt "https://blackcatinformatics.ca/math/boundaryAtInfinity|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:radialCompactification math:boundaryAtInfinity exf:idealPoint ."
+msgstr "exf:radialCompactification math:boundaryAtInfinity exf:idealPoint ."
+
+msgctxt "https://blackcatinformatics.ca/math/conformalFactor|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:penroseRadial math:conformalFactor exf:omega ."
+msgstr "exf:penroseRadial math:conformalFactor exf:omega ."
+
+msgctxt "https://blackcatinformatics.ca/math/TensorShape|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:shape43 a math:TensorShape ; math:tensorRank 2 ; math:shapeAxis exf:shape43Axis0 , exf:shape43Axis1 ."
+msgstr "exf:shape43 a math:TensorShape ; math:tensorRank 2 ; math:shapeAxis exf:shape43Axis0 , exf:shape43Axis1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/TensorAxis|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:shape43Axis0 a math:TensorAxis ; math:axisIndex 0 ; math:axisExtent 4 ."
+msgstr "exf:shape43Axis0 a math:TensorAxis ; math:axisIndex 0 ; math:axisExtent 4 ."
+
+msgctxt "https://blackcatinformatics.ca/math/TensorElementType|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:elemFloat a math:TensorElementType ; rdfs:label \"float\" ."
+msgstr "exf:elemFloat a math:TensorElementType ; rdfs:label \"float\" ."
+
+msgctxt "https://blackcatinformatics.ca/math/tensorShape|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:tensorFloat43 a math:ExpressionType ; math:tensorShape exf:shape43 ."
+msgstr "exf:tensorFloat43 a math:ExpressionType ; math:tensorShape exf:shape43 ."
+
+msgctxt "https://blackcatinformatics.ca/math/tensorRank|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:shapeScalar a math:TensorShape ; math:tensorRank 0 ."
+msgstr "exf:shapeScalar a math:TensorShape ; math:tensorRank 0 ."
+
+msgctxt "https://blackcatinformatics.ca/math/shapeAxis|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:shape43 math:shapeAxis exf:shape43Axis0 , exf:shape43Axis1 ."
+msgstr "exf:shape43 math:shapeAxis exf:shape43Axis0 , exf:shape43Axis1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/axisIndex|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:shape43Axis1 a math:TensorAxis ; math:axisIndex 1 ; math:axisExtent 3 ."
+msgstr "exf:shape43Axis1 a math:TensorAxis ; math:axisIndex 1 ; math:axisExtent 3 ."
+
+msgctxt "https://blackcatinformatics.ca/math/axisExtent|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:shape43Axis0 math:axisExtent 4 ."
+msgstr "exf:shape43Axis0 math:axisExtent 4 ."
+
+msgctxt "https://blackcatinformatics.ca/math/symbolicExtent|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:shapeBatchedAxis0 a math:TensorAxis ; math:axisIndex 0 ; math:symbolicExtent exf:batchExtent ."
+msgstr "exf:shapeBatchedAxis0 a math:TensorAxis ; math:axisIndex 0 ; math:symbolicExtent exf:batchExtent ."
+
+msgctxt "https://blackcatinformatics.ca/math/tensorElementType|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:tensorFloat43 a math:ExpressionType ; math:tensorElementType exf:elemFloat ."
+msgstr "exf:tensorFloat43 a math:ExpressionType ; math:tensorElementType exf:elemFloat ."
+
+msgctxt "https://blackcatinformatics.ca/math/retainedSource|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:rSrc a math:MathematicalObject ; logic:loadBearing true ; math:retainedSource \"fit <- lm(mpg ~ wt, data = mtcars)\" ."
+msgstr "ex:rSrc a math:MathematicalObject ; logic:loadBearing true ; math:retainedSource \"fit <- lm(mpg ~ wt, data = mtcars)\" ."
+
+msgctxt "https://blackcatinformatics.ca/math/sourceDigest|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:onnxSrc a math:MathematicalObject ; logic:loadBearing true ; math:sourceDigest \"7978a9f31743d3c2\" ."
+msgstr "exf:onnxSrc a math:MathematicalObject ; logic:loadBearing true ; math:sourceDigest \"7978a9f31743d3c2\" ."
+
+msgctxt "https://blackcatinformatics.ca/math/unmappedConstruct|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:rSrc math:unmappedConstruct \"r-call: message(...)\" , \"r-call: warning(...)\" ."
+msgstr "ex:rSrc math:unmappedConstruct \"r-call: message(...)\" , \"r-call: warning(...)\" ."
+
+msgctxt "https://blackcatinformatics.ca/math/SourceAnnotation|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:onnxSrc math:sourceAnnotation [ a math:SourceAnnotation ; math:annotationKey \"model_license\" ; math:annotationValue \"AGPL-3.0-only\" ] ."
+msgstr "exf:onnxSrc math:sourceAnnotation [ a math:SourceAnnotation ; math:annotationKey \"model_license\" ; math:annotationValue \"AGPL-3.0-only\" ] ."
+
+msgctxt "https://blackcatinformatics.ca/math/sourceAnnotation|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:onnxSrc math:sourceAnnotation exf:onnxLicenceAnnotation ."
+msgstr "exf:onnxSrc math:sourceAnnotation exf:onnxLicenceAnnotation ."
+
+msgctxt "https://blackcatinformatics.ca/math/annotationKey|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:onnxLicenceAnnotation math:annotationKey \"model_license\" ."
+msgstr "exf:onnxLicenceAnnotation math:annotationKey \"model_license\" ."
+
+msgctxt "https://blackcatinformatics.ca/math/annotationValue|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:onnxLicenceAnnotation math:annotationValue \"AGPL-3.0-only\" ."
+msgstr "exf:onnxLicenceAnnotation math:annotationValue \"AGPL-3.0-only\" ."
+
+msgctxt "https://blackcatinformatics.ca/math/StatisticalPopulation|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:adultsCanada a math:StatisticalPopulation ; math:samplingFrame exf:voterRoll2025 ."
+msgstr "exf:adultsCanada a math:StatisticalPopulation ; math:samplingFrame exf:voterRoll2025 ."
+
+msgctxt "https://blackcatinformatics.ca/math/SamplingFrame|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:voterRoll2025 a math:SamplingFrame . exf:pollSample math:sampleOf exf:voterRoll2025 ."
+msgstr "exf:voterRoll2025 a math:SamplingFrame . exf:pollSample math:sampleOf exf:voterRoll2025 ."
+
+msgctxt "https://blackcatinformatics.ca/math/Sample|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:pollSample a math:Sample ; math:population exf:adultsCanada ; math:observationUnit exf:respondent ."
+msgstr "exf:pollSample a math:Sample ; math:population exf:adultsCanada ; math:observationUnit exf:respondent ."
+
+msgctxt "https://blackcatinformatics.ca/math/ObservationUnit|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:respondent a math:ObservationUnit . exf:pollSample math:observationUnit exf:respondent ."
+msgstr "exf:respondent a math:ObservationUnit . exf:pollSample math:observationUnit exf:respondent ."
+
+msgctxt "https://blackcatinformatics.ca/math/StatisticalVariable|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:income a math:StatisticalVariable ; math:hasMissingnessIndicator exf:incomeMissing ; math:missingnessMechanism exf:mar ."
+msgstr "exf:income a math:StatisticalVariable ; math:hasMissingnessIndicator exf:incomeMissing ; math:missingnessMechanism exf:mar ."
+
+msgctxt "https://blackcatinformatics.ca/math/VariableRole|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:outcomeRole a math:VariableRole ."
+msgstr "exf:outcomeRole a math:VariableRole ."
+
+msgctxt "https://blackcatinformatics.ca/math/UnitPolicy|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:usdRoundedToCents a math:UnitPolicy ."
+msgstr "exf:usdRoundedToCents a math:UnitPolicy ."
+
+msgctxt "https://blackcatinformatics.ca/math/MissingValueCode|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:na99 a math:MissingValueCode ."
+msgstr "exf:na99 a math:MissingValueCode ."
+
+msgctxt "https://blackcatinformatics.ca/math/MissingnessIndicator|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:incomeMissing a math:MissingnessIndicator . exf:income math:hasMissingnessIndicator exf:incomeMissing ."
+msgstr "exf:incomeMissing a math:MissingnessIndicator . exf:income math:hasMissingnessIndicator exf:incomeMissing ."
+
+msgctxt "https://blackcatinformatics.ca/math/SamplingWeight|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:designWeight a math:SamplingWeight ."
+msgstr "exf:designWeight a math:SamplingWeight ."
+
+msgctxt "https://blackcatinformatics.ca/math/Stratum|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:urbanStratum a math:Stratum ."
+msgstr "exf:urbanStratum a math:Stratum ."
+
+msgctxt "https://blackcatinformatics.ca/math/Cluster|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:schoolCluster a math:Cluster ."
+msgstr "exf:schoolCluster a math:Cluster ."
+
+msgctxt "https://blackcatinformatics.ca/math/SurveyDesign|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:acsDesign a math:SurveyDesign ."
+msgstr "exf:acsDesign a math:SurveyDesign ."
+
+msgctxt "https://blackcatinformatics.ca/math/DataTransformation|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:logTransform a math:DataTransformation ."
+msgstr "exf:logTransform a math:DataTransformation ."
+
+msgctxt "https://blackcatinformatics.ca/math/DerivedVariable|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:logIncome a math:DerivedVariable ."
+msgstr "exf:logIncome a math:DerivedVariable ."
+
+msgctxt "https://blackcatinformatics.ca/math/MissingnessMechanism|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:mar a math:MissingnessMechanism . exf:income math:missingnessMechanism exf:mar ."
+msgstr "exf:mar a math:MissingnessMechanism . exf:income math:missingnessMechanism exf:mar ."
+
+msgctxt "https://blackcatinformatics.ca/math/population|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:pollSample math:population exf:adultsCanada ."
+msgstr "exf:pollSample math:population exf:adultsCanada ."
+
+msgctxt "https://blackcatinformatics.ca/math/samplingFrame|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:adultsCanada math:samplingFrame exf:voterRoll2025 ."
+msgstr "exf:adultsCanada math:samplingFrame exf:voterRoll2025 ."
+
+msgctxt "https://blackcatinformatics.ca/math/sampleOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:pollSample math:sampleOf exf:voterRoll2025 ."
+msgstr "exf:pollSample math:sampleOf exf:voterRoll2025 ."
+
+msgctxt "https://blackcatinformatics.ca/math/observationUnit|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:pollSample math:observationUnit exf:respondent ."
+msgstr "exf:pollSample math:observationUnit exf:respondent ."
+
+msgctxt "https://blackcatinformatics.ca/math/statisticalVariable|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:pollSample math:statisticalVariable exf:income ."
+msgstr "exf:pollSample math:statisticalVariable exf:income ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasMissingnessIndicator|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:income math:hasMissingnessIndicator exf:incomeMissing ."
+msgstr "exf:income math:hasMissingnessIndicator exf:incomeMissing ."
+
+msgctxt "https://blackcatinformatics.ca/math/missingnessMechanism|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:income math:missingnessMechanism exf:mar ."
+msgstr "exf:income math:missingnessMechanism exf:mar ."
+
+msgctxt "https://blackcatinformatics.ca/math/InferenceRun|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:run1 a math:InferenceRun ; math:usedAnalysisPlan exf:plan1 ."
+msgstr "exf:run1 a math:InferenceRun ; math:usedAnalysisPlan exf:plan1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/dependencyGraphOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:pDag a math:ProofDependencyGraph ; math:dependencyGraphOf ex:pProof ."
+msgstr "ex:pDag a math:ProofDependencyGraph ; math:dependencyGraphOf ex:pProof ."
+
+msgctxt "https://blackcatinformatics.ca/math/usesInferenceRule|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:pStep a math:ProofStep ; math:usesInferenceRule ex:resolution ."
+msgstr "ex:pStep a math:ProofStep ; math:usesInferenceRule ex:resolution ."
+
+msgctxt "https://blackcatinformatics.ca/math/UnscopedStatementRole|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:claim a math:MathematicalStatement ; math:statementRole math:roleLemma . # no math:roleInTheory -> math:UnscopedStatementRole"
+msgstr "exf:claim a math:MathematicalStatement ; math:statementRole math:roleLemma . # 无 math:roleInTheory -> math:UnscopedStatementRole"
+
+msgctxt "https://blackcatinformatics.ca/math/UnreadableIngestSource|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:mtcarsLatin1Ingest a math:UnreadableIngestSource ."
+msgstr "ex:mtcarsLatin1Ingest a math:UnreadableIngestSource ."
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedRScript|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:unbalancedLmCallIngest a math:MalformedRScript ."
+msgstr "ex:unbalancedLmCallIngest a math:MalformedRScript ."
+
+msgctxt "https://blackcatinformatics.ca/math/UnliftableRComputation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:plotOnlyScriptIngest a math:UnliftableRComputation ."
+msgstr "ex:plotOnlyScriptIngest a math:UnliftableRComputation ."
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedONNXWireFormat|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:truncatedOpset18Ingest a math:MalformedONNXWireFormat ."
+msgstr "ex:truncatedOpset18Ingest a math:MalformedONNXWireFormat ."
+
+msgctxt "https://blackcatinformatics.ca/math/UnliftableTensorGraph|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:danglingInitializerIngest a math:UnliftableTensorGraph ."
+msgstr "ex:danglingInitializerIngest a math:UnliftableTensorGraph ."
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedTSTPDerivation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:thfDerivationIngest a math:MalformedTSTPDerivation ."
+msgstr "ex:thfDerivationIngest a math:MalformedTSTPDerivation ."
+
+msgctxt "https://blackcatinformatics.ca/math/IllFoundedProofDerivation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:cyclicLemmaIngest a math:IllFoundedProofDerivation ."
+msgstr "ex:cyclicLemmaIngest a math:IllFoundedProofDerivation ."
+
+msgctxt "https://blackcatinformatics.ca/math/ImplicitMissingness|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:badIncomeAnalysis a math:ImplicitMissingness ."
+msgstr "exf:badIncomeAnalysis a math:ImplicitMissingness ."
+
+msgctxt "https://blackcatinformatics.ca/math/PiecewiseFunction|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:split a math:PiecewiseFunction ; math:hasPiece exf:negPiece , exf:nonnegPiece ."
+msgstr "exf:split a math:PiecewiseFunction ; math:hasPiece exf:negPiece , exf:nonnegPiece ."
+
+msgctxt "https://blackcatinformatics.ca/math/FunctionPiece|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:negPiece a math:FunctionPiece ; math:pieceDomain exf:negReals ; math:pieceExpression exf:xSquared ."
+msgstr "exf:negPiece a math:FunctionPiece ; math:pieceDomain exf:negReals ; math:pieceExpression exf:xSquared ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasPiece|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:split math:hasPiece exf:negPiece , exf:nonnegPiece ."
+msgstr "exf:split math:hasPiece exf:negPiece , exf:nonnegPiece ."
+
+msgctxt "https://blackcatinformatics.ca/math/pieceDomain|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:negPiece math:pieceDomain exf:negReals ."
+msgstr "exf:negPiece math:pieceDomain exf:negReals ."
+
+msgctxt "https://blackcatinformatics.ca/math/pieceExpression|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:negPiece math:pieceExpression exf:xSquared ."
+msgstr "exf:negPiece math:pieceExpression exf:xSquared ."
+
+msgctxt "https://blackcatinformatics.ca/math/MonotonicityKind|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:decay math:hasMonotonicity math:strictlyDecreasing ."
+msgstr "exf:decay math:hasMonotonicity math:strictlyDecreasing ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasMonotonicity|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:decayPiece math:hasMonotonicity math:strictlyDecreasing ."
+msgstr "exf:decayPiece math:hasMonotonicity math:strictlyDecreasing ."
+
+msgctxt "https://blackcatinformatics.ca/math/AnalyticProperty|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:plateau math:hasAnalyticProperty math:boundedness ."
+msgstr "exf:plateau math:hasAnalyticProperty math:boundedness ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasAnalyticProperty|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:plateauPiece math:hasAnalyticProperty math:boundedness ."
+msgstr "exf:plateauPiece math:hasAnalyticProperty math:boundedness ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasBound|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:plateauPiece math:hasBound 0.01 ; math:boundOnInterval exf:plateauInterval ."
+msgstr "exf:plateauPiece math:hasBound 0.01 ; math:boundOnInterval exf:plateauInterval ."
+
+msgctxt "https://blackcatinformatics.ca/math/boundOnInterval|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:plateauPiece math:boundOnInterval exf:plateauInterval ."
+msgstr "exf:plateauPiece math:boundOnInterval exf:plateauInterval ."
+
+msgctxt "https://blackcatinformatics.ca/math/CellOrientation|http://www.w3.org/2004/02/skos/core#example"
+msgid "exg:faceABC math:orientation math:positivelyOriented ."
+msgstr "exg:faceABC math:orientation math:positivelyOriented ."
+
+msgctxt "https://blackcatinformatics.ca/math/ArrowDirection|http://www.w3.org/2004/02/skos/core#example"
+msgid "exz:arrow1 math:arrowDirection math:backwardArrow ."
+msgstr "exz:arrow1 math:arrowDirection math:backwardArrow ."
+
+msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedPiecewiseFunction|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:pw a math:PiecewiseFunction ; math:domain exf:reals ; math:codomain exf:reals . # no math:hasPiece -> math:UnderspecifiedPiecewiseFunction"
+msgstr "exf:pw a math:PiecewiseFunction ; math:domain exf:reals ; math:codomain exf:reals . # 无 math:hasPiece -> math:UnderspecifiedPiecewiseFunction"
+
+msgctxt "https://blackcatinformatics.ca/math/UnbackedAnalyticProperty|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:mystery a math:AnalyticProperty . # no math:definingLaw -> math:UnbackedAnalyticProperty"
+msgstr "exf:mystery a math:AnalyticProperty . # 无 math:definingLaw -> math:UnbackedAnalyticProperty"
+
+msgctxt "https://blackcatinformatics.ca/math/MissingPreservationKind|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:proj a math:ProjectionRecord ; math:projectionSource exf:someExpr ; math:projectionTargetName \"OWL annotation surface\" . # no logic:preservationKind -> math:MissingPreservationKind"
+msgstr "exf:proj a math:ProjectionRecord ; math:projectionSource exf:someExpr ; math:projectionTargetName \"OWL annotation surface\" . # 无 logic:preservationKind -> math:MissingPreservationKind"
+
+msgctxt "https://blackcatinformatics.ca/math/UndeclaredUnsupportedConstruct|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:proj a math:ProjectionRecord ; logic:preservationKind logic:SoundUnderApproximation . # no logic:unsupportedConstruct -> math:UndeclaredUnsupportedConstruct"
+msgstr "exf:proj a math:ProjectionRecord ; logic:preservationKind logic:SoundUnderApproximation . # 无 logic:unsupportedConstruct -> math:UndeclaredUnsupportedConstruct"
+
+msgctxt "https://blackcatinformatics.ca/math/UnrecordedProjectionLoss|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:proj a math:ProjectionRecord ; math:projectionSource exf:sumExpr ; logic:preservationKind logic:SoundUnderApproximation . # exf:sumExpr a math:MathematicalExpression, no logic:unsupportedConstruct naming it -> math:UnrecordedProjectionLoss"
+msgstr "exf:proj a math:ProjectionRecord ; math:projectionSource exf:sumExpr ; logic:preservationKind logic:SoundUnderApproximation . # exf:sumExpr 是 math:MathematicalExpression，却没有 logic:unsupportedConstruct 指明它 -> math:UnrecordedProjectionLoss"
+
+msgctxt "https://blackcatinformatics.ca/math/FrequentistResult|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:p1 a math:PValue , math:FrequentistResult ."
+msgstr "exf:p1 a math:PValue , math:FrequentistResult ."
+
+msgctxt "https://blackcatinformatics.ca/math/BayesianResult|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:cri95 a math:CredibleInterval , math:BayesianResult ."
+msgstr "exf:cri95 a math:CredibleInterval , math:BayesianResult ."
+
+msgctxt "https://blackcatinformatics.ca/math/Hypothesis|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:h0 a math:NullHypothesis , math:Hypothesis ."
+msgstr "exf:h0 a math:NullHypothesis , math:Hypothesis ."
+
+msgctxt "https://blackcatinformatics.ca/math/NullHypothesis|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:h0 a math:NullHypothesis . exf:tTest math:nullHypothesis exf:h0 ."
+msgstr "exf:h0 a math:NullHypothesis . exf:tTest math:nullHypothesis exf:h0 ."
+
+msgctxt "https://blackcatinformatics.ca/math/AlternativeHypothesis|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:h1 a math:AlternativeHypothesis . exf:tTest math:alternativeHypothesis exf:h1 ."
+msgstr "exf:h1 a math:AlternativeHypothesis . exf:tTest math:alternativeHypothesis exf:h1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/HypothesisTest|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:tTest a math:HypothesisTest ; math:nullHypothesis exf:h0 ; math:testStatistic exf:tStat ; math:pValue exf:p1 ."
+msgstr "exf:tTest a math:HypothesisTest ; math:nullHypothesis exf:h0 ; math:testStatistic exf:tStat ; math:pValue exf:p1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/SamplingDistribution|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:tNull a math:SamplingDistribution . exf:p1 math:nullDistribution exf:tNull ."
+msgstr "exf:tNull a math:SamplingDistribution . exf:p1 math:nullDistribution exf:tNull ."
+
+msgctxt "https://blackcatinformatics.ca/math/PValue|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:p1 a math:PValue ; math:nullHypothesis exf:h0 ; math:nullDistribution exf:tNull ; math:alternativeSidedness math:twoSidedAlternative ."
+msgstr "exf:p1 a math:PValue ; math:nullHypothesis exf:h0 ; math:nullDistribution exf:tNull ; math:alternativeSidedness math:twoSidedAlternative ."
+
+msgctxt "https://blackcatinformatics.ca/math/StatisticalPower|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:power80 a math:StatisticalPower ."
+msgstr "exf:power80 a math:StatisticalPower ."
+
+msgctxt "https://blackcatinformatics.ca/math/TypeIErrorRate|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:alpha05 a math:TypeIErrorRate ."
+msgstr "exf:alpha05 a math:TypeIErrorRate ."
+
+msgctxt "https://blackcatinformatics.ca/math/TypeIIErrorRate|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:beta20 a math:TypeIIErrorRate ."
+msgstr "exf:beta20 a math:TypeIIErrorRate ."
+
+msgctxt "https://blackcatinformatics.ca/math/Sidedness|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:p1 math:alternativeSidedness math:twoSidedAlternative ."
+msgstr "exf:p1 math:alternativeSidedness math:twoSidedAlternative ."
+
+msgctxt "https://blackcatinformatics.ca/math/oneSidedAlternative|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:p1 math:alternativeSidedness math:oneSidedAlternative ."
+msgstr "exf:p1 math:alternativeSidedness math:oneSidedAlternative ."
+
+msgctxt "https://blackcatinformatics.ca/math/twoSidedAlternative|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:p1 math:alternativeSidedness math:twoSidedAlternative ."
+msgstr "exf:p1 math:alternativeSidedness math:twoSidedAlternative ."
+
+msgctxt "https://blackcatinformatics.ca/math/greaterAlternative|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:p1 math:alternativeSidedness math:greaterAlternative ."
+msgstr "exf:p1 math:alternativeSidedness math:greaterAlternative ."
+
+msgctxt "https://blackcatinformatics.ca/math/lessAlternative|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:p1 math:alternativeSidedness math:lessAlternative ."
+msgstr "exf:p1 math:alternativeSidedness math:lessAlternative ."
+
+msgctxt "https://blackcatinformatics.ca/math/exactTail|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:p1 math:alternativeSidedness math:exactTail ."
+msgstr "exf:p1 math:alternativeSidedness math:exactTail ."
+
+msgctxt "https://blackcatinformatics.ca/math/midPTail|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:p1 math:alternativeSidedness math:midPTail ."
+msgstr "exf:p1 math:alternativeSidedness math:midPTail ."
+
+msgctxt "https://blackcatinformatics.ca/math/nullHypothesis|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:tTest math:nullHypothesis exf:h0 ."
+msgstr "exf:tTest math:nullHypothesis exf:h0 ."
+
+msgctxt "https://blackcatinformatics.ca/math/alternativeHypothesis|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:tTest math:alternativeHypothesis exf:h1 ."
+msgstr "exf:tTest math:alternativeHypothesis exf:h1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/testStatistic|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:tTest math:testStatistic exf:tStat ."
+msgstr "exf:tTest math:testStatistic exf:tStat ."
+
+msgctxt "https://blackcatinformatics.ca/math/nullDistribution|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:p1 math:nullDistribution exf:tNull ."
+msgstr "exf:p1 math:nullDistribution exf:tNull ."
+
+msgctxt "https://blackcatinformatics.ca/math/tailDefinition|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:p1 math:tailDefinition exf:upperTail ."
+msgstr "exf:p1 math:tailDefinition exf:upperTail ."
+
+msgctxt "https://blackcatinformatics.ca/math/alternativeSidedness|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:p1 math:alternativeSidedness math:twoSidedAlternative ."
+msgstr "exf:p1 math:alternativeSidedness math:twoSidedAlternative ."
+
+msgctxt "https://blackcatinformatics.ca/math/pValueAdjustment|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:p1 math:pValueAdjustment exf:holm ."
+msgstr "exf:p1 math:pValueAdjustment exf:holm ."
+
+msgctxt "https://blackcatinformatics.ca/math/multipleComparisonFamily|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:p1 math:multipleComparisonFamily exf:endpointFamily ."
+msgstr "exf:p1 math:multipleComparisonFamily exf:endpointFamily ."
+
+msgctxt "https://blackcatinformatics.ca/math/pValue|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:tTest math:pValue exf:p1 ."
+msgstr "exf:tTest math:pValue exf:p1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/IllFramedPValue|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:badP a math:IllFramedPValue ."
+msgstr "exf:badP a math:IllFramedPValue ."
+
+msgctxt "https://blackcatinformatics.ca/math/ConfidenceInterval|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:ci95 a math:ConfidenceInterval ; math:confidenceLevel exf:p95 ; math:hasIntervalBound exf:lo , exf:hi ."
+msgstr "exf:ci95 a math:ConfidenceInterval ; math:confidenceLevel exf:p95 ; math:hasIntervalBound exf:lo , exf:hi ."
+
+msgctxt "https://blackcatinformatics.ca/math/ConfidenceRegion|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:cr95 a math:ConfidenceRegion ; math:confidenceLevel exf:p95 ."
+msgstr "exf:cr95 a math:ConfidenceRegion ; math:confidenceLevel exf:p95 ."
+
+msgctxt "https://blackcatinformatics.ca/math/CredibleInterval|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:cri95 a math:CredibleInterval ; math:credibleMass exf:m95 ; math:hasIntervalBound exf:lo , exf:hi ."
+msgstr "exf:cri95 a math:CredibleInterval ; math:credibleMass exf:m95 ; math:hasIntervalBound exf:lo , exf:hi ."
+
+msgctxt "https://blackcatinformatics.ca/math/CredibleRegion|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:crReg95 a math:CredibleRegion ; math:credibleMass exf:m95 ."
+msgstr "exf:crReg95 a math:CredibleRegion ; math:credibleMass exf:m95 ."
+
+msgctxt "https://blackcatinformatics.ca/math/BayesFactor|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:bf10 a math:BayesFactor ."
+msgstr "exf:bf10 a math:BayesFactor ."
+
+msgctxt "https://blackcatinformatics.ca/math/PosteriorProbability|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:postH a math:PosteriorProbability ."
+msgstr "exf:postH a math:PosteriorProbability ."
+
+msgctxt "https://blackcatinformatics.ca/math/PredictionInterval|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:pi90 a math:PredictionInterval ; math:hasIntervalBound exf:lo , exf:hi ; math:predictionTarget exf:nextSale ."
+msgstr "exf:pi90 a math:PredictionInterval ; math:hasIntervalBound exf:lo , exf:hi ; math:predictionTarget exf:nextSale ."
+
+msgctxt "https://blackcatinformatics.ca/math/ToleranceInterval|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:tol99 a math:ToleranceInterval ; math:hasIntervalBound exf:lo , exf:hi ."
+msgstr "exf:tol99 a math:ToleranceInterval ; math:hasIntervalBound exf:lo , exf:hi ."
+
+msgctxt "https://blackcatinformatics.ca/math/Prediction|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:pred1 a math:Prediction ; math:predictionTarget exf:nextSale ."
+msgstr "exf:pred1 a math:Prediction ; math:predictionTarget exf:nextSale ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasIntervalBound|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:ci95 math:hasIntervalBound exf:lo , exf:hi ."
+msgstr "exf:ci95 math:hasIntervalBound exf:lo , exf:hi ."
+
+msgctxt "https://blackcatinformatics.ca/math/confidenceLevel|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:ci95 math:confidenceLevel exf:p95 ."
+msgstr "exf:ci95 math:confidenceLevel exf:p95 ."
+
+msgctxt "https://blackcatinformatics.ca/math/credibleMass|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:cri95 math:credibleMass exf:m95 ."
+msgstr "exf:cri95 math:credibleMass exf:m95 ."
+
+msgctxt "https://blackcatinformatics.ca/math/predictionTarget|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:pi90 math:predictionTarget exf:nextSale ."
+msgstr "exf:pi90 math:predictionTarget exf:nextSale ."
+
+msgctxt "https://blackcatinformatics.ca/math/IntervalKindConflation|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:mixedInterval a math:IntervalKindConflation ."
+msgstr "exf:mixedInterval a math:IntervalKindConflation ."
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteConfidenceInterval|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:badCi a math:IncompleteConfidenceInterval ."
+msgstr "exf:badCi a math:IncompleteConfidenceInterval ."
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteCredibleInterval|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:badCri a math:IncompleteCredibleInterval ."
+msgstr "exf:badCri a math:IncompleteCredibleInterval ."
+
+msgctxt "https://blackcatinformatics.ca/math/ModelComparison|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:aicCompare a math:ModelComparison ; math:diagnosticFor exf:olsFit ."
+msgstr "exf:aicCompare a math:ModelComparison ; math:diagnosticFor exf:olsFit ."
+
+msgctxt "https://blackcatinformatics.ca/math/InformationCriterion|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:aicFit a math:InformationCriterion ; math:diagnosticFor exf:olsFit ."
+msgstr "exf:aicFit a math:InformationCriterion ; math:diagnosticFor exf:olsFit ."
+
+msgctxt "https://blackcatinformatics.ca/math/CrossValidationResult|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:cv10 a math:CrossValidationResult ; math:diagnosticFor exf:olsFit ."
+msgstr "exf:cv10 a math:CrossValidationResult ; math:diagnosticFor exf:olsFit ."
+
+msgctxt "https://blackcatinformatics.ca/math/CalibrationDiagnostic|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:reliability a math:CalibrationDiagnostic ; math:diagnosticFor exf:logitFit ; math:diagnosticMethod exf:eceBinning ."
+msgstr "exf:reliability a math:CalibrationDiagnostic ; math:diagnosticFor exf:logitFit ; math:diagnosticMethod exf:eceBinning ."
+
+msgctxt "https://blackcatinformatics.ca/math/ExperimentalDesign|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:rct1 a math:ExperimentalDesign ."
+msgstr "exf:rct1 a math:ExperimentalDesign ."
+
+msgctxt "https://blackcatinformatics.ca/math/RandomizationScheme|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:blockRandom a math:RandomizationScheme ."
+msgstr "exf:blockRandom a math:RandomizationScheme ."
+
+msgctxt "https://blackcatinformatics.ca/math/AnalysisPlan|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:plan1 a math:AnalysisPlan ; math:analysisPlanVersion exf:v2 ."
+msgstr "exf:plan1 a math:AnalysisPlan ; math:analysisPlanVersion exf:v2 ."
+
+msgctxt "https://blackcatinformatics.ca/math/analysisPlanVersion|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:plan1 math:analysisPlanVersion exf:v2 ."
+msgstr "exf:plan1 math:analysisPlanVersion exf:v2 ."
+
+msgctxt "https://blackcatinformatics.ca/math/usedAnalysisPlan|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:run1 math:usedAnalysisPlan exf:plan1 ."
+msgstr "exf:run1 math:usedAnalysisPlan exf:plan1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/CalibrationSenseConflation|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:mixedCalib a math:CalibrationSenseConflation ."
+msgstr "exf:mixedCalib a math:CalibrationSenseConflation ."
+
+msgctxt "https://blackcatinformatics.ca/math/CyclicExpressionGraph|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Distinguished from math:ExpressionDepthExceeded by what terminates the walk: a cycle revisits a node the current traversal already holds, so no finite unfolding exists at all, while a depth breach unfolds finitely but past the guard. Every individual node in a cyclic component can be perfectly well-formed — SHACL, which reasons node by node, cannot see the defect, which is why this is decided by the lowering's traversal rather than by a derived shape."
+msgstr "与 math:ExpressionDepthExceeded 的区别在于终止遍历的原因：环会重访当前遍历已持有的节点，因此根本不存在有限展开；而深度超限可以有限展开，只是超出了守卫。环状分量中的每个单独节点都可能完全良构——逐节点推理的 SHACL 看不到这一缺陷，这就是它由降级遍历而非推导出的形状来判定的原因。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExpressionDepthExceeded|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A resource guard on a WELL-FORMED expression, not a claim that the expression is malformed: a chain one level past the bound denotes exactly what a chain one level inside it denotes. It is separate from math:CyclicExpressionGraph, where no finite unfolding exists at any bound, and it is never a substitute for a real structural defect elsewhere in the tree."
+msgstr "这是对良构表达式的资源守卫，而不是断言该表达式不良构：超出界一层的链与在界内一层的链所表示的内容完全相同。它有别于 math:CyclicExpressionGraph（在任何界下都不存在有限展开），也绝不能替代树中其他地方真正的结构缺陷。"
+
+msgctxt "https://blackcatinformatics.ca/math/UndeclaredNormalizationStrength|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "About the RUNG itself — absent, repeated, or outside the closed ladder — never about a well-formed rung failing its own obligation. A declaration naming exactly one ladder rung and then failing it is math:FalseStructuralNormalizationClaim (structural) or math:UnattributedNormalization (coarser than structural). The two halves of this failure are enforced separately because they ask different questions: how MANY strengths are named, and WHICH IRIs are admissible."
+msgstr "涉及层级本身——缺失、重复或不在封闭阶梯上——而绝不涉及良构层级未履行其自身义务。恰好指明一个阶梯层级却未满足它的声明属于 math:FalseStructuralNormalizationClaim（结构级）或 math:UnattributedNormalization（比结构级更粗）。此失败的两半分别强制执行，因为它们提出不同的问题：指明了多少个强度，以及哪些 IRI 是可接受的。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnrecognizedExpressionType|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Concerns the NODE's own typing — a math: type the lowering has no production for — and is therefore raised at the operand, not at the structure holding it. An argument slot that is missing, repeated, or non-integer-indexed is math:MalformedArgumentSlot; an application with the wrong operator count is math:ApplicationOperatorCardinality. This class exists because accepting an unknown type as an opaque leaf would let a digest be computed over content the lowering never understood."
+msgstr "涉及节点自身的类型——降级没有对应产生式的 math: 类型——因此在操作数处报告，而不是在容纳它的结构处报告。缺失、重复或索引非整数的参数槽位属于 math:MalformedArgumentSlot；运算符数量错误的应用属于 math:ApplicationOperatorCardinality。此类之所以存在，是因为把未知类型当作不透明叶节点接受，会让摘要基于降级从未理解的内容来计算。"
+
+msgctxt "https://blackcatinformatics.ca/math/NumberLiteralMissingValue|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The literal-carrier counterpart of math:UnrecognizedExpressionType: the node's type IS recognized, but the one datum that type exists to carry is absent, so there is nothing to intern. It is not a cardinality failure on a structural edge — a math:NumberLiteral has no operands to count."
+msgstr "它是 math:UnrecognizedExpressionType 在字面量载体方面的对应物：节点的类型确实被识别，但该类型存在所要携带的唯一数据缺失，因此没有可驻留的内容。它不是结构边上的基数失败——math:NumberLiteral 没有可计数的操作数。"
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedStructuralKey|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Concerns the SHAPE of an authored key — absent, repeated, or not a literal — never its VALUE. A key whose value disagrees with the digest recomputed from the expression's own structure is math:StructuralKeyDrift, and a key authored on an expression the lowering rejects outright is math:StructuralKeyOnRejectedExpression."
+msgstr "涉及撰写键的形状——缺失、重复或非字面量——而绝不涉及其值。值与根据表达式自身结构重新计算的摘要不一致的键属于 math:StructuralKeyDrift，在被降级直接拒绝的表达式上撰写的键属于 math:StructuralKeyOnRejectedExpression。"
+
+msgctxt "https://blackcatinformatics.ca/math/StructuralKeyDrift|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Compares an AUTHORED key against the digest recomputed from the expression's own structure, so it presupposes a well-formed key on a liftable expression. A key that is absent, repeated, or non-literal is math:MalformedStructuralKey; a key on an expression the lowering rejects is math:StructuralKeyOnRejectedExpression, where no digest exists to compare against."
+msgstr "把撰写的键与根据表达式自身结构重新计算的摘要进行比较，因此它以可提升表达式上的良构键为前提。缺失、重复或非字面量的键属于 math:MalformedStructuralKey；被降级拒绝的表达式上的键属于 math:StructuralKeyOnRejectedExpression，那里不存在可供比较的摘要。"
+
+msgctxt "https://blackcatinformatics.ca/math/SurfaceLeakInNormalForm|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "About the PROVENANCE of identity, not about rendering being wrong: an expression may carry math:rendersAs freely, and only becomes a leak when that same node participates in a normalization declaration, where identity must be computed from structural content alone. It has no SHACL derivation because it is a claim about which stratum a computation may read, not a shape a node either matches or does not."
+msgstr "涉及同一性的来源，而不是渲染出错：表达式可以自由携带 math:rendersAs，只有当同一节点参与规范化声明（其同一性必须仅基于结构内容计算）时才构成泄漏。它没有 SHACL 推导，因为它是关于某个计算可以读取哪个分层的主张，而不是节点要么符合要么不符合的形状。"
+
+msgctxt "https://blackcatinformatics.ca/math/StructuralKeyOnRejectedExpression|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The wrapper that makes a lowering rejection REPORTABLE: it fires only where an authored math:structuralKey claims an identity for an expression that has none, and it carries the lowering's own typed failure class alongside its own token. Without an authored key there is nothing claimed and nothing to contradict, so a rejected expression carrying no key raises nothing here."
+msgstr "使降级拒绝可报告的包装：只有当撰写的 math:structuralKey 为一个本无同一性的表达式主张同一性时它才触发，并且它在自身标记旁携带降级自身的有类型失败类。没有撰写的键，就没有任何主张，也没有可驳斥的内容，因此不携带键的被拒绝表达式在此不会引发任何失败。"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorShape|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Shape is metadata about a tensor; the tensor's values are a separate matter held by reference (math:WeightTensor). Carrying the shape is therefore not a breach of the blob-by-reference doctrine but the reason that doctrine is affordable — the structure crosses, the bytes do not."
+msgstr "形状是关于张量的元数据；张量的值是另一回事，以引用方式持有（math:WeightTensor）。因此携带形状并不违反 blob 按引用原则，反而正是使该原则可负担的原因——结构越过边界，字节则不越过。"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorAxis|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The shape-side counterpart of math:ArgumentSlot: the same indexed-cell idiom, a different obligation (an extent rather than an operand expression), and therefore a separate class and a separate index property."
+msgstr "它是 math:ArgumentSlot 在形状方面的对应物：相同的索引单元惯用法，不同的义务（范围而非操作数表达式），因此是独立的类和独立的索引属性。"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorElementType|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "An element type constrains the tensor's entries without asserting any of them; it is shape-and-format metadata, on the same footing as math:TensorShape and equally payload-free."
+msgstr "元素类型约束张量的条目，但不断言其中任何一个；它是形状与格式元数据，与 math:TensorShape 处于同等地位，同样不含载荷。"
+
+msgctxt "https://blackcatinformatics.ca/math/tensorShape|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Distinct from math:spaceDimension, the LINEAR dimension of an explicitly linear object (the total parameter count of a math:ParameterSpace, say), and from math:hasDimension, a physical SI dimension. A shape is a per-axis structure; neither of those is."
+msgstr "有别于 math:spaceDimension（显式线性对象的线性维数，例如 math:ParameterSpace 的参数总数），也有别于 math:hasDimension（物理 SI 量纲）。形状是逐轴的结构；那二者都不是。"
+
+msgctxt "https://blackcatinformatics.ca/math/tensorRank|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Not math:rankValue: that is the value of a math:Rank, the dimension of the IMAGE of a math:LinearMap, a wholly different invariant that happens to share the English word."
+msgstr "不是 math:rankValue：那是 math:Rank 的值，即 math:LinearMap 之像的维数，是一个完全不同的不变量，只是恰好共用同一个词。"
+
+msgctxt "https://blackcatinformatics.ca/math/shapeAxis|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Multi-valued by nature: a rank-n shape names n axes, and a rank-0 shape names none."
+msgstr "本质上是多值的：秩为 n 的形状指明 n 个轴，秩为 0 的形状不指明任何轴。"
+
+msgctxt "https://blackcatinformatics.ca/math/axisIndex|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The shape-side twin of math:slotIndex. Two index properties, because the two indexed cells carry different obligations; one shared property would have to abandon one of the two domains."
+msgstr "它是 math:slotIndex 在形状方面的孪生属性。之所以有两个索引属性，是因为两种索引单元承担不同的义务；共用一个属性就不得不放弃两个定义域之一。"
+
+msgctxt "https://blackcatinformatics.ca/math/axisExtent|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A negative extent is not a shape at all and is a hard failure at ingest, not a value to be recorded."
+msgstr "负的范围根本不是形状，在摄入时是硬失败，而不是可记录的值。"
+
+msgctxt "https://blackcatinformatics.ca/math/symbolicExtent|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The declaration is free precisely because nothing in the shape binds it: a symbolic extent is an open parameter of the tensor's type, so it is a math:FreeVariableDeclaration and not a binder-introduced math:VariableDeclaration."
+msgstr "该声明之所以是自由的，正是因为形状中没有任何东西约束它：符号范围是张量类型的一个开放参数，因此它是 math:FreeVariableDeclaration，而不是由约束子引入的 math:VariableDeclaration。"
+
+msgctxt "https://blackcatinformatics.ca/math/tensorElementType|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Companion of math:tensorShape: together they are the whole of what a tensor type states — the element format and the per-axis structure — with the payload deliberately absent from both."
+msgstr "它是 math:tensorShape 的伴随属性：二者合起来就是张量类型所陈述的全部内容——元素格式与逐轴结构——而载荷被刻意排除在二者之外。"
+
+msgctxt "https://blackcatinformatics.ca/math/retainedSource|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "It carries the SOURCE, never the lifted structure — the structure is the codomain the run generated. Retaining both is the point: the correspondence's get and put legs need different halves."
+msgstr "它携带的是源，绝不是被提升的结构——结构是该次运行所生成的上域。同时保留二者正是关键所在：对应的 get 与 put 两条分支需要不同的那一半。"
+
+msgctxt "https://blackcatinformatics.ca/math/sourceDigest|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Mutually exclusive with math:retainedSource in practice: a witness either retains the source or references it. A textual source is retained; a blob-scale binary is referenced."
+msgstr "实践中与 math:retainedSource 互斥：见证要么保留源，要么引用源。文本源被保留；blob 规模的二进制数据被引用。"
+
+msgctxt "https://blackcatinformatics.ca/math/unmappedConstruct|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "It records what was NOT carried. A construct routed elsewhere — to logic: through math:compilesToLogicFormula, say — was carried and is not residue."
+msgstr "它记录的是未被携带的内容。被转送到别处的构造——例如经由 math:compilesToLogicFormula 进入 logic:——已被携带，不是残余。"
+
+msgctxt "https://blackcatinformatics.ca/math/SourceAnnotation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The schema:PropertyValue shape, re-minted here for the ingest witness rather than borrowed from gmeow:ExifTag (whose two properties and only attachment path are domain-locked to a gmeow:MediaObject's EXIF block)."
+msgstr "这是 schema:PropertyValue 形状，在此为摄入见证重新创建，而不是借用 gmeow:ExifTag（其两个属性和唯一的附加路径都按定义域锁定在 gmeow:MediaObject 的 EXIF 块上）。"
+
+msgctxt "https://blackcatinformatics.ca/math/sourceAnnotation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Complement of math:unmappedConstruct: that property names what was NOT carried, this one carries what was. A construct appearing under both would be a contradiction in the witness."
+msgstr "它是 math:unmappedConstruct 的补：那个属性指明未被携带的内容，本属性携带已被携带的内容。同时出现在二者之下的构造将构成见证中的矛盾。"
+
+msgctxt "https://blackcatinformatics.ca/math/annotationKey|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A key, not an identifier scheme: it names a slot in the producer's own metadata block and resolves nothing. That is the distinction from gmeow:identifierScheme."
+msgstr "这是键，而不是标识符方案：它指明生产者自身元数据块中的一个槽位，不解析任何东西。这就是它与 gmeow:identifierScheme 的区别。"
+
+msgctxt "https://blackcatinformatics.ca/math/annotationValue|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A free-form value, not a member of a closed vocabulary: unlike logic:closureValue or lang:featureValue, nothing constrains what a producer may write here."
+msgstr "这是自由格式的值，而不是封闭词表的成员：与 logic:closureValue 或 lang:featureValue 不同，没有任何东西限制生产者在此可写的内容。"
+
+msgctxt "https://blackcatinformatics.ca/math/StatisticalPopulation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The target of inference, not the reachable enumeration (math:SamplingFrame) nor the measured units (math:Sample); it is who-we-mean, never who-we-reached or who-we-measured."
+msgstr "它是推断的目标，既不是可触及的枚举（math:SamplingFrame），也不是被测量的单元（math:Sample）；它是我们所指的对象，绝不是我们触及或测量的对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/SamplingFrame|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The reachable list, distinct from the math:StatisticalPopulation it stands in for (who we mean) and from the math:Sample selected out of it (who we measured)."
+msgstr "它是可触及的名单，有别于它所代表的 math:StatisticalPopulation（我们所指的对象），也有别于从中选出的 math:Sample（我们测量的对象）。"
+
+msgctxt "https://blackcatinformatics.ca/math/Sample|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Who-we-measured, distinct from who-we-mean (math:StatisticalPopulation) and from the list we could reach (math:SamplingFrame)."
+msgstr "它是我们测量的对象，有别于我们所指的对象（math:StatisticalPopulation），也有别于我们能够触及的名单（math:SamplingFrame）。"
+
+msgctxt "https://blackcatinformatics.ca/math/ObservationUnit|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The entity a row is ABOUT, not the measured value on it (math:StatisticalVariable) nor the collection of such units (math:StatisticalPopulation)."
+msgstr "它是一行所关涉的实体，既不是在该行上测得的值（math:StatisticalVariable），也不是此类单元的集合（math:StatisticalPopulation）。"
+
+msgctxt "https://blackcatinformatics.ca/math/StatisticalVariable|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The modeled column-object, distinct from its model-relative role (math:VariableRole) and from the sample that records it (math:Sample); it is not merely an RDF datatype."
+msgstr "它是被建模的列对象，有别于其相对于模型的角色（math:VariableRole），也有别于记录它的样本（math:Sample）；它不只是一个 RDF 数据类型。"
+
+msgctxt "https://blackcatinformatics.ca/math/VariableRole|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The model-relative part a variable plays, distinct from math:MeasurementScale (what arithmetic the values license), which does not change between models."
+msgstr "它是变量相对于模型所扮演的角色，有别于 math:MeasurementScale（值所允许的算术），后者不随模型而变。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnitPolicy|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Governs present values only, distinct from math:MissingValueCode (the encoding of absence) and from math:MeasurementScale (which arithmetic the values license)."
+msgstr "它只管辖存在的值，有别于 math:MissingValueCode（缺失的编码），也有别于 math:MeasurementScale（值所允许的算术）。"
+
+msgctxt "https://blackcatinformatics.ca/math/MissingValueCode|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The encoding of ABSENCE, distinct from the math:UnitPolicy governing present values and from the math:MissingnessMechanism explaining WHY the value is absent."
+msgstr "它是缺失的编码，有别于管辖现有值的 math:UnitPolicy，也有别于解释值为何缺失的 math:MissingnessMechanism。"
+
+msgctxt "https://blackcatinformatics.ca/math/MissingnessIndicator|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The present/absent flag per unit, distinct from the math:MissingnessMechanism (MCAR/MAR/MNAR) that says why, and from the math:MissingValueCode sentinel in the data cell."
+msgstr "它是逐单元的存在/缺失标志，有别于说明原因的 math:MissingnessMechanism（MCAR/MAR/MNAR），也有别于数据单元格中的 math:MissingValueCode 哨兵值。"
+
+msgctxt "https://blackcatinformatics.ca/math/SamplingWeight|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A design quantity, the reciprocal of a selection probability adjusted for non-response, distinct from the measured value it multiplies and from the math:Stratum or math:Cluster that shape the design."
+msgstr "它是设计量，即针对无应答调整后的选择概率之倒数，有别于它所乘的测量值，也有别于塑造设计的 math:Stratum 或 math:Cluster。"
+
+msgctxt "https://blackcatinformatics.ca/math/Stratum|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A partition cell for independent sampling, distinct from a math:Cluster (a group selected together) and from a math:SamplingWeight (a per-unit design weight)."
+msgstr "它是用于独立抽样的划分单元，有别于 math:Cluster（一同被选中的组），也有别于 math:SamplingWeight（逐单元的设计权重）。"
+
+msgctxt "https://blackcatinformatics.ca/math/Cluster|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The unit sampled at a stage, distinct from a math:Stratum (a partition for independent sampling) and from the math:ObservationUnit a single row denotes."
+msgstr "它是在某一阶段被抽取的单元，有别于 math:Stratum（用于独立抽样的划分），也有别于单独一行所表示的 math:ObservationUnit。"
+
+msgctxt "https://blackcatinformatics.ca/math/SurveyDesign|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The declared sampling scheme, distinct from the math:Sample it produced and from the individual design elements (math:Stratum, math:Cluster, math:SamplingWeight) it binds."
+msgstr "它是已声明的抽样方案，有别于它所产出的 math:Sample，也有别于它所绑定的各个设计元素（math:Stratum、math:Cluster、math:SamplingWeight）。"
+
+msgctxt "https://blackcatinformatics.ca/math/DataTransformation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The operation that produces a value, distinct from the math:DerivedVariable it yields and from a bare label describing the recipe."
+msgstr "它是产生值的运算，有别于它所产出的 math:DerivedVariable，也有别于描述配方的裸标签。"
+
+msgctxt "https://blackcatinformatics.ca/math/DerivedVariable|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A computed column with declared provenance, distinct from a directly measured math:StatisticalVariable and from the math:DataTransformation (the operation) that produced it."
+msgstr "它是带有已声明来源的计算列，有别于直接测量的 math:StatisticalVariable，也有别于产生它的 math:DataTransformation（运算）。"
+
+msgctxt "https://blackcatinformatics.ca/math/MissingnessMechanism|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The declared reason for absence (MCAR/MAR/MNAR), distinct from the math:MissingnessIndicator flagging THAT a value is missing and from the math:MissingValueCode sentinel in the cell."
+msgstr "它是已声明的缺失原因（MCAR/MAR/MNAR），有别于标记某个值缺失这一事实的 math:MissingnessIndicator，也有别于单元格中的 math:MissingValueCode 哨兵值。"
+
+msgctxt "https://blackcatinformatics.ca/math/population|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Frames an estimate or sample to its population, distinct from math:targetPopulation, which frames a math:Estimand itself rather than an estimate."
+msgstr "把估计或样本限定到其总体，有别于 math:targetPopulation，后者限定的是 math:Estimand 本身而不是估计。"
+
+msgctxt "https://blackcatinformatics.ca/math/samplingFrame|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The population-to-frame operationalization edge, distinct from math:sampleOf (sample-to-frame) and math:population (sample-or-estimate-to-population)."
+msgstr "它是从总体到抽样框的操作化边，有别于 math:sampleOf（从样本到抽样框）和 math:population（从样本或估计到总体）。"
+
+msgctxt "https://blackcatinformatics.ca/math/sampleOf|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The sample-to-frame draw edge, distinct from math:population (sample-to-population reference) and math:samplingFrame (population-to-frame operationalization)."
+msgstr "它是从样本到抽样框的抽取边，有别于 math:population（从样本到总体的引用）和 math:samplingFrame（从总体到抽样框的操作化）。"
+
+msgctxt "https://blackcatinformatics.ca/math/observationUnit|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Names what a row is about, distinct from math:statisticalVariable (what a column records) and from math:population (the collection of such units)."
+msgstr "指明一行所关涉的对象，有别于 math:statisticalVariable（一列所记录的内容）和 math:population（此类单元的集合）。"
+
+msgctxt "https://blackcatinformatics.ca/math/statisticalVariable|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Names a recorded column-object, distinct from math:observationUnit (what a row denotes) and from math:hasMissingnessIndicator (a variable absence flag)."
+msgstr "指明一个被记录的列对象，有别于 math:observationUnit（一行所表示的内容）和 math:hasMissingnessIndicator（变量的缺失标志）。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasMissingnessIndicator|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Carries the absence flag, distinct from math:missingnessMechanism (WHY values are absent) whose declaration this edge triggers the need for."
+msgstr "携带缺失标志，有别于 math:missingnessMechanism（值为何缺失），本边会引发声明后者的需要。"
+
+msgctxt "https://blackcatinformatics.ca/math/InferenceRun|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The estimation PROCESS, distinct from the math:Estimate result objects it produces and from the gmeow:Observation that holds a claim about them from a vantage."
+msgstr "它是估计过程，有别于它所产出的 math:Estimate 结果对象，也有别于从某一视点持有关于它们之主张的 gmeow:Observation。"
+
+msgctxt "https://blackcatinformatics.ca/math/dependencyGraphOf|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Direction follows the math: *Of convention (math:parameterSpaceOf, math:architectureOf, math:weightOf): the subject is the derived structure, the object the thing it is derived from."
+msgstr "方向遵循 math: 的 *Of 约定（math:parameterSpaceOf、math:architectureOf、math:weightOf）：主语是派生结构，宾语是其所派生自的事物。"
+
+msgctxt "https://blackcatinformatics.ca/math/usesInferenceRule|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Range is deliberately open, mirroring gmeow:appliedRule's scope note. That property is NOT reusable here: it asserts rdfs:domain gmeow:InferenceApplication, so applying it to a math:ProofStep would entail typing a math:MathematicalObject as a logic:Relator."
+msgstr "值域刻意保持开放，与 gmeow:appliedRule 的范围注释相呼应。那个属性在此不可重用：它断言 rdfs:domain gmeow:InferenceApplication，因此把它用于 math:ProofStep 会导致把 math:MathematicalObject 推出为 logic:Relator 类型。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnreadableIngestSource|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "It is about the SOURCE ARTIFACT's readability, never about the completeness of what was lifted: a run that read its source cleanly and then produced no structured codomain is math:UnliftableIngest, and a run that produced a codomain but retained no witness is math:UngroundedIngestRun."
+msgstr "它涉及源制品的可读性，绝不涉及被提升内容的完整性：干净地读取了源却未产生任何结构化上域的运行属于 math:UnliftableIngest，产生了上域却未保留任何见证的运行属于 math:UngroundedIngestRun。"
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedRScript|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "It covers the R dialect only. The ONNX and TSTP front-ends have their own syntax-level refusals (math:MalformedONNXWireFormat and math:MalformedTSTPDerivation); one class per dialect is deliberate, because 'which grammar rejected this' is the first question a producer asks."
+msgstr "它只涵盖 R 方言。ONNX 与 TSTP 前端有各自的句法级拒绝（math:MalformedONNXWireFormat 与 math:MalformedTSTPDerivation）；每种方言一个类是刻意为之，因为“是哪个语法拒绝了它”是生产者首先会问的问题。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnliftableRComputation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Control flow and general computation are NOT unliftable per se: they route to logic: through math:compilesToLogicFormula with a declared math:logicLoweringPreservation rung. This fires only when nothing reaches EITHER codomain."
+msgstr "控制流与一般计算本身并非不可提升：它们经由 math:compilesToLogicFormula 以已声明的 math:logicLoweringPreservation 层级转送到 logic:。只有当没有任何内容到达任一上域时，此失败才会触发。"
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedONNXWireFormat|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "It is a protobuf-framing verdict, not an opset or operator-coverage verdict: a model whose operators the lift does not know decodes perfectly well and fails, if at all, as math:UnliftableTensorGraph."
+msgstr "这是关于 protobuf 帧结构的裁定，而不是关于算子集或算子覆盖的裁定：提升不认识其算子的模型可以完美解码，如果失败，也是作为 math:UnliftableTensorGraph 失败。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnliftableTensorGraph|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The residue discipline still applies to what DOES cross: an initializer's raw weight payload and the metadata_props block are enumerated as math:unmappedConstruct on the witness rather than triggering this refusal."
+msgstr "残余纪律仍然适用于确实越过边界的内容：初始化器的原始权重载荷与 metadata_props 块在见证上作为 math:unmappedConstruct 被列举，而不是触发此拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedTSTPDerivation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Refusing tff/thf/tcf/include is a declared DOMAIN boundary of this front-end, recorded here as a typed refusal rather than silently accepted and half-lifted."
+msgstr "拒绝 tff/thf/tcf/include 是该前端已声明的定义域边界，在此记录为有类型的拒绝，而不是被悄然接受并只提升一半。"
+
+msgctxt "https://blackcatinformatics.ca/math/IllFoundedProofDerivation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "It concerns the derivation's own dependency structure, never the soundness of the calculus that produced it: the bridge lifts a proof as a process and does not re-derive it, which is why the QED lands as a vantage-held gmeow:Observation."
+msgstr "它涉及推导自身的依赖结构，绝不涉及产生该推导之演算的可靠性：桥接把证明作为过程提升而不重新推导，这就是证毕以由视点持有的 gmeow:Observation 形式落地的原因。"
+
+msgctxt "https://blackcatinformatics.ca/math/ImplicitMissingness|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The unstated-mechanism finding, distinct from a math:MissingValueCode (the sentinel) and a math:MissingnessIndicator (the flag), which are well-formed modeling, not failures."
+msgstr "这是机制未陈述的诊断结果，有别于 math:MissingValueCode（哨兵值）和 math:MissingnessIndicator（标志），后两者属于良构建模，而不是失败。"
+
+msgctxt "https://blackcatinformatics.ca/math/CellIncidence|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "This class carries the PRESENCE of a boundary sign on a single incidence. The COHERENCE of the signs — that composing incidences around any cell makes the twice-applied boundary vanish (∂∘∂ = 0) — is enforced downstream by the boundary-square-zero constraint predicating over math:incidentTo, not here: this surface covers sign presence, that constraint covers sign coherence."
+msgstr "此类携带单个关联上边界符号的存在。符号的一致性——即围绕任一胞腔复合各关联会使两次施加的边界为零（∂∘∂ = 0）——由下游基于 math:incidentTo 的边界平方为零约束强制执行，而不是在此：本表层涵盖符号的存在，那个约束涵盖符号的一致性。"
+
+msgctxt "https://blackcatinformatics.ca/math/FrequentistResult|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The repeated-sampling result family, disjoint from math:BayesianResult (posterior-based results); paradigm-neutral objects are placed under neither."
+msgstr "这是基于重复抽样的结果族，与 math:BayesianResult（基于后验的结果）不相交；与范式无关的对象不置于二者任一之下。"
+
+msgctxt "https://blackcatinformatics.ca/math/BayesianResult|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The posterior-based result family, disjoint from math:FrequentistResult (repeated-sampling results); paradigm-neutral objects are placed under neither."
+msgstr "这是基于后验的结果族，与 math:FrequentistResult（重复抽样结果）不相交；与范式无关的对象不置于二者任一之下。"
+
+msgctxt "https://blackcatinformatics.ca/math/Hypothesis|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The tested claim itself, distinct from the math:HypothesisTest that weighs it and the math:PValue computed under its null role."
+msgstr "它是被检验的主张本身，有别于权衡它的 math:HypothesisTest，也有别于在其零假设角色下计算的 math:PValue。"
+
+msgctxt "https://blackcatinformatics.ca/math/NullHypothesis|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The tested default H0, distinct from its complement math:AlternativeHypothesis and from the math:PValue whose extremity is measured under it."
+msgstr "它是被检验的默认假设 H0，有别于其补 math:AlternativeHypothesis，也有别于在其下度量极端程度的 math:PValue。"
+
+msgctxt "https://blackcatinformatics.ca/math/HypothesisTest|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The test frame, distinct from the math:PValue it produces and from the math:Hypothesis objects (null and alternative) it binds."
+msgstr "它是检验框架，有别于它所产出的 math:PValue，也有别于它所绑定的 math:Hypothesis 对象（零假设与备择假设）。"
+
+msgctxt "https://blackcatinformatics.ca/math/SamplingDistribution|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The distribution of a statistic over replications, distinct from the distribution of the data over units and from the math:PValue placed against it."
+msgstr "它是统计量在各次重复上的分布，有别于数据在各单元上的分布，也有别于与之对照的 math:PValue。"
+
+msgctxt "https://blackcatinformatics.ca/math/PValue|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A frequentist tail probability under the null, distinct from a math:PosteriorProbability (P of the hypothesis given the data), which it is so often mistaken for."
+msgstr "它是零假设下的频率学派尾部概率，有别于 math:PosteriorProbability（给定数据时假设的概率），而它却常常被误认为后者。"
+
+msgctxt "https://blackcatinformatics.ca/math/StatisticalPower|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The true-positive rate under an alternative, distinct from math:TypeIErrorRate (false-positive under the null) and the complement of math:TypeIIErrorRate."
+msgstr "它是备择假设下的真阳性率，有别于 math:TypeIErrorRate（零假设下的假阳性），并且是 math:TypeIIErrorRate 之补。"
+
+msgctxt "https://blackcatinformatics.ca/math/TypeIErrorRate|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The false-positive rate under the null, distinct from the observed math:PValue it bounds and from math:TypeIIErrorRate (false-negative under the alternative)."
+msgstr "它是零假设下的假阳性率，有别于它所界定的观测 math:PValue，也有别于 math:TypeIIErrorRate（备择假设下的假阴性）。"
+
+msgctxt "https://blackcatinformatics.ca/math/TypeIIErrorRate|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The false-negative rate under an alternative, complement of math:StatisticalPower, distinct from math:TypeIErrorRate (false-positive under the null)."
+msgstr "它是备择假设下的假阴性率，是 math:StatisticalPower 之补，有别于 math:TypeIErrorRate（零假设下的假阳性）。"
+
+msgctxt "https://blackcatinformatics.ca/math/Sidedness|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A closed value type over tail measurement, distinct from math:tailDefinition (the object naming which tails) and from the math:AlternativeHypothesis whose direction it records."
+msgstr "它是关于尾部度量的封闭值类型，有别于 math:tailDefinition（指明哪些尾部的对象），也有别于其方向由它记录的 math:AlternativeHypothesis。"
+
+msgctxt "https://blackcatinformatics.ca/math/oneSidedAlternative|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A single-direction tail measure, distinct from math:twoSidedAlternative (both tails) and from math:greaterAlternative and math:lessAlternative, which fix WHICH single tail."
+msgstr "它是单一方向的尾部度量，有别于 math:twoSidedAlternative（两侧尾部），也有别于确定具体哪一侧尾部的 math:greaterAlternative 和 math:lessAlternative。"
+
+msgctxt "https://blackcatinformatics.ca/math/twoSidedAlternative|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A both-tails measure, distinct from math:oneSidedAlternative and its directional forms math:greaterAlternative and math:lessAlternative."
+msgstr "它是两侧尾部的度量，有别于 math:oneSidedAlternative 及其方向形式 math:greaterAlternative 和 math:lessAlternative。"
+
+msgctxt "https://blackcatinformatics.ca/math/greaterAlternative|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The upper-tail one-sided measure, distinct from math:lessAlternative (lower tail) and from the undirected math:oneSidedAlternative."
+msgstr "它是上尾单侧度量，有别于 math:lessAlternative（下尾），也有别于无方向的 math:oneSidedAlternative。"
+
+msgctxt "https://blackcatinformatics.ca/math/lessAlternative|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The lower-tail one-sided measure, distinct from math:greaterAlternative (upper tail) and from the undirected math:oneSidedAlternative."
+msgstr "它是下尾单侧度量，有别于 math:greaterAlternative（上尾），也有别于无方向的 math:oneSidedAlternative。"
+
+msgctxt "https://blackcatinformatics.ca/math/exactTail|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The exact discrete tail, distinct from math:midPTail (the mid-p correction) and from the direction values math:oneSidedAlternative and math:twoSidedAlternative."
+msgstr "它是精确的离散尾部，有别于 math:midPTail（中p 校正），也有别于方向值 math:oneSidedAlternative 和 math:twoSidedAlternative。"
+
+msgctxt "https://blackcatinformatics.ca/math/midPTail|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The mid-p correction, distinct from the full math:exactTail it adjusts and from the direction values in the math:Sidedness enumeration."
+msgstr "它是中p 校正，有别于它所调整的完整 math:exactTail，也有别于 math:Sidedness 枚举中的方向值。"
+
+msgctxt "https://blackcatinformatics.ca/math/nullHypothesis|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Names the tested default, distinct from math:alternativeHypothesis (the complement) and from math:nullDistribution (the statistic law under that null)."
+msgstr "指明被检验的默认假设，有别于 math:alternativeHypothesis（其补）和 math:nullDistribution（该零假设下统计量的分布）。"
+
+msgctxt "https://blackcatinformatics.ca/math/alternativeHypothesis|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Names the effect-present claim, distinct from math:nullHypothesis (the default) and from math:alternativeSidedness (the direction of that alternative)."
+msgstr "指明存在效应的主张，有别于 math:nullHypothesis（默认假设）和 math:alternativeSidedness（该备择假设的方向）。"
+
+msgctxt "https://blackcatinformatics.ca/math/testStatistic|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Names the driving statistic, distinct from math:nullDistribution (its law under the null) and from math:pValue (the resulting probability)."
+msgstr "指明驱动检验的统计量，有别于 math:nullDistribution（其在零假设下的分布）和 math:pValue（由此得到的概率）。"
+
+msgctxt "https://blackcatinformatics.ca/math/nullDistribution|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The statistic law under the null, distinct from math:nullHypothesis (the claim) and from the population distribution of the data over units."
+msgstr "它是统计量在零假设下的分布，有别于 math:nullHypothesis（主张）和数据在各单元上的总体分布。"
+
+msgctxt "https://blackcatinformatics.ca/math/tailDefinition|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Names which tails are counted, distinct from math:alternativeSidedness (the enumerated one-sided or two-sided value) with which it jointly fixes extremity."
+msgstr "指明被计入的尾部，有别于 math:alternativeSidedness（枚举的单侧或双侧值），二者共同确定极端程度。"
+
+msgctxt "https://blackcatinformatics.ca/math/alternativeSidedness|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Carries the closed sidedness value, distinct from math:tailDefinition (the object naming which tails) with which it jointly determines extremity."
+msgstr "携带封闭的侧性取值，有别于 math:tailDefinition（指明尾部的对象），二者共同确定极端程度。"
+
+msgctxt "https://blackcatinformatics.ca/math/pValueAdjustment|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Names the correction applied, distinct from math:multipleComparisonFamily (the set of comparisons the correction controls the error rate across)."
+msgstr "指明所应用的校正，有别于 math:multipleComparisonFamily（该校正在其上控制错误率的比较集合）。"
+
+msgctxt "https://blackcatinformatics.ca/math/multipleComparisonFamily|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The scope of a correction, distinct from math:pValueAdjustment (the correction procedure itself) it gives meaning to."
+msgstr "它是校正的适用范围，有别于 math:pValueAdjustment（校正过程本身），并赋予后者意义。"
+
+msgctxt "https://blackcatinformatics.ca/math/pValue|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Carries a framed tail probability, distinct from math:confidenceLevel and math:credibleMass, which carry interval coverage or mass rather than a test extremity."
+msgstr "携带带框架的尾部概率，有别于 math:confidenceLevel 和 math:credibleMass，后两者携带的是区间的覆盖率或质量，而不是检验的极端程度。"
+
+msgctxt "https://blackcatinformatics.ca/math/IllFramedPValue|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The ambiguous-p-value finding, distinct from math:UnderspecifiedEstimate (an estimate with no target or act) and math:UnframedEffectSize (an uninterpretable magnitude)."
+msgstr "这是含糊 p 值的诊断结果，有别于 math:UnderspecifiedEstimate（没有目标或行为的估计）和 math:UnframedEffectSize（无法解释的大小）。"
+
+msgctxt "https://blackcatinformatics.ca/math/ConfidenceInterval|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Procedure coverage under repeated sampling, held disjoint through paradigm parents from math:CredibleInterval (posterior mass); conflating them is math:IntervalKindConflation."
+msgstr "它是重复抽样下过程的覆盖率，通过范式父类与 math:CredibleInterval（后验质量）保持不相交；把二者混为一谈即为 math:IntervalKindConflation。"
+
+msgctxt "https://blackcatinformatics.ca/math/ConfidenceRegion|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The region-valued confidence sibling, distinct from math:ConfidenceInterval (scalar) and from the Bayesian math:CredibleRegion (posterior mass)."
+msgstr "它是取区域值的置信对应物，有别于 math:ConfidenceInterval（标量）和贝叶斯的 math:CredibleRegion（后验质量）。"
+
+msgctxt "https://blackcatinformatics.ca/math/CredibleInterval|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Posterior mass over a parameter, held disjoint through paradigm parents from math:ConfidenceInterval (procedure coverage); conflating them is math:IntervalKindConflation."
+msgstr "它是参数上的后验质量，通过范式父类与 math:ConfidenceInterval（过程的覆盖率）保持不相交；把二者混为一谈即为 math:IntervalKindConflation。"
+
+msgctxt "https://blackcatinformatics.ca/math/CredibleRegion|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The region-valued credible sibling, distinct from math:CredibleInterval (scalar) and from the frequentist math:ConfidenceRegion (procedure coverage)."
+msgstr "它是取区域值的可信对应物，有别于 math:CredibleInterval（标量）和频率学派的 math:ConfidenceRegion（过程的覆盖率）。"
+
+msgctxt "https://blackcatinformatics.ca/math/BayesFactor|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A ratio of model evidences, distinct from a math:PValue (a tail probability under one null) and from a math:PosteriorProbability (a probability of one hypothesis)."
+msgstr "它是模型证据之比，有别于 math:PValue（单一零假设下的尾部概率）和 math:PosteriorProbability（单一假设的概率）。"
+
+msgctxt "https://blackcatinformatics.ca/math/PosteriorProbability|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "P of the hypothesis given the data, the inverse of a math:PValue (P of the data given the null), which it is often mistaken for."
+msgstr "它是给定数据时假设的概率 P，是 math:PValue（给定零假设时数据的概率 P）的反面，而它常被误认为后者。"
+
+msgctxt "https://blackcatinformatics.ca/math/PredictionInterval|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "An interval for a future observation, distinct from math:ConfidenceInterval (a fixed parameter) and math:ToleranceInterval (a population proportion)."
+msgstr "它是未来观测的区间，有别于 math:ConfidenceInterval（固定参数）和 math:ToleranceInterval（总体比例）。"
+
+msgctxt "https://blackcatinformatics.ca/math/ToleranceInterval|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "An interval covering a population proportion, distinct from math:ConfidenceInterval (a parameter) and math:PredictionInterval (a single future value)."
+msgstr "它是覆盖总体比例的区间，有别于 math:ConfidenceInterval（参数）和 math:PredictionInterval（单个未来值）。"
+
+msgctxt "https://blackcatinformatics.ca/math/Prediction|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A point forecast of an outcome, distinct from a math:Estimate (a parameter value), a math:PredictionInterval (its uncertainty), and a math:Residual (the gap to the observed value)."
+msgstr "它是结果的点预测，有别于 math:Estimate（参数值）、math:PredictionInterval（其不确定性）和 math:Residual（与观测值之差）。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasIntervalBound|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Names an endpoint object, distinct from math:confidenceLevel and math:credibleMass, which carry the coverage or mass the bounds enclose."
+msgstr "指明一个端点对象，有别于 math:confidenceLevel 和 math:credibleMass，后两者携带的是界所围住的覆盖率或质量。"
+
+msgctxt "https://blackcatinformatics.ca/math/confidenceLevel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Procedure coverage, the frequentist counterpart of math:credibleMass (posterior mass), held strictly apart from it."
+msgstr "它是过程的覆盖率，是 math:credibleMass（后验质量）的频率学派对应物，与后者严格区分。"
+
+msgctxt "https://blackcatinformatics.ca/math/credibleMass|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Posterior mass, the Bayesian counterpart of math:confidenceLevel (procedure coverage), held strictly apart from it."
+msgstr "它是后验质量，是 math:confidenceLevel（过程的覆盖率）的贝叶斯对应物，与后者严格区分。"
+
+msgctxt "https://blackcatinformatics.ca/math/predictionTarget|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Names the forecast subject, distinct from math:estimatesEstimand, which names the target of an estimate of a parameter rather than an outcome forecast."
+msgstr "指明预测的对象，有别于 math:estimatesEstimand，后者指明的是参数估计的目标，而不是结果预测的目标。"
+
+msgctxt "https://blackcatinformatics.ca/math/IntervalKindConflation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The interval-paradigm conflation finding, distinct from math:IncompleteConfidenceInterval and math:IncompleteCredibleInterval, which flag missing structure rather than crossed paradigms."
+msgstr "这是区间范式混淆的诊断结果，有别于 math:IncompleteConfidenceInterval 和 math:IncompleteCredibleInterval，后两者标记的是缺失的结构，而不是交叉的范式。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteConfidenceInterval|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The missing-structure finding for a confidence interval, distinct from math:IntervalKindConflation (crossed paradigms) and math:IncompleteCredibleInterval (the Bayesian counterpart)."
+msgstr "这是置信区间结构缺失的诊断结果，有别于 math:IntervalKindConflation（范式交叉）和 math:IncompleteCredibleInterval（贝叶斯对应物）。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteCredibleInterval|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The missing-structure finding for a credible interval, distinct from math:IntervalKindConflation (crossed paradigms) and math:IncompleteConfidenceInterval (the frequentist counterpart)."
+msgstr "这是可信区间结构缺失的诊断结果，有别于 math:IntervalKindConflation（范式交叉）和 math:IncompleteConfidenceInterval（频率学派对应物）。"
+
+msgctxt "https://blackcatinformatics.ca/math/ModelComparison|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A weighing of several fits, distinct from a math:ModelDiagnostic (evaluating one fit) and from the math:InformationCriterion or math:CrossValidationResult scores it contrasts."
+msgstr "它是对多个拟合的权衡，有别于 math:ModelDiagnostic（评估单个拟合），也有别于它所对比的 math:InformationCriterion 或 math:CrossValidationResult 得分。"
+
+msgctxt "https://blackcatinformatics.ca/math/InformationCriterion|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "An in-sample penalized score, distinct from math:CrossValidationResult (a held-out score) and from the math:ModelComparison that reads either."
+msgstr "它是样本内的惩罚得分，有别于 math:CrossValidationResult（留出得分），也有别于读取二者之一的 math:ModelComparison。"
+
+msgctxt "https://blackcatinformatics.ca/math/CrossValidationResult|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A held-out generalization estimate, distinct from math:InformationCriterion (an in-sample penalized score) and from the math:ModelComparison that reads either."
+msgstr "它是留出的泛化估计，有别于 math:InformationCriterion（样本内的惩罚得分），也有别于读取二者之一的 math:ModelComparison。"
+
+msgctxt "https://blackcatinformatics.ca/math/CalibrationDiagnostic|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The statistical calibration sense (probabilities against frequencies), held disjoint from math:StabilityCalibrationRecord (a credence against a stability bound); crossing them is math:CalibrationSenseConflation."
+msgstr "它是校准的统计含义（概率对频率），与 math:StabilityCalibrationRecord（置信度对稳定性界）保持不相交；把二者交叉即为 math:CalibrationSenseConflation。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExperimentalDesign|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The structure-and-assignment record, distinct from the math:RandomizationScheme (the assignment rule) it names and from the math:SurveyDesign of an observational sample."
+msgstr "它是结构与分配记录，有别于它所指明的 math:RandomizationScheme（分配规则），也有别于观察性样本的 math:SurveyDesign。"
+
+msgctxt "https://blackcatinformatics.ca/math/RandomizationScheme|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The assignment mechanism, distinct from the math:ExperimentalDesign that uses it and from the math:SamplingWeight or math:SurveyDesign of survey selection."
+msgstr "它是分配机制，有别于使用它的 math:ExperimentalDesign，也有别于调查选取的 math:SamplingWeight 或 math:SurveyDesign。"
+
+msgctxt "https://blackcatinformatics.ca/math/AnalysisPlan|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The pre-specified plan, distinct from the math:InferenceRun that follows it (math:usedAnalysisPlan) and from the math:ModelAssumption objects the model within it posits."
+msgstr "它是预先设定的计划，有别于遵循它的 math:InferenceRun（math:usedAnalysisPlan），也有别于其中的模型所设定的 math:ModelAssumption 对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/analysisPlanVersion|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The plan revision identifier, distinct from the math:AnalysisPlan it versions and from the math:usedAnalysisPlan edge tying a run to that plan."
+msgstr "它是计划的修订标识符，有别于它所版本化的 math:AnalysisPlan，也有别于把运行与该计划相连的 math:usedAnalysisPlan 边。"
+
+msgctxt "https://blackcatinformatics.ca/math/usedAnalysisPlan|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The process-to-plan edge, distinct from math:analysisPlanVersion (the plan revision) reached through the plan it points at."
+msgstr "它是从过程到计划的边，有别于 math:analysisPlanVersion（计划的修订），后者通过它所指向的计划到达。"
+
+msgctxt "https://blackcatinformatics.ca/math/CalibrationSenseConflation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The calibration-sense conflation finding, distinct from math:UnanchoredDiagnostic (a diagnostic with no fit or method) and from a well-formed math:CalibrationDiagnostic."
+msgstr "这是校准含义混淆的诊断结果，有别于 math:UnanchoredDiagnostic（没有拟合或方法的诊断）和良构的 math:CalibrationDiagnostic。"
