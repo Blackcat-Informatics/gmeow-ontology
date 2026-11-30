@@ -9307,3 +9307,1443 @@ msgstr "Le rejet explicite de l'API ae comme alias de référence GMN aplati."
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateIpaT|skos:definition"
 msgid "The explicit rejection of IPA t as a flattened GMN reference alias."
 msgstr "Le rejet explicite de l'API t comme alias de référence GMN aplati."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSigilRole|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the class of the record-initial sigil roles of GMN records — the typed record-kind vocabulary a GMN reader dispatches on."
+msgstr "Utiliser comme classe des rôles de sigil initiaux des enregistrements GMN — le vocabulaire typé des genres d’enregistrement sur lequel s’aiguille un lecteur GMN."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnFixity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the closed value vocabulary for GMN operator fixity — the placement discipline (prefix, infix, postfix, bracketing) an operator's surface syntax follows."
+msgstr "Utiliser comme vocabulaire de valeurs fermé pour la fixité des opérateurs GMN — la discipline de placement (préfixe, infixe, postfixe, délimitant) que suit la syntaxe de surface d’un opérateur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSort|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the closed value vocabulary for the syntactic sort of a GMN operator's result and operands."
+msgstr "Utiliser comme vocabulaire de valeurs fermé pour la sorte syntaxique du résultat et des opérandes d’un opérateur GMN."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnAssociativity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the closed value vocabulary for how a GMN operator's equal-precedence run groups."
+msgstr "Utiliser comme vocabulaire de valeurs fermé pour la manière dont se regroupe une suite de précédence égale d’un opérateur GMN."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnArityKind|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the closed value vocabulary for the shape of a GMN operator's operand count — fixed, variadic, or binding."
+msgstr "Utiliser comme vocabulaire de valeurs fermé pour la forme du nombre d’opérandes d’un opérateur GMN — fixe, variadique ou liante."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnArgRole|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the closed value vocabulary for the named role a GMN operator's ordered operand slot fills."
+msgstr "Utiliser comme vocabulaire de valeurs fermé pour le rôle nommé que remplit l’emplacement d’opérande ordonné d’un opérateur GMN."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnArgSlot|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the ordered, named operand-slot carrier of a GMN operator signature."
+msgstr "Utiliser comme porteur des emplacements d’opérandes ordonnés et nommés d’une signature d’opérateur GMN."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSymbolCandidate|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the evidence-bearing unit of a GMN symbology audit, including proposals that lose to a named key or structured constructor."
+msgstr "Utiliser comme unité porteuse de preuves d’un audit de symbolique GMN, y compris les propositions qui perdent face à une clé nommée ou à un constructeur structuré."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSymbolDisposition|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the value class of the four exhaustive outcomes of a GMN symbol audit."
+msgstr "Utiliser comme classe de valeurs des quatre issues exhaustives d’un audit de symbole GMN."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnDispositionBasis|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to classify why a candidate was adopted, keyed, structured, or rejected."
+msgstr "Utiliser pour classer la raison pour laquelle un candidat a été adopté, nommé par clé, structuré ou rejeté."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSecurityRing|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the class of GMN serialization boundary rings — the factored, lattice-ordered admission classes an envelope declares so the flow rules of its payload are machine-checkable and derived, never hand-chained."
+msgstr "Utiliser comme classe des anneaux de frontière de sérialisation GMN — les classes d’admission factorisées et ordonnées en treillis qu’une enveloppe déclare pour que les règles de flux de sa charge utile soient vérifiables par machine et dérivées, jamais chaînées à la main."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRingLevel|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the value vocabulary for a GMN ring's classification-level axis — the ordered coordinate gmeow:gmnRingWithin's derivation reads through gmeow:gmnRingLevelDominates."
+msgstr "Utiliser comme vocabulaire de valeurs pour l’axe du niveau de classification d’un anneau GMN — la coordonnée ordonnée que lit la dérivation de gmeow:gmnRingWithin via gmeow:gmnRingLevelDominates."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnCompartment|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the value vocabulary for a GMN ring's compartment/caveat axis — the scope(s) a ring's content is marked with, read via gmeow:gmnRingCompartment and tested by ⊇ containment in the gmeow:gmnRingWithin derivation."
+msgstr "Utiliser comme vocabulaire de valeurs pour l’axe compartiment/réserve d’un anneau GMN — la ou les portées dont est marqué le contenu d’un anneau, lues via gmeow:gmnRingCompartment et testées par inclusion ⊇ dans la dérivation de gmeow:gmnRingWithin."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRingCriterion|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the open value vocabulary for a ring's typed admission/exclusion criteria — what a ring's boundary requires or forbids, referenced via gmeow:gmnRingAdmits / gmeow:gmnRingExcludes."
+msgstr "Utiliser comme vocabulaire de valeurs ouvert pour les critères typés d’admission et d’exclusion d’un anneau — ce que la frontière d’un anneau exige ou interdit, référencés via gmeow:gmnRingAdmits / gmeow:gmnRingExcludes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRingPreset|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name a shipped, curated grouping of security rings — e.g. the default three-ring preset — without closing the open ring set."
+msgstr "Utiliser pour nommer un regroupement livré et sélectionné d’anneaux de sécurité — par exemple le préréglage par défaut à trois anneaux — sans fermer l’ensemble ouvert des anneaux."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnEnvelope|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the attested, versioned, ring-classified carrier of a GMN document — the unit that crosses a serialization boundary."
+msgstr "Utiliser pour le porteur attesté, versionné et classé par anneau d’un document GMN — l’unité qui franchit une frontière de sérialisation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnCompaction|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record a GMN-2 compaction — a provenance-linked, standpoint-held new claim that condenses older claims without destroying them."
+msgstr "Utiliser pour consigner une compaction GMN-2 — une nouvelle affirmation liée par provenance et tenue par un point de vue, qui condense des affirmations plus anciennes sans les détruire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnCodebook|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the coding-theoretic frame of GMN — the codebook + declared rate + fidelity triple that makes the dialect a source code over the LLM token channel rather than an ad-hoc syntax."
+msgstr "Utiliser pour le cadre de théorie du codage de GMN — le triplet livre de codes + débit déclaré + fidélité qui fait du dialecte un code source sur le canal de jetons du LLM plutôt qu’une syntaxe ad hoc."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnConformancePack|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the self-certifying GMN-1 bundle whose content-addressed root is the version identity — the unit that pins a codebook, grammar, and dictionary together and pins the conformance corpus transitively through the codebook digest."
+msgstr "Utiliser pour le paquet GMN-1 auto-certifiant dont la racine adressée par contenu est l’identité de version — l’unité qui épingle ensemble un livre de codes, une grammaire et un dictionnaire, et épingle transitivement le corpus de conformité par l’empreinte du livre de codes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnErr|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record a GMN @err — a typed, standpoint-held claim that a named prior record was rejected under a named conformance-failure class."
+msgstr "Utiliser pour consigner un @err GMN — une affirmation typée, tenue par un point de vue, selon laquelle un enregistrement antérieur nommé a été rejeté sous une classe d’échec de conformité nommée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnPatch|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record a GMN @patch — a standpoint-held correction that restates fields of a named prior record without destroying it."
+msgstr "Utiliser pour consigner un @patch GMN — une correction tenue par un point de vue qui reformule des champs d’un enregistrement antérieur nommé sans le détruire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRetract|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record a GMN @retract — a standpoint-held withdrawal of a named prior record that preserves the record it withdraws."
+msgstr "Utiliser pour consigner un @retract GMN — un retrait, tenu par un point de vue, d’un enregistrement antérieur nommé, qui préserve l’enregistrement retiré."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCodebookDigest|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to pin the exact codebook an encoding decodes against by its content-addressed Merkle-root identity, rather than trusting a version label alone."
+msgstr "Utiliser pour épingler le livre de codes exact contre lequel se décode un encodage, par son identité de racine de Merkle adressée par contenu, plutôt que de se fier à une simple étiquette de version."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGrammarDigest|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to pin the GMN grammar by its content-addressed leaf so a checkout-free consumer recomputes the conformance pack root from the bundle alone."
+msgstr "Utiliser pour épingler la grammaire GMN par sa feuille adressée par contenu, afin qu’un consommateur sans extraction recalcule la racine du paquet de conformité à partir du seul bundle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnPackRoot|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to carry the content-addressed root of a conformance pack — the Merkle root over its parts that serves as the GMN-1 version identity."
+msgstr "Utiliser pour porter la racine adressée par contenu d’un paquet de conformité — la racine de Merkle de ses parties, qui sert d’identité de version GMN-1."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRepairId|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the stable target-record identifier a GMN repair record addresses."
+msgstr "Utiliser pour nommer l’identifiant stable de l’enregistrement cible auquel s’adresse un enregistrement de réparation GMN."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRepairClass|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to type a GMN @err record by the conformance-failure class it reports, in the shared lang: failure taxonomy."
+msgstr "Utiliser pour typer un enregistrement @err GMN selon la classe d’échec de conformité qu’il rapporte, dans la taxonomie d’échecs partagée de lang:."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFixity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare where a GMN operator sits relative to its operands — prefix, infix, postfix, or bracketing."
+msgstr "Utiliser pour déclarer où se place un opérateur GMN par rapport à ses opérandes — préfixe, infixe, postfixe ou délimitant."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnPrecedence|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the binding strength of a GMN operator so nesting is decidable from data."
+msgstr "Utiliser pour déclarer la force de liaison d’un opérateur GMN afin que l’imbrication soit décidable à partir des données."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnArity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to make an operator's operand count explicit at the GMN parsing boundary."
+msgstr "Utiliser pour rendre explicite le nombre d’opérandes d’un opérateur à la frontière d’analyse syntaxique de GMN."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnResultSort|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the syntactic sort a GMN operator yields."
+msgstr "Utiliser pour déclarer la sorte syntaxique que produit un opérateur GMN."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnOperandSorts|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare a GMN operator's ordered, named operand slots as signature data."
+msgstr "Utiliser pour déclarer les emplacements d’opérandes ordonnés et nommés d’un opérateur GMN comme données de signature."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnArgSort|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the syntactic sort a GMN operator's operand slot accepts."
+msgstr "Utiliser pour déclarer la sorte syntaxique qu’accepte l’emplacement d’opérande d’un opérateur GMN."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnArgIndex|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to fix the ordinal position of a GMN operator's operand slot."
+msgstr "Utiliser pour fixer la position ordinale de l’emplacement d’opérande d’un opérateur GMN."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnArgRole|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the role a GMN operator's operand slot fills."
+msgstr "Utiliser pour nommer le rôle que remplit l’emplacement d’opérande d’un opérateur GMN."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnAssociativity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare how a GMN operator's equal-precedence run groups."
+msgstr "Utiliser pour déclarer comment se regroupe une suite de précédence égale d’un opérateur GMN."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnArityKind|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the shape of a GMN operator's operand count."
+msgstr "Utiliser pour déclarer la forme du nombre d’opérandes d’un opérateur GMN."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMaximalScope|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare a GMN binder's body-scope extent so quantifier parsing is decidable from data; the modal box and diamond, being fixed-arity operators, do not use it."
+msgstr "Utiliser pour déclarer l’étendue de la portée du corps d’un lieur GMN afin que l’analyse des quantificateurs soit décidable à partir des données ; la boîte et le losange modaux, opérateurs d’arité fixe, ne l’utilisent pas."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphInScope|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to enrol a canonical grounding term in a GMN glyph plane's coverage denominator."
+msgstr "Utiliser pour inscrire un terme de grounding canonique au dénominateur de couverture d’un plan de glyphes GMN."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphNamedKeyRuled|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to rule a named-key non-target out of a GMN glyph plane's gap denominator."
+msgstr "Utiliser pour écarter du dénominateur d’écart d’un plan de glyphes GMN une non-cible déjà couverte par une clé nommée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenotationGrapheme|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the executable join from a sign's denotation record to its scoped glyph."
+msgstr "Utiliser comme jointure exécutable entre l’enregistrement de dénotation d’un signe et son glyphe délimité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateTarget|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind a symbol-decision record to the term whose GMN rendering it decides."
+msgstr "Utiliser pour lier un enregistrement de décision de symbole au terme dont il décide le rendu GMN."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSymbolDisposition|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the outcome of a GMN symbol audit in a closed machine-readable vocabulary."
+msgstr "Utiliser pour consigner l’issue d’un audit de symbole GMN dans un vocabulaire fermé lisible par machine."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionBasis|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to expose why a symbol proposal won or lost."
+msgstr "Utiliser pour exposer pourquoi une proposition de symbole l’a emporté ou a perdu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateDenotation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to make the candidate-to-sign-to-meaning chain explicit and auditable."
+msgstr "Utiliser pour rendre explicite et auditable la chaîne candidat-signe-sens."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateGlyph|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the measured Unicode proposal in a symbol decision record."
+msgstr "Utiliser comme proposition Unicode mesurée dans un enregistrement de décision de symbole."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnAsciiFallback|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to carry the accessible non-Unicode spelling of an audited GMN symbol."
+msgstr "Utiliser pour porter l’orthographe accessible, hors Unicode, d’un symbole GMN audité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSpokenLabel|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to make the GMN symbol inventory accessible to speech and assistive tooling."
+msgstr "Utiliser pour rendre l’inventaire des symboles GMN accessible à la synthèse vocale et aux outils d’assistance."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionRationale|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to preserve the human-auditable argument behind a machine-readable disposition."
+msgstr "Utiliser pour conserver l’argumentaire vérifiable par un humain derrière une disposition lisible par machine."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilGlyph|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to carry the concrete record-initial sigil string of a GMN sigil role."
+msgstr "Utiliser pour porter la chaîne concrète de sigil initial d’un rôle de sigil GMN."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilScope|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to disambiguate a glyph that is reused across GMN planes by naming the record scope each reading belongs to."
+msgstr "Utiliser pour lever l’ambiguïté d’un glyphe réutilisé entre plans GMN en nommant la portée d’enregistrement à laquelle appartient chaque lecture."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyph|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to read the writer-projected display glyph of a term in a generated GMN surface — a derived convenience, not an authored fact."
+msgstr "Utiliser pour lire le glyphe d’affichage projeté par le rédacteur pour un terme dans une surface GMN générée — une commodité dérivée, non un fait rédigé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCodepoints|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on a GMN lang:Grapheme as the unambiguous canonical spelling consumed by tooling and confusables checks; read projected copies elsewhere only as derived conveniences."
+msgstr "Utiliser sur un lang:Grapheme GMN comme orthographe canonique non ambiguë consommée par l’outillage et les contrôles de confusables ; ne lire les copies projetées ailleurs que comme des commodités dérivées."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnConfusableWith|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name a visually-confusable grapheme pair in the GMN inventory — the data-level anchor of the UTS #39 skeleton rule the orthography enforces."
+msgstr "Utiliser pour nommer une paire de graphèmes visuellement confondables dans l’inventaire GMN — l’ancrage au niveau des données de la règle de squelette UTS #39 qu’impose l’orthographe."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSecurityRing|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to classify a GMN envelope with the boundary ring its payload was admitted under."
+msgstr "Utiliser pour classer une enveloppe GMN selon l’anneau de frontière sous lequel sa charge utile a été admise."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnContentRing|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to classify an inner GMN payload claim with the security ring it is admitted at, so the consume-path serialization filter can exclude out-of-ring content when projecting to a target ring."
+msgstr "Utiliser pour classer une affirmation interne de charge utile GMN selon l’anneau de sécurité auquel elle est admise, afin que le filtre de sérialisation du chemin de consommation puisse exclure le contenu hors anneau lors de la projection vers un anneau cible."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingWithin|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to QUERY the derived GMN security ring lattice order — never to author it."
+msgstr "Utiliser pour INTERROGER l’ordre dérivé du treillis des anneaux de sécurité GMN — jamais pour le rédiger."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingLevel|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the classification-level coordinate of a GMN security ring."
+msgstr "Utiliser pour déclarer la coordonnée de niveau de classification d’un anneau de sécurité GMN."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingCompartment|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the compartment/caveat coordinate(s) of a GMN security ring."
+msgstr "Utiliser pour déclarer la ou les coordonnées de compartiment/réserve d’un anneau de sécurité GMN."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingLevelDominates|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to order the GMN ring level axis — the coordinate gmeow:ruleGmnRingWithinDerive tests for dominance."
+msgstr "Utiliser pour ordonner l’axe des niveaux d’anneau GMN — la coordonnée dont gmeow:ruleGmnRingWithinDerive teste la dominance."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingAdmits|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record a criterion a ring's boundary requires of admitted content."
+msgstr "Utiliser pour consigner un critère que la frontière d’un anneau exige du contenu admis."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingExcludes|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record a criterion a ring's boundary forbids of admitted content."
+msgstr "Utiliser pour consigner un critère que la frontière d’un anneau interdit au contenu admis."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingPresetMember|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the ring members of a shipped GMN ring preset."
+msgstr "Utiliser pour nommer les anneaux membres d’un préréglage d’anneaux GMN livré."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingCompartmentGap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Internal use only — the compartment-containment negation guard the gmeow:gmnRingWithin derivation rule depends on."
+msgstr "Usage interne uniquement — la garde de négation de l’inclusion de compartiments dont dépend la règle de dérivation de gmeow:gmnRingWithin."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSchemaVersion|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to pin the grammar/record-shape major an envelope's payload conforms to."
+msgstr "Utiliser pour épingler la version majeure de grammaire et de forme d’enregistrement à laquelle se conforme la charge utile d’une enveloppe."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryVersion|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to pin which alias table a GMN payload's compressed names resolve through."
+msgstr "Utiliser pour épingler la table d’alias par laquelle se résolvent les noms compressés d’une charge utile GMN."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnDictionary|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to make one version of the GMN dictionary/alias table a first-class, queryable object whose entries can be gated for injectivity — never a bare version string with no term-level structure behind it."
+msgstr "Utiliser pour faire d’une version du dictionnaire ou de la table d’alias GMN un objet de première classe interrogeable, dont les entrées peuvent être contrôlées pour l’injectivité — jamais une simple chaîne de version sans structure au niveau des termes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnDictionaryEntry|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the reified per-term binding of a GMN alias table, so alias uniqueness within one dictionary version is a gated graph property rather than an unchecked codec convention."
+msgstr "Utiliser comme liaison réifiée, terme par terme, d’une table d’alias GMN, de sorte que l’unicité des alias au sein d’une version de dictionnaire soit une propriété de graphe contrôlée plutôt qu’une convention de codec non vérifiée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryEntry|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the entry members of a GMN dictionary version."
+msgstr "Utiliser pour nommer les entrées membres d’une version de dictionnaire GMN."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryEntryTerm|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the GMEOW term a dictionary entry's alias stands for."
+msgstr "Utiliser pour nommer le terme GMEOW que représente l’alias d’une entrée de dictionnaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryEntryAlias|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the compact alias token a dictionary entry binds its term to."
+msgstr "Utiliser pour déclarer le jeton d’alias compact auquel une entrée de dictionnaire lie son terme."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GlossaryEntry|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the reified per-term rendering in a glossary, so cross-batch terminology consistency is a gated graph property rather than an unchecked catalog convention."
+msgstr "Utiliser comme rendu réifié, terme par terme, dans un glossaire, de sorte que la cohérence terminologique entre lots soit une propriété de graphe contrôlée plutôt qu’une convention de catalogue non vérifiée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryLanguage|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the target language a glossary's renderings are in."
+msgstr "Utiliser pour déclarer la langue cible dans laquelle sont rédigés les rendus d’un glossaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryEntry|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the entry members of a glossary."
+msgstr "Utiliser pour nommer les entrées membres d’un glossaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryTerm|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the GMEOW term a glossary entry renders."
+msgstr "Utiliser pour nommer le terme GMEOW que rend une entrée de glossaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryPredicate|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record which annotation predicate a glossary entry's literal came from."
+msgstr "Utiliser pour consigner de quel prédicat d’annotation provient le littéral d’une entrée de glossaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossarySource|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the English term a glossary entry renders into its target language."
+msgstr "Utiliser pour consigner le terme anglais qu’une entrée de glossaire rend dans sa langue cible."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryTranslation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the agreed target-language rendering of a term."
+msgstr "Utiliser pour consigner le rendu convenu d’un terme dans la langue cible."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryConcept|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the sense anchor a glossary entry's consistency is judged against."
+msgstr "Utiliser comme ancre de sens à l’aune de laquelle se juge la cohérence d’une entrée de glossaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossarySense|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reach the OntoLex Frege-triangle sense of a glossary entry — the lexeme's way of meaning that evokes the shared lexical concept."
+msgstr "Utiliser pour atteindre le sens, au sens du triangle de Frege d’OntoLex, d’une entrée de glossaire — la manière de signifier du lexème qui évoque le concept lexical partagé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryUnit|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reach the law-spine (preservation judgment, residue) of a glossary entry's crossing."
+msgstr "Utiliser pour atteindre l’épine dorsale de lois (jugement de préservation, résidu) du franchissement d’une entrée de glossaire."
+
+msgctxt "https://blackcatinformatics.ca/lang/DeclaredTerminologyHomograph|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare, as a modelled semantic fact, that one English term has two senses that may legitimately render differently — the honest alternative to a tuned exception list."
+msgstr "Utiliser pour déclarer, comme fait sémantique modélisé, qu’un même terme anglais a deux sens qui peuvent légitimement se rendre différemment — l’alternative honnête à une liste d’exceptions ajustée à la main."
+
+msgctxt "https://blackcatinformatics.ca/lang/homographSource|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the English surface a homograph declaration exempts from the raw-source consistency check."
+msgstr "Utiliser pour nommer la forme de surface anglaise qu’une déclaration d’homographe exempte du contrôle de cohérence de la source brute."
+
+msgctxt "https://blackcatinformatics.ca/lang/homographConcept|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to enumerate the two-or-more senses a declared homograph surface carries."
+msgstr "Utiliser pour énumérer les deux sens ou plus que porte une forme de surface d’homographe déclarée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphTableVersion|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to pin which projected glyph table a GMN payload's symbols render and validate against."
+msgstr "Utiliser pour épingler la table de glyphes projetée contre laquelle les symboles d’une charge utile GMN sont rendus et validés."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnEnvelopeCorrespondence|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to attach the losslessness judgment of a GMN envelope's crossing — a judged correspondence, never a boolean."
+msgstr "Utiliser pour attacher le jugement de non-perte du franchissement d’une enveloppe GMN — une correspondance jugée, jamais un booléen."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCompacts|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to link a GMN-2 compaction record to every source claim it condenses."
+msgstr "Utiliser pour relier un enregistrement de compaction GMN-2 à chaque affirmation source qu’il condense."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMigratesFrom|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the source major of a GMN version-migration crossing."
+msgstr "Utiliser pour nommer la version majeure source d’un franchissement de migration de version GMN."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMigratesTo|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the destination major of a GMN version-migration crossing."
+msgstr "Utiliser pour nommer la version majeure de destination d’un franchissement de migration de version GMN."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnMigrationRewrite|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reify one operator's cross-version surface delta so the migration executor can re-emit a stored GMN document at the target major and hard-fail on any unbridged drop."
+msgstr "Utiliser pour réifier le delta de surface inter-versions d’un opérateur, afin que l’exécuteur de migration puisse réémettre un document GMN stocké à la version majeure cible et échouer durement sur toute perte non couverte par un pont."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMigrationRewrite|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the operator-grain rewrite legs of a GMN version-migration crossing."
+msgstr "Utiliser pour nommer les branches de réécriture, au grain de l’opérateur, d’un franchissement de migration de version GMN."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnTrainingExample|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a verified, proof-carrying GMN training pair the corpus stage admitted."
+msgstr "Utiliser pour une paire d’entraînement GMN vérifiée et porteuse de preuve que l’étape de corpus a admise."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRejectedCandidate|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record a rejection-sampled candidate the corpus stage dropped, with its typed, auditable cause."
+msgstr "Utiliser pour consigner un candidat échantillonné par rejet que l’étape de corpus a écarté, avec sa cause typée et auditable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTrainingTask|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to label which task a GMN training pair is an example of."
+msgstr "Utiliser pour indiquer de quelle tâche une paire d’entraînement GMN est un exemple."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTrainingInput|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to carry the input half of a verified GMN training pair."
+msgstr "Utiliser pour porter la moitié d’entrée d’une paire d’entraînement GMN vérifiée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTrainingTarget|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to carry the target GMN-1 half of a verified GMN training pair."
+msgstr "Utiliser pour porter la moitié cible GMN-1 d’une paire d’entraînement GMN vérifiée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRejectionStage|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record which verifier stage rejected a training candidate."
+msgstr "Utiliser pour consigner quelle étape de vérification a rejeté un candidat d’entraînement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictParsed|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the parse acceptance verdict of a GMN training pair."
+msgstr "Utiliser pour consigner le verdict d’acceptation d’analyse syntaxique d’une paire d’entraînement GMN."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictRoundTrip|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the lossless round-trip acceptance verdict of a GMN training pair."
+msgstr "Utiliser pour consigner le verdict d’acceptation de l’aller-retour sans perte d’une paire d’entraînement GMN."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictTypechecked|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the typecheck acceptance verdict of a GMN training pair."
+msgstr "Utiliser pour consigner le verdict d’acceptation de la vérification de types d’une paire d’entraînement GMN."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictProofObligation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record that a GMN training pair's proof obligation was discharged."
+msgstr "Utiliser pour consigner que l’obligation de preuve d’une paire d’entraînement GMN a été déchargée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictRingClean|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the security-ring cleanliness acceptance verdict of a GMN training pair."
+msgstr "Utiliser pour consigner le verdict d’acceptation de propreté vis-à-vis de l’anneau de sécurité d’une paire d’entraînement GMN."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTrainingProofDerivation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the discharged proof derivation certifying a GMN training pair."
+msgstr "Utiliser pour nommer la dérivation de preuve déchargée qui certifie une paire d’entraînement GMN."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRejectionReason|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the typed failure class that caused a training candidate to be rejected."
+msgstr "Utiliser pour nommer la classe d’échec typée qui a causé le rejet d’un candidat d’entraînement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteTerm|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the version-stable denoted term a migration rewrite re-surfaces."
+msgstr "Utiliser pour nommer le terme dénoté stable d’une version à l’autre que réintroduit en surface une réécriture de migration."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteFromGlyph|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the source-major glyph a migration rewrite rewrites from."
+msgstr "Utiliser pour déclarer le glyphe de la version majeure source à partir duquel réécrit une réécriture de migration."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteToGlyph|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the target-major glyph a migration rewrite rewrites to."
+msgstr "Utiliser pour déclarer le glyphe de la version majeure cible vers lequel réécrit une réécriture de migration."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteFromPrecedence|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the source-major binding strength a migration rewrite rewrites from."
+msgstr "Utiliser pour déclarer la force de liaison de la version majeure source à partir de laquelle réécrit une réécriture de migration."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteToPrecedence|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the target-major binding strength a migration rewrite rewrites to."
+msgstr "Utiliser pour déclarer la force de liaison de la version majeure cible vers laquelle réécrit une réécriture de migration."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVersionDefinesOperator|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the version-stable operator terms a GMN dialect major defines natively, so the migration executor can derive the target-major inventory from the graph."
+msgstr "Utiliser pour déclarer les termes d’opérateur stables d’une version à l’autre qu’une version majeure du dialecte GMN définit nativement, afin que l’exécuteur de migration puisse dériver l’inventaire de la version majeure cible à partir du graphe."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnAcceptWindow|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare how many prior GMN majors a reader accepts via migration."
+msgstr "Utiliser pour déclarer combien de versions majeures GMN antérieures un lecteur accepte par migration."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDeclaredRate|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the expected tokens-per-statement rate of the GMN code on its codebook."
+msgstr "Utiliser pour déclarer sur son livre de codes le débit attendu, en jetons par énoncé, du code GMN."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDeterminismClass|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare that a grammar is deterministically parseable — LL(1)/prefix-decodable — as a machine-checkable contract on the grammar object."
+msgstr "Utiliser pour déclarer qu’une grammaire est analysable de façon déterministe — LL(1) / décodable par préfixe — comme contrat vérifiable par machine sur l’objet grammaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnNotationView|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the class of the typed surface views of GMN-1 — the enumerable comorphism legs (codec, ebnf, abnf, gbnf, lark, verbalizer, token-metric) out of the one graph-derived glyph signature."
+msgstr "Utiliser comme classe des vues de surface typées de GMN-1 — les branches de comorphisme énumérables (codec, ebnf, abnf, gbnf, lark, verbalizer, token-metric) issues de l’unique signature de glyphes dérivée du graphe."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the one notation (its glyph signature) a GMN notation view is a comorphism leg out of."
+msgstr "Utiliser pour nommer l’unique notation (sa signature de glyphes) dont une vue de notation GMN est une branche de comorphisme."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewSurface|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the concrete surface a GMN notation view renders into, keyed to its crate-side realization."
+msgstr "Utiliser pour nommer la surface concrète dans laquelle une vue de notation GMN se rend, indexée sur sa réalisation côté crate."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCoheresView|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind a tree-producing GMN notation view into the cross-surface coherence law-spine."
+msgstr "Utiliser pour lier une vue de notation GMN productrice d’arbres à l’épine dorsale de lois de cohérence inter-surfaces."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphTokenCost|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to read a glyph's measured token cost when deriving the token-cost matrix or the glyph-versus-named-key disposition."
+msgstr "Utiliser pour lire le coût en jetons mesuré d’un glyphe lors de la dérivation de la matrice des coûts en jetons ou de la disposition glyphe contre clé nommée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSecurityRingFunctionality|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the native coherence gate must enforce that gmeow:gmnSecurityRing names exactly one value; this record is the canonical carrier the gate joins, so the obligation is reasoned rather than restated on a shape surface."
+msgstr "Utiliser lorsque la porte de cohérence native doit imposer que gmeow:gmnSecurityRing nomme exactement une valeur ; cet enregistrement est le porteur canonique que joint la porte, de sorte que l’obligation soit raisonnée et non répétée sur une surface de formes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/linearRegex|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to retain a textual pattern's exact declared dialect independently of a cue application."
+msgstr "Utiliser pour conserver le dialecte exact déclaré d’un motif textuel indépendamment d’une application d’indice."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSigilRole|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting a sigil role for an in-record operator or symbol — sigils are record-initial only — and avoid overloading one sigil string across two roles; the role table is the codebook's closed record-type inventory."
+msgstr "Ne pas créer un rôle de sigil pour un opérateur ou un symbole interne à un enregistrement — les sigils sont uniquement initiaux d’enregistrement — et ne pas surcharger une même chaîne de sigil entre deux rôles ; la table des rôles est l’inventaire fermé des types d’enregistrement du livre de codes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnFixity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting a fifth fixity individual — the class is closed by the dialect grammar — and avoid using fixity to carry precedence; binding strength is the separate integer gmeow:gmnPrecedence."
+msgstr "Ne pas créer un cinquième individu de fixité — la classe est fermée par la grammaire du dialecte — et ne pas se servir de la fixité pour porter la préséance ; la force de liaison est l’entier distinct gmeow:gmnPrecedence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSort|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting a ninth sort without a design revision of the dialect — the set is closed by the signature grammar — and avoid using a sort to carry a record kind or a fixity, which are gmeow:GmnSigilRole and gmeow:GmnFixity."
+msgstr "Ne pas créer une neuvième sorte sans révision de conception du dialecte — l’ensemble est fermé par la grammaire de signature — et ne pas se servir d’une sorte pour porter un genre d’enregistrement ou une fixité, qui sont gmeow:GmnSigilRole et gmeow:GmnFixity."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnAssociativity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting a fifth associativity individual — the class is closed by the grammar — and avoid conflating semantic associativity (a flatten-under-canonical-identity fact) with the parse-grouping value here."
+msgstr "Ne pas créer un cinquième individu d’associativité — la classe est fermée par la grammaire — et ne pas confondre l’associativité sémantique (un fait d’aplatissement sous identité canonique) avec la valeur de regroupement d’analyse portée ici."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnArityKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting a fourth arity kind — the class is closed by the grammar — and avoid using it in place of the integer gmeow:gmnArity for a fixed-arity operator."
+msgstr "Ne pas créer un quatrième type d’arité — la classe est fermée par la grammaire — et ne pas l’utiliser à la place de l’entier gmeow:gmnArity pour un opérateur d’arité fixe."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnArgRole|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting a role individual for a purely positional operand with no canonical logic: carrier — use the ordinal gmeow:gmnArgIndex — and avoid overloading one role across two distinct logic: carriers."
+msgstr "Ne pas créer un individu de rôle pour un opérande purement positionnel sans porteur logic: canonique — utiliser l’ordinal gmeow:gmnArgIndex — et ne pas surcharger un même rôle entre deux porteurs logic: distincts."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnArgSlot|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid encoding operand order in RDF list position — use the integer gmeow:gmnArgIndex — and avoid a slot that omits its index, sort, or role; the signature carrier requires all three."
+msgstr "Ne pas encoder l’ordre des opérandes par la position dans une liste RDF — utiliser l’entier gmeow:gmnArgIndex — et ne pas laisser un emplacement omettre son indice, sa sorte ou son rôle ; le porteur de signature exige les trois."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSymbolCandidate|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting a candidate for a purely decorative glyph with no semantic target, and avoid deleting a losing candidate — retain it with the named-key, structured-constructor, or semantic-rejection disposition so the audit has no silent gaps."
+msgstr "Ne pas créer un candidat pour un glyphe purement décoratif sans cible sémantique, et ne pas supprimer un candidat perdant — le conserver avec la disposition clé nommée, constructeur structuré ou rejet sémantique afin que l’audit n’ait aucun trou silencieux."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSymbolDisposition|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid free-text disposition labels and avoid treating no decision as a rejection; every audited candidate names exactly one of the four individuals."
+msgstr "Ne pas utiliser d’étiquettes de disposition en texte libre et ne pas traiter l’absence de décision comme un rejet ; chaque candidat audité nomme exactement l’un des quatre individus."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnDispositionBasis|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using the basis as the outcome itself (that is gmeow:gmnSymbolDisposition) and avoid an untyped prose-only reason."
+msgstr "Ne pas utiliser le fondement comme l’issue elle-même (c’est gmeow:gmnSymbolDisposition) et ne pas donner une raison non typée en simple prose."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSecurityRing|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using a ring for licensing or usage rights (that is the gmeow:RightsStatement deontic layer); NEVER hand-assert a gmeow:gmnRingWithin edge — the order is DERIVED from gmeow:gmnRingLevel and gmeow:gmnRingCompartment, and a zero-authored-triples structural gate fails the build on one; and avoid an OWL oneOf closure — the ring set is open, the three defaults are a shipped preset, not the whole universe."
+msgstr "Ne pas utiliser un anneau pour les licences ou les droits d’usage (c’est la couche déontique gmeow:RightsStatement) ; ne JAMAIS affirmer à la main une arête gmeow:gmnRingWithin — l’ordre est DÉRIVÉ de gmeow:gmnRingLevel et de gmeow:gmnRingCompartment, et une porte structurelle à zéro triplet rédigé fait échouer la construction dès qu’il y en a une ; et ne pas utiliser une fermeture OWL oneOf — l’ensemble des anneaux est ouvert, les trois par défaut étant un préréglage livré et non tout l’univers."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRingLevel|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting per-level subclasses (levels are individuals, Principle 9) and avoid reusing the kernel gmeow:SensitivityLevel or its gmeow:coarserThan — the domain/range mismatch documented above makes that reuse unsound; extend this lang-local ladder instead."
+msgstr "Ne pas créer de sous-classes par niveau (les niveaux sont des individus, Principe 9) et ne pas réutiliser le gmeow:SensitivityLevel du noyau ni son gmeow:coarserThan — l’incohérence de domaine et de portée documentée ci-dessus rend cette réutilisation non fondée ; étendre plutôt cette échelle locale à lang."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnCompartment|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for the classification level (that is gmeow:GmnRingLevel) and avoid treating an empty compartment set as an error — the three shipped default-preset rings carry no compartment at all, and that is well-formed (the ⊇ containment test is vacuously true against an empty set)."
+msgstr "Ne pas l’utiliser pour le niveau de classification (c’est gmeow:GmnRingLevel) et ne pas traiter un ensemble de compartiments vide comme une erreur — les trois anneaux du préréglage par défaut livré ne portent aucun compartiment, et c’est bien formé (le test d’inclusion ⊇ est vacuement vrai face à un ensemble vide)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRingCriterion|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid encoding a criterion as a literal string on the ring and avoid conflating it with the lattice coordinates (gmeow:gmnRingLevel / gmeow:gmnRingCompartment) — a criterion is a boundary CHECK the ring documents, not the coordinate that drives gmeow:gmnRingWithin's derivation."
+msgstr "Ne pas encoder un critère comme chaîne littérale sur l’anneau et ne pas le confondre avec les coordonnées du treillis (gmeow:gmnRingLevel / gmeow:gmnRingCompartment) — un critère est un CONTRÔLE de frontière que l’anneau documente, non la coordonnée qui pilote la dérivation de gmeow:gmnRingWithin."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRingPreset|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating preset membership as the definition of the ring set — the ring class stays open — and avoid using a preset in place of the lattice coordinates; a preset only groups, it carries no level or compartment semantics of its own."
+msgstr "Ne pas considérer l’appartenance à un préréglage comme la définition de l’ensemble des anneaux — la classe des anneaux reste ouverte — et ne pas utiliser un préréglage à la place des coordonnées du treillis ; un préréglage ne fait que regrouper, il ne porte aucune sémantique de niveau ou de compartiment propre."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnEnvelope|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid carrying a losslessness boolean on the envelope — the judgment lives on the logic:Correspondence named by gmeow:gmnEnvelopeCorrespondence — and avoid re-minting digest, fingerprint, or standpoint properties that attestation and versions already provide."
+msgstr "Ne pas porter un booléen de non-perte sur l’enveloppe — le jugement réside sur la logic:Correspondence nommée par gmeow:gmnEnvelopeCorrespondence — et ne pas recréer les propriétés d’empreinte, de condensat ou de point de vue que l’attestation et les versions fournissent déjà."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnCompaction|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating a compaction as a replacement for its sources — it is an additional claim, and deleting or rewriting the compacted records fabricates certainty — and avoid a compaction that names no source through gmeow:gmnCompacts; an unsourced summary is unauditable."
+msgstr "Ne pas considérer une compaction comme un remplacement de ses sources — c’est une affirmation supplémentaire, et supprimer ou réécrire les enregistrements compactés fabrique une certitude — et ne pas créer une compaction qui ne nomme aucune source par gmeow:gmnCompacts ; un résumé sans source n’est pas auditable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnCodebook|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid folding the codebook into the grammar or the script — the grammar licenses forms and the script holds glyphs, while the codebook is the coding-theoretic frame binding script, sigil table, alias-table version, and declared rate — and avoid asserting a measured rate here; the declared rate is the expectation the token metrics measure against."
+msgstr "Ne pas fondre le livre de codes dans la grammaire ou le script — la grammaire autorise les formes et le script détient les glyphes, tandis que le livre de codes est le cadre de théorie du codage reliant script, table de sigils, version de la table d’alias et débit déclaré — et ne pas affirmer ici un débit mesuré ; le débit déclaré est l’attente contre laquelle les métriques de jetons mesurent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnConformancePack|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid publishing a pack root that is not the recomputed Merkle root over the digests of the parts the pack gmeow:references — a root that does not recompute makes the pack self-certify a bundle it does not actually pin — and avoid a pack that omits any of its three referenced parts or leaves the conformance corpus unpinned to the codebook it was derived against."
+msgstr "Ne pas publier une racine de paquet qui ne soit pas la racine de Merkle recalculée sur les empreintes des parties que le paquet gmeow:references — une racine qui ne se recalcule pas fait certifier au paquet un bundle qu’il n’épingle pas réellement — et ne pas publier un paquet qui omet l’une de ses trois parties référencées ou laisse le corpus de conformité non épinglé au livre de codes dont il est dérivé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnErr|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating an @err as an edit or deletion of the rejected record — it is an additional claim about it — and avoid an @err that names neither its target through gmeow:gmnRepairId nor its failure class through gmeow:gmnRepairClass."
+msgstr "Ne pas considérer un @err comme une modification ou une suppression de l’enregistrement rejeté — c’est une affirmation supplémentaire à son sujet — et ne pas produire un @err qui ne nomme ni sa cible par gmeow:gmnRepairId ni sa classe d’échec par gmeow:gmnRepairClass."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnPatch|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating a patch as an in-place rewrite of its target — it is an additional claim restating fields, and deleting or overwriting the prior record fabricates certainty — and avoid a patch that names no target through gmeow:gmnRepairId."
+msgstr "Ne pas considérer un correctif comme une réécriture sur place de sa cible — c’est une affirmation supplémentaire qui reformule des champs, et supprimer ou écraser l’enregistrement antérieur fabrique une certitude — et ne pas produire un correctif qui ne nomme aucune cible par gmeow:gmnRepairId."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRetract|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating a retraction as a deletion of its target — it is an additional claim withdrawing the record, and erasing the prior record fabricates a history — and avoid a retraction that names no target through gmeow:gmnRepairId."
+msgstr "Ne pas considérer une rétractation comme une suppression de sa cible — c’est une affirmation supplémentaire qui retire l’enregistrement, et effacer l’enregistrement antérieur fabrique un historique — et ne pas produire une rétractation qui ne nomme aucune cible par gmeow:gmnRepairId."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCodebookDigest|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid hashing a single serialization of the codebook rather than its per-part leaves — a Merkle root over the parts is stable across renderings — and avoid making it functional; one codebook may legitimately carry digests under several algorithms."
+msgstr "Ne pas hacher une seule sérialisation du livre de codes plutôt que ses feuilles par partie — une racine de Merkle sur les parties est stable d’un rendu à l’autre — et ne pas la rendre fonctionnelle ; un livre de codes peut légitimement porter des empreintes sous plusieurs algorithmes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGrammarDigest|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid prefixing the grammar leaf with an algorithm tag or hashing a rendered grammar rather than the authored template bytes — the leaf must fold byte-identically to gmeow:gmnPackRoot part two — and avoid making it functional; one grammar may carry leaves under several algorithms."
+msgstr "Ne pas préfixer la feuille de grammaire par une étiquette d’algorithme ni hacher une grammaire rendue plutôt que les octets du modèle rédigé — la feuille doit se replier à l’identique octet pour octet vers la deuxième partie de gmeow:gmnPackRoot — et ne pas la rendre fonctionnelle ; une grammaire peut porter des feuilles sous plusieurs algorithmes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnPackRoot|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating the pack root as a free label — it is a recomputed Merkle root over the pack's named parts, not an asserted version string — and avoid making it functional; one pack may carry roots under several algorithms."
+msgstr "Ne pas traiter la racine de paquet comme une étiquette libre — c’est une racine de Merkle recalculée sur les parties nommées du paquet, non une chaîne de version affirmée — et ne pas la rendre fonctionnelle ; un paquet peut porter des racines sous plusieurs algorithmes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRepairId|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid identifying the target by document position or by mutating the original record — a repair addresses a stable record id and leaves the target in place — and avoid reusing one id for two distinct records."
+msgstr "Ne pas identifier la cible par sa position dans le document ni en modifiant l’enregistrement d’origine — une réparation vise un identifiant d’enregistrement stable et laisse la cible en place — et ne pas réutiliser un même identifiant pour deux enregistrements distincts."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRepairClass|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid carrying the failure as a free-text string or minting a rival error vocabulary — a gmeow:GmnErr names a lang:LangConformanceFailure subclass the gates already define — and avoid pointing it at a class outside that hierarchy."
+msgstr "Ne pas porter l’échec comme chaîne en texte libre ni créer un vocabulaire d’erreurs concurrent — un gmeow:GmnErr nomme une sous-classe de lang:LangConformanceFailure que les portes définissent déjà — et ne pas le faire pointer vers une classe hors de cette hiérarchie."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFixity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting fixity on anything but an operator sign of the GMN notation, and avoid two fixity values on one operator — the grammar dispatches on exactly one."
+msgstr "Ne pas affirmer la fixité sur autre chose qu’un signe d’opérateur de la notation GMN, et ne pas donner deux valeurs de fixité à un même opérateur — la grammaire s’aiguille sur exactement une."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnPrecedence|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid encoding record kind or fixity into the precedence integer — those are gmeow:GmnSigilRole and gmeow:gmnFixity — and avoid gaps that carry meaning; the integers order, they do not measure."
+msgstr "Ne pas encoder le genre d’enregistrement ou la fixité dans l’entier de préséance — ce sont gmeow:GmnSigilRole et gmeow:gmnFixity — et ne pas laisser des écarts porter un sens ; les entiers ordonnent, ils ne mesurent pas."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnArity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring arity from a familiar glyph and avoid putting two arities on one operator form; use a structured constructor when the surface cannot disambiguate."
+msgstr "Ne pas déduire l’arité d’un glyphe familier et ne pas donner deux arités à une même forme d’opérateur ; utiliser un constructeur structuré lorsque la surface ne peut lever l’ambiguïté."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnResultSort|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting a result sort on anything but an operator sign, and avoid two result sorts on one operator — a signature produces exactly one sort."
+msgstr "Ne pas affirmer une sorte de résultat sur autre chose qu’un signe d’opérateur, et ne pas donner deux sortes de résultat à un même opérateur — une signature produit exactement une sorte."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnOperandSorts|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid carrying operand order in RDF list position rather than the slot's gmeow:gmnArgIndex, and avoid attaching bare sorts here — each operand is a gmeow:GmnArgSlot carrying its index, sort, and role."
+msgstr "Ne pas porter l’ordre des opérandes par la position dans une liste RDF plutôt que par le gmeow:gmnArgIndex de l’emplacement, et ne pas rattacher ici de sortes nues — chaque opérande est un gmeow:GmnArgSlot portant son indice, sa sorte et son rôle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnArgSort|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting an argument sort on anything but a gmeow:GmnArgSlot, and avoid two sorts on one slot."
+msgstr "Ne pas affirmer une sorte d’argument sur autre chose qu’un gmeow:GmnArgSlot, et ne pas donner deux sortes à un même emplacement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnArgIndex|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid gaps or duplicate indexes within one operator's slot set, and avoid inferring order from triple or list position."
+msgstr "Ne pas laisser d’écarts ni d’indices en double dans l’ensemble d’emplacements d’un même opérateur, et ne pas déduire l’ordre de la position du triplet ou de la liste."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnArgRole|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting a role on anything but a gmeow:GmnArgSlot, and avoid two roles on one slot."
+msgstr "Ne pas affirmer un rôle sur autre chose qu’un gmeow:GmnArgSlot, et ne pas donner deux rôles à un même emplacement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnAssociativity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting associativity on anything but an operator sign, and avoid encoding precedence into it — binding strength is the integer gmeow:gmnPrecedence."
+msgstr "Ne pas affirmer l’associativité sur autre chose qu’un signe d’opérateur, et ne pas y encoder la préséance — la force de liaison est l’entier gmeow:gmnPrecedence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnArityKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting an arity kind on anything but an operator sign, and avoid using it in place of the integer gmeow:gmnArity for a fixed-arity operator."
+msgstr "Ne pas affirmer un type d’arité sur autre chose qu’un signe d’opérateur, et ne pas l’utiliser à la place de l’entier gmeow:gmnArity pour un opérateur d’arité fixe."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMaximalScope|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting maximal scope on a non-binder operator, and avoid using it to encode precedence — scope extent and binding strength are distinct."
+msgstr "Ne pas affirmer une portée maximale sur un opérateur qui n’est pas un lieur, et ne pas s’en servir pour encoder la préséance — l’étendue de portée et la force de liaison sont distinctes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphInScope|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid marking a term in scope for a plane it has no glyph target in, and avoid using this marker to rule a named-key non-target out of the gap denominator — that is gmeow:gmnGlyphNamedKeyRuled."
+msgstr "Ne pas marquer un terme comme dans la portée d’un plan où il n’a aucune cible de glyphe, et ne pas se servir de ce marqueur pour écarter du dénominateur d’écart une non-cible à clé nommée — c’est gmeow:gmnGlyphNamedKeyRuled."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphNamedKeyRuled|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid ruling out a term that genuinely wants a dedicated glyph — mark it gmeow:gmnGlyphInScope instead — and avoid using this marker as a silent omission with no recorded named-key rationale."
+msgstr "Ne pas écarter un terme qui réclame réellement un glyphe dédié — le marquer plutôt gmeow:gmnGlyphInScope — et ne pas utiliser ce marqueur comme omission silencieuse sans justification de clé nommée consignée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenotationGrapheme|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid attaching it to a named-key, structured, or rejected candidate and avoid projecting the glyph directly onto the denoted domain term."
+msgstr "Ne pas le rattacher à un candidat à clé nommée, structuré ou rejeté, et ne pas projeter le glyphe directement sur le terme de domaine dénoté."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateTarget|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid naming the grapheme or form here; this edge names the semantic term under audit."
+msgstr "Ne pas nommer ici le graphème ou la forme ; cette arête nomme le terme sémantique audité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSymbolDisposition|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a free-text status or multiple outcomes; uncertainty belongs in the rationale, not in an ambiguous disposition set."
+msgstr "Ne pas utiliser un statut en texte libre ni des issues multiples ; l’incertitude relève de la justification, non d’un ensemble de dispositions ambigu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionBasis|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it without a rationale and citation, or as a substitute for the actual disposition."
+msgstr "Ne pas l’utiliser sans justification ni citation, ni comme substitut de la disposition réelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateDenotation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid attaching a sign denotation to a structured-constructor or semantically rejected proposal."
+msgstr "Ne pas rattacher une dénotation de signe à une proposition à constructeur structuré ou rejetée sémantiquement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateGlyph|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating this audit literal as the executable binding; adopted identity comes from the denotation-to-grapheme graph join."
+msgstr "Ne pas traiter ce littéral d’audit comme la liaison exécutable ; l’identité adoptée provient de la jointure de graphe dénotation-vers-graphème."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnAsciiFallback|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid an empty, Unicode-bearing, or semantically weaker fallback; use a structured constructor when a flat key cannot preserve arity."
+msgstr "Ne pas utiliser un repli vide, porteur d’Unicode ou sémantiquement plus faible ; utiliser un constructeur structuré lorsqu’une clé plate ne peut préserver l’arité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSpokenLabel|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid merely copying a codepoint name when it obscures the operator's semantic reading."
+msgstr "Ne pas se contenter de recopier le nom d’un point de code lorsqu’il obscurcit la lecture sémantique de l’opérateur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionRationale|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid generic prose such as 'best symbol'; state the measured result or semantic collision that makes the decision falsifiable."
+msgstr "Ne pas recourir à une prose générique telle que « meilleur symbole » ; énoncer le résultat mesuré ou la collision sémantique qui rend la décision réfutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilGlyph|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reusing one sigil string across two roles and avoid treating the string as meaningful anywhere but the first position of a record — elsewhere it is ordinary content."
+msgstr "Ne pas réutiliser une même chaîne de sigil entre deux rôles et ne pas la traiter comme porteuse de sens ailleurs qu’en première position d’un enregistrement — ailleurs, c’est du contenu ordinaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilScope|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it to assign a record its role — the role is fixed by the record-initial sigil itself — and avoid minting a scope edge for a glyph whose reading is plane-independent."
+msgstr "Ne pas s’en servir pour attribuer son rôle à un enregistrement — le rôle est fixé par le sigil initial lui-même — et ne pas créer d’arête de portée pour un glyphe dont la lecture est indépendante du plan."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyph|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid authoring it by hand on a domain term — it is generated by the GMN writer from the denotation layer — and avoid reading it as the glyph's identity; the identity lives in the lang:Grapheme and lang:Denotation structure it projects."
+msgstr "Ne pas le rédiger à la main sur un terme de domaine — il est généré par le rédacteur GMN à partir de la couche de dénotation — et ne pas le lire comme l’identité du glyphe ; l’identité réside dans la structure lang:Grapheme et lang:Denotation qu’il projette."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCodepoints|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid hand-authoring it on denoted domain terms and avoid deriving glyph identity from the literal alone — author it on the lang:Grapheme, whose identity and denotation remain explicit graph structure."
+msgstr "Ne pas le rédiger à la main sur des termes de domaine dénotés et ne pas dériver l’identité du glyphe du seul littéral — le rédiger sur le lang:Grapheme, dont l’identité et la dénotation restent une structure de graphe explicite."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnConfusableWith|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid curating the pair list as if it were exhaustive — the UTS #39 skeleton rule is normative and the validator computes it — and avoid asserting confusability between non-grapheme signs."
+msgstr "Ne pas organiser la liste de paires comme si elle était exhaustive — la règle de squelette UTS #39 est normative et le validateur la calcule — et ne pas affirmer de confondabilité entre des signes qui ne sont pas des graphèmes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSecurityRing|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting two rings on one envelope — one admission class per carrier — and avoid using it on the payload's records; the ring classifies the envelope crossing, not each inner claim."
+msgstr "Ne pas affirmer deux anneaux sur une même enveloppe — une classe d’admission par porteur — et ne pas l’utiliser sur les enregistrements de la charge utile ; l’anneau classe le franchissement de l’enveloppe, non chaque affirmation interne."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnContentRing|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it on a gmeow:GmnEnvelope (that is gmeow:gmnSecurityRing's job — the envelope crossing, not the inner claim), avoid asserting two rings on one content subject (one admission class per claim — the filter treats zero-or-many as a lang:GmnRingLeak), and avoid pointing it at anything but a gmeow:GmnSecurityRing individual."
+msgstr "Ne pas l’utiliser sur une gmeow:GmnEnvelope (c’est le rôle de gmeow:gmnSecurityRing — le franchissement de l’enveloppe, non l’affirmation interne), ne pas affirmer deux anneaux sur un même sujet de contenu (une classe d’admission par affirmation — le filtre traite zéro-ou-plusieurs comme un lang:GmnRingLeak), et ne pas le faire pointer vers autre chose qu’un individu gmeow:GmnSecurityRing."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingWithin|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "NEVER hand-author a gmeow:gmnRingWithin edge — a zero-authored-triples structural gate fails the build on one (GREENFIELD, no duplicate of the derivation); avoid reading it as a containment of content — it orders admission classes, not payloads — and avoid asserting acyclicity or the ⊇ test as an OWL characteristic (OWL irreflexive / OWL AsymmetricProperty are out-of-EL and would HARD-FAIL make reason-verify); those checks are SHACL/SPARQL competency gates over the AUTHORED coordinates instead (lang:GmnRingLatticeMalformed)."
+msgstr "Ne JAMAIS rédiger à la main une arête gmeow:gmnRingWithin — une porte structurelle à zéro triplet rédigé fait échouer la construction dès qu’il y en a une (GREENFIELD, aucun doublon de la dérivation) ; ne pas la lire comme une inclusion de contenu — elle ordonne des classes d’admission, non des charges utiles — et ne pas affirmer l’acyclicité ou le test ⊇ comme caractéristique OWL (OWL irréflexive / OWL AsymmetricProperty sont hors EL et feraient ÉCHOUER durement make reason-verify) ; ces contrôles sont plutôt des portes de compétence SHACL/SPARQL sur les coordonnées RÉDIGÉES (lang:GmnRingLatticeMalformed)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingLevel|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid leaving it unset — the lattice well-formedness gate (lang:GmnRingLatticeMalformed) requires exactly one level on every ring — and avoid pointing it at anything but a gmeow:GmnRingLevel individual."
+msgstr "Ne pas le laisser non renseigné — la porte de bonne formation du treillis (lang:GmnRingLatticeMalformed) exige exactement un niveau sur chaque anneau — et ne pas le faire pointer vers autre chose qu’un individu gmeow:GmnRingLevel."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingCompartment|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating a missing gmeow:gmnRingCompartment as ill-formed — an empty set is a legitimate coordinate — and avoid pointing it at anything but a gmeow:GmnCompartment individual."
+msgstr "Ne pas considérer l’absence de gmeow:gmnRingCompartment comme mal formée — un ensemble vide est une coordonnée légitime — et ne pas le faire pointer vers autre chose qu’un individu gmeow:GmnCompartment."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingLevelDominates|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting only the adjacent hop and relying on runtime transitive inference to fill the rest — hand-assert the full reflexive-transitive closure on every level individual, exactly as logic:levelAtOrAbove does, so the derivation rule's body atoms need no chaining."
+msgstr "Ne pas n’affirmer que le saut adjacent en comptant sur l’inférence transitive à l’exécution pour combler le reste — affirmer à la main la fermeture réflexive-transitive complète sur chaque individu de niveau, exactement comme le fait logic:levelAtOrAbove, afin que les atomes du corps de la règle de dérivation n’aient besoin d’aucun chaînage."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingAdmits|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a bare literal reason on the ring — reference a typed gmeow:GmnRingCriterion instead — and avoid conflating it with the lattice coordinates that drive gmeow:gmnRingWithin."
+msgstr "Ne pas donner une raison littérale nue sur l’anneau — référencer plutôt un gmeow:GmnRingCriterion typé — et ne pas la confondre avec les coordonnées du treillis qui pilotent gmeow:gmnRingWithin."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingExcludes|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a bare literal reason on the ring — reference a typed gmeow:GmnRingCriterion instead — and avoid asserting the same criterion as both gmeow:gmnRingAdmits and gmeow:gmnRingExcludes on one ring."
+msgstr "Ne pas donner une raison littérale nue sur l’anneau — référencer plutôt un gmeow:GmnRingCriterion typé — et ne pas affirmer le même critère à la fois comme gmeow:gmnRingAdmits et gmeow:gmnRingExcludes sur un même anneau."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingPresetMember|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it to imply the ring set is closed to preset members — the ring class stays open; a preset only groups a shipped subset."
+msgstr "Ne pas l’utiliser pour laisser entendre que l’ensemble des anneaux est fermé aux membres du préréglage — la classe des anneaux reste ouverte ; un préréglage ne regroupe qu’un sous-ensemble livré."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingCompartmentGap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "NEVER hand-author this predicate — it is a derivation-internal negation guard, materialized only by gmeow:ruleGmnRingCompartmentGap at reason time, and consulted only by gmeow:ruleGmnRingWithinDerive's negatedBody."
+msgstr "Ne JAMAIS rédiger ce prédicat à la main — c’est une garde de négation interne à la dérivation, matérialisée uniquement par gmeow:ruleGmnRingCompartmentGap au moment du raisonnement et consultée uniquement par le negatedBody de gmeow:ruleGmnRingWithinDerive."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSchemaVersion|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid folding dictionary or glyph-table state into this coordinate — those move independently on gmeow:gmnDictionaryVersion and gmeow:gmnGlyphTableVersion."
+msgstr "Ne pas fondre l’état du dictionnaire ou de la table de glyphes dans cette coordonnée — ils évoluent indépendamment sur gmeow:gmnDictionaryVersion et gmeow:gmnGlyphTableVersion."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryVersion|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid resolving aliases against any dictionary but the pinned version and avoid reusing a dictionary version after its alias table changes — a changed table is a new version."
+msgstr "Ne pas résoudre les alias contre un autre dictionnaire que la version épinglée et ne pas réutiliser une version de dictionnaire après modification de sa table d’alias — une table modifiée est une nouvelle version."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnDictionary|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting a dictionary without a gmeow:gmnDictionaryVersion (an unversioned alias table cannot be resolved) and avoid letting two entries of one dictionary alias the same string — that is the injectivity gate's business, never a hand-checked invariant."
+msgstr "Ne pas créer un dictionnaire sans gmeow:gmnDictionaryVersion (une table d’alias sans version ne peut être résolue) et ne pas laisser deux entrées d’un même dictionnaire donner un alias à la même chaîne — c’est l’affaire de la porte d’injectivité, jamais un invariant vérifié à la main."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnDictionaryEntry|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid an entry with no gmeow:gmnDictionaryEntryTerm or no gmeow:gmnDictionaryEntryAlias — both are the functional payload of the binding — and avoid reusing one entry across two dictionaries; a changed alias table is a new gmeow:GmnDictionary with its own entries."
+msgstr "Ne pas produire une entrée sans gmeow:gmnDictionaryEntryTerm ou sans gmeow:gmnDictionaryEntryAlias — les deux sont la charge utile fonctionnelle de la liaison — et ne pas réutiliser une entrée entre deux dictionnaires ; une table d’alias modifiée est un nouveau gmeow:GmnDictionary avec ses propres entrées."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryEntry|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid pointing it at an entry owned by a different dictionary version — an entry belongs to exactly the one alias table it was minted for."
+msgstr "Ne pas le faire pointer vers une entrée appartenant à une autre version de dictionnaire — une entrée appartient exactement à la seule table d’alias pour laquelle elle a été créée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryEntryTerm|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid leaving it unset — an entry with no aliased term carries an alias for nothing — and avoid two entries of one dictionary naming the SAME term with two different aliases (that is a different failure, ambiguous emission, not the gated alias-collision case)."
+msgstr "Ne pas le laisser non renseigné — une entrée sans terme aliasé porte un alias pour rien — et ne pas laisser deux entrées d’un même dictionnaire nommer le MÊME terme avec deux alias différents (c’est un autre échec, l’émission ambiguë, non le cas contrôlé de collision d’alias)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryEntryAlias|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reusing an alias string for a second, different term within one dictionary version — that is exactly the injectivity gate's failure case — and avoid an alias that is not identifier-shaped (a GMN-1 alias has the same lexical shape as any other GMN identifier)."
+msgstr "Ne pas réutiliser une chaîne d’alias pour un second terme différent au sein d’une même version de dictionnaire — c’est exactement le cas d’échec de la porte d’injectivité — et ne pas utiliser un alias qui n’a pas la forme d’un identifiant (un alias GMN-1 a la même forme lexicale que tout autre identifiant GMN)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GlossaryEntry|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid authoring an entry by hand (it is projected from the catalog) and avoid an entry with no gmeow:glossarySource or no gmeow:glossaryTranslation — both are the functional payload of the binding."
+msgstr "Ne pas rédiger une entrée à la main (elle est projetée depuis le catalogue) et ne pas produire une entrée sans gmeow:glossarySource ou sans gmeow:glossaryTranslation — les deux sont la charge utile fonctionnelle de la liaison."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossarySlice|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a glossary with no gmeow:glossarySlice — an unscoped glossary belongs to no catalog."
+msgstr "Ne pas produire un glossaire sans gmeow:glossarySlice — un glossaire sans portée n’appartient à aucun catalogue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryLanguage|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid folding two target languages into one glossary — French and Mandarin consistency are separate functions, so each language is its own gmeow:Glossary."
+msgstr "Ne pas fondre deux langues cibles dans un même glossaire — la cohérence en français et en mandarin sont des fonctions distinctes, de sorte que chaque langue est son propre gmeow:Glossary."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryTerm|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid leaving it unset — an entry with no term renders a literal for nothing."
+msgstr "Ne pas le laisser non renseigné — une entrée sans terme rend un littéral pour rien."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryPredicate|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid an entry with no gmeow:glossaryPredicate — the predicate is half of the catalog msgctxt key."
+msgstr "Ne pas produire une entrée sans gmeow:glossaryPredicate — le prédicat est la moitié de la clé msgctxt du catalogue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossarySource|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid an entry with no gmeow:glossarySource — the source is the term being rendered."
+msgstr "Ne pas produire une entrée sans gmeow:glossarySource — la source est le terme rendu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryTranslation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid an entry with no gmeow:glossaryTranslation — an entry with no rendering carries no terminology — and avoid two entries of one concept rendering it two different ways (the gated inconsistency case)."
+msgstr "Ne pas produire une entrée sans gmeow:glossaryTranslation — une entrée sans rendu ne porte aucune terminologie — et ne pas laisser deux entrées d’un même concept le rendre de deux manières différentes (le cas d’incohérence contrôlé)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryConcept|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid keying consistency on the raw source string instead of the concept — that mis-fires on homographs (distinct senses forced to one rendering) and misses synonyms (variants that should render alike)."
+msgstr "Ne pas indexer la cohérence sur la chaîne source brute plutôt que sur le concept — cela se déclenche à tort sur les homographes (des sens distincts contraints à un seul rendu) et manque les synonymes (des variantes qui devraient se rendre de la même façon)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossarySense|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid keying consistency on the sense instead of the concept — the sense is per (term, source), so two synonymous terms carry distinct senses and grouping on the sense would miss the very disagreement the concept-keyed invariant catches. Avoid asserting a flat synonymy edge between two senses; synonymy is derived from two senses evoking one lang:LexicalConcept."
+msgstr "Ne pas indexer la cohérence sur le sens plutôt que sur le concept — le sens est propre à chaque (terme, source), de sorte que deux termes synonymes portent des sens distincts et regrouper sur le sens manquerait justement le désaccord que l’invariant indexé sur le concept détecte. Ne pas affirmer d’arête de synonymie plate entre deux sens ; la synonymie se dérive de deux sens évoquant un même lang:LexicalConcept."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryUnit|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting a preservation grade on the entry itself — the judgment lives on the unit's logic:Correspondence, never shadowed here."
+msgstr "Ne pas affirmer de degré de préservation sur l’entrée elle-même — le jugement réside sur la logic:Correspondence de l’unité, sans jamais être doublé ici."
+
+msgctxt "https://blackcatinformatics.ca/lang/DeclaredTerminologyHomograph|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid declaring a homograph to silence a real inconsistency — the escape costs two genuinely distinct lang:LexicalConcepts, and a declaration naming fewer than two grants no exemption. Avoid using it for a term that has one meaning and simply drifted in translation; that is the inconsistency the gate is meant to catch."
+msgstr "Ne pas déclarer un homographe pour faire taire une véritable incohérence — l’échappatoire coûte deux lang:LexicalConcept réellement distincts, et une déclaration en nommant moins de deux n’accorde aucune exemption. Ne pas l’utiliser pour un terme qui a un seul sens et a simplement dérivé à la traduction ; c’est l’incohérence que la porte est faite pour attraper."
+
+msgctxt "https://blackcatinformatics.ca/lang/homographSource|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a declaration with no lang:homographSource — it exempts nothing."
+msgstr "Ne pas produire une déclaration sans lang:homographSource — elle n’exempte rien."
+
+msgctxt "https://blackcatinformatics.ca/lang/homographConcept|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid naming only one lang:homographConcept — a single-sense surface is not a homograph, so it grants no exemption and its source stays under the consistency check."
+msgstr "Ne pas nommer un seul lang:homographConcept — une surface à un seul sens n’est pas un homographe, elle n’accorde donc aucune exemption et sa source reste soumise au contrôle de cohérence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphTableVersion|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid bumping it for dictionary or schema changes — it tracks only the glyph/codepoint table — and avoid interpreting glyphs against a mismatched table version."
+msgstr "Ne pas l’incrémenter pour des changements de dictionnaire ou de schéma — elle ne suit que la table des glyphes et des points de code — et ne pas interpréter des glyphes contre une version de table qui ne correspond pas."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnEnvelopeCorrespondence|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid shadowing the correspondence's judgment with any envelope-level flag and avoid more than one correspondence per envelope — one crossing, one law-spine."
+msgstr "Ne pas doubler le jugement de la correspondance par un indicateur au niveau de l’enveloppe et ne pas avoir plus d’une correspondance par enveloppe — un franchissement, une épine dorsale de lois."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCompacts|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a compaction with a partial source list — an unnamed source is a hidden loss — and avoid pointing it at another compaction's sources transitively; each compaction names what IT compacted."
+msgstr "Ne pas produire une compaction avec une liste de sources partielle — une source non nommée est une perte cachée — et ne pas la faire pointer transitivement vers les sources d’une autre compaction ; chaque compaction nomme ce que ELLE a compacté."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMigratesFrom|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for dictionary or glyph-table drift within one major — those are version literals on the envelope — and avoid a migration leg without its gmeow:gmnMigratesTo partner."
+msgstr "Ne pas l’utiliser pour une dérive de dictionnaire ou de table de glyphes au sein d’une même version majeure — ce sont des littéraux de version sur l’enveloppe — et ne pas produire une branche de migration sans son partenaire gmeow:gmnMigratesTo."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMigratesTo|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a migration leg without its gmeow:gmnMigratesFrom partner and avoid pointing it at anything but a version entity of the dialect lineage."
+msgstr "Ne pas produire une branche de migration sans son partenaire gmeow:gmnMigratesFrom et ne pas la faire pointer vers autre chose qu’une entité de version de la lignée du dialecte."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnMigrationRewrite|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid carrying a preservation grade on the rewrite — the judgment lives on the owning logic:Correspondence, never shadowed here — and avoid using a rewrite for within-major dictionary or glyph-table drift, which moves on the version literals, not on a migration leg."
+msgstr "Ne pas porter un degré de préservation sur la réécriture — le jugement réside sur la logic:Correspondence propriétaire, sans jamais être doublé ici — et ne pas utiliser une réécriture pour une dérive de dictionnaire ou de table de glyphes au sein d’une version majeure, qui se déplace sur les littéraux de version et non sur une branche de migration."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMigrationRewrite|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid hanging a rewrite off anything but the migration's own logic:Correspondence, and avoid a rewrite whose gmeow:gmnRewriteTerm names a term the migration does not actually re-surface."
+msgstr "Ne pas rattacher une réécriture à autre chose que la logic:Correspondence propre à la migration, et ne pas produire une réécriture dont le gmeow:gmnRewriteTerm nomme un terme que la migration ne réintroduit pas réellement en surface."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnTrainingExample|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting a training example for a pair that failed any verdict or whose proof obligation was not discharged — a rejected candidate is a gmeow:GmnRejectedCandidate, never a training example with a false verdict — and avoid a training example that carries no gmeow:gmnTrainingProofDerivation, which would be an uncertified surface pair."
+msgstr "Ne pas créer un exemple d’entraînement pour une paire qui a échoué à un verdict ou dont l’obligation de preuve n’a pas été déchargée — un candidat rejeté est un gmeow:GmnRejectedCandidate, jamais un exemple d’entraînement à verdict faux — et ne pas produire un exemple d’entraînement sans gmeow:gmnTrainingProofDerivation, ce qui serait une paire de surface non certifiée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRejectedCandidate|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a rejected candidate that names no gmeow:gmnRejectionReason or gmeow:gmnRejectionStage — an unexplained drop is exactly the silent discard this class exists to forbid — and avoid reusing it for a pair that actually passed verification (that is a gmeow:GmnTrainingExample)."
+msgstr "Ne pas produire un candidat rejeté qui ne nomme ni gmeow:gmnRejectionReason ni gmeow:gmnRejectionStage — un rejet inexpliqué est exactement l’abandon silencieux que cette classe existe pour interdire — et ne pas la réutiliser pour une paire ayant réellement passé la vérification (c’est un gmeow:GmnTrainingExample)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTrainingTask|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid folding input or target surface text into the task label — those are gmeow:gmnTrainingInput and gmeow:gmnTrainingTarget — and avoid an empty task, which leaves the pair's operation unnamed."
+msgstr "Ne pas fondre le texte de surface d’entrée ou de cible dans l’étiquette de tâche — ce sont gmeow:gmnTrainingInput et gmeow:gmnTrainingTarget — et ne pas laisser une tâche vide, qui laisse sans nom l’opération de la paire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTrainingInput|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid storing the target surface here (that is gmeow:gmnTrainingTarget) and avoid an input that was never actually the source of the paired target — the pair must be the verified mapping the verdicts certified."
+msgstr "Ne pas stocker ici la surface cible (c’est gmeow:gmnTrainingTarget) et ne pas utiliser une entrée qui n’a jamais été réellement la source de la cible appariée — la paire doit être la correspondance vérifiée que les verdicts ont certifiée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTrainingTarget|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid storing the input surface here (that is gmeow:gmnTrainingInput) and avoid a target that did not survive every acceptance verdict — an unverified target is a gmeow:GmnRejectedCandidate, not a training example."
+msgstr "Ne pas stocker ici la surface d’entrée (c’est gmeow:gmnTrainingInput) et ne pas utiliser une cible qui n’a pas survécu à tous les verdicts d’acceptation — une cible non vérifiée est un gmeow:GmnRejectedCandidate, non un exemple d’entraînement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRejectionStage|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid conflating the stage with the reason — the typed failure class is gmeow:gmnRejectionReason — and avoid a rejection carrying no stage, which hides where verification failed."
+msgstr "Ne pas confondre l’étape avec la raison — la classe d’échec typée est gmeow:gmnRejectionReason — et ne pas produire un rejet sans étape, qui masque l’endroit où la vérification a échoué."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictParsed|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it false on a gmeow:GmnTrainingExample — a failed verdict belongs to a gmeow:GmnRejectedCandidate — and avoid using it as a proxy for the other four verdicts, which are checked independently."
+msgstr "Ne pas l’affirmer faux sur un gmeow:GmnTrainingExample — un verdict en échec relève d’un gmeow:GmnRejectedCandidate — et ne pas l’utiliser comme substitut des quatre autres verdicts, qui sont vérifiés indépendamment."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictRoundTrip|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it false on a gmeow:GmnTrainingExample — a failed round-trip belongs to a gmeow:GmnRejectedCandidate — and avoid treating it as a proof of typechecking or ring cleanliness, which are separate verdicts."
+msgstr "Ne pas l’affirmer faux sur un gmeow:GmnTrainingExample — un aller-retour en échec relève d’un gmeow:GmnRejectedCandidate — et ne pas le traiter comme une preuve de vérification de types ou de propreté d’anneau, qui sont des verdicts distincts."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictTypechecked|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it false on a gmeow:GmnTrainingExample — a type error belongs to a gmeow:GmnRejectedCandidate — and avoid conflating typechecking with the discharged proof obligation, which is gmeow:gmnVerdictProofObligation."
+msgstr "Ne pas l’affirmer faux sur un gmeow:GmnTrainingExample — une erreur de type relève d’un gmeow:GmnRejectedCandidate — et ne pas confondre la vérification de types avec l’obligation de preuve déchargée, qui est gmeow:gmnVerdictProofObligation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictProofObligation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it true without a corresponding gmeow:gmnTrainingProofDerivation — the verdict without the derivation is an unbacked claim — and avoid asserting it false on a gmeow:GmnTrainingExample."
+msgstr "Ne pas l’affirmer vrai sans gmeow:gmnTrainingProofDerivation correspondante — le verdict sans la dérivation est une affirmation non étayée — et ne pas l’affirmer faux sur un gmeow:GmnTrainingExample."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictRingClean|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it false on a gmeow:GmnTrainingExample — a ring leak belongs to a gmeow:GmnRejectedCandidate — and avoid using it as a proxy for the other verdicts, which are checked independently."
+msgstr "Ne pas l’affirmer faux sur un gmeow:GmnTrainingExample — une fuite d’anneau relève d’un gmeow:GmnRejectedCandidate — et ne pas l’utiliser comme substitut des autres verdicts, qui sont vérifiés indépendamment."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTrainingProofDerivation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid pointing it at anything but the derivation that actually discharged the pair's proof obligation, and avoid leaving it unset on a kept pair, which would leave gmeow:gmnVerdictProofObligation unbacked."
+msgstr "Ne pas le faire pointer vers autre chose que la dérivation qui a réellement déchargé l’obligation de preuve de la paire, et ne pas le laisser non renseigné sur une paire conservée, ce qui laisserait gmeow:gmnVerdictProofObligation sans étayage."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRejectionReason|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid pointing it at a free-text string (the typed failure class is the anchor, not prose) and avoid a rejection carrying no reason, which is exactly the silent drop this property exists to forbid."
+msgstr "Ne pas le faire pointer vers une chaîne en texte libre (c’est la classe d’échec typée qui sert d’ancre, non la prose) et ne pas produire un rejet sans raison, ce qui est exactement l’abandon silencieux que cette propriété existe pour interdire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteTerm|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid pointing it at a glyph string or a version-specific surface token — the anchor is the denoted term, which is stable across the crossing — and avoid leaving it unset, which would leave the rewrite anchored to nothing."
+msgstr "Ne pas le faire pointer vers une chaîne de glyphe ni vers un jeton de surface propre à une version — l’ancre est le terme dénoté, stable d’un côté à l’autre du franchissement — et ne pas le laisser non renseigné, ce qui laisserait la réécriture ancrée à rien."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteFromGlyph|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid setting it to the target spelling — that is gmeow:gmnRewriteToGlyph — and avoid a glyph carrying a GMN grammar delimiter or whitespace, which the glyph surface discipline already forbids."
+msgstr "Ne pas le fixer à l’orthographe cible — c’est gmeow:gmnRewriteToGlyph — et ne pas utiliser un glyphe portant un délimiteur de grammaire GMN ou une espace, ce que la discipline de surface des glyphes interdit déjà."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteToGlyph|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid setting it to the source spelling — that is gmeow:gmnRewriteFromGlyph — and avoid a glyph carrying a GMN grammar delimiter or whitespace."
+msgstr "Ne pas le fixer à l’orthographe source — c’est gmeow:gmnRewriteFromGlyph — et ne pas utiliser un glyphe portant un délimiteur de grammaire GMN ou une espace."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteFromPrecedence|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid folding fixity or record kind into this integer — those are gmeow:gmnFixity and gmeow:GmnSigilRole — and avoid setting it to the target strength, which is gmeow:gmnRewriteToPrecedence."
+msgstr "Ne pas fondre la fixité ou le genre d’enregistrement dans cet entier — ce sont gmeow:gmnFixity et gmeow:GmnSigilRole — et ne pas le fixer à la force cible, qui est gmeow:gmnRewriteToPrecedence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteToPrecedence|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid folding fixity or record kind into this integer, and avoid setting it to the source strength, which is gmeow:gmnRewriteFromPrecedence."
+msgstr "Ne pas fondre la fixité ou le genre d’enregistrement dans cet entier, et ne pas le fixer à la force source, qui est gmeow:gmnRewriteFromPrecedence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVersionDefinesOperator|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid pointing it at a glyph string or a version-specific surface token — the inventory is keyed on the version-stable denoted term — and avoid using it to re-state operators a rewrite already bridges; a rewrite's gmeow:gmnRewriteTerm carries those, and this inventory is consulted only for operators WITHOUT a covering rewrite."
+msgstr "Ne pas le faire pointer vers une chaîne de glyphe ni vers un jeton de surface propre à une version — l’inventaire est indexé sur le terme dénoté stable d’une version à l’autre — et ne pas l’utiliser pour réénoncer des opérateurs qu’une réécriture couvre déjà ; le gmeow:gmnRewriteTerm d’une réécriture les porte, et cet inventaire n’est consulté que pour les opérateurs SANS réécriture couvrante."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnAcceptWindow|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid stamping it per envelope — it is a lineage-level policy on the version set — and avoid widening it as a substitute for authoring migration legs; acceptance without a migration crossing is silent tolerance."
+msgstr "Ne pas l’apposer par enveloppe — c’est une politique au niveau de la lignée sur l’ensemble des versions — et ne pas l’élargir pour se dispenser de rédiger des branches de migration ; une acceptation sans franchissement de migration est une tolérance silencieuse."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDeclaredRate|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid pointing it at a bare number — the rate is a dimensioned math:Quantity — and avoid updating the declared value to chase measurements; a changed expectation is a design revision of the codebook."
+msgstr "Ne pas le faire pointer vers un nombre nu — le débit est une math:Quantity dimensionnée — et ne pas mettre à jour la valeur déclarée pour suivre les mesures ; une attente modifiée est une révision de conception du livre de codes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDeterminismClass|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid conflating it with lang:grammarFormalism (EBNF is a notation, not a determinism class) and avoid asserting a class the grammar's rules do not machine-check to."
+msgstr "Ne pas le confondre avec lang:grammarFormalism (EBNF est une notation, non une classe de déterminisme) et ne pas affirmer une classe que les règles de la grammaire ne vérifient pas par machine."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnNotationView|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting a GmnNotationView for a surface that is not a projection of the ONE gmeow:gmnModelNotation glyph signature, and avoid using it to shadow a second notation identity — the notation is the single sign system gmeow:gmnModelNotation, and a view is only one of its surface legs, never a rival canon."
+msgstr "Ne pas créer une GmnNotationView pour une surface qui n’est pas une projection de l’UNIQUE signature de glyphes gmeow:gmnModelNotation, et ne pas l’utiliser pour doubler une seconde identité de notation — la notation est l’unique système de signes gmeow:gmnModelNotation, et une vue n’en est qu’une branche de surface, jamais un canon rival."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid pointing a view at a grammar, a grapheme, or a formalism individual — those are the view's target SURFACE (named by gmeow:gmnViewSurface), not the notation the view presents — and avoid naming two notations on one view."
+msgstr "Ne pas faire pointer une vue vers une grammaire, un graphème ou un individu de formalisme — ce sont la SURFACE cible de la vue (nommée par gmeow:gmnViewSurface), non la notation que la vue présente — et ne pas nommer deux notations sur une même vue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewSurface|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a free-form label here — the value is the machine key the crate-side registry/formalism name matches — and avoid two surface names on one view."
+msgstr "Ne pas donner ici une étiquette libre — la valeur est la clé machine que fait correspondre le nom de registre ou de formalisme côté crate — et ne pas donner deux noms de surface à une même vue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCoheresView|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid binding a non-tree view (verbalizer, token-metric) into the RuleExpr coherence law — its crossing is judged on its own logic:Correspondence — and avoid asserting coherence over views of two different signatures."
+msgstr "Ne pas lier une vue non arborescente (verbalizer, token-metric) à la loi de cohérence RuleExpr — son franchissement est jugé sur sa propre logic:Correspondence — et ne pas affirmer la cohérence entre des vues de deux signatures différentes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphTokenCost|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid hand-tuning the value away from the measured cost — the crate-side primitive is authoritative and the cross-check enforces equality — and avoid reading it as a rate declaration; the declared code rate is gmeow:gmnDeclaredRate, this is a per-glyph measurement."
+msgstr "Ne pas ajuster à la main la valeur loin du coût mesuré — la primitive côté crate fait autorité et le recoupement impose l’égalité — et ne pas la lire comme une déclaration de débit ; le débit de code déclaré est gmeow:gmnDeclaredRate, ceci est une mesure par glyphe."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSecurityRingFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
+msgstr "Ne pas utiliser cet enregistrement lorsqu’une seconde valeur rendrait l’enregistrement ambigu — retirer l’assertion plutôt que l’affaiblir, et ne jamais la répliquer comme forme rédigée à la main."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/linearRegex|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid equating this datatype with SPARQL REGEX, SHACL pattern syntax or a guarantee that enumeration of all matches is linear."
+msgstr "Ne pas assimiler ce type de données à REGEX de SPARQL, à la syntaxe de motif SHACL, ni à une garantie que l’énumération de toutes les correspondances est linéaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSigilRole|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference the ten seeded gmeow:gmnSigil* individuals from the codebook; a new record type means a new sigil-role individual with its own gmeow:gmnSigilGlyph, minted by design revision of the dialect, never ad hoc."
+msgstr "Référencer les dix individus gmeow:gmnSigil* amorcés depuis le livre de codes ; un nouveau type d’enregistrement signifie un nouvel individu de rôle de sigil avec son propre gmeow:gmnSigilGlyph, créé par une révision de conception du dialecte, jamais ad hoc."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnFixity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point each GMN operator at exactly one of the four seeded fixity individuals through gmeow:gmnFixity and pair it with a gmeow:gmnPrecedence integer so the parse is decidable from data."
+msgstr "Faire pointer chaque opérateur GMN vers exactement l’un des quatre individus de fixité amorcés via gmeow:gmnFixity, et l’associer à un entier gmeow:gmnPrecedence pour que l’analyse soit décidable à partir des données."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSort|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point each GMN operator's gmeow:gmnResultSort and each of its operand slots' gmeow:gmnArgSort at one of the eight seeded sort individuals so the signature is decidable from data."
+msgstr "Faire pointer le gmeow:gmnResultSort de chaque opérateur GMN et le gmeow:gmnArgSort de chacun de ses emplacements d’opérandes vers l’un des huit individus de sorte amorcés, afin que la signature soit décidable à partir des données."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnAssociativity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point each GMN operator at one associativity individual so equal-precedence runs parse deterministically."
+msgstr "Faire pointer chaque opérateur GMN vers un individu d’associativité afin que les suites de précédence égale s’analysent de façon déterministe."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnArityKind|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point each GMN operator at one arity-kind individual; pair a fixed-arity operator with gmeow:gmnArity and a binder with gmeow:gmnMaximalScope."
+msgstr "Faire pointer chaque opérateur GMN vers un individu de type d’arité ; associer un opérateur d’arité fixe à gmeow:gmnArity et un lieur à gmeow:gmnMaximalScope."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnArgRole|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point each gmeow:GmnArgSlot's gmeow:gmnArgRole at one seeded role individual matching the canonical logic: carrier the operand fills."
+msgstr "Faire pointer le gmeow:gmnArgRole de chaque gmeow:GmnArgSlot vers un individu de rôle amorcé correspondant au porteur logic: canonique que remplit l’opérande."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnArgSlot|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one gmeow:GmnArgSlot per operand, set its zero-based gmeow:gmnArgIndex, point gmeow:gmnArgSort at a gmeow:GmnSort and gmeow:gmnArgRole at a gmeow:GmnArgRole, and attach it to the operator through gmeow:gmnOperandSorts."
+msgstr "Créer un gmeow:GmnArgSlot par opérande, définir son gmeow:gmnArgIndex à base zéro, faire pointer gmeow:gmnArgSort vers un gmeow:GmnSort et gmeow:gmnArgRole vers un gmeow:GmnArgRole, puis le rattacher à l’opérateur par gmeow:gmnOperandSorts."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSymbolCandidate|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one record per audited (target, proposed rendering) pair; add its target, proposed NFC glyph, ASCII fallback, spoken label, cited source, rationale, decision basis, and exactly one disposition; adopted or named signs also point at their lang:Denotation through gmeow:gmnCandidateDenotation."
+msgstr "Créer un enregistrement par paire auditée (cible, rendu proposé) ; y ajouter sa cible, le glyphe NFC proposé, le repli ASCII, le libellé oral, la source citée, la justification, le fondement de décision et exactement une disposition ; les signes adoptés ou nommés pointent aussi vers leur lang:Denotation par gmeow:gmnCandidateDenotation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSymbolDisposition|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point each candidate through gmeow:gmnSymbolDisposition at exactly one seeded value; pair it with the evidence category in gmeow:gmnDispositionBasis."
+msgstr "Faire pointer chaque candidat par gmeow:gmnSymbolDisposition vers exactement une valeur amorcée ; l’associer à la catégorie de preuve dans gmeow:gmnDispositionBasis."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnDispositionBasis|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Choose exactly one basis that captures the decisive evidence and spell out the measurement or semantic boundary in gmeow:gmnDispositionRationale with a gmeow:cites anchor."
+msgstr "Choisir exactement un fondement qui capture la preuve décisive et détailler la mesure ou la frontière sémantique dans gmeow:gmnDispositionRationale avec une ancre gmeow:cites."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSecurityRing|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint a ring as an individual carrying exactly one gmeow:gmnRingLevel and zero or more gmeow:gmnRingCompartment values; classify each gmeow:GmnEnvelope with exactly one ring through gmeow:gmnSecurityRing; a serializer admits content into an envelope only when the content's ring equals the envelope's ring or is gmeow:gmnRingWithin it (the derived closure)."
+msgstr "Créer un anneau comme un individu portant exactement un gmeow:gmnRingLevel et zéro valeur gmeow:gmnRingCompartment ou plus ; classer chaque gmeow:GmnEnvelope avec exactement un anneau par gmeow:gmnSecurityRing ; un sérialiseur n’admet un contenu dans une enveloppe que si l’anneau du contenu est égal à celui de l’enveloppe ou est gmeow:gmnRingWithin celui-ci (la fermeture dérivée)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRingLevel|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference the three seeded gmeow:GmnRingLevel individuals from a ring's gmeow:gmnRingLevel; order a new level with gmeow:gmnRingLevelDominates and hand-assert its full reflexive-transitive closure against the existing ladder, exactly as logic:levelAtOrAbove does."
+msgstr "Référencer les trois individus gmeow:GmnRingLevel amorcés depuis le gmeow:gmnRingLevel d’un anneau ; ordonner un nouveau niveau avec gmeow:gmnRingLevelDominates et affirmer à la main sa fermeture réflexive-transitive complète contre l’échelle existante, exactement comme le fait logic:levelAtOrAbove."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnCompartment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference a seeded gmeow:GmnCompartment individual from a ring's gmeow:gmnRingCompartment (repeatable); mint a fresh individual with rdfs:label when a new scope or caveat is needed — the set is open, never closed by design."
+msgstr "Référencer un individu gmeow:GmnCompartment amorcé depuis le gmeow:gmnRingCompartment d’un anneau (répétable) ; créer un nouvel individu avec rdfs:label lorsqu’une nouvelle portée ou réserve est nécessaire — l’ensemble est ouvert, jamais fermé par conception."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRingCriterion|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference a seeded gmeow:GmnRingCriterion individual from a ring's gmeow:gmnRingAdmits / gmeow:gmnRingExcludes; mint a fresh individual with rdfs:label when a new boundary check is needed."
+msgstr "Référencer un individu gmeow:GmnRingCriterion amorcé depuis gmeow:gmnRingAdmits / gmeow:gmnRingExcludes d’un anneau ; créer un nouvel individu avec rdfs:label lorsqu’un nouveau contrôle de frontière est nécessaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRingPreset|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one gmeow:GmnRingPreset per shipped bundle, and link each member ring with gmeow:gmnRingPresetMember."
+msgstr "Créer un gmeow:GmnRingPreset par lot livré, et relier chaque anneau membre avec gmeow:gmnRingPresetMember."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnEnvelope|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one envelope per serialized GMN payload; set gmeow:contentDigest for byte identity, the three gmeow:gmn*Version literals for its dialect coordinates, gmeow:gmnCodebookDigest for the codebook identity it decodes against, one gmeow:gmnSecurityRing, and point gmeow:gmnEnvelopeCorrespondence at the logic:Correspondence judging its crossing back to the normal form."
+msgstr "Créer une enveloppe par charge utile GMN sérialisée ; définir gmeow:contentDigest pour l’identité à l’octet près, les trois littéraux gmeow:gmn*Version pour ses coordonnées de dialecte, gmeow:gmnCodebookDigest pour l’identité du livre de codes contre lequel elle se décode, un gmeow:gmnSecurityRing, et faire pointer gmeow:gmnEnvelopeCorrespondence vers la logic:Correspondence qui juge son franchissement vers la forme normale."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnCompaction|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one compaction per summarization act, point gmeow:gmnCompacts at every source claim or record it compacts, and carry the compaction's own standpoint and confidence on the StandpointClaim layer; leave the sources untouched."
+msgstr "Créer une compaction par acte de synthèse, faire pointer gmeow:gmnCompacts vers chaque affirmation ou enregistrement source qu’elle compacte, et porter le point de vue et la confiance propres à la compaction sur la couche StandpointClaim ; laisser les sources intactes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnCodebook|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one codebook per dialect state; link the script and the ten sigil roles through gmeow:references, pin the alias-table and glyph-table versions with gmeow:gmnDictionaryVersion / gmeow:gmnGlyphTableVersion, and declare the expected rate by pointing gmeow:gmnDeclaredRate at a math:Quantity individual."
+msgstr "Créer un livre de codes par état du dialecte ; relier le script et les dix rôles de sigil par gmeow:references, épingler les versions de la table d’alias et de la table de glyphes avec gmeow:gmnDictionaryVersion / gmeow:gmnGlyphTableVersion, et déclarer le débit attendu en faisant pointer gmeow:gmnDeclaredRate vers un individu math:Quantity."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnConformancePack|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one gmeow:GmnConformancePack per shipped GMN-1 version; link its codebook, grammar, and dictionary bijection through gmeow:references, set one gmeow:gmnPackRoot to the Merkle root recomputed over their digests, and pin the frozen conformance-vector corpus transitively through the codebook digest its vector manifest declares."
+msgstr "Créer un gmeow:GmnConformancePack par version GMN-1 livrée ; relier son livre de codes, sa grammaire et sa bijection de dictionnaire par gmeow:references, définir un gmeow:gmnPackRoot égal à la racine de Merkle recalculée sur leurs empreintes, et épingler transitivement le corpus figé de vecteurs de conformité par l’empreinte du livre de codes que déclare son manifeste de vecteurs."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnErr|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one gmeow:GmnErr per rejected record; name the rejected record with gmeow:gmnRepairId, the raised failure with gmeow:gmnRepairClass, and carry the error's own standpoint and confidence on the StandpointClaim layer; leave the rejected record in place."
+msgstr "Créer un gmeow:GmnErr par enregistrement rejeté ; nommer l’enregistrement rejeté avec gmeow:gmnRepairId, l’échec levé avec gmeow:gmnRepairClass, et porter le point de vue et la confiance propres à l’erreur sur la couche StandpointClaim ; laisser l’enregistrement rejeté en place."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnPatch|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one gmeow:GmnPatch per correction; name the corrected record with gmeow:gmnRepairId, carry the restated field values, and hold the patch's own standpoint and confidence on the StandpointClaim layer; leave the prior record in place."
+msgstr "Créer un gmeow:GmnPatch par correction ; nommer l’enregistrement corrigé avec gmeow:gmnRepairId, porter les valeurs de champ reformulées, et tenir le point de vue et la confiance propres au correctif sur la couche StandpointClaim ; laisser l’enregistrement antérieur en place."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRetract|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one gmeow:GmnRetract per withdrawal; name the withdrawn record with gmeow:gmnRepairId and hold the retraction's own standpoint and confidence on the StandpointClaim layer; leave the withdrawn record in place."
+msgstr "Créer un gmeow:GmnRetract par retrait ; nommer l’enregistrement retiré avec gmeow:gmnRepairId et tenir le point de vue et la confiance propres à la rétractation sur la couche StandpointClaim ; laisser l’enregistrement retiré en place."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCodebookDigest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:gmnCodebookDigest with an algorithm-prefixed literal (\"blake3:…\") naming the recomputed Merkle root of the codebook's parts; an envelope carries it to declare which codebook frame it decodes against, and the native GMN gate rejects a declaration that does not equal the codebook's recomputed root."
+msgstr "Affirmer gmeow:gmnCodebookDigest avec un littéral préfixé par l’algorithme (« blake3:… ») nommant la racine de Merkle recalculée des parties du livre de codes ; une enveloppe le porte pour déclarer contre quel cadre de livre de codes elle se décode, et la porte GMN native rejette une déclaration qui n’est pas égale à la racine recalculée du livre de codes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGrammarDigest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:gmnGrammarDigest on gmeow:gmnGrammar with the lowercase-hex blake3 digest of the authored grammar bytes; the shipped conformance surface reads it to recompute gmeow:gmnPackRoot from the bundle without a source checkout."
+msgstr "Affirmer gmeow:gmnGrammarDigest sur gmeow:gmnGrammar avec l’empreinte blake3 en hexadécimal minuscule des octets de la grammaire rédigée ; la surface de conformité livrée la lit pour recalculer gmeow:gmnPackRoot à partir du bundle sans extraction des sources."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnPackRoot|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Compute one gmeow:gmnPackRoot per gmeow:GmnConformancePack as the Merkle root over the parts it gmeow:references, and publish it as the pack's content-addressed identity; a consumer recomputes it from the parts to certify the pack."
+msgstr "Calculer un gmeow:gmnPackRoot par gmeow:GmnConformancePack comme la racine de Merkle sur les parties qu’il gmeow:references, et le publier comme identité adressée par contenu du paquet ; un consommateur la recalcule à partir des parties pour certifier le paquet."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRepairId|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:gmnRepairId on each gmeow:GmnErr, gmeow:GmnPatch, or gmeow:GmnRetract to the stable id of the record it addresses; the reader joins the repair to its target by this id."
+msgstr "Définir gmeow:gmnRepairId sur chaque gmeow:GmnErr, gmeow:GmnPatch ou gmeow:GmnRetract à l’identifiant stable de l’enregistrement visé ; le lecteur relie la réparation à sa cible par cet identifiant."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRepairClass|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:gmnRepairClass from a gmeow:GmnErr at the lang:LangConformanceFailure subclass its rejection raised; pair it with gmeow:gmnRepairId to name the rejected record."
+msgstr "Faire pointer gmeow:gmnRepairClass depuis un gmeow:GmnErr vers la sous-classe de lang:LangConformanceFailure que son rejet a levée ; l’associer à gmeow:gmnRepairId pour nommer l’enregistrement rejeté."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFixity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point each GMN operator at one gmeow:GmnFixity individual; pair it with gmeow:gmnPrecedence so the operator grammar is fully table-driven."
+msgstr "Faire pointer chaque opérateur GMN vers un individu gmeow:GmnFixity ; l’associer à gmeow:gmnPrecedence pour que la grammaire des opérateurs soit entièrement pilotée par table."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnPrecedence|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assign one integer per operator alongside its gmeow:gmnFixity; keep the table dense enough that a reader can reconstruct the parse without consulting parser code."
+msgstr "Attribuer un entier par opérateur à côté de son gmeow:gmnFixity ; garder la table assez dense pour qu’un lecteur puisse reconstruire l’analyse sans consulter le code de l’analyseur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnArity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set one integer on every audited operator candidate and executable operator form; pair it with fixity and precedence."
+msgstr "Définir un entier sur chaque candidat d’opérateur audité et chaque forme d’opérateur exécutable ; l’associer à la fixité et à la préséance."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnResultSort|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point each GMN operator at one gmeow:GmnSort through this edge; declare its operands through gmeow:gmnOperandSorts."
+msgstr "Faire pointer chaque opérateur GMN vers un gmeow:GmnSort par cette arête ; déclarer ses opérandes par gmeow:gmnOperandSorts."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnOperandSorts|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one gmeow:GmnArgSlot per operand; set each slot's zero-based gmeow:gmnArgIndex, gmeow:gmnArgSort, and gmeow:gmnArgRole."
+msgstr "Rattacher un gmeow:GmnArgSlot par opérande ; définir pour chaque emplacement son gmeow:gmnArgIndex à base zéro, son gmeow:gmnArgSort et son gmeow:gmnArgRole."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnArgSort|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point each gmeow:GmnArgSlot at one gmeow:GmnSort through this edge."
+msgstr "Faire pointer chaque gmeow:GmnArgSlot vers un gmeow:GmnSort par cette arête."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnArgIndex|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set one zero-based integer per gmeow:GmnArgSlot so operand order is decidable from data."
+msgstr "Définir un entier à base zéro par gmeow:GmnArgSlot afin que l’ordre des opérandes soit décidable à partir des données."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnArgRole|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point each gmeow:GmnArgSlot at one gmeow:GmnArgRole matching the canonical logic: carrier the operand fills."
+msgstr "Faire pointer chaque gmeow:GmnArgSlot vers un gmeow:GmnArgRole correspondant au porteur logic: canonique que remplit l’opérande."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnAssociativity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point each GMN operator at one gmeow:GmnAssociativity individual; pair it with gmeow:gmnPrecedence and gmeow:gmnFixity."
+msgstr "Faire pointer chaque opérateur GMN vers un individu gmeow:GmnAssociativity ; l’associer à gmeow:gmnPrecedence et à gmeow:gmnFixity."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnArityKind|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point each GMN operator at one gmeow:GmnArityKind individual; pair a fixed operator with gmeow:gmnArity and a binder with gmeow:gmnMaximalScope."
+msgstr "Faire pointer chaque opérateur GMN vers un individu gmeow:GmnArityKind ; associer un opérateur fixe à gmeow:gmnArity et un lieur à gmeow:gmnMaximalScope."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMaximalScope|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set true on a binder operator whose body extends maximally to the right; pair it with gmeow:gmnArityKindBinder."
+msgstr "Le définir à vrai sur un opérateur lieur dont le corps s’étend au maximum vers la droite ; l’associer à gmeow:gmnArityKindBinder."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphInScope|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert true on each canonical term a GMN glyph plane is responsible for rendering so the coverage anti-join has a complete denominator."
+msgstr "L’affirmer vrai sur chaque terme canonique qu’un plan de glyphes GMN est chargé de rendre, afin que l’anti-jointure de couverture dispose d’un dénominateur complet."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphNamedKeyRuled|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert true on a canonical term that a glyph plane deliberately renders by named key so the gap anti-join skips it."
+msgstr "L’affirmer vrai sur un terme canonique qu’un plan de glyphes rend délibérément par clé nommée, afin que l’anti-jointure d’écart l’ignore."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenotationGrapheme|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach exactly one grapheme to each adopted-glyph denotation; put codepoints and sigil scope on that grapheme and the semantic target on lang:denotationTarget."
+msgstr "Rattacher exactement un graphème à chaque dénotation de glyphe adopté ; mettre les points de code et la portée de sigil sur ce graphème et la cible sémantique sur lang:denotationTarget."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateTarget|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one target per candidate; use separate candidates for distinct semantic terms even when they propose the same visible symbol."
+msgstr "Définir exactement une cible par candidat ; utiliser des candidats distincts pour des termes sémantiques distincts même lorsqu’ils proposent le même symbole visible."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSymbolDisposition|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point every candidate at exactly one seeded disposition individual."
+msgstr "Faire pointer chaque candidat vers exactement un individu de disposition amorcé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionBasis|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Choose one seeded basis per candidate and record the concrete measurement or boundary in the rationale."
+msgstr "Choisir un fondement amorcé par candidat et consigner dans la justification la mesure ou la frontière concrète."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateDenotation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point adopted and named candidates at exactly one denotation whose lang:denotationTarget equals the candidate target."
+msgstr "Faire pointer les candidats adoptés et nommés vers exactement une dénotation dont le lang:denotationTarget est égal à la cible du candidat."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateGlyph|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record exactly one NFC rendering per candidate, including rejected proposals, and keep the adopted value equal to its grapheme codepoints."
+msgstr "Consigner exactement un rendu NFC par candidat, y compris pour les propositions rejetées, et garder la valeur adoptée égale aux points de code de son graphème."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnAsciiFallback|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Provide one readable ASCII key or constructor name for every candidate and compare its real token cost when token economy decides the outcome."
+msgstr "Fournir pour chaque candidat une clé ASCII lisible ou un nom de constructeur, et comparer son coût réel en jetons lorsque l’économie de jetons décide de l’issue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSpokenLabel|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Add one concise English speech label to every candidate; distinguish unary and binary readings explicitly."
+msgstr "Ajouter à chaque candidat un libellé oral anglais concis ; distinguer explicitement les lectures unaire et binaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionRationale|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Write one concise, falsifiable rationale and pair it with one typed basis plus at least one gmeow:cites evidence anchor."
+msgstr "Rédiger une justification concise et réfutable et l’associer à un fondement typé ainsi qu’à au moins une ancre de preuve gmeow:cites."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilGlyph|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one sigil string per gmeow:GmnSigilRole; when the glyph inventory changes, bump gmeow:gmnGlyphTableVersion on the codebook and envelope rather than editing a role in place."
+msgstr "Définir exactement une chaîne de sigil par gmeow:GmnSigilRole ; lorsque l’inventaire des glyphes change, incrémenter gmeow:gmnGlyphTableVersion sur le livre de codes et l’enveloppe plutôt que de modifier un rôle sur place."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilScope|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one gmeow:gmnSigilScope edge per scoped reading of a reused glyph, pointing at the sigil role whose records that reading is valid inside."
+msgstr "Rattacher une arête gmeow:gmnSigilScope par lecture délimitée d’un glyphe réutilisé, pointant vers le rôle de sigil dans les enregistrements duquel cette lecture est valide."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyph|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Let the GMN writer emit it when projecting the glyph table; pair it with gmeow:gmnCodepoints for the codepoint-explicit form, and record symbol provenance with gmeow:cites on the glyph's source record."
+msgstr "Laisser le rédacteur GMN l’émettre lors de la projection de la table de glyphes ; l’associer à gmeow:gmnCodepoints pour la forme explicite en points de code, et consigner la provenance du symbole avec gmeow:cites sur l’enregistrement source du glyphe."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCodepoints|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Author one canonical uppercase \"U+XXXX\" sequence on each GMN lang:Grapheme, let the writer reconstruct its surface from that sequence, and bump gmeow:gmnGlyphTableVersion when the executable table changes."
+msgstr "Rédiger sur chaque lang:Grapheme GMN une séquence canonique « U+XXXX » en majuscules, laisser le rédacteur reconstruire sa surface à partir de cette séquence, et incrémenter gmeow:gmnGlyphTableVersion lorsque la table exécutable change."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnConfusableWith|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Seed illustrative pairs between lang:Grapheme individuals where a design discussion needs them named; rely on the validator's skeleton computation for the enforced blocklist."
+msgstr "Amorcer des paires illustratives entre individus lang:Grapheme là où une discussion de conception a besoin de les nommer ; s’en remettre au calcul de squelette du validateur pour la liste de blocage appliquée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSecurityRing|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one ring per gmeow:GmnEnvelope; admit content whose ring is the envelope's ring or within it under the transitive gmeow:gmnRingWithin closure."
+msgstr "Définir exactement un anneau par gmeow:GmnEnvelope ; admettre le contenu dont l’anneau est celui de l’enveloppe ou est contenu dans celui-ci sous la fermeture transitive gmeow:gmnRingWithin."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnContentRing|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert exactly one gmeow:gmnContentRing per classified content subject, pointing at one of the shipped gmeow:GmnSecurityRing individuals (gmeow:gmnRingCore / gmnRingTrusted / gmnRingRestricted / gmnRingNato or a minted ring); the consume-path filter (`gmeow gmn project --ring`) reads it to admit the claim into a target ring under the derived gmeow:gmnRingWithin closure."
+msgstr "Affirmer exactement un gmeow:gmnContentRing par sujet de contenu classé, pointant vers l’un des individus gmeow:GmnSecurityRing livrés (gmeow:gmnRingCore / gmnRingTrusted / gmnRingRestricted / gmnRingNato ou un anneau créé) ; le filtre du chemin de consommation (`gmeow gmn project --ring`) le lit pour admettre l’affirmation dans un anneau cible sous la fermeture dérivée gmeow:gmnRingWithin."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingWithin|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "NEVER assert this edge directly — author gmeow:gmnRingLevel and gmeow:gmnRingCompartment on each ring and let gmeow:ruleGmnRingWithinDerive compute the closure at reason time; check a flow by querying whether the content's ring equals or is gmeow:gmnRingWithin the destination's ring."
+msgstr "Ne JAMAIS affirmer cette arête directement — rédiger gmeow:gmnRingLevel et gmeow:gmnRingCompartment sur chaque anneau et laisser gmeow:ruleGmnRingWithinDerive calculer la fermeture au moment du raisonnement ; vérifier un flux en interrogeant si l’anneau du contenu est égal à celui de la destination ou lui est gmeow:gmnRingWithin."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingLevel|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:gmnRingLevel per ring individual; pair it with zero or more gmeow:gmnRingCompartment values so gmeow:gmnRingWithin can be derived."
+msgstr "Définir exactement un gmeow:gmnRingLevel par individu d’anneau ; l’associer à zéro valeur gmeow:gmnRingCompartment ou plus afin que gmeow:gmnRingWithin puisse être dérivé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingCompartment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert zero or more gmeow:gmnRingCompartment edges per ring individual; two rings sharing a level but differing in this set are distinct lattice points (the NATO demonstrator, gmeow:gmnRingNato)."
+msgstr "Affirmer zéro arête gmeow:gmnRingCompartment ou plus par individu d’anneau ; deux anneaux de même niveau mais dont cet ensemble diffère sont des points distincts du treillis (le démonstrateur OTAN, gmeow:gmnRingNato)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingLevelDominates|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Hand-assert the full reflexive-transitive closure on each gmeow:GmnRingLevel individual against the existing ladder when adding a new level."
+msgstr "Affirmer à la main la fermeture réflexive-transitive complète sur chaque individu gmeow:GmnRingLevel contre l’échelle existante lors de l’ajout d’un nouveau niveau."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingAdmits|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:gmnRingAdmits from a ring to each gmeow:GmnRingCriterion its boundary requires."
+msgstr "Affirmer gmeow:gmnRingAdmits depuis un anneau vers chaque gmeow:GmnRingCriterion que sa frontière exige."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingExcludes|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:gmnRingExcludes from a ring to each gmeow:GmnRingCriterion its boundary forbids."
+msgstr "Affirmer gmeow:gmnRingExcludes depuis un anneau vers chaque gmeow:GmnRingCriterion que sa frontière interdit."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingPresetMember|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert one gmeow:gmnRingPresetMember edge per ring a preset ships."
+msgstr "Affirmer une arête gmeow:gmnRingPresetMember par anneau qu’un préréglage livre."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingCompartmentGap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Never assert directly; read only as a byproduct of the reasoned closure if debugging the gmeow:gmnRingWithin derivation."
+msgstr "Ne jamais l’affirmer directement ; ne le lire que comme sous-produit de la fermeture raisonnée en cas de débogage de la dérivation de gmeow:gmnRingWithin."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSchemaVersion|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Stamp one schema-version literal per envelope at serialization time; on a major bump, mint the migration legs (gmeow:gmnMigratesFrom / gmeow:gmnMigratesTo) rather than widening acceptance silently."
+msgstr "Apposer un littéral de version de schéma par enveloppe au moment de la sérialisation ; lors d’un saut de version majeure, créer les branches de migration (gmeow:gmnMigratesFrom / gmeow:gmnMigratesTo) plutôt que d’élargir silencieusement l’acceptation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryVersion|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Stamp the dictionary version on every envelope and on the codebook; treat an alias + version pair as the resolvable unit."
+msgstr "Apposer la version du dictionnaire sur chaque enveloppe et sur le livre de codes ; traiter une paire alias + version comme l’unité résoluble."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnDictionary|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one gmeow:GmnDictionary per alias-table version, stamp its gmeow:gmnDictionaryVersion, and add one gmeow:gmnDictionaryEntry per aliased term; a codebook references its current dictionary through gmeow:references (the same flat-first linkage GmnCodebook already uses for the script and sigil roles)."
+msgstr "Créer un gmeow:GmnDictionary par version de table d’alias, apposer son gmeow:gmnDictionaryVersion et ajouter un gmeow:gmnDictionaryEntry par terme aliasé ; un livre de codes référence son dictionnaire courant par gmeow:references (la même liaison à plat d’abord que GmnCodebook utilise déjà pour le script et les rôles de sigil)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnDictionaryEntry|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one entry per aliased term, set its gmeow:gmnDictionaryEntryTerm and gmeow:gmnDictionaryEntryAlias, and link it from its owning gmeow:GmnDictionary through gmeow:gmnDictionaryEntry."
+msgstr "Créer une entrée par terme aliasé, définir son gmeow:gmnDictionaryEntryTerm et son gmeow:gmnDictionaryEntryAlias, et la relier depuis son gmeow:GmnDictionary propriétaire par gmeow:gmnDictionaryEntry."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryEntry|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert one gmeow:gmnDictionaryEntry edge per aliased term a dictionary version covers."
+msgstr "Affirmer une arête gmeow:gmnDictionaryEntry par terme aliasé qu’une version de dictionnaire couvre."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryEntryTerm|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:gmnDictionaryEntryTerm per entry, paired with exactly one gmeow:gmnDictionaryEntryAlias."
+msgstr "Définir exactement un gmeow:gmnDictionaryEntryTerm par entrée, associé à exactement un gmeow:gmnDictionaryEntryAlias."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryEntryAlias|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:gmnDictionaryEntryAlias string per entry, distinct from every other entry's alias in the same gmeow:GmnDictionary."
+msgstr "Définir exactement une chaîne gmeow:gmnDictionaryEntryAlias par entrée, distincte de l’alias de toute autre entrée du même gmeow:GmnDictionary."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GlossaryEntry|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Consume it: each entry is minted by the glossary projection from one non-fuzzy catalog entry. Read gmeow:glossaryConcept to group synonymous renderings and gmeow:glossaryUnit to reach the preservation judgment of the crossing."
+msgstr "La consommer : chaque entrée est créée par la projection du glossaire à partir d’une entrée de catalogue non floue. Lire gmeow:glossaryConcept pour regrouper les rendus synonymes et gmeow:glossaryUnit pour atteindre le jugement de préservation du franchissement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryLanguage|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one BCP-47 tag per glossary, matching the Language header of the projected catalog."
+msgstr "Définir exactement une étiquette BCP-47 par glossaire, correspondant à l’en-tête Language du catalogue projeté."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryEntry|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "One gmeow:glossaryEntry edge per catalog literal the glossary covers."
+msgstr "Une arête gmeow:glossaryEntry par littéral de catalogue que couvre le glossaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryTerm|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:glossaryTerm per entry, the term the projected catalog msgctxt names."
+msgstr "Définir exactement un gmeow:glossaryTerm par entrée, le terme que nomme le msgctxt du catalogue projeté."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryPredicate|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set the CURIE of the predicate the projected catalog msgctxt names, paired with gmeow:glossaryTerm."
+msgstr "Définir le CURIE du prédicat que nomme le msgctxt du catalogue projeté, associé à gmeow:glossaryTerm."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossarySource|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set the English msgid literal the projected catalog entry carries."
+msgstr "Définir le littéral msgid anglais que porte l’entrée de catalogue projetée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryTranslation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set the reviewed (non-fuzzy) target-language msgstr the projected catalog entry carries."
+msgstr "Définir le msgstr révisé (non flou) en langue cible que porte l’entrée de catalogue projetée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryConcept|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read it to group entries by sense; the projection sets it from the source skeleton, splitting declared homographs onto distinct concepts."
+msgstr "Le lire pour regrouper les entrées par sens ; la projection le définit à partir du squelette source, en répartissant les homographes déclarés sur des concepts distincts."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossarySense|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read it to reach the entry's lang:Sense, then follow lang:evokes to the lang:LexicalConcept it shares with every synonymous entry; the projection sets it from the (term, source-skeleton) pair, language-independent."
+msgstr "Le lire pour atteindre le lang:Sense de l’entrée, puis suivre lang:evokes jusqu’au lang:LexicalConcept qu’elle partage avec chaque entrée synonyme ; la projection le définit à partir de la paire (terme, squelette source), indépendamment de la langue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryUnit|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Follow it to the lang:TranslationUnit to reach the crossing's preservation judgment and any recorded gap."
+msgstr "Le suivre jusqu’à la lang:TranslationUnit pour atteindre le jugement de préservation du franchissement et tout écart consigné."
+
+msgctxt "https://blackcatinformatics.ca/lang/DeclaredTerminologyHomograph|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Where one English surface genuinely means two things (an epistemic vs. a physical \"standpoint\"), mint one lang:DeclaredTerminologyHomograph, set its lang:homographSource, and name its two-or-more distinct lang:homographConcept senses; the glossary projection then splits that source onto those concepts and the gate exempts it."
+msgstr "Lorsqu’une même forme de surface anglaise signifie réellement deux choses (un « standpoint » épistémique contre un « standpoint » physique), créer un lang:DeclaredTerminologyHomograph, définir son lang:homographSource et nommer ses deux sens lang:homographConcept distincts ou plus ; la projection du glossaire répartit alors cette source sur ces concepts et la porte l’exempte."
+
+msgctxt "https://blackcatinformatics.ca/lang/homographSource|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set the exact English surface form (the msgid text) that is a homograph."
+msgstr "Définir la forme de surface anglaise exacte (le texte du msgid) qui est un homographe."
+
+msgctxt "https://blackcatinformatics.ca/lang/homographConcept|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name each distinct lang:LexicalConcept the homograph surface evokes; at least two."
+msgstr "Nommer chaque lang:LexicalConcept distinct qu’évoque la surface de l’homographe ; au moins deux."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphTableVersion|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Stamp the glyph-table version on every envelope and on the codebook; bump it whenever the writer's projected glyph table changes."
+msgstr "Apposer la version de la table de glyphes sur chaque enveloppe et sur le livre de codes ; l’incrémenter chaque fois que la table de glyphes projetée par le rédacteur change."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnEnvelopeCorrespondence|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point each envelope at exactly one logic:Correspondence; author the preservation axes there and let consumers read the judgment from the correspondence, never from the envelope."
+msgstr "Faire pointer chaque enveloppe vers exactement une logic:Correspondence ; y rédiger les axes de préservation et laisser les consommateurs lire le jugement depuis la correspondance, jamais depuis l’enveloppe."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCompacts|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert one gmeow:gmnCompacts edge per compacted source on the gmeow:GmnCompaction record; chains of compaction each carry their own complete edge set."
+msgstr "Affirmer une arête gmeow:gmnCompacts par source compactée sur l’enregistrement gmeow:GmnCompaction ; les chaînes de compaction portent chacune leur propre ensemble complet d’arêtes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMigratesFrom|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "On each major-version migration crossing, set gmeow:gmnMigratesFrom to the older version entity and gmeow:gmnMigratesTo to the newer, and judge the crossing on its carried logic:Correspondence."
+msgstr "Sur chaque franchissement de migration de version majeure, définir gmeow:gmnMigratesFrom vers l’entité de version la plus ancienne et gmeow:gmnMigratesTo vers la plus récente, et juger le franchissement sur sa logic:Correspondence portée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMigratesTo|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair it with gmeow:gmnMigratesFrom on the migration's translation unit or correspondence; the crossing's fidelity is judged on the carried logic:Correspondence."
+msgstr "L’associer à gmeow:gmnMigratesFrom sur l’unité de traduction ou la correspondance de la migration ; la fidélité du franchissement est jugée sur la logic:Correspondence portée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnMigrationRewrite|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one rewrite per operator whose surface changes across the migration; set its gmeow:gmnRewriteTerm to the denoted GMEOW term and its from/to glyph and from/to precedence, and link it from the migration's logic:Correspondence through gmeow:gmnMigrationRewrite."
+msgstr "Créer une réécriture par opérateur dont la surface change au fil de la migration ; définir son gmeow:gmnRewriteTerm sur le terme GMEOW dénoté, ainsi que ses glyphes et préséances de départ et d’arrivée, et la relier depuis la logic:Correspondence de la migration par gmeow:gmnMigrationRewrite."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMigrationRewrite|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert one gmeow:gmnMigrationRewrite edge per operator surface delta the migration bridges, from the gmeow:gmnMigratesFrom / gmeow:gmnMigratesTo correspondence to its gmeow:GmnMigrationRewrite."
+msgstr "Affirmer une arête gmeow:gmnMigrationRewrite par delta de surface d’opérateur que la migration relie, depuis la correspondance gmeow:gmnMigratesFrom / gmeow:gmnMigratesTo vers son gmeow:GmnMigrationRewrite."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnTrainingExample|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit one gmeow:GmnTrainingExample per kept pair with its task, input, and target literals, all five verdicts set true, exactly one gmeow:gmnSchemaVersion, and a gmeow:gmnTrainingProofDerivation pointing at the discharged derivation."
+msgstr "Émettre un gmeow:GmnTrainingExample par paire conservée avec ses littéraux de tâche, d’entrée et de cible, les cinq verdicts à vrai, exactement un gmeow:gmnSchemaVersion et un gmeow:gmnTrainingProofDerivation pointant vers la dérivation déchargée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRejectedCandidate|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit one gmeow:GmnRejectedCandidate per dropped candidate, setting gmeow:gmnRejectionStage to the verifier stage it failed at and gmeow:gmnRejectionReason to the typed lang: failure class it triggered."
+msgstr "Émettre un gmeow:GmnRejectedCandidate par candidat écarté, en définissant gmeow:gmnRejectionStage sur l’étape de vérification où il a échoué et gmeow:gmnRejectionReason sur la classe d’échec typée de lang: qu’il a déclenchée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTrainingTask|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:gmnTrainingTask literal per training example naming the operation the input→target pair demonstrates."
+msgstr "Définir exactement un littéral gmeow:gmnTrainingTask par exemple d’entraînement, nommant l’opération que démontre la paire entrée→cible."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTrainingInput|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:gmnTrainingInput literal per training example carrying the input surface the target was produced from."
+msgstr "Définir exactement un littéral gmeow:gmnTrainingInput par exemple d’entraînement, portant la surface d’entrée dont la cible a été produite."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTrainingTarget|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:gmnTrainingTarget literal per training example carrying the GMN-1 target surface the verdicts certified."
+msgstr "Définir exactement un littéral gmeow:gmnTrainingTarget par exemple d’entraînement, portant la surface cible GMN-1 que les verdicts ont certifiée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRejectionStage|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:gmnRejectionStage literal per rejected candidate naming the verifier stage whose gate it failed."
+msgstr "Définir exactement un littéral gmeow:gmnRejectionStage par candidat rejeté, nommant l’étape de vérification dont il a échoué à la porte."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictParsed|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:gmnVerdictParsed true on a kept training example once its GMN surface has parsed under the pinned grammar."
+msgstr "Mettre gmeow:gmnVerdictParsed à vrai sur un exemple d’entraînement conservé dès que sa surface GMN a été analysée sous la grammaire épinglée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictRoundTrip|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:gmnVerdictRoundTrip true on a kept training example once its GMN surface has round-tripped losslessly."
+msgstr "Mettre gmeow:gmnVerdictRoundTrip à vrai sur un exemple d’entraînement conservé dès que sa surface GMN a fait l’aller-retour sans perte."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictTypechecked|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:gmnVerdictTypechecked true on a kept training example once its decoded content has typechecked."
+msgstr "Mettre gmeow:gmnVerdictTypechecked à vrai sur un exemple d’entraînement conservé dès que son contenu décodé a passé la vérification de types."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictProofObligation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:gmnVerdictProofObligation true on a kept training example whose proof obligation has been discharged, and point gmeow:gmnTrainingProofDerivation at the checked derivation."
+msgstr "Mettre gmeow:gmnVerdictProofObligation à vrai sur un exemple d’entraînement conservé dont l’obligation de preuve a été déchargée, et faire pointer gmeow:gmnTrainingProofDerivation vers la dérivation vérifiée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictRingClean|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:gmnVerdictRingClean true on a kept training example once it has been shown to carry no security-ring leak."
+msgstr "Mettre gmeow:gmnVerdictRingClean à vrai sur un exemple d’entraînement conservé dès qu’il a été montré qu’il ne porte aucune fuite d’anneau de sécurité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTrainingProofDerivation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:gmnTrainingProofDerivation per kept training example, pointing at the checked derivation that discharged its proof obligation."
+msgstr "Définir exactement un gmeow:gmnTrainingProofDerivation par exemple d’entraînement conservé, pointant vers la dérivation vérifiée qui a déchargé son obligation de preuve."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRejectionReason|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:gmnRejectionReason per rejected candidate, pointing at the typed lang: failure class it triggered."
+msgstr "Définir exactement un gmeow:gmnRejectionReason par candidat rejeté, pointant vers la classe d’échec typée de lang: qu’il a déclenchée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteTerm|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:gmnRewriteTerm per rewrite to the GMEOW term the operator denotes; the from/to glyph and precedence then describe how that one term's surface changes."
+msgstr "Définir exactement un gmeow:gmnRewriteTerm par réécriture sur le terme GMEOW que dénote l’opérateur ; le glyphe et la préséance de départ et d’arrivée décrivent alors comment la surface de ce seul terme change."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteFromGlyph|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set the operator's source-version glyph so the executor can locate its occurrences before rewriting them to gmeow:gmnRewriteToGlyph."
+msgstr "Définir le glyphe de la version source de l’opérateur afin que l’exécuteur puisse localiser ses occurrences avant de les réécrire en gmeow:gmnRewriteToGlyph."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteToGlyph|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set the operator's target-version glyph; the executor substitutes it for gmeow:gmnRewriteFromGlyph when it re-emits the document at the target major."
+msgstr "Définir le glyphe de la version cible de l’opérateur ; l’exécuteur le substitue à gmeow:gmnRewriteFromGlyph lorsqu’il réémet le document à la version majeure cible."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteFromPrecedence|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set the operator's source-version gmeow:gmnPrecedence so the executor records the binding strength the source document parsed under."
+msgstr "Définir le gmeow:gmnPrecedence de la version source de l’opérateur afin que l’exécuteur consigne la force de liaison sous laquelle le document source a été analysé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteToPrecedence|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set the operator's target-version gmeow:gmnPrecedence; the executor records it as the migrated operator's binding strength."
+msgstr "Définir le gmeow:gmnPrecedence de la version cible de l’opérateur ; l’exécuteur le consigne comme force de liaison de l’opérateur migré."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVersionDefinesOperator|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "On the target dialect version entity, name each operator term the major defines natively; the migration executor treats an un-rewritten source operator as a survivor exactly when its term appears here, and as an unbridged drop otherwise."
+msgstr "Sur l’entité de version du dialecte cible, nommer chaque terme d’opérateur que la version majeure définit nativement ; l’exécuteur de migration traite un opérateur source non réécrit comme un survivant exactement lorsque son terme figure ici, et comme une perte non couverte par un pont dans le cas contraire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnAcceptWindow|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set one integer on the dialect's gmeow:VersionSet; when the window admits a prior major, author its gmeow:gmnMigratesFrom / gmeow:gmnMigratesTo crossing with a judged correspondence."
+msgstr "Définir un entier sur le gmeow:VersionSet du dialecte ; lorsque la fenêtre admet une version majeure antérieure, rédiger son franchissement gmeow:gmnMigratesFrom / gmeow:gmnMigratesTo avec une correspondance jugée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDeclaredRate|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the codebook at one math:Quantity individual carrying math:hasDimension math:dimensionless and its expected numeric magnitude; compare measured token metrics against it, never overwrite it with them."
+msgstr "Faire pointer le livre de codes vers un individu math:Quantity portant math:hasDimension math:dimensionless et sa grandeur numérique attendue ; comparer les métriques de jetons mesurées contre elle, sans jamais l’écraser avec elles."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDeterminismClass|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert one determinism-class literal on the lang:Grammar individual and keep it consistent with the grammar rendering; the validator's table construction is the check, the literal is the declared contract."
+msgstr "Affirmer un littéral de classe de déterminisme sur l’individu lang:Grammar et le garder cohérent avec le rendu de la grammaire ; la construction de table du validateur est le contrôle, le littéral est le contrat déclaré."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnNotationView|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one GmnNotationView per surface leg of GMN-1; point it at the notation through gmeow:gmnViewOf, name its surface through gmeow:gmnViewSurface (keyed to the crate-side registry/formalism name), and — for a tree-producing leg — bind it into the coherence law through gmeow:gmnCoheresView on gmeow:gmnCorrNotationCoherence."
+msgstr "Créer une GmnNotationView par branche de surface de GMN-1 ; la faire pointer vers la notation par gmeow:gmnViewOf, nommer sa surface par gmeow:gmnViewSurface (indexée sur le nom de registre ou de formalisme côté crate) et — pour une branche productrice d’arbres — la lier à la loi de cohérence par gmeow:gmnCoheresView sur gmeow:gmnCorrNotationCoherence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:gmnViewOf per view, pointing at gmeow:gmnModelNotation; the coherence gate reads the shared signature through this edge."
+msgstr "Définir exactement un gmeow:gmnViewOf par vue, pointant vers gmeow:gmnModelNotation ; la porte de cohérence lit la signature partagée par cette arête."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewSurface|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set one surface string per view, byte-identical to the crate-side registry target or grammar-formalism name the coherence gate iterates."
+msgstr "Définir une chaîne de surface par vue, identique à l’octet près à la cible de registre côté crate ou au nom de formalisme de grammaire que parcourt la porte de cohérence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCoheresView|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "From gmeow:gmnCorrNotationCoherence, point gmeow:gmnCoheresView at each tree-producing view; the naturality formula gmeow:gmnNotationCoherenceLaw quantifies over exactly these bindings."
+msgstr "Depuis gmeow:gmnCorrNotationCoherence, faire pointer gmeow:gmnCoheresView vers chaque vue productrice d’arbres ; la formule de naturalité gmeow:gmnNotationCoherenceLaw quantifie exactement sur ces liaisons."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphTokenCost|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one gmeow:gmnGlyphTokenCost edge per authored glyph, pointing at a dimensionless math:Quantity whose math:quantityValue is the token count the crate-side primitive measures for the glyph's rendering."
+msgstr "Rattacher une arête gmeow:gmnGlyphTokenCost par glyphe rédigé, pointant vers une math:Quantity sans dimension dont la math:quantityValue est le nombre de jetons que la primitive côté crate mesure pour le rendu du glyphe."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSecurityRingFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read together with logic:characteristicSort: the pair (logic:characterizes gmeow:gmnSecurityRing, logic:characteristicSort logic:functionalProperty) is the whole obligation, and the OWL grounding view projects OWL FunctionalProperty from it."
+msgstr "À lire avec logic:characteristicSort : le couple (logic:characterizes gmeow:gmnSecurityRing, logic:characteristicSort logic:functionalProperty) est toute l’obligation, et la vue de grounding OWL en projette OWL FunctionalProperty."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/linearRegex|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Retain the typed lexical form and explicit inline flags. A conforming matcher must validate syntax, reject every possible zero-width match and preserve original text positions; a check against only the empty input is insufficient."
+msgstr "Conserver la forme lexicale typée et les indicateurs en ligne explicites. Un moteur de correspondance conforme doit valider la syntaxe, rejeter toute correspondance de largeur nulle possible et préserver les positions du texte d’origine ; un contrôle sur la seule entrée vide est insuffisant."
