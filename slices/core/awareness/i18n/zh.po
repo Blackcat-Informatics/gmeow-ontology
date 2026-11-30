@@ -68,3 +68,419 @@ msgstr "通过 awarenessMode 将此值附于做梦的 Experience 或有作用域
 msgctxt "https://blackcatinformatics.ca/gmeow/modeImmersiveDreaming|https://blackcatinformatics.ca/gmeow/useWhen"
 msgid "Use for a recorded immersive dream with no online metacognition or lucidity, whether the experiencer is human or an artificial agent."
 msgstr "用于记录没有在线元认知或清醒意识的沉浸式梦境，无论体验者是人类还是人工代理。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AwarenessLevel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Awareness Level"
+msgstr "觉醒水平"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AwarenessMode|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Awareness Mode"
+msgstr "觉醒模式"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AwarenessTenure|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Awareness Tenure"
+msgstr "觉醒时段"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awarenessLevel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "awareness level"
+msgstr "觉醒水平"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awarenessMode|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "awareness mode"
+msgstr "觉醒模式"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awarenessScalar|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "awareness scalar"
+msgstr "觉醒标量"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awarenessSubject|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "awareness subject"
+msgstr "觉醒主体"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/levelAlert|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "alert"
+msgstr "警觉"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/levelDrowsy|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "drowsy"
+msgstr "嗜睡"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/levelHyperalert|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "hyperalert"
+msgstr "超警觉"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/levelObtunded|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "obtunded"
+msgstr "迟钝"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/levelRank|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "level rank"
+msgstr "水平等级"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/levelRelaxed|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "relaxed"
+msgstr "放松"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/levelUnresponsive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "unresponsive"
+msgstr "无反应"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modeAsleep|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "asleep"
+msgstr "睡眠"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modeComatose|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "comatose"
+msgstr "昏迷"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modeDormant|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dormant"
+msgstr "休眠"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modeDreaming|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dreaming"
+msgstr "做梦"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modeDrowsy|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "drowsy"
+msgstr "嗜睡"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modeFlow|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "flow"
+msgstr "心流"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modeFocused|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "focused"
+msgstr "专注"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modeLucidDreaming|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "lucid dreaming"
+msgstr "清醒梦"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modeMeditative|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "meditative"
+msgstr "冥想"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modeMindWandering|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mind wandering"
+msgstr "走神"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modeOfflineReplay|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "offline replay"
+msgstr "离线回放"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modeOnlineInference|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "online inference"
+msgstr "在线推理"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modeREM|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "REM sleep"
+msgstr "快速眼动睡眠"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modeSampling|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sampling"
+msgstr "采样"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modeSedated|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sedated"
+msgstr "镇静"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modeTraining|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "training"
+msgstr "训练"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modeWaking|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "waking"
+msgstr "清醒"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/awareness|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Awareness Module"
+msgstr "GMEOW 觉醒模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AwarenessLevel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The graded level of arousal or vigilance — how alert the experiencer is, on an ordinal ladder from hyperalert down to unresponsive. A value vocabulary (individuals, never subclasses) of six rungs (gmeow:levelHyperalert … gmeow:levelUnresponsive), each carrying an integer gmeow:levelRank (5 high → 0 low) for ordering. The named, ordinal companion of the continuous gmeow:awarenessScalar; distinct from gmeow:AwarenessMode, which names the qualitative STATE rather than its arousal intensity."
+msgstr "唤醒或警觉的分级水平——体验者的警觉程度，位于从超警觉到无反应的序数阶梯上。一个值词汇表（个体，绝不是子类），共六级（gmeow:levelHyperalert … gmeow:levelUnresponsive），每级带有整数 gmeow:levelRank（5 高 → 0 低）用于排序。连续的 gmeow:awarenessScalar 的有名序数对应物；有别于 gmeow:AwarenessMode，后者命名的是定性的状态，而非其唤醒强度。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AwarenessMode|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The named operational state of the experiencer — the qualitative mode of consciousness or processing an agent is in: waking, drowsy, asleep, dreaming, focused, flow, meditative, sedated, comatose (the human modes), or online-inference, offline-replay, training, sampling, dormant (the machine modes). A closed-but-open value vocabulary (individuals, never subclasses): new modes are minted as gmeow:AwarenessMode individuals. The human and machine modes coexist as SIBLINGS in one vocabulary — the machine modes are the analogues of waking / dreaming / focused / drowsy bridged by analogy, NOT by equivalence (Principle 5). The state-of-the-experiencer axis, orthogonal to content (WHAT is entertained) and attitude (HOW it is held)."
+msgstr "体验者的有名运行状态——主体所处的意识或处理的定性模式：清醒、困倦、睡眠、做梦、专注、心流、冥想、镇静、昏迷（人类模式），或在线推理、离线回放、训练、采样、休眠（机器模式）。一个封闭但开放的值词汇表（个体，绝不是子类）：新模式以 gmeow:AwarenessMode 个体的形式创建。人类模式与机器模式作为兄弟共存于同一词汇表中——机器模式是清醒 / 做梦 / 专注 / 困倦的类比物，通过类比而非等价相连（原则 5）。这是体验者状态轴，与内容（所设想的是什么）和态度（如何持有）正交。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AwarenessTenure|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A reified situation of an agent BEING IN a given awareness mode OVER a bounded interval — a sleep episode, a focus or meditation session, a machine serving window or training run. Specialises gmeow:TimeScopedRelation (temporal slice): the awareness state holds only across the span it scopes. It carries the experiencer (gmeow:awarenessSubject → gmeow:Agent), the state (gmeow:awarenessMode), the span (gmeow:duringInterval → gmeow:TimeInterval), and the optional arousal (gmeow:awarenessLevel and/or gmeow:awarenessScalar). Tenures may nest — a gmeow:modeREM sub-tenure within a night's gmeow:modeAsleep tenure."
+msgstr "一个具体化的情境：某主体在有界时间区间内处于给定觉醒模式——一次睡眠、一次专注或冥想、一个机器服务窗口或训练运行。特化 gmeow:TimeScopedRelation（时间切片）：觉醒状态仅在其所限定的时间跨度内成立。它携带体验者（gmeow:awarenessSubject → gmeow:Agent）、状态（gmeow:awarenessMode）、时间跨度（gmeow:duringInterval → gmeow:TimeInterval）和可选的唤醒度（gmeow:awarenessLevel 和/或 gmeow:awarenessScalar）。时段可以嵌套——一整晚的 gmeow:modeAsleep 时段内含 gmeow:modeREM 子时段。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awarenessLevel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an experiencer — a gmeow:AwarenessTenure, or directly a process or agent — to its graded gmeow:AwarenessLevel (arousal / vigilance). The DOMAIN is left intentionally OPEN, exactly as gmeow:awarenessMode, so the edge applies to a tenure or directly to an agent. NOT functional and VANTAGE-INDEXED (Principle 9). The named, ordinal companion of the continuous gmeow:awarenessScalar — supply either or both."
+msgstr "将体验者——某个 gmeow:AwarenessTenure，或直接是某个过程或主体——关联到其分级的 gmeow:AwarenessLevel（唤醒 / 警觉）。定义域有意保持开放，与 gmeow:awarenessMode 完全一样，因此该边既可用于时段，也可直接用于主体。非函数式，并按立场索引（原则 9）。连续的 gmeow:awarenessScalar 的有名序数对应物——提供其一或两者皆可。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awarenessMode|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an experiencer — a gmeow:AwarenessTenure, or directly a process or agent — to the named gmeow:AwarenessMode it is in. The DOMAIN is left intentionally OPEN: the subject is typically a gmeow:AwarenessTenure, but the edge may also tag a process or agent directly, so asserting a domain would prematurely close the surface. NOT functional, and VANTAGE-INDEXED (Principle 9): an agent's self-reported mode and an observer's attributed mode for the same span coexist, whose attribution rides gmeow:accordingTo."
+msgstr "将体验者——某个 gmeow:AwarenessTenure，或直接是某个过程或主体——关联到其所处的有名 gmeow:AwarenessMode。定义域有意保持开放：主体通常是 gmeow:AwarenessTenure，但该边也可以直接标记某个过程或主体，因此断言定义域会过早地封闭这一表面。非函数式，并按立场索引（原则 9）：同一时间跨度内，主体自我报告的模式与观察者归属的模式并存，其归属通过 gmeow:accordingTo 承载。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awarenessScalar|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A continuous, normalised arousal / vigilance value in [0.0, 1.0] — 0.0 unresponsive, 1.0 hyperalert. The continuous sibling of the named gmeow:awarenessLevel ladder, used when a graded scalar is available rather than (or alongside) a discrete rung — a vigilance index for a human, or a temperature-like sampling-regime value for a machine (gmeow:modeSampling). The DOMAIN is left OPEN, exactly as the awareness edges. NOT functional: distinct vantages may record distinct scalars."
+msgstr "一个连续的、归一化到 [0.0, 1.0] 的唤醒 / 警觉值——0.0 为无反应，1.0 为超警觉。有名阶梯 gmeow:awarenessLevel 的连续对应物，用于有分级标量可用而非（或同时有）离散级别时——人类的警觉指数，或机器的类温度采样机制值（gmeow:modeSampling）。定义域保持开放，与各觉醒边完全一样。非函数式：不同立场可以记录不同的标量。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awarenessSubject|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a gmeow:AwarenessTenure to the gmeow:Agent whose awareness state it records — the experiencer in the mode over the interval. A per-branch bearer edge (Principle 4): the tenure carries its subject EXPLICITLY through this property, NOT through gufo:inheresIn (P5 alignment-target discipline — the gUFO inherence target is left untouched). The agent the sleep episode, focus session, or inference run belongs to."
+msgstr "将 gmeow:AwarenessTenure 关联到其记录觉醒状态的 gmeow:Agent——处于该模式并跨越该区间的体验者。一个按分支的承载边（原则 4）：时段通过此属性明确携带其主体，而非通过 gufo:inheresIn（P5 对齐目标纪律——gUFO 的依附目标保持不变）。睡眠、专注或推理运行所属的主体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/levelAlert|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Ordinary full wakeful alertness — the normal arousal baseline of an awake, attentive agent. The level typically accompanying gmeow:modeWaking and gmeow:modeFocused."
+msgstr "普通的完全清醒警觉——清醒且专注的主体的正常唤醒基线。通常伴随 gmeow:modeWaking 和 gmeow:modeFocused 的水平。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/levelDrowsy|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Reduced arousal verging on sleep — sleepy, with degraded attention and slowed response, the level accompanying gmeow:modeDrowsy and sleep onset."
+msgstr "唤醒度降低、接近睡眠——困倦，注意力下降、反应迟缓，伴随 gmeow:modeDrowsy 和入睡阶段的水平。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/levelHyperalert|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Heightened arousal above ordinary alertness — hypervigilance, the highest rung of the ladder. The arousal often accompanying acute stress or stimulant states."
+msgstr "高于普通警觉的唤醒度升高——超警觉，阶梯的最高一级。常伴随急性应激或兴奋剂状态的唤醒。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/levelObtunded|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Markedly depressed arousal with blunted responsiveness — responsive only to vigorous or repeated stimulation, below stupor's threshold. A pathological low-arousal rung mapping to the lower-middle range of the Glasgow Coma Scale by reference; the level of deep sedation."
+msgstr "唤醒度明显降低、反应迟钝——仅对强烈或反复的刺激有反应，低于木僵的阈值。一个病理性的低唤醒级别，按参照对应于格拉斯哥昏迷量表的中下范围；深度镇静的水平。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/levelRank|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The ordinal rank of a gmeow:AwarenessLevel on the arousal ladder — a small integer ordering the rungs from high arousal (gmeow:levelHyperalert, 5) down to none (gmeow:levelUnresponsive, 0). Used purely to ORDER the named levels; it asserts an ordinal sequence, not a metric scale (for a continuous value use gmeow:awarenessScalar)."
+msgstr "gmeow:AwarenessLevel 在唤醒阶梯上的序数等级——一个小整数，把各级从高唤醒（gmeow:levelHyperalert，5）到无（gmeow:levelUnresponsive，0）排序。仅用于给有名水平排序；它断言的是序数序列，而非度量尺度（需要连续值时使用 gmeow:awarenessScalar）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/levelRelaxed|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Calm, lowered arousal while still fully conscious — restful wakefulness, the meditative or settled state below ordinary alertness but well above drowsiness."
+msgstr "平静、降低的唤醒度，但仍完全有意识——安适的清醒，冥想或安定状态，低于普通警觉但远高于困倦。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/levelUnresponsive|http://www.w3.org/2004/02/skos/core#definition"
+msgid "No arousable response to stimuli — the lowest rung, the arousal floor of coma. Maps to the lowest Glasgow Coma Scale range by reference; the level carried by gmeow:modeComatose and deep gmeow:modeAsleep."
+msgstr "对刺激没有可唤醒的反应——最低一级，昏迷的唤醒下限。按参照对应于格拉斯哥昏迷量表的最低范围；由 gmeow:modeComatose 和深度 gmeow:modeAsleep 所携带的水平。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modeAsleep|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The general sleep state — reversible disengagement from the environment with suspended volitional perception and action. The umbrella mode over the sleep stages (gmeow:modeREM and, by reference, the non-REM stages); typically carries a low gmeow:awarenessLevel."
+msgstr "一般的睡眠状态——与环境可逆的脱离，意志性的感知与行动暂停。睡眠各阶段（gmeow:modeREM 以及按参照的非快速眼动阶段）的总括模式；通常带有较低的 gmeow:awarenessLevel。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modeComatose|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Coma — a state of profound unarousable unresponsiveness with no purposeful response to stimuli. The deepest pathological low-arousal mode, carrying gmeow:levelUnresponsive; mapping to clinical consciousness scales (Glasgow Coma Scale, by reference)."
+msgstr "昏迷——一种深度的、不可唤醒的无反应状态，对刺激没有有目的的反应。最深的病理性低唤醒模式，携带 gmeow:levelUnresponsive；对应于临床意识量表（按参照为格拉斯哥昏迷量表）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modeDormant|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Idle / not running — a model loaded but not processing, or unloaded entirely: no forward pass, no learning. The machine analogue of human gmeow:modeAsleep or unresponsiveness (by analogy, NOT equivalence): the suspended, non-engaged operational state."
+msgstr "空闲 / 未运行——模型已加载但不处理，或完全卸载：没有前向传播，没有学习。人类 gmeow:modeAsleep 或无反应的机器类比物（通过类比，而非等价）：暂停、未参与的运行状态。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modeDreaming|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The state of experiencing a dream — endogenously generated quasi-perceptual content during sleep. The awareness-MODE value over a dreaming episode; the dreaming ACT itself is a gmeow:processDreaming (mentation, by reference) and the dreamt content's source is a reality-monitoring matter (gmeow:contentOrigin, imagination, by reference), never a truth bit here."
+msgstr "体验梦境的状态——睡眠期间内源性产生的准知觉内容。梦境时段的觉醒模式值；做梦这一行为本身是 gmeow:processDreaming（心理活动，按参照），所梦内容的来源属于现实监控问题（gmeow:contentOrigin，想象，按参照），在此绝不是真值位。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modeDrowsy|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The hypnagogic transitional state between waking and sleep — reduced arousal and attention, sleep onset imminent. Distinct from full sleep: perception is degraded but not absent."
+msgstr "清醒与睡眠之间的入睡前过渡状态——唤醒度和注意力降低，即将入睡。有别于完全睡眠：知觉下降但并未消失。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modeFlow|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The absorbed, effortless-attention state of optimal engagement (Csikszentmihalyi's flow, by reference) — total task immersion with diminished self-referential processing. A specialised intense-focus mode beside gmeow:modeFocused."
+msgstr "最佳投入的沉浸而不费力的注意状态（按参照为契克森米哈赖的心流）——完全沉浸于任务，自我指涉加工减弱。与 gmeow:modeFocused 并列的一种特化的高强度专注模式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modeFocused|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Concentrated, goal-directed attention — wakefulness with attention narrowed onto a task or object, the opposite pole of gmeow:modeMindWandering. Typically carries a high gmeow:awarenessLevel; the human counterpart, by analogy, of a directed machine inference run."
+msgstr "集中的、目标导向的注意——清醒时注意力收窄到某项任务或对象，与 gmeow:modeMindWandering 处于相反的两极。通常带有较高的 gmeow:awarenessLevel；按类比，是定向机器推理运行的人类对应物。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modeLucidDreaming|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Dreaming with metacognitive awareness that one is dreaming — gmeow:modeDreaming with metacognition (gmeow:MetacognitiveState, metacognition slice) ONLINE. The lucidity seam (Principle 6): this mode is documented BY REFERENCE as the composition of the dreaming state and online metacognition; no triple is asserted into the metacognition namespace. The dreamer can, characteristically, exert volitional control within the dream."
+msgstr "带着知道自己在做梦的元认知觉察而做梦——gmeow:modeDreaming 加上在线的元认知（gmeow:MetacognitiveState，metacognition 切片）。清醒度接缝（原则 6）：该模式按参照记录为做梦状态与在线元认知的组合；不在元认知命名空间中断言任何三元组。做梦者通常能够在梦中行使意志控制。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modeMeditative|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A deliberately cultivated contemplative state — focused-attention or open-monitoring meditation, distinct from both ordinary waking and drowsiness: relaxed yet vigilant, with regulated attention. A trained mode of awareness, not a default one."
+msgstr "刻意培养的沉思状态——专注式或开放监察式冥想，既不同于普通清醒也不同于困倦：放松而警觉，注意力受到调节。一种经过训练的觉醒模式，而非默认模式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modeMindWandering|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Task-unrelated, stimulus-independent thought during wakefulness — attention decoupled from the immediate environment and roaming over internally generated content (daydreaming, the default-mode-network state). A waking mode distinct from focused attention; the human counterpart, by analogy, of unconstrained machine sampling."
+msgstr "清醒时与任务无关、不依赖刺激的思维——注意力脱离当前环境，在内部生成的内容上游荡（白日梦，默认模式网络状态）。有别于专注的清醒模式；按类比，是不受约束的机器采样的人类对应物。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modeOfflineReplay|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Offline rumination over logged or retrieved context, decoupled from live input — batch reprocessing, experience replay, memory consolidation runs. The machine analogue of human gmeow:modeDreaming (by analogy, NOT equivalence): endogenous reprocessing not driven by present perception."
+msgstr "对已记录或检索到的上下文进行离线反刍，与实时输入脱钩——批量重处理、经验回放、记忆巩固运行。人类 gmeow:modeDreaming 的机器类比物（通过类比，而非等价）：不由当前感知驱动的内源性再处理。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modeOnlineInference|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Live forward-pass serving — a model processing a request and producing output in real time against present input. The machine analogue of human gmeow:modeWaking (by analogy, NOT equivalence): the online, world-engaged operational state in which an AI agent forms claims for the agent-memory flagship."
+msgstr "实时前向传播服务——模型针对当前输入实时处理请求并产生输出。人类 gmeow:modeWaking 的机器类比物（通过类比，而非等价）：AI 主体为智能体记忆旗舰产品形成主张的在线、与世界接触的运行状态。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modeREM|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Rapid-eye-movement sleep — the sleep stage of vivid dreaming, desynchronised cortical activity, and skeletal-muscle atonia. The characteristic stage in which gmeow:modeDreaming occurs; a specialised sleep mode beside gmeow:modeAsleep, mapping to NSWO/sleep-staging vocabularies by reference."
+msgstr "快速眼动睡眠——生动梦境、皮层活动去同步化和骨骼肌张力消失的睡眠阶段。gmeow:modeDreaming 发生的特征性阶段；与 gmeow:modeAsleep 并列的特化睡眠模式，按参照对应于 NSWO / 睡眠分期词汇表。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modeSampling|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Generative free-running — the model sampling from its latent space with little or no external grounding, the regime in which gmeow:awarenessScalar (temperature-like) most directly applies. The machine analogue of human mind-wandering or imagining (by analogy, NOT equivalence): unconstrained internal generation, the home of confabulation risk."
+msgstr "生成式自由运行——模型几乎或完全没有外部依托地从其潜在空间采样，gmeow:awarenessScalar（类温度）最直接适用的机制。人类走神或想象的机器类比物（通过类比，而非等价）：不受约束的内部生成，虚构风险的所在。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modeSedated|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Pharmacologically depressed consciousness — arousal reduced by sedative or anaesthetic agents, ranging from light sedation to deep anaesthesia. A reversible, externally induced low-arousal mode distinct from natural sleep; typically carries gmeow:levelObtunded or lower."
+msgstr "药物性抑制的意识——由镇静剂或麻醉剂降低唤醒度，范围从轻度镇静到深度麻醉。一种可逆的、外部诱导的低唤醒模式，有别于自然睡眠；通常带有 gmeow:levelObtunded 或更低。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modeTraining|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Weight-updating learning — the operational state in which a model's parameters are being adjusted by gradient descent or fine-tuning, distinct from inference. The machine state with no clean single human counterpart (a developmental / consolidative analogue); claims 'formed during training' are provenance-distinct from those formed at serving time."
+msgstr "更新权重的学习——模型参数通过梯度下降或微调被调整的运行状态，有别于推理。没有单一明确人类对应物的机器状态（一种发育 / 巩固类的类比）；“在训练期间形成”的主张在出处上有别于在服务时形成的主张。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modeWaking|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Ordinary alert wakefulness — the baseline conscious state in which an agent perceives, acts, and reasons online with the world. The human counterpart of the machine gmeow:modeOnlineInference (by analogy, not equivalence)."
+msgstr "普通的警觉清醒——主体与世界在线感知、行动和推理的基线意识状态。机器 gmeow:modeOnlineInference 的人类对应物（通过类比，而非等价）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/awareness|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Awareness Module — the state-of-the-experiencer axis of mind: a single open value vocabulary (gmeow:AwarenessMode) carrying the human modes (waking … comatose) BESIDE the machine modes (online-inference … dormant) as siblings bridged by analogy not equivalence, a graded arousal ladder (gmeow:AwarenessLevel) with a continuous gmeow:awarenessScalar sibling, and gmeow:AwarenessTenure reifying an agent-in-a-mode over a temporal interval (gmeow:duringInterval, temporal slice). The dreaming act and the lucidity seam are consumed by reference (mentation gmeow:processDreaming, metacognition gmeow:MetacognitiveState)."
+msgstr "GMEOW 觉醒模块——心智的体验者状态轴：一个开放的值词汇表（gmeow:AwarenessMode），承载人类模式（清醒 … 昏迷）以及与之并列的机器模式（在线推理 … 休眠），二者作为兄弟通过类比而非等价相连；一个分级的唤醒阶梯（gmeow:AwarenessLevel），带有连续的 gmeow:awarenessScalar 对应物；以及 gmeow:AwarenessTenure，将主体在某模式下跨越某时间区间的情形具体化（gmeow:duringInterval，时间切片）。做梦行为与清醒度接缝按参照使用（心理活动 gmeow:processDreaming，元认知 gmeow:MetacognitiveState）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AwarenessLevel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Ordinal arousal, distinct from mode (Principle 9): gmeow:AwarenessLevel grades HOW alert an experiencer is, where gmeow:AwarenessMode names WHICH state it is in — a gmeow:modeAsleep agent carries gmeow:levelUnresponsive, a gmeow:modeFocused agent gmeow:levelAlert, and the two axes co-apply. The lowest rungs (gmeow:levelObtunded, gmeow:levelUnresponsive) map to the Glasgow Coma Scale by reference; the ranks order the rungs without asserting a metric scale."
+msgstr "序数唤醒度，有别于模式（原则 9）：gmeow:AwarenessLevel 分级的是体验者有多警觉，而 gmeow:AwarenessMode 命名的是它处于哪种状态——gmeow:modeAsleep 的主体带有 gmeow:levelUnresponsive，gmeow:modeFocused 的主体带有 gmeow:levelAlert，两条轴共同适用。最低的几级（gmeow:levelObtunded、gmeow:levelUnresponsive）按参照对应于格拉斯哥昏迷量表；等级只给各级排序，不断言度量尺度。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AwarenessMode|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "State of the experiencer, NOT a verdict on the content (Principle 9): gmeow:AwarenessMode records WHAT STATE the agent is in (asleep, online-inference), distinct from gmeow:ContentOrigin (imagination — WHERE content came from) and from any truth axis. Dreamt content is not 'false' by virtue of the dream mode; the dream STATE and the content's reality-monitoring source are separate axes."
+msgstr "体验者的状态，而非对内容的裁定（原则 9）：gmeow:AwarenessMode 记录主体处于什么状态（睡眠、在线推理），有别于 gmeow:ContentOrigin（想象——内容来自何处）以及任何真值轴。梦中内容不会因做梦模式而“为假”；做梦状态与内容的现实监控来源是各自独立的轴。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AwarenessTenure|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Reify when the state must be queryable as a thing (its span, subject, level, or provenance); for a bare timeless or lightweight tag, put gmeow:awarenessMode directly on the agent or process instead. The tenure is a situation (gufo:SituationType), not a process — the dreaming/processing ACT is a gmeow:processDreaming / model-invocation (mentation, by reference), and the tenure is the STATE-OVER-TIME it occurs within."
+msgstr "当状态必须能作为一个事物被查询（其时间跨度、主体、水平或出处）时具体化；对于单纯的无时间或轻量标签，应直接把 gmeow:awarenessMode 放在主体或过程上。时段是一种情境（gufo:SituationType），而不是过程——做梦 / 处理的行为是 gmeow:processDreaming / 模型调用（心理活动，按参照），时段是它所发生其中的随时间持续的状态。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awarenessLevel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Ordinal arousal, distinct from mode (Principle 9): gmeow:awarenessLevel grades HOW alert the experiencer is (gmeow:AwarenessLevel), where gmeow:awarenessMode names WHICH state it is in; the two co-apply on the same tenure. For a continuous value use gmeow:awarenessScalar."
+msgstr "序数唤醒度，有别于模式（原则 9）：gmeow:awarenessLevel 分级的是体验者有多警觉（gmeow:AwarenessLevel），而 gmeow:awarenessMode 命名的是它处于哪种状态；二者共同适用于同一时段。需要连续值时使用 gmeow:awarenessScalar。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awarenessMode|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "State of the experiencer, not the content (Principle 9): gmeow:awarenessMode records WHICH operational state the experiencer is in, distinct from the content's reality-monitoring source (gmeow:contentOrigin, imagination) and from any veridicality axis. Non-functional and vantage-indexed: contested modes coexist as multiple attributions, never an overwrite."
+msgstr "体验者的状态，而非内容（原则 9）：gmeow:awarenessMode 记录体验者处于哪种运行状态，有别于内容的现实监控来源（gmeow:contentOrigin，想象）以及任何真实性轴。非函数式并按立场索引：有争议的模式以多重归属的形式并存，绝不是覆盖。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awarenessScalar|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Continuous companion of the named ladder (Principle 9): gmeow:awarenessScalar carries a normalised 0.0–1.0 arousal value, where gmeow:awarenessLevel carries a named ordinal rung; supply either, or both (the scalar refines the named level). It is an experiencer-state value, never a confidence or a truth measure."
+msgstr "有名阶梯的连续对应物（原则 9）：gmeow:awarenessScalar 携带归一化的 0.0–1.0 唤醒值，而 gmeow:awarenessLevel 携带有名的序数级别；提供其一或两者皆可（标量细化有名水平）。这是体验者状态值，绝不是置信度或真值度量。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awarenessSubject|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Per-branch bearer, not gUFO inherence (Principle 4 / Principle 5): gmeow:awarenessSubject is the awareness slice's own subject edge, deliberately distinct from gufo:inheresIn (an alignment target this slice never asserts); the tenure is a gmeow:TimeScopedRelation situation and this edge names its agent role-filler."
+msgstr "按分支的承载者，而非 gUFO 依附（原则 4 / 原则 5）：gmeow:awarenessSubject 是觉醒切片自身的主体边，刻意有别于 gufo:inheresIn（本切片绝不断言的对齐目标）；时段是 gmeow:TimeScopedRelation 情境，而这条边命名其主体角色填充者。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/levelRank|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Ordering only, not a metric (Principle 9): gmeow:levelRank fixes the high→low sequence of the six named rungs so a query can compare 'more alert than'; it does not claim equal spacing or a measurement unit. The continuous metric companion is gmeow:awarenessScalar."
+msgstr "仅用于排序，而非度量（原则 9）：gmeow:levelRank 固定六个有名级别从高到低的顺序，使查询可以比较“比……更警觉”；它不声称等间距或任何测量单位。连续的度量对应物是 gmeow:awarenessScalar。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AwarenessLevel|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the value vocabulary for the graded arousal of an experiencer — the named rungs of the alertness ladder a gmeow:AwarenessTenure or agent declares through gmeow:awarenessLevel, when a discrete clinical-style level is wanted rather than a continuous gmeow:awarenessScalar."
+msgstr "用作体验者分级唤醒度的值词汇表——gmeow:AwarenessTenure 或主体通过 gmeow:awarenessLevel 声明的警觉阶梯的有名级别，适用于需要离散的临床式水平而非连续 gmeow:awarenessScalar 时。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AwarenessMode|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the value vocabulary for the operational state of an experiencer — the open set of human modes (waking, asleep, dreaming, focused …) and machine modes (online-inference, training, sampling …) an agent or a gmeow:AwarenessTenure declares through gmeow:awarenessMode."
+msgstr "用作体验者运行状态的值词汇表——主体或 gmeow:AwarenessTenure 通过 gmeow:awarenessMode 声明的人类模式（清醒、睡眠、做梦、专注 …）和机器模式（在线推理、训练、采样 …）的开放集合。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AwarenessTenure|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reify an agent's awareness state over a bounded span — a sleep episode, a focus or meditation session, a serving window or training run — whenever that span, its subject, its level, or its provenance must be queryable; the carrier of AI operational-state provenance for the agent-memory flagship."
+msgstr "用于把主体在有界时间跨度内的觉醒状态具体化——一次睡眠、一次专注或冥想、一个服务窗口或训练运行——只要该时间跨度、其主体、水平或出处必须可被查询；是智能体记忆旗舰产品中 AI 运行状态出处的载体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awarenessLevel|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the graded arousal of an experiencer on the named ladder — clinical-style alertness (alert, obtunded, unresponsive) on a gmeow:AwarenessTenure or directly on an agent."
+msgstr "用于在有名阶梯上记录体验者的分级唤醒度——临床式警觉（警觉、迟钝、无反应），用于 gmeow:AwarenessTenure 或直接用于主体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awarenessMode|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the operational state of an experiencer — on a gmeow:AwarenessTenure (the reified, interval-scoped case) or directly on a process or agent for a lightweight tag; the headline edge for AI operational-state provenance (was a claim formed during gmeow:modeOnlineInference or gmeow:modeOfflineReplay)."
+msgstr "用于记录体验者的运行状态——用于 gmeow:AwarenessTenure（具体化的、有区间范围的情形），或为轻量标签而直接用于过程或主体；AI 运行状态出处的核心边（某个主张是在 gmeow:modeOnlineInference 还是 gmeow:modeOfflineReplay 期间形成的）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awarenessScalar|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a continuous, normalised arousal or vigilance value — a vigilance index for a human, or a temperature-like sampling regime for a machine in gmeow:modeSampling / gmeow:modeOnlineInference; the fine-grained companion of the named gmeow:awarenessLevel."
+msgstr "用于连续的、归一化的唤醒或警觉值——人类的警觉指数，或处于 gmeow:modeSampling / gmeow:modeOnlineInference 的机器的类温度采样机制；有名 gmeow:awarenessLevel 的精细对应物。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awarenessSubject|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the gmeow:Agent a gmeow:AwarenessTenure is about — the experiencer whose sleep, focus, or inference state the reified tenure records."
+msgstr "用于命名 gmeow:AwarenessTenure 所涉及的 gmeow:Agent——其睡眠、专注或推理状态由该具体化时段记录的体验者。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/levelRank|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to order the named gmeow:AwarenessLevel rungs — the integer a query reads to compare arousal between two named levels (higher rank = more alert)."
+msgstr "用于给有名的 gmeow:AwarenessLevel 级别排序——查询读取该整数以比较两个有名水平之间的唤醒度（等级越高 = 越警觉）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AwarenessLevel|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid subclassing it to add a rung (members are individuals) and avoid using it for the qualitative STATE (that is gmeow:AwarenessMode); for a continuous normalised arousal value use gmeow:awarenessScalar instead of, or alongside, the named level."
+msgstr "避免通过子类化来增加级别（成员是个体），也避免用于定性的状态（那是 gmeow:AwarenessMode）；对于连续的归一化唤醒值，使用 gmeow:awarenessScalar，替代或配合有名水平。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AwarenessMode|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid subclassing it to add a mode — the vocabulary's members are individuals — and avoid asserting an OWL sameAs / OWL equivalentClass between a machine mode and a human one; the bridge is by analogy, not equivalence (Principle 5)."
+msgstr "避免通过子类化来增加模式——词汇表的成员是个体——也避免在机器模式与人类模式之间断言 OWL sameAs / OWL equivalentClass；桥接是通过类比，而非等价（原则 5）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AwarenessTenure|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for a timeless or lightweight state tag (put gmeow:awarenessMode directly on the agent or process), and avoid modelling the dreaming/processing ACT here — that is a gmeow:processDreaming / model invocation (mentation, by reference); the tenure is the state-over-time."
+msgstr "避免用于无时间或轻量的状态标签（直接把 gmeow:awarenessMode 放在主体或过程上），也避免在此对做梦 / 处理的行为建模——那是 gmeow:processDreaming / 模型调用（心理活动，按参照）；时段是随时间持续的状态。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awarenessLevel|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for the qualitative state (that is gmeow:awarenessMode) and avoid forcing one level per subject (non-functional, vantage-indexed); for a continuous normalised arousal value reach for gmeow:awarenessScalar."
+msgstr "避免用于定性状态（那是 gmeow:awarenessMode），也避免强制每个主体只有一个水平（非函数式，按立场索引）；对于连续的归一化唤醒值，使用 gmeow:awarenessScalar。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awarenessMode|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid forcing one mode per subject — it is non-functional and vantage-indexed — and avoid reading it as a verdict on the content (that is gmeow:contentOrigin / veridicality); the mode is the experiencer-state axis only."
+msgstr "避免强制每个主体只有一个模式——它是非函数式并按立场索引的——也避免将其解读为对内容的裁定（那是 gmeow:contentOrigin / 真实性）；模式仅是体验者状态轴。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awarenessScalar|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it as a confidence or truth measure (those are separate axes), and avoid values outside [0.0, 1.0]; for a discrete clinical rung use gmeow:awarenessLevel instead of, or alongside, the scalar."
+msgstr "避免将其用作置信度或真值度量（它们是独立的轴），也避免 [0.0, 1.0] 之外的值；对于离散的临床级别，使用 gmeow:awarenessLevel，替代或配合该标量。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awarenessSubject|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid expressing the subject with gufo:inheresIn (the tenure carries its subject explicitly through this edge) and avoid using it off a gmeow:AwarenessTenure; for a lightweight, unreified tag put gmeow:awarenessMode directly on the agent or process instead."
+msgstr "避免用 gufo:inheresIn 表达主体（时段通过这条边明确携带其主体），也避免在 gmeow:AwarenessTenure 之外使用；对于轻量的、未具体化的标签，应直接把 gmeow:awarenessMode 放在主体或过程上。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/levelRank|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating the rank as a measured arousal magnitude or a confidence (use gmeow:awarenessScalar for a continuous value), and avoid asserting it on anything but a gmeow:AwarenessLevel individual."
+msgstr "避免把等级当作测得的唤醒量级或置信度（连续值请用 gmeow:awarenessScalar），也避免断言在 gmeow:AwarenessLevel 个体以外的任何对象上。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AwarenessLevel|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference a seeded level individual via gmeow:awarenessLevel; read the ordering off gmeow:levelRank (high arousal = high rank); pair with or substitute the continuous gmeow:awarenessScalar when a finer-grained value is available."
+msgstr "通过 gmeow:awarenessLevel 引用预置的水平个体；从 gmeow:levelRank 读取顺序（高唤醒 = 高等级）；当有更精细的值可用时，配合或替换为连续的 gmeow:awarenessScalar。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AwarenessMode|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference a seeded mode individual from a process, an agent, or a gmeow:AwarenessTenure via gmeow:awarenessMode (non-functional, vantage-indexed); extend with new individuals rather than subclasses if a finer state distinction is needed."
+msgstr "通过 gmeow:awarenessMode 从过程、主体或 gmeow:AwarenessTenure 引用预置的模式个体（非函数式，按立场索引）；如需更细的状态区分，通过新增个体而非子类来扩展。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AwarenessTenure|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Instantiate it carrying gmeow:awarenessSubject (the gmeow:Agent), gmeow:awarenessMode (the state), and gmeow:duringInterval (a gmeow:TimeInterval whose bounds bear gmeow:hasTemporalFrame, P11); add gmeow:awarenessLevel and/or gmeow:awarenessScalar for arousal, and nest finer sub-tenures (a gmeow:modeREM episode within a night's sleep) as their own gmeow:AwarenessTenure individuals."
+msgstr "实例化时携带 gmeow:awarenessSubject（gmeow:Agent）、gmeow:awarenessMode（状态）和 gmeow:duringInterval（其边界带有 gmeow:hasTemporalFrame 的 gmeow:TimeInterval，P11）；用 gmeow:awarenessLevel 和/或 gmeow:awarenessScalar 表示唤醒度，并把更细的子时段（一整晚睡眠内的 gmeow:modeREM 时段）嵌套为各自独立的 gmeow:AwarenessTenure 个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awarenessLevel|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the experiencer at a seeded gmeow:AwarenessLevel individual; read the ordering off gmeow:levelRank, and supply gmeow:awarenessScalar alongside when a finer continuous value is available."
+msgstr "让体验者指向一个预置的 gmeow:AwarenessLevel 个体；从 gmeow:levelRank 读取顺序，并在有更精细的连续值可用时同时提供 gmeow:awarenessScalar。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awarenessMode|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the experiencer (preferably a gmeow:AwarenessTenure scoped by gmeow:duringInterval) at one or more gmeow:AwarenessMode individuals; for a contested mode let both attributions coexist and carry whose attribution it is on gmeow:accordingTo (Principle 10)."
+msgstr "让体验者（最好是由 gmeow:duringInterval 限定范围的 gmeow:AwarenessTenure）指向一个或多个 gmeow:AwarenessMode 个体；对于有争议的模式，让两种归属并存，并在 gmeow:accordingTo 上承载归属者（原则 10）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awarenessScalar|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach a single xsd:decimal in [0.0, 1.0] to the experiencer or its gmeow:AwarenessTenure; map 0.0 to gmeow:levelUnresponsive and 1.0 to gmeow:levelHyperalert when correlating to the named ladder."
+msgstr "在体验者或其 gmeow:AwarenessTenure 上附加一个 [0.0, 1.0] 内的 xsd:decimal；与有名阶梯关联时，把 0.0 对应 gmeow:levelUnresponsive，把 1.0 对应 gmeow:levelHyperalert。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awarenessSubject|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "On a gmeow:AwarenessTenure, point gmeow:awarenessSubject at the gmeow:Agent, then add gmeow:awarenessMode, gmeow:duringInterval, and optional gmeow:awarenessLevel / gmeow:awarenessScalar to complete the reified state."
+msgstr "在 gmeow:AwarenessTenure 上，让 gmeow:awarenessSubject 指向 gmeow:Agent，然后添加 gmeow:awarenessMode、gmeow:duringInterval 以及可选的 gmeow:awarenessLevel / gmeow:awarenessScalar，以完成具体化的状态。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/levelRank|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assign each gmeow:AwarenessLevel one xsd:integer in 0–5 reflecting its position on the ladder; read 'more alert than' as a rank comparison, leaving continuous arousal to gmeow:awarenessScalar."
+msgstr "给每个 gmeow:AwarenessLevel 分配一个 0–5 的 xsd:integer，反映其在阶梯上的位置；把“比……更警觉”解读为等级比较，把连续唤醒度留给 gmeow:awarenessScalar。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AwarenessLevel|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:levelAlert a gmeow:AwarenessLevel ; gmeow:levelRank 4 ."
+msgstr "gmeow:levelAlert a gmeow:AwarenessLevel ; gmeow:levelRank 4 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AwarenessMode|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:modeWaking a gmeow:AwarenessMode ."
+msgstr "gmeow:modeWaking a gmeow:AwarenessMode ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AwarenessTenure|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lillithSleep a gmeow:AwarenessTenure ; gmeow:awarenessSubject ex:lillith ; gmeow:awarenessMode gmeow:modeAsleep ; gmeow:duringInterval ex:nightInterval ."
+msgstr "ex:lillithSleep a gmeow:AwarenessTenure ; gmeow:awarenessSubject ex:lillith ; gmeow:awarenessMode gmeow:modeAsleep ; gmeow:duringInterval ex:nightInterval ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awarenessLevel|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lillithSleep gmeow:awarenessLevel gmeow:levelUnresponsive ."
+msgstr "ex:lillithSleep gmeow:awarenessLevel gmeow:levelUnresponsive ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awarenessMode|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lillithSleep gmeow:awarenessMode gmeow:modeAsleep ."
+msgstr "ex:lillithSleep gmeow:awarenessMode gmeow:modeAsleep ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awarenessScalar|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:servingTenure gmeow:awarenessScalar 0.7 ."
+msgstr "ex:servingTenure gmeow:awarenessScalar 0.7 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awarenessSubject|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lillithSleep gmeow:awarenessSubject ex:lillith ."
+msgstr "ex:lillithSleep gmeow:awarenessSubject ex:lillith ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/levelRank|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:levelAlert gmeow:levelRank 4 ."
+msgstr "gmeow:levelAlert gmeow:levelRank 4 ."
