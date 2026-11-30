@@ -5943,3 +5943,443 @@ msgstr "Le texte du mot tête fourni pour le jeton décrit par ce TokenParseRepo
 msgctxt "https://blackcatinformatics.ca/lang/reportedSentenceIndex|skos:definition"
 msgid "The integer supplied as the sentence index of the token described by this TokenParseReport within its analysis input."
 msgstr "L’entier fourni comme indice de phrase du jeton décrit par ce TokenParseReport au sein de son entrée d’analyse."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSigilRole|rdfs:label"
+msgid "GMN Sigil Role"
+msgstr "Rôle de sigil GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnFixity|rdfs:label"
+msgid "GMN Fixity"
+msgstr "Fixité GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSymbolCandidate|rdfs:label"
+msgid "GMN Symbol Candidate"
+msgstr "Candidat de symbole GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSymbolDisposition|rdfs:label"
+msgid "GMN Symbol Disposition"
+msgstr "Disposition de symbole GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnDispositionBasis|rdfs:label"
+msgid "GMN Disposition Basis"
+msgstr "Fondement de disposition GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSecurityRing|rdfs:label"
+msgid "GMN Security Ring"
+msgstr "Anneau de sécurité GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRingLevel|rdfs:label"
+msgid "GMN Ring Level"
+msgstr "Niveau d'anneau GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnCompartment|rdfs:label"
+msgid "GMN Compartment"
+msgstr "Compartiment GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRingCriterion|rdfs:label"
+msgid "GMN Ring Criterion"
+msgstr "Critère d'anneau GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRingPreset|rdfs:label"
+msgid "GMN Ring Preset"
+msgstr "Préréglage d'anneau GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnEnvelope|rdfs:label"
+msgid "GMN Envelope"
+msgstr "Enveloppe GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnCompaction|rdfs:label"
+msgid "GMN Compaction"
+msgstr "Compaction GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnCodebook|rdfs:label"
+msgid "GMN Codebook"
+msgstr "Livre de codes GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnConformancePack|rdfs:label"
+msgid "GMN Conformance Pack"
+msgstr "Paquet de conformité GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnErr|rdfs:label"
+msgid "GMN Err"
+msgstr "Erreur GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnPatch|rdfs:label"
+msgid "GMN Patch"
+msgstr "Correctif GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRetract|rdfs:label"
+msgid "GMN Retract"
+msgstr "Rétractation GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCodebookDigest|rdfs:label"
+msgid "gmn codebook digest"
+msgstr "condensat du livre de codes gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGrammarDigest|rdfs:label"
+msgid "gmn grammar digest"
+msgstr "condensat de la grammaire gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnPackRoot|rdfs:label"
+msgid "gmn pack root"
+msgstr "racine de paquet gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRepairId|rdfs:label"
+msgid "gmn repair id"
+msgstr "identifiant de réparation gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRepairClass|rdfs:label"
+msgid "gmn repair class"
+msgstr "classe de réparation gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFixity|rdfs:label"
+msgid "gmn fixity"
+msgstr "fixité gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnPrecedence|rdfs:label"
+msgid "gmn precedence"
+msgstr "préséance gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnArity|rdfs:label"
+msgid "gmn arity"
+msgstr "arité gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenotationGrapheme|rdfs:label"
+msgid "gmn denotation grapheme"
+msgstr "graphème de dénotation gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateTarget|rdfs:label"
+msgid "gmn candidate target"
+msgstr "cible de candidat gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSymbolDisposition|rdfs:label"
+msgid "gmn symbol disposition"
+msgstr "disposition de symbole gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionBasis|rdfs:label"
+msgid "gmn disposition basis"
+msgstr "fondement de disposition gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateDenotation|rdfs:label"
+msgid "gmn candidate denotation"
+msgstr "dénotation de candidat gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateGlyph|rdfs:label"
+msgid "gmn candidate glyph"
+msgstr "glyphe de candidat gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnAsciiFallback|rdfs:label"
+msgid "gmn ASCII fallback"
+msgstr "repli ASCII gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSpokenLabel|rdfs:label"
+msgid "gmn spoken label"
+msgstr "libellé oral gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionRationale|rdfs:label"
+msgid "gmn disposition rationale"
+msgstr "justification de disposition gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilGlyph|rdfs:label"
+msgid "gmn sigil glyph"
+msgstr "glyphe de sigil gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilScope|rdfs:label"
+msgid "gmn sigil scope"
+msgstr "portée de sigil gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyph|rdfs:label"
+msgid "gmn glyph"
+msgstr "glyphe gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCodepoints|rdfs:label"
+msgid "gmn codepoints"
+msgstr "points de code gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnConfusableWith|rdfs:label"
+msgid "gmn confusable with"
+msgstr "confondable avec gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSecurityRing|rdfs:label"
+msgid "gmn security ring"
+msgstr "anneau de sécurité gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnContentRing|rdfs:label"
+msgid "gmn content ring"
+msgstr "anneau de contenu gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingWithin|rdfs:label"
+msgid "gmn ring within"
+msgstr "anneau gmn contenu dans"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingLevel|rdfs:label"
+msgid "gmn ring level"
+msgstr "niveau d'anneau gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingCompartment|rdfs:label"
+msgid "gmn ring compartment"
+msgstr "compartiment d'anneau gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingLevelDominates|rdfs:label"
+msgid "gmn ring level dominates"
+msgstr "niveau d'anneau gmn dominant"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingAdmits|rdfs:label"
+msgid "gmn ring admits"
+msgstr "anneau gmn admet"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingExcludes|rdfs:label"
+msgid "gmn ring excludes"
+msgstr "anneau gmn exclut"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingPresetMember|rdfs:label"
+msgid "gmn ring preset member"
+msgstr "membre de préréglage d'anneau gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingCompartmentGap|rdfs:label"
+msgid "gmn ring compartment gap"
+msgstr "écart de compartiment d'anneau gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSchemaVersion|rdfs:label"
+msgid "gmn schema version"
+msgstr "version de schéma gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryVersion|rdfs:label"
+msgid "gmn dictionary version"
+msgstr "version de dictionnaire gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnDictionary|rdfs:label"
+msgid "GMN Dictionary"
+msgstr "Dictionnaire GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnDictionaryEntry|rdfs:label"
+msgid "GMN Dictionary Entry"
+msgstr "Entrée de dictionnaire GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryEntry|rdfs:label"
+msgid "gmn dictionary entry"
+msgstr "entrée de dictionnaire gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryEntryTerm|rdfs:label"
+msgid "gmn dictionary entry term"
+msgstr "terme d'entrée de dictionnaire gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryEntryAlias|rdfs:label"
+msgid "gmn dictionary entry alias"
+msgstr "alias d'entrée de dictionnaire gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphTableVersion|rdfs:label"
+msgid "gmn glyph table version"
+msgstr "version de table de glyphes gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnEnvelopeCorrespondence|rdfs:label"
+msgid "gmn envelope correspondence"
+msgstr "correspondance d'enveloppe gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCompacts|rdfs:label"
+msgid "gmn compacts"
+msgstr "compacte gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMigratesFrom|rdfs:label"
+msgid "gmn migrates from"
+msgstr "migre depuis gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMigratesTo|rdfs:label"
+msgid "gmn migrates to"
+msgstr "migre vers gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnMigrationRewrite|rdfs:label"
+msgid "GMN Migration Rewrite"
+msgstr "Réécriture de migration GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMigrationRewrite|rdfs:label"
+msgid "gmn migration rewrite"
+msgstr "réécriture de migration gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnTrainingExample|rdfs:label"
+msgid "GMN Training Example"
+msgstr "Exemple d'entraînement GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRejectedCandidate|rdfs:label"
+msgid "GMN Rejected Candidate"
+msgstr "Candidat rejeté GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTrainingTask|rdfs:label"
+msgid "gmn training task"
+msgstr "tâche d'entraînement gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTrainingInput|rdfs:label"
+msgid "gmn training input"
+msgstr "entrée d'entraînement gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTrainingTarget|rdfs:label"
+msgid "gmn training target"
+msgstr "cible d'entraînement gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRejectionStage|rdfs:label"
+msgid "gmn rejection stage"
+msgstr "étape de rejet gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictParsed|rdfs:label"
+msgid "gmn verdict parsed"
+msgstr "verdict d'analyse syntaxique gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictRoundTrip|rdfs:label"
+msgid "gmn verdict round-trip"
+msgstr "verdict d'aller-retour gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictTypechecked|rdfs:label"
+msgid "gmn verdict typechecked"
+msgstr "verdict de vérification de types gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictProofObligation|rdfs:label"
+msgid "gmn verdict proof obligation"
+msgstr "verdict d'obligation de preuve gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictRingClean|rdfs:label"
+msgid "gmn verdict ring-clean"
+msgstr "verdict d'anneau sans violation gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTrainingProofDerivation|rdfs:label"
+msgid "gmn training proof derivation"
+msgstr "dérivation de preuve d'entraînement gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRejectionReason|rdfs:label"
+msgid "gmn rejection reason"
+msgstr "motif de rejet gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteTerm|rdfs:label"
+msgid "gmn rewrite term"
+msgstr "terme de réécriture gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteFromGlyph|rdfs:label"
+msgid "gmn rewrite from glyph"
+msgstr "glyphe source de réécriture gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteToGlyph|rdfs:label"
+msgid "gmn rewrite to glyph"
+msgstr "glyphe cible de réécriture gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteFromPrecedence|rdfs:label"
+msgid "gmn rewrite from precedence"
+msgstr "préséance source de réécriture gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteToPrecedence|rdfs:label"
+msgid "gmn rewrite to precedence"
+msgstr "préséance cible de réécriture gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVersionDefinesOperator|rdfs:label"
+msgid "gmn version defines operator"
+msgstr "version gmn définit l'opérateur"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnAcceptWindow|rdfs:label"
+msgid "gmn accept window"
+msgstr "fenêtre d'acceptation gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDeclaredRate|rdfs:label"
+msgid "gmn declared rate"
+msgstr "taux déclaré gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDeterminismClass|rdfs:label"
+msgid "gmn determinism class"
+msgstr "classe de déterminisme gmn"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilClaim|rdfs:label"
+msgid "claim sigil"
+msgstr "sigil d'assertion"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilEvidence|rdfs:label"
+msgid "evidence sigil"
+msgstr "sigil de preuve factuelle"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilStandpoint|rdfs:label"
+msgid "standpoint sigil"
+msgstr "sigil de point de vue"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilProcess|rdfs:label"
+msgid "process sigil"
+msgstr "sigil de processus"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilProof|rdfs:label"
+msgid "proof sigil"
+msgstr "sigil de preuve"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilDefeater|rdfs:label"
+msgid "defeater sigil"
+msgstr "sigil de défaiteur"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilModal|rdfs:label"
+msgid "modal sigil"
+msgstr "sigil modal"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilMath|rdfs:label"
+msgid "math sigil"
+msgstr "sigil mathématique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilLangAst|rdfs:label"
+msgid "lang-AST sigil"
+msgstr "sigil d'AST linguistique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilLogic|rdfs:label"
+msgid "logic sigil"
+msgstr "sigil logique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFixityPrefix|rdfs:label"
+msgid "prefix"
+msgstr "préfixe"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFixityInfix|rdfs:label"
+msgid "infix"
+msgstr "infixe"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFixityPostfix|rdfs:label"
+msgid "postfix"
+msgstr "postfixe"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFixityBracketing|rdfs:label"
+msgid "bracketing"
+msgstr "délimitation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionAdoptedGlyph|rdfs:label"
+msgid "adopted glyph"
+msgstr "glyphe adopté"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionNamedKey|rdfs:label"
+msgid "named key"
+msgstr "clé nommée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionStructuredConstructor|rdfs:label"
+msgid "structured constructor"
+msgstr "constructeur structuré"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionSemanticRejection|rdfs:label"
+msgid "semantic rejection"
+msgstr "rejet sémantique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnBasisTokenCost|rdfs:label"
+msgid "token-cost basis"
+msgstr "fondement du coût en jetons"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnBasisAmbiguity|rdfs:label"
+msgid "ambiguity basis"
+msgstr "fondement d'ambiguïté"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnBasisConfusability|rdfs:label"
+msgid "confusability basis"
+msgstr "fondement de confondabilité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnBasisSemanticMismatch|rdfs:label"
+msgid "semantic-mismatch basis"
+msgstr "fondement d'inadéquation sémantique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnLevelCore|rdfs:label"
+msgid "level: core"
+msgstr "niveau : noyau"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnLevelTrusted|rdfs:label"
+msgid "level: trusted"
+msgstr "niveau : approuvé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnLevelRestricted|rdfs:label"
+msgid "level: restricted"
+msgstr "niveau : restreint"

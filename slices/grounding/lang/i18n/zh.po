@@ -5943,3 +5943,443 @@ msgstr "为该 TokenParseReport 所描述的词元所提供的中心词文本，
 msgctxt "https://blackcatinformatics.ca/lang/reportedSentenceIndex|skos:definition"
 msgid "The integer supplied as the sentence index of the token described by this TokenParseReport within its analysis input."
 msgstr "为该 TokenParseReport 所描述的词元所提供的整数，作为其在分析输入中的句子索引。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSigilRole|rdfs:label"
+msgid "GMN Sigil Role"
+msgstr "GMN 印记角色"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnFixity|rdfs:label"
+msgid "GMN Fixity"
+msgstr "GMN 算符位置"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSymbolCandidate|rdfs:label"
+msgid "GMN Symbol Candidate"
+msgstr "GMN 符号候选"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSymbolDisposition|rdfs:label"
+msgid "GMN Symbol Disposition"
+msgstr "GMN 符号处置"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnDispositionBasis|rdfs:label"
+msgid "GMN Disposition Basis"
+msgstr "GMN 处置依据"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSecurityRing|rdfs:label"
+msgid "GMN Security Ring"
+msgstr "GMN 安全环"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRingLevel|rdfs:label"
+msgid "GMN Ring Level"
+msgstr "GMN 环级别"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnCompartment|rdfs:label"
+msgid "GMN Compartment"
+msgstr "GMN 隔间"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRingCriterion|rdfs:label"
+msgid "GMN Ring Criterion"
+msgstr "GMN 环准则"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRingPreset|rdfs:label"
+msgid "GMN Ring Preset"
+msgstr "GMN 环预设"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnEnvelope|rdfs:label"
+msgid "GMN Envelope"
+msgstr "GMN 信封"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnCompaction|rdfs:label"
+msgid "GMN Compaction"
+msgstr "GMN 压缩"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnCodebook|rdfs:label"
+msgid "GMN Codebook"
+msgstr "GMN 码本"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnConformancePack|rdfs:label"
+msgid "GMN Conformance Pack"
+msgstr "GMN 一致性包"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnErr|rdfs:label"
+msgid "GMN Err"
+msgstr "GMN 错误"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnPatch|rdfs:label"
+msgid "GMN Patch"
+msgstr "GMN 补丁"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRetract|rdfs:label"
+msgid "GMN Retract"
+msgstr "GMN 撤回"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCodebookDigest|rdfs:label"
+msgid "gmn codebook digest"
+msgstr "gmn 码本摘要"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGrammarDigest|rdfs:label"
+msgid "gmn grammar digest"
+msgstr "gmn 语法摘要"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnPackRoot|rdfs:label"
+msgid "gmn pack root"
+msgstr "gmn 包根"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRepairId|rdfs:label"
+msgid "gmn repair id"
+msgstr "gmn 修复标识符"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRepairClass|rdfs:label"
+msgid "gmn repair class"
+msgstr "gmn 修复类别"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFixity|rdfs:label"
+msgid "gmn fixity"
+msgstr "gmn 算符位置"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnPrecedence|rdfs:label"
+msgid "gmn precedence"
+msgstr "gmn 优先级"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnArity|rdfs:label"
+msgid "gmn arity"
+msgstr "gmn 元数"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenotationGrapheme|rdfs:label"
+msgid "gmn denotation grapheme"
+msgstr "gmn 指称字素"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateTarget|rdfs:label"
+msgid "gmn candidate target"
+msgstr "gmn 候选目标"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSymbolDisposition|rdfs:label"
+msgid "gmn symbol disposition"
+msgstr "gmn 符号处置"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionBasis|rdfs:label"
+msgid "gmn disposition basis"
+msgstr "gmn 处置依据"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateDenotation|rdfs:label"
+msgid "gmn candidate denotation"
+msgstr "gmn 候选指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateGlyph|rdfs:label"
+msgid "gmn candidate glyph"
+msgstr "gmn 候选字形"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnAsciiFallback|rdfs:label"
+msgid "gmn ASCII fallback"
+msgstr "gmn ASCII 回退"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSpokenLabel|rdfs:label"
+msgid "gmn spoken label"
+msgstr "gmn 口语标签"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionRationale|rdfs:label"
+msgid "gmn disposition rationale"
+msgstr "gmn 处置理由"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilGlyph|rdfs:label"
+msgid "gmn sigil glyph"
+msgstr "gmn 印记字形"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilScope|rdfs:label"
+msgid "gmn sigil scope"
+msgstr "gmn 印记范围"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyph|rdfs:label"
+msgid "gmn glyph"
+msgstr "gmn 字形"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCodepoints|rdfs:label"
+msgid "gmn codepoints"
+msgstr "gmn 码点"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnConfusableWith|rdfs:label"
+msgid "gmn confusable with"
+msgstr "gmn 易混淆于"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSecurityRing|rdfs:label"
+msgid "gmn security ring"
+msgstr "gmn 安全环"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnContentRing|rdfs:label"
+msgid "gmn content ring"
+msgstr "gmn 内容环"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingWithin|rdfs:label"
+msgid "gmn ring within"
+msgstr "gmn 环包含于"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingLevel|rdfs:label"
+msgid "gmn ring level"
+msgstr "gmn 环级别"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingCompartment|rdfs:label"
+msgid "gmn ring compartment"
+msgstr "gmn 环隔间"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingLevelDominates|rdfs:label"
+msgid "gmn ring level dominates"
+msgstr "gmn 环级别支配"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingAdmits|rdfs:label"
+msgid "gmn ring admits"
+msgstr "gmn 环准入"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingExcludes|rdfs:label"
+msgid "gmn ring excludes"
+msgstr "gmn 环排除"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingPresetMember|rdfs:label"
+msgid "gmn ring preset member"
+msgstr "gmn 环预设成员"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingCompartmentGap|rdfs:label"
+msgid "gmn ring compartment gap"
+msgstr "gmn 环隔间缺口"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSchemaVersion|rdfs:label"
+msgid "gmn schema version"
+msgstr "gmn 模式版本"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryVersion|rdfs:label"
+msgid "gmn dictionary version"
+msgstr "gmn 字典版本"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnDictionary|rdfs:label"
+msgid "GMN Dictionary"
+msgstr "GMN 字典"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnDictionaryEntry|rdfs:label"
+msgid "GMN Dictionary Entry"
+msgstr "GMN 字典条目"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryEntry|rdfs:label"
+msgid "gmn dictionary entry"
+msgstr "gmn 字典条目"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryEntryTerm|rdfs:label"
+msgid "gmn dictionary entry term"
+msgstr "gmn 字典条目术语"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryEntryAlias|rdfs:label"
+msgid "gmn dictionary entry alias"
+msgstr "gmn 字典条目别名"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphTableVersion|rdfs:label"
+msgid "gmn glyph table version"
+msgstr "gmn 字形表版本"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnEnvelopeCorrespondence|rdfs:label"
+msgid "gmn envelope correspondence"
+msgstr "gmn 信封对应"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCompacts|rdfs:label"
+msgid "gmn compacts"
+msgstr "gmn 压缩对象"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMigratesFrom|rdfs:label"
+msgid "gmn migrates from"
+msgstr "gmn 迁移自"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMigratesTo|rdfs:label"
+msgid "gmn migrates to"
+msgstr "gmn 迁移至"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnMigrationRewrite|rdfs:label"
+msgid "GMN Migration Rewrite"
+msgstr "GMN 迁移重写"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMigrationRewrite|rdfs:label"
+msgid "gmn migration rewrite"
+msgstr "gmn 迁移重写"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnTrainingExample|rdfs:label"
+msgid "GMN Training Example"
+msgstr "GMN 训练样例"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRejectedCandidate|rdfs:label"
+msgid "GMN Rejected Candidate"
+msgstr "GMN 被拒候选"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTrainingTask|rdfs:label"
+msgid "gmn training task"
+msgstr "gmn 训练任务"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTrainingInput|rdfs:label"
+msgid "gmn training input"
+msgstr "gmn 训练输入"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTrainingTarget|rdfs:label"
+msgid "gmn training target"
+msgstr "gmn 训练目标"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRejectionStage|rdfs:label"
+msgid "gmn rejection stage"
+msgstr "gmn 拒绝阶段"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictParsed|rdfs:label"
+msgid "gmn verdict parsed"
+msgstr "gmn 解析判定"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictRoundTrip|rdfs:label"
+msgid "gmn verdict round-trip"
+msgstr "gmn 往返判定"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictTypechecked|rdfs:label"
+msgid "gmn verdict typechecked"
+msgstr "gmn 类型检查判定"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictProofObligation|rdfs:label"
+msgid "gmn verdict proof obligation"
+msgstr "gmn 证明义务判定"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictRingClean|rdfs:label"
+msgid "gmn verdict ring-clean"
+msgstr "gmn 环洁净判定"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTrainingProofDerivation|rdfs:label"
+msgid "gmn training proof derivation"
+msgstr "gmn 训练证明推导"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRejectionReason|rdfs:label"
+msgid "gmn rejection reason"
+msgstr "gmn 拒绝原因"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteTerm|rdfs:label"
+msgid "gmn rewrite term"
+msgstr "gmn 重写术语"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteFromGlyph|rdfs:label"
+msgid "gmn rewrite from glyph"
+msgstr "gmn 重写源字形"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteToGlyph|rdfs:label"
+msgid "gmn rewrite to glyph"
+msgstr "gmn 重写目标字形"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteFromPrecedence|rdfs:label"
+msgid "gmn rewrite from precedence"
+msgstr "gmn 重写源优先级"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteToPrecedence|rdfs:label"
+msgid "gmn rewrite to precedence"
+msgstr "gmn 重写目标优先级"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVersionDefinesOperator|rdfs:label"
+msgid "gmn version defines operator"
+msgstr "gmn 版本定义算符"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnAcceptWindow|rdfs:label"
+msgid "gmn accept window"
+msgstr "gmn 接受窗口"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDeclaredRate|rdfs:label"
+msgid "gmn declared rate"
+msgstr "gmn 声明比率"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDeterminismClass|rdfs:label"
+msgid "gmn determinism class"
+msgstr "gmn 确定性类别"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilClaim|rdfs:label"
+msgid "claim sigil"
+msgstr "断言印记"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilEvidence|rdfs:label"
+msgid "evidence sigil"
+msgstr "证据印记"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilStandpoint|rdfs:label"
+msgid "standpoint sigil"
+msgstr "立场印记"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilProcess|rdfs:label"
+msgid "process sigil"
+msgstr "过程印记"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilProof|rdfs:label"
+msgid "proof sigil"
+msgstr "证明印记"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilDefeater|rdfs:label"
+msgid "defeater sigil"
+msgstr "击败者印记"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilModal|rdfs:label"
+msgid "modal sigil"
+msgstr "模态印记"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilMath|rdfs:label"
+msgid "math sigil"
+msgstr "数学印记"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilLangAst|rdfs:label"
+msgid "lang-AST sigil"
+msgstr "语言 AST 印记"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilLogic|rdfs:label"
+msgid "logic sigil"
+msgstr "逻辑印记"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFixityPrefix|rdfs:label"
+msgid "prefix"
+msgstr "前缀"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFixityInfix|rdfs:label"
+msgid "infix"
+msgstr "中缀"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFixityPostfix|rdfs:label"
+msgid "postfix"
+msgstr "后缀"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFixityBracketing|rdfs:label"
+msgid "bracketing"
+msgstr "括合"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionAdoptedGlyph|rdfs:label"
+msgid "adopted glyph"
+msgstr "采用的字形"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionNamedKey|rdfs:label"
+msgid "named key"
+msgstr "具名键"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionStructuredConstructor|rdfs:label"
+msgid "structured constructor"
+msgstr "结构化构造子"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionSemanticRejection|rdfs:label"
+msgid "semantic rejection"
+msgstr "语义拒绝"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnBasisTokenCost|rdfs:label"
+msgid "token-cost basis"
+msgstr "词元成本依据"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnBasisAmbiguity|rdfs:label"
+msgid "ambiguity basis"
+msgstr "歧义依据"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnBasisConfusability|rdfs:label"
+msgid "confusability basis"
+msgstr "易混淆性依据"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnBasisSemanticMismatch|rdfs:label"
+msgid "semantic-mismatch basis"
+msgstr "语义失配依据"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnLevelCore|rdfs:label"
+msgid "level: core"
+msgstr "级别：核心"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnLevelTrusted|rdfs:label"
+msgid "level: trusted"
+msgstr "级别：受信"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnLevelRestricted|rdfs:label"
+msgid "level: restricted"
+msgstr "级别：受限"
