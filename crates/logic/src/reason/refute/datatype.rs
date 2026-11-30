@@ -36,6 +36,9 @@ const MAX: &str = "http://www.w3.org/2002/07/owl#maxCardinality";
 const QUALIFIED_EXACT: &str = "http://www.w3.org/2002/07/owl#qualifiedCardinality";
 const QUALIFIED_MIN: &str = "http://www.w3.org/2002/07/owl#minQualifiedCardinality";
 const QUALIFIED_MAX: &str = "http://www.w3.org/2002/07/owl#maxQualifiedCardinality";
+const SUBPROPERTY: &str = "http://www.w3.org/2000/01/rdf-schema#subPropertyOf";
+const EQUIVALENT_PROPERTY: &str = "http://www.w3.org/2002/07/owl#equivalentProperty";
+const SAME_AS: &str = "http://www.w3.org/2002/07/owl#sameAs";
 const RULE_NAME: &str = "refute:datatype-value-space";
 const DEFINITION_FIELDS: &[&str] = &[
     "http://www.w3.org/2002/07/owl#onDatatype",
@@ -91,6 +94,7 @@ impl<'a> Model<'a> {
             definitions: BTreeSet::new(),
             enumerations: BTreeSet::new(),
         };
+        let mut data_qualified = BTreeSet::new();
         for fact in input.store.facts() {
             let subject = model
                 .rel
@@ -119,6 +123,9 @@ impl<'a> Model<'a> {
             {
                 model.restrictions.insert(subject);
             }
+            if predicate == semantics.predicate(QUALIFIER) {
+                data_qualified.insert(subject);
+            }
             if predicate == semantics.predicate(ONE_OF) {
                 model.enumerations.insert(subject);
             }
@@ -129,7 +136,29 @@ impl<'a> Model<'a> {
                 model.definitions.insert(subject);
             }
         }
+        // OWL 2 DL requires the property of a data-range-qualified restriction to
+        // be a data property, so the restriction declares its property's kind even
+        // when no `owl:DatatypeProperty` typing is asserted.
+        for restriction in data_qualified {
+            let properties = model.objects(restriction, PROPERTY);
+            model.properties.extend(properties);
+        }
         model
+    }
+
+    /// Whether the individual can hold fillers of the property that are not
+    /// asserted directly on it: values of a sub-property or equivalent property,
+    /// or values of an individual identified with it.
+    fn fillers_may_be_hidden(&self, individual: TermId, property: TermId) -> bool {
+        [
+            (SUBPROPERTY, Bound::Object(property)),
+            (EQUIVALENT_PROPERTY, Bound::Subject(property)),
+            (EQUIVALENT_PROPERTY, Bound::Object(property)),
+            (SAME_AS, Bound::Subject(individual)),
+            (SAME_AS, Bound::Object(individual)),
+        ]
+        .into_iter()
+        .any(|(predicate, bound)| self.rel.select_semantic(predicate, bound).any_remaining())
     }
 
     fn objects(&self, subject: TermId, predicate: &str) -> BTreeSet<TermId> {
@@ -341,6 +370,42 @@ impl Obligation {
                 )
             }));
         }
+        let bounded_above = self.restrictions.iter().any(|node| {
+            [MAX, QUALIFIED_MAX]
+                .iter()
+                .any(|field| !model.objects(*node, field).is_empty())
+        });
+        if bounded_above {
+            // An inert maximum also depends on the absence of hidden fillers.
+            let individual = model.term(self.individual).clone();
+            reads.extend([
+                NativeRead::statement(
+                    None,
+                    Some(SUBPROPERTY.to_owned()),
+                    Some(property.clone()),
+                    completed,
+                ),
+                NativeRead::statement(
+                    Some(property.clone()),
+                    Some(EQUIVALENT_PROPERTY.to_owned()),
+                    None,
+                    completed,
+                ),
+                NativeRead::statement(
+                    None,
+                    Some(EQUIVALENT_PROPERTY.to_owned()),
+                    Some(property.clone()),
+                    completed,
+                ),
+                NativeRead::statement(
+                    Some(individual.clone()),
+                    Some(SAME_AS.to_owned()),
+                    None,
+                    completed,
+                ),
+                NativeRead::statement(None, Some(SAME_AS.to_owned()), Some(individual), completed),
+            ]);
+        }
         reads
             .into_iter()
             .collect::<BTreeSet<_>>()
@@ -405,7 +470,8 @@ impl Obligation {
             }
         }
         let mut requests = Vec::<(u128, Option<TermId>, BoundKind)>::new();
-        let mut upper = false;
+        // The tightest admitted maximum over this individual's fillers.
+        let mut upper: Option<u128> = None;
         let mut exact_limits = Vec::new();
         for node in &self.restrictions {
             let fields: Vec<_> = RESTRICTION_FIELDS
@@ -474,7 +540,7 @@ impl Obligation {
                         continue;
                     }
                     if kind == BoundKind::Max {
-                        upper = true;
+                        upper = Some(upper.map_or(count, |limit| limit.min(count)));
                         continue;
                     }
                     if kind == BoundKind::Exact {
@@ -584,6 +650,17 @@ impl Obligation {
             output.obstruct(NativeObstructionKind::UnsupportedCombination, "interacting qualified existence and exact bounds require a joint value-space model",
                 model.input.support(&self.premises(model, &plans, None), ledger)?);
         }
+        // A maximum is inert only when it cannot be exceeded: no lower bound
+        // forces further fillers, no filler can arrive through a sub-property,
+        // equivalent property or identified individual, and the value-distinct
+        // asserted fillers already fit. Lexically distinct literals count as
+        // distinct, which over-approximates and so only ever withholds.
+        let upper_live = upper.is_some_and(|limit| {
+            let distinct = model.objects(self.individual, &property).len();
+            !requests.is_empty()
+                || usize::try_from(limit).is_ok_and(|limit| distinct > limit)
+                || model.fillers_may_be_hidden(self.individual, self.property)
+        });
         for (count, qualifier, _) in requests {
             if !ledger.charge(1) {
                 break;
@@ -640,7 +717,7 @@ impl Obligation {
                 ),
             }
         }
-        if upper || (!exact_limits.is_empty() && !values.is_empty()) {
+        if upper_live || (!exact_limits.is_empty() && !values.is_empty()) {
             output.obstruct(NativeObstructionKind::UnsupportedCombination, "datatype upper-bound consistency requires the complete native cardinality obligation",
                 model.input.support(&self.premises(model, &plans, None), ledger)?);
         }
