@@ -380,3 +380,163 @@ msgstr "Lier chaque valeur par authorityReferenceTarget et exiger termIsIri. Sig
 msgctxt "https://blackcatinformatics.ca/gmeow/supersedes|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Relates a successor resource to a prior one it supersedes, including enduring entities, records and claim tokens. Its universal logic:Thing signatures preserve their existing types. Non-functional: one successor may consolidate several predecessors. Superseded resources remain first-class and usable; the relation itself prompts no display flag, and what a reader is shown of a predecessor is that reader's policy, decided at projection."
 msgstr "Relie une ressource qui en remplace une autre à sa précédente, qu’il s’agisse d’entités persistantes, d’enregistrements ou de jetons d’assertion. Ses signatures universelles logic:Thing préservent leurs types existants. Non fonctionnelle : une ressource peut en regrouper plusieurs précédentes. Les ressources remplacées restent à part entière et utilisables ; la relation elle-même ne suscite aucun indicateur d’affichage, et ce qu’un lecteur voit d’une ressource précédente relève de sa propre politique, appliquée à la projection."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/authorityLink|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "authority link"
+msgstr "lien d’autorité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corefDenotation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "coreference denotation"
+msgstr "dénotation de coréférence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/counterpartOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "counterpart of"
+msgstr "contrepartie de"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/editionOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "edition of"
+msgstr "édition de"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/supersedes|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "supersedes"
+msgstr "remplace"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/versionOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "version of"
+msgstr "version de"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/coreference|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Coreference Module"
+msgstr "Module Coréférence GMEOW"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AuthorityLinkMatchStrengthConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Authority-link match-strength constraint"
+msgstr "Contrainte de force de correspondance du lien d’autorité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/authorityLink|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Links a GMEOW entity to a record in an external authority, registry, database, gazetteer, or catalogue by IRI. It is a see-also authority pointer, not an OWL identity merge; assert the strength of the coreference separately with skos:exactMatch or skos:closeMatch. The range is intentionally open. Wikidata is the recommended hub because its cross-references reach many other authorities."
+msgstr "Relie une entité GMEOW à une notice dans une autorité, un registre, une base de données, un répertoire géographique ou un catalogue externe, par IRI. C’est un pointeur d’autorité de type « voir aussi », non une fusion d’identité OWL ; affirmer séparément la force de la coréférence avec skos:exactMatch ou skos:closeMatch. Le codomaine est volontairement ouvert. Wikidata est le pivot recommandé, car ses renvois atteignent de nombreuses autres autorités."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corefDenotation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The reference-resolution seam, grounded in the lang: layer (Principle 19): relates an entity to a reified lang:Denotation that resolves a form or appellation to it as REFERENT — lang:denotationKind lang:denotesEntity, lang:denotationTarget the entity, lang:denotedForm the resolved (non-surface) lang:Form. This is where coreference is DECIDED rather than lineaged: two forms/appellations are coreferential exactly when their lang:Denotations share a lang:denotationTarget, so 'these forms denote the SAME referent' is a structural fact about shared reference, not a same-string guess and not an OWL sameAs merge. Distinct from the identity-LINEAGE links (gmeow:authorityLink, counterpartOf, versionOf, editionOf, supersedes): those relate one entity/record to another across realms or over a lineage; this resolves a form to its referent through a meaning record. Non-functional — several context-scoped denotations may resolve to one entity."
+msgstr "La jointure de résolution de la référence, ancrée dans la couche lang: (Principe 19) : relie une entité à une lang:Denotation réifiée qui résout une forme ou une appellation vers elle en tant que RÉFÉRENT — lang:denotationKind lang:denotesEntity, lang:denotationTarget l’entité, lang:denotedForm la lang:Form résolue (non de surface). C’est ici que la coréférence est DÉCIDÉE plutôt que retracée : deux formes ou appellations sont coréférentes exactement lorsque leurs lang:Denotations partagent un lang:denotationTarget, de sorte que « ces formes dénotent le MÊME référent » est un fait structurel de référence partagée, non une supposition par chaîne identique ni une fusion OWL sameAs. Distincte des liens de LIGNÉE d’identité (gmeow:authorityLink, counterpartOf, versionOf, editionOf, supersedes) : ceux-ci relient une entité ou une notice à une autre à travers des domaines ou le long d’une lignée ; celle-ci résout une forme vers son référent au moyen d’un enregistrement de sens. Non fonctionnelle — plusieurs dénotations limitées à un contexte peuvent se résoudre vers une même entité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/counterpartOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates two GMEOW entities that are recognisable counterparts across realms, frames, datasets, editions, or modelling contexts without being safely mergeable. Symmetric but deliberately not transitive: counterparts preserve cross-realm linkage while avoiding OWL sameAs collapse of contested, standpoint-indexed, or context-dependent claims."
+msgstr "Relie deux entités GMEOW qui sont des contreparties reconnaissables à travers des domaines, des cadres, des jeux de données, des éditions ou des contextes de modélisation, sans pouvoir être fusionnées sans risque. Symétrique mais délibérément non transitive : les contreparties préservent le lien entre domaines tout en évitant l’effondrement OWL sameAs d’affirmations contestées, indexées par point de vue ou dépendantes du contexte."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/editionOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a concrete edition, issue, or manifestation of a creative work to the stable work it editions. Functional per edition, non-merge semantics: editions remain first-class works with their own identifiers, dates, rights, and provenance."
+msgstr "Relie une édition, un numéro ou une manifestation concrète d’une œuvre de création à l’œuvre stable dont elle est l’édition. Fonctionnelle par édition, sans sémantique de fusion : les éditions restent des œuvres de premier rang avec leurs propres identifiants, dates, droits et provenance."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/versionOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a concrete version entity to the stable lineage entity it versions: a language version to its language, a software release to its project, a data release to its dataset, or a work version to its work. Functional because a version belongs to one lineage, but the lineage may have many versions."
+msgstr "Relie une entité de version concrète à l’entité de lignée stable dont elle est une version : une version de langue à sa langue, une publication logicielle à son projet, une publication de données à son jeu de données, ou une version d’œuvre à son œuvre. Fonctionnelle, car une version appartient à une seule lignée, mais la lignée peut avoir de nombreuses versions."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/coreference|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Coreference Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "Le Module Coréférence GMEOW — classes, propriétés et individus du super-vocabulaire GMEOW."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AuthorityLinkMatchStrengthConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: every gmeow:authorityLink target is also asserted as a skos:exactMatch or skos:closeMatch of the same subject."
+msgstr "Une contrainte d’intégrité en monde clos : toute cible de gmeow:authorityLink est aussi affirmée comme skos:exactMatch ou skos:closeMatch du même sujet."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/coreference|http://www.w3.org/2000/01/rdf-schema#comment"
+msgid "Universal identity and coreference links: stable GMEOW entities link to external records and cross-realm counterparts by reference, never by OWL sameAs merger. Wikidata is the recommended hub, but all authority records remain external claims that may be exact, close, contested, or standpoint-indexed."
+msgstr "Liens universels d’identité et de coréférence : les entités GMEOW stables se relient aux notices externes et aux contreparties d’autres domaines par référence, jamais par fusion OWL sameAs. Wikidata est le pivot recommandé, mais toutes les notices d’autorité restent des affirmations externes qui peuvent être exactes, proches, contestées ou indexées par point de vue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/authorityLink|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a stable GMEOW entity should point at its record in an external authority — a Wikidata item, gazetteer entry, VIAF name, or database row — as a see-also reference whose match strength is asserted separately with skos:exactMatch or skos:closeMatch."
+msgstr "À utiliser lorsqu’une entité GMEOW stable doit pointer vers sa notice dans une autorité externe — un élément Wikidata, une entrée de répertoire géographique, un nom VIAF ou une ligne de base de données — comme référence « voir aussi » dont la force de correspondance est affirmée séparément avec skos:exactMatch ou skos:closeMatch."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corefDenotation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to resolve a form or appellation to the entity it denotes as a first-class lang:Denotation, and to establish coreference between two forms by their shared lang:denotationTarget — the reference-resolution counterpart to the identity-lineage links, carrying its own context, ambiguity, and standpoint."
+msgstr "À utiliser pour résoudre une forme ou une appellation vers l’entité qu’elle dénote sous forme de lang:Denotation de premier rang, et pour établir la coréférence entre deux formes par leur lang:denotationTarget partagé — le pendant, côté résolution de la référence, des liens de lignée d’identité, avec son propre contexte, sa propre ambiguïté et son propre point de vue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/counterpartOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to link two GMEOW entities that are the same thing across distinct realms, frames, datasets, or fictional/real boundaries — a fictional city and its real namesake, a record in two databases — while each keeps its own identity and context."
+msgstr "À utiliser pour relier deux entités GMEOW qui sont la même chose à travers des domaines, cadres, jeux de données ou frontières fiction/réalité distincts — une ville de fiction et son homonyme réel, une notice dans deux bases de données — chacune conservant sa propre identité et son propre contexte."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/editionOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a concrete edition, issue, printing, or manifestation of a creative work rolls up to the single stable work it realizes — a 1623 folio to the play, a second edition to the title — and each edition needs its own ISBN, date, and rights."
+msgstr "À utiliser lorsqu’une édition, un numéro, un tirage ou une manifestation concrète d’une œuvre de création se rattache à l’œuvre stable unique qu’elle réalise — un in-folio de 1623 à la pièce, une deuxième édition au titre — et que chaque édition a besoin de son propre ISBN, de sa date et de ses droits."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/supersedes|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record that a newer entity, version, record, or claim replaces one or more prior ones — a revised policy over its draft, a merged record consolidating several predecessors — while the superseded items stay first-class and resolvable."
+msgstr "À utiliser pour consigner qu’une entité, une version, une notice ou une affirmation plus récente remplace une ou plusieurs précédentes — une politique révisée sur son brouillon, une notice fusionnée consolidant plusieurs prédécesseurs — tandis que les éléments remplacés restent de premier rang et résolubles."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/versionOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when one concrete version entity rolls up to a single stable lineage — a software release to its project, a dated data release to its dataset, a language version to its language — and the lineage node is the durable identity many versions share."
+msgstr "À utiliser lorsqu’une entité de version concrète se rattache à une lignée stable unique — une publication logicielle à son projet, une publication de données datée à son jeu de données, une version de langue à sa langue — et que le nœud de lignée est l’identité durable partagée par de nombreuses versions."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/authorityLink|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting identity between the GMEOW node and the external record (never OWL sameAs — the link is a reference, not a merge); for two GMEOW entities that are counterparts across realms use gmeow:counterpartOf, and keep contested matches standpoint-indexed rather than collapsed."
+msgstr "À éviter d’affirmer une identité entre le nœud GMEOW et la notice externe (jamais OWL sameAs — le lien est une référence, non une fusion) ; pour deux entités GMEOW qui sont des contreparties à travers des domaines, utiliser gmeow:counterpartOf, et garder les correspondances contestées indexées par point de vue plutôt qu’effondrées."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corefDenotation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for cross-realm counterparts (use gmeow:counterpartOf), external-authority pointers (gmeow:authorityLink), or version/edition/supersession lineage — those are identity-lineage links, NOT reference resolution; never collapse a shared-referent coreference into OWL sameAs, and never hang the denotation on a lang:SurfaceForm (meaning attaches above the byte level)."
+msgstr "À éviter pour les contreparties entre domaines (utiliser gmeow:counterpartOf), les pointeurs vers des autorités externes (gmeow:authorityLink) ou la lignée de version, d’édition ou de remplacement — ce sont des liens de lignée d’identité, PAS de la résolution de référence ; ne jamais effondrer une coréférence à référent partagé en OWL sameAs, et ne jamais accrocher la dénotation à une lang:SurfaceForm (le sens se rattache au-dessus du niveau des octets)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/counterpartOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for entity-to-external-record references (use gmeow:authorityLink) and for genuine mergers; never reach for OWL sameAs to collapse counterparts, since it is symmetric-only by design to keep contested or context-dependent claims standpoint-indexed rather than transitively identified."
+msgstr "À éviter pour les références d’une entité vers une notice externe (utiliser gmeow:authorityLink) et pour les fusions réelles ; ne jamais recourir à OWL sameAs pour effondrer des contreparties, car elle est uniquement symétrique par conception, afin de garder les affirmations contestées ou dépendantes du contexte indexées par point de vue plutôt qu’identifiées par transitivité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/editionOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for non-work lineages (use gmeow:versionOf) and for plain replacement (use gmeow:supersedes); never merge an edition into its work with OWL sameAs, since editions stay first-class works with distinct identifiers and provenance."
+msgstr "À éviter pour les lignées qui ne sont pas des œuvres (utiliser gmeow:versionOf) et pour le simple remplacement (utiliser gmeow:supersedes) ; ne jamais fusionner une édition dans son œuvre avec OWL sameAs, car les éditions restent des œuvres de premier rang avec des identifiants et une provenance distincts."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/supersedes|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for lineage containment (use gmeow:versionOf or gmeow:editionOf) and for cross-realm equivalence (use gmeow:counterpartOf); never delete or OWL sameAs the predecessor, and do not read this relation by itself as a ground for gmeow:displayable false (that flag is only its holder withdrawing or replacing its own record)."
+msgstr "À éviter pour l’inclusion dans une lignée (utiliser gmeow:versionOf ou gmeow:editionOf) et pour l’équivalence entre domaines (utiliser gmeow:counterpartOf) ; ne jamais effacer le prédécesseur ni lui appliquer OWL sameAs, et ne pas lire cette relation à elle seule comme un motif de gmeow:displayable false (ce drapeau signifie seulement que son titulaire retire ou remplace sa propre notice)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/versionOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for editions of a creative work (use gmeow:editionOf) and for mere succession without lineage containment (use gmeow:supersedes); never collapse a version into its lineage with OWL sameAs — the version stays a first-class entity with its own identifiers and dates."
+msgstr "À éviter pour les éditions d’une œuvre de création (utiliser gmeow:editionOf) et pour la simple succession sans inclusion dans une lignée (utiliser gmeow:supersedes) ; ne jamais effondrer une version dans sa lignée avec OWL sameAs — la version reste une entité de premier rang avec ses propres identifiants et dates."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/authorityLink|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the entity at the external IRI and pair the link with an explicit skos:exactMatch or skos:closeMatch carrying the coreference strength; prefer a Wikidata hub IRI so its own cross-references reach the other authorities."
+msgstr "Faire pointer l’entité vers l’IRI externe et associer le lien à un skos:exactMatch ou skos:closeMatch explicite portant la force de la coréférence ; préférer une IRI pivot Wikidata afin que ses propres renvois atteignent les autres autorités."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corefDenotation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint a lang:Denotation per resolving form (lang:denotedForm a lang:Form, lang:denotationKind lang:denotesEntity, lang:denotationTarget the entity, lang:denotationContext the reading), point gmeow:corefDenotation from the entity at each, and read coreference off the SHARED lang:denotationTarget rather than asserting OWL sameAs between the forms."
+msgstr "Créer une lang:Denotation par forme résolvante (lang:denotedForm une lang:Form, lang:denotationKind lang:denotesEntity, lang:denotationTarget l’entité, lang:denotationContext la lecture), faire pointer gmeow:corefDenotation depuis l’entité vers chacune, et lire la coréférence à partir du lang:denotationTarget PARTAGÉ plutôt que d’affirmer OWL sameAs entre les formes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/counterpartOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:counterpartOf between the two GMEOW nodes in one direction and read it both ways; because it is intentionally non-transitive, state each pairing you mean and carry any disputed correspondence on the statement layer rather than chaining through a hub."
+msgstr "Affirmer gmeow:counterpartOf entre les deux nœuds GMEOW dans un seul sens et le lire dans les deux ; comme elle est volontairement non transitive, énoncer chaque appariement voulu et porter toute correspondance contestée sur la couche des énoncés plutôt que d’enchaîner par un pivot."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/editionOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the edition work at exactly one parent work (the property is functional); keep each edition's own identifiers, dates, and rights local, and use gmeow:supersedes when one edition replaces another in the lineage."
+msgstr "Faire pointer l’œuvre d’édition vers exactement une œuvre parente (la propriété est fonctionnelle) ; garder locaux les identifiants, dates et droits propres à chaque édition, et utiliser gmeow:supersedes lorsqu’une édition en remplace une autre dans la lignée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/supersedes|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:supersedes from the successor to each predecessor (non-functional, so one successor may consolidate several); keep the superseded entities in the graph and leave their display to each reader's projection; set gmeow:displayable false only where the holder of a superseded record withdrew it itself."
+msgstr "Affirmer gmeow:supersedes du successeur vers chaque prédécesseur (non fonctionnelle, de sorte qu’un successeur peut en consolider plusieurs) ; garder les entités remplacées dans le graphe et laisser leur affichage à la projection de chaque lecteur ; ne fixer gmeow:displayable false que là où le titulaire d’une notice remplacée l’a lui-même retirée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/versionOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the version entity at exactly one lineage entity (the property is functional); model release order among versions with gmeow:supersedes and let each version keep its own dates, rights, and provenance."
+msgstr "Faire pointer l’entité de version vers exactement une entité de lignée (la propriété est fonctionnelle) ; modéliser l’ordre de publication entre versions avec gmeow:supersedes et laisser chaque version conserver ses propres dates, droits et provenance."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/authorityLink|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lillith gmeow:authorityLink <http://www.wikidata.org/entity/Q42> ; skos:exactMatch <http://www.wikidata.org/entity/Q42> ."
+msgstr "ex:lillith gmeow:authorityLink <http://www.wikidata.org/entity/Q42> ; skos:exactMatch <http://www.wikidata.org/entity/Q42> ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corefDenotation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:morningStarDenotation lang:denotationTarget ex:venus . ex:eveningStarDenotation lang:denotationTarget ex:venus . ex:venus gmeow:corefDenotation ex:morningStarDenotation , ex:eveningStarDenotation ."
+msgstr "ex:morningStarDenotation lang:denotationTarget ex:venus . ex:eveningStarDenotation lang:denotationTarget ex:venus . ex:venus gmeow:corefDenotation ex:morningStarDenotation , ex:eveningStarDenotation ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/counterpartOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:novelLondon gmeow:counterpartOf ex:realLondon ."
+msgstr "ex:novelLondon gmeow:counterpartOf ex:realLondon ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/editionOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:hamletFolio1623 gmeow:editionOf ex:hamlet ."
+msgstr "ex:hamletFolio1623 gmeow:editionOf ex:hamlet ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/supersedes|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:policyV2 gmeow:supersedes ex:policyV1 ."
+msgstr "ex:policyV2 gmeow:supersedes ex:policyV1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/versionOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:gmeow_1_0_1 gmeow:versionOf ex:gmeowProject ."
+msgstr "ex:gmeow_1_0_1 gmeow:versionOf ex:gmeowProject ."
