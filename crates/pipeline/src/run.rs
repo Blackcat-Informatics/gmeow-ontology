@@ -111,7 +111,10 @@ fn reconcile_canonical_target(
             written: write_artifact(root, target.path, &target.bytes)?,
         });
     }
-    if std::fs::read(root.join(target.path)).is_ok_and(|bytes| bytes == target.bytes) {
+    if matches!(
+        file_matches_bytes(&root.join(target.path), &target.bytes),
+        Ok(true)
+    ) {
         Ok(CanonicalTargetOutcome::Reproduced { written: false })
     } else {
         Ok(CanonicalTargetOutcome::Drifted)
@@ -894,8 +897,18 @@ pub fn run_full_scoped_with_progress(
                 continue;
             }
 
-            // ── Check mode: compare to the committed bytes. ──
-            let committed = match std::fs::read(root.join(path)) {
+            // ── Check mode: compare to the committed bytes. A matching file is verified
+            // through the fixed-size comparator and never loaded whole; only a file that
+            // differs is read in full, for the isomorphism test and the diagnostic. ──
+            let read = match file_matches_bytes(&root.join(path), bytes) {
+                Ok(true) => {
+                    reproduced += 1;
+                    continue;
+                }
+                Ok(false) => std::fs::read(root.join(path)),
+                Err(error) => Err(error),
+            };
+            let committed = match read {
                 Ok(c) => c,
                 Err(e) => {
                     drifted.push(path.to_string());
