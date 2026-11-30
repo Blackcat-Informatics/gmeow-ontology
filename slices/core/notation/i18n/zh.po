@@ -168,3 +168,755 @@ msgstr "记谱投影剖面「损失或参数」约束"
 msgctxt "https://blackcatinformatics.ca/gmeow/NotationProjectionProfileLossOrParameterConstraint|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A closed-world requiredness constraint: a gmeow:NotationProjectionProfile must declare at least one gmeow:representableParameter or one gmeow:declaredLoss."
 msgstr "闭世界必需性约束：gmeow:NotationProjectionProfile 必须至少声明一个 gmeow:representableParameter 或一个 gmeow:declaredLoss。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NotationProjectionProfile|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Notation Projection Profile"
+msgstr "记法投影配置"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NotationSystem|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Notation System"
+msgstr "记法系统"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NotationSystemUsage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Notation System Usage"
+msgstr "记法系统使用"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NotationUsageRole|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Notation Usage Role"
+msgstr "记法使用角色"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProjectionFunction|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Projection Function"
+msgstr "投影函数"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProjectionLoss|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Projection Loss"
+msgstr "投影损失"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SymbolicSystem|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Symbolic System"
+msgstr "符号系统"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SymbolicSystemKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Symbolic System Kind"
+msgstr "符号系统类型"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountsForParameter|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "accounts for parameter"
+msgstr "说明参数"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/declaredLoss|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "declared loss"
+msgstr "声明的损失"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasNotationProjectionProfile|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has notation projection profile"
+msgstr "具有记法投影配置"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasNotationSystem|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has notation system"
+msgstr "具有记法系统"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationRoleCipher|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "cipher"
+msgstr "密码"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationRoleCommunication|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "communication"
+msgstr "交流"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationRoleEncoding|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "encoding"
+msgstr "编码"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationRoleExpression|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "expression"
+msgstr "表达"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationRoleRepresentation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "representation"
+msgstr "表示"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationRoleShorthand|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "shorthand"
+msgstr "速记"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationRoleTranscription|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "transcription"
+msgstr "转写"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationSystemFor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "notation system for"
+msgstr "记法系统服务于"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationSystemKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "notation system kind"
+msgstr "记法系统类型"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationSystemOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "notation system of"
+msgstr "所属记法系统"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationUsageInterval|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "notation usage interval"
+msgstr "记法使用区间"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationUsageNotationSystem|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "notation usage notation system"
+msgstr "记法使用的记法系统"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationUsageRole|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "notation usage role"
+msgstr "记法使用角色"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationUsageTarget|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "notation usage target"
+msgstr "记法使用目标"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projectableExpression|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "projectable expression"
+msgstr "可投影表达式"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projectionFunction|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "projection function"
+msgstr "投影函数"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/representableParameter|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "representable parameter"
+msgstr "可表示参数"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/smuflCodepoint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "SMuFL codepoint"
+msgstr "SMuFL 码位"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/symbolicKindCommunicationConvention|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "communication convention"
+msgstr "交流惯例"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/symbolicKindCryptographic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "cryptographic"
+msgstr "密码学"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/symbolicKindEmoji|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "emoji"
+msgstr "表情符号"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/symbolicKindEncoding|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "encoding"
+msgstr "编码"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/symbolicKindGesture|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "gesture"
+msgstr "手势"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/symbolicKindMathematical|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mathematical"
+msgstr "数学"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/symbolicKindMusical|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "musical"
+msgstr "音乐"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/symbolicKindPlatformConvention|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "platform convention"
+msgstr "平台惯例"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/symbolicKindStenographic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stenographic"
+msgstr "速记法"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/symbolicKindTranscription|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "transcription"
+msgstr "转写"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/symbolicSystemKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "symbolic system kind"
+msgstr "符号系统类型"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/writingSystemAsNotation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "writing system as notation"
+msgstr "作为记法的书写系统"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/notation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Notation and Symbolic Systems Module"
+msgstr "GMEOW 记法与符号系统模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProjectionLossNoSubclassConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ProjectionLoss no-subclass constraint"
+msgstr "ProjectionLoss 禁止子类约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NotationProjectionProfile|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed descriptor schema for the lossy projection from frame-relative content to one notation system. Declares representable parameters, incurred losses, and the FnO projection function that performs the render (Principles 4, 11, 12). RETAINED under the notation graft (Principle 19), not superseded by lang:Rendering: a projection profile IS the rendering convention for a notation crossing — the reusable, per-notation-system ledger of representable parameters, declared losses, and the FnO render — and lang:Rendering holds none of that parameter-level ledger or the executable FnO binding. A concrete render of canonical content through this profile is a lang:Rendering whose lang:renderingKind is lang:renderingNotation, whose lang:renderingConvention names this profile, and whose lang:renderingPreservation carries a logic:PreservationKind judging the crossing; the profile's declared-loss ledger is the fine-grained parameter account under that coarse preservation kind. No notation-local preservation enum or display-kind ladder is minted."
+msgstr "一种封闭的描述符模式，用于将相对于参照系的内容有损地投影到某个记法系统。它声明可表示参数、所产生的损失以及执行渲染的 FnO 投影函数（原则 4、11、12）。在记法嫁接（原则 19）中予以保留，而不被 lang:Rendering 取代：投影配置就是记法跨越的渲染惯例——即按记法系统可复用的可表示参数、声明损失与 FnO 渲染的账本——而 lang:Rendering 既不含这种参数级账本，也不含可执行的 FnO 绑定。规范内容经由本配置的一次具体渲染，是一个 lang:Rendering：其 lang:renderingKind 为 lang:renderingNotation，其 lang:renderingConvention 指向本配置，其 lang:renderingPreservation 携带一个评判该跨越的 logic:PreservationKind；配置的声明损失账本是这一粗粒度保持类型之下逐参数的细粒度说明。不另建记法专属的保持枚举或显示类型阶梯。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NotationSystem|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A structured symbolic system with defined rules for representing information in a specific domain — mathematical notation, musical notation, stenography, phonetic transcription, or cryptographic encoding. A lang:SignSystem of lang:notationalKind (the notation graft, Principle 19): distinguished from a language not by a subclass ladder but by its lang:signSystemKind, which is lang:notationalKind rather than lang:naturalLanguageKind / lang:formalLanguageKind. Lacks independent generative syntax/semantics; parasitic on or encoding for an existing language or domain (Principle 9)."
+msgstr "在特定领域中以明确规则表示信息的结构化符号系统——数学记法、音乐记谱法、速记、语音转写或密码编码。它是 lang:notationalKind 的 lang:SignSystem（记法嫁接，原则 19）：它与语言的区别不在于子类阶梯，而在于其 lang:signSystemKind 为 lang:notationalKind，而非 lang:naturalLanguageKind / lang:formalLanguageKind。它缺乏独立的生成性句法和语义；依附于某种现有语言或领域，或为其编码（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NotationSystemUsage|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A reified, role- and period-scoped use of a notation system by an entity — an observation in the universal claim stack (observation-spine bridge): the gufo:Relator binding {entity} × {notation system} × {role} × {period}, mirroring names' NameUsage relator (the language side's script binding is carried by lang:Orthography). Lets a language use IPA for phonetic transcription, a musical work use Western staff notation, or a text use Morse code for encoding, each co-equally and standpoint-scoped."
+msgstr "某实体对记法系统的一种具体化、限定角色与期间的使用——通用主张栈中的一项观察（观察主干桥接）：即绑定 {实体} × {记法系统} × {角色} × {期间} 的 gufo:Relator，仿照姓名模块的 NameUsage 关系体（语言一侧的文字绑定由 lang:Orthography 承载）。它使一种语言可以用国际音标做语音转写、一部音乐作品可以用西方五线谱、一段文本可以用摩尔斯电码编码，彼此同等并受立场限定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NotationUsageRole|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The role a notation system plays in a specific usage — a value, never an Entity subclass. Open-ended: new analytical frameworks may introduce further roles without ontology modification."
+msgstr "记法系统在特定使用中所扮演的角色——是一个值，绝不是 Entity 的子类。开放式：新的分析框架可以引入更多角色而无需修改本体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProjectionFunction|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A callable operation that renders canonical frame-relative content to a notation system (Principle 12)."
+msgstr "将相对于参照系的规范内容渲染到某个记法系统的可调用操作（原则 12）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProjectionLoss|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A kind of information loss incurred when canonical content is projected to a notation system. An open value vocabulary of individuals; never subclassed (Principle 9)."
+msgstr "将规范内容投影到记法系统时产生的一种信息损失。由个体构成的开放值词汇表；绝不建立子类（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SymbolicSystem|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A system of symbols, signs, or conventions used for communication, representation, or expression. Broad umbrella covering notation systems, gesture systems, emoji conventions, platform conventions, and other non-linguistic symbol systems. Grafted onto the lang: grounding layer (Principle 19): a symbolic system IS a lang:SignSystem, distinguished by a lang:SignSystemKind through lang:signSystemKind (lang:notationalKind for structured notations, lang:gesturalKind for gesture systems, and so on) and a lang:Modality through lang:modality, rather than by a local class ladder. NOT a language by default; a standpointed claim may classify a symbolic system as a language (Principle 9)."
+msgstr "用于交流、表示或表达的符号、记号或惯例系统。这是一个宽泛的总括类别，涵盖记法系统、手势系统、表情符号惯例、平台惯例以及其他非语言符号系统。它嫁接到 lang: 基础层（原则 19）：符号系统就是 lang:SignSystem，通过 lang:signSystemKind 以某个 lang:SignSystemKind 区分（结构化记法为 lang:notationalKind，手势系统为 lang:gesturalKind，等等），并通过 lang:modality 以某个 lang:Modality 区分，而不是依靠本地类阶梯。默认不是语言；带立场的主张可以把某个符号系统归类为语言（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SymbolicSystemKind|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The domain or kind of a symbolic or notation system — a value, never an Entity subclass. The seed list is an anchor, not a fence; new domains may introduce further kinds without ontology modification."
+msgstr "符号系统或记法系统所属的领域或类型——是一个值，绝不是 Entity 的子类。初始列表是锚点而非围栏；新领域可以引入更多类型而无需修改本体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountsForParameter|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The parameter whose omission or approximation is explained by this ProjectionLoss. Used by completeness gates to ensure every parameter is representable or accounted for. Range is open in core; domain slices restrict it."
+msgstr "由该 ProjectionLoss 解释其省略或近似的参数。完整性检查用它来确保每个参数要么可表示、要么已有说明。其值域在核心中是开放的；领域切片对其加以限制。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/declaredLoss|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A loss the projecting construct incurs when it renders canonical frame-relative content (e.g. quantization to 12-EDO, dropping microtiming, dropping a live surface a print artifact cannot carry). ONE predicate for every projection: its domain is the gmeow:LossBearingProfile category, which a notation projection profile, a shipped documentation distribution, and a minted render manifest all inhabit, so a new kind of projection joins the existing ledger instead of forking a second loss vocabulary. The category is used rather than a union of those classes because OWL unionOf is not an EL construct: a union domain would push this property out of the EL profile the derived shapes are compiled from, and it would still exclude every projection the union does not name."
+msgstr "投影构造在渲染相对于参照系的规范内容时产生的一种损失（例如量化到 12-EDO、丢弃微观时值、丢弃印刷制品无法承载的交互界面）。所有投影只用这一个谓词：其定义域是 gmeow:LossBearingProfile 范畴，记法投影配置、已发布的文档分发和生成的渲染清单都属于该范畴，因此新的投影类型会加入现有账本，而不是分叉出第二套损失词汇。之所以使用该范畴而非这些类的并集，是因为 OWL 的 unionOf 不是 EL 构造：并集定义域会把该属性推出派生形状所依据编译的 EL 轮廓，而且仍会排除并集未列出的所有投影。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasNotationProjectionProfile|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Links a notation system to its GMEOW projection profile. Non-functional: a future notation system may have co-existing profiles for different consumer contexts."
+msgstr "将记法系统关联到其 GMEOW 投影配置。非函数性：未来的记法系统可以针对不同使用场景拥有并存的多个配置。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasNotationSystem|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A notation system used by a language — e.g. IPA for phonetic transcription, a stenographic system for shorthand. NON-FUNCTIONAL: a language may use many notation systems, and different standpoints may assign different notations (Principle 9)."
+msgstr "某种语言所使用的记法系统——例如用于语音转写的国际音标、用于速记的速记系统。非函数性：一种语言可以使用多个记法系统，不同立场也可以指定不同的记法（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationRoleCipher|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Using a notation to conceal or encrypt information."
+msgstr "使用记法来隐藏或加密信息。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationRoleCommunication|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Using a notation as a medium of communication between agents."
+msgstr "使用记法作为主体之间的交流媒介。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationRoleEncoding|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Using a notation to map information into a different representation or signal system."
+msgstr "使用记法将信息映射到另一种表示或信号系统。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationRoleExpression|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Using a notation for artistic, emotional, or creative expression."
+msgstr "使用记法进行艺术、情感或创造性表达。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationRoleRepresentation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Using a notation to represent domain-specific objects, relations, or structures."
+msgstr "使用记法表示特定领域的对象、关系或结构。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationRoleShorthand|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Using a notation for abbreviated or rapid recording of language or information."
+msgstr "使用记法简略或快速地记录语言或信息。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationRoleTranscription|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Using a notation to record spoken or signed language in a structured form."
+msgstr "使用记法以结构化形式记录口语或手语。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationSystemFor|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The language(s) a notation system is used for or parasitic on. NON-FUNCTIONAL: a notation may serve multiple languages (e.g. IPA), and domain-specific notations (mathematical, musical) may have no single language target."
+msgstr "记法系统所服务或所依附的语言。非函数性：一种记法可以服务多种语言（例如国际音标），而特定领域的记法（数学、音乐）可能没有单一的目标语言。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationSystemKind|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The kind(s) of a notation system (gmeow:SymbolicSystemKind values). Subproperty of symbolicSystemKind for convenience; non-functional."
+msgstr "记法系统的类型（gmeow:SymbolicSystemKind 的值）。为方便起见作为 symbolicSystemKind 的下位属性；非函数性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationSystemOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The notation system that this projection profile describes. Functional: one notation system per projection profile."
+msgstr "本投影配置所描述的记法系统。函数性：每个投影配置对应一个记法系统。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationUsageInterval|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The time interval over which the notation usage is asserted to hold. Functional per relator: one interval per NotationSystemUsage."
+msgstr "记法使用被断言成立的时间区间。每个关系体是函数性的：每个 NotationSystemUsage 只有一个区间。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationUsageNotationSystem|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The notation system being used. Functional per relator: one notation system per NotationSystemUsage."
+msgstr "被使用的记法系统。每个关系体是函数性的：每个 NotationSystemUsage 只有一个记法系统。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationUsageRole|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The role the notation plays in this usage — transcription, encoding, representation, communication, expression, shorthand, cipher. Functional per relator: one role per NotationSystemUsage."
+msgstr "记法在本次使用中扮演的角色——转写、编码、表示、交流、表达、速记、密码。每个关系体是函数性的：每个 NotationSystemUsage 只有一个角色。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationUsageTarget|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The entity that uses the notation system — a language, lexical form, expression, work, or information object. Functional per relator: one target per NotationSystemUsage."
+msgstr "使用该记法系统的实体——语言、词汇形式、表达式、作品或信息对象。每个关系体是函数性的：每个 NotationSystemUsage 只有一个目标。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projectableExpression|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A solver-bound input property: the entity being projected through a NotationProjectionProfile. Used by FnO projection functions to declare their input type; not asserted as canonical data (Principle 12). Range is open in core; domain slices restrict it."
+msgstr "一种绑定求解器的输入属性：经由 NotationProjectionProfile 投影的实体。FnO 投影函数用它声明输入类型；不作为规范数据断言（原则 12）。其值域在核心中是开放的；领域切片对其加以限制。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projectionFunction|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An FnO function reference that renders canonical content to this notation system (Principle 12)."
+msgstr "将规范内容渲染到该记法系统的 FnO 函数引用（原则 12）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/representableParameter|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A parameter the projecting construct carries without loss (e.g. pitch in a 12-EDO-aware staff notation, or a live query surface a rendered site keeps). The exact complement of gmeow:declaredLoss and so carried by the same gmeow:LossBearingProfile domain: whatever may declare a loss must be able to declare what it does keep, or the completeness pairing has only one half. Range is kept open in the core framework; domain-specific slices restrict it to their parameter vocabularies."
+msgstr "投影构造无损承载的参数（例如支持 12-EDO 的五线谱记法中的音高，或渲染后的网站所保留的交互查询界面）。它是 gmeow:declaredLoss 的精确补集，因此由同一个 gmeow:LossBearingProfile 定义域承载：凡能声明损失者，也必须能声明其保留了什么，否则完整性配对只有一半。其值域在核心框架中保持开放；特定领域的切片将其限制为各自的参数词汇。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/smuflCodepoint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A Unicode codepoint reference in the Standard Music Font Layout (SMuFL) specification that identifies a glyph used by this notation system. Multiple codepoints may be asserted as multiple triples."
+msgstr "对 Standard Music Font Layout（SMuFL）规范中某个 Unicode 码位的引用，用于标识该记法系统所使用的字形。多个码位可以通过多个三元组断言。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/symbolicKindCommunicationConvention|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A broad social or cultural convention for communication that does not rise to the level of a full language or notation system."
+msgstr "一种宽泛的社会或文化交流惯例，尚未达到完整语言或记法系统的程度。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/symbolicKindCryptographic|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A transform scheme for concealing or securing information through encryption or encoding."
+msgstr "通过加密或编码来隐藏或保护信息的变换方案。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/symbolicKindEmoji|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A convention-based system of pictographic symbols used in digital communication."
+msgstr "在数字交流中使用的、基于惯例的象形符号系统。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/symbolicKindEncoding|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A scheme for mapping information from one representation to another."
+msgstr "将信息从一种表示映射到另一种表示的方案。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/symbolicKindGesture|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A system of physical gestures or movements used for communication or expression."
+msgstr "用于交流或表达的身体手势或动作系统。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/symbolicKindMathematical|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A notation system for representing mathematical objects, relations, and proofs."
+msgstr "用于表示数学对象、关系和证明的记法系统。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/symbolicKindMusical|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A notation system for representing musical structure, performance, or sound."
+msgstr "用于表示音乐结构、演奏或声音的记法系统。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/symbolicKindPlatformConvention|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A symbol or communication convention specific to a platform, community, or digital environment."
+msgstr "特定于某个平台、社区或数字环境的符号或交流惯例。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/symbolicKindStenographic|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A shorthand notation system for rapid recording of spoken language."
+msgstr "用于快速记录口语的速记记法系统。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/symbolicKindTranscription|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A notation system for recording spoken or signed language in a structured visual form."
+msgstr "以结构化视觉形式记录口语或手语的记法系统。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/symbolicSystemKind|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The kind(s) of a symbolic system (gmeow:SymbolicSystemKind values). Non-functional — a system may serve multiple domains simultaneously."
+msgstr "符号系统的类型（gmeow:SymbolicSystemKind 的值）。非函数性——一个系统可以同时服务于多个领域。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/writingSystemAsNotation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "When a writing system is also a notation system — e.g. Braille as a tactile notation, or a bespoke conlang script that doubles as a featural notation. NON-FUNCTIONAL: a writing system may be classified as a notation by some standpoints and not by others (Principle 9)."
+msgstr "当书写系统同时也是记法系统时——例如作为触觉记法的盲文，或兼作特征记法的定制人造语言文字。非函数性：书写系统可能被某些立场归类为记法，而不被另一些立场如此归类（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/notation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Notation and Symbolic Systems Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "GMEOW 记法与符号系统模块——GMEOW 超级词汇表的类、属性和个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProjectionLossNoSubclassConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: gmeow:ProjectionLoss is a value vocabulary and must not be subclassed (Principle 9)."
+msgstr "闭世界完整性约束：gmeow:ProjectionLoss 是值词汇表，不得建立子类（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NotationProjectionProfile|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare, per notation system, exactly which canonical parameters its surface form can carry and which it drops — the explicit ledger that makes a notation's lossiness queryable rather than implicit (every notation is a lossy render, never the canonical object)."
+msgstr "用于按记法系统声明其表层形式究竟能承载哪些规范参数、会丢弃哪些——这份明确的账本使记法的有损性可被查询而非隐含（每种记法都是有损渲染，从不是规范对象本身）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NotationSystem|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a structured, rule-governed symbol system that renders content of an existing language or domain into a surface form — IPA, Western staff notation, Morse, a stenographic system — every one of which is a lossy projection of underlying frame-relative content."
+msgstr "用于一种结构化、受规则约束的符号系统，它把现有语言或领域的内容渲染为表层形式——国际音标、西方五线谱、摩尔斯电码、速记系统——每一种都是底层相对于参照系内容的有损投影。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NotationSystemUsage|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a notation system's use by an entity must be first-class — carrying role, period, standpoint, or confidence — so a language using IPA, a work using staff notation, and a text using Morse coexist co-equally without any one being privileged (the reify-on-demand half of the flat hasNotationSystem)."
+msgstr "用于某实体对记法系统的使用必须成为一等要素——携带角色、期间、立场或置信度——的情形，使使用国际音标的语言、使用五线谱的作品和使用摩尔斯电码的文本同等并存，没有任何一方享有特权（即扁平 hasNotationSystem 按需具体化的那一半）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NotationUsageRole|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the value vocabulary for the function a notation serves in a particular use — transcription, encoding, representation, communication, expression, shorthand, cipher — referenced from a NotationSystemUsage via gmeow:notationUsageRole."
+msgstr "用作记法在特定使用中所承担功能的值词汇表——转写、编码、表示、交流、表达、速记、密码——由 NotationSystemUsage 通过 gmeow:notationUsageRole 引用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProjectionFunction|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to type the executable FnO function that performs a notation render — the solver-layer object a projection profile points at to actually turn canonical content into a surface form."
+msgstr "用于为执行记法渲染的可执行 FnO 函数指定类型——投影配置所指向的求解器层对象，由它真正把规范内容转换为表层形式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProjectionLoss|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the value vocabulary for naming a specific kind of loss a notation incurs — quantization to 12-EDO, dropped microtiming, collapsed standpoint — so the lossiness of a projection profile is enumerable and gate-checkable."
+msgstr "用作命名记法所产生特定损失类型的值词汇表——量化到 12-EDO、丢弃微观时值、立场被合并——使投影配置的有损性可枚举、可由检查验证。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SymbolicSystem|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the broad umbrella for any convention-bearing symbol system that is not itself a language — gesture systems, emoji conventions, platform conventions, and the parent domain when a fact ranges over symbol systems generally rather than the narrower structured-notation subkind."
+msgstr "用作任何承载惯例、但本身不是语言的符号系统的宽泛总括——手势系统、表情符号惯例、平台惯例——并在某个事实泛指符号系统、而非较窄的结构化记法子类型时用作父领域。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SymbolicSystemKind|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the value vocabulary for the domain axis of a symbol system — mathematical, musical, stenographic, cryptographic, emoji, gesture, and so on — referenced from a system via gmeow:symbolicSystemKind."
+msgstr "用作符号系统领域轴的值词汇表——数学、音乐、速记、密码、表情符号、手势等——由系统通过 gmeow:symbolicSystemKind 引用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountsForParameter|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on a gmeow:ProjectionLoss to name the canonical parameter it omits or approximates — the link that lets the completeness gate pair every dropped parameter with an explicit loss."
+msgstr "用在 gmeow:ProjectionLoss 上，指明其省略或近似的规范参数——借助这一链接，完整性检查可以把每个被丢弃的参数与一项明确的损失配对。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/declaredLoss|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on a projection profile to declare a kind of information the notation drops or approximates when rendering canonical content — the explicit ledger entry that makes the projection's lossiness queryable rather than silent."
+msgstr "用在投影配置上，声明记法在渲染规范内容时丢弃或近似的一类信息——这一明确的账本条目使投影的有损性可被查询，而非悄无声息。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasNotationProjectionProfile|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use from a notation system to reach its projection profile(s) — the notation-rooted inverse of gmeow:notationSystemOf, natural when traversing from the surface form to its loss ledger."
+msgstr "用于从记法系统到达其投影配置——即以记法为起点的 gmeow:notationSystemOf 逆向，从表层形式遍历到其损失账本时很自然。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasNotationSystem|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the flat shortcut linking a language to a notation system it uses, when no role, period, standpoint, or confidence needs to be first-class — the unscoped half of the flat-first/reify-on-demand pair."
+msgstr "用作把语言关联到其所用记法系统的扁平快捷属性，适用于无需把角色、期间、立场或置信度作为一等要素的情形——即“扁平优先、按需具体化”这对组合中不加限定的那一半。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationSystemFor|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record which language(s) a notation system encodes or is parasitic on — the notation-rooted inverse direction, natural when describing the notation rather than the language."
+msgstr "用于记录记法系统所编码或所依附的语言——即以记法为起点的逆向，描述记法而非语言时很自然。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationSystemKind|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to tag a thing already typed gmeow:NotationSystem with its domain kind(s) — the narrower, intent-revealing form of gmeow:symbolicSystemKind for the structured-notation subkind."
+msgstr "用于为已类型化为 gmeow:NotationSystem 的事物标注其领域类型——这是 gmeow:symbolicSystemKind 针对结构化记法子类型的更窄、意图更明确的形式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationSystemOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single notation system a gmeow:NotationProjectionProfile describes — the anchor that ties a loss/parameter ledger to the concrete surface form it characterizes."
+msgstr "用于指明 gmeow:NotationProjectionProfile 所描述的唯一记法系统——把损失与参数账本系到其所刻画的具体表层形式上的锚点。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationUsageInterval|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use inside a gmeow:NotationSystemUsage relator to scope the single period over which the notation usage is asserted to hold — the temporal frame of this observation."
+msgstr "用在 gmeow:NotationSystemUsage 关系体内，限定记法使用被断言成立的唯一期间——即这次观察的时间框架。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationUsageNotationSystem|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use inside a gmeow:NotationSystemUsage relator to name the single notation system being used in this scoped, standpointed binding."
+msgstr "用在 gmeow:NotationSystemUsage 关系体内，指明在这一受限定、带立场的绑定中所使用的唯一记法系统。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationUsageRole|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use inside a gmeow:NotationSystemUsage relator to name the single function the notation serves here — transcription, encoding, cipher, and so on — drawn from gmeow:NotationUsageRole."
+msgstr "用在 gmeow:NotationSystemUsage 关系体内，指明记法在此承担的唯一功能——转写、编码、密码等——取自 gmeow:NotationUsageRole。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationUsageTarget|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use inside a gmeow:NotationSystemUsage relator to name the single entity doing the using — the observed feature of this notation observation, subsumed under gmeow:observedFeature."
+msgstr "用在 gmeow:NotationSystemUsage 关系体内，指明进行使用的唯一实体——即这次记法观察的被观察特征，归入 gmeow:observedFeature。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projectableExpression|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on a projection profile to declare the type of canonical entity the FnO projection function takes as input — the solver-bound hook that names what gets rendered, without asserting the input as stored data."
+msgstr "用在投影配置上，声明 FnO 投影函数接受为输入的规范实体类型——这是绑定求解器的挂钩，指明被渲染的对象，而不把输入断言为存储数据。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projectionFunction|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on a projection profile to bind the FnO function that actually performs the render from canonical content to this notation's surface form — the executable hook the solver layer invokes (P12)."
+msgstr "用在投影配置上，绑定真正把规范内容渲染为该记法表层形式的 FnO 函数——即求解器层调用的可执行挂钩（P12）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/representableParameter|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on a projection profile to enumerate a canonical parameter the notation carries faithfully — pitch, duration, dynamics — so the completeness gate can confirm every parameter is either represented here or accounted for as a loss."
+msgstr "用在投影配置上，列举记法忠实承载的规范参数——音高、时值、力度——使完整性检查能够确认每个参数要么在此得到表示，要么作为损失得到说明。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/smuflCodepoint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the SMuFL Unicode codepoint(s) for glyphs a music notation system uses, so a renderer can map canonical content to concrete font glyphs; assert several as several triples."
+msgstr "用于记录音乐记谱系统所用字形的 SMuFL Unicode 码位，使渲染器能够把规范内容映射到具体的字体字形；多个码位以多个三元组断言。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/symbolicSystemKind|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to tag a symbolic system with the domain(s) it serves — mathematical, musical, stenographic, emoji, gesture — asserting as many as apply, since one system may span several."
+msgstr "用于为符号系统标注其服务的领域——数学、音乐、速记、表情符号、手势——适用多少就断言多少，因为一个系统可能横跨多个领域。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/writingSystemAsNotation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bridge a writing system to its notation-system facet when a script doubles as a notation — Braille as a tactile notation, a featural conlang script — so both classifications are recorded without identity clash."
+msgstr "用于在某种文字兼作记法时，把书写系统桥接到其记法系统侧面——例如作为触觉记法的盲文、特征式人造语言文字——使两种分类都得到记录而不产生身份冲突。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NotationProjectionProfile|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it as the rendered output itself or as canonical data; the profile DESCRIBES the projection (its representable parameters, declared losses, and FnO function), it does not hold the projected surface form."
+msgstr "不要把它用作渲染输出本身或规范数据；配置描述的是投影（其可表示参数、声明损失和 FnO 函数），并不承载投影后的表层形式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NotationSystem|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for a system with independent generative syntax and semantics (that is gmeow:Language — a natural, formal, or programming language, per lang:signSystemKind) and for loose conventions that do not rise to a defined notation; reserve the projection-profile machinery for declaring the losses, not this bare type."
+msgstr "不要用于具有独立生成性句法和语义的系统（那是 gmeow:Language——自然语言、形式语言或编程语言，依 lang:signSystemKind 区分），也不要用于未达到明确记法程度的松散惯例；声明损失应使用投影配置机制，而不是这个裸类型。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NotationSystemUsage|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid when a plain unscoped link suffices (use the flat gmeow:hasNotationSystem) and avoid stuffing the canonical content itself into the relator; the usage records THAT a notation is used, not the rendered surface form, which is a separate lossy projection."
+msgstr "当一条不加限定的普通链接已足够时不要使用（应使用扁平的 gmeow:hasNotationSystem），也不要把规范内容本身塞进关系体；使用记录的是“使用了某种记法”这一事实，而非渲染出的表层形式——后者是另一项有损投影。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NotationUsageRole|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting per-role subclasses (roles are individuals) and avoid using a role to record the system's domain kind — that is gmeow:SymbolicSystemKind, an orthogonal axis (the same notation may play different roles in different usages)."
+msgstr "不要按角色建立子类（角色是个体），也不要用角色记录系统的领域类型——那是 gmeow:SymbolicSystemKind，一条正交的轴（同一记法在不同使用中可以扮演不同角色）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProjectionFunction|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting the function's output as canonical data and avoid hand-encoding the render math in the ontology; the function is a solver-layer reference (P12), declared here, executed there."
+msgstr "不要把函数的输出断言为规范数据，也不要在本体中手工编码渲染运算；该函数是求解器层的引用（P12），在此声明、在彼处执行。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProjectionLoss|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting per-loss subclasses (losses are individuals) and avoid using a loss to record a parameter the notation DOES carry — that is gmeow:representableParameter, its complement."
+msgstr "不要按损失建立子类（损失是个体），也不要用损失记录记法确实承载的参数——那是其补集 gmeow:representableParameter。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SymbolicSystem|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for a natural, formal, or programming language (use gmeow:Language, distinguished by lang:signSystemKind) and avoid asserting bare gmeow:SymbolicSystem when the structured gmeow:NotationSystem subkind applies; never silently treat the system as a language — that is a standpointed claim, not a default."
+msgstr "不要用于自然语言、形式语言或编程语言（应使用以 lang:signSystemKind 区分的 gmeow:Language），在结构化子类型 gmeow:NotationSystem 适用时也不要断言裸的 gmeow:SymbolicSystem；绝不能悄然把该系统当作语言——那是带立场的主张，而非默认值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SymbolicSystemKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting per-kind subclasses (kinds are individuals on an open vocabulary) and avoid using a kind to record the role a notation plays in a particular use — that is gmeow:NotationUsageRole, a distinct axis."
+msgstr "不要按类型建立子类（类型是开放词汇表中的个体），也不要用类型记录记法在特定使用中扮演的角色——那是 gmeow:NotationUsageRole，一条独立的轴。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountsForParameter|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for a parameter the notation represents (that is gmeow:representableParameter) and avoid leaving a declared loss without an accounted parameter, which defeats the gate."
+msgstr "不要用于记法能够表示的参数（那是 gmeow:representableParameter），也不要让声明的损失缺少所说明的参数，否则会使检查失效。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/declaredLoss|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for a parameter the notation carries faithfully (that is gmeow:representableParameter) and avoid declaring a loss without pointing its gmeow:accountsForParameter at the parameter it omits."
+msgstr "不要用于记法忠实承载的参数（那是 gmeow:representableParameter），也不要在声明损失时不把其 gmeow:accountsForParameter 指向所省略的参数。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasNotationProjectionProfile|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it directly when gmeow:notationSystemOf is the natural direction (assert that and read this as its inverse) and avoid assuming a single profile — different consumer contexts may carry co-existing profiles."
+msgstr "当 gmeow:notationSystemOf 是自然方向时不要直接断言它（应断言前者并把本属性读作其逆向），也不要假定只有一个配置——不同使用场景可能携带并存的配置。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasNotationSystem|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid when the use must carry a role, period, or competing standpoints; promote to a gmeow:NotationSystemUsage relator there. Avoid making it functional — a language legitimately uses many notations."
+msgstr "当使用需要携带角色、期间或相互竞争的立场时不要使用；此时应提升为 gmeow:NotationSystemUsage 关系体。不要把它设为函数性——一种语言合理地使用多种记法。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationSystemFor|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for domain-specific notations (mathematical, musical) that have no single language target — leave it unasserted there — and avoid making it functional, since one notation may serve many languages."
+msgstr "不要用于没有单一目标语言的特定领域记法（数学、音乐）——这种情况下不予断言——也不要把它设为函数性，因为一种记法可以服务多种语言。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationSystemKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid on a plain gmeow:SymbolicSystem that is not a notation system (use gmeow:symbolicSystemKind there) and avoid treating it as functional; multiple domains are stated as multiple values."
+msgstr "不要用在不是记法系统的普通 gmeow:SymbolicSystem 上（此时应使用 gmeow:symbolicSystemKind），也不要把它当作函数性属性；多个领域以多个值陈述。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationSystemOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting more than one notation system per profile (it is functional — a different system needs its own profile) and avoid pointing it at the canonical content being projected."
+msgstr "不要为一个配置断言多个记法系统（它是函数性的——另一个系统需要自己的配置），也不要把它指向被投影的规范内容。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationUsageInterval|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting more than one interval per relator (it is functional — a changed period is a new usage) and avoid putting raw dates here; point at a gmeow:TimeInterval."
+msgstr "不要为一个关系体断言多个区间（它是函数性的——期间改变即为新的使用），也不要在此放入原始日期；应指向 gmeow:TimeInterval。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationUsageNotationSystem|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting more than one notation system per relator (it is functional — a second notation means a second usage) and avoid using it outside a NotationSystemUsage relator."
+msgstr "不要为一个关系体断言多个记法系统（它是函数性的——第二种记法意味着第二次使用），也不要在 NotationSystemUsage 关系体之外使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationUsageRole|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting more than one role per relator (it is functional — distinct roles are distinct usages) and avoid confusing the role with the system's domain kind (gmeow:notationSystemKind)."
+msgstr "不要为一个关系体断言多个角色（它是函数性的——不同角色就是不同的使用），也不要把角色与系统的领域类型（gmeow:notationSystemKind）混淆。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationUsageTarget|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting more than one target per relator (it is functional — mint a second usage instead) and avoid using it outside a NotationSystemUsage; for the unscoped language case use the flat gmeow:hasNotationSystem."
+msgstr "不要为一个关系体断言多个目标（它是函数性的——应另建第二次使用），也不要在 NotationSystemUsage 之外使用；对于不加限定的语言情形，应使用扁平的 gmeow:hasNotationSystem。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projectableExpression|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it as canonical content (it is a solver-layer input declaration, P12) and avoid confusing it with the parameters a profile represents or loses; this names the whole projected expression, not its parameters."
+msgstr "不要把它断言为规范内容（它是求解器层的输入声明，P12），也不要把它与配置所表示或丢失的参数混淆；它指的是被投影的整个表达式，而不是其参数。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projectionFunction|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid encoding the render logic in the ontology or treating the function's output as canonical data; this property references a solver-layer function, it does not execute or store its result."
+msgstr "不要在本体中编码渲染逻辑，也不要把函数输出当作规范数据；该属性引用的是求解器层函数，既不执行它，也不存储其结果。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/representableParameter|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for a parameter the notation drops or approximates (that is gmeow:declaredLoss with gmeow:accountsForParameter) and avoid leaving a known parameter neither represented nor accounted-for — the gate flags that gap."
+msgstr "不要用于记法丢弃或近似的参数（那是带 gmeow:accountsForParameter 的 gmeow:declaredLoss），也不要让已知参数既未表示也未说明——检查会标记这一缺口。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/smuflCodepoint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for non-SMuFL or non-musical glyph references and avoid treating a single triple as exhaustive — a notation system carries many codepoints, one per glyph."
+msgstr "不要用于非 SMuFL 或非音乐的字形引用，也不要把单个三元组视为完整——一个记法系统携带许多码位，每个字形一个。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/symbolicSystemKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for the role a notation plays in a particular use (that is gmeow:notationUsageRole) and avoid making it functional; a system serving multiple domains states multiple kinds rather than collapsing them."
+msgstr "不要用于记法在特定使用中扮演的角色（那是 gmeow:notationUsageRole），也不要把它设为函数性；服务多个领域的系统应陈述多个类型，而不是将其合并。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/writingSystemAsNotation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it as a global fact when only some standpoints treat the script as a notation; route the contested classification through the standpoint layer, and never make it functional."
+msgstr "当只有部分立场把该文字视为记法时，不要把它断言为全局事实；应让有争议的分类经由立场层处理，并且绝不把它设为函数性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NotationProjectionProfile|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one profile per notation system, name the system with gmeow:notationSystemOf, enumerate gmeow:representableParameter and gmeow:declaredLoss so the completeness gate sees every parameter as represented or accounted-for, and bind the render via gmeow:projectionFunction. To record a concrete render, author a lang:Rendering that points at this profile through lang:renderingConvention, fixes lang:renderingKind lang:renderingNotation, names the produced surface through lang:renderingForm, and carries a logic:PreservationKind through lang:renderingPreservation — reusing the shared lang: rendering facets rather than a notation-local ladder."
+msgstr "每个记法系统创建一个配置，用 gmeow:notationSystemOf 指明该系统，列举 gmeow:representableParameter 和 gmeow:declaredLoss，使完整性检查看到每个参数都已表示或已说明，并通过 gmeow:projectionFunction 绑定渲染。要记录一次具体渲染，应编写一个 lang:Rendering：通过 lang:renderingConvention 指向本配置，把 lang:renderingKind 固定为 lang:renderingNotation，通过 lang:renderingForm 指明生成的表层形式，并通过 lang:renderingPreservation 携带一个 logic:PreservationKind——复用共享的 lang: 渲染侧面，而不是记法专属的阶梯。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NotationSystem|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the system as NotationSystem, tag its domain with gmeow:notationSystemKind, link the language or domain it serves via gmeow:notationSystemFor, and attach a gmeow:NotationProjectionProfile to declare what the surface form represents and loses."
+msgstr "将系统类型化为 NotationSystem，用 gmeow:notationSystemKind 标注其领域，通过 gmeow:notationSystemFor 关联其服务的语言或领域，并附加一个 gmeow:NotationProjectionProfile 以声明表层形式表示了什么、丢失了什么。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NotationSystemUsage|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the relator and fill its four functional roles — gmeow:notationUsageTarget, gmeow:notationUsageNotationSystem, gmeow:notationUsageRole, gmeow:notationUsageInterval — then attach standpoint and confidence from the observation spine; pairs with gmeow:hasNotationSystem as the flat shortcut."
+msgstr "创建该关系体并填写其四个函数性角色——gmeow:notationUsageTarget、gmeow:notationUsageNotationSystem、gmeow:notationUsageRole、gmeow:notationUsageInterval——然后从观察主干附加立场和置信度；它与作为扁平快捷属性的 gmeow:hasNotationSystem 配对。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NotationUsageRole|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference a seeded role individual from a gmeow:NotationSystemUsage via gmeow:notationUsageRole; add new individuals, not subclasses, when an analytical frame needs a finer role."
+msgstr "由 gmeow:NotationSystemUsage 通过 gmeow:notationUsageRole 引用一个预置的角色个体；当分析框架需要更细的角色时，应新增个体而非子类。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProjectionFunction|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the function as ProjectionFunction (a logic:Callable), reference it from a profile via gmeow:projectionFunction, and declare its input through gmeow:projectableExpression; the solver supplies the implementation."
+msgstr "将该函数类型化为 ProjectionFunction（一个 logic:Callable），由配置通过 gmeow:projectionFunction 引用，并通过 gmeow:projectableExpression 声明其输入；实现由求解器提供。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProjectionLoss|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint each loss as an individual, attach it to a profile via gmeow:declaredLoss, and point gmeow:accountsForParameter at the canonical parameter it omits or approximates so the completeness gate can reconcile it."
+msgstr "把每项损失创建为个体，通过 gmeow:declaredLoss 附加到配置上，并把 gmeow:accountsForParameter 指向其省略或近似的规范参数，使完整性检查能够加以核对。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SymbolicSystem|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the system as SymbolicSystem (or the NotationSystem subkind), tag its domain with gmeow:symbolicSystemKind, and route any language-classification through the standpoint layer rather than asserting it globally."
+msgstr "将系统类型化为 SymbolicSystem（或其子类型 NotationSystem），用 gmeow:symbolicSystemKind 标注其领域，并让任何“归类为语言”的判断经由立场层处理，而不是全局断言。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SymbolicSystemKind|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference a seeded kind individual from a system via gmeow:symbolicSystemKind (or gmeow:notationSystemKind); add new individuals, not subclasses, when a domain needs a finer kind."
+msgstr "由系统通过 gmeow:symbolicSystemKind（或 gmeow:notationSystemKind）引用一个预置的类型个体；当某个领域需要更细的类型时，应新增个体而非子类。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountsForParameter|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point each gmeow:ProjectionLoss at the parameter it explains via gmeow:accountsForParameter; domain slices restrict its open range to their parameter vocabulary."
+msgstr "通过 gmeow:accountsForParameter 把每个 gmeow:ProjectionLoss 指向它所解释的参数；领域切片把其开放值域限制为各自的参数词汇。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/declaredLoss|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach each gmeow:ProjectionLoss to the profile via gmeow:declaredLoss and link the loss to the omitted parameter with gmeow:accountsForParameter so the completeness gate can reconcile it."
+msgstr "通过 gmeow:declaredLoss 把每个 gmeow:ProjectionLoss 附加到配置上，并用 gmeow:accountsForParameter 把该损失关联到被省略的参数，使完整性检查能够加以核对。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasNotationProjectionProfile|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Prefer asserting gmeow:notationSystemOf on the profile and reading gmeow:hasNotationProjectionProfile as its inverse; reach for it explicitly only in notation-rooted traversals."
+msgstr "优先在配置上断言 gmeow:notationSystemOf，并把 gmeow:hasNotationProjectionProfile 读作其逆向；仅在以记法为起点的遍历中才显式使用它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasNotationSystem|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert language gmeow:hasNotationSystem notation for the simple case; when the binding needs scoping, mint a gmeow:NotationSystemUsage instead and read this flat link as its projection (gmeow:pairsWith)."
+msgstr "简单情形下断言“语言 gmeow:hasNotationSystem 记法”；当绑定需要限定时，应改为创建 gmeow:NotationSystemUsage，并把这条扁平链接读作它的投影（gmeow:pairsWith）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationSystemFor|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert notation gmeow:notationSystemFor language; this is the language-targeted complement of gmeow:hasNotationSystem, used when the notation is the natural subject of the statement."
+msgstr "断言“记法 gmeow:notationSystemFor 语言”；这是 gmeow:hasNotationSystem 以语言为目标的补充形式，用于记法是陈述的自然主语的情形。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationSystemKind|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the notation system at one or more seeded gmeow:SymbolicSystemKind individuals; the generic gmeow:symbolicSystemKind follows by inheritance for consumers that query the broader axis."
+msgstr "把记法系统指向一个或多个预置的 gmeow:SymbolicSystemKind 个体；对于查询更宽泛轴的使用方，通用的 gmeow:symbolicSystemKind 通过继承得出。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationSystemOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:notationSystemOf on each profile; read the reverse direction through its inverse gmeow:hasNotationProjectionProfile when starting from the notation system."
+msgstr "在每个配置上恰好设置一个 gmeow:notationSystemOf；从记法系统出发时，通过其逆属性 gmeow:hasNotationProjectionProfile 读取反方向。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationUsageInterval|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:notationUsageInterval on each usage relator, pointing at a gmeow:TimeInterval, alongside the target, notation-system, and role roles."
+msgstr "在每个使用关系体上恰好设置一个 gmeow:notationUsageInterval，指向 gmeow:TimeInterval，与目标、记法系统和角色这几个角色并列。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationUsageNotationSystem|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:notationUsageNotationSystem on each usage relator, pointing at the gmeow:NotationSystem, alongside the target, role, and interval roles."
+msgstr "在每个使用关系体上恰好设置一个 gmeow:notationUsageNotationSystem，指向 gmeow:NotationSystem，与目标、角色和区间这几个角色并列。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationUsageRole|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:notationUsageRole on each usage relator, pointing at a seeded gmeow:NotationUsageRole individual, alongside the target, notation-system, and interval roles."
+msgstr "在每个使用关系体上恰好设置一个 gmeow:notationUsageRole，指向一个预置的 gmeow:NotationUsageRole 个体，与目标、记法系统和区间这几个角色并列。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationUsageTarget|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:notationUsageTarget on each usage relator alongside its notation-system, role, and interval roles; the observation spine reads it as the observed feature."
+msgstr "在每个使用关系体上恰好设置一个 gmeow:notationUsageTarget，与其记法系统、角色和区间这几个角色并列；观察主干将其读作被观察特征。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projectableExpression|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the input type on the profile via gmeow:projectableExpression so the gmeow:projectionFunction knows what it consumes; domain slices restrict its open range to their expression types."
+msgstr "通过 gmeow:projectableExpression 在配置上声明输入类型，使 gmeow:projectionFunction 知道它消费什么；领域切片把其开放值域限制为各自的表达式类型。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projectionFunction|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the profile at a gmeow:ProjectionFunction via gmeow:projectionFunction and declare the function's input through gmeow:projectableExpression; the solver supplies the implementation."
+msgstr "通过 gmeow:projectionFunction 把配置指向一个 gmeow:ProjectionFunction，并通过 gmeow:projectableExpression 声明函数的输入；实现由求解器提供。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/representableParameter|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "List each losslessly-carried parameter on the profile via gmeow:representableParameter; domain slices restrict its open range to their own parameter vocabulary."
+msgstr "通过 gmeow:representableParameter 在配置上列出每个无损承载的参数；领域切片把其开放值域限制为各自的参数词汇。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/smuflCodepoint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach each SMuFL codepoint string (e.g. \"U+E050\") to the gmeow:NotationSystem via gmeow:smuflCodepoint; repeat the triple for each glyph the system uses."
+msgstr "通过 gmeow:smuflCodepoint 把每个 SMuFL 码位字符串（例如“U+E050”）附加到 gmeow:NotationSystem 上；系统使用的每个字形各重复一个三元组。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/symbolicSystemKind|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the system at one or more seeded gmeow:SymbolicSystemKind individuals; for a system already typed gmeow:NotationSystem prefer the gmeow:notationSystemKind subproperty so the narrower domain is explicit."
+msgstr "把系统指向一个或多个预置的 gmeow:SymbolicSystemKind 个体；对已类型化为 gmeow:NotationSystem 的系统，优先使用下位属性 gmeow:notationSystemKind，使较窄的领域更加明确。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/writingSystemAsNotation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Link the lang:Script to the gmeow:NotationSystem it doubles as; keep any disputed classification standpoint-scoped per Principle 9 rather than baking it into the core graph."
+msgstr "把 lang:Script 关联到它兼作的 gmeow:NotationSystem；依照原则 9，让任何有争议的分类保持立场限定，而不是固化到核心图中。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NotationProjectionProfile|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:staffProfile a gmeow:NotationProjectionProfile ; gmeow:notationSystemOf ex:westernStaff ; gmeow:declaredLoss ex:lossMicrotiming ."
+msgstr "ex:staffProfile a gmeow:NotationProjectionProfile ; gmeow:notationSystemOf ex:westernStaff ; gmeow:declaredLoss ex:lossMicrotiming ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NotationSystem|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ipa a gmeow:NotationSystem ; gmeow:notationSystemKind gmeow:symbolicKindTranscription ."
+msgstr "ex:ipa a gmeow:NotationSystem ; gmeow:notationSystemKind gmeow:symbolicKindTranscription ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NotationSystemUsage|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:u a gmeow:NotationSystemUsage ; gmeow:notationUsageTarget ex:english ; gmeow:notationUsageNotationSystem ex:ipa ; gmeow:notationUsageRole gmeow:notationRoleTranscription ; gmeow:notationUsageInterval ex:since1888 ."
+msgstr "ex:u a gmeow:NotationSystemUsage ; gmeow:notationUsageTarget ex:english ; gmeow:notationUsageNotationSystem ex:ipa ; gmeow:notationUsageRole gmeow:notationRoleTranscription ; gmeow:notationUsageInterval ex:since1888 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NotationUsageRole|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:u gmeow:notationUsageRole gmeow:notationRoleEncoding ."
+msgstr "ex:u gmeow:notationUsageRole gmeow:notationRoleEncoding ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProjectionFunction|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:renderStaff a gmeow:ProjectionFunction ."
+msgstr "ex:renderStaff a gmeow:ProjectionFunction ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProjectionLoss|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lossMicrotiming a gmeow:ProjectionLoss ; gmeow:accountsForParameter ex:microtiming ."
+msgstr "ex:lossMicrotiming a gmeow:ProjectionLoss ; gmeow:accountsForParameter ex:microtiming ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SymbolicSystem|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:morse a gmeow:SymbolicSystem ; gmeow:symbolicSystemKind gmeow:symbolicKindEncoding ."
+msgstr "ex:morse a gmeow:SymbolicSystem ; gmeow:symbolicSystemKind gmeow:symbolicKindEncoding ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SymbolicSystemKind|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:abc a gmeow:SymbolicSystem ; gmeow:symbolicSystemKind gmeow:symbolicKindMusical ."
+msgstr "ex:abc a gmeow:SymbolicSystem ; gmeow:symbolicSystemKind gmeow:symbolicKindMusical ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountsForParameter|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lossMicrotiming gmeow:accountsForParameter ex:microtiming ."
+msgstr "ex:lossMicrotiming gmeow:accountsForParameter ex:microtiming ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/declaredLoss|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:staffProfile gmeow:declaredLoss ex:lossMicrotiming ."
+msgstr "ex:staffProfile gmeow:declaredLoss ex:lossMicrotiming ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasNotationProjectionProfile|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:westernStaff gmeow:hasNotationProjectionProfile ex:staffProfile ."
+msgstr "ex:westernStaff gmeow:hasNotationProjectionProfile ex:staffProfile ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasNotationSystem|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:english gmeow:hasNotationSystem ex:ipa ."
+msgstr "ex:english gmeow:hasNotationSystem ex:ipa ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationSystemFor|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ipa gmeow:notationSystemFor ex:english, ex:french ."
+msgstr "ex:ipa gmeow:notationSystemFor ex:english, ex:french ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationSystemKind|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ipa gmeow:notationSystemKind gmeow:symbolicKindTranscription ."
+msgstr "ex:ipa gmeow:notationSystemKind gmeow:symbolicKindTranscription ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationSystemOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:staffProfile gmeow:notationSystemOf ex:westernStaff ."
+msgstr "ex:staffProfile gmeow:notationSystemOf ex:westernStaff ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationUsageInterval|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:u gmeow:notationUsageInterval ex:since1888 ."
+msgstr "ex:u gmeow:notationUsageInterval ex:since1888 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationUsageNotationSystem|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:u gmeow:notationUsageNotationSystem ex:ipa ."
+msgstr "ex:u gmeow:notationUsageNotationSystem ex:ipa ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationUsageRole|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:u gmeow:notationUsageRole gmeow:notationRoleTranscription ."
+msgstr "ex:u gmeow:notationUsageRole gmeow:notationRoleTranscription ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationUsageTarget|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:u gmeow:notationUsageTarget ex:english ."
+msgstr "ex:u gmeow:notationUsageTarget ex:english ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projectableExpression|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:staffProfile gmeow:projectableExpression ex:musicalExpression ."
+msgstr "ex:staffProfile gmeow:projectableExpression ex:musicalExpression ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projectionFunction|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:staffProfile gmeow:projectionFunction ex:renderStaff ."
+msgstr "ex:staffProfile gmeow:projectionFunction ex:renderStaff ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/representableParameter|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:staffProfile gmeow:representableParameter ex:pitch ."
+msgstr "ex:staffProfile gmeow:representableParameter ex:pitch ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/smuflCodepoint|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:westernStaff gmeow:smuflCodepoint \"U+E050\" ."
+msgstr "ex:westernStaff gmeow:smuflCodepoint \"U+E050\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/symbolicSystemKind|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:braille gmeow:symbolicSystemKind gmeow:symbolicKindTranscription, gmeow:symbolicKindEncoding ."
+msgstr "ex:braille gmeow:symbolicSystemKind gmeow:symbolicKindTranscription, gmeow:symbolicKindEncoding ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/writingSystemAsNotation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:braille gmeow:writingSystemAsNotation ex:brailleNotation ."
+msgstr "ex:braille gmeow:writingSystemAsNotation ex:brailleNotation ."
