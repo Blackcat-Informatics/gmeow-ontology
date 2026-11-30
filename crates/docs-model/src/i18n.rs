@@ -84,7 +84,7 @@ pub fn translation_integrity_issue(
     // `$this`). Strip delimited code, valid angle-bracketed IRIs and SPARQL variables
     // before counting, so preserving a literal is never mistaken for copied prose.
     let prose = strip_code_and_notation(target);
-    let english_leaks = ascii_words(&prose)
+    let english_leaks = prose_words(&prose)
         .iter()
         .filter(|word| is_english_prose_token(word))
         .count();
@@ -159,6 +159,16 @@ fn strip_code_and_notation(text: &str) -> String {
         }
     }
     out
+}
+
+/// The lowercase ASCII words of `text` outside CURIE and IRI-like tokens. A token
+/// containing `:` (`skos:broader`, `math:only`) is notation a faithful translation
+/// keeps verbatim, so its local name is never counted as English prose.
+fn prose_words(text: &str) -> Vec<String> {
+    text.split(|ch: char| !(ch.is_ascii_alphanumeric() || matches!(ch, '-' | '_' | ':')))
+        .filter(|token| !token.contains(':'))
+        .flat_map(ascii_words)
+        .collect()
 }
 
 fn ascii_words(text: &str) -> Vec<String> {
