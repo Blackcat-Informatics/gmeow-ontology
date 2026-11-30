@@ -9115,3 +9115,195 @@ msgstr "L'attribution de sens de la clé nommée `lt` à math:lessThanRel ; elle
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathLessThan|skos:definition"
 msgid "The audited named-key ruling for the strict order relation math:lessThanRel rendered <."
 msgstr "La décision auditée d'utiliser une clé nommée pour la relation d'ordre strict math:lessThanRel rendue <."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathGreaterThan|skos:definition"
+msgid "The binary infix GMN named-key form `gt` for the strict order relation math:greaterThanRel at the relational precedence band."
+msgstr "La forme GMN binaire infixe à clé nommée `gt` pour la relation d'ordre strict math:greaterThanRel à la bande de précédence relationnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathGreaterThan|skos:definition"
+msgid "The meaning assignment from the `gt` named key to math:greaterThanRel; it deliberately carries no executable grapheme."
+msgstr "L'attribution de sens de la clé nommée `gt` à math:greaterThanRel ; elle ne porte délibérément aucun graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathGreaterThan|skos:definition"
+msgid "The audited named-key ruling for the strict order relation math:greaterThanRel rendered >."
+msgstr "La décision auditée d'utiliser une clé nommée pour la relation d'ordre strict math:greaterThanRel rendue >."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathClosedEndpoint|skos:definition"
+msgid "The audited structured-constructor ruling for the closed interval-endpoint inclusion math:closedEndpoint written with square brackets [a,b]."
+msgstr "La décision auditée d'utiliser un constructeur structuré pour l'inclusion d'extrémité d'intervalle fermée math:closedEndpoint écrite avec des crochets [a,b]."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathOpenEndpoint|skos:definition"
+msgid "The audited structured-constructor ruling for the open interval-endpoint inclusion math:openEndpoint written with parentheses (a,b)."
+msgstr "La décision auditée d'utiliser un constructeur structuré pour l'inclusion d'extrémité d'intervalle ouverte math:openEndpoint écrite avec des parenthèses (a,b)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathSupersetOf|skos:definition"
+msgid "The meaning assignment from the `supseteq` named key to math:supersetRel; it deliberately carries no executable grapheme."
+msgstr "L'attribution de sens de la clé nommée `supseteq` à math:supersetRel ; elle ne porte délibérément aucun graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathLessOrEqual|skos:definition"
+msgid "The meaning assignment from the `leq` named key to math:lessOrEqualRel; it deliberately carries no executable grapheme."
+msgstr "L'attribution de sens de la clé nommée `leq` à math:lessOrEqualRel ; elle ne porte délibérément aucun graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathGreaterOrEqual|skos:definition"
+msgid "The meaning assignment from the `geq` named key to math:greaterOrEqualRel; it deliberately carries no executable grapheme."
+msgstr "L'attribution de sens de la clé nommée `geq` à math:greaterOrEqualRel ; elle ne porte délibérément aucun graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphMathMorphismArrow|skos:definition"
+msgid "The NFC → grapheme (U+2192) in the @μ scope, adopted as the executable GMN sign for math:Morphism after the pinned BPE measured it at one token. Its @μ sigil scope keeps it distinct from the logic plane's → implication reading under @ℒ."
+msgstr "Le graphème NFC → (U+2192) dans la portée @μ, adopté comme signe GMN exécutable pour math:Morphism après que le BPE épinglé l'a mesuré à un jeton. Sa portée de sigil @μ le distingue de la lecture de → comme implication du plan logique sous @ℒ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathMorphismArrow|skos:definition"
+msgid "The binary infix GMN form rendered by → and denoting math:Morphism (the source→target arrow of f: A → B) in the mathematical glyph context; a functor is written with the same arrow because math:Functor is a subclass of math:Morphism."
+msgstr "La forme GMN binaire infixe rendue par → et dénotant math:Morphism (la flèche source→cible de f : A → B) dans le contexte de glyphes mathématiques ; un foncteur s'écrit avec la même flèche parce que math:Functor est une sous-classe de math:Morphism."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathMorphismArrow|skos:definition"
+msgid "The executable scoped meaning assignment from the GMN → form to the class math:Morphism in the mathematical glyph context."
+msgstr "L'attribution de sens exécutable à portée, de la forme GMN → à la classe math:Morphism, dans le contexte de glyphes mathématiques."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathMorphismArrow|skos:definition"
+msgid "The audited adoption record for rendering math:Morphism (and, via subsumption, math:Functor) as → in @μ records."
+msgstr "L'enregistrement d'adoption audité pour le rendu de math:Morphism (et, par subsomption, de math:Functor) par → dans les enregistrements @μ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathComposition|skos:definition"
+msgid "The binary infix GMN named-key form `compose` for math:functionComposition; it binds at the tight composition precedence band. Composition is non-commutative — f compose g applies the inner map g then the outer map f (math:compositionInner then math:compositionOuter) — so the ordered reading is carried by the operand order, and the ∘ sign is retained only as display notation because it fragments under the pinned BPE."
+msgstr "La forme GMN binaire infixe à clé nommée `compose` pour math:functionComposition ; elle se lie à la bande de précédence de composition serrée. La composition est non commutative — f compose g applique l'application interne g puis l'application externe f (math:compositionInner puis math:compositionOuter) — de sorte que la lecture ordonnée est portée par l'ordre des opérandes, et le signe ∘ n'est conservé que comme notation d'affichage parce qu'il se fragmente sous le BPE épinglé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathComposition|skos:definition"
+msgid "The meaning assignment from the `compose` named key to math:functionComposition; it deliberately carries no executable grapheme."
+msgstr "L'attribution de sens de la clé nommée `compose` à math:functionComposition ; elle ne porte délibérément aucun graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathComposition|skos:definition"
+msgid "The audited named-key ruling for math:functionComposition rendered ∘."
+msgstr "La décision auditée d'utiliser une clé nommée pour math:functionComposition rendue ∘."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathNaturalTransformation|skos:definition"
+msgid "The binary infix GMN named-key form `nt` for math:NaturalTransformation (the double arrow η: F ⇒ G between two functors) at the type-arrow precedence band; the ⇒ sign is retained as display notation because it fragments under the pinned BPE."
+msgstr "La forme GMN binaire infixe à clé nommée `nt` pour math:NaturalTransformation (la double flèche η : F ⇒ G entre deux foncteurs) à la bande de précédence des flèches de type ; le signe ⇒ est conservé comme notation d'affichage parce qu'il se fragmente sous le BPE épinglé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathNaturalTransformation|skos:definition"
+msgid "The meaning assignment from the `nt` named key to the class math:NaturalTransformation; it deliberately carries no executable grapheme."
+msgstr "L'attribution de sens de la clé nommée `nt` à la classe math:NaturalTransformation ; elle ne porte délibérément aucun graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathNaturalTransformation|skos:definition"
+msgid "The audited named-key ruling for math:NaturalTransformation rendered ⇒."
+msgstr "La décision auditée d'utiliser une clé nommée pour math:NaturalTransformation rendue ⇒."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathComplement|skos:definition"
+msgid "The audited structured-constructor ruling for set complement rendered ∁, targeting math:Complement."
+msgstr "La décision auditée d'utiliser un constructeur structuré pour le complémentaire d'ensemble rendu ∁, ciblant math:Complement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathLengthDimension|skos:definition"
+msgid "The constant GMN named-key form `len` for the base dimension math:lengthDimension (L)."
+msgstr "La forme GMN constante à clé nommée `len` pour la dimension de base math:lengthDimension (L)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathLengthDimension|skos:definition"
+msgid "The meaning assignment from the `len` named key to math:lengthDimension; it deliberately carries no executable grapheme."
+msgstr "L'attribution de sens de la clé nommée `len` à math:lengthDimension ; elle ne porte délibérément aucun graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathLengthDimension|skos:definition"
+msgid "The audited named-key ruling for the base dimension math:lengthDimension rendered L."
+msgstr "La décision auditée d'utiliser une clé nommée pour la dimension de base math:lengthDimension rendue L."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathMassDimension|skos:definition"
+msgid "The constant GMN named-key form `mass` for the base dimension math:massDimension (M)."
+msgstr "La forme GMN constante à clé nommée `mass` pour la dimension de base math:massDimension (M)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathMassDimension|skos:definition"
+msgid "The meaning assignment from the `mass` named key to math:massDimension; it deliberately carries no executable grapheme."
+msgstr "L'attribution de sens de la clé nommée `mass` à math:massDimension ; elle ne porte délibérément aucun graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathMassDimension|skos:definition"
+msgid "The audited named-key ruling for the base dimension math:massDimension rendered M."
+msgstr "La décision auditée d'utiliser une clé nommée pour la dimension de base math:massDimension rendue M."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathTimeDimension|skos:definition"
+msgid "The constant GMN named-key form `time` for the base dimension math:timeDimension (T)."
+msgstr "La forme GMN constante à clé nommée `time` pour la dimension de base math:timeDimension (T)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathTimeDimension|skos:definition"
+msgid "The meaning assignment from the `time` named key to math:timeDimension; it deliberately carries no executable grapheme."
+msgstr "L'attribution de sens de la clé nommée `time` à math:timeDimension ; elle ne porte délibérément aucun graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathTimeDimension|skos:definition"
+msgid "The audited named-key ruling for the base dimension math:timeDimension rendered T."
+msgstr "La décision auditée d'utiliser une clé nommée pour la dimension de base math:timeDimension rendue T."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathElectricCurrentDimension|skos:definition"
+msgid "The constant GMN named-key form `curr` for the base dimension math:electricCurrentDimension (I)."
+msgstr "La forme GMN constante à clé nommée `curr` pour la dimension de base math:electricCurrentDimension (I)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathElectricCurrentDimension|skos:definition"
+msgid "The meaning assignment from the `curr` named key to math:electricCurrentDimension; it deliberately carries no executable grapheme."
+msgstr "L'attribution de sens de la clé nommée `curr` à math:electricCurrentDimension ; elle ne porte délibérément aucun graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathElectricCurrentDimension|skos:definition"
+msgid "The audited named-key ruling for the base dimension math:electricCurrentDimension rendered I."
+msgstr "La décision auditée d'utiliser une clé nommée pour la dimension de base math:electricCurrentDimension rendue I."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathAmountDimension|skos:definition"
+msgid "The constant GMN named-key form `amount` for the base dimension math:amountOfSubstanceDimension (N)."
+msgstr "La forme GMN constante à clé nommée `amount` pour la dimension de base math:amountOfSubstanceDimension (N)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathAmountDimension|skos:definition"
+msgid "The meaning assignment from the `amount` named key to math:amountOfSubstanceDimension; it deliberately carries no executable grapheme."
+msgstr "L'attribution de sens de la clé nommée `amount` à math:amountOfSubstanceDimension ; elle ne porte délibérément aucun graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathAmountDimension|skos:definition"
+msgid "The audited named-key ruling for the base dimension math:amountOfSubstanceDimension rendered N."
+msgstr "La décision auditée d'utiliser une clé nommée pour la dimension de base math:amountOfSubstanceDimension rendue N."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathLuminousDimension|skos:definition"
+msgid "The constant GMN named-key form `lumin` for the base dimension math:luminousIntensityDimension (J)."
+msgstr "La forme GMN constante à clé nommée `lumin` pour la dimension de base math:luminousIntensityDimension (J)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathLuminousDimension|skos:definition"
+msgid "The meaning assignment from the `lumin` named key to math:luminousIntensityDimension; it deliberately carries no executable grapheme."
+msgstr "L'attribution de sens de la clé nommée `lumin` à math:luminousIntensityDimension ; elle ne porte délibérément aucun graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathLuminousDimension|skos:definition"
+msgid "The audited named-key ruling for the base dimension math:luminousIntensityDimension rendered J."
+msgstr "La décision auditée d'utiliser une clé nommée pour la dimension de base math:luminousIntensityDimension rendue J."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathTemperatureDimension|skos:definition"
+msgid "The constant GMN named-key form `temp` for the base dimension math:temperatureDimension (Θ)."
+msgstr "La forme GMN constante à clé nommée `temp` pour la dimension de base math:temperatureDimension (Θ)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathTemperatureDimension|skos:definition"
+msgid "The meaning assignment from the `temp` named key to math:temperatureDimension; it deliberately carries no executable grapheme."
+msgstr "L'attribution de sens de la clé nommée `temp` à math:temperatureDimension ; elle ne porte délibérément aucun graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathTemperatureDimension|skos:definition"
+msgid "The audited named-key ruling for the base dimension math:temperatureDimension rendered Θ."
+msgstr "La décision auditée d'utiliser une clé nommée pour la dimension de base math:temperatureDimension rendue Θ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathDimensionVector|skos:definition"
+msgid "The audited structured-constructor ruling for the derived-dimension exponent vector (e.g. force L¹M¹T⁻²) targeting math:DerivedDimension."
+msgstr "La décision auditée d'utiliser un constructeur structuré pour le vecteur d'exposants de dimension dérivée (p. ex. la force L¹M¹T⁻²), ciblant math:DerivedDimension."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathMeasureSymbol|skos:definition"
+msgid "The constant GMN named-key form `measure` for the in-record symbol μ denoting math:Measure. The Greek small mu is retained only as display notation: inside a record μ is an ordinary measure/mean/micro symbol, never the record-initial @μ math sigil, so it adopts no executable grapheme and cannot collide with the sigil string."
+msgstr "La forme GMN constante à clé nommée `measure` pour le symbole intra-enregistrement μ dénotant math:Measure. La lettre grecque mu minuscule n'est conservée que comme notation d'affichage : à l'intérieur d'un enregistrement, μ est un symbole ordinaire de mesure, de moyenne ou de micro, jamais le sigil mathématique @μ initial d'enregistrement ; elle n'adopte donc aucun graphème exécutable et ne peut entrer en collision avec la chaîne de sigil."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathMeasureSymbol|skos:definition"
+msgid "The meaning assignment from the `measure` named key to the class math:Measure; it deliberately carries no executable grapheme, keeping the in-record μ symbol out of the sigil-scoped glyph registry."
+msgstr "L'attribution de sens de la clé nommée `measure` à la classe math:Measure ; elle ne porte délibérément aucun graphème exécutable, ce qui garde le symbole μ intra-enregistrement hors du registre de glyphes à portée de sigil."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathMeasureSymbol|skos:definition"
+msgid "The audited named-key ruling that the grapheme μ inside a record is an ordinary symbol for math:Measure (equally a mean or the micro prefix), NOT the record-initial @μ math sigil. The collision is ruled out by construction by the sigil's record-initial-only discipline (gmeow:gmnSigilMath): μ opens a @μ record only at position zero, so an in-record μ is content, and this ruling keeps it a NamedKey that adopts no glyph."
+msgstr "La décision auditée d'utiliser une clé nommée établissant que le graphème μ à l'intérieur d'un enregistrement est un symbole ordinaire pour math:Measure (de même une moyenne ou le préfixe micro), et NON le sigil mathématique @μ initial d'enregistrement. La collision est exclue par construction par la discipline du sigil, valable seulement en tête d'enregistrement (gmeow:gmnSigilMath) : μ n'ouvre un enregistrement @μ qu'en position zéro, de sorte qu'un μ intra-enregistrement est du contenu, et cette décision en fait une NamedKey qui n'adopte aucun glyphe."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateIpaStress|skos:definition"
+msgid "The explicit rejection of the IPA stress mark as a flattened GMN reference alias."
+msgstr "Le rejet explicite de la marque d'accent de l'alphabet phonétique international (API) comme alias de référence GMN aplati."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateIpaK|skos:definition"
+msgid "The explicit rejection of IPA k as a flattened GMN reference alias."
+msgstr "Le rejet explicite de l'API k comme alias de référence GMN aplati."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateIpaAe|skos:definition"
+msgid "The explicit rejection of IPA ae as a flattened GMN reference alias."
+msgstr "Le rejet explicite de l'API ae comme alias de référence GMN aplati."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateIpaT|skos:definition"
+msgid "The explicit rejection of IPA t as a flattened GMN reference alias."
+msgstr "Le rejet explicite de l'API t comme alias de référence GMN aplati."
