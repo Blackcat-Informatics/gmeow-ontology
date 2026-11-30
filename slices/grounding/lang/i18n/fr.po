@@ -188,7 +188,6 @@ msgstr "Candidat GMN : laplacien de Hodge"
 msgid "The audited named-key ruling for the capital-delta notation of math:HodgeLaplacian."
 msgstr "La décision auditée d'utiliser une clé nommée pour la notation delta majuscule de math:HodgeLaplacian."
 
-
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV3|rdfs:label"
 msgid "GMN dictionary (version 3)"
 msgstr "dictionnaire GMN (version 3)"
@@ -2517,7 +2516,6 @@ msgctxt "https://blackcatinformatics.ca/gmeow/glossarySliceFunctionality|skos:de
 msgid "The canonical functional-property assertion for glossarySlice: a glossary projects exactly one owning ontology’s translation catalog. Slice ontologies and the explicitly registered mapping DSL use the same unchanged single-owner obligation; this carrier is not a second definition or an authored shape."
 msgstr "L’assertion canonique de propriété fonctionnelle pour glossarySlice : un glossaire projette le catalogue de traduction d’exactement une ontologie propriétaire. Les ontologies de tranche et le DSL de correspondance explicitement enregistré partagent la même obligation inchangée de propriétaire unique ; ce support n’est ni une seconde définition ni une forme rédigée."
 
-
 msgctxt "https://blackcatinformatics.ca/gmeow/Glossary|gmeow:avoidWhen"
 msgid "Avoid hand-authoring a gmeow:Glossary or its entries in an ontology source — the glossary is a projection of the actual owning ontology’s i18n/*.po catalogs. A second hand-maintained copy is a forbidden source of truth. Keep one gmeow:glossaryLanguage per glossary."
 msgstr "Évitez de rédiger un gmeow:Glossary ou ses entrées dans une source ontologique : le glossaire est une projection des catalogues i18n/*.po de son véritable propriétaire ontologique. Une seconde copie entretenue à la main est une source de vérité interdite. Conservez un seul gmeow:glossaryLanguage par glossaire."
@@ -2557,8 +2555,6 @@ msgstr "La graphie du glyphe de l’opérateur dans la version majeure cible qu�
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewSurface|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The stable surface name a gmeow:GmnNotationView projects into — the machine key that binds the ontology view to its crate-side realization (\"codec\", \"ebnf\", \"abnf\", \"gbnf\", \"lark\", \"verbalizer\", \"token-metric\"). Domain gmeow:GmnNotationView, range xsd:string or xsd:token. Functional: one surface per view. The executable coherence gate iterates exactly these surface names, so a view named here without a landed surface is a declared-but-unpopulated leg, never a silent gap."
 msgstr "Le nom de surface stable vers lequel une gmeow:GmnNotationView se projette — la clé machine qui lie la vue ontologique à sa réalisation dans le crate (« codec », « ebnf », « abnf », « gbnf », « lark », « verbalizer », « token-metric »). Domaine gmeow:GmnNotationView, portée xsd:string ou xsd:token. Fonctionnelle : une surface par vue. Le contrôle de cohérence exécutable parcourt exactement ces noms de surface ; une vue nommée ici sans surface livrée est donc une branche déclarée mais non peuplée, jamais une lacune silencieuse."
-
-
 
 msgctxt "https://blackcatinformatics.ca/lang/stageDigest|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The supplied scheme identifier pinning a profile stage's declared implementation and data. Retain its complete xsd:string or xsd:token literal and spelling. The source declares no byte-preimage encoding or digest algorithm, so this identifier alone neither proves identical artifact bytes nor verifies reproducible output."
@@ -4304,26 +4300,6 @@ msgctxt "https://blackcatinformatics.ca/lang/GmnScriptCodepointPresenceConstrain
 msgid "GMN script codepoint-presence constraint"
 msgstr "Contrainte de présence de point de code d'écriture GMN"
 
-msgctxt "https://blackcatinformatics.ca/lang/TokenParseReport|rdfs:label"
-msgid "Token Parse Report"
-msgstr "Rapport d'analyse de jeton"
-
-msgctxt "https://blackcatinformatics.ca/lang/parseInAnalysis|rdfs:label"
-msgid "token parse report in analysis"
-msgstr "rapport d'analyse de jeton dans l'analyse"
-
-msgctxt "https://blackcatinformatics.ca/lang/reportedDependencyLabel|rdfs:label"
-msgid "reported dependency label"
-msgstr "étiquette de dépendance rapportée"
-
-msgctxt "https://blackcatinformatics.ca/lang/reportedHeadText|rdfs:label"
-msgid "reported head wording"
-msgstr "libellé de tête rapporté"
-
-msgctxt "https://blackcatinformatics.ca/lang/reportedSentenceIndex|rdfs:label"
-msgid "reported sentence index"
-msgstr "indice de phrase rapporté"
-
 msgctxt "https://blackcatinformatics.ca/lang/SignSystemKind|skos:definition"
 msgid "The kind of a sign system — natural, formal, notational, gestural, or tactile. Its instances are the named individuals lang:naturalLanguageKind, lang:formalLanguageKind, lang:notationalKind, lang:gesturalKind, and lang:tactileKind. A sign system points at one through lang:signSystemKind; the kind-individual pattern keeps the TBox small and the ABox expressive rather than minting an OWL class per language."
 msgstr "Le type d’un système de signes — naturel, formel, notationnel, gestuel ou tactile. Ses instances sont les individus nommés lang:naturalLanguageKind, lang:formalLanguageKind, lang:notationalKind, lang:gesturalKind et lang:tactileKind. Un système de signes en désigne un par lang:signSystemKind ; le motif de l’individu-type garde la TBox compacte et l’ABox expressive, plutôt que de créer une classe OWL par langue."
@@ -4927,10 +4903,6 @@ msgstr "Relie un lang:ProfileStage à l’implémentation (un segmenteur, normal
 msgctxt "https://blackcatinformatics.ca/lang/stageVersion|skos:definition"
 msgid "The exact version string of a stage's lang:stageImplementation. Domain lang:ProfileStage, range a version string literal. Part of the stage's substrate pin: a re-run under a different implementation version is a different stage of a different profile version, never a silent substitution."
 msgstr "La chaîne de version exacte du lang:stageImplementation d’une étape. Le domaine est lang:ProfileStage et la portée un littéral de chaîne de version. Fait partie de l’épingle de substrat de l’étape : une réexécution sous une autre version d’implémentation est une étape différente d’une version de profil différente, jamais une substitution silencieuse."
-
-msgctxt "https://blackcatinformatics.ca/lang/stageDigest|skos:definition"
-msgid "The supplied scheme identifier pinning a profile stage's declared implementation and data. Retain its complete xsd:string or xsd:token literal and spelling. The source declares no byte-preimage encoding or digest algorithm, so this identifier alone neither proves identical artifact bytes nor verifies reproducible output."
-msgstr "L’identifiant de schéma fourni qui épingle l’implémentation et les données déclarées d’une étape de profil. Conserver son littéral xsd:string ou xsd:token complet et son orthographe. La source ne déclare aucun encodage de préimage d’octets ni algorithme d’empreinte, de sorte que cet identifiant seul ne prouve pas que les octets de l’artefact sont identiques et ne vérifie pas la reproductibilité de la sortie."
 
 msgctxt "https://blackcatinformatics.ca/lang/analyzedUnderProfile|skos:definition"
 msgid "Relates a lang:SurfaceForm or a lang:AnalysisOutput to the lang:CanonicalizationProfile it was canonicalized or analyzed under. Domain a surface or an analysis output, range lang:CanonicalizationProfile (stated in prose). A surface MAY carry it to declare its frame P once rather than repeating the (script, encoding, normalization, collation) four-tuple; an lang:AnalysisOutput MUST carry it, and the cited profile's (IRI, lang:profileVersion) pair is the comparability key. This COMPOSES WITH, and never replaces, lang:InterpretationAct provenance: the profile records the CANONICALIZATION substrate a text was folded under (which script/encoding/normalization/collation, which ordered analyzer stages), while the interpretation act and its lang:interpretationEngine record the vantage-held READING an engine produced over that substrate — an output cites both, the profile for what it was comparable under and the act for who read it and from what vantage, and neither subsumes the other."
@@ -5923,26 +5895,6 @@ msgstr "Une contrainte d’intégrité en monde clos : une lang:Rendering n’es
 msgctxt "https://blackcatinformatics.ca/lang/GmnScriptCodepointPresenceConstraint|skos:definition"
 msgid "A closed-world integrity constraint: every lang:Grapheme in the repertoire of gmeow:gmnScript (listed through lang:hasGrapheme) carries a gmeow:gmnCodepoints spelling — the GMN glyph table is codepoint-explicit."
 msgstr "Une contrainte d’intégrité en monde clos : tout lang:Grapheme du répertoire de gmeow:gmnScript (listé par lang:hasGrapheme) porte une graphie gmeow:gmnCodepoints — la table des glyphes GMN est explicite en points de code."
-
-msgctxt "https://blackcatinformatics.ca/lang/TokenParseReport|skos:definition"
-msgid "A descriptive result record grouping the supplied dependency label, head wording and sentence index reported for one token within one Analysis."
-msgstr "Un enregistrement de résultat descriptif regroupant l’étiquette de dépendance, la formulation de tête et l’indice de phrase fournis, rapportés pour un jeton au sein d’une Analysis."
-
-msgctxt "https://blackcatinformatics.ca/lang/parseInAnalysis|skos:definition"
-msgid "The one actual Analysis context to which this TokenParseReport belongs."
-msgstr "Le contexte d’Analysis effectif unique auquel appartient ce TokenParseReport."
-
-msgctxt "https://blackcatinformatics.ca/lang/reportedDependencyLabel|skos:definition"
-msgid "The exact dependency-relation code supplied for the token described by this TokenParseReport."
-msgstr "Le code de relation de dépendance exact fourni pour le jeton décrit par ce TokenParseReport."
-
-msgctxt "https://blackcatinformatics.ca/lang/reportedHeadText|skos:definition"
-msgid "The head-word text supplied for the token described by this TokenParseReport, retaining its complete string literal."
-msgstr "Le texte du mot tête fourni pour le jeton décrit par ce TokenParseReport, conservé comme littéral de chaîne complet."
-
-msgctxt "https://blackcatinformatics.ca/lang/reportedSentenceIndex|skos:definition"
-msgid "The integer supplied as the sentence index of the token described by this TokenParseReport within its analysis input."
-msgstr "L’entier fourni comme indice de phrase du jeton décrit par ce TokenParseReport au sein de son entrée d’analyse."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/GmnSigilRole|rdfs:label"
 msgid "GMN Sigil Role"
@@ -7572,114 +7524,6 @@ msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateIpaStress|rdfs:label"
 msgid "GMN candidate: IPA stress as a term alias"
 msgstr "Candidat GMN : accent API comme alias de terme"
 
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnSecurityRingClosure|rdfs:label"
-msgid "gmn envelope security-ring closure"
-msgstr "clôture de l'anneau de sécurité d'une enveloppe gmn"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnEnvelopeCorrespondenceClosure|rdfs:label"
-msgid "gmn envelope correspondence closure"
-msgstr "clôture de la correspondance d'une enveloppe gmn"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingLevelClosure|rdfs:label"
-msgid "gmn ring level closure"
-msgstr "clôture du niveau d'anneau gmn"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/glossaryConceptFunctionality|rdfs:label"
-msgid "glossaryConcept is functional"
-msgstr "glossaryConcept est fonctionnelle"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/glossaryLanguageFunctionality|rdfs:label"
-msgid "glossaryLanguage is functional"
-msgstr "glossaryLanguage est fonctionnelle"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/glossaryPredicateFunctionality|rdfs:label"
-msgid "glossaryPredicate is functional"
-msgstr "glossaryPredicate est fonctionnelle"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/glossarySenseFunctionality|rdfs:label"
-msgid "glossarySense is functional"
-msgstr "glossarySense est fonctionnelle"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/glossarySliceFunctionality|rdfs:label"
-msgid "glossarySlice is functional"
-msgstr "glossarySlice est fonctionnelle"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/glossarySourceFunctionality|rdfs:label"
-msgid "glossarySource is functional"
-msgstr "glossarySource est fonctionnelle"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/glossaryTermFunctionality|rdfs:label"
-msgid "glossaryTerm is functional"
-msgstr "glossaryTerm est fonctionnelle"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/glossaryTranslationFunctionality|rdfs:label"
-msgid "glossaryTranslation is functional"
-msgstr "glossaryTranslation est fonctionnelle"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/glossaryUnitFunctionality|rdfs:label"
-msgid "glossaryUnit is functional"
-msgstr "glossaryUnit est fonctionnelle"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnArityFunctionality|rdfs:label"
-msgid "gmnArity is functional"
-msgstr "gmnArity est fonctionnelle"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnAsciiFallbackFunctionality|rdfs:label"
-msgid "gmnAsciiFallback is functional"
-msgstr "gmnAsciiFallback est fonctionnelle"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateDenotationFunctionality|rdfs:label"
-msgid "gmnCandidateDenotation is functional"
-msgstr "gmnCandidateDenotation est fonctionnelle"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateGlyphFunctionality|rdfs:label"
-msgid "gmnCandidateGlyph is functional"
-msgstr "gmnCandidateGlyph est fonctionnelle"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateTargetFunctionality|rdfs:label"
-msgid "gmnCandidateTarget is functional"
-msgstr "gmnCandidateTarget est fonctionnelle"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenotationGraphemeFunctionality|rdfs:label"
-msgid "gmnDenotationGrapheme is functional"
-msgstr "gmnDenotationGrapheme est fonctionnelle"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryEntryAliasFunctionality|rdfs:label"
-msgid "gmnDictionaryEntryAlias is functional"
-msgstr "gmnDictionaryEntryAlias est fonctionnelle"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryEntryTermFunctionality|rdfs:label"
-msgid "gmnDictionaryEntryTerm is functional"
-msgstr "gmnDictionaryEntryTerm est fonctionnelle"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionBasisFunctionality|rdfs:label"
-msgid "gmnDispositionBasis is functional"
-msgstr "gmnDispositionBasis est fonctionnelle"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionRationaleFunctionality|rdfs:label"
-msgid "gmnDispositionRationale is functional"
-msgstr "gmnDispositionRationale est fonctionnelle"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingLevelFunctionality|rdfs:label"
-msgid "gmnRingLevel is functional"
-msgstr "gmnRingLevel est fonctionnelle"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnSpokenLabelFunctionality|rdfs:label"
-msgid "gmnSpokenLabel is functional"
-msgstr "gmnSpokenLabel est fonctionnelle"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnSymbolDispositionFunctionality|rdfs:label"
-msgid "gmnSymbolDisposition is functional"
-msgstr "gmnSymbolDisposition est fonctionnelle"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnSecurityRingFunctionality|rdfs:label"
-msgid "gmnSecurityRing is functional"
-msgstr "gmnSecurityRing est fonctionnelle"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/linearRegex|rdfs:label"
-msgid "linear regex version one"
-msgstr "expression régulière linéaire version un"
-
 msgctxt "https://blackcatinformatics.ca/gmeow/GmnSigilRole|skos:definition"
 msgid "A record-initial sigil role of GMN: the typed role a leading sigil assigns to the record it opens — claim, evidence, standpoint, process, proof, defeater, modal, math, lang-AST, or logic. A sigil role names its concrete sigil string through gmeow:gmnSigilGlyph, and it is the disambiguation scope gmeow:gmnSigilScope points at when a glyph is reused across planes. Sigils are RECORD-INITIAL ONLY: a sigil character appearing anywhere but the first position of a record is ordinary content, so a glyph like μ can serve both as the math-record sigil and as an in-record measure symbol without collision."
 msgstr "Un rôle de sigil GMN en tête d'enregistrement : le rôle typé qu'un sigil initial confère à l'enregistrement qu'il ouvre — affirmation, preuve, point de vue, processus, démonstration, réfutateur, modal, mathématique, AST linguistique ou logique. Un rôle de sigil nomme sa chaîne de sigil concrète via gmeow:gmnSigilGlyph, et c'est la portée de désambiguïsation vers laquelle pointe gmeow:gmnSigilScope lorsqu'un glyphe est réutilisé d'un plan à l'autre. Les sigils valent UNIQUEMENT EN TÊTE D'ENREGISTREMENT : un caractère de sigil qui apparaît ailleurs qu'en première position d'un enregistrement est un contenu ordinaire, de sorte qu'un glyphe tel que μ peut servir à la fois de sigil d'enregistrement mathématique et de symbole de mesure à l'intérieur d'un enregistrement sans collision."
@@ -7900,10 +7744,6 @@ msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryEntryTerm|skos:defini
 msgid "The full GMEOW term (a class, property, or individual IRI) one dictionary entry aliases. Functional: exactly one term per entry. Domain gmeow:GmnDictionaryEntry, range any GMEOW term (stated in prose, deliberately unconstrained — the dictionary aliases across the whole vocabulary, not one rdf:type)."
 msgstr "Le terme GMEOW complet (l'IRI d'une classe, propriété ou individu) qu'aliase une entrée de dictionnaire. Fonctionnel : exactement un terme par entrée. A pour domaine gmeow:GmnDictionaryEntry, pour codomaine tout terme GMEOW (énoncé en prose, délibérément non contraint — le dictionnaire aliase à travers tout le vocabulaire, non un seul rdf:type)."
 
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryEntryAlias|skos:definition"
-msgid "The compact alias string a dictionary entry mints for its aliased term — the token a conforming GMN-1 writer emits in place of the full IRI. Functional: exactly one alias per entry. Domain gmeow:GmnDictionaryEntry, range xsd:string or xsd:token. Injective within one dictionary: two entries of the same gmeow:GmnDictionary never share an alias for two different terms (lang:GmnDictionaryAliasInjectivityShape)."
-msgstr "La chaîne d'alias compacte qu'une entrée de dictionnaire crée pour son terme aliasé — le jeton qu'un écrivain GMN-1 conforme émet à la place de l'IRI complet. Fonctionnel : exactement un alias par entrée. A pour domaine gmeow:GmnDictionaryEntry, pour codomaine xsd:string ou xsd:token. Injectif au sein d'un dictionnaire : deux entrées d'un même gmeow:GmnDictionary ne partagent jamais un alias pour deux termes différents (lang:GmnDictionaryAliasInjectivityShape)."
-
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphTableVersion|skos:definition"
 msgid "The glyph-table version an envelope or codebook was serialized against — the coordinate of the projected glyph/codepoint table (the gmeow:gmnGlyph / gmeow:gmnCodepoints projection state). Domain gmeow:GmnEnvelope or gmeow:GmnCodebook, range a string literal (stated in prose)."
 msgstr "La version de la table de glyphes selon laquelle une enveloppe ou un livre de codes a été sérialisé — la coordonnée de la table de glyphes et de points de code projetée (l'état de projection gmeow:gmnGlyph / gmeow:gmnCodepoints). A pour domaine gmeow:GmnEnvelope ou gmeow:GmnCodebook, pour codomaine un littéral de chaîne (énoncé en prose)."
@@ -7987,14 +7827,6 @@ msgstr "Relie un gmeow:GmnRejectedCandidate à la classe d'échec typée de lang
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteTerm|skos:definition"
 msgid "The version-STABLE GMEOW term (the operator's lang:denotationTarget — a class, property, or individual IRI) one migration rewrite re-surfaces. Functional: exactly one term per rewrite. Domain gmeow:GmnMigrationRewrite, range any GMEOW term (stated in prose, deliberately unconstrained — an operator may denote a logic, math, or core term). The term is the identity anchor the executor matches a source occurrence against, precisely because the term survives the migration even when its glyph or precedence does not."
 msgstr "Le terme GMEOW STABLE d'une version (le lang:denotationTarget de l'opérateur — un IRI de classe, de propriété ou d'individu) qu'une réécriture de migration fait réapparaître. Fonctionnelle : exactement un terme par réécriture. Domaine gmeow:GmnMigrationRewrite, image tout terme GMEOW (énoncé en prose, volontairement non contraint — un opérateur peut dénoter un terme de logic, de math ou de core). Le terme est l'ancre d'identité à laquelle l'exécuteur fait correspondre une occurrence source, précisément parce que le terme survit à la migration même lorsque son glyphe ou sa préséance ne survit pas."
-
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteFromGlyph|skos:definition"
-msgid "The source-major glyph spelling of the operator a migration rewrite re-surfaces — the token the executor finds in the stored source-version GMN document. Functional: exactly one source glyph per rewrite. Domain gmeow:GmnMigrationRewrite, range xsd:string or xsd:token. A rewrite is a glyph RENAME exactly when this differs from gmeow:gmnRewriteToGlyph."
-msgstr "L'écriture en glyphe, côté version source, de l'opérateur qu'une réécriture de migration fait réapparaître — le jeton que l'exécuteur trouve dans le document GMN stocké à la version source. Fonctionnelle : exactement un glyphe source par réécriture. Domaine gmeow:GmnMigrationRewrite, image xsd:string ou xsd:token. Une réécriture est un RENOMMAGE de glyphe exactement lorsque cette valeur diffère de gmeow:gmnRewriteToGlyph."
-
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteToGlyph|skos:definition"
-msgid "The target-major glyph spelling of the operator a migration rewrite re-surfaces — the token the executor writes in place of gmeow:gmnRewriteFromGlyph when re-emitting the document at the target version. Functional: exactly one target glyph per rewrite. Domain gmeow:GmnMigrationRewrite, range xsd:string or xsd:token. A rewrite is a glyph RENAME exactly when this differs from gmeow:gmnRewriteFromGlyph."
-msgstr "L'écriture en glyphe, côté version cible, de l'opérateur qu'une réécriture de migration fait réapparaître — le jeton que l'exécuteur écrit à la place de gmeow:gmnRewriteFromGlyph en réémettant le document à la version cible. Fonctionnelle : exactement un glyphe cible par réécriture. Domaine gmeow:GmnMigrationRewrite, image xsd:string ou xsd:token. Une réécriture est un RENOMMAGE de glyphe exactement lorsque cette valeur diffère de gmeow:gmnRewriteFromGlyph."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteFromPrecedence|skos:definition"
 msgid "The source-major binding strength (gmeow:gmnPrecedence value) of the operator a migration rewrite re-surfaces. Functional (at most one) per rewrite; omitted when the operator's binding strength is unchanged and only its glyph is renamed. Domain gmeow:GmnMigrationRewrite, range xsd:integer. A rewrite is a precedence CHANGE exactly when this is present and differs from gmeow:gmnRewriteToPrecedence; carried alongside the glyph legs so one rewrite record captures the operator's whole cross-version surface delta."
@@ -8335,10 +8167,6 @@ msgstr "Une vue de surface typée de l'UNIQUE signature de glyphes GMN-1 : une j
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewOf|skos:definition"
 msgid "Relates a gmeow:GmnNotationView to the GMN notation whose one glyph signature it presents. Domain gmeow:GmnNotationView, range lang:SignSystem — in the shipped dialect always gmeow:gmnModelNotation (stated in prose). Every view of one notation names the SAME sign system through this edge; that shared apex is exactly what makes two views' legs a naturality square rather than two unrelated surfaces."
 msgstr "Relie une gmeow:GmnNotationView à la notation GMN dont elle présente l'unique signature de glyphes. Domaine gmeow:GmnNotationView, image lang:SignSystem — dans le dialecte livré, toujours gmeow:gmnModelNotation (énoncé en prose). Toutes les vues d'une même notation nomment le MÊME système de signes par cette arête ; ce sommet partagé est précisément ce qui fait des jambes de deux vues un carré de naturalité plutôt que deux surfaces sans rapport."
-
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewSurface|skos:definition"
-msgid "The stable surface name a gmeow:GmnNotationView projects into — the machine key that binds the ontology view to its crate-side realization (\"codec\", \"ebnf\", \"abnf\", \"gbnf\", \"lark\", \"verbalizer\", \"token-metric\"). Domain gmeow:GmnNotationView, range xsd:string or xsd:token. Functional: one surface per view. The executable coherence gate iterates exactly these surface names, so a view named here without a landed surface is a declared-but-unpopulated leg, never a silent gap."
-msgstr "Le nom de surface stable vers lequel une gmeow:GmnNotationView projette — la clé machine qui lie la vue de l'ontologie à sa réalisation côté crate («codec», «ebnf», «abnf», «gbnf», «lark», «verbalizer», «token-metric»). Domaine gmeow:GmnNotationView, image xsd:string ou xsd:token. Fonctionnelle : une surface par vue. La barrière de cohérence exécutable parcourt exactement ces noms de surface, de sorte qu'une vue nommée ici sans surface livrée est une jambe déclarée mais non peuplée, jamais une lacune silencieuse."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCoheresView|skos:definition"
 msgid "Relates the cross-surface coherence correspondence (gmeow:gmnCorrNotationCoherence, a logic:Correspondence) to a gmeow:GmnNotationView whose leg it binds into the naturality square. Domain logic:Correspondence, range gmeow:GmnNotationView (stated in prose), multi-valued. Only the tree-producing legs (codec, ebnf, abnf, gbnf, lark) — the views that parse back to one canonical RuleExpr — are bound; a non-tree view (the NL verbalizer, the token-metric measurement) is a genuine view of the same signature but carries its own crossing's preservation on its own logic:Correspondence when it lands, never this RuleExpr-tree coherence."

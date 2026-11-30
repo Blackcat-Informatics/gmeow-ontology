@@ -12,7 +12,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-
 msgctxt "https://blackcatinformatics.ca/gmeow/EntityExistence|rdfs:label"
 msgid "Entity Existence"
 msgstr "实体存在"
@@ -72,14 +71,6 @@ msgstr "将一个实体与终结其存在的事件相连——这是死亡（人
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/lifecycle|rdfs:comment"
 msgid "Universal time-bounded existence facility: ontic existence-over-time for any gmeow:Entity, distinct from suppression (a display contract). Every entity may carry creation and destruction events, an existence interval, and supersession links. Revised forward, never deleted (Principle 10). Reuses the events module (gmeow:Event + EventType value vocabulary), the temporal module (TimeInterval / TimeScopedRelation / validFrom / validUntil), and the standpoint module (accordingTo / contested claims). Flat-first, reify on demand."
 msgstr "通用的有时间界限的存在机制：为任何 gmeow:Entity 提供本体论意义上的、随时间延续的存在，区别于抑制（一种显示契约）。每个实体都可以携带创建与销毁事件、一个存在区间以及取代链接。只向前修订，从不删除（原则 10）。复用事件模块（gmeow:Event + EventType 取值词汇表）、时间模块（TimeInterval / TimeScopedRelation / validFrom / validUntil）以及立场模块（accordingTo / 有争议的断言）。扁平优先，按需具体化。"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/slices/lifecycle|rdfs:label"
-msgid "GMEOW Lifecycle Module"
-msgstr "GMEOW 生命周期模块"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/slices/lifecycle|skos:definition"
-msgid "The GMEOW Lifecycle Module — classes, properties, and individuals of the GMEOW super-vocabulary."
-msgstr "GMEOW 生命周期模块——GMEOW 超级词汇表的类、属性和个体。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/supersededBy|rdfs:label"
 msgid "superseded by"

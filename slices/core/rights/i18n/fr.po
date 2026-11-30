@@ -12,7 +12,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-
 msgctxt "https://blackcatinformatics.ca/gmeow/AtomicConstraint|rdfs:label"
 msgid "Atomic Constraint"
 msgstr "Contrainte atomique"
@@ -780,10 +779,6 @@ msgstr "contrainte de règle"
 msgctxt "https://blackcatinformatics.ca/gmeow/ruleTarget|rdfs:label"
 msgid "rule target"
 msgstr "cible de règle"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/slices/rights|rdfs:label"
-msgid "GMEOW Rights & IP Module"
-msgstr "Module GMEOW Droits et propriété intellectuelle"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/spdxLicenseId|rdfs:label"
 msgid "SPDX license id"

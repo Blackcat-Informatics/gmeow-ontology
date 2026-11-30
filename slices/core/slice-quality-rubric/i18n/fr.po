@@ -724,14 +724,6 @@ msgctxt "https://blackcatinformatics.ca/gmeow/thrTranslationMaximal|skos:definit
 msgid "The translation-coverage-axis score floor to earn the Maximal tier."
 msgstr "Le plancher de score de l'axe de couverture de traduction requis pour mériter le palier Maximal."
 
-msgctxt "https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric|rdfs:label"
-msgid "GMEOW Slice-Quality Rubric Module"
-msgstr "Module de rubrique de qualité des slices GMEOW"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric|skos:definition"
-msgid "The GMEOW Slice-Quality Rubric Module — classes, properties, and individuals of the GMEOW super-vocabulary that make per-slice quality a queryable, reasoned, data-driven rubric."
-msgstr "Le module de rubrique de qualité des slices GMEOW — classes, propriétés et individus du super-vocabulaire GMEOW qui font de la qualité par slice une rubrique interrogeable, raisonnée et pilotée par les données."
-
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric|rdfs:comment"
 msgid "The slice-quality rubric module — the ontology-resident, data-driven rubric the gmeow-dev slice-quality advisor binds to. Quality axes, the lattice tier ladder, per-tier score thresholds, advice text, read-scope coeffects, and dated exemptions are all individuals here; Rust ships only a closed set of measurement primitives the axis descriptors name (the Profile rubric-as-data pattern). Grades form a bounded lattice grounded in logic:QualityValue: the roll-up tier is the UNWEIGHTED meet of the per-axis grades, the ratchet is the lattice order, and the scalar tier is a lossy projection of the full per-axis grade vector.\n\nThis slice is its own self-application capstone: it must itself score Maximal on the rubric it defines, and its rationales name no test artifact — it is the exemplar of the provenance-honesty rule it introduces."
 msgstr "Le module de rubrique de qualité des slices — la rubrique résidant dans l'ontologie et pilotée par les données à laquelle se lie le conseiller de qualité des slices gmeow-dev. Les axes de qualité, l'échelle de paliers en treillis, les seuils de score par palier, le texte de conseil, les coeffets de portée de lecture et les exemptions datées sont tous des individus ici ; Rust ne livre qu'un ensemble fermé de primitives de mesure que les descripteurs d'axes nomment (le motif Profile « rubrique en tant que données »). Les grades forment un treillis borné ancré dans logic:QualityValue : le palier agrégé est la borne inférieure NON PONDÉRÉE des grades par axe, le cliquet est l'ordre du treillis, et le palier scalaire est une projection avec perte du vecteur complet des grades par axe.\n\nCette slice est son propre point d'orgue d'auto-application : elle doit elle-même obtenir Maximal sur la rubrique qu'elle définit, et ses justifications ne nomment aucun artefact de test — elle est l'exemplaire de la règle d'honnêteté de provenance qu'elle introduit."

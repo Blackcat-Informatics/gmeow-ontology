@@ -520,70 +520,6 @@ msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedLimitResult|http://ww
 msgid "The failure raised when a math:LimitResult does not name its math:limitOutcome, or carries a math:limitResultValue that disagrees with the declared outcome — a finite (non-pole) value is expected for math:convergesFinitely, math:PositiveInfinity for math:divergesToPositiveInfinity, math:NegativeInfinity for math:divergesToNegativeInfinity, and NO value for math:divergesWithoutLimit. A structured limit result must say which of convergence or the three modes of divergence it is, and its value must agree with that outcome; anything else is ill-formed."
 msgstr "当一个 math:LimitResult 不命名其 math:limitOutcome，或携带与所声明结局相抵触的 math:limitResultValue 时引发的失败——math:convergesFinitely 期望一个有限（非极点）值，math:divergesToPositiveInfinity 期望 math:PositiveInfinity，math:divergesToNegativeInfinity 期望 math:NegativeInfinity，而 math:divergesWithoutLimit 期望没有任何值。一个结构化的极限结果必须说明它是收敛还是三种发散模式中的哪一种，且其值必须与该结局相符；其余一切皆不符合规范。"
 
-msgctxt "https://blackcatinformatics.ca/math/Interval|rdfs:label"
-msgid "Interval"
-msgstr "区间"
-
-msgctxt "https://blackcatinformatics.ca/math/Interval|skos:definition"
-msgid "An ordered real interval: the intensional set { x ∈ ℝ̄ | lower ⋚ x ⋚ upper } of the points of the extended real line between two ordered endpoints. It names BOTH its endpoints — the lower through math:lowerEndpoint and the upper through math:upperEndpoint — and BOTH its endpoint inclusions — whether each end is included (a closed, square-bracket end) or excluded (an open, round-bracket end) — through math:lowerInclusion and math:upperInclusion. A bounded end names a finite numeric literal; an unbounded end names a pole (math:PositiveInfinity or math:NegativeInfinity) as its endpoint, and such an infinite end is always open (∞ is a limit point of ℝ̄, never a member). The inclusion is NEVER silently omitted: [0, 1) is the half-open unit interval and (0, 1) is the open one, and which is meant is data, not convention — an interval missing an endpoint or an inclusion is ill-formed (math:UnderspecifiedInterval). It is NOT the statistics math:ConfidenceInterval, which is a frequentist estimator carrying a coverage level and a point estimate, not an ordered subset of the line; a math:Interval is the pure order-theoretic set, the external anchor being the OpenMath interval1 content dictionary."
-msgstr "一个有序实区间：扩展实数轴上介于两个有序端点之间的点所构成的内涵集合 { x ∈ ℝ̄ | lower ⋚ x ⋚ upper }。它命名其两个端点——下端点通过 math:lowerEndpoint，上端点通过 math:upperEndpoint——并命名其两个端点包含性——每一端是被包含（闭端，方括号）还是被排除（开端，圆括号）——通过 math:lowerInclusion 与 math:upperInclusion。有界端命名一个有限数值字面量；无界端以极点（math:PositiveInfinity 或 math:NegativeInfinity）为其端点，且这样的无穷端总是开的（∞ 是 ℝ̄ 的极限点，绝非成员）。包含性绝不被静默省略：[0, 1) 是半开单位区间而 (0, 1) 是开区间，究竟指哪一个是数据，而非约定——缺少端点或包含性的区间是病态的（math:UnderspecifiedInterval）。它不是统计学的 math:ConfidenceInterval，后者是携带覆盖水平与点估计的频率派估计量，而非直线的有序子集；math:Interval 是纯序论意义上的集合，其外部锚点是 OpenMath interval1 内容词典。"
-
-msgctxt "https://blackcatinformatics.ca/math/EndpointInclusion|rdfs:label"
-msgid "Endpoint Inclusion"
-msgstr "端点包含性"
-
-msgctxt "https://blackcatinformatics.ca/math/EndpointInclusion|skos:definition"
-msgid "Whether an endpoint of a math:Interval is included in or excluded from the interval, carried by each end through math:lowerInclusion and math:upperInclusion: one of math:closedEndpoint (the endpoint is a member — the square bracket of [a, …) or (…, b]) or math:openEndpoint (the endpoint is excluded — the round bracket of (a, …) or (…, b)). The inclusion is what distinguishes [0, 1] from [0, 1) from (0, 1), and is required on both ends of every math:Interval."
-msgstr "一个 math:Interval 的端点是被包含在区间中还是被排除在外，由每一端通过 math:lowerInclusion 与 math:upperInclusion 携带：math:closedEndpoint（端点是成员——[a, …) 或 (…, b] 的方括号）或 math:openEndpoint（端点被排除——(a, …) 或 (…, b) 的圆括号）之一。包含性正是区分 [0, 1]、[0, 1) 与 (0, 1) 的关键，并在每个 math:Interval 的两端都是必需的。"
-
-msgctxt "https://blackcatinformatics.ca/math/closedEndpoint|rdfs:label"
-msgid "closed (included)"
-msgstr "闭（包含）"
-
-msgctxt "https://blackcatinformatics.ca/math/closedEndpoint|skos:definition"
-msgid "A closed endpoint: the endpoint is a member of the interval — the square bracket of [a, …) or (…, b]. The case where lower ≤ x (or x ≤ upper) admits equality; only a finite endpoint can be closed, since an infinite pole is never a member of ℝ̄."
-msgstr "闭端点：端点是区间的成员——[a, …) 或 (…, b] 的方括号。lower ≤ x（或 x ≤ upper）容许相等的情形；只有有限端点才能是闭的，因为无穷极点绝非 ℝ̄ 的成员。"
-
-msgctxt "https://blackcatinformatics.ca/math/openEndpoint|rdfs:label"
-msgid "open (excluded)"
-msgstr "开（排除）"
-
-msgctxt "https://blackcatinformatics.ca/math/openEndpoint|skos:definition"
-msgid "An open endpoint: the endpoint is excluded from the interval — the round bracket of (a, …) or (…, b). The case where lower < x (or x < upper) is strict. An unbounded end at a pole (math:PositiveInfinity or math:NegativeInfinity) is always open, because the pole is a limit point of the extended real line, never a member."
-msgstr "开端点：端点被排除在区间之外——(a, …) 或 (…, b) 的圆括号。lower < x（或 x < upper）严格成立的情形。位于极点（math:PositiveInfinity 或 math:NegativeInfinity）的无界端总是开的，因为极点是扩展实数轴的极限点，绝非成员。"
-
-msgctxt "https://blackcatinformatics.ca/math/lowerEndpoint|rdfs:label"
-msgid "lower endpoint"
-msgstr "下端点"
-
-msgctxt "https://blackcatinformatics.ca/math/lowerEndpoint|skos:definition"
-msgid "The lower endpoint of a math:Interval — the left end of { x ∈ ℝ̄ | lower ⋚ x ⋚ upper }. Domain math:Interval, range a finite numeric literal (a bounded lower end) or the pole math:NegativeInfinity (an unbounded-below end) (stated in prose). Like math:totalMass and math:extendedRealValue, it is an rdf:Property, not an OWL ObjectProperty or OWL DatatypeProperty, precisely because its range spans both a datatype literal (the finite endpoint) and an individual (a pole): neither DL property kind admits both, so the honest RDF supertype carries the extended-real range without a DL contradiction. Every math:Interval names exactly one; an interval without it is ill-formed (math:UnderspecifiedInterval)."
-msgstr "一个 math:Interval 的下端点——{ x ∈ ℝ̄ | lower ⋚ x ⋚ upper } 的左端。定义域 math:Interval，值域为一个有限数值字面量（有界下端）或极点 math:NegativeInfinity（下方无界的端）（以散文说明）。与 math:totalMass 和 math:extendedRealValue 一样，它是一个 rdf:Property，而非 OWL ObjectProperty 或 OWL DatatypeProperty，正是因为其值域同时涵盖一个数据类型字面量（有限端点）与一个个体（极点）：这两种 DL 属性类型都不能同时容纳二者，因此诚实的 RDF 上位属性承载了扩展实数值域而不产生 DL 矛盾。每个 math:Interval 恰好命名一个；没有它的区间是病态的（math:UnderspecifiedInterval）。"
-
-msgctxt "https://blackcatinformatics.ca/math/upperEndpoint|rdfs:label"
-msgid "upper endpoint"
-msgstr "上端点"
-
-msgctxt "https://blackcatinformatics.ca/math/upperEndpoint|skos:definition"
-msgid "The upper endpoint of a math:Interval — the right end of { x ∈ ℝ̄ | lower ⋚ x ⋚ upper }. Domain math:Interval, range a finite numeric literal (a bounded upper end) or the pole math:PositiveInfinity (an unbounded-above end) (stated in prose). Like math:totalMass and math:extendedRealValue, it is an rdf:Property, not an OWL ObjectProperty or OWL DatatypeProperty, precisely because its range spans both a datatype literal (the finite endpoint) and an individual (a pole): neither DL property kind admits both, so the honest RDF supertype carries the extended-real range without a DL contradiction. Every math:Interval names exactly one; an interval without it is ill-formed (math:UnderspecifiedInterval)."
-msgstr "一个 math:Interval 的上端点——{ x ∈ ℝ̄ | lower ⋚ x ⋚ upper } 的右端。定义域 math:Interval，值域为一个有限数值字面量（有界上端）或极点 math:PositiveInfinity（上方无界的端）（以散文说明）。与 math:totalMass 和 math:extendedRealValue 一样，它是一个 rdf:Property，而非 OWL ObjectProperty 或 OWL DatatypeProperty，正是因为其值域同时涵盖一个数据类型字面量（有限端点）与一个个体（极点）：这两种 DL 属性类型都不能同时容纳二者，因此诚实的 RDF 上位属性承载了扩展实数值域而不产生 DL 矛盾。每个 math:Interval 恰好命名一个；没有它的区间是病态的（math:UnderspecifiedInterval）。"
-
-msgctxt "https://blackcatinformatics.ca/math/lowerInclusion|rdfs:label"
-msgid "lower inclusion"
-msgstr "下端包含性"
-
-msgctxt "https://blackcatinformatics.ca/math/lowerInclusion|skos:definition"
-msgid "Relates a math:Interval to the math:EndpointInclusion of its lower end — math:closedEndpoint (the lower endpoint is a member, the square bracket of [a, …) or math:openEndpoint (the lower endpoint is excluded, the round bracket of (a, …). Domain math:Interval, range math:EndpointInclusion (stated in prose). The lower inclusion is required and never silently omitted; an interval without it is ill-formed (math:UnderspecifiedInterval)."
-msgstr "将一个 math:Interval 关联到其下端的 math:EndpointInclusion——math:closedEndpoint（下端点是成员，[a, …) 的方括号）或 math:openEndpoint（下端点被排除，(a, …) 的圆括号）。定义域 math:Interval，值域 math:EndpointInclusion（以散文说明）。下端包含性是必需的，绝不被静默省略；没有它的区间是病态的（math:UnderspecifiedInterval）。"
-
-msgctxt "https://blackcatinformatics.ca/math/upperInclusion|rdfs:label"
-msgid "upper inclusion"
-msgstr "上端包含性"
-
-msgctxt "https://blackcatinformatics.ca/math/upperInclusion|skos:definition"
-msgid "Relates a math:Interval to the math:EndpointInclusion of its upper end — math:closedEndpoint (the upper endpoint is a member, the square bracket of …, b]) or math:openEndpoint (the upper endpoint is excluded, the round bracket of …, b). Domain math:Interval, range math:EndpointInclusion (stated in prose). The upper inclusion is required and never silently omitted; an interval without it is ill-formed (math:UnderspecifiedInterval)."
-msgstr "将一个 math:Interval 关联到其上端的 math:EndpointInclusion——math:closedEndpoint（上端点是成员，…, b] 的方括号）或 math:openEndpoint（上端点被排除，…, b) 的圆括号）。定义域 math:Interval，值域 math:EndpointInclusion（以散文说明）。上端包含性是必需的，绝不被静默省略；没有它的区间是病态的（math:UnderspecifiedInterval）。"
-
 msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedInterval|rdfs:label"
 msgid "Underspecified Interval"
 msgstr "欠定区间"
@@ -1209,22 +1145,6 @@ msgstr "取反"
 msgctxt "https://blackcatinformatics.ca/math/Negation|skos:definition"
 msgid "The unary additive-inverse operator (−x): the single-operand negation that flips a value's sign, so a term like x⁻ᵖ is math:Exponentiation applied to x and math:Negation applied to p. Distinct from binary math:Subtraction (which takes two operands); −x is math:Negation(x). Signature ℝ̄ → ℝ̄ over the signed extended real line: it carries the two poles, mapping math:PositiveInfinity to math:NegativeInfinity and back, so −(+∞) = −∞ is stated rather than undefined. OpenMath arith1 unary_minus."
 msgstr "一元加法逆元算子（−x）：翻转一个值符号的单操作数取反，因而像 x⁻ᵖ 这样的项是对 x 施用 math:Exponentiation、对 p 施用 math:Negation。区别于二元的 math:Subtraction（取两个操作数）；−x 即 math:Negation(x)。签名 ℝ̄ → ℝ̄，作用于带符号的扩展实数线：它携带两个极点，把 math:PositiveInfinity 映到 math:NegativeInfinity 并反之，因而 −(+∞) = −∞ 是被陈述的而非未定义的。OpenMath arith1 unary_minus。"
-
-msgctxt "https://blackcatinformatics.ca/math/operatorDomain|rdfs:label"
-msgid "operator domain"
-msgstr "算子定义域"
-
-msgctxt "https://blackcatinformatics.ca/math/operatorDomain|skos:definition"
-msgid "The number system an operator's operands are drawn from — the source of its signature. Domain math:ArithmeticOperation, range math:NumberSystem (stated in prose). Every math:ArithmeticOperation names exactly one; an operator without its domain is unframed (math:UnframedOperator). Distinct from math:domain (a function's or relation's source set): math:operatorDomain frames the operator symbol itself, over the number-system tower ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ (and the signed extended real line ℝ̄)."
-msgstr "一个算子的操作数所取自的数系——其签名的来源。定义域 math:ArithmeticOperation，值域 math:NumberSystem（以散文陈述）。每个 math:ArithmeticOperation 恰命名一个；没有定义域的算子是未框定的（math:UnframedOperator）。区别于 math:domain（一个函数或关系的源集合）：math:operatorDomain 框定算子符号本身，作用于数系之塔 ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ（以及带符号的扩展实数线 ℝ̄）。"
-
-msgctxt "https://blackcatinformatics.ca/math/operatorCodomain|rdfs:label"
-msgid "operator codomain"
-msgstr "算子陪定义域"
-
-msgctxt "https://blackcatinformatics.ca/math/operatorCodomain|skos:definition"
-msgid "The number system an operator's result lies in — the target of its signature. Domain math:ArithmeticOperation, range math:NumberSystem (stated in prose). Every math:ArithmeticOperation names exactly one; an operator without its codomain is unframed (math:UnframedOperator). The declared target may be wider than the operator's domain — a real even root or a real logarithm lands in ℂ, so math:Root and math:Logarithm frame math:realNumbers → math:complexNumbers honestly rather than pretending the result stays real."
-msgstr "一个算子的结果所处的数系——其签名的目标。定义域 math:ArithmeticOperation，值域 math:NumberSystem（以散文陈述）。每个 math:ArithmeticOperation 恰命名一个；没有陪定义域的算子是未框定的（math:UnframedOperator）。所声明的目标可能比算子的定义域更宽——一个实数的偶次方根或一个实数的对数会落入 ℂ，因而 math:Root 与 math:Logarithm 诚实地框定为 math:realNumbers → math:complexNumbers，而非假装结果仍是实数。"
 
 msgctxt "https://blackcatinformatics.ca/math/UnframedOperator|rdfs:label"
 msgid "Unframed Operator"
@@ -2226,38 +2146,6 @@ msgctxt "https://blackcatinformatics.ca/math/VectorUnbinding|skos:definition"
 msgid "A vector-symbolic operation approximately or exactly recovering one bound factor when supplied with the other and a declared binding law. Unlike math:VectorBundling, it inverts math:VectorBinding rather than superposing, and its recovery is approximate unless an exact algebra is declared, never lossless by default."
 msgstr "在给定另一因子及已声明的绑定律时，近似或精确恢复一个已绑定因子的向量符号运算。与 math:VectorBundling 不同，它逆转 math:VectorBinding 而不是进行叠加；除非已声明精确代数，否则恢复是近似的，绝不默认无损。"
 
-msgctxt "https://blackcatinformatics.ca/math/QuadraticSpace|rdfs:label"
-msgid "Quadratic Space"
-msgstr "二次空间"
-
-msgctxt "https://blackcatinformatics.ca/math/QuadraticSpace|skos:definition"
-msgid "A vector space equipped with a declared quadratic form, including its scalar field and degeneracy properties. It is not a bare vector space without that form."
-msgstr "配备已声明二次形式并包括标量域与退化性质的向量空间。 它不是缺少该形式的裸向量空间。"
-
-msgctxt "https://blackcatinformatics.ca/math/QuadraticForm|rdfs:label"
-msgid "Quadratic Form"
-msgstr "二次形式"
-
-msgctxt "https://blackcatinformatics.ca/math/QuadraticForm|skos:definition"
-msgid "A scalar-valued function Q on a vector space over a field satisfying Q(a v) = a² Q(v), whose unscaled polar form b_Q(u,v) = Q(u+v) − Q(u) − Q(v) is required to be bilinear in every characteristic. When the scalar characteristic is not two, the associated symmetric bilinear form is B = b_Q/2 and Q(v) = B(v,v); in characteristic two, b_Q generally does not determine Q. The quadratic form is not its associated bilinear form."
-msgstr "域上向量空间的标量值函数 Q，满足 Q(a v) = a² Q(v)，且其未归一化极化形式 b_Q(u,v) = Q(u+v) − Q(u) − Q(v) 在任何特征下都必须为双线性。当标量域的特征不为二时，伴随的对称双线性形式为 B = b_Q/2，且 Q(v) = B(v,v)；在特征二时，b_Q 通常不能确定 Q。二次形式不是其伴随双线性形式。"
-
-msgctxt "https://blackcatinformatics.ca/math/GradedAlgebra|rdfs:label"
-msgid "Graded Algebra"
-msgstr "分次代数"
-
-msgctxt "https://blackcatinformatics.ca/math/GradedAlgebra|skos:definition"
-msgid "An algebra decomposed into grade-indexed components whose multiplication respects the declared grading law. It is not an arbitrary direct-sum decomposition: multiplication must respect grades."
-msgstr "分解为按次数索引分量且乘法遵守已声明分次律的代数。 它不是任意直和分解：乘法必须遵守分次。"
-
-msgctxt "https://blackcatinformatics.ca/math/Grading|rdfs:label"
-msgid "Grading"
-msgstr "分次"
-
-msgctxt "https://blackcatinformatics.ca/math/Grading|skos:definition"
-msgid "A decomposition of an algebra or module into indexed homogeneous components together with the law governing how operations combine their grades. It is not a mere partition or labeling of elements."
-msgstr "将代数或模分解为按索引的齐次分量，并带有运算如何组合次数的定律。 它不是对元素的简单分区或标记。"
-
 msgctxt "https://blackcatinformatics.ca/math/ExteriorAlgebra|rdfs:label"
 msgid "Exterior Algebra"
 msgstr "外代数"
@@ -2274,14 +2162,6 @@ msgctxt "https://blackcatinformatics.ca/math/CliffordAlgebra|skos:definition"
 msgid "The unital associative algebra generated by a quadratic space (V, Q) under the relation v² = Q(v); its field, signature, basis, grading, and product convention must be explicit. When Q = 0, it is canonically isomorphic to the exterior algebra in every characteristic. For nonzero Q, its defining relation retains the quadratic-form contribution."
 msgstr "由二次空间 (V, Q) 按关系 v² = Q(v) 生成的含幺结合代数；其标量域、惯性指数对、基、分次和乘积约定必须显式。当 Q = 0 时，它在任何特征下都典范同构于外代数。对于非零 Q，其定义关系保留二次形式的贡献。"
 
-msgctxt "https://blackcatinformatics.ca/math/BasisBlade|rdfs:label"
-msgid "Basis Blade"
-msgstr "基刃"
-
-msgctxt "https://blackcatinformatics.ca/math/BasisBlade|skos:definition"
-msgid "A homogeneous basis element formed as an ordered exterior product of distinct basis generators. In a Clifford presentation with an orthogonal generator basis, the corresponding ordered geometric product realizes that homogeneous blade; a raw product of distinct nonorthogonal generators need not be homogeneous. The empty product is the scalar grade-zero blade. It is not an arbitrary multivector or a sum of blades."
-msgstr "由不同基生成元的有序外积形成的齐次基元素。在采用正交生成元基的 Clifford 代数描述中，对应的有序几何积表示该齐次刃；不同但非正交的生成元的未经限定的乘积未必齐次。空乘积为零次标量刃。它不是任意多向量或若干刃的和。"
-
 msgctxt "https://blackcatinformatics.ca/math/CliffordAnticommutationWitness|rdfs:label"
 msgid "Clifford Anticommutation Witness"
 msgstr "Clifford 反交换见证"
@@ -2297,102 +2177,6 @@ msgstr "多向量"
 msgctxt "https://blackcatinformatics.ca/math/Multivector|skos:definition"
 msgid "An element of a Clifford algebra expressed as a sum of homogeneous blade components across one or more grades. It is not necessarily a vector or a grade-one element."
 msgstr "Clifford 代数中表示为一个或多个次数齐次刃分量之和的元素。 它不一定是向量或一次元素。"
-
-msgctxt "https://blackcatinformatics.ca/math/CliffordProduct|rdfs:label"
-msgid "Clifford Product"
-msgstr "Clifford 乘积"
-
-msgctxt "https://blackcatinformatics.ca/math/CliffordProduct|skos:definition"
-msgid "A bilinear product operation defined within a declared Clifford algebra and governed by its quadratic form."
-msgstr "在已声明 Clifford 代数中定义并由其二次形式支配的双线性乘积运算。"
-
-msgctxt "https://blackcatinformatics.ca/math/GeometricProduct|rdfs:label"
-msgid "Geometric Product"
-msgstr "几何积"
-
-msgctxt "https://blackcatinformatics.ca/math/GeometricProduct|skos:definition"
-msgid "The associative multiplication in a Clifford algebra, governed by v² = Q(v) for generating vectors v and the declared quadratic form Q. For nonzero Q it retains the quadratic-form contribution; for Q = 0 it agrees canonically with the exterior product in every characteristic."
-msgstr "Clifford 代数中的结合乘法，对生成向量 v 和已声明二次形式 Q 满足 v² = Q(v)。对于非零 Q，它保留二次形式的贡献；对于 Q = 0，它在任何特征下都与外积典范地一致。"
-
-msgctxt "https://blackcatinformatics.ca/math/ExteriorProduct|rdfs:label"
-msgid "Exterior Product"
-msgstr "外积"
-
-msgctxt "https://blackcatinformatics.ca/math/ExteriorProduct|skos:definition"
-msgid "The associative graded-commutative exterior product, conventionally written with a wedge, generated by the alternating relation v ∧ v = 0 for every generating vector v. Alternation is required on generating vectors; the scalar unit satisfies 1 ∧ 1 = 1. For the zero quadratic form Q = 0, it agrees canonically with Clifford multiplication in every characteristic. It is not logical conjunction."
-msgstr "结合且分次交换的外积，通常用楔形符号表示，由对每个生成向量 v 成立的交错关系 v ∧ v = 0 生成。交错性要求施加于生成向量；标量单位元满足 1 ∧ 1 = 1。对于零二次形式 Q = 0，它在任何特征下都与 Clifford 乘法典范地一致。它不是逻辑合取。"
-
-msgctxt "https://blackcatinformatics.ca/math/LeftContraction|rdfs:label"
-msgid "Left Contraction"
-msgstr "左缩并"
-
-msgctxt "https://blackcatinformatics.ca/math/LeftContraction|skos:definition"
-msgid "A generally nonsymmetric product selecting a grade-difference component for homogeneous Clifford inputs under a declared contraction convention. The convention fixes operand order, signs and scalar cases; the product extends bilinearly to mixed-grade inputs."
-msgstr "在已声明的缩并约定下，对齐次 Clifford 输入选取次数差分量的通常非对称乘积。约定确定操作数次序、符号及标量情形；该乘积双线性延拓到混合次数输入。"
-
-msgctxt "https://blackcatinformatics.ca/math/GradeProjection|rdfs:label"
-msgid "Grade Projection"
-msgstr "次数投影"
-
-msgctxt "https://blackcatinformatics.ca/math/GradeProjection|skos:definition"
-msgid "The operation selecting the homogeneous component of a multivector at a declared grade. It is not coordinate selection or extraction of one basis coefficient."
-msgstr "选取多向量在已声明次数上的齐次分量之运算。 它不是坐标选择或单一基系数提取。"
-
-msgctxt "https://blackcatinformatics.ca/math/CliffordInvolution|rdfs:label"
-msgid "Clifford Involution"
-msgstr "Clifford 对合"
-
-msgctxt "https://blackcatinformatics.ca/math/CliffordInvolution|skos:definition"
-msgid "A self-inverse operation on a Clifford algebra, with its action on grades and product order declared. Applying it twice returns the input; the operation may specialize to the identity."
-msgstr "Clifford 代数上以自身为逆的运算，并声明其对次数及乘积次序的作用。连续应用两次返回输入；该运算在特定情形下可以是恒等映射。"
-
-msgctxt "https://blackcatinformatics.ca/math/Reversion|rdfs:label"
-msgid "Clifford Reversion"
-msgstr "Clifford 逆序"
-
-msgctxt "https://blackcatinformatics.ca/math/Reversion|skos:definition"
-msgid "The Clifford anti-involution that reverses the order of basis generators in every blade. Its grade-dependent signs arise from order reversal."
-msgstr "在每个刃中反转基生成元次序的 Clifford 反对合。其依赖次数的符号来自次序反转。"
-
-msgctxt "https://blackcatinformatics.ca/math/GradeInvolution|rdfs:label"
-msgid "Grade Involution"
-msgstr "分次对合"
-
-msgctxt "https://blackcatinformatics.ca/math/GradeInvolution|skos:definition"
-msgid "The Clifford involution that negates odd-grade components and preserves even-grade components."
-msgstr "对奇次分量取负而保持偶次分量的 Clifford 对合。"
-
-msgctxt "https://blackcatinformatics.ca/math/CliffordConjugation|rdfs:label"
-msgid "Clifford Conjugation"
-msgstr "Clifford 共轭"
-
-msgctxt "https://blackcatinformatics.ca/math/CliffordConjugation|skos:definition"
-msgid "The composition of grade involution and reversion in a Clifford algebra. These commuting operations define a self-inverse anti-automorphism."
-msgstr "Clifford 代数中分次对合与逆序的复合。这两个可交换运算定义一个自逆的反自同构。"
-
-msgctxt "https://blackcatinformatics.ca/math/Rotor|rdfs:label"
-msgid "Rotor"
-msgstr "旋量子"
-
-msgctxt "https://blackcatinformatics.ca/math/Rotor|skos:definition"
-msgid "An even invertible multivector whose sandwich action implements an orthogonal transformation under a declared Clifford convention. It is not any even multivector: invertibility and the sandwich action are constitutive."
-msgstr "可逆偶多向量，其夹心作用在已声明约定下实现正交变换。 它不是任意偶多向量：可逆性与夹心作用是其构成条件。"
-
-msgctxt "https://blackcatinformatics.ca/math/Spinor|rdfs:label"
-msgid "Spinor"
-msgstr "旋量"
-
-msgctxt "https://blackcatinformatics.ca/math/Spinor|skos:definition"
-msgid "An element of a declared spin representation or spinor module associated with a quadratic space."
-msgstr "与二次空间相关的已声明旋表示或旋量模中的元素。"
-
-msgctxt "https://blackcatinformatics.ca/math/DiracOperator|rdfs:label"
-msgid "Dirac Operator"
-msgstr "Dirac 算子"
-
-msgctxt "https://blackcatinformatics.ca/math/DiracOperator|skos:definition"
-msgid "A first-order differential operator built from Clifford multiplication and a compatible connection on a spinor bundle."
-msgstr "由 Clifford 乘法及旋量丛上的兼容联络构成的一阶微分算子。"
 
 msgctxt "https://blackcatinformatics.ca/math/DirectSumDecomposition|rdfs:label"
 msgid "Direct-Sum Decomposition"
@@ -2562,22 +2346,6 @@ msgctxt "https://blackcatinformatics.ca/math/hasQuadraticForm|skos:definition"
 msgid "Relates a quadratic space or Clifford algebra to the quadratic form governing its metric relation."
 msgstr "将二次空间或 Clifford 代数关联到支配其度量关系的二次形式。"
 
-msgctxt "https://blackcatinformatics.ca/math/scalarField|rdfs:label"
-msgid "field of scalars"
-msgstr "标量域"
-
-msgctxt "https://blackcatinformatics.ca/math/scalarField|skos:definition"
-msgid "Relates a vector space, quadratic space, module, or algebra to the explicitly declared field of scalars over which its operations are interpreted."
-msgstr "将向量空间、二次空间、模或代数关联到解释其运算的显式标量域。"
-
-msgctxt "https://blackcatinformatics.ca/math/hasGrading|rdfs:label"
-msgid "has grading"
-msgstr "具有分次"
-
-msgctxt "https://blackcatinformatics.ca/math/hasGrading|skos:definition"
-msgid "Relates a graded algebra or module to the explicit grading that decomposes it into homogeneous components."
-msgstr "将分次代数或模关联到把它分解为齐次分量的显式分次。"
-
 msgctxt "https://blackcatinformatics.ca/math/cliffordInvolution|rdfs:label"
 msgid "Clifford involution"
 msgstr "Clifford 对合"
@@ -2585,14 +2353,6 @@ msgstr "Clifford 对合"
 msgctxt "https://blackcatinformatics.ca/math/cliffordInvolution|skos:definition"
 msgid "Relates a Clifford algebra to a supported involution such as reversion, grade involution, or Clifford conjugation."
 msgstr "将 Clifford 代数关联到逆序、分次对合或 Clifford 共轭等受支持对合。"
-
-msgctxt "https://blackcatinformatics.ca/math/hasBasisBlade|rdfs:label"
-msgid "has basis blade"
-msgstr "具有基刃"
-
-msgctxt "https://blackcatinformatics.ca/math/hasBasisBlade|skos:definition"
-msgid "Relates a Clifford algebra to one of the homogeneous basis blades induced by its ordered generator basis."
-msgstr "将 Clifford 代数关联到其有序生成元基所诱导的齐次基刃之一。"
 
 msgctxt "https://blackcatinformatics.ca/math/hasAnticommutationWitness|rdfs:label"
 msgid "has anticommutation witness"
@@ -2617,38 +2377,6 @@ msgstr "右生成元"
 msgctxt "https://blackcatinformatics.ca/math/rightGenerator|skos:definition"
 msgid "Relates a Clifford anticommutation witness to the distinct generator occurring on the right in its forward product."
 msgstr "将反交换见证关联到其正向乘积右侧的不同生成元。"
-
-msgctxt "https://blackcatinformatics.ca/math/bladeGrade|rdfs:label"
-msgid "blade grade"
-msgstr "刃次数"
-
-msgctxt "https://blackcatinformatics.ca/math/bladeGrade|skos:definition"
-msgid "The non-negative integer grade of a homogeneous basis blade."
-msgstr "齐次基刃的非负整数次数。"
-
-msgctxt "https://blackcatinformatics.ca/math/generatorIndex|rdfs:label"
-msgid "generator index"
-msgstr "生成元索引"
-
-msgctxt "https://blackcatinformatics.ca/math/generatorIndex|skos:definition"
-msgid "The positive integer position of a Clifford generator in the algebra's declared ordered basis."
-msgstr "Clifford 生成元在代数已声明有序基中的正整数位置。"
-
-msgctxt "https://blackcatinformatics.ca/math/generatorSquare|rdfs:label"
-msgid "generator square"
-msgstr "生成元平方"
-
-msgctxt "https://blackcatinformatics.ca/math/generatorSquare|skos:definition"
-msgid "The exact scalar square of a declared Clifford basis generator under the algebra's signature convention."
-msgstr "已声明 Clifford 基生成元在代数的符号约定下的精确标量平方。"
-
-msgctxt "https://blackcatinformatics.ca/math/pseudoscalarSquare|rdfs:label"
-msgid "pseudoscalar square"
-msgstr "伪标量平方"
-
-msgctxt "https://blackcatinformatics.ca/math/pseudoscalarSquare|skos:definition"
-msgid "The exact scalar square of the top-grade pseudoscalar in a declared Clifford algebra and basis convention."
-msgstr "已声明 Clifford 代数与基约定中最高次伪标量的精确标量平方。"
 
 msgctxt "https://blackcatinformatics.ca/math/anticommutationVerified|rdfs:label"
 msgid "anticommutation verified"
@@ -2801,30 +2529,6 @@ msgstr "不完整 Clifford 扩展"
 msgctxt "https://blackcatinformatics.ca/math/IncompleteCliffordExtension|skos:definition"
 msgid "The failure raised when a Clifford extension lacks its base algebra, extended algebra, or additional generator."
 msgstr "Clifford 扩展缺少基代数、扩展代数或额外生成元时引发的失败。"
-
-msgctxt "https://blackcatinformatics.ca/math/MetricSignature|rdfs:label"
-msgid "Metric Signature"
-msgstr "度量惯性指数对"
-
-msgctxt "https://blackcatinformatics.ca/math/MetricSignature|skos:definition"
-msgid "The signature (p, q) of a real quadratic space, metric tensor, quadratic form, or Clifford algebra: the counts carried by math:signaturePositive and math:signatureNegative. Structured, not an opaque string — Riemannian is (n, 0), Lorentzian is (1, n−1) or (n−1, 1), and Cl(p,q) uses the same ordered sign counts. For a nondegenerate underlying quadratic space, p + q is its dimension; a real Cl(p,q) has p + q generators and its algebra has carrier dimension 2^(p+q). The pair omits the nullity of a degenerate form and does not by itself establish nondegeneracy. The object is shared rather than re-minted for Clifford semantics."
-msgstr "实二次空间、度量张量、二次形式或 Clifford 代数的惯性指数对 (p, q)：由 math:signaturePositive 和 math:signatureNegative 携带的计数。它是结构化对象而非不透明字符串；黎曼情形为 (n, 0)，洛伦兹情形为 (1, n−1) 或 (n−1, 1)，Cl(p,q) 使用相同的有序符号计数。对于非退化的底层二次空间，p + q 是其维数；实 Cl(p,q) 有 p + q 个生成元，其代数的载体维数为 2^(p+q)。该数对省略退化形式的零度，本身并不确立非退化性。该对象供共享使用，而不为 Clifford 语义另行创建。"
-
-msgctxt "https://blackcatinformatics.ca/math/spaceDimension|rdfs:label"
-msgid "space dimension"
-msgstr "空间维数"
-
-msgctxt "https://blackcatinformatics.ca/math/spaceDimension|skos:definition"
-msgid "The non-negative integer vector-space dimension of a coordinate space, tangent space, algebra carrier, or other explicitly linear mathematical object — distinct from the physical math:hasDimension (an SI dimension). A chart target and tangent space use it for manifold consistency; a Clifford algebra generated by a finite-dimensional quadratic space of dimension n uses it for the exact 2^n carrier dimension; n = p + q applies here only to the nondegenerate real Cl(p,q) setting."
-msgstr "坐标空间、切空间、代数载体或其他显式线性数学对象的非负整数向量空间维数——不同于物理量纲 math:hasDimension（SI 量纲）。坐标图的目标空间和切空间用它描述与流形的维数一致性；由维数为 n 的有限维二次空间生成的 Clifford 代数用它表示精确的 2^n 载体维数；此处 n = p + q 仅适用于非退化实 Cl(p,q) 情形。"
-
-msgctxt "https://blackcatinformatics.ca/math/metricSignature|rdfs:label"
-msgid "metric signature"
-msgstr "度量惯性指数对"
-
-msgctxt "https://blackcatinformatics.ca/math/metricSignature|skos:definition"
-msgid "Relates a math:MetricTensor, math:QuadraticSpace, math:QuadraticForm, or math:CliffordAlgebra to its shared math:MetricSignature (p, q). Range math:MetricSignature (stated in prose). Structured, not an opaque string, so metric and Clifford consumers read the same exact sign convention."
-msgstr "将 math:MetricTensor、math:QuadraticSpace、math:QuadraticForm 或 math:CliffordAlgebra 关联到其共享的 math:MetricSignature (p, q)。值域为 math:MetricSignature（以文字说明）。它是结构化对象而非不透明字符串，因此度量和 Clifford 使用方读取完全相同的符号约定。"
 
 msgctxt "https://blackcatinformatics.ca/math/hasBasis|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "has basis"
@@ -3195,7 +2899,6 @@ msgstr "请求选择要执行的工作；独立的 ProjectionRecord 判断实际
 msgctxt "https://blackcatinformatics.ca/math/ProjectionRequest|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:request a math:ProjectionRequest ; math:projectionSource ex:rendering ; math:projectionTargetName \"mathml\" ."
 msgstr "ex:request a math:ProjectionRequest ; math:projectionSource ex:rendering ; math:projectionTargetName \"mathml\" ."
-
 
 msgctxt "https://blackcatinformatics.ca/math/projectionSource|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Relates a ProjectionRecord or ProjectionRequest to its named canonical mathematical source. A request selects the source to lower; the resulting record judges what that lowering preserved. A source distribution's parameterization and an expression's structure remain explicit: an omitted construct belongs in the computed loss record, never in an unrecorded simplification."
