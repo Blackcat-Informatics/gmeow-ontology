@@ -23250,3 +23250,1399 @@ msgstr "用于拒绝同一形状内重复的数值位置，包括替代的整数
 msgctxt "https://blackcatinformatics.ca/math/TensorAxisExtentChoiceConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
 msgid "Use to reject simultaneous concrete and symbolic claims about the same axis extent."
 msgstr "用于拒绝关于同一轴范围的同时具体又符号化的主张。"
+
+msgctxt "https://blackcatinformatics.ca/math/normalForm|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not author a bare math:normalForm edge with no accompanying math:NormalizationDeclaration naming the SAME (source, target) pair — an unattributed normal-form claim is ill-formed (math:UndeclaredNormalForm), even at the finest (structural) strength. Do not hang the strength, procedure, or attribution directly on this edge; those belong on the mediating declaration."
+msgstr "不要撰写一条没有伴随 math:NormalizationDeclaration（指明同一（源，目标）对）的裸 math:normalForm 边——未归属的规范形式主张属于不良构造（math:UndeclaredNormalForm），即使处于最细的（结构）强度也是如此。不要把强度、过程或归属直接挂在这条边上；它们属于居间的声明。"
+
+msgctxt "https://blackcatinformatics.ca/math/structuralKey|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Never hand-author a structural key by guessing a hash string: it is a COMPUTED projection recomputed by the math: expression-identity reasoned gate, so an authored value that disagrees with the recomputation is drift (math:StructuralKeyDrift), never an independent second source. Do not assert two or more values, or a non-literal value, on one expression (math:MalformedStructuralKey)."
+msgstr "绝不要通过猜测哈希字符串来手工撰写结构键：它是由 math: 表达式同一性推理门禁重新计算的计算型投影，因此与重新计算结果不一致的撰写值属于漂移（math:StructuralKeyDrift），绝不是独立的第二来源。不要在同一表达式上断言两个或更多值，或一个非字面量值（math:MalformedStructuralKey）。"
+
+msgctxt "https://blackcatinformatics.ca/math/AlphaEquivalenceClass|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not hand-author a math:AlphaEquivalenceClass individual or its IRI: it is minted ONLY by the math: expression-identity derivation from an expression's own recomputed math:structuralKey digest. Do not use it in place of math:structuralKey itself when only a per-expression digest string is needed (e.g. authoring or checking one expression's own key) — the class individual is for JOINING across expressions, the literal digest is for stating or verifying one."
+msgstr "不要手工撰写 math:AlphaEquivalenceClass 个体或其 IRI：它只由 math: 表达式同一性推导根据表达式自身重新计算的 math:structuralKey 摘要创建。当只需要逐表达式的摘要字符串时（例如撰写或检查某个表达式自身的键），不要用它代替 math:structuralKey 本身——类个体用于跨表达式 JOIN，字面量摘要用于陈述或验证单个表达式。"
+
+msgctxt "https://blackcatinformatics.ca/math/ClosedFormFunction|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it for a case-split (that is math:PiecewiseFunction), and do not conflate the formal argument with the fitted parameters; a closed form missing its body or argument is math:UnboundClosedForm."
+msgstr "不要将其用于分情形（那是 math:PiecewiseFunction），也不要把形式参数与拟合参数混为一谈；缺少函数体或形式参数的闭形式属于 math:UnboundClosedForm。"
+
+msgctxt "https://blackcatinformatics.ca/math/NumberLiteral|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use a bare RDF literal where an expression node is expected, and do not use it for a named exact constant such as π (that is a math:MathematicalConstant)."
+msgstr "不要在需要表达式节点的地方使用裸 RDF 字面量，也不要将其用于诸如 π 之类的具名精确常数（那是 math:MathematicalConstant）。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedInterval|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for an interval whose infinite end is legitimately open — an unbounded end at a pole is correctly math:openEndpoint, not a missing inclusion."
+msgstr "不要对无穷端合法开放的区间报告此失败——在极点处无界的端点正确地为 math:openEndpoint，而非缺失的包含性。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnframedOperator|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not confuse it with math:UnframedFunction (a function missing its math:domain/math:codomain); this failure is about the operator symbol's number-system signature, not a function's frame."
+msgstr "不要将其与 math:UnframedFunction（缺少 math:domain/math:codomain 的函数）混淆；此失败涉及运算符符号的数系签名，而不是函数的框架。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnboundClosedForm|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for a closed form that merely has no math:functionParameters — parameters are 0..n and optional; only the body and the formal argument are required."
+msgstr "不要对仅仅没有 math:functionParameters 的闭形式报告此失败——参数为 0..n 且可选；只有函数体和形式参数是必需的。"
+
+msgctxt "https://blackcatinformatics.ca/math/definingExpression|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not point it at a display string; the range is a structured expression tree. A closed form without a body is math:UnboundClosedForm."
+msgstr "不要令其指向显示字符串；值域是结构化的表达式树。没有函数体的闭形式属于 math:UnboundClosedForm。"
+
+msgctxt "https://blackcatinformatics.ca/math/formalArgument|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it for a fitted parameter (that is math:functionParameter); the argument varies while parameters are held fixed. A closed form without it is math:UnboundClosedForm."
+msgstr "不要将其用于拟合参数（那是 math:functionParameter）；形式参数变化而函数参数保持固定。没有它的闭形式属于 math:UnboundClosedForm。"
+
+msgctxt "https://blackcatinformatics.ca/math/functionParameter|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it for the abstraction variable (that is math:formalArgument); a parameter is held fixed while the argument varies. It is 0..n, so a curve may have none."
+msgstr "不要将其用于抽象变量（那是 math:formalArgument）；函数参数保持固定而形式参数变化。它为 0..n，因此一条曲线可以没有函数参数。"
+
+msgctxt "https://blackcatinformatics.ca/math/literalValue|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not point it at a bare RDF literal or an approximate decimal; the range is a well-formed math:Number situated in a number system through math:inNumberSystem."
+msgstr "不要令其指向裸 RDF 字面量或近似小数；值域是通过 math:inNumberSystem 定位于某个数系中的良构 math:Number。"
+
+msgctxt "https://blackcatinformatics.ca/math/DuplicateArgumentSlotIndex|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not confuse it with math:MalformedArgumentSlot (a slot missing its index or expression entirely) or math:NonContiguousArgumentSlots (a gap in the index sequence); this failure is specifically the sibling-uniqueness violation."
+msgstr "不要将其与 math:MalformedArgumentSlot（完全缺少索引或表达式的槽位）或 math:NonContiguousArgumentSlots（索引序列中的缺口）混淆；此失败专指同级唯一性违规。"
+
+msgctxt "https://blackcatinformatics.ca/math/NonContiguousArgumentSlots|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for a duplicate index (that is math:DuplicateArgumentSlotIndex) or for a slot missing its index or expression entirely (that is math:MalformedArgumentSlot); this failure is specifically about a gap in an otherwise unique, non-negative index sequence."
+msgstr "不要对重复索引（那是 math:DuplicateArgumentSlotIndex）或完全缺少索引或表达式的槽位（那是 math:MalformedArgumentSlot）报告此失败；此失败专指在其他方面唯一且非负的索引序列中出现的缺口。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnresolvedSymbolReference|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for glyph or external-identifier ambiguity on the resolved math:MathematicalSymbol itself — that ambiguity is represented ON the symbol, never by leaving the AST leaf unresolved."
+msgstr "不要对已解析的 math:MathematicalSymbol 本身的字形或外部标识符歧义报告此失败——这种歧义表示在符号上，绝不通过让 AST 叶节点保持未解析来表示。"
+
+msgctxt "https://blackcatinformatics.ca/math/UntypedFreeVariable|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for a math:VariableDeclaration introduced by a binder (through math:boundVariable): a bound declaration's scope comes from its binder, not from a declared domain; this failure is specific to the free, standalone case."
+msgstr "不要对由约束子（通过 math:boundVariable）引入的 math:VariableDeclaration 报告此失败：约束声明的作用域来自其约束子，而不是来自已声明的定义域；此失败专属于自由、独立的情形。"
+
+msgctxt "https://blackcatinformatics.ca/math/CyclicExpressionGraph|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for a merely DEEP but acyclic expression — that is math:ExpressionDepthExceeded, the sibling recursion-bound failure; this failure is specific to a genuine cycle."
+msgstr "不要对仅仅很深但无环的表达式报告此失败——那是 math:ExpressionDepthExceeded，即同级的递归界失败；此失败专属于真正的环。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExpressionDepthExceeded|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for a genuine CYCLE — that is math:CyclicExpressionGraph, the sibling cycle-detection failure (and fires first for a tight cycle, before the depth bound would otherwise be reached); this failure is specific to an acyclic but pathologically deep expression."
+msgstr "不要对真正的环报告此失败——那是 math:CyclicExpressionGraph，即同级的环检测失败（对于紧凑的环，它会在本应达到深度界之前先行触发）；此失败专属于无环但病态地深的表达式。"
+
+msgctxt "https://blackcatinformatics.ca/math/StringOnlyComputableExpression|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for an expression that merely lacks all three triggering edges (math:normalForm, math:compilesToLogicFormula, math:expressionType); an expression not yet checked, normalized, evaluated, or content-projected carries no obligation to be structured."
+msgstr "不要对仅仅缺少全部三条触发边（math:normalForm、math:compilesToLogicFormula、math:expressionType）的表达式报告此失败；尚未被检查、规范化、求值或内容投影的表达式没有被结构化的义务。"
+
+msgctxt "https://blackcatinformatics.ca/math/NormalizationDeclaration|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not mint one that omits math:normalizationStrength (a strength-less declaration is ill-formed — every declaration is held at exactly one of the four ladder rungs) and do not point its math:normalizes/math:normalizesTo at a pair no math:normalForm edge also names; the declaration is the reason FOR an existing edge, never a free-standing claim."
+msgstr "不要创建省略 math:normalizationStrength 的声明（没有强度的声明属于不良构造——每个声明都恰好持有阶梯四个层级之一），也不要令其 math:normalizes/math:normalizesTo 指向没有任何 math:normalForm 边同样指明的对；声明是某条既有边的理由，绝不是独立的主张。"
+
+msgctxt "https://blackcatinformatics.ca/math/normalizes|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not point it at an expression whose corresponding math:normalForm edge names a DIFFERENT target than this declaration's math:normalizesTo — the two must name the identical pair, or the declaration discharges no edge at all."
+msgstr "不要令其指向这样一个表达式：其对应的 math:normalForm 边指明的目标与本声明的 math:normalizesTo 不同——两者必须指明完全相同的对，否则该声明不消解任何边。"
+
+msgctxt "https://blackcatinformatics.ca/math/normalizesTo|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not point it at an expression the source's math:normalForm edge does not ALSO name — a declaration naming a different pair than the edge it is meant to attribute discharges nothing (math:UndeclaredNormalForm stays live on the real edge)."
+msgstr "不要令其指向源的 math:normalForm 边并未同样指明的表达式——指明的对与其所要归属的边不同的声明不消解任何东西（math:UndeclaredNormalForm 在真实的边上依然有效）。"
+
+msgctxt "https://blackcatinformatics.ca/math/normalizationStrength|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not omit it: a strength-less declaration is ill-formed (the unqualified min/max-cardinality-1 pair) — it satisfies neither the structural-key-equality guard nor the coarser-than-structural attribution guard, so a strength-less declaration would otherwise discharge the whole normal-form contract for free. Do not assert two different strengths on one declaration; it is single-valued."
+msgstr "不要省略它：没有强度的声明属于不良构造（非限定的最小/最大基数 1 对）——它既不满足结构键相等守卫，也不满足比结构级更粗的归属守卫，因此没有强度的声明否则将无偿消解整个规范形式契约。不要在同一声明上断言两个不同的强度；它是单值的。"
+
+msgctxt "https://blackcatinformatics.ca/math/NormalizationProcedure|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not mint one for a purely structural (α-equivalence) claim — math:structuralNormalization needs no procedure, since it is decided directly from math:structuralKey equality, never an attributed convention."
+msgstr "不要为纯结构性的（α-等价）主张创建它——math:structuralNormalization 不需要任何过程，因为它直接由 math:structuralKey 相等判定，绝不依赖有归属的约定。"
+
+msgctxt "https://blackcatinformatics.ca/math/UndeclaredNormalForm|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for a math:NormalizationDeclaration that is merely coarser-than-structural and missing its procedure/attribution/preservation — that is math:UnattributedNormalization; this failure is specifically an undeclared math:normalForm edge with NO declaration naming its pair at all."
+msgstr "不要对仅仅比结构级更粗、且缺少过程/归属/保持的 math:NormalizationDeclaration 报告此失败——那是 math:UnattributedNormalization；此失败专指一条未声明的 math:normalForm 边，完全没有任何声明指明其对。"
+
+msgctxt "https://blackcatinformatics.ca/math/UndeclaredNormalizationStrength|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for a declaration that DOES name exactly one ladder rung but fails that rung's own guard: a structural claim with mismatched or missing math:structuralKey values is math:FalseStructuralNormalizationClaim, and a coarser claim missing its procedure, attribution, or preservation judgment is math:UnattributedNormalization. This failure is about the rung itself being absent, ambiguous, or off-ladder — the antecedent both those guards need before they can engage."
+msgstr "不要对确实恰好指明了一个阶梯层级、却未通过该层级自身守卫的声明报告此失败：math:structuralKey 值不匹配或缺失的结构性主张属于 math:FalseStructuralNormalizationClaim，而缺少过程、归属或保持判定的更粗主张属于 math:UnattributedNormalization。此失败涉及层级本身缺失、有歧义或不在阶梯上——这是上述两个守卫生效前所需的前件。"
+
+msgctxt "https://blackcatinformatics.ca/math/FalseStructuralNormalizationClaim|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for a declaration held at math:commutativeNormalization, math:algebraicNormalization, or math:semanticNormalization: only a structural-strength claim is checked against structuralKey equality — a coarser claim is checked instead for attribution completeness (math:UnattributedNormalization)."
+msgstr "不要对以 math:commutativeNormalization、math:algebraicNormalization 或 math:semanticNormalization 持有的声明报告此失败：只有结构强度的主张才按 structuralKey 相等来检查——更粗的主张改为检查归属完整性（math:UnattributedNormalization）。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnattributedNormalization|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for a declaration held at math:structuralNormalization: a structural claim is decided directly against math:structuralKey equality (math:FalseStructuralNormalizationClaim) and needs no procedure, observation, or preservation attribution."
+msgstr "不要对以 math:structuralNormalization 持有的声明报告此失败：结构性主张直接按 math:structuralKey 相等判定（math:FalseStructuralNormalizationClaim），不需要任何过程、观测或保持归属。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnrecognizedExpressionType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it when the ARGUMENT SLOT itself is ill-formed — a missing, repeated, non-integer or negative math:slotIndex, or a missing math:slotExpression — that is math:MalformedArgumentSlot. This failure is about the expression a well-formed slot points AT."
+msgstr "当参数槽位本身不良构——math:slotIndex 缺失、重复、非整数或为负，或缺少 math:slotExpression——时，不要报告此失败，那是 math:MalformedArgumentSlot。此失败涉及良构槽位所指向的表达式。"
+
+msgctxt "https://blackcatinformatics.ca/math/NumberLiteralMissingValue|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for a slot-shape fault — a missing or repeated math:slotIndex or math:slotExpression is math:MalformedArgumentSlot; and do not raise it for a value that is present but wrongly typed, which the literal's own datatype constraints decide."
+msgstr "不要对槽位形状缺陷报告此失败——缺失或重复的 math:slotIndex 或 math:slotExpression 属于 math:MalformedArgumentSlot；也不要对存在但类型错误的值报告此失败，那由字面量自身的数据类型约束判定。"
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedStructuralKey|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for a single, well-formed literal value that merely disagrees with the recomputed digest — that is math:StructuralKeyDrift, the sibling drift failure; this failure is specific to a math:structuralKey usage that is not a well-formed singleton literal in the first place."
+msgstr "不要对仅仅与重新计算的摘要不一致的单个良构字面量值报告此失败——那是 math:StructuralKeyDrift，即同级的漂移失败；此失败专属于一开始就不是良构单例字面量的 math:structuralKey 用法。"
+
+msgctxt "https://blackcatinformatics.ca/math/StructuralKeyDrift|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for an expression whose math: expression lowering rejects its own AST outright — no structural identity is even computable there, so an authored key on a rejected root is math:StructuralKeyOnRejectedExpression, never a drift. Do not raise it for a math:rendersAs predicate reaching a math:NormalizationDeclaration's structural-identity computation — that is the surface-stratum sibling, math:SurfaceLeakInNormalForm. And do not raise it for a math:structuralKey usage that is not a well-formed singleton literal in the first place — that is math:MalformedStructuralKey, excluded from this population before drift is even checked. This failure is specific to a well-formed, ACCEPTED expression whose single authored digest simply disagrees with the recomputed one."
+msgstr "不要对其 math: 表达式降级直接拒绝自身 AST 的表达式报告此失败——那里连结构同一性都无法计算，因此在被拒绝的根上撰写的键属于 math:StructuralKeyOnRejectedExpression，绝不是漂移。不要对触及 math:NormalizationDeclaration 结构同一性计算的 math:rendersAs 谓词报告此失败——那是表层分层的同级失败 math:SurfaceLeakInNormalForm。也不要对一开始就不是良构单例字面量的 math:structuralKey 用法报告此失败——那是 math:MalformedStructuralKey，在检查漂移之前就已被排除在该总体之外。此失败专属于良构且被接受的表达式，其唯一撰写的摘要仅仅与重新计算的摘要不一致。"
+
+msgctxt "https://blackcatinformatics.ca/math/SurfaceLeakInNormalForm|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for a declared math:structuralKey that merely disagrees with the recomputed digest on an otherwise clean, accepted expression — that is math:StructuralKeyDrift, the digest-mismatch sibling. Do not raise it for a math:structuralKey claimed on an expression the math: expression lowering rejects outright — that is math:StructuralKeyOnRejectedExpression, the grammar-refutation sibling. This failure is specific to a math:NormalizationDeclaration whose structural-identity computation is reached by math:rendersAs — a rendered-surface predicate contaminating an identity that must be computed over structural content alone."
+msgstr "不要对在其他方面干净且被接受的表达式上、仅仅与重新计算的摘要不一致的已声明 math:structuralKey 报告此失败——那是 math:StructuralKeyDrift，即摘要不匹配的同级失败。不要对 math: 表达式降级直接拒绝的表达式上所主张的 math:structuralKey 报告此失败——那是 math:StructuralKeyOnRejectedExpression，即语法驳斥的同级失败。此失败专属于其结构同一性计算被 math:rendersAs 触及的 math:NormalizationDeclaration——渲染表层谓词污染了必须仅基于结构内容计算的同一性。"
+
+msgctxt "https://blackcatinformatics.ca/math/StructuralKeyOnRejectedExpression|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for an ACCEPTED expression whose declared math:structuralKey simply disagrees with the recomputed digest — that is math:StructuralKeyDrift, the digest-mismatch sibling, which only ever reads expressions the lowering accepts. Do not raise it for a math:rendersAs predicate reaching a math:NormalizationDeclaration's structural-identity computation — that is math:SurfaceLeakInNormalForm, the surface-stratum sibling; a rejected expression's key is refuted by the grammar itself, not contaminated by a rendered surface. This failure is specific to a math:structuralKey asserted on an expression whose own AST the math: expression lowering refutes."
+msgstr "不要对已声明 math:structuralKey 仅仅与重新计算的摘要不一致的被接受表达式报告此失败——那是 math:StructuralKeyDrift，即摘要不匹配的同级失败，它只读取被降级接受的表达式。不要对触及 math:NormalizationDeclaration 结构同一性计算的 math:rendersAs 谓词报告此失败——那是 math:SurfaceLeakInNormalForm，即表层分层的同级失败；被拒绝表达式的键由语法本身驳斥，而不是被渲染表层污染。此失败专属于在其自身 AST 被 math: 表达式降级驳斥的表达式上所主张的 math:structuralKey。"
+
+msgctxt "https://blackcatinformatics.ca/math/Compactification|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it to assert a particular construction kind (one-point versus Stone–Čech) by name alone, and do not leave any of the four roles unnamed; a partial one is math:UnderspecifiedCompactification."
+msgstr "不要仅凭名称用它来断言某种特定构造类型（单点紧化或 Stone–Čech 紧化），也不要让四个角色中的任何一个未被指明；不完整的紧化属于 math:UnderspecifiedCompactification。"
+
+msgctxt "https://blackcatinformatics.ca/math/ConformalCompactification|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it for a non-conformal compactification (use plain math:Compactification), and do not omit math:conformalFactor; a conformal one missing Ω is math:UnderspecifiedCompactification."
+msgstr "不要将其用于非共形紧化（应使用普通的 math:Compactification），也不要省略 math:conformalFactor；缺少 Ω 的共形紧化属于 math:UnderspecifiedCompactification。"
+
+msgctxt "https://blackcatinformatics.ca/math/BoundaryAtInfinity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not treat it as an ordinary interior boundary or a finite endpoint; it is the conformal/ideal boundary the original space approaches but never reaches."
+msgstr "不要把它当作普通的内部边界或有限端点；它是原空间趋近却永远达不到的共形/理想边界。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedCompactification|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for a non-conformal compactification that legitimately carries no conformal factor — Ω is required only of the conformal subclass."
+msgstr "不要对合法地不携带共形因子的非共形紧化报告此失败——只有共形子类才要求 Ω。"
+
+msgctxt "https://blackcatinformatics.ca/math/originalSpace|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not point it at the resulting bounded space (that is math:compactifiedSpace); and do not omit it, a compactification without it is math:UnderspecifiedCompactification."
+msgstr "不要令其指向所得的有界空间（那是 math:compactifiedSpace）；也不要省略它，没有它的紧化属于 math:UnderspecifiedCompactification。"
+
+msgctxt "https://blackcatinformatics.ca/math/compactifyingMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not point it at either space (those are math:originalSpace and math:compactifiedSpace); it names the MAP between them, and omitting it yields math:UnderspecifiedCompactification."
+msgstr "不要令其指向任一空间（那些是 math:originalSpace 和 math:compactifiedSpace）；它指明二者之间的映射，省略它会导致 math:UnderspecifiedCompactification。"
+
+msgctxt "https://blackcatinformatics.ca/math/compactifiedSpace|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not point it at the original unbounded space (that is math:originalSpace); and do not omit it, a compactification without it is math:UnderspecifiedCompactification."
+msgstr "不要令其指向原始的无界空间（那是 math:originalSpace）；也不要省略它，没有它的紧化属于 math:UnderspecifiedCompactification。"
+
+msgctxt "https://blackcatinformatics.ca/math/boundaryAtInfinity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not point it at an ordinary interior boundary or a finite endpoint; and do not omit it, a compactification without it is math:UnderspecifiedCompactification."
+msgstr "不要令其指向普通的内部边界或有限端点；也不要省略它，没有它的紧化属于 math:UnderspecifiedCompactification。"
+
+msgctxt "https://blackcatinformatics.ca/math/conformalFactor|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not put a bare literal here (Ω is a function or quantity individual, hence an OWL ObjectProperty), and do not attach it to a non-conformal compactification; omitting it on a conformal one is math:UnderspecifiedCompactification."
+msgstr "不要在此放置裸字面量（Ω 是函数或量的个体，因此是 OWL ObjectProperty），也不要把它附加到非共形紧化上；在共形紧化上省略它会导致 math:UnderspecifiedCompactification。"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorShape|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not mint one to record that a rank is UNKNOWN — that is the absence of a math:tensorShape edge, not a shape with no axis (which is rank 0, a scalar). Do not use it as a stand-in for a vector space's math:spaceDimension or a quantity's physical math:hasDimension."
+msgstr "不要创建它来记录秩未知——那是不存在 math:tensorShape 边，而不是没有轴的形状（那是秩 0，即标量）。不要用它替代向量空间的 math:spaceDimension 或量的物理 math:hasDimension。"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorAxis|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not reuse math:ArgumentSlot for an axis: a slot owes exactly one math:slotExpression, an axis extent is not an expression, and an axis typed as a slot is a math:MalformedArgumentSlot by construction. Do not give one axis both a concrete and a symbolic extent."
+msgstr "不要把 math:ArgumentSlot 重用于轴：槽位必须恰好有一个 math:slotExpression，轴范围不是表达式，被标注为槽位的轴按构造就是 math:MalformedArgumentSlot。不要给同一个轴同时赋予具体范围和符号范围。"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorElementType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it where an RDF datatype for a carried literal is meant — that is math:numericDatatype on a math:ApproximateValue — and do not mint one per mention; one node per format, shared by every tensor of that format."
+msgstr "不要在本意是所携带字面量的 RDF 数据类型之处使用它——那是 math:ApproximateValue 上的 math:numericDatatype——也不要每次提及都创建一个；每种格式一个节点，由该格式的所有张量共享。"
+
+msgctxt "https://blackcatinformatics.ca/math/tensorShape|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not emit it to say a rank is unknown; omit the edge instead. Do not point two tensors of the same shape at two distinct shape nodes — that discards the identity the class exists to carry."
+msgstr "不要发出它来表示秩未知；应改为省略该边。不要让两个形状相同的张量指向两个不同的形状节点——那会丢弃该类存在所要承载的同一性。"
+
+msgctxt "https://blackcatinformatics.ca/math/tensorRank|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it for the rank of a linear map (math:Rank / math:rankValue) nor for a root system's math:rootSystemRank, and never emit a rank that disagrees with the number of math:shapeAxis edges."
+msgstr "不要将其用于线性映射的秩（math:Rank / math:rankValue），也不要用于根系的 math:rootSystemRank，并且绝不要发出与 math:shapeAxis 边数不一致的秩。"
+
+msgctxt "https://blackcatinformatics.ca/math/shapeAxis|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not order axes by an RDF list or by emission order; the index on each axis is the only ordering, and a shape whose axis indexes have a gap has lost an axis rather than acquired a sparse one."
+msgstr "不要用 RDF 列表或发出顺序来排列轴；每个轴上的索引是唯一的顺序，轴索引存在缺口的形状是丢失了一个轴，而不是获得了一个稀疏轴。"
+
+msgctxt "https://blackcatinformatics.ca/math/axisIndex|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it on a math:ArgumentSlot (that is math:slotIndex), and do not start an axis family at 1 — the first axis of a tensor is axis 0."
+msgstr "不要将其用于 math:ArgumentSlot（那是 math:slotIndex），也不要让轴族从 1 开始——张量的第一个轴是轴 0。"
+
+msgctxt "https://blackcatinformatics.ca/math/axisExtent|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it for a symbolic or unresolved length (that is math:symbolicExtent) and do not mint a placeholder 0 or -1 to mean 'unknown' — an unstated extent is the absence of both extent properties."
+msgstr "不要将其用于符号化或未解析的长度（那是 math:symbolicExtent），也不要创建占位的 0 或 -1 来表示“未知”——未陈述的范围就是两个范围属性都不存在。"
+
+msgctxt "https://blackcatinformatics.ca/math/symbolicExtent|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it for an axis whose length is simply unstated (leave both extent properties off) and do not pair it with a math:axisExtent on the same axis."
+msgstr "不要将其用于长度仅仅未被陈述的轴（两个范围属性都不要设置），也不要在同一轴上将其与 math:axisExtent 配对。"
+
+msgctxt "https://blackcatinformatics.ca/math/tensorElementType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it to name an RDF datatype for a carried literal (math:numericDatatype) and do not use it on a non-tensor expression type."
+msgstr "不要用它来指明所携带字面量的 RDF 数据类型（math:numericDatatype），也不要在非张量的表达式类型上使用它。"
+
+msgctxt "https://blackcatinformatics.ca/math/retainedSource|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it on a lifted math: object to stash the prose it came from; that is the amnesic string-placeholder pattern the ingestion rules forbid. It belongs on the witness, once per run."
+msgstr "不要在被提升的 math: 对象上使用它来存放其来源的散文；那是摄入规则所禁止的失忆式字符串占位模式。它属于见证，每次运行一次。"
+
+msgctxt "https://blackcatinformatics.ca/math/sourceDigest|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it to shrink a TEXTUAL source that could simply be retained — that would make the witness amnesic to save bytes, which is the trade math:parseSource's definition forbids."
+msgstr "不要用它来缩减本可直接保留的文本源——那会为了节省字节而使见证失忆，而这正是 math:parseSource 的定义所禁止的取舍。"
+
+msgctxt "https://blackcatinformatics.ca/math/unmappedConstruct|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it as a general diagnostics channel; a malformed source is a typed hard failure, not residue. Residue is what a WELL-FORMED source legitimately loses at this rung."
+msgstr "不要把它用作通用诊断通道；不良构的源是有类型的硬失败，而不是残余。残余是良构的源在该层级上合法地损失的内容。"
+
+msgctxt "https://blackcatinformatics.ca/math/SourceAnnotation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not stamp one onto a lifted math: object to stash the prose it came from — that is the amnesic string-placeholder pattern the ingestion rules forbid; it belongs on the retained witness. Do not use it for an external identifier (gmeow:Identifier), a name borne by an entity (gmeow:Appellation), or a residue enumeration (math:unmappedConstruct)."
+msgstr "不要把它加盖到被提升的 math: 对象上来存放其来源的散文——那是摄入规则所禁止的失忆式字符串占位模式；它属于保留的见证。不要将其用于外部标识符（gmeow:Identifier）、实体所承载的名称（gmeow:Appellation）或残余枚举（math:unmappedConstruct）。"
+
+msgctxt "https://blackcatinformatics.ca/math/sourceAnnotation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it as a general diagnostics channel or as a place to park a construct the lift failed to structure; a construct with a real image in the codomain belongs in the codomain, and one with none belongs in math:unmappedConstruct."
+msgstr "不要把它用作通用诊断通道，也不要用作存放提升未能结构化之构造的地方；在上域中有真实像的构造属于上域，没有像的构造属于 math:unmappedConstruct。"
+
+msgctxt "https://blackcatinformatics.ca/math/annotationKey|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not normalize, lower-case, or namespace the key, and do not fold key and value into one string — the pair is reified precisely so the two stay separable."
+msgstr "不要对键进行规范化、转为小写或加命名空间，也不要把键和值合并为一个字符串——这一对之所以被具体化，正是为了让二者保持可分离。"
+
+msgctxt "https://blackcatinformatics.ca/math/annotationValue|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not coerce it to a typed literal by guessing (a version string is not thereby an integer) and do not drop an annotation whose value is empty."
+msgstr "不要靠猜测把它强制转换为有类型字面量（版本字符串并不因此就是整数），也不要丢弃值为空的注解。"
+
+msgctxt "https://blackcatinformatics.ca/math/StatisticalPopulation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it for the operational list actually drawn from (that is math:SamplingFrame) nor for the units actually measured (that is math:Sample); collapsing the three erases coverage error."
+msgstr "不要将其用于实际抽取所依据的操作名单（那是 math:SamplingFrame），也不要用于实际测量的单元（那是 math:Sample）；把三者混为一谈会抹去覆盖误差。"
+
+msgctxt "https://blackcatinformatics.ca/math/SamplingFrame|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not equate it with the population it approximates; the gap between frame and population IS the coverage error, and erasing the frame hides it."
+msgstr "不要把它等同于它所近似的总体；抽样框与总体之间的差距就是覆盖误差，抹去抽样框会掩盖它。"
+
+msgctxt "https://blackcatinformatics.ca/math/Sample|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not report a sample statistic as a population value without a coverage argument; treating who-was-measured as who-we-mean is the error this class exists to prevent."
+msgstr "不要在没有覆盖论证的情况下把样本统计量报告为总体值；把被测者当作所指对象正是该类存在所要防止的错误。"
+
+msgctxt "https://blackcatinformatics.ca/math/ObservationUnit|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not conflate the unit of observation with the unit of analysis when they differ, such as measurements on visits later aggregated to patients; name each grain explicitly."
+msgstr "当观测单元与分析单元不同时（例如对就诊的测量随后汇总到患者），不要将二者混淆；应明确指明每一种粒度。"
+
+msgctxt "https://blackcatinformatics.ca/math/StatisticalVariable|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not reduce it to its datatype; a variable is not its storage format, and treating a nominal code as a number is exactly the confusion the carried math:MeasurementScale prevents."
+msgstr "不要把它简化为其数据类型；变量不是其存储格式，把名义编码当作数字正是所携带的 math:MeasurementScale 所防止的混淆。"
+
+msgctxt "https://blackcatinformatics.ca/math/VariableRole|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not treat the role as intrinsic to the variable; the same column is an outcome in one model and a predictor in another, so never bake the role into the variable identity."
+msgstr "不要把角色视为变量的固有属性；同一列在一个模型中是结局，在另一个模型中是预测变量，因此绝不要把角色固化到变量的同一性中。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnitPolicy|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it to encode ABSENCE; missing values are governed by math:MissingValueCode, and a unit policy speaks only to values that are present."
+msgstr "不要用它来编码缺失；缺失值由 math:MissingValueCode 管辖，单位策略只涉及存在的值。"
+
+msgctxt "https://blackcatinformatics.ca/math/MissingValueCode|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not leave the sentinel as a magic number a naive analysis would average; an unnamed minus ninety-nine treated as income is the harm this class prevents."
+msgstr "不要让哨兵值成为朴素分析会拿去求平均的魔数；被当作收入处理的未命名负九十九正是该类所防止的危害。"
+
+msgctxt "https://blackcatinformatics.ca/math/MissingnessIndicator|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not read the indicator as the cause of absence; it records THAT a value is missing, not WHY, which is the math:MissingnessMechanism."
+msgstr "不要把指示变量解读为缺失的原因；它记录的是某个值缺失这一事实，而不是缺失的原因，后者属于 math:MissingnessMechanism。"
+
+msgctxt "https://blackcatinformatics.ca/math/SamplingWeight|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not treat the weight as a property of the measured value it scales; it is a feature of the design and selection, not of the respondent answer."
+msgstr "不要把权重视为其所缩放的测量值的属性；它是设计与选择的特征，而不是受访者回答的特征。"
+
+msgctxt "https://blackcatinformatics.ca/math/Stratum|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not confuse it with a cluster; a unit belongs to exactly one stratum, whereas clusters are groups sampled together at a stage."
+msgstr "不要将其与整群混淆；一个单元恰好属于一个层，而整群是在某一阶段被一同抽取的组。"
+
+msgctxt "https://blackcatinformatics.ca/math/Cluster|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not ignore within-cluster correlation by treating clustered units as independent; that understates variance, which is why the cluster is made explicit."
+msgstr "不要把整群中的单元当作相互独立而忽略群内相关；那会低估方差，这正是要把整群显式化的原因。"
+
+msgctxt "https://blackcatinformatics.ca/math/SurveyDesign|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not treat a stratified, clustered, weighted sample as a simple random sample; doing so misstates the uncertainty, which is what this object records to prevent."
+msgstr "不要把分层、整群、加权的样本当作简单随机样本；那样做会错误陈述不确定性，而本对象正是为防止这一点而记录的。"
+
+msgctxt "https://blackcatinformatics.ca/math/DataTransformation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not leave a derived column with a stringly-typed note instead of a real expression; an unexplained new field is not a declared derivation."
+msgstr "不要让派生列只带一条字符串形式的说明而没有真正的表达式；未加解释的新字段不是已声明的派生。"
+
+msgctxt "https://blackcatinformatics.ca/math/DerivedVariable|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not introduce a derived column with no declared transformation; an unexplained field is not a derivation and cannot be traced to its inputs."
+msgstr "不要引入没有已声明变换的派生列；未加解释的字段不是派生，也无法追溯到其输入。"
+
+msgctxt "https://blackcatinformatics.ca/math/MissingnessMechanism|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not depend on a variable that encodes absence while leaving the mechanism unstated; every missing-data method is valid only conditional on which mechanism holds."
+msgstr "不要在依赖编码了缺失的变量的同时不陈述其机制；每一种缺失数据方法都只在特定机制成立的条件下才有效。"
+
+msgctxt "https://blackcatinformatics.ca/math/population|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not point it at a sampling frame or a sample; the range is the population itself, not the list drawn from or the units measured."
+msgstr "不要令其指向抽样框或样本；值域是总体本身，而不是抽取所依据的名单或被测量的单元。"
+
+msgctxt "https://blackcatinformatics.ca/math/samplingFrame|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it to relate a sample to a frame; that draw relation is math:sampleOf, and this edge is population-to-frame."
+msgstr "不要用它把样本关联到抽样框；那种抽取关系是 math:sampleOf，而这条边是从总体到抽样框。"
+
+msgctxt "https://blackcatinformatics.ca/math/sampleOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not relate a sample directly to a population through it; a sample is drawn from a frame, not a population, and skipping the frame assumes coverage away."
+msgstr "不要通过它把样本直接关联到总体；样本是从抽样框而不是从总体中抽取的，跳过抽样框就是把覆盖问题假定掉。"
+
+msgctxt "https://blackcatinformatics.ca/math/observationUnit|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not leave the grain implicit when a study mixes levels; naming the unit is what keeps a person-level and household-level view of one study from being conflated."
+msgstr "当研究混合多个层级时，不要让粒度保持隐含；指明单元正是使同一研究在个人层面与住户层面的视图不被混淆的关键。"
+
+msgctxt "https://blackcatinformatics.ca/math/statisticalVariable|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not treat the object of this edge as a bare column name; it is the variable-object that carries the column analytical structure."
+msgstr "不要把这条边的宾语当作裸列名；它是承载该列分析结构的变量对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasMissingnessIndicator|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it to record the mechanism of absence; that is math:missingnessMechanism, and this edge only carries the indicator flag."
+msgstr "不要用它记录缺失的机制；那是 math:missingnessMechanism，这条边只携带指示标志。"
+
+msgctxt "https://blackcatinformatics.ca/math/missingnessMechanism|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not leave this edge off a variable that carries a math:hasMissingnessIndicator; its absence is exactly the implicit-missingness the gate catches."
+msgstr "不要在携带 math:hasMissingnessIndicator 的变量上省略这条边；它的缺失正是门禁所捕获的隐式缺失。"
+
+msgctxt "https://blackcatinformatics.ca/math/InferenceRun|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not type a run as its own observation or as a result object; a run is the PROCESS, held disjoint from gmeow:Observation and distinct from the math:Estimate it produces."
+msgstr "不要把一次运行标注为其自身的观测或结果对象；运行是过程，与 gmeow:Observation 不相交，并且有别于它所产出的 math:Estimate。"
+
+msgctxt "https://blackcatinformatics.ca/math/dependencyGraphOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it to relate a DAG to a statement or a goal — a dependency graph underlies the derivation, not the claim; that is math:provesStatement's and math:provesGoal's job."
+msgstr "不要用它把 DAG 关联到陈述或目标——依赖图支撑的是推导而不是主张；那是 math:provesStatement 和 math:provesGoal 的职责。"
+
+msgctxt "https://blackcatinformatics.ca/math/usesInferenceRule|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it for a proof's overall strategy (direct, by induction, by contradiction) — that is math:usesProofMethod on the math:Proof."
+msgstr "不要将其用于证明的整体策略（直接证明、归纳法、反证法）——那是 math:Proof 上的 math:usesProofMethod。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnscopedStatementRole|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not confuse it with math:UngroundedTheoremClaim (specific to the theorem role, also requiring a proof or external warrant); this failure is the general role/theory-scoping gate shared by every math:StatementRole, not the theorem-specific warrant obligation."
+msgstr "不要将其与 math:UngroundedTheoremClaim（专属于定理角色，还要求证明或外部依据）混淆；此失败是每个 math:StatementRole 共有的通用角色/理论限定门禁，而不是定理专有的依据义务。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnreadableIngestSource|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid raising it for a BINARY source (the ONNX lift reads bytes, so a non-UTF-8 stream is its normal input, not a failure), avoid using it for a decodable source the grammar then rejected (that is the per-dialect malformed class), and avoid resolving it by transcoding with replacement characters — that substitutes a different artifact for the one offered."
+msgstr "避免对二进制源报告此失败（ONNX 提升读取字节，因此非 UTF-8 流是其正常输入，而不是失败），避免将其用于可解码但随后被语法拒绝的源（那是各方言专属的不良构类），并避免通过带替换字符的转码来解决它——那会用一个不同的制品替代所提供的制品。"
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedRScript|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid raising it for a well-formed script whose constructs simply have no image in math: (that is math:UnliftableRComputation) and avoid resolving it by deleting the offending lines from the retained source — the witness must show what was actually read."
+msgstr "避免对构造仅仅在 math: 中没有像的良构脚本报告此失败（那是 math:UnliftableRComputation），并避免通过从保留的源中删除出错的行来解决它——见证必须显示实际读取的内容。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnliftableRComputation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid raising it for a construct that legitimately lowers into logic: with a declared preservation rung, avoid using it for a syntax error (math:MalformedRScript), and avoid resolving it by emitting a math:MathematicalObject whose sole content is the source text."
+msgstr "避免对以已声明保持层级合法降级到 logic: 中的构造报告此失败，避免将其用于语法错误（math:MalformedRScript），并避免通过发出唯一内容为源文本的 math:MathematicalObject 来解决它。"
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedONNXWireFormat|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid raising it for a decodable model whose graph the lift could not structure (math:UnliftableTensorGraph), and avoid resolving it by decoding the well-formed prefix — a prefix is a different model, not a partial one."
+msgstr "避免对可解码但其图无法被提升结构化的模型报告此失败（math:UnliftableTensorGraph），并避免通过解码良构前缀来解决它——前缀是一个不同的模型，而不是部分模型。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnliftableTensorGraph|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid raising it for a byte-level decode failure (math:MalformedONNXWireFormat), avoid using it for an emitted graph that merely lacks a math:computationNode (math:MalformedTensorComputationGraph), and avoid resolving it by synthesising the missing tensor."
+msgstr "避免对字节级解码失败报告此失败（math:MalformedONNXWireFormat），避免将其用于仅仅缺少 math:computationNode 的已发出图（math:MalformedTensorComputationGraph），并避免通过合成缺失的张量来解决它。"
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedTSTPDerivation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid raising it for a well-formed derivation whose parents do not resolve (math:IllFoundedProofDerivation), and avoid resolving it by skipping the annotated formulas that failed to parse — a derivation missing steps is a different derivation."
+msgstr "避免对父节点无法解析的良构推导报告此失败（math:IllFoundedProofDerivation），并避免通过跳过解析失败的带注解公式来解决它——缺少步骤的推导是一个不同的推导。"
+
+msgctxt "https://blackcatinformatics.ca/math/IllFoundedProofDerivation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid raising it for a construct enumerable as residue at a weaker rung, avoid using it for a syntax error (math:MalformedTSTPDerivation), and avoid resolving it by cutting the cycle at an arbitrary edge."
+msgstr "避免对可在较弱层级上作为残余列举的构造报告此失败，避免将其用于语法错误（math:MalformedTSTPDerivation），并避免通过在任意一条边处切断环来解决它。"
+
+msgctxt "https://blackcatinformatics.ca/math/ImplicitMissingness|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not analyze a variable carrying a math:MissingnessIndicator while omitting math:missingnessMechanism; leaving the mechanism implicit is the defect, not a convenience."
+msgstr "不要在省略 math:missingnessMechanism 的情况下分析携带 math:MissingnessIndicator 的变量；让机制保持隐含正是缺陷，而不是便利。"
+
+msgctxt "https://blackcatinformatics.ca/math/PiecewiseFunction|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it for a single closed form in one argument (that is math:ClosedFormFunction), and do not leave it with zero pieces; a piece-less one is math:UnderspecifiedPiecewiseFunction."
+msgstr "不要将其用于单一形式参数的单个闭形式（那是 math:ClosedFormFunction），也不要让它没有任何分段；没有分段的分段函数属于 math:UnderspecifiedPiecewiseFunction。"
+
+msgctxt "https://blackcatinformatics.ca/math/FunctionPiece|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not give a piece two conflicting expressions, and do not omit its math:pieceDomain; a piece with no sub-domain does not say WHERE it applies and is ill-formed."
+msgstr "不要给一个分段两个相互冲突的表达式，也不要省略其 math:pieceDomain；没有子定义域的分段没有说明它在哪里适用，属于不良构造。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasPiece|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not leave a piecewise function with zero pieces (that is math:UnderspecifiedPiecewiseFunction); at least one is required, and the pieces should cover the declared domain."
+msgstr "不要让分段函数没有任何分段（那是 math:UnderspecifiedPiecewiseFunction）；至少需要一个，并且各分段应覆盖所声明的定义域。"
+
+msgctxt "https://blackcatinformatics.ca/math/pieceDomain|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not omit it (a piece without it does not say WHERE it applies), and do not give a piece two piece-domains; exactly one per piece."
+msgstr "不要省略它（没有它的分段没有说明在哪里适用），也不要给一个分段两个分段定义域；每个分段恰好一个。"
+
+msgctxt "https://blackcatinformatics.ca/math/pieceExpression|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not give a piece two conflicting expressions, and do not require it — a piece may carry qualitative behaviour (math:hasMonotonicity, math:hasBound) instead of a symbolic form."
+msgstr "不要给一个分段两个相互冲突的表达式，也不要强制要求它——分段可以携带定性行为（math:hasMonotonicity、math:hasBound）而不是符号形式。"
+
+msgctxt "https://blackcatinformatics.ca/math/MonotonicityKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it as a bare flag; every kind must resolve through math:definingLaw to a first-order logic:Formula, and a new monotonic sort joins by minting an individual, never by an OWL oneOf enumeration."
+msgstr "不要把它用作裸标志；每种类型都必须通过 math:definingLaw 解析为一阶 logic:Formula，新的单调种类通过创建个体加入，绝不通过 OWL oneOf 枚举。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasMonotonicity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not treat it as a bare flag; the named math:MonotonicityKind carries the first-order math:definingLaw that fixes its meaning, so the claim is always law-backed."
+msgstr "不要把它当作裸标志；所指明的 math:MonotonicityKind 携带确定其含义的一阶 math:definingLaw，因此该主张始终有定律支撑。"
+
+msgctxt "https://blackcatinformatics.ca/math/AnalyticProperty|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not mint a property backed by no law and no boundary (that is math:UnbackedAnalyticProperty), and do not fake a genuinely higher-order property as a first-order law — disclose it as a boundary instead."
+msgstr "不要创建既无定律也无边界支撑的性质（那是 math:UnbackedAnalyticProperty），也不要把真正的高阶性质伪装成一阶定律——应将其作为边界披露。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasAnalyticProperty|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not attach a property backed by no law or boundary (that yields math:UnbackedAnalyticProperty); each named property carries its math:definingLaw or recorded boundary."
+msgstr "不要附加既无定律也无边界支撑的性质（那会导致 math:UnbackedAnalyticProperty）；每个具名性质都携带其 math:definingLaw 或已记录的边界。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasBound|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not put a pole here (a magnitude bound is always a finite non-negative number, hence a datatype property), and do not state a bound without its interval — pair it with math:boundOnInterval."
+msgstr "不要在此放置极点（量值界总是有限的非负数，因此是数据类型属性），也不要陈述没有区间的界——应将其与 math:boundOnInterval 配对。"
+
+msgctxt "https://blackcatinformatics.ca/math/boundOnInterval|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not state a bound as if it were global by default; the boundedness claim is scoped to a region, and a bound without its interval is incomplete."
+msgstr "不要把界陈述得仿佛默认是全局的；有界性主张限定于某个区域，没有区间的界是不完整的。"
+
+msgctxt "https://blackcatinformatics.ca/math/CellOrientation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not model it as an OWL oneOf enumeration and do not conflate it with the ±1 math:incidenceSign; a new orientation convention joins by minting a math:NamedIndividual."
+msgstr "不要把它建模为 OWL oneOf 枚举，也不要将其与 ±1 的 math:incidenceSign 混淆；新的定向约定通过创建 math:NamedIndividual 加入。"
+
+msgctxt "https://blackcatinformatics.ca/math/ArrowDirection|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not model it as an OWL oneOf enumeration; a new direction convention joins by minting a math:NamedIndividual."
+msgstr "不要把它建模为 OWL oneOf 枚举；新的方向约定通过创建 math:NamedIndividual 加入。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedPiecewiseFunction|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not confuse it with math:UnframedFunction (missing math:domain/math:codomain, which a piecewise function also inherits); this is specifically the missing-piece gate."
+msgstr "不要将其与 math:UnframedFunction（缺少 math:domain/math:codomain，分段函数同样继承这一点）混淆；这专指缺失分段的门禁。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnbackedAnalyticProperty|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for math:smoothness, which is legitimately backed by the boundary record math:smoothnessBoundary rather than a first-order law; a recorded boundary counts as backing."
+msgstr "不要对 math:smoothness 报告此失败，它合法地由边界记录 math:smoothnessBoundary 而非一阶定律支撑；已记录的边界也算作支撑。"
+
+msgctxt "https://blackcatinformatics.ca/math/MissingPreservationKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not confuse it with math:ExactPreservationViolated (a preservation claim that is present but false); this failure is about an ABSENT preservation judgment, not a wrong one."
+msgstr "不要将其与 math:ExactPreservationViolated（存在但错误的保持主张）混淆；此失败涉及缺失的保持判定，而不是错误的判定。"
+
+msgctxt "https://blackcatinformatics.ca/math/UndeclaredUnsupportedConstruct|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for a record declaring logic:ExactPreservation (nothing to enumerate) or for one that already lists at least one dropped construct."
+msgstr "不要对声明 logic:ExactPreservation 的记录（无需列举任何内容）或已经列出至少一个被丢弃构造的记录报告此失败。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnrecordedProjectionLoss|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for an exact (non-lossy) projection, nor for one whose source is not itself a math:MathematicalExpression (e.g. a bare math:Number or math:Distribution, covered by the sibling projection gates)."
+msgstr "不要对精确（无损）投影报告此失败，也不要对源本身不是 math:MathematicalExpression 的投影报告此失败（例如裸 math:Number 或 math:Distribution，它们由同级投影门禁覆盖）。"
+
+msgctxt "https://blackcatinformatics.ca/math/FrequentistResult|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not place a paradigm-neutral object such as a math:Estimate or math:Residual under it; the axis is partial, only paradigm-exclusive kinds belong."
+msgstr "不要把诸如 math:Estimate 或 math:Residual 之类与范式无关的对象置于其下；该轴是部分的，只有范式专属的类型才属于它。"
+
+msgctxt "https://blackcatinformatics.ca/math/BayesianResult|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not force a paradigm-neutral object such as a math:PredictionInterval or math:EffectSize into it; the axis is partial, only paradigm-exclusive kinds belong."
+msgstr "不要把诸如 math:PredictionInterval 或 math:EffectSize 之类与范式无关的对象强行归入其中；该轴是部分的，只有范式专属的类型才属于它。"
+
+msgctxt "https://blackcatinformatics.ca/math/Hypothesis|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not fold the hypothesis into a method name; an untyped claim cannot be named as the null a p-value is conditioned on."
+msgstr "不要把假设并入方法名中；无类型的主张无法被指明为 p 值所依据的零假设。"
+
+msgctxt "https://blackcatinformatics.ca/math/NullHypothesis|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not treat rejecting the null as proving the alternative true, or a large p-value as evidence FOR the null; the null merely frames the sampling behaviour."
+msgstr "不要把拒绝零假设当作证明备择假设为真，也不要把较大的 p 值当作支持零假设的证据；零假设只是为抽样行为提供框架。"
+
+msgctxt "https://blackcatinformatics.ca/math/AlternativeHypothesis|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not leave the alternative direction implicit; whether it is one-sided or two-sided changes the p-value, so carry it on math:alternativeSidedness."
+msgstr "不要让备择假设的方向保持隐含；它是单侧还是双侧会改变 p 值，因此应将其记录在 math:alternativeSidedness 上。"
+
+msgctxt "https://blackcatinformatics.ca/math/HypothesisTest|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not report a p-value with no test frame; a bare probability with no null, statistic, or tail is exactly the ambiguity this object exists to remove."
+msgstr "不要报告没有检验框架的 p 值；没有零假设、统计量或尾部的裸概率正是本对象存在所要消除的歧义。"
+
+msgctxt "https://blackcatinformatics.ca/math/SamplingDistribution|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not confuse the sampling distribution of a statistic with the population distribution of the data; the former is over replications, not over units."
+msgstr "不要把统计量的抽样分布与数据的总体分布混淆；前者是针对各次重复的，而不是针对单元的。"
+
+msgctxt "https://blackcatinformatics.ca/math/PValue|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not read a p-value as the probability the null is true, and do not report one with a null and statistic but no tail or sidedness; both are misuses this class guards against."
+msgstr "不要把 p 值解读为零假设为真的概率，也不要报告有零假设和统计量却没有尾部或侧向性的 p 值；这两者都是该类所防范的误用。"
+
+msgctxt "https://blackcatinformatics.ca/math/StatisticalPower|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not report power without a specified alternative and design; power is defined AGAINST an alternative, so a bare power figure is meaningless."
+msgstr "不要在没有指定备择假设和设计的情况下报告功效；功效是相对于某个备择假设定义的，因此裸功效数值毫无意义。"
+
+msgctxt "https://blackcatinformatics.ca/math/TypeIErrorRate|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not confuse alpha with an observed p-value; alpha is a fixed operating characteristic under the null, not the value computed from the data."
+msgstr "不要把 α 与观测到的 p 值混淆；α 是零假设下固定的操作特征，而不是根据数据计算出的值。"
+
+msgctxt "https://blackcatinformatics.ca/math/TypeIIErrorRate|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not report beta without the alternative it is defined against; like power, it is meaningless without a specified effect."
+msgstr "不要在没有其所依据的备择假设的情况下报告 β；与功效一样，没有指定效应它就毫无意义。"
+
+msgctxt "https://blackcatinformatics.ca/math/Sidedness|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use a value outside the six lawful individuals; an out-of-enum sidedness marks the p-value ill-framed."
+msgstr "不要使用六个合法个体之外的值；枚举之外的侧向性会把 p 值标记为框架不良。"
+
+msgctxt "https://blackcatinformatics.ca/math/oneSidedAlternative|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it when a departure in either direction should count against the null; that is math:twoSidedAlternative."
+msgstr "当任一方向的偏离都应构成反对零假设的证据时，不要使用它；那是 math:twoSidedAlternative。"
+
+msgctxt "https://blackcatinformatics.ca/math/twoSidedAlternative|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it when only one direction is of interest; a one-sided test halves the tail and is math:oneSidedAlternative or its directional variants."
+msgstr "当只关心一个方向时，不要使用它；单侧检验将尾部减半，属于 math:oneSidedAlternative 或其方向变体。"
+
+msgctxt "https://blackcatinformatics.ca/math/greaterAlternative|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it for the lower-tail case; that is math:lessAlternative."
+msgstr "不要将其用于下尾情形；那是 math:lessAlternative。"
+
+msgctxt "https://blackcatinformatics.ca/math/lessAlternative|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it for the upper-tail case; that is math:greaterAlternative."
+msgstr "不要将其用于上尾情形；那是 math:greaterAlternative。"
+
+msgctxt "https://blackcatinformatics.ca/math/exactTail|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it when a mid-p correction is applied; that is math:midPTail, which counts half the observed-value probability."
+msgstr "当应用中p 校正时不要使用它；那是 math:midPTail，它只计入观测值概率的一半。"
+
+msgctxt "https://blackcatinformatics.ca/math/midPTail|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it when the full exact tail is intended; that is math:exactTail."
+msgstr "当意图使用完整的精确尾部时不要使用它；那是 math:exactTail。"
+
+msgctxt "https://blackcatinformatics.ca/math/nullHypothesis|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not point it at the alternative; the range is the null, and a p-value naming no null is ill-framed."
+msgstr "不要令其指向备择假设；值域是零假设，未指明零假设的 p 值属于框架不良。"
+
+msgctxt "https://blackcatinformatics.ca/math/alternativeHypothesis|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not carry the alternative direction here; whether it is one-sided or two-sided lives on the p-value math:alternativeSidedness, not on this edge."
+msgstr "不要在此记录备择假设的方向；它是单侧还是双侧记录在 p 值的 math:alternativeSidedness 上，而不是这条边上。"
+
+msgctxt "https://blackcatinformatics.ca/math/testStatistic|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not omit it on a p-value; the statistic t is what P of T at least t under the null is measured on, and a p-value naming no statistic is ill-framed."
+msgstr "不要在 p 值上省略它；统计量 t 正是零假设下 P(T ≥ t) 所据以度量的对象，未指明统计量的 p 值属于框架不良。"
+
+msgctxt "https://blackcatinformatics.ca/math/nullDistribution|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not point it at the population distribution of the data; the range is the statistic sampling law under the null, typically a math:SamplingDistribution."
+msgstr "不要令其指向数据的总体分布；值域是统计量在零假设下的抽样规律，通常是 math:SamplingDistribution。"
+
+msgctxt "https://blackcatinformatics.ca/math/tailDefinition|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not leave both a tail definition and a sidedness off a p-value; declaring neither is ill-framed, because the tail choice changes the value."
+msgstr "不要在 p 值上同时省略尾部定义和侧向性；两者都不声明属于框架不良，因为尾部的选择会改变该值。"
+
+msgctxt "https://blackcatinformatics.ca/math/alternativeSidedness|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not carry a value outside the six math:Sidedness individuals; an out-of-enum sidedness is not lawful and marks the p-value ill-framed."
+msgstr "不要携带六个 math:Sidedness 个体之外的值；枚举之外的侧向性不合法，并会把 p 值标记为框架不良。"
+
+msgctxt "https://blackcatinformatics.ca/math/pValueAdjustment|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not leave a corrected p-value with the correction implicit; whether and how it was adjusted for multiplicity should be an answerable object."
+msgstr "不要让已校正 p 值的校正保持隐含；是否以及如何针对多重性进行了调整应当是一个可回答的对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/multipleComparisonFamily|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not report a correction without its family; an adjustment is meaningful only relative to the comparisons it controls the error rate across."
+msgstr "不要报告没有其比较族的校正；调整只有相对于它在其上控制错误率的那些比较才有意义。"
+
+msgctxt "https://blackcatinformatics.ca/math/pValue|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not carry the magnitude as a bare literal; a p-value magnitude is a framed math:ProbabilityValue naming its frame, never a raw number."
+msgstr "不要把大小作为裸字面量携带；p 值的大小是指明其框架的带框架 math:ProbabilityValue，绝不是原始数字。"
+
+msgctxt "https://blackcatinformatics.ca/math/IllFramedPValue|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not treat a p-value with a null and a statistic but no tail or sidedness as complete; whether the extremity is one-tailed, two-tailed, or mid-p changes the value."
+msgstr "不要把有零假设和统计量却没有尾部或侧向性的 p 值视为完整；极端程度是单尾、双尾还是中p 会改变该值。"
+
+msgctxt "https://blackcatinformatics.ca/math/ConfidenceInterval|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not read it as the posterior probability that the parameter lies in the interval; that is a credible interval, and reading a confidence interval that way is the core misuse."
+msgstr "不要把它解读为参数位于该区间内的后验概率；那是可信区间，以这种方式解读置信区间正是核心误用。"
+
+msgctxt "https://blackcatinformatics.ca/math/ConfidenceRegion|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not read its coverage as a posterior mass; like the interval, the region coverage is a procedure property, not a credible region."
+msgstr "不要把它的覆盖率解读为后验质量；与区间一样，区域的覆盖率是程序的性质，它不是可信区域。"
+
+msgctxt "https://blackcatinformatics.ca/math/CredibleInterval|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not read its mass as a procedure coverage or mint one with no posterior; a credible interval naming no posterior or no mass is ill-formed."
+msgstr "不要把它的质量解读为程序覆盖率，也不要在没有后验的情况下创建它；未指明后验或质量的可信区间属于不良构造。"
+
+msgctxt "https://blackcatinformatics.ca/math/CredibleRegion|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not read its mass as a procedure coverage; it is a posterior probability over the posterior distribution, not a confidence region."
+msgstr "不要把它的质量解读为程序覆盖率；它是基于后验分布的后验概率，而不是置信区域。"
+
+msgctxt "https://blackcatinformatics.ca/math/BayesFactor|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not read it as a p-value or a tail probability under a null; it is a ratio of evidences, not a significance measure."
+msgstr "不要把它解读为 p 值或零假设下的尾部概率；它是证据之比，而不是显著性度量。"
+
+msgctxt "https://blackcatinformatics.ca/math/PosteriorProbability|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not confuse it with a p-value, which is P of data as extreme given the null; the two are inverses and are never interchanged."
+msgstr "不要将其与 p 值混淆，后者是在零假设下出现同样极端数据的概率；两者互为逆向，绝不可互换。"
+
+msgctxt "https://blackcatinformatics.ca/math/PredictionInterval|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it for a fixed parameter (a confidence interval) or for a population proportion (a tolerance interval); it bounds a single new data point."
+msgstr "不要将其用于固定参数（置信区间）或总体比例（容许区间）；它界定的是单个新数据点。"
+
+msgctxt "https://blackcatinformatics.ca/math/ToleranceInterval|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not collapse it to a confidence interval on a parameter or a prediction interval on one future value; it covers a proportion of the population, neither of those."
+msgstr "不要把它简化为参数的置信区间或单个未来值的预测区间；它覆盖的是总体的一个比例，二者都不是。"
+
+msgctxt "https://blackcatinformatics.ca/math/Prediction|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not confuse it with a math:Estimate of a parameter or with the math:PredictionInterval bounding its uncertainty; a prediction is a value of the OUTCOME for a case."
+msgstr "不要将其与参数的 math:Estimate 或界定其不确定性的 math:PredictionInterval 混淆；预测是某个个案的结局值。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasIntervalBound|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not leave a two-sided interval with fewer than its two bounds; a confidence interval with no bounds is math:IncompleteConfidenceInterval."
+msgstr "不要让双侧区间少于其两个界；没有界的置信区间属于 math:IncompleteConfidenceInterval。"
+
+msgctxt "https://blackcatinformatics.ca/math/confidenceLevel|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not carry it as a posterior mass or collapse it onto math:credibleMass; the coverage is a PROCEDURE property, not a posterior probability."
+msgstr "不要把它作为后验质量携带，也不要把它并入 math:credibleMass；覆盖率是程序的性质，而不是后验概率。"
+
+msgctxt "https://blackcatinformatics.ca/math/credibleMass|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not carry it as a procedure coverage or collapse it onto math:confidenceLevel; the mass is a POSTERIOR probability, not a sampling coverage."
+msgstr "不要把它作为程序覆盖率携带，也不要把它并入 math:confidenceLevel；该质量是后验概率，而不是抽样覆盖率。"
+
+msgctxt "https://blackcatinformatics.ca/math/predictionTarget|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not leave a prediction targetless; a forecast about nothing is a bare number, and this edge is what makes it about a case."
+msgstr "不要让预测没有目标；关于任何事物都不是的预测只是一个裸数字，正是这条边使它关乎某个个案。"
+
+msgctxt "https://blackcatinformatics.ca/math/IntervalKindConflation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not type a single node as both interval kinds; they share only the word interval, one a procedure property and the other a posterior probability."
+msgstr "不要把同一节点同时标注为两种区间；它们只共享“区间”这个词，一个是程序性质，另一个是后验概率。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteConfidenceInterval|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not report a confidence interval as a bare pair of numbers with no confidence level, or a level with no bounds; either omission is this failure."
+msgstr "不要把置信区间报告为没有置信水平的裸数对，也不要报告没有界的水平；任一遗漏都构成此失败。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteCredibleInterval|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not report a credible interval with no posterior or no credible mass; without them it cannot state a posterior probability and is ill-formed."
+msgstr "不要报告没有后验或没有可信质量的可信区间；没有它们，它就无法陈述后验概率，属于不良构造。"
+
+msgctxt "https://blackcatinformatics.ca/math/ModelComparison|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not read model selection off a single reported number; an implicit preference is not an auditable comparison."
+msgstr "不要仅凭单个报告的数字来判读模型选择；隐含的偏好不是可审计的比较。"
+
+msgctxt "https://blackcatinformatics.ca/math/InformationCriterion|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not report a criterion value detached from the fit it penalizes; a bare number invites comparison across incomparable models."
+msgstr "不要报告脱离其所惩罚拟合的准则值；裸数字会诱使人们在不可比较的模型之间进行比较。"
+
+msgctxt "https://blackcatinformatics.ca/math/CrossValidationResult|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not confuse a held-out score with an in-sample fit statistic; the whole point is generalization, not fit to the training data."
+msgstr "不要把留出集得分与样本内拟合统计量混淆；关键在于泛化，而不是对训练数据的拟合。"
+
+msgctxt "https://blackcatinformatics.ca/math/CalibrationDiagnostic|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it for the topological calibration of a credence against a stability bound; that is math:StabilityCalibrationRecord, and typing a node both is a sense conflation."
+msgstr "不要将其用于信念度相对于稳定性界的拓扑校准；那是 math:StabilityCalibrationRecord，把一个节点同时标注为二者属于含义混淆。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExperimentalDesign|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not leave the design as a phrase in a methods section; an implicit design cannot be checked against the analysis validity conditions."
+msgstr "不要让设计只是方法部分中的一个短语；隐含的设计无法对照分析的有效性条件进行检查。"
+
+msgctxt "https://blackcatinformatics.ca/math/RandomizationScheme|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not leave the assignment mechanism as an implicit assumption; a design exchangeability and warrant trace to the mechanism that generated the assignment."
+msgstr "不要让分配机制成为隐含假设；设计的可交换性与依据可追溯到生成该分配的机制。"
+
+msgctxt "https://blackcatinformatics.ca/math/AnalysisPlan|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not treat a post-hoc analysis as pre-specified; naming the plan and version is what makes the pre-registration claim auditable rather than asserted."
+msgstr "不要把事后分析当作预先指定的；指明计划及其版本，正是使预注册主张可审计而非仅仅被断言的关键。"
+
+msgctxt "https://blackcatinformatics.ca/math/analysisPlanVersion|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not treat every plan as one version; without the version, pre-registered versus post-hoc is lost context rather than data."
+msgstr "不要把每个计划都当作单一版本；没有版本，预注册与事后之分就成了丢失的语境，而不是数据。"
+
+msgctxt "https://blackcatinformatics.ca/math/usedAnalysisPlan|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not assert pre-specification in prose; the traceable edge from run to plan is what makes the claim auditable."
+msgstr "不要用散文断言预先指定；从运行到计划的可追溯边才是使该主张可审计的关键。"
+
+msgctxt "https://blackcatinformatics.ca/math/CalibrationSenseConflation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not type a node as both calibration senses; they share only the word calibration, one a model probabilities against frequencies and the other a credence against a stability bound."
+msgstr "不要把一个节点同时标注为校准的两种含义；它们只共享“校准”这个词，一个是模型概率相对于频率，另一个是信念度相对于稳定性界。"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorRankNonNegativeConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use a negative sentinel for unknown rank, position or extent."
+msgstr "不要用负的哨兵值表示未知的秩、位置或范围。"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorAxisIndexNonNegativeConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use a negative sentinel for unknown rank, position or extent."
+msgstr "不要用负的哨兵值表示未知的秩、位置或范围。"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorAxisExtentNonNegativeConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use a negative sentinel for unknown rank, position or extent."
+msgstr "不要用负的哨兵值表示未知的秩、位置或范围。"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorShapeCountConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not count axis labels or require any axis for a scalar rank-zero shape."
+msgstr "不要计数轴标签，也不要对秩为零的标量形状要求任何轴。"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorPositiveRankAxisConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not require an axis when rank is zero or infer rank zero from an absent tensorShape."
+msgstr "当秩为零时不要要求轴，也不要从缺失的 tensorShape 推断秩为零。"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorAxisIndexRangeConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not compare an index against a neighboring shape rank or a tensor extent."
+msgstr "不要把索引与相邻形状的秩或张量范围进行比较。"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorAxisIndexUniquenessConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not impose global axis-index uniqueness across independent shapes or compare only RDF literal identity."
+msgstr "不要在相互独立的形状之间强加全局轴索引唯一性，也不要只比较 RDF 字面量的同一性。"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorAxisExtentChoiceConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not require an extent when the source states only the existence of an axis."
+msgstr "当来源只陈述某个轴的存在时，不要要求范围。"
+
+msgctxt "https://blackcatinformatics.ca/math/normalForm|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point it at the normalized target expression, then mint a math:NormalizationDeclaration naming the SAME source and target through math:normalizes/math:normalizesTo, holding it at a math:NormalizationStrength — structural claims need only equal math:structuralKey values; any coarser claim additionally needs a math:normalizationProcedure, a vantage-carrying gmeow:Observation, and a logic:preservationKind."
+msgstr "令其指向规范化后的目标表达式，然后创建一个 math:NormalizationDeclaration，通过 math:normalizes/math:normalizesTo 指明同一个源与目标，并以某个 math:NormalizationStrength 持有——结构性主张只需要相等的 math:structuralKey 值；任何更粗的主张还需要 math:normalizationProcedure、携带视点的 gmeow:Observation 以及 logic:preservationKind。"
+
+msgctxt "https://blackcatinformatics.ca/math/structuralKey|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Let the math: expression-identity reasoned gate compute and (re)assert it from an expression's own structure; read it back to compare two expressions' structural identity by string equality, or to check a math:structuralNormalization claim's math:FalseStructuralNormalizationClaimConstraint witness."
+msgstr "让 math: 表达式同一性推理门禁根据表达式自身的结构计算并（重新）断言它；读回它以通过字符串相等比较两个表达式的结构同一性，或检查某个 math:structuralNormalization 主张的 math:FalseStructuralNormalizationClaimConstraint 见证。"
+
+msgctxt "https://blackcatinformatics.ca/math/AlphaEquivalenceClass|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read a math:MathematicalExpression's math:alphaEquivalenceClass edge to reach its class individual; two expressions sharing that same object are, by construction, α-equivalent. Never assert the class individual's IRI directly — it is a computed projection of math:structuralKey, materialized by the math: expression-identity derivation exactly as the digest itself is, and shipped in the reasoned closure so the join needs no reasoner."
+msgstr "读取 math:MathematicalExpression 的 math:alphaEquivalenceClass 边以到达其类个体；共享同一对象的两个表达式按构造即为 α-等价。绝不要直接断言类个体的 IRI——它是 math:structuralKey 的计算型投影，与摘要本身一样由 math: 表达式同一性推导物化，并随推理闭包一同交付，因此连接无需推理器。"
+
+msgctxt "https://blackcatinformatics.ca/math/ClosedFormFunction|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare its math:domain and math:codomain, name its body through math:definingExpression, its abstraction variable through math:formalArgument, and each fitted parameter through math:functionParameter."
+msgstr "声明其 math:domain 与 math:codomain，通过 math:definingExpression 指明其函数体，通过 math:formalArgument 指明其抽象变量，并通过 math:functionParameter 指明每个拟合参数。"
+
+msgctxt "https://blackcatinformatics.ca/math/NumberLiteral|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point it at the number it denotes through math:literalValue (a math:Number situated in a number system through math:inNumberSystem), then place it as a leaf of a math:MathematicalExpression."
+msgstr "通过 math:literalValue 令其指向它所表示的数（一个通过 math:inNumberSystem 定位于某个数系中的 math:Number），然后把它放置为 math:MathematicalExpression 的叶节点。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedInterval|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the shapes enforcing the four-role cardinality on math:Interval at it through gmeow:enforcesFailureClass; conformance mints the instance, it is never hand-authored."
+msgstr "通过 gmeow:enforcesFailureClass 让在 math:Interval 上强制四角色基数的形状指向它；实例由一致性检查创建，绝不手工编写。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnframedOperator|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the exactly-one restrictions on math:operatorDomain and math:operatorCodomain at it through gmeow:enforcesFailureClass."
+msgstr "通过 gmeow:enforcesFailureClass 让 math:operatorDomain 与 math:operatorCodomain 上的恰好一个限制指向它。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnboundClosedForm|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the shapes enforcing presence of the body and the formal argument on math:ClosedFormFunction at it through gmeow:enforcesFailureClass."
+msgstr "通过 gmeow:enforcesFailureClass 让在 math:ClosedFormFunction 上强制函数体与形式参数存在的形状指向它。"
+
+msgctxt "https://blackcatinformatics.ca/math/definingExpression|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:ClosedFormFunction to a math:MathematicalExpression whose math:VariableExpression leaves resolve to the function's math:formalArgument and math:functionParameters; exactly one per closed form."
+msgstr "在 math:ClosedFormFunction 上将其设为一个 math:MathematicalExpression，其 math:VariableExpression 叶节点解析到该函数的 math:formalArgument 与 math:functionParameters；每个闭形式恰好一个。"
+
+msgctxt "https://blackcatinformatics.ca/math/formalArgument|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:ClosedFormFunction to the math:VariableDeclaration (typically a math:FreeVariableDeclaration) that is free in the body; exactly one per closed form."
+msgstr "在 math:ClosedFormFunction 上将其设为在函数体中自由的 math:VariableDeclaration（通常为 math:FreeVariableDeclaration）；每个闭形式恰好一个。"
+
+msgctxt "https://blackcatinformatics.ca/math/functionParameter|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:ClosedFormFunction once per fitted parameter, each a math:VariableDeclaration entering the math:definingExpression as a math:VariableExpression leaf."
+msgstr "在 math:ClosedFormFunction 上为每个拟合参数设置一次，每个都是以 math:VariableExpression 叶节点进入 math:definingExpression 的 math:VariableDeclaration。"
+
+msgctxt "https://blackcatinformatics.ca/math/literalValue|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:NumberLiteral to the math:Number it stands for; the leaf then fills a math:slotExpression as a genuine expression node."
+msgstr "在 math:NumberLiteral 上将其设为它所代表的 math:Number；该叶节点随后作为真正的表达式节点填充一个 math:slotExpression。"
+
+msgctxt "https://blackcatinformatics.ca/math/DuplicateArgumentSlotIndex|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point math:ArgumentSlotIndexUniquenessConstraint (the self-join uniqueness rule over math:argumentSlot's math:slotIndex) at it through gmeow:enforcesFailureClass; conformance mints the instance, it is never hand-authored."
+msgstr "通过 gmeow:enforcesFailureClass 让 math:ArgumentSlotIndexUniquenessConstraint（基于 math:argumentSlot 的 math:slotIndex 的自连接唯一性规则）指向它；实例由一致性检查创建，绝不手工编写。"
+
+msgctxt "https://blackcatinformatics.ca/math/NonContiguousArgumentSlots|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point math:ArgumentSlotContiguityConstraint (the closed-world predecessor-existence rule) at it through gmeow:enforcesFailureClass; conformance mints the instance, it is never hand-authored."
+msgstr "通过 gmeow:enforcesFailureClass 让 math:ArgumentSlotContiguityConstraint（封闭世界的前驱存在规则）指向它；实例由一致性检查创建，绝不手工编写。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnresolvedSymbolReference|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the exactly-one restriction on math:SymbolReference's math:hasMathematicalSymbol edge at it through gmeow:enforcesFailureClass."
+msgstr "通过 gmeow:enforcesFailureClass 让 math:SymbolReference 的 math:hasMathematicalSymbol 边上的恰好一个限制指向它。"
+
+msgctxt "https://blackcatinformatics.ca/math/UntypedFreeVariable|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the exactly-one restriction on math:FreeVariableDeclaration's math:variableDomain at it through gmeow:enforcesFailureClass."
+msgstr "通过 gmeow:enforcesFailureClass 让 math:FreeVariableDeclaration 的 math:variableDomain 上的恰好一个限制指向它。"
+
+msgctxt "https://blackcatinformatics.ca/math/CyclicExpressionGraph|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Decided ONLY by the native math: expression lowering (crates/logic/src/physical/lower.rs); there is no SHACL/Datalog derivation to point at it — cycle detection over an authored graph is a graph-traversal computation, not a flat relational join."
+msgstr "仅由原生 math: 表达式降级（crates/logic/src/physical/lower.rs）判定；没有可指向它的 SHACL/Datalog 推导——在所撰写图上检测环是图遍历计算，而不是扁平的关系连接。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExpressionDepthExceeded|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Decided ONLY by the native math: expression lowering (crates/logic/src/physical/lower.rs); there is no SHACL/Datalog derivation to point at it — an authored-graph recursion-depth bound is a graph-traversal computation, not a flat relational join."
+msgstr "仅由原生 math: 表达式降级（crates/logic/src/physical/lower.rs）判定；没有可指向它的 SHACL/Datalog 推导——所撰写图上的递归深度界是图遍历计算，而不是扁平的关系连接。"
+
+msgctxt "https://blackcatinformatics.ca/math/StringOnlyComputableExpression|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point math:StringOnlyComputableExpressionConstraint (the closed-world conditional-existence rule) at it through gmeow:enforcesFailureClass; conformance mints the instance, it is never hand-authored."
+msgstr "通过 gmeow:enforcesFailureClass 让 math:StringOnlyComputableExpressionConstraint（封闭世界的条件存在规则）指向它；实例由一致性检查创建，绝不手工编写。"
+
+msgctxt "https://blackcatinformatics.ca/math/NormalizationDeclaration|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the source through math:normalizes and the target through math:normalizesTo (the SAME pair the math:normalForm edge itself names), set math:normalizationStrength to one of the four math:NormalizationStrength individuals, and — for anything coarser than math:structuralNormalization — add math:normalizationProcedure, a gmeow:Observation/gmeow:vantage pair naming it, and a logic:preservationKind."
+msgstr "通过 math:normalizes 指明源，通过 math:normalizesTo 指明目标（即 math:normalForm 边本身所指明的同一对），把 math:normalizationStrength 设为四个 math:NormalizationStrength 个体之一，并且——对任何比 math:structuralNormalization 更粗的情形——添加 math:normalizationProcedure、指明它的 gmeow:Observation/gmeow:vantage 对以及 logic:preservationKind。"
+
+msgctxt "https://blackcatinformatics.ca/math/normalizes|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:NormalizationDeclaration to the SAME math:MathematicalExpression that carries the math:normalForm edge this declaration is the attributed reason for."
+msgstr "在 math:NormalizationDeclaration 上将其设为携带 math:normalForm 边的同一个 math:MathematicalExpression，本声明正是该边的有归属理由。"
+
+msgctxt "https://blackcatinformatics.ca/math/normalizesTo|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:NormalizationDeclaration to the SAME math:MathematicalExpression its math:normalizes source's math:normalForm edge already names as the normalized target."
+msgstr "在 math:NormalizationDeclaration 上将其设为其 math:normalizes 源的 math:normalForm 边已指明为规范化目标的同一个 math:MathematicalExpression。"
+
+msgctxt "https://blackcatinformatics.ca/math/normalizationStrength|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it to EXACTLY ONE of math:structuralNormalization, math:commutativeNormalization, math:algebraicNormalization, or math:semanticNormalization; anything coarser than structural additionally needs math:normalizationProcedure, a vantage-carrying gmeow:Observation, and a logic:preservationKind."
+msgstr "将其设为 math:structuralNormalization、math:commutativeNormalization、math:algebraicNormalization 或 math:semanticNormalization 中的恰好一个；任何比结构级更粗的情形还需要 math:normalizationProcedure、携带视点的 gmeow:Observation 以及 logic:preservationKind。"
+
+msgctxt "https://blackcatinformatics.ca/math/NormalizationProcedure|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one math:NormalizationProcedure individual per named convention (e.g. a computer-algebra-system canonical form, a Gröbner basis reduction) and point a coarser-than-structural math:NormalizationDeclaration's math:normalizationProcedure at it."
+msgstr "为每种具名约定（例如计算机代数系统的规范形式、Gröbner 基约化）创建一个 math:NormalizationProcedure 个体，并让比结构级更粗的 math:NormalizationDeclaration 的 math:normalizationProcedure 指向它。"
+
+msgctxt "https://blackcatinformatics.ca/math/UndeclaredNormalForm|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point math:UndeclaredNormalFormConstraint (the closed-world conditional-existence rule) at it through gmeow:enforcesFailureClass; conformance mints the instance, it is never hand-authored."
+msgstr "通过 gmeow:enforcesFailureClass 让 math:UndeclaredNormalFormConstraint（封闭世界的条件存在规则）指向它；实例由一致性检查创建，绝不手工编写。"
+
+msgctxt "https://blackcatinformatics.ca/math/UndeclaredNormalizationStrength|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind it through gmeow:enforcesFailureClass from BOTH halves of the obligation: the unqualified min/max-cardinality-1 restriction pair on math:NormalizationDeclaration's math:normalizationStrength (the COUNT half) and math:NormalizationStrengthValueConstraint (the WHICH-FOUR half). Both are deliberately type-free — the count is unqualified and the value set is tested by IRI membership — because the four rung individuals are typed in this bundle rather than in a consumer's graph, and a type-dependent check would reject correct consumer data."
+msgstr "通过 gmeow:enforcesFailureClass 从义务的两半绑定它：math:NormalizationDeclaration 的 math:normalizationStrength 上非限定的最小/最大基数 1 限制对（计数一半）以及 math:NormalizationStrengthValueConstraint（四选一一半）。二者都刻意不依赖类型——计数是非限定的，取值集合按 IRI 成员关系检验——因为四个层级个体是在本包中而非使用方的图中被标注类型的，依赖类型的检查会拒绝正确的使用方数据。"
+
+msgctxt "https://blackcatinformatics.ca/math/FalseStructuralNormalizationClaim|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point math:FalseStructuralNormalizationClaimConstraint (the closed-world digest-equality rule) at it through gmeow:enforcesFailureClass; conformance mints the instance, it is never hand-authored."
+msgstr "通过 gmeow:enforcesFailureClass 让 math:FalseStructuralNormalizationClaimConstraint（封闭世界的摘要相等规则）指向它；实例由一致性检查创建，绝不手工编写。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnattributedNormalization|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point math:UnattributedNormalizationConstraint (the closed-world conditional-existence rule) at it through gmeow:enforcesFailureClass; conformance mints the instance, it is never hand-authored."
+msgstr "通过 gmeow:enforcesFailureClass 让 math:UnattributedNormalizationConstraint（封闭世界的条件存在规则）指向它；实例由一致性检查创建，绝不手工编写。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnrecognizedExpressionType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Decided ONLY by the native math: expression lowering (crates/logic/src/physical/lower.rs); recognizing an authored node's type against the expression grammar is a graph-traversal computation, not a flat relational join."
+msgstr "仅由原生 math: 表达式降级（crates/logic/src/physical/lower.rs）判定；按表达式语法识别所撰写节点的类型是图遍历计算，而不是扁平的关系连接。"
+
+msgctxt "https://blackcatinformatics.ca/math/NumberLiteralMissingValue|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Decided ONLY by the native math: expression lowering (crates/logic/src/physical/lower.rs); reading a literal's value out of the authored graph during interning is a graph-traversal computation, not a flat relational join."
+msgstr "仅由原生 math: 表达式降级（crates/logic/src/physical/lower.rs）判定；在驻留期间从所撰写图中读取字面量的值是图遍历计算，而不是扁平的关系连接。"
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedStructuralKey|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "CLASSIFIED only by the native math: expression-identity reasoned gate (crates/logic/src/math_expression.rs's classify_structural_key_usage / check_malformed_structural_key): reading a predicate's usage shape across every object it carries is a whole-population computation, not a flat relational join, so no SHACL/Datalog derivation decides it. Its flat CONSEQUENCES are nonetheless stated declaratively on math:MathematicalExpression (math:structuralKey allValuesFrom xsd:string; its max-qualified-1 sibling) and derived to math:MathematicalExpression-shape, which carries the class-scoped gmeow:enforcesFailureClass naming this class — so a non-literal key (shacl.DatatypeConstraintComponent) and a plural key (shacl.MaxCountConstraintComponent) resolve here too, and the two arms agree."
+msgstr "仅由原生 math: 表达式同一性推理门禁分类（crates/logic/src/math_expression.rs 中的 classify_structural_key_usage / check_malformed_structural_key）：读取一个谓词在其所携带的每个对象上的用法形状是全总体计算，而不是扁平的关系连接，因此没有 SHACL/Datalog 推导能判定它。不过，它的扁平后果仍以声明方式陈述在 math:MathematicalExpression 上（math:structuralKey allValuesFrom xsd:string；及其最大限定 1 的同级约束），并推导为 math:MathematicalExpression-shape，该形状携带以类为作用域、指明本类的 gmeow:enforcesFailureClass——因此非字面量键（shacl.DatatypeConstraintComponent）与多值键（shacl.MaxCountConstraintComponent）也在此解析，两条分支保持一致。"
+
+msgctxt "https://blackcatinformatics.ca/math/StructuralKeyDrift|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Decided ONLY by the native math: expression-identity reasoned gate (crates/logic/src/math_expression.rs's check_structural_key_drift); there is no SHACL/Datalog derivation to point at it — comparing an authored digest against a digest recomputed by the math: expression lowering over the expression's own structure is a content-addressed recomputation, not a flat relational join."
+msgstr "仅由原生 math: 表达式同一性推理门禁判定（crates/logic/src/math_expression.rs 中的 check_structural_key_drift）；没有可指向它的 SHACL/Datalog 推导——把撰写的摘要与 math: 表达式降级根据表达式自身结构重新计算的摘要进行比较，是内容寻址的重新计算，而不是扁平的关系连接。"
+
+msgctxt "https://blackcatinformatics.ca/math/SurfaceLeakInNormalForm|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Decided ONLY by the native math: expression-identity reasoned gate (crates/logic/src/math_expression.rs's check_surface_leak_in_normal_form); there is no SHACL/Datalog derivation to point at it — tracing whether a rendered-surface predicate reaches a normalization declaration's own identity computation, through the declaration itself or either of its normalizes/normalizesTo endpoints, is a structural traversal, not a flat relational join."
+msgstr "仅由原生 math: 表达式同一性推理门禁判定（crates/logic/src/math_expression.rs 中的 check_surface_leak_in_normal_form）；没有可指向它的 SHACL/Datalog 推导——追踪渲染表层谓词是否经由声明本身或其 normalizes/normalizesTo 任一端点触及规范化声明自身的同一性计算，是结构遍历，而不是扁平的关系连接。"
+
+msgctxt "https://blackcatinformatics.ca/math/StructuralKeyOnRejectedExpression|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Decided ONLY by the native math: expression-identity reasoned gate (crates/logic/src/math_expression.rs's check_structural_key_on_rejected_expression); there is no SHACL/Datalog derivation to point at it — deciding whether the math: expression lowering accepts or rejects an expression's own AST is a whole-expression grammar computation, not a flat relational join."
+msgstr "仅由原生 math: 表达式同一性推理门禁判定（crates/logic/src/math_expression.rs 中的 check_structural_key_on_rejected_expression）；没有可指向它的 SHACL/Datalog 推导——判定 math: 表达式降级接受还是拒绝表达式自身的 AST，是针对整个表达式的语法计算，而不是扁平的关系连接。"
+
+msgctxt "https://blackcatinformatics.ca/math/Compactification|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name all four roles — math:originalSpace, math:compactifyingMap, math:compactifiedSpace, and math:boundaryAtInfinity; specialize to math:ConformalCompactification when the map is angle-preserving."
+msgstr "指明全部四个角色——math:originalSpace、math:compactifyingMap、math:compactifiedSpace 和 math:boundaryAtInfinity；当映射保角时特化为 math:ConformalCompactification。"
+
+msgctxt "https://blackcatinformatics.ca/math/ConformalCompactification|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name its four inherited compactification roles and additionally name math:conformalFactor; keep the metric and Ω math-side, leaving any Penrose-diagram reading downstream."
+msgstr "指明其继承的四个紧化角色，并另外指明 math:conformalFactor；把度量与 Ω 保留在数学一侧，任何彭罗斯图解读留给下游。"
+
+msgctxt "https://blackcatinformatics.ca/math/BoundaryAtInfinity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name it from a math:Compactification through math:boundaryAtInfinity; for a conformal compactification it is where the math:conformalFactor vanishes."
+msgstr "从 math:Compactification 通过 math:boundaryAtInfinity 指明它；对共形紧化而言，它就是 math:conformalFactor 消失之处。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedCompactification|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the shapes enforcing the four-role (and conformal-factor) cardinalities at it through gmeow:enforcesFailureClass; it mirrors math:UnderspecifiedManifold and math:UnderspecifiedChart."
+msgstr "通过 gmeow:enforcesFailureClass 让强制四角色（及共形因子）基数的形状指向它；它与 math:UnderspecifiedManifold 和 math:UnderspecifiedChart 相对应。"
+
+msgctxt "https://blackcatinformatics.ca/math/originalSpace|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:Compactification to the math:TopologicalSpace or math:Manifold being embedded; exactly one per compactification."
+msgstr "在 math:Compactification 上将其设为被嵌入的 math:TopologicalSpace 或 math:Manifold；每个紧化恰好一个。"
+
+msgctxt "https://blackcatinformatics.ca/math/compactifyingMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:Compactification to a math:Function (a math:CoordinateMap when it coordinatizes); exactly one per compactification."
+msgstr "在 math:Compactification 上将其设为一个 math:Function（当它提供坐标时为 math:CoordinateMap）；每个紧化恰好一个。"
+
+msgctxt "https://blackcatinformatics.ca/math/compactifiedSpace|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:Compactification to a math:TopologicalSpace (a math:Interval for a compactified half-line); exactly one per compactification."
+msgstr "在 math:Compactification 上将其设为一个 math:TopologicalSpace（对紧化的半直线而言为 math:Interval）；每个紧化恰好一个。"
+
+msgctxt "https://blackcatinformatics.ca/math/boundaryAtInfinity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:Compactification to a math:BoundaryAtInfinity; exactly one per compactification, and where the math:conformalFactor vanishes for a conformal one."
+msgstr "在 math:Compactification 上将其设为一个 math:BoundaryAtInfinity；每个紧化恰好一个，对共形紧化而言即 math:conformalFactor 消失之处。"
+
+msgctxt "https://blackcatinformatics.ca/math/conformalFactor|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:ConformalCompactification to a positive math:Function or math:Quantity; exactly one per conformal compactification."
+msgstr "在 math:ConformalCompactification 上将其设为一个正的 math:Function 或 math:Quantity；每个共形紧化恰好一个。"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorShape|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one per distinct shape, give it its math:tensorRank and one math:shapeAxis per axis, and point every typed slot and weight tensor of that shape at the SAME node."
+msgstr "为每种不同的形状创建一个，赋予其 math:tensorRank 并为每个轴设一个 math:shapeAxis，并让该形状的每个有类型槽位和权重张量指向同一个节点。"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorAxis|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one per axis under its shape, set math:axisIndex to its zero-based position, and set math:axisExtent or math:symbolicExtent when the source states one."
+msgstr "在其形状下为每个轴创建一个，把 math:axisIndex 设为其从零开始的位置，并在来源陈述了范围时设置 math:axisExtent 或 math:symbolicExtent。"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorElementType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one per distinct element format, label it with the format's spelling, and name it from each typed tensor slot and weight tensor through math:tensorElementType."
+msgstr "为每种不同的元素格式创建一个，用该格式的拼写为其加标签，并从每个有类型张量槽位和权重张量通过 math:tensorElementType 指明它。"
+
+msgctxt "https://blackcatinformatics.ca/math/tensorShape|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit at most one per typed tensor slot and per weight tensor; where a slot and the tensor filling it have the same shape, name the SAME math:TensorShape from both."
+msgstr "每个有类型张量槽位和每个权重张量至多发出一个；当槽位与填充它的张量形状相同时，从二者指明同一个 math:TensorShape。"
+
+msgctxt "https://blackcatinformatics.ca/math/tensorRank|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit exactly one per math:TensorShape, equal to the count of its math:shapeAxis edges."
+msgstr "每个 math:TensorShape 恰好发出一个，其值等于其 math:shapeAxis 边的数量。"
+
+msgctxt "https://blackcatinformatics.ca/math/shapeAxis|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit one per axis, contiguous from index 0, and keep the count equal to the shape's math:tensorRank."
+msgstr "每个轴发出一个，从索引 0 起连续，并保持其数量等于该形状的 math:tensorRank。"
+
+msgctxt "https://blackcatinformatics.ca/math/axisIndex|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit exactly one per math:TensorAxis, giving the axis's position from the outermost axis inward as the source states it."
+msgstr "每个 math:TensorAxis 恰好发出一个，按来源所述给出该轴从最外层轴向内的位置。"
+
+msgctxt "https://blackcatinformatics.ca/math/axisExtent|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit at most one per math:TensorAxis, as the non-negative integer the source states for that axis."
+msgstr "每个 math:TensorAxis 至多发出一个，取值为来源为该轴陈述的非负整数。"
+
+msgctxt "https://blackcatinformatics.ca/math/symbolicExtent|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one math:FreeVariableDeclaration per distinct symbol name, label it with the name, and point every axis bearing that symbol at it."
+msgstr "为每个不同的符号名称创建一个 math:FreeVariableDeclaration，用该名称为其加标签，并让每个带有该符号的轴指向它。"
+
+msgctxt "https://blackcatinformatics.ca/math/tensorElementType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit exactly one per typed tensor slot and per weight tensor, pointing at the shared node for that format."
+msgstr "每个有类型张量槽位和每个权重张量恰好发出一个，指向该格式的共享节点。"
+
+msgctxt "https://blackcatinformatics.ca/math/retainedSource|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit exactly one per math:parseSource witness, alongside logic:loadBearing true and any math:unmappedConstruct enumeration."
+msgstr "每个 math:parseSource 见证恰好发出一个，同时附带 logic:loadBearing true 及任何 math:unmappedConstruct 枚举。"
+
+msgctxt "https://blackcatinformatics.ca/math/sourceDigest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair it with a math:unmappedConstruct enumeration naming what the lift could not carry, so a consumer knows both which artifact this was and what did not cross."
+msgstr "将其与指明提升未能携带内容的 math:unmappedConstruct 枚举配对，使使用方既知道这是哪个制品，也知道哪些内容没有越过边界。"
+
+msgctxt "https://blackcatinformatics.ca/math/unmappedConstruct|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit one per distinct unmapped construct on the witness. An exact lift emits none, which is itself the claim that nothing was lost."
+msgstr "在见证上为每个不同的未映射构造发出一个。精确提升不发出任何一个，这本身就是没有任何损失的主张。"
+
+msgctxt "https://blackcatinformatics.ca/math/SourceAnnotation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one per distinct key/value pair the source declares, set math:annotationKey and math:annotationValue, label it with the pair as the source spells it, and name it from the math:parseSource witness through math:sourceAnnotation."
+msgstr "为来源声明的每个不同键/值对创建一个，设置 math:annotationKey 与 math:annotationValue，按来源的写法用该对为其加标签，并从 math:parseSource 见证通过 math:sourceAnnotation 指明它。"
+
+msgctxt "https://blackcatinformatics.ca/math/sourceAnnotation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit one per annotation the source declares, all on the same witness, alongside math:retainedSource and any math:unmappedConstruct."
+msgstr "为来源声明的每条注解发出一个，全部位于同一见证上，同时附带 math:retainedSource 及任何 math:unmappedConstruct。"
+
+msgctxt "https://blackcatinformatics.ca/math/annotationKey|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Take the key exactly as the source spells it — an ONNX metadata_props key, a header field name — and do not normalize its case or punctuation; the key is how a consumer finds the entry again in the retained source."
+msgstr "完全按来源的写法采用键——ONNX 的 metadata_props 键、头部字段名——不要规范化其大小写或标点；键是使用方在保留的源中重新找到该条目的方式。"
+
+msgctxt "https://blackcatinformatics.ca/math/annotationValue|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry the value as an opaque literal — it is the source's own payload for that key, so it is never parsed into a number, a date, or an IRI here; a consumer that knows the key's schema interprets it."
+msgstr "把值作为不透明字面量携带——它是来源为该键提供的自身载荷，因此在此绝不把它解析为数字、日期或 IRI；了解该键模式的使用方负责解释它。"
+
+msgctxt "https://blackcatinformatics.ca/math/StatisticalPopulation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point a math:Sample or math:Estimate at it through math:population, and operationalize it with a concrete list through math:samplingFrame to a math:SamplingFrame."
+msgstr "通过 math:population 让 math:Sample 或 math:Estimate 指向它，并通过 math:samplingFrame 以指向 math:SamplingFrame 的具体名单将其操作化。"
+
+msgctxt "https://blackcatinformatics.ca/math/SamplingFrame|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach it to its math:StatisticalPopulation through math:samplingFrame and to the math:Sample selected out of it through math:sampleOf."
+msgstr "通过 math:samplingFrame 把它附加到其 math:StatisticalPopulation，并通过 math:sampleOf 附加到从中选出的 math:Sample。"
+
+msgctxt "https://blackcatinformatics.ca/math/Sample|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Draw it from a math:SamplingFrame through math:sampleOf, refer it to a math:StatisticalPopulation through math:population, and record its rows through math:observationUnit and columns through math:statisticalVariable."
+msgstr "通过 math:sampleOf 从 math:SamplingFrame 中抽取它，通过 math:population 把它关联到 math:StatisticalPopulation，并通过 math:observationUnit 记录其行、通过 math:statisticalVariable 记录其列。"
+
+msgctxt "https://blackcatinformatics.ca/math/ObservationUnit|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name it from a math:Sample or math:DatasetMatrix through math:observationUnit."
+msgstr "从 math:Sample 或 math:DatasetMatrix 通过 math:observationUnit 指明它。"
+
+msgctxt "https://blackcatinformatics.ca/math/StatisticalVariable|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach it to a math:Sample or math:DatasetMatrix through math:statisticalVariable, and hang its missing-value encoding off it through math:hasMissingnessIndicator and math:missingnessMechanism."
+msgstr "通过 math:statisticalVariable 把它附加到 math:Sample 或 math:DatasetMatrix，并通过 math:hasMissingnessIndicator 与 math:missingnessMechanism 在其上挂接缺失值编码。"
+
+msgctxt "https://blackcatinformatics.ca/math/VariableRole|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry it as the role a math:StatisticalVariable holds within a given model, so the model structure is queryable rather than read off a naming convention."
+msgstr "把它作为 math:StatisticalVariable 在给定模型中所承担的角色来携带，使模型结构可以查询，而不是从命名约定中读出。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnitPolicy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry it on a math:StatisticalVariable to fix the meaning of its recorded present values."
+msgstr "在 math:StatisticalVariable 上携带它，以确定其所记录现有值的含义。"
+
+msgctxt "https://blackcatinformatics.ca/math/MissingValueCode|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference it from the math:StatisticalVariable whose values it encodes as absent, which obliges that variable to declare its math:MissingnessMechanism."
+msgstr "从其值被它编码为缺失的 math:StatisticalVariable 引用它，这要求该变量声明其 math:MissingnessMechanism。"
+
+msgctxt "https://blackcatinformatics.ca/math/MissingnessIndicator|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach it to the math:StatisticalVariable it flags through math:hasMissingnessIndicator; its presence obliges the analysis to declare a math:MissingnessMechanism."
+msgstr "通过 math:hasMissingnessIndicator 把它附加到它所标记的 math:StatisticalVariable；它的存在要求分析声明一个 math:MissingnessMechanism。"
+
+msgctxt "https://blackcatinformatics.ca/math/SamplingWeight|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry it on units of a math:Sample drawn under a math:SurveyDesign, so a weighted estimate is analyzable as more than a simple mean."
+msgstr "在按 math:SurveyDesign 抽取的 math:Sample 的单元上携带它，使加权估计能够作为比简单均值更多的东西来分析。"
+
+msgctxt "https://blackcatinformatics.ca/math/Stratum|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name it as a partition cell of a math:SamplingFrame under a math:SurveyDesign so stratified variance estimation is possible."
+msgstr "把它指明为 math:SurveyDesign 下 math:SamplingFrame 的一个划分单元，使分层方差估计成为可能。"
+
+msgctxt "https://blackcatinformatics.ca/math/Cluster|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name it as a stage-sampled group of a math:Sample under a math:SurveyDesign so the design effect is analyzable."
+msgstr "把它指明为 math:SurveyDesign 下 math:Sample 中按阶段抽取的组，使设计效应可以分析。"
+
+msgctxt "https://blackcatinformatics.ca/math/SurveyDesign|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the math:Stratum, math:Cluster, and math:SamplingWeight elements under which a math:Sample was drawn, so design-based estimation and variance are queryable."
+msgstr "绑定抽取 math:Sample 时所依据的 math:Stratum、math:Cluster 与 math:SamplingWeight 元素，使基于设计的估计与方差可以查询。"
+
+msgctxt "https://blackcatinformatics.ca/math/DataTransformation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry it as a math:MathematicalExpression AST that produces a math:DerivedVariable from named input variables, so provenance is inspectable structure."
+msgstr "把它作为一个从具名输入变量产生 math:DerivedVariable 的 math:MathematicalExpression AST 来携带，使来源追溯成为可审视的结构。"
+
+msgctxt "https://blackcatinformatics.ca/math/DerivedVariable|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type it as a math:StatisticalVariable whose provenance is the math:DataTransformation that produced it, linking back to its input variables."
+msgstr "把它标注为一个 math:StatisticalVariable，其来源是产生它的 math:DataTransformation，并关联回其输入变量。"
+
+msgctxt "https://blackcatinformatics.ca/math/MissingnessMechanism|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach it to a math:StatisticalVariable whose values encode absence through math:missingnessMechanism, discharging the obligation raised by a math:MissingnessIndicator."
+msgstr "通过 math:missingnessMechanism 把它附加到其值编码了缺失的 math:StatisticalVariable，从而消解由 math:MissingnessIndicator 引起的义务。"
+
+msgctxt "https://blackcatinformatics.ca/math/population|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:Sample or math:Estimate with range math:StatisticalPopulation; an estimate that names no population it refers to is underspecified."
+msgstr "在 math:Sample 或 math:Estimate 上设置它，值域为 math:StatisticalPopulation；未指明其所涉总体的估计属于规定不足。"
+
+msgctxt "https://blackcatinformatics.ca/math/samplingFrame|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:StatisticalPopulation with range math:SamplingFrame; the gap it names is precisely the coverage the layer can evaluate."
+msgstr "在 math:StatisticalPopulation 上设置它，值域为 math:SamplingFrame；它所指明的差距正是该层能够评估的覆盖。"
+
+msgctxt "https://blackcatinformatics.ca/math/sampleOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:Sample with range math:SamplingFrame."
+msgstr "在 math:Sample 上设置它，值域为 math:SamplingFrame。"
+
+msgctxt "https://blackcatinformatics.ca/math/observationUnit|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:Sample or math:DatasetMatrix with range math:ObservationUnit."
+msgstr "在 math:Sample 或 math:DatasetMatrix 上设置它，值域为 math:ObservationUnit。"
+
+msgctxt "https://blackcatinformatics.ca/math/statisticalVariable|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:Sample or math:DatasetMatrix with range math:StatisticalVariable."
+msgstr "在 math:Sample 或 math:DatasetMatrix 上设置它，值域为 math:StatisticalVariable。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasMissingnessIndicator|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:StatisticalVariable with range math:MissingnessIndicator; its presence obliges the variable to declare a math:missingnessMechanism, else math:ImplicitMissingness."
+msgstr "在 math:StatisticalVariable 上设置它，值域为 math:MissingnessIndicator；它的存在要求该变量声明 math:missingnessMechanism，否则为 math:ImplicitMissingness。"
+
+msgctxt "https://blackcatinformatics.ca/math/missingnessMechanism|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:StatisticalVariable with range math:MissingnessMechanism."
+msgstr "在 math:StatisticalVariable 上设置它，值域为 math:MissingnessMechanism。"
+
+msgctxt "https://blackcatinformatics.ca/math/dependencyGraphOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit exactly one per lifted dependency graph, alongside the math:proofStep edges that give the proof its steps."
+msgstr "每个被提升的依赖图恰好发出一个，同时附带为证明提供其步骤的 math:proofStep 边。"
+
+msgctxt "https://blackcatinformatics.ca/math/usesInferenceRule|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit one per derived step. An asserted leaf has no inference rule and carries math:dependsOnAxiom instead."
+msgstr "每个推导步骤发出一个。被断言的叶节点没有推理规则，而是携带 math:dependsOnAxiom。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnscopedStatementRole|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point math:UnscopedStatementRoleConstraint (the closed-world conditional-existence rule) at it through gmeow:enforcesFailureClass; conformance mints the instance, it is never hand-authored."
+msgstr "通过 gmeow:enforcesFailureClass 让 math:UnscopedStatementRoleConstraint（封闭世界的条件存在规则）指向它；实例由一致性检查创建，绝不手工编写。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnreadableIngestSource|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Raised by gmeow_math_lift's math.lift.source.not-utf8 diagnostic before any parse is attempted, and by math:IngestSourceHeldConstraint over an emitted graph; resolve it by supplying the artifact in the encoding its front-end declares, never by relaxing the decode."
+msgstr "由 gmeow_math_lift 的 math.lift.source.not-utf8 诊断在尝试任何解析之前引发，并由 math:IngestSourceHeldConstraint 在已发出的图上引发；通过以其前端所声明的编码提供制品来解决，绝不通过放宽解码来解决。"
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedRScript|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Raised by gmeow_math_lift's math.lift.r.parse diagnostic, and by math:RIngestSourceRetainedConstraint over an emitted graph; resolve it by correcting the script, never by widening the parser to accept an unparsed remainder."
+msgstr "由 gmeow_math_lift 的 math.lift.r.parse 诊断引发，并由 math:RIngestSourceRetainedConstraint 在已发出的图上引发；通过修正脚本来解决，绝不通过放宽解析器以接受未解析的剩余部分来解决。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnliftableRComputation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Raised by gmeow_math_lift's math.lift.r.unliftable diagnostic, and by math:ModelFormulaSlotExpressionConstraint over an emitted graph; resolve it by extending the lift map to the construct, never by widening what counts as a lifted object."
+msgstr "由 gmeow_math_lift 的 math.lift.r.unliftable 诊断引发，并由 math:ModelFormulaSlotExpressionConstraint 在已发出的图上引发；通过把提升映射扩展到该构造来解决，绝不通过放宽被提升对象的范围来解决。"
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedONNXWireFormat|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Raised by gmeow_math_lift's math.lift.onnx.wire diagnostic, and by math:ONNXIngestSourceIdentifiedConstraint over an emitted graph; resolve it by re-exporting the model, never by tolerating an unknown wire type."
+msgstr "由 gmeow_math_lift 的 math.lift.onnx.wire 诊断引发，并由 math:ONNXIngestSourceIdentifiedConstraint 在已发出的图上引发；通过重新导出模型来解决，绝不通过容忍未知的线路类型来解决。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnliftableTensorGraph|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Raised by gmeow_math_lift's math.lift.onnx.unliftable diagnostic, and by math:TensorGraphArchitectureConstraint over an emitted graph; resolve it by exporting a graph whose every node operand is declared."
+msgstr "由 gmeow_math_lift 的 math.lift.onnx.unliftable 诊断引发，并由 math:TensorGraphArchitectureConstraint 在已发出的图上引发；通过导出每个节点操作数都已声明的图来解决。"
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedTSTPDerivation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Raised by gmeow_math_lift's math.lift.proof.parse diagnostic, and by math:ProofIngestSourceRetainedConstraint over an emitted graph; resolve it by supplying a first-order TSTP derivation, never by dropping the records that did not parse."
+msgstr "由 gmeow_math_lift 的 math.lift.proof.parse 诊断引发，并由 math:ProofIngestSourceRetainedConstraint 在已发出的图上引发；通过提供一阶 TSTP 推导来解决，绝不通过丢弃解析失败的记录来解决。"
+
+msgctxt "https://blackcatinformatics.ca/math/IllFoundedProofDerivation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Raised by gmeow_math_lift's math.lift.proof.unliftable diagnostic, and by math:ProofDependencyGraphAnchoredConstraint over an emitted graph; resolve it by supplying a derivation whose every parent is introduced and whose dependency relation is acyclic."
+msgstr "由 gmeow_math_lift 的 math.lift.proof.unliftable 诊断引发，并由 math:ProofDependencyGraphAnchoredConstraint 在已发出的图上引发；通过提供每个父节点都已引入且依赖关系无环的推导来解决。"
+
+msgctxt "https://blackcatinformatics.ca/math/ImplicitMissingness|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Detected by math:ImplicitMissingnessShape when a variable with a declared indicator names no math:MissingnessMechanism; declare the mechanism to discharge it."
+msgstr "当带有已声明指示变量的变量未指明任何 math:MissingnessMechanism 时，由 math:ImplicitMissingnessShape 检测；声明该机制即可消解它。"
+
+msgctxt "https://blackcatinformatics.ca/math/PiecewiseFunction|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare its math:domain and math:codomain, then name one or more math:FunctionPiece parts through math:hasPiece; each piece carries its own math:pieceDomain."
+msgstr "声明其 math:domain 与 math:codomain，然后通过 math:hasPiece 指明一个或多个 math:FunctionPiece 部分；每个分段携带其自身的 math:pieceDomain。"
+
+msgctxt "https://blackcatinformatics.ca/math/FunctionPiece|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name it from a math:PiecewiseFunction through math:hasPiece; give it exactly one math:pieceDomain (an interval) and either a math:pieceExpression or a qualitative math:hasMonotonicity / math:hasBound."
+msgstr "从 math:PiecewiseFunction 通过 math:hasPiece 指明它；为其赋予恰好一个 math:pieceDomain（一个区间），以及一个 math:pieceExpression 或定性的 math:hasMonotonicity / math:hasBound。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasPiece|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:PiecewiseFunction once per cell, each a math:FunctionPiece with its own math:pieceDomain; cardinality is one-or-more, unbounded."
+msgstr "在 math:PiecewiseFunction 上每个单元设置一次，每个都是带有自身 math:pieceDomain 的 math:FunctionPiece；基数为一个或多个，无上界。"
+
+msgctxt "https://blackcatinformatics.ca/math/pieceDomain|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:FunctionPiece to a fully-formed math:Interval (both endpoints and both inclusions), so a half-open cell [0, 1) is distinguished from the closed [0, 1]."
+msgstr "在 math:FunctionPiece 上将其设为完整构成的 math:Interval（两个端点和两个包含性），使半开单元 [0, 1) 与闭单元 [0, 1] 得以区分。"
+
+msgctxt "https://blackcatinformatics.ca/math/pieceExpression|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it at most once on a math:FunctionPiece to a math:MathematicalExpression; omit it where the piece's behaviour is qualitative rather than symbolic."
+msgstr "在 math:FunctionPiece 上至多设置一次，设为一个 math:MathematicalExpression；当分段行为是定性而非符号性时省略它。"
+
+msgctxt "https://blackcatinformatics.ca/math/MonotonicityKind|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one of its members to a function or piece through math:hasMonotonicity; the named kind carries the ordering law that fixes its meaning."
+msgstr "通过 math:hasMonotonicity 把其成员之一附加到函数或分段上；所指明的类型携带确定其含义的序定律。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasMonotonicity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:Function or math:FunctionPiece to a math:MonotonicityKind member such as math:strictlyDecreasing."
+msgstr "在 math:Function 或 math:FunctionPiece 上将其设为 math:MonotonicityKind 的某个成员，例如 math:strictlyDecreasing。"
+
+msgctxt "https://blackcatinformatics.ca/math/AnalyticProperty|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one of its members to a function or piece through math:hasAnalyticProperty; each resolves through math:definingLaw to a first-order logic:Formula or, for smoothness, to an honest logic:expressivenessBoundary."
+msgstr "通过 math:hasAnalyticProperty 把其成员之一附加到函数或分段上；每个成员通过 math:definingLaw 解析为一阶 logic:Formula，或者对光滑性而言解析为如实的 logic:expressivenessBoundary。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasAnalyticProperty|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:Function or math:FunctionPiece to a math:AnalyticProperty member; for boundedness pair it with math:hasBound and math:boundOnInterval."
+msgstr "在 math:Function 或 math:FunctionPiece 上将其设为 math:AnalyticProperty 的某个成员；对有界性，将其与 math:hasBound 和 math:boundOnInterval 配对。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasBound|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:Function or math:FunctionPiece to a finite non-negative numeric literal; a near-zero plateau declares a small ε."
+msgstr "在 math:Function 或 math:FunctionPiece 上将其设为有限的非负数值字面量；接近零的平台声明一个小的 ε。"
+
+msgctxt "https://blackcatinformatics.ca/math/boundOnInterval|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:Function or math:FunctionPiece to the math:Interval over which its math:hasBound holds; together they ground the boundedness law."
+msgstr "在 math:Function 或 math:FunctionPiece 上将其设为其 math:hasBound 所成立的 math:Interval；二者共同为有界性定律奠定基础。"
+
+msgctxt "https://blackcatinformatics.ca/math/CellOrientation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one of its members to a math:Cell through math:orientation."
+msgstr "通过 math:orientation 把其成员之一附加到 math:Cell 上。"
+
+msgctxt "https://blackcatinformatics.ca/math/ArrowDirection|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one of its members to a math:zigzagArrow through math:arrowDirection."
+msgstr "通过 math:arrowDirection 把其成员之一附加到 math:zigzagArrow 上。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedPiecewiseFunction|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the min-count-1 restriction on math:hasPiece at it through gmeow:enforcesFailureClass."
+msgstr "通过 gmeow:enforcesFailureClass 让 math:hasPiece 上的最小基数 1 限制指向它。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnbackedAnalyticProperty|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the guarded-existence constraint math:AnalyticPropertyBackedConstraint at it through gmeow:enforcesFailureClass; a bare analytic-property token is unauthorable by construction."
+msgstr "通过 gmeow:enforcesFailureClass 让受守卫存在约束 math:AnalyticPropertyBackedConstraint 指向它；裸的解析性质标记按构造无法撰写。"
+
+msgctxt "https://blackcatinformatics.ca/math/MissingPreservationKind|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Detected natively when a math:ProjectionRecord declares no logic:preservationKind; declare one (logic:ExactPreservation, logic:SoundUnderApproximation, or logic:CompleteOverApproximation) to discharge it."
+msgstr "当 math:ProjectionRecord 未声明任何 logic:preservationKind 时以原生方式检测；声明一个（logic:ExactPreservation、logic:SoundUnderApproximation 或 logic:CompleteOverApproximation）即可消解它。"
+
+msgctxt "https://blackcatinformatics.ca/math/UndeclaredUnsupportedConstruct|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Detected natively when a lossy math:ProjectionRecord names no logic:unsupportedConstruct; enumerate every construct the lowering drops to discharge it."
+msgstr "当有损 math:ProjectionRecord 未指明任何 logic:unsupportedConstruct 时以原生方式检测；列举降级所丢弃的每个构造即可消解它。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnrecordedProjectionLoss|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Detected natively when a lossy math:ProjectionRecord's math:MathematicalExpression source's structural flattening is not named among its logic:unsupportedConstruct entries; record the flattened AST as dropped structure to discharge it."
+msgstr "当有损 math:ProjectionRecord 的 math:MathematicalExpression 源的结构扁平化未在其 logic:unsupportedConstruct 条目中被指明时以原生方式检测；把扁平化的 AST 记录为被丢弃的结构即可消解它。"
+
+msgctxt "https://blackcatinformatics.ca/math/FrequentistResult|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type paradigm-exclusive frequentist results under it; it is held OWL disjointWith math:BayesianResult so no result is read as both."
+msgstr "把范式专属的频率学派结果标注于其下；它被保持为与 math:BayesianResult 满足 OWL disjointWith，因此没有任何结果会被解读为二者兼具。"
+
+msgctxt "https://blackcatinformatics.ca/math/BayesianResult|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type paradigm-exclusive Bayesian results under it; it is held OWL disjointWith math:FrequentistResult so no result is read as both."
+msgstr "把范式专属的贝叶斯结果标注于其下；它被保持为与 math:FrequentistResult 满足 OWL disjointWith，因此没有任何结果会被解读为二者兼具。"
+
+msgctxt "https://blackcatinformatics.ca/math/Hypothesis|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the claim as a math:Hypothesis, using its subclasses math:NullHypothesis and math:AlternativeHypothesis for the two testing roles."
+msgstr "把主张标注为 math:Hypothesis，并用其子类 math:NullHypothesis 和 math:AlternativeHypothesis 表示两种检验角色。"
+
+msgctxt "https://blackcatinformatics.ca/math/NullHypothesis|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name it from a math:HypothesisTest or math:PValue through math:nullHypothesis; a p-value naming no null is ill-framed."
+msgstr "从 math:HypothesisTest 或 math:PValue 通过 math:nullHypothesis 指明它；未指明零假设的 p 值属于框架不良。"
+
+msgctxt "https://blackcatinformatics.ca/math/AlternativeHypothesis|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name it from a math:HypothesisTest through math:alternativeHypothesis; its directionality is carried on the p-value as sidedness."
+msgstr "从 math:HypothesisTest 通过 math:alternativeHypothesis 指明它；其方向性作为侧向性记录在 p 值上。"
+
+msgctxt "https://blackcatinformatics.ca/math/HypothesisTest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind math:nullHypothesis, math:alternativeHypothesis, and math:testStatistic, and produce a math:PValue through math:pValue."
+msgstr "绑定 math:nullHypothesis、math:alternativeHypothesis 与 math:testStatistic，并通过 math:pValue 产出一个 math:PValue。"
+
+msgctxt "https://blackcatinformatics.ca/math/SamplingDistribution|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type it as a math:Distribution, naming its math:distributionFamily; it is the natural range of a p-value math:nullDistribution, the statistic distribution under the null."
+msgstr "把它标注为 math:Distribution，并指明其 math:distributionFamily；它是 p 值的 math:nullDistribution 的自然值域，即统计量在零假设下的分布。"
+
+msgctxt "https://blackcatinformatics.ca/math/PValue|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry its math:testStatistic or math:HypothesisTest, its math:nullHypothesis, its math:nullDistribution, and its math:tailDefinition or math:alternativeSidedness; its magnitude is a framed math:pValue."
+msgstr "携带其 math:testStatistic 或 math:HypothesisTest、其 math:nullHypothesis、其 math:nullDistribution，以及其 math:tailDefinition 或 math:alternativeSidedness；其大小是带框架的 math:pValue。"
+
+msgctxt "https://blackcatinformatics.ca/math/StatisticalPower|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type it as a math:FrequentistResult, the complement of the math:TypeIIErrorRate against the same alternative."
+msgstr "把它标注为 math:FrequentistResult，即针对同一备择假设的 math:TypeIIErrorRate 之补。"
+
+msgctxt "https://blackcatinformatics.ca/math/TypeIErrorRate|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type it as a math:FrequentistResult defined against the sampling behaviour under the null, bounding the p-values it admits as significant."
+msgstr "把它标注为相对于零假设下抽样行为定义的 math:FrequentistResult，它界定了被认可为显著的 p 值。"
+
+msgctxt "https://blackcatinformatics.ca/math/TypeIIErrorRate|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type it as a math:FrequentistResult defined under the alternative, the complement of math:StatisticalPower, one minus beta."
+msgstr "把它标注为在备择假设下定义的 math:FrequentistResult，即 math:StatisticalPower 之补，一减 β。"
+
+msgctxt "https://blackcatinformatics.ca/math/Sidedness|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry one of the six individuals on a math:PValue through math:alternativeSidedness."
+msgstr "通过 math:alternativeSidedness 在 math:PValue 上携带六个个体之一。"
+
+msgctxt "https://blackcatinformatics.ca/math/oneSidedAlternative|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry it on a math:PValue through math:alternativeSidedness."
+msgstr "通过 math:alternativeSidedness 在 math:PValue 上携带它。"
+
+msgctxt "https://blackcatinformatics.ca/math/twoSidedAlternative|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry it on a math:PValue through math:alternativeSidedness."
+msgstr "通过 math:alternativeSidedness 在 math:PValue 上携带它。"
+
+msgctxt "https://blackcatinformatics.ca/math/greaterAlternative|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry it on a math:PValue through math:alternativeSidedness."
+msgstr "通过 math:alternativeSidedness 在 math:PValue 上携带它。"
+
+msgctxt "https://blackcatinformatics.ca/math/lessAlternative|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry it on a math:PValue through math:alternativeSidedness."
+msgstr "通过 math:alternativeSidedness 在 math:PValue 上携带它。"
+
+msgctxt "https://blackcatinformatics.ca/math/exactTail|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry it on a math:PValue through math:alternativeSidedness for an exact discrete test."
+msgstr "对精确离散检验，通过 math:alternativeSidedness 在 math:PValue 上携带它。"
+
+msgctxt "https://blackcatinformatics.ca/math/midPTail|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry it on a math:PValue through math:alternativeSidedness."
+msgstr "通过 math:alternativeSidedness 在 math:PValue 上携带它。"
+
+msgctxt "https://blackcatinformatics.ca/math/nullHypothesis|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:HypothesisTest or math:PValue with range math:NullHypothesis."
+msgstr "在 math:HypothesisTest 或 math:PValue 上设置它，值域为 math:NullHypothesis。"
+
+msgctxt "https://blackcatinformatics.ca/math/alternativeHypothesis|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:HypothesisTest with range math:AlternativeHypothesis."
+msgstr "在 math:HypothesisTest 上设置它，值域为 math:AlternativeHypothesis。"
+
+msgctxt "https://blackcatinformatics.ca/math/testStatistic|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:HypothesisTest or math:PValue with range math:Statistic."
+msgstr "在 math:HypothesisTest 或 math:PValue 上设置它，值域为 math:Statistic。"
+
+msgctxt "https://blackcatinformatics.ca/math/nullDistribution|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:PValue with range a math:Distribution; a p-value naming no null distribution is ill-framed."
+msgstr "在 math:PValue 上设置它，值域为一个 math:Distribution；未指明零分布的 p 值属于框架不良。"
+
+msgctxt "https://blackcatinformatics.ca/math/tailDefinition|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:PValue with range the tail-definition object; together with math:alternativeSidedness it fixes how extremity is counted."
+msgstr "在 math:PValue 上设置它，值域为尾部定义对象；它与 math:alternativeSidedness 共同确定如何计算极端程度。"
+
+msgctxt "https://blackcatinformatics.ca/math/alternativeSidedness|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:PValue with range math:Sidedness, one of the six closed individuals carried by sh:in."
+msgstr "在 math:PValue 上设置它，值域为 math:Sidedness，即由 sh:in 承载的六个封闭个体之一。"
+
+msgctxt "https://blackcatinformatics.ca/math/pValueAdjustment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:PValue with range the adjustment object, scoped by the math:multipleComparisonFamily it is taken over."
+msgstr "在 math:PValue 上设置它，值域为调整对象，并由其所针对的 math:multipleComparisonFamily 限定范围。"
+
+msgctxt "https://blackcatinformatics.ca/math/multipleComparisonFamily|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:PValue with range the comparison-family object that scopes its math:pValueAdjustment."
+msgstr "在 math:PValue 上设置它，值域为限定其 math:pValueAdjustment 范围的比较族对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/pValue|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:HypothesisTest to name the p-value it produces, or on a math:PValue to carry its own magnitude, with range math:ProbabilityValue."
+msgstr "在 math:HypothesisTest 上设置它以指明其产出的 p 值，或在 math:PValue 上设置它以携带其自身大小，值域为 math:ProbabilityValue。"
+
+msgctxt "https://blackcatinformatics.ca/math/IllFramedPValue|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Detected when a math:PValue names no test, no null, no null distribution, or neither a math:tailDefinition nor a lawful math:alternativeSidedness; supply the frame to avoid it."
+msgstr "当 math:PValue 未指明任何检验、任何零假设、任何零分布，或既无 math:tailDefinition 也无合法的 math:alternativeSidedness 时检测到；提供框架即可避免。"
+
+msgctxt "https://blackcatinformatics.ca/math/ConfidenceInterval|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name its bounds through math:hasIntervalBound and its coverage through math:confidenceLevel; missing either is math:IncompleteConfidenceInterval."
+msgstr "通过 math:hasIntervalBound 指明其界，通过 math:confidenceLevel 指明其覆盖率；缺少任一项即为 math:IncompleteConfidenceInterval。"
+
+msgctxt "https://blackcatinformatics.ca/math/ConfidenceRegion|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry its coverage through math:confidenceLevel; it is held disjoint from math:CredibleRegion through the paradigm parents."
+msgstr "通过 math:confidenceLevel 携带其覆盖率；它通过范式父类与 math:CredibleRegion 保持不相交。"
+
+msgctxt "https://blackcatinformatics.ca/math/CredibleInterval|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name its posterior through math:hasPosterior, its bounds through math:hasIntervalBound, and its mass through math:credibleMass; missing the posterior or mass is math:IncompleteCredibleInterval."
+msgstr "通过 math:hasPosterior 指明其后验，通过 math:hasIntervalBound 指明其界，通过 math:credibleMass 指明其质量；缺少后验或质量即为 math:IncompleteCredibleInterval。"
+
+msgctxt "https://blackcatinformatics.ca/math/CredibleRegion|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name its posterior through math:hasPosterior and its mass through math:credibleMass; it is held disjoint from math:ConfidenceRegion through the paradigm parents."
+msgstr "通过 math:hasPosterior 指明其后验，通过 math:credibleMass 指明其质量；它通过范式父类与 math:ConfidenceRegion 保持不相交。"
+
+msgctxt "https://blackcatinformatics.ca/math/BayesFactor|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type it as a math:BayesianResult comparing two models or hypotheses."
+msgstr "把它标注为比较两个模型或两个假设的 math:BayesianResult。"
+
+msgctxt "https://blackcatinformatics.ca/math/PosteriorProbability|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type it as a math:BayesianResult whose magnitude is a framed math:ProbabilityValue over a posterior."
+msgstr "把它标注为 math:BayesianResult，其大小是基于后验的带框架 math:ProbabilityValue。"
+
+msgctxt "https://blackcatinformatics.ca/math/PredictionInterval|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name its bounds through math:hasIntervalBound and the target it forecasts through math:predictionTarget; it is left paradigm-neutral because both paradigms construct it."
+msgstr "通过 math:hasIntervalBound 指明其界，通过 math:predictionTarget 指明其所预测的目标；它保持与范式无关，因为两种范式都会构造它。"
+
+msgctxt "https://blackcatinformatics.ca/math/ToleranceInterval|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name its bounds through math:hasIntervalBound; it is left paradigm-neutral because both paradigms construct it."
+msgstr "通过 math:hasIntervalBound 指明其界；它保持与范式无关，因为两种范式都会构造它。"
+
+msgctxt "https://blackcatinformatics.ca/math/Prediction|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type it as paradigm-neutral and name what it forecasts through math:predictionTarget."
+msgstr "把它标注为与范式无关，并通过 math:predictionTarget 指明其所预测的内容。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasIntervalBound|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:ConfidenceInterval, math:CredibleInterval, math:PredictionInterval, or math:ToleranceInterval, once per endpoint."
+msgstr "在 math:ConfidenceInterval、math:CredibleInterval、math:PredictionInterval 或 math:ToleranceInterval 上设置它，每个端点一次。"
+
+msgctxt "https://blackcatinformatics.ca/math/confidenceLevel|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:ConfidenceInterval or math:ConfidenceRegion with range a framed math:ProbabilityValue; missing it is math:IncompleteConfidenceInterval."
+msgstr "在 math:ConfidenceInterval 或 math:ConfidenceRegion 上设置它，值域为带框架的 math:ProbabilityValue；缺少它即为 math:IncompleteConfidenceInterval。"
+
+msgctxt "https://blackcatinformatics.ca/math/credibleMass|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:CredibleInterval or math:CredibleRegion with range a framed math:ProbabilityValue over the posterior; missing it is math:IncompleteCredibleInterval."
+msgstr "在 math:CredibleInterval 或 math:CredibleRegion 上设置它，值域为基于后验的带框架 math:ProbabilityValue；缺少它即为 math:IncompleteCredibleInterval。"
+
+msgctxt "https://blackcatinformatics.ca/math/predictionTarget|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:Prediction or math:PredictionInterval with range the target object."
+msgstr "在 math:Prediction 或 math:PredictionInterval 上设置它，值域为目标对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/IntervalKindConflation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Entailed through the disjoint paradigm parents so the DL gate forces any node typed both to OWL Nothing; math:IntervalKindConflationShape surfaces it as a finding."
+msgstr "经由不相交的范式父类推出，因此 DL 门禁会把任何同时具有两种类型的节点强制归为 OWL Nothing；math:IntervalKindConflationShape 把它呈现为一项诊断结果。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteConfidenceInterval|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Detected when a math:ConfidenceInterval names no math:hasIntervalBound or no math:confidenceLevel; supply both to avoid it."
+msgstr "当 math:ConfidenceInterval 未指明任何 math:hasIntervalBound 或任何 math:confidenceLevel 时检测到；同时提供二者即可避免。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteCredibleInterval|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Detected when a math:CredibleInterval names no math:hasPosterior or no math:credibleMass; supply both to avoid it."
+msgstr "当 math:CredibleInterval 未指明任何 math:hasPosterior 或任何 math:credibleMass 时检测到；同时提供二者即可避免。"
+
+msgctxt "https://blackcatinformatics.ca/math/ModelComparison|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the math:FittedModel objects it evaluates through math:diagnosticFor, the same anchoring edge a diagnostic uses."
+msgstr "通过 math:diagnosticFor 指明它所评估的 math:FittedModel 对象，这与诊断所用的锚定边相同。"
+
+msgctxt "https://blackcatinformatics.ca/math/InformationCriterion|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the math:FittedModel it scores through math:diagnosticFor; it is the per-model score a math:ModelComparison contrasts."
+msgstr "通过 math:diagnosticFor 指明它所打分的 math:FittedModel；它是 math:ModelComparison 所对比的逐模型得分。"
+
+msgctxt "https://blackcatinformatics.ca/math/CrossValidationResult|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the math:FittedModel it evaluates through math:diagnosticFor; a math:ModelComparison may weigh it against an information criterion."
+msgstr "通过 math:diagnosticFor 指明它所评估的 math:FittedModel；math:ModelComparison 可以将其与信息准则相权衡。"
+
+msgctxt "https://blackcatinformatics.ca/math/CalibrationDiagnostic|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "As a math:ModelDiagnostic, name the math:FittedModel whose probabilities it checks through math:diagnosticFor and its method through math:diagnosticMethod, a reliability curve or expected-calibration-error binning."
+msgstr "作为 math:ModelDiagnostic，通过 math:diagnosticFor 指明其所检查概率的 math:FittedModel，并通过 math:diagnosticMethod 指明其方法，例如可靠性曲线或期望校准误差分箱。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExperimentalDesign|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type it as a math:MathematicalObject and pair it with the math:RandomizationScheme naming how units were assigned to conditions."
+msgstr "把它标注为 math:MathematicalObject，并将其与指明单元如何被分配到各条件的 math:RandomizationScheme 配对。"
+
+msgctxt "https://blackcatinformatics.ca/math/RandomizationScheme|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name it as the assignment mechanism a math:ExperimentalDesign uses."
+msgstr "把它指明为 math:ExperimentalDesign 所使用的分配机制。"
+
+msgctxt "https://blackcatinformatics.ca/math/AnalysisPlan|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry its version through math:analysisPlanVersion and name it from the run through math:usedAnalysisPlan."
+msgstr "通过 math:analysisPlanVersion 携带其版本，并从运行通过 math:usedAnalysisPlan 指明它。"
+
+msgctxt "https://blackcatinformatics.ca/math/analysisPlanVersion|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:AnalysisPlan with range either a version literal or a version object; it is an rdf:Property because its range spans both, like math:totalMass."
+msgstr "在 math:AnalysisPlan 上设置它，值域为版本字面量或版本对象；它是 rdf:Property，因为其值域涵盖二者，与 math:totalMass 相同。"
+
+msgctxt "https://blackcatinformatics.ca/math/usedAnalysisPlan|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:InferenceRun or another analysis gmeow:Activity with range math:AnalysisPlan."
+msgstr "在 math:InferenceRun 或其他分析性 gmeow:Activity 上设置它，值域为 math:AnalysisPlan。"
+
+msgctxt "https://blackcatinformatics.ca/math/CalibrationSenseConflation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Asserted directly because both descend from math:MathematicalObject, so the DL gate forces a node typed both to OWL Nothing; math:CalibrationSenseConflationShape surfaces it as a finding."
+msgstr "因为二者都派生自 math:MathematicalObject 而被直接断言，因此 DL 门禁会把同时具有两种类型的节点强制归为 OWL Nothing；math:CalibrationSenseConflationShape 把它呈现为一项诊断结果。"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorRankNonNegativeConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give math:tensorRank a nonnegative integer value; omit an unknown optional shape or extent."
+msgstr "为 math:tensorRank 赋予非负整数值；省略未知的可选形状或范围。"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorAxisIndexNonNegativeConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give math:axisIndex a nonnegative integer value; omit an unknown optional shape or extent."
+msgstr "为 math:axisIndex 赋予非负整数值；省略未知的可选形状或范围。"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorAxisExtentNonNegativeConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give math:axisExtent a nonnegative integer value; omit an unknown optional shape or extent."
+msgstr "为 math:axisExtent 赋予非负整数值；省略未知的可选形状或范围。"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorShapeCountConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare one tensorRank and one shapeAxis per axis; the positive-rank presence law covers empty aggregate groups."
+msgstr "声明一个 tensorRank，并为每个轴声明一个 shapeAxis；正秩存在定律覆盖空的聚合组。"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorPositiveRankAxisConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare shapeAxis for positive rank; an explicit rank-zero TensorShape carries no axes."
+msgstr "对正秩声明 shapeAxis；显式的秩零 TensorShape 不携带任何轴。"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorAxisIndexRangeConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Require index less than the parent rank; the index profile supplies integer and nonnegative requirements."
+msgstr "要求索引小于父形状的秩；索引配置提供整数与非负的要求。"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorAxisIndexUniquenessConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind separate index values and compare them with termEqual under one shared shape guard."
+msgstr "绑定各自的索引值，并在同一个共享形状守卫下用 termEqual 比较它们。"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorAxisExtentChoiceConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Supply axisExtent, symbolicExtent, or neither; a symbolic declaration also satisfies its complete free-variable owner profile."
+msgstr "提供 axisExtent、symbolicExtent 或两者都不提供；符号声明也满足其完整的自由变量所有者配置。"
