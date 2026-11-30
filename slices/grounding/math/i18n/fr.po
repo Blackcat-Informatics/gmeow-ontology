@@ -19190,3 +19190,683 @@ msgstr "Plongement de graphe de connaissances"
 msgctxt "https://blackcatinformatics.ca/math/LatentSpace|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Latent Space"
 msgstr "Espace latent"
+
+msgctxt "https://blackcatinformatics.ca/math/EmbeddingDimension|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Embedding Dimension"
+msgstr "Dimension de plongement"
+
+msgctxt "https://blackcatinformatics.ca/math/embeddingSource|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "embedding source"
+msgstr "source de plongement"
+
+msgctxt "https://blackcatinformatics.ca/math/targetSpace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "target space"
+msgstr "espace cible"
+
+msgctxt "https://blackcatinformatics.ca/math/embeddingFunction|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "embedding function"
+msgstr "fonction de plongement"
+
+msgctxt "https://blackcatinformatics.ca/math/embeddingModel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "embedding model"
+msgstr "modèle de plongement"
+
+msgctxt "https://blackcatinformatics.ca/math/objectiveFunction|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "objective function"
+msgstr "fonction objectif"
+
+msgctxt "https://blackcatinformatics.ca/math/constraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "constraint"
+msgstr "contrainte"
+
+msgctxt "https://blackcatinformatics.ca/math/latentDimensionOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "latent dimension of"
+msgstr "dimension latente de"
+
+msgctxt "https://blackcatinformatics.ca/math/Filtration|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Filtration"
+msgstr "Filtration"
+
+msgctxt "https://blackcatinformatics.ca/math/FiltrationStage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Filtration Stage"
+msgstr "Étape de filtration"
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceLifetime|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Persistence Lifetime"
+msgstr "Durée de vie de persistance"
+
+msgctxt "https://blackcatinformatics.ca/math/CredenceDerivationKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Credence Derivation Kind"
+msgstr "Nature de dérivation de la crédence"
+
+msgctxt "https://blackcatinformatics.ca/math/similarityDerivedCredence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "similarity-derived credence"
+msgstr "crédence dérivée de la similarité"
+
+msgctxt "https://blackcatinformatics.ca/math/persistenceDerivedCredence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "persistence-derived credence"
+msgstr "crédence dérivée de la persistance"
+
+msgctxt "https://blackcatinformatics.ca/math/computationalTopologyTheory|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "computational topology (persistence theory)"
+msgstr "topologie computationnelle (théorie de la persistance)"
+
+msgctxt "https://blackcatinformatics.ca/math/cohenSteinerEdelsbrunnerHarer2007|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Cohen-Steiner, Edelsbrunner & Harer (2007), Stability of Persistence Diagrams"
+msgstr "Cohen-Steiner, Edelsbrunner & Harer (2007), Stability of Persistence Diagrams"
+
+msgctxt "https://blackcatinformatics.ca/math/bottleneckStabilityTheorem|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "bottleneck stability of persistence diagrams"
+msgstr "stabilité du goulot d’étranglement des diagrammes de persistance"
+
+msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedFiltration|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Underspecified Filtration"
+msgstr "Filtration sous-spécifiée"
+
+msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedPersistenceLifetime|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Underspecified Persistence Lifetime"
+msgstr "Durée de vie de persistance sous-spécifiée"
+
+msgctxt "https://blackcatinformatics.ca/math/UngroundedStabilityCalibration|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Ungrounded Stability Calibration"
+msgstr "Calibration de stabilité non fondée"
+
+msgctxt "https://blackcatinformatics.ca/math/StabilityCalibrationRecord|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Stability Calibration Record"
+msgstr "Enregistrement d’étalonnage de stabilité"
+
+msgctxt "https://blackcatinformatics.ca/math/hasFiltrationStage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has filtration stage"
+msgstr "a pour étape de filtration"
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationThreshold|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "filtration threshold"
+msgstr "seuil de filtration"
+
+msgctxt "https://blackcatinformatics.ca/math/stageStructure|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stage structure"
+msgstr "structure d’étape"
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationIndexKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "filtration index kind"
+msgstr "nature d’indice de filtration"
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationAmbient|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "filtration ambient"
+msgstr "ambiant de filtration"
+
+msgctxt "https://blackcatinformatics.ca/math/overFiltration|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "over filtration"
+msgstr "sur la filtration"
+
+msgctxt "https://blackcatinformatics.ca/math/persistenceFeature|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "persistence feature"
+msgstr "caractéristique de persistance"
+
+msgctxt "https://blackcatinformatics.ca/math/bornAt|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "born at"
+msgstr "née en"
+
+msgctxt "https://blackcatinformatics.ca/math/diesAt|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dies at"
+msgstr "meurt en"
+
+msgctxt "https://blackcatinformatics.ca/math/credenceDerivationKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "credence derivation kind"
+msgstr "nature de dérivation de la crédence"
+
+msgctxt "https://blackcatinformatics.ca/math/calibrationEvidence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "calibration evidence"
+msgstr "preuve d’étalonnage"
+
+msgctxt "https://blackcatinformatics.ca/math/stabilityGuarantee|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stability guarantee"
+msgstr "garantie de stabilité"
+
+msgctxt "https://blackcatinformatics.ca/math/hasFiltrationStageRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "hasStage(K,s) ⟺ s is a stage of filtration K"
+msgstr "hasStage(K,s) ⟺ s est une étape de la filtration K"
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationThresholdRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "thresholdOf(s,e) ⟺ stage s sits at threshold e"
+msgstr "thresholdOf(s,e) ⟺ l’étape s se situe au seuil e"
+
+msgctxt "https://blackcatinformatics.ca/math/stageStructureRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "structureOf(s,A) ⟺ stage s carries substructure A"
+msgstr "structureOf(s,A) ⟺ l’étape s porte la sous-structure A"
+
+msgctxt "https://blackcatinformatics.ca/math/thresholdOrderRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "leq(e1,e2) ⟺ ε₁ ≤ ε₂ on the index"
+msgstr "leq(e1,e2) ⟺ ε₁ ≤ ε₂ sur l’indice"
+
+msgctxt "https://blackcatinformatics.ca/math/subsetRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "subset(A,B) ⟺ A ⊆ B"
+msgstr "subset(A,B) ⟺ A ⊆ B"
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationMonotonicityLaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "filtration monotonicity: a smaller threshold's structure is contained in a larger one's"
+msgstr "monotonie de la filtration : la structure d’un seuil plus petit est contenue dans celle d’un seuil plus grand"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorComputationGraph|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Tensor Computation Graph"
+msgstr "Graphe de calcul tensoriel"
+
+msgctxt "https://blackcatinformatics.ca/math/NeuralLayer|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Neural Layer"
+msgstr "Couche neuronale"
+
+msgctxt "https://blackcatinformatics.ca/math/WeightTensor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Weight Tensor"
+msgstr "Tenseur de poids"
+
+msgctxt "https://blackcatinformatics.ca/math/AttentionOperation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Attention Operation"
+msgstr "Opération d’attention"
+
+msgctxt "https://blackcatinformatics.ca/math/ParameterSpace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Parameter Space"
+msgstr "Espace des paramètres"
+
+msgctxt "https://blackcatinformatics.ca/math/matrixProduct|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "matrix product"
+msgstr "produit matriciel"
+
+msgctxt "https://blackcatinformatics.ca/math/tensorContraction|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tensor contraction"
+msgstr "contraction tensorielle"
+
+msgctxt "https://blackcatinformatics.ca/math/computationNode|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "computation node"
+msgstr "nœud de calcul"
+
+msgctxt "https://blackcatinformatics.ca/math/tensorOperation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tensor operation"
+msgstr "opération tensorielle"
+
+msgctxt "https://blackcatinformatics.ca/math/weightOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "weight of"
+msgstr "poids de"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterSpaceOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "parameter space of"
+msgstr "espace des paramètres de"
+
+msgctxt "https://blackcatinformatics.ca/math/architectureOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "architecture of"
+msgstr "architecture de"
+
+msgctxt "https://blackcatinformatics.ca/math/inParameterSpace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "in parameter space"
+msgstr "dans l’espace des paramètres"
+
+msgctxt "https://blackcatinformatics.ca/math/UnqualifiedOrthogonalComplement|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unqualified Orthogonal Complement"
+msgstr "Complément orthogonal non qualifié"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompletePCAAnalysis|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Incomplete PCA Analysis"
+msgstr "Analyse en composantes principales incomplète"
+
+msgctxt "https://blackcatinformatics.ca/math/ResidualMeaningAsProperty|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Residual Meaning as Property"
+msgstr "Sens résiduel comme propriété"
+
+msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedEmbedding|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Underspecified Embedding"
+msgstr "Plongement sous-spécifié"
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedTensorComputationGraph|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Malformed Tensor Computation Graph"
+msgstr "Graphe de calcul tensoriel mal formé"
+
+msgctxt "https://blackcatinformatics.ca/math/UnframedWeightTensor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unframed Weight Tensor"
+msgstr "Tenseur de poids sans cadre"
+
+msgctxt "https://blackcatinformatics.ca/math/ApplicationOperatorCardinality|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Application Operator Cardinality"
+msgstr "Cardinalité de l’opérateur d’application"
+
+msgctxt "https://blackcatinformatics.ca/math/IngestRun|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Ingest Run"
+msgstr "Exécution d’ingestion"
+
+msgctxt "https://blackcatinformatics.ca/math/RIngestRun|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "R Ingest Run"
+msgstr "Exécution d’ingestion R"
+
+msgctxt "https://blackcatinformatics.ca/math/ONNXIngestRun|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ONNX Ingest Run"
+msgstr "Exécution d’ingestion ONNX"
+
+msgctxt "https://blackcatinformatics.ca/math/ProofIngestRun|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Proof Ingest Run"
+msgstr "Exécution d’ingestion de preuve"
+
+msgctxt "https://blackcatinformatics.ca/math/parseSource|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "parse source"
+msgstr "source d’analyse"
+
+msgctxt "https://blackcatinformatics.ca/math/ingestCorrespondence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ingest correspondence"
+msgstr "correspondance d’ingestion"
+
+msgctxt "https://blackcatinformatics.ca/math/ProofDependencyGraph|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Proof Dependency Graph"
+msgstr "Graphe de dépendances de preuve"
+
+msgctxt "https://blackcatinformatics.ca/math/Proof|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Proof"
+msgstr "Preuve"
+
+msgctxt "https://blackcatinformatics.ca/math/ProofStep|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Proof Step"
+msgstr "Étape de preuve"
+
+msgctxt "https://blackcatinformatics.ca/math/FormalVerificationResult|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Formal Verification Result"
+msgstr "Résultat de vérification formelle"
+
+msgctxt "https://blackcatinformatics.ca/math/dependsOnAxiom|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "depends on axiom"
+msgstr "dépend de l’axiome"
+
+msgctxt "https://blackcatinformatics.ca/math/provesStatement|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "proves statement"
+msgstr "prouve l’énoncé"
+
+msgctxt "https://blackcatinformatics.ca/math/proofStep|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "proof step"
+msgstr "étape de preuve"
+
+msgctxt "https://blackcatinformatics.ca/math/hasPremise|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has premise"
+msgstr "a pour prémisse"
+
+msgctxt "https://blackcatinformatics.ca/math/hasConclusion|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has conclusion"
+msgstr "a pour conclusion"
+
+msgctxt "https://blackcatinformatics.ca/math/provesGoal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "proves goal"
+msgstr "prouve le but"
+
+msgctxt "https://blackcatinformatics.ca/math/roleTheorem|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "theorem role"
+msgstr "rôle de théorème"
+
+msgctxt "https://blackcatinformatics.ca/math/roleLemma|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "lemma role"
+msgstr "rôle de lemme"
+
+msgctxt "https://blackcatinformatics.ca/math/roleCorollary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "corollary role"
+msgstr "rôle de corollaire"
+
+msgctxt "https://blackcatinformatics.ca/math/roleConjecture|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "conjecture role"
+msgstr "rôle de conjecture"
+
+msgctxt "https://blackcatinformatics.ca/math/roleAxiom|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "axiom role"
+msgstr "rôle d’axiome"
+
+msgctxt "https://blackcatinformatics.ca/math/roleDefinition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "definition role"
+msgstr "rôle de définition"
+
+msgctxt "https://blackcatinformatics.ca/math/roleInTheory|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "role in theory"
+msgstr "rôle dans la théorie"
+
+msgctxt "https://blackcatinformatics.ca/math/externalWarrant|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "external warrant"
+msgstr "garantie externe"
+
+msgctxt "https://blackcatinformatics.ca/math/Theorem|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Theorem"
+msgstr "Théorème"
+
+msgctxt "https://blackcatinformatics.ca/math/Lemma|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Lemma"
+msgstr "Lemme"
+
+msgctxt "https://blackcatinformatics.ca/math/Corollary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Corollary"
+msgstr "Corollaire"
+
+msgctxt "https://blackcatinformatics.ca/math/Conjecture|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Conjecture"
+msgstr "Conjecture"
+
+msgctxt "https://blackcatinformatics.ca/math/DefinitionStatement|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Definition Statement"
+msgstr "Énoncé de définition"
+
+msgctxt "https://blackcatinformatics.ca/math/Counterexample|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Counterexample"
+msgstr "Contre-exemple"
+
+msgctxt "https://blackcatinformatics.ca/math/hasCounterexample|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has counterexample"
+msgstr "a pour contre-exemple"
+
+msgctxt "https://blackcatinformatics.ca/math/conjectureUnderTest|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "conjecture under test"
+msgstr "conjecture mise à l’épreuve"
+
+msgctxt "https://blackcatinformatics.ca/math/ProofMethod|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Proof Method"
+msgstr "Méthode de preuve"
+
+msgctxt "https://blackcatinformatics.ca/math/usesProofMethod|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "uses proof method"
+msgstr "utilise la méthode de preuve"
+
+msgctxt "https://blackcatinformatics.ca/math/ProofCheckActivity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Proof Check Activity"
+msgstr "Activité de vérification de preuve"
+
+msgctxt "https://blackcatinformatics.ca/math/usedProof|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "used proof"
+msgstr "a utilisé la preuve"
+
+msgctxt "https://blackcatinformatics.ca/math/verifiedByEngine|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "verified by engine"
+msgstr "vérifié par le moteur"
+
+msgctxt "https://blackcatinformatics.ca/math/verificationResult|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "verification result"
+msgstr "résultat de vérification"
+
+msgctxt "https://blackcatinformatics.ca/math/VerificationOutcome|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Verification Outcome"
+msgstr "Issue de vérification"
+
+msgctxt "https://blackcatinformatics.ca/math/verificationPassed|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "verification passed"
+msgstr "vérification réussie"
+
+msgctxt "https://blackcatinformatics.ca/math/verificationFailed|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "verification failed"
+msgstr "vérification échouée"
+
+msgctxt "https://blackcatinformatics.ca/math/verificationUnknown|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "verification unknown"
+msgstr "vérification inconnue"
+
+msgctxt "https://blackcatinformatics.ca/math/UngroundedTheoremClaim|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Ungrounded Theorem Claim"
+msgstr "Affirmation de théorème non fondée"
+
+msgctxt "https://blackcatinformatics.ca/math/UnscopedStatementRole|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unscoped Statement Role"
+msgstr "Rôle d’énoncé hors portée"
+
+msgctxt "https://blackcatinformatics.ca/math/UnliftableIngest|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unliftable Ingest"
+msgstr "Ingestion non remontable"
+
+msgctxt "https://blackcatinformatics.ca/math/UngroundedIngestRun|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Ungrounded Ingest Run"
+msgstr "Exécution d’ingestion non fondée"
+
+msgctxt "https://blackcatinformatics.ca/math/UnreadableIngestSource|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unreadable Ingest Source"
+msgstr "Source d’ingestion illisible"
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedRScript|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Malformed R Script"
+msgstr "Script R mal formé"
+
+msgctxt "https://blackcatinformatics.ca/math/UnliftableRComputation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unliftable R Computation"
+msgstr "Calcul R non remontable"
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedONNXWireFormat|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Malformed ONNX Wire Format"
+msgstr "Format filaire ONNX mal formé"
+
+msgctxt "https://blackcatinformatics.ca/math/UnliftableTensorGraph|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unliftable Tensor Graph"
+msgstr "Graphe tensoriel non remontable"
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedTSTPDerivation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Malformed TSTP Derivation"
+msgstr "Dérivation TSTP mal formée"
+
+msgctxt "https://blackcatinformatics.ca/math/IllFoundedProofDerivation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Ill-Founded Proof Derivation"
+msgstr "Dérivation de preuve mal fondée"
+
+msgctxt "https://blackcatinformatics.ca/math/IngestSourceHeldConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Ingest-source held constraint"
+msgstr "Contrainte de source d’ingestion conservée"
+
+msgctxt "https://blackcatinformatics.ca/math/ishForall|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ingest-source-held formula"
+msgstr "formule de source d’ingestion conservée"
+
+msgctxt "https://blackcatinformatics.ca/math/RIngestSourceRetainedConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "R ingest-source retained constraint"
+msgstr "Contrainte de source d’ingestion R conservée"
+
+msgctxt "https://blackcatinformatics.ca/math/risrForall|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "R-ingest-source-retained formula"
+msgstr "formule de source d’ingestion R conservée"
+
+msgctxt "https://blackcatinformatics.ca/math/ProofIngestSourceRetainedConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Proof ingest-source retained constraint"
+msgstr "Contrainte de source d’ingestion de preuve conservée"
+
+msgctxt "https://blackcatinformatics.ca/math/pisrForall|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "proof-ingest-source-retained formula"
+msgstr "formule de source d’ingestion de preuve conservée"
+
+msgctxt "https://blackcatinformatics.ca/math/ONNXIngestSourceIdentifiedConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ONNX ingest-source identified constraint"
+msgstr "Contrainte d’identification de source d’ingestion ONNX"
+
+msgctxt "https://blackcatinformatics.ca/math/oisiForall|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ONNX-ingest-source-identified formula"
+msgstr "formule d’identification de source d’ingestion ONNX"
+
+msgctxt "https://blackcatinformatics.ca/math/ModelFormulaSlotExpressionConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Model-formula slot-expression constraint"
+msgstr "Contrainte d’expression d’emplacement de formule de modèle"
+
+msgctxt "https://blackcatinformatics.ca/math/mfseForall|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "model-formula-slot-expression formula"
+msgstr "formule d’expression d’emplacement de formule de modèle"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorGraphArchitectureConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Tensor-graph architecture constraint"
+msgstr "Contrainte d’architecture de graphe tensoriel"
+
+msgctxt "https://blackcatinformatics.ca/math/tgaForall|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tensor-graph-architecture formula"
+msgstr "formule d’architecture de graphe tensoriel"
+
+msgctxt "https://blackcatinformatics.ca/math/ProofDependencyGraphAnchoredConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Proof dependency-graph anchored constraint"
+msgstr "Contrainte d’ancrage du graphe de dépendances de preuve"
+
+msgctxt "https://blackcatinformatics.ca/math/pdgaForall|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "proof-dependency-graph-anchored formula"
+msgstr "formule d’ancrage du graphe de dépendances de preuve"
+
+msgctxt "https://blackcatinformatics.ca/math/UngroundedVerificationResult|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Ungrounded Verification Result"
+msgstr "Résultat de vérification non fondé"
+
+msgctxt "https://blackcatinformatics.ca/math/ResultRoleConflation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Result Role Conflation"
+msgstr "Confusion de rôle de résultat"
+
+msgctxt "https://blackcatinformatics.ca/math/ProcessObservationConflation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Process Observation Conflation"
+msgstr "Confusion processus-observation"
+
+msgctxt "https://blackcatinformatics.ca/math/UngroundedResultClaim|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Ungrounded Result Claim"
+msgstr "Affirmation de résultat non fondée"
+
+msgctxt "https://blackcatinformatics.ca/math/UnwiredFlagshipScenario|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unwired Flagship Scenario"
+msgstr "Scénario phare non câblé"
+
+msgctxt "https://blackcatinformatics.ca/math/hasMonotonicityRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "hasMonotonicity(f, k) ⟺ function f is declared to have monotonicity kind k"
+msgstr "hasMonotonicity(f, k) ⟺ la fonction f est déclarée de nature de monotonie k"
+
+msgctxt "https://blackcatinformatics.ca/math/hasAnalyticPropertyRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "hasAnalyticProperty(f, p) ⟺ function f is declared to bear analytic property p"
+msgstr "hasAnalyticProperty(f, p) ⟺ la fonction f est déclarée porter la propriété analytique p"
+
+msgctxt "https://blackcatinformatics.ca/math/functionValueRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "functionValue(f, x, v) ⟺ f(x) = v"
+msgstr "functionValue(f, x, v) ⟺ f(x) = v"
+
+msgctxt "https://blackcatinformatics.ca/math/lessThanRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "lessThan(x, y) ⟺ x < y"
+msgstr "lessThan(x, y) ⟺ x < y"
+
+msgctxt "https://blackcatinformatics.ca/math/greaterThanRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "greaterThan(x, y) ⟺ x > y"
+msgstr "greaterThan(x, y) ⟺ x > y"
+
+msgctxt "https://blackcatinformatics.ca/math/lessOrEqualRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "lessOrEqual(x, y) ⟺ x ≤ y"
+msgstr "lessOrEqual(x, y) ⟺ x ≤ y"
+
+msgctxt "https://blackcatinformatics.ca/math/greaterOrEqualRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "greaterOrEqual(x, y) ⟺ x ≥ y"
+msgstr "greaterOrEqual(x, y) ⟺ x ≥ y"
+
+msgctxt "https://blackcatinformatics.ca/math/realEqualRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "realEqual(x, y) ⟺ x = y"
+msgstr "realEqual(x, y) ⟺ x = y"
+
+msgctxt "https://blackcatinformatics.ca/math/midpointRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "midpoint(m, a, b) ⟺ m = (a + b) / 2"
+msgstr "midpoint(m, a, b) ⟺ m = (a + b) / 2"
+
+msgctxt "https://blackcatinformatics.ca/math/affineCombinationRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "affineCombination(z, x, y) ⟺ z lies strictly between x and y on the line"
+msgstr "affineCombination(z, x, y) ⟺ z se situe strictement entre x et y sur la droite"
+
+msgctxt "https://blackcatinformatics.ca/math/collinearRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "collinear(x₁, y₁, x₂, y₂, x₃, y₃) ⟺ the three plane points (x₁,y₁), (x₂,y₂), (x₃,y₃) are collinear"
+msgstr "collinear(x₁, y₁, x₂, y₂, x₃, y₃) ⟺ les trois points du plan (x₁,y₁), (x₂,y₂), (x₃,y₃) sont alignés"
+
+msgctxt "https://blackcatinformatics.ca/math/inIntervalRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "inInterval(x, I) ⟺ point x lies in interval I"
+msgstr "inInterval(x, I) ⟺ le point x appartient à l’intervalle I"
+
+msgctxt "https://blackcatinformatics.ca/math/hasBoundRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "hasBound(f, ε) ⟺ function f declares magnitude bound ε"
+msgstr "hasBound(f, ε) ⟺ la fonction f déclare une borne de module ε"
+
+msgctxt "https://blackcatinformatics.ca/math/boundOnIntervalRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "boundOnInterval(f, I) ⟺ function f's bound holds on interval I"
+msgstr "boundOnInterval(f, I) ⟺ la borne de la fonction f vaut sur l’intervalle I"
+
+msgctxt "https://blackcatinformatics.ca/math/absBoundRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "absBound(v, ε) ⟺ |v| ≤ ε"
+msgstr "absBound(v, ε) ⟺ |v| ≤ ε"
+
+msgctxt "https://blackcatinformatics.ca/math/Cell|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Cell"
+msgstr "Cellule"
+
+msgctxt "https://blackcatinformatics.ca/math/CellIncidence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Cell Incidence"
+msgstr "Incidence de cellules"
+
+msgctxt "https://blackcatinformatics.ca/math/CellOrientation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Cell Orientation"
+msgstr "Orientation de cellule"
+
+msgctxt "https://blackcatinformatics.ca/math/positivelyOriented|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "positively oriented"
+msgstr "orientée positivement"
+
+msgctxt "https://blackcatinformatics.ca/math/negativelyOriented|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "negatively oriented"
+msgstr "orientée négativement"
+
+msgctxt "https://blackcatinformatics.ca/math/cellDimension|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "cell dimension (grade)"
+msgstr "dimension de la cellule (degré)"
+
+msgctxt "https://blackcatinformatics.ca/math/hasCell|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has cell"
+msgstr "a pour cellule"
+
+msgctxt "https://blackcatinformatics.ca/math/incidentTo|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "incident to"
+msgstr "incidente à"
+
+msgctxt "https://blackcatinformatics.ca/math/incidenceCoface|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "incidence coface"
+msgstr "coface d’incidence"
+
+msgctxt "https://blackcatinformatics.ca/math/incidenceFace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "incidence face"
+msgstr "face d’incidence"
+
+msgctxt "https://blackcatinformatics.ca/math/incidenceSign|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "incidence sign"
+msgstr "signe d’incidence"
+
+msgctxt "https://blackcatinformatics.ca/math/orientation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "orientation"
+msgstr "orientation"
+
+msgctxt "https://blackcatinformatics.ca/math/Chain|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Chain"
+msgstr "Chaîne"
+
+msgctxt "https://blackcatinformatics.ca/math/Cochain|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Cochain"
+msgstr "Cochaîne"
+
+msgctxt "https://blackcatinformatics.ca/math/CochainComplex|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Cochain Complex"
+msgstr "Complexe de cochaînes"
+
+msgctxt "https://blackcatinformatics.ca/math/Cycle|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Cycle"
+msgstr "Cycle"
+
+msgctxt "https://blackcatinformatics.ca/math/Cocycle|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Cocycle"
+msgstr "Cocycle"
+
+msgctxt "https://blackcatinformatics.ca/math/Boundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Boundary"
+msgstr "Bord"
+
+msgctxt "https://blackcatinformatics.ca/math/Coboundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Coboundary"
+msgstr "Cobord"
+
+msgctxt "https://blackcatinformatics.ca/math/chainBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "chain boundary"
+msgstr "bord de chaîne"
+
+msgctxt "https://blackcatinformatics.ca/math/cochainCoboundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "cochain coboundary"
+msgstr "cobord de cochaîne"
+
+msgctxt "https://blackcatinformatics.ca/math/chainOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "chain of"
+msgstr "chaîne de"
+
+msgctxt "https://blackcatinformatics.ca/math/cycleOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "cycle of"
+msgstr "cycle de"
+
+msgctxt "https://blackcatinformatics.ca/math/boundaryOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "boundary of"
+msgstr "bord de"

@@ -19190,3 +19190,683 @@ msgstr "知识图嵌入"
 msgctxt "https://blackcatinformatics.ca/math/LatentSpace|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Latent Space"
 msgstr "潜空间"
+
+msgctxt "https://blackcatinformatics.ca/math/EmbeddingDimension|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Embedding Dimension"
+msgstr "嵌入维数"
+
+msgctxt "https://blackcatinformatics.ca/math/embeddingSource|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "embedding source"
+msgstr "嵌入来源"
+
+msgctxt "https://blackcatinformatics.ca/math/targetSpace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "target space"
+msgstr "目标空间"
+
+msgctxt "https://blackcatinformatics.ca/math/embeddingFunction|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "embedding function"
+msgstr "嵌入函数"
+
+msgctxt "https://blackcatinformatics.ca/math/embeddingModel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "embedding model"
+msgstr "嵌入模型"
+
+msgctxt "https://blackcatinformatics.ca/math/objectiveFunction|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "objective function"
+msgstr "目标函数"
+
+msgctxt "https://blackcatinformatics.ca/math/constraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "constraint"
+msgstr "约束"
+
+msgctxt "https://blackcatinformatics.ca/math/latentDimensionOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "latent dimension of"
+msgstr "的潜在维数"
+
+msgctxt "https://blackcatinformatics.ca/math/Filtration|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Filtration"
+msgstr "滤过"
+
+msgctxt "https://blackcatinformatics.ca/math/FiltrationStage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Filtration Stage"
+msgstr "滤过阶段"
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceLifetime|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Persistence Lifetime"
+msgstr "持续寿命"
+
+msgctxt "https://blackcatinformatics.ca/math/CredenceDerivationKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Credence Derivation Kind"
+msgstr "可信度推导类型"
+
+msgctxt "https://blackcatinformatics.ca/math/similarityDerivedCredence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "similarity-derived credence"
+msgstr "基于相似度推导的可信度"
+
+msgctxt "https://blackcatinformatics.ca/math/persistenceDerivedCredence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "persistence-derived credence"
+msgstr "基于持续性推导的可信度"
+
+msgctxt "https://blackcatinformatics.ca/math/computationalTopologyTheory|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "computational topology (persistence theory)"
+msgstr "计算拓扑（持续性理论）"
+
+msgctxt "https://blackcatinformatics.ca/math/cohenSteinerEdelsbrunnerHarer2007|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Cohen-Steiner, Edelsbrunner & Harer (2007), Stability of Persistence Diagrams"
+msgstr "Cohen-Steiner, Edelsbrunner & Harer (2007), Stability of Persistence Diagrams"
+
+msgctxt "https://blackcatinformatics.ca/math/bottleneckStabilityTheorem|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "bottleneck stability of persistence diagrams"
+msgstr "持续图的瓶颈稳定性"
+
+msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedFiltration|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Underspecified Filtration"
+msgstr "规格不足的滤过"
+
+msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedPersistenceLifetime|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Underspecified Persistence Lifetime"
+msgstr "规格不足的持续寿命"
+
+msgctxt "https://blackcatinformatics.ca/math/UngroundedStabilityCalibration|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Ungrounded Stability Calibration"
+msgstr "无依据的稳定性校准"
+
+msgctxt "https://blackcatinformatics.ca/math/StabilityCalibrationRecord|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Stability Calibration Record"
+msgstr "稳定性校准记录"
+
+msgctxt "https://blackcatinformatics.ca/math/hasFiltrationStage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has filtration stage"
+msgstr "具有滤过阶段"
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationThreshold|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "filtration threshold"
+msgstr "滤过阈值"
+
+msgctxt "https://blackcatinformatics.ca/math/stageStructure|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stage structure"
+msgstr "阶段结构"
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationIndexKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "filtration index kind"
+msgstr "滤过指标类型"
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationAmbient|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "filtration ambient"
+msgstr "滤过的环境空间"
+
+msgctxt "https://blackcatinformatics.ca/math/overFiltration|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "over filtration"
+msgstr "作用于滤过"
+
+msgctxt "https://blackcatinformatics.ca/math/persistenceFeature|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "persistence feature"
+msgstr "持续特征"
+
+msgctxt "https://blackcatinformatics.ca/math/bornAt|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "born at"
+msgstr "诞生于"
+
+msgctxt "https://blackcatinformatics.ca/math/diesAt|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dies at"
+msgstr "消亡于"
+
+msgctxt "https://blackcatinformatics.ca/math/credenceDerivationKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "credence derivation kind"
+msgstr "可信度推导类型"
+
+msgctxt "https://blackcatinformatics.ca/math/calibrationEvidence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "calibration evidence"
+msgstr "校准证据"
+
+msgctxt "https://blackcatinformatics.ca/math/stabilityGuarantee|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stability guarantee"
+msgstr "稳定性保证"
+
+msgctxt "https://blackcatinformatics.ca/math/hasFiltrationStageRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "hasStage(K,s) ⟺ s is a stage of filtration K"
+msgstr "hasStage(K,s) ⟺ s 是滤过 K 的一个阶段"
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationThresholdRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "thresholdOf(s,e) ⟺ stage s sits at threshold e"
+msgstr "thresholdOf(s,e) ⟺ 阶段 s 位于阈值 e"
+
+msgctxt "https://blackcatinformatics.ca/math/stageStructureRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "structureOf(s,A) ⟺ stage s carries substructure A"
+msgstr "structureOf(s,A) ⟺ 阶段 s 携带子结构 A"
+
+msgctxt "https://blackcatinformatics.ca/math/thresholdOrderRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "leq(e1,e2) ⟺ ε₁ ≤ ε₂ on the index"
+msgstr "leq(e1,e2) ⟺ 在指标上 ε₁ ≤ ε₂"
+
+msgctxt "https://blackcatinformatics.ca/math/subsetRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "subset(A,B) ⟺ A ⊆ B"
+msgstr "subset(A,B) ⟺ A ⊆ B"
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationMonotonicityLaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "filtration monotonicity: a smaller threshold's structure is contained in a larger one's"
+msgstr "滤过单调性：较小阈值的结构包含于较大阈值的结构之中"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorComputationGraph|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Tensor Computation Graph"
+msgstr "张量计算图"
+
+msgctxt "https://blackcatinformatics.ca/math/NeuralLayer|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Neural Layer"
+msgstr "神经网络层"
+
+msgctxt "https://blackcatinformatics.ca/math/WeightTensor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Weight Tensor"
+msgstr "权重张量"
+
+msgctxt "https://blackcatinformatics.ca/math/AttentionOperation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Attention Operation"
+msgstr "注意力运算"
+
+msgctxt "https://blackcatinformatics.ca/math/ParameterSpace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Parameter Space"
+msgstr "参数空间"
+
+msgctxt "https://blackcatinformatics.ca/math/matrixProduct|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "matrix product"
+msgstr "矩阵乘积"
+
+msgctxt "https://blackcatinformatics.ca/math/tensorContraction|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tensor contraction"
+msgstr "张量缩并"
+
+msgctxt "https://blackcatinformatics.ca/math/computationNode|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "computation node"
+msgstr "计算节点"
+
+msgctxt "https://blackcatinformatics.ca/math/tensorOperation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tensor operation"
+msgstr "张量运算"
+
+msgctxt "https://blackcatinformatics.ca/math/weightOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "weight of"
+msgstr "的权重"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterSpaceOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "parameter space of"
+msgstr "的参数空间"
+
+msgctxt "https://blackcatinformatics.ca/math/architectureOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "architecture of"
+msgstr "的架构"
+
+msgctxt "https://blackcatinformatics.ca/math/inParameterSpace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "in parameter space"
+msgstr "属于参数空间"
+
+msgctxt "https://blackcatinformatics.ca/math/UnqualifiedOrthogonalComplement|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unqualified Orthogonal Complement"
+msgstr "未限定的正交补"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompletePCAAnalysis|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Incomplete PCA Analysis"
+msgstr "不完整的主成分分析"
+
+msgctxt "https://blackcatinformatics.ca/math/ResidualMeaningAsProperty|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Residual Meaning as Property"
+msgstr "作为属性的残余意义"
+
+msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedEmbedding|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Underspecified Embedding"
+msgstr "规格不足的嵌入"
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedTensorComputationGraph|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Malformed Tensor Computation Graph"
+msgstr "格式错误的张量计算图"
+
+msgctxt "https://blackcatinformatics.ca/math/UnframedWeightTensor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unframed Weight Tensor"
+msgstr "未设定框架的权重张量"
+
+msgctxt "https://blackcatinformatics.ca/math/ApplicationOperatorCardinality|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Application Operator Cardinality"
+msgstr "应用算子基数"
+
+msgctxt "https://blackcatinformatics.ca/math/IngestRun|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Ingest Run"
+msgstr "摄取运行"
+
+msgctxt "https://blackcatinformatics.ca/math/RIngestRun|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "R Ingest Run"
+msgstr "R 摄取运行"
+
+msgctxt "https://blackcatinformatics.ca/math/ONNXIngestRun|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ONNX Ingest Run"
+msgstr "ONNX 摄取运行"
+
+msgctxt "https://blackcatinformatics.ca/math/ProofIngestRun|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Proof Ingest Run"
+msgstr "证明摄取运行"
+
+msgctxt "https://blackcatinformatics.ca/math/parseSource|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "parse source"
+msgstr "解析来源"
+
+msgctxt "https://blackcatinformatics.ca/math/ingestCorrespondence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ingest correspondence"
+msgstr "摄取对应"
+
+msgctxt "https://blackcatinformatics.ca/math/ProofDependencyGraph|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Proof Dependency Graph"
+msgstr "证明依赖图"
+
+msgctxt "https://blackcatinformatics.ca/math/Proof|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Proof"
+msgstr "证明"
+
+msgctxt "https://blackcatinformatics.ca/math/ProofStep|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Proof Step"
+msgstr "证明步骤"
+
+msgctxt "https://blackcatinformatics.ca/math/FormalVerificationResult|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Formal Verification Result"
+msgstr "形式化验证结果"
+
+msgctxt "https://blackcatinformatics.ca/math/dependsOnAxiom|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "depends on axiom"
+msgstr "依赖于公理"
+
+msgctxt "https://blackcatinformatics.ca/math/provesStatement|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "proves statement"
+msgstr "证明命题"
+
+msgctxt "https://blackcatinformatics.ca/math/proofStep|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "proof step"
+msgstr "证明步骤"
+
+msgctxt "https://blackcatinformatics.ca/math/hasPremise|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has premise"
+msgstr "具有前提"
+
+msgctxt "https://blackcatinformatics.ca/math/hasConclusion|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has conclusion"
+msgstr "具有结论"
+
+msgctxt "https://blackcatinformatics.ca/math/provesGoal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "proves goal"
+msgstr "证明目标"
+
+msgctxt "https://blackcatinformatics.ca/math/roleTheorem|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "theorem role"
+msgstr "定理角色"
+
+msgctxt "https://blackcatinformatics.ca/math/roleLemma|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "lemma role"
+msgstr "引理角色"
+
+msgctxt "https://blackcatinformatics.ca/math/roleCorollary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "corollary role"
+msgstr "推论角色"
+
+msgctxt "https://blackcatinformatics.ca/math/roleConjecture|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "conjecture role"
+msgstr "猜想角色"
+
+msgctxt "https://blackcatinformatics.ca/math/roleAxiom|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "axiom role"
+msgstr "公理角色"
+
+msgctxt "https://blackcatinformatics.ca/math/roleDefinition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "definition role"
+msgstr "定义角色"
+
+msgctxt "https://blackcatinformatics.ca/math/roleInTheory|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "role in theory"
+msgstr "在理论中的角色"
+
+msgctxt "https://blackcatinformatics.ca/math/externalWarrant|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "external warrant"
+msgstr "外部依据"
+
+msgctxt "https://blackcatinformatics.ca/math/Theorem|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Theorem"
+msgstr "定理"
+
+msgctxt "https://blackcatinformatics.ca/math/Lemma|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Lemma"
+msgstr "引理"
+
+msgctxt "https://blackcatinformatics.ca/math/Corollary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Corollary"
+msgstr "推论"
+
+msgctxt "https://blackcatinformatics.ca/math/Conjecture|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Conjecture"
+msgstr "猜想"
+
+msgctxt "https://blackcatinformatics.ca/math/DefinitionStatement|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Definition Statement"
+msgstr "定义陈述"
+
+msgctxt "https://blackcatinformatics.ca/math/Counterexample|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Counterexample"
+msgstr "反例"
+
+msgctxt "https://blackcatinformatics.ca/math/hasCounterexample|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has counterexample"
+msgstr "具有反例"
+
+msgctxt "https://blackcatinformatics.ca/math/conjectureUnderTest|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "conjecture under test"
+msgstr "受检验的猜想"
+
+msgctxt "https://blackcatinformatics.ca/math/ProofMethod|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Proof Method"
+msgstr "证明方法"
+
+msgctxt "https://blackcatinformatics.ca/math/usesProofMethod|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "uses proof method"
+msgstr "使用证明方法"
+
+msgctxt "https://blackcatinformatics.ca/math/ProofCheckActivity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Proof Check Activity"
+msgstr "证明检查活动"
+
+msgctxt "https://blackcatinformatics.ca/math/usedProof|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "used proof"
+msgstr "使用了证明"
+
+msgctxt "https://blackcatinformatics.ca/math/verifiedByEngine|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "verified by engine"
+msgstr "由引擎验证"
+
+msgctxt "https://blackcatinformatics.ca/math/verificationResult|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "verification result"
+msgstr "验证结果"
+
+msgctxt "https://blackcatinformatics.ca/math/VerificationOutcome|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Verification Outcome"
+msgstr "验证结局"
+
+msgctxt "https://blackcatinformatics.ca/math/verificationPassed|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "verification passed"
+msgstr "验证通过"
+
+msgctxt "https://blackcatinformatics.ca/math/verificationFailed|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "verification failed"
+msgstr "验证失败"
+
+msgctxt "https://blackcatinformatics.ca/math/verificationUnknown|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "verification unknown"
+msgstr "验证结果未知"
+
+msgctxt "https://blackcatinformatics.ca/math/UngroundedTheoremClaim|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Ungrounded Theorem Claim"
+msgstr "无依据的定理断言"
+
+msgctxt "https://blackcatinformatics.ca/math/UnscopedStatementRole|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unscoped Statement Role"
+msgstr "无作用域的命题角色"
+
+msgctxt "https://blackcatinformatics.ca/math/UnliftableIngest|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unliftable Ingest"
+msgstr "不可提升的摄取"
+
+msgctxt "https://blackcatinformatics.ca/math/UngroundedIngestRun|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Ungrounded Ingest Run"
+msgstr "无依据的摄取运行"
+
+msgctxt "https://blackcatinformatics.ca/math/UnreadableIngestSource|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unreadable Ingest Source"
+msgstr "不可读的摄取来源"
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedRScript|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Malformed R Script"
+msgstr "格式错误的 R 脚本"
+
+msgctxt "https://blackcatinformatics.ca/math/UnliftableRComputation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unliftable R Computation"
+msgstr "不可提升的 R 计算"
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedONNXWireFormat|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Malformed ONNX Wire Format"
+msgstr "格式错误的 ONNX 线格式"
+
+msgctxt "https://blackcatinformatics.ca/math/UnliftableTensorGraph|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unliftable Tensor Graph"
+msgstr "不可提升的张量图"
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedTSTPDerivation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Malformed TSTP Derivation"
+msgstr "格式错误的 TSTP 推导"
+
+msgctxt "https://blackcatinformatics.ca/math/IllFoundedProofDerivation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Ill-Founded Proof Derivation"
+msgstr "非良基的证明推导"
+
+msgctxt "https://blackcatinformatics.ca/math/IngestSourceHeldConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Ingest-source held constraint"
+msgstr "摄取来源保留约束"
+
+msgctxt "https://blackcatinformatics.ca/math/ishForall|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ingest-source-held formula"
+msgstr "摄取来源保留公式"
+
+msgctxt "https://blackcatinformatics.ca/math/RIngestSourceRetainedConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "R ingest-source retained constraint"
+msgstr "R 摄取来源保留约束"
+
+msgctxt "https://blackcatinformatics.ca/math/risrForall|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "R-ingest-source-retained formula"
+msgstr "R 摄取来源保留公式"
+
+msgctxt "https://blackcatinformatics.ca/math/ProofIngestSourceRetainedConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Proof ingest-source retained constraint"
+msgstr "证明摄取来源保留约束"
+
+msgctxt "https://blackcatinformatics.ca/math/pisrForall|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "proof-ingest-source-retained formula"
+msgstr "证明摄取来源保留公式"
+
+msgctxt "https://blackcatinformatics.ca/math/ONNXIngestSourceIdentifiedConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ONNX ingest-source identified constraint"
+msgstr "ONNX 摄取来源标识约束"
+
+msgctxt "https://blackcatinformatics.ca/math/oisiForall|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ONNX-ingest-source-identified formula"
+msgstr "ONNX 摄取来源标识公式"
+
+msgctxt "https://blackcatinformatics.ca/math/ModelFormulaSlotExpressionConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Model-formula slot-expression constraint"
+msgstr "模型公式槽表达式约束"
+
+msgctxt "https://blackcatinformatics.ca/math/mfseForall|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "model-formula-slot-expression formula"
+msgstr "模型公式槽表达式公式"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorGraphArchitectureConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Tensor-graph architecture constraint"
+msgstr "张量图架构约束"
+
+msgctxt "https://blackcatinformatics.ca/math/tgaForall|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tensor-graph-architecture formula"
+msgstr "张量图架构公式"
+
+msgctxt "https://blackcatinformatics.ca/math/ProofDependencyGraphAnchoredConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Proof dependency-graph anchored constraint"
+msgstr "证明依赖图锚定约束"
+
+msgctxt "https://blackcatinformatics.ca/math/pdgaForall|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "proof-dependency-graph-anchored formula"
+msgstr "证明依赖图锚定公式"
+
+msgctxt "https://blackcatinformatics.ca/math/UngroundedVerificationResult|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Ungrounded Verification Result"
+msgstr "无依据的验证结果"
+
+msgctxt "https://blackcatinformatics.ca/math/ResultRoleConflation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Result Role Conflation"
+msgstr "结果角色混淆"
+
+msgctxt "https://blackcatinformatics.ca/math/ProcessObservationConflation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Process Observation Conflation"
+msgstr "过程与观测混淆"
+
+msgctxt "https://blackcatinformatics.ca/math/UngroundedResultClaim|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Ungrounded Result Claim"
+msgstr "无依据的结果断言"
+
+msgctxt "https://blackcatinformatics.ca/math/UnwiredFlagshipScenario|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unwired Flagship Scenario"
+msgstr "未接线的旗舰场景"
+
+msgctxt "https://blackcatinformatics.ca/math/hasMonotonicityRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "hasMonotonicity(f, k) ⟺ function f is declared to have monotonicity kind k"
+msgstr "hasMonotonicity(f, k) ⟺ 函数 f 被声明具有单调性类型 k"
+
+msgctxt "https://blackcatinformatics.ca/math/hasAnalyticPropertyRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "hasAnalyticProperty(f, p) ⟺ function f is declared to bear analytic property p"
+msgstr "hasAnalyticProperty(f, p) ⟺ 函数 f 被声明具有解析性质 p"
+
+msgctxt "https://blackcatinformatics.ca/math/functionValueRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "functionValue(f, x, v) ⟺ f(x) = v"
+msgstr "functionValue(f, x, v) ⟺ f(x) = v"
+
+msgctxt "https://blackcatinformatics.ca/math/lessThanRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "lessThan(x, y) ⟺ x < y"
+msgstr "lessThan(x, y) ⟺ x < y"
+
+msgctxt "https://blackcatinformatics.ca/math/greaterThanRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "greaterThan(x, y) ⟺ x > y"
+msgstr "greaterThan(x, y) ⟺ x > y"
+
+msgctxt "https://blackcatinformatics.ca/math/lessOrEqualRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "lessOrEqual(x, y) ⟺ x ≤ y"
+msgstr "lessOrEqual(x, y) ⟺ x ≤ y"
+
+msgctxt "https://blackcatinformatics.ca/math/greaterOrEqualRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "greaterOrEqual(x, y) ⟺ x ≥ y"
+msgstr "greaterOrEqual(x, y) ⟺ x ≥ y"
+
+msgctxt "https://blackcatinformatics.ca/math/realEqualRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "realEqual(x, y) ⟺ x = y"
+msgstr "realEqual(x, y) ⟺ x = y"
+
+msgctxt "https://blackcatinformatics.ca/math/midpointRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "midpoint(m, a, b) ⟺ m = (a + b) / 2"
+msgstr "midpoint(m, a, b) ⟺ m = (a + b) / 2"
+
+msgctxt "https://blackcatinformatics.ca/math/affineCombinationRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "affineCombination(z, x, y) ⟺ z lies strictly between x and y on the line"
+msgstr "affineCombination(z, x, y) ⟺ z 在直线上严格位于 x 与 y 之间"
+
+msgctxt "https://blackcatinformatics.ca/math/collinearRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "collinear(x₁, y₁, x₂, y₂, x₃, y₃) ⟺ the three plane points (x₁,y₁), (x₂,y₂), (x₃,y₃) are collinear"
+msgstr "collinear(x₁, y₁, x₂, y₂, x₃, y₃) ⟺ 平面三点 (x₁,y₁)、(x₂,y₂)、(x₃,y₃) 共线"
+
+msgctxt "https://blackcatinformatics.ca/math/inIntervalRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "inInterval(x, I) ⟺ point x lies in interval I"
+msgstr "inInterval(x, I) ⟺ 点 x 属于区间 I"
+
+msgctxt "https://blackcatinformatics.ca/math/hasBoundRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "hasBound(f, ε) ⟺ function f declares magnitude bound ε"
+msgstr "hasBound(f, ε) ⟺ 函数 f 声明了模长界 ε"
+
+msgctxt "https://blackcatinformatics.ca/math/boundOnIntervalRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "boundOnInterval(f, I) ⟺ function f's bound holds on interval I"
+msgstr "boundOnInterval(f, I) ⟺ 函数 f 的界在区间 I 上成立"
+
+msgctxt "https://blackcatinformatics.ca/math/absBoundRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "absBound(v, ε) ⟺ |v| ≤ ε"
+msgstr "absBound(v, ε) ⟺ |v| ≤ ε"
+
+msgctxt "https://blackcatinformatics.ca/math/Cell|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Cell"
+msgstr "胞腔"
+
+msgctxt "https://blackcatinformatics.ca/math/CellIncidence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Cell Incidence"
+msgstr "胞腔关联"
+
+msgctxt "https://blackcatinformatics.ca/math/CellOrientation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Cell Orientation"
+msgstr "胞腔定向"
+
+msgctxt "https://blackcatinformatics.ca/math/positivelyOriented|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "positively oriented"
+msgstr "正定向"
+
+msgctxt "https://blackcatinformatics.ca/math/negativelyOriented|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "negatively oriented"
+msgstr "负定向"
+
+msgctxt "https://blackcatinformatics.ca/math/cellDimension|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "cell dimension (grade)"
+msgstr "胞腔维数（次数）"
+
+msgctxt "https://blackcatinformatics.ca/math/hasCell|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has cell"
+msgstr "具有胞腔"
+
+msgctxt "https://blackcatinformatics.ca/math/incidentTo|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "incident to"
+msgstr "关联于"
+
+msgctxt "https://blackcatinformatics.ca/math/incidenceCoface|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "incidence coface"
+msgstr "关联上面"
+
+msgctxt "https://blackcatinformatics.ca/math/incidenceFace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "incidence face"
+msgstr "关联面"
+
+msgctxt "https://blackcatinformatics.ca/math/incidenceSign|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "incidence sign"
+msgstr "关联符号"
+
+msgctxt "https://blackcatinformatics.ca/math/orientation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "orientation"
+msgstr "定向"
+
+msgctxt "https://blackcatinformatics.ca/math/Chain|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Chain"
+msgstr "链"
+
+msgctxt "https://blackcatinformatics.ca/math/Cochain|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Cochain"
+msgstr "上链"
+
+msgctxt "https://blackcatinformatics.ca/math/CochainComplex|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Cochain Complex"
+msgstr "上链复形"
+
+msgctxt "https://blackcatinformatics.ca/math/Cycle|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Cycle"
+msgstr "闭链"
+
+msgctxt "https://blackcatinformatics.ca/math/Cocycle|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Cocycle"
+msgstr "上闭链"
+
+msgctxt "https://blackcatinformatics.ca/math/Boundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Boundary"
+msgstr "边界"
+
+msgctxt "https://blackcatinformatics.ca/math/Coboundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Coboundary"
+msgstr "上边界"
+
+msgctxt "https://blackcatinformatics.ca/math/chainBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "chain boundary"
+msgstr "链边界"
+
+msgctxt "https://blackcatinformatics.ca/math/cochainCoboundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "cochain coboundary"
+msgstr "上链上边界"
+
+msgctxt "https://blackcatinformatics.ca/math/chainOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "chain of"
+msgstr "的链"
+
+msgctxt "https://blackcatinformatics.ca/math/cycleOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "cycle of"
+msgstr "的闭链"
+
+msgctxt "https://blackcatinformatics.ca/math/boundaryOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "boundary of"
+msgstr "的边界"
