@@ -3619,3 +3619,243 @@ msgstr "type de relation de sens"
 msgctxt "https://blackcatinformatics.ca/lang/denotedForm|rdfs:label"
 msgid "denoted form"
 msgstr "forme dénotée"
+
+msgctxt "https://blackcatinformatics.ca/lang/denotationKind|rdfs:label"
+msgid "denotation kind"
+msgstr "type de dénotation"
+
+msgctxt "https://blackcatinformatics.ca/lang/denotationTarget|rdfs:label"
+msgid "denotation target"
+msgstr "cible de dénotation"
+
+msgctxt "https://blackcatinformatics.ca/lang/denotationContext|rdfs:label"
+msgid "denotation context"
+msgstr "contexte de dénotation"
+
+msgctxt "https://blackcatinformatics.ca/lang/viaSense|rdfs:label"
+msgid "via sense"
+msgstr "via le sens"
+
+msgctxt "https://blackcatinformatics.ca/lang/composedBy|rdfs:label"
+msgid "composed by"
+msgstr "composé par"
+
+msgctxt "https://blackcatinformatics.ca/lang/composedFrom|rdfs:label"
+msgid "composed from"
+msgstr "composé à partir de"
+
+msgctxt "https://blackcatinformatics.ca/lang/presupposes|rdfs:label"
+msgid "presupposes"
+msgstr "présuppose"
+
+msgctxt "https://blackcatinformatics.ca/lang/readingOf|rdfs:label"
+msgid "reading of"
+msgstr "lecture de"
+
+msgctxt "https://blackcatinformatics.ca/lang/denotation|rdfs:label"
+msgid "denotation"
+msgstr "dénotation"
+
+msgctxt "https://blackcatinformatics.ca/lang/interpretedForm|rdfs:label"
+msgid "interpreted form"
+msgstr "forme interprétée"
+
+msgctxt "https://blackcatinformatics.ca/lang/producedReading|rdfs:label"
+msgid "produced reading"
+msgstr "lecture produite"
+
+msgctxt "https://blackcatinformatics.ca/lang/interpretationEngine|rdfs:label"
+msgid "interpretation engine"
+msgstr "moteur d'interprétation"
+
+msgctxt "https://blackcatinformatics.ca/lang/resolvedReading|rdfs:label"
+msgid "resolved reading"
+msgstr "lecture résolue"
+
+msgctxt "https://blackcatinformatics.ca/lang/anchorsIndexical|rdfs:label"
+msgid "anchors indexical"
+msgstr "ancre un indexical"
+
+msgctxt "https://blackcatinformatics.ca/lang/anchorKind|rdfs:label"
+msgid "anchor kind"
+msgstr "type d'ancre"
+
+msgctxt "https://blackcatinformatics.ca/lang/isIndexical|rdfs:label"
+msgid "is indexical"
+msgstr "est indexical"
+
+msgctxt "https://blackcatinformatics.ca/lang/introducesReferent|rdfs:label"
+msgid "introduces referent"
+msgstr "introduit un référent"
+
+msgctxt "https://blackcatinformatics.ca/lang/corefersWith|rdfs:label"
+msgid "corefers with"
+msgstr "est coréférent avec"
+
+msgctxt "https://blackcatinformatics.ca/lang/communicativeForce|rdfs:label"
+msgid "communicative force"
+msgstr "force communicative"
+
+msgctxt "https://blackcatinformatics.ca/lang/isPerformative|rdfs:label"
+msgid "is performative"
+msgstr "est performatif"
+
+msgctxt "https://blackcatinformatics.ca/lang/performedOn|rdfs:label"
+msgid "performed on"
+msgstr "accompli sur"
+
+msgctxt "https://blackcatinformatics.ca/lang/aboutReading|rdfs:label"
+msgid "about reading"
+msgstr "à propos de la lecture"
+
+msgctxt "https://blackcatinformatics.ca/lang/RenderingKind|rdfs:label"
+msgid "Rendering Kind"
+msgstr "Type de rendu"
+
+msgctxt "https://blackcatinformatics.ca/lang/TransliterationMap|rdfs:label"
+msgid "Transliteration Map"
+msgstr "Table de translittération"
+
+msgctxt "https://blackcatinformatics.ca/lang/Translation|rdfs:label"
+msgid "Translation"
+msgstr "Traduction"
+
+msgctxt "https://blackcatinformatics.ca/lang/TranslationMethod|rdfs:label"
+msgid "Translation Method"
+msgstr "Méthode de traduction"
+
+msgctxt "https://blackcatinformatics.ca/lang/Paraphrase|rdfs:label"
+msgid "Paraphrase"
+msgstr "Paraphrase"
+
+msgctxt "https://blackcatinformatics.ca/lang/ParaphraseSamenessKind|rdfs:label"
+msgid "Paraphrase Sameness Kind"
+msgstr "Type d'identité de paraphrase"
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingSerialization|rdfs:label"
+msgid "serialization"
+msgstr "sérialisation"
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingProse|rdfs:label"
+msgid "prose"
+msgstr "texte"
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingTransliteration|rdfs:label"
+msgid "transliteration"
+msgstr "translittération"
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingNotation|rdfs:label"
+msgid "notation"
+msgstr "notation"
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingDocsPage|rdfs:label"
+msgid "docs page"
+msgstr "page de documentation"
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingBook|rdfs:label"
+msgid "book"
+msgstr "livre"
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingPrint|rdfs:label"
+msgid "print"
+msgstr "impression"
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingSnippet|rdfs:label"
+msgid "snippet"
+msgstr "extrait"
+
+msgctxt "https://blackcatinformatics.ca/lang/methodHuman|rdfs:label"
+msgid "human"
+msgstr "humaine"
+
+msgctxt "https://blackcatinformatics.ca/lang/methodMachine|rdfs:label"
+msgid "machine"
+msgstr "automatique"
+
+msgctxt "https://blackcatinformatics.ca/lang/methodCompositional|rdfs:label"
+msgid "compositional"
+msgstr "compositionnelle"
+
+msgctxt "https://blackcatinformatics.ca/lang/sameDenotation|rdfs:label"
+msgid "same denotation"
+msgstr "même dénotation"
+
+msgctxt "https://blackcatinformatics.ca/lang/sameSense|rdfs:label"
+msgid "same sense"
+msgstr "même sens"
+
+msgctxt "https://blackcatinformatics.ca/lang/sameForceAndContent|rdfs:label"
+msgid "same force and content"
+msgstr "même force et même contenu"
+
+msgctxt "https://blackcatinformatics.ca/lang/renderedContent|rdfs:label"
+msgid "rendered content"
+msgstr "contenu rendu"
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingForm|rdfs:label"
+msgid "rendering form"
+msgstr "forme de rendu"
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingKind|rdfs:label"
+msgid "rendering kind"
+msgstr "type de rendu"
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingConvention|rdfs:label"
+msgid "rendering convention"
+msgstr "convention de rendu"
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingPreservation|rdfs:label"
+msgid "rendering preservation"
+msgstr "préservation du rendu"
+
+msgctxt "https://blackcatinformatics.ca/lang/transliterationSourceOrthography|rdfs:label"
+msgid "transliteration source orthography"
+msgstr "orthographe source de la translittération"
+
+msgctxt "https://blackcatinformatics.ca/lang/transliterationTargetOrthography|rdfs:label"
+msgid "transliteration target orthography"
+msgstr "orthographe cible de la translittération"
+
+msgctxt "https://blackcatinformatics.ca/lang/transliterationScheme|rdfs:label"
+msgid "transliteration scheme"
+msgstr "schéma de translittération"
+
+msgctxt "https://blackcatinformatics.ca/lang/translationSource|rdfs:label"
+msgid "translation source"
+msgstr "source de la traduction"
+
+msgctxt "https://blackcatinformatics.ca/lang/translationTarget|rdfs:label"
+msgid "translation target"
+msgstr "cible de la traduction"
+
+msgctxt "https://blackcatinformatics.ca/lang/translationOf|rdfs:label"
+msgid "translation of"
+msgstr "traduction de"
+
+msgctxt "https://blackcatinformatics.ca/lang/translationMethod|rdfs:label"
+msgid "translation method"
+msgstr "méthode de traduction"
+
+msgctxt "https://blackcatinformatics.ca/lang/translationCorrespondence|rdfs:label"
+msgid "translation correspondence"
+msgstr "correspondance de traduction"
+
+msgctxt "https://blackcatinformatics.ca/lang/surfaceCorrespondence|rdfs:label"
+msgid "surface correspondence"
+msgstr "correspondance de surface"
+
+msgctxt "https://blackcatinformatics.ca/lang/rollsUpFrom|rdfs:label"
+msgid "rolls up from"
+msgstr "remonte depuis"
+
+msgctxt "https://blackcatinformatics.ca/lang/composedThroughAbstract|rdfs:label"
+msgid "composed through abstract"
+msgstr "composé par l'abstrait"
+
+msgctxt "https://blackcatinformatics.ca/lang/translationGap|rdfs:label"
+msgid "translation gap"
+msgstr "lacune de traduction"
+
+msgctxt "https://blackcatinformatics.ca/lang/paraphraseOf|rdfs:label"
+msgid "paraphrase of"
+msgstr "paraphrase de"

@@ -3619,3 +3619,243 @@ msgstr "词义关系类型"
 msgctxt "https://blackcatinformatics.ca/lang/denotedForm|rdfs:label"
 msgid "denoted form"
 msgstr "被指称形式"
+
+msgctxt "https://blackcatinformatics.ca/lang/denotationKind|rdfs:label"
+msgid "denotation kind"
+msgstr "指称类型"
+
+msgctxt "https://blackcatinformatics.ca/lang/denotationTarget|rdfs:label"
+msgid "denotation target"
+msgstr "指称目标"
+
+msgctxt "https://blackcatinformatics.ca/lang/denotationContext|rdfs:label"
+msgid "denotation context"
+msgstr "指称语境"
+
+msgctxt "https://blackcatinformatics.ca/lang/viaSense|rdfs:label"
+msgid "via sense"
+msgstr "经由词义"
+
+msgctxt "https://blackcatinformatics.ca/lang/composedBy|rdfs:label"
+msgid "composed by"
+msgstr "组合者"
+
+msgctxt "https://blackcatinformatics.ca/lang/composedFrom|rdfs:label"
+msgid "composed from"
+msgstr "组合来源"
+
+msgctxt "https://blackcatinformatics.ca/lang/presupposes|rdfs:label"
+msgid "presupposes"
+msgstr "预设"
+
+msgctxt "https://blackcatinformatics.ca/lang/readingOf|rdfs:label"
+msgid "reading of"
+msgstr "解读对象"
+
+msgctxt "https://blackcatinformatics.ca/lang/denotation|rdfs:label"
+msgid "denotation"
+msgstr "指称"
+
+msgctxt "https://blackcatinformatics.ca/lang/interpretedForm|rdfs:label"
+msgid "interpreted form"
+msgstr "被解释形式"
+
+msgctxt "https://blackcatinformatics.ca/lang/producedReading|rdfs:label"
+msgid "produced reading"
+msgstr "产出解读"
+
+msgctxt "https://blackcatinformatics.ca/lang/interpretationEngine|rdfs:label"
+msgid "interpretation engine"
+msgstr "解释引擎"
+
+msgctxt "https://blackcatinformatics.ca/lang/resolvedReading|rdfs:label"
+msgid "resolved reading"
+msgstr "消解后解读"
+
+msgctxt "https://blackcatinformatics.ca/lang/anchorsIndexical|rdfs:label"
+msgid "anchors indexical"
+msgstr "锚定指示词"
+
+msgctxt "https://blackcatinformatics.ca/lang/anchorKind|rdfs:label"
+msgid "anchor kind"
+msgstr "锚点类型"
+
+msgctxt "https://blackcatinformatics.ca/lang/isIndexical|rdfs:label"
+msgid "is indexical"
+msgstr "是指示词"
+
+msgctxt "https://blackcatinformatics.ca/lang/introducesReferent|rdfs:label"
+msgid "introduces referent"
+msgstr "引入指称对象"
+
+msgctxt "https://blackcatinformatics.ca/lang/corefersWith|rdfs:label"
+msgid "corefers with"
+msgstr "与之共指"
+
+msgctxt "https://blackcatinformatics.ca/lang/communicativeForce|rdfs:label"
+msgid "communicative force"
+msgstr "交际力"
+
+msgctxt "https://blackcatinformatics.ca/lang/isPerformative|rdfs:label"
+msgid "is performative"
+msgstr "是施行式"
+
+msgctxt "https://blackcatinformatics.ca/lang/performedOn|rdfs:label"
+msgid "performed on"
+msgstr "施行对象"
+
+msgctxt "https://blackcatinformatics.ca/lang/aboutReading|rdfs:label"
+msgid "about reading"
+msgstr "关于解读"
+
+msgctxt "https://blackcatinformatics.ca/lang/RenderingKind|rdfs:label"
+msgid "Rendering Kind"
+msgstr "渲染类型"
+
+msgctxt "https://blackcatinformatics.ca/lang/TransliterationMap|rdfs:label"
+msgid "Transliteration Map"
+msgstr "音译映射"
+
+msgctxt "https://blackcatinformatics.ca/lang/Translation|rdfs:label"
+msgid "Translation"
+msgstr "翻译"
+
+msgctxt "https://blackcatinformatics.ca/lang/TranslationMethod|rdfs:label"
+msgid "Translation Method"
+msgstr "翻译方法"
+
+msgctxt "https://blackcatinformatics.ca/lang/Paraphrase|rdfs:label"
+msgid "Paraphrase"
+msgstr "释义"
+
+msgctxt "https://blackcatinformatics.ca/lang/ParaphraseSamenessKind|rdfs:label"
+msgid "Paraphrase Sameness Kind"
+msgstr "释义同一性类型"
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingSerialization|rdfs:label"
+msgid "serialization"
+msgstr "序列化"
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingProse|rdfs:label"
+msgid "prose"
+msgstr "文本"
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingTransliteration|rdfs:label"
+msgid "transliteration"
+msgstr "音译"
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingNotation|rdfs:label"
+msgid "notation"
+msgstr "记法"
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingDocsPage|rdfs:label"
+msgid "docs page"
+msgstr "文档页面"
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingBook|rdfs:label"
+msgid "book"
+msgstr "书籍"
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingPrint|rdfs:label"
+msgid "print"
+msgstr "印刷"
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingSnippet|rdfs:label"
+msgid "snippet"
+msgstr "片段"
+
+msgctxt "https://blackcatinformatics.ca/lang/methodHuman|rdfs:label"
+msgid "human"
+msgstr "人工"
+
+msgctxt "https://blackcatinformatics.ca/lang/methodMachine|rdfs:label"
+msgid "machine"
+msgstr "机器"
+
+msgctxt "https://blackcatinformatics.ca/lang/methodCompositional|rdfs:label"
+msgid "compositional"
+msgstr "组合式"
+
+msgctxt "https://blackcatinformatics.ca/lang/sameDenotation|rdfs:label"
+msgid "same denotation"
+msgstr "相同指称"
+
+msgctxt "https://blackcatinformatics.ca/lang/sameSense|rdfs:label"
+msgid "same sense"
+msgstr "相同词义"
+
+msgctxt "https://blackcatinformatics.ca/lang/sameForceAndContent|rdfs:label"
+msgid "same force and content"
+msgstr "相同力与内容"
+
+msgctxt "https://blackcatinformatics.ca/lang/renderedContent|rdfs:label"
+msgid "rendered content"
+msgstr "被渲染内容"
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingForm|rdfs:label"
+msgid "rendering form"
+msgstr "渲染形式"
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingKind|rdfs:label"
+msgid "rendering kind"
+msgstr "渲染类型"
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingConvention|rdfs:label"
+msgid "rendering convention"
+msgstr "渲染约定"
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingPreservation|rdfs:label"
+msgid "rendering preservation"
+msgstr "渲染保真"
+
+msgctxt "https://blackcatinformatics.ca/lang/transliterationSourceOrthography|rdfs:label"
+msgid "transliteration source orthography"
+msgstr "音译源正字法"
+
+msgctxt "https://blackcatinformatics.ca/lang/transliterationTargetOrthography|rdfs:label"
+msgid "transliteration target orthography"
+msgstr "音译目标正字法"
+
+msgctxt "https://blackcatinformatics.ca/lang/transliterationScheme|rdfs:label"
+msgid "transliteration scheme"
+msgstr "音译方案"
+
+msgctxt "https://blackcatinformatics.ca/lang/translationSource|rdfs:label"
+msgid "translation source"
+msgstr "翻译源"
+
+msgctxt "https://blackcatinformatics.ca/lang/translationTarget|rdfs:label"
+msgid "translation target"
+msgstr "翻译目标"
+
+msgctxt "https://blackcatinformatics.ca/lang/translationOf|rdfs:label"
+msgid "translation of"
+msgstr "翻译对象"
+
+msgctxt "https://blackcatinformatics.ca/lang/translationMethod|rdfs:label"
+msgid "translation method"
+msgstr "翻译方法"
+
+msgctxt "https://blackcatinformatics.ca/lang/translationCorrespondence|rdfs:label"
+msgid "translation correspondence"
+msgstr "翻译对应"
+
+msgctxt "https://blackcatinformatics.ca/lang/surfaceCorrespondence|rdfs:label"
+msgid "surface correspondence"
+msgstr "表层对应"
+
+msgctxt "https://blackcatinformatics.ca/lang/rollsUpFrom|rdfs:label"
+msgid "rolls up from"
+msgstr "汇总自"
+
+msgctxt "https://blackcatinformatics.ca/lang/composedThroughAbstract|rdfs:label"
+msgid "composed through abstract"
+msgstr "经抽象层组合"
+
+msgctxt "https://blackcatinformatics.ca/lang/translationGap|rdfs:label"
+msgid "translation gap"
+msgstr "翻译缺口"
+
+msgctxt "https://blackcatinformatics.ca/lang/paraphraseOf|rdfs:label"
+msgid "paraphrase of"
+msgstr "释义对象"
