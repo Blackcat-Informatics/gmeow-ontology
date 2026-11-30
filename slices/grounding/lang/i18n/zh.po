@@ -188,7 +188,6 @@ msgstr "GMN 候选：Hodge 拉普拉斯算子"
 msgid "The audited named-key ruling for the capital-delta notation of math:HodgeLaplacian."
 msgstr "对 math:HodgeLaplacian 的大写 delta 记法采用具名键之审核裁定。"
 
-
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV3|rdfs:label"
 msgid "GMN dictionary (version 3)"
 msgstr "GMN 词典（版本 3）"
@@ -2517,7 +2516,6 @@ msgctxt "https://blackcatinformatics.ca/gmeow/glossarySliceFunctionality|skos:de
 msgid "The canonical functional-property assertion for glossarySlice: a glossary projects exactly one owning ontology’s translation catalog. Slice ontologies and the explicitly registered mapping DSL use the same unchanged single-owner obligation; this carrier is not a second definition or an authored shape."
 msgstr "glossarySlice 的规范函数式属性断言：一个术语表投影恰好一个所属本体的翻译目录。切片本体和明确注册的映射 DSL 使用同一项不变的单一所有者义务；此载体不是第二份定义，也不是手写形状。"
 
-
 msgctxt "https://blackcatinformatics.ca/gmeow/Glossary|gmeow:avoidWhen"
 msgid "Avoid hand-authoring a gmeow:Glossary or its entries in an ontology source — the glossary is a projection of the actual owning ontology’s i18n/*.po catalogs. A second hand-maintained copy is a forbidden source of truth. Keep one gmeow:glossaryLanguage per glossary."
 msgstr "不要在本体源文件中手工编写 gmeow:Glossary 或其条目：术语表是其实际所属本体的 i18n/*.po 目录的投影。第二份手工维护的副本属于被禁止的真值来源。每个术语表只保留一个 gmeow:glossaryLanguage。"
@@ -2557,8 +2555,6 @@ msgstr "迁移重写重新呈现的运算符在目标主版本中的字形拼写
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewSurface|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The stable surface name a gmeow:GmnNotationView projects into — the machine key that binds the ontology view to its crate-side realization (\"codec\", \"ebnf\", \"abnf\", \"gbnf\", \"lark\", \"verbalizer\", \"token-metric\"). Domain gmeow:GmnNotationView, range xsd:string or xsd:token. Functional: one surface per view. The executable coherence gate iterates exactly these surface names, so a view named here without a landed surface is a declared-but-unpopulated leg, never a silent gap."
 msgstr "gmeow:GmnNotationView 所投影到的稳定表面名称，即将本体视图绑定到 crate 实现的机器键（codec、ebnf、abnf、gbnf、lark、verbalizer、token-metric）。定义域为 gmeow:GmnNotationView，值域为 xsd:string 或 xsd:token。具有函数性：每个视图只有一个表面。可执行一致性门逐一检查这些确切表面名，因此此处已命名但尚无已交付表面的视图属于已声明但未填充的投影分支，绝非静默缺口。"
-
-
 
 msgctxt "https://blackcatinformatics.ca/lang/stageDigest|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The supplied scheme identifier pinning a profile stage's declared implementation and data. Retain its complete xsd:string or xsd:token literal and spelling. The source declares no byte-preimage encoding or digest algorithm, so this identifier alone neither proves identical artifact bytes nor verifies reproducible output."
@@ -4304,26 +4300,6 @@ msgctxt "https://blackcatinformatics.ca/lang/GmnScriptCodepointPresenceConstrain
 msgid "GMN script codepoint-presence constraint"
 msgstr "GMN 文字系统码点存在约束"
 
-msgctxt "https://blackcatinformatics.ca/lang/TokenParseReport|rdfs:label"
-msgid "Token Parse Report"
-msgstr "词元解析报告"
-
-msgctxt "https://blackcatinformatics.ca/lang/parseInAnalysis|rdfs:label"
-msgid "token parse report in analysis"
-msgstr "分析中的词元解析报告"
-
-msgctxt "https://blackcatinformatics.ca/lang/reportedDependencyLabel|rdfs:label"
-msgid "reported dependency label"
-msgstr "所报告的依存标签"
-
-msgctxt "https://blackcatinformatics.ca/lang/reportedHeadText|rdfs:label"
-msgid "reported head wording"
-msgstr "所报告的中心语文本"
-
-msgctxt "https://blackcatinformatics.ca/lang/reportedSentenceIndex|rdfs:label"
-msgid "reported sentence index"
-msgstr "所报告的句子索引"
-
 msgctxt "https://blackcatinformatics.ca/lang/SignSystemKind|skos:definition"
 msgid "The kind of a sign system — natural, formal, notational, gestural, or tactile. Its instances are the named individuals lang:naturalLanguageKind, lang:formalLanguageKind, lang:notationalKind, lang:gesturalKind, and lang:tactileKind. A sign system points at one through lang:signSystemKind; the kind-individual pattern keeps the TBox small and the ABox expressive rather than minting an OWL class per language."
 msgstr "符号系统的类型——自然、形式、记号、手势或触觉。其实例是具名个体 lang:naturalLanguageKind、lang:formalLanguageKind、lang:notationalKind、lang:gesturalKind 和 lang:tactileKind。符号系统通过 lang:signSystemKind 指向其中之一；类型个体模式使 TBox 保持精简、ABox 保持富有表达力，而不必为每种语言创建一个 OWL 类。"
@@ -4927,10 +4903,6 @@ msgstr "将 lang:ProfileStage 关联到运行它的实现（分词器、规范�
 msgctxt "https://blackcatinformatics.ca/lang/stageVersion|skos:definition"
 msgid "The exact version string of a stage's lang:stageImplementation. Domain lang:ProfileStage, range a version string literal. Part of the stage's substrate pin: a re-run under a different implementation version is a different stage of a different profile version, never a silent substitution."
 msgstr "阶段的 lang:stageImplementation 的确切版本字符串。定义域为 lang:ProfileStage，值域为版本字符串字面量。它是阶段底层基础固定项的一部分：在不同实现版本下的重新运行是不同配置版本的不同阶段，绝不是静默替换。"
-
-msgctxt "https://blackcatinformatics.ca/lang/stageDigest|skos:definition"
-msgid "The supplied scheme identifier pinning a profile stage's declared implementation and data. Retain its complete xsd:string or xsd:token literal and spelling. The source declares no byte-preimage encoding or digest algorithm, so this identifier alone neither proves identical artifact bytes nor verifies reproducible output."
-msgstr "所提供的方案标识符，用于固定配置阶段所声明的实现和数据。须保留其完整的 xsd:string 或 xsd:token 字面量及其拼写。来源未声明任何字节原像编码或摘要算法，因此仅凭该标识符既不能证明制品字节相同，也不能验证输出可复现。"
 
 msgctxt "https://blackcatinformatics.ca/lang/analyzedUnderProfile|skos:definition"
 msgid "Relates a lang:SurfaceForm or a lang:AnalysisOutput to the lang:CanonicalizationProfile it was canonicalized or analyzed under. Domain a surface or an analysis output, range lang:CanonicalizationProfile (stated in prose). A surface MAY carry it to declare its frame P once rather than repeating the (script, encoding, normalization, collation) four-tuple; an lang:AnalysisOutput MUST carry it, and the cited profile's (IRI, lang:profileVersion) pair is the comparability key. This COMPOSES WITH, and never replaces, lang:InterpretationAct provenance: the profile records the CANONICALIZATION substrate a text was folded under (which script/encoding/normalization/collation, which ordered analyzer stages), while the interpretation act and its lang:interpretationEngine record the vantage-held READING an engine produced over that substrate — an output cites both, the profile for what it was comparable under and the act for who read it and from what vantage, and neither subsumes the other."
@@ -5923,26 +5895,6 @@ msgstr "一项闭世界完整性约束：lang:Rendering 不是其自身的 lang:
 msgctxt "https://blackcatinformatics.ca/lang/GmnScriptCodepointPresenceConstraint|skos:definition"
 msgid "A closed-world integrity constraint: every lang:Grapheme in the repertoire of gmeow:gmnScript (listed through lang:hasGrapheme) carries a gmeow:gmnCodepoints spelling — the GMN glyph table is codepoint-explicit."
 msgstr "一项闭世界完整性约束：gmeow:gmnScript 字符库中的每个 lang:Grapheme（通过 lang:hasGrapheme 列出）都携带 gmeow:gmnCodepoints 拼写——GMN 字形表显式给出码点。"
-
-msgctxt "https://blackcatinformatics.ca/lang/TokenParseReport|skos:definition"
-msgid "A descriptive result record grouping the supplied dependency label, head wording and sentence index reported for one token within one Analysis."
-msgstr "一种描述性结果记录，汇集针对某个词元在一个 Analysis 内所报告的、所提供的依存标签、中心语措辞与句子索引。"
-
-msgctxt "https://blackcatinformatics.ca/lang/parseInAnalysis|skos:definition"
-msgid "The one actual Analysis context to which this TokenParseReport belongs."
-msgstr "该 TokenParseReport 所属的那个唯一实际的 Analysis 语境。"
-
-msgctxt "https://blackcatinformatics.ca/lang/reportedDependencyLabel|skos:definition"
-msgid "The exact dependency-relation code supplied for the token described by this TokenParseReport."
-msgstr "为该 TokenParseReport 所描述的词元所提供的确切依存关系代码。"
-
-msgctxt "https://blackcatinformatics.ca/lang/reportedHeadText|skos:definition"
-msgid "The head-word text supplied for the token described by this TokenParseReport, retaining its complete string literal."
-msgstr "为该 TokenParseReport 所描述的词元所提供的中心词文本，保留其完整的字符串字面量。"
-
-msgctxt "https://blackcatinformatics.ca/lang/reportedSentenceIndex|skos:definition"
-msgid "The integer supplied as the sentence index of the token described by this TokenParseReport within its analysis input."
-msgstr "为该 TokenParseReport 所描述的词元所提供的整数，作为其在分析输入中的句子索引。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/GmnSigilRole|rdfs:label"
 msgid "GMN Sigil Role"
@@ -7572,114 +7524,6 @@ msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateIpaStress|rdfs:label"
 msgid "GMN candidate: IPA stress as a term alias"
 msgstr "GMN 候选：IPA 重音作为术语别名"
 
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnSecurityRingClosure|rdfs:label"
-msgid "gmn envelope security-ring closure"
-msgstr "gmn 信封安全环闭合"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnEnvelopeCorrespondenceClosure|rdfs:label"
-msgid "gmn envelope correspondence closure"
-msgstr "gmn 信封对应闭合"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingLevelClosure|rdfs:label"
-msgid "gmn ring level closure"
-msgstr "gmn 环级别闭合"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/glossaryConceptFunctionality|rdfs:label"
-msgid "glossaryConcept is functional"
-msgstr "glossaryConcept 具有函数性"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/glossaryLanguageFunctionality|rdfs:label"
-msgid "glossaryLanguage is functional"
-msgstr "glossaryLanguage 具有函数性"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/glossaryPredicateFunctionality|rdfs:label"
-msgid "glossaryPredicate is functional"
-msgstr "glossaryPredicate 具有函数性"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/glossarySenseFunctionality|rdfs:label"
-msgid "glossarySense is functional"
-msgstr "glossarySense 具有函数性"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/glossarySliceFunctionality|rdfs:label"
-msgid "glossarySlice is functional"
-msgstr "glossarySlice 具有函数性"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/glossarySourceFunctionality|rdfs:label"
-msgid "glossarySource is functional"
-msgstr "glossarySource 具有函数性"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/glossaryTermFunctionality|rdfs:label"
-msgid "glossaryTerm is functional"
-msgstr "glossaryTerm 具有函数性"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/glossaryTranslationFunctionality|rdfs:label"
-msgid "glossaryTranslation is functional"
-msgstr "glossaryTranslation 具有函数性"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/glossaryUnitFunctionality|rdfs:label"
-msgid "glossaryUnit is functional"
-msgstr "glossaryUnit 具有函数性"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnArityFunctionality|rdfs:label"
-msgid "gmnArity is functional"
-msgstr "gmnArity 具有函数性"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnAsciiFallbackFunctionality|rdfs:label"
-msgid "gmnAsciiFallback is functional"
-msgstr "gmnAsciiFallback 具有函数性"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateDenotationFunctionality|rdfs:label"
-msgid "gmnCandidateDenotation is functional"
-msgstr "gmnCandidateDenotation 具有函数性"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateGlyphFunctionality|rdfs:label"
-msgid "gmnCandidateGlyph is functional"
-msgstr "gmnCandidateGlyph 具有函数性"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateTargetFunctionality|rdfs:label"
-msgid "gmnCandidateTarget is functional"
-msgstr "gmnCandidateTarget 具有函数性"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenotationGraphemeFunctionality|rdfs:label"
-msgid "gmnDenotationGrapheme is functional"
-msgstr "gmnDenotationGrapheme 具有函数性"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryEntryAliasFunctionality|rdfs:label"
-msgid "gmnDictionaryEntryAlias is functional"
-msgstr "gmnDictionaryEntryAlias 具有函数性"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryEntryTermFunctionality|rdfs:label"
-msgid "gmnDictionaryEntryTerm is functional"
-msgstr "gmnDictionaryEntryTerm 具有函数性"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionBasisFunctionality|rdfs:label"
-msgid "gmnDispositionBasis is functional"
-msgstr "gmnDispositionBasis 具有函数性"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionRationaleFunctionality|rdfs:label"
-msgid "gmnDispositionRationale is functional"
-msgstr "gmnDispositionRationale 具有函数性"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingLevelFunctionality|rdfs:label"
-msgid "gmnRingLevel is functional"
-msgstr "gmnRingLevel 具有函数性"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnSpokenLabelFunctionality|rdfs:label"
-msgid "gmnSpokenLabel is functional"
-msgstr "gmnSpokenLabel 具有函数性"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnSymbolDispositionFunctionality|rdfs:label"
-msgid "gmnSymbolDisposition is functional"
-msgstr "gmnSymbolDisposition 具有函数性"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnSecurityRingFunctionality|rdfs:label"
-msgid "gmnSecurityRing is functional"
-msgstr "gmnSecurityRing 具有函数性"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/linearRegex|rdfs:label"
-msgid "linear regex version one"
-msgstr "线性正则表达式版本一"
-
 msgctxt "https://blackcatinformatics.ca/gmeow/GmnSigilRole|skos:definition"
 msgid "A record-initial sigil role of GMN: the typed role a leading sigil assigns to the record it opens — claim, evidence, standpoint, process, proof, defeater, modal, math, lang-AST, or logic. A sigil role names its concrete sigil string through gmeow:gmnSigilGlyph, and it is the disambiguation scope gmeow:gmnSigilScope points at when a glyph is reused across planes. Sigils are RECORD-INITIAL ONLY: a sigil character appearing anywhere but the first position of a record is ordinary content, so a glyph like μ can serve both as the math-record sigil and as an in-record measure symbol without collision."
 msgstr "GMN 的记录首位印记角色：位于开头的印记赋予其所开启记录的类型化角色——断言、证据、立场、过程、证明、击败者、模态、数学、语言 AST 或逻辑。印记角色通过 gmeow:gmnSigilGlyph 指明其具体的印记字符串，并且是 gmeow:gmnSigilScope 在字形跨平面复用时所指向的消歧作用域。印记仅在记录首位有效：出现在记录首位以外任何位置的印记字符都是普通内容，因此像 μ 这样的字形既可作数学记录的印记，也可作记录内部的度量符号，而不会冲突。"
@@ -7900,10 +7744,6 @@ msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryEntryTerm|skos:defini
 msgid "The full GMEOW term (a class, property, or individual IRI) one dictionary entry aliases. Functional: exactly one term per entry. Domain gmeow:GmnDictionaryEntry, range any GMEOW term (stated in prose, deliberately unconstrained — the dictionary aliases across the whole vocabulary, not one rdf:type)."
 msgstr "某字典条目所别名的完整 GMEOW 术语（类、属性或个体的 IRI）。函数式：每个条目恰有一个术语。定义域为 gmeow:GmnDictionaryEntry，值域为任何 GMEOW 术语（以行文陈述，有意不加约束——字典对整个词表进行别名，而非仅针对某一个 rdf:type）。"
 
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryEntryAlias|skos:definition"
-msgid "The compact alias string a dictionary entry mints for its aliased term — the token a conforming GMN-1 writer emits in place of the full IRI. Functional: exactly one alias per entry. Domain gmeow:GmnDictionaryEntry, range xsd:string or xsd:token. Injective within one dictionary: two entries of the same gmeow:GmnDictionary never share an alias for two different terms (lang:GmnDictionaryAliasInjectivityShape)."
-msgstr "字典条目为其被别名术语所创建的紧凑别名字符串——合规的 GMN-1 写入器用以代替完整 IRI 而输出的词元。函数式：每个条目恰有一个别名。定义域为 gmeow:GmnDictionaryEntry，值域为 xsd:string 或 xsd:token。在一个字典内单射：同一 gmeow:GmnDictionary 的两个条目绝不为两个不同术语共享别名（lang:GmnDictionaryAliasInjectivityShape）。"
-
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphTableVersion|skos:definition"
 msgid "The glyph-table version an envelope or codebook was serialized against — the coordinate of the projected glyph/codepoint table (the gmeow:gmnGlyph / gmeow:gmnCodepoints projection state). Domain gmeow:GmnEnvelope or gmeow:GmnCodebook, range a string literal (stated in prose)."
 msgstr "信封或码本被序列化时所依据的字形表版本——所投影的字形/码点表的坐标（gmeow:gmnGlyph / gmeow:gmnCodepoints 的投影状态）。定义域为 gmeow:GmnEnvelope 或 gmeow:GmnCodebook，值域为字符串字面量（以行文陈述）。"
@@ -7987,14 +7827,6 @@ msgstr "将 gmeow:GmnRejectedCandidate 关联到其触发的、带类型的 lang
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteTerm|skos:definition"
 msgid "The version-STABLE GMEOW term (the operator's lang:denotationTarget — a class, property, or individual IRI) one migration rewrite re-surfaces. Functional: exactly one term per rewrite. Domain gmeow:GmnMigrationRewrite, range any GMEOW term (stated in prose, deliberately unconstrained — an operator may denote a logic, math, or core term). The term is the identity anchor the executor matches a source occurrence against, precisely because the term survives the migration even when its glyph or precedence does not."
 msgstr "一次迁移重写所重新呈现的、跨版本稳定的 GMEOW 术语（该算符的 lang:denotationTarget——类、属性或个体的 IRI）。函数性：每次重写恰有一个术语。定义域为 gmeow:GmnMigrationRewrite，值域为任意 GMEOW 术语（行文中说明，有意不加约束——算符可指称 logic、math 或 core 术语）。该术语是执行器用来匹配源出现的身份锚点，正因为即使其字形或优先级不能留存，术语本身也能在迁移中留存。"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteFromGlyph|skos:definition"
-msgid "The source-major glyph spelling of the operator a migration rewrite re-surfaces — the token the executor finds in the stored source-version GMN document. Functional: exactly one source glyph per rewrite. Domain gmeow:GmnMigrationRewrite, range xsd:string or xsd:token. A rewrite is a glyph RENAME exactly when this differs from gmeow:gmnRewriteToGlyph."
-msgstr "一次迁移重写所重新呈现的算符在源主版本中的字形写法——执行器在已存储的源版本 GMN 文档中查找的词元。函数性：每次重写恰有一个源字形。定义域为 gmeow:GmnMigrationRewrite，值域为 xsd:string 或 xsd:token。当且仅当该值不同于 gmeow:gmnRewriteToGlyph 时，重写才是字形重命名。"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteToGlyph|skos:definition"
-msgid "The target-major glyph spelling of the operator a migration rewrite re-surfaces — the token the executor writes in place of gmeow:gmnRewriteFromGlyph when re-emitting the document at the target version. Functional: exactly one target glyph per rewrite. Domain gmeow:GmnMigrationRewrite, range xsd:string or xsd:token. A rewrite is a glyph RENAME exactly when this differs from gmeow:gmnRewriteFromGlyph."
-msgstr "一次迁移重写所重新呈现的算符在目标主版本中的字形写法——执行器在目标版本重新输出文档时，用以取代 gmeow:gmnRewriteFromGlyph 的词元。函数性：每次重写恰有一个目标字形。定义域为 gmeow:GmnMigrationRewrite，值域为 xsd:string 或 xsd:token。当且仅当该值不同于 gmeow:gmnRewriteFromGlyph 时，重写才是字形重命名。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteFromPrecedence|skos:definition"
 msgid "The source-major binding strength (gmeow:gmnPrecedence value) of the operator a migration rewrite re-surfaces. Functional (at most one) per rewrite; omitted when the operator's binding strength is unchanged and only its glyph is renamed. Domain gmeow:GmnMigrationRewrite, range xsd:integer. A rewrite is a precedence CHANGE exactly when this is present and differs from gmeow:gmnRewriteToPrecedence; carried alongside the glyph legs so one rewrite record captures the operator's whole cross-version surface delta."
@@ -8335,10 +8167,6 @@ msgstr "对同一个 GMN-1 字形签名的类型化表层视图：一条保持�
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewOf|skos:definition"
 msgid "Relates a gmeow:GmnNotationView to the GMN notation whose one glyph signature it presents. Domain gmeow:GmnNotationView, range lang:SignSystem — in the shipped dialect always gmeow:gmnModelNotation (stated in prose). Every view of one notation names the SAME sign system through this edge; that shared apex is exactly what makes two views' legs a naturality square rather than two unrelated surfaces."
 msgstr "将 gmeow:GmnNotationView 关联到其所呈现唯一字形签名所属的 GMN 记法。定义域为 gmeow:GmnNotationView，值域为 lang:SignSystem——在已发布的方言中始终是 gmeow:gmnModelNotation（行文中说明）。同一记法的所有视图都通过这条边命名同一个符号系统；正是这个共同顶点，使两个视图的分支构成自然性方块，而不是两个互不相干的表层。"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewSurface|skos:definition"
-msgid "The stable surface name a gmeow:GmnNotationView projects into — the machine key that binds the ontology view to its crate-side realization (\"codec\", \"ebnf\", \"abnf\", \"gbnf\", \"lark\", \"verbalizer\", \"token-metric\"). Domain gmeow:GmnNotationView, range xsd:string or xsd:token. Functional: one surface per view. The executable coherence gate iterates exactly these surface names, so a view named here without a landed surface is a declared-but-unpopulated leg, never a silent gap."
-msgstr "gmeow:GmnNotationView 所投影到的稳定表层名称——把本体视图绑定到其 crate 侧实现的机器键（“codec”、“ebnf”、“abnf”、“gbnf”、“lark”、“verbalizer”、“token-metric”）。定义域为 gmeow:GmnNotationView，值域为 xsd:string 或 xsd:token。函数性的：每个视图一个表层。可执行的一致性闸门恰好遍历这些表层名称，因此在此命名而尚无已落地表层的视图，是已声明但未填充的分支，绝非静默缺口。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCoheresView|skos:definition"
 msgid "Relates the cross-surface coherence correspondence (gmeow:gmnCorrNotationCoherence, a logic:Correspondence) to a gmeow:GmnNotationView whose leg it binds into the naturality square. Domain logic:Correspondence, range gmeow:GmnNotationView (stated in prose), multi-valued. Only the tree-producing legs (codec, ebnf, abnf, gbnf, lark) — the views that parse back to one canonical RuleExpr — are bound; a non-tree view (the NL verbalizer, the token-metric measurement) is a genuine view of the same signature but carries its own crossing's preservation on its own logic:Correspondence when it lands, never this RuleExpr-tree coherence."

@@ -520,70 +520,6 @@ msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedLimitResult|http://ww
 msgid "The failure raised when a math:LimitResult does not name its math:limitOutcome, or carries a math:limitResultValue that disagrees with the declared outcome — a finite (non-pole) value is expected for math:convergesFinitely, math:PositiveInfinity for math:divergesToPositiveInfinity, math:NegativeInfinity for math:divergesToNegativeInfinity, and NO value for math:divergesWithoutLimit. A structured limit result must say which of convergence or the three modes of divergence it is, and its value must agree with that outcome; anything else is ill-formed."
 msgstr "L'échec levé lorsqu'une math:LimitResult ne nomme pas son math:limitOutcome, ou porte une math:limitResultValue qui contredit l'issue déclarée — une valeur finie (non-pôle) est attendue pour math:convergesFinitely, math:PositiveInfinity pour math:divergesToPositiveInfinity, math:NegativeInfinity pour math:divergesToNegativeInfinity, et AUCUNE valeur pour math:divergesWithoutLimit. Un résultat de limite structuré doit dire lequel, de la convergence ou des trois modes de divergence, il est, et sa valeur doit s'accorder avec cette issue ; tout le reste est mal formé."
 
-msgctxt "https://blackcatinformatics.ca/math/Interval|rdfs:label"
-msgid "Interval"
-msgstr "Intervalle"
-
-msgctxt "https://blackcatinformatics.ca/math/Interval|skos:definition"
-msgid "An ordered real interval: the intensional set { x ∈ ℝ̄ | lower ⋚ x ⋚ upper } of the points of the extended real line between two ordered endpoints. It names BOTH its endpoints — the lower through math:lowerEndpoint and the upper through math:upperEndpoint — and BOTH its endpoint inclusions — whether each end is included (a closed, square-bracket end) or excluded (an open, round-bracket end) — through math:lowerInclusion and math:upperInclusion. A bounded end names a finite numeric literal; an unbounded end names a pole (math:PositiveInfinity or math:NegativeInfinity) as its endpoint, and such an infinite end is always open (∞ is a limit point of ℝ̄, never a member). The inclusion is NEVER silently omitted: [0, 1) is the half-open unit interval and (0, 1) is the open one, and which is meant is data, not convention — an interval missing an endpoint or an inclusion is ill-formed (math:UnderspecifiedInterval). It is NOT the statistics math:ConfidenceInterval, which is a frequentist estimator carrying a coverage level and a point estimate, not an ordered subset of the line; a math:Interval is the pure order-theoretic set, the external anchor being the OpenMath interval1 content dictionary."
-msgstr "Un intervalle réel ordonné : l'ensemble intensionnel { x ∈ ℝ̄ | lower ⋚ x ⋚ upper } des points de la droite réelle achevée compris entre deux extrémités ordonnées. Il nomme SES DEUX extrémités — l'inférieure via math:lowerEndpoint et la supérieure via math:upperEndpoint — et SES DEUX inclusions d'extrémité — selon que chaque bout est inclus (une extrémité fermée, crochet droit) ou exclu (une extrémité ouverte, parenthèse ronde) — via math:lowerInclusion et math:upperInclusion. Un bout borné nomme un littéral numérique fini ; un bout non borné nomme un pôle (math:PositiveInfinity ou math:NegativeInfinity) comme extrémité, et un tel bout infini est toujours ouvert (∞ est un point limite de ℝ̄, jamais un membre). L'inclusion n'est JAMAIS omise en silence : [0, 1) est l'intervalle unité semi-ouvert et (0, 1) est l'ouvert, et lequel est visé est une donnée, non une convention — un intervalle auquel manque une extrémité ou une inclusion est mal formé (math:UnderspecifiedInterval). Ce n'est PAS le math:ConfidenceInterval des statistiques, qui est un estimateur fréquentiste portant un niveau de couverture et une estimation ponctuelle, non un sous-ensemble ordonné de la droite ; un math:Interval est l'ensemble purement ordinal, l'ancre externe étant le dictionnaire de contenu OpenMath interval1."
-
-msgctxt "https://blackcatinformatics.ca/math/EndpointInclusion|rdfs:label"
-msgid "Endpoint Inclusion"
-msgstr "Inclusion d'extrémité"
-
-msgctxt "https://blackcatinformatics.ca/math/EndpointInclusion|skos:definition"
-msgid "Whether an endpoint of a math:Interval is included in or excluded from the interval, carried by each end through math:lowerInclusion and math:upperInclusion: one of math:closedEndpoint (the endpoint is a member — the square bracket of [a, …) or (…, b]) or math:openEndpoint (the endpoint is excluded — the round bracket of (a, …) or (…, b)). The inclusion is what distinguishes [0, 1] from [0, 1) from (0, 1), and is required on both ends of every math:Interval."
-msgstr "Le fait qu'une extrémité d'un math:Interval soit incluse dans l'intervalle ou en soit exclue, porté par chaque bout via math:lowerInclusion et math:upperInclusion : l'une de math:closedEndpoint (l'extrémité est un membre — le crochet droit de [a, …) ou (…, b]) ou math:openEndpoint (l'extrémité est exclue — la parenthèse ronde de (a, …) ou (…, b)). L'inclusion est ce qui distingue [0, 1] de [0, 1) de (0, 1), et elle est requise sur les deux bouts de tout math:Interval."
-
-msgctxt "https://blackcatinformatics.ca/math/closedEndpoint|rdfs:label"
-msgid "closed (included)"
-msgstr "fermée (incluse)"
-
-msgctxt "https://blackcatinformatics.ca/math/closedEndpoint|skos:definition"
-msgid "A closed endpoint: the endpoint is a member of the interval — the square bracket of [a, …) or (…, b]. The case where lower ≤ x (or x ≤ upper) admits equality; only a finite endpoint can be closed, since an infinite pole is never a member of ℝ̄."
-msgstr "Une extrémité fermée : l'extrémité est un membre de l'intervalle — le crochet droit de [a, …) ou (…, b]. Le cas où lower ≤ x (ou x ≤ upper) admet l'égalité ; seule une extrémité finie peut être fermée, car un pôle infini n'est jamais un membre de ℝ̄."
-
-msgctxt "https://blackcatinformatics.ca/math/openEndpoint|rdfs:label"
-msgid "open (excluded)"
-msgstr "ouverte (exclue)"
-
-msgctxt "https://blackcatinformatics.ca/math/openEndpoint|skos:definition"
-msgid "An open endpoint: the endpoint is excluded from the interval — the round bracket of (a, …) or (…, b). The case where lower < x (or x < upper) is strict. An unbounded end at a pole (math:PositiveInfinity or math:NegativeInfinity) is always open, because the pole is a limit point of the extended real line, never a member."
-msgstr "Une extrémité ouverte : l'extrémité est exclue de l'intervalle — la parenthèse ronde de (a, …) ou (…, b). Le cas où lower < x (ou x < upper) est strict. Un bout non borné à un pôle (math:PositiveInfinity ou math:NegativeInfinity) est toujours ouvert, car le pôle est un point limite de la droite réelle achevée, jamais un membre."
-
-msgctxt "https://blackcatinformatics.ca/math/lowerEndpoint|rdfs:label"
-msgid "lower endpoint"
-msgstr "extrémité inférieure"
-
-msgctxt "https://blackcatinformatics.ca/math/lowerEndpoint|skos:definition"
-msgid "The lower endpoint of a math:Interval — the left end of { x ∈ ℝ̄ | lower ⋚ x ⋚ upper }. Domain math:Interval, range a finite numeric literal (a bounded lower end) or the pole math:NegativeInfinity (an unbounded-below end) (stated in prose). Like math:totalMass and math:extendedRealValue, it is an rdf:Property, not an OWL ObjectProperty or OWL DatatypeProperty, precisely because its range spans both a datatype literal (the finite endpoint) and an individual (a pole): neither DL property kind admits both, so the honest RDF supertype carries the extended-real range without a DL contradiction. Every math:Interval names exactly one; an interval without it is ill-formed (math:UnderspecifiedInterval)."
-msgstr "L'extrémité inférieure d'un math:Interval — le bout gauche de { x ∈ ℝ̄ | lower ⋚ x ⋚ upper }. Domaine math:Interval, portée un littéral numérique fini (un bout inférieur borné) ou le pôle math:NegativeInfinity (un bout non borné inférieurement) (précisé en prose). Comme math:totalMass et math:extendedRealValue, c'est une rdf:Property, non une OWL ObjectProperty ni une OWL DatatypeProperty, précisément parce que sa portée couvre à la fois un littéral de type de données (l'extrémité finie) et un individu (un pôle) : aucune des deux sortes de propriété DL n'admet les deux, de sorte que l'honnête surtype RDF porte la portée réelle étendue sans contradiction DL. Chaque math:Interval en nomme exactement une ; un intervalle sans elle est mal formé (math:UnderspecifiedInterval)."
-
-msgctxt "https://blackcatinformatics.ca/math/upperEndpoint|rdfs:label"
-msgid "upper endpoint"
-msgstr "extrémité supérieure"
-
-msgctxt "https://blackcatinformatics.ca/math/upperEndpoint|skos:definition"
-msgid "The upper endpoint of a math:Interval — the right end of { x ∈ ℝ̄ | lower ⋚ x ⋚ upper }. Domain math:Interval, range a finite numeric literal (a bounded upper end) or the pole math:PositiveInfinity (an unbounded-above end) (stated in prose). Like math:totalMass and math:extendedRealValue, it is an rdf:Property, not an OWL ObjectProperty or OWL DatatypeProperty, precisely because its range spans both a datatype literal (the finite endpoint) and an individual (a pole): neither DL property kind admits both, so the honest RDF supertype carries the extended-real range without a DL contradiction. Every math:Interval names exactly one; an interval without it is ill-formed (math:UnderspecifiedInterval)."
-msgstr "L'extrémité supérieure d'un math:Interval — le bout droit de { x ∈ ℝ̄ | lower ⋚ x ⋚ upper }. Domaine math:Interval, portée un littéral numérique fini (un bout supérieur borné) ou le pôle math:PositiveInfinity (un bout non borné supérieurement) (précisé en prose). Comme math:totalMass et math:extendedRealValue, c'est une rdf:Property, non une OWL ObjectProperty ni une OWL DatatypeProperty, précisément parce que sa portée couvre à la fois un littéral de type de données (l'extrémité finie) et un individu (un pôle) : aucune des deux sortes de propriété DL n'admet les deux, de sorte que l'honnête surtype RDF porte la portée réelle étendue sans contradiction DL. Chaque math:Interval en nomme exactement une ; un intervalle sans elle est mal formé (math:UnderspecifiedInterval)."
-
-msgctxt "https://blackcatinformatics.ca/math/lowerInclusion|rdfs:label"
-msgid "lower inclusion"
-msgstr "inclusion inférieure"
-
-msgctxt "https://blackcatinformatics.ca/math/lowerInclusion|skos:definition"
-msgid "Relates a math:Interval to the math:EndpointInclusion of its lower end — math:closedEndpoint (the lower endpoint is a member, the square bracket of [a, …) or math:openEndpoint (the lower endpoint is excluded, the round bracket of (a, …). Domain math:Interval, range math:EndpointInclusion (stated in prose). The lower inclusion is required and never silently omitted; an interval without it is ill-formed (math:UnderspecifiedInterval)."
-msgstr "Relie un math:Interval à la math:EndpointInclusion de son bout inférieur — math:closedEndpoint (l'extrémité inférieure est un membre, le crochet droit de [a, …) ou math:openEndpoint (l'extrémité inférieure est exclue, la parenthèse ronde de (a, …). Domaine math:Interval, portée math:EndpointInclusion (précisé en prose). L'inclusion inférieure est requise et jamais omise en silence ; un intervalle sans elle est mal formé (math:UnderspecifiedInterval)."
-
-msgctxt "https://blackcatinformatics.ca/math/upperInclusion|rdfs:label"
-msgid "upper inclusion"
-msgstr "inclusion supérieure"
-
-msgctxt "https://blackcatinformatics.ca/math/upperInclusion|skos:definition"
-msgid "Relates a math:Interval to the math:EndpointInclusion of its upper end — math:closedEndpoint (the upper endpoint is a member, the square bracket of …, b]) or math:openEndpoint (the upper endpoint is excluded, the round bracket of …, b). Domain math:Interval, range math:EndpointInclusion (stated in prose). The upper inclusion is required and never silently omitted; an interval without it is ill-formed (math:UnderspecifiedInterval)."
-msgstr "Relie un math:Interval à la math:EndpointInclusion de son bout supérieur — math:closedEndpoint (l'extrémité supérieure est un membre, le crochet droit de …, b]) ou math:openEndpoint (l'extrémité supérieure est exclue, la parenthèse ronde de …, b). Domaine math:Interval, portée math:EndpointInclusion (précisé en prose). L'inclusion supérieure est requise et jamais omise en silence ; un intervalle sans elle est mal formé (math:UnderspecifiedInterval)."
-
 msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedInterval|rdfs:label"
 msgid "Underspecified Interval"
 msgstr "Intervalle sous-spécifié"
@@ -1209,22 +1145,6 @@ msgstr "négation"
 msgctxt "https://blackcatinformatics.ca/math/Negation|skos:definition"
 msgid "The unary additive-inverse operator (−x): the single-operand negation that flips a value's sign, so a term like x⁻ᵖ is math:Exponentiation applied to x and math:Negation applied to p. Distinct from binary math:Subtraction (which takes two operands); −x is math:Negation(x). Signature ℝ̄ → ℝ̄ over the signed extended real line: it carries the two poles, mapping math:PositiveInfinity to math:NegativeInfinity and back, so −(+∞) = −∞ is stated rather than undefined. OpenMath arith1 unary_minus."
 msgstr "L'opérateur unaire d'inverse additif (−x) : la négation à opérande unique qui inverse le signe d'une valeur, de sorte qu'un terme comme x⁻ᵖ est math:Exponentiation appliqué à x et math:Negation appliqué à p. Distinct de la math:Subtraction binaire (qui prend deux opérandes) ; −x est math:Negation(x). Signature ℝ̄ → ℝ̄ sur la droite réelle achevée signée : elle porte les deux pôles, envoyant math:PositiveInfinity sur math:NegativeInfinity et inversement, de sorte que −(+∞) = −∞ est énoncé plutôt qu'indéfini. OpenMath arith1 unary_minus."
-
-msgctxt "https://blackcatinformatics.ca/math/operatorDomain|rdfs:label"
-msgid "operator domain"
-msgstr "domaine de l'opérateur"
-
-msgctxt "https://blackcatinformatics.ca/math/operatorDomain|skos:definition"
-msgid "The number system an operator's operands are drawn from — the source of its signature. Domain math:ArithmeticOperation, range math:NumberSystem (stated in prose). Every math:ArithmeticOperation names exactly one; an operator without its domain is unframed (math:UnframedOperator). Distinct from math:domain (a function's or relation's source set): math:operatorDomain frames the operator symbol itself, over the number-system tower ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ (and the signed extended real line ℝ̄)."
-msgstr "Le système de nombres d'où sont tirés les opérandes d'un opérateur — la source de sa signature. Domaine math:ArithmeticOperation, image math:NumberSystem (énoncé en prose). Chaque math:ArithmeticOperation en nomme exactement un ; un opérateur sans son domaine est non cadré (math:UnframedOperator). Distinct de math:domain (l'ensemble source d'une fonction ou d'une relation) : math:operatorDomain cadre le symbole d'opérateur lui-même, sur la tour des systèmes de nombres ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ (et la droite réelle achevée signée ℝ̄)."
-
-msgctxt "https://blackcatinformatics.ca/math/operatorCodomain|rdfs:label"
-msgid "operator codomain"
-msgstr "codomaine de l'opérateur"
-
-msgctxt "https://blackcatinformatics.ca/math/operatorCodomain|skos:definition"
-msgid "The number system an operator's result lies in — the target of its signature. Domain math:ArithmeticOperation, range math:NumberSystem (stated in prose). Every math:ArithmeticOperation names exactly one; an operator without its codomain is unframed (math:UnframedOperator). The declared target may be wider than the operator's domain — a real even root or a real logarithm lands in ℂ, so math:Root and math:Logarithm frame math:realNumbers → math:complexNumbers honestly rather than pretending the result stays real."
-msgstr "Le système de nombres où se trouve le résultat d'un opérateur — la cible de sa signature. Domaine math:ArithmeticOperation, image math:NumberSystem (énoncé en prose). Chaque math:ArithmeticOperation en nomme exactement un ; un opérateur sans son codomaine est non cadré (math:UnframedOperator). La cible déclarée peut être plus large que le domaine de l'opérateur — une racine réelle d'ordre pair ou un logarithme réel aboutit dans ℂ, si bien que math:Root et math:Logarithm cadrent math:realNumbers → math:complexNumbers honnêtement plutôt que de prétendre que le résultat reste réel."
 
 msgctxt "https://blackcatinformatics.ca/math/UnframedOperator|rdfs:label"
 msgid "Unframed Operator"
@@ -2226,38 +2146,6 @@ msgctxt "https://blackcatinformatics.ca/math/VectorUnbinding|skos:definition"
 msgid "A vector-symbolic operation approximately or exactly recovering one bound factor when supplied with the other and a declared binding law. Unlike math:VectorBundling, it inverts math:VectorBinding rather than superposing, and its recovery is approximate unless an exact algebra is declared, never lossless by default."
 msgstr "Une opération vectorielle-symbolique qui récupère approximativement ou exactement un facteur lié lorsque l’autre facteur et une loi de liaison déclarée sont fournis. Contrairement à math:VectorBundling, elle inverse math:VectorBinding au lieu de superposer ; sa récupération est approximative sauf si une algèbre exacte est déclarée, et jamais sans perte par défaut."
 
-msgctxt "https://blackcatinformatics.ca/math/QuadraticSpace|rdfs:label"
-msgid "Quadratic Space"
-msgstr "Espace quadratique"
-
-msgctxt "https://blackcatinformatics.ca/math/QuadraticSpace|skos:definition"
-msgid "A vector space equipped with a declared quadratic form, including its scalar field and degeneracy properties. It is not a bare vector space without that form."
-msgstr "Un espace vectoriel muni d'une forme quadratique déclarée, avec son corps scalaire et ses propriétés de dégénérescence. Ce n’est pas un espace vectoriel nu dépourvu de cette forme."
-
-msgctxt "https://blackcatinformatics.ca/math/QuadraticForm|rdfs:label"
-msgid "Quadratic Form"
-msgstr "Forme quadratique"
-
-msgctxt "https://blackcatinformatics.ca/math/QuadraticForm|skos:definition"
-msgid "A scalar-valued function Q on a vector space over a field satisfying Q(a v) = a² Q(v), whose unscaled polar form b_Q(u,v) = Q(u+v) − Q(u) − Q(v) is required to be bilinear in every characteristic. When the scalar characteristic is not two, the associated symmetric bilinear form is B = b_Q/2 and Q(v) = B(v,v); in characteristic two, b_Q generally does not determine Q. The quadratic form is not its associated bilinear form."
-msgstr "Une fonction Q à valeurs scalaires sur un espace vectoriel sur un corps, satisfaisant Q(a v) = a² Q(v), dont la forme polaire non normalisée b_Q(u,v) = Q(u+v) − Q(u) − Q(v) doit être bilinéaire en toute caractéristique. Lorsque la caractéristique du corps scalaire est différente de deux, la forme bilinéaire symétrique associée est B = b_Q/2 et Q(v) = B(v,v) ; en caractéristique deux, b_Q ne détermine généralement pas Q. La forme quadratique n’est pas sa forme bilinéaire associée."
-
-msgctxt "https://blackcatinformatics.ca/math/GradedAlgebra|rdfs:label"
-msgid "Graded Algebra"
-msgstr "Algèbre graduée"
-
-msgctxt "https://blackcatinformatics.ca/math/GradedAlgebra|skos:definition"
-msgid "An algebra decomposed into grade-indexed components whose multiplication respects the declared grading law. It is not an arbitrary direct-sum decomposition: multiplication must respect grades."
-msgstr "Une algèbre décomposée en composantes indexées par le degré dont la multiplication respecte la loi de graduation. Ce n’est pas une décomposition en somme directe arbitraire : la multiplication doit respecter les degrés."
-
-msgctxt "https://blackcatinformatics.ca/math/Grading|rdfs:label"
-msgid "Grading"
-msgstr "Graduation"
-
-msgctxt "https://blackcatinformatics.ca/math/Grading|skos:definition"
-msgid "A decomposition of an algebra or module into indexed homogeneous components together with the law governing how operations combine their grades. It is not a mere partition or labeling of elements."
-msgstr "Une décomposition d'une algèbre ou d'un module en composantes homogènes indexées, avec la loi combinant les degrés. Ce n’est pas une simple partition ou un simple étiquetage des éléments."
-
 msgctxt "https://blackcatinformatics.ca/math/ExteriorAlgebra|rdfs:label"
 msgid "Exterior Algebra"
 msgstr "Algèbre extérieure"
@@ -2274,14 +2162,6 @@ msgctxt "https://blackcatinformatics.ca/math/CliffordAlgebra|skos:definition"
 msgid "The unital associative algebra generated by a quadratic space (V, Q) under the relation v² = Q(v); its field, signature, basis, grading, and product convention must be explicit. When Q = 0, it is canonically isomorphic to the exterior algebra in every characteristic. For nonzero Q, its defining relation retains the quadratic-form contribution."
 msgstr "L’algèbre associative unitaire engendrée par un espace quadratique (V, Q) sous la relation v² = Q(v) ; son corps scalaire, sa signature, sa base, sa graduation et sa convention de produit doivent être explicites. Lorsque Q = 0, elle est canoniquement isomorphe à l’algèbre extérieure en toute caractéristique. Pour Q non nulle, sa relation définitoire conserve la contribution de la forme quadratique."
 
-msgctxt "https://blackcatinformatics.ca/math/BasisBlade|rdfs:label"
-msgid "Basis Blade"
-msgstr "Lame de base"
-
-msgctxt "https://blackcatinformatics.ca/math/BasisBlade|skos:definition"
-msgid "A homogeneous basis element formed as an ordered exterior product of distinct basis generators. In a Clifford presentation with an orthogonal generator basis, the corresponding ordered geometric product realizes that homogeneous blade; a raw product of distinct nonorthogonal generators need not be homogeneous. The empty product is the scalar grade-zero blade. It is not an arbitrary multivector or a sum of blades."
-msgstr "Un élément de base homogène formé comme produit extérieur ordonné de générateurs de base distincts. Dans une présentation de Clifford avec une base de générateurs orthogonaux, le produit géométrique ordonné correspondant réalise cette lame homogène ; un produit brut de générateurs distincts non orthogonaux n’est pas nécessairement homogène. Le produit vide est la lame scalaire de degré zéro. Ce n’est ni un multivecteur arbitraire ni une somme de lames."
-
 msgctxt "https://blackcatinformatics.ca/math/CliffordAnticommutationWitness|rdfs:label"
 msgid "Clifford Anticommutation Witness"
 msgstr "Témoin d'anticommutation de Clifford"
@@ -2297,102 +2177,6 @@ msgstr "Multivecteur"
 msgctxt "https://blackcatinformatics.ca/math/Multivector|skos:definition"
 msgid "An element of a Clifford algebra expressed as a sum of homogeneous blade components across one or more grades. It is not necessarily a vector or a grade-one element."
 msgstr "Un élément d'une algèbre de Clifford exprimé comme somme de composantes homogènes d'un ou plusieurs degrés. Ce n’est pas nécessairement un vecteur ou un élément de degré un."
-
-msgctxt "https://blackcatinformatics.ca/math/CliffordProduct|rdfs:label"
-msgid "Clifford Product"
-msgstr "Produit de Clifford"
-
-msgctxt "https://blackcatinformatics.ca/math/CliffordProduct|skos:definition"
-msgid "A bilinear product operation defined within a declared Clifford algebra and governed by its quadratic form."
-msgstr "Une opération de produit bilinéaire définie dans une algèbre de Clifford déclarée et régie par sa forme quadratique."
-
-msgctxt "https://blackcatinformatics.ca/math/GeometricProduct|rdfs:label"
-msgid "Geometric Product"
-msgstr "Produit géométrique"
-
-msgctxt "https://blackcatinformatics.ca/math/GeometricProduct|skos:definition"
-msgid "The associative multiplication in a Clifford algebra, governed by v² = Q(v) for generating vectors v and the declared quadratic form Q. For nonzero Q it retains the quadratic-form contribution; for Q = 0 it agrees canonically with the exterior product in every characteristic."
-msgstr "La multiplication associative dans une algèbre de Clifford, régie par v² = Q(v) pour les vecteurs générateurs v et la forme quadratique déclarée Q. Pour Q non nulle, elle conserve la contribution de la forme quadratique ; pour Q = 0, elle coïncide canoniquement avec le produit extérieur en toute caractéristique."
-
-msgctxt "https://blackcatinformatics.ca/math/ExteriorProduct|rdfs:label"
-msgid "Exterior Product"
-msgstr "Produit extérieur"
-
-msgctxt "https://blackcatinformatics.ca/math/ExteriorProduct|skos:definition"
-msgid "The associative graded-commutative exterior product, conventionally written with a wedge, generated by the alternating relation v ∧ v = 0 for every generating vector v. Alternation is required on generating vectors; the scalar unit satisfies 1 ∧ 1 = 1. For the zero quadratic form Q = 0, it agrees canonically with Clifford multiplication in every characteristic. It is not logical conjunction."
-msgstr "Le produit extérieur associatif et commutatif au sens gradué, conventionnellement noté ∧, engendré par la relation d’alternance v ∧ v = 0 pour tout vecteur générateur v. L’alternance est requise sur les vecteurs générateurs ; l’unité scalaire satisfait 1 ∧ 1 = 1. Pour la forme quadratique nulle Q = 0, il coïncide canoniquement avec la multiplication de Clifford en toute caractéristique. Ce n’est pas la conjonction logique."
-
-msgctxt "https://blackcatinformatics.ca/math/LeftContraction|rdfs:label"
-msgid "Left Contraction"
-msgstr "Contraction à gauche"
-
-msgctxt "https://blackcatinformatics.ca/math/LeftContraction|skos:definition"
-msgid "A generally nonsymmetric product selecting a grade-difference component for homogeneous Clifford inputs under a declared contraction convention. The convention fixes operand order, signs and scalar cases; the product extends bilinearly to mixed-grade inputs."
-msgstr "Un produit généralement non symétrique qui sélectionne une composante de différence des degrés pour des arguments homogènes de Clifford selon une convention de contraction déclarée. La convention fixe l’ordre des opérandes, les signes et les cas scalaires ; le produit s’étend bilinéairement aux arguments de degrés mélangés."
-
-msgctxt "https://blackcatinformatics.ca/math/GradeProjection|rdfs:label"
-msgid "Grade Projection"
-msgstr "Projection de degré"
-
-msgctxt "https://blackcatinformatics.ca/math/GradeProjection|skos:definition"
-msgid "The operation selecting the homogeneous component of a multivector at a declared grade. It is not coordinate selection or extraction of one basis coefficient."
-msgstr "L'opération qui sélectionne la composante homogène d'un multivecteur au degré déclaré. Ce n’est ni une sélection de coordonnées ni l’extraction d’un seul coefficient de base."
-
-msgctxt "https://blackcatinformatics.ca/math/CliffordInvolution|rdfs:label"
-msgid "Clifford Involution"
-msgstr "Involution de Clifford"
-
-msgctxt "https://blackcatinformatics.ca/math/CliffordInvolution|skos:definition"
-msgid "A self-inverse operation on a Clifford algebra, with its action on grades and product order declared. Applying it twice returns the input; the operation may specialize to the identity."
-msgstr "Une opération sur une algèbre de Clifford qui est son propre inverse, dont l’action sur les degrés et sur l’ordre du produit est déclarée. L’appliquer deux fois restitue l’entrée ; l’opération peut se spécialiser en l’identité."
-
-msgctxt "https://blackcatinformatics.ca/math/Reversion|rdfs:label"
-msgid "Clifford Reversion"
-msgstr "Réversion de Clifford"
-
-msgctxt "https://blackcatinformatics.ca/math/Reversion|skos:definition"
-msgid "The Clifford anti-involution that reverses the order of basis generators in every blade. Its grade-dependent signs arise from order reversal."
-msgstr "L’anti-involution de Clifford qui inverse l’ordre des générateurs de base dans chaque lame. Ses signes dépendant du degré proviennent de l’inversion de l’ordre."
-
-msgctxt "https://blackcatinformatics.ca/math/GradeInvolution|rdfs:label"
-msgid "Grade Involution"
-msgstr "Involution de degré"
-
-msgctxt "https://blackcatinformatics.ca/math/GradeInvolution|skos:definition"
-msgid "The Clifford involution that negates odd-grade components and preserves even-grade components."
-msgstr "L’involution de Clifford qui change le signe des composantes de degré impair et préserve celles de degré pair."
-
-msgctxt "https://blackcatinformatics.ca/math/CliffordConjugation|rdfs:label"
-msgid "Clifford Conjugation"
-msgstr "Conjugaison de Clifford"
-
-msgctxt "https://blackcatinformatics.ca/math/CliffordConjugation|skos:definition"
-msgid "The composition of grade involution and reversion in a Clifford algebra. These commuting operations define a self-inverse anti-automorphism."
-msgstr "La composition de l’involution de degré et de la réversion dans une algèbre de Clifford. Ces opérations qui commutent définissent un anti-automorphisme qui est son propre inverse."
-
-msgctxt "https://blackcatinformatics.ca/math/Rotor|rdfs:label"
-msgid "Rotor"
-msgstr "Roteur"
-
-msgctxt "https://blackcatinformatics.ca/math/Rotor|skos:definition"
-msgid "An even invertible multivector whose sandwich action implements an orthogonal transformation under a declared Clifford convention. It is not any even multivector: invertibility and the sandwich action are constitutive."
-msgstr "Un multivecteur pair inversible dont l'action sandwich réalise une transformation orthogonale selon une convention de Clifford déclarée. Ce n’est pas n’importe quel multivecteur pair : l’inversibilité et l’action en sandwich sont constitutives."
-
-msgctxt "https://blackcatinformatics.ca/math/Spinor|rdfs:label"
-msgid "Spinor"
-msgstr "Spineur"
-
-msgctxt "https://blackcatinformatics.ca/math/Spinor|skos:definition"
-msgid "An element of a declared spin representation or spinor module associated with a quadratic space."
-msgstr "Un élément d'une représentation spinorielle déclarée ou d'un module de spineurs déclaré associé à un espace quadratique."
-
-msgctxt "https://blackcatinformatics.ca/math/DiracOperator|rdfs:label"
-msgid "Dirac Operator"
-msgstr "Opérateur de Dirac"
-
-msgctxt "https://blackcatinformatics.ca/math/DiracOperator|skos:definition"
-msgid "A first-order differential operator built from Clifford multiplication and a compatible connection on a spinor bundle."
-msgstr "Un opérateur différentiel du premier ordre construit par multiplication de Clifford et connexion compatible sur un fibré de spineurs."
 
 msgctxt "https://blackcatinformatics.ca/math/DirectSumDecomposition|rdfs:label"
 msgid "Direct-Sum Decomposition"
@@ -2562,22 +2346,6 @@ msgctxt "https://blackcatinformatics.ca/math/hasQuadraticForm|skos:definition"
 msgid "Relates a quadratic space or Clifford algebra to the quadratic form governing its metric relation."
 msgstr "Relie un espace quadratique ou une algèbre de Clifford à sa forme quadratique."
 
-msgctxt "https://blackcatinformatics.ca/math/scalarField|rdfs:label"
-msgid "field of scalars"
-msgstr "corps des scalaires"
-
-msgctxt "https://blackcatinformatics.ca/math/scalarField|skos:definition"
-msgid "Relates a vector space, quadratic space, module, or algebra to the explicitly declared field of scalars over which its operations are interpreted."
-msgstr "Relie un espace, module ou algèbre au corps de scalaires déclaré pour ses opérations."
-
-msgctxt "https://blackcatinformatics.ca/math/hasGrading|rdfs:label"
-msgid "has grading"
-msgstr "a pour graduation"
-
-msgctxt "https://blackcatinformatics.ca/math/hasGrading|skos:definition"
-msgid "Relates a graded algebra or module to the explicit grading that decomposes it into homogeneous components."
-msgstr "Relie une algèbre ou un module gradué à sa décomposition en composantes homogènes."
-
 msgctxt "https://blackcatinformatics.ca/math/cliffordInvolution|rdfs:label"
 msgid "Clifford involution"
 msgstr "involution de Clifford"
@@ -2585,14 +2353,6 @@ msgstr "involution de Clifford"
 msgctxt "https://blackcatinformatics.ca/math/cliffordInvolution|skos:definition"
 msgid "Relates a Clifford algebra to a supported involution such as reversion, grade involution, or Clifford conjugation."
 msgstr "Relie une algèbre de Clifford à une involution telle que réversion, involution de degré ou conjugaison."
-
-msgctxt "https://blackcatinformatics.ca/math/hasBasisBlade|rdfs:label"
-msgid "has basis blade"
-msgstr "a pour lame de base"
-
-msgctxt "https://blackcatinformatics.ca/math/hasBasisBlade|skos:definition"
-msgid "Relates a Clifford algebra to one of the homogeneous basis blades induced by its ordered generator basis."
-msgstr "Relie une algèbre de Clifford à l’une des lames de base homogènes induites par sa base ordonnée de générateurs."
 
 msgctxt "https://blackcatinformatics.ca/math/hasAnticommutationWitness|rdfs:label"
 msgid "has anticommutation witness"
@@ -2617,38 +2377,6 @@ msgstr "générateur droit"
 msgctxt "https://blackcatinformatics.ca/math/rightGenerator|skos:definition"
 msgid "Relates a Clifford anticommutation witness to the distinct generator occurring on the right in its forward product."
 msgstr "Relie un témoin au générateur distinct placé à droite."
-
-msgctxt "https://blackcatinformatics.ca/math/bladeGrade|rdfs:label"
-msgid "blade grade"
-msgstr "degré de la lame"
-
-msgctxt "https://blackcatinformatics.ca/math/bladeGrade|skos:definition"
-msgid "The non-negative integer grade of a homogeneous basis blade."
-msgstr "Le degré entier non négatif d'une lame de base homogène."
-
-msgctxt "https://blackcatinformatics.ca/math/generatorIndex|rdfs:label"
-msgid "generator index"
-msgstr "indice du générateur"
-
-msgctxt "https://blackcatinformatics.ca/math/generatorIndex|skos:definition"
-msgid "The positive integer position of a Clifford generator in the algebra's declared ordered basis."
-msgstr "La position entière positive d’un générateur de Clifford dans la base ordonnée déclarée de l’algèbre."
-
-msgctxt "https://blackcatinformatics.ca/math/generatorSquare|rdfs:label"
-msgid "generator square"
-msgstr "carré du générateur"
-
-msgctxt "https://blackcatinformatics.ca/math/generatorSquare|skos:definition"
-msgid "The exact scalar square of a declared Clifford basis generator under the algebra's signature convention."
-msgstr "Le carré scalaire exact d’un générateur déclaré de la base d’une algèbre de Clifford, selon la convention de signature de cette algèbre."
-
-msgctxt "https://blackcatinformatics.ca/math/pseudoscalarSquare|rdfs:label"
-msgid "pseudoscalar square"
-msgstr "carré du pseudo-scalaire"
-
-msgctxt "https://blackcatinformatics.ca/math/pseudoscalarSquare|skos:definition"
-msgid "The exact scalar square of the top-grade pseudoscalar in a declared Clifford algebra and basis convention."
-msgstr "Le carré scalaire exact du pseudo-scalaire de degré maximal dans une algèbre de Clifford déclarée, selon une convention de base déclarée."
 
 msgctxt "https://blackcatinformatics.ca/math/anticommutationVerified|rdfs:label"
 msgid "anticommutation verified"
@@ -2801,30 +2529,6 @@ msgstr "Extension de Clifford incomplète"
 msgctxt "https://blackcatinformatics.ca/math/IncompleteCliffordExtension|skos:definition"
 msgid "The failure raised when a Clifford extension lacks its base algebra, extended algebra, or additional generator."
 msgstr "L'échec levé quand une extension manque son algèbre de base, son algèbre étendue ou son générateur supplémentaire."
-
-msgctxt "https://blackcatinformatics.ca/math/MetricSignature|rdfs:label"
-msgid "Metric Signature"
-msgstr "Signature métrique"
-
-msgctxt "https://blackcatinformatics.ca/math/MetricSignature|skos:definition"
-msgid "The signature (p, q) of a real quadratic space, metric tensor, quadratic form, or Clifford algebra: the counts carried by math:signaturePositive and math:signatureNegative. Structured, not an opaque string — Riemannian is (n, 0), Lorentzian is (1, n−1) or (n−1, 1), and Cl(p,q) uses the same ordered sign counts. For a nondegenerate underlying quadratic space, p + q is its dimension; a real Cl(p,q) has p + q generators and its algebra has carrier dimension 2^(p+q). The pair omits the nullity of a degenerate form and does not by itself establish nondegeneracy. The object is shared rather than re-minted for Clifford semantics."
-msgstr "La signature (p, q) d’un espace quadratique réel, d’un tenseur métrique, d’une forme quadratique ou d’une algèbre de Clifford : les nombres portés par math:signaturePositive et math:signatureNegative. Elle est structurée, et non une chaîne opaque — le cas riemannien est (n, 0), le cas lorentzien est (1, n−1) ou (n−1, 1), et Cl(p,q) utilise les mêmes nombres de signes ordonnés. Pour un espace quadratique sous-jacent non dégénéré, p + q est sa dimension ; un Cl(p,q) réel possède p + q générateurs et son algèbre a un support de dimension 2^(p+q). La paire omet la nullité d’une forme dégénérée et n’établit pas à elle seule la non-dégénérescence. L’objet est partagé plutôt que recréé pour la sémantique de Clifford."
-
-msgctxt "https://blackcatinformatics.ca/math/spaceDimension|rdfs:label"
-msgid "space dimension"
-msgstr "dimension de l'espace"
-
-msgctxt "https://blackcatinformatics.ca/math/spaceDimension|skos:definition"
-msgid "The non-negative integer vector-space dimension of a coordinate space, tangent space, algebra carrier, or other explicitly linear mathematical object — distinct from the physical math:hasDimension (an SI dimension). A chart target and tangent space use it for manifold consistency; a Clifford algebra generated by a finite-dimensional quadratic space of dimension n uses it for the exact 2^n carrier dimension; n = p + q applies here only to the nondegenerate real Cl(p,q) setting."
-msgstr "La dimension vectorielle entière non négative d’un espace de coordonnées, d’un espace tangent, du support d’une algèbre ou d’un autre objet mathématique explicitement linéaire — distincte de la dimension physique math:hasDimension (une dimension du SI). La cible d’une carte et un espace tangent l’emploient pour la cohérence avec la dimension de la variété ; une algèbre de Clifford engendrée par un espace quadratique de dimension finie n l’emploie pour la dimension exacte 2^n de son support ; n = p + q ne s’applique ici qu’au cadre réel non dégénéré Cl(p,q)."
-
-msgctxt "https://blackcatinformatics.ca/math/metricSignature|rdfs:label"
-msgid "metric signature"
-msgstr "signature métrique"
-
-msgctxt "https://blackcatinformatics.ca/math/metricSignature|skos:definition"
-msgid "Relates a math:MetricTensor, math:QuadraticSpace, math:QuadraticForm, or math:CliffordAlgebra to its shared math:MetricSignature (p, q). Range math:MetricSignature (stated in prose). Structured, not an opaque string, so metric and Clifford consumers read the same exact sign convention."
-msgstr "Relie un math:MetricTensor, un math:QuadraticSpace, une math:QuadraticForm ou une math:CliffordAlgebra à sa math:MetricSignature (p, q) partagée. Portée math:MetricSignature (indiquée en prose). Elle est structurée, et non une chaîne opaque, de sorte que les consommateurs métriques et de Clifford lisent exactement la même convention de signe."
 
 msgctxt "https://blackcatinformatics.ca/math/hasBasis|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "has basis"
@@ -3195,7 +2899,6 @@ msgstr "La demande sélectionne un travail ; le ProjectionRecord distinct juge l
 msgctxt "https://blackcatinformatics.ca/math/ProjectionRequest|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:request a math:ProjectionRequest ; math:projectionSource ex:rendering ; math:projectionTargetName \"mathml\" ."
 msgstr "ex:request a math:ProjectionRequest ; math:projectionSource ex:rendering ; math:projectionTargetName \"mathml\" ."
-
 
 msgctxt "https://blackcatinformatics.ca/math/projectionSource|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Relates a ProjectionRecord or ProjectionRequest to its named canonical mathematical source. A request selects the source to lower; the resulting record judges what that lowering preserved. A source distribution's parameterization and an expression's structure remain explicit: an omitted construct belongs in the computed loss record, never in an unrecorded simplification."

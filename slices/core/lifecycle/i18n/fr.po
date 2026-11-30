@@ -12,7 +12,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-
 msgctxt "https://blackcatinformatics.ca/gmeow/EntityExistence|rdfs:label"
 msgid "Entity Existence"
 msgstr "Existence d'entité"
@@ -72,14 +71,6 @@ msgstr "Relie une entité à l'événement qui a mis fin à son existence — la
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/lifecycle|rdfs:comment"
 msgid "Universal time-bounded existence facility: ontic existence-over-time for any gmeow:Entity, distinct from suppression (a display contract). Every entity may carry creation and destruction events, an existence interval, and supersession links. Revised forward, never deleted (Principle 10). Reuses the events module (gmeow:Event + EventType value vocabulary), the temporal module (TimeInterval / TimeScopedRelation / validFrom / validUntil), and the standpoint module (accordingTo / contested claims). Flat-first, reify on demand."
 msgstr "Dispositif universel d'existence bornée dans le temps : l'existence ontique au fil du temps de toute gmeow:Entity, distincte de la suppression (un contrat d'affichage). Chaque entité peut porter des événements de création et de destruction, un intervalle d'existence et des liens de remplacement. Révisé vers l'avant, jamais supprimé (Principe 10). Réutilise le module des événements (gmeow:Event + le vocabulaire de valeurs EventType), le module temporel (TimeInterval / TimeScopedRelation / validFrom / validUntil) et le module de point de vue (accordingTo / assertions contestées). Plat d'abord, réifier à la demande."
-
-msgctxt "https://blackcatinformatics.ca/gmeow/slices/lifecycle|rdfs:label"
-msgid "GMEOW Lifecycle Module"
-msgstr "Module de cycle de vie GMEOW"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/slices/lifecycle|skos:definition"
-msgid "The GMEOW Lifecycle Module — classes, properties, and individuals of the GMEOW super-vocabulary."
-msgstr "Le module de cycle de vie GMEOW — classes, propriétés et individus du super-vocabulaire GMEOW."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/supersededBy|rdfs:label"
 msgid "superseded by"
