@@ -160,3 +160,195 @@ msgstr "SkillProficiency 等级与量表失配约束"
 msgctxt "https://blackcatinformatics.ca/gmeow/SkillProficiencyScaleMismatchConstraint|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A closed-world integrity warning: a gmeow:SkillProficiency's gmeow:skillProficiencyLevel must be read on the gmeow:ProficiencyScale the relator itself names via gmeow:skillProficiencyScale — a level whose gmeow:levelScale differs from the relator's declared scale is a mismatch."
 msgstr "闭世界完整性警告：gmeow:SkillProficiency 的 gmeow:skillProficiencyLevel 必须在该关系体自身经 gmeow:skillProficiencyScale 所命名的 gmeow:ProficiencyScale 上解读——某个等级的 gmeow:levelScale 若不同于关系体所声明的量表，即构成失配。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Credential|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Credential"
+msgstr "资质证书"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Skill|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Skill"
+msgstr "技能"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SkillProficiency|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Skill Proficiency"
+msgstr "技能熟练度"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/credentialFor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "credential for"
+msgstr "资质证书所认证对象"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/credentialIssuer|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "credential issuer"
+msgstr "资质证书颁发方"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dreyfusAdvancedBeginner|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Dreyfus advanced beginner"
+msgstr "德雷福斯高级初学者"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dreyfusCompetent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Dreyfus competent"
+msgstr "德雷福斯胜任者"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dreyfusExpert|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Dreyfus expert"
+msgstr "德雷福斯专家"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dreyfusNovice|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Dreyfus novice"
+msgstr "德雷福斯新手"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dreyfusProficient|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Dreyfus proficient"
+msgstr "德雷福斯精通者"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasOccupation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has occupation"
+msgstr "具有职业"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasSkill|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has skill"
+msgstr "具有技能"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/holdsCredential|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "holds credential"
+msgstr "持有资质证书"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/occupationClassification|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "occupation classification"
+msgstr "职业分类"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scaleDreyfus|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Dreyfus"
+msgstr "德雷福斯模型"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyAgent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "skill proficiency agent"
+msgstr "技能熟练度行为体"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyInterval|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "skill proficiency interval"
+msgstr "技能熟练度区间"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyLevel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "skill proficiency level"
+msgstr "技能熟练度级别"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "skill proficiency of"
+msgstr "技能熟练度所涉技能"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyScale|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "skill proficiency scale"
+msgstr "技能熟练度量表"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/expertise|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Expertise Module"
+msgstr "GMEOW 专业能力模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CredentialAttestationConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Credential attestation constraint"
+msgstr "资质证书证明约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SkillProficiencyOfRequiredConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "SkillProficiency skill requiredness constraint"
+msgstr "SkillProficiency 技能必备性约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SkillProficiencyLevelRequiredConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "SkillProficiency level requiredness constraint"
+msgstr "SkillProficiency 级别必备性约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Credential|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An educational or occupational credential held by an agent — a degree, certification, badge, license, or other attestation of qualification. Its issuer is gmeow:credentialIssuer, its subject matter is gmeow:credentialFor, and its verification is borne by a gmeow:Attestation (Principle 4)."
+msgstr "行为体持有的教育或职业资质证书——学位、认证、徽章、执照或其他资格证明。其颁发方为 gmeow:credentialIssuer，其所认证对象为 gmeow:credentialFor，其核验由 gmeow:Attestation 承载（原则 4）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Skill|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A competency or ability an agent possesses — a knowledge, ability, or expertise that can be applied to perform a task. Occupation-independent; aligned to esco:Skill by reference."
+msgstr "行为体所具备的能力或才能——可用于执行任务的知识、能力或专长。独立于职业；通过引用对齐到 esco:Skill。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SkillProficiency|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A reified, leveled proficiency of an agent in a skill — the gufo:Relator binding {agent} × {skill} × {level on a scale} × {interval}, mirroring languages' gmeow:LanguageProficiency. Mint one per (agent, skill) so per-skill levels coexist; the flat gmeow:hasSkill relation states that an agent has a skill, this relator adds the level and the scale."
+msgstr "行为体在某项技能上具体化的、分级的熟练度——即绑定 {行为体} × {技能} × {量表上的级别} × {区间} 的 gufo:Relator，对应语言模块的 gmeow:LanguageProficiency。每个（行为体，技能）对各建一个，使各技能的级别并存；扁平关系 gmeow:hasSkill 表明行为体具有某技能，此关系体则补充级别和量表。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/credentialFor|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The skill or occupation that a credential certifies. Non-functional — a credential may certify several skills or both a skill and an occupation. The union range (Skill|Occupation) is an EL-safe existential restriction on gmeow:Credential (authored as a logic:someValuesFrom existential over an anonymous logic:unionOf class, projected to the matching OWL restriction), never a direct rdfs:range union, which would violate OWL 2 RL/EL; the pipeline derives the projected sh:or shape from it (Principle 17)."
+msgstr "资质证书所认证的技能或职业。非函数式——一份证书可以认证多项技能，或同时认证一项技能和一种职业。并集值域（Skill|Occupation）是 gmeow:Credential 上的 EL 安全存在限制（以匿名 logic:unionOf 类上的 logic:someValuesFrom 存在量化编写，投影为相应的 OWL 限制），绝不是直接的 rdfs:range 并集，后者会违反 OWL 2 RL/EL；管线由此派生投影的 sh:or 形状（原则 17）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/credentialIssuer|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The organization that issued a credential. Functional per credential: one issuer is constitutive of the credential's identity (a different issuer is a different credential, even for the same subject matter)."
+msgstr "颁发资质证书的组织。每份证书为函数式：唯一的颁发方是证书身份的构成要素（不同的颁发方即不同的证书，即使所认证对象相同）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dreyfusAdvancedBeginner|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The advanced-beginner level of the Dreyfus scale — beginning to recognise recurring situational elements, still leaning on rules but accumulating practical experience."
+msgstr "德雷福斯量表中的高级初学者级别——开始识别反复出现的情境要素，仍依赖规则，但在积累实践经验。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dreyfusCompetent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The competent level of the Dreyfus scale — planning deliberately and selecting among situational elements toward a goal, taking responsibility for outcomes."
+msgstr "德雷福斯量表中的胜任者级别——有意识地规划，并为实现目标而在情境要素中作出取舍，对结果承担责任。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dreyfusExpert|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The expert level of the Dreyfus scale — fluent, intuitive performance in which situation-recognition and response are fused, with deliberation reserved for the genuinely novel."
+msgstr "德雷福斯量表中的专家级别——流畅、直觉式的表现，情境识别与应对融为一体，只在真正新颖的情况下才进行深思。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dreyfusNovice|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The novice level of the Dreyfus scale — rule-bound, context-free application of taught procedures, with little situational judgement."
+msgstr "德雷福斯量表中的新手级别——受规则约束、脱离情境地应用所学程序，几乎没有情境判断。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dreyfusProficient|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The proficient level of the Dreyfus scale — perceiving situations holistically and intuitively, while still deciding the response analytically."
+msgstr "德雷福斯量表中的精通者级别——整体而直觉地感知情境，但仍以分析方式决定应对。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasOccupation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a person to an occupation they hold or have held. Non-functional — a person may have several occupations over time."
+msgstr "将一个人关联到其从事或曾从事的职业。非函数式——一个人在不同时期可以有多种职业。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasSkill|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an agent to a skill it possesses. Non-functional — an agent may have many skills. The leveled, scaled detail is carried by the reified gmeow:SkillProficiency. Possessing a skill is DEFEASIBLE evidence for knowing about its subject, NOT a strict subproperty entailment of gmeow:knowsAbout (cognition slice): tacit can-do competence and propositional knowing-about come apart — an agent may be skilled without articulable knowledge, and knowledgeable without the skill (Principle 9, the axes stay orthogonal). The defeasible evidential link is formalized centrally as a logic:DefeasibleEvidence in the logic slice (logic:skillEvidenceForKnowsAbout), so the shipped reasoning never materializes gmeow:knowsAbout from a skill; a consumer opting into defeasible reasoning may draw it, defeated when the competence is purely tacit."
+msgstr "将行为体关联到其具备的技能。非函数式——一个行为体可以有许多技能。分级和量表细节由具体化的 gmeow:SkillProficiency 承载。具备某项技能是知晓其对象的可废止证据，而不是 gmeow:knowsAbout（认知切片）的严格子属性蕴含：默会的能做能力与命题性的知晓相互分离——行为体可能有技能却无可表述的知识，也可能有知识却无技能（原则 9，各轴保持正交）。这一可废止的证据关联在 logic 切片中被集中形式化为 logic:DefeasibleEvidence（logic:skillEvidenceForKnowsAbout），因此所交付的推理绝不会从技能物化出 gmeow:knowsAbout；选择可废止推理的消费方可以得出它，当能力纯属默会时该推论被击败。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/holdsCredential|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an agent to a credential it holds. Non-functional — an agent may hold many credentials, and a single credential may be held by many agents (shared license, group certification)."
+msgstr "将行为体关联到其持有的资质证书。非函数式——一个行为体可以持有多份证书，同一份证书也可以由多个行为体持有（共享执照、团体认证）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/occupationClassification|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An external classification code for an occupation (ESCO, SOC, O*NET, ISCO, NOC). Non-functional — an occupation may carry codes from several schemes. The scheme is solver-side; the literal is the raw code value (Principle 12)."
+msgstr "职业的外部分类代码（ESCO、SOC、O*NET、ISCO、NOC）。非函数式——一种职业可以带有多个体系的代码。体系由求解器一侧确定；字面量是原始代码值（原则 12）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scaleDreyfus|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The Dreyfus model of skill acquisition — an ordered skill-proficiency scale (novice ≺ advanced beginner ≺ competent ≺ proficient ≺ expert) describing how an agent's command of a skill deepens from rule-following toward fluent, intuitive mastery as experience accrues."
+msgstr "德雷福斯技能习得模型——一个有序的技能熟练度量表（新手 ≺ 高级初学者 ≺ 胜任者 ≺ 精通者 ≺ 专家），描述随着经验积累，行为体对技能的掌握如何从遵循规则加深到流畅、直觉式的精通。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyAgent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The agent whose proficiency a skill-proficiency expresses. Functional — constitutive of the proficiency."
+msgstr "技能熟练度所表达的熟练度主体行为体。函数式——是熟练度的构成要素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyInterval|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The interval over which a skill-proficiency held (proficiency changes over a life). Lighter cases use gmeow:validFrom/validUntil on the statement."
+msgstr "技能熟练度所持续的区间（熟练度在一生中会变化）。较简单的情况在陈述上使用 gmeow:validFrom/validUntil。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyLevel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The attained level of a skill-proficiency (a gmeow:ProficiencyLevel value, e.g. dreyfusExpert, assessedCompetent). Functional."
+msgstr "技能熟练度所达到的级别（一个 gmeow:ProficiencyLevel 值，例如 dreyfusExpert、assessedCompetent）。函数式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The skill a skill-proficiency concerns. Functional — constitutive."
+msgstr "技能熟练度所涉及的技能。函数式——构成要素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyScale|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The framework/scale a skill-proficiency level is measured on (Dreyfus, NIH, assessed, self-reported) — a gmeow:ProficiencyScale value. Functional."
+msgstr "衡量技能熟练度级别所用的框架或量表（Dreyfus、NIH、评估型、自述型）——一个 gmeow:ProficiencyScale 值。函数式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/expertise|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Expertise Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "GMEOW 专业能力模块——GMEOW 超级词汇表的类、属性和个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CredentialAttestationConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:Credential references a gmeow:Attestation through gmeow:attestedSubject or gmeow:hasAttestation."
+msgstr "一条封闭世界完整性约束：gmeow:Credential 通过 gmeow:attestedSubject 或 gmeow:hasAttestation 引用一个 gmeow:Attestation。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SkillProficiencyOfRequiredConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world requiredness constraint: a gmeow:SkillProficiency relator must reference a gmeow:Skill through gmeow:skillProficiencyOf."
+msgstr "一条封闭世界必备性约束：gmeow:SkillProficiency 关系体必须通过 gmeow:skillProficiencyOf 引用一个 gmeow:Skill。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SkillProficiencyLevelRequiredConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world requiredness constraint: a gmeow:SkillProficiency relator must carry a gmeow:ProficiencyLevel through gmeow:skillProficiencyLevel."
+msgstr "一条封闭世界必备性约束：gmeow:SkillProficiency 关系体必须通过 gmeow:skillProficiencyLevel 带有一个 gmeow:ProficiencyLevel。"
