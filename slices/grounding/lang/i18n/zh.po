@@ -2850,7 +2850,7 @@ msgstr "拉丁文字"
 
 msgctxt "https://blackcatinformatics.ca/lang/hanScript|rdfs:label"
 msgid "Han script"
-msgstr "汉字文字"
+msgstr "汉字"
 
 msgctxt "https://blackcatinformatics.ca/lang/englishOrthography|rdfs:label"
 msgid "English orthography"
@@ -2890,7 +2890,7 @@ msgstr "GMEOW 普通话正字法"
 
 msgctxt "https://blackcatinformatics.ca/lang/UnanalyzedProse|rdfs:label"
 msgid "Unanalyzed Prose"
-msgstr "未分析散文"
+msgstr "未分析文本"
 
 msgctxt "https://blackcatinformatics.ca/lang/Phone|rdfs:label"
 msgid "Phone"
