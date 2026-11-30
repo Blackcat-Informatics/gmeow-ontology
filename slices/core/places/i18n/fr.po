@@ -5739,7 +5739,7 @@ msgstr "euclidienne"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/metricGeodesic|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "geodesic"
-msgstr "géodésique"
+msgstr "distance géodésique"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/metricGraphHops|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "graph hops"

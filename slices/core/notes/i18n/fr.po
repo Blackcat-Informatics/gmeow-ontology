@@ -645,7 +645,7 @@ msgstr "mise en signet"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/motivationCommenting|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "commenting"
-msgstr "commentaire"
+msgstr "ajout de commentaire"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/motivationDescribing|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "describing"
@@ -653,7 +653,7 @@ msgstr "description"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/motivationHighlighting|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "highlighting"
-msgstr "surlignage"
+msgstr "mise en surbrillance"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/motivationLinking|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "linking"

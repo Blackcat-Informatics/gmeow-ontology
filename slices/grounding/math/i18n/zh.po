@@ -18685,7 +18685,7 @@ msgstr "同量纲操作数带有量纲"
 
 msgctxt "https://blackcatinformatics.ca/math/homogeneousOperandDimensionedLaw|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "a homogeneous operand carries a dimension"
-msgstr "同量纲操作数带有量纲"
+msgstr "一个同量纲操作数带有量纲"
 
 msgctxt "https://blackcatinformatics.ca/math/IntegrandDimensionedConstraint|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Dimensional integral's integrand carries a dimension"
@@ -18693,7 +18693,7 @@ msgstr "量纲积分的被积函数带有量纲"
 
 msgctxt "https://blackcatinformatics.ca/math/integrandDimensionedLaw|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "a dimensional integral's integrand carries a dimension"
-msgstr "量纲积分的被积函数带有量纲"
+msgstr "一个量纲积分的被积函数带有量纲"
 
 msgctxt "https://blackcatinformatics.ca/math/WithRespectToDimensionedConstraint|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Dimensional integral's measure carries a dimension"
@@ -18701,7 +18701,7 @@ msgstr "量纲积分的测度带有量纲"
 
 msgctxt "https://blackcatinformatics.ca/math/withRespectToDimensionedLaw|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "a dimensional integral's measure carries a dimension"
-msgstr "量纲积分的测度带有量纲"
+msgstr "一个量纲积分的测度带有量纲"
 
 msgctxt "https://blackcatinformatics.ca/math/DenotationKind|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Denotation Kind"
@@ -19097,7 +19097,7 @@ msgstr "分量值"
 
 msgctxt "https://blackcatinformatics.ca/math/hasEntry|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "has entry"
-msgstr "具有元素"
+msgstr "具有条目"
 
 msgctxt "https://blackcatinformatics.ca/math/entryValue|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "entry value"

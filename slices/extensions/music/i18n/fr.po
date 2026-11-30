@@ -5579,7 +5579,7 @@ msgstr "intonation juste"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/tuningSystemKindSpectralDerived|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "spectral-derived"
-msgstr "dérivé du spectre"
+msgstr "d’origine spectrale"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/tuningSystemKindTablatureRelative|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "tablature-relative"

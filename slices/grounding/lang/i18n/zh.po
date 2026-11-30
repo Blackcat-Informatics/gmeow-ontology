@@ -3738,7 +3738,7 @@ msgstr "序列化"
 
 msgctxt "https://blackcatinformatics.ca/lang/renderingProse|rdfs:label"
 msgid "prose"
-msgstr "文本"
+msgstr "散文体"
 
 msgctxt "https://blackcatinformatics.ca/lang/renderingTransliteration|rdfs:label"
 msgid "transliteration"
@@ -6882,7 +6882,7 @@ msgstr "莱比锡标注规则"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/leipzigWork|rdfs:label"
 msgid "the Leipzig Glossing Rules"
-msgstr "莱比锡标注规则"
+msgstr "《莱比锡标注规则》"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/leipzigPlaneSourceRecord|rdfs:label"
 msgid "Leipzig plane source record"

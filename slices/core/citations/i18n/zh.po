@@ -247,7 +247,7 @@ msgstr "被引用于"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/references|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "references"
-msgstr "引用"
+msgstr "参考"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/selectorTextPosition|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "selector text position"

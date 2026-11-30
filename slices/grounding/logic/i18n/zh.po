@@ -30777,7 +30777,7 @@ msgstr "绑定符号"
 
 msgctxt "https://blackcatinformatics.ca/logic/evidenceOrigin|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "evidence Origin"
-msgstr "证据来源"
+msgstr "证据起源"
 
 msgctxt "https://blackcatinformatics.ca/logic/mapSource|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "map Source"

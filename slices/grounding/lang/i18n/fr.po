@@ -3738,7 +3738,7 @@ msgstr "sérialisation"
 
 msgctxt "https://blackcatinformatics.ca/lang/renderingProse|rdfs:label"
 msgid "prose"
-msgstr "texte"
+msgstr "texte en prose"
 
 msgctxt "https://blackcatinformatics.ca/lang/renderingTransliteration|rdfs:label"
 msgid "transliteration"
