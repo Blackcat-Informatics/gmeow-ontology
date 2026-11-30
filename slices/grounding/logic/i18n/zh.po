@@ -24774,3 +24774,1963 @@ msgstr "不要用该模式有限的候选清单取代通用的裸实体建议守
 msgctxt "https://blackcatinformatics.ca/logic/WemiChainAbductiveSchema|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid treating the candidate manifestation witness as a catalogued edition or claiming that one link completes every WEMI level."
 msgstr "不要把候选的表现形式见证当作已编目的版本，也不要声称一个链接就补全了 WEMI 的所有层级。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ConversionTarget|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state the legality domain of a compiler lowering or dialect conversion."
+msgstr "用于陈述编译器降级或方言转换的合法性域。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Relator|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to model an objectified relationship that mediates two or more relata and existentially depends on each of them — a marriage, an employment, an enrolment — whose own existence is what grounds the material relation, as opposed to a relation that holds directly from the relata's qualities."
+msgstr "用于建模被对象化的关系：它居间联系两个或更多关系项，并在存在上依赖其中每一个——如婚姻、雇佣、注册——其自身的存在为实质关系提供根据，不同于直接由关系项的质所决定的关系。"
+
+msgctxt "https://blackcatinformatics.ca/logic/refinesGoal|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for goal refinement — a sub-goal serving a broader one."
+msgstr "用于目标细化——服务于更宽泛目标的子目标。"
+
+msgctxt "https://blackcatinformatics.ca/logic/asymmetricProperty|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when an asserted relation in one direction excludes the reverse relation between the same two individuals."
+msgstr "用于某一方向上被断言的关系排除同样两个个体之间的反向关系时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/irreflexiveProperty|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when no individual may bear the selected relation to itself."
+msgstr "用于任何个体都不可与自身具有所选关系时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/transitiveProperty|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a relation must compose through a shared intermediate individual within the same interpreted scope."
+msgstr "用于关系必须在同一被解释范围内经由共享的中间个体复合时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/symmetricProperty|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when every relation instance entails its counterpart with subject and object exchanged."
+msgstr "用于每个关系实例都蕴涵其主语与宾语互换后的对应关系时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/functionalProperty|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to require at most one target value for each source individual under the selected property."
+msgstr "用于要求在所选属性下每个源个体至多有一个目标值。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PropertyCharacteristicAssertion|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to carry one property's declared characteristic as canonical data owned by the slice that owns the property."
+msgstr "用于把属性所声明的特征作为规范数据携带，该数据归拥有该属性的切片所有。"
+
+msgctxt "https://blackcatinformatics.ca/logic/characterizes|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to identify the property whose behavior a characteristic assertion constrains."
+msgstr "用于识别其行为受某条特征断言约束的属性。"
+
+msgctxt "https://blackcatinformatics.ca/logic/characteristicSort|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to select which supported relational law a property-characteristic record asserts."
+msgstr "用于选择属性特征记录所断言的受支持关系定律。"
+
+msgctxt "https://blackcatinformatics.ca/logic/overAccessibilityFunctionality|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the native coherence gate must enforce that logic:overAccessibility names at most one value; this record is the canonical carrier the gate joins, so the obligation is reasoned rather than restated on a shape surface. Functionality alone does not require any value to be present."
+msgstr "用于原生一致性门禁必须强制 logic:overAccessibility 至多指明一个取值时；此记录是门禁所连接的规范载体，使该义务由推理得出，而不是在形状表层上重述。仅有函数性并不要求必须存在任何取值。"
+
+msgctxt "https://blackcatinformatics.ca/logic/candidateExtractionProvenance|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to retain each supplied description of a candidate's extraction origin."
+msgstr "用于保留所提供的、关于候选抽取来源的每一条描述。"
+
+msgctxt "https://blackcatinformatics.ca/logic/candidateScope|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to retain each supplied description of the reach of a candidate's proposed axiom."
+msgstr "用于保留所提供的、关于候选所提议公理涉及范围的每一条描述。"
+
+msgctxt "https://blackcatinformatics.ca/logic/GroundingCorrespondence|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a reviewed cross-vocabulary bridge whose source is owned by lang:, math:, or logic:."
+msgstr "用于经过审阅的跨词汇桥接，其源归 lang:、math: 或 logic: 所有。"
+
+msgctxt "https://blackcatinformatics.ca/logic/sourceEndpoint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to retain the rich canonical endpoint of a compiled correspondence."
+msgstr "用于保留已编译对应的丰富规范端点。"
+
+msgctxt "https://blackcatinformatics.ca/logic/targetEndpoint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the external term or pattern produced by a grounding projection or bridge view."
+msgstr "用于命名接地投影或桥接视图所产出的外部术语或模式。"
+
+msgctxt "https://blackcatinformatics.ca/logic/TransitionJournal|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when an enactment must be resumable across a crash, or when an operation must be provably applied at most once."
+msgstr "用于实施必须能在崩溃后恢复，或某项操作必须可证明至多应用一次时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/JournalEntry|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record that a specific delta was durably committed against a specific prior head."
+msgstr "用于记录某个特定增量已针对某个特定的先前头部被持久地提交。"
+
+msgctxt "https://blackcatinformatics.ca/logic/journalPrevHead|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the head an entry was applied against."
+msgstr "用于条目所针对应用的头部。"
+
+msgctxt "https://blackcatinformatics.ca/logic/journalNewHead|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the head an entry establishes."
+msgstr "用于条目所建立的头部。"
+
+msgctxt "https://blackcatinformatics.ca/logic/journalDeltaIdentity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the content-addressed identity of the change an entry records."
+msgstr "用于条目所记录变更的按内容寻址标识。"
+
+msgctxt "https://blackcatinformatics.ca/logic/journalOutcomeTag|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record how an entry's transition resolved."
+msgstr "用于记录条目的转移是如何解决的。"
+
+msgctxt "https://blackcatinformatics.ca/logic/journalHead|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the current head of a transition journal — the position a new entry must apply against."
+msgstr "用于转移日志的当前头部——新条目必须应用于的位置。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SnapshotDelta|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record what changed between two closed input generations, and to derive the idempotency key of the operation that applies it."
+msgstr "用于记录两个已封闭输入代之间发生了什么变化，并据此推导应用该变化的操作的幂等键。"
+
+msgctxt "https://blackcatinformatics.ca/logic/deltaAddition|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name each input a snapshot delta introduces relative to the base generation."
+msgstr "用于命名快照增量相对于基础代所引入的每个输入。"
+
+msgctxt "https://blackcatinformatics.ca/logic/deltaSuppression|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name each input a snapshot delta withdraws relative to the base generation."
+msgstr "用于命名快照增量相对于基础代所撤回的每个输入。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PrescriptionVersion|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use whenever a plan can be revised while earlier runs against it must stay reproducible — a versioned curriculum, a revised control recipe, a workflow definition under change control."
+msgstr "用于计划可被修订、而针对它的早期运行必须保持可复现时——带版本的课程、修订后的控制配方、处于变更控制下的工作流定义。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind an immutable version to the plan it is a version of."
+msgstr "用于把不可变版本绑定到它所属版本的那个计划。"
+
+msgctxt "https://blackcatinformatics.ca/logic/InputSnapshot|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to freeze the inputs of one enactment so the run is replayable and comparable to its predecessors."
+msgstr "用于冻结一次实施的输入，使该运行可重放并可与其先前运行比较。"
+
+msgctxt "https://blackcatinformatics.ca/logic/snapshotDigest|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to content-address an input snapshot or a snapshot delta."
+msgstr "用于对输入快照或快照增量做按内容寻址。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Enactment|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for one durable, resumable occurrence of a prescription that must be replayable and separately auditable from its siblings."
+msgstr "用于规定的一次持久、可恢复的发生，它必须可重放，并可与其同级发生分别审计。"
+
+msgctxt "https://blackcatinformatics.ca/logic/enactsPrescriptionVersion|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to pin the exact version an occurrence runs."
+msgstr "用于钉住某次发生所运行的确切版本。"
+
+msgctxt "https://blackcatinformatics.ca/logic/enactmentInputSnapshot|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind an enactment to the closed input generation it ran against."
+msgstr "用于把实施绑定到其所针对运行的已封闭输入代。"
+
+msgctxt "https://blackcatinformatics.ca/logic/enactmentJournal|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to attach the transition journal recording how an enactment progressed."
+msgstr "用于附加记录实施进展情况的转移日志。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentCohort|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when many enactments must be reasoned about together — a cohort's progression, a batch's throughput, a shift's handover."
+msgstr "用于必须把许多次实施放在一起推理时——一个群组的进展、一个批次的吞吐、一个班次的交接。"
+
+msgctxt "https://blackcatinformatics.ca/logic/cohortMember|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to group enactments sharing one prescription version and schedule."
+msgstr "用于把共享同一规定版本和同一日程的实施分组。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentCheckpoint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to make a long or interruptible enactment resumable across a crash or a deliberate pause."
+msgstr "用于使漫长或可中断的实施能够在崩溃或有意暂停后恢复。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StepCheckpoint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when one step is long enough that restarting it from the beginning is materially wasteful."
+msgstr "用于某一步骤足够漫长，以致从头重新开始会造成实质浪费时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointDescriptorHash|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the folded identity over all seven checkpoint axes — the single value a restore gate compares first."
+msgstr "用于对检查点全部七个轴折叠而成的标识——恢复门禁首先比较的唯一取值。"
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointDataDigest|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to pin the asserted data a checkpoint was taken under — one of the seven axes a restore is gated on."
+msgstr "用于钉住检查点所依据的已断言数据——恢复所据以把关的七个轴之一。"
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointRulesDigest|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to pin the rule set in force a checkpoint was taken under — one of the seven axes a restore is gated on."
+msgstr "用于钉住检查点所依据的现行规则集——恢复所据以把关的七个轴之一。"
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointSliceDigest|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to pin the slice inventory a checkpoint was taken under — one of the seven axes a restore is gated on."
+msgstr "用于钉住检查点所依据的切片清单——恢复所据以把关的七个轴之一。"
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointContractDigest|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to pin the reasoning contract a checkpoint was taken under — one of the seven axes a restore is gated on."
+msgstr "用于钉住检查点所依据的推理契约——恢复所据以把关的七个轴之一。"
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointEngineDigest|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to pin the engine build a checkpoint was taken under — one of the seven axes a restore is gated on."
+msgstr "用于钉住检查点所依据的引擎构建——恢复所据以把关的七个轴之一。"
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointAnnotationDigest|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to pin the annotation algebra a checkpoint was taken under — one of the seven axes a restore is gated on."
+msgstr "用于钉住检查点所依据的注释代数——恢复所据以把关的七个轴之一。"
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointFragmentDigest|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to pin the declared fragment a checkpoint was taken under — one of the seven axes a restore is gated on."
+msgstr "用于钉住检查点所依据的已声明片段——恢复所据以把关的七个轴之一。"
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointOfEnactment|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind a checkpoint to the enactment whose state it captures."
+msgstr "用于把检查点绑定到其所捕获状态的那次实施。"
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointOfStep|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a per-step checkpoint, so a resumed run can skip completed steps rather than restarting."
+msgstr "用于逐步骤的检查点，使恢复后的运行能够跳过已完成的步骤而不是重新开始。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ContinuationKind|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to say which of the three continuation operations an act is, whenever an enactment is picked up after an interruption."
+msgstr "用于每当实施在中断后被接续时，说明某一行为是三种延续操作中的哪一种。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ContinuationResume|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a paused or crashed enactment is picked up from a durable checkpoint whose identity gates all pass, so the journal continues from where it stopped."
+msgstr "用于暂停或崩溃的实施从其所有标识检查都通过的持久检查点接续时，使日志从停下的地方继续。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ContinuationRepeat|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the next occurrence of a recurring prescription, or the next batch or cohort, where the previous run is finished and is meant to stay comparable rather than be extended."
+msgstr "用于重复性规定的下一次发生，或下一个批次或群组；此时上一次运行已结束，并应保持可比较而不是被延长。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ContinuationRevise|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the prescription itself was wrong or has changed, so a new content-addressed version supersedes its predecessor for all later occurrences."
+msgstr "用于规定本身有误或已改变时，使新的按内容寻址版本在所有后续发生中取代其前一版本。"
+
+msgctxt "https://blackcatinformatics.ca/logic/continuationKind|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to say which of resume, repeat or revise actually happened."
+msgstr "用于说明恢复、重复和修订中实际发生的是哪一种。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PriorEnactmentRequirement|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when eligibility to begin depends on another occurrence having completed — prerequisites, certifications, handovers, upstream stages."
+msgstr "用于开始资格取决于另一次发生已完成时——先决条件、认证、交接、上游阶段。"
+
+msgctxt "https://blackcatinformatics.ca/logic/requiredPriorPrescription|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the plan whose enactment must already have reached a required state before this one may proceed."
+msgstr "用于命名这样的计划：其实施必须已达到所要求的状态，当前实施才可继续。"
+
+msgctxt "https://blackcatinformatics.ca/logic/requiredPriorState|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state which enactment state a prior occurrence must have reached for the requirement to be met."
+msgstr "用于说明先前的发生必须达到哪种实施状态，该要求才算满足。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Deviation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when an enactment legitimately departs from its prescription and the departure must be visible and attributed."
+msgstr "用于实施合法地偏离其规定、且偏离必须可见并有归属时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/deviationFromStep|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record an authorized departure from the prescription without editing it."
+msgstr "用于记录对规定的已授权偏离，而不修改规定。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PrescriptionKind|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the genre of a plan for routing, display and profile selection."
+msgstr "用于记录计划的类型，以便路由、显示和配置档选择。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKind|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to classify what kind of prescription a plan is — a workflow, a curriculum, a control plan, a guide."
+msgstr "用于对计划属于哪种规定进行分类——工作流、课程、控制计划、指南。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindAgentFlow|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a prescription whose steps are an autonomous agent's own moves — tool calls, retrievals and decisions it selects at run time."
+msgstr "用于其步骤是自主代理自身动作的规定——代理在运行时所选择的工具调用、检索和决策。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindBusinessProcess|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for an organizational workflow whose occurrences are enacted with named roles, handoffs and approval points."
+msgstr "用于其发生以具名角色、交接和审批点来实施的组织工作流。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindCiBuild|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for an automated build or integration pipeline whose steps compile, test and publish artifacts."
+msgstr "用于其步骤编译、测试并发布制品的自动化构建或集成流水线。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindDataPipeline|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the steps transform data from sources into derived products that could be recomputed from the same inputs."
+msgstr "用于步骤把来自各源的数据转换为可由同样输入重新计算的派生产品时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindIngestion|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a prescription that brings external material into a canonical layout and records the posture and residue of doing so."
+msgstr "用于把外部材料带入规范布局、并记录此过程的立场与残余的规定。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindLabProtocol|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a laboratory or field procedure whose steps must be executed and recorded exactly for the result to be admissible."
+msgstr "用于其步骤必须被精确执行并记录、结果才可被接受的实验室或野外程序。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindRecipe|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a prescription with ingredients, steps and a yield, where substitution and scaling are legitimate rather than deviations."
+msgstr "用于带有配料、步骤和产出的规定，其中替换与缩放是合法的，而不是偏离。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindResearchPlan|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a prescription organizing an open inquiry — themes to pursue, sources to consult, questions whose answerhood conditions are not yet settled."
+msgstr "用于组织开放式探究的规定——要追踪的主题、要查阅的来源、其可回答条件尚未确定的问题。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindCurriculum|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the steps are learning activities and success is judged by competency attainment rather than by execution."
+msgstr "用于步骤是学习活动、成功以能力达成而不是以执行情况来评判时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindControlPlan|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the primitive operations are commands to a physical process and the governing goal is a maintenance goal over a setpoint."
+msgstr "用于基本操作是对物理过程下达的命令、主导目标是围绕设定值的维持目标时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindOrganizationalGuide|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a document stating how an organization expects work to be done, governed by policy and requiring approval at named steps."
+msgstr "用于陈述组织期望工作如何完成的文档，受政策约束，并要求在具名步骤上获得批准。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindRepeatableGuide|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a prescription a human follows step by step and may walk through many times, each walkthrough its own enactment."
+msgstr "用于人逐步遵循、并可多次走完的规定，每一次走完都是它自己的实施。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentState|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record where one occurrence stands as a whole."
+msgstr "用于记录某次发生整体上所处的状态。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentPending|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use between minting the enactment with its pinned version and snapshot and the start of its first step."
+msgstr "用于从创建带有已钉住版本和快照的实施，到其第一步开始之间。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentRunning|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use once the first step has begun and until the enactment pauses at a checkpoint or reaches a terminal state."
+msgstr "用于第一步开始之后，直到实施在检查点暂停或到达终态之前。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentPaused|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the run is deliberately suspended at a checkpoint that carries a folded identity, so a later resume can be gated on that identity."
+msgstr "用于运行在带有折叠标识的检查点被有意挂起时，使之后的恢复能够以该标识把关。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentCompleted|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when every step has reached a terminal position and the prescription was carried out as written."
+msgstr "用于每一步都已到达终态位置、且规定已按所写内容执行时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentCancelled|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when an operator or policy deliberately stops the run before it completed, so the stop is attributable to a decision rather than to a fault."
+msgstr "用于操作员或策略在运行完成前有意将其停止时，使停止可归因于一项决定而不是故障。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentFailed|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a step failed terminally and the frontier offers no remaining continuation, compensation or skip."
+msgstr "用于某一步骤终局性失败、且前沿不再提供任何延续、补偿或跳过时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/enactmentState|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the enactment's position on its own lifecycle axis."
+msgstr "用于实施在其自身生命周期轴上的位置。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StepState|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record where a single prescribed step stands."
+msgstr "用于记录单个被规定步骤所处的状态。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StepPending|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a step that belongs to the enactment but whose preconditions have not yet been evaluated."
+msgstr "用于属于该实施、但其前置条件尚未被评估的步骤。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StepReady|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the step's preconditions have been evaluated and hold, so the step could begin as far as the state is concerned."
+msgstr "用于步骤的前置条件已评估且成立时，就状态而言该步骤可以开始。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StepRunning|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use once the step has begun and while it is making progress under its own power."
+msgstr "用于步骤已开始、并凭自身力量在推进期间。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StepWaiting|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the step has begun and is blocked pending an event, a time or an input that must arrive from outside."
+msgstr "用于步骤已开始、却因等待必须来自外部的事件、时间或输入而受阻时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StepCompleted|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the step carried out its prescribed work and reached a terminal position."
+msgstr "用于步骤已完成其被规定的工作并到达终态位置时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StepSkipped|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the step was deliberately not executed and one of the typed skip reasons applies."
+msgstr "用于步骤被有意不执行、且某个有类型的跳过原因适用时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StepCancelled|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a step that had already begun is deliberately stopped before reaching its own terminal position."
+msgstr "用于已经开始的步骤在到达其自身终态位置之前被有意停止时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StepFailed|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the step attempted its work and terminally failed with no continuation available to it."
+msgstr "用于步骤尝试了其工作却终局性失败、且没有可用的延续时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/stepState|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on each step occurrence to state its single position on the step lifecycle axis."
+msgstr "用于在每个步骤发生上陈述其在步骤生命周期轴上的唯一位置。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalState|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record where an authorization stands in its own lifecycle, independently of whether the work it authorizes has begun."
+msgstr "用于记录授权在其自身生命周期中所处的位置，而与其所授权的工作是否已开始无关。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalNull|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a step or intent that requires no authorization at all, so that the reader sees a decided absence instead of wondering whether the commitment was merely not modelled."
+msgstr "用于完全不需要授权的步骤或意图，使读者看到的是被决定的缺席，而不必猜测该承诺是否只是没有被建模。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalCreated|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a commitment that has been issued and whose triggering condition has not yet been observed, so that a reader can distinguish an authorization that exists from one that is currently licensing an act."
+msgstr "用于已签发、但其触发条件尚未被观察到的承诺，使读者能够区分已存在的授权与当前正在许可某一行为的授权。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalDetached|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use at the moment the commitment's antecedent is observed to hold, which is the only moment at which a dispatch may cite the commitment as its licence."
+msgstr "用于观察到承诺的前件成立的那一刻，这是分派可以援引该承诺作为许可依据的唯一时刻。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalDischarged|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use once the authorized act has been performed, so that the commitment stops licensing anything and a repeat of the act is visibly unauthorized."
+msgstr "用于被授权的行为已被执行之后，使该承诺不再许可任何事情，并使该行为的重复明显属于未经授权。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalExpired|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the validity window closed with the authorized act still unperformed, so that a later dispatch cannot cite a stale commitment."
+msgstr "用于有效期窗口已关闭而被授权的行为仍未执行时，使之后的分派无法援引过期的承诺。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalViolated|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a live commitment lapsed unmet inside its own open window, or when an act was performed beyond the intent the commitment named."
+msgstr "用于存续的承诺在其自身开放的窗口内未被履行而失效，或某一行为超出了该承诺所指明的意图而被执行时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalCancelled|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the authorizing party ends a commitment it issued, before the authorized act happened, so the intent it covered loses its licence from that moment on."
+msgstr "用于授权方在被授权的行为发生之前终止其所签发的承诺，使其所涵盖的意图自那一刻起失去许可。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalReleased|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the party owed the authorized act gives it up, for instance because the underlying need disappeared while the commitment was still live."
+msgstr "用于被授权行为的受益方放弃该行为时，例如在承诺仍然存续的情况下，其背后的需求已经消失。"
+
+msgctxt "https://blackcatinformatics.ca/logic/approvalState|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the approval's position on its own lifecycle axis."
+msgstr "用于批准在其自身生命周期轴上的位置。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectProtocolPosition|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record how far an external exchange has proceeded through its protocol."
+msgstr "用于记录外部交换在其协议中推进到了哪一步。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectIntended|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use after the dispatch intent is durably recorded and before any call is made, so a recovery sweep can tell decided-but-not-sent from possibly-sent."
+msgstr "用于分派意图被持久记录之后、任何调用发出之前，使恢复扫描能够区分已决定但未发送与可能已发送。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectAttempted|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use from the moment a call leaves the boundary until an authoritative receipt is durably recorded, which is the interval a crash makes ambiguous."
+msgstr "用于调用越过边界起，直到具有权威性的回执被持久记录为止，崩溃会使这一区间变得含糊。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectReceipted|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use once an authoritative receipt has been durably recorded against the attempt it answers."
+msgstr "用于具有权威性的回执已针对其所应答的尝试被持久记录之后。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectReconciling|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use while a probe is in flight to establish whether an attempted effect committed."
+msgstr "用于探测正在进行中、以确定被尝试的效应是否已提交时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectReconciled|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use once a probe has returned an authoritative verdict and commitment knowledge has moved off the undetermined value."
+msgstr "用于探测已返回具有权威性的裁定、且对承诺的认识已脱离未决取值之后。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectCompensating|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use while a counteracting action is running against a forward effect already known to have committed."
+msgstr "用于抵消性操作正针对已知已提交的正向效应运行期间。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectCompensated|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a compensating action has completed and produced its own receipt, so the pair of forward effect and compensation is fully evidenced."
+msgstr "用于补偿性操作已完成并产生了它自己的回执时，使“正向效应加补偿”这一对完全有据可查。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectAbandoned|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when every reconciliation avenue is exhausted or expired and no authoritative verdict is reachable, so the enactment stops pretending it will learn more."
+msgstr "用于所有对账途径均已用尽或过期、且无法获得具有权威性的裁定时，使实施不再假装还能获知更多信息。"
+
+msgctxt "https://blackcatinformatics.ca/logic/effectProtocolPosition|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for where an effect sits in the dispatch protocol."
+msgstr "用于说明某一效应在分派协议中所处的位置。"
+
+msgctxt "https://blackcatinformatics.ca/logic/effectKnowledge|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for what is KNOWN about an external effect, kept separate from where it sits in the protocol."
+msgstr "用于关于外部效应所已知的内容，与其在协议中的位置分开保存。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RecurrenceState|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record whether a recurring prescription is still generating occurrences."
+msgstr "用于记录周期性规定是否仍在生成发生。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RecurrenceScheduled|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use from the moment the recurrence is defined until it generates its first occurrence."
+msgstr "用于周期被定义起，直到它生成第一次发生为止。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RecurrenceActive|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when at least one occurrence has been generated and the recurrence continues to generate on schedule."
+msgstr "用于至少已生成一次发生、且周期仍按日程继续生成时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RecurrenceSkipped|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a scheduled generation point passed without producing an occurrence and the omission is to be recorded."
+msgstr "用于计划的生成点已过却没有产生发生、且需要记录该遗漏时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RecurrenceSuspended|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when generation is deliberately paused with the expectation that it may resume."
+msgstr "用于生成被有意暂停、且预期可以恢复时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RecurrenceEnded|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the recurrence will generate no further occurrences at all."
+msgstr "用于周期将不再生成任何发生时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/recurrenceState|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on a recurring prescription's schedule record to state its exactly-one position on the recurrence axis."
+msgstr "用于在周期性规定的日程记录上陈述其在周期轴上恰好唯一的位置。"
+
+msgctxt "https://blackcatinformatics.ca/logic/knowledgePrecedes|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state that one information state settles strictly less than another, so the monotonicity law has an order to range over."
+msgstr "用于陈述一个信息状态所确定的内容严格少于另一个，使单调性定律有可供取值的序。"
+
+msgctxt "https://blackcatinformatics.ca/logic/AxisTransitionLaw|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the admitted transitions of a closed lifecycle axis."
+msgstr "用于声明封闭生命周期轴所允许的转移。"
+
+msgctxt "https://blackcatinformatics.ca/logic/lawGovernsAxis|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare which closed value class an axis transition law governs."
+msgstr "用于声明轴转移定律所约束的封闭取值类。"
+
+msgctxt "https://blackcatinformatics.ca/logic/lawAdmits|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind an axis transition law to the formula stating which moves it admits."
+msgstr "用于把轴转移定律绑定到陈述其所允许迁移的公式。"
+
+msgctxt "https://blackcatinformatics.ca/logic/LivenessCertificate|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record that the axis transition relations were proved live, with the property that was checked named."
+msgstr "用于记录轴转移关系已被证明具有活性，并指明所检查的性质。"
+
+msgctxt "https://blackcatinformatics.ca/logic/certifiesDeadlockFreedom|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record whether every non-terminal tuple of axis positions has at least one enabled next move under the authored laws."
+msgstr "用于记录在所撰写定律下，轴位置的每个非终态元组是否至少有一个已启用的下一步迁移。"
+
+msgctxt "https://blackcatinformatics.ca/logic/certifiesReachability|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record whether every axis value is reachable from an initial position and can reach a terminal one."
+msgstr "用于记录每个轴取值是否都可从某个初始位置到达，并能到达某个终态位置。"
+
+msgctxt "https://blackcatinformatics.ca/logic/certifiesNoOrphanIntent|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record whether no dispatch intent can outlive its deadline with nothing attached to it."
+msgstr "用于记录是否没有任何分派意图能在其截止时间之后仍存续而没有任何内容附着于它。"
+
+msgctxt "https://blackcatinformatics.ca/logic/DecompositionMethod|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare a reusable way of decomposing an abstract task, so refinement can select among alternatives rather than improvising."
+msgstr "用于声明分解抽象任务的可重用方式，使细化能够在备选方案中选择，而不是临时拼凑。"
+
+msgctxt "https://blackcatinformatics.ca/logic/methodDecomposes|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the task a decomposition method applies to."
+msgstr "用于命名分解方法所适用的任务。"
+
+msgctxt "https://blackcatinformatics.ca/logic/methodApplicability|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the condition under which a method may be applied."
+msgstr "用于方法可被应用的条件。"
+
+msgctxt "https://blackcatinformatics.ca/logic/methodYields|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the ordered sequence of subtasks a method reduces its task to."
+msgstr "用于方法把其任务归约成的有序子任务序列。"
+
+msgctxt "https://blackcatinformatics.ca/logic/methodDigest|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to content-address a method, so a pinned decomposition names the exact method that produced it."
+msgstr "用于对方法做按内容寻址，使被钉住的分解能够指明产生它的确切方法。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RefinementEpisode|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use whenever an abstract step must be made executable and the reasoning that did so must stay auditable."
+msgstr "用于抽象步骤必须变得可执行、而完成此事的推理必须保持可审计时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/refinesStep|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind a refinement episode to the abstract step it decomposes."
+msgstr "用于把细化片段绑定到它所分解的抽象步骤。"
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementServesGoal|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the goal a refinement is trying to reach."
+msgstr "用于命名细化所试图达成的目标。"
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementWorldSnapshot|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to pin the world state a refinement reasoned over."
+msgstr "用于钉住细化所据以推理的世界状态。"
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementBudget|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bound a refinement episode's search."
+msgstr "用于限定细化片段的搜索范围。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RefinementCandidateSet|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to carry the alternatives a refinement found, together with whether the roster is complete."
+msgstr "用于携带细化所找到的备选方案，并说明名册是否完整。"
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementCandidate|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for each candidate decomposition the episode produced."
+msgstr "用于该片段所产生的每一个候选分解。"
+
+msgctxt "https://blackcatinformatics.ca/logic/candidateInstantiatesMethod|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on every roster candidate, to name the method application that produced it, so the candidate's step sequence and content address have a source the reasoner can read."
+msgstr "用于名册中的每个候选，指明产生它的方法应用，使候选的步骤序列和内容地址有推理器可读取的来源。"
+
+msgctxt "https://blackcatinformatics.ca/logic/producedCandidateSet|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind a refinement episode to the candidate roster it produced."
+msgstr "用于把细化片段绑定到它所产生的候选名册。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RejectionKind|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to type the reason a candidate did not survive."
+msgstr "用于对候选未能保留下来的原因标注类型。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RejectedPrecondition|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the candidate's precondition did not hold in the episode's world snapshot."
+msgstr "用于候选的前置条件在该片段的世界快照中不成立时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RejectedCapability|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when no actor available to the episode holds the capability the candidate requires."
+msgstr "用于该片段可用的行动者中没有任何一个具备候选所要求的能力时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RejectedResource|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a resource the candidate consumes is exhausted or unavailable while the capability itself is held."
+msgstr "用于候选所消耗的资源已耗尽或不可用、而能力本身是具备的时候。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RejectedApproval|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a refinement candidate needs an authorization that is absent, not yet detached, or expired."
+msgstr "用于细化候选需要的授权缺失、尚未分离或已过期时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RefinementRejection|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record a considered-and-declined candidate with its typed reason."
+msgstr "用于记录被考虑并被否决的候选及其有类型的原因。"
+
+msgctxt "https://blackcatinformatics.ca/logic/rejectionKind|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on every refinement rejection to name its single typed reason."
+msgstr "用于在每个细化拒绝上指明其唯一的有类型原因。"
+
+msgctxt "https://blackcatinformatics.ca/logic/rejectedCandidate|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the subplan or action schema a refinement rejection declined."
+msgstr "用于命名某次细化拒绝所否决的子计划或动作模式。"
+
+msgctxt "https://blackcatinformatics.ca/logic/rejectionWitness|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to attach the evidence that established a refinement rejection."
+msgstr "用于附加确立某次细化拒绝的证据。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasRejection|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record each candidate a refinement candidate set considered and declined, with its own rejection record."
+msgstr "用于记录细化候选名册所考虑并否决的每个候选，并附其自身的拒绝记录。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PreparationStep|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for work done before an action becomes ready, when that work must be visible and separately auditable."
+msgstr "用于动作变得就绪之前所完成的工作，而该工作必须可见并可单独审计时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/preparationOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind a preparation step to the plan step or enactment it prepares for."
+msgstr "用于把准备步骤绑定到其所为之准备的计划步骤或实施。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PreparationReceipt|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to make completed preparation survive a pause or crash."
+msgstr "用于使已完成的准备能够在暂停或崩溃后保留下来。"
+
+msgctxt "https://blackcatinformatics.ca/logic/receiptOfPreparation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to evidence that a preparation activity actually completed."
+msgstr "用于证明某项准备活动确实已经完成。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PinnedExecutableSubgraph|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a refinement is selected and the resulting fragment must be exactly what executes."
+msgstr "用于选定某次细化、且所得片段必须恰好就是被执行内容时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/pinInstantiatesMethod|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the decomposition method a pinned executable subgraph instantiates."
+msgstr "用于命名被钉住的可执行子图所实例化的分解方法。"
+
+msgctxt "https://blackcatinformatics.ca/logic/pinAuthority|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the authorization proof establishing that a pinned executable subgraph was licensed."
+msgstr "用于命名证明被钉住的可执行子图已获许可的授权证明。"
+
+msgctxt "https://blackcatinformatics.ca/logic/pinDigest|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the algorithm-prefixed content address of a pinned fragment."
+msgstr "用于记录被钉住片段带算法前缀的内容地址。"
+
+msgctxt "https://blackcatinformatics.ca/logic/pinnedStepSequence|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to freeze the exact ordered steps a refinement committed to, so the dispatched fragment can be compared against the authorized one."
+msgstr "用于冻结某次细化所承诺的确切有序步骤，使被分派的片段能够与已授权的片段比较。"
+
+msgctxt "https://blackcatinformatics.ca/logic/selectedPin|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a refinement episode committed to a pin because a candidate was authorized."
+msgstr "用于细化片段因某个候选已获授权而承诺采用某个钉住项时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/OperationalCapabilityGap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when an action is blocked because no actor can perform it, not because the engine could not reason about it."
+msgstr "用于动作被阻止是因为没有任何行动者能够执行它，而不是因为引擎无法对它推理时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/gapBlockedStep|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind an operational capability gap to the step it blocks."
+msgstr "用于把操作能力缺口绑定到它所阻止的步骤。"
+
+msgctxt "https://blackcatinformatics.ca/logic/CapabilityGapProposal|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use whenever a capability gap blocks an action, so the blockage carries its own remedy."
+msgstr "用于每当能力缺口阻止某一动作时，使这一阻塞自带其补救办法。"
+
+msgctxt "https://blackcatinformatics.ca/logic/proposalMissingCapability|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the capability that is absent — one of the eight fields a capability-gap proposal must bind."
+msgstr "用于缺失的能力——能力缺口提案必须绑定的八个字段之一。"
+
+msgctxt "https://blackcatinformatics.ca/logic/proposalRequiredContract|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the interface it must satisfy — one of the eight fields a capability-gap proposal must bind."
+msgstr "用于它必须满足的接口——能力缺口提案必须绑定的八个字段之一。"
+
+msgctxt "https://blackcatinformatics.ca/logic/proposalExpectedInputs|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for what it consumes — one of the eight fields a capability-gap proposal must bind."
+msgstr "用于它所消耗的内容——能力缺口提案必须绑定的八个字段之一。"
+
+msgctxt "https://blackcatinformatics.ca/logic/proposalExpectedOutputs|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for what it produces — one of the eight fields a capability-gap proposal must bind."
+msgstr "用于它所产出的内容——能力缺口提案必须绑定的八个字段之一。"
+
+msgctxt "https://blackcatinformatics.ca/logic/proposalExpectedEffects|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for what it changes outside itself — one of the eight fields a capability-gap proposal must bind."
+msgstr "用于它在自身之外所改变的内容——能力缺口提案必须绑定的八个字段之一。"
+
+msgctxt "https://blackcatinformatics.ca/logic/proposalVerificationMethod|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for how its correctness would be checked — one of the eight fields a capability-gap proposal must bind."
+msgstr "用于检验其正确性的方式——能力缺口提案必须绑定的八个字段之一。"
+
+msgctxt "https://blackcatinformatics.ca/logic/proposalSecurityLifecycle|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for its security and retention handling — one of the eight fields a capability-gap proposal must bind."
+msgstr "用于其安全与保留处理——能力缺口提案必须绑定的八个字段之一。"
+
+msgctxt "https://blackcatinformatics.ca/logic/proposalBlockedStep|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the step it would unblock — one of the eight fields a capability-gap proposal must bind."
+msgstr "用于它将解除阻塞的步骤——能力缺口提案必须绑定的八个字段之一。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Advisory|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for anything a model produced that a reader might otherwise mistake for a decision or a derivation."
+msgstr "用于模型所产生的、读者否则可能误认为决定或推导的任何内容。"
+
+msgctxt "https://blackcatinformatics.ca/logic/advisoryAbout|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind model-generated advice to what it is about."
+msgstr "用于把模型生成的建议绑定到其所针对的对象。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SearchFragment|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare which decidable fragment a refinement search was admitted under."
+msgstr "用于声明某次细化搜索据以获准的可判定片段。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FragmentTotallyOrdered|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a domain in which every method yields a strictly sequenced subtask list, such as a lab protocol whose steps are ordered by construction."
+msgstr "用于每个方法都产生严格有序子任务列表的领域，例如步骤按构造即有序的实验室协议。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FragmentAcyclicMethod|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the method-application graph is known to be acyclic and subtasks may be partially ordered, which is the common case for a workflow with independent branches."
+msgstr "用于已知方法应用图无环、且子任务可以是偏序时，这是带独立分支的工作流的常见情形。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FragmentBoundedDepth|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the method graph may contain cycles and termination is obtained by admitting decomposition only to a declared maximum depth."
+msgstr "用于方法图可能含有环、而通过仅允许分解到所声明的最大深度来保证终止时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/searchFragment|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on every refinement episode to declare the decidable fragment its search ran within."
+msgstr "用于在每个细化片段上声明其搜索所处的可判定片段。"
+
+msgctxt "https://blackcatinformatics.ca/logic/methodYieldCell|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reach every cell of a method's yielded sequence, including the ones past the head."
+msgstr "用于到达方法所产出序列的每个单元，包括头部之后的那些。"
+
+msgctxt "https://blackcatinformatics.ca/logic/methodStep|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to join a method against the subtasks it yields, without regard to their order."
+msgstr "用于把方法与其所产出的子任务连接起来，而不考虑它们的顺序。"
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementExpands|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the immediate subtasks a task decomposes into under the authored method set."
+msgstr "用于任务在所撰写的方法集下直接分解成的子任务。"
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementReaches|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for everything a task decomposes into, at any depth, and to detect a decomposition cycle as a self-edge."
+msgstr "用于任务在任意深度上分解成的全部内容，并把分解环检测为自环边。"
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementCandidateMethod|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the derived roster of methods a task may be refined through."
+msgstr "用于任务可借以细化的方法的推导名册。"
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementRejectedOnPrecondition|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to say WHICH condition stands between a candidate and execution when an action gate denied it."
+msgstr "用于当动作门禁拒绝某个候选时，说明究竟是哪一个条件横在该候选与执行之间。"
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementRejectedOnCapability|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the capability whose absence removes a candidate from consideration."
+msgstr "用于命名其缺失使候选退出考虑的能力。"
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementRejectedOnResource|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when what blocks a candidate is an exclusive claim on a resource it needs."
+msgstr "用于阻止某个候选的是对其所需资源的排他性占用时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementRejectedOnApproval|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the only thing between a candidate and execution is an undetached authorization."
+msgstr "用于候选与执行之间唯一的障碍是一个尚未分离的授权时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/DispatchIntent|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use before any effect leaves the system, so a crash at the boundary leaves an analyzable record."
+msgstr "用于任何效应离开系统之前，使边界处的崩溃留下可分析的记录。"
+
+msgctxt "https://blackcatinformatics.ca/logic/intentOfEnactment|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind a dispatch intent to the enactment on whose behalf it acts."
+msgstr "用于把分派意图绑定到其所代表行事的那次实施。"
+
+msgctxt "https://blackcatinformatics.ca/logic/intentOfStep|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind an intent to the step it realises."
+msgstr "用于把意图绑定到其所实现的步骤。"
+
+msgctxt "https://blackcatinformatics.ca/logic/intentActionSchemaVersion|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to pin the exact action-schema version the dispatch uses."
+msgstr "用于钉住分派所使用的确切动作模式版本。"
+
+msgctxt "https://blackcatinformatics.ca/logic/intentNormalizedArguments|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the pinned normalization of the dispatch arguments."
+msgstr "用于分派参数的被钉住的规范化结果。"
+
+msgctxt "https://blackcatinformatics.ca/logic/intentTarget|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the external target the effect is dispatched against."
+msgstr "用于效应所针对分派的外部目标。"
+
+msgctxt "https://blackcatinformatics.ca/logic/intentPolicy|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the policy governing whether this dispatch is permitted."
+msgstr "用于管辖该分派是否被允许的策略。"
+
+msgctxt "https://blackcatinformatics.ca/logic/intentApprovalRequired|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to say whether the dispatch is approval-gated."
+msgstr "用于说明该分派是否受批准门禁约束。"
+
+msgctxt "https://blackcatinformatics.ca/logic/intentDigest|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to content-address the intent, which is what an approval binds to."
+msgstr "用于对意图做按内容寻址，批准所绑定的正是它。"
+
+msgctxt "https://blackcatinformatics.ca/logic/expectedJournalHead|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on every dispatch intent to record the journal head the intent is applied against."
+msgstr "用于在每个分派意图上记录该意图所针对应用的日志头部。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ArgumentNormalization|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use wherever effect arguments are digested for authorization or idempotency."
+msgstr "用于效应参数为授权或幂等性而被摘要的任何地方。"
+
+msgctxt "https://blackcatinformatics.ca/logic/normalizationRecipe|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the domain-tagged canonicalization the intent arguments were reduced under before digesting."
+msgstr "用于命名意图参数在被摘要之前所依据的、带域标签的规范化。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectAttempt|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record that an effect left the system, at the moment it left."
+msgstr "用于记录某一效应离开系统这一事实，并标明其离开的时刻。"
+
+msgctxt "https://blackcatinformatics.ca/logic/attemptOfIntent|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind an observed attempt to the intent it acted on."
+msgstr "用于把被观察到的尝试绑定到其所依据的意图。"
+
+msgctxt "https://blackcatinformatics.ca/logic/providerCorrelationId|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the identity the provider itself assigned to an attempt, by which a later probe can ask about it."
+msgstr "用于记录提供方自己为某次尝试所分配的标识，后续的探测可凭它询问该尝试。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ExternalEffectReceipt|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a provider has authoritatively reported an outcome and the report is durably stored."
+msgstr "用于提供方已作出具有权威性的结果报告、且该报告被持久存储时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/receiptOfAttempt|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind an observed outcome to the attempt that produced it."
+msgstr "用于把被观察到的结果绑定到产生它的尝试。"
+
+msgctxt "https://blackcatinformatics.ca/logic/receiptEvidence|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for what makes a receipt believable — the provider's own response or record."
+msgstr "用于使回执可信的依据——提供方自己的响应或记录。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ExternalOutcomeUnknown|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when an attempt was made and neither commitment nor non-commitment can be established."
+msgstr "用于已经进行了尝试、但既无法确立其已提交也无法确立其未提交时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/unknownOfAttempt|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record that an attempt's outcome is undetermined."
+msgstr "用于记录某次尝试的结果尚未确定。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ReconciliationImpossible|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the means of determining what happened no longer exist."
+msgstr "用于确定发生了什么的手段已不复存在时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/impossibleOfAttempt|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind a reconciliation-impossible record to the attempt it forecloses."
+msgstr "用于把“对账不可能”记录绑定到它所终结的尝试。"
+
+msgctxt "https://blackcatinformatics.ca/logic/DeliverySemantics|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare what a provider guarantees before relying on any retry."
+msgstr "用于在依赖任何重试之前，声明提供方所保证的内容。"
+
+msgctxt "https://blackcatinformatics.ca/logic/DeliveryAtMostOnce|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a fire-and-forget provider that never re-sends, so the consumer must treat a missing receipt as a knowledge gap to be probed rather than a signal to resend."
+msgstr "用于从不重发的“发出即忘”提供方，使消费方必须把缺失回执视为有待探测的知识缺口，而不是重发的信号。"
+
+msgctxt "https://blackcatinformatics.ca/logic/DeliveryAtLeastOnce|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a provider that acknowledges only after durable acceptance and therefore re-sends on doubt, so the consumer must be prepared for duplicates and never for loss."
+msgstr "用于只在持久接受之后才确认、因而在有疑问时重发的提供方，使消费方必须为重复做好准备，而绝不会遇到丢失。"
+
+msgctxt "https://blackcatinformatics.ca/logic/DeliveryExactlyOnce|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the provider documents deduplication for a named key within a stated retention, and the enactment actually supplies that key on every attempt."
+msgstr "用于提供方记录了在所声明保留期内针对某个具名键的去重、且实施确实在每次尝试中都提供该键时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/IdempotencyContract|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use wherever a retry might occur, before any retry occurs."
+msgstr "用于任何可能发生重试之处，并在任何重试发生之前使用。"
+
+msgctxt "https://blackcatinformatics.ca/logic/idempotencyScope|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the scope within which the key is unique."
+msgstr "用于键在其内唯一的范围。"
+
+msgctxt "https://blackcatinformatics.ca/logic/idempotencyKey|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the key the provider deduplicates on."
+msgstr "用于提供方据以去重的键。"
+
+msgctxt "https://blackcatinformatics.ca/logic/idempotencyRetention|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for how long the provider honours the key."
+msgstr "用于提供方遵守该键的时间长度。"
+
+msgctxt "https://blackcatinformatics.ca/logic/idempotencyDuplicateSemantics|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state what the provider does with a duplicate key."
+msgstr "用于陈述提供方如何处理重复的键。"
+
+msgctxt "https://blackcatinformatics.ca/logic/idempotencyProviderEvidence|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to evidence that the provider actually supports the contract claimed."
+msgstr "用于证明提供方确实支持所声称的契约。"
+
+msgctxt "https://blackcatinformatics.ca/logic/intentIdempotency|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to attach the idempotency contract governing retries of this dispatch."
+msgstr "用于附加管辖该分派重试的幂等契约。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ReconciliationVerdict|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record what a reconciliation probe established."
+msgstr "用于记录对账探测所确立的结论。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ReconciledCommitted|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the provider authoritatively confirms the effect took place."
+msgstr "用于提供方以权威方式确认该效应已经发生时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ReconciledNotCommitted|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the provider authoritatively confirms the effect did not take place."
+msgstr "用于提供方以权威方式确认该效应没有发生时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ReconciledStillUnknown|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the probe completed and the provider could give no determination either way."
+msgstr "用于探测已完成、而提供方无法在任一方向上作出判断时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ReconciliationProbe|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to resolve an unknown outcome before considering any retry or compensation."
+msgstr "用于在考虑任何重试或补偿之前，先解决未知的结果。"
+
+msgctxt "https://blackcatinformatics.ca/logic/probesAttempt|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind a reconciliation probe to the attempt whose outcome it is asking about."
+msgstr "用于把对账探测绑定到其所询问结果的那次尝试。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ReconciliationResult|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record a probe's answer and the knowledge move it licenses."
+msgstr "用于记录探测的回答及其所许可的知识推进。"
+
+msgctxt "https://blackcatinformatics.ca/logic/resultOfProbe|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind a reconciliation result to the probe that produced it."
+msgstr "用于把对账结果绑定到产生它的探测。"
+
+msgctxt "https://blackcatinformatics.ca/logic/reconciliationVerdict|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for what a reconciliation actually determined."
+msgstr "用于一次对账实际确定的内容。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ContradictionAdjudication|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when commitment knowledge is contradictory and an authorized human must decide which reading governs."
+msgstr "用于对承诺的认识相互矛盾、必须由获授权的人决定哪种解读为准时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/adjudicatesAttempt|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind a contradiction adjudication to the single attempt whose receipt and ledger disagree."
+msgstr "用于把矛盾裁决绑定到其回执与账本互相不一致的那次唯一尝试。"
+
+msgctxt "https://blackcatinformatics.ca/logic/CompensationAttempt|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to counteract a committed forward effect, when the forward effect is proved to have committed."
+msgstr "用于已证明正向效应确已提交时，抵消该已提交的正向效应。"
+
+msgctxt "https://blackcatinformatics.ca/logic/compensatesEffect|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind a compensation to the exact forward effect it counteracts."
+msgstr "用于把补偿绑定到其所抵消的确切正向效应。"
+
+msgctxt "https://blackcatinformatics.ca/logic/CompensationOutcome|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record what a compensation actually achieved, with its receipt."
+msgstr "用于记录补偿实际取得的结果及其回执。"
+
+msgctxt "https://blackcatinformatics.ca/logic/outcomeOfCompensation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind a compensation outcome to the attempt whose result it records."
+msgstr "用于把补偿结果绑定到其所记录结果的那次尝试。"
+
+msgctxt "https://blackcatinformatics.ca/logic/compensationReceipt|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to evidence that a compensation succeeded."
+msgstr "用于证明某次补偿已经成功。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ResourceLease|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use wherever concurrent enactments could otherwise act on one resource at once."
+msgstr "用于并发的实施否则可能同时作用于同一资源的任何地方。"
+
+msgctxt "https://blackcatinformatics.ca/logic/leaseOwner|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for who holds exclusive control."
+msgstr "用于指明谁持有排他性控制权。"
+
+msgctxt "https://blackcatinformatics.ca/logic/leaseScope|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for exactly what the lease covers."
+msgstr "用于指明租约所涵盖的确切内容。"
+
+msgctxt "https://blackcatinformatics.ca/logic/fencingIdentity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the monotonic token the target rejects stale writers on."
+msgstr "用于目标据以拒绝过期写入方的单调令牌。"
+
+msgctxt "https://blackcatinformatics.ca/logic/leaseExpiry|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for when the lease lapses."
+msgstr "用于租约失效的时间点。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ClockAttribution|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use wherever an expiry, window or retention judgment is made."
+msgstr "用于作出过期、窗口或保留判断的任何地方。"
+
+msgctxt "https://blackcatinformatics.ca/logic/clockSource|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to attribute a time judgement to whose clock made it."
+msgstr "用于把某一时间判断归属于作出该判断的时钟。"
+
+msgctxt "https://blackcatinformatics.ca/logic/clockObservedAt|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for when the attributed clock was read."
+msgstr "用于所归属时钟被读取的时刻。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalCommitment|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use wherever an effect requires authorization before dispatch."
+msgstr "用于效应在分派之前需要授权的任何地方。"
+
+msgctxt "https://blackcatinformatics.ca/logic/approvalIntentDigest|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind an approval to the exact intent it authorizes."
+msgstr "用于把批准绑定到其所授权的确切意图。"
+
+msgctxt "https://blackcatinformatics.ca/logic/approvalEnactment|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind an approval to the enactment it applies within."
+msgstr "用于把批准绑定到其适用于其中的那次实施。"
+
+msgctxt "https://blackcatinformatics.ca/logic/approvalOperator|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for who granted the approval."
+msgstr "用于指明谁授予了批准。"
+
+msgctxt "https://blackcatinformatics.ca/logic/approvalPolicy|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the policy the approval was granted under."
+msgstr "用于批准据以授予的策略。"
+
+msgctxt "https://blackcatinformatics.ca/logic/approvalDecision|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for what was actually decided."
+msgstr "用于实际作出的决定。"
+
+msgctxt "https://blackcatinformatics.ca/logic/approvalValidityWindow|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bound when an approval may be acted on."
+msgstr "用于限定批准可被据以行事的时间段。"
+
+msgctxt "https://blackcatinformatics.ca/logic/AuthorizationProof|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use wherever an authorization decision must be verifiable after the fact by someone who does not trust its author."
+msgstr "用于授权决定必须能在事后由不信任其作者的人加以验证的任何地方。"
+
+msgctxt "https://blackcatinformatics.ca/logic/proofEstablishes|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the intent or pin whose licensing an authorization proof establishes."
+msgstr "用于命名授权证明所确立其许可的意图或钉住项。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalBindingFault|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to type why an approval did not authorize a dispatch."
+msgstr "用于对批准为何没有授权某次分派标注类型。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FaultDigestMismatch|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the dispatch intent digests differently from the digest the commitment names, so the authorization covers a different act."
+msgstr "用于分派意图的摘要与承诺所指明的摘要不同、使授权涵盖的是另一个行为时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FaultDifferentEnactment|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a dispatch cites an authorization issued against another run, including a previous occurrence of the same recurring prescription."
+msgstr "用于分派援引针对另一次运行签发的授权，包括同一周期性规定的先前发生时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FaultExpiredWindow|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the validity window had closed at the attributed clock reading taken for the dispatch, or when no clock source was attributed at all."
+msgstr "用于有效期窗口在为该分派所取的、已归属的时钟读数时已关闭，或根本没有归属任何时钟来源时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FaultOperatorPolicyMismatch|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when either the operator or the governing policy on the dispatch differs from the pairing the commitment names."
+msgstr "用于分派上的操作员或现行策略与承诺所指明的配对不同时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/approvalBindingFault|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to type WHY an approval failed to bind."
+msgstr "用于对批准为什么未能绑定标注类型。"
+
+msgctxt "https://blackcatinformatics.ca/logic/DeadlineConsumption|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use where an enactment or dispatch is bounded by wall-clock time."
+msgstr "用于实施或分派受挂钟时间约束的任何地方。"
+
+msgctxt "https://blackcatinformatics.ca/logic/deadlineOfEnactment|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind a deadline-consumption record to the enactment whose deadline it is drawing down."
+msgstr "用于把截止时间消耗记录绑定到其所消耗截止时间的那次实施。"
+
+msgctxt "https://blackcatinformatics.ca/logic/deadlineExhausted|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record whether the declared deadline has elapsed for the enactment consuming it."
+msgstr "用于记录所声明的截止时间对消耗它的实施来说是否已经过去。"
+
+msgctxt "https://blackcatinformatics.ca/logic/derivationIdentifier|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on a record the reasoner produced, to name the derivation run that produced it."
+msgstr "用于推理器所产生的记录上，指明产生它的推导运行。"
+
+msgctxt "https://blackcatinformatics.ca/logic/scopeExclusiveHolder|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record which lease currently holds a scope, so a second claimant over that scope is detectable rather than merely undesirable."
+msgstr "用于记录哪个租约当前持有某个范围，使对该范围的第二个申请者可以被检测到，而不只是不受欢迎。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RevisionLens|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to govern how observed execution state flows back into a prescription and how a checkpoint recovers it."
+msgstr "用于约束所观察到的执行状态如何回流到规定中，以及检查点如何恢复它。"
+
+msgctxt "https://blackcatinformatics.ca/logic/lensGoverns|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind a revision lens to the plan whose revision and restore behaviour it governs."
+msgstr "用于把修订透镜绑定到其所约束修订与恢复行为的计划。"
+
+msgctxt "https://blackcatinformatics.ca/logic/lensPutGetHolds|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record whether revising for an observed state and re-deriving reproduces that state."
+msgstr "用于记录针对所观察到的状态进行修订后再重新推导，是否能复现该状态。"
+
+msgctxt "https://blackcatinformatics.ca/logic/lensGetPutHolds|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record whether a revision that changes nothing declines to mint a new version."
+msgstr "用于记录什么都不改变的修订是否不会创建新版本。"
+
+msgctxt "https://blackcatinformatics.ca/logic/recoveryWitness|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to carry, on a checkpoint, the witness of the state it was taken from."
+msgstr "用于在检查点上携带其所取自的状态的见证。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ActionableFrontier|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to derive and present what an enactment can do next, with reasons."
+msgstr "用于推导并呈现实施接下来能做什么，并附上理由。"
+
+msgctxt "https://blackcatinformatics.ca/logic/frontierOfEnactment|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind a derived frontier to the enactment it describes."
+msgstr "用于把推导出的前沿绑定到其所描述的实施。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SaturationWitness|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to certify that a derivation whose closedness matters — most characteristically a logic:ActionableFrontier's roster — settled rather than stopped."
+msgstr "用于证明其封闭性至关重要的推导——最典型的是 logic:ActionableFrontier 的名册——是已稳定下来而不是被中止。"
+
+msgctxt "https://blackcatinformatics.ca/logic/settledPredicate|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name each predicate a saturation run drove to a fixed point."
+msgstr "用于命名饱和运行已使其达到不动点的每个谓词。"
+
+msgctxt "https://blackcatinformatics.ca/logic/frontierSaturationWitness|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to certify that a frontier's roster is genuinely closed."
+msgstr "用于证明前沿的名册确实是封闭的。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierEntry|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for each candidate action a frontier derivation produced."
+msgstr "用于前沿推导所产生的每个候选动作。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasFrontierEntry|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to attach each derived entry to the actionable frontier it belongs to."
+msgstr "用于把每个推导出的条目附加到其所属的可行动前沿。"
+
+msgctxt "https://blackcatinformatics.ca/logic/entryAction|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind a frontier entry to the candidate action it positions."
+msgstr "用于把前沿条目绑定到其所定位的候选动作。"
+
+msgctxt "https://blackcatinformatics.ca/logic/entryAxisWitness|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for each axis position that contributed to an entry's label."
+msgstr "用于对条目标签有所贡献的每个轴位置。"
+
+msgctxt "https://blackcatinformatics.ca/logic/entryAwaits|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use whenever a frontier entry sits at the waiting step position."
+msgstr "用于前沿条目处于等待步骤位置的任何时候。"
+
+msgctxt "https://blackcatinformatics.ca/logic/entryExcludes|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when gluing local frontiers reveals that two candidates cannot both be taken."
+msgstr "用于拼接局部前沿时发现两个候选不能同时被采用时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/entryLabel|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a frontier entry's exactly-one derived label."
+msgstr "用于前沿条目恰好唯一的推导标签。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierLabel|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to present a frontier position to an operator."
+msgstr "用于向操作员呈现某个前沿位置。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierReadyAuthorized|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when preconditions hold, capability and resources are available, and policy permits dispatch with no further authorization outstanding."
+msgstr "用于前置条件成立、能力与资源可用、且策略允许分派而没有其他悬而未决的授权时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierReadyApprovalRequired|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when everything except an authorization is in place, so the single outstanding act is a human or policy decision."
+msgstr "用于除授权之外一切就绪，使唯一悬而未决的行为是一项人工或策略决定时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierBlockedPrecondition|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a named precondition does not hold in the current state and would let the step proceed if it did."
+msgstr "用于某个具名前置条件在当前状态下不成立、而一旦成立该步骤即可继续时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierBlockedCapabilityOrResource|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when no available actor holds the capability the step needs, or a required resource is unavailable, so the block cannot be cleared by changing the world state alone."
+msgstr "用于没有可用的行动者具备该步骤所需的能力，或所需资源不可用，使阻塞无法仅靠改变世界状态来消除时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierWaitingOnEventTimeOrInput|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the action is blocked pending an event, a time or an input that must arrive from outside the enactment."
+msgstr "用于动作因等待必须来自实施之外的事件、时间或输入而受阻时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierMutuallyExclusive|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a candidate cannot proceed together with another candidate on the glued frontier, for instance because both claim a scope only one may hold."
+msgstr "用于某个候选不能与拼接后前沿上的另一候选同时进行时，例如二者都要求一个只能由其一持有的范围。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierReconciliationRequired|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when an effect's outcome is undetermined and must be resolved before any other frontier entry may act."
+msgstr "用于某个效应的结果未确定、且必须在任何其他前沿条目行动之前被解决时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierCompensationEligible|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a forward effect is proved committed and a compensation path exists but neither policy nor a failed enactment demands taking it."
+msgstr "用于已证明正向效应提交、且存在补偿路径，但策略或失败的实施都并不要求走该路径时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierCompensationRequired|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when policy or a failed enactment makes counteracting a committed forward effect obligatory for a consistent close."
+msgstr "用于策略或失败的实施使抵消已提交的正向效应成为一致收尾所必需时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierCompleted|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the action reached its terminal position successfully and no compensation, reconciliation or follow-up is owed."
+msgstr "用于动作已成功到达终态位置、且没有任何补偿、对账或后续工作待办时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierSkippedWithTypedReason|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when an action was deliberately not taken and one of the typed skip reasons applies to it."
+msgstr "用于动作被有意不采取、且某个有类型的跳过原因适用于它时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierCancelled|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the action was stopped by a decision and no effect of it remains outstanding."
+msgstr "用于动作因一项决定而被停止、且其任何效应都没有遗留未决时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierTerminallyFailed|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the action failed and the frontier offers no continuation, compensation or skip for it."
+msgstr "用于动作失败、且前沿对它不提供任何延续、补偿或跳过时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierCompensationFailedForwardCommitted|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when compensation was required, attempted, and failed, while the forward effect remains proved committed."
+msgstr "用于补偿被要求且已尝试、却失败，而正向效应仍被证明已提交时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierReconciliationImpossible|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when every probe avenue for an undetermined effect is closed, so the outcome can no longer be established by any available means."
+msgstr "用于未确定效应的所有探测途径都已关闭，使结果再也无法通过任何可用手段确立时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierCancelledWithInFlightEffects|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the enactment was cancelled while at least one effect remained in an undetermined position, so reconciliation is still owed."
+msgstr "用于实施被取消时至少仍有一个效应处于未确定位置，使对账仍然待办时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SkipReason|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use whenever an action is skipped."
+msgstr "用于每当某个动作被跳过时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SkipNotApplicable|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the action's applicability condition did not hold for this occurrence."
+msgstr "用于动作的适用条件对此次发生不成立时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SkipAlreadySatisfied|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the action's intended effect already obtains, so taking it would be redundant rather than wrong."
+msgstr "用于动作所要达到的效应已然成立，使执行它只是多余而不是错误时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SkipPolicyExcluded|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when governing policy excluded the action for this occurrence."
+msgstr "用于现行策略为此次发生排除了该动作时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SkipOperatorDeclined|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when an authorized operator chose not to take an action that was available to them."
+msgstr "用于获授权的操作员选择不采取其可采取的某个动作时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/skipReason|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on every skipped frontier entry or step to name its typed reason."
+msgstr "用于在每个被跳过的前沿条目或步骤上指明其有类型的原因。"
+
+msgctxt "https://blackcatinformatics.ca/logic/frontierVantage|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to attribute a frontier classification to the standpoint that made it."
+msgstr "用于把前沿分类归属于作出该分类的视点。"
+
+msgctxt "https://blackcatinformatics.ca/logic/OperationOutcome|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to report what became of one engine operation."
+msgstr "用于报告某次引擎操作的结局。"
+
+msgctxt "https://blackcatinformatics.ca/logic/OutcomeApplied|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the operation completed and its effect on the engine state was applied in full."
+msgstr "用于操作已完成、且其对引擎状态的影响已被完整应用时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/OutcomeRequiresFullRebuild|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the operation cannot be applied incrementally and the closure must be recomputed from scratch, for one of the typed rebuild reasons."
+msgstr "用于操作无法增量应用、闭包必须出于某个有类型的重建原因而从头重新计算时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/OutcomeUnsupportedFragment|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the input lies outside the fragment the engine is certified for, so termination was never guaranteed."
+msgstr "用于输入位于引擎获得认证的片段之外，使终止从未得到保证时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/OutcomeIncomplete|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the operation was sound but stopped short for one of the typed incompleteness causes."
+msgstr "用于操作本身可靠、却因某个有类型的不完整原因而提前停止时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/OutcomeInvalid|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the request was rejected up front because its input was malformed or a precondition failed, under a named integrity fault."
+msgstr "用于请求因其输入格式错误或前置条件失败，而在一个具名的完整性故障下被预先拒绝时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/OutcomeEngineFailure|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the engine itself failed, so the request was neither rejected on its merits nor answered in part."
+msgstr "用于引擎自身失败、使请求既没有因其实质内容被拒绝、也没有被部分回答时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/operationOutcome|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on every operation record to state which of the six outcomes it reached."
+msgstr "用于在每个操作记录上陈述其达到了六种结局中的哪一种。"
+
+msgctxt "https://blackcatinformatics.ca/logic/IncompleteCause|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use alongside an incomplete outcome."
+msgstr "用于与不完整结局搭配使用。"
+
+msgctxt "https://blackcatinformatics.ca/logic/IncompleteStepBudget|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the declared derivation budget was exhausted on an input the engine is certified to terminate on."
+msgstr "用于所声明的推导预算在引擎经认证可终止的输入上被耗尽时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/IncompleteCancellation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the caller stopped the operation before it finished, so the partial result reflects an interruption rather than a limit."
+msgstr "用于调用方在操作结束前将其停止，使部分结果反映的是中断而不是限制时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/IncompleteDeadline|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a wall-clock deadline elapsed while the derivation was still sound and in progress."
+msgstr "用于挂钟截止时间已过、而推导仍然可靠且仍在进行时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/IncompletePageBudget|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a page or byte budget over the answer set was exhausted while the derivation itself ran to completion."
+msgstr "用于针对答案集的页数或字节预算已耗尽、而推导本身已运行完毕时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/incompleteCause|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on every operation record whose outcome is incomplete, to name which limit bound it."
+msgstr "用于在结局为不完整的每个操作记录上，指明限制它的是哪一项限制。"
+
+msgctxt "https://blackcatinformatics.ca/logic/IntegrityFault|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use alongside an invalid outcome, especially on a checkpoint restore."
+msgstr "与无效结局一同使用，尤其是在检查点恢复时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FaultContentIntegrity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the stored checkpoint bytes do not match their own recorded digest, so no further gate result can be trusted."
+msgstr "用于存储的检查点字节与其自身记录的摘要不一致、因而其后的任何门禁结果都不可信时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FaultRematerialization|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the checkpoint bytes verified against their digest but the state could not be deterministically re-derived from its recorded inputs."
+msgstr "用于检查点字节已通过摘要校验，但状态无法从其所记录的输入确定性地重新推导时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FaultIdentityMismatch|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the folded descriptor hash of the restore differs from the checkpoint's, after content integrity and re-materialization have both passed."
+msgstr "用于内容完整性与重新物化均已通过之后，恢复的折叠描述符哈希与检查点的不同时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FaultDataGeneration|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the authorized data generation differs from the one the checkpoint was taken over, and the caller has not re-authorized the newer generation."
+msgstr "用于已授权的数据代与检查点所基于的数据代不同，且调用方未重新授权较新代时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/integrityFault|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the typed fault on a rejected restore or an invalid operation record."
+msgstr "用于命名被拒绝的恢复或无效操作记录上的有类型故障。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RebuildReason|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use alongside a requires-full-rebuild outcome."
+msgstr "与需要完全重建的结局一同使用。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RebuildRuleSetChanged|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the governing rules changed between the prior closure and the current request."
+msgstr "用于现行规则在先前闭包与当前请求之间发生了变化时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RebuildNonIncrementalRetraction|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a retraction crosses a boundary the incremental algebra does not support, so adjustment is impossible and recomputation is required."
+msgstr "用于撤回跨越了增量代数不支持的边界、使调整不可能而必须重新计算时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RebuildFragmentChanged|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the certified fragment moved between the prior closure and the current request."
+msgstr "用于已认证的片段在先前闭包与当前请求之间发生了变化时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/rebuildReason|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on every requires-full-rebuild operation record to name which change forced the recomputation."
+msgstr "用于在每个需要完全重建的操作记录上，指明迫使重新计算的是哪一项变化。"
+
+msgctxt "https://blackcatinformatics.ca/logic/UnsupportedFragmentCondition|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use alongside an unsupported-fragment outcome."
+msgstr "与不支持片段的结局一同使用。"
+
+msgctxt "https://blackcatinformatics.ca/logic/UnsupportedConstruct|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the input uses a construct the certified fragment does not admit, and an equivalent phrasing inside the fragment exists or a different contract would accept it."
+msgstr "用于输入使用了认证片段不允许的构造，而片段内部存在等价写法，或另一契约会接受它时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/UnsupportedNonTerminating|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the input contains a pattern carrying no termination certificate, so the engine was never entitled to stop on it."
+msgstr "用于输入含有不带终止证书的模式，使引擎从来无权在其上停止时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/UnsupportedMethodSet|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the decomposition methods available to a refinement episode fall outside the declared search fragment."
+msgstr "用于细化片段可用的分解方法超出所声明搜索片段时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/unsupportedCondition|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on every unsupported-fragment operation record to name the condition that put the input outside the fragment."
+msgstr "用于在每个片段不受支持的操作记录上，指明使输入落于片段之外的条件。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ContextAssembly|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use wherever a decision was made against assembled material and the assembly must be auditable."
+msgstr "用于决定依据已组装材料作出、且该组装必须可审计的任何地方。"
+
+msgctxt "https://blackcatinformatics.ca/logic/assemblyForEnactment|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind a context assembly to the enactment it served."
+msgstr "用于把上下文组装绑定到其所服务的实施。"
+
+msgctxt "https://blackcatinformatics.ca/logic/assemblyIncluded|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for what was actually surfaced to the decider."
+msgstr "用于实际呈现给决策者的内容。"
+
+msgctxt "https://blackcatinformatics.ca/logic/assemblyExcluded|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for what was deliberately withheld."
+msgstr "用于被有意扣留的内容。"
+
+msgctxt "https://blackcatinformatics.ca/logic/assemblyExclusionReason|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to say why something was withheld."
+msgstr "用于说明某物为何被扣留。"
+
+msgctxt "https://blackcatinformatics.ca/logic/assemblyGuidanceVersion|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record which guidance revision governed this occurrence."
+msgstr "用于记录哪一版指导意见约束了此次发生。"
+
+msgctxt "https://blackcatinformatics.ca/logic/CheckpointRestore|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use whenever an enactment is resumed from a checkpoint and the resumption must be auditable after the fact — a crash recovery, a deliberate pause and continue, an operator-driven rollback."
+msgstr "用于每当实施从检查点接续、且接续必须事后可审计时——崩溃恢复、有意暂停后继续、由操作员发起的回滚。"
+
+msgctxt "https://blackcatinformatics.ca/logic/restoresCheckpoint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the resume point a restore recovered from."
+msgstr "用于命名恢复所取回的续作点。"
+
+msgctxt "https://blackcatinformatics.ca/logic/restoreDescriptorHash|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the folded identity the restoring engine computed over its own current axes."
+msgstr "用于恢复引擎在其自身当前各轴上计算出的折叠标识。"
+
+msgctxt "https://blackcatinformatics.ca/logic/restoreOfEnactment|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the occurrence a restore resumes."
+msgstr "用于命名恢复所接续的发生。"
+
+msgctxt "https://blackcatinformatics.ca/logic/enactedPrescriptionDigest|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to freeze, at start, the content address of the prescription version an occurrence is running — so a later in-place edit of that version is detectable rather than invisible."
+msgstr "用于在开始时冻结发生所运行的规定版本的内容地址，使之后对该版本的原地修改可被检测到，而不是不可见。"
+
+msgctxt "https://blackcatinformatics.ca/logic/journalPredecessor|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record which entry an entry was appended after, so the chain's links are checkable against the heads rather than reconstructed from them."
+msgstr "用于记录某条目是紧接哪一条目之后附加的，使链接可以对照头部进行核验，而不是从头部反推重建。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RetryDispatch|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use whenever an effect is re-sent after an attempt whose outcome was not conclusively negative — the single most damaging move available at the effect boundary, and therefore the one that must leave a record."
+msgstr "用于每当效应在一次结果并非确定为否定的尝试之后被重新发送时——这是效应边界上最具破坏性的一步，因此必须留下记录。"
+
+msgctxt "https://blackcatinformatics.ca/logic/retryOfAttempt|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the attempt a retry re-sends."
+msgstr "用于命名重发所重新发送的尝试。"
+
+msgctxt "https://blackcatinformatics.ca/logic/retryLicence|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name what makes a particular retry safe."
+msgstr "用于命名使某次特定重发安全的依据。"
+
+msgctxt "https://blackcatinformatics.ca/logic/licenceCoversAttempt|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to say exactly which attempts a licence makes retryable."
+msgstr "用于说明某项许可确切地使哪些尝试可以重发。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FunctionTerm|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when an argument is itself a compound term built by applying a function symbol to sub-terms, rather than an IRI, variable, literal, or sequence marker."
+msgstr "用于参数本身是通过对子项施加函数符号构成的复合项，而不是 IRI、变量、字面量或序列标记时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ReasoningProgram|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a slice needs to author a normal logic program — a clause set plus a goal query — directly as data the native engine evaluates, rather than describing reasoning behavior only in prose."
+msgstr "用于切片需要直接以引擎原生求值的数据形式撰写普通逻辑程序——一组子句加一个目标查询——而不是只用散文描述推理行为时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ConstraintSugar|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a supported closed-world validation pattern whose canonical expansion is deterministic."
+msgstr "用于受支持的封闭世界验证模式，其规范展开是确定的。"
+
+msgctxt "https://blackcatinformatics.ca/logic/GuardedImplicationConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the presence of a predicate, optionally at one fixed value, conditionally requires companion data."
+msgstr "用于某谓词的存在（可选地取一个固定值）有条件地要求伴随数据时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/DisjunctiveRequirednessConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a focus node must carry at least one of several substitutable properties and may legitimately carry more than one."
+msgstr "用于焦点节点必须携带若干可相互替代的属性之一、并可合法地携带多个时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PathValueTypeConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when all values of one direct predicate must belong to a declared class under closed-world validation."
+msgstr "用于在封闭世界验证下，某一直接谓词的所有取值都必须属于所声明类时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/CrossNodeConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when two roles must appear together or must never resolve to the same value."
+msgstr "用于两个角色必须同时出现，或绝不能解析为同一值时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ForbiddenPatternConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a focus must not carry a predicate at all or must exclude one specific predicate value."
+msgstr "用于焦点根本不得携带某谓词，或必须排除该谓词的某个特定值时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ValueRangeConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when every numeric value of one direct predicate on a class must lie in a closed interval under closed-world validation."
+msgstr "用于在封闭世界验证下，某类上某一直接谓词的每个数值都必须落在一个闭区间内时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StringPatternConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when every (or no) value of one direct predicate must match a regex or share a required/forbidden prefix under closed-world validation — the canonical-identifier and codepoint-pattern idiom."
+msgstr "用于在封闭世界验证下，某一直接谓词的每个（或没有任何）取值都必须匹配正则表达式，或共享必需或禁止的前缀时——即规范标识符与码点模式的惯用写法。"
+
+msgctxt "https://blackcatinformatics.ca/logic/UniqueLangConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a language-tagged prose predicate on a class must localize at most once per language tag (the localizable-prose convention)."
+msgstr "用于某类上带语言标签的散文谓词对每个语言标签至多只能本地化一次时（可本地化散文约定）。"
+
+msgctxt "https://blackcatinformatics.ca/logic/AggregateConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when validity depends on COUNT, SUM, MIN, or MAX over the values reached by one predicate."
+msgstr "用于有效性取决于同一谓词所到达的值上的 COUNT、SUM、MIN 或 MAX 时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/JoinAggregateConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when validity depends on an aggregate (typically SUM) of a PRODUCT of leaf values gathered over a multi-hop JOIN and grouped by a pair of endpoints — most canonically the ∂²=0 boundary-composition law of a chain complex."
+msgstr "用于有效性取决于沿多跳 JOIN 收集、并按一对端点分组的叶值乘积的聚合（通常为 SUM）时——最规范的情形是链复形的边界复合律 ∂²=0。"
+
+msgctxt "https://blackcatinformatics.ca/logic/JoinLeg|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as a member of a logic:joinPath to declare one hop of a multi-hop join whose leaf value participates in the group product."
+msgstr "作为 logic:joinPath 的成员使用，用于声明多跳连接中的一跳，该跳的叶值参与分组乘积。"
+
+msgctxt "https://blackcatinformatics.ca/logic/AggregateBalanceConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when validity requires that, per group, the sum of debit-partition amounts equals the sum of credit-partition amounts (double-entry bookkeeping)."
+msgstr "用于有效性要求每个组内借方分区金额之和等于贷方分区金额之和（复式记账）时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termIn|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use inside a reified validation formula for finite set membership."
+msgstr "在具体化的验证公式中使用，用于有限集合的成员测试。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termRegex|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a validation formula tests the lexical form of a bound term."
+msgstr "用于验证公式检验被约束项的词法形式时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/directType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a constraint must target direct instances rather than the full subclass closure."
+msgstr "用于约束必须针对直接实例而非完整子类闭包时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/sparqlTarget|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a constraint's focus set requires a target query rather than a named target class."
+msgstr "用于约束的焦点集合需要目标查询而非具名目标类时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FormulaConstructorConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when validating canonical RDF formula trees before parsing, canonicalization, or projection."
+msgstr "用于在解析、规范化或投影之前验证规范 RDF 公式树。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ImplicationConsequentConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when validating the ordered pair that encodes material implication."
+msgstr "用于验证编码实质蕴涵的有序对。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ImplicationAntecedentConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use with logic:ImplicationConsequentConstraint to validate both halves of an implication."
+msgstr "与 logic:ImplicationConsequentConstraint 一同使用，用于验证蕴涵的两半。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ModalNecessityAccessibilityConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when validating that a box modal node is typed by an accessibility relation."
+msgstr "用于验证必然模态节点（方框）由可达关系所类型化时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ModalPossibilityAccessibilityConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when validating that a diamond modal node is typed by an accessibility relation."
+msgstr "用于验证可能模态节点（菱形）由可达关系所类型化时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/TermCarrierValueConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use whenever an RDF argument or quantifier-binding carrier is reconstructed as a typed IR term."
+msgstr "每当 RDF 参数或量词绑定载体被重建为有类型的 IR 项时使用。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FunctionSymbolConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when validating a compound function-term node reached through a carrier's logic:termApplication."
+msgstr "用于验证通过载体的 logic:termApplication 到达的复合函数项节点时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FunctionTermArityConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when validating a compound function-term node reached through a carrier's logic:termApplication."
+msgstr "用于验证通过载体的 logic:termApplication 到达的复合函数项节点时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ReasoningProgramClauseConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when validating an authored logic:ReasoningProgram before compiling it to the native engine's clause set."
+msgstr "用于在编译为原生引擎子句集之前，验证所撰写的 logic:ReasoningProgram 时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ReasoningProgramQueryConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when validating an authored logic:ReasoningProgram before compiling it to the native engine's goal resolution."
+msgstr "用于在编译为原生引擎目标求解之前，验证所撰写的 logic:ReasoningProgram 时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/LiteralDatatypeConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when reconstructing typed literal terms from their lexical and datatype components."
+msgstr "用于从词法与数据类型分量重建有类型字面量项时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/DischargeCondition|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state why a non-entailment or law check can return a conclusive verdict."
+msgstr "用于陈述为何某一非蕴涵或定律检查能够给出结论性裁定。"
+
+msgctxt "https://blackcatinformatics.ca/logic/DischargeVerdict|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the three-way outcome of an executable obligation or lens-law discharge."
+msgstr "用于可执行义务或透镜定律解除的三值结局。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Formula|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for first-order quantifier or connective structure that cannot live uniquely as a Horn fact or rule."
+msgstr "用于不能唯一地以 Horn 事实或规则形式存在的一阶量词或连接词结构。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FormulaShape|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to disclose which first-order construct exceeded a target fragment."
+msgstr "用于指明哪一个一阶构造超出了目标片段。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Lens|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the executable bidirectional core of a logic:Correspondence."
+msgstr "用作 logic:Correspondence 的可执行双向核心。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Module|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to preserve named-theory membership and import structure across Common Logic dialects."
+msgstr "用于在 Common Logic 各方言之间保留具名理论的成员关系与导入结构。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ModuleContextAxis|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare module membership as one coordinate of the multi-axis context model."
+msgstr "用于把模块成员关系声明为多轴上下文模型的一个坐标。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ProjectionTarget|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to request one or more output renderings from the same reasoning result."
+msgstr "用于从同一推理结果请求一种或多种输出呈现。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RelationalCore|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the stable logical-to-physical waist for chase, incremental, and semiring execution."
+msgstr "用作 chase、增量及半环执行的稳定逻辑到物理腰部。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Rule|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for productive Horn, existential-rule, or stratified-negation derivations."
+msgstr "用于产生式的 Horn、存在规则或分层否定推导。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SequenceMarker|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a genuinely variadic argument sequence that fixed positional predicates cannot represent."
+msgstr "用于固定位置谓词无法表示的、真正可变长的参数序列。"
+
+msgctxt "https://blackcatinformatics.ca/logic/TermCarrier|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for each ordered atom argument and each ordered quantifier binding."
+msgstr "用于每个有序原子参数和每个有序量词绑定。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Type|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a universal must itself be quantified over, classified, or placed at a higher type order."
+msgstr "用于全称量词本身需要被量化、分类或置于更高类型阶时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/and|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when every operand formula must hold at the same logical point."
+msgstr "用于每个操作数公式都必须在同一逻辑点上成立时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/antecedent|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the ordered hypothesis side of material implication."
+msgstr "用于实质蕴涵中有序的假设一侧。"
+
+msgctxt "https://blackcatinformatics.ca/logic/argument|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to supply the ordered terms of a reified atomic predication."
+msgstr "用于提供具体化原子谓述的有序项。"
+
+msgctxt "https://blackcatinformatics.ca/logic/consequent|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the ordered conclusion side of material implication."
+msgstr "用于实质蕴涵中有序的结论一侧。"
+
+msgctxt "https://blackcatinformatics.ca/logic/exists|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when at least one assignment to the bound first-order variables must satisfy the body."
+msgstr "用于至少存在一个对被约束一阶变量的赋值必须满足主体时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/forall|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the body must hold for every assignment to its first-order bound variables."
+msgstr "用于主体必须对其一阶约束变量的每一个赋值都成立时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/iff|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when each of two formulae materially implies the other."
+msgstr "用于两个公式各自实质地蕴涵另一个时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/imports|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to preserve Common Logic theory importation."
+msgstr "用于保留 Common Logic 的理论导入。"
+
+msgctxt "https://blackcatinformatics.ca/logic/inModule|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to index a sentence by the named theory that owns it."
+msgstr "用于按拥有某句子的具名理论为该句子建立索引。"
+
+msgctxt "https://blackcatinformatics.ca/logic/instanceOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for first-order HiLog-style instantiation across one or more meta-levels."
+msgstr "用于跨越一个或多个元层级的一阶 HiLog 式实例化。"
+
+msgctxt "https://blackcatinformatics.ca/logic/loadBearing|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to distinguish preservation-critical annotations from droppable display metadata."
+msgstr "用于区分对保留至关重要的注释与可以丢弃的显示元数据。"
+
+msgctxt "https://blackcatinformatics.ca/logic/naryArg0|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the first flat-binary argument of a fixed-arity reified atom."
+msgstr "用于定元数具体化原子的第一个二元扁平参数。"
+
+msgctxt "https://blackcatinformatics.ca/logic/naryArg1|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the second flat-binary argument of a fixed-arity reified atom."
+msgstr "用于定元数具体化原子的第二个二元扁平参数。"
+
+msgctxt "https://blackcatinformatics.ca/logic/naryArg2|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the third flat-binary argument of a fixed-arity reified atom."
+msgstr "用于定元数具体化原子的第三个二元扁平参数。"
+
+msgctxt "https://blackcatinformatics.ca/logic/not|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for explicit classical negation inside the first-order formula tree."
+msgstr "用于一阶公式树内部的显式经典否定。"
+
+msgctxt "https://blackcatinformatics.ca/logic/or|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when at least one operand formula must hold."
+msgstr "用于至少一个操作数公式必须成立时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/quantifiedVariable|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the ordered binding block of logic:forall or logic:exists."
+msgstr "用于声明 logic:forall 或 logic:exists 的有序绑定块。"
+
+msgctxt "https://blackcatinformatics.ca/logic/relation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to mark a logic:Formula as an atomic predication."
+msgstr "用于把 logic:Formula 标记为原子谓述。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termIndex|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to preserve argument and binder order independently of graph statement order."
+msgstr "用于保持参数与约束子的顺序，而与图中语句的顺序无关。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termIri|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for an individual, reified type, or reified relation constant in a term position."
+msgstr "用于项位置上的个体、具体化类型或具体化关系常量。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termLiteral|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a data literal appearing as an atomic formula argument."
+msgstr "用于作为原子公式参数出现的数据字面量。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termLiteralDatatype|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the literal term's RDF datatype must round-trip explicitly."
+msgstr "用于字面量项的 RDF 数据类型必须显式地往返保持时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termSequenceMarker|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the Common Logic sequence-variable form in a genuinely variadic atom."
+msgstr "用于真正可变长原子中的 Common Logic 序列变量形式。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termVariable|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a bound or free single-term variable in an argument or binder carrier."
+msgstr "用于参数或绑定子载体中的单项约束变量或自由变量。"
+
+msgctxt "https://blackcatinformatics.ca/logic/reifiedStatementSubject|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Read it in a rule body that must join a statement attribution to the claim it is about; never author it."
+msgstr "在必须把语句归属与其所涉及断言相连接的规则体中读取；绝不撰写它。"
+
+msgctxt "https://blackcatinformatics.ca/logic/reifiedStatementPredicate|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Read it in a rule body that must join attributions about the SAME relation, not merely the same endpoints."
+msgstr "在连接针对同一关系的归属的规则体中读取，而不仅仅是相同的端点。"
+
+msgctxt "https://blackcatinformatics.ca/logic/reifiedStatementObject|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Read it in a rule body joining a statement attribution to the claim it is about."
+msgstr "在连接语句归属与其所涉及断言的规则体中读取。"
+
+msgctxt "https://blackcatinformatics.ca/logic/contestedByAttribution|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Read it to find claims that two vantages disagree about, so a recommendation resting on one of them can be presented as contested rather than as settled."
+msgstr "用于查找两个视点存在分歧的断言，使依赖其中一条的建议可以呈现为有争议，而非既定事实。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ruleAttributionContestedByOpposingVantage|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Cite it when reporting that a particular RDF 1.2 attribution was NOT reasoned over, so the withhold names its exact cause instead of arriving as a blanket disclaimer about statement metadata."
+msgstr "在报告某一特定 RDF 1.2 归属未经推理时引用，使撤回所指明的是其确切原因，而不是对语句元数据的笼统声明。"
+
+msgctxt "https://blackcatinformatics.ca/logic/mcpToolNameKey|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the native coherence gate must enforce this record's integrity condition over logic:ActionSchema; the record is the canonical carrier the gate joins."
+msgstr "用于原生一致性门禁必须对 logic:ActionSchema 强制执行本记录的完整性条件时；本记录是门禁所连接的规范载体。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentIntegrityViolation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to query for enactment records the kernel's integrity laws reject, and to assert in a counter-example fixture which record the gate must condemn."
+msgstr "用于查询内核完整性定律所拒绝的实施记录，并在反例夹具中断言门禁必须判定哪一条记录有误。"
+
+msgctxt "https://blackcatinformatics.ca/logic/violatedLaw|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to read, or to query for, WHICH authored law a gate-condemned record broke."
+msgstr "用于读取或查询被门禁判定的记录违反了哪一条已编写的定律。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FlagshipScenario|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to make a grounding slice's acceptance bar a typed, gated object: one gmeow:FlagshipScenario per flagship, each binding the worked example, competency, producer, counter-example, and enforcing failure class that realize and enforce it."
+msgstr "用于使基础切片的验收标准成为有类型且受门禁约束的对象：每个旗舰场景对应一个 gmeow:FlagshipScenario，分别绑定实现并强制执行它的工作示例、能力问题、生产者、反例与执行失败类。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/UnwiredFlagshipScenario|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the shared, cross-slice-recognisable name for the wiring failure of an incompletely-wired gmeow:FlagshipScenario; the shared gmeow:FlagshipScenarioShape names it via gmeow:enforcesFailureClass so every slice's unwired scenarios are queryable under one common failure name."
+msgstr "作为跨切片可识别的共享名称，用于标记未完整连线的 gmeow:FlagshipScenario 的连线失败；共享形状 gmeow:FlagshipScenarioShape 通过 gmeow:enforcesFailureClass 命名它，使各切片的未连线场景能够在同一共同失败下查询。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/demonstratedByExample|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on a gmeow:FlagshipScenario to name the slice-relative worked example that realizes it — the positive artifact covered by the authenticated slice-spec verdict."
+msgstr "用于 gmeow:FlagshipScenario，指明实现它的、相对于切片的工作示例——即经认证的切片规范判定所覆盖的正面产物。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/demonstratedByCompetency|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on a gmeow:FlagshipScenario to reference, by IRI, the gmeow:CompetencyQuestion that pins its structure and numbers."
+msgstr "用于 gmeow:FlagshipScenario，按 IRI 引用固定其结构与数值的 gmeow:CompetencyQuestion。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/demonstratedByProducer|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on every gmeow:FlagshipScenario to name the native producer identifier owned by the explicit production DAG."
+msgstr "用于每个 gmeow:FlagshipScenario，指明由显式生产 DAG 所拥有的原生生产者标识符。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/guardedByCounterExample|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on a gmeow:FlagshipScenario to name the slice-relative minimal counter-example that raises its enforcing failure class — the negative fixture that proves the gate bites."
+msgstr "用于 gmeow:FlagshipScenario，指明会触发其执行失败类的、相对于切片的最小反例——即证明门禁确实会判定的负面夹具。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/enforcesFailureClass|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on a SHACL gate shape or a gmeow:FlagshipScenario to name the conformance-failure subclass it enforces, cross-referencing the machine-checked gate with the typed failure vocabulary."
+msgstr "用于 SHACL 门禁形状或 gmeow:FlagshipScenario，指明其所强制执行的一致性失败子类，使经机器检查的门禁与有类型的失败词汇相互对应。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Restriction|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to constrain the values or cardinality of one property in a class expression."
+msgstr "用于约束类表达式中某一属性的取值或基数。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Enumeration|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a finite class or datarange whose complete extension is explicitly listed."
+msgstr "用于其完整外延被显式列出的有限类或有限数据范围。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Datarange|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a datatype narrowed by one or more explicit facets."
+msgstr "用于由一个或多个显式分面限定的数据类型。"
+
+msgctxt "https://blackcatinformatics.ca/logic/subClassOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when membership in one class logically entails membership in another."
+msgstr "用于一个类的成员资格在逻辑上蕴涵另一个类的成员资格时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/equivalentClass|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use only when both class expressions have the same extension in the governing theory."
+msgstr "仅当两个类表达式在所属理论中具有相同外延时使用。"
+
+msgctxt "https://blackcatinformatics.ca/logic/disjointWith|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the two class extensions are required not to overlap."
+msgstr "用于两个类外延必须互不相交时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/subPropertyOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when one relation extension is contained in another relation extension."
+msgstr "用于指明一个关系的外延包含于另一关系的外延时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/equivalentProperty|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when each property entails the other for every ordered pair."
+msgstr "用于每个属性对每个有序对都蕴涵另一个属性时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/inverseOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when one binary relation holds exactly for the reversed pairs of another."
+msgstr "用于一个二元关系恰好对另一关系的反转序对成立时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/domain|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when every subject using the property must be inferred to have the named type."
+msgstr "用于使用该属性的每个主语都必须被推断为具有所命名类型时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/range|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when every object reached through the property must be inferred to have the named type or datatype."
+msgstr "用于经由该属性到达的每个对象都必须被推断为具有所命名类型或数据类型时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/inverseFunctionalProperty|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when one object may identify at most one subject in the governing interpretation."
+msgstr "用于在所属解释中，一个对象至多能识别一个主语时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/reflexiveProperty|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the relation must hold from every in-scope individual to itself."
+msgstr "用于关系必须从范围内的每个个体指向其自身时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/onProperty|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to identify the property whose fillers a logic:Restriction constrains."
+msgstr "用于识别 logic:Restriction 所约束其填充值的属性。"
+
+msgctxt "https://blackcatinformatics.ca/logic/someValuesFrom|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when class membership requires at least one property value in a named class or datarange."
+msgstr "用于类成员资格要求该属性在某个具名类或数据范围内至少有一个取值时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/allValuesFrom|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when every existing filler of the selected property must belong to one class or datarange."
+msgstr "用于所选属性的每个现有填充值都必须属于同一个类或数据范围时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasValue|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the constrained property must include a specific IRI or literal value."
+msgstr "用于被约束的属性必须包含某个特定 IRI 或字面量值时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/minCardinality|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to require at least a non-negative number of property fillers regardless of their type."
+msgstr "用于要求属性至少有一个非负数量的填充值，而不论其类型如何。"
+
+msgctxt "https://blackcatinformatics.ca/logic/maxCardinality|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to permit at most a non-negative number of property fillers regardless of their type."
+msgstr "用于允许属性至多有一个非负数量的填充值，而不论其类型如何。"
+
+msgctxt "https://blackcatinformatics.ca/logic/cardinality|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the selected property must have exactly a stated number of fillers."
+msgstr "用于所选属性必须恰好有所述数量的填充值时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/qualifiedCardinality|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when exactly a stated number of fillers must satisfy one class or datarange qualifier."
+msgstr "用于恰好所述数量的填充值必须满足某个类或数据范围限定词时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/minQualifiedCardinality|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when at least a stated number of fillers must satisfy one class or datarange qualifier."
+msgstr "用于至少所述数量的填充值必须满足某个类或数据范围限定词时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/maxQualifiedCardinality|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when at most a stated number of fillers may satisfy one class or datarange qualifier."
+msgstr "用于至多所述数量的填充值可以满足某个类或数据范围限定词时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/onDataRange|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on a qualified restriction whose counted fillers are literals in a datarange."
+msgstr "用于计数的填充值是某个数据范围中字面量的限定型约束。"
+
+msgctxt "https://blackcatinformatics.ca/logic/oneOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to provide every member of a finite logic:Enumeration."
+msgstr "用于提供有限 logic:Enumeration 的每个成员。"
+
+msgctxt "https://blackcatinformatics.ca/logic/onDatatype|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to select the base datatype of a facet-constrained logic:Datarange."
+msgstr "用于选择受分面约束的 logic:Datarange 的基础数据类型。"
+
+msgctxt "https://blackcatinformatics.ca/logic/withRestrictions|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to carry the ordered facet records that narrow a logic:Datarange."
+msgstr "用于携带限定 logic:Datarange 的有序分面记录。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Class|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to type a resource that denotes a set of individuals."
+msgstr "用于为表示一组个体的资源标注类型。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ObjectProperty|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to type a relation whose object is an individual rather than a literal."
+msgstr "用于为其客体为个体而非字面量的关系标注类型。"
+
+msgctxt "https://blackcatinformatics.ca/logic/DatatypeProperty|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to type a relation whose object is a literal value."
+msgstr "用于为其客体为字面量值的关系标注类型。"
+
+msgctxt "https://blackcatinformatics.ca/logic/AnnotationProperty|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to type a relation that documents a term without asserting reasoning content."
+msgstr "用于为记录术语但不断言推理内容的关系标注类型。"
+
+msgctxt "https://blackcatinformatics.ca/logic/NamedIndividual|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to make a resource's individual status explicit alongside its type assertions."
+msgstr "用于在类型断言旁边，显式表明资源的个体身份。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Ontology|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to type the header resource of a module or ontology document."
+msgstr "用于为模块或本体文档的头部资源标注类型。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Thing|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the unqualified filler class of a cardinality restriction or as an explicit universal bound."
+msgstr "用作基数约束的无限定填充类，或用作显式的全称界。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Nothing|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state that a class expression is necessarily empty."
+msgstr "用于陈述某个类表达式必然为空。"
+
+msgctxt "https://blackcatinformatics.ca/logic/unionOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to define a class as the disjunction of a finite list of class expressions."
+msgstr "用于把一个类定义为有限个类表达式的析取。"
+
+msgctxt "https://blackcatinformatics.ca/logic/intersectionOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to define a class as the conjunction of a finite list of class expressions."
+msgstr "用于把一个类定义为有限个类表达式的合取。"
+
+msgctxt "https://blackcatinformatics.ca/logic/disjointUnionOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to partition a class into mutually exclusive, jointly exhaustive subclasses."
+msgstr "用于把一个类划分为互斥且联合穷尽的子类。"
+
+msgctxt "https://blackcatinformatics.ca/logic/sameAs|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use only when two IRIs are known to refer to one and the same individual."
+msgstr "仅当已知两个 IRI 指向同一个个体时使用。"
+
+msgctxt "https://blackcatinformatics.ca/logic/differentFrom|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when two individuals must be kept distinct under the unique-name-defeating open world."
+msgstr "用于在排除唯一名称假设的开放世界下，两个个体必须保持不同时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/propertyChainAxiom|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to entail a relation from the ordered composition of two or more relations."
+msgstr "用于从两个或更多关系的有序复合推出一个关系。"
+
+msgctxt "https://blackcatinformatics.ca/logic/propertyDisjointWith|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a single ordered pair related by both properties must be inconsistent."
+msgstr "用于同一有序对同时被两个属性关联时必须不一致。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasKey|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a tuple of property values uniquely identifies a class instance."
+msgstr "用于一组属性值的 n 元组能唯一识别一个类实例时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/members|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to carry the term list of an n-ary all-pairwise-disjoint axiom."
+msgstr "用于携带 n 元两两互斥公理的术语列表。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasSelf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to require, within a restriction, that the property relates an instance to itself."
+msgstr "用于在约束内要求属性把一个实例与其自身关联。"
+
+msgctxt "https://blackcatinformatics.ca/logic/AllDisjointClasses|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare three or more classes mutually disjoint in a single axiom."
+msgstr "用于在单个公理中声明三个或更多互斥类。"
+
+msgctxt "https://blackcatinformatics.ca/logic/AllDisjointProperties|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare three or more properties mutually disjoint in a single axiom."
+msgstr "用于在单个公理中声明三个或更多互斥属性。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Axiom|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to annotate a specific asserted axiom with provenance or editorial metadata."
+msgstr "用于以来源或编辑元数据标注某一特定的已断言公理。"
+
+msgctxt "https://blackcatinformatics.ca/logic/deprecated|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to flag a term that remains present but should no longer be used."
+msgstr "用于标记仍然存在但不应再使用的术语。"
+
+msgctxt "https://blackcatinformatics.ca/logic/versionInfo|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record a human-readable version string on a module header or term."
+msgstr "用于在模块头部或术语上记录人类可读的版本字符串。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ExistentialChaseDemonstrand|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the minimal, self-describing demonstrator of the native existential chase — the on-topic C ⊑ ∃p.D obligation whose discharge mints the Skolem witnesses that dogfood GMEOW's own existential reasoning."
+msgstr "用作原生存在性 chase 的最小自描述演示：义务 C ⊑ ∃p.D，其解除会生成用于在 GMEOW 自身存在性推理上实践的斯科伦见证。"
+
+msgctxt "https://blackcatinformatics.ca/logic/demonstratesChaseWitness|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the existential head property of the demonstrator's C ⊑ ∃p.D law — the edge the native chase materializes to a chase-invented Skolem witness."
+msgstr "用作演示 C ⊑ ∃p.D 定律的存在性头部属性——原生 chase 将其实现为指向 chase 生成的斯科伦见证的边。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ChaseWitnessLeaf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the harmless leaf type a chase-invented Skolem witness inhabits when the native existential chase discharges the demonstrator's C ⊑ ∃p.D obligation."
+msgstr "用作当原生存在性 chase 解除演示的 C ⊑ ∃p.D 义务时，由 chase 生成的斯科伦见证所居住的无害叶类型。"
+
+msgctxt "https://blackcatinformatics.ca/logic/receiptOfPreparationFunctionality|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to enforce the forward at-most-one preparation-step binding while retaining separate receipt evidence for repeated runs."
+msgstr "用于在保留重复运行各自独立回执证据的同时，强制执行向前至多一个准备步骤的绑定。"
+
+msgctxt "https://blackcatinformatics.ca/logic/lawGovernsAxisFunctionality|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to keep one axis transition law from naming multiple distinct lifecycle axes."
+msgstr "用于使单个轴转移定律不命名多个不同的生命周期轴。"
+
+msgctxt "https://blackcatinformatics.ca/logic/lensGovernsFunctionality|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to preserve the single-plan subject of a revision lens's law evidence."
+msgstr "用于保持修订透镜定律证据中单一计划的主体。"
