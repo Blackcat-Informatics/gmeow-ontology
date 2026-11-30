@@ -362,7 +362,7 @@ DOCTRINE.
   * Range is open (gmeow:Entity): an agent may know a topic, a person, a place, or an event."""@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/cognition> ;
     rdfs:label "GMEOW Cognition Module"@x-gmeow-english ;
-    skos:definition "The GMEOW Cognition Module — an agent's objectual cognitive relations to subjects, beginning with the graded knowledge spectrum (issue: core/cognition slice)."@x-gmeow-english ;
+    skos:definition "The GMEOW Cognition Module — an agent's objectual cognitive relations to subjects, beginning with the graded knowledge spectrum."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxConfigBox ,
         gmeow:boxTBox .
 

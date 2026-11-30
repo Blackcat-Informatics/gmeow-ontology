@@ -124,3 +124,267 @@ msgstr "范围：该记录仅承载关于 gmeow:knowledgeProficiencyScale 的一
 msgctxt "https://blackcatinformatics.ca/gmeow/knowledgeProficiencySubjectFunctionality|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Scope: this record carries ONE integrity obligation about gmeow:knowledgeProficiencySubject and nothing else. It is not a definition of gmeow:knowledgeProficiencySubject (that lives on the term itself), not a shape, and not a second place to state the term's meaning — retire the record rather than broaden it."
 msgstr "范围：该记录仅承载关于 gmeow:knowledgeProficiencySubject 的一项完整性义务，别无其他。它不是 gmeow:knowledgeProficiencySubject 的定义（定义位于术语自身），不是形状，也不是重述该术语含义的第二处位置——应撤回该记录而非扩大其范围。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CognitiveState|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Cognitive State"
+msgstr "认知状态"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/KnowledgeLevel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Knowledge Level"
+msgstr "知识级别"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/KnowledgeProficiency|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Knowledge Proficiency"
+msgstr "知识熟练度"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/attendsTo|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "attends to"
+msgstr "关注"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/curiousAbout|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "curious about"
+msgstr "好奇于"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/deeperThan|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "deeper than"
+msgstr "深于"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasMastered|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has mastered"
+msgstr "已精通"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/interestedIn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "interested in"
+msgstr "感兴趣于"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/isAwareOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "is aware of"
+msgstr "知晓"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/knowledgeAware|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "knowledge: aware"
+msgstr "知识：知晓"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/knowledgeKnowsAbout|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "knowledge: knows about"
+msgstr "知识：了解"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/knowledgeMastered|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "knowledge: mastered"
+msgstr "知识：精通"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/knowledgeProficiencyAgent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "knowledge proficiency agent"
+msgstr "知识熟练度行为体"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/knowledgeProficiencyInterval|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "knowledge proficiency interval"
+msgstr "知识熟练度区间"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/knowledgeProficiencyLevel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "knowledge proficiency level"
+msgstr "知识熟练度级别"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/knowledgeProficiencyScale|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "knowledge proficiency scale"
+msgstr "知识熟练度量表"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/knowledgeProficiencySubject|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "knowledge proficiency subject"
+msgstr "知识熟练度主题"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/knowledgeUnderstands|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "knowledge: understands"
+msgstr "知识：理解"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/knowsAbout|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "knows about"
+msgstr "了解"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/remembers|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "remembers"
+msgstr "记得"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scaleBloomRevised|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Bloom's revised taxonomy"
+msgstr "修订版布鲁姆分类法"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scaleKnowledgeDepth|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "knowledge depth"
+msgstr "知识深度"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scaleSOLO|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "SOLO taxonomy"
+msgstr "SOLO 分类法"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/understands|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "understands"
+msgstr "理解"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/cognition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Cognition Module"
+msgstr "GMEOW 认知模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/KnowledgeProficiencySubjectRequiredConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "KnowledgeProficiency subject requiredness constraint"
+msgstr "KnowledgeProficiency 主题必备性约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/KnowledgeProficiencyLevelRequiredConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "KnowledgeProficiency level requiredness constraint"
+msgstr "KnowledgeProficiency 级别必备性约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/KnowledgeProficiencySubjectConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "KnowledgeProficiency subject-present constraint"
+msgstr "KnowledgeProficiency 主题存在约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/KnowledgeProficiencyLevelConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "KnowledgeProficiency level-present constraint"
+msgstr "KnowledgeProficiency 级别存在约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/KnowledgeProficiencyScaleCardinalityConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "KnowledgeProficiency scale at-most-one constraint"
+msgstr "KnowledgeProficiency 量表至多一个约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CognitiveState|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An agent's intrinsic knowing mode toward a subject — the mental moment grounding the knowledge spectrum and the reified gmeow:KnowledgeProficiency. The agent-side 'knowing' sibling of epistemics' doxastic states and teleology's gmeow:IntentionalMode, all gathered under gmeow:MentalMoment (kernel) so an agent's whole mental life is queryable as one family (Principle 15). Inheres in exactly one agent. NOTE: a CognitiveState (mode) and a gmeow:KnowledgeProficiency (relator) for the same knowing relation are DIFFERENT individuals — never double-typed (Principle 12)."
+msgstr "行为体对某一主题的内在认知方式——为知识谱系和具体化的 gmeow:KnowledgeProficiency 提供基础的心智时刻。它是认识论模块中信念状态和目的论模块中 gmeow:IntentionalMode 在行为体一侧的“知道”同级项，三者都归于 gmeow:MentalMoment（内核）之下，使行为体的整个心智生活可作为一个家族被查询（原则 15）。恰好依存于一个行为体。注意：针对同一认知关系的 CognitiveState（模式）与 gmeow:KnowledgeProficiency（关系体）是不同的个体——绝不双重类型化（原则 12）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/KnowledgeLevel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The graded epistemic depth of a knowledge-proficiency — an OPEN, ordered value vocabulary (knowledgeAware ≺ knowledgeKnowsAbout ≺ knowledgeUnderstands ≺ knowledgeMastered), the kernel GranularityLevel pattern. Ordinally parallels the flat knowledge spectrum (gmeow:isAwareOf … gmeow:hasMastered) but as reusable values on the reified relator. gmeow:deeperThan is transitive ON LEVELS ONLY; the boundaries are deliberately vague (only the order is asserted)."
+msgstr "知识熟练度的分级认识深度——一个开放的有序值词汇表（knowledgeAware ≺ knowledgeKnowsAbout ≺ knowledgeUnderstands ≺ knowledgeMastered），采用内核的 GranularityLevel 模式。在序数上与扁平知识谱系（gmeow:isAwareOf … gmeow:hasMastered）平行，但作为具体化关系体上可复用的值。gmeow:deeperThan 仅在级别上传递；边界刻意保持模糊（只断言顺序）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/KnowledgeProficiency|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A reified, leveled depth-of-knowledge of an agent toward a subject — the gufo:Relator binding {agent} × {subject} × {level on a scale} × {interval}, mirroring expertise's gmeow:SkillProficiency. Founded on the gmeow:CognitiveState mode (documentation, not an axiom — Principle 12); the mode and this relator are DIFFERENT individuals, never double-typed. Flat-first: the four-level knowledge spectrum (gmeow:isAwareOf … gmeow:hasMastered) is the cheap surface; promote to a KnowledgeProficiency when level, scale, temporal scope, or standpoint matters. Suppression not deletion (Principle 10): lapsed knowledge is recorded as a closed interval / gmeow:displayable false, never deleted. Boundaries, documented WITHOUT axiom bridges (Principle 9): cognition (knowing, objectual) ⊥ epistemics (believing, propositional); cognition ⊥ expertise (knowing ⊥ can-do — a skill is defeasible evidence for gmeow:knowsAbout, never a subproperty entailment)."
+msgstr "行为体对某一主题具体化的、分级的知识深度——绑定 {行为体} × {主题} × {量表上的级别} × {区间} 的 gufo:Relator，对应专业能力模块的 gmeow:SkillProficiency。以 gmeow:CognitiveState 模式为基础（文档说明，而非公理——原则 12）；模式与此关系体是不同的个体，绝不双重类型化。扁平优先：四级知识谱系（gmeow:isAwareOf … gmeow:hasMastered）是廉价的表层；当级别、量表、时间范围或立场重要时，提升为 KnowledgeProficiency。屏蔽而非删除（原则 10）：失效的知识以封闭区间或 gmeow:displayable false 记录，绝不删除。边界以文档说明，不设公理桥接（原则 9）：认知（知道，对象性）⊥ 认识论（相信，命题性）；认知 ⊥ 专业能力（知道 ⊥ 能做——技能是 gmeow:knowsAbout 的可废止证据，绝不是子属性蕴含）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/attendsTo|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Directed attention or salience of an agent toward a subject — what the agent is currently focused on. NOT a goal: an attentional pull, not a teleology:Desire — the axes stay orthogonal and are never bridged by axiom (Principle 9). Whose attention it is rides gmeow:accordingTo on the statement (self-attributed vs observer-attributed coexist)."
+msgstr "行为体对某一主题的定向注意或显著性——行为体当前所关注的对象。不是目标：是注意上的吸引，而非 teleology:Desire——两条轴保持正交，绝不通过公理桥接（原则 9）。是谁的注意由陈述上的 gmeow:accordingTo 承载（自我归属与观察者归属并存）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/curiousAbout|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An exploratory, knowledge-seeking orientation toward a subject — interest aimed at closing a knowledge gap. A specialization of gmeow:interestedIn (curiosity is interest with an epistemic appetite). Still an attentional pull, not a teleology:Desire (Principle 9)."
+msgstr "对某一主题的探索性、求知性取向——旨在弥补知识空白的兴趣。gmeow:interestedIn 的特化（好奇是带有认知欲求的兴趣）。仍是注意上的吸引，而非 teleology:Desire（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/deeperThan|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Orders the knowledge-depth axis: relates a knowledge level to a shallower one it surpasses (knowledgeMastered gmeow:deeperThan knowledgeUnderstands). Transitive ON LEVELS ONLY (the gmeow:coarserThan / gmeow:moreSevereThan pattern) — KnowledgeProficiency relators are never ordered by it."
+msgstr "为知识深度轴排序：把一个知识级别关联到它所超越的较浅级别（knowledgeMastered gmeow:deeperThan knowledgeUnderstands）。仅在级别上传递（gmeow:coarserThan / gmeow:moreSevereThan 模式）——KnowledgeProficiency 关系体绝不按它排序。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasMastered|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Deepest level of the knowledge spectrum: the agent has expert command of the subject and can extend, teach or innovate on it. Entails gmeow:understands (and transitively gmeow:knowsAbout and gmeow:isAwareOf)."
+msgstr "知识谱系的最深级别：行为体对该主题具有专家级掌握，能够扩展、教授或在其上创新。蕴含 gmeow:understands（并经传递蕴含 gmeow:knowsAbout 和 gmeow:isAwareOf）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/interestedIn|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A motivational orientation of an agent toward a subject — sustained interest that makes the subject worth attending to. An attentional/affective pull, NOT a teleology:Desire (a wanted goal); the boundary is documented, never an axiom (Principle 9). Whose interest it is rides gmeow:accordingTo on the statement."
+msgstr "行为体对某一主题的动机性取向——使该主题值得关注的持续兴趣。是注意-情感上的吸引，不是 teleology:Desire（所欲求的目标）；这一边界以文档说明，绝不写成公理（原则 9）。是谁的兴趣由陈述上的 gmeow:accordingTo 承载。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/isAwareOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Faintest level of the knowledge spectrum: the agent has encountered the subject and knows it exists, without necessarily knowing facts about it. Entailed by every deeper level (knowsAbout, understands, hasMastered)."
+msgstr "知识谱系的最浅级别：行为体接触过该主题并知道其存在，但未必了解关于它的事实。被每个更深的级别（knowsAbout、understands、hasMastered）所蕴含。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/knowledgeAware|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Faintest depth: bare awareness — knows the subject exists. Pairs with the gmeow:isAwareOf spectrum level."
+msgstr "最浅的深度：单纯知晓——知道该主题存在。与谱系级别 gmeow:isAwareOf 对应。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/knowledgeKnowsAbout|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Familiarity — knows facts about the subject and can describe it. Pairs with the gmeow:knowsAbout spectrum level."
+msgstr "熟悉——了解关于该主题的事实并能加以描述。与谱系级别 gmeow:knowsAbout 对应。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/knowledgeMastered|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Deepest depth: expert command — can extend, teach, or innovate on the subject. Pairs with the gmeow:hasMastered spectrum level."
+msgstr "最深的深度：专家级掌握——能够扩展、教授或在该主题上创新。与谱系级别 gmeow:hasMastered 对应。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/knowledgeProficiencyAgent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The agent whose depth of knowledge a knowledge-proficiency expresses. Functional — constitutive of the proficiency."
+msgstr "知识熟练度所表达的知识深度的主体行为体。函数式——是熟练度的构成要素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/knowledgeProficiencyInterval|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The interval over which a knowledge-proficiency held; closing it (rather than deleting) records lapsed knowledge (Principle 10). Non-functional. Lighter cases use gmeow:validFrom/validUntil on the statement."
+msgstr "知识熟练度所持续的区间；关闭该区间（而非删除）即记录知识的失效（原则 10）。非函数式。较简单的情况在陈述上使用 gmeow:validFrom/validUntil。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/knowledgeProficiencyLevel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The attained ordinal depth of a knowledge-proficiency (a gmeow:KnowledgeLevel: knowledgeAware ≺ knowledgeKnowsAbout ≺ knowledgeUnderstands ≺ knowledgeMastered). Functional."
+msgstr "知识熟练度所达到的序数深度（一个 gmeow:KnowledgeLevel：knowledgeAware ≺ knowledgeKnowsAbout ≺ knowledgeUnderstands ≺ knowledgeMastered）。函数式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/knowledgeProficiencyScale|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The framework a knowledge-proficiency level is measured on (the native gmeow:KnowledgeLevel scale, or Bloom's revised / SOLO / Dreyfus as alternates) — a gmeow:ProficiencyScale value (kernel). Functional."
+msgstr "衡量知识熟练度级别所用的框架（原生的 gmeow:KnowledgeLevel 量表，或作为替代的修订版布鲁姆 / SOLO / Dreyfus）——一个 gmeow:ProficiencyScale 值（内核）。函数式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/knowledgeProficiencySubject|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The subject a knowledge-proficiency concerns (open range gmeow:Entity: a topic, person, place, or event). Functional — constitutive."
+msgstr "知识熟练度所涉及的主题（开放值域 gmeow:Entity：话题、人物、地点或事件）。函数式——构成要素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/knowledgeUnderstands|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Working comprehension — can reason with and apply the subject. Pairs with the gmeow:understands spectrum level."
+msgstr "可运用的理解——能够用该主题进行推理并加以应用。与谱系级别 gmeow:understands 对应。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/knowsAbout|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Second level of the knowledge spectrum: the agent knows facts about the subject and can describe it — familiarity, not yet working comprehension. The exactMatch anchor for schema:knowsAbout. Entails gmeow:isAwareOf; entailed by gmeow:understands and gmeow:hasMastered. A skill provides only DEFEASIBLE evidence for it, never entailment."
+msgstr "知识谱系的第二级：行为体了解关于该主题的事实并能加以描述——是熟悉，尚未达到可运用的理解。是 schema:knowsAbout 的 exactMatch 锚点。蕴含 gmeow:isAwareOf；被 gmeow:understands 和 gmeow:hasMastered 蕴含。技能只为其提供可废止证据，绝不构成蕴含。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/remembers|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Objectual memory-of: an agent remembers a SUBJECT (a person, place, topic, or event it has encountered). Sub-property of gmeow:isAwareOf — remembering a subject entails awareness of it. Distinct from gmeow:MemoryItem (the ai slice), which is a remembered CLAIM (propositional); this is remembering the thing, not a proposition about it. Bridge, documented NOT axiomatised (Principle 9): an agent's gmeow:remembers edges are typically backed by gmeow:MemoryItem observations about the subject and surfaced by the flagship's recall — see gmeow:memoryOf. Forgetting is suppression (gmeow:displayable false / closed scope), never deletion (Principle 10)."
+msgstr "对象性的记忆：行为体记得某个主题（其接触过的人物、地点、话题或事件）。gmeow:isAwareOf 的子属性——记得某主题蕴含知晓它。有别于 gmeow:MemoryItem（ai 切片），后者是被记住的主张（命题性）；此处记得的是事物本身，而非关于它的命题。桥接以文档说明，不写成公理（原则 9）：行为体的 gmeow:remembers 边通常由关于该主题的 gmeow:MemoryItem 观察支撑，并由旗舰产品的回忆功能呈现——参见 gmeow:memoryOf。遗忘是屏蔽显示（gmeow:displayable false / 封闭范围），绝不删除（原则 10）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scaleBloomRevised|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An alternate knowledge-depth framework — Anderson & Krathwohl's revised Bloom's taxonomy (remember ≺ understand ≺ apply ≺ analyze ≺ evaluate ≺ create). Reused as a gmeow:ProficiencyScale; its correspondence to the native gmeow:KnowledgeLevel axis is recorded (softly) in the alignment ledger, not axiomatised."
+msgstr "一种替代的知识深度框架——Anderson 与 Krathwohl 的修订版布鲁姆分类法（记忆 ≺ 理解 ≺ 应用 ≺ 分析 ≺ 评价 ≺ 创造）。作为 gmeow:ProficiencyScale 复用；它与原生 gmeow:KnowledgeLevel 轴的对应关系（以软方式）记录在对齐台账中，而不写成公理。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scaleKnowledgeDepth|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The native knowledge-depth scale: the framework on which the four ordinal gmeow:KnowledgeLevel values (knowledgeAware ≺ knowledgeKnowsAbout ≺ knowledgeUnderstands ≺ knowledgeMastered) are read. The default gmeow:knowledgeProficiencyScale when a proficiency is stated in GMEOW's own terms rather than an external taxonomy."
+msgstr "原生的知识深度量表：解读四个序数 gmeow:KnowledgeLevel 值（knowledgeAware ≺ knowledgeKnowsAbout ≺ knowledgeUnderstands ≺ knowledgeMastered）所依据的框架。当熟练度以 GMEOW 自身术语而非外部分类法表述时，它是默认的 gmeow:knowledgeProficiencyScale。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scaleSOLO|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An alternate knowledge-depth framework — Biggs & Collis's Structure of Observed Learning Outcomes (prestructural ≺ unistructural ≺ multistructural ≺ relational ≺ extended-abstract). Reused as a gmeow:ProficiencyScale; correspondence to the native axis lives in the alignment ledger, not as an axiom."
+msgstr "一种替代的知识深度框架——Biggs 与 Collis 的可观察学习成果结构（前结构 ≺ 单一结构 ≺ 多元结构 ≺ 关联结构 ≺ 扩展抽象）。作为 gmeow:ProficiencyScale 复用；它与原生轴的对应关系记录在对齐台账中，而不作为公理。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/understands|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Third level of the knowledge spectrum: the agent comprehends the subject and can reason with and apply it, beyond reciting facts. Entails gmeow:knowsAbout (and transitively gmeow:isAwareOf); entailed by gmeow:hasMastered."
+msgstr "知识谱系的第三级：行为体理解该主题，能够超越复述事实，用它进行推理并加以应用。蕴含 gmeow:knowsAbout（并经传递蕴含 gmeow:isAwareOf）；被 gmeow:hasMastered 蕴含。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/cognition|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Cognition Module — an agent's objectual cognitive relations to subjects, beginning with the graded knowledge spectrum."
+msgstr "GMEOW 认知模块——行为体对各主题的对象性认知关系，以分级的知识谱系为起点。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/KnowledgeProficiencySubjectRequiredConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world requiredness constraint: a gmeow:KnowledgeProficiency relator must reference a subject through gmeow:knowledgeProficiencySubject."
+msgstr "一条封闭世界必备性约束：gmeow:KnowledgeProficiency 关系体必须通过 gmeow:knowledgeProficiencySubject 引用一个主题。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/KnowledgeProficiencyLevelRequiredConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world requiredness constraint: a gmeow:KnowledgeProficiency relator must carry a gmeow:KnowledgeLevel through gmeow:knowledgeProficiencyLevel."
+msgstr "一条封闭世界必备性约束：gmeow:KnowledgeProficiency 关系体必须通过 gmeow:knowledgeProficiencyLevel 带有一个 gmeow:KnowledgeLevel。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/KnowledgeProficiencySubjectConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:KnowledgeProficiency references a gmeow:knowledgeProficiencySubject."
+msgstr "一条封闭世界完整性约束：gmeow:KnowledgeProficiency 引用一个 gmeow:knowledgeProficiencySubject。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/KnowledgeProficiencyLevelConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:KnowledgeProficiency carries a gmeow:knowledgeProficiencyLevel."
+msgstr "一条封闭世界完整性约束：gmeow:KnowledgeProficiency 带有一个 gmeow:knowledgeProficiencyLevel。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/KnowledgeProficiencyScaleCardinalityConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:KnowledgeProficiency binds at most one gmeow:knowledgeProficiencyScale."
+msgstr "一条封闭世界完整性约束：gmeow:KnowledgeProficiency 至多绑定一个 gmeow:knowledgeProficiencyScale。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/attendsTo|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Boundary: attention/interest (cognition) ⊥ intention (teleology). attendsTo / interestedIn / curiousAbout are attentional-affective pulls toward a subject; a teleology:Desire/Intention is a goal-directed conative mode aimed at a state of affairs. No OWL subPropertyOf or OWL disjointWith ties them — the separation is conceptual, enforced by review (Principle 9)."
+msgstr "边界：注意与兴趣（认知）⊥ 意图（目的论）。attendsTo / interestedIn / curiousAbout 是指向主题的注意-情感吸引；teleology:Desire/Intention 则是指向某一事态的目标导向意动模式。二者之间没有任何 OWL subPropertyOf 或 OWL disjointWith 关联——这种区分是概念性的，由评审保证（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasMastered|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Instance edges of gmeow:hasMastered are a GENERATED COARSE VIEW, rule-materialized from logic:CognitiveAssessment under a declared logic:LadderProjectionProfile (procedural competence AND transfer must both clear their thresholds, so mastery of one narrow task never implies broad command); the multidimensional assessment is the canonical record, and the rdfs:subPropertyOf chain is retained as the ladder's internal monotonicity. See design/LOGIC-COGNITION.md §Projection to the coarse knowledge ladder."
+msgstr "gmeow:hasMastered 的实例边是生成的粗粒度视图，在声明的 logic:LadderProjectionProfile 下由 logic:CognitiveAssessment 经规则物化而来（程序性能力与迁移都必须越过各自的阈值，因此精通某一狭窄任务绝不意味着广泛掌握）；多维评估是规范记录，rdfs:subPropertyOf 链作为阶梯内部的单调性予以保留。参见 design/LOGIC-COGNITION.md §Projection to the coarse knowledge ladder。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/isAwareOf|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Instance edges of gmeow:isAwareOf are a GENERATED COARSE VIEW, rule-materialized from logic:CognitiveAssessment under a declared logic:LadderProjectionProfile (the awareness dimension clearing its threshold); the multidimensional assessment is the canonical record, and the rdfs:subPropertyOf chain is retained as the ladder's internal monotonicity. See design/LOGIC-COGNITION.md §Projection to the coarse knowledge ladder."
+msgstr "gmeow:isAwareOf 的实例边是生成的粗粒度视图，在声明的 logic:LadderProjectionProfile 下由 logic:CognitiveAssessment 经规则物化而来（知晓维度越过其阈值）；多维评估是规范记录，rdfs:subPropertyOf 链作为阶梯内部的单调性予以保留。参见 design/LOGIC-COGNITION.md §Projection to the coarse knowledge ladder。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/knowsAbout|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Instance edges of gmeow:knowsAbout are a GENERATED COARSE VIEW, rule-materialized from logic:CognitiveAssessment under a declared logic:LadderProjectionProfile (the declarative-familiarity dimension clearing its threshold — never from gmeow:hasSkill, which is defeasible evidence only); the multidimensional assessment is the canonical record, and the rdfs:subPropertyOf chain is retained as the ladder's internal monotonicity. See design/LOGIC-COGNITION.md §Projection to the coarse knowledge ladder."
+msgstr "gmeow:knowsAbout 的实例边是生成的粗粒度视图，在声明的 logic:LadderProjectionProfile 下由 logic:CognitiveAssessment 经规则物化而来（陈述性熟悉度维度越过其阈值——绝不来自 gmeow:hasSkill，后者只是可废止证据）；多维评估是规范记录，rdfs:subPropertyOf 链作为阶梯内部的单调性予以保留。参见 design/LOGIC-COGNITION.md §Projection to the coarse knowledge ladder。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/remembers|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Boundary: objectual gmeow:remembers (a remembered subject) ⊥ propositional gmeow:MemoryItem (a remembered claim, ai slice). The link is a documented bridge through gmeow:memoryOf, not an axiom; cognition asserts no dependency on the ai slice (Principle 9)."
+msgstr "边界：对象性的 gmeow:remembers（所记得的主题）⊥ 命题性的 gmeow:MemoryItem（所记得的主张，ai 切片）。二者经由 gmeow:memoryOf 以有文档说明的桥接相连，而非公理；认知模块不断言对 ai 切片的任何依赖（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/understands|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Instance edges of gmeow:understands are a GENERATED COARSE VIEW, rule-materialized from logic:CognitiveAssessment under a declared logic:LadderProjectionProfile (the conceptual-understanding dimension clearing its threshold); the multidimensional assessment is the canonical record, and the rdfs:subPropertyOf chain is retained as the ladder's internal monotonicity. See design/LOGIC-COGNITION.md §Projection to the coarse knowledge ladder."
+msgstr "gmeow:understands 的实例边是生成的粗粒度视图，在声明的 logic:LadderProjectionProfile 下由 logic:CognitiveAssessment 经规则物化而来（概念理解维度越过其阈值）；多维评估是规范记录，rdfs:subPropertyOf 链作为阶梯内部的单调性予以保留。参见 design/LOGIC-COGNITION.md §Projection to the coarse knowledge ladder。"
