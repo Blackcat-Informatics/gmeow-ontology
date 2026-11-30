@@ -4713,3 +4713,47 @@ gmeow:pipeline-build gmeow:expectsGeneratedOutput "generated/queries/math-projec
 
 gmeow:pipeline-build gmeow:expectsGeneratedOutput "generated/projections/math/mathml-de8939b2eeedfa5c3c9cdce35c4ac4d00a2434ac883d3558b1f980f36baa02cc.mml" .
 gmeow:pipeline-build gmeow:expectsGeneratedOutput "generated/projections/math/openmath-afe42ee45d1234475e655935b18b8841ac0ba751b09d5b66f2544c7a35e733d9.omobj" .
+
+# Failure classes raised by the pipeline's carriers, span encoding and RDF output.
+# Each class is enforced by a boundary individual that names the operation it governs.
+gmeow:PipelineCarrierDigestUnavailable
+    a logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "pipeline carrier digest unavailable"@x-gmeow-english ;
+    skos:definition "The operational failure of a stage carrier that cannot acquire the content identity it requires, retaining the original bundle refusal."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+gmeow:PipelineCarrierIdentityBoundary
+    a logic:NamedIndividual ;
+    gmeow:enforcesFailureClass gmeow:PipelineCarrierDigestUnavailable ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "pipeline carrier identity boundary"@x-gmeow-english ;
+    skos:definition "The operational boundary requiring every stage carrier to acquire its required content identity before the stage consumes it."@x-gmeow-english .
+
+gmeow:PipelineSpanPathIdOverflow
+    a logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "pipeline span path identifier overflow"@x-gmeow-english ;
+    skos:definition "The operational failure of a source-span path reference whose index exceeds the fixed u32 wire width of its encoding."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+gmeow:PipelineSpanPathIdWidthBoundary
+    a logic:NamedIndividual ;
+    gmeow:enforcesFailureClass gmeow:PipelineSpanPathIdOverflow ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "pipeline span path identifier width boundary"@x-gmeow-english ;
+    skos:definition "The operational boundary requiring every source-span path reference to fit the fixed u32 wire width of its encoding."@x-gmeow-english .
+
+gmeow:PipelineNQuadsWriteRefused
+    a logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "pipeline N-Quads write refused"@x-gmeow-english ;
+    skos:definition "The operational refusal of an output destination that rejects an N-Quads write or flush, retaining the original I/O cause."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+gmeow:PipelineNQuadsWriteBoundary
+    a logic:NamedIndividual ;
+    gmeow:enforcesFailureClass gmeow:PipelineNQuadsWriteRefused ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "pipeline N-Quads write boundary"@x-gmeow-english ;
+    skos:definition "The operational boundary requiring every N-Quads write and flush to reach its output destination, with any refusal retained."@x-gmeow-english .

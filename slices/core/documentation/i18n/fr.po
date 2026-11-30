@@ -43,3 +43,67 @@ msgstr "admission d’un condensat d’octets fourni"
 msgctxt "https://blackcatinformatics.ca/gmeow/CompetencyDigestValueConstraint|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Every supplied byte digest on the selected properties retains an admitted algorithm datatype and its exact lowercase hexadecimal width, without a prefix. This check does not compute a digest or prove that source bytes were verified."
 msgstr "Chaque condensat d’octets fourni sur les propriétés sélectionnées conserve un type d’algorithme admis et sa largeur hexadécimale minuscule exacte, sans préfixe. Cette vérification ne calcule aucun condensat et ne prouve pas la vérification des octets source."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentationModelAdmissionRefusal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "documentation model admission refusal"
+msgstr "refus d’admission de modèle de documentation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentationModelAdmissionRefusal|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational refusal of a documentation or fixture model that cannot be admitted, or that cannot form an unambiguous source map. The refusal leaves the content of the model unjudged."
+msgstr "Le refus opérationnel d’un modèle de documentation ou de test qui ne peut pas être admis, ou qui ne peut pas former une carte de source sans ambiguïté. Le refus laisse le contenu du modèle sans jugement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentationModelAdmissionBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "documentation model admission boundary"
+msgstr "frontière d’admission de modèle de documentation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentationModelAdmissionBoundary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational boundary requiring every supplied documentation or fixture model to be admitted, with an unambiguous source map, before rendering."
+msgstr "La frontière opérationnelle exigeant que chaque modèle de documentation ou de test fourni soit admis, avec une carte de source sans ambiguïté, avant le rendu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentationLinkDangling|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dangling documentation link"
+msgstr "lien de documentation pendant"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentationLinkDangling|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational refusal of a render whose internal document or anchor link targets content that is absent from the selected render."
+msgstr "Le refus opérationnel d’un rendu dont un lien interne vers un document ou une ancre cible un contenu absent du rendu sélectionné."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentationLinkIntegrityBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "documentation link integrity boundary"
+msgstr "frontière d’intégrité des liens de documentation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentationLinkIntegrityBoundary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational boundary requiring every internal document and anchor target named by a selected render to be present in that render."
+msgstr "La frontière opérationnelle exigeant que chaque cible interne de document et d’ancre nommée par un rendu sélectionné soit présente dans ce rendu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentationPageRealizationRefusal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "documentation page realization refusal"
+msgstr "refus de réalisation de page de documentation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentationPageRealizationRefusal|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational refusal of a selected template or document embedding that cannot realise a page, because the template fails or an authored heading cannot fit the embedding."
+msgstr "Le refus opérationnel d’un gabarit ou d’un encadrement de document sélectionné qui ne peut pas réaliser une page, parce que le gabarit échoue ou qu’un titre rédigé ne tient pas dans l’encadrement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentationPageRealizationBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "documentation page realization boundary"
+msgstr "frontière de réalisation de page de documentation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentationPageRealizationBoundary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational boundary requiring the selected template and document embedding to realise every page and heading supplied for rendering."
+msgstr "La frontière opérationnelle exigeant que le gabarit et l’encadrement de document sélectionnés réalisent chaque page et chaque titre fourni pour le rendu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentationSyntaxRefusal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "documentation syntax refusal"
+msgstr "refus de syntaxe de documentation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentationSyntaxRefusal|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational refusal of a selected syntax provider that cannot render its worked example faithfully."
+msgstr "Le refus opérationnel d’un fournisseur de syntaxe sélectionné qui ne peut pas rendre fidèlement son exemple travaillé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentationSyntaxFidelityBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "documentation syntax fidelity boundary"
+msgstr "frontière de fidélité syntaxique de documentation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentationSyntaxFidelityBoundary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational boundary requiring the selected syntax provider to render each worked example it is given faithfully."
+msgstr "La frontière opérationnelle exigeant que le fournisseur de syntaxe sélectionné rende fidèlement chaque exemple travaillé qu’il reçoit."
