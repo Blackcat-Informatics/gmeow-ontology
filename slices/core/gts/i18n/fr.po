@@ -874,7 +874,7 @@ msgstr "Un profil GTS nommé (spéc. §13) — un ensemble d'objectif et d'exige
 
 msgctxt "https://blackcatinformatics.ca/gmeow/GTSProfile|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:musicPackage a gmeow:GTSProfile ; rdfs:label \"music-package profile\"@en ."
-msgstr "Exemple : ex:musicPackage a gmeow:GTSProfile ; rdfs:label \"music-package profile\"@en ."
+msgstr "ex:musicPackage a gmeow:GTSProfile ; rdfs:label \"music-package profile\"@en ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/GTSSegment|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "GTS Segment"
@@ -1013,7 +1013,7 @@ msgstr "gmeow:payloadSchemaExamplesArchive gmeow:payloadSchemaId « examples-arc
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerRuntimeStoreSegments|http://www.w3.org/2004/02/skos/core#example"
 msgid "gmeow:gtsProducerRuntimeStoreSegments gmeow:producerCallSite \"crates/mcp/src/storage.rs\" ; gmeow:producerMedium gmeow:mediumProfileStoreL12 ."
-msgstr "gmeow:gtsProducerRuntimeStoreSegments gmeow:producerCallSite « crates/mcp/src/storage.rs » ; gmeow:producerMedium gmeow:mediumProfileStoreL12 ."
+msgstr "gmeow:gtsProducerRuntimeStoreSegments gmeow:producerCallSite \"crates/mcp/src/storage.rs\" ; gmeow:producerMedium gmeow:mediumProfileStoreL12 ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/SnapshotInputRefusal|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "snapshot input refusal"
@@ -3572,3 +3572,575 @@ msgstr "Levée par logic:MediumDictionaryResolutionConstraint ; un lecteur la l�
 msgctxt "https://blackcatinformatics.ca/gmeow/MediumUnknownSchema|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Raise it whenever a rep label has no gmeow:payloadSchemaId match; the fix is to mint the schema individual in the same change that adds the archive."
 msgstr "La lever chaque fois qu’une étiquette de représentation ne correspond à aucun gmeow:payloadSchemaId ; la correction consiste à créer l’individu de schéma dans le même changement qui ajoute l’archive."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumDictionaryEffectMeasurement|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this class covers ONE (dictionary, population) two-part-code reading and nothing wider. It is not a benchmark of the codec, not the medium's losslessness judgment (that is the logic:Correspondence reached through gmeow:mediumCorrespondence), not a description of the dictionary's bytes (gmeow:CompressionDictionaryRealization), and not a generalization claim: it prices the bundle's own frames, so it says nothing about material outside the bundle."
+msgstr "Portée : cette classe couvre UN seul relevé en code à deux parties (dictionnaire, population) et rien de plus large. Ce n’est ni un banc d’essai du codec, ni le jugement d’absence de perte du médium (c’est la logic:Correspondence atteinte par gmeow:mediumCorrespondence), ni une description des octets du dictionnaire (gmeow:CompressionDictionaryRealization), ni une affirmation de généralisation : elle chiffre les propres trames du bundle et ne dit donc rien de la matière extérieure au bundle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumMeasurementPopulation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this vocabulary covers WHICH body of bytes a reading was taken over, and nothing about the reading itself. It does not record how many frames were priced (gmeow:measurementEvaluatedFrameCount), what they cost (the reading's own byte counts), or which samples the dictionary trained on (gmeow:DictionaryCorpus). Its whole job is to keep two incommensurable readings from being compared as though they were one series."
+msgstr "Portée : ce vocabulaire couvre QUEL ensemble d’octets un relevé a pris pour objet, et rien du relevé lui-même. Il n’enregistre ni le nombre de trames chiffrées (gmeow:measurementEvaluatedFrameCount), ni ce qu’elles coûtent (les décomptes d’octets propres au relevé), ni les échantillons sur lesquels le dictionnaire s’est entraîné (gmeow:DictionaryCorpus). Sa seule fonction est d’empêcher que deux relevés incommensurables soient comparés comme s’ils formaient une même série."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumEnvelope|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this class covers the PROJECTION of the medium facts one frame already carries in band — a read of the wire, made queryable. It is not the authored assignment that decided those facts (gmeow:PayloadSchema, with gmeow:payloadSchemaMedium and gmeow:payloadSchemaDictionary), not a place to store settings the frame does not carry, and not the medium itself. Deriving the assignment from an envelope would make the governing rule a product of the emission it governs."
+msgstr "Portée : cette classe couvre la PROJECTION des faits de médium qu’une trame porte déjà en bande — une lecture du fil, rendue interrogeable. Ce n’est ni l’affectation rédigée qui a décidé de ces faits (gmeow:PayloadSchema, avec gmeow:payloadSchemaMedium et gmeow:payloadSchemaDictionary), ni un lieu où stocker des paramètres que la trame ne porte pas, ni le médium lui-même. Dériver l’affectation d’une enveloppe ferait de la règle qui gouverne un produit de l’émission qu’elle gouverne."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumSourceKind|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this vocabulary covers HOW a medium resolves a dictionary, and nothing more. It does not bound WHICH dictionaries the medium may prime with (gmeow:mediumDictionary does) and does not name the one a given registered rep selects (gmeow:payloadSchemaDictionary does): the kind is the rule, and the set and the selection are its operands."
+msgstr "Portée : ce vocabulaire couvre COMMENT un médium résout un dictionnaire, et rien de plus. Il ne borne pas AVEC QUELS dictionnaires le médium peut amorcer (gmeow:mediumDictionary le fait) et ne nomme pas celui qu’une représentation enregistrée choisit (gmeow:payloadSchemaDictionary le fait) : le genre est la règle, l’ensemble et la sélection en sont les opérandes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PayloadSchema|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this vocabulary covers the CLOSED REGISTRY of emittable wire reps and the authored medium/dictionary assignment attached to each. It is not a structural schema for what is inside the payload — no SHACL shape, JSON Schema, or CBOR grammar lives here, only the rep label and its assignment — and it is not read back off an emitted frame: gmeow:envelopeSchema resolves AGAINST this registry, never the reverse."
+msgstr "Portée : ce vocabulaire couvre le REGISTRE FERMÉ des représentations de fil émissibles et l’affectation rédigée de médium/dictionnaire attachée à chacune. Ce n’est pas un schéma structurel de ce que contient la charge utile — aucune forme SHACL, JSON Schema ou grammaire CBOR n’habite ici, seulement l’étiquette de représentation et son affectation — et il ne se relit pas depuis une trame émise : gmeow:envelopeSchema se résout CONTRE ce registre, jamais l’inverse."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ZstdDictMedium|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this class covers the zstd-specific COORDINATES a medium adds — the declared level and the bounded dictionary set. It does not restate or replace the medium law (that stays on gmeow:mediumCorrespondence, inherited from gmeow:Medium), does not describe the dictionary itself (gmeow:CompressionDictionary), and must not be used for a medium realized by a non-zstd codec, whose level space and dictionary semantics are not these."
+msgstr "Portée : cette classe couvre les COORDONNÉES propres à zstd qu’un médium ajoute — le niveau déclaré et l’ensemble borné de dictionnaires. Elle ne reprend ni ne remplace la loi du médium (qui reste sur gmeow:mediumCorrespondence, héritée de gmeow:Medium), ne décrit pas le dictionnaire lui-même (gmeow:CompressionDictionary), et ne doit pas servir pour un médium réalisé par un codec non zstd, dont l’espace de niveaux et la sémantique de dictionnaire ne sont pas ceux-ci."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusExcludesPath|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property removes logical files from a corpus's path-prefix selections and from nothing else. It does not remove archive members (gmeow:corpusSelectsBlobRep), named-graph content (gmeow:corpusSelectsGraph), or stage-product artifacts (gmeow:corpusSelectsStageProduct), and it does not remove material DERIVED from the excluded file, such as a graph or report the build computes from it."
+msgstr "Portée : cette propriété retire des fichiers logiques des sélections par préfixe de chemin d’un corpus, et rien d’autre. Elle ne retire ni des membres d’archive (gmeow:corpusSelectsBlobRep), ni du contenu de graphe nommé (gmeow:corpusSelectsGraph), ni des artefacts de produit d’étape (gmeow:corpusSelectsStageProduct), et elle ne retire pas la matière DÉRIVÉE du fichier exclu, comme un graphe ou un rapport que la construction calcule à partir de lui."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusSelectsBlobRep|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property selects a whole ARCHIVE by its wire rep label, and nothing narrower or wider. It does not name a single member of that archive, does not select RDF quads (gmeow:corpusSelectsGraph), source files (gmeow:corpusSelectsPathPrefix), or a stage product (gmeow:corpusSelectsStageProduct), and it is not the rep-to-medium assignment: the same label appears as a gmeow:payloadSchemaId on the registry for an unrelated purpose."
+msgstr "Portée : cette propriété sélectionne une ARCHIVE entière par son étiquette de représentation de fil, ni plus étroit ni plus large. Elle ne nomme pas un membre unique de l’archive, ne sélectionne ni des quads RDF (gmeow:corpusSelectsGraph), ni des fichiers source (gmeow:corpusSelectsPathPrefix), ni un produit d’étape (gmeow:corpusSelectsStageProduct), et n’est pas l’affectation représentation-vers-médium : la même étiquette figure comme gmeow:payloadSchemaId dans le registre à une fin sans rapport."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusSelectsGraph|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property selects the serialized quads of ONE carrier named graph. It does not select packed archive bytes (gmeow:corpusSelectsBlobRep), a region of the source tree (gmeow:corpusSelectsPathPrefix), or a stage's in-memory product (gmeow:corpusSelectsStageProduct), and it does not fix a serialization anyone else must reproduce — the trainer serializes deterministically for training input alone."
+msgstr "Portée : cette propriété sélectionne les quads sérialisés d’UN graphe nommé du porteur. Elle ne sélectionne ni des octets d’archive empaquetés (gmeow:corpusSelectsBlobRep), ni une région de l’arborescence source (gmeow:corpusSelectsPathPrefix), ni le produit en mémoire d’une étape (gmeow:corpusSelectsStageProduct), et elle ne fixe pas une sérialisation que quelqu’un d’autre devrait reproduire — l’entraîneur sérialise de façon déterministe pour la seule entrée d’entraînement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusSelectsPathPrefix|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property selects one exact AUTHORED or current in-memory GENERATED logical file, or a trailing-slash family of such files. It never reads generated bytes from disk, does not reach outside the repository tree the bundle is built from, and is not the archive selector (gmeow:corpusSelectsBlobRep): one names logical files while the other names a complete wire representation."
+msgstr "Portée : cette propriété sélectionne un fichier logique exact RÉDIGÉ ou GÉNÉRÉ en mémoire courante, ou une famille de tels fichiers terminée par une barre oblique. Elle ne lit jamais d’octets générés sur disque, n’atteint rien hors de l’arborescence du dépôt dont le bundle est construit, et n’est pas le sélecteur d’archive (gmeow:corpusSelectsBlobRep) : l’un nomme des fichiers logiques, l’autre une représentation de fil complète."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusSelectsStageProduct|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property selects the named stage's whole byte-artifact lane. It does not name one artifact, does not select material that already has a narrower graph, path, or archive identity, and is not a pipeline dataflow declaration: the trainer's own gmeow:dataflowConsumes remains the required DAG edge."
+msgstr "Portée : cette propriété sélectionne la voie entière d’artefacts d’octets de l’étape nommée. Elle ne nomme pas un artefact, ne sélectionne pas de matière qui possède déjà une identité de graphe, de chemin ou d’archive plus étroite, et n’est pas une déclaration de flux de données du pipeline : le gmeow:dataflowConsumes propre à l’entraîneur reste l’arête de DAG requise."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictionaryByteLength|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property records what the trainer RETURNED, on the realization only. It is not what was asked for (the authored gmeow:dictionaryTargetLength) and not what the build ran at (gmeow:measuredDictionaryTargetLength). The gap between a target and this value is the honest record of a trainer that returned less than requested, so collapsing the three would erase exactly the discrepancy they exist to show."
+msgstr "Portée : cette propriété consigne ce que l’entraîneur a RENVOYÉ, sur la réalisation seulement. Ce n’est pas ce qui était demandé (le gmeow:dictionaryTargetLength rédigé) ni ce à quoi la construction a tourné (gmeow:measuredDictionaryTargetLength). L’écart entre une cible et cette valeur est le relevé honnête d’un entraîneur qui a renvoyé moins que demandé ; fusionner les trois effacerait exactement la divergence qu’ils existent pour montrer."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictionaryId|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property carries the human-readable NAME of an authored dictionary, and never a complete identity on its own — it must be read with gmeow:dictionaryVersion. It is not the numeric zstd Dictionary_ID the frame header cites (gmeow:zstdDictionaryId, a realization field) and not the byte-exact identity of trained bytes (gmeow:dictionaryContentDigest)."
+msgstr "Portée : cette propriété porte le NOM lisible par l’humain d’un dictionnaire rédigé, et jamais une identité complète à elle seule — elle doit être lue avec gmeow:dictionaryVersion. Ce n’est pas le Dictionary_ID numérique zstd que cite l’en-tête de trame (gmeow:zstdDictionaryId, un champ de réalisation) ni l’identité d’octets exacte des octets entraînés (gmeow:dictionaryContentDigest)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictionaryStrategy|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: on an authored gmeow:CompressionDictionary this property carries the DECLARED intent and nothing more. It is not the strategy a build executed: the realization records that under its own gmeow:measuredDictionaryStrategy, and the two are separate predicates precisely so a trainer that ran under a different winner has somewhere to say so. It is also not the size axis (gmeow:dictionaryTargetLength) or the training material (gmeow:trainsOverCorpus)."
+msgstr "Portée : sur un gmeow:CompressionDictionary rédigé, cette propriété porte l’intention DÉCLARÉE et rien de plus. Ce n’est pas la stratégie qu’une construction a exécutée : la réalisation la consigne sous son propre gmeow:measuredDictionaryStrategy, et les deux sont des prédicats séparés précisément pour qu’un entraîneur qui a tourné sous un autre gagnant ait un endroit où le dire. Ce n’est pas non plus l’axe de taille (gmeow:dictionaryTargetLength) ni la matière d’entraînement (gmeow:trainsOverCorpus)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictionaryTargetLength|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property carries a REQUEST — the size the trainer is asked for. It is not the size returned (gmeow:dictionaryByteLength) and not the size the committed sweep actually ran at (gmeow:measuredDictionaryTargetLength). Reading it as an achieved measurement would report a number no build necessarily produced."
+msgstr "Portée : cette propriété porte une DEMANDE — la taille demandée à l’entraîneur. Ce n’est ni la taille renvoyée (gmeow:dictionaryByteLength) ni la taille à laquelle le balayage versionné a réellement tourné (gmeow:measuredDictionaryTargetLength). La lire comme une mesure atteinte reviendrait à rapporter un nombre qu’aucune construction n’a nécessairement produit."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictionaryVersion|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property carries the version COORDINATE only, on both halves of the definition/realization split, so the two can be compared. It is not a compatibility statement — versions of one id share no guarantee — and it is not an ordering a consumer may resolve by taking the newest: a frame primed with version N is readable only with version N."
+msgstr "Portée : cette propriété porte uniquement la COORDONNÉE de version, sur les deux moitiés de la séparation définition/réalisation, afin que les deux puissent être comparées. Ce n’est pas un énoncé de compatibilité — les versions d’un même identifiant ne partagent aucune garantie — ni un ordre qu’un consommateur pourrait résoudre en prenant la plus récente : une trame amorcée avec la version N n’est lisible qu’avec la version N."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopeDictionary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property records what a frame WAS primed with, projected from its in-band dict_id. It is not the authored requirement for that rep (gmeow:payloadSchemaDictionary states what a rep MUST be primed with, and the emitter refuses when the two disagree) and not the bound set a medium permits (gmeow:mediumDictionary). Its absence under a dictionary-less medium is that medium's selection, not a gap to be filled in later."
+msgstr "Portée : cette propriété consigne ce dont une trame A ÉTÉ amorcée, projeté depuis son dict_id en bande. Ce n’est pas l’exigence rédigée pour cette représentation (gmeow:payloadSchemaDictionary énonce de quoi une représentation DOIT être amorcée, et l’émetteur refuse lorsque les deux divergent) ni l’ensemble borné qu’un médium permet (gmeow:mediumDictionary). Son absence sous un médium sans dictionnaire est la sélection de ce médium, non une lacune à combler plus tard."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopeDigestStratum|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property names the REGION only. The digest value is gmeow:strataDigest and the artifact's own identity is gmeow:contentDigest; asserting either of those without this one leaves an uncheckable claim, and naming a region that contains the envelope reintroduces the self-reference the stratum exists to break."
+msgstr "Portée : cette propriété nomme uniquement la RÉGION. La valeur du condensat est gmeow:strataDigest et l’identité propre de l’artefact est gmeow:contentDigest ; affirmer l’un ou l’autre sans celle-ci laisse une affirmation invérifiable, et nommer une région qui contient l’enveloppe réintroduit l’auto-référence que la strate existe pour rompre."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopeMedium|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property projects the medium a frame's bytes WERE written through. It is not where the rep-to-medium assignment is authored (that is gmeow:payloadSchemaMedium, on the registry) and not the round-trip judgment itself, which a reader reaches by following the medium to gmeow:mediumCorrespondence."
+msgstr "Portée : cette propriété projette le médium par lequel les octets d’une trame ONT ÉTÉ écrits. Ce n’est pas l’endroit où l’affectation représentation-vers-médium est rédigée (c’est gmeow:payloadSchemaMedium, dans le registre) ni le jugement d’aller-retour lui-même, qu’un lecteur atteint en suivant le médium jusqu’à gmeow:mediumCorrespondence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopePayloadFrame|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property anchors an envelope to the ONE frame it describes, and carries nothing about that frame's content, codec, or readability. A frame the reader cannot decode is described with the existing gmeow:OpaqueFrame and gmeow:opacityReason vocabulary rather than by weakening this link; an envelope with no frame is a settings record, not a description of anything."
+msgstr "Portée : cette propriété ancre une enveloppe à l’UNE trame qu’elle décrit, et ne porte rien du contenu, du codec ou de la lisibilité de cette trame. Une trame que le lecteur ne peut pas décoder est décrite avec le vocabulaire existant gmeow:OpaqueFrame et gmeow:opacityReason plutôt qu’en affaiblissant ce lien ; une enveloppe sans trame est un enregistrement de paramètres, non la description de quoi que ce soit."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopeSchema|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property resolves a frame's rep against the CLOSED registry. It does not store the rep string itself — the literal lives on the registry side as gmeow:payloadSchemaId — and it is not the authored assignment attached to that schema: an envelope reads the registry, it never defines it."
+msgstr "Portée : cette propriété résout la représentation d’une trame contre le registre FERMÉ. Elle ne stocke pas la chaîne de représentation elle-même — le littéral vit côté registre comme gmeow:payloadSchemaId — et n’est pas l’affectation rédigée attachée à ce schéma : une enveloppe lit le registre, elle ne le définit jamais."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumCodec|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property names the ALGORITHM that realizes a medium, one per medium. It is not the medium's identity — two media may share this codec and differ in level, dictionary set, or source kind — not a chain (gmeow:mediumComposedOf models stacking), and not the capability contract the codec implies, which gmeow:requiresReaderCapability states explicitly rather than leaving a reader to infer."
+msgstr "Portée : cette propriété nomme l’ALGORITHME qui réalise un médium, un par médium. Ce n’est pas l’identité du médium — deux médias peuvent partager ce codec et différer par le niveau, l’ensemble de dictionnaires ou le genre de source — ni une chaîne (gmeow:mediumComposedOf modélise l’empilement), ni le contrat de capacité que le codec implique, que gmeow:requiresReaderCapability énonce explicitement plutôt que de laisser un lecteur l’inférer."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumComposedOf|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property models COMPOSITION of media, so each component keeps its own citable law and its own coordinates. It is not a flattened codec string, not a substitute for gmeow:mediumCodec (which names the algorithm at a single level), and not a place to assert a fresh preservation judgment for the composite — that judgment is derived by composing the components', never authored independently."
+msgstr "Portée : cette propriété modélise la COMPOSITION de médias, de sorte que chaque composant garde sa propre loi citable et ses propres coordonnées. Ce n’est pas une chaîne de codecs aplatie, ni un substitut de gmeow:mediumCodec (qui nomme l’algorithme à un seul niveau), ni un endroit où affirmer un nouveau jugement de préservation pour le composite — ce jugement se dérive en composant ceux des composants, jamais en le rédigeant indépendamment."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumCorrespondence|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property carries the medium's ROUND-TRIP LAW as a judged crossing. It is not a lossless flag and must not be summarized as one; it is not a measurement of how well the medium compresses (that is gmeow:MediumDictionaryEffectMeasurement); and it says nothing about whether a given reader can execute the decode, which is the business of gmeow:requiresReaderCapability."
+msgstr "Portée : cette propriété porte la LOI D’ALLER-RETOUR du médium comme un franchissement jugé. Ce n’est pas un drapeau d’absence de perte et ne doit pas être résumée comme telle ; ce n’est pas une mesure de la qualité de compression du médium (c’est gmeow:MediumDictionaryEffectMeasurement) ; et elle ne dit rien de la capacité d’un lecteur donné à exécuter le décodage, ce qui relève de gmeow:requiresReaderCapability."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumDictionary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property BOUNDS the set a zstd medium may prime with, and selects nothing. Which dictionary a particular rep uses is authored on the registry (gmeow:payloadSchemaDictionary); what a particular frame was actually primed with is projected on its envelope (gmeow:envelopeDictionary). An empty set on a deliberately dictionary-less medium is a declaration, not an unknown to be resolved."
+msgstr "Portée : cette propriété BORNE l’ensemble avec lequel un médium zstd peut amorcer, et ne sélectionne rien. Le dictionnaire qu’une représentation donnée utilise est rédigé dans le registre (gmeow:payloadSchemaDictionary) ; ce dont une trame précise a réellement été amorcée est projeté sur son enveloppe (gmeow:envelopeDictionary). Un ensemble vide sur un médium délibérément sans dictionnaire est une déclaration, non une inconnue à résoudre."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measuredCorpusDigest|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property identifies the WHOLE corpus resolution of one build, held-out members included, so committed evidence can be pinned to it. It is not the size of that resolution (gmeow:measuredCorpusSampleCount, which counts the training side only), not the dictionary's own byte identity (gmeow:dictionaryContentDigest), and not a value an author may edit to make a stale table agree — that would assert an identity nothing measured."
+msgstr "Portée : cette propriété identifie la résolution ENTIÈRE du corpus d’une construction, membres écartés compris, afin que les preuves versionnées puissent y être épinglées. Ce n’est pas la taille de cette résolution (gmeow:measuredCorpusSampleCount, qui ne compte que le côté entraînement), ni l’identité d’octets propre du dictionnaire (gmeow:dictionaryContentDigest), ni une valeur qu’un auteur peut modifier pour faire concorder une table périmée — cela affirmerait une identité que rien n’a mesurée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceCorpusDigest|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property identifies the corpus the committed sweep measured, so a reader can compare it with the corpus this build resolved (gmeow:measuredCorpusDigest). It is not a digest this build computed over its own corpus, not the dictionary's own byte identity (gmeow:dictionaryContentDigest), and not a value an author edits to make the two agree."
+msgstr "Portée : cette propriété identifie le corpus que le balayage versionné a mesuré, afin qu’un lecteur puisse le comparer au corpus que cette construction a résolu (gmeow:measuredCorpusDigest). Ce n’est pas un condensat que cette construction a calculé sur son propre corpus, ni l’identité d’octets propre du dictionnaire (gmeow:dictionaryContentDigest), ni une valeur qu’un auteur modifie pour faire concorder les deux."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceCorpusStale|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property states whether the committed evidence describes the corpus this build trained over. It is not a verdict on the dictionary bytes, which are correct and decodable either way, and not a statement that the declared training point lost: it says only that the numbers that chose that point were taken over different material."
+msgstr "Portée : cette propriété énonce si les preuves versionnées décrivent le corpus sur lequel cette construction s’est entraînée. Ce n’est pas un verdict sur les octets du dictionnaire, corrects et décodables dans les deux cas, ni l’énoncé que le point d’entraînement déclaré a perdu : elle dit seulement que les chiffres qui ont choisi ce point ont été pris sur une autre matière."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measuredCorpusSampleCount|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property counts the TRAINING side of one build's resolution — the corpus minus what the split withholds. It is not the corpus's full cardinality, not the count carried on a dictionary-effect reading (gmeow:measurementCorpusSampleCount restates this fact where the reading is read), and not the number of frames a reading priced (gmeow:measurementEvaluatedFrameCount)."
+msgstr "Portée : cette propriété compte le côté ENTRAÎNEMENT de la résolution d’une construction — le corpus moins ce que le partage écarte. Ce n’est pas la cardinalité complète du corpus, ni le décompte porté par un relevé d’effet de dictionnaire (gmeow:measurementCorpusSampleCount reprend ce fait là où le relevé est lu), ni le nombre de trames qu’un relevé a chiffrées (gmeow:measurementEvaluatedFrameCount)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measuredDictionaryStrategy|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property records what the BUILD RAN — the committed sweep's winning cell — on the realization only. It is not the authored declaration (gmeow:dictionaryStrategy), and a difference between the two is a reportable finding about the declaration rather than a defect in the bytes. Assuming the two agree is exactly the assumption the separate predicate exists to prevent."
+msgstr "Portée : cette propriété consigne ce que la CONSTRUCTION A EXÉCUTÉ — la cellule gagnante du balayage versionné — sur la réalisation seulement. Ce n’est pas la déclaration rédigée (gmeow:dictionaryStrategy), et une différence entre les deux est un constat signalable sur la déclaration plutôt qu’un défaut des octets. Supposer que les deux concordent est exactement la supposition que le prédicat séparé existe pour empêcher."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measuredDictionaryTargetLength|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property records the target the build ACTUALLY trained at. It is neither the authored request (gmeow:dictionaryTargetLength) nor the size the trainer returned (gmeow:dictionaryByteLength): a target is what the winning sweep cell asked for, a byte length is what came back, and all three values may differ on one dictionary."
+msgstr "Portée : cette propriété consigne la cible à laquelle la construction a RÉELLEMENT entraîné. Ce n’est ni la demande rédigée (gmeow:dictionaryTargetLength) ni la taille renvoyée par l’entraîneur (gmeow:dictionaryByteLength) : une cible est ce que la cellule gagnante du balayage a demandé, une longueur en octets est ce qui est revenu, et les trois valeurs peuvent différer sur un même dictionnaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementBytesOnDisk|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property is the DATA half of the two-part code — the population's frames encoded through the dictionary, with the dictionary's own bytes excluded. It is not the total (gmeow:measurementTwoPartCodeBytes, which adds gmeow:measurementDictionaryInBandBytes to it) and not the counterfactual (gmeow:measurementBytesOnDiskBaseline, the same frames with no dictionary at all). Comparing it directly against the baseline would omit the term the criterion turns on."
+msgstr "Portée : cette propriété est la moitié DONNÉES du code en deux parties — les trames de la population encodées par le dictionnaire, octets propres du dictionnaire exclus. Ce n’est pas le total (gmeow:measurementTwoPartCodeBytes, qui lui ajoute gmeow:measurementDictionaryInBandBytes) ni le contrefactuel (gmeow:measurementBytesOnDiskBaseline, les mêmes trames sans aucun dictionnaire). La comparer directement à la base omettrait le terme sur lequel le critère repose."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementBytesOnDiskBaseline|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property is the NO-DICTIONARY counterfactual for the same frames, taken on the same mandated chain. It is not the dictionary-primed data half (gmeow:measurementBytesOnDisk) and not the total it is judged against (gmeow:measurementTwoPartCodeBytes); it carries no dictionary cost because there is no dictionary in it, and a baseline over different frames, a different codec, or a different level compares nothing."
+msgstr "Portée : cette propriété est le contrefactuel SANS DICTIONNAIRE pour les mêmes trames, pris sur la même chaîne imposée. Ce n’est pas la moitié données amorcée par dictionnaire (gmeow:measurementBytesOnDisk) ni le total auquel on la juge (gmeow:measurementTwoPartCodeBytes) ; elle ne porte aucun coût de dictionnaire puisqu’il n’y en a pas, et une base sur d’autres trames, un autre codec ou un autre niveau ne compare rien."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementCorpusSampleCount|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property carries the training-set size ONTO the reading, so the train/test overlap is legible without a second lookup. It is the same fact the realization records as gmeow:measuredCorpusSampleCount, restated where it is read, and it is not the number of frames priced (gmeow:measurementEvaluatedFrameCount). A large value here is not evidence of generalization."
+msgstr "Portée : cette propriété reporte la taille de l’ensemble d’entraînement SUR le relevé, afin que le recouvrement entraînement/test soit lisible sans seconde consultation. C’est le même fait que la réalisation consigne sous gmeow:measuredCorpusSampleCount, repris là où il est lu, et ce n’est pas le nombre de trames chiffrées (gmeow:measurementEvaluatedFrameCount). Une grande valeur ici n’est pas une preuve de généralisation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementDictionaryInBandBytes|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property is the MODEL half of the two-part code — what a consumer pays for the dictionary itself, counted as the measured population actually carries it. It is not the frames (gmeow:measurementBytesOnDisk), not the sum (gmeow:measurementTwoPartCodeBytes), and not a per-artifact constant: an append-only runtime store re-pins the whole dictionary in every segment header, so one dictionary costs more there than in a bundle."
+msgstr "Portée : cette propriété est la moitié MODÈLE du code en deux parties — ce qu’un consommateur paie pour le dictionnaire lui-même, compté tel que la population mesurée le porte réellement. Ce ne sont pas les trames (gmeow:measurementBytesOnDisk), ni la somme (gmeow:measurementTwoPartCodeBytes), ni une constante par artefact : un stockage d’exécution en ajout seul re-épingle le dictionnaire entier dans chaque en-tête de segment, de sorte qu’un dictionnaire y coûte davantage que dans un bundle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementEvaluatedFrameCount|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property counts FRAMES PRICED, making the extent of the declared population visible. It is not the number of frames the bundle carries, not the training-sample count beside it (gmeow:measurementCorpusSampleCount), and not itself the population: gmeow:measurementPopulation names which frames, this says only how many."
+msgstr "Portée : cette propriété compte les TRAMES CHIFFRÉES, ce qui rend visible l’étendue de la population déclarée. Ce n’est pas le nombre de trames que porte le bundle, ni le décompte d’échantillons d’entraînement voisin (gmeow:measurementCorpusSampleCount), ni la population elle-même : gmeow:measurementPopulation nomme lesquelles, celle-ci dit seulement combien."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementPopulation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property names WHICH declared body of bytes a reading priced, and is the grouping key readings must share before they may be compared. It does not say how many frames that was (gmeow:measurementEvaluatedFrameCount) and does not identify the training material — that is reached through gmeow:measuresDictionary and the dictionary's own corpus."
+msgstr "Portée : cette propriété nomme QUEL ensemble déclaré d’octets un relevé a chiffré, et c’est la clé de regroupement que des relevés doivent partager avant de pouvoir être comparés. Elle ne dit pas combien de trames cela représentait (gmeow:measurementEvaluatedFrameCount) et n’identifie pas la matière d’entraînement — on y accède par gmeow:measuresDictionary et le corpus propre du dictionnaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementTwoPartCodeBytes|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property is the SUM the criterion is checked on: gmeow:measurementBytesOnDisk plus gmeow:measurementDictionaryInBandBytes. It is not either component alone and not the baseline it is compared against (gmeow:measurementBytesOnDiskBaseline). It is carried explicitly rather than derived so the check is one comparison, and it admits no tolerance band — a tie is a loss, because a dictionary that saves nothing still raises the reader's capability contract."
+msgstr "Portée : cette propriété est la SOMME sur laquelle le critère est vérifié : gmeow:measurementBytesOnDisk plus gmeow:measurementDictionaryInBandBytes. Ce n’est aucune des deux composantes seule ni la base à laquelle elle est comparée (gmeow:measurementBytesOnDiskBaseline). Elle est portée explicitement plutôt que dérivée afin que la vérification soit une seule comparaison, et n’admet aucune bande de tolérance — une égalité est une perte, car un dictionnaire qui n’économise rien relève tout de même le contrat de capacité du lecteur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measuresDictionary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property names the AUTHORED dictionary a reading is about — the declaration, because the question a reading answers is whether that declaration deserves to ship at all. It is not a link to any single build's bytes (reach those from the definition through gmeow:realizesDictionary) and not the medium the priced frames were written through."
+msgstr "Portée : cette propriété nomme le dictionnaire RÉDIGÉ sur lequel porte un relevé — la déclaration, car la question à laquelle répond un relevé est de savoir si cette déclaration mérite seulement d’être livrée. Ce n’est pas un lien vers les octets d’une construction particulière (on les atteint depuis la définition par gmeow:realizesDictionary) ni le médium par lequel les trames chiffrées ont été écrites."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/producerCallSite|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property lists PRODUCTION AUTHORSHIP paths only — files that write GMEOW GTS bytes. It is not a test path, not a file that merely reads or validates GTS, and not a Rust symbol or stage name: the repo-static census matches this literal against the source tree, so a stale path classifies nothing while leaving the map looking complete."
+msgstr "Portée : cette propriété liste uniquement des chemins d’ÉCRITURE DE PRODUCTION — des fichiers qui écrivent des octets GMEOW GTS. Ce n’est ni un chemin de test, ni un fichier qui ne fait que lire ou valider du GTS, ni un symbole Rust ou un nom d’étape : le recensement statique du dépôt confronte ce littéral à l’arborescence source, de sorte qu’un chemin périmé ne classe rien tout en laissant la carte d’apparence complète."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/producerMedium|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property binds a production site to exactly ONE medium. It does not carry the resolution rule (read the medium's gmeow:mediumSourceKind), does not name the artifact written, and does not extend to a site that only reads GTS. A producer with two media would leave its audit branch underivable, which is the per-call decision the medium axis removes."
+msgstr "Portée : cette propriété lie un site de production à exactement UN médium. Elle ne porte pas la règle de résolution (lire le gmeow:mediumSourceKind du médium), ne nomme pas l’artefact écrit et ne s’étend pas à un site qui ne fait que lire du GTS. Un producteur à deux médias laisserait sa branche d’audit non dérivable, ce qui est la décision par appel que l’axe de médium supprime."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumSourceKind|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property carries a medium's RESOLUTION RULE, one per medium. It is not the dictionary set the rule ranges over (gmeow:mediumDictionary), not the per-rep selection the rule licenses (gmeow:payloadSchemaDictionary), and it must not be restated on a gmeow:GtsProducer: a producer resolves its audit branch by following its medium to this value, so a second copy could disagree about one artifact."
+msgstr "Portée : cette propriété porte la RÈGLE DE RÉSOLUTION d’un médium, une par médium. Ce n’est pas l’ensemble de dictionnaires sur lequel la règle porte (gmeow:mediumDictionary), ni la sélection par représentation que la règle autorise (gmeow:payloadSchemaDictionary), et elle ne doit pas être répétée sur un gmeow:GtsProducer : un producteur résout sa branche d’audit en suivant son médium jusqu’à cette valeur, de sorte qu’une seconde copie pourrait diverger sur un même artefact."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumZstdLevel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property pins the compression LEVEL on the medium, where it cannot drift per invocation — a different level is a different medium, not a different call. It is neither a hint nor a default a producer may override, and it is not a quality claim: the level says nothing about whether the round trip holds, which is the business of gmeow:mediumCorrespondence."
+msgstr "Portée : cette propriété épingle le NIVEAU de compression sur le médium, où il ne peut pas dériver d’une invocation à l’autre — un autre niveau est un autre médium, non un autre appel. Ce n’est ni une indication ni un défaut qu’un producteur pourrait surcharger, ni une affirmation de qualité : le niveau ne dit rien de la tenue de l’aller-retour, ce qui relève de gmeow:mediumCorrespondence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaId|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property carries the exact WIRE LABEL of a registered schema, byte-identical to the emitter's representation constant, because it is the join key between registry and carrier. It is not a display name and must not be decorated or abbreviated; it is also not the corpus selector that spells the same string (gmeow:corpusSelectsBlobRep), which names training material rather than a registry entry."
+msgstr "Portée : cette propriété porte l’ÉTIQUETTE DE FIL exacte d’un schéma enregistré, identique octet pour octet à la constante de représentation de l’émetteur, car c’est la clé de jointure entre registre et porteur. Ce n’est pas un nom d’affichage et elle ne doit être ni décorée ni abrégée ; ce n’est pas non plus le sélecteur de corpus qui épelle la même chaîne (gmeow:corpusSelectsBlobRep), lequel nomme de la matière d’entraînement et non une entrée de registre."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaDictionary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property is the AUTHORED per-rep selection — which dictionary a rep's payloads MUST be primed with. It is not the bound the medium sets (gmeow:mediumDictionary lists what is permissible) and not the observation of what a frame was primed with (gmeow:envelopeDictionary projects that off the wire); the emitter refuses when the authored selection and the projected fact disagree. Its absence under the dictionary-less baseline medium is the selection."
+msgstr "Portée : cette propriété est la sélection RÉDIGÉE par représentation — de quel dictionnaire les charges utiles d’une représentation DOIVENT être amorcées. Ce n’est pas la borne que fixe le médium (gmeow:mediumDictionary liste ce qui est permis) ni l’observation de ce dont une trame a été amorcée (gmeow:envelopeDictionary la projette depuis le fil) ; l’émetteur refuse lorsque la sélection rédigée et le fait projeté divergent. Son absence sous le médium de base sans dictionnaire EST la sélection."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaMedium|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property is where the rep-to-medium assignment is AUTHORED, exactly once per registered rep. It is not read back from an emitted gmeow:MediumEnvelope — an envelope is a projection of an emission, so sourcing the rule there would leave a rep that happened not to be emitted this run with no medium at all — and it is not the dictionary half of the assignment (gmeow:payloadSchemaDictionary)."
+msgstr "Portée : cette propriété est l’endroit où l’affectation représentation-vers-médium est RÉDIGÉE, exactement une fois par représentation enregistrée. Elle ne se relit pas depuis une gmeow:MediumEnvelope émise — une enveloppe est une projection d’une émission, de sorte que tirer la règle de là laisserait une représentation qui n’a pas été émise cette fois sans aucun médium — et ce n’est pas la moitié dictionnaire de l’affectation (gmeow:payloadSchemaDictionary)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/realizesDictionary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property is the JOIN between generated bytes and the authored declaration they answer to, one definition per realization. It is not itself a version claim — the versions are compared by following it, and a realization whose version the definition no longer declares is an orphaned emission — and it must not point at a second definition, which would leave the retention comparison with two answers."
+msgstr "Portée : cette propriété est la JOINTURE entre octets générés et déclaration rédigée dont ils relèvent, une définition par réalisation. Ce n’est pas en soi une affirmation de version — les versions se comparent en la suivant, et une réalisation dont la version n’est plus déclarée par la définition est une émission orpheline — et elle ne doit pas pointer vers une seconde définition, ce qui donnerait deux réponses à la comparaison de rétention."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requiresReaderCapability|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property declares what a READER must be able to do, on the medium, before anything is decoded. It is not a description of what the encoder did (gmeow:mediumCodec, gmeow:mediumZstdLevel) and not a claim about any particular reader. A reader lacking a listed capability surfaces gmeow:MediumOpaqueFrame rather than degrading, so omitting an entry does not make a payload more portable, only its failure less legible."
+msgstr "Portée : cette propriété déclare ce qu’un LECTEUR doit savoir faire, sur le médium, avant que quoi que ce soit soit décodé. Ce n’est pas une description de ce que l’encodeur a fait (gmeow:mediumCodec, gmeow:mediumZstdLevel) ni une affirmation sur un lecteur particulier. Un lecteur qui n’a pas une capacité listée fait apparaître gmeow:MediumOpaqueFrame au lieu de se dégrader ; omettre une entrée ne rend donc pas une charge utile plus portable, seulement son échec moins lisible."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/splitHeldOutOffset|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property picks WHICH position inside each stride is withheld, and means nothing without gmeow:splitHeldOutStride, which fixes how wide a stride is. It is not a member index, not a count of held-out members, and not a knob for moving a chosen file across the boundary: the partition is keyed on content, so choosing an offset to admit particular bytes defeats the rule it implements."
+msgstr "Portée : cette propriété choisit QUELLE position à l’intérieur de chaque foulée est écartée, et ne signifie rien sans gmeow:splitHeldOutStride, qui fixe la largeur d’une foulée. Ce n’est ni un indice de membre, ni un nombre de membres écartés, ni un bouton pour faire passer un fichier choisi de l’autre côté de la frontière : la partition est indexée sur le contenu, de sorte que choisir un décalage pour admettre des octets particuliers défait la règle qu’il met en œuvre."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/splitHeldOutStride|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property sets HOW OFTEN a member is withheld, counted over content-digest RANKS rather than digest values, which is what makes the partition proper for a corpus of any size. It is not the position within the stride (gmeow:splitHeldOutOffset) and not a per-corpus setting: one value governs every archive-backed corpus, so raising it past the smallest corpus's member count is a hard fail rather than a local trade-off."
+msgstr "Portée : cette propriété fixe À QUELLE FRÉQUENCE un membre est écarté, comptée sur les RANGS de condensat de contenu plutôt que sur les valeurs de condensat, ce qui rend la partition propre pour un corpus de n’importe quelle taille. Ce n’est ni la position à l’intérieur de la foulée (gmeow:splitHeldOutOffset) ni un réglage par corpus : une seule valeur gouverne tout corpus adossé à une archive, de sorte que la relever au-delà du nombre de membres du plus petit corpus est un échec dur et non un compromis local."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/strataDigest|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property carries the digest VALUE for the region gmeow:envelopeDigestStratum names. It is not artifact identity, and it is deliberately not a subproperty of gmeow:contentDigest, which the same envelope carries verbatim from the frame: a consumer that used this in place of that would compare a sub-payload against a whole artifact and find them unequal for the wrong reason."
+msgstr "Portée : cette propriété porte la VALEUR de condensat de la région que nomme gmeow:envelopeDigestStratum. Ce n’est pas l’identité de l’artefact, et ce n’est délibérément pas une sous-propriété de gmeow:contentDigest, que la même enveloppe porte telle quelle depuis la trame : un consommateur qui l’emploierait à la place de celui-ci comparerait une sous-charge utile à un artefact entier et les trouverait différents pour la mauvaise raison."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/trainsOverCorpus|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property binds a dictionary to exactly ONE declared corpus. It does not carry the corpus's contents (the selectors live on the gmeow:DictionaryCorpus), does not describe the resolution the trainer actually saw (gmeow:measuredCorpusSampleCount, gmeow:measuredCorpusDigest), and does not name the split applied to it — the split is a single global rule, never a per-dictionary attachment."
+msgstr "Portée : cette propriété lie un dictionnaire à exactement UN corpus déclaré. Elle ne porte pas le contenu du corpus (les sélecteurs vivent sur le gmeow:DictionaryCorpus), ne décrit pas la résolution que l’entraîneur a réellement vue (gmeow:measuredCorpusSampleCount, gmeow:measuredCorpusDigest) et ne nomme pas le partage qui s’y applique — le partage est une règle globale unique, jamais un rattachement par dictionnaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/zstdDictionaryId|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property carries the NUMERIC on-wire dictionary identity from the trained dictionary's own header. It is not the authored human-readable name (gmeow:dictionaryId) and not a byte-exact identity (gmeow:dictionaryContentDigest): a 32-bit header field does not identify bytes, it only routes a frame to a candidate. It cannot be authored, because the trainer assigns it."
+msgstr "Portée : cette propriété porte l’identité NUMÉRIQUE de dictionnaire sur le fil, tirée de l’en-tête propre du dictionnaire entraîné. Ce n’est pas le nom rédigé lisible par l’humain (gmeow:dictionaryId) ni une identité d’octets exacte (gmeow:dictionaryContentDigest) : un champ d’en-tête de 32 bits n’identifie pas des octets, il aiguille seulement une trame vers un candidat. Elle ne peut pas être rédigée, car l’entraîneur l’attribue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumCorpusDrift|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this failure covers a mismatch of CORPUS IDENTITY between recorded evidence and the corpus this build resolved. It is not a mismatch between a dictionary's recorded digest and its own bytes (that is gmeow:MediumDigestMismatch), not a dropped dictionary version (gmeow:MediumDictionaryRegression), and not a verdict on the dictionary: the shipped bytes may be perfectly good while the numbers describing them are about different material."
+msgstr "Portée : cet échec couvre une discordance d’IDENTITÉ DE CORPUS entre les preuves consignées et le corpus que cette construction a résolu. Ce n’est pas une discordance entre le condensat consigné d’un dictionnaire et ses propres octets (c’est gmeow:MediumDigestMismatch), ni une version de dictionnaire abandonnée (gmeow:MediumDictionaryRegression), ni un verdict sur le dictionnaire : les octets livrés peuvent être parfaitement bons alors que les chiffres qui les décrivent portent sur une autre matière."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumDictionaryRegression|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this failure covers a REGRESSION in what the bundle's dictionaries deliver — an emitted version no authored definition still declares, or a shipped dictionary whose two-part code stops beating its no-dictionary baseline. It is not an unresolvable dictionary reference (gmeow:MediumUnknownDictionary), not a byte-identity disagreement (gmeow:MediumDigestMismatch), and not a tidiness warning: what it names is artifacts that have become unreadable, or bytes consumers pay for and do not get back."
+msgstr "Portée : cet échec couvre une RÉGRESSION de ce que livrent les dictionnaires du bundle — une version émise qu’aucune définition rédigée ne déclare plus, ou un dictionnaire livré dont le code en deux parties cesse de battre sa base sans dictionnaire. Ce n’est ni une référence de dictionnaire irrésoluble (gmeow:MediumUnknownDictionary), ni une discordance d’identité d’octets (gmeow:MediumDigestMismatch), ni un avertissement de propreté : il nomme des artefacts devenus illisibles, ou des octets que les consommateurs paient sans en tirer de retour."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumDigestMismatch|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this failure covers a disagreement between a DIGEST an envelope carries and the BYTES at hand — payload against gmeow:contentDigest, stratum against gmeow:strataDigest, or the held dictionary against gmeow:dictionaryContentDigest. It is not a missing declaration (gmeow:MediumUndeclaredDictionary) and not an unresolvable one (gmeow:MediumUnknownDictionary): here the reference resolves and the bytes behind it are the wrong ones."
+msgstr "Portée : cet échec couvre un désaccord entre un CONDENSAT qu’une enveloppe porte et les OCTETS disponibles — charge utile contre gmeow:contentDigest, strate contre gmeow:strataDigest, ou dictionnaire détenu contre gmeow:dictionaryContentDigest. Ce n’est ni une déclaration manquante (gmeow:MediumUndeclaredDictionary) ni une déclaration irrésoluble (gmeow:MediumUnknownDictionary) : ici la référence se résout et les octets qu’elle désigne sont les mauvais."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumOpaqueFrame|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this failure covers a READER-SIDE capability gap: the frame is well formed and its declarations resolve, but the reader cannot do what gmeow:requiresReaderCapability demands. It is not a defect in the frame, not a missing dictionary declaration (gmeow:MediumUndeclaredDictionary), and not a dictionary the reader could name but not resolve (gmeow:MediumUnknownDictionary). It is also not a new opacity model — the region is surfaced through the existing gmeow:OpaqueFrame vocabulary."
+msgstr "Portée : cet échec couvre une lacune de capacité CÔTÉ LECTEUR : la trame est bien formée et ses déclarations se résolvent, mais le lecteur ne peut pas faire ce qu’exige gmeow:requiresReaderCapability. Ce n’est pas un défaut de la trame, ni une déclaration de dictionnaire manquante (gmeow:MediumUndeclaredDictionary), ni un dictionnaire que le lecteur pourrait nommer sans pouvoir le résoudre (gmeow:MediumUnknownDictionary). Ce n’est pas non plus un nouveau modèle d’opacité — la région est signalée par le vocabulaire existant gmeow:OpaqueFrame."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumUndeclaredDictionary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this failure covers a MISSING or DUPLICATED declaration — an envelope field of the eleven-field contract absent or repeated, or a registered schema carrying no medium assignment. It is not a declaration that fails to resolve (gmeow:MediumUnknownDictionary) and not an unregistered payload rep (gmeow:MediumUnknownSchema): nothing was written down at all, so there is nothing to look up. Declaring no dictionary under the dictionary-less baseline medium is a SELECTION and stays outside this failure."
+msgstr "Portée : cet échec couvre une déclaration MANQUANTE ou DUPLIQUÉE — un champ d’enveloppe du contrat à onze champs absent ou répété, ou un schéma enregistré sans affectation de médium. Ce n’est pas une déclaration qui ne se résout pas (gmeow:MediumUnknownDictionary) ni une représentation de charge utile non enregistrée (gmeow:MediumUnknownSchema) : rien n’a été écrit du tout, il n’y a donc rien à consulter. Ne déclarer aucun dictionnaire sous le médium de base sans dictionnaire est une SÉLECTION et reste hors de cet échec."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumUnpinnedStoreDictionary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: the consumer engine's store lane alone. The producer is the engine that opens the store (crates/mcp), never the build — the pipeline's own rep-to-medium checks raise gmeow:MediumUndeclaredDictionary, and one failure class carries exactly one producer so 'which code raised this' always has an answer."
+msgstr "Portée : la seule voie de stockage du moteur consommateur. Le producteur est le moteur qui ouvre le stockage (crates/mcp), jamais la construction — les propres vérifications représentation-vers-médium du pipeline lèvent gmeow:MediumUndeclaredDictionary, et une classe d’échec porte exactement un producteur, de sorte que « quel code a levé ceci » a toujours une réponse."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumUnknownDictionary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this failure covers a declaration that RESOLVES TO NOTHING — an unknown dictionary id or version, or one the reader does not hold. It is not an absent declaration (gmeow:MediumUndeclaredDictionary), not a resolved dictionary whose bytes disagree with their digest (gmeow:MediumDigestMismatch), and not a reader that lacks dictionary support at all (gmeow:MediumOpaqueFrame)."
+msgstr "Portée : cet échec couvre une déclaration qui NE SE RÉSOUT EN RIEN — un identifiant ou une version de dictionnaire inconnus, ou un dictionnaire que le lecteur ne détient pas. Ce n’est pas une déclaration absente (gmeow:MediumUndeclaredDictionary), ni un dictionnaire résolu dont les octets divergent de leur condensat (gmeow:MediumDigestMismatch), ni un lecteur qui n’a aucun support de dictionnaire (gmeow:MediumOpaqueFrame)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumUnknownSchema|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this failure covers an emitted payload REP that the closed gmeow:PayloadSchema registry does not know. It is not a missing medium assignment on a registered schema (that is gmeow:MediumUndeclaredDictionary) and not a dictionary problem at all: the rep is unclassifiable, so no medium and no dictionary can even be looked up for it."
+msgstr "Portée : cet échec couvre une REPRÉSENTATION de charge utile émise que le registre fermé gmeow:PayloadSchema ne connaît pas. Ce n’est pas une affectation de médium manquante sur un schéma enregistré (c’est gmeow:MediumUndeclaredDictionary) ni un problème de dictionnaire du tout : la représentation est inclassable, de sorte qu’aucun médium ni aucun dictionnaire ne peut même être cherché pour elle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CodecClass|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:codecClassEncrypt a gmeow:CodecClass ."
+msgstr "gmeow:codecClassEncrypt a gmeow:CodecClass ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GTSCompaction|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:streamPack gmeow:wasGeneratedBy ex:compact1 . ex:compact1 a gmeow:GTSCompaction ; gmeow:wasDerivedFrom ex:bundle ."
+msgstr "ex:streamPack gmeow:wasGeneratedBy ex:compact1 . ex:compact1 a gmeow:GTSCompaction ; gmeow:wasDerivedFrom ex:bundle ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GTSDocument|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:bundle a gmeow:GTSDocument ; gmeow:gtsSegment ex:seg0 ."
+msgstr "ex:bundle a gmeow:GTSDocument ; gmeow:gtsSegment ex:seg0 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GTSSegment|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:seg0 a gmeow:GTSSegment ; gmeow:gtsSegmentOf ex:bundle ; gmeow:gtsHeadId \"blake3:9f2c…\" ."
+msgstr "ex:seg0 a gmeow:GTSSegment ; gmeow:gtsSegmentOf ex:bundle ; gmeow:gtsHeadId \"blake3:9f2c…\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OpacityReason|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:opacityMissingKey a gmeow:OpacityReason ."
+msgstr "gmeow:opacityMissingKey a gmeow:OpacityReason ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OpaqueFrame|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:frame7 a gmeow:OpaqueFrame ; gmeow:opaqueFrameIn ex:seg0 ; gmeow:opacityReason gmeow:opacityMissingKey ."
+msgstr "ex:frame7 a gmeow:OpaqueFrame ; gmeow:opaqueFrameIn ex:seg0 ; gmeow:opacityReason gmeow:opacityMissingKey ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TransformCodec|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:codecBrotli a gmeow:TransformCodec ; gmeow:codecClass gmeow:codecClassCompress ."
+msgstr "ex:codecBrotli a gmeow:TransformCodec ; gmeow:codecClass gmeow:codecClassCompress ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecClass|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:codecBrotli gmeow:codecClass gmeow:codecClassCompress ."
+msgstr "ex:codecBrotli gmeow:codecClass gmeow:codecClassCompress ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsHeadId|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:seg0 gmeow:gtsHeadId \"blake3:9f2c4e…\" ."
+msgstr "ex:seg0 gmeow:gtsHeadId \"blake3:9f2c4e…\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProfile|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:seg0 gmeow:gtsProfile gmeow:gtsProfileDist ."
+msgstr "ex:seg0 gmeow:gtsProfile gmeow:gtsProfileDist ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsSegment|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:bundle gmeow:gtsSegment ex:seg0, ex:seg1 ."
+msgstr "ex:bundle gmeow:gtsSegment ex:seg0, ex:seg1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsSegmentIndex|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:seg0 gmeow:gtsSegmentIndex 0 . ex:seg1 gmeow:gtsSegmentIndex 1 ."
+msgstr "ex:seg0 gmeow:gtsSegmentIndex 0 . ex:seg1 gmeow:gtsSegmentIndex 1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsSegmentOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:seg0 gmeow:gtsSegmentOf ex:bundle ."
+msgstr "ex:seg0 gmeow:gtsSegmentOf ex:bundle ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/opacityReason|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:frame7 gmeow:opacityReason gmeow:opacityMissingKey ."
+msgstr "ex:frame7 gmeow:opacityReason gmeow:opacityMissingKey ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/opaqueFrameIn|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:frame7 gmeow:opaqueFrameIn ex:seg0 ."
+msgstr "ex:frame7 gmeow:opaqueFrameIn ex:seg0 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sealedRecipient|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:frame7 gmeow:sealedRecipient ex:lillith, ex:auditor ."
+msgstr "ex:frame7 gmeow:sealedRecipient ex:lillith, ex:auditor ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/usesTransformCodec|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:seg0 gmeow:usesTransformCodec gmeow:codecZstd, gmeow:codecCoseEncrypt0 ."
+msgstr "ex:seg0 gmeow:usesTransformCodec gmeow:codecZstd, gmeow:codecCoseEncrypt0 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CompressionDictionary|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:dictGmeowCoreV1 a gmeow:CompressionDictionary ; gmeow:dictionaryId \"gmeow-core-v1\" ; gmeow:trainsOverCorpus gmeow:corpusGmeowCoreV1 ."
+msgstr "gmeow:dictGmeowCoreV1 a gmeow:CompressionDictionary ; gmeow:dictionaryId \"gmeow-core-v1\" ; gmeow:trainsOverCorpus gmeow:corpusGmeowCoreV1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DictionaryCorpus|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:corpusGmeowCoreV1 a gmeow:DictionaryCorpus ; gmeow:corpusSelectsBlobRep \"cells-archive\" ."
+msgstr "gmeow:corpusGmeowCoreV1 a gmeow:DictionaryCorpus ; gmeow:corpusSelectsBlobRep \"cells-archive\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CorpusTrainingSplit|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:corpusTrainingSplitV1 a gmeow:CorpusTrainingSplit ; gmeow:splitHeldOutStride 8 ."
+msgstr "gmeow:corpusTrainingSplitV1 a gmeow:CorpusTrainingSplit ; gmeow:splitHeldOutStride 8 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DictionaryStrategy|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:dictStrategyTrained a gmeow:DictionaryStrategy ."
+msgstr "gmeow:dictStrategyTrained a gmeow:DictionaryStrategy ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumDictionaryEffectMeasurement|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:effectCoreV1 a gmeow:MediumDictionaryEffectMeasurement ; gmeow:measuresDictionary gmeow:dictGmeowCoreV1 ; gmeow:measurementPopulation gmeow:mediumPopulationEmittedBlobFrames ."
+msgstr "ex:effectCoreV1 a gmeow:MediumDictionaryEffectMeasurement ; gmeow:measuresDictionary gmeow:dictGmeowCoreV1 ; gmeow:measurementPopulation gmeow:mediumPopulationEmittedBlobFrames ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumMeasurementPopulation|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:mediumPopulationEmittedBlobFrames a gmeow:MediumMeasurementPopulation ."
+msgstr "gmeow:mediumPopulationEmittedBlobFrames a gmeow:MediumMeasurementPopulation ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DigestStratum|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:stratumPayloadExcludingMediumEnvelope a gmeow:DigestStratum ."
+msgstr "gmeow:stratumPayloadExcludingMediumEnvelope a gmeow:DigestStratum ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Medium|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:mediumProfileDistL12 a gmeow:Medium , gmeow:ZstdDictMedium ; gmeow:mediumCodec gmeow:codecZstdRsyncable ; gmeow:mediumCorrespondence gmeow:mediumCorrDistL12 ."
+msgstr "gmeow:mediumProfileDistL12 a gmeow:Medium , gmeow:ZstdDictMedium ; gmeow:mediumCodec gmeow:codecZstdRsyncable ; gmeow:mediumCorrespondence gmeow:mediumCorrDistL12 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumEnvelope|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:env a gmeow:MediumEnvelope ; gmeow:envelopeSchema gmeow:payloadSchemaCellsArchive ; gmeow:envelopeMedium gmeow:mediumProfileDistL12 ."
+msgstr "ex:env a gmeow:MediumEnvelope ; gmeow:envelopeSchema gmeow:payloadSchemaCellsArchive ; gmeow:envelopeMedium gmeow:mediumProfileDistL12 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumSourceKind|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:mediumSourcePerRep a gmeow:MediumSourceKind ."
+msgstr "gmeow:mediumSourcePerRep a gmeow:MediumSourceKind ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GtsProducer|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gtsProducerDistBundle a gmeow:GtsProducer ; gmeow:producerCallSite \"crates/pipeline/src/stages/carrier.rs\" ; gmeow:producerMedium gmeow:mediumProfileDistL12 ."
+msgstr "gmeow:gtsProducerDistBundle a gmeow:GtsProducer ; gmeow:producerCallSite \"crates/pipeline/src/stages/carrier.rs\" ; gmeow:producerMedium gmeow:mediumProfileDistL12 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PayloadSchema|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:payloadSchemaCellsArchive a gmeow:PayloadSchema ; gmeow:payloadSchemaId \"cells-archive\" ."
+msgstr "gmeow:payloadSchemaCellsArchive a gmeow:PayloadSchema ; gmeow:payloadSchemaId \"cells-archive\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ZstdDictMedium|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:mediumProfileBaselineL12 a gmeow:Medium , gmeow:ZstdDictMedium ; gmeow:mediumZstdLevel 12 ."
+msgstr "gmeow:mediumProfileBaselineL12 a gmeow:Medium , gmeow:ZstdDictMedium ; gmeow:mediumZstdLevel 12 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusExcludesPath|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:corpusGmeowCoreV1 gmeow:corpusExcludesPath \"slices/core/gts/module.ttl\" ."
+msgstr "gmeow:corpusGmeowCoreV1 gmeow:corpusExcludesPath \"slices/core/gts/module.ttl\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusSelectsBlobRep|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:corpusGmeowCoreV1 gmeow:corpusSelectsBlobRep \"cells-archive\" ."
+msgstr "gmeow:corpusGmeowCoreV1 gmeow:corpusSelectsBlobRep \"cells-archive\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusSelectsGraph|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:corpusGmeowMemoryHotV1 gmeow:corpusSelectsGraph <https://blackcatinformatics.ca/gmeow/graph/authoring-briefs> ."
+msgstr "gmeow:corpusGmeowMemoryHotV1 gmeow:corpusSelectsGraph <https://blackcatinformatics.ca/gmeow/graph/authoring-briefs> ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusSelectsPathPrefix|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:corpusGmeowCoreV1 gmeow:corpusSelectsPathPrefix \"slices/core/\" ."
+msgstr "gmeow:corpusGmeowCoreV1 gmeow:corpusSelectsPathPrefix \"slices/core/\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusSelectsStageProduct|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:corpusExample gmeow:corpusSelectsStageProduct gmeow:stage-reason ."
+msgstr "gmeow:corpusExample gmeow:corpusSelectsStageProduct gmeow:stage-reason ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictionaryByteLength|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:realCoreV1 gmeow:dictionaryByteLength 110592 ."
+msgstr "ex:realCoreV1 gmeow:dictionaryByteLength 110592 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictionaryId|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:dictGmeowCoreV1 gmeow:dictionaryId \"gmeow-core-v1\" ."
+msgstr "gmeow:dictGmeowCoreV1 gmeow:dictionaryId \"gmeow-core-v1\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictionaryStrategy|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:dictGmeowCoreV1 gmeow:dictionaryStrategy gmeow:dictStrategyTrained ."
+msgstr "gmeow:dictGmeowCoreV1 gmeow:dictionaryStrategy gmeow:dictStrategyTrained ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictionaryTargetLength|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:dictGmeowCoreV1 gmeow:dictionaryTargetLength \"262144\"^^xsd:nonNegativeInteger ."
+msgstr "gmeow:dictGmeowCoreV1 gmeow:dictionaryTargetLength \"262144\"^^xsd:nonNegativeInteger ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictionaryVersion|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:dictGmeowCoreV1 gmeow:dictionaryVersion \"1\" ."
+msgstr "gmeow:dictGmeowCoreV1 gmeow:dictionaryVersion \"1\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopeDictionary|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:env gmeow:envelopeDictionary gmeow:dictGmeowCoreV1 ."
+msgstr "ex:env gmeow:envelopeDictionary gmeow:dictGmeowCoreV1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopeDigestStratum|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:env gmeow:envelopeDigestStratum gmeow:stratumPayloadExcludingMediumEnvelope ."
+msgstr "ex:env gmeow:envelopeDigestStratum gmeow:stratumPayloadExcludingMediumEnvelope ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopeMedium|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:env gmeow:envelopeMedium gmeow:mediumProfileDistL12 ."
+msgstr "ex:env gmeow:envelopeMedium gmeow:mediumProfileDistL12 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopePayloadFrame|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:env gmeow:envelopePayloadFrame ex:frame7 ."
+msgstr "ex:env gmeow:envelopePayloadFrame ex:frame7 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopeSchema|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:env gmeow:envelopeSchema gmeow:payloadSchemaCellsArchive ."
+msgstr "ex:env gmeow:envelopeSchema gmeow:payloadSchemaCellsArchive ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumCodec|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:mediumProfileDistL12 gmeow:mediumCodec gmeow:codecZstdRsyncable ."
+msgstr "gmeow:mediumProfileDistL12 gmeow:mediumCodec gmeow:codecZstdRsyncable ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumComposedOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:mediumZstdThenBase64 gmeow:mediumComposedOf gmeow:mediumProfileBaselineL12 ."
+msgstr "ex:mediumZstdThenBase64 gmeow:mediumComposedOf gmeow:mediumProfileBaselineL12 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumCorrespondence|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:mediumProfileDistL12 gmeow:mediumCorrespondence gmeow:mediumCorrDistL12 ."
+msgstr "gmeow:mediumProfileDistL12 gmeow:mediumCorrespondence gmeow:mediumCorrDistL12 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumDictionary|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:mediumProfileDistL12 gmeow:mediumDictionary gmeow:dictGmeowCoreV1 ."
+msgstr "gmeow:mediumProfileDistL12 gmeow:mediumDictionary gmeow:dictGmeowCoreV1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measuredCorpusSampleCount|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:realCoreV1 gmeow:measuredCorpusSampleCount 4213 ."
+msgstr "ex:realCoreV1 gmeow:measuredCorpusSampleCount 4213 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measuredDictionaryStrategy|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:realCoreV1 gmeow:measuredDictionaryStrategy gmeow:dictStrategyTrained ."
+msgstr "ex:realCoreV1 gmeow:measuredDictionaryStrategy gmeow:dictStrategyTrained ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measuredDictionaryTargetLength|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:realCoreV1 gmeow:measuredDictionaryTargetLength 65536 ."
+msgstr "ex:realCoreV1 gmeow:measuredDictionaryTargetLength 65536 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementBytesOnDisk|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:effectCoreV1 gmeow:measurementBytesOnDisk 1048576 ."
+msgstr "ex:effectCoreV1 gmeow:measurementBytesOnDisk 1048576 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementBytesOnDiskBaseline|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:effectCoreV1 gmeow:measurementBytesOnDiskBaseline 1150000 ."
+msgstr "ex:effectCoreV1 gmeow:measurementBytesOnDiskBaseline 1150000 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementCorpusSampleCount|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:effectCoreV1 gmeow:measurementCorpusSampleCount 4213 ."
+msgstr "ex:effectCoreV1 gmeow:measurementCorpusSampleCount 4213 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementDictionaryInBandBytes|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:effectCoreV1 gmeow:measurementDictionaryInBandBytes 65536 ."
+msgstr "ex:effectCoreV1 gmeow:measurementDictionaryInBandBytes 65536 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementEvaluatedFrameCount|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:effectCoreV1 gmeow:measurementEvaluatedFrameCount 9 ."
+msgstr "ex:effectCoreV1 gmeow:measurementEvaluatedFrameCount 9 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementPopulation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:effectCoreV1 gmeow:measurementPopulation gmeow:mediumPopulationEmittedBlobFrames ."
+msgstr "ex:effectCoreV1 gmeow:measurementPopulation gmeow:mediumPopulationEmittedBlobFrames ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementTwoPartCodeBytes|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:effectCoreV1 gmeow:measurementTwoPartCodeBytes 1114112 ."
+msgstr "ex:effectCoreV1 gmeow:measurementTwoPartCodeBytes 1114112 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measuresDictionary|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:effectCoreV1 gmeow:measuresDictionary gmeow:dictGmeowCoreV1 ."
+msgstr "ex:effectCoreV1 gmeow:measuresDictionary gmeow:dictGmeowCoreV1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/producerCallSite|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gtsProducerDistBundle gmeow:producerCallSite \"crates/pipeline/src/stages/carrier.rs\" ."
+msgstr "gmeow:gtsProducerDistBundle gmeow:producerCallSite \"crates/pipeline/src/stages/carrier.rs\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/producerMedium|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gtsProducerRuntimeStores gmeow:producerMedium gmeow:mediumProfileStoreL12 ."
+msgstr "gmeow:gtsProducerRuntimeStores gmeow:producerMedium gmeow:mediumProfileStoreL12 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumSourceKind|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:mediumProfileDistL12 gmeow:mediumSourceKind gmeow:mediumSourcePerRep ."
+msgstr "gmeow:mediumProfileDistL12 gmeow:mediumSourceKind gmeow:mediumSourcePerRep ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumZstdLevel|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:mediumProfileDistL12 gmeow:mediumZstdLevel 12 ."
+msgstr "gmeow:mediumProfileDistL12 gmeow:mediumZstdLevel 12 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaId|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:payloadSchemaCellsArchive gmeow:payloadSchemaId \"cells-archive\" ."
+msgstr "gmeow:payloadSchemaCellsArchive gmeow:payloadSchemaId \"cells-archive\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaDictionary|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:payloadSchemaCellsArchive gmeow:payloadSchemaDictionary gmeow:dictGmeowCoreV1 ."
+msgstr "gmeow:payloadSchemaCellsArchive gmeow:payloadSchemaDictionary gmeow:dictGmeowCoreV1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaMedium|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:payloadSchemaCellsArchive gmeow:payloadSchemaMedium gmeow:mediumProfileDistL12 ."
+msgstr "gmeow:payloadSchemaCellsArchive gmeow:payloadSchemaMedium gmeow:mediumProfileDistL12 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/realizesDictionary|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:realCoreV1 gmeow:realizesDictionary gmeow:dictGmeowCoreV1 ."
+msgstr "ex:realCoreV1 gmeow:realizesDictionary gmeow:dictGmeowCoreV1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requiresReaderCapability|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:mediumProfileDistL12 gmeow:requiresReaderCapability \"zstd-dictionary\" ."
+msgstr "gmeow:mediumProfileDistL12 gmeow:requiresReaderCapability \"zstd-dictionary\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/splitHeldOutOffset|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:corpusTrainingSplitV1 gmeow:splitHeldOutOffset 0 ."
+msgstr "gmeow:corpusTrainingSplitV1 gmeow:splitHeldOutOffset 0 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/splitHeldOutStride|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:corpusTrainingSplitV1 gmeow:splitHeldOutStride 8 ."
+msgstr "gmeow:corpusTrainingSplitV1 gmeow:splitHeldOutStride 8 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/trainsOverCorpus|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:dictGmeowCoreV1 gmeow:trainsOverCorpus gmeow:corpusGmeowCoreV1 ."
+msgstr "gmeow:dictGmeowCoreV1 gmeow:trainsOverCorpus gmeow:corpusGmeowCoreV1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/zstdDictionaryId|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:realCoreV1 gmeow:zstdDictionaryId 2118436947 ."
+msgstr "ex:realCoreV1 gmeow:zstdDictionaryId 2118436947 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GtsConformanceFailure|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:MediumUnknownDictionary logic:subClassOf gmeow:GtsConformanceFailure ."
+msgstr "gmeow:MediumUnknownDictionary logic:subClassOf gmeow:GtsConformanceFailure ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumCorpusDrift|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:realCoreV1 a gmeow:MediumCorpusDrift ."
+msgstr "ex:realCoreV1 a gmeow:MediumCorpusDrift ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumDictionaryRegression|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:realCoreV0 a gmeow:MediumDictionaryRegression ."
+msgstr "ex:realCoreV0 a gmeow:MediumDictionaryRegression ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumDigestMismatch|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:env a gmeow:MediumDigestMismatch ."
+msgstr "ex:env a gmeow:MediumDigestMismatch ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumOpaqueFrame|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:frame7 a gmeow:MediumOpaqueFrame ; gmeow:opacityReason gmeow:opacityUnknownCodec ."
+msgstr "ex:frame7 a gmeow:MediumOpaqueFrame ; gmeow:opacityReason gmeow:opacityUnknownCodec ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumUndeclaredDictionary|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:env a gmeow:MediumUndeclaredDictionary ."
+msgstr "ex:env a gmeow:MediumUndeclaredDictionary ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumUnpinnedStoreDictionary|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:store a gmeow:MediumUnpinnedStoreDictionary ."
+msgstr "ex:store a gmeow:MediumUnpinnedStoreDictionary ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumUnknownDictionary|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:env a gmeow:MediumUnknownDictionary ."
+msgstr "ex:env a gmeow:MediumUnknownDictionary ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumUnknownSchema|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:env a gmeow:MediumUnknownSchema ."
+msgstr "ex:env a gmeow:MediumUnknownSchema ."

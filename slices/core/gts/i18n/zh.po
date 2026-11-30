@@ -338,7 +338,7 @@ msgstr "具名的 GTS 规格（规范 §13）——段所声明的一组目的�
 
 msgctxt "https://blackcatinformatics.ca/gmeow/GTSProfile|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:musicPackage a gmeow:GTSProfile ; rdfs:label \"music-package profile\"@en ."
-msgstr "示例：ex:musicPackage a gmeow:GTSProfile ; rdfs:label \"music-package profile\"@en ."
+msgstr "ex:musicPackage a gmeow:GTSProfile ; rdfs:label \"music-package profile\"@en ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/GTSSegment|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "GTS Segment"
@@ -477,7 +477,7 @@ msgstr "gmeow:payloadSchemaExamplesArchive gmeow:payloadSchemaId「examples-arch
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerRuntimeStoreSegments|http://www.w3.org/2004/02/skos/core#example"
 msgid "gmeow:gtsProducerRuntimeStoreSegments gmeow:producerCallSite \"crates/mcp/src/storage.rs\" ; gmeow:producerMedium gmeow:mediumProfileStoreL12 ."
-msgstr "gmeow:gtsProducerRuntimeStoreSegments gmeow:producerCallSite「crates/mcp/src/storage.rs」；gmeow:producerMedium gmeow:mediumProfileStoreL12 。"
+msgstr "gmeow:gtsProducerRuntimeStoreSegments gmeow:producerCallSite \"crates/mcp/src/storage.rs\" ; gmeow:producerMedium gmeow:mediumProfileStoreL12 ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/SnapshotInputRefusal|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "snapshot input refusal"
@@ -3574,3 +3574,575 @@ msgstr "由 logic:MediumDictionaryResolutionConstraint 引发；读取器在预�
 msgctxt "https://blackcatinformatics.ca/gmeow/MediumUnknownSchema|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Raise it whenever a rep label has no gmeow:payloadSchemaId match; the fix is to mint the schema individual in the same change that adds the archive."
 msgstr "每当表示标签没有任何 gmeow:payloadSchemaId 匹配时引发它；修复方法是在增加归档的同一变更中创建该模式个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumDictionaryEffectMeasurement|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this class covers ONE (dictionary, population) two-part-code reading and nothing wider. It is not a benchmark of the codec, not the medium's losslessness judgment (that is the logic:Correspondence reached through gmeow:mediumCorrespondence), not a description of the dictionary's bytes (gmeow:CompressionDictionaryRealization), and not a generalization claim: it prices the bundle's own frames, so it says nothing about material outside the bundle."
+msgstr "范围：本类仅涵盖一次（字典，总体）的两部分编码读数，不涉及更宽的内容。它不是编解码器的基准测试，不是介质的无损判断（那是经 gmeow:mediumCorrespondence 到达的 logic:Correspondence），不是对字典字节的描述（gmeow:CompressionDictionaryRealization），也不是泛化主张：它为包自身的帧定价，因此对包之外的材料不作任何说明。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumMeasurementPopulation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this vocabulary covers WHICH body of bytes a reading was taken over, and nothing about the reading itself. It does not record how many frames were priced (gmeow:measurementEvaluatedFrameCount), what they cost (the reading's own byte counts), or which samples the dictionary trained on (gmeow:DictionaryCorpus). Its whole job is to keep two incommensurable readings from being compared as though they were one series."
+msgstr "范围：本词汇涵盖读数是针对哪个字节总体取得的，不涉及读数本身。它不记录为多少帧定价（gmeow:measurementEvaluatedFrameCount）、花费多少（读数自身的字节计数），也不记录字典在哪些样本上训练（gmeow:DictionaryCorpus）。它的全部职责，是防止两个不可通约的读数被当作同一系列来比较。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumEnvelope|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this class covers the PROJECTION of the medium facts one frame already carries in band — a read of the wire, made queryable. It is not the authored assignment that decided those facts (gmeow:PayloadSchema, with gmeow:payloadSchemaMedium and gmeow:payloadSchemaDictionary), not a place to store settings the frame does not carry, and not the medium itself. Deriving the assignment from an envelope would make the governing rule a product of the emission it governs."
+msgstr "范围：本类涵盖一帧已在带内携带的介质事实的投影——对线格式的读取，被变得可查询。它不是决定这些事实的已编写分配（gmeow:PayloadSchema，连同 gmeow:payloadSchemaMedium 和 gmeow:payloadSchemaDictionary），不是存储帧并不携带的设置的地方，也不是介质本身。从信封推导分配，会使支配性规则成为它所支配的发出过程的产物。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumSourceKind|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this vocabulary covers HOW a medium resolves a dictionary, and nothing more. It does not bound WHICH dictionaries the medium may prime with (gmeow:mediumDictionary does) and does not name the one a given registered rep selects (gmeow:payloadSchemaDictionary does): the kind is the rule, and the set and the selection are its operands."
+msgstr "范围：本词汇涵盖介质如何解析字典，不涉及更多。它不限定介质可以用哪些字典预置（gmeow:mediumDictionary 做这件事），也不指名某个已注册表示所选的那一个（gmeow:payloadSchemaDictionary 做这件事）：种类是规则，集合和选择是其操作数。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PayloadSchema|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this vocabulary covers the CLOSED REGISTRY of emittable wire reps and the authored medium/dictionary assignment attached to each. It is not a structural schema for what is inside the payload — no SHACL shape, JSON Schema, or CBOR grammar lives here, only the rep label and its assignment — and it is not read back off an emitted frame: gmeow:envelopeSchema resolves AGAINST this registry, never the reverse."
+msgstr "范围：本词汇涵盖可发出的线格式表示的封闭注册表，以及附于每个表示的已编写介质/字典分配。它不是载荷内部内容的结构模式——这里没有 SHACL 形状、JSON Schema 或 CBOR 语法，只有表示标签及其分配——也不是从已发出的帧读回的：gmeow:envelopeSchema 是对照该注册表解析的，绝不反过来。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ZstdDictMedium|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this class covers the zstd-specific COORDINATES a medium adds — the declared level and the bounded dictionary set. It does not restate or replace the medium law (that stays on gmeow:mediumCorrespondence, inherited from gmeow:Medium), does not describe the dictionary itself (gmeow:CompressionDictionary), and must not be used for a medium realized by a non-zstd codec, whose level space and dictionary semantics are not these."
+msgstr "范围：本类涵盖介质所增加的 zstd 专有坐标——声明的级别和有界的字典集合。它不重述也不取代介质法则（该法则仍在 gmeow:mediumCorrespondence 上，继承自 gmeow:Medium），不描述字典本身（gmeow:CompressionDictionary），也不得用于由非 zstd 编解码器实现的介质，后者的级别空间和字典语义与此不同。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusExcludesPath|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property removes logical files from a corpus's path-prefix selections and from nothing else. It does not remove archive members (gmeow:corpusSelectsBlobRep), named-graph content (gmeow:corpusSelectsGraph), or stage-product artifacts (gmeow:corpusSelectsStageProduct), and it does not remove material DERIVED from the excluded file, such as a graph or report the build computes from it."
+msgstr "范围：本属性只从语料的路径前缀选择中移除逻辑文件，不涉及其他。它不移除归档成员（gmeow:corpusSelectsBlobRep）、命名图内容（gmeow:corpusSelectsGraph）或阶段产物制品（gmeow:corpusSelectsStageProduct），也不移除由被排除文件派生的材料，例如构建据其计算出的图或报告。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusSelectsBlobRep|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property selects a whole ARCHIVE by its wire rep label, and nothing narrower or wider. It does not name a single member of that archive, does not select RDF quads (gmeow:corpusSelectsGraph), source files (gmeow:corpusSelectsPathPrefix), or a stage product (gmeow:corpusSelectsStageProduct), and it is not the rep-to-medium assignment: the same label appears as a gmeow:payloadSchemaId on the registry for an unrelated purpose."
+msgstr "范围：本属性按其线格式表示标签选择整个归档，不更窄也不更宽。它不指名该归档的单个成员，不选择 RDF 四元组（gmeow:corpusSelectsGraph）、源文件（gmeow:corpusSelectsPathPrefix）或阶段产物（gmeow:corpusSelectsStageProduct），也不是表示到介质的分配：同一标签在注册表中作为 gmeow:payloadSchemaId 出现，用途与此无关。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusSelectsGraph|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property selects the serialized quads of ONE carrier named graph. It does not select packed archive bytes (gmeow:corpusSelectsBlobRep), a region of the source tree (gmeow:corpusSelectsPathPrefix), or a stage's in-memory product (gmeow:corpusSelectsStageProduct), and it does not fix a serialization anyone else must reproduce — the trainer serializes deterministically for training input alone."
+msgstr "范围：本属性选择一个载体命名图的序列化四元组。它不选择打包的归档字节（gmeow:corpusSelectsBlobRep）、源树的某个区域（gmeow:corpusSelectsPathPrefix）或某阶段的内存产物（gmeow:corpusSelectsStageProduct），也不固定他人必须复现的序列化——训练器仅为训练输入而确定性地序列化。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusSelectsPathPrefix|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property selects one exact AUTHORED or current in-memory GENERATED logical file, or a trailing-slash family of such files. It never reads generated bytes from disk, does not reach outside the repository tree the bundle is built from, and is not the archive selector (gmeow:corpusSelectsBlobRep): one names logical files while the other names a complete wire representation."
+msgstr "范围：本属性选择一个确切的已编写或当前内存中已生成的逻辑文件，或此类文件的以斜杠结尾的族。它从不从磁盘读取已生成字节，不触及构建该包所依据的仓库树之外的任何东西，也不是归档选择器（gmeow:corpusSelectsBlobRep）：一个指名逻辑文件，另一个指名完整的线格式表示。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusSelectsStageProduct|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property selects the named stage's whole byte-artifact lane. It does not name one artifact, does not select material that already has a narrower graph, path, or archive identity, and is not a pipeline dataflow declaration: the trainer's own gmeow:dataflowConsumes remains the required DAG edge."
+msgstr "范围：本属性选择所指名阶段的整个字节制品通道。它不指名某一个制品，不选择已具有更窄的图、路径或归档标识的材料，也不是流水线数据流声明：训练器自身的 gmeow:dataflowConsumes 仍是必需的 DAG 边。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictionaryByteLength|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property records what the trainer RETURNED, on the realization only. It is not what was asked for (the authored gmeow:dictionaryTargetLength) and not what the build ran at (gmeow:measuredDictionaryTargetLength). The gap between a target and this value is the honest record of a trainer that returned less than requested, so collapsing the three would erase exactly the discrepancy they exist to show."
+msgstr "范围：本属性记录训练器返回了什么，且仅在实现上。它不是所请求的（已编写的 gmeow:dictionaryTargetLength），也不是构建运行时所用的（gmeow:measuredDictionaryTargetLength）。目标与此值之间的差距，是训练器返回少于所请求内容的如实记录；把三者合并，恰恰会抹去它们存在所要显示的差异。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictionaryId|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property carries the human-readable NAME of an authored dictionary, and never a complete identity on its own — it must be read with gmeow:dictionaryVersion. It is not the numeric zstd Dictionary_ID the frame header cites (gmeow:zstdDictionaryId, a realization field) and not the byte-exact identity of trained bytes (gmeow:dictionaryContentDigest)."
+msgstr "范围：本属性携带已编写字典的人可读名称，而绝不单独构成完整标识——必须与 gmeow:dictionaryVersion 一并阅读。它不是帧头所引用的数值 zstd Dictionary_ID（gmeow:zstdDictionaryId，实现字段），也不是训练字节的字节级精确标识（gmeow:dictionaryContentDigest）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictionaryStrategy|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: on an authored gmeow:CompressionDictionary this property carries the DECLARED intent and nothing more. It is not the strategy a build executed: the realization records that under its own gmeow:measuredDictionaryStrategy, and the two are separate predicates precisely so a trainer that ran under a different winner has somewhere to say so. It is also not the size axis (gmeow:dictionaryTargetLength) or the training material (gmeow:trainsOverCorpus)."
+msgstr "范围：在已编写的 gmeow:CompressionDictionary 上，本属性仅携带声明的意图，不涉及更多。它不是构建所执行的策略：实现把它记录在自己的 gmeow:measuredDictionaryStrategy 之下，二者是分开的谓词，正是为了让在不同胜出者下运行的训练器有地方说明。它也不是大小轴（gmeow:dictionaryTargetLength）或训练材料（gmeow:trainsOverCorpus）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictionaryTargetLength|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property carries a REQUEST — the size the trainer is asked for. It is not the size returned (gmeow:dictionaryByteLength) and not the size the committed sweep actually ran at (gmeow:measuredDictionaryTargetLength). Reading it as an achieved measurement would report a number no build necessarily produced."
+msgstr "范围：本属性携带一个请求——向训练器请求的大小。它不是返回的大小（gmeow:dictionaryByteLength），也不是已提交扫描实际运行时所用的大小（gmeow:measuredDictionaryTargetLength）。把它读作达到的测量值，会报告出任何构建都不一定产生过的数字。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictionaryVersion|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property carries the version COORDINATE only, on both halves of the definition/realization split, so the two can be compared. It is not a compatibility statement — versions of one id share no guarantee — and it is not an ordering a consumer may resolve by taking the newest: a frame primed with version N is readable only with version N."
+msgstr "范围：本属性仅携带版本坐标，位于定义/实现划分的两半之上，使二者可以比较。它不是兼容性声明——同一标识的各版本不共享任何保证——也不是消费者可以通过取最新版本来解析的顺序：用版本 N 预置的帧只有用版本 N 才能读取。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopeDictionary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property records what a frame WAS primed with, projected from its in-band dict_id. It is not the authored requirement for that rep (gmeow:payloadSchemaDictionary states what a rep MUST be primed with, and the emitter refuses when the two disagree) and not the bound set a medium permits (gmeow:mediumDictionary). Its absence under a dictionary-less medium is that medium's selection, not a gap to be filled in later."
+msgstr "范围：本属性记录帧曾用什么预置，由其带内 dict_id 投影而来。它不是该表示已编写的要求（gmeow:payloadSchemaDictionary 陈述表示必须用什么预置，二者不一致时发出器拒绝），也不是介质所允许的有界集合（gmeow:mediumDictionary）。在无字典介质下它的缺失是该介质的选择，而不是日后要补上的缺口。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopeDigestStratum|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property names the REGION only. The digest value is gmeow:strataDigest and the artifact's own identity is gmeow:contentDigest; asserting either of those without this one leaves an uncheckable claim, and naming a region that contains the envelope reintroduces the self-reference the stratum exists to break."
+msgstr "范围：本属性仅指名区域。摘要值是 gmeow:strataDigest，制品自身的标识是 gmeow:contentDigest；断言其中任何一个而没有本属性，会留下无法检查的主张，而指名包含信封的区域，则会重新引入该层存在所要打破的自指。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopeMedium|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property projects the medium a frame's bytes WERE written through. It is not where the rep-to-medium assignment is authored (that is gmeow:payloadSchemaMedium, on the registry) and not the round-trip judgment itself, which a reader reaches by following the medium to gmeow:mediumCorrespondence."
+msgstr "范围：本属性投影帧的字节所经由写入的介质。它不是编写表示到介质分配的地方（那是注册表上的 gmeow:payloadSchemaMedium），也不是往返判断本身——读取器沿介质到达 gmeow:mediumCorrespondence 才得到它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopePayloadFrame|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property anchors an envelope to the ONE frame it describes, and carries nothing about that frame's content, codec, or readability. A frame the reader cannot decode is described with the existing gmeow:OpaqueFrame and gmeow:opacityReason vocabulary rather than by weakening this link; an envelope with no frame is a settings record, not a description of anything."
+msgstr "范围：本属性把信封锚定到它所描述的唯一一帧，不携带关于该帧内容、编解码器或可读性的任何信息。读取器无法解码的帧，用现有的 gmeow:OpaqueFrame 和 gmeow:opacityReason 词汇来描述，而不是削弱此链接；没有帧的信封是设置记录，而不是对任何事物的描述。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopeSchema|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property resolves a frame's rep against the CLOSED registry. It does not store the rep string itself — the literal lives on the registry side as gmeow:payloadSchemaId — and it is not the authored assignment attached to that schema: an envelope reads the registry, it never defines it."
+msgstr "范围：本属性把帧的表示对照封闭注册表解析。它不存储表示字符串本身——该字面量位于注册表一侧，即 gmeow:payloadSchemaId——也不是附于该模式的已编写分配：信封读取注册表，绝不定义它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumCodec|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property names the ALGORITHM that realizes a medium, one per medium. It is not the medium's identity — two media may share this codec and differ in level, dictionary set, or source kind — not a chain (gmeow:mediumComposedOf models stacking), and not the capability contract the codec implies, which gmeow:requiresReaderCapability states explicitly rather than leaving a reader to infer."
+msgstr "范围：本属性指名实现介质的算法，每个介质一个。它不是介质的标识——两个介质可以共用该编解码器，而在级别、字典集合或来源种类上不同——也不是链（gmeow:mediumComposedOf 为堆叠建模），也不是该编解码器所蕴含的能力契约，后者由 gmeow:requiresReaderCapability 明确陈述，而不是让读取器去推断。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumComposedOf|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property models COMPOSITION of media, so each component keeps its own citable law and its own coordinates. It is not a flattened codec string, not a substitute for gmeow:mediumCodec (which names the algorithm at a single level), and not a place to assert a fresh preservation judgment for the composite — that judgment is derived by composing the components', never authored independently."
+msgstr "范围：本属性为介质的组合建模，使每个组成部分保有自己可引用的法则和坐标。它不是压平的编解码器字符串，不是 gmeow:mediumCodec（在单一层级指名算法）的替代品，也不是为复合介质断言全新保持判断的地方——该判断通过组合各组成部分的判断来推导，绝不独立编写。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumCorrespondence|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property carries the medium's ROUND-TRIP LAW as a judged crossing. It is not a lossless flag and must not be summarized as one; it is not a measurement of how well the medium compresses (that is gmeow:MediumDictionaryEffectMeasurement); and it says nothing about whether a given reader can execute the decode, which is the business of gmeow:requiresReaderCapability."
+msgstr "范围：本属性把介质的往返法则作为经判断的跨越来携带。它不是无损标志，也不得被概括为无损标志；它不是对介质压缩效果的测量（那是 gmeow:MediumDictionaryEffectMeasurement）；它也不说明某个读取器是否能执行解码，那属于 gmeow:requiresReaderCapability 的职责。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumDictionary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property BOUNDS the set a zstd medium may prime with, and selects nothing. Which dictionary a particular rep uses is authored on the registry (gmeow:payloadSchemaDictionary); what a particular frame was actually primed with is projected on its envelope (gmeow:envelopeDictionary). An empty set on a deliberately dictionary-less medium is a declaration, not an unknown to be resolved."
+msgstr "范围：本属性限定 zstd 介质可以用来预置的集合，而不选择任何东西。某个表示使用哪个字典，在注册表中编写（gmeow:payloadSchemaDictionary）；某个具体的帧实际用什么预置，则投影在其信封上（gmeow:envelopeDictionary）。在有意无字典的介质上，空集合是声明，而不是待解析的未知。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measuredCorpusDigest|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property identifies the WHOLE corpus resolution of one build, held-out members included, so committed evidence can be pinned to it. It is not the size of that resolution (gmeow:measuredCorpusSampleCount, which counts the training side only), not the dictionary's own byte identity (gmeow:dictionaryContentDigest), and not a value an author may edit to make a stale table agree — that would assert an identity nothing measured."
+msgstr "范围：本属性标识一次构建的整个语料解析（包括被留出的成员），使已提交的证据可以固定到它。它不是该解析的大小（gmeow:measuredCorpusSampleCount，只计训练一侧），不是字典自身的字节标识（gmeow:dictionaryContentDigest），也不是作者可以为使过期表格一致而编辑的值——那会断言一个无人测量过的标识。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceCorpusDigest|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property identifies the corpus the committed sweep measured, so a reader can compare it with the corpus this build resolved (gmeow:measuredCorpusDigest). It is not a digest this build computed over its own corpus, not the dictionary's own byte identity (gmeow:dictionaryContentDigest), and not a value an author edits to make the two agree."
+msgstr "范围：本属性标识已提交扫描所测量的语料，使读者可以把它与本次构建所解析的语料（gmeow:measuredCorpusDigest）比较。它不是本次构建对自身语料计算的摘要，不是字典自身的字节标识（gmeow:dictionaryContentDigest），也不是作者为使二者一致而编辑的值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceCorpusStale|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property states whether the committed evidence describes the corpus this build trained over. It is not a verdict on the dictionary bytes, which are correct and decodable either way, and not a statement that the declared training point lost: it says only that the numbers that chose that point were taken over different material."
+msgstr "范围：本属性说明已提交的证据是否描述本次构建所训练的语料。它不是对字典字节的裁决——无论哪种情况字节都是正确且可解码的——也不是声明的训练点落败的陈述：它只说明选择该点的数字是在不同材料上取得的。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measuredCorpusSampleCount|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property counts the TRAINING side of one build's resolution — the corpus minus what the split withholds. It is not the corpus's full cardinality, not the count carried on a dictionary-effect reading (gmeow:measurementCorpusSampleCount restates this fact where the reading is read), and not the number of frames a reading priced (gmeow:measurementEvaluatedFrameCount)."
+msgstr "范围：本属性计数一次构建解析的训练一侧——语料减去划分所留出的部分。它不是语料的完整基数，不是字典效果读数所携带的计数（gmeow:measurementCorpusSampleCount 在读数被读取之处重述该事实），也不是读数所定价的帧数（gmeow:measurementEvaluatedFrameCount）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measuredDictionaryStrategy|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property records what the BUILD RAN — the committed sweep's winning cell — on the realization only. It is not the authored declaration (gmeow:dictionaryStrategy), and a difference between the two is a reportable finding about the declaration rather than a defect in the bytes. Assuming the two agree is exactly the assumption the separate predicate exists to prevent."
+msgstr "范围：本属性记录构建所执行的内容——已提交扫描的胜出单元格——且仅在实现上。它不是已编写的声明（gmeow:dictionaryStrategy），二者之间的差异是关于声明的可报告发现，而不是字节的缺陷。假定二者一致，正是这个独立谓词存在要防止的假设。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measuredDictionaryTargetLength|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property records the target the build ACTUALLY trained at. It is neither the authored request (gmeow:dictionaryTargetLength) nor the size the trainer returned (gmeow:dictionaryByteLength): a target is what the winning sweep cell asked for, a byte length is what came back, and all three values may differ on one dictionary."
+msgstr "范围：本属性记录构建实际训练所用的目标。它既不是已编写的请求（gmeow:dictionaryTargetLength），也不是训练器返回的大小（gmeow:dictionaryByteLength）：目标是胜出的扫描单元格所请求的，字节长度是返回的，三个值在同一字典上可以各不相同。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementBytesOnDisk|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property is the DATA half of the two-part code — the population's frames encoded through the dictionary, with the dictionary's own bytes excluded. It is not the total (gmeow:measurementTwoPartCodeBytes, which adds gmeow:measurementDictionaryInBandBytes to it) and not the counterfactual (gmeow:measurementBytesOnDiskBaseline, the same frames with no dictionary at all). Comparing it directly against the baseline would omit the term the criterion turns on."
+msgstr "范围：本属性是两部分编码的数据一半——总体的各帧经字典编码，不含字典自身的字节。它不是总和（gmeow:measurementTwoPartCodeBytes，把 gmeow:measurementDictionaryInBandBytes 加到它上面），也不是反事实（gmeow:measurementBytesOnDiskBaseline，即完全不用字典的同样的帧）。把它直接与基线比较，会遗漏准则所依赖的项。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementBytesOnDiskBaseline|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property is the NO-DICTIONARY counterfactual for the same frames, taken on the same mandated chain. It is not the dictionary-primed data half (gmeow:measurementBytesOnDisk) and not the total it is judged against (gmeow:measurementTwoPartCodeBytes); it carries no dictionary cost because there is no dictionary in it, and a baseline over different frames, a different codec, or a different level compares nothing."
+msgstr "范围：本属性是同样的帧在同一强制链上取得的无字典反事实。它不是字典预置的数据一半（gmeow:measurementBytesOnDisk），也不是据以判断的总和（gmeow:measurementTwoPartCodeBytes）；它不带字典成本，因为其中没有字典，而基于其他帧、其他编解码器或其他级别的基线什么也比较不了。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementCorpusSampleCount|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property carries the training-set size ONTO the reading, so the train/test overlap is legible without a second lookup. It is the same fact the realization records as gmeow:measuredCorpusSampleCount, restated where it is read, and it is not the number of frames priced (gmeow:measurementEvaluatedFrameCount). A large value here is not evidence of generalization."
+msgstr "范围：本属性把训练集大小带到读数上，使训练/测试重叠无需再次查找即可看清。它与实现上记录为 gmeow:measuredCorpusSampleCount 的是同一事实，只是在被读取之处重述，它也不是所定价的帧数（gmeow:measurementEvaluatedFrameCount）。此处的大值不是泛化的证据。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementDictionaryInBandBytes|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property is the MODEL half of the two-part code — what a consumer pays for the dictionary itself, counted as the measured population actually carries it. It is not the frames (gmeow:measurementBytesOnDisk), not the sum (gmeow:measurementTwoPartCodeBytes), and not a per-artifact constant: an append-only runtime store re-pins the whole dictionary in every segment header, so one dictionary costs more there than in a bundle."
+msgstr "范围：本属性是两部分编码的模型一半——消费者为字典本身所付出的代价，按被测量总体实际携带它的方式计数。它不是各帧（gmeow:measurementBytesOnDisk），不是总和（gmeow:measurementTwoPartCodeBytes），也不是逐制品的常量：仅追加的运行时存储在每个段头中重新固定整个字典，因此一个字典在那里的代价高于在包中。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementEvaluatedFrameCount|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property counts FRAMES PRICED, making the extent of the declared population visible. It is not the number of frames the bundle carries, not the training-sample count beside it (gmeow:measurementCorpusSampleCount), and not itself the population: gmeow:measurementPopulation names which frames, this says only how many."
+msgstr "范围：本属性计数被定价的帧，使已声明总体的范围可见。它不是包所携带的帧数，不是其旁的训练样本数（gmeow:measurementCorpusSampleCount），本身也不是总体：gmeow:measurementPopulation 指名是哪些帧，本属性只说明有多少。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementPopulation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property names WHICH declared body of bytes a reading priced, and is the grouping key readings must share before they may be compared. It does not say how many frames that was (gmeow:measurementEvaluatedFrameCount) and does not identify the training material — that is reached through gmeow:measuresDictionary and the dictionary's own corpus."
+msgstr "范围：本属性指名读数为哪个已声明字节总体定价，是读数在可比较之前必须共享的分组键。它不说明那是多少帧（gmeow:measurementEvaluatedFrameCount），也不标识训练材料——后者通过 gmeow:measuresDictionary 和字典自身的语料到达。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementTwoPartCodeBytes|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property is the SUM the criterion is checked on: gmeow:measurementBytesOnDisk plus gmeow:measurementDictionaryInBandBytes. It is not either component alone and not the baseline it is compared against (gmeow:measurementBytesOnDiskBaseline). It is carried explicitly rather than derived so the check is one comparison, and it admits no tolerance band — a tie is a loss, because a dictionary that saves nothing still raises the reader's capability contract."
+msgstr "范围：本属性是检验准则所依据的总和：gmeow:measurementBytesOnDisk 加 gmeow:measurementDictionaryInBandBytes。它不是任何单个分量，也不是与之比较的基线（gmeow:measurementBytesOnDiskBaseline）。它被显式携带而不是推导，使检验成为一次比较，并且不允许容差带——平局即为失败，因为什么都不节省的字典仍会提高读取器的能力契约。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measuresDictionary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property names the AUTHORED dictionary a reading is about — the declaration, because the question a reading answers is whether that declaration deserves to ship at all. It is not a link to any single build's bytes (reach those from the definition through gmeow:realizesDictionary) and not the medium the priced frames were written through."
+msgstr "范围：本属性指名读数所针对的已编写字典——即声明，因为读数所回答的问题是该声明是否值得发布。它不是指向任何单次构建字节的链接（从定义经 gmeow:realizesDictionary 到达那些字节），也不是被定价的帧所经由写入的介质。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/producerCallSite|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property lists PRODUCTION AUTHORSHIP paths only — files that write GMEOW GTS bytes. It is not a test path, not a file that merely reads or validates GTS, and not a Rust symbol or stage name: the repo-static census matches this literal against the source tree, so a stale path classifies nothing while leaving the map looking complete."
+msgstr "范围：本属性仅列出生产编写路径——写入 GMEOW GTS 字节的文件。它不是测试路径，不是仅读取或验证 GTS 的文件，也不是 Rust 符号或阶段名：仓库静态普查把该字面量与源树匹配，因此陈旧的路径什么也不归类，却让映射看起来完整。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/producerMedium|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property binds a production site to exactly ONE medium. It does not carry the resolution rule (read the medium's gmeow:mediumSourceKind), does not name the artifact written, and does not extend to a site that only reads GTS. A producer with two media would leave its audit branch underivable, which is the per-call decision the medium axis removes."
+msgstr "范围：本属性把生产站点绑定到恰好一个介质。它不携带解析规则（请读介质的 gmeow:mediumSourceKind），不指名所写入的制品，也不延伸到仅读取 GTS 的站点。有两个介质的生产者会使其审计分支无法推导，而这正是介质轴所消除的逐次调用决定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumSourceKind|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property carries a medium's RESOLUTION RULE, one per medium. It is not the dictionary set the rule ranges over (gmeow:mediumDictionary), not the per-rep selection the rule licenses (gmeow:payloadSchemaDictionary), and it must not be restated on a gmeow:GtsProducer: a producer resolves its audit branch by following its medium to this value, so a second copy could disagree about one artifact."
+msgstr "范围：本属性携带介质的解析规则，每个介质一个。它不是规则所涉及的字典集合（gmeow:mediumDictionary），不是规则所允许的按表示选择（gmeow:payloadSchemaDictionary），也不得在 gmeow:GtsProducer 上重复：生产者沿其介质到达此值来解析其审计分支，因此第二份副本可能对同一制品出现分歧。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumZstdLevel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property pins the compression LEVEL on the medium, where it cannot drift per invocation — a different level is a different medium, not a different call. It is neither a hint nor a default a producer may override, and it is not a quality claim: the level says nothing about whether the round trip holds, which is the business of gmeow:mediumCorrespondence."
+msgstr "范围：本属性把压缩级别固定在介质上，使其不会随调用漂移——不同的级别是不同的介质，而不是不同的调用。它既不是提示，也不是生产者可以覆盖的默认值，也不是质量声明：级别并不说明往返是否成立，那属于 gmeow:mediumCorrespondence 的职责。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaId|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property carries the exact WIRE LABEL of a registered schema, byte-identical to the emitter's representation constant, because it is the join key between registry and carrier. It is not a display name and must not be decorated or abbreviated; it is also not the corpus selector that spells the same string (gmeow:corpusSelectsBlobRep), which names training material rather than a registry entry."
+msgstr "范围：本属性携带已注册模式的确切线格式标签，与发出器的表示常量逐字节一致，因为它是注册表与载体之间的连接键。它不是显示名称，不得加以修饰或缩写；它也不是拼写同一字符串的语料选择器（gmeow:corpusSelectsBlobRep），后者指名的是训练材料，而不是注册表条目。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaDictionary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property is the AUTHORED per-rep selection — which dictionary a rep's payloads MUST be primed with. It is not the bound the medium sets (gmeow:mediumDictionary lists what is permissible) and not the observation of what a frame was primed with (gmeow:envelopeDictionary projects that off the wire); the emitter refuses when the authored selection and the projected fact disagree. Its absence under the dictionary-less baseline medium is the selection."
+msgstr "范围：本属性是已编写的按表示选择——某个表示的载荷必须用哪个字典预置。它不是介质设定的边界（gmeow:mediumDictionary 列出所允许的内容），也不是对帧曾用什么预置的观察（gmeow:envelopeDictionary 从线上将其投影出来）；当已编写的选择与投影的事实不一致时，发出器拒绝。在无字典的基线介质下，它的缺失就是选择。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaMedium|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property is where the rep-to-medium assignment is AUTHORED, exactly once per registered rep. It is not read back from an emitted gmeow:MediumEnvelope — an envelope is a projection of an emission, so sourcing the rule there would leave a rep that happened not to be emitted this run with no medium at all — and it is not the dictionary half of the assignment (gmeow:payloadSchemaDictionary)."
+msgstr "范围：本属性是编写表示到介质分配的地方，每个已注册表示恰好一次。它不会从已发出的 gmeow:MediumEnvelope 读回——信封是发出过程的投影，因此从那里取得规则，会使恰好本次未被发出的表示完全没有介质——它也不是分配的字典一半（gmeow:payloadSchemaDictionary）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/realizesDictionary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property is the JOIN between generated bytes and the authored declaration they answer to, one definition per realization. It is not itself a version claim — the versions are compared by following it, and a realization whose version the definition no longer declares is an orphaned emission — and it must not point at a second definition, which would leave the retention comparison with two answers."
+msgstr "范围：本属性是已生成字节与其所对应的已编写声明之间的连接，每个实现一个定义。它本身不是版本主张——版本是沿它回溯来比较的，其版本已不再被定义声明的实现是孤立的发出——它也不得指向第二个定义，否则会使保留比较有两个答案。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requiresReaderCapability|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property declares what a READER must be able to do, on the medium, before anything is decoded. It is not a description of what the encoder did (gmeow:mediumCodec, gmeow:mediumZstdLevel) and not a claim about any particular reader. A reader lacking a listed capability surfaces gmeow:MediumOpaqueFrame rather than degrading, so omitting an entry does not make a payload more portable, only its failure less legible."
+msgstr "范围：本属性声明在介质上、在任何内容被解码之前，读取器必须能做到什么。它不是对编码器所做之事的描述（gmeow:mediumCodec、gmeow:mediumZstdLevel），也不是关于某个特定读取器的主张。缺少所列能力的读取器会呈现 gmeow:MediumOpaqueFrame，而不是降级；因此省略一项并不会使载荷更具可移植性，只会使其失败更难理解。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/splitHeldOutOffset|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property picks WHICH position inside each stride is withheld, and means nothing without gmeow:splitHeldOutStride, which fixes how wide a stride is. It is not a member index, not a count of held-out members, and not a knob for moving a chosen file across the boundary: the partition is keyed on content, so choosing an offset to admit particular bytes defeats the rule it implements."
+msgstr "范围：本属性选取每个步长内哪个位置被留出，没有 gmeow:splitHeldOutStride（它确定步长的宽度）就毫无意义。它不是成员索引，不是被留出成员的数量，也不是让选定文件越过边界的旋钮：划分以内容为键，因此为纳入特定字节而选择偏移量，会使它所实现的规则失效。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/splitHeldOutStride|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property sets HOW OFTEN a member is withheld, counted over content-digest RANKS rather than digest values, which is what makes the partition proper for a corpus of any size. It is not the position within the stride (gmeow:splitHeldOutOffset) and not a per-corpus setting: one value governs every archive-backed corpus, so raising it past the smallest corpus's member count is a hard fail rather than a local trade-off."
+msgstr "范围：本属性设定成员被留出的频率，按内容摘要的秩而不是摘要值计数，这使划分对任何大小的语料都是真子集。它不是步长内的位置（gmeow:splitHeldOutOffset），也不是逐语料的设置：一个值支配每个以归档为后盾的语料，因此把它提高到超过最小语料的成员数是硬性失败，而不是局部权衡。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/strataDigest|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property carries the digest VALUE for the region gmeow:envelopeDigestStratum names. It is not artifact identity, and it is deliberately not a subproperty of gmeow:contentDigest, which the same envelope carries verbatim from the frame: a consumer that used this in place of that would compare a sub-payload against a whole artifact and find them unequal for the wrong reason."
+msgstr "范围：本属性携带 gmeow:envelopeDigestStratum 所指名区域的摘要值。它不是制品标识，也有意不是 gmeow:contentDigest 的子属性（同一信封从帧原样携带后者）：用本属性代替后者的消费者，会把子载荷与整个制品相比较，并因错误的原因发现二者不相等。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/trainsOverCorpus|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property binds a dictionary to exactly ONE declared corpus. It does not carry the corpus's contents (the selectors live on the gmeow:DictionaryCorpus), does not describe the resolution the trainer actually saw (gmeow:measuredCorpusSampleCount, gmeow:measuredCorpusDigest), and does not name the split applied to it — the split is a single global rule, never a per-dictionary attachment."
+msgstr "范围：本属性把字典绑定到恰好一个已声明的语料。它不携带语料的内容（选择器位于 gmeow:DictionaryCorpus 上），不描述训练器实际看到的解析（gmeow:measuredCorpusSampleCount、gmeow:measuredCorpusDigest），也不指名应用于它的划分——划分是单一的全局规则，绝不是逐字典的附加。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/zstdDictionaryId|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property carries the NUMERIC on-wire dictionary identity from the trained dictionary's own header. It is not the authored human-readable name (gmeow:dictionaryId) and not a byte-exact identity (gmeow:dictionaryContentDigest): a 32-bit header field does not identify bytes, it only routes a frame to a candidate. It cannot be authored, because the trainer assigns it."
+msgstr "范围：本属性携带线上的数值字典标识，取自已训练字典自身的头部。它不是已编写的人可读名称（gmeow:dictionaryId），也不是字节级精确标识（gmeow:dictionaryContentDigest）：32 位头部字段并不标识字节，只是把帧路由到候选。它不能被编写，因为由训练器分配。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumCorpusDrift|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this failure covers a mismatch of CORPUS IDENTITY between recorded evidence and the corpus this build resolved. It is not a mismatch between a dictionary's recorded digest and its own bytes (that is gmeow:MediumDigestMismatch), not a dropped dictionary version (gmeow:MediumDictionaryRegression), and not a verdict on the dictionary: the shipped bytes may be perfectly good while the numbers describing them are about different material."
+msgstr "范围：本失败涵盖所记录的证据与本次构建所解析的语料之间的语料标识不一致。它不是字典所记录摘要与其自身字节之间的不一致（那是 gmeow:MediumDigestMismatch），不是被放弃的字典版本（gmeow:MediumDictionaryRegression），也不是对字典的裁决：已发布的字节可能完全没有问题，而描述它们的数字却是关于另一份材料的。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumDictionaryRegression|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this failure covers a REGRESSION in what the bundle's dictionaries deliver — an emitted version no authored definition still declares, or a shipped dictionary whose two-part code stops beating its no-dictionary baseline. It is not an unresolvable dictionary reference (gmeow:MediumUnknownDictionary), not a byte-identity disagreement (gmeow:MediumDigestMismatch), and not a tidiness warning: what it names is artifacts that have become unreadable, or bytes consumers pay for and do not get back."
+msgstr "范围：本失败涵盖包的字典所交付内容的回归——已发出的版本不再被任何已编写定义声明，或已发布字典的两部分编码不再胜过其无字典基线。它不是无法解析的字典引用（gmeow:MediumUnknownDictionary），不是字节标识不一致（gmeow:MediumDigestMismatch），也不是整洁性警告：它所指的是已变得不可读的制品，或消费者付出了代价却没有换回回报的字节。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumDigestMismatch|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this failure covers a disagreement between a DIGEST an envelope carries and the BYTES at hand — payload against gmeow:contentDigest, stratum against gmeow:strataDigest, or the held dictionary against gmeow:dictionaryContentDigest. It is not a missing declaration (gmeow:MediumUndeclaredDictionary) and not an unresolvable one (gmeow:MediumUnknownDictionary): here the reference resolves and the bytes behind it are the wrong ones."
+msgstr "范围：本失败涵盖信封所携带的摘要与手头字节之间的不一致——载荷对 gmeow:contentDigest、层对 gmeow:strataDigest，或所持字典对 gmeow:dictionaryContentDigest。它不是缺失的声明（gmeow:MediumUndeclaredDictionary），也不是无法解析的声明（gmeow:MediumUnknownDictionary）：这里引用可以解析，只是其背后的字节是错的。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumOpaqueFrame|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this failure covers a READER-SIDE capability gap: the frame is well formed and its declarations resolve, but the reader cannot do what gmeow:requiresReaderCapability demands. It is not a defect in the frame, not a missing dictionary declaration (gmeow:MediumUndeclaredDictionary), and not a dictionary the reader could name but not resolve (gmeow:MediumUnknownDictionary). It is also not a new opacity model — the region is surfaced through the existing gmeow:OpaqueFrame vocabulary."
+msgstr "范围：本失败涵盖读取器一侧的能力缺口：帧格式良好且其声明可以解析，但读取器无法做到 gmeow:requiresReaderCapability 所要求的事。它不是帧的缺陷，不是缺失的字典声明（gmeow:MediumUndeclaredDictionary），也不是读取器能指名却无法解析的字典（gmeow:MediumUnknownDictionary）。它也不是新的不透明模型——该区域通过现有的 gmeow:OpaqueFrame 词汇呈现。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumUndeclaredDictionary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this failure covers a MISSING or DUPLICATED declaration — an envelope field of the eleven-field contract absent or repeated, or a registered schema carrying no medium assignment. It is not a declaration that fails to resolve (gmeow:MediumUnknownDictionary) and not an unregistered payload rep (gmeow:MediumUnknownSchema): nothing was written down at all, so there is nothing to look up. Declaring no dictionary under the dictionary-less baseline medium is a SELECTION and stays outside this failure."
+msgstr "范围：本失败涵盖缺失或重复的声明——十一字段契约中的某个信封字段缺失或重复，或已注册的模式没有介质分配。它不是无法解析的声明（gmeow:MediumUnknownDictionary），也不是未注册的载荷表示（gmeow:MediumUnknownSchema）：什么都没有被写下，因此没有什么可查。在无字典的基线介质下不声明字典是选择，不属于本失败。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumUnpinnedStoreDictionary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: the consumer engine's store lane alone. The producer is the engine that opens the store (crates/mcp), never the build — the pipeline's own rep-to-medium checks raise gmeow:MediumUndeclaredDictionary, and one failure class carries exactly one producer so 'which code raised this' always has an answer."
+msgstr "范围：仅限消费者引擎的存储通道。生产者是打开存储的引擎（crates/mcp），绝不是构建——流水线自身的表示到介质检查引发 gmeow:MediumUndeclaredDictionary，而一个失败类恰好带一个生产者，因此“哪段代码引发了它”总有答案。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumUnknownDictionary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this failure covers a declaration that RESOLVES TO NOTHING — an unknown dictionary id or version, or one the reader does not hold. It is not an absent declaration (gmeow:MediumUndeclaredDictionary), not a resolved dictionary whose bytes disagree with their digest (gmeow:MediumDigestMismatch), and not a reader that lacks dictionary support at all (gmeow:MediumOpaqueFrame)."
+msgstr "范围：本失败涵盖解析不到任何东西的声明——未知的字典标识或版本，或读取器未持有的字典。它不是缺失的声明（gmeow:MediumUndeclaredDictionary），不是字节与其摘要不符的已解析字典（gmeow:MediumDigestMismatch），也不是完全没有字典支持的读取器（gmeow:MediumOpaqueFrame）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumUnknownSchema|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this failure covers an emitted payload REP that the closed gmeow:PayloadSchema registry does not know. It is not a missing medium assignment on a registered schema (that is gmeow:MediumUndeclaredDictionary) and not a dictionary problem at all: the rep is unclassifiable, so no medium and no dictionary can even be looked up for it."
+msgstr "范围：本失败涵盖封闭的 gmeow:PayloadSchema 注册表不认识的已发出载荷表示。它不是已注册模式上缺失的介质分配（那是 gmeow:MediumUndeclaredDictionary），也根本不是字典问题：该表示无法归类，因此甚至无法为它查找任何介质或字典。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CodecClass|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:codecClassEncrypt a gmeow:CodecClass ."
+msgstr "gmeow:codecClassEncrypt a gmeow:CodecClass ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GTSCompaction|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:streamPack gmeow:wasGeneratedBy ex:compact1 . ex:compact1 a gmeow:GTSCompaction ; gmeow:wasDerivedFrom ex:bundle ."
+msgstr "ex:streamPack gmeow:wasGeneratedBy ex:compact1 . ex:compact1 a gmeow:GTSCompaction ; gmeow:wasDerivedFrom ex:bundle ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GTSDocument|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:bundle a gmeow:GTSDocument ; gmeow:gtsSegment ex:seg0 ."
+msgstr "ex:bundle a gmeow:GTSDocument ; gmeow:gtsSegment ex:seg0 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GTSSegment|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:seg0 a gmeow:GTSSegment ; gmeow:gtsSegmentOf ex:bundle ; gmeow:gtsHeadId \"blake3:9f2c…\" ."
+msgstr "ex:seg0 a gmeow:GTSSegment ; gmeow:gtsSegmentOf ex:bundle ; gmeow:gtsHeadId \"blake3:9f2c…\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OpacityReason|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:opacityMissingKey a gmeow:OpacityReason ."
+msgstr "gmeow:opacityMissingKey a gmeow:OpacityReason ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OpaqueFrame|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:frame7 a gmeow:OpaqueFrame ; gmeow:opaqueFrameIn ex:seg0 ; gmeow:opacityReason gmeow:opacityMissingKey ."
+msgstr "ex:frame7 a gmeow:OpaqueFrame ; gmeow:opaqueFrameIn ex:seg0 ; gmeow:opacityReason gmeow:opacityMissingKey ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TransformCodec|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:codecBrotli a gmeow:TransformCodec ; gmeow:codecClass gmeow:codecClassCompress ."
+msgstr "ex:codecBrotli a gmeow:TransformCodec ; gmeow:codecClass gmeow:codecClassCompress ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecClass|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:codecBrotli gmeow:codecClass gmeow:codecClassCompress ."
+msgstr "ex:codecBrotli gmeow:codecClass gmeow:codecClassCompress ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsHeadId|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:seg0 gmeow:gtsHeadId \"blake3:9f2c4e…\" ."
+msgstr "ex:seg0 gmeow:gtsHeadId \"blake3:9f2c4e…\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProfile|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:seg0 gmeow:gtsProfile gmeow:gtsProfileDist ."
+msgstr "ex:seg0 gmeow:gtsProfile gmeow:gtsProfileDist ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsSegment|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:bundle gmeow:gtsSegment ex:seg0, ex:seg1 ."
+msgstr "ex:bundle gmeow:gtsSegment ex:seg0, ex:seg1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsSegmentIndex|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:seg0 gmeow:gtsSegmentIndex 0 . ex:seg1 gmeow:gtsSegmentIndex 1 ."
+msgstr "ex:seg0 gmeow:gtsSegmentIndex 0 . ex:seg1 gmeow:gtsSegmentIndex 1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsSegmentOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:seg0 gmeow:gtsSegmentOf ex:bundle ."
+msgstr "ex:seg0 gmeow:gtsSegmentOf ex:bundle ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/opacityReason|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:frame7 gmeow:opacityReason gmeow:opacityMissingKey ."
+msgstr "ex:frame7 gmeow:opacityReason gmeow:opacityMissingKey ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/opaqueFrameIn|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:frame7 gmeow:opaqueFrameIn ex:seg0 ."
+msgstr "ex:frame7 gmeow:opaqueFrameIn ex:seg0 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sealedRecipient|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:frame7 gmeow:sealedRecipient ex:lillith, ex:auditor ."
+msgstr "ex:frame7 gmeow:sealedRecipient ex:lillith, ex:auditor ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/usesTransformCodec|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:seg0 gmeow:usesTransformCodec gmeow:codecZstd, gmeow:codecCoseEncrypt0 ."
+msgstr "ex:seg0 gmeow:usesTransformCodec gmeow:codecZstd, gmeow:codecCoseEncrypt0 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CompressionDictionary|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:dictGmeowCoreV1 a gmeow:CompressionDictionary ; gmeow:dictionaryId \"gmeow-core-v1\" ; gmeow:trainsOverCorpus gmeow:corpusGmeowCoreV1 ."
+msgstr "gmeow:dictGmeowCoreV1 a gmeow:CompressionDictionary ; gmeow:dictionaryId \"gmeow-core-v1\" ; gmeow:trainsOverCorpus gmeow:corpusGmeowCoreV1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DictionaryCorpus|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:corpusGmeowCoreV1 a gmeow:DictionaryCorpus ; gmeow:corpusSelectsBlobRep \"cells-archive\" ."
+msgstr "gmeow:corpusGmeowCoreV1 a gmeow:DictionaryCorpus ; gmeow:corpusSelectsBlobRep \"cells-archive\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CorpusTrainingSplit|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:corpusTrainingSplitV1 a gmeow:CorpusTrainingSplit ; gmeow:splitHeldOutStride 8 ."
+msgstr "gmeow:corpusTrainingSplitV1 a gmeow:CorpusTrainingSplit ; gmeow:splitHeldOutStride 8 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DictionaryStrategy|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:dictStrategyTrained a gmeow:DictionaryStrategy ."
+msgstr "gmeow:dictStrategyTrained a gmeow:DictionaryStrategy ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumDictionaryEffectMeasurement|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:effectCoreV1 a gmeow:MediumDictionaryEffectMeasurement ; gmeow:measuresDictionary gmeow:dictGmeowCoreV1 ; gmeow:measurementPopulation gmeow:mediumPopulationEmittedBlobFrames ."
+msgstr "ex:effectCoreV1 a gmeow:MediumDictionaryEffectMeasurement ; gmeow:measuresDictionary gmeow:dictGmeowCoreV1 ; gmeow:measurementPopulation gmeow:mediumPopulationEmittedBlobFrames ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumMeasurementPopulation|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:mediumPopulationEmittedBlobFrames a gmeow:MediumMeasurementPopulation ."
+msgstr "gmeow:mediumPopulationEmittedBlobFrames a gmeow:MediumMeasurementPopulation ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DigestStratum|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:stratumPayloadExcludingMediumEnvelope a gmeow:DigestStratum ."
+msgstr "gmeow:stratumPayloadExcludingMediumEnvelope a gmeow:DigestStratum ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Medium|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:mediumProfileDistL12 a gmeow:Medium , gmeow:ZstdDictMedium ; gmeow:mediumCodec gmeow:codecZstdRsyncable ; gmeow:mediumCorrespondence gmeow:mediumCorrDistL12 ."
+msgstr "gmeow:mediumProfileDistL12 a gmeow:Medium , gmeow:ZstdDictMedium ; gmeow:mediumCodec gmeow:codecZstdRsyncable ; gmeow:mediumCorrespondence gmeow:mediumCorrDistL12 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumEnvelope|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:env a gmeow:MediumEnvelope ; gmeow:envelopeSchema gmeow:payloadSchemaCellsArchive ; gmeow:envelopeMedium gmeow:mediumProfileDistL12 ."
+msgstr "ex:env a gmeow:MediumEnvelope ; gmeow:envelopeSchema gmeow:payloadSchemaCellsArchive ; gmeow:envelopeMedium gmeow:mediumProfileDistL12 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumSourceKind|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:mediumSourcePerRep a gmeow:MediumSourceKind ."
+msgstr "gmeow:mediumSourcePerRep a gmeow:MediumSourceKind ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GtsProducer|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gtsProducerDistBundle a gmeow:GtsProducer ; gmeow:producerCallSite \"crates/pipeline/src/stages/carrier.rs\" ; gmeow:producerMedium gmeow:mediumProfileDistL12 ."
+msgstr "gmeow:gtsProducerDistBundle a gmeow:GtsProducer ; gmeow:producerCallSite \"crates/pipeline/src/stages/carrier.rs\" ; gmeow:producerMedium gmeow:mediumProfileDistL12 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PayloadSchema|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:payloadSchemaCellsArchive a gmeow:PayloadSchema ; gmeow:payloadSchemaId \"cells-archive\" ."
+msgstr "gmeow:payloadSchemaCellsArchive a gmeow:PayloadSchema ; gmeow:payloadSchemaId \"cells-archive\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ZstdDictMedium|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:mediumProfileBaselineL12 a gmeow:Medium , gmeow:ZstdDictMedium ; gmeow:mediumZstdLevel 12 ."
+msgstr "gmeow:mediumProfileBaselineL12 a gmeow:Medium , gmeow:ZstdDictMedium ; gmeow:mediumZstdLevel 12 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusExcludesPath|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:corpusGmeowCoreV1 gmeow:corpusExcludesPath \"slices/core/gts/module.ttl\" ."
+msgstr "gmeow:corpusGmeowCoreV1 gmeow:corpusExcludesPath \"slices/core/gts/module.ttl\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusSelectsBlobRep|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:corpusGmeowCoreV1 gmeow:corpusSelectsBlobRep \"cells-archive\" ."
+msgstr "gmeow:corpusGmeowCoreV1 gmeow:corpusSelectsBlobRep \"cells-archive\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusSelectsGraph|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:corpusGmeowMemoryHotV1 gmeow:corpusSelectsGraph <https://blackcatinformatics.ca/gmeow/graph/authoring-briefs> ."
+msgstr "gmeow:corpusGmeowMemoryHotV1 gmeow:corpusSelectsGraph <https://blackcatinformatics.ca/gmeow/graph/authoring-briefs> ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusSelectsPathPrefix|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:corpusGmeowCoreV1 gmeow:corpusSelectsPathPrefix \"slices/core/\" ."
+msgstr "gmeow:corpusGmeowCoreV1 gmeow:corpusSelectsPathPrefix \"slices/core/\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusSelectsStageProduct|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:corpusExample gmeow:corpusSelectsStageProduct gmeow:stage-reason ."
+msgstr "gmeow:corpusExample gmeow:corpusSelectsStageProduct gmeow:stage-reason ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictionaryByteLength|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:realCoreV1 gmeow:dictionaryByteLength 110592 ."
+msgstr "ex:realCoreV1 gmeow:dictionaryByteLength 110592 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictionaryId|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:dictGmeowCoreV1 gmeow:dictionaryId \"gmeow-core-v1\" ."
+msgstr "gmeow:dictGmeowCoreV1 gmeow:dictionaryId \"gmeow-core-v1\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictionaryStrategy|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:dictGmeowCoreV1 gmeow:dictionaryStrategy gmeow:dictStrategyTrained ."
+msgstr "gmeow:dictGmeowCoreV1 gmeow:dictionaryStrategy gmeow:dictStrategyTrained ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictionaryTargetLength|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:dictGmeowCoreV1 gmeow:dictionaryTargetLength \"262144\"^^xsd:nonNegativeInteger ."
+msgstr "gmeow:dictGmeowCoreV1 gmeow:dictionaryTargetLength \"262144\"^^xsd:nonNegativeInteger ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictionaryVersion|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:dictGmeowCoreV1 gmeow:dictionaryVersion \"1\" ."
+msgstr "gmeow:dictGmeowCoreV1 gmeow:dictionaryVersion \"1\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopeDictionary|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:env gmeow:envelopeDictionary gmeow:dictGmeowCoreV1 ."
+msgstr "ex:env gmeow:envelopeDictionary gmeow:dictGmeowCoreV1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopeDigestStratum|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:env gmeow:envelopeDigestStratum gmeow:stratumPayloadExcludingMediumEnvelope ."
+msgstr "ex:env gmeow:envelopeDigestStratum gmeow:stratumPayloadExcludingMediumEnvelope ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopeMedium|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:env gmeow:envelopeMedium gmeow:mediumProfileDistL12 ."
+msgstr "ex:env gmeow:envelopeMedium gmeow:mediumProfileDistL12 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopePayloadFrame|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:env gmeow:envelopePayloadFrame ex:frame7 ."
+msgstr "ex:env gmeow:envelopePayloadFrame ex:frame7 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopeSchema|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:env gmeow:envelopeSchema gmeow:payloadSchemaCellsArchive ."
+msgstr "ex:env gmeow:envelopeSchema gmeow:payloadSchemaCellsArchive ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumCodec|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:mediumProfileDistL12 gmeow:mediumCodec gmeow:codecZstdRsyncable ."
+msgstr "gmeow:mediumProfileDistL12 gmeow:mediumCodec gmeow:codecZstdRsyncable ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumComposedOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:mediumZstdThenBase64 gmeow:mediumComposedOf gmeow:mediumProfileBaselineL12 ."
+msgstr "ex:mediumZstdThenBase64 gmeow:mediumComposedOf gmeow:mediumProfileBaselineL12 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumCorrespondence|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:mediumProfileDistL12 gmeow:mediumCorrespondence gmeow:mediumCorrDistL12 ."
+msgstr "gmeow:mediumProfileDistL12 gmeow:mediumCorrespondence gmeow:mediumCorrDistL12 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumDictionary|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:mediumProfileDistL12 gmeow:mediumDictionary gmeow:dictGmeowCoreV1 ."
+msgstr "gmeow:mediumProfileDistL12 gmeow:mediumDictionary gmeow:dictGmeowCoreV1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measuredCorpusSampleCount|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:realCoreV1 gmeow:measuredCorpusSampleCount 4213 ."
+msgstr "ex:realCoreV1 gmeow:measuredCorpusSampleCount 4213 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measuredDictionaryStrategy|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:realCoreV1 gmeow:measuredDictionaryStrategy gmeow:dictStrategyTrained ."
+msgstr "ex:realCoreV1 gmeow:measuredDictionaryStrategy gmeow:dictStrategyTrained ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measuredDictionaryTargetLength|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:realCoreV1 gmeow:measuredDictionaryTargetLength 65536 ."
+msgstr "ex:realCoreV1 gmeow:measuredDictionaryTargetLength 65536 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementBytesOnDisk|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:effectCoreV1 gmeow:measurementBytesOnDisk 1048576 ."
+msgstr "ex:effectCoreV1 gmeow:measurementBytesOnDisk 1048576 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementBytesOnDiskBaseline|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:effectCoreV1 gmeow:measurementBytesOnDiskBaseline 1150000 ."
+msgstr "ex:effectCoreV1 gmeow:measurementBytesOnDiskBaseline 1150000 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementCorpusSampleCount|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:effectCoreV1 gmeow:measurementCorpusSampleCount 4213 ."
+msgstr "ex:effectCoreV1 gmeow:measurementCorpusSampleCount 4213 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementDictionaryInBandBytes|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:effectCoreV1 gmeow:measurementDictionaryInBandBytes 65536 ."
+msgstr "ex:effectCoreV1 gmeow:measurementDictionaryInBandBytes 65536 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementEvaluatedFrameCount|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:effectCoreV1 gmeow:measurementEvaluatedFrameCount 9 ."
+msgstr "ex:effectCoreV1 gmeow:measurementEvaluatedFrameCount 9 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementPopulation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:effectCoreV1 gmeow:measurementPopulation gmeow:mediumPopulationEmittedBlobFrames ."
+msgstr "ex:effectCoreV1 gmeow:measurementPopulation gmeow:mediumPopulationEmittedBlobFrames ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementTwoPartCodeBytes|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:effectCoreV1 gmeow:measurementTwoPartCodeBytes 1114112 ."
+msgstr "ex:effectCoreV1 gmeow:measurementTwoPartCodeBytes 1114112 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measuresDictionary|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:effectCoreV1 gmeow:measuresDictionary gmeow:dictGmeowCoreV1 ."
+msgstr "ex:effectCoreV1 gmeow:measuresDictionary gmeow:dictGmeowCoreV1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/producerCallSite|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gtsProducerDistBundle gmeow:producerCallSite \"crates/pipeline/src/stages/carrier.rs\" ."
+msgstr "gmeow:gtsProducerDistBundle gmeow:producerCallSite \"crates/pipeline/src/stages/carrier.rs\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/producerMedium|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:gtsProducerRuntimeStores gmeow:producerMedium gmeow:mediumProfileStoreL12 ."
+msgstr "gmeow:gtsProducerRuntimeStores gmeow:producerMedium gmeow:mediumProfileStoreL12 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumSourceKind|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:mediumProfileDistL12 gmeow:mediumSourceKind gmeow:mediumSourcePerRep ."
+msgstr "gmeow:mediumProfileDistL12 gmeow:mediumSourceKind gmeow:mediumSourcePerRep ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumZstdLevel|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:mediumProfileDistL12 gmeow:mediumZstdLevel 12 ."
+msgstr "gmeow:mediumProfileDistL12 gmeow:mediumZstdLevel 12 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaId|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:payloadSchemaCellsArchive gmeow:payloadSchemaId \"cells-archive\" ."
+msgstr "gmeow:payloadSchemaCellsArchive gmeow:payloadSchemaId \"cells-archive\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaDictionary|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:payloadSchemaCellsArchive gmeow:payloadSchemaDictionary gmeow:dictGmeowCoreV1 ."
+msgstr "gmeow:payloadSchemaCellsArchive gmeow:payloadSchemaDictionary gmeow:dictGmeowCoreV1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaMedium|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:payloadSchemaCellsArchive gmeow:payloadSchemaMedium gmeow:mediumProfileDistL12 ."
+msgstr "gmeow:payloadSchemaCellsArchive gmeow:payloadSchemaMedium gmeow:mediumProfileDistL12 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/realizesDictionary|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:realCoreV1 gmeow:realizesDictionary gmeow:dictGmeowCoreV1 ."
+msgstr "ex:realCoreV1 gmeow:realizesDictionary gmeow:dictGmeowCoreV1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requiresReaderCapability|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:mediumProfileDistL12 gmeow:requiresReaderCapability \"zstd-dictionary\" ."
+msgstr "gmeow:mediumProfileDistL12 gmeow:requiresReaderCapability \"zstd-dictionary\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/splitHeldOutOffset|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:corpusTrainingSplitV1 gmeow:splitHeldOutOffset 0 ."
+msgstr "gmeow:corpusTrainingSplitV1 gmeow:splitHeldOutOffset 0 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/splitHeldOutStride|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:corpusTrainingSplitV1 gmeow:splitHeldOutStride 8 ."
+msgstr "gmeow:corpusTrainingSplitV1 gmeow:splitHeldOutStride 8 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/trainsOverCorpus|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:dictGmeowCoreV1 gmeow:trainsOverCorpus gmeow:corpusGmeowCoreV1 ."
+msgstr "gmeow:dictGmeowCoreV1 gmeow:trainsOverCorpus gmeow:corpusGmeowCoreV1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/zstdDictionaryId|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:realCoreV1 gmeow:zstdDictionaryId 2118436947 ."
+msgstr "ex:realCoreV1 gmeow:zstdDictionaryId 2118436947 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GtsConformanceFailure|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:MediumUnknownDictionary logic:subClassOf gmeow:GtsConformanceFailure ."
+msgstr "gmeow:MediumUnknownDictionary logic:subClassOf gmeow:GtsConformanceFailure ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumCorpusDrift|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:realCoreV1 a gmeow:MediumCorpusDrift ."
+msgstr "ex:realCoreV1 a gmeow:MediumCorpusDrift ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumDictionaryRegression|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:realCoreV0 a gmeow:MediumDictionaryRegression ."
+msgstr "ex:realCoreV0 a gmeow:MediumDictionaryRegression ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumDigestMismatch|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:env a gmeow:MediumDigestMismatch ."
+msgstr "ex:env a gmeow:MediumDigestMismatch ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumOpaqueFrame|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:frame7 a gmeow:MediumOpaqueFrame ; gmeow:opacityReason gmeow:opacityUnknownCodec ."
+msgstr "ex:frame7 a gmeow:MediumOpaqueFrame ; gmeow:opacityReason gmeow:opacityUnknownCodec ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumUndeclaredDictionary|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:env a gmeow:MediumUndeclaredDictionary ."
+msgstr "ex:env a gmeow:MediumUndeclaredDictionary ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumUnpinnedStoreDictionary|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:store a gmeow:MediumUnpinnedStoreDictionary ."
+msgstr "ex:store a gmeow:MediumUnpinnedStoreDictionary ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumUnknownDictionary|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:env a gmeow:MediumUnknownDictionary ."
+msgstr "ex:env a gmeow:MediumUnknownDictionary ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumUnknownSchema|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:env a gmeow:MediumUnknownSchema ."
+msgstr "ex:env a gmeow:MediumUnknownSchema ."
