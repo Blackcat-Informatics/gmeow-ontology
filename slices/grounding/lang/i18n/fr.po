@@ -6383,3 +6383,651 @@ msgstr "niveau : approuvé"
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnLevelRestricted|rdfs:label"
 msgid "level: restricted"
 msgstr "niveau : restreint"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCompartmentNato|rdfs:label"
+msgid "compartment: NATO"
+msgstr "Compartiment : OTAN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCompartmentPartner|rdfs:label"
+msgid "compartment: partner"
+msgstr "Compartiment : partenaire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCriterionHumanReviewed|rdfs:label"
+msgid "criterion: human-reviewed"
+msgstr "Critère : revu par un humain"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCriterionAutomatedUnreviewed|rdfs:label"
+msgid "criterion: automated, unreviewed"
+msgstr "Critère : automatique, non revu"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingCore|rdfs:label"
+msgid "core ring"
+msgstr "Anneau central"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingTrusted|rdfs:label"
+msgid "trusted ring"
+msgstr "Anneau de confiance"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingRestricted|rdfs:label"
+msgid "restricted ring"
+msgstr "Anneau restreint"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingNato|rdfs:label"
+msgid "NATO-eyes-only ring"
+msgstr "Anneau réservé à l'OTAN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingPresetDefault|rdfs:label"
+msgid "default ring preset"
+msgstr "Préréglage d'anneau par défaut"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ruleGmnRingCompartmentGap|rdfs:label"
+msgid "derive gmn ring compartment gap"
+msgstr "Dériver l'écart de compartiment d'anneau GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ruleGmnRingWithinDerive|rdfs:label"
+msgid "derive gmn ring within: level dominance x compartment containment"
+msgstr "Dériver l'inclusion d'anneau GMN : dominance de niveau × confinement de compartiment"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnNormalForm|rdfs:label"
+msgid "GMN-0 normal form"
+msgstr "Forme normale GMN-0"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnModelNotation|rdfs:label"
+msgid "GMN-1 model notation"
+msgstr "Notation de modèle GMN-1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCompacted|rdfs:label"
+msgid "GMN-2 compacted"
+msgstr "GMN-2 compacté"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnScript|rdfs:label"
+msgid "GMN script"
+msgstr "Écriture GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnOrthography|rdfs:label"
+msgid "GMN orthography"
+msgstr "Orthographe GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGrammar|rdfs:label"
+msgid "GMN grammar"
+msgstr "Grammaire GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRateTokensPerStatement|rdfs:label"
+msgid "GMN declared rate (tokens per statement)"
+msgstr "Taux déclaré GMN (jetons par énoncé)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCodebookCurrent|rdfs:label"
+msgid "GMN codebook (current)"
+msgstr "Livre de codes GMN (courant)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2|rdfs:label"
+msgid "GMN dictionary (version 2)"
+msgstr "Dictionnaire GMN (version 2)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryEnvelope|rdfs:label"
+msgid "dict-v1 entry: gmeow:GmnEnvelope → genv"
+msgstr "Entrée dict-v1 : gmeow:GmnEnvelope → genv"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryCodebook|rdfs:label"
+msgid "dict-v1 entry: gmeow:GmnCodebook → gcb"
+msgstr "Entrée dict-v1 : gmeow:GmnCodebook → gcb"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2EntryDenotation|rdfs:label"
+msgid "dict-v2 entry: lang:Denotation to den"
+msgstr "Entrée dict-v2 : lang:Denotation vers den"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2EntryTranslation|rdfs:label"
+msgid "dict-v2 entry: lang:Translation to xl"
+msgstr "Entrée dict-v2 : lang:Translation vers xl"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2EntryMorphemeBoundary|rdfs:label"
+msgid "dict-v2 entry: lang:MorphemeBoundary to mb"
+msgstr "Entrée dict-v2 : lang:MorphemeBoundary vers mb"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2EntryMathDivision|rdfs:label"
+msgid "dict-v2 entry: math:Division to div"
+msgstr "Entrée dict-v2 : math:Division vers div"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2EntryLogicForall|rdfs:label"
+msgid "dict-v2 entry: logic:forall to fa"
+msgstr "Entrée dict-v2 : logic:forall vers fa"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2EntryLogicExists|rdfs:label"
+msgid "dict-v2 entry: logic:exists to ex"
+msgstr "Entrée dict-v2 : logic:exists vers ex"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2EntryLogicAnd|rdfs:label"
+msgid "dict-v2 entry: logic:and to and"
+msgstr "Entrée dict-v2 : logic:and vers and"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2EntryLogicOr|rdfs:label"
+msgid "dict-v2 entry: logic:or to or"
+msgstr "Entrée dict-v2 : logic:or vers or"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2EntryLogicIff|rdfs:label"
+msgid "dict-v2 entry: logic:iff to iff"
+msgstr "Entrée dict-v2 : logic:iff vers iff"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryModalNecessary|rdfs:label"
+msgid "dict-v1 entry: gmeow:modalForceNecessary → nec"
+msgstr "Entrée dict-v1 : gmeow:modalForceNecessary → nec"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryModalActual|rdfs:label"
+msgid "dict-v1 entry: gmeow:modalForceActual → act"
+msgstr "Entrée dict-v1 : gmeow:modalForceActual → act"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryModalPossible|rdfs:label"
+msgid "dict-v1 entry: gmeow:modalForcePossible → poss"
+msgstr "Entrée dict-v1 : gmeow:modalForcePossible → poss"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryModalCounterfactual|rdfs:label"
+msgid "dict-v1 entry: gmeow:modalForceCounterfactual → cf"
+msgstr "Entrée dict-v1 : gmeow:modalForceCounterfactual → cf"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryEvKindDirect|rdfs:label"
+msgid "dict-v1 entry: gmeow:methodDirectObservation → dir"
+msgstr "Entrée dict-v1 : gmeow:methodDirectObservation → dir"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryEvKindInstrumental|rdfs:label"
+msgid "dict-v1 entry: gmeow:methodInstrumentalReading → inst"
+msgstr "Entrée dict-v1 : gmeow:methodInstrumentalReading → inst"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryEvKindRemote|rdfs:label"
+msgid "dict-v1 entry: gmeow:methodRemoteSensing → rmt"
+msgstr "Entrée dict-v1 : gmeow:methodRemoteSensing → rmt"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryEvKindComputational|rdfs:label"
+msgid "dict-v1 entry: gmeow:methodComputationalModel → cmp"
+msgstr "Entrée dict-v1 : gmeow:methodComputationalModel → cmp"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryEvKindExpert|rdfs:label"
+msgid "dict-v1 entry: gmeow:methodExpertJudgement → exj"
+msgstr "Entrée dict-v1 : gmeow:methodExpertJudgement → exj"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryEvKindSurvey|rdfs:label"
+msgid "dict-v1 entry: gmeow:methodSurvey → srv"
+msgstr "Entrée dict-v1 : gmeow:methodSurvey → srv"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryEvKindStreaming|rdfs:label"
+msgid "dict-v1 entry: gmeow:methodStreaming → strm"
+msgstr "Entrée dict-v1 : gmeow:methodStreaming → strm"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryBoundaryOpen|rdfs:label"
+msgid "dict-v1 entry: logic:Open → open"
+msgstr "Entrée dict-v1 : logic:Open → open"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryBoundaryClosed|rdfs:label"
+msgid "dict-v1 entry: logic:Closed → closed"
+msgstr "Entrée dict-v1 : logic:Closed → closed"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCorrNormalToGts|rdfs:label"
+msgid "GMN-0 → GTS correspondence"
+msgstr "Correspondance GMN-0 → GTS"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnUnitNormalToGts|rdfs:label"
+msgid "GMN-0 → GTS crossing"
+msgstr "Franchissement GMN-0 → GTS"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCorrNormalToNQuads|rdfs:label"
+msgid "GMN-0 → N-Quads correspondence"
+msgstr "Correspondance GMN-0 → N-Quads"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnUnitNormalToNQuads|rdfs:label"
+msgid "GMN-0 → N-Quads crossing"
+msgstr "Franchissement GMN-0 → N-Quads"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCorrNormalToGmn|rdfs:label"
+msgid "GMN-0 → GMN-1 correspondence"
+msgstr "Correspondance GMN-0 → GMN-1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnUnitNormalToGmn|rdfs:label"
+msgid "GMN-0 → GMN-1 crossing"
+msgstr "Franchissement GMN-0 → GMN-1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCorrGmnToCompacted|rdfs:label"
+msgid "GMN-1 → GMN-2 correspondence"
+msgstr "Correspondance GMN-1 → GMN-2"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnUnitGmnToCompacted|rdfs:label"
+msgid "GMN-1 → GMN-2 crossing"
+msgstr "Franchissement GMN-1 → GMN-2"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnNotationView|rdfs:label"
+msgid "GMN Notation View"
+msgstr "Vue de notation GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewOf|rdfs:label"
+msgid "gmn view of"
+msgstr "Vue GMN de"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewSurface|rdfs:label"
+msgid "gmn view surface"
+msgstr "Surface de vue GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCoheresView|rdfs:label"
+msgid "gmn coheres view"
+msgstr "Vue de cohérence GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewCodec|rdfs:label"
+msgid "GMN view: codec"
+msgstr "Vue GMN : codec"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewEbnf|rdfs:label"
+msgid "GMN view: EBNF"
+msgstr "Vue GMN : EBNF"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewAbnf|rdfs:label"
+msgid "GMN view: ABNF"
+msgstr "Vue GMN : ABNF"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewGbnf|rdfs:label"
+msgid "GMN view: GBNF"
+msgstr "Vue GMN : GBNF"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewLark|rdfs:label"
+msgid "GMN view: Lark"
+msgstr "Vue GMN : Lark"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewVerbalizer|rdfs:label"
+msgid "GMN view: verbalizer"
+msgstr "Vue GMN : verbaliseur"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewTokenMetric|rdfs:label"
+msgid "GMN view: token-metric"
+msgstr "Vue GMN : métrique de jetons"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCorrNotationCoherence|rdfs:label"
+msgid "GMN-1 cross-surface coherence correspondence"
+msgstr "Correspondance de cohérence inter-surfaces GMN-1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCorrNotationCoherenceSectionLawClaim|rdfs:label"
+msgid "GMN-1 cross-surface section-law discharge"
+msgstr "Décharge de la loi de section inter-surfaces GMN-1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnNotationCoherenceLaw|rdfs:label"
+msgid "GMN-1 cross-surface coherence law"
+msgstr "Loi de cohérence inter-surfaces GMN-1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnNclImplication|rdfs:label"
+msgid "GMN coherence law — implication node"
+msgstr "Loi de cohérence GMN — nœud d'implication"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnNclGuard|rdfs:label"
+msgid "GMN coherence law — guard conjunction"
+msgstr "Loi de cohérence GMN — conjonction de garde"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnNclBindV1|rdfs:label"
+msgid "GMN coherence law — v1 binding atom"
+msgstr "Loi de cohérence GMN — atome de liaison v1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnNclBindV2|rdfs:label"
+msgid "GMN coherence law — v2 binding atom"
+msgstr "Loi de cohérence GMN — atome de liaison v2"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnNclSigV1|rdfs:label"
+msgid "GMN coherence law — v1 signature atom"
+msgstr "Loi de cohérence GMN — atome de signature v1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnNclConsequent|rdfs:label"
+msgid "GMN coherence law — shared-apex conclusion"
+msgstr "Loi de cohérence GMN — conclusion à sommet partagé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDialectVersions|rdfs:label"
+msgid "GMN dialect lineage"
+msgstr "Lignée des dialectes GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVersionOne|rdfs:label"
+msgid "GMN dialect version 1"
+msgstr "Dialecte GMN version 1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMembershipCanonical|rdfs:label"
+msgid "GMN v1 canonical membership"
+msgstr "Appartenance canonique GMN v1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMembershipLatest|rdfs:label"
+msgid "GMN v1 latest membership"
+msgstr "Appartenance la plus récente GMN v1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphTokenCost|rdfs:label"
+msgid "gmn glyph token cost"
+msgstr "Coût en jetons du glyphe GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTokenCostOne|rdfs:label"
+msgid "one token"
+msgstr "Un jeton"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTokenCostTwo|rdfs:label"
+msgid "two tokens"
+msgstr "Deux jetons"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTokenCostThree|rdfs:label"
+msgid "three tokens"
+msgstr "Trois jetons"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnLangGlyphContext|rdfs:label"
+msgid "the GMN linguistic glyph-table context"
+msgstr "Contexte de table de glyphes linguistiques GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMathGlyphContext|rdfs:label"
+msgid "the GMN mathematical glyph-table context"
+msgstr "Contexte de table de glyphes mathématiques GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnLogicGlyphContext|rdfs:label"
+msgid "the GMN logical glyph-table context"
+msgstr "Contexte de table de glyphes logiques GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnUnicodeMathWork|rdfs:label"
+msgid "Unicode mathematical and Greek symbol repertoire"
+msgstr "Répertoire Unicode des symboles mathématiques et grecs"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnIso80000Work|rdfs:label"
+msgid "ISO 80000 Quantities and units"
+msgstr "ISO 80000 Grandeurs et unités"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnOpenMathWork|rdfs:label"
+msgid "OpenMath content dictionaries"
+msgstr "Dictionnaires de contenu OpenMath"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnInformationTheoryWork|rdfs:label"
+msgid "information-theory notation reference"
+msgstr "Référence de notation de la théorie de l'information"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCommonLogicWork|rdfs:label"
+msgid "Common Logic standard"
+msgstr "Norme Common Logic"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDescriptionLogicNotationWork|rdfs:label"
+msgid "description-logic subsumption notation"
+msgstr "Notation de subsomption en logique de description"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormalSemanticsNotationWork|rdfs:label"
+msgid "formal-semantics notation conventions"
+msgstr "Conventions de notation de la sémantique formelle"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnLinguisticNotationWork|rdfs:label"
+msgid "linguistic acceptability notation conventions"
+msgstr "Conventions de notation de l'acceptabilité linguistique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphLogicNot|rdfs:label"
+msgid "GMN logical-not glyph"
+msgstr "Glyphe GMN de négation logique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormLogicNot|rdfs:label"
+msgid "the GMN logical-not operator"
+msgstr "L'opérateur GMN de négation logique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenLogicNot|rdfs:label"
+msgid "denotation of GMN logical not"
+msgstr "Dénotation de la négation logique GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLogicNot|rdfs:label"
+msgid "GMN candidate: logic:not as ¬"
+msgstr "Candidat GMN : logic:not comme ¬"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphLogicSubClassOf|rdfs:label"
+msgid "GMN class-subsumption glyph"
+msgstr "Glyphe GMN de subsomption de classe"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormLogicSubClassOf|rdfs:label"
+msgid "the GMN class-subsumption operator"
+msgstr "L'opérateur GMN de subsomption de classe"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenLogicSubClassOf|rdfs:label"
+msgid "denotation of GMN class subsumption"
+msgstr "Dénotation de la subsomption de classe GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLogicSubClassOf|rdfs:label"
+msgid "GMN candidate: logic:subClassOf as ⊑"
+msgstr "Candidat GMN : logic:subClassOf comme ⊑"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphMathPi|rdfs:label"
+msgid "GMN pi glyph"
+msgstr "Glyphe GMN de pi"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathPi|rdfs:label"
+msgid "the GMN pi constant form"
+msgstr "La forme GMN de la constante pi"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathPi|rdfs:label"
+msgid "denotation of GMN pi"
+msgstr "Dénotation de pi GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathPi|rdfs:label"
+msgid "GMN candidate: math:pi as π"
+msgstr "Candidat GMN : math:pi comme π"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphMathEulerMascheroni|rdfs:label"
+msgid "GMN Euler–Mascheroni glyph"
+msgstr "Glyphe GMN d'Euler–Mascheroni"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathEulerMascheroni|rdfs:label"
+msgid "the GMN Euler–Mascheroni constant form"
+msgstr "La forme GMN de la constante d'Euler–Mascheroni"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathEulerMascheroni|rdfs:label"
+msgid "denotation of GMN Euler–Mascheroni"
+msgstr "Dénotation d'Euler–Mascheroni GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathEulerMascheroni|rdfs:label"
+msgid "GMN candidate: Euler–Mascheroni as γ"
+msgstr "Candidat GMN : Euler–Mascheroni comme γ"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphMathAddition|rdfs:label"
+msgid "GMN addition glyph"
+msgstr "Glyphe GMN d'addition"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathAddition|rdfs:label"
+msgid "the GMN addition operator"
+msgstr "L'opérateur GMN d'addition"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathAddition|rdfs:label"
+msgid "denotation of GMN addition"
+msgstr "Dénotation de l'addition GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathAddition|rdfs:label"
+msgid "GMN candidate: addition as +"
+msgstr "Candidat GMN : addition comme +"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphMathMultiplication|rdfs:label"
+msgid "GMN multiplication glyph"
+msgstr "Glyphe GMN de multiplication"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathMultiplication|rdfs:label"
+msgid "the GMN multiplication operator"
+msgstr "L'opérateur GMN de multiplication"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathMultiplication|rdfs:label"
+msgid "denotation of GMN multiplication"
+msgstr "Dénotation de la multiplication GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathMultiplication|rdfs:label"
+msgid "GMN candidate: multiplication as ×"
+msgstr "Candidat GMN : multiplication comme ×"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphMathExponentiation|rdfs:label"
+msgid "GMN exponentiation glyph"
+msgstr "Glyphe GMN d'exponentiation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathExponentiation|rdfs:label"
+msgid "the GMN exponentiation operator"
+msgstr "L'opérateur GMN d'exponentiation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathExponentiation|rdfs:label"
+msgid "denotation of GMN exponentiation"
+msgstr "Dénotation de l'exponentiation GMN"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathExponentiation|rdfs:label"
+msgid "GMN candidate: exponentiation as ^"
+msgstr "Candidat GMN : exponentiation comme ^"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ipaChart|rdfs:label"
+msgid "International Phonetic Alphabet"
+msgstr "Alphabet phonétique international"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ipaChartWork|rdfs:label"
+msgid "the IPA Chart"
+msgstr "Le tableau de l'API"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ipaPlaneSourceRecord|rdfs:label"
+msgid "IPA plane source record"
+msgstr "Enregistrement source du plan API"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ipaChartCitation|rdfs:label"
+msgid "IPA plane conformance citation"
+msgstr "Citation de conformité du plan API"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leipzigGlossingRules|rdfs:label"
+msgid "Leipzig Glossing Rules"
+msgstr "Règles de glose de Leipzig"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leipzigWork|rdfs:label"
+msgid "the Leipzig Glossing Rules"
+msgstr "Les règles de glose de Leipzig"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leipzigPlaneSourceRecord|rdfs:label"
+msgid "Leipzig plane source record"
+msgstr "Enregistrement source du plan de Leipzig"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leipzigCitation|rdfs:label"
+msgid "Leipzig plane conformance citation"
+msgstr "Citation de conformité du plan de Leipzig"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/phoneVoicelessVelarPlosive|rdfs:label"
+msgid "voiceless velar plosive [k]"
+msgstr "Occlusive vélaire sourde [k]"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphIpaK|rdfs:label"
+msgid "IPA k"
+msgstr "API k"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormIpaK|rdfs:label"
+msgid "the IPA [k] symbol form"
+msgstr "La forme du symbole API [k]"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenIpaK|rdfs:label"
+msgid "denotation of IPA [k]"
+msgstr "Dénotation de l'API [k]"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/phoneNearOpenFrontUnrounded|rdfs:label"
+msgid "near-open front unrounded vowel [æ]"
+msgstr "Voyelle antérieure non arrondie presque ouverte [æ]"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphIpaAe|rdfs:label"
+msgid "IPA æ"
+msgstr "API æ"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormIpaAe|rdfs:label"
+msgid "the IPA [æ] symbol form"
+msgstr "La forme du symbole API [æ]"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenIpaAe|rdfs:label"
+msgid "denotation of IPA [æ]"
+msgstr "Dénotation de l'API [æ]"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/phoneVoicelessAlveolarPlosive|rdfs:label"
+msgid "voiceless alveolar plosive [t]"
+msgstr "Occlusive alvéolaire sourde [t]"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphIpaT|rdfs:label"
+msgid "IPA t"
+msgstr "API t"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormIpaT|rdfs:label"
+msgid "the IPA [t] symbol form"
+msgstr "La forme du symbole API [t]"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenIpaT|rdfs:label"
+msgid "denotation of IPA [t]"
+msgstr "Dénotation de l'API [t]"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/suprasegmentalPrimaryStress|rdfs:label"
+msgid "primary stress (suprasegmental)"
+msgstr "Accent primaire (suprasegmental)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphIpaStress|rdfs:label"
+msgid "IPA primary-stress mark"
+msgstr "Marque API d'accent primaire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormIpaStress|rdfs:label"
+msgid "the IPA primary-stress symbol form"
+msgstr "La forme du symbole API d'accent primaire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenIpaStress|rdfs:label"
+msgid "denotation of the IPA primary-stress mark"
+msgstr "Dénotation de la marque API d'accent primaire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphAsterisk|rdfs:label"
+msgid "ungrammaticality asterisk"
+msgstr "Astérisque d'agrammaticalité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormUngrammatical|rdfs:label"
+msgid "the GMN ungrammaticality operator"
+msgstr "L'opérateur GMN d'agrammaticalité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenUngrammatical|rdfs:label"
+msgid "denotation of the ungrammaticality operator"
+msgstr "Dénotation de l'opérateur d'agrammaticalité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormDenotation|rdfs:label"
+msgid "the GMN denotation named key `den`"
+msgstr "La clé nommée GMN de dénotation `den`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenDenotation|rdfs:label"
+msgid "denotation of the `den` named key"
+msgstr "Dénotation de la clé nommée `den`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormTranslationLeg|rdfs:label"
+msgid "the GMN translation-leg named key `xl`"
+msgstr "La clé nommée GMN de branche de traduction `xl`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenTranslationLeg|rdfs:label"
+msgid "denotation of the `xl` named key"
+msgstr "Dénotation de la clé nommée `xl`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossNom|rdfs:label"
+msgid "Leipzig gloss NOM"
+msgstr "Glose de Leipzig NOM"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossNomDenotation|rdfs:label"
+msgid "denotation of Leipzig NOM"
+msgstr "Dénotation de NOM de Leipzig"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossAcc|rdfs:label"
+msgid "Leipzig gloss ACC"
+msgstr "Glose de Leipzig ACC"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossAccDenotation|rdfs:label"
+msgid "denotation of Leipzig ACC"
+msgstr "Dénotation de ACC de Leipzig"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossPl|rdfs:label"
+msgid "Leipzig gloss PL"
+msgstr "Glose de Leipzig PL"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossPlDenotation|rdfs:label"
+msgid "denotation of Leipzig PL"
+msgstr "Dénotation de PL de Leipzig"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossSg|rdfs:label"
+msgid "Leipzig gloss SG"
+msgstr "Glose de Leipzig SG"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossSgDenotation|rdfs:label"
+msgid "denotation of Leipzig SG"
+msgstr "Dénotation de SG de Leipzig"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossPst|rdfs:label"
+msgid "Leipzig gloss PST"
+msgstr "Glose de Leipzig PST"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossPstDenotation|rdfs:label"
+msgid "denotation of Leipzig PST"
+msgstr "Dénotation de PST de Leipzig"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossPrs|rdfs:label"
+msgid "Leipzig gloss PRS"
+msgstr "Glose de Leipzig PRS"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossPrsDenotation|rdfs:label"
+msgid "denotation of Leipzig PRS"
+msgstr "Dénotation de PRS de Leipzig"

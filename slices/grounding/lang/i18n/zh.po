@@ -6383,3 +6383,651 @@ msgstr "级别：受信"
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnLevelRestricted|rdfs:label"
 msgid "level: restricted"
 msgstr "级别：受限"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCompartmentNato|rdfs:label"
+msgid "compartment: NATO"
+msgstr "隔间：北约"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCompartmentPartner|rdfs:label"
+msgid "compartment: partner"
+msgstr "隔间：合作方"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCriterionHumanReviewed|rdfs:label"
+msgid "criterion: human-reviewed"
+msgstr "判据：经人工审核"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCriterionAutomatedUnreviewed|rdfs:label"
+msgid "criterion: automated, unreviewed"
+msgstr "判据：自动生成，未审核"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingCore|rdfs:label"
+msgid "core ring"
+msgstr "核心环"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingTrusted|rdfs:label"
+msgid "trusted ring"
+msgstr "可信环"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingRestricted|rdfs:label"
+msgid "restricted ring"
+msgstr "受限环"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingNato|rdfs:label"
+msgid "NATO-eyes-only ring"
+msgstr "北约专属环"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingPresetDefault|rdfs:label"
+msgid "default ring preset"
+msgstr "默认环预设"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ruleGmnRingCompartmentGap|rdfs:label"
+msgid "derive gmn ring compartment gap"
+msgstr "推导 GMN 环隔间差距"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ruleGmnRingWithinDerive|rdfs:label"
+msgid "derive gmn ring within: level dominance x compartment containment"
+msgstr "推导 GMN 环内含关系：层级支配 × 隔间包含"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnNormalForm|rdfs:label"
+msgid "GMN-0 normal form"
+msgstr "GMN-0 范式"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnModelNotation|rdfs:label"
+msgid "GMN-1 model notation"
+msgstr "GMN-1 模型记法"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCompacted|rdfs:label"
+msgid "GMN-2 compacted"
+msgstr "GMN-2 压缩形式"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnScript|rdfs:label"
+msgid "GMN script"
+msgstr "GMN 文字"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnOrthography|rdfs:label"
+msgid "GMN orthography"
+msgstr "GMN 正字法"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGrammar|rdfs:label"
+msgid "GMN grammar"
+msgstr "GMN 语法"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRateTokensPerStatement|rdfs:label"
+msgid "GMN declared rate (tokens per statement)"
+msgstr "GMN 声明速率（每语句词元数）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCodebookCurrent|rdfs:label"
+msgid "GMN codebook (current)"
+msgstr "GMN 码本（当前）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2|rdfs:label"
+msgid "GMN dictionary (version 2)"
+msgstr "GMN 词典（第 2 版）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryEnvelope|rdfs:label"
+msgid "dict-v1 entry: gmeow:GmnEnvelope → genv"
+msgstr "dict-v1 条目：gmeow:GmnEnvelope → genv"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryCodebook|rdfs:label"
+msgid "dict-v1 entry: gmeow:GmnCodebook → gcb"
+msgstr "dict-v1 条目：gmeow:GmnCodebook → gcb"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2EntryDenotation|rdfs:label"
+msgid "dict-v2 entry: lang:Denotation to den"
+msgstr "dict-v2 条目：lang:Denotation 至 den"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2EntryTranslation|rdfs:label"
+msgid "dict-v2 entry: lang:Translation to xl"
+msgstr "dict-v2 条目：lang:Translation 至 xl"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2EntryMorphemeBoundary|rdfs:label"
+msgid "dict-v2 entry: lang:MorphemeBoundary to mb"
+msgstr "dict-v2 条目：lang:MorphemeBoundary 至 mb"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2EntryMathDivision|rdfs:label"
+msgid "dict-v2 entry: math:Division to div"
+msgstr "dict-v2 条目：math:Division 至 div"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2EntryLogicForall|rdfs:label"
+msgid "dict-v2 entry: logic:forall to fa"
+msgstr "dict-v2 条目：logic:forall 至 fa"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2EntryLogicExists|rdfs:label"
+msgid "dict-v2 entry: logic:exists to ex"
+msgstr "dict-v2 条目：logic:exists 至 ex"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2EntryLogicAnd|rdfs:label"
+msgid "dict-v2 entry: logic:and to and"
+msgstr "dict-v2 条目：logic:and 至 and"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2EntryLogicOr|rdfs:label"
+msgid "dict-v2 entry: logic:or to or"
+msgstr "dict-v2 条目：logic:or 至 or"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV2EntryLogicIff|rdfs:label"
+msgid "dict-v2 entry: logic:iff to iff"
+msgstr "dict-v2 条目：logic:iff 至 iff"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryModalNecessary|rdfs:label"
+msgid "dict-v1 entry: gmeow:modalForceNecessary → nec"
+msgstr "dict-v1 条目：gmeow:modalForceNecessary → nec"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryModalActual|rdfs:label"
+msgid "dict-v1 entry: gmeow:modalForceActual → act"
+msgstr "dict-v1 条目：gmeow:modalForceActual → act"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryModalPossible|rdfs:label"
+msgid "dict-v1 entry: gmeow:modalForcePossible → poss"
+msgstr "dict-v1 条目：gmeow:modalForcePossible → poss"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryModalCounterfactual|rdfs:label"
+msgid "dict-v1 entry: gmeow:modalForceCounterfactual → cf"
+msgstr "dict-v1 条目：gmeow:modalForceCounterfactual → cf"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryEvKindDirect|rdfs:label"
+msgid "dict-v1 entry: gmeow:methodDirectObservation → dir"
+msgstr "dict-v1 条目：gmeow:methodDirectObservation → dir"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryEvKindInstrumental|rdfs:label"
+msgid "dict-v1 entry: gmeow:methodInstrumentalReading → inst"
+msgstr "dict-v1 条目：gmeow:methodInstrumentalReading → inst"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryEvKindRemote|rdfs:label"
+msgid "dict-v1 entry: gmeow:methodRemoteSensing → rmt"
+msgstr "dict-v1 条目：gmeow:methodRemoteSensing → rmt"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryEvKindComputational|rdfs:label"
+msgid "dict-v1 entry: gmeow:methodComputationalModel → cmp"
+msgstr "dict-v1 条目：gmeow:methodComputationalModel → cmp"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryEvKindExpert|rdfs:label"
+msgid "dict-v1 entry: gmeow:methodExpertJudgement → exj"
+msgstr "dict-v1 条目：gmeow:methodExpertJudgement → exj"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryEvKindSurvey|rdfs:label"
+msgid "dict-v1 entry: gmeow:methodSurvey → srv"
+msgstr "dict-v1 条目：gmeow:methodSurvey → srv"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryEvKindStreaming|rdfs:label"
+msgid "dict-v1 entry: gmeow:methodStreaming → strm"
+msgstr "dict-v1 条目：gmeow:methodStreaming → strm"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryBoundaryOpen|rdfs:label"
+msgid "dict-v1 entry: logic:Open → open"
+msgstr "dict-v1 条目：logic:Open → open"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryBoundaryClosed|rdfs:label"
+msgid "dict-v1 entry: logic:Closed → closed"
+msgstr "dict-v1 条目：logic:Closed → closed"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCorrNormalToGts|rdfs:label"
+msgid "GMN-0 → GTS correspondence"
+msgstr "GMN-0 → GTS 对应"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnUnitNormalToGts|rdfs:label"
+msgid "GMN-0 → GTS crossing"
+msgstr "GMN-0 → GTS 跨越"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCorrNormalToNQuads|rdfs:label"
+msgid "GMN-0 → N-Quads correspondence"
+msgstr "GMN-0 → N-Quads 对应"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnUnitNormalToNQuads|rdfs:label"
+msgid "GMN-0 → N-Quads crossing"
+msgstr "GMN-0 → N-Quads 跨越"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCorrNormalToGmn|rdfs:label"
+msgid "GMN-0 → GMN-1 correspondence"
+msgstr "GMN-0 → GMN-1 对应"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnUnitNormalToGmn|rdfs:label"
+msgid "GMN-0 → GMN-1 crossing"
+msgstr "GMN-0 → GMN-1 跨越"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCorrGmnToCompacted|rdfs:label"
+msgid "GMN-1 → GMN-2 correspondence"
+msgstr "GMN-1 → GMN-2 对应"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnUnitGmnToCompacted|rdfs:label"
+msgid "GMN-1 → GMN-2 crossing"
+msgstr "GMN-1 → GMN-2 跨越"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnNotationView|rdfs:label"
+msgid "GMN Notation View"
+msgstr "GMN 记法视图"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewOf|rdfs:label"
+msgid "gmn view of"
+msgstr "GMN 视图所属对象"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewSurface|rdfs:label"
+msgid "gmn view surface"
+msgstr "GMN 视图表面"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCoheresView|rdfs:label"
+msgid "gmn coheres view"
+msgstr "GMN 一致性视图"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewCodec|rdfs:label"
+msgid "GMN view: codec"
+msgstr "GMN 视图：编解码器"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewEbnf|rdfs:label"
+msgid "GMN view: EBNF"
+msgstr "GMN 视图：EBNF"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewAbnf|rdfs:label"
+msgid "GMN view: ABNF"
+msgstr "GMN 视图：ABNF"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewGbnf|rdfs:label"
+msgid "GMN view: GBNF"
+msgstr "GMN 视图：GBNF"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewLark|rdfs:label"
+msgid "GMN view: Lark"
+msgstr "GMN 视图：Lark"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewVerbalizer|rdfs:label"
+msgid "GMN view: verbalizer"
+msgstr "GMN 视图：语言化器"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewTokenMetric|rdfs:label"
+msgid "GMN view: token-metric"
+msgstr "GMN 视图：词元度量"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCorrNotationCoherence|rdfs:label"
+msgid "GMN-1 cross-surface coherence correspondence"
+msgstr "GMN-1 跨表面一致性对应"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCorrNotationCoherenceSectionLawClaim|rdfs:label"
+msgid "GMN-1 cross-surface section-law discharge"
+msgstr "GMN-1 跨表面截面律履行"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnNotationCoherenceLaw|rdfs:label"
+msgid "GMN-1 cross-surface coherence law"
+msgstr "GMN-1 跨表面一致性律"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnNclImplication|rdfs:label"
+msgid "GMN coherence law — implication node"
+msgstr "GMN 一致性律——蕴涵节点"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnNclGuard|rdfs:label"
+msgid "GMN coherence law — guard conjunction"
+msgstr "GMN 一致性律——守卫合取"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnNclBindV1|rdfs:label"
+msgid "GMN coherence law — v1 binding atom"
+msgstr "GMN 一致性律——v1 绑定原子"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnNclBindV2|rdfs:label"
+msgid "GMN coherence law — v2 binding atom"
+msgstr "GMN 一致性律——v2 绑定原子"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnNclSigV1|rdfs:label"
+msgid "GMN coherence law — v1 signature atom"
+msgstr "GMN 一致性律——v1 签名原子"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnNclConsequent|rdfs:label"
+msgid "GMN coherence law — shared-apex conclusion"
+msgstr "GMN 一致性律——共享顶点结论"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDialectVersions|rdfs:label"
+msgid "GMN dialect lineage"
+msgstr "GMN 方言谱系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVersionOne|rdfs:label"
+msgid "GMN dialect version 1"
+msgstr "GMN 方言第 1 版"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMembershipCanonical|rdfs:label"
+msgid "GMN v1 canonical membership"
+msgstr "GMN v1 规范成员关系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMembershipLatest|rdfs:label"
+msgid "GMN v1 latest membership"
+msgstr "GMN v1 最新成员关系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphTokenCost|rdfs:label"
+msgid "gmn glyph token cost"
+msgstr "GMN 字形词元成本"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTokenCostOne|rdfs:label"
+msgid "one token"
+msgstr "一个词元"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTokenCostTwo|rdfs:label"
+msgid "two tokens"
+msgstr "两个词元"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTokenCostThree|rdfs:label"
+msgid "three tokens"
+msgstr "三个词元"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnLangGlyphContext|rdfs:label"
+msgid "the GMN linguistic glyph-table context"
+msgstr "GMN 语言学字形表上下文"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMathGlyphContext|rdfs:label"
+msgid "the GMN mathematical glyph-table context"
+msgstr "GMN 数学字形表上下文"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnLogicGlyphContext|rdfs:label"
+msgid "the GMN logical glyph-table context"
+msgstr "GMN 逻辑字形表上下文"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnUnicodeMathWork|rdfs:label"
+msgid "Unicode mathematical and Greek symbol repertoire"
+msgstr "Unicode 数学与希腊符号库"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnIso80000Work|rdfs:label"
+msgid "ISO 80000 Quantities and units"
+msgstr "ISO 80000 量和单位"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnOpenMathWork|rdfs:label"
+msgid "OpenMath content dictionaries"
+msgstr "OpenMath 内容词典"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnInformationTheoryWork|rdfs:label"
+msgid "information-theory notation reference"
+msgstr "信息论记法参考"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCommonLogicWork|rdfs:label"
+msgid "Common Logic standard"
+msgstr "Common Logic 标准"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDescriptionLogicNotationWork|rdfs:label"
+msgid "description-logic subsumption notation"
+msgstr "描述逻辑包含记法"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormalSemanticsNotationWork|rdfs:label"
+msgid "formal-semantics notation conventions"
+msgstr "形式语义学记法约定"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnLinguisticNotationWork|rdfs:label"
+msgid "linguistic acceptability notation conventions"
+msgstr "语言可接受性记法约定"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphLogicNot|rdfs:label"
+msgid "GMN logical-not glyph"
+msgstr "GMN 逻辑非字形"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormLogicNot|rdfs:label"
+msgid "the GMN logical-not operator"
+msgstr "GMN 逻辑非算符"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenLogicNot|rdfs:label"
+msgid "denotation of GMN logical not"
+msgstr "GMN 逻辑非的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLogicNot|rdfs:label"
+msgid "GMN candidate: logic:not as ¬"
+msgstr "GMN 候选：logic:not 作 ¬"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphLogicSubClassOf|rdfs:label"
+msgid "GMN class-subsumption glyph"
+msgstr "GMN 类包含字形"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormLogicSubClassOf|rdfs:label"
+msgid "the GMN class-subsumption operator"
+msgstr "GMN 类包含算符"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenLogicSubClassOf|rdfs:label"
+msgid "denotation of GMN class subsumption"
+msgstr "GMN 类包含的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLogicSubClassOf|rdfs:label"
+msgid "GMN candidate: logic:subClassOf as ⊑"
+msgstr "GMN 候选：logic:subClassOf 作 ⊑"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphMathPi|rdfs:label"
+msgid "GMN pi glyph"
+msgstr "GMN 圆周率字形"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathPi|rdfs:label"
+msgid "the GMN pi constant form"
+msgstr "GMN 圆周率常数形式"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathPi|rdfs:label"
+msgid "denotation of GMN pi"
+msgstr "GMN 圆周率的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathPi|rdfs:label"
+msgid "GMN candidate: math:pi as π"
+msgstr "GMN 候选：math:pi 作 π"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphMathEulerMascheroni|rdfs:label"
+msgid "GMN Euler–Mascheroni glyph"
+msgstr "GMN 欧拉–马歇罗尼字形"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathEulerMascheroni|rdfs:label"
+msgid "the GMN Euler–Mascheroni constant form"
+msgstr "GMN 欧拉–马歇罗尼常数形式"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathEulerMascheroni|rdfs:label"
+msgid "denotation of GMN Euler–Mascheroni"
+msgstr "GMN 欧拉–马歇罗尼常数的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathEulerMascheroni|rdfs:label"
+msgid "GMN candidate: Euler–Mascheroni as γ"
+msgstr "GMN 候选：欧拉–马歇罗尼常数作 γ"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphMathAddition|rdfs:label"
+msgid "GMN addition glyph"
+msgstr "GMN 加法字形"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathAddition|rdfs:label"
+msgid "the GMN addition operator"
+msgstr "GMN 加法算符"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathAddition|rdfs:label"
+msgid "denotation of GMN addition"
+msgstr "GMN 加法的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathAddition|rdfs:label"
+msgid "GMN candidate: addition as +"
+msgstr "GMN 候选：加法作 +"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphMathMultiplication|rdfs:label"
+msgid "GMN multiplication glyph"
+msgstr "GMN 乘法字形"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathMultiplication|rdfs:label"
+msgid "the GMN multiplication operator"
+msgstr "GMN 乘法算符"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathMultiplication|rdfs:label"
+msgid "denotation of GMN multiplication"
+msgstr "GMN 乘法的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathMultiplication|rdfs:label"
+msgid "GMN candidate: multiplication as ×"
+msgstr "GMN 候选：乘法作 ×"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphMathExponentiation|rdfs:label"
+msgid "GMN exponentiation glyph"
+msgstr "GMN 幂运算字形"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathExponentiation|rdfs:label"
+msgid "the GMN exponentiation operator"
+msgstr "GMN 幂运算算符"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathExponentiation|rdfs:label"
+msgid "denotation of GMN exponentiation"
+msgstr "GMN 幂运算的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathExponentiation|rdfs:label"
+msgid "GMN candidate: exponentiation as ^"
+msgstr "GMN 候选：幂运算作 ^"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ipaChart|rdfs:label"
+msgid "International Phonetic Alphabet"
+msgstr "国际音标"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ipaChartWork|rdfs:label"
+msgid "the IPA Chart"
+msgstr "国际音标表"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ipaPlaneSourceRecord|rdfs:label"
+msgid "IPA plane source record"
+msgstr "国际音标平面来源记录"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ipaChartCitation|rdfs:label"
+msgid "IPA plane conformance citation"
+msgstr "国际音标平面一致性引用"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leipzigGlossingRules|rdfs:label"
+msgid "Leipzig Glossing Rules"
+msgstr "莱比锡标注规则"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leipzigWork|rdfs:label"
+msgid "the Leipzig Glossing Rules"
+msgstr "莱比锡标注规则"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leipzigPlaneSourceRecord|rdfs:label"
+msgid "Leipzig plane source record"
+msgstr "莱比锡平面来源记录"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leipzigCitation|rdfs:label"
+msgid "Leipzig plane conformance citation"
+msgstr "莱比锡平面一致性引用"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/phoneVoicelessVelarPlosive|rdfs:label"
+msgid "voiceless velar plosive [k]"
+msgstr "清软腭塞音 [k]"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphIpaK|rdfs:label"
+msgid "IPA k"
+msgstr "IPA k"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormIpaK|rdfs:label"
+msgid "the IPA [k] symbol form"
+msgstr "IPA [k] 符号形式"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenIpaK|rdfs:label"
+msgid "denotation of IPA [k]"
+msgstr "IPA [k] 的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/phoneNearOpenFrontUnrounded|rdfs:label"
+msgid "near-open front unrounded vowel [æ]"
+msgstr "近开前不圆唇元音 [æ]"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphIpaAe|rdfs:label"
+msgid "IPA æ"
+msgstr "IPA æ"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormIpaAe|rdfs:label"
+msgid "the IPA [æ] symbol form"
+msgstr "IPA [æ] 符号形式"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenIpaAe|rdfs:label"
+msgid "denotation of IPA [æ]"
+msgstr "IPA [æ] 的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/phoneVoicelessAlveolarPlosive|rdfs:label"
+msgid "voiceless alveolar plosive [t]"
+msgstr "清齿龈塞音 [t]"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphIpaT|rdfs:label"
+msgid "IPA t"
+msgstr "IPA t"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormIpaT|rdfs:label"
+msgid "the IPA [t] symbol form"
+msgstr "IPA [t] 符号形式"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenIpaT|rdfs:label"
+msgid "denotation of IPA [t]"
+msgstr "IPA [t] 的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/suprasegmentalPrimaryStress|rdfs:label"
+msgid "primary stress (suprasegmental)"
+msgstr "主重音（超音段）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphIpaStress|rdfs:label"
+msgid "IPA primary-stress mark"
+msgstr "IPA 主重音标记"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormIpaStress|rdfs:label"
+msgid "the IPA primary-stress symbol form"
+msgstr "IPA 主重音符号形式"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenIpaStress|rdfs:label"
+msgid "denotation of the IPA primary-stress mark"
+msgstr "IPA 主重音标记的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphAsterisk|rdfs:label"
+msgid "ungrammaticality asterisk"
+msgstr "不合语法星号"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormUngrammatical|rdfs:label"
+msgid "the GMN ungrammaticality operator"
+msgstr "GMN 不合语法算符"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenUngrammatical|rdfs:label"
+msgid "denotation of the ungrammaticality operator"
+msgstr "不合语法算符的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormDenotation|rdfs:label"
+msgid "the GMN denotation named key `den`"
+msgstr "GMN 指称命名键 `den`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenDenotation|rdfs:label"
+msgid "denotation of the `den` named key"
+msgstr "命名键 `den` 的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormTranslationLeg|rdfs:label"
+msgid "the GMN translation-leg named key `xl`"
+msgstr "GMN 翻译分支命名键 `xl`"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenTranslationLeg|rdfs:label"
+msgid "denotation of the `xl` named key"
+msgstr "命名键 `xl` 的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossNom|rdfs:label"
+msgid "Leipzig gloss NOM"
+msgstr "莱比锡标注 NOM"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossNomDenotation|rdfs:label"
+msgid "denotation of Leipzig NOM"
+msgstr "莱比锡 NOM 的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossAcc|rdfs:label"
+msgid "Leipzig gloss ACC"
+msgstr "莱比锡标注 ACC"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossAccDenotation|rdfs:label"
+msgid "denotation of Leipzig ACC"
+msgstr "莱比锡 ACC 的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossPl|rdfs:label"
+msgid "Leipzig gloss PL"
+msgstr "莱比锡标注 PL"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossPlDenotation|rdfs:label"
+msgid "denotation of Leipzig PL"
+msgstr "莱比锡 PL 的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossSg|rdfs:label"
+msgid "Leipzig gloss SG"
+msgstr "莱比锡标注 SG"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossSgDenotation|rdfs:label"
+msgid "denotation of Leipzig SG"
+msgstr "莱比锡 SG 的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossPst|rdfs:label"
+msgid "Leipzig gloss PST"
+msgstr "莱比锡标注 PST"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossPstDenotation|rdfs:label"
+msgid "denotation of Leipzig PST"
+msgstr "莱比锡 PST 的指称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossPrs|rdfs:label"
+msgid "Leipzig gloss PRS"
+msgstr "莱比锡标注 PRS"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossPrsDenotation|rdfs:label"
+msgid "denotation of Leipzig PRS"
+msgstr "莱比锡 PRS 的指称"
