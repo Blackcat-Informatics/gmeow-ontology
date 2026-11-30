@@ -375,3 +375,163 @@ msgstr "GMEOW 证据模块——GMEOW 超级词汇表的类、属性和个体。
 msgctxt "https://blackcatinformatics.ca/gmeow/supportsNotability|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Notability turns on the WP:GNG triad — an independent source (gmeow:sourceIndependence), a secondary tier (gmeow:sourceTier), and significant coverage depth (gmeow:coverageDepth). gmeow:supportsNotability is the summary judgement those three Axis B facets feed; it never follows from evidential warrant (Axis A) alone, so a high-warrant primary legal filing can still carry supportsNotability false."
 msgstr "显著性取决于 WP:GNG 三要素——独立来源（gmeow:sourceIndependence）、二手层级（gmeow:sourceTier）和实质性报道深度（gmeow:coverageDepth）。gmeow:supportsNotability 是这三个 B 轴侧面所支持的综合判断；它绝不仅由证据保证（A 轴）推出，因此一份高保证的一手法律文件仍可使 supportsNotability 为假。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoverageDepth|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the value vocabulary behind gmeow:coverageDepth — naming how substantially a source treats its subject (significant coverage, passing mention, routine filing) for notability assessment."
+msgstr "用作 gmeow:coverageDepth 背后的值词汇表——用于为显著性评估命名来源对其主题的论述程度（实质性报道、顺带提及、常规备案）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/EvidenceClass|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the value vocabulary behind gmeow:hasEvidenceClass — the open set of individuals naming the kind and strength of evidence a citation provides (verified, self, anecdotal, rumour, plus refinements such as legal filing or trade press)."
+msgstr "用作 gmeow:hasEvidenceClass 背后的值词汇表——开放的个体集合，用于命名引用所提供证据的种类与强度（已核实、自述、轶事、传闻，以及法律文件或行业媒体等细化类别）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/EvidenceSpan|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to anchor the exact location within a source that backs a claim or carries an annotation — a quote, character offset, fragment, page, or locator — so evidence points at a span, not merely at a whole document; the shared selector target for citations and notes (Principle 4)."
+msgstr "用于锚定来源中支撑某一主张或承载注释的确切位置——引文、字符偏移、片段、页码或定位符——使证据指向一个跨度，而不仅是整份文件；是引用与注释共用的选择器目标（原则 4）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SourceIndependence|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the value vocabulary behind gmeow:sourceIndependence — the axis the kernel's publicOnlyWithIndependentSource disclosure policy resolves against — naming whether a source is editorially independent of its subject or self/issuer originated."
+msgstr "用作 gmeow:sourceIndependence 背后的值词汇表——内核 publicOnlyWithIndependentSource 披露政策据以裁定的轴——用于标明来源是否在编辑上独立于其主题，或源自自身或发布方。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SourceTier|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the value vocabulary behind gmeow:sourceTier — the standard primary/secondary/tertiary bibliographic axis — when classifying a cited source for notability assessment."
+msgstr "用作 gmeow:sourceTier 背后的值词汇表——即标准的一手 / 二手 / 三手文献轴——用于为显著性评估对被引来源分级。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coverageDepth|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record how substantially a cited source treats its subject — significant coverage, passing mention, or routine filing — as part of a notability assessment (Axis B)."
+msgstr "用于记录被引来源对其主题论述的深度——实质性报道、顺带提及或常规备案——作为显著性评估的一部分（B 轴）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasEvidenceClass|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record HOW WELL a citation supports the claim it backs — its evidential warrant — naming one or more gmeow:EvidenceClass individuals on the citation rather than on the asserted fact, so the warrant travels with the evidence link (Axis A)."
+msgstr "用于记录引用对其所支持主张的支撑程度——即其证据保证——在引用上（而非所断言的事实上）命名一个或多个 gmeow:EvidenceClass 个体，使保证随证据链接一并传递（A 轴）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceIndependence|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record whether a cited source is editorially independent of its subject — the axis the kernel's gmeow:policyPublicOnlyWithIndependentSource disclosure policy resolves against in the solver layer (P12)."
+msgstr "用于记录被引来源是否在编辑上独立于其主题——内核 gmeow:policyPublicOnlyWithIndependentSource 披露政策在求解层据以裁定的轴（P12）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceTier|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the primary/secondary/tertiary bibliographic tier of a cited source as part of a notability assessment (Axis B)."
+msgstr "用于记录被引来源的一手 / 二手 / 三手文献层级，作为显著性评估的一部分（B 轴）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/supportsNotability|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to assert the standpoint judgement that a citation contributes to a subject's notability — encyclopedic significance — the summary flag the independence, tier, and coverage-depth axes feed into (Axis B)."
+msgstr "用于断言某一引用对主题的显著性有所贡献的立场判断——即百科意义上的重要性——这是独立性、层级与报道深度轴所汇入的综合标志（B 轴）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoverageDepth|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid conflating it with source tier (gmeow:SourceTier) or independence (gmeow:SourceIndependence) — depth is orthogonal to both — and avoid per-value subclasses; the depths are individuals."
+msgstr "避免将其与来源层级（gmeow:SourceTier）或独立性（gmeow:SourceIndependence）相混淆——报道深度与二者正交——也避免按值建子类；各深度是个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/EvidenceClass|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting per-class subclasses (evidence classes are individuals) and avoid conflating warrant with notability — source independence, tier, and coverage depth are the separate Axis B vocabularies; a strong warrant does not establish encyclopedic significance."
+msgstr "避免按类别创建子类（证据类别是个体），也避免将保证与显著性相混淆——独立性、层级和报道深度是 B 轴上相互独立的词汇表；强保证并不确立百科意义上的重要性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/EvidenceSpan|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting a second selector model (this one is reused by both citations and annotations) and avoid pointing it at the whole resource when a precise span is available; reserve the bare resource link for cases with no usable locator."
+msgstr "避免创建第二套选择器模型（此模型同时被引用与注释复用），也避免在有精确跨度可用时指向整个资源；仅在没有可用定位符时保留对资源的裸链接。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SourceIndependence|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating it as a measure of evidential warrant (that is gmeow:EvidenceClass) — a self-originated source may verify a fact while failing independence — and avoid per-value subclasses; the values are individuals on the notability axis (Principle 1)."
+msgstr "避免将其视为证据保证的度量（那是 gmeow:EvidenceClass）——自有来源可以核实事实，却未能通过独立性要求——也避免按值建子类；这些值是显著性轴上的个体（原则 1）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SourceTier|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for the source's independence (gmeow:SourceIndependence) or coverage depth (gmeow:CoverageDepth), which are orthogonal Axis B vocabularies, and avoid per-tier subclasses; the tiers are individuals."
+msgstr "避免将其用于来源的独立性（gmeow:SourceIndependence）或报道深度（gmeow:CoverageDepth），二者是相互正交的 B 轴词汇表；也避免按层级建子类；各层级是个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coverageDepth|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid conflating it with source tier or independence (orthogonal axes) and with evidential warrant; a passing mention can still verify a fact (Axis A) while contributing little to notability. Non-functional, so competing depth claims coexist."
+msgstr "避免与来源层级或报道深度（相互正交的轴）相混淆，也避免与证据保证混淆；一次顺带提及仍可核实事实（A 轴），却对显著性贡献甚微。非函数式，因此相互竞争的深度主张并存。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasEvidenceClass|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it to assert notability (those are gmeow:sourceIndependence, gmeow:sourceTier, gmeow:coverageDepth, and gmeow:supportsNotability — Axis B) and avoid forcing a single class; a multi-sourced citation legitimately carries several, so it stays non-functional (Principle 9)."
+msgstr "避免用它来断言显著性（那些是 gmeow:sourceIndependence、gmeow:sourceTier、gmeow:coverageDepth 和 gmeow:supportsNotability——B 轴），也避免强制单一类别；由多个来源支持的引用理应带有多个类别，因此保持非函数式（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceIndependence|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it as a measure of evidential warrant (gmeow:hasEvidenceClass) — independence is a notability axis, not a truth axis (Principle 1) — and avoid forcing one assessment; competing standpoint judgements coexist, so it stays non-functional."
+msgstr "避免将其用作证据保证的度量（gmeow:hasEvidenceClass）——独立性是显著性轴，而非真值轴（原则 1）——也避免强制单一评估；不同立场的相互竞争的判断并存，因此它保持非函数式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceTier|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for the source's independence (gmeow:sourceIndependence) or its coverage depth (gmeow:coverageDepth), and avoid using tier as a proxy for evidential warrant; the tier is orthogonal to how strongly the citation verifies the fact."
+msgstr "避免将其用于来源的独立性（gmeow:sourceIndependence）或报道深度（gmeow:coverageDepth），也避免将层级用作证据保证的替代；层级与引用核实事实的力度正交。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/supportsNotability|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it to claim a fact is true (notability is not verification — a strong-warrant primary filing may carry supportsNotability false) and avoid treating one assessment as final; competing standpoint judgements coexist, so it stays non-functional (Principle 9)."
+msgstr "避免用它来主张某事实为真（显著性不是核实——一份高保证的一手备案仍可使 supportsNotability 为假），也避免把单一评估视为定论；不同立场的相互竞争的判断并存，因此它保持非函数式（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoverageDepth|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference the seeded depth individuals via gmeow:coverageDepth on the citation; a passing mention or routine filing can still verify a fact (Axis A) without supporting notability, so pair it with gmeow:supportsNotability and let competing assessments coexist."
+msgstr "通过引用上的 gmeow:coverageDepth 引用预置的深度个体；顺带提及或常规备案仍可核实事实（A 轴），却不支持显著性，因此应与 gmeow:supportsNotability 配对，并让相互竞争的评估并存。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/EvidenceClass|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference the seeded class individuals via the non-functional gmeow:hasEvidenceClass (a citation may carry several); extend the vocabulary with new individuals rather than subclasses when a domain needs a finer evidence kind."
+msgstr "通过非函数式的 gmeow:hasEvidenceClass 引用预置的类别个体（一条引用可以带有多个）；当某一领域需要更细的证据种类时，通过新增个体而非子类来扩展词汇表。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/EvidenceSpan|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the span as an EvidenceSpan (or a Selector specialization), assert the applicable selector properties (gmeow:selectorTextQuote, gmeow:selectorTextPosition, gmeow:selectorPage, gmeow:selectorLocator), and link it from the gmeow:CitationAct or annotation target so the warrant resolves to an exact, auditable location."
+msgstr "将跨度创建为 EvidenceSpan（或 Selector 的特化），断言适用的选择器属性（gmeow:selectorTextQuote、gmeow:selectorTextPosition、gmeow:selectorPage、gmeow:selectorLocator），并从 gmeow:CitationAct 或注释目标链接过来，使保证指向一个精确且可审计的位置。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SourceIndependence|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference the seeded individuals via gmeow:sourceIndependence on the citation; the solver consults this axis when resolving the kernel's gmeow:policyPublicOnlyWithIndependentSource posture (P12), and competing standpoint assessments coexist."
+msgstr "通过引用上的 gmeow:sourceIndependence 引用预置个体；求解器在裁定内核 gmeow:policyPublicOnlyWithIndependentSource 姿态（P12）时参照此轴，相互竞争的立场评估并存。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SourceTier|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference the seeded tier individuals via gmeow:sourceTier on the citation; combine with independence and coverage depth so the solver can weigh notability, and let competing tier assessments coexist (Principle 9)."
+msgstr "通过引用上的 gmeow:sourceTier 引用预置的层级个体；将其与独立性和报道深度结合，使求解器能够权衡显著性，并让相互竞争的层级评估作为并存的主张保留（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coverageDepth|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the gmeow:CitationAct at a gmeow:CoverageDepth individual; pair it with gmeow:supportsNotability and the other Axis B properties so the solver can resolve the notability decision, keeping competing assessments as separate claims (Principle 9)."
+msgstr "让 gmeow:CitationAct 指向一个 gmeow:CoverageDepth 个体；将其与 gmeow:supportsNotability 及其他 B 轴属性配对，使求解器能够裁定显著性决定，相互竞争的评估作为独立主张保留（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasEvidenceClass|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one or more gmeow:EvidenceClass individuals to the gmeow:CitationAct; let competing standpoint assessments coexist as several class assertions, and keep the notability axes (Axis B) on their own properties."
+msgstr "在 gmeow:CitationAct 上附加一个或多个 gmeow:EvidenceClass 个体；让相互竞争的立场评估以多个类别断言的形式并存，并将显著性轴（B 轴）保留在各自的属性上。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceIndependence|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the gmeow:CitationAct at a gmeow:SourceIndependence individual; the solver reads it together with the kernel disclosure policy to gate conditional public release, and competing assessments are kept as separate claims (Principle 9)."
+msgstr "让 gmeow:CitationAct 指向一个 gmeow:SourceIndependence 个体；求解器将其与内核披露政策一并读取，以限定有条件的公开发布，相互竞争的评估作为独立主张保留（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceTier|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the gmeow:CitationAct at a gmeow:SourceTier individual; combine it with gmeow:sourceIndependence and gmeow:coverageDepth so the solver can weigh notability, and keep competing tier assessments as coexisting claims (Principle 9)."
+msgstr "让 gmeow:CitationAct 指向一个 gmeow:SourceTier 个体；将其与 gmeow:sourceIndependence 和 gmeow:coverageDepth 结合，使求解器能够权衡显著性，并将相互竞争的层级评估保留为并存的主张（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/supportsNotability|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set the xsd:boolean on the gmeow:CitationAct alongside gmeow:sourceIndependence, gmeow:sourceTier, and gmeow:coverageDepth; the solver weighs the axes against a notability standard (cf. WP:GNG, P12) rather than relying on this flag alone."
+msgstr "在 gmeow:CitationAct 上设定 xsd:boolean，并同时设置 gmeow:sourceIndependence、gmeow:sourceTier 和 gmeow:coverageDepth；求解器依据显著性标准（参见 WP:GNG、P12）权衡各轴，而不是仅凭这一标志。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoverageDepth|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:inDepth a gmeow:CoverageDepth ; rdfs:label \"significant coverage\"@en ."
+msgstr "ex:inDepth a gmeow:CoverageDepth ; rdfs:label \"significant coverage\"@en ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/EvidenceClass|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:filingClass a gmeow:EvidenceClass ; rdfs:label \"court filing\"@en ."
+msgstr "ex:filingClass a gmeow:EvidenceClass ; rdfs:label \"court filing\"@en ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/EvidenceSpan|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:span a gmeow:EvidenceSpan ; gmeow:selectorTextQuote \"founded in 1998\" ; gmeow:selectorPage 12 ."
+msgstr "ex:span a gmeow:EvidenceSpan ; gmeow:selectorTextQuote \"founded in 1998\" ; gmeow:selectorPage 12 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SourceIndependence|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:independent a gmeow:SourceIndependence ; rdfs:label \"independent\"@en ."
+msgstr "ex:independent a gmeow:SourceIndependence ; rdfs:label \"independent\"@en ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SourceTier|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:secondary a gmeow:SourceTier ; rdfs:label \"secondary\"@en ."
+msgstr "ex:secondary a gmeow:SourceTier ; rdfs:label \"secondary\"@en ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coverageDepth|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:citation gmeow:coverageDepth gmeow:coverageDepthSignificantCoverage ."
+msgstr "ex:citation gmeow:coverageDepth gmeow:coverageDepthSignificantCoverage ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasEvidenceClass|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:citation gmeow:hasEvidenceClass gmeow:evidenceVERIFIED ."
+msgstr "ex:citation gmeow:hasEvidenceClass gmeow:evidenceVERIFIED ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceIndependence|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:citation gmeow:sourceIndependence gmeow:sourceIndependenceIndependent ."
+msgstr "ex:citation gmeow:sourceIndependence gmeow:sourceIndependenceIndependent ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceTier|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:citation gmeow:sourceTier gmeow:sourceTierSecondary ."
+msgstr "ex:citation gmeow:sourceTier gmeow:sourceTierSecondary ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/supportsNotability|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:citation gmeow:supportsNotability true ."
+msgstr "ex:citation gmeow:supportsNotability true ."
