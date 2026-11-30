@@ -152,3 +152,467 @@ msgstr "避免以不透明定位信息替代专门的页面或有参考系的区
 msgctxt "https://blackcatinformatics.ca/gmeow/selectorLocator|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Preserve the complete original literal on the actual span. Use a meaningful subproperty for a known href role, retain its original object and let ordinary subproperty entailment supply this generic relation once."
 msgstr "在实际位置上保留完整原始字面量。对已知 href 关系使用有明确含义的子属性，保留其原始对象，并通过普通子属性蕴涵提供此通用关系一次。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CitationAct|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Citation Act"
+msgstr "引用行为"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CitationIntent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Citation Intent"
+msgstr "引用意图"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ContributionDegree|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Contribution Degree"
+msgstr "贡献程度"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Selector|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Selector"
+msgstr "选择器"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SourceRole|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Source Role"
+msgstr "来源角色"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/citationIntent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "citation intent"
+msgstr "引用意图"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/citedEntity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "cited entity"
+msgstr "被引实体"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/cites|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "cites"
+msgstr "引用"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/citingEntity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "citing entity"
+msgstr "引用实体"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/degreeEqual|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "equal"
+msgstr "同等"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/degreeLead|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "lead"
+msgstr "主导"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/degreeSupporting|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "supporting"
+msgstr "辅助"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/intentBridgedByReference|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "bridged by reference"
+msgstr "通过引用关联"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/intentCitesAsDataSource|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "cites as data source"
+msgstr "作为数据来源引用"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/intentConformsTo|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "conforms to"
+msgstr "符合"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/intentDerivedFrom|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "derived from"
+msgstr "派生自"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/intentDisagreesWith|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "disagrees with"
+msgstr "不同意"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/intentDocuments|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "documents"
+msgstr "记录"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/intentExtends|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "extends"
+msgstr "扩展"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/intentIsInspiredBy|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "is inspired by"
+msgstr "受启发于"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/intentSupports|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "supports"
+msgstr "支持"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/intentUsesMethodIn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "uses method in"
+msgstr "使用其方法"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/isReferencedBy|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "is referenced by"
+msgstr "被引用于"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/references|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "references"
+msgstr "引用"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/selectorTextPosition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "selector text position"
+msgstr "选择器文本位置"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/selectorTextQuote|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "selector text quote"
+msgstr "选择器文本引文"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/viaSelector|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "via selector"
+msgstr "经由选择器"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/citations|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Citations Module"
+msgstr "GMEOW 引用模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NotabilityRequirementConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Notability requirement constraint"
+msgstr "显著性要求约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SelfPrivateEvidenceWarningConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Self/private-only evidence warning constraint"
+msgstr "自引或私有证据警告约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CitationAct|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A reified citation: a citing entity cites a cited entity with a typed intent, optionally via a selector (a pinpoint into the cited work), carrying provenance, confidence, and standpoint. Replaces the old hasSource/citesSource: genealogical evidence is a CitationAct with intent intentCitesAsDataSource toward a creative work, via a selector. ENACTS rather than describes the cited work (kernel gmeow:hasAboutness gmeow:aboutnessEnacts): the act points at the work, it does not become a description of it."
+msgstr "具体化的引用：一个引用实体以类型化的意图引用一个被引实体，可选地经由选择器（指向被引作品中的某一精确位置），并携带出处、置信度和立场。取代旧的 hasSource/citesSource：谱系证据是以 intentCitesAsDataSource 为意图、经由选择器指向创作作品的 CitationAct。它是“实施”而非“描述”被引作品（内核 gmeow:hasAboutness gmeow:aboutnessEnacts）：该行为指向作品，但并不成为对作品的描述。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CitationIntent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The intent with which one entity cites another — a VALUE vocabulary (individuals, never subclasses) characterizing a gmeow:CitationAct. Bridged by reference to CiTO sub-properties (e.g. cito:citesAsDataSource). The set is open."
+msgstr "一个实体引用另一个实体时所怀的意图——一个用于刻画 gmeow:CitationAct 的值词汇表（个体，绝不是子类）。通过引用与 CiTO 子属性相连（例如 cito:citesAsDataSource）。该集合是开放的。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ContributionDegree|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The degree or weight of a contribution — a VALUE vocabulary (individuals, never subclasses) characterizing a gmeow:Contribution. Lead, equal, and supporting are the canonical seeds; the set is open."
+msgstr "贡献的程度或权重——一个刻画 gmeow:Contribution 的值词汇表（个体，绝不是子类）。主导、同等和辅助是标准种子值；该集合是开放的。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Selector|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A pinpoint reference into a cited creative work — a page number, text position, text quote, or generic locator. Replaces the retired gmeow:Citation (which collided with scholarly citation). As a specialization of gmeow:EvidenceSpan, it is an anchored target within a cited work and reuses the shared evidence- and annotation-span machinery."
+msgstr "对被引创作作品的精确指向——页码、文本位置、文本引文或通用定位符。取代已退役的 gmeow:Citation（与学术引用相冲突）。作为 gmeow:EvidenceSpan 的特化，它是被引作品内的锚定目标，并复用证据与注释跨度的共享机制。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SourceRole|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The anti-rigid role of being a source — borne by a gmeow:CreativeWork when it is used as evidence for a claim. A thing is only contingently a source; the same work may be evidence for one claim, the subject of another, and a work in its own right. Source-hood is primarily relator-mediated (via CitationAct), but SourceRole provides a named handle when needed."
+msgstr "作为来源这一反刚性角色——当创作作品用作某一主张的证据时由其承担。事物只是偶然地成为来源；同一作品可以是一个主张的证据、另一个主张的主题，也可以是其自身的作品。来源身份主要经由关系者（通过 CitationAct）表达，但在需要时 SourceRole 提供一个具名句柄。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/citationIntent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The intent with which the citation is made — a value from the open gmeow:CitationIntent vocabulary. Functional per relator: one intent per CitationAct."
+msgstr "作出该引用的意图——取自开放的 gmeow:CitationIntent 词汇表的一个值。按关系者为函数式：每个 CitationAct 一个意图。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/citedEntity|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The creative work that is cited — a Work, Expression, Manifestation, or Item. Functional per relator: one cited entity per CitationAct."
+msgstr "被引用的创作作品——一个 Work、Expression、Manifestation 或 Item。按关系者为函数式：每个 CitationAct 一个被引实体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/cites|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an entity to a creative work it cites — the flat 80%-case shortcut. Non-functional: an entity may cite many works. Promote to a gmeow:CitationAct node when the intent, selector, provenance, or standpoint of the citation must be recorded."
+msgstr "将一个实体与其引用的创作作品相关联——即覆盖约 80% 情形的扁平快捷方式。非函数式：一个实体可以引用多个作品。当引用的意图、选择器、出处或立场必须被记录时，应提升为 gmeow:CitationAct 节点。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/citingEntity|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The entity that makes the citation — a claim, a work, a module, a dataset. Functional per relator: one citing entity per CitationAct."
+msgstr "作出引用的实体——一个主张、作品、模块或数据集。按关系者为函数式：每个 CitationAct 一个引用实体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/degreeEqual|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The contributor contributed equally."
+msgstr "该贡献者同等参与贡献。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/degreeLead|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The contributor led the effort."
+msgstr "该贡献者主导了这项工作。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/degreeSupporting|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The contributor supported the effort in a secondary capacity."
+msgstr "该贡献者以辅助身份支持了这项工作。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/intentBridgedByReference|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The cited work is bridged by reference — aligned to but not imported as axioms (Principle 5)."
+msgstr "被引作品通过引用关联——与之对齐，但不作为公理导入（原则 5）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/intentCitesAsDataSource|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The cited work is used as a data source."
+msgstr "被引作品用作数据来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/intentConformsTo|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The citing entity conforms to the cited work (a standard, schema, or specification)."
+msgstr "引用实体符合被引作品（一项标准、模式或规范）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/intentDerivedFrom|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The citing entity is derived from the cited work."
+msgstr "引用实体派生自被引作品。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/intentDisagreesWith|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The citing entity disagrees with the cited work."
+msgstr "引用实体不同意被引作品。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/intentDocuments|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The citing entity documents the cited work."
+msgstr "引用实体记录被引作品。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/intentExtends|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The citing entity extends the cited work."
+msgstr "引用实体扩展了被引作品。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/intentIsInspiredBy|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The citing entity is inspired by the cited work."
+msgstr "引用实体受被引作品启发。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/intentSupports|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The cited work supports the citing entity."
+msgstr "被引作品支持引用实体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/intentUsesMethodIn|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The cited work provides a method used by the citing entity."
+msgstr "被引作品提供了引用实体所使用的一种方法。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/isReferencedBy|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A related resource that references, cites, or otherwise points to the described resource. Inverse of gmeow:references."
+msgstr "一个相关资源，它引用、援引或以其他方式指向所描述的资源。是 gmeow:references 的逆。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/references|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A related resource that is referenced, cited, or otherwise pointed to by the described resource. (RFC 5322 References for messages; bibliographic references for creative works.)"
+msgstr "所描述资源所引用、援引或以其他方式指向的相关资源。（消息的 RFC 5322 References；创作作品的文献参考。）"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/selectorTextPosition|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A character offset or text position within a cited work, expressed as a literal within a selector."
+msgstr "被引作品中的字符偏移或文本位置，以选择器内的字面量表示。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/selectorTextQuote|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A verbatim text quote from the cited work, expressed as a literal within a selector."
+msgstr "被引作品中逐字的文本引文，以选择器内的字面量表示。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/viaSelector|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An optional pinpoint selector into the cited work — a page, text position, text quote, or locator. Non-functional: a citation may reference multiple selectors (e.g. several pages)."
+msgstr "被引作品中可选的精确选择器——页面、文本位置、文本引文或定位符。非函数式：一个引用可以指向多个选择器（例如多页）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/citations|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Citations Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "GMEOW 引用模块——GMEOW 超级词汇表的类、属性和个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NotabilityRequirementConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:CitationAct asserting gmeow:supportsNotability true carries sourceIndependence independent, sourceTier secondary, and coverageDepth significantCoverage."
+msgstr "一个封闭世界完整性约束：断言 gmeow:supportsNotability 为真的 gmeow:CitationAct 必须带有 sourceIndependence independent、sourceTier secondary 和 coverageDepth significantCoverage。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SelfPrivateEvidenceWarningConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: no gmeow:CitationAct relies solely on gmeow:evidenceSELF/gmeow:evidencePrivateScan evidence from a gmeow:sourceIndependenceSelfOrIssuerOriginated source."
+msgstr "一个封闭世界完整性约束：没有任何 gmeow:CitationAct 仅依赖于源自 gmeow:sourceIndependenceSelfOrIssuerOriginated 来源的 gmeow:evidenceSELF / gmeow:evidencePrivateScan 证据。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CitationAct|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a citation needs its own intent, pinpoint selector, provenance, confidence, or standpoint to be first-class — scholarly references, genealogical evidence links, dataset provenance — rather than a bare entity-to-work pointer."
+msgstr "当引用需要自身的意图、精确选择器、出处、置信度或立场作为一等对象时使用——学术参考文献、谱系证据链接、数据集出处——而不是简单的实体到作品的指针。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CitationIntent|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the open value vocabulary for citation intent — referenced from a gmeow:CitationAct via gmeow:citationIntent, or extended with a new individual when a CiTO-style intent not yet seeded is needed."
+msgstr "用作引用意图的开放值词汇表——通过 gmeow:citationIntent 从 gmeow:CitationAct 引用，或当需要尚未预置的 CiTO 式意图时，以新个体扩展。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ContributionDegree|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the open value vocabulary for the weight of a credit — lead, equal, or supporting — characterizing a gmeow:Contribution and projecting to CRediT degree qualifiers."
+msgstr "用作署名权重的开放值词汇表——主导、同等或辅助——刻画 gmeow:Contribution，并投影为 CRediT 的贡献度限定词。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Selector|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to mint a pinpoint anchor into a cited work — a page, character offset, verbatim quote, or generic locator — referenced from a gmeow:CitationAct via gmeow:viaSelector."
+msgstr "用于在被引作品中创建精确锚点——页面、字符偏移、逐字引文或通用定位符——由 gmeow:CitationAct 经 gmeow:viaSelector 引用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SourceRole|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use (sparingly) when source-hood needs a named handle — to type a gmeow:CreativeWork as contingently playing the source role for queries or display — beyond the relator-mediated citation it normally rides on."
+msgstr "（谨慎使用）当来源身份需要一个具名句柄时使用——将 gmeow:CreativeWork 标注为偶然扮演来源角色，以便查询或显示——超出其通常所依托的、经由关系者的引用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/citationIntent|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to type WHY a gmeow:CitationAct cites — data source, method, extension, agreement, disagreement — by referencing a gmeow:CitationIntent value, the axis that projects to CiTO sub-properties."
+msgstr "用于标注 gmeow:CitationAct 引用的原因——数据来源、方法、扩展、认同、反对——通过引用 gmeow:CitationIntent 值来表达，该轴投影到 CiTO 的子属性上。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/citedEntity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind the cited player of a gmeow:CitationAct — the gmeow:CreativeWork (any WEMI tier) the citation points at."
+msgstr "用于绑定 gmeow:CitationAct 中被引的参与者——该引用所指向的 gmeow:CreativeWork（任一 WEMI 层级）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/cites|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the flat, direct case where an entity simply cites a creative work and the intent, locus, provenance, and standpoint of the citation need not be first-class."
+msgstr "用于实体仅仅引用某创作作品的扁平直接情形，此时引用的意图、位置、出处和立场无需作为一等对象。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/citingEntity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind the citing player of a gmeow:CitationAct — the claim, work, module, or dataset that does the citing (its gufo:Relator who-cites role)."
+msgstr "用于绑定 gmeow:CitationAct 中作出引用的参与者——执行引用的主张、作品、模块或数据集（其“引用者”关系者角色）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/isReferencedBy|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when traversing or projecting from a resource to the things that point at it — back-references in a message thread or citation graph — reading the inverse direction of gmeow:references."
+msgstr "当从某资源遍历或投影到指向它的事物——消息线程或引用图中的反向引用——并按 gmeow:references 的逆向读取时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/references|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the generic, flat-first pointer from one entity to a related resource it points to — a message-thread reference or a bibliographic reference — when the kind, locus, or standpoint of the link need not be typed."
+msgstr "用于从一个实体指向其所涉及的相关资源的通用扁平指针——消息线程中的引用或文献参考——当链接的类型、位置或立场无需标注时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/selectorTextPosition|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record a character offset or text-position range a gmeow:Selector pinpoints — the machine-precise locus into a digital cited work."
+msgstr "用于记录 gmeow:Selector 所精确指向的字符偏移或文本位置范围——数字被引作品中机器精度的定位。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/selectorTextQuote|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the verbatim passage a gmeow:Selector anchors on — the durable, re-locatable form of a pinpoint that survives re-pagination of the cited work."
+msgstr "用于记录 gmeow:Selector 所锚定的逐字段落——精确指向的持久、可重新定位形式，在被引作品重新分页后仍然有效。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/viaSelector|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to pinpoint WHERE in the cited work a gmeow:CitationAct lands — a page, text position, quote, or generic locator — when the citation targets a specific locus rather than the whole work."
+msgstr "用于精确指出 gmeow:CitationAct 在被引作品中指向何处——页面、文本位置、引文或通用定位符——当引用针对某个具体位置而非整部作品时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CitationAct|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the flat 80%-case where an entity simply cites a work with no typed intent or locus (use gmeow:cites and promote on demand), and avoid using it to record that a work merely describes its subject — citing enacts, it does not describe (kernel gmeow:hasAboutness)."
+msgstr "避免用于 80% 的扁平情形，即实体仅引用某作品而没有类型化意图或位置（使用 gmeow:cites，并按需提升）；也避免用它记录某作品仅仅描述其主题——引用是实施，而非描述（内核 gmeow:hasAboutness）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CitationIntent|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting a subclass for a new intent (intents are individuals on an open vocabulary) and avoid using it where the contribution's weight, not the citation's purpose, is meant — that is gmeow:ContributionDegree."
+msgstr "避免为新意图创建子类（意图是开放词汇表上的个体），也避免在指的是贡献权重而非引用目的时使用——那是 gmeow:ContributionDegree。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ContributionDegree|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting a subclass for a new degree (degrees are individuals on an open vocabulary) and avoid using it for the CITATION's purpose (that is gmeow:CitationIntent); degree weights credit, intent types citation."
+msgstr "避免为新的程度创建子类（程度是开放词汇表上的个体），也避免用于引用的目的（那是 gmeow:CitationIntent）；程度衡量署名权重，意图标注引用类型。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Selector|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it when the citation targets the whole work (omit the selector) and avoid minting a parallel anchor type — Selector specializes gmeow:EvidenceSpan and is reused by the evidence and annotation machinery (Principle 6)."
+msgstr "避免用于引用针对整部作品的情形（省略选择器），也避免创建平行的锚点类型——Selector 特化 gmeow:EvidenceSpan，并被证据与注释机制复用（原则 6）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SourceRole|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating source-hood as a rigid kind of the work (it is anti-rigid — the same work is also a subject and a work in its own right) and avoid it for the common case, where the citation is fully carried by a gmeow:CitationAct."
+msgstr "避免把来源身份当作作品的刚性种类（它是反刚性的——同一作品同时也可以是主题和作品本身），也避免用于常见情形，即引用已由 gmeow:CitationAct 完整承载。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/citationIntent|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid giving one citation act two intents (it is functional — mint a second CitationAct for a second intent) and avoid a free-text intent; reference or mint a gmeow:CitationIntent individual."
+msgstr "避免让同一个引用行为带有两个意图（它是函数式的——为第二个意图创建第二个 gmeow:CitationAct），也避免使用自由文本意图；应引用或创建 gmeow:CitationIntent 个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/citedEntity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid pointing it at the cited work's real-world subject (cite the work, not its topic) and avoid attaching it to anything but a gmeow:CitationAct; for the flat case use gmeow:cites."
+msgstr "避免让它指向被引作品的现实世界主题（应引用作品本身，而非其主题），也避免将其附着在 gmeow:CitationAct 之外的任何对象上；扁平情形使用 gmeow:cites。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/cites|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it when a typed intent, pinpoint selector, provenance, or standpoint must be recorded (promote to a gmeow:CitationAct — its pairsWith partner) and avoid using it for non-citation references (use gmeow:references)."
+msgstr "避免用于必须记录类型化意图、精确选择器、出处或立场的情形（应提升为 gmeow:CitationAct——其 pairsWith 伙伴），也避免用于非引用性的参照（使用 gmeow:references）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/citingEntity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it as a generic bearing or reference property (that is gmeow:cites / gmeow:references) and avoid attaching it to anything but a gmeow:CitationAct; it names a relator player, not a direct fact."
+msgstr "避免将其用作通用的承载或引用属性（那是 gmeow:cites / gmeow:references），也避免将其附着在 gmeow:CitationAct 之外的对象上；它命名的是关系者的参与者，而非直接事实。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/isReferencedBy|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it directly when gmeow:references already states the forward link (let it follow by inversion) and avoid using it for typed citations, where a gmeow:CitationAct carries the intent and locus."
+msgstr "当 gmeow:references 已经陈述了正向链接时，避免直接断言它（让它通过逆向得出），也避免用于带类型的引用，此时由 gmeow:CitationAct 承载意图和位置。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/references|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it when the link is specifically a citation with an intent or pinpoint (use gmeow:cites, or promote to a gmeow:CitationAct) and avoid asserting both directions — state gmeow:references and read gmeow:isReferencedBy as its inverse."
+msgstr "当链接具体是带有意图或位置的引用时避免使用（使用 gmeow:cites，或提升为 gmeow:CitationAct），也避免同时断言两个方向——应陈述 gmeow:references，并将 gmeow:isReferencedBy 读作其逆。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/selectorTextPosition|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for human-facing page references (use gmeow:selectorPage) and avoid storing the quoted text here (that is gmeow:selectorTextQuote); position is the offset, not the content."
+msgstr "避免用于面向读者的页码引用（使用 gmeow:selectorPage），也避免在此存储引用文本（那是 gmeow:selectorTextQuote）；位置是偏移量，而非内容。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/selectorTextQuote|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid paraphrasing here (the quote must be verbatim) and avoid using it as the offset (that is gmeow:selectorTextPosition); language-tag the literal where the source language is known."
+msgstr "避免在此处意译（引文必须逐字），也避免将其用作偏移量（那是 gmeow:selectorTextPosition）；当源语言已知时，为字面量标注语言标签。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/viaSelector|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it when the citation is to the work as a whole (omit it — it is optional) and avoid encoding the pinpoint as free text on the act; mint a gmeow:Selector and reference it."
+msgstr "避免用于引用针对整部作品的情形（省略它——它是可选的），也避免在行为上以自由文本编码指向位置；应创建 gmeow:Selector 并引用它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CitationAct|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one CitationAct per citation, bind gmeow:citingEntity and gmeow:citedEntity (each functional), set gmeow:citationIntent to a gmeow:CitationIntent value, add gmeow:viaSelector pinpoints, and carry confidence/provenance/standpoint on the statement layer; project to CITATION.cff, CrossRef, or CiTO from the typed node."
+msgstr "每个引用创建一个 CitationAct，绑定 gmeow:citingEntity 和 gmeow:citedEntity（各自为函数式），将 gmeow:citationIntent 设为一个 gmeow:CitationIntent 值，添加 gmeow:viaSelector 精确指向，并把置信度、出处和立场放在陈述层；从类型化节点投影到 CITATION.cff、CrossRef 或 CiTO。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CitationIntent|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference a seeded gmeow:intent* individual from gmeow:citationIntent; extend by minting a new individual with rdfs:label and skos:definition, aligned to a CiTO sub-property by reference (Principle 5) rather than imported as axioms."
+msgstr "从 gmeow:citationIntent 引用预置的 gmeow:intent* 个体；通过创建带有 rdfs:label 和 skos:definition 的新个体来扩展，并按引用与 CiTO 子属性对齐（原则 5），而不作为公理导入。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ContributionDegree|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference a seeded gmeow:degree* individual from a contribution's degree property; extend by minting a new individual with rdfs:label and skos:definition, mapped to a CRediT degree by reference."
+msgstr "从某贡献的程度属性引用预置的 gmeow:degree* 个体；通过创建带有 rdfs:label 和 skos:definition 的新个体来扩展，并按引用映射到某个 CRediT 贡献度。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Selector|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one Selector per locus, fill the relevant gmeow:selectorPage / selectorTextPosition / selectorTextQuote / selectorLocator literal, and attach it to a CitationAct with gmeow:viaSelector."
+msgstr "每个位置创建一个 Selector，填写相关的 gmeow:selectorPage / selectorTextPosition / selectorTextQuote / selectorLocator 字面量，并通过 gmeow:viaSelector 将其附着到某个 CitationAct。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SourceRole|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Co-type the gmeow:CreativeWork with gmeow:SourceRole only when a named source handle is needed; otherwise record the source relationship through a gmeow:CitationAct, which is the primary, relator-mediated form."
+msgstr "仅当需要具名来源句柄时，才将 gmeow:CreativeWork 与 gmeow:SourceRole 共同标注类型；否则通过 gmeow:CitationAct 记录来源关系，它是主要的、经由关系者的形式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/citationIntent|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:citationIntent once per CitationAct (functional) to a gmeow:CitationIntent individual; if the needed intent is missing, mint a new value individual aligned to a CiTO sub-property by reference (Principle 5)."
+msgstr "每个 CitationAct 只将 gmeow:citationIntent 设置一次（函数式）为某个 gmeow:CitationIntent 个体；若所需意图缺失，则创建一个按引用与 CiTO 子属性对齐的新值个体（原则 5）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/citedEntity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:citedEntity once per CitationAct (functional) to the cited gmeow:CreativeWork, pairing it with gmeow:citingEntity; pinpoint a locus within it via gmeow:viaSelector."
+msgstr "每个 CitationAct 只将 gmeow:citedEntity 设置一次（函数式）为被引的 gmeow:CreativeWork，并与 gmeow:citingEntity 配对；通过 gmeow:viaSelector 在其内部精确指向某个位置。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/cites|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert one gmeow:cites triple per cited work (non-functional); when intent or locus must be borne, promote to a gmeow:CitationAct binding gmeow:citingEntity and gmeow:citedEntity, following the gmeow:pairsWith link."
+msgstr "每个被引作品断言一个 gmeow:cites 三元组（非函数式）；当意图或位置必须被承载时，提升为一个绑定 gmeow:citingEntity 和 gmeow:citedEntity 的 gmeow:CitationAct，并遵循 gmeow:pairsWith 链接。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/citingEntity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:citingEntity once per CitationAct (functional), pairing it with gmeow:citedEntity; carry the citing side's own provenance on its statement, not here."
+msgstr "每个 CitationAct 只将 gmeow:citingEntity 设置一次（函数式），并与 gmeow:citedEntity 配对；引用方自身的出处应放在其陈述上，而不是在此处。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/isReferencedBy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Prefer asserting gmeow:references and read gmeow:isReferencedBy as its inverse; state it explicitly only in target-rooted projections where the inverse direction is the natural one to write."
+msgstr "优先断言 gmeow:references，并将 gmeow:isReferencedBy 读作其逆；仅在以目标为根的投影中（逆向是自然书写方向时）显式陈述它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/references|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert one gmeow:references triple per pointed-to resource (non-functional); promote to the typed citation machinery (gmeow:cites / gmeow:CitationAct) when kind, locus, or standpoint matters."
+msgstr "每个被指向的资源断言一个 gmeow:references 三元组（非函数式）；当类型、位置或立场重要时，提升到类型化的引用机制（gmeow:cites / gmeow:CitationAct）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/selectorTextPosition|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:selectorTextPosition on a gmeow:Selector as a literal offset or range; pair it with gmeow:selectorTextQuote so the anchor survives re-pagination of the source."
+msgstr "在 gmeow:Selector 上将 gmeow:selectorTextPosition 设为字面量偏移或范围；将其与 gmeow:selectorTextQuote 配对，使锚点在源文件重新分页后仍然有效。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/selectorTextQuote|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:selectorTextQuote on a gmeow:Selector to the verbatim string, language-tagged; pair with gmeow:selectorTextPosition or gmeow:selectorPage to anchor it precisely."
+msgstr "在 gmeow:Selector 上将 gmeow:selectorTextQuote 设为逐字字符串，并标注语言标签；与 gmeow:selectorTextPosition 或 gmeow:selectorPage 配对，以实现精确锚定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/viaSelector|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Add one or more gmeow:Selector individuals to the CitationAct with gmeow:viaSelector (non-functional — several pages or quotes may coexist), each carrying gmeow:selectorPage / selectorTextPosition / selectorTextQuote / selectorLocator."
+msgstr "通过 gmeow:viaSelector 向 CitationAct 添加一个或多个 gmeow:Selector 个体（非函数式——多个页码或引文可以并存），每个都带有 gmeow:selectorPage / selectorTextPosition / selectorTextQuote / selectorLocator。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CitationAct|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:citeAct a gmeow:CitationAct ; gmeow:citingEntity ex:birthClaim ; gmeow:citedEntity ex:parishRegister ; gmeow:citationIntent gmeow:intentCitesAsDataSource ; gmeow:viaSelector ex:page42 ."
+msgstr "ex:citeAct a gmeow:CitationAct ; gmeow:citingEntity ex:birthClaim ; gmeow:citedEntity ex:parishRegister ; gmeow:citationIntent gmeow:intentCitesAsDataSource ; gmeow:viaSelector ex:page42 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CitationIntent|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:intent a gmeow:CitationIntent ; rdfs:label \"refutes\"@en ."
+msgstr "ex:intent a gmeow:CitationIntent ; rdfs:label \"refutes\"@en ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ContributionDegree|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:credit gmeow:contributionDegree gmeow:degreeLead ."
+msgstr "ex:credit gmeow:contributionDegree gmeow:degreeLead ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Selector|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:page42 a gmeow:Selector ; gmeow:selectorPage \"42\" ."
+msgstr "ex:page42 a gmeow:Selector ; gmeow:selectorPage \"42\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SourceRole|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:parishRegister a gmeow:SourceRole ."
+msgstr "ex:parishRegister a gmeow:SourceRole ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/citationIntent|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:citeAct gmeow:citationIntent gmeow:intentCitesAsDataSource ."
+msgstr "ex:citeAct gmeow:citationIntent gmeow:intentCitesAsDataSource ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/citedEntity|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:citeAct gmeow:citedEntity ex:parishRegister ."
+msgstr "ex:citeAct gmeow:citedEntity ex:parishRegister ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/cites|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:paper gmeow:cites ex:foundationalStudy ."
+msgstr "ex:paper gmeow:cites ex:foundationalStudy ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/citingEntity|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:citeAct gmeow:citingEntity ex:birthClaim ."
+msgstr "ex:citeAct gmeow:citingEntity ex:birthClaim ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/isReferencedBy|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:originalMessage gmeow:isReferencedBy ex:reply ."
+msgstr "ex:originalMessage gmeow:isReferencedBy ex:reply ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/references|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:reply gmeow:references ex:originalMessage ."
+msgstr "ex:reply gmeow:references ex:originalMessage ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/selectorTextPosition|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:span gmeow:selectorTextPosition \"start=1024;end=1097\" ."
+msgstr "ex:span gmeow:selectorTextPosition \"start=1024;end=1097\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/selectorTextQuote|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:span gmeow:selectorTextQuote \"born the third day of March\"@en ."
+msgstr "ex:span gmeow:selectorTextQuote \"born the third day of March\"@en ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/viaSelector|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:citeAct gmeow:viaSelector ex:page42 ."
+msgstr "ex:citeAct gmeow:viaSelector ex:page42 ."
