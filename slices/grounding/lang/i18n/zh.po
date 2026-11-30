@@ -3139,3 +3139,243 @@ msgstr "仅字符串形式"
 msgctxt "https://blackcatinformatics.ca/lang/UngroundedGrapheme|rdfs:label"
 msgid "Ungrounded Grapheme"
 msgstr "未接地字素"
+
+msgctxt "https://blackcatinformatics.ca/lang/OrphanWordForm|rdfs:label"
+msgid "Orphan Word Form"
+msgstr "孤立词形"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnanchoredGrammar|rdfs:label"
+msgid "Unanchored Grammar"
+msgstr "未锚定语法"
+
+msgctxt "https://blackcatinformatics.ca/lang/signSystemKind|rdfs:label"
+msgid "sign system kind"
+msgstr "符号系统类型"
+
+msgctxt "https://blackcatinformatics.ca/lang/modality|rdfs:label"
+msgid "modality"
+msgstr "模态"
+
+msgctxt "https://blackcatinformatics.ca/lang/varietyOf|rdfs:label"
+msgid "variety of"
+msgstr "变体所属语言"
+
+msgctxt "https://blackcatinformatics.ca/lang/carrierTag|rdfs:label"
+msgid "carrier tag"
+msgstr "载体标签"
+
+msgctxt "https://blackcatinformatics.ca/lang/usesScript|rdfs:label"
+msgid "uses script"
+msgstr "使用文字"
+
+msgctxt "https://blackcatinformatics.ca/lang/orthographyFor|rdfs:label"
+msgid "orthography for"
+msgstr "正字法所属语言"
+
+msgctxt "https://blackcatinformatics.ca/lang/hasGrapheme|rdfs:label"
+msgid "has grapheme"
+msgstr "含有字素"
+
+msgctxt "https://blackcatinformatics.ca/lang/grammarFor|rdfs:label"
+msgid "grammar for"
+msgstr "语法所属语言"
+
+msgctxt "https://blackcatinformatics.ca/lang/grammarRuleOf|rdfs:label"
+msgid "grammar rule of"
+msgstr "语法规则所属语法"
+
+msgctxt "https://blackcatinformatics.ca/lang/informalGloss|rdfs:label"
+msgid "informal gloss"
+msgstr "非正式释义"
+
+msgctxt "https://blackcatinformatics.ca/lang/inFeatureInventory|rdfs:label"
+msgid "in feature inventory"
+msgstr "属于特征清单"
+
+msgctxt "https://blackcatinformatics.ca/lang/inSignSystem|rdfs:label"
+msgid "in sign system"
+msgstr "属于符号系统"
+
+msgctxt "https://blackcatinformatics.ca/lang/realizes|rdfs:label"
+msgid "realizes"
+msgstr "实现"
+
+msgctxt "https://blackcatinformatics.ca/lang/surfaceText|rdfs:label"
+msgid "surface text"
+msgstr "表层文本"
+
+msgctxt "https://blackcatinformatics.ca/lang/surfaceBlob|rdfs:label"
+msgid "surface blob"
+msgstr "表层二进制对象"
+
+msgctxt "https://blackcatinformatics.ca/lang/inScript|rdfs:label"
+msgid "in script"
+msgstr "所属文字"
+
+msgctxt "https://blackcatinformatics.ca/lang/encoding|rdfs:label"
+msgid "encoding"
+msgstr "编码"
+
+msgctxt "https://blackcatinformatics.ca/lang/unicodeNormalization|rdfs:label"
+msgid "unicode normalization"
+msgstr "Unicode 规范化"
+
+msgctxt "https://blackcatinformatics.ca/lang/collationLocale|rdfs:label"
+msgid "collation locale"
+msgstr "排序区域设置"
+
+msgctxt "https://blackcatinformatics.ca/lang/surfaceAnchor|rdfs:label"
+msgid "surface anchor"
+msgstr "表层锚点"
+
+msgctxt "https://blackcatinformatics.ca/lang/anchorSource|rdfs:label"
+msgid "anchor source"
+msgstr "锚点来源"
+
+msgctxt "https://blackcatinformatics.ca/lang/anchorStart|rdfs:label"
+msgid "anchor start"
+msgstr "锚点起点"
+
+msgctxt "https://blackcatinformatics.ca/lang/anchorEnd|rdfs:label"
+msgid "anchor end"
+msgstr "锚点终点"
+
+msgctxt "https://blackcatinformatics.ca/lang/offsetSpace|rdfs:label"
+msgid "offset space"
+msgstr "偏移空间"
+
+msgctxt "https://blackcatinformatics.ca/lang/analysisLevel|rdfs:label"
+msgid "analysis level"
+msgstr "分析层级"
+
+msgctxt "https://blackcatinformatics.ca/lang/CanonicalizationProfile|rdfs:label"
+msgid "Canonicalization Profile"
+msgstr "规范化配置"
+
+msgctxt "https://blackcatinformatics.ca/lang/AnalyzerProfile|rdfs:label"
+msgid "Analyzer Profile"
+msgstr "分析器配置"
+
+msgctxt "https://blackcatinformatics.ca/lang/ProfileStage|rdfs:label"
+msgid "Profile Stage"
+msgstr "配置阶段"
+
+msgctxt "https://blackcatinformatics.ca/lang/StageKind|rdfs:label"
+msgid "Stage Kind"
+msgstr "阶段类型"
+
+msgctxt "https://blackcatinformatics.ca/lang/AnalysisOutput|rdfs:label"
+msgid "Analysis Output"
+msgstr "分析输出"
+
+msgctxt "https://blackcatinformatics.ca/lang/profileScript|rdfs:label"
+msgid "profile script"
+msgstr "配置文字"
+
+msgctxt "https://blackcatinformatics.ca/lang/profileEncoding|rdfs:label"
+msgid "profile encoding"
+msgstr "配置编码"
+
+msgctxt "https://blackcatinformatics.ca/lang/profileNormalization|rdfs:label"
+msgid "profile normalization"
+msgstr "配置规范化"
+
+msgctxt "https://blackcatinformatics.ca/lang/profileCollation|rdfs:label"
+msgid "profile collation"
+msgstr "配置排序规则"
+
+msgctxt "https://blackcatinformatics.ca/lang/profileVersion|rdfs:label"
+msgid "profile version"
+msgstr "配置版本"
+
+msgctxt "https://blackcatinformatics.ca/lang/hasStage|rdfs:label"
+msgid "has stage"
+msgstr "含有阶段"
+
+msgctxt "https://blackcatinformatics.ca/lang/stageOrder|rdfs:label"
+msgid "stage order"
+msgstr "阶段顺序"
+
+msgctxt "https://blackcatinformatics.ca/lang/stageKind|rdfs:label"
+msgid "stage kind"
+msgstr "阶段类型"
+
+msgctxt "https://blackcatinformatics.ca/lang/stageImplementation|rdfs:label"
+msgid "stage implementation"
+msgstr "阶段实现"
+
+msgctxt "https://blackcatinformatics.ca/lang/stageVersion|rdfs:label"
+msgid "stage version"
+msgstr "阶段版本"
+
+msgctxt "https://blackcatinformatics.ca/lang/stageDigest|rdfs:label"
+msgid "stage digest"
+msgstr "阶段摘要"
+
+msgctxt "https://blackcatinformatics.ca/lang/analyzedUnderProfile|rdfs:label"
+msgid "analyzed under profile"
+msgstr "依据配置分析"
+
+msgctxt "https://blackcatinformatics.ca/lang/stageKindSegmentation|rdfs:label"
+msgid "segmentation"
+msgstr "分词切分"
+
+msgctxt "https://blackcatinformatics.ca/lang/stageKindNormalization|rdfs:label"
+msgid "normalization"
+msgstr "规范化"
+
+msgctxt "https://blackcatinformatics.ca/lang/stageKindStemming|rdfs:label"
+msgid "stemming/folding"
+msgstr "词干提取/折叠"
+
+msgctxt "https://blackcatinformatics.ca/lang/stageKindPhonetic|rdfs:label"
+msgid "phonetic"
+msgstr "语音化"
+
+msgctxt "https://blackcatinformatics.ca/lang/levelRank|rdfs:label"
+msgid "level rank"
+msgstr "层级序位"
+
+msgctxt "https://blackcatinformatics.ca/lang/morphemeOf|rdfs:label"
+msgid "morpheme of"
+msgstr "语素所属"
+
+msgctxt "https://blackcatinformatics.ca/lang/allomorphOf|rdfs:label"
+msgid "allomorph of"
+msgstr "语素变体所属"
+
+msgctxt "https://blackcatinformatics.ca/lang/lexemeOf|rdfs:label"
+msgid "lexeme of"
+msgstr "词位所属"
+
+msgctxt "https://blackcatinformatics.ca/lang/inflectionOf|rdfs:label"
+msgid "inflection of"
+msgstr "屈折所属"
+
+msgctxt "https://blackcatinformatics.ca/lang/partOfSpeech|rdfs:label"
+msgid "part of speech"
+msgstr "词类"
+
+msgctxt "https://blackcatinformatics.ca/lang/spansWords|rdfs:label"
+msgid "spans words"
+msgstr "跨越词语"
+
+msgctxt "https://blackcatinformatics.ca/lang/tokenOf|rdfs:label"
+msgid "token of"
+msgstr "词例所属"
+
+msgctxt "https://blackcatinformatics.ca/lang/morphFeature|rdfs:label"
+msgid "morph feature"
+msgstr "形态特征"
+
+msgctxt "https://blackcatinformatics.ca/lang/featureKey|rdfs:label"
+msgid "feature key"
+msgstr "特征键"
+
+msgctxt "https://blackcatinformatics.ca/lang/featureValue|rdfs:label"
+msgid "feature value"
+msgstr "特征值"
+
+msgctxt "https://blackcatinformatics.ca/lang/featureLayer|rdfs:label"
+msgid "feature layer"
+msgstr "特征层"

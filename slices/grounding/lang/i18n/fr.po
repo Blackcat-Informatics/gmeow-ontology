@@ -3139,3 +3139,243 @@ msgstr "Forme à chaîne seule"
 msgctxt "https://blackcatinformatics.ca/lang/UngroundedGrapheme|rdfs:label"
 msgid "Ungrounded Grapheme"
 msgstr "Graphème non fondé"
+
+msgctxt "https://blackcatinformatics.ca/lang/OrphanWordForm|rdfs:label"
+msgid "Orphan Word Form"
+msgstr "Forme de mot orpheline"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnanchoredGrammar|rdfs:label"
+msgid "Unanchored Grammar"
+msgstr "Grammaire non ancrée"
+
+msgctxt "https://blackcatinformatics.ca/lang/signSystemKind|rdfs:label"
+msgid "sign system kind"
+msgstr "type de système de signes"
+
+msgctxt "https://blackcatinformatics.ca/lang/modality|rdfs:label"
+msgid "modality"
+msgstr "modalité"
+
+msgctxt "https://blackcatinformatics.ca/lang/varietyOf|rdfs:label"
+msgid "variety of"
+msgstr "variété de"
+
+msgctxt "https://blackcatinformatics.ca/lang/carrierTag|rdfs:label"
+msgid "carrier tag"
+msgstr "étiquette de support"
+
+msgctxt "https://blackcatinformatics.ca/lang/usesScript|rdfs:label"
+msgid "uses script"
+msgstr "utilise l'écriture"
+
+msgctxt "https://blackcatinformatics.ca/lang/orthographyFor|rdfs:label"
+msgid "orthography for"
+msgstr "orthographe de"
+
+msgctxt "https://blackcatinformatics.ca/lang/hasGrapheme|rdfs:label"
+msgid "has grapheme"
+msgstr "a pour graphème"
+
+msgctxt "https://blackcatinformatics.ca/lang/grammarFor|rdfs:label"
+msgid "grammar for"
+msgstr "grammaire de"
+
+msgctxt "https://blackcatinformatics.ca/lang/grammarRuleOf|rdfs:label"
+msgid "grammar rule of"
+msgstr "règle de grammaire de"
+
+msgctxt "https://blackcatinformatics.ca/lang/informalGloss|rdfs:label"
+msgid "informal gloss"
+msgstr "glose informelle"
+
+msgctxt "https://blackcatinformatics.ca/lang/inFeatureInventory|rdfs:label"
+msgid "in feature inventory"
+msgstr "dans l'inventaire de traits"
+
+msgctxt "https://blackcatinformatics.ca/lang/inSignSystem|rdfs:label"
+msgid "in sign system"
+msgstr "dans le système de signes"
+
+msgctxt "https://blackcatinformatics.ca/lang/realizes|rdfs:label"
+msgid "realizes"
+msgstr "réalise"
+
+msgctxt "https://blackcatinformatics.ca/lang/surfaceText|rdfs:label"
+msgid "surface text"
+msgstr "texte de surface"
+
+msgctxt "https://blackcatinformatics.ca/lang/surfaceBlob|rdfs:label"
+msgid "surface blob"
+msgstr "blob de surface"
+
+msgctxt "https://blackcatinformatics.ca/lang/inScript|rdfs:label"
+msgid "in script"
+msgstr "dans l'écriture"
+
+msgctxt "https://blackcatinformatics.ca/lang/encoding|rdfs:label"
+msgid "encoding"
+msgstr "encodage"
+
+msgctxt "https://blackcatinformatics.ca/lang/unicodeNormalization|rdfs:label"
+msgid "unicode normalization"
+msgstr "normalisation Unicode"
+
+msgctxt "https://blackcatinformatics.ca/lang/collationLocale|rdfs:label"
+msgid "collation locale"
+msgstr "paramètres régionaux de collation"
+
+msgctxt "https://blackcatinformatics.ca/lang/surfaceAnchor|rdfs:label"
+msgid "surface anchor"
+msgstr "ancre de surface"
+
+msgctxt "https://blackcatinformatics.ca/lang/anchorSource|rdfs:label"
+msgid "anchor source"
+msgstr "source de l'ancre"
+
+msgctxt "https://blackcatinformatics.ca/lang/anchorStart|rdfs:label"
+msgid "anchor start"
+msgstr "début de l'ancre"
+
+msgctxt "https://blackcatinformatics.ca/lang/anchorEnd|rdfs:label"
+msgid "anchor end"
+msgstr "fin de l'ancre"
+
+msgctxt "https://blackcatinformatics.ca/lang/offsetSpace|rdfs:label"
+msgid "offset space"
+msgstr "espace de décalage"
+
+msgctxt "https://blackcatinformatics.ca/lang/analysisLevel|rdfs:label"
+msgid "analysis level"
+msgstr "niveau d'analyse"
+
+msgctxt "https://blackcatinformatics.ca/lang/CanonicalizationProfile|rdfs:label"
+msgid "Canonicalization Profile"
+msgstr "Profil de canonicalisation"
+
+msgctxt "https://blackcatinformatics.ca/lang/AnalyzerProfile|rdfs:label"
+msgid "Analyzer Profile"
+msgstr "Profil d'analyseur"
+
+msgctxt "https://blackcatinformatics.ca/lang/ProfileStage|rdfs:label"
+msgid "Profile Stage"
+msgstr "Étape de profil"
+
+msgctxt "https://blackcatinformatics.ca/lang/StageKind|rdfs:label"
+msgid "Stage Kind"
+msgstr "Type d'étape"
+
+msgctxt "https://blackcatinformatics.ca/lang/AnalysisOutput|rdfs:label"
+msgid "Analysis Output"
+msgstr "Sortie d'analyse"
+
+msgctxt "https://blackcatinformatics.ca/lang/profileScript|rdfs:label"
+msgid "profile script"
+msgstr "écriture du profil"
+
+msgctxt "https://blackcatinformatics.ca/lang/profileEncoding|rdfs:label"
+msgid "profile encoding"
+msgstr "encodage du profil"
+
+msgctxt "https://blackcatinformatics.ca/lang/profileNormalization|rdfs:label"
+msgid "profile normalization"
+msgstr "normalisation du profil"
+
+msgctxt "https://blackcatinformatics.ca/lang/profileCollation|rdfs:label"
+msgid "profile collation"
+msgstr "collation du profil"
+
+msgctxt "https://blackcatinformatics.ca/lang/profileVersion|rdfs:label"
+msgid "profile version"
+msgstr "version du profil"
+
+msgctxt "https://blackcatinformatics.ca/lang/hasStage|rdfs:label"
+msgid "has stage"
+msgstr "a pour étape"
+
+msgctxt "https://blackcatinformatics.ca/lang/stageOrder|rdfs:label"
+msgid "stage order"
+msgstr "ordre de l'étape"
+
+msgctxt "https://blackcatinformatics.ca/lang/stageKind|rdfs:label"
+msgid "stage kind"
+msgstr "type d'étape"
+
+msgctxt "https://blackcatinformatics.ca/lang/stageImplementation|rdfs:label"
+msgid "stage implementation"
+msgstr "implémentation de l'étape"
+
+msgctxt "https://blackcatinformatics.ca/lang/stageVersion|rdfs:label"
+msgid "stage version"
+msgstr "version de l'étape"
+
+msgctxt "https://blackcatinformatics.ca/lang/stageDigest|rdfs:label"
+msgid "stage digest"
+msgstr "condensat de l'étape"
+
+msgctxt "https://blackcatinformatics.ca/lang/analyzedUnderProfile|rdfs:label"
+msgid "analyzed under profile"
+msgstr "analysé selon le profil"
+
+msgctxt "https://blackcatinformatics.ca/lang/stageKindSegmentation|rdfs:label"
+msgid "segmentation"
+msgstr "segmentation"
+
+msgctxt "https://blackcatinformatics.ca/lang/stageKindNormalization|rdfs:label"
+msgid "normalization"
+msgstr "normalisation"
+
+msgctxt "https://blackcatinformatics.ca/lang/stageKindStemming|rdfs:label"
+msgid "stemming/folding"
+msgstr "racinisation/pliage"
+
+msgctxt "https://blackcatinformatics.ca/lang/stageKindPhonetic|rdfs:label"
+msgid "phonetic"
+msgstr "phonétique"
+
+msgctxt "https://blackcatinformatics.ca/lang/levelRank|rdfs:label"
+msgid "level rank"
+msgstr "rang du niveau"
+
+msgctxt "https://blackcatinformatics.ca/lang/morphemeOf|rdfs:label"
+msgid "morpheme of"
+msgstr "morphème de"
+
+msgctxt "https://blackcatinformatics.ca/lang/allomorphOf|rdfs:label"
+msgid "allomorph of"
+msgstr "allomorphe de"
+
+msgctxt "https://blackcatinformatics.ca/lang/lexemeOf|rdfs:label"
+msgid "lexeme of"
+msgstr "lexème de"
+
+msgctxt "https://blackcatinformatics.ca/lang/inflectionOf|rdfs:label"
+msgid "inflection of"
+msgstr "flexion de"
+
+msgctxt "https://blackcatinformatics.ca/lang/partOfSpeech|rdfs:label"
+msgid "part of speech"
+msgstr "partie du discours"
+
+msgctxt "https://blackcatinformatics.ca/lang/spansWords|rdfs:label"
+msgid "spans words"
+msgstr "couvre les mots"
+
+msgctxt "https://blackcatinformatics.ca/lang/tokenOf|rdfs:label"
+msgid "token of"
+msgstr "occurrence de"
+
+msgctxt "https://blackcatinformatics.ca/lang/morphFeature|rdfs:label"
+msgid "morph feature"
+msgstr "trait morphologique"
+
+msgctxt "https://blackcatinformatics.ca/lang/featureKey|rdfs:label"
+msgid "feature key"
+msgstr "clé du trait"
+
+msgctxt "https://blackcatinformatics.ca/lang/featureValue|rdfs:label"
+msgid "feature value"
+msgstr "valeur du trait"
+
+msgctxt "https://blackcatinformatics.ca/lang/featureLayer|rdfs:label"
+msgid "feature layer"
+msgstr "couche du trait"
