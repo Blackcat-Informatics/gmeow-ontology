@@ -2530,3 +2530,1047 @@ msgstr "当 blob 的表示无法解析为已注册的 gmeow:PayloadSchema 时引
 msgctxt "https://blackcatinformatics.ca/gmeow/corpusExcludesPath|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A repository-relative logical path a dictionary corpus leaves out of the material its gmeow:corpusSelectsPathPrefix selectors admit. A value ending in a slash excludes that directory family; every other value excludes one exact logical file. It must lie inside one of the same corpus's path-prefix selectors, and resolving the corpus fails when the path names nothing in it, so it always names material the corpus would otherwise contain. Its purpose is the declaring module: the file that declares the dictionaries and their corpora is excluded from every corpus that would select it, so editing a declared training point does not move the corpus identity the committed sweep evidence was measured over. Non-functional: a corpus may exclude several paths."
 msgstr "字典语料从其 gmeow:corpusSelectsPathPrefix 选择器所接纳的材料中排除的、相对仓库的逻辑路径。以斜杠结尾的值排除该目录族；其他每个值排除一个确切的逻辑文件。它必须位于同一语料的某个路径前缀选择器之内，并且当该路径在其中不指名任何内容时，解析语料会失败，因此它总是指名语料本来会包含的材料。其目的在于声明模块：声明字典及其语料的文件，被排除在每个会选择它的语料之外，因此编辑声明的训练点，不会移动已提交扫描证据所测量的语料标识。非函数性：语料可以排除多个路径。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CodecClass|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the value vocabulary for codec capability classes — the small set (encode, compress, encrypt) that determines whether a missing capability yields unknown-codec or missing-key opacity."
+msgstr "用作编解码器能力类的取值词汇——这个小集合（encode、compress、encrypt）决定缺失某项能力时产生的是未知编解码器不透明还是缺失密钥不透明。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GTSCompaction|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record that a document was re-laid-out from a source — into streaming delivery order or a snapshot — so the new ordering is traceable to its origin while the carried content stays rewrite-invariant."
+msgstr "用于记录文档由某个来源重新布局——按流式交付顺序或快照——使新的顺序可追溯到其来源，而所携带的内容保持重写不变。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GTSDocument|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to model a whole shippable GTS file as a first-class entity — when you need to talk about the package itself (its segment list, its composite identity, its provenance) rather than the individual frames or the graph it carries."
+msgstr "用于把整个可交付的 GTS 文件建模为一等实体——当需要谈论包本身（其段列表、复合标识、来源）而不是各个帧或其所携带的图时。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GTSProfile|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the value vocabulary for a segment's purpose-and-requirements declaration, or when an extension needs to mint a new packaging profile without editing the core module."
+msgstr "用作段的目的与要求声明的取值词汇，或当扩展需要在不编辑核心模块的情况下新建打包轮廓时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GTSSegment|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for one independently-verifiable log within a document — the unit that carries its own chain, profile, codec catalog, and signers, and the subject a transport Attestation vouches for."
+msgstr "用于文档内可独立验证的一条日志——该单元携带自己的链、轮廓、编解码器目录和签名者，也是传输证明所担保的主体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OpacityReason|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the value vocabulary naming why a frame is opaque to a reader — unknown codec, missing key, or damage — the required reason that keeps opacity distinguishable from data loss."
+msgstr "用作指名帧为何对读取器不透明的取值词汇——未知编解码器、缺失密钥或损坏——这个必填的原因使不透明可与数据丢失区分。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OpaqueFrame|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a reader surfaces a frame it cannot decode — sealed without a key, using an unknown codec, or damaged — so the gap is described rather than silently dropped, preserving the chain."
+msgstr "当读取器呈现一个它无法解码的帧——无密钥封缄、使用未知编解码器或已损坏——时使用，使缺口得到描述而不是被悄悄丢弃，从而保持链的完整。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TransformCodec|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the value vocabulary for a payload transform a segment declares in its catalog, or when adding a new codec to the durable catalog as an individual."
+msgstr "用作段在其目录中声明的载荷变换的取值词汇，或在把新的编解码器作为个体加入持久目录时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecClass|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to tag a transform codec with the capability a reader must hold to reverse it, so the degradation path — unknown-codec vs missing-key opacity — is derivable before decoding."
+msgstr "用于给变换编解码器标注读取器要逆转它所必须具备的能力，使降级路径——未知编解码器不透明或缺失密钥不透明——在解码之前即可推导。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsHeadId|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to commit to a segment's entire history with a single chain head — the version-fingerprint identity used to cite a segment, build a document's composite identity, or keep a compaction source citable."
+msgstr "用于以单个链头承诺段的全部历史——版本指纹标识，用来引用段、构造文档的复合标识，或使压缩的来源保持可引用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProfile|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare a segment's purpose and requirement set — distribution snapshot, evidence exhibit, ai-package, bundle, and so on — so readers know which reader contract the segment expects."
+msgstr "用于声明段的目的和要求集合——发行快照、证据展品、ai-package、bundle 等——使读取器知道该段期望何种读取契约。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsSegment|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use in document-rooted projections and traversals — when enumerating a document's segments from the document side is the natural direction to state or query."
+msgstr "用于以文档为根的投影和遍历——当从文档一侧枚举其段是陈述或查询的自然方向时。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsSegmentIndex|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to fix a segment's place in its document's append-only file order — the index that, taken over the segment heads, reconstructs the document's composite identity."
+msgstr "用于确定段在其文档仅追加的文件顺序中的位置——该索引在各段头上取值后可重建文档的复合标识。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsSegmentOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to assert which document a segment belongs to — the segment-rooted direction of the document/segment parthood, the natural one to state when minting a segment."
+msgstr "用于断言段属于哪个文档——文档/段部分关系中以段为根的方向，是新建段时最自然的陈述方式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/opacityReason|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use whenever a frame is surfaced as opaque — it is required, because a stated reason (missing key, unknown codec, damage) is what distinguishes a deliberately sealed or unreadable frame from silent data loss."
+msgstr "每当把帧呈现为不透明时使用——它是必需的，因为所陈述的原因（缺失密钥、未知编解码器、损坏）使有意封缄或不可读的帧区别于悄悄的数据丢失。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/opaqueFrameIn|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to anchor an opaque frame to the single segment whose chain it occupies — so the undecodable region is located within transport structure rather than floating free."
+msgstr "用于把不透明帧锚定到其所占链所属的唯一段——使不可解码的区域定位在传输结构之内，而不是游离在外。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sealedRecipient|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on a sealed (encrypt-class) opaque frame to name the agents who hold a key and can decrypt it — making explicit that opacity is vantage-relative and the frame is transparent to them."
+msgstr "用于已封缄（encrypt 类）的不透明帧，指名持有密钥并能解密它的智能体——明确不透明性取决于视角，而该帧对他们是透明的。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/usesTransformCodec|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record which catalog codecs a segment's frames actually employ — so a reader can tell, before decoding, which libraries or keys it must hold to read the segment."
+msgstr "用于记录段的各帧实际使用目录中的哪些编解码器——使读取器在解码之前就能知道要读取该段必须持有哪些库或密钥。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CompressionDictionary|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare a dictionary the bundle ships — the authored half of the definition/realization split, the half a human writes and a review can read without running the build."
+msgstr "用于声明包所发布的字典——定义/实现划分中已编写的一半，即人编写、审阅者无需运行构建即可阅读的一半。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CompressionDictionaryRealization|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to describe the trained bytes of a shipped dictionary — the measured half of the definition/realization split, the half only the build can fill in."
+msgstr "用于描述已发布字典的训练字节——定义/实现划分中测得的一半，即只有构建才能填写的一半。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DictionaryCorpus|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare, as data, WHICH bundle-internal material a dictionary is trained on — so the training set is reviewable, re-resolvable, and provably bundle-internal."
+msgstr "用于以数据声明用哪些包内部材料训练字典——使训练集可审阅、可重新解析，并可证明是包内部的。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CorpusTrainingSplit|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state, as data, which share of an archive-backed corpus a dictionary is never trained on — the fact that makes 'the evaluation includes members this dictionary never saw' a checkable claim rather than a hope."
+msgstr "用于以数据说明以归档为后盾的语料中有多大份额绝不用于训练字典——这一事实使“评估包含该字典从未见过的成员”成为可检验的主张，而不是一厢情愿。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DictionaryStrategy|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the value vocabulary for how a dictionary was built, on both the authored declaration and the generated realization."
+msgstr "用作字典构建方式的取值词汇，既用于已编写的声明，也用于已生成的实现。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumDictionaryEffectMeasurement|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state, as checkable data rather than as a claim, that a shipped dictionary earns the in-band bytes every consumer downloads with it."
+msgstr "用于把已发布字典值得每个消费者随之下载的带内字节，作为可检验的数据而不是主张来陈述。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumMeasurementPopulation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the value vocabulary naming WHICH bytes a dictionary-effect reading priced."
+msgstr "用作指名字典效果读数为哪些字节定价的取值词汇。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DigestStratum|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to say WHICH region a stratum digest commits to — required whenever the digest-bearing record is itself inside the region a whole-payload digest would cover."
+msgstr "用于说明层摘要承诺的是哪个区域——每当携带摘要的记录自身位于全载荷摘要将覆盖的区域之内时都是必需的。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Medium|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use whenever bytes cross the encode/decode boundary and the round-trip must be a CLAIM someone can check — the named, judged pair a frame's payload was written through."
+msgstr "每当字节跨越编码/解码边界、而往返必须是可供人检验的主张时使用——即帧的载荷据以写入的具名且经判断的对。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumEnvelope|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to make a frame's medium facts QUERYABLE in the graph — so a consumer can ask which dictionary, schema, and medium a blob needs without decoding it first."
+msgstr "用于使帧的介质事实在图中可查询——使消费者无需先解码即可询问某个 blob 需要哪个字典、模式和介质。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumSourceKind|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the value vocabulary for a medium's dictionary-resolution rule — the fact that turns 'which dictionary applies here' into a derivation rather than a lookup by convention."
+msgstr "用作介质字典解析规则的取值词汇——这一事实使“此处适用哪个字典”成为推导，而不是按约定查找。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GtsProducer|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare, as data, which medium a production GTS-authoring site writes through — the fact that makes the declared-media audit's branch selection derivable rather than assumed."
+msgstr "用于以数据声明生产 GTS 的编写站点经由哪种介质写入——该事实使已声明介质审计的分支选择可推导，而不是被假定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PayloadSchema|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the closed registry a payload rep must resolve against before it can be given a medium — the vocabulary that turns an unknown blob into a refusal instead of a guess."
+msgstr "用作载荷表示在获得介质之前必须解析到的封闭注册表——使未知 blob 变成拒绝而不是猜测的词汇。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ZstdDictMedium|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a zstd-realized medium, dictionary-primed or explicitly dictionary-less."
+msgstr "用于由 zstd 实现的介质，无论是字典预置的还是明确无字典的。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusExcludesPath|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a file inside a selected source tree must not be part of the corpus, chiefly the module that declares the corpus itself."
+msgstr "当所选源树中的某个文件不得成为语料的一部分时使用，主要是声明该语料本身的模块。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusSelectsBlobRep|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a dictionary's training material is a whole blob archive the carrier already folds."
+msgstr "当字典的训练材料是载体已折叠的整个 blob 归档时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusSelectsGraph|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a dictionary's training material is RDF the bundle carries as a named graph."
+msgstr "当字典的训练材料是包以命名图形式携带的 RDF 时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusSelectsPathPrefix|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a dictionary's training material is a region of the authored source tree or a named family of current DAG artifact bytes."
+msgstr "当字典的训练材料是已编写源树的某个区域，或当前 DAG 制品字节的某个具名族时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusSelectsStageProduct|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use only when the entire producing stage artifact lane, rather than a narrower member family, is the intended corpus."
+msgstr "仅当目标语料是整个生产阶段的制品通道，而不是更窄的成员族时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictionaryByteLength|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record how large a trained dictionary actually is."
+msgstr "用于记录已训练字典的实际大小。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictionaryId|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name an authored dictionary in a form a human reads and a decoder resolves."
+msgstr "用于以人可阅读、解码器可解析的形式为已编写字典命名。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictionaryStrategy|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record how a dictionary is meant to be built, and separately how it actually was."
+msgstr "用于记录字典预期如何构建，以及另外记录实际是如何构建的。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictionaryTargetLength|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare how large a dictionary should be trained, so the request is reviewable independently of the result."
+msgstr "用于声明字典应训练到多大，使该请求可独立于结果进行审阅。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictionaryVersion|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to pin which generation of a dictionary id a frame or a realization is bound to."
+msgstr "用于固定帧或实现所绑定的字典标识的是哪一代。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopeDictionary|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to make a frame's priming dictionary queryable in the graph without decoding the frame."
+msgstr "用于使帧的预置字典在图中可查询而无需解码该帧。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopeDigestStratum|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use whenever a digest-bearing record sits inside the region a whole-payload digest would cover."
+msgstr "每当携带摘要的记录位于全载荷摘要将覆盖的区域之内时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopeMedium|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state which lawful encode/decode pair a frame's bytes were produced by."
+msgstr "用于说明帧的字节由哪个合法的编码/解码对产生。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopePayloadFrame|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind a medium envelope to the single frame whose payload it describes."
+msgstr "用于把介质信封绑定到其所描述载荷的唯一一帧。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopeSchema|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state, against the closed registry, what KIND of payload a medium-encoded frame carries."
+msgstr "用于对照封闭注册表，说明经介质编码的帧所携带的是哪一种载荷。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumCodec|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the algorithm a medium's encode/decode pair is realized by."
+msgstr "用于指名实现介质编码/解码对的算法。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumComposedOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to model a stacked transform chain as media composed of media."
+msgstr "用于把堆叠的变换链建模为由介质组成的介质。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumCorrespondence|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to attach a medium's round-trip claim to a judged, dischargeable crossing instead of asserting it as a flag."
+msgstr "用于把介质的往返主张附到经判断且可放电的跨越上，而不是把它作为标志来断言。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumDictionary|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bound which dictionaries a zstd medium is allowed to prime with."
+msgstr "用于限定 zstd 介质可用来预置的字典。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measuredCorpusDigest|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to pin a dictionary's shipped bytes and its committed evidence to the exact corpus resolution that produced them."
+msgstr "用于把字典的已发布字节及其已提交证据固定到产生它们的确切语料解析上。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceCorpusDigest|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record which corpus the committed sweep evidence for a shipped dictionary describes."
+msgstr "用于记录已发布字典的已提交扫描证据所描述的是哪个语料。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceCorpusStale|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state plainly, on the shipped bundle, that a dictionary was built against stale sweep evidence."
+msgstr "用于在已发布的包上明确说明，字典是依据过期的扫描证据构建的。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measuredCorpusSampleCount|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the size of the training set a shipped dictionary was actually built from."
+msgstr "用于记录已发布字典实际据以构建的训练集的大小。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measuredDictionaryStrategy|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record which dictionary strategy a build executed, separately from the one it was asked for."
+msgstr "用于记录构建执行了哪种字典策略，与所要求的策略分开记录。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measuredDictionaryTargetLength|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the dictionary size a build actually trained at, separately from the size it was asked for."
+msgstr "用于记录构建实际训练时的字典大小，与所要求的大小分开记录。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementBytesOnDisk|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the data half of a dictionary's two-part code."
+msgstr "用于记录字典两部分编码中的数据一半。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementBytesOnDiskBaseline|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the no-dictionary counterfactual a dictionary-effect reading is judged against."
+msgstr "用于记录字典效果读数据以判断的无字典反事实。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementCorpusSampleCount|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the size of the training set behind a dictionary-effect reading."
+msgstr "用于记录字典效果读数背后的训练集大小。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementDictionaryInBandBytes|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the model half of a dictionary's two-part code — what a consumer pays for the dictionary itself."
+msgstr "用于记录字典两部分编码中的模型一半——消费者为字典本身所付出的代价。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementEvaluatedFrameCount|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to make the extent of a dictionary-effect reading's population explicit."
+msgstr "用于明确字典效果读数的总体范围。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementPopulation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name which declared body of bytes a dictionary-effect reading priced."
+msgstr "用于指名字典效果读数为哪个已声明的字节总体定价。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementTwoPartCodeBytes|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the whole minimum-description-length code a shipped dictionary costs."
+msgstr "用于记录已发布字典所耗费的整个最小描述长度编码。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measuresDictionary|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name which shipped dictionary a dictionary-effect reading is about."
+msgstr "用于指名字典效果读数所针对的已发布字典。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/producerCallSite|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind a producer row to the production code it classifies, so the producer-to-medium map can be censused against the source rather than trusted."
+msgstr "用于把生产者行绑定到它所归类的生产代码，使生产者到介质的映射可对照源码普查，而不是凭信任。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/producerMedium|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare which medium a production authorship site writes through."
+msgstr "用于声明生产编写站点经由哪种介质写入。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumSourceKind|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare a medium's dictionary-resolution rule as data."
+msgstr "用于以数据声明介质的字典解析规则。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumZstdLevel|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to pin the compression level a zstd medium encodes at."
+msgstr "用于固定 zstd 介质编码时所用的压缩级别。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaId|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind a registered schema individual to the wire rep string it stands for."
+msgstr "用于把已注册的模式个体绑定到它所代表的线格式表示字符串。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaDictionary|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare, per registered payload rep, which shipped dictionary primes it — the authored selection that makes the rep-to-dictionary map total and reviewable without running the build."
+msgstr "用于按已注册的载荷表示声明由哪个已发布字典预置它——已编写的选择使表示到字典的映射全域，且无需运行构建即可审阅。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaMedium|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare, per registered payload rep, the lawful encode/decode pair its bytes are written through — the authored assignment the whole medium axis is keyed on."
+msgstr "用于按已注册的载荷表示声明其字节所经由写入的合法编码/解码对——整个介质轴所依据的已编写分配。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/realizesDictionary|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind trained dictionary bytes to the authored declaration they answer to."
+msgstr "用于把训练出的字典字节绑定到它们所对应的已编写声明。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requiresReaderCapability|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare, on the deliverable, exactly what a reader must be able to do to read it."
+msgstr "用于在交付物上声明读取器要读取它必须能做到的确切事项。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/splitHeldOutOffset|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name which position of the declared stride is the held-out one."
+msgstr "用于指名已声明步长中的哪个位置是被留出的位置。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/splitHeldOutStride|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare, as data, what share of an archive-backed corpus is withheld from training."
+msgstr "用于以数据声明以归档为后盾的语料中有多大份额被排除在训练之外。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/strataDigest|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to commit to a sub-payload whose digest a whole-payload digest cannot stably express."
+msgstr "用于承诺一个子载荷，其摘要无法由全载荷摘要稳定地表达。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/trainsOverCorpus|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare which corpus a dictionary is trained from."
+msgstr "用于声明字典从哪个语料训练。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/zstdDictionaryId|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind the on-wire numeric dictionary identity to the ontology's named dictionary."
+msgstr "用于把线上的数值字典标识绑定到本体中具名的字典。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GtsConformanceFailure|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the root of the gts slice's typed conformance-failure vocabulary."
+msgstr "用作 gts 切片类型化一致性失败词汇的根。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumCorpusDrift|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name evidence about a dictionary that describes a corpus other than the one the build resolved."
+msgstr "用于指名关于字典的、描述的语料不同于构建所解析语料的证据。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumDictionaryRegression|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the loss of a dictionary version that shipped artifacts still depend on."
+msgstr "用于指名已发布制品仍依赖的字典版本的丢失。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumDigestMismatch|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name a byte-identity disagreement between a medium envelope's claims and the bytes it describes."
+msgstr "用于指名介质信封的主张与其所描述字节之间的字节标识不一致。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumOpaqueFrame|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name a frame a reader cannot decode because it lacks a capability the medium declares."
+msgstr "用于指名读取器因缺少介质所声明的能力而无法解码的帧。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumUndeclaredDictionary|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name a primed payload whose priming dictionary was never written down."
+msgstr "用于指名其预置字典从未被写下的、经预置的载荷。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumUnpinnedStoreDictionary|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name a runtime store that cannot be primed because the shipped bundle does not carry the dictionary it names."
+msgstr "用于指名因已发布的包不携带其所指名的字典而无法预置的运行时存储。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumUnknownDictionary|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name a declared dictionary that cannot be resolved to registered bytes."
+msgstr "用于指名无法解析到已注册字节的已声明字典。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumUnknownSchema|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name an emitted payload representation that the schema registry does not know."
+msgstr "用于指名模式注册表不认识的已发出载荷表示。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CodecClass|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting classes as subclasses (they are individuals) and avoid using this to name a concrete codec; it is the capability category, while gmeow:TransformCodec names the algorithm."
+msgstr "避免把类创建为子类（它们是个体），也避免用它指名具体的编解码器；它是能力类别，而 gmeow:TransformCodec 指名的是算法。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GTSCompaction|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for any activity that changes content claims (compaction touches only ordering) and for evidence-profile sources, where re-authoring would detach the third-party transport attestation — seal those verbatim as a nested blob instead."
+msgstr "避免用于任何改变内容主张的活动（压缩只触及顺序），也避免用于证据轮廓的来源，对它们重新编写会使第三方传输证明脱离——应原样把它们作为嵌套 blob 封缄。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GTSDocument|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for a single log within the file (use gmeow:GTSSegment) and for the content claims the document carries (those are ordinary quads); the document is the transport envelope, never the truth of its payload."
+msgstr "避免用于文件内的单条日志（请用 gmeow:GTSSegment），也避免用于文档所携带的内容主张（它们是普通四元组）；文档是传输信封，绝不是其载荷的真实性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GTSProfile|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting profiles as subclasses (they are individuals on an open axis) and avoid using a profile to carry per-frame codec or signer detail; the profile names the requirement set, not the wire format."
+msgstr "避免把轮廓创建为子类（它们是开放轴上的个体），也避免用轮廓携带逐帧的编解码器或签名者细节；轮廓指名的是要求集合，而不是线格式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GTSSegment|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the whole file (use gmeow:GTSDocument) and for a single frame; never make one segment vouch for another — each keeps its own attestation by design."
+msgstr "避免用于整个文件（请用 gmeow:GTSDocument）和单个帧；绝不让一个段为另一个段担保——按设计，每个段保有自己的证明。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OpacityReason|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting reasons as subclasses (they are individuals) and avoid reading a reason as a property of the bytes; it is true of a reader-frame pair, so the same frame may carry no reason at all for a recipient who can decode it."
+msgstr "避免把原因创建为子类（它们是个体），也避免把原因当作字节的属性来读；它对“读取器-帧”对成立，因此同一帧对能够解码它的接收者可以完全不带任何原因。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OpaqueFrame|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting opacity as a property of the bytes themselves — it is vantage-relative, true only for the describing reader; do not use it for a frame the reader decoded successfully, nor as a privacy classification (that is the kernel sensitivity/disclosure axes)."
+msgstr "避免把不透明性断言为字节自身的属性——它取决于视角，仅对作出描述的读取器成立；不要用于读取器已成功解码的帧，也不要用作隐私分类（那是内核的敏感度/披露轴）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TransformCodec|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting codecs as subclasses (they are individuals) and avoid conflating the transform with the structural format; CBOR and the spec are the durable substrate, codecs are the swappable density/confidentiality layer."
+msgstr "避免把编解码器创建为子类（它们是个体），也避免把变换与结构格式混为一谈；CBOR 和规范是持久的基底，编解码器是可替换的密度/保密层。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecClass|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting more than one class per codec (it is functional) and avoid using it to name the specific algorithm; the class is the capability category, not the codec identity."
+msgstr "避免为每个编解码器断言多于一个类（它是函数性的），也避免用它指名具体算法；类是能力类别，不是编解码器的标识。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsHeadId|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for byte-exact identity of the file or a blob (use gmeow:contentDigest) and avoid asserting more than one head per segment; the head is functional and commits transitively to the chain."
+msgstr "避免用于文件或 blob 的字节级精确标识（请用 gmeow:contentDigest），也避免为每个段断言多于一个链头；链头是函数性的，并传递地承诺整条链。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProfile|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting a profile on the whole document (the document's effective profile is the derived union of its segments') and avoid declaring more than one per segment; the property is functional."
+msgstr "避免对整个文档断言轮廓（文档的有效轮廓是其各段轮廓的派生并集），也避免每个段声明多于一个；该属性是函数性的。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsSegment|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid relying on it for segment order (that is gmeow:gtsSegmentIndex) and avoid asserting it directly when minting a segment; prefer stating gmeow:gtsSegmentOf and reading this as its inverse."
+msgstr "避免用它表示段的顺序（那是 gmeow:gtsSegmentIndex），也避免在新建段时直接断言它；宁可陈述 gmeow:gtsSegmentOf，并把本属性读作其逆。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsSegmentIndex|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid as a stable name or version commitment (use gmeow:gtsHeadId) and avoid leaving gaps or duplicates within a document; the indices are a dense zero-based sequence."
+msgstr "避免用作稳定名称或版本承诺（请用 gmeow:gtsHeadId），也避免在文档内留下空缺或重复；索引是稠密的、从零开始的序列。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsSegmentOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reusing one segment instance across documents (it is functional — the same bytes elsewhere are a distinct instance) and avoid asserting the document-rooted direction here (use gmeow:gtsSegment for that)."
+msgstr "避免在多个文档间复用同一个段实例（它是函数性的——别处的同样字节是另一个实例），也避免在此断言以文档为根的方向（那请用 gmeow:gtsSegment）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/opacityReason|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it on any opaque frame and avoid stacking several reasons (it is functional — one reason per reader-frame pair); the reason is relative to the describing reader, not a property of the bytes."
+msgstr "避免在不透明帧上省略它，也避免堆叠多个原因（它是函数性的——每个“读取器-帧”对一个原因）；原因相对于作出描述的读取器，而不是字节的属性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/opaqueFrameIn|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid pointing one frame at several segments (it is functional — a frame holds one position in one chain) and avoid using it for transparent frames, which need no opacity record."
+msgstr "避免让一个帧指向多个段（它是函数性的——帧在一条链中占据一个位置），也避免用于透明帧，它们不需要不透明记录。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sealedRecipient|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for frames opaque through an unknown codec or damage (no recipient resolves those) and avoid treating it as an access-control grant; it describes who can decode, not a privacy-disclosure decision (that is the kernel sensitivity/disclosure axes)."
+msgstr "避免用于因未知编解码器或损坏而不透明的帧（没有接收者能解析它们），也避免把它当作访问控制授权；它描述的是谁能解码，而不是隐私披露决定（那是内核的敏感度/披露轴）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/usesTransformCodec|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating it as a single codec per segment (payloads stack chains, so it is non-functional) and avoid using it to describe a single frame's exact codec stack; it is the segment-level catalog-in-use."
+msgstr "避免把它视为每段单一编解码器（载荷堆叠链，因此它是非函数性的），也避免用它描述单个帧的确切编解码器栈；它是段级别正在使用的目录。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CompressionDictionary|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting a content digest, byte length, or zstd Dictionary_ID here (those are gmeow:CompressionDictionaryRealization fields, produced by the build) and avoid minting a dictionary with no gmeow:trainsOverCorpus — an untrained dictionary id names nothing a decoder can resolve."
+msgstr "避免在此断言内容摘要、字节长度或 zstd Dictionary_ID（它们是 gmeow:CompressionDictionaryRealization 的字段，由构建产生），也避免创建没有 gmeow:trainsOverCorpus 的字典——未训练的字典标识不指名解码器能解析的任何东西。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CompressionDictionaryRealization|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid authoring one by hand (it is a build product of the medium-registry pass) and avoid using it where the authored definition is meant — a realization is bytes, gmeow:CompressionDictionary is the declaration those bytes answer to."
+msgstr "避免手工编写（它是介质注册表过程的构建产物），也避免用在指已编写定义之处——实现是字节，gmeow:CompressionDictionary 是这些字节所对应的声明。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DictionaryCorpus|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting anything outside the bundle — most importantly a user's runtime store — and avoid enumerating concrete files: a corpus is a selector re-resolved per build, not a frozen manifest."
+msgstr "避免选择包之外的任何东西——最重要的是用户的运行时存储——也避免枚举具体文件：语料是每次构建都重新解析的选择器，而不是固定的清单。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CorpusTrainingSplit|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid declaring a second one (the split is ONE rule over EVERY archive-backed corpus), avoid keying it on anything but member CONTENT — a member NAME, an archive order, or a build-machine value would make the partition unreproducible — and avoid reading the split as evidence that the EVALUATION is held out: the frame is mostly training material, and only the held-out share is unseen."
+msgstr "避免声明第二个（该划分是对每个以归档为后盾的语料所适用的唯一规则），避免以成员内容之外的任何东西为键——成员名称、归档顺序或构建机器的值都会使划分不可复现——也避免把该划分读作评估被留出的证据：帧主要是训练材料，只有被留出的份额才是未见过的。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DictionaryStrategy|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting strategies as subclasses (they are individuals on an open axis) and avoid reading the authored strategy as the measured one — a realization states what the trainer ACTUALLY produced, under its own gmeow:measuredDictionaryStrategy."
+msgstr "避免把策略创建为子类（它们是开放轴上的个体），也避免把已编写的策略读作实测的策略——实现说明训练器实际产生的内容，位于其自身的 gmeow:measuredDictionaryStrategy 之下。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumDictionaryEffectMeasurement|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid authoring one by hand (it is a build product of the terminal emission), avoid comparing readings taken over DIFFERENT gmeow:MediumMeasurementPopulation values (they are measured on different chains and are not commensurable), and avoid reading the recorded gain as evidence of generalization — most of the evaluated frame is training material, and only the share gmeow:corpusTrainingSplitV1 withholds is unseen."
+msgstr "避免手工编写（它是终端发出的构建产物），避免比较在不同 gmeow:MediumMeasurementPopulation 取值上所作的读数（它们在不同的链上测量，不可通约），也避免把记录的增益读作泛化的证据——被评估的帧大部分是训练材料，只有 gmeow:corpusTrainingSplitV1 留出的份额才是未见过的。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumMeasurementPopulation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting populations as subclasses (they are individuals on an open axis) and avoid summing or ranking readings across two populations."
+msgstr "避免把总体创建为子类（它们是开放轴上的个体），也避免跨两个总体对读数求和或排序。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DigestStratum|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating a stratum digest as the artifact's byte identity (that is gmeow:contentDigest, which the envelope projects verbatim from the frame) and avoid inventing a stratum that includes the medium-envelope subgraph — that is exactly the non-convergent self-reference the stratum exists to break."
+msgstr "避免把层摘要当作制品的字节标识（那是 gmeow:contentDigest，信封从帧原样投影它），也避免发明包含介质信封子图的层——那恰恰是该层存在所要打破的、不收敛的自指。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Medium|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid modelling a medium as a settings bag with a lossless boolean (the judgment is the gmeow:mediumCorrespondence), avoid minting media as subclasses (they are individuals on an open axis), and avoid letting a frame fall through to 'no medium' — absence of a dictionary is a NAMED medium (gmeow:mediumProfileBaselineL12), never an unstated default."
+msgstr "避免把介质建模为带有无损布尔值的设置袋（判断是 gmeow:mediumCorrespondence），避免把介质创建为子类（它们是开放轴上的个体），也避免让帧落入“无介质”——没有字典是具名介质（gmeow:mediumProfileBaselineL12），绝不是未说明的默认值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumEnvelope|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid recomputing and storing a digest here (project the frame's in-band digest verbatim — an independently computed value is a second source that can silently disagree), avoid using it as a place to STORE medium settings the frame does not carry, and avoid omitting any field its medium makes obligatory (all ten unconditional ones always, plus gmeow:envelopeDictionary whenever the medium declares a dictionary set)."
+msgstr "避免在此重新计算并存储摘要（应原样投影帧的带内摘要——独立计算的值是可能悄悄出现分歧的第二来源），避免用它存储帧并不携带的介质设置，也避免省略其介质所要求的任何字段（十个无条件字段始终需要，外加介质声明字典集合时的 gmeow:envelopeDictionary）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumSourceKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting source kinds as subclasses (they are individuals) and avoid leaving a medium without one — an unstated resolution rule is exactly the silent per-call decision the medium axis exists to remove."
+msgstr "避免把来源种类创建为子类（它们是个体），也避免让介质没有来源种类——未说明的解析规则正是介质轴存在要消除的悄悄的逐次调用决定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GtsProducer|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid redeclaring gmeow:mediumSourceKind on the producer (the medium already states it, and two copies could disagree about the same artifact), avoid a row with several gmeow:producerMedium values (a site writes through one medium), and avoid leaving a row in place after its file is renamed — a stale call site classifies nothing while making the map look complete."
+msgstr "避免在生产者上重新声明 gmeow:mediumSourceKind（介质已经陈述了它，两份副本对同一制品可能出现分歧），避免一行带多个 gmeow:producerMedium 值（站点只经由一种介质写入），也避免在其文件改名后保留该行——陈旧的调用点什么也不归类，却让映射看起来完整。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PayloadSchema|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid emitting a blob whose rep has no gmeow:PayloadSchema individual (that is gmeow:MediumUnknownSchema, a hard fail — register the schema first), avoid minting schemas as subclasses, and avoid reusing one schema individual for two distinct wire reps."
+msgstr "避免发出其表示没有 gmeow:PayloadSchema 个体的 blob（那是 gmeow:MediumUnknownSchema，硬性失败——请先注册模式），避免把模式创建为子类，也避免把一个模式个体复用于两个不同的线格式表示。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ZstdDictMedium|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating an absent gmeow:mediumDictionary as 'unknown' (it is the declared no-dictionary selection of that medium) and avoid varying the level per call — the level is declared on the medium precisely so it cannot drift per invocation."
+msgstr "避免把缺失的 gmeow:mediumDictionary 当作“未知”（它是该介质所声明的无字典选择），也避免逐次调用改变级别——级别声明在介质上，正是为了使其不能随调用漂移。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusExcludesPath|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a path no path-prefix selector of the same corpus covers (the build refuses it, because it would exclude nothing while claiming to), and avoid excluding training material merely to change which cell a sweep selects."
+msgstr "避免使用同一语料的任何路径前缀选择器都未覆盖的路径（构建会拒绝，因为它声称排除却什么也不排除），也避免仅为改变扫描所选的单元格而排除训练材料。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusSelectsBlobRep|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a rep label with no registered gmeow:PayloadSchema (the corpus would select an archive nothing is allowed to emit) and avoid using it to name a single member — it selects the whole archive."
+msgstr "避免使用没有已注册 gmeow:PayloadSchema 的表示标签（语料将选择一个无人被允许发出的归档），也避免用它指名单个成员——它选择整个归档。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusSelectsGraph|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid naming a graph the bundle does not carry, and avoid using it for a blob archive (that is gmeow:corpusSelectsBlobRep) — this selects RDF quads, not packed bytes."
+msgstr "避免指名包不携带的图，也避免用于 blob 归档（那是 gmeow:corpusSelectsBlobRep）——本属性选择的是 RDF 四元组，而不是打包的字节。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusSelectsPathPrefix|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a prefix outside the repository tree the bundle is built from — most importantly a user home directory — and avoid enumerating individual files unless exact paths are required to exclude semantically distinct or very large siblings from one producer."
+msgstr "避免使用位于构建该包所依据的仓库树之外的前缀——最重要的是用户主目录——也避免枚举单个文件，除非需要确切路径来把语义上不同或非常大的同级文件从某个生产者中排除。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusSelectsStageProduct|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it when an archive rep, named graph, or logical path prefix can express the corpus more narrowly, and avoid naming a stage whose product the dictionary trainer does not consume."
+msgstr "避免在归档表示、命名图或逻辑路径前缀可以更窄地表达语料时使用，也避免指名其产物不被字典训练器消费的阶段。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictionaryByteLength|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it on a gmeow:CompressionDictionary (the authored definition cannot know it) and avoid conflating it with the requested gmeow:dictionaryTargetLength."
+msgstr "避免在 gmeow:CompressionDictionary 上断言它（已编写的定义不可能知道它），也避免把它与所请求的 gmeow:dictionaryTargetLength 混为一谈。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictionaryId|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating the id as version-free identity (always pair it with gmeow:dictionaryVersion) and avoid the raw zstd Dictionary_ID here — that numeric header field is gmeow:zstdDictionaryId on the realization."
+msgstr "避免把标识当作与版本无关的标识（始终与 gmeow:dictionaryVersion 配对），也避免在此放入原始的 zstd Dictionary_ID——该数值头部字段是实现上的 gmeow:zstdDictionaryId。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictionaryStrategy|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting several strategies on one subject (it is functional) and avoid copying the authored intent onto the realization without measuring it — the point of carrying it twice is that the two can disagree."
+msgstr "避免在一个主体上断言多个策略（它是函数性的），也避免不经测量就把已编写的意图复制到实现上——把它携带两次的意义正在于二者可能出现分歧。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictionaryTargetLength|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reading it as the achieved size (that is gmeow:dictionaryByteLength) and avoid asserting several per subject."
+msgstr "避免把它读作达到的大小（那是 gmeow:dictionaryByteLength），也避免每个主体断言多个。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictionaryVersion|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid retiring a version any shipped realization still cites (that orphans every artifact primed with it) and avoid asserting several versions on one subject."
+msgstr "避免退役仍被已发布实现引用的版本（这会使用它预置的每个制品成为孤儿），也避免在一个主体上断言多个版本。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopeDictionary|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it on a dictionary-primed envelope (that is gmeow:MediumUndeclaredDictionary) and avoid pointing it at anything but a registered gmeow:CompressionDictionary."
+msgstr "避免在字典预置的信封上省略它（那是 gmeow:MediumUndeclaredDictionary），也避免指向已注册的 gmeow:CompressionDictionary 之外的任何东西。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopeDigestStratum|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid naming a stratum that includes the medium-envelope subgraph on a self-referential envelope (the emission would not converge) and avoid omitting it while asserting gmeow:strataDigest."
+msgstr "避免在自指的信封上指名包含介质信封子图的层（发出过程不会收敛），也避免在断言 gmeow:strataDigest 时省略它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopeMedium|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid leaving it unstated (a payload with no declared medium has no round-trip claim at all) and avoid letting two envelopes over the same gmeow:envelopeSchema name different media — the rep-to-medium map is a function."
+msgstr "避免不予说明（没有声明介质的载荷根本没有往返主张），也避免让针对同一 gmeow:envelopeSchema 的两个信封指名不同的介质——表示到介质的映射是函数。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopePayloadFrame|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid pointing one envelope at several frames (it is exactly-one — an envelope describes one payload) and avoid minting an envelope with no frame at all."
+msgstr "避免让一个信封指向多个帧（它恰好为一——信封描述一个载荷），也避免创建完全没有帧的信封。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopeSchema|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid pointing it at a rep string with no registered individual (register the schema in the same change that adds the archive) and avoid asserting several schemas per envelope."
+msgstr "避免指向没有已注册个体的表示字符串（应在增加归档的同一变更中注册模式），也避免每个信封断言多个模式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumCodec|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid listing several codecs to express a chain (use gmeow:mediumComposedOf) and avoid treating the codec as the medium's identity — two media may share a codec and differ in level, dictionary set, or source kind."
+msgstr "避免列出多个编解码器来表达链（请用 gmeow:mediumComposedOf），也避免把编解码器当作介质的标识——两个介质可以共用编解码器，而在级别、字典集合或来源种类上不同。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumComposedOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid flattening a chain into one codec string (the component laws stop being citable) and avoid composing media whose content domains do not meet — the composite's law is only as good as the join."
+msgstr "避免把链压平为单个编解码器字符串（各组成部分的法则不再可引用），也避免组合内容域不相交的介质——复合介质的法则不会比其连接更好。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumCorrespondence|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid carrying a losslessness boolean on the medium (the judgment lives on the correspondence) and avoid pointing it at an untyped node standing in for a logic:Correspondence."
+msgstr "避免在介质上携带无损布尔值（判断位于对应关系上），也避免指向代替 logic:Correspondence 的无类型节点。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumDictionary|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid priming a frame with a dictionary its medium does not declare (the medium's declared set is the bound) and avoid reading an absent value as 'unknown' rather than 'declared none'."
+msgstr "避免用其介质未声明的字典预置帧（介质声明的集合就是边界），也避免把缺失的值读作“未知”而不是“声明为无”。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measuredCorpusSampleCount|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid authoring it on the gmeow:CompressionDictionary (a corpus is a selector, so its size is not something a human can declare in advance), avoid re-deriving it downstream (the producer's count is the one the shipped bytes correspond to), and avoid reading it as the size of the corpus — it is the size of the training side of the declared split."
+msgstr "避免在 gmeow:CompressionDictionary 上编写它（语料是选择器，因此其大小不是人能预先声明的），避免在下游重新推导它（生产者的计数才是已发布字节所对应的那个），也避免把它读作语料的大小——它是已声明划分中训练一侧的大小。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measuredDictionaryStrategy|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it on the authored gmeow:CompressionDictionary (use gmeow:dictionaryStrategy there) and avoid assuming it equals the declaration — the whole point of the split is that the two can differ and be seen to."
+msgstr "避免在已编写的 gmeow:CompressionDictionary 上断言它（那里请用 gmeow:dictionaryStrategy），也避免假定它等于声明——这一划分的全部意义在于二者可以不同，并且这种不同可被看到。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measuredDictionaryTargetLength|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it on the authored gmeow:CompressionDictionary (use gmeow:dictionaryTargetLength there) and avoid confusing it with gmeow:dictionaryByteLength — a target is a request, a byte length is a result."
+msgstr "避免在已编写的 gmeow:CompressionDictionary 上断言它（那里请用 gmeow:dictionaryTargetLength），也避免将它与 gmeow:dictionaryByteLength 混淆——目标是请求，字节长度是结果。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementBytesOnDisk|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid folding the dictionary's own bytes into this value — that collapses the two-part code into one number and hides the term the criterion turns on."
+msgstr "避免把字典自身的字节并入此值——那会把两部分编码压缩为一个数字，并掩盖准则所依赖的项。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementBytesOnDiskBaseline|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid comparing against a baseline taken over a different frame set, a different codec, or a different level — the counterfactual is only meaningful when everything but the dictionary is held fixed."
+msgstr "避免与在不同帧集合、不同编解码器或不同级别上取得的基线比较——只有除字典之外的一切都保持固定，反事实才有意义。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementCorpusSampleCount|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reading a large sample count as evidence of generalization — the two-part code is a non-vacuity argument, not a held-out one."
+msgstr "避免把大的样本数读作泛化的证据——两部分编码是非空洞性论证，而不是留出论证。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementDictionaryInBandBytes|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid assuming one copy per artifact for a runtime store (each segment header re-pins the whole dictionary) and avoid omitting the term to make a dictionary look better."
+msgstr "避免对运行时存储假定每个制品一份副本（每个段头都会重新固定整个字典），也避免为使字典显得更好而省略该项。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementEvaluatedFrameCount|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid comparing two readings whose frame counts differ without saying why, and avoid reading the count as the number of frames the BUNDLE carries — a population is a declared subset."
+msgstr "避免在不说明原因的情况下比较帧数不同的两个读数，也避免把该数读作包所携带的帧数——总体是已声明的子集。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementPopulation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it, and avoid naming two populations on one reading — a reading prices one body of bytes."
+msgstr "避免省略它，也避免在一个读数上指名两个总体——一个读数只为一个字节总体定价。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementTwoPartCodeBytes|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid recording a value that is not the sum of its two components (a reader re-derives it) and avoid softening the strict comparison into a percentage threshold."
+msgstr "避免记录不是其两个分量之和的值（读者会重新推导它），也避免把严格比较软化为百分比阈值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measuresDictionary|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid pointing it at a realization (the reading judges the declaration) and avoid a reading that names no dictionary — it would price bytes attributable to nothing."
+msgstr "避免指向实现（读数评判的是声明），也避免读数不指名任何字典——它会为无从归属的字节定价。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/producerCallSite|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid listing a test file (a producer is production code), avoid listing a file that only READS an artifact (validating or reading a header is not authorship), and avoid leaving a path in place after a rename."
+msgstr "避免列出测试文件（生产者是生产代码），避免列出只读取制品的文件（验证或读取头部不是编写），也避免在改名之后保留路径。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/producerMedium|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid naming a medium the slice does not declare and avoid asserting several per producer — an artifact is written through one medium, and there is nothing to pick between two."
+msgstr "避免指名切片未声明的介质，也避免每个生产者断言多个——制品经由一种介质写入，在两者之间无从选择。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumSourceKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it and avoid declaring several kinds on one medium — a medium resolves dictionaries exactly one way."
+msgstr "避免省略它，也避免在一个介质上声明多个种类——介质只以一种方式解析字典。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumZstdLevel|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid choosing a level per invocation (declare a new medium instead) and avoid asserting several levels on one medium."
+msgstr "避免逐次调用选择级别（应改为声明新的介质），也避免在一个介质上断言多个级别。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaId|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a decorated or abbreviated label (it must be byte-identical to the emitted rep) and avoid two schemas sharing one label."
+msgstr "避免使用带修饰或缩写的标签（它必须与所发出的表示逐字节一致），也避免两个模式共用一个标签。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaDictionary|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid naming a dictionary the schema's gmeow:payloadSchemaMedium does not declare (the medium's gmeow:mediumDictionary set is the bound), avoid asserting several per schema, and avoid asserting one at all on a schema assigned the dictionary-less gmeow:mediumProfileBaselineL12."
+msgstr "避免指名模式的 gmeow:payloadSchemaMedium 未声明的字典（介质的 gmeow:mediumDictionary 集合就是边界），避免每个模式断言多个，也避免在分配到无字典 gmeow:mediumProfileBaselineL12 的模式上断言任何一个。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaMedium|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid leaving it off any registered schema (that is gmeow:MediumUndeclaredDictionary — the assignment is total, so a missing row is a missing declaration), avoid asserting several per schema, and avoid deriving it from an emitted gmeow:MediumEnvelope."
+msgstr "避免在已注册的模式上省略它（那是 gmeow:MediumUndeclaredDictionary——分配是全域的，因此缺失的行就是缺失的声明），避免每个模式断言多个，也避免从已发出的 gmeow:MediumEnvelope 推导它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/realizesDictionary|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid emitting a realization with no definition to point at (an unowned dictionary is undecodable by construction) and avoid pointing one realization at several definitions."
+msgstr "避免发出没有可指向定义的实现（无主的字典按构造无法解码），也避免让一个实现指向多个定义。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requiresReaderCapability|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid leaving a non-baseline requirement undeclared (silently raising the reader contract is exactly what Principle 13 forbids) and avoid listing capabilities the medium does not actually need."
+msgstr "避免让非基础要求保持未声明（悄悄提高读取契约正是原则 13 所禁止的），也避免列出介质实际并不需要的能力。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/splitHeldOutOffset|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a value at or above gmeow:splitHeldOutStride (no rank could land on it) and avoid changing it to move a specific member across the boundary — the split is a rule about content, not a way to choose which bytes a dictionary gets to see."
+msgstr "避免取大于或等于 gmeow:splitHeldOutStride 的值（没有任何秩能落在其上），也避免为了让特定成员越过边界而修改它——划分是关于内容的规则，而不是选择字典可以看到哪些字节的手段。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/splitHeldOutStride|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a value below 2 (it does not leave a training set) and avoid raising it past the member count of the smallest archive-backed corpus — a corpus the split cannot partition is a hard fail, not a quietly self-measured dictionary."
+msgstr "避免取小于 2 的值（它不会留下训练集），也避免把它提高到超过最小的以归档为后盾的语料的成员数——划分无法划分的语料是硬性失败，而不是悄悄自我测量的字典。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/strataDigest|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it without gmeow:envelopeDigestStratum (a digest with no stated region is uncheckable) and avoid using it in place of gmeow:contentDigest for artifact identity."
+msgstr "避免在没有 gmeow:envelopeDigestStratum 的情况下断言它（没有陈述区域的摘要无法检查），也避免用它代替 gmeow:contentDigest 作为制品标识。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/trainsOverCorpus|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting a dictionary with no corpus (its training set would be undeclared) and avoid attaching several corpora — widen the single corpus's selectors instead."
+msgstr "避免创建没有语料的字典（其训练集将是未声明的），也避免挂接多个语料——应改为扩大那个唯一语料的选择器。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/zstdDictionaryId|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it on an authored gmeow:CompressionDictionary (the trainer assigns it) and avoid conflating it with the human-readable gmeow:dictionaryId."
+msgstr "避免在已编写的 gmeow:CompressionDictionary 上断言它（由训练器分配），也避免将它与人可读的 gmeow:dictionaryId 混淆。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GtsConformanceFailure|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for a CONTENT claim being false (transport conformance is about bytes, order, and resolvability) and avoid minting a failure subclass with no constraint that raises it — an unenforced failure class is documentation, not a gate."
+msgstr "避免用于内容主张为假（传输一致性关乎字节、顺序和可解析性），也避免创建没有引发它的约束的失败子类——未被强制的失败类是文档，而不是闸门。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumCorpusDrift|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid resolving it by editing the recorded digest (that asserts an identity nothing measured — re-run the sweep instead), avoid relaxing the release refusal or hiding the stale state an ordinary build records, and avoid using it for a dictionary whose BYTES do not match their digest — that is gmeow:MediumDigestMismatch."
+msgstr "避免通过编辑所记录的摘要来解决它（那是断言一个无人测量过的标识——应重新运行扫描），避免放宽发布拒绝或隐藏普通构建所记录的过期状态，也避免用于字节与其摘要不匹配的字典——那是 gmeow:MediumDigestMismatch。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumDictionaryRegression|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating it as a warning about tidiness (it names artifacts that have become unreadable) and avoid resolving it by deleting the realization — the shipped bytes it describes still exist."
+msgstr "避免把它当作关乎整洁的警告（它指名的是已变得不可读的制品），也避免通过删除实现来解决——它所描述的已发布字节仍然存在。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumDigestMismatch|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid downgrading it to a warning and avoid retrying the decode with a different dictionary — a mismatch means the reader's premises are wrong, not that it should search."
+msgstr "避免把它降级为警告，也避免用另一个字典重试解码——不匹配意味着读取器的前提有误，而不是它应该去搜索。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumOpaqueFrame|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid modelling it as a new opacity axis (reuse gmeow:OpaqueFrame / gmeow:opacityReason) and avoid using it where the reader HAS the capability but the dictionary is missing — that is gmeow:MediumUnknownDictionary."
+msgstr "避免把它建成新的不透明轴（请复用 gmeow:OpaqueFrame / gmeow:opacityReason），也避免用于读取器具备能力但缺少字典的情形——那是 gmeow:MediumUnknownDictionary。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumUndeclaredDictionary|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for the explicitly dictionary-less gmeow:mediumProfileBaselineL12 (declaring no dictionary is that medium's SELECTION, not an omission) and avoid confusing it with an unresolvable declaration."
+msgstr "避免用于明确无字典的 gmeow:mediumProfileBaselineL12（不声明字典是该介质的选择，而不是遗漏），也避免将它与无法解析的声明混淆。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumUnpinnedStoreDictionary|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for an authoring omission (gmeow:MediumUndeclaredDictionary), for a declaration that fails to resolve (gmeow:MediumUnknownDictionary), or for the dictionary-less baseline medium, where naming no dictionary IS the selection."
+msgstr "避免用于编写遗漏（gmeow:MediumUndeclaredDictionary）、无法解析的声明（gmeow:MediumUnknownDictionary），或无字典的基线介质——在后者中不指名字典就是其选择。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumUnknownDictionary|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid recovering from it by decoding unprimed (that produces garbage, not degraded content) and avoid using it for an undeclared dictionary — that is gmeow:MediumUndeclaredDictionary."
+msgstr "避免通过无预置解码来从中恢复（那会产生乱码，而不是降级的内容），也避免用于未声明的字典——那是 gmeow:MediumUndeclaredDictionary。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumUnknownSchema|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid resolving it by inventing a default medium for the unknown rep (there is no defaultable answer) and avoid suppressing it while an archive ships unregistered."
+msgstr "避免通过为未知表示发明默认介质来解决它（不存在可作为默认的答案），也避免在归档未注册就发布时压制它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CodecClass|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference the seeded classes (encode, compress, encrypt) from a codec via gmeow:codecClass; encrypt-class codecs degrade to missing-key opacity, the others to unknown-codec opacity when a reader lacks the library."
+msgstr "通过 gmeow:codecClass 从编解码器引用预置的类（encode、compress、encrypt）；当读取器缺少库时，encrypt 类编解码器降级为缺失密钥不透明，其余降级为未知编解码器不透明。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GTSCompaction|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Link the output with gmeow:wasGeneratedBy and the source with gmeow:wasDerivedFrom; keep the source's segment heads citable through gmeow:gtsHeadId so the old transport claims survive as detached evidence about the source document."
+msgstr "用 gmeow:wasGeneratedBy 链接输出，用 gmeow:wasDerivedFrom 链接来源；通过 gmeow:gtsHeadId 保持来源的段头可引用，使旧的传输主张作为关于来源文档的游离证据得以保留。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GTSDocument|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Link its ordered segments with gmeow:gtsSegment and read its composite identity off the segment heads (gmeow:gtsHeadId taken in gmeow:gtsSegmentIndex order); record production and compaction lineage with gmeow:wasGeneratedBy / gmeow:wasDerivedFrom rather than on the segments."
+msgstr "用 gmeow:gtsSegment 链接其有序的段，并从段头读出其复合标识（按 gmeow:gtsSegmentIndex 顺序取 gmeow:gtsHeadId）；用 gmeow:wasGeneratedBy / gmeow:wasDerivedFrom 记录生产和压缩谱系，而不是记在各段上。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GTSProfile|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference a seeded profile individual from a segment via gmeow:gtsProfile, or add a new gmeow:GTSProfile individual in an extension slice; a document's effective profile is the derived union of its segments'."
+msgstr "通过 gmeow:gtsProfile 从段引用预置的轮廓个体，或在扩展切片中新增 gmeow:GTSProfile 个体；文档的有效轮廓是其各段轮廓的派生并集。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GTSSegment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Place it in its document with gmeow:gtsSegmentOf, order it with gmeow:gtsSegmentIndex, commit its history with gmeow:gtsHeadId, declare its purpose with gmeow:gtsProfile, and attach signatures as gmeow:hasSignature / gmeow:Attestation whose attestedSubject is this segment."
+msgstr "用 gmeow:gtsSegmentOf 把它放入其文档，用 gmeow:gtsSegmentIndex 排序，用 gmeow:gtsHeadId 承诺其历史，用 gmeow:gtsProfile 声明其目的，并把签名附为 attestedSubject 为该段的 gmeow:hasSignature / gmeow:Attestation。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OpacityReason|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference a seeded reason from a frame via gmeow:opacityReason; pair gmeow:opacityMissingKey with gmeow:sealedRecipient to name the agents for whom the frame is transparent."
+msgstr "通过 gmeow:opacityReason 从帧引用预置的原因；把 gmeow:opacityMissingKey 与 gmeow:sealedRecipient 配对，以指名该帧对其透明的智能体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OpaqueFrame|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Anchor it to its segment with gmeow:opaqueFrameIn, state the required gmeow:opacityReason, and for sealed frames list the agents who can decrypt it with gmeow:sealedRecipient so the vantage-relativity is explicit."
+msgstr "用 gmeow:opaqueFrameIn 把它锚定到其段，陈述必填的 gmeow:opacityReason，并对已封缄的帧用 gmeow:sealedRecipient 列出能解密它的智能体，使对视角的依赖明确。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TransformCodec|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference a codec from a segment via gmeow:usesTransformCodec and tag every codec with gmeow:codecClass so readers can anticipate the missing-capability degradation path."
+msgstr "通过 gmeow:usesTransformCodec 从段引用编解码器，并用 gmeow:codecClass 标注每个编解码器，使读取器能预见能力缺失时的降级路径。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecClass|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point each gmeow:TransformCodec at one gmeow:CodecClass (encode, compress, or encrypt); readers use it to decide whether a missing capability yields an unknown-codec or a missing-key gmeow:OpaqueFrame."
+msgstr "让每个 gmeow:TransformCodec 指向一个 gmeow:CodecClass（encode、compress 或 encrypt）；读取器据此判断缺失能力产生的是未知编解码器还是缺失密钥的 gmeow:OpaqueFrame。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsHeadId|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record the last frame's content-id as 'blake3:<hex>'; order heads by gmeow:gtsSegmentIndex to form the document's identity, and keep the head on a derived-from source so old transport claims stay citable after compaction."
+msgstr "把最后一帧的内容标识记录为“blake3:<hex>”；按 gmeow:gtsSegmentIndex 对链头排序以形成文档的标识，并在派生来源上保留链头，使旧的传输主张在压缩之后仍可引用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProfile|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the segment at one gmeow:GTSProfile individual; for a multi-segment document, compute the effective requirement set as the union of segment profiles rather than asserting it, and let extensions mint new profile individuals without editing this module."
+msgstr "让段指向一个 gmeow:GTSProfile 个体；对于多段文档，应把有效要求集合计算为各段轮廓的并集，而不是断言它，并让扩展无需编辑本模块即可新建轮廓个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsSegment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:gtsSegmentOf from each segment and read gmeow:gtsSegment as the inverse; pair with gmeow:gtsSegmentIndex to recover the file order that fixes the document's composite identity."
+msgstr "从每个段断言 gmeow:gtsSegmentOf，并把 gmeow:gtsSegment 读作其逆；与 gmeow:gtsSegmentIndex 配对以恢复确定文档复合标识的文件顺序。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsSegmentIndex|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assign each segment a non-negative integer index in append order; read gmeow:gtsHeadId in index order to recover the ordered head list that IS the document's identity."
+msgstr "按追加顺序给每个段分配一个非负整数索引；按索引顺序读取 gmeow:gtsHeadId，以恢复即为文档标识的有序链头列表。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsSegmentOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the segment at its single document; the inverse gmeow:gtsSegment and the generic gmeow:partOf follow automatically, so generic part/whole consumers and disclosure coarsening walk it without extra assertion."
+msgstr "让段指向其唯一的文档；逆属性 gmeow:gtsSegment 和通用的 gmeow:partOf 自动随之产生，因此通用的部分/整体消费者和披露粗化无需额外断言即可遍历它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/opacityReason|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the gmeow:OpaqueFrame at exactly one gmeow:OpacityReason; for missing-key opacity, pair it with gmeow:sealedRecipient to name the agents for whom the frame is not opaque at all."
+msgstr "让 gmeow:OpaqueFrame 恰好指向一个 gmeow:OpacityReason；对于缺失密钥的不透明，与 gmeow:sealedRecipient 配对，以指名该帧对其根本不不透明的智能体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/opaqueFrameIn|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the gmeow:OpaqueFrame at its segment; as a subproperty of gmeow:partOf the frame is part of the segment for generic consumers, and you then state its required gmeow:opacityReason."
+msgstr "让 gmeow:OpaqueFrame 指向其段；作为 gmeow:partOf 的子属性，该帧对通用消费者而言是该段的一部分，然后再陈述其必填的 gmeow:opacityReason。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sealedRecipient|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "List one or more gmeow:Agent recipients on a frame whose gmeow:opacityReason is gmeow:opacityMissingKey; the same frame stays opaque to every reader not on the list."
+msgstr "在 gmeow:opacityReason 为 gmeow:opacityMissingKey 的帧上列出一个或多个 gmeow:Agent 接收者；该帧对不在列表中的每个读取器仍保持不透明。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/usesTransformCodec|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "List each gmeow:TransformCodec the segment uses; read each codec's gmeow:codecClass to anticipate the degradation path — unknown-codec or missing-key opacity — when a capability is absent."
+msgstr "列出段所使用的每个 gmeow:TransformCodec；读取每个编解码器的 gmeow:codecClass，以预见能力缺失时的降级路径——未知编解码器不透明或缺失密钥不透明。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CompressionDictionary|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one individual per (id, version) pair carrying exactly one gmeow:dictionaryId, one gmeow:dictionaryVersion, one gmeow:dictionaryStrategy, one gmeow:dictionaryTargetLength, and one gmeow:trainsOverCorpus; the build emits the matching gmeow:CompressionDictionaryRealization and links it back with gmeow:realizesDictionary."
+msgstr "为每个（标识，版本）对创建一个个体，恰好带有一个 gmeow:dictionaryId、一个 gmeow:dictionaryVersion、一个 gmeow:dictionaryStrategy、一个 gmeow:dictionaryTargetLength 和一个 gmeow:trainsOverCorpus；构建会发出相应的 gmeow:CompressionDictionaryRealization，并用 gmeow:realizesDictionary 反向链接它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CompressionDictionaryRealization|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read it from graph/medium-registry; follow gmeow:realizesDictionary back to the authored gmeow:CompressionDictionary and compare gmeow:dictionaryVersion — a realization whose version its definition no longer declares is an orphaned emission (gmeow:MediumDictionaryRegression)."
+msgstr "从 graph/medium-registry 读取它；沿 gmeow:realizesDictionary 回到已编写的 gmeow:CompressionDictionary 并比较 gmeow:dictionaryVersion——其版本已不再被定义声明的实现是孤立的发出（gmeow:MediumDictionaryRegression）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DictionaryCorpus|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one corpus per dictionary and give it at least one selector; a dictionary points at it with gmeow:trainsOverCorpus, and the trainer resolves the selectors against the carrier at build time."
+msgstr "为每个字典创建一个语料，并给它至少一个选择器；字典用 gmeow:trainsOverCorpus 指向它，训练器在构建时对照载体解析这些选择器。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CorpusTrainingSplit|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare exactly one individual carrying one gmeow:splitHeldOutStride and one gmeow:splitHeldOutOffset; the trainer applies it once to the union of a corpus's gmeow:corpusSelectsBlobRep resolutions, and the resulting held-out cardinality is recorded beside every dictionary-effect reading."
+msgstr "恰好声明一个个体，带有一个 gmeow:splitHeldOutStride 和一个 gmeow:splitHeldOutOffset；训练器对语料的 gmeow:corpusSelectsBlobRep 解析结果的并集应用它一次，所得被留出的基数记录在每个字典效果读数旁。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DictionaryStrategy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference a seeded strategy individual from a gmeow:CompressionDictionary through gmeow:dictionaryStrategy (intent) and from its gmeow:CompressionDictionaryRealization through gmeow:measuredDictionaryStrategy (measurement)."
+msgstr "通过 gmeow:dictionaryStrategy（意图）从 gmeow:CompressionDictionary 引用预置的策略个体，并通过 gmeow:measuredDictionaryStrategy（测量）从其 gmeow:CompressionDictionaryRealization 引用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumDictionaryEffectMeasurement|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read it from graph/medium-measurement (or from its committed projection generated/medium/dictionary-effect.ttl); follow gmeow:measuresDictionary back to the authored gmeow:CompressionDictionary, read gmeow:measurementPopulation to learn which body of bytes was priced, and re-derive the bounded gain fraction from the recorded counts rather than trusting the reported quantity."
+msgstr "从 graph/medium-measurement（或其已提交投影 generated/medium/dictionary-effect.ttl）读取它；沿 gmeow:measuresDictionary 回到已编写的 gmeow:CompressionDictionary，读取 gmeow:measurementPopulation 以了解为哪个字节总体定价，并从所记录的计数重新推导有界增益分数，而不是信任所报告的数量。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumMeasurementPopulation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference exactly one seeded population individual from every gmeow:MediumDictionaryEffectMeasurement through gmeow:measurementPopulation."
+msgstr "通过 gmeow:measurementPopulation 从每个 gmeow:MediumDictionaryEffectMeasurement 恰好引用一个预置的总体个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DigestStratum|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the stratum on the envelope with gmeow:envelopeDigestStratum and put the digest of exactly that stratum in gmeow:strataDigest; keep gmeow:contentDigest carrying the frame's own in-band identity unchanged beside it."
+msgstr "用 gmeow:envelopeDigestStratum 在信封上指名该层，并把恰好该层的摘要放入 gmeow:strataDigest；保持 gmeow:contentDigest（携带帧自身的带内标识）原样位于其旁。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Medium|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint a medium individual typed gmeow:Medium AND its specialization (gmeow:ZstdDictMedium for a zstd medium) — the registry is read closed-world, so a medium that declares only the specialization is not a DECLARED gmeow:Medium for the assignments that must resolve to one — carrying exactly one gmeow:mediumCodec, one gmeow:mediumSourceKind, and one gmeow:mediumCorrespondence; declare every reader capability it demands with gmeow:requiresReaderCapability, and model a stacked codec chain with gmeow:mediumComposedOf rather than a flattened codec string."
+msgstr "创建类型为 gmeow:Medium 且同时具有其特化类型（zstd 介质为 gmeow:ZstdDictMedium）的介质个体——注册表按封闭世界读取，因此只声明特化类型的介质，对必须解析到它的分配而言，不是已声明的 gmeow:Medium——恰好带有一个 gmeow:mediumCodec、一个 gmeow:mediumSourceKind 和一个 gmeow:mediumCorrespondence；用 gmeow:requiresReaderCapability 声明它所要求的每项读取器能力，并用 gmeow:mediumComposedOf 而不是压平的编解码器字符串来建模堆叠的编解码器链。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumEnvelope|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit one envelope per medium-encoded frame, projecting each field off the frame; set gmeow:envelopeDigestStratum to the stratum the gmeow:strataDigest covers and keep gmeow:contentDigest carrying the frame's own identity, so the stratum digest is an ADDITION to the total witness rather than a replacement."
+msgstr "为每个经介质编码的帧发出一个信封，从帧投影每个字段；把 gmeow:envelopeDigestStratum 设为 gmeow:strataDigest 所覆盖的层，并保持 gmeow:contentDigest 携带帧自身的标识，使层摘要成为对整体见证的补充，而不是替代。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumSourceKind|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference a seeded source-kind individual from a medium via gmeow:mediumSourceKind; a per-rep medium must also declare, through gmeow:mediumDictionary, the dictionary set its reps select from."
+msgstr "通过 gmeow:mediumSourceKind 从介质引用预置的来源种类个体；按表示的介质还必须通过 gmeow:mediumDictionary 声明其各表示据以选择的字典集合。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GtsProducer|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one individual per production source file that calls a mandated-profile authorship door, list that file in gmeow:producerCallSite, and point gmeow:producerMedium at the medium it writes through; adding an authorship call in Rust means adding its row here in the same change."
+msgstr "为每个调用强制轮廓编写入口的生产源文件创建一个个体，把该文件列入 gmeow:producerCallSite，并让 gmeow:producerMedium 指向它所经由写入的介质；在 Rust 中增加编写调用，就意味着要在同一变更中在此增加其对应的行。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PayloadSchema|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one individual per carrier rep, set gmeow:payloadSchemaId to the exact wire label, assign its gmeow:payloadSchemaMedium (and, under a per-rep medium, its gmeow:payloadSchemaDictionary), and reference it from a gmeow:MediumEnvelope through gmeow:envelopeSchema; adding a new archive to the carrier means adding its schema AND its assignment here in the same change."
+msgstr "为每个载体表示创建一个个体，把 gmeow:payloadSchemaId 设为确切的线格式标签，为其分配 gmeow:payloadSchemaMedium（以及在按表示的介质下的 gmeow:payloadSchemaDictionary），并通过 gmeow:envelopeSchema 从 gmeow:MediumEnvelope 引用它；向载体增加新的归档，就意味着要在同一变更中在此同时增加其模式和分配。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ZstdDictMedium|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the medium with one gmeow:mediumCodec from the zstd family, one gmeow:mediumZstdLevel, one gmeow:mediumSourceKind, and — for a per-rep medium — every gmeow:mediumDictionary its reps may select."
+msgstr "创建介质，带有一个 zstd 家族的 gmeow:mediumCodec、一个 gmeow:mediumZstdLevel、一个 gmeow:mediumSourceKind，并且——对按表示的介质——带有其各表示可以选择的每个 gmeow:mediumDictionary。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusExcludesPath|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the exact logical file, or a slash-terminated family, to leave out of a path-prefix selection; the exclusion is applied before the corpus identity is computed."
+msgstr "指名要从路径前缀选择中排除的确切逻辑文件，或以斜杠结尾的族；排除在计算语料标识之前应用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusSelectsBlobRep|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "List each archive rep the corpus draws samples from; the trainer resolves the label against the carrier's blob channel at build time."
+msgstr "列出语料从中取样的每个归档表示；训练器在构建时对照载体的 blob 通道解析该标签。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusSelectsGraph|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "List each carrier named graph the corpus draws samples from; the trainer serializes the graph deterministically before sampling so the training input is reproducible."
+msgstr "列出语料从中取样的每个载体命名图；训练器在取样之前确定性地序列化该图，使训练输入可复现。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusSelectsPathPrefix|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "List each authored-tree or generated-artifact selector the corpus draws samples from, in sorted order. End a directory family in a slash; omit the slash and name the complete logical filename when only one artifact is intended."
+msgstr "按排序顺序列出语料从中取样的每个已编写树或已生成制品选择器。以斜杠结束目录族；当只指一个制品时，省略斜杠并指名完整的逻辑文件名。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusSelectsStageProduct|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the stage whose complete byte-artifact lane is the intended corpus; the dictionary trainer must declare a matching gmeow:dataflowConsumes edge so the product exists when the selector resolves."
+msgstr "指名其完整字节制品通道即为目标语料的阶段；字典训练器必须声明相应的 gmeow:dataflowConsumes 边，使该产物在选择器解析时已存在。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictionaryByteLength|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit it from the medium-registry pass beside gmeow:dictionaryContentDigest; compare it against the definition's gmeow:dictionaryTargetLength to see what the trainer actually returned."
+msgstr "从介质注册表过程中与 gmeow:dictionaryContentDigest 一同发出；把它与定义的 gmeow:dictionaryTargetLength 比较，以看出训练器实际返回了什么。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictionaryId|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert exactly one id per authored dictionary and cite it with its version wherever a frame declares which dictionary it needs."
+msgstr "为每个已编写字典恰好断言一个标识，并在帧声明所需字典之处连同其版本一并引用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictionaryStrategy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the authored dictionary at the intended strategy and the emitted realization at the strategy the trainer actually used."
+msgstr "让已编写的字典指向预期的策略，让已发出的实现指向训练器实际采用的策略。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictionaryTargetLength|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert the requested size on the authored dictionary; the medium-registry pass repeats the targeted size on the realization beside the achieved gmeow:dictionaryByteLength."
+msgstr "在已编写的字典上断言所请求的大小；介质注册表过程会在实现上、与达到的 gmeow:dictionaryByteLength 并列地重复所瞄准的大小。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictionaryVersion|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert one version per definition and repeat it on each realization; the retention constraint compares the two and hard-fails on a dropped version."
+msgstr "每个定义断言一个版本，并在每个实现上重复它；保留约束会比较两者，对被放弃的版本硬性失败。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopeDictionary|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Project the frame's in-band dict_id onto the matching gmeow:CompressionDictionary individual; a decoder resolves it before priming and refuses if it does not resolve."
+msgstr "把帧的带内 dict_id 投影到对应的 gmeow:CompressionDictionary 个体上；解码器在预置之前解析它，若无法解析则拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopeDigestStratum|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it to the stratum the emitter actually digested and keep gmeow:contentDigest carrying the frame's own in-band identity — the stratum digest is an ADDITION to the total witness, never a replacement for it."
+msgstr "把它设为发出器实际取摘要的层，并保持 gmeow:contentDigest 携带帧自身的带内标识——层摘要是对整体见证的补充，绝不是替代。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopeMedium|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Project the medium the emitter selected; readers follow it to gmeow:mediumCorrespondence for the losslessness judgment and to gmeow:requiresReaderCapability for the reader contract."
+msgstr "投影发出器所选的介质；读取器沿它到达 gmeow:mediumCorrespondence 以获得无损判断，并到达 gmeow:requiresReaderCapability 以获得读取契约。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopePayloadFrame|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Anchor the envelope to the frame it was projected from; for an undecodable frame pair it with the existing gmeow:OpaqueFrame / gmeow:opacityReason vocabulary rather than inventing a medium-local opacity record."
+msgstr "把信封锚定到其所投影自的帧；对于不可解码的帧，应与现有的 gmeow:OpaqueFrame / gmeow:opacityReason 词汇配对，而不是发明介质本地的不透明记录。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopeSchema|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Resolve the frame's rep label against gmeow:payloadSchemaId and point at the matching individual; the rep-to-medium function is keyed on this value."
+msgstr "对照 gmeow:payloadSchemaId 解析帧的表示标签，并指向相应的个体；表示到介质的函数以该值为键。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumCodec|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point each medium at exactly one catalog codec; read the codec's gmeow:codecClass to anticipate the missing-capability degradation path."
+msgstr "让每个介质恰好指向一个目录中的编解码器；读取该编解码器的 gmeow:codecClass，以预见能力缺失时的降级路径。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumComposedOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "List each component medium of a composite; derive the composite's preservation judgment by composing the components' rather than asserting a fresh one."
+msgstr "列出复合介质的每个组成介质；通过组合各组成部分的判断来推导复合介质的保持判断，而不是断言一个全新的判断。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumCorrespondence|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one logic:Correspondence per medium with named logic:sourceEndpoint / logic:targetEndpoint and an explicit morphism class, morphism kind, and preservation kind, then point the medium at it."
+msgstr "为每个介质创建一个 logic:Correspondence，带有具名的 logic:sourceEndpoint / logic:targetEndpoint 以及明确的态射类、态射种类和保持种类，然后让介质指向它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumDictionary|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "List every dictionary a per-rep medium's schemas may select; leave it empty on a deliberately dictionary-less medium and say so in that medium's definition."
+msgstr "列出按表示的介质的各模式可以选择的每个字典；在有意无字典的介质上让它保持为空，并在该介质的定义中说明这一点。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measuredCorpusDigest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read it off the realization in graph/medium-registry and compare it against the corpus_digest column of bench/medium-baseline.json; equality is what makes the committed evidence a statement about the shipped bytes rather than about a sweep nobody re-ran."
+msgstr "从 graph/medium-registry 中的实现读取它，并与 bench/medium-baseline.json 的 corpus_digest 列比较；二者相等，才使已提交的证据成为关于已发布字节的陈述，而不是关于一次无人重新运行的扫描。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceCorpusDigest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read it off the realization in graph/medium-registry beside gmeow:measuredCorpusDigest; when the two differ, the committed numbers describe another corpus and the dictionary was trained at its declared point without current evidence."
+msgstr "从 graph/medium-registry 中的实现与 gmeow:measuredCorpusDigest 并列读取它；当二者不同时，已提交的数字描述的是另一个语料，而字典是在其声明点、没有最新证据的情况下训练的。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceCorpusStale|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read it off the realization in graph/medium-registry; when it is true, re-run `make maint-medium-sweep` to measure the current corpus before a release."
+msgstr "从 graph/medium-registry 中的实现读取它；当它为真时，在发布之前重新运行 `make maint-medium-sweep` 以测量当前语料。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measuredCorpusSampleCount|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read it off the realization in graph/medium-registry beside the content digest; carry it into any reading of gmeow:MediumDictionaryEffectMeasurement for the same dictionary."
+msgstr "从 graph/medium-registry 中的实现与内容摘要并列读取它；把它带入针对同一字典的任何 gmeow:MediumDictionaryEffectMeasurement 读数中。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measuredDictionaryStrategy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read it off the realization in graph/medium-registry and compare it with the authored gmeow:dictionaryStrategy of the definition it gmeow:realizesDictionary; a difference is a reportable finding about the declaration, never a defect in the bytes."
+msgstr "从 graph/medium-registry 中的实现读取它，并与其 gmeow:realizesDictionary 所指定义的已编写 gmeow:dictionaryStrategy 比较；差异是关于声明的可报告发现，绝不是字节的缺陷。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measuredDictionaryTargetLength|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read it off the realization in graph/medium-registry and compare it with the authored gmeow:dictionaryTargetLength; the build trains at the declared target, so a realization whose value differs from the current declaration was trained under an earlier one."
+msgstr "从 graph/medium-registry 中的实现读取它，并与已编写的 gmeow:dictionaryTargetLength 比较；构建按所声明的目标训练，因此其值不同于当前声明的实现，是在更早的声明下训练的。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementBytesOnDisk|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Add it to gmeow:measurementDictionaryInBandBytes and compare the sum against gmeow:measurementBytesOnDiskBaseline; a dictionary earns its place only when the sum is strictly smaller."
+msgstr "把它加到 gmeow:measurementDictionaryInBandBytes 上，并把和与 gmeow:measurementBytesOnDiskBaseline 比较；只有当和严格更小时，字典才配得上其位置。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementBytesOnDiskBaseline|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read it beside gmeow:measurementTwoPartCodeBytes; the dictionary wins iff the two-part code is strictly less."
+msgstr "与 gmeow:measurementTwoPartCodeBytes 并列读取它；当且仅当两部分编码严格更小时，字典获胜。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementCorpusSampleCount|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read it beside gmeow:measurementEvaluatedFrameCount to see the shape of the train/test overlap the reading was taken under."
+msgstr "与 gmeow:measurementEvaluatedFrameCount 并列读取它，以看出读数所处的训练/测试重叠的形态。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementDictionaryInBandBytes|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Count the dictionary's bytes once per in-band \"dct\" occurrence in the measured artifact and add the total to gmeow:measurementBytesOnDisk."
+msgstr "按已测量制品中每出现一次带内“dct”就计一次字典字节，并把总数加到 gmeow:measurementBytesOnDisk 上。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementEvaluatedFrameCount|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read it to learn how many frames a reading covers, and read gmeow:measurementPopulation to learn which ones."
+msgstr "读取它以了解读数涵盖多少帧，并读取 gmeow:measurementPopulation 以了解是哪些帧。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementPopulation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point every gmeow:MediumDictionaryEffectMeasurement at exactly one seeded population individual, and group readings by it before comparing."
+msgstr "让每个 gmeow:MediumDictionaryEffectMeasurement 恰好指向一个预置的总体个体，并在比较之前按它对读数分组。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measurementTwoPartCodeBytes|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Compare it against gmeow:measurementBytesOnDiskBaseline; strictly smaller means the dictionary pays for itself on that population."
+msgstr "把它与 gmeow:measurementBytesOnDiskBaseline 比较；严格更小意味着字典在该总体上物有所值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/measuresDictionary|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point every gmeow:MediumDictionaryEffectMeasurement at the authored dictionary it prices; it is the same individual gmeow:observedFeature carries, spelled with a domain-specific name so a medium-axis consumer finds it without walking the generic observation role."
+msgstr "让每个 gmeow:MediumDictionaryEffectMeasurement 指向它所定价的已编写字典；它与 gmeow:observedFeature 所携带的是同一个体，只是用领域专用的名称拼写，使介质轴的消费者无需遍历通用的观测角色即可找到它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/producerCallSite|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "List the repo-relative path of each production file whose authorship calls this producer governs, exactly as the census spells it (slash-separated, from the repository root)."
+msgstr "列出本生产者所管辖编写调用的每个生产文件的相对仓库路径，与普查的拼写完全一致（以斜杠分隔，自仓库根起）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/producerMedium|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point each producer at exactly one declared medium; the audit branch follows from that medium's gmeow:mediumSourceKind."
+msgstr "让每个生产者恰好指向一个已声明的介质；审计分支由该介质的 gmeow:mediumSourceKind 决定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumSourceKind|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point each medium at exactly one seeded source-kind individual; a per-rep medium must also declare its gmeow:mediumDictionary set."
+msgstr "让每个介质恰好指向一个预置的来源种类个体；按表示的介质还必须声明其 gmeow:mediumDictionary 集合。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumZstdLevel|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert exactly one level per zstd medium; a producer reads it from the medium rather than holding its own default."
+msgstr "每个 zstd 介质恰好断言一个级别；生产者从介质读取它，而不是持有自己的默认值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaId|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it to the emitter's representation constant verbatim; the registry-agreement test enumerates the carrier's constants against these literals."
+msgstr "把它设为发出器的表示常量，原样不动；注册表一致性测试把载体的常量与这些字面量对照枚举。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaDictionary|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert it beside gmeow:payloadSchemaMedium on every schema whose assigned medium declares a dictionary set; the medium pass reads the pair as the rep-to-medium assignment and projects it onto each emitted frame's gmeow:MediumEnvelope."
+msgstr "在其所分配介质声明字典集合的每个模式上，与 gmeow:payloadSchemaMedium 并列断言它；介质过程把这一对读作表示到介质的分配，并把它投影到每个已发出帧的 gmeow:MediumEnvelope 上。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaMedium|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert exactly one medium per registered schema in the same change that mints the schema; the medium pass reads it (with gmeow:payloadSchemaDictionary) as the whole rep-to-medium assignment and projects it onto every emitted frame's envelope."
+msgstr "在新建模式的同一变更中，为每个已注册模式恰好断言一个介质；介质过程把它（连同 gmeow:payloadSchemaDictionary）读作完整的表示到介质的分配，并把它投影到每个已发出帧的信封上。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/realizesDictionary|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit it from the medium-registry pass alongside the measured fields; the retention constraint follows it back to compare versions."
+msgstr "从介质注册表过程中与实测字段一同发出；保留约束沿它回溯以比较版本。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requiresReaderCapability|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "List every non-baseline capability the medium demands, in sorted order; a consumer intersects the list with its own capabilities before decoding."
+msgstr "按排序顺序列出介质所要求的每项非基础能力；消费者在解码之前把该列表与自身的能力求交。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/splitHeldOutOffset|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare it once beside gmeow:splitHeldOutStride; the pair is the whole rule, and a reader who can print a corpus's member digests can reproduce either side of the partition."
+msgstr "在 gmeow:splitHeldOutStride 旁声明一次；这一对就是完整的规则，能够打印语料成员摘要的读者可以复现划分的任一侧。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/splitHeldOutStride|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare it once on the single gmeow:CorpusTrainingSplit individual; every archive-backed corpus is resolved under it, and the resulting held-out cardinality is recorded per dictionary in bench/medium-baseline.json."
+msgstr "在唯一的 gmeow:CorpusTrainingSplit 个体上声明一次；每个以归档为后盾的语料都在它之下解析，所得被留出的基数按字典记录在 bench/medium-baseline.json 中。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/strataDigest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Compute it over exactly the named stratum in the first emission pass and write it in the second; keep gmeow:contentDigest beside it carrying the frame's own in-band digest."
+msgstr "在第一轮发出中恰好对所指名的层计算它，并在第二轮写入；把 gmeow:contentDigest 保留在旁，携带帧自身的带内摘要。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/trainsOverCorpus|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point each dictionary at exactly one corpus and put every selector on that corpus; the trainer resolves the selectors against the carrier at build time."
+msgstr "让每个字典恰好指向一个语料，并把每个选择器都放在该语料上；训练器在构建时对照载体解析这些选择器。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/zstdDictionaryId|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit it from the medium-registry pass; a decoder reading a frame's Dictionary_ID resolves it here to reach the authored definition and its corpus."
+msgstr "从介质注册表过程中发出；读取帧的 Dictionary_ID 的解码器在此解析它，以到达已编写的定义及其语料。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GtsConformanceFailure|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Subclass it for each named transport failure and point the raising logic:Constraint at the subclass with gmeow:enforcesFailureClass, so a query moves from gate to failure and back."
+msgstr "为每个具名的传输失败派生一个子类，并用 gmeow:enforcesFailureClass 让引发它的 logic:Constraint 指向该子类，使查询可以从闸门到失败、再从失败回到闸门。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumCorpusDrift|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Raised by logic:MediumCorpusIdentityAgreementConstraint on every build, and by a release build's re-derivation of every resolved corpus's digest; resolve it by re-running `make maint-medium-sweep` over the moved corpus, never by relaxing the comparison."
+msgstr "由 logic:MediumCorpusIdentityAgreementConstraint 在每次构建中引发，并由发布构建对每个已解析语料摘要的重新推导引发；通过对已移动的语料重新运行 `make maint-medium-sweep` 来解决，绝不通过放宽比较。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumDictionaryRegression|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Raised by logic:MediumDictionaryRetentionConstraint; resolve it by restoring the dropped gmeow:dictionaryVersion to its authored definition, never by suppressing the check."
+msgstr "由 logic:MediumDictionaryRetentionConstraint 引发；通过把被放弃的 gmeow:dictionaryVersion 恢复到其已编写定义来解决，绝不通过压制检查。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumDigestMismatch|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Raise it before priming whenever a carried digest disagrees with the bytes at hand; pair it with the frame's gmeow:OpaqueFrame record when the region is surfaced rather than rejected wholesale."
+msgstr "每当携带的摘要与手头的字节不一致时，在预置之前引发它；当该区域被呈现而不是整体拒绝时，将其与该帧的 gmeow:OpaqueFrame 记录配对。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumOpaqueFrame|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Surface the region as a gmeow:OpaqueFrame carrying gmeow:opacityUnknownCodec and type it with this class so the medium-axis cause is queryable; compare the reader's capabilities against gmeow:requiresReaderCapability to report exactly which one is missing."
+msgstr "把该区域呈现为携带 gmeow:opacityUnknownCodec 的 gmeow:OpaqueFrame，并以本类为其定型，使介质轴上的原因可查询；把读取器的能力与 gmeow:requiresReaderCapability 比较，以准确报告缺少的是哪一项。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumUndeclaredDictionary|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Raised by the derived gmeow:MediumEnvelope contract shape whenever a field of the eleven-field contract is absent or duplicated; the fix is to emit the declaration, never to decode without it."
+msgstr "每当十一字段契约中的某个字段缺失或重复时，由派生的 gmeow:MediumEnvelope 契约形状引发；修复方法是发出该声明，绝不是在没有它的情况下解码。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumUnpinnedStoreDictionary|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Raised by the consumer engine when it resolves a store's medium out of the loaded bundle's in-band \"dct\" map and the id is absent; the fix is to regenerate the bundle so it ships the dictionary, never to open the store unprimed."
+msgstr "当消费者引擎从已加载包的带内“dct”表解析存储的介质而该标识缺失时引发；修复方法是重新生成包，使其发布该字典，绝不是不经预置就打开存储。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumUnknownDictionary|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Raised by logic:MediumDictionaryResolutionConstraint; a reader raises it before priming and refuses the frame, optionally surfacing it as a gmeow:OpaqueFrame so the gap is described rather than dropped."
+msgstr "由 logic:MediumDictionaryResolutionConstraint 引发；读取器在预置之前引发它并拒绝该帧，也可将其呈现为 gmeow:OpaqueFrame，使缺口得到描述而不是被丢弃。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumUnknownSchema|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Raise it whenever a rep label has no gmeow:payloadSchemaId match; the fix is to mint the schema individual in the same change that adds the archive."
+msgstr "每当表示标签没有任何 gmeow:payloadSchemaId 匹配时引发它；修复方法是在增加归档的同一变更中创建该模式个体。"
