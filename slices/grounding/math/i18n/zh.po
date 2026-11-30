@@ -25766,3 +25766,15 @@ msgstr "它是从过程到计划的边，有别于 math:analysisPlanVersion（�
 msgctxt "https://blackcatinformatics.ca/math/CalibrationSenseConflation|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The calibration-sense conflation finding, distinct from math:UnanchoredDiagnostic (a diagnostic with no fit or method) and from a well-formed math:CalibrationDiagnostic."
 msgstr "这是校准含义混淆的诊断结果，有别于 math:UnanchoredDiagnostic（没有拟合或方法的诊断）和良构的 math:CalibrationDiagnostic。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/math|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Mathematics"
+msgstr "GMEOW 数学"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/math|http://www.w3.org/2000/01/rdf-schema#comment"
+msgid "Grounding vocabulary for GMEOW Mathematics. The math: namespace <https://blackcatinformatics.ca/math/> is the grounding surface for mathematical references, expression ASTs, category-theoretic objects, number systems and exactness, arithmetic, sets, relations, functions, quantities, and dimensions. It is a peer of logic: and lang:: mathematical expressions lower explicitly into logic: and render through lang:, while the preservation-polarity vocabulary is reused verbatim from the logic: loss ledger rather than re-minted."
+msgstr "GMEOW 数学的接地词汇表。math: 命名空间 <https://blackcatinformatics.ca/math/> 是数学引用、表达式语法树、范畴论对象、数系与精确性、算术、集合、关系、函数、量与量纲的接地表层。它与 logic: 和 lang: 平级：数学表达式显式地降到 logic: 并通过 lang: 呈现，而保持极性词汇则原样重用 logic: 的损失账簿，而不是重新创建。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/math|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Mathematics module — home of the math: grounding vocabulary. A mathematical concept has local identity distinct from symbols, notations, renderings, and external identifiers; a computable expression is a typed AST with strict zero-based contiguous argument slots; category-theoretic categories, morphisms, functors, and natural transformations are first-class referents. Exactness is explicit: a number declares the system it lives in, an exact value and an approximation are distinct, and a named constant is an exact individual rather than a decimal literal. Dimensioned quantity authority and its numeric value property live here. The typed conformance-failure vocabulary makes every well-formedness violation a queryable object."
+msgstr "GMEOW 数学模块——math: 接地词汇的所在地。数学概念具有区别于符号、记法、呈现和外部标识符的本地标识；可计算表达式是带类型的语法树，其参数槽位严格连续且从零开始编号；范畴论中的范畴、态射、函子与自然变换是一等指称对象。精确性是显式的：数声明其所属的系统，精确值与近似值彼此不同，具名常量是精确个体而不是十进制字面量。带量纲量的权威及其数值属性位于此处。有类型的一致性失败词汇使每一次良构性违反都成为可查询的对象。"
