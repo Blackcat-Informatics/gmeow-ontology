@@ -16,19 +16,13 @@ use std::io::Write as _;
 use std::path::Path;
 use std::sync::Arc;
 
-use gmeow_action_cache::{
-    ActionContext, ActionInput, ActionStore, ProducerIdentity, STORE_FORMAT_VERSION, StoreLimits,
-};
+use gmeow_action_cache::{ActionInput, ActionStore, FileKind, STORE_FORMAT_VERSION, StoreLimits};
 use purrdf_lex::json::{self, record::ToJson as _};
-use serde::{Deserialize, Serialize};
 use sha2::{Digest as _, Sha256};
 
-use crate::cache::{
-    BUILD_FEATURES, BUILD_FINGERPRINT, BUILD_PROFILE, BUILD_TARGET, FixtureOutcome, PipelineCache,
-    StageReceipt, TOOLCHAIN_FINGERPRINT, stage_key,
-};
+use crate::cache::{BUILD_FINGERPRINT, FixtureOutcome, PipelineCache, StageReceipt, stage_key};
 use crate::loader::bind;
-use crate::node::{CachePolicy, StageProduct, StageStability};
+use crate::node::{CachePolicy, StageStability};
 use crate::registry::default_registry;
 use crate::run::full_spec;
 use crate::scheduler::{
@@ -37,7 +31,6 @@ use crate::scheduler::{
 
 const STAGE_FIXTURE_MANIFEST_SCHEMA_VERSION: u32 =
     gmeow_action_cache::selection::MANIFEST_SCHEMA_VERSION;
-const SETTLED_SOURCE_LOAD_WITNESS_CODEC: &str = "json:settled-source-load-witness:v1";
 
 /// Producer-written selector for the exact pipeline actions admitted to tests.
 pub const STAGE_FIXTURE_MANIFEST_RELATIVE_PATH: &str =
@@ -47,6 +40,10 @@ pub const STAGE_FIXTURE_MANIFEST_RELATIVE_PATH: &str =
 /// The explicit fixture producer must revalidate this candidate against current inputs.
 pub const STAGE_FIXTURE_CANDIDATE_RELATIVE_PATH: &str =
     ".cache/gmeow-sync/stage-fixture-candidate-v2.json";
+
+/// Independent selector for authenticated compiler-owned module projections.
+pub const COMPILER_OWNER_MANIFEST_RELATIVE_PATH: &str =
+    ".cache/gmeow-sync/compiler-owner-fixture-manifest-v2.json";
 
 /// Runner-supplied path to the immutable stage-fixture selector.
 pub const STAGE_FIXTURE_MANIFEST_PATH_ENV: &str = gmeow_action_cache::selection::MANIFEST_PATH_ENV;
@@ -96,6 +93,13 @@ pub const AUTHENTICATED_TEST_STAGE_IDS: &[&str] = &[
 ];
 
 const WASM_CODEBOOK_STAGE_IDS: &[&str] = &[crate::stages::mappings::native_codebook::STAGE_ID];
+const COMPILER_OWNER_STAGE_IDS: &[&str] = &["stage-compile-logic"];
+const COMPILER_OWNER_CLOSURE: &[&str] = &["stage-parse-sources", "stage-compile-logic"];
+const DOCS_CATALOG_STAGE_IDS: &[&str] = &["stage-constraint-catalog", "stage-term-manifest"];
+const DOCS_CATALOG_PATHS: [&str; 2] = [
+    crate::stages::constraint_catalog::CONSTRAINT_CATALOG_RDF_PATH,
+    crate::stages::term_manifest::TERM_MANIFEST_RDF_PATH,
+];
 const WASM_CODEBOOK_CLOSURE: &[&str] = &[
     "stage-parse-sources",
     crate::stages::mappings::native_codebook::STAGE_ID,
@@ -123,23 +127,6 @@ struct StageFixtureManifest {
     /// downstream action contexts without hydrating their carriers on a warm run.
     closure_receipts: BTreeMap<String, StageReceipt>,
     stages: BTreeMap<String, StageReceipt>,
-}
-
-/// Authenticated identity of the scheduler's one deterministic mid-DAG carrier trim.
-///
-/// `stage-source-load` is persisted with its diagnostics span table because the early
-/// validation consumers require it. After their last declared level, the scheduler
-/// removes that transient blob before `stage-snapshot` consumes the product. The cache
-/// receipt therefore authenticates the pre-trim digest, while snapshot's action context
-/// correctly names the post-trim digest. This tiny derived action witnesses that exact
-/// transition without hydrating the multi-gigabyte RDF carrier on every warm admission.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-struct SettledSourceLoadWitness {
-    schema_version: u32,
-    source_action_key: String,
-    source_receipt_digest: String,
-    source_product_digest: String,
-    settled_product_digest: String,
 }
 
 /// A warm producer admission proved from current raw inputs and exact cached receipts.
@@ -176,124 +163,7 @@ fn warm_manifest_miss(reason: impl std::fmt::Display) -> Option<ReusedStageFixtu
 }
 
 fn action_cache_error(error: gmeow_action_cache::ActionCacheError) -> gmeow_errors::Diag {
-    fixture_manifest_error(format!("lifecycle witness action cache: {error}"))
-}
-
-fn settled_source_load_context(source: &StageReceipt) -> ActionContext {
-    let mut implementation = ProducerIdentity::new(BUILD_FINGERPRINT);
-    implementation.toolchain = Some(TOOLCHAIN_FINGERPRINT.to_string());
-    implementation.target = Some(BUILD_TARGET.to_string());
-    implementation.profile = Some(BUILD_PROFILE.to_string());
-    implementation.features = BUILD_FEATURES
-        .split(',')
-        .filter(|feature| !feature.is_empty())
-        .map(str::to_owned)
-        .collect();
-    ActionContext::new(
-        "pipeline-lifecycle",
-        "stage-source-load:settled",
-        implementation,
-        SETTLED_SOURCE_LOAD_WITNESS_CODEC,
-        vec![ActionInput::Upstream {
-            producer: source.context.stage_id.clone(),
-            entity: Some(crate::stages::carrier::REP_SPAN_TABLE.to_string()),
-            receipt_digest: Some(source.digest()),
-            product_digest: source.product_digest.clone(),
-        }],
-    )
-    .with_dimension("transition", "strip-after-last-span-consumer")
-}
-
-fn validate_settled_source_load_witness(
-    source: &StageReceipt,
-    common_product_digest: &str,
-    witness: &SettledSourceLoadWitness,
-    bytes: &[u8],
-) -> Result<String, gmeow_errors::Diag> {
-    let expected_bytes = serde_json::to_vec(witness)
-        .map_err(|error| fixture_manifest_error(format!("encode lifecycle witness: {error}")))?;
-    if witness.schema_version != 1
-        || witness.source_action_key != source.action_key
-        || witness.source_receipt_digest != source.digest()
-        || witness.source_product_digest != source.product_digest
-        || witness.settled_product_digest != common_product_digest
-        || expected_bytes != bytes
-    {
-        return Err(fixture_manifest_error(
-            "settled source-load witness does not match its authenticated source receipt",
-        ));
-    }
-    Ok(witness.settled_product_digest.clone())
-}
-
-/// Resolve or produce the tiny authenticated witness for source-load's post-span
-/// identity. A witness miss hydrates ONLY the already-produced source-load cache entry,
-/// applies the scheduler's deterministic trim, and publishes the resulting digest. It
-/// never executes a stage or reads/rebuilds the authored corpus.
-fn settled_source_load_digest(
-    root: &Path,
-    cache: &PipelineCache,
-    source: &StageReceipt,
-) -> Result<String, gmeow_errors::Diag> {
-    let context = settled_source_load_context(source);
-    let store_root = ActionStore::default_root(root);
-    let read_store = ActionStore::open_existing_read_only(
-        &store_root,
-        STORE_FORMAT_VERSION,
-        StoreLimits::default(),
-    )
-    .map_err(action_cache_error)?;
-    if let Some(entry) = read_store
-        .get::<SettledSourceLoadWitness>(&context)
-        .map_err(action_cache_error)?
-    {
-        return validate_settled_source_load_witness(
-            source,
-            &entry.receipt.product_digest,
-            &entry.receipt.payload,
-            &entry.bytes,
-        );
-    }
-    drop(read_store);
-
-    let hit = cache.get(&source.context)?.ok_or_else(|| {
-        fixture_manifest_error("source-load cache entry vanished during admission")
-    })?;
-    if hit.receipt != *source {
-        return Err(gmeow_errors::Diag::of_kind(crate::error::CacheMismatch {
-            expected: source.digest(),
-            actual: hit.receipt.digest(),
-        }));
-    }
-    let stripped = crate::bundle::strip_rep_blob(
-        hit.product.raw_bundle(),
-        crate::stages::carrier::REP_SPAN_TABLE,
-    )?;
-    let settled = StageProduct::from_bundle(hit.product.stage_id.clone(), Arc::new(stripped))?;
-    let witness = SettledSourceLoadWitness {
-        schema_version: 1,
-        source_action_key: source.action_key.clone(),
-        source_receipt_digest: source.digest(),
-        source_product_digest: source.product_digest.clone(),
-        settled_product_digest: settled.digest.clone(),
-    };
-    let bytes = serde_json::to_vec(&witness)
-        .map_err(|error| fixture_manifest_error(format!("encode lifecycle witness: {error}")))?;
-    let write_store = ActionStore::open_existing_writable(
-        &store_root,
-        STORE_FORMAT_VERSION,
-        StoreLimits::default(),
-    )
-    .map_err(action_cache_error)?;
-    let receipt = write_store
-        .publish(
-            &context,
-            witness.settled_product_digest.clone(),
-            witness.clone(),
-            &bytes,
-        )
-        .map_err(action_cache_error)?;
-    validate_settled_source_load_witness(source, &receipt.product_digest, &receipt.payload, &bytes)
+    fixture_manifest_error(format!("fixture action cache: {error}"))
 }
 
 fn sha256(bytes: &[u8]) -> String {
@@ -305,6 +175,38 @@ fn validate_stage_fixture_manifest(
     manifest: &StageFixtureManifest,
 ) -> Result<(), gmeow_errors::Diag> {
     validate_stage_fixture_selection(manifest, AUTHENTICATED_TEST_STAGE_IDS)
+}
+
+fn validate_compiler_owner_closure(actual: &BTreeSet<String>) -> gmeow_errors::Result<()> {
+    let expected: BTreeSet<String> = COMPILER_OWNER_CLOSURE
+        .iter()
+        .map(|id| (*id).to_owned())
+        .collect();
+    if actual != &expected {
+        return Err(fixture_manifest_error(format!(
+            "compiler owner dependency closure mismatch: expected={expected:?} actual={actual:?}"
+        )));
+    }
+    Ok(())
+}
+
+fn validate_compiler_owner_manifest(manifest: &StageFixtureManifest) -> gmeow_errors::Result<()> {
+    validate_stage_fixture_selection(manifest, COMPILER_OWNER_STAGE_IDS)?;
+    validate_compiler_owner_closure(&manifest.closure_receipts.keys().cloned().collect())
+}
+
+/// Common readers admit only the complete prefix or the exact compiler-owner scope.
+fn validate_consumer_manifest(manifest: &StageFixtureManifest) -> gmeow_errors::Result<()> {
+    if manifest
+        .stages
+        .keys()
+        .map(String::as_str)
+        .eq(COMPILER_OWNER_STAGE_IDS.iter().copied())
+    {
+        validate_compiler_owner_manifest(manifest)
+    } else {
+        validate_stage_fixture_manifest(manifest)
+    }
 }
 
 /// Refuse missing or additional bootstrap actions beyond the parser and native encoder.
@@ -607,6 +509,270 @@ pub fn prepare_wasm_codebook_fixtures(
     Ok((selection, codebook))
 }
 
+/// Produce only the authored parser/compiler closure and its mandatory module fixtures.
+/// The caller atomically publishes this selection separately from the full prefix.
+///
+/// # Errors
+/// Refuses closure drift, missing output or invalid production receipts.
+pub fn prepare_compiler_owner_fixtures(
+    root: &Path,
+    jobs: usize,
+) -> gmeow_errors::Result<json::Value> {
+    validate_compiler_owner_closure(
+        &bound_selected_fixture_closure(COMPILER_OWNER_STAGE_IDS)?.required,
+    )?;
+    let run = prime_stage_fixtures(root, jobs, COMPILER_OWNER_STAGE_IDS)?;
+    let manifest = selected_fixture_manifest(&run.stage_receipts, COMPILER_OWNER_STAGE_IDS)?;
+    drop(run);
+    validate_compiler_owner_manifest(&manifest)?;
+    verify_compiler_owner_artifact(root, &manifest)?;
+    Ok(manifest.to_json())
+}
+
+/// Exact catalog inputs for the standalone documentation fixture producer.
+pub struct DocsCatalogFixtures {
+    pub selection: json::Value,
+    pub constraint_catalog: Vec<u8>,
+    pub term_manifest: Vec<u8>,
+    pub inputs: Vec<ActionInput>,
+}
+
+/// Produce the documentation catalogs through their declared prerequisite closure.
+/// Release the run carriers before opening the two selected artifacts read-only.
+///
+/// # Errors
+/// Refuses missing or invalid stage receipts and catalog artifacts.
+pub fn prepare_docs_catalog_fixtures(
+    root: &Path,
+    jobs: usize,
+) -> gmeow_errors::Result<DocsCatalogFixtures> {
+    let run = prime_stage_fixtures(root, jobs, DOCS_CATALOG_STAGE_IDS)?;
+    let manifest = selected_fixture_manifest(&run.stage_receipts, DOCS_CATALOG_STAGE_IDS)?;
+    drop(run);
+    let cache = PipelineCache::open_existing_default_read_only(root)?;
+    let mut inputs = Vec::new();
+    let mut read = |stage: &str, path: &str| -> gmeow_errors::Result<Vec<u8>> {
+        let expected = &manifest.stages[stage];
+        let mut hit = cache
+            .get_artifact(&expected.context, path)?
+            .ok_or_else(|| fixture_miss(stage))?;
+        if hit.receipt != *expected {
+            return Err(gmeow_errors::Diag::of_kind(crate::error::CacheMismatch {
+                cause: None,
+                expected: expected.digest(),
+                actual: hit.receipt.digest(),
+            }));
+        }
+        inputs.extend(catalog_action_inputs(&hit.receipt, path)?);
+        hit.artifacts
+            .remove(path)
+            .ok_or_else(|| fixture_manifest_error(format!("{stage} omitted catalog {path}")))
+    };
+    let constraint_catalog = read(DOCS_CATALOG_STAGE_IDS[0], DOCS_CATALOG_PATHS[0])?;
+    let term_manifest = read(DOCS_CATALOG_STAGE_IDS[1], DOCS_CATALOG_PATHS[1])?;
+    Ok(DocsCatalogFixtures {
+        selection: manifest.to_json(),
+        constraint_catalog,
+        term_manifest,
+        inputs,
+    })
+}
+
+/// Authenticate the isolated docs selector's two catalogs and expose their exact
+/// model action inputs. The verification path reads only existing receipts.
+///
+/// # Errors
+/// Refuses a wrong selector scope, missing artifact commitment or corrupt action.
+pub fn verify_docs_catalog_fixtures(root: &Path) -> gmeow_errors::Result<Vec<ActionInput>> {
+    let manifest: StageFixtureManifest = gmeow_action_cache::selection::load_manifest(root)
+        .map_err(|error| fixture_manifest_error(error.to_string()))?;
+    validate_stage_fixture_selection(&manifest, DOCS_CATALOG_STAGE_IDS)?;
+    let closure = bound_selected_fixture_closure(DOCS_CATALOG_STAGE_IDS)?;
+    verify_current_fixture_closure(root, &manifest, closure, "docs")?;
+    let mut inputs = Vec::new();
+    for (&stage, path) in DOCS_CATALOG_STAGE_IDS.iter().zip(DOCS_CATALOG_PATHS) {
+        inputs.extend(catalog_action_inputs(&manifest.stages[stage], path)?);
+    }
+    Ok(inputs)
+}
+
+fn catalog_action_inputs(
+    receipt: &StageReceipt,
+    path: &str,
+) -> gmeow_errors::Result<[ActionInput; 2]> {
+    let stage = &receipt.context.stage_id;
+    let artifact = receipt
+        .logical_artifacts
+        .iter()
+        .find(|artifact| artifact.identity == path)
+        .ok_or_else(|| fixture_manifest_error(format!("{stage} omitted commitment for {path}")))?;
+    Ok([
+        ActionInput::Upstream {
+            producer: stage.clone(),
+            entity: Some(path.to_owned()),
+            receipt_digest: Some(receipt.digest()),
+            product_digest: receipt.product_digest.clone(),
+        },
+        ActionInput::Raw {
+            logical_path: path.to_owned(),
+            file_kind: FileKind::File,
+            executable: false,
+            digest: artifact.digest.clone(),
+        },
+    ])
+}
+
+/// Compare a current action with its recorded producer identity and persistent bytes.
+/// Recomputed ancestors have receipt-only metadata and no cache payload to inspect.
+#[derive(Debug, PartialEq, Eq)]
+enum FixtureReceiptAdmission {
+    Current,
+    ContextChanged,
+    CacheEntryAbsent,
+}
+
+fn admit_current_fixture_receipt(
+    cache: &PipelineCache,
+    stage: &dyn crate::node::Stage,
+    current: &crate::cache::StageKeyContext,
+    recorded: &StageReceipt,
+) -> gmeow_errors::Result<FixtureReceiptAdmission> {
+    if recorded.schema_version != current.schema_version
+        || recorded.context != *current
+        || recorded.stability != stage.stability().iri()
+        || recorded.cache_disposition != stage.cache_policy().iri()
+    {
+        return Ok(FixtureReceiptAdmission::ContextChanged);
+    }
+    if stage.cache_policy() == CachePolicy::Recompute
+        && (recorded.product_blob_digest.is_some() || recorded.product_blob_bytes != 0)
+    {
+        return Err(fixture_manifest_error(format!(
+            "recomputed {} receipt unexpectedly names a persistent product blob",
+            stage.id()
+        )));
+    }
+    if stage.stability() == StageStability::StablePrefix
+        && stage.cache_policy() == CachePolicy::Persistent
+    {
+        let Some(cached) = cache.inspect_receipt(current)? else {
+            return Ok(FixtureReceiptAdmission::CacheEntryAbsent);
+        };
+        if cached != *recorded {
+            return Err(gmeow_errors::Diag::of_kind(crate::error::CacheMismatch {
+                cause: None,
+                expected: recorded.digest(),
+                actual: cached.digest(),
+            }));
+        }
+    }
+    Ok(FixtureReceiptAdmission::Current)
+}
+
+fn verify_compiler_owner_artifact(
+    root: &Path,
+    manifest: &StageFixtureManifest,
+) -> gmeow_errors::Result<()> {
+    let receipt = manifest
+        .stages
+        .get("stage-compile-logic")
+        .ok_or_else(|| fixture_miss("stage-compile-logic"))?;
+    let path = crate::stages::compile_logic::validation_fixtures::CHANNEL;
+    if !receipt
+        .logical_artifacts
+        .iter()
+        .any(|entity| entity.identity == path)
+    {
+        return Err(fixture_manifest_error(format!(
+            "compiler owner receipt omitted {path}"
+        )));
+    }
+    let cache = PipelineCache::open_existing_default_read_only(root)?;
+    let selected = cache
+        .get_selected_artifacts(&receipt.context, &[path])?
+        .ok_or_else(|| fixture_miss("stage-compile-logic"))?;
+    if selected.receipt != *receipt {
+        return Err(gmeow_errors::Diag::of_kind(crate::error::CacheMismatch {
+            cause: None,
+            expected: receipt.digest(),
+            actual: selected.receipt.digest(),
+        }));
+    }
+    Ok(())
+}
+
+/// Verify the exact selected compiler-owner closure against current authored inputs.
+/// No source parsing, stage execution, lifecycle witness or selector write occurs.
+///
+/// # Errors
+/// Rejects stale contexts, wrong scopes, missing commitments and corrupt products.
+pub fn verify_compiler_owner_fixtures(root: &Path) -> gmeow_errors::Result<()> {
+    let manifest = load_stage_fixture_manifest(root)?;
+    validate_compiler_owner_manifest(&manifest)?;
+    let closure = bound_selected_fixture_closure(COMPILER_OWNER_STAGE_IDS)?;
+    validate_compiler_owner_closure(&closure.required)?;
+    verify_current_fixture_closure(root, &manifest, closure, "compiler-owner")?;
+    verify_compiler_owner_artifact(root, &manifest)
+}
+
+fn verify_current_fixture_closure(
+    root: &Path,
+    manifest: &StageFixtureManifest,
+    closure: BoundFixtureClosure,
+    scope: &str,
+) -> gmeow_errors::Result<()> {
+    let BoundFixtureClosure {
+        graph,
+        stages,
+        required,
+    } = closure;
+    if !manifest.closure_receipts.keys().eq(required.iter()) {
+        return Err(fixture_manifest_error(format!(
+            "{scope} fixture closure differs from the declared targets"
+        )));
+    }
+    let cache = PipelineCache::open_existing_default_read_only(root)?;
+    let mut admitted = BTreeMap::new();
+    let mut raw_input_digests = BTreeMap::new();
+    for id in graph.order().into_iter().filter(|id| required.contains(id)) {
+        let stage = stages
+            .iter()
+            .find(|stage| stage.id() == id)
+            .expect("bound graph contains its closure");
+        let upstream = stage
+            .consumes()
+            .iter()
+            .map(|producer| {
+                admitted
+                    .get(producer)
+                    .cloned()
+                    .map(|receipt| (producer.clone(), receipt))
+                    .ok_or_else(|| {
+                        fixture_manifest_error(format!(
+                            "{scope} fixture closure reached {id} before {producer}"
+                        ))
+                    })
+            })
+            .collect::<gmeow_errors::Result<BTreeMap<_, _>>>()?;
+        let current = action_key_context_from_receipts_cached(
+            stage.as_ref(),
+            root,
+            &upstream,
+            &mut raw_input_digests,
+        )?;
+        let recorded = &manifest.closure_receipts[&id];
+        if admit_current_fixture_receipt(&cache, stage.as_ref(), &current, recorded)?
+            != FixtureReceiptAdmission::Current
+        {
+            return Err(fixture_manifest_error(format!(
+                "{scope} fixture is absent or stale: {id}; run the explicit {scope} producer"
+            )));
+        }
+        admitted.insert(id, recorded.clone());
+    }
+    Ok(())
+}
+
 /// Admit an unchanged producer closure without hydrating or rebuilding any carrier.
 ///
 /// The recorded receipt metadata is only a candidate. This function rebinds the current authored
@@ -693,40 +859,24 @@ pub fn reuse_stage_fixture_candidate(
                     })
             })
             .collect::<Result<BTreeMap<_, _>, _>>()?;
-        let mut current_context = action_key_context_from_receipts_cached(
+        let current_context = action_key_context_from_receipts_cached(
             stage.as_ref(),
             root,
             &upstream,
             &mut raw_input_digests,
         )?;
-        if stage_id == "stage-snapshot" {
-            let source = upstream.get("stage-source-load").ok_or_else(|| {
-                fixture_manifest_error(
-                    "stage-snapshot warm admission has no stage-source-load receipt",
-                )
-            })?;
-            let settled_digest = settled_source_load_digest(root, &cache, source)?;
-            let source_row = current_context
-                .upstream
-                .iter_mut()
-                .find(|row| row.producer == "stage-source-load" && row.entity.is_none())
-                .ok_or_else(|| {
-                    fixture_manifest_error(
-                        "stage-snapshot action context has no whole stage-source-load input",
-                    )
-                })?;
-            source_row.digest = settled_digest;
-            current_context.upstream.sort();
-            current_context.upstream.dedup();
-        }
         let recorded = manifest
             .closure_receipts
             .get(&stage_id)
             .expect("closure set equality proved receipt presence");
-        if recorded.context != current_context
-            || recorded.stability != stage.stability().iri()
-            || recorded.cache_disposition != stage.cache_policy().iri()
-        {
+        let admission =
+            admit_current_fixture_receipt(&cache, stage.as_ref(), &current_context, recorded)?;
+        if admission == FixtureReceiptAdmission::CacheEntryAbsent {
+            return Ok(warm_manifest_miss(format_args!(
+                "stage-cache-entry-absent stage={stage_id}"
+            )));
+        }
+        if admission == FixtureReceiptAdmission::ContextChanged {
             let recorded_upstream = recorded
                 .context
                 .upstream
@@ -764,21 +914,6 @@ pub fn reuse_stage_fixture_candidate(
                 "stage-context-changed stage={stage_id}"
             )));
         }
-        if stage.stability() == StageStability::StablePrefix
-            && stage.cache_policy() == CachePolicy::Persistent
-        {
-            let Some(cached) = cache.inspect_receipt(&current_context)? else {
-                return Ok(warm_manifest_miss(format_args!(
-                    "stage-cache-entry-absent stage={stage_id}"
-                )));
-            };
-            if cached != *recorded {
-                return Err(gmeow_errors::Diag::of_kind(crate::error::CacheMismatch {
-                    expected: recorded.digest(),
-                    actual: cached.digest(),
-                }));
-            }
-        }
         admitted.insert(stage_id, recorded.clone());
     }
 
@@ -798,7 +933,7 @@ pub fn reuse_stage_fixture_candidate(
 fn load_stage_fixture_manifest(root: &Path) -> Result<StageFixtureManifest, gmeow_errors::Diag> {
     let manifest: StageFixtureManifest = gmeow_action_cache::selection::load_manifest(root)
         .map_err(|error| fixture_manifest_error(error.to_string()))?;
-    validate_stage_fixture_manifest(&manifest)?;
+    validate_consumer_manifest(&manifest)?;
     Ok(manifest)
 }
 
@@ -832,6 +967,7 @@ pub fn stage_fixture(
         .ok_or_else(|| fixture_miss(stage_id))?;
     if hit.receipt != expected_receipt {
         return Err(gmeow_errors::Diag::of_kind(crate::error::CacheMismatch {
+            cause: None,
             expected: expected_receipt.digest(),
             actual: hit.receipt.digest(),
         }));
@@ -850,7 +986,9 @@ pub fn stage_fixture(
 ///
 /// This API exists only for the explicit fixture-producer executable. The complete
 /// target set is scheduled together, so shared dependencies execute or hydrate once
-/// rather than once per requested fixture. Tests must use [`stage_fixture`], whose
+/// rather than once per requested fixture. The scheduler releases intermediate
+/// carriers after their last declared reader. The run result serves published
+/// receipts and committed byte artifacts. Tests must use [`stage_fixture`], whose
 /// miss path is terminal.
 pub fn prime_stage_fixtures(
     root: &Path,
@@ -895,6 +1033,7 @@ pub fn prime_stage_fixtures(
 
     let targets: BTreeSet<String> = stage_ids.iter().map(|stage| (*stage).to_string()).collect();
     let mut context = RunContext::open(root, jobs)?;
+    context.carrier_retention = crate::scheduler::CarrierRetention::DropAfterLastConsumer;
     run_targets(&graph, &bound, &mut context, &targets)
 }
 
@@ -946,6 +1085,7 @@ fn verify_selected_stage_receipts(
             .ok_or_else(|| fixture_miss(stage_id))?;
         if &actual_receipt != expected_receipt {
             return Err(gmeow_errors::Diag::of_kind(crate::error::CacheMismatch {
+                cause: None,
                 expected: expected_receipt.digest(),
                 actual: actual_receipt.digest(),
             }));
@@ -955,8 +1095,9 @@ fn verify_selected_stage_receipts(
     Ok(verified)
 }
 
-/// Compact original-source observations explicitly exported before test processes start.
+/// Compact authenticated stage outputs explicitly exported before test processes start.
 pub const AUTHENTICATED_SOURCE_ARTIFACTS: &[(&str, &str)] = &[
+    ("stage-export-schemas", crate::stages::schemas::LINKML_PATH),
     (
         "stage-conformance",
         crate::stages::conformance::reviewed_translations::CHANNEL,
@@ -1180,6 +1321,7 @@ fn export_selected_source_artifacts(
             .ok_or_else(|| fixture_miss(stage))?;
         if hit.receipt != *expected {
             return Err(gmeow_errors::Diag::of_kind(crate::error::CacheMismatch {
+                cause: None,
                 expected: expected.digest(),
                 actual: hit.receipt.digest(),
             }));
@@ -1367,6 +1509,7 @@ fn selected_artifacts(
     .ok_or_else(|| fixture_miss(stage_id))?;
     if hit.receipt != expected_receipt {
         return Err(gmeow_errors::Diag::of_kind(crate::error::CacheMismatch {
+            cause: None,
             expected: expected_receipt.digest(),
             actual: hit.receipt.digest(),
         }));

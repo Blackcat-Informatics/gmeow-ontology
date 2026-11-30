@@ -12,14 +12,14 @@
 //! algebra, admitted by PurRDF before execution. Only the explicit text-query entry
 //! points parse SPARQL; generated recovery legs have no serialization/parsing boundary.
 //!
-//! A first-class [`RecoveryCaseIr`](gmeow_logic_compile::ir::RecoveryCaseIr) supplies the complete query-class source pattern and its
+//! A first-class [`RecoveryCaseIr`] supplies the complete query-class source pattern and its
 //! ordered source-to-view transform as canonical `logic:Formula`.  The supported execution
 //! fragment is `forall(vars, source -> view)`, where both sides are positive conjunctions of
 //! binary RDF atoms.  The executor deterministically instantiates the source, lowers the
 //! implication to get/put `CONSTRUCT`s, runs both, and returns a countermodel on information
 //! loss.  Recovery evidence is not an independent semantic source: the executor also runs the
 //! correspondence's resolved `get` and `put`
-//! [`LegPath`](gmeow_logic_compile::ir::LegPath) bodies on that same complete seed,
+//! [`LegPath`] bodies on that same complete seed,
 //! requires their endpoint relations to agree under inversion, and requires every variable-bound
 //! endpoint selected by the executable `get` relation to survive in the formula's view.  This
 //! makes the evidence neutral: the same mechanism proves a genuine recovery and refutes either a
@@ -50,14 +50,13 @@ use gmeow_logic_compile::projections::correspondence_gates::{
 };
 use gmeow_logic_compile::projections::paths::lower_leg_path;
 use purrdf::ir::import::DatasetImporter;
+use purrdf::rdfc12::{RDFC_V2_CORPUS_POLICY, canonical_relabel};
 use purrdf::sparql::{
     Child, GraphPattern, NamedNode, NamedNodePattern, NativeSparqlEngine, PreparedQuery,
     QuadPattern, Query, QueryOptions, SparqlParser, TermPattern,
     TriplePattern as SparqlTriplePattern, Variable,
 };
-use purrdf::{
-    RdfDataset, RdfLiteral, RdfQuad, RdfTerm, RdfTriple, SparqlResult, TermValue, canonical_relabel,
-};
+use purrdf::{RdfDataset, RdfLiteral, RdfQuad, RdfTerm, RdfTriple, SparqlResult, TermValue};
 use purrdf_lex::json::record::ToJson as _;
 
 const VIEW_PREDICATE: &str = "https://blackcatinformatics.ca/logic/recovery#view";
@@ -312,11 +311,10 @@ impl CarrierAtoms {
     }
 
     fn canonical(dataset: &RdfDataset, marker: &str) -> gmeow_errors::Result<Self> {
+        // The normalized terms appear in published countermodels.
+        let mut control = purrdf::CanonicalizationControl::new(RDFC_V2_CORPUS_POLICY, None);
         let canonical = if dataset.named_graphs().next().is_none() {
-            canonical_relabel(
-                dataset,
-                &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
-            )
+            canonical_relabel(dataset, &mut control)
         } else {
             // Empty graph declarations are not N-Quads statements. Make their
             // incidence visible to the native canonicalizer, including when a
@@ -335,10 +333,7 @@ impl CarrierAtoms {
                 builder.push_quad(graph, marker_id, marker_id, Some(marker_id))?;
             }
             let augmented = builder.freeze()?;
-            canonical_relabel(
-                &augmented,
-                &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
-            )
+            canonical_relabel(&augmented, &mut control)
         }
         .map_err(|error| {
             gmeow_errors::Diag::from(error).with_context("canonicalize correspondence carrier")

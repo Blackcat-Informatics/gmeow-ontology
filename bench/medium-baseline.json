@@ -3,226 +3,226 @@
   "engine_identity": [
     {
       "name": "purrdf",
-      "version": "4.0.0",
+      "version": "5.0.1",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "a56b729b1d99644bae18fae41a84525844bd82cd0d2a15e9334e9227370266c1"
+      "checksum": "d6adeb5f4c7d5b2afa02d698dda9695d5c5f8c443112a00ae4f42244b0250af3"
     },
     {
       "name": "purrdf-cdt",
-      "version": "4.0.0",
+      "version": "5.0.1",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "d15f642288681d71c89433ae164d76133a02dec4ec96025d59920f2484de64eb"
+      "checksum": "747a883ddfe9826d5fa26d130802c5c71811b23655215aa7885ae118920c766f"
     },
     {
       "name": "purrdf-columnar",
-      "version": "4.0.0",
+      "version": "5.0.1",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "047eb81e6d0721f79e12916ac6f371d9f47a336cf76910539c1e1bc47b922d8f"
+      "checksum": "32d54f1d24126af78cd024542686303a587ace636a6718351c2baaff758c99a7"
     },
     {
       "name": "purrdf-core",
-      "version": "4.0.0",
+      "version": "5.0.1",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "c2300935791cd68dd5f70f4cd6ff583c77dfefb65a0fbfbd6cec20fb55b496da"
+      "checksum": "a397ccb8f029b38c7a1795b1d11b4e73528416e605a70c877efe1443d3374e26"
     },
     {
       "name": "purrdf-datalog",
-      "version": "4.0.0",
+      "version": "5.0.1",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "b5585c878f9ecbbc104fd7dbb963025072bee732965313dac8aacaeb1b8e08b2"
+      "checksum": "6801db6869631f0f183bd6a1bfeebcfdbd428503ea57f5812ca21ec692229a06"
     },
     {
       "name": "purrdf-deflate",
-      "version": "4.0.0",
+      "version": "5.0.1",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "95d6de392562a7f833a854dcd5288d30c99c8f3723ada926b5f46b08e8f3a8ee"
+      "checksum": "e5c1c7345e8fe905aec5e34eda22cc90291a1ed0a62d3d8b971bc89cc0e25a9f"
     },
     {
       "name": "purrdf-ed25519",
-      "version": "4.0.0",
+      "version": "5.0.1",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "22c380d2eefe4eb5f91e1c3b8bada2e7cc8172107382f82aca70f117a262207b"
+      "checksum": "6811605ad6d577e4f13b1e8b5c3c05ec4fbdcdaae0a5f8659200a756ddc86345"
     },
     {
       "name": "purrdf-entail",
-      "version": "4.0.0",
+      "version": "5.0.1",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "8219fcf1f43727863a466ccda912895beff5f86afd39821fea0aee0283012026"
+      "checksum": "5f2bf99633ec97a139ad26b1002bebb035aef06b9483b878a6d4b7e3622995c1"
     },
     {
       "name": "purrdf-events",
-      "version": "4.0.0",
+      "version": "5.0.1",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "3cf9dbf448947c966bd0c8a859a373482c012139aacb76a9df3b1d1f53b8a45b"
+      "checksum": "02077e4604401eadac676e6b529885589f8cbe11920d034e5c49f4d1ab23a2d6"
     },
     {
       "name": "purrdf-geo",
-      "version": "4.0.0",
+      "version": "5.0.1",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "9e1e19aff0d12dd868abcfee3cbcb389fa5d990a7148972846ce500dac7dfa0c"
+      "checksum": "b11a946431e893c73bce842d04420eae80807d2d5bc0cd8b095abc7cd6ac000d"
     },
     {
       "name": "purrdf-geo-kernel",
-      "version": "4.0.0",
+      "version": "5.0.1",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "fd1a6884443d603f7a86e14d94e6242e6c910f6d77ae503fac61a9bf30d426db"
+      "checksum": "79ffc4b81ffa4cfc4eeddefec05c5a893966fd2319bf96e374673dfd276cacc1"
     },
     {
       "name": "purrdf-glob",
-      "version": "4.0.0",
+      "version": "5.0.1",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "c191e2c5de449feb24381484b8d922466f7d67b05d1bf1274575f3c9db507440"
+      "checksum": "7d17aceca3d9147884ff18d3d9b7224ddc5de5ecab5ed1ce238ea0085edde3fe"
     },
     {
       "name": "purrdf-gts",
-      "version": "4.0.0",
+      "version": "5.0.1",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "ba74ac9ed54ee75bb00ceabcce3058cead881b47f9b0c2b1813b7d3f435324ea"
+      "checksum": "ec9de8f2f265117b74d29b38233d7d17a5ef4c09fe4ee649cb579d717b66a607"
     },
     {
       "name": "purrdf-hash",
-      "version": "4.0.0",
+      "version": "5.0.1",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "a3bb9beec719fdbadfd6b81ddc666b48682cada7447a59ad703f6ec529315452"
+      "checksum": "1cbe7e1b1b6ebe3e36de11945079d55a129555fb35127f43bebf0e6d7a881594"
     },
     {
       "name": "purrdf-hnsw",
-      "version": "4.0.0",
+      "version": "5.0.1",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "2b6741c4cbc5b5e415bd1d1322c3fba3d02d23a821c2403e13ab99d552e2f864"
+      "checksum": "9eb416b3f0d7c88003e2bc4b5bcc35bba08a0977f672f4daf9265f258ee5c8d6"
     },
     {
       "name": "purrdf-iri",
-      "version": "4.0.0",
+      "version": "5.0.1",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "f877f2bc24bebdb93ce15c75c4d9f64ae78bf13e742921cc90dbc7e1a1cca7aa"
+      "checksum": "7c0cdb396dcc0c71dcb374a313cc0efbdf9da847c96e14ac9cc12a31387252e4"
     },
     {
       "name": "purrdf-json",
-      "version": "4.0.0",
+      "version": "5.0.1",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "08c6a23f44e5d41bb2d14db71991e1876142b65153acaee1e384e19c5703ec47"
+      "checksum": "a95688250e2038f68cf10e8134c3402e8e91f2d25fa5551bf20b6fe7bd9bdcdb"
     },
     {
       "name": "purrdf-jsonschema",
-      "version": "4.0.0",
+      "version": "5.0.1",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "462fe723108bf70b9333f2e9a7b178456ba15d42fa33316b46d65035e8b441c4"
+      "checksum": "d61b353a7f8dbaa46ca501424e4962f7dd39532aa9c242061887d0a6502f9189"
     },
     {
       "name": "purrdf-lex",
-      "version": "4.0.0",
+      "version": "5.0.1",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "7b9d65f454ffda694b36ecd44947b892480a53251342ef01244f49b0f913dbe0"
+      "checksum": "028953d9bd42808b4afc162c58d8ccb22164b366344bb3553ecd63dcc02d25a1"
     },
     {
       "name": "purrdf-markdown",
-      "version": "4.0.0",
+      "version": "5.0.1",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "0146eb8309df9a8c87051776bc3ab7504fe266fc2952a85ecccc35f9f35bd683"
+      "checksum": "f17544e8691048c96941af88fc0aed8b2390310f9f41e71b58fd3b9d48ed93e2"
     },
     {
       "name": "purrdf-mime",
-      "version": "4.0.0",
+      "version": "5.0.1",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "8b3149191efde2846438ffc9de8c1e634460e3d9c2483b4c8275c04fd051079e"
+      "checksum": "923275f6c4f4562310bd881b5e5897f90da64bccc0b03893b6d6823f51a94298"
     },
     {
       "name": "purrdf-rdf",
-      "version": "4.0.0",
+      "version": "5.0.1",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "249a4d311787b0c83b4194abfb749e398035f9cb1865673ecce310c48a94d01d"
+      "checksum": "adff826372682206b1ee767ed79ad716bd46f3bd86823f4bcf2fd1473bceffba"
     },
     {
       "name": "purrdf-retrieval",
-      "version": "4.0.0",
+      "version": "5.0.1",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "a0529c327696c896c5c118660fb6687b74760c633af7d6e8a108eeec53026f2b"
+      "checksum": "c73705b5faf111d56f2a3a45a8ab2eede89f3513c431f4244b4e7ead3a3245a1"
     },
     {
       "name": "purrdf-shapes",
-      "version": "4.0.0",
+      "version": "5.0.1",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "772f3b994e42ba9d0ceab6805ef8b4478b05d6301c0acfa901c58ecf5ff5056b"
+      "checksum": "7c87fafe944f392bb93e60eb35195d09b68a687f891456b32c739cbd86d4bee8"
     },
     {
       "name": "purrdf-shex",
-      "version": "4.0.0",
+      "version": "5.0.1",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "b6da8e243265d7295346e4b3eefaea08202aa52b86bf758a25b4ede644f01352"
+      "checksum": "b1260d8357efc7320ca5b5333d5bfd56216a26ec05f0de1183ee9da7312f2793"
     },
     {
       "name": "purrdf-slice",
-      "version": "4.0.0",
+      "version": "5.0.1",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "534dd6e8d7d25f7bc343b7c15b523a553874c62374c94b4b20ee4372982e5601"
+      "checksum": "5937a290b47b25775301d4256050105064d7990ff471dbe55b4f4d74523b6121"
     },
     {
       "name": "purrdf-sparql-algebra",
-      "version": "4.0.0",
+      "version": "5.0.1",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "d78f6c02d8ea5e8f661cccf0c75a6ef462592d15a2a6786eb0f69f0e6d00345c"
+      "checksum": "129178b686fe6e866f1220f409d48070f6b5497e1105edf68264c44b289cffd7"
     },
     {
       "name": "purrdf-sparql-eval",
-      "version": "4.0.0",
+      "version": "5.0.1",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "db13cd37679c88cce205f57db10951bf0cc460e2cbd4908dcb7d68f177ccac94"
+      "checksum": "0fe4ecd4a1023b45beb93bb12eb3d27dd86e3df2027da2bf1acae887dff78b83"
     },
     {
       "name": "purrdf-sparql-results",
-      "version": "4.0.0",
+      "version": "5.0.1",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "9a7967cb21b02657be52665cd05b6c64409b4784a6ceec91356b1702475583dc"
+      "checksum": "7886048e6754bd260224ca81d64ecad649a50c9b1982cc1c6b2e4dd76147f865"
     },
     {
       "name": "purrdf-stack",
-      "version": "4.0.0",
+      "version": "5.0.1",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "7fa701647675a5b69268e83002ec8247d0edff7b25d03802487a399476fd5eb9"
+      "checksum": "36798bc41673c8343edeb1d1362e2982f0ef000538ce7222d76db2f19e4020ca"
     },
     {
       "name": "purrdf-text",
-      "version": "4.0.0",
+      "version": "5.0.1",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "7a0ae78339401b564a868eb93ecfb7a8d8ec9b226130c09367259f2ffbbd3e27"
+      "checksum": "68d1ce83fda1cadeaeed000fd25699ae2130c9b388efadf1030e5c6e74388970"
     },
     {
       "name": "purrdf-toml",
-      "version": "4.0.0",
+      "version": "5.0.1",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "ad2613144863e5415c1a4aaefb4a1dd2acaff9cb470fb3b55c3b6d477546b3b6"
+      "checksum": "b6c92724dea2ce845448efdd49ceeb254a0af7960a2bf65d0381ebf5589d1e3c"
     },
     {
       "name": "purrdf-validate",
-      "version": "4.0.0",
+      "version": "5.0.1",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "c98a5c0aa69d324f43ed0b4e2de9e01d333075b46fd8267a5afaffed13541ce8"
+      "checksum": "a59d47c0f207cc94860e77542610486b065d347bed7565016e026d2b0562833d"
     },
     {
       "name": "purrdf-xsd",
-      "version": "4.0.0",
+      "version": "5.0.1",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "8a80102da09c8328099fa82a860eaeb0e6fd7b656d5850e6cd8a6f8755cee33c"
+      "checksum": "0213c81a34f0abc00f6b25b663935a9f26b0e8acc474fc0b5eff068903a343bb"
     },
     {
       "name": "purrdf-yaml",
-      "version": "4.0.0",
+      "version": "5.0.1",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "c3c513655ecf24929343b083800d1052f619b7f9d5ca37689d570f37c10fb046"
+      "checksum": "fb303dca0b8ccf1187c079fe6e833427afe4e60b0db867a5c312d0c25c6a95e0"
     },
     {
       "name": "purrdf-zstd",
-      "version": "4.0.0",
+      "version": "5.0.1",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "40e55f1e9b7f8c991ddc11bb5c0c5ed00184e930b9237d52e9196c7f5ca9d9b6"
+      "checksum": "937513929488b2efa3cb6c88f5a4cd0a645b431bd0fe24c87b8758acb62193b1"
     }
   ],
   "codec_sweep": {
     "mandated_codec": "zstd-rsyncable",
     "mandated_level": 12,
-    "corpus_frame_count": 19,
-    "corpus_bytes": 1713622060,
+    "corpus_frame_count": 22,
+    "corpus_bytes": 1783644133,
     "excluded_reps": [
       "docs-book",
       "docs-print",
@@ -233,42 +233,42 @@
       {
         "codec": "zstd",
         "level": 3,
-        "bytes": 123283668
+        "bytes": 157003967
       },
       {
         "codec": "zstd",
         "level": 9,
-        "bytes": 110404098
+        "bytes": 143761476
       },
       {
         "codec": "zstd",
         "level": 12,
-        "bytes": 108962717
+        "bytes": 142498204
       },
       {
         "codec": "zstd",
         "level": 19,
-        "bytes": 90868865
+        "bytes": 119780625
       },
       {
         "codec": "zstd-rsyncable",
         "level": 3,
-        "bytes": 153851095
+        "bytes": 197540303
       },
       {
         "codec": "zstd-rsyncable",
         "level": 9,
-        "bytes": 145981127
+        "bytes": 190214528
       },
       {
         "codec": "zstd-rsyncable",
         "level": 12,
-        "bytes": 145170893
+        "bytes": 188750077
       },
       {
         "codec": "zstd-rsyncable",
         "level": 19,
-        "bytes": 139066109
+        "bytes": 180918822
       }
     ],
     "mandated_is_argmin": false
@@ -282,87 +282,87 @@
       "winning_strategy": "trained",
       "winning_target_length": 262144,
       "declared_is_argmin": true,
-      "bytes_on_disk": 72833342,
-      "bytes_on_disk_baseline": 80482112,
+      "bytes_on_disk": 71898846,
+      "bytes_on_disk_baseline": 79454248,
       "dictionary_in_band_bytes": 262144,
-      "two_part_code_bytes": 73095486,
-      "dictionary_gain_fraction": "0.091780",
-      "corpus_sample_count": 982,
+      "two_part_code_bytes": 72160990,
+      "dictionary_gain_fraction": "0.091792",
+      "corpus_sample_count": 1010,
       "held_out_sample_count": 18,
-      "corpus_digest": "blake3:d924d8bde9343f6556bb58a01af50d1f73262a9f1075a3ef36ccbf4db16ee262",
+      "corpus_digest": "blake3:c16f02f8f10356d21d3d8522edfef01898f5650a7280c54dcc5f6b77a64854e2",
       "evaluated_frame_count": 7,
       "grid": [
         {
           "strategy": "trained",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 77258226
+          "two_part_code_bytes": 76446327
         },
         {
           "strategy": "trained",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 75347037
+          "two_part_code_bytes": 74460893
         },
         {
           "strategy": "trained",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 73208433
+          "two_part_code_bytes": 72441772
         },
         {
           "strategy": "trained",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 73095486
+          "two_part_code_bytes": 72160990
         },
         {
           "strategy": "raw-content",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 79563920
+          "two_part_code_bytes": 78619196
         },
         {
           "strategy": "raw-content",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 78767522
+          "two_part_code_bytes": 77821844
         },
         {
           "strategy": "raw-content",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 77213137
+          "two_part_code_bytes": 76300945
         },
         {
           "strategy": "raw-content",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 76901743
+          "two_part_code_bytes": 76017116
         },
         {
           "strategy": "term-table",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 81291348
+          "two_part_code_bytes": 80269158
         },
         {
           "strategy": "term-table",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 82691180
+          "two_part_code_bytes": 81599642
         },
         {
           "strategy": "term-table",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 83354397
+          "two_part_code_bytes": 82241193
         },
         {
           "strategy": "term-table",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 81981303
+          "two_part_code_bytes": 80951688
         }
       ]
     },
@@ -374,87 +374,87 @@
       "winning_strategy": "trained",
       "winning_target_length": 262144,
       "declared_is_argmin": true,
-      "bytes_on_disk": 10205514,
-      "bytes_on_disk_baseline": 12854282,
+      "bytes_on_disk": 10762133,
+      "bytes_on_disk_baseline": 13530131,
       "dictionary_in_band_bytes": 262144,
-      "two_part_code_bytes": 10467658,
-      "dictionary_gain_fraction": "0.185668",
+      "two_part_code_bytes": 11024277,
+      "dictionary_gain_fraction": "0.185205",
       "corpus_sample_count": 252,
       "held_out_sample_count": 6,
-      "corpus_digest": "blake3:95aa5c5c265b695d735b0a31149df4ba8e330b2f8f4e3a04cdb8fbccc08c4ddf",
+      "corpus_digest": "blake3:3527ebab806dbddceacd37251a24086f49cff98f909d2608cfbfd3b602c35a24",
       "evaluated_frame_count": 3,
       "grid": [
         {
           "strategy": "trained",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 12159788
+          "two_part_code_bytes": 12836242
         },
         {
           "strategy": "trained",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 11399693
+          "two_part_code_bytes": 12020286
         },
         {
           "strategy": "trained",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 10582101
+          "two_part_code_bytes": 11146108
         },
         {
           "strategy": "trained",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 10467658
+          "two_part_code_bytes": 11024277
         },
         {
           "strategy": "raw-content",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 12800139
+          "two_part_code_bytes": 13464469
         },
         {
           "strategy": "raw-content",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 12779329
+          "two_part_code_bytes": 13443894
         },
         {
           "strategy": "raw-content",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 12718985
+          "two_part_code_bytes": 13379983
         },
         {
           "strategy": "raw-content",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 11970614
+          "two_part_code_bytes": 12458113
         },
         {
           "strategy": "term-table",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 12847930
+          "two_part_code_bytes": 13522926
         },
         {
           "strategy": "term-table",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 12850370
+          "two_part_code_bytes": 13524872
         },
         {
           "strategy": "term-table",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 12865137
+          "two_part_code_bytes": 13538217
         },
         {
           "strategy": "term-table",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 12916774
+          "two_part_code_bytes": 13584971
         }
       ]
     },
@@ -466,87 +466,87 @@
       "winning_strategy": "trained",
       "winning_target_length": 65536,
       "declared_is_argmin": true,
-      "bytes_on_disk": 5887978,
-      "bytes_on_disk_baseline": 6849584,
+      "bytes_on_disk": 5965390,
+      "bytes_on_disk_baseline": 6944996,
       "dictionary_in_band_bytes": 65536,
-      "two_part_code_bytes": 5953514,
-      "dictionary_gain_fraction": "0.130821",
-      "corpus_sample_count": 161,
+      "two_part_code_bytes": 6030926,
+      "dictionary_gain_fraction": "0.131616",
+      "corpus_sample_count": 162,
       "held_out_sample_count": 1,
-      "corpus_digest": "blake3:05b478fb00ab45c9be009e321596f4c995efb54e3066050dd13144b770c183ba",
+      "corpus_digest": "blake3:eb1c0b4404b483427378d94fdf1d24989f6bba46de2ef7b1fbe1e8d22414e911",
       "evaluated_frame_count": 6,
       "grid": [
         {
           "strategy": "trained",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 6517807
+          "two_part_code_bytes": 6598380
         },
         {
           "strategy": "trained",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 6246698
+          "two_part_code_bytes": 6310350
         },
         {
           "strategy": "trained",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 5953514
+          "two_part_code_bytes": 6030926
         },
         {
           "strategy": "trained",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 5980187
+          "two_part_code_bytes": 6066090
         },
         {
           "strategy": "raw-content",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 6773391
+          "two_part_code_bytes": 6868167
         },
         {
           "strategy": "raw-content",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 6620575
+          "two_part_code_bytes": 6717705
         },
         {
           "strategy": "raw-content",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 6469895
+          "two_part_code_bytes": 6557551
         },
         {
           "strategy": "raw-content",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 6602202
+          "two_part_code_bytes": 6689095
         },
         {
           "strategy": "term-table",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 6850480
+          "two_part_code_bytes": 6945258
         },
         {
           "strategy": "term-table",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 6867160
+          "two_part_code_bytes": 6961134
         },
         {
           "strategy": "term-table",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 6916501
+          "two_part_code_bytes": 7010068
         },
         {
           "strategy": "term-table",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 7015741
+          "two_part_code_bytes": 7111125
         }
       ]
     },
@@ -558,87 +558,87 @@
       "winning_strategy": "trained",
       "winning_target_length": 4096,
       "declared_is_argmin": true,
-      "bytes_on_disk": 391994,
-      "bytes_on_disk_baseline": 422421,
+      "bytes_on_disk": 392180,
+      "bytes_on_disk_baseline": 421911,
       "dictionary_in_band_bytes": 4096,
-      "two_part_code_bytes": 396090,
-      "dictionary_gain_fraction": "0.062334",
+      "two_part_code_bytes": 396276,
+      "dictionary_gain_fraction": "0.060759",
       "corpus_sample_count": 1,
       "held_out_sample_count": 0,
-      "corpus_digest": "blake3:c4d29ba1618ec9a53165a1c474ba865f52ef84e80058a47e636de55c66647815",
+      "corpus_digest": "blake3:b3309edd574e9bcc1d0e42235db856aed0f388a384aceaf6de86f312412d173f",
       "evaluated_frame_count": 512,
       "grid": [
         {
           "strategy": "trained",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 396090
+          "two_part_code_bytes": 396276
         },
         {
           "strategy": "trained",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 406598
+          "two_part_code_bytes": 403812
         },
         {
           "strategy": "trained",
           "target_length": 65536,
-          "dictionary_bytes": 65536,
-          "two_part_code_bytes": 445782
+          "dictionary_bytes": 65531,
+          "two_part_code_bytes": 443867
         },
         {
           "strategy": "trained",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 639477
+          "two_part_code_bytes": 640474
         },
         {
           "strategy": "raw-content",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 408657
+          "two_part_code_bytes": 407509
         },
         {
           "strategy": "raw-content",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 412642
+          "two_part_code_bytes": 419616
         },
         {
           "strategy": "raw-content",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 461884
+          "two_part_code_bytes": 468818
         },
         {
           "strategy": "raw-content",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 658367
+          "two_part_code_bytes": 664806
         },
         {
           "strategy": "term-table",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 435023
+          "two_part_code_bytes": 434834
         },
         {
           "strategy": "term-table",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 447329
+          "two_part_code_bytes": 448472
         },
         {
           "strategy": "term-table",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 496627
+          "two_part_code_bytes": 499276
         },
         {
           "strategy": "term-table",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 675952
+          "two_part_code_bytes": 677995
         }
       ]
     },
@@ -650,87 +650,87 @@
       "winning_strategy": "trained",
       "winning_target_length": 4096,
       "declared_is_argmin": true,
-      "bytes_on_disk": 392805,
-      "bytes_on_disk_baseline": 422399,
+      "bytes_on_disk": 392330,
+      "bytes_on_disk_baseline": 421820,
       "dictionary_in_band_bytes": 4096,
-      "two_part_code_bytes": 396901,
-      "dictionary_gain_fraction": "0.060365",
+      "two_part_code_bytes": 396426,
+      "dictionary_gain_fraction": "0.060201",
       "corpus_sample_count": 3,
       "held_out_sample_count": 0,
-      "corpus_digest": "blake3:ec81b8d3aeca00367b02075c9215d90c25e073dc60ba9172b1b3c65187d846f0",
+      "corpus_digest": "blake3:1940455c165530b7d9dc53dccea6c8f4f0fb6e30a54563f52bcbf01ad8f9431b",
       "evaluated_frame_count": 512,
       "grid": [
         {
           "strategy": "trained",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 396901
+          "two_part_code_bytes": 396426
         },
         {
           "strategy": "trained",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 406421
+          "two_part_code_bytes": 405273
         },
         {
           "strategy": "trained",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 445494
+          "two_part_code_bytes": 445426
         },
         {
           "strategy": "trained",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 631055
+          "two_part_code_bytes": 633414
         },
         {
           "strategy": "raw-content",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 408652
+          "two_part_code_bytes": 407455
         },
         {
           "strategy": "raw-content",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 412656
+          "two_part_code_bytes": 419736
         },
         {
           "strategy": "raw-content",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 462144
+          "two_part_code_bytes": 468967
         },
         {
           "strategy": "raw-content",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 658500
+          "two_part_code_bytes": 664771
         },
         {
           "strategy": "term-table",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 435041
+          "two_part_code_bytes": 434927
         },
         {
           "strategy": "term-table",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 447376
+          "two_part_code_bytes": 448460
         },
         {
           "strategy": "term-table",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 496525
+          "two_part_code_bytes": 499263
         },
         {
           "strategy": "term-table",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 675939
+          "two_part_code_bytes": 677788
         }
       ]
     },
@@ -740,89 +740,89 @@
       "declared_strategy": "trained",
       "declared_target_length": 4096,
       "winning_strategy": "trained",
-      "winning_target_length": 16384,
-      "declared_is_argmin": false,
-      "bytes_on_disk": 41687265,
-      "bytes_on_disk_baseline": 44962701,
-      "dictionary_in_band_bytes": 16384,
-      "two_part_code_bytes": 41703649,
-      "dictionary_gain_fraction": "0.072483",
+      "winning_target_length": 4096,
+      "declared_is_argmin": true,
+      "bytes_on_disk": 85772909,
+      "bytes_on_disk_baseline": 88798488,
+      "dictionary_in_band_bytes": 4095,
+      "two_part_code_bytes": 85777004,
+      "dictionary_gain_fraction": "0.034026",
       "corpus_sample_count": 3,
       "held_out_sample_count": 0,
-      "corpus_digest": "blake3:bf1e8b1154ad32c8bf5918fdf912c1562416efe37c874767d489f70667786a2e",
-      "evaluated_frame_count": 1,
+      "corpus_digest": "blake3:28ac8c9c5766ec09cb0503098cf6c1e438459460e1298fb275b268ec160d2336",
+      "evaluated_frame_count": 4,
       "grid": [
         {
           "strategy": "trained",
           "target_length": 4096,
-          "dictionary_bytes": 4096,
-          "two_part_code_bytes": 41807745
+          "dictionary_bytes": 4095,
+          "two_part_code_bytes": 85777004
         },
         {
           "strategy": "trained",
           "target_length": 16384,
-          "dictionary_bytes": 16384,
-          "two_part_code_bytes": 41703649
+          "dictionary_bytes": 16383,
+          "two_part_code_bytes": 85992571
         },
         {
           "strategy": "trained",
           "target_length": 65536,
-          "dictionary_bytes": 65536,
-          "two_part_code_bytes": 42443828
+          "dictionary_bytes": 65535,
+          "two_part_code_bytes": 86598840
         },
         {
           "strategy": "trained",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 42976149
+          "two_part_code_bytes": 87369866
         },
         {
           "strategy": "raw-content",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 43419652
+          "two_part_code_bytes": 87264577
         },
         {
           "strategy": "raw-content",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 43478209
+          "two_part_code_bytes": 87353173
         },
         {
           "strategy": "raw-content",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 43706564
+          "two_part_code_bytes": 87591103
         },
         {
           "strategy": "raw-content",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 44844865
+          "two_part_code_bytes": 88993841
         },
         {
           "strategy": "term-table",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 45629651
+          "two_part_code_bytes": 89549103
         },
         {
           "strategy": "term-table",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 46751991
+          "two_part_code_bytes": 90774631
         },
         {
           "strategy": "term-table",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 47259872
+          "two_part_code_bytes": 91405349
         },
         {
           "strategy": "term-table",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 46510089
+          "two_part_code_bytes": 90622602
         }
       ]
     }

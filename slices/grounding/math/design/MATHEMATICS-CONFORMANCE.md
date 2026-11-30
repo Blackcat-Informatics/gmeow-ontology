@@ -38,8 +38,13 @@ most declarative to most procedural:
 - **projection test** — an acceptance query over a generated lowering that fails if loss is
   unrecorded or preservation is mis-declared.
 
-Failure classes are IRIs in the `math:` failure vocabulary (`math:MathConformanceFailure`
-subclasses), so a violation is itself a typed, queryable object, not a log line.
+Subclasses of `math:MathConformanceFailure` classify failure situations.
+Canonical logic axioms and constraints state the obligations. In the SHACL
+projection, generated property shapes can carry a failure class IRI from
+`gmeow:enforcesFailureClass`. The report bridge looks up that IRI by source
+shape and records it on the finding. The finding also carries evidence such
+as the component, focus node, path and value, so consumers can distinguish
+different violations that share a class.
 
 ## The gate matrix
 
@@ -163,6 +168,7 @@ Lean mathlib (structural, by reference).
 | A `math:MeasureEvaluation`'s `math:measureResult` is non-negative — a finite non-negative number or `math:PositiveInfinity`, never `math:NegativeInfinity` (a measure is non-negative) | SHACL-SPARQL (`math:MeasureResultNonNegativeConstraint`, the `logic:` finite-numeric and non-negativity formula) | `math:UnderspecifiedMeasureEvaluation` |
 | A `math:Integral` names its integrand, domain, and the measure it integrates against | SHACL Core | `math:IncompleteIntegral` |
 | Every `math:Quantity` carries a `math:Dimension` | SHACL Core | `math:UndimensionedQuantity` |
+| A `math:RatioQuantity` has one `math:QuotientReferenceFrame`, whose numerator and denominator components are each one typed reference frame | SHACL Core derived from canonical all-values restrictions, closed required paths and qualified maxima; registered generic frame controls | `math:IncompleteRatioFrame` |
 | A `math:DerivedDimension` declares a non-empty exponent structure, each cell raising a `math:BaseDimension` to an exact-rational power, and a `math:DimensionalExpression` combines at least two operands | SHACL Core | `math:MalformedDimension` |
 | An expression is dimensionally homogeneous — a `math:DimensionalExpression`'s operands share one dimension, and a `math:Integral`'s declared result dimension equals its integrand's dimension combined with its measure's — computed from the exact-rational ℚ⁷ exponent vectors | Rust validator (the exact executable lowering of the `logic:` laws `math:dimensionalHomogeneityLaw` / `math:integralDimensionCompositionLaw`) | `math:DimensionalInhomogeneity` |
 | An authored `math:dimensionVector` string matches the canonical render of the structured exponents (a computed projection, never a divergent second source) | Rust validator | `math:MalformedDimension` |

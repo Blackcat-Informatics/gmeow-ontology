@@ -21,13 +21,9 @@ use purrdf::{
 };
 
 use crate::graph::StageGraph;
-use crate::node::{CachePolicy, GMEOW, SINK_CAPABILITY, Stage, StageStability};
+use crate::node::{CachePolicy, GMEOW, OutputFamily, SINK_CAPABILITY, Stage, StageStability};
 use crate::reads::{Read, ReadSet};
 use crate::registry::StageRegistry;
-
-/// The stage whose product carries the source-span table. One constant for the loader,
-/// which counts the stages that may read the table, and the scheduler, which strips it.
-pub(crate) const SPAN_TABLE_PRODUCER: &str = "stage-source-load";
 
 const RDF_TYPE: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type";
 
@@ -55,6 +51,8 @@ pub struct StageSpec {
     /// exclusively while running, sorted, deduplicated. Validated against the Rust
     /// impl's `resources()` at bind time (Rust/RDF agreement).
     pub resources: Vec<String>,
+    /// Authored `gmeow:budgetMaxMemoryBytes`, checked against the Rust twin.
+    pub memory_budget_bytes: Option<u64>,
     /// Exactly one `gmeow:stageStability` closed-vocabulary individual. The loader
     /// rejects missing, multiple, non-IRI, or unknown declarations and proves this
     /// value agrees with the executable stage twin before scheduling.
@@ -63,6 +61,9 @@ pub struct StageSpec {
     /// declaration decides whether the independently bounded stage contribution is
     /// admitted to the persistent cache or recomputed from live upstream products.
     pub cache_disposition: CachePolicy,
+    /// Exactly one `gmeow:stageOutputFamily` value. Scope admission checks the
+    /// executable stage's identity and family before any stage can be filtered out.
+    pub output_family: OutputFamily,
     /// Reified `gmeow:BuildDataFlow` typed dataflow: for each upstream producer this
     /// stage reads only SPECIFIC named-graph entities from, the `(producer-local-name,
     /// sorted entity IRIs)`, the list sorted by producer. Empty = every consumed
@@ -196,6 +197,14 @@ impl PipelineSpec {
     /// `@x-gmeow-*` language tags are accepted. Each document is merged under a
     /// fresh blank scope (`push_dataset`); quads dedup at freeze.
     pub fn from_turtle(docs: &[&str]) -> Result<Self, gmeow_errors::Diag> {
+        let dataset = Self::parse_turtle_documents(docs)?;
+        Self::from_dataset(&dataset)
+    }
+
+    /// Parse the authored documents shared by the stage and output inventories.
+    pub(crate) fn parse_turtle_documents(
+        docs: &[&str],
+    ) -> Result<Arc<RdfDataset>, gmeow_errors::Diag> {
         let mut builder = RdfDatasetBuilder::new();
         for doc in docs {
             let parsed = parse_dataset(doc.as_bytes(), "text/turtle", None).map_err(|e| {
@@ -205,12 +214,11 @@ impl PipelineSpec {
             })?;
             builder.push_dataset(&parsed)?;
         }
-        let ds = builder.freeze().map_err(|e| {
+        builder.freeze().map_err(|e| {
             gmeow_errors::Diag::of_kind(crate::error::Parse {
                 message: format!("dataset freeze failed: {e}"),
             })
-        })?;
-        Self::from_dataset(&ds)
+        })
     }
 
     /// Extract the (single) `gmeow:Pipeline` and its stages from a parsed dataset.
@@ -316,6 +324,15 @@ fn parse_stage(ds: &RdfDataset, stage_iri: &str) -> Result<StageSpec, gmeow_erro
         })
     })?;
 
+    let output_family_iri = required_named_declaration(ds, stage_iri, "stageOutputFamily", &id)?;
+    let output_family = OutputFamily::from_iri(&output_family_iri).ok_or_else(|| {
+        gmeow_errors::Diag::of_kind(crate::error::InvalidDeclaration {
+            message: format!(
+                "stage {id} has unknown gmeow:stageOutputFamily value {output_family_iri}"
+            ),
+        })
+    })?;
+
     // gmeow:dataflowConsumes (zero or more stage IRIs → local names).
     let mut consumes: Vec<String> = objects(ds, stage_iri, &iri(GMEOW, "dataflowConsumes"))
         .into_iter()
@@ -342,6 +359,7 @@ fn parse_stage(ds: &RdfDataset, stage_iri: &str) -> Result<StageSpec, gmeow_erro
     attaches_graphs.dedup();
 
     let attaches_blob_reps = string_declarations(ds, stage_iri, "attachesBlobRep", &id)?;
+    let memory_budget_bytes = stage_memory_budget(ds, stage_iri, &id)?;
 
     Ok(StageSpec {
         id,
@@ -349,8 +367,10 @@ fn parse_stage(ds: &RdfDataset, stage_iri: &str) -> Result<StageSpec, gmeow_erro
         impl_key,
         consumes,
         resources,
+        memory_budget_bytes,
         stability,
         cache_disposition,
+        output_family,
         // Filled in by from_store from the reified gmeow:BuildDataFlow edges.
         dataflow_entities: Vec::new(),
         reads: BTreeMap::new(),
@@ -358,6 +378,73 @@ fn parse_stage(ds: &RdfDataset, stage_iri: &str) -> Result<StageSpec, gmeow_erro
         attaches_graphs,
         attaches_blob_reps,
     })
+}
+
+/// Read the memory axis of a single named stage budget in the default graph.
+fn stage_memory_budget(
+    ds: &RdfDataset,
+    stage_iri: &str,
+    stage_id: &str,
+) -> gmeow_errors::Result<Option<u64>> {
+    use purrdf::xsd::{XsdDatatype, numeric::parse_integer_typed};
+
+    let invalid = |property: &str, detail: &str| {
+        gmeow_errors::Diag::of_kind(crate::error::InvalidDeclaration {
+            message: format!("stage {stage_id} gmeow:{property} {detail}"),
+        })
+    };
+    let links = objects(ds, stage_iri, &iri(GMEOW, "hasStageBudget"));
+    let budget = match links.as_slice() {
+        [] => return Ok(None),
+        [TermValue::Iri(budget)] => budget,
+        _ => {
+            return Err(invalid(
+                "hasStageBudget",
+                "must name at most one budget IRI",
+            ));
+        }
+    };
+    if !objects(ds, budget, RDF_TYPE).contains(&TermValue::iri(iri(GMEOW, "StageBudget"))) {
+        return Err(invalid(
+            "hasStageBudget",
+            "must name a declared gmeow:StageBudget",
+        ));
+    }
+    let values = objects(ds, budget, &iri(GMEOW, "budgetMaxMemoryBytes"));
+    let lexical = match values.as_slice() {
+        [] => return Ok(None),
+        [
+            TermValue::Literal {
+                lexical_form,
+                datatype,
+                language: None,
+                direction: None,
+            },
+        ] if datatype == purrdf::xsd::datatype::XSD_NON_NEGATIVE_INTEGER => lexical_form,
+        _ => {
+            return Err(invalid(
+                "budgetMaxMemoryBytes",
+                "must declare at most one xsd:nonNegativeInteger literal",
+            ));
+        }
+    };
+    let value =
+        parse_integer_typed(lexical, XsdDatatype::NonNegativeInteger).map_err(|source| {
+            invalid(
+                "budgetMaxMemoryBytes",
+                &format!("has invalid lexical form: {source}"),
+            )
+        })?;
+    value
+        .as_i128()
+        .and_then(|bytes| u64::try_from(bytes).ok())
+        .map(Some)
+        .ok_or_else(|| {
+            invalid(
+                "budgetMaxMemoryBytes",
+                "does not fit an unsigned 64-bit byte count",
+            )
+        })
 }
 
 /// Read one required closed-vocabulary stage declaration as an IRI.
@@ -536,9 +623,52 @@ fn parse_edge_reads(ds: &RdfDataset, edge: &str) -> Result<ReadSet, gmeow_errors
     Ok(reads)
 }
 
+/// Admit the executable identity and family before a scope may omit any stage.
+/// Direct binding uses this same boundary, including fixture and manifest callers.
+pub(crate) fn admit_output_family(
+    spec: &StageSpec,
+    registry: &StageRegistry,
+) -> Result<Arc<dyn Stage>, gmeow_errors::Diag> {
+    let stage = registry.get(&spec.impl_key).ok_or_else(|| {
+        gmeow_errors::Diag::of_kind(crate::error::UnknownStageImpl {
+            stage: spec.id.clone(),
+            impl_key: spec.impl_key.clone(),
+        })
+    })?;
+    if stage.id() != spec.id {
+        return Err(gmeow_errors::Diag::of_kind(
+            crate::error::InvalidDeclaration {
+                message: format!(
+                    "stage {}: gmeow:stageImpl \"{}\" names an implementation whose own id \
+                     is \"{}\"; a stage is bound only to the implementation that carries \
+                     its id",
+                    spec.id,
+                    spec.impl_key,
+                    stage.id()
+                ),
+            },
+        ));
+    }
+    if stage.output_family() != spec.output_family {
+        return Err(gmeow_errors::Diag::of_kind(
+            crate::error::InvalidDeclaration {
+                message: format!(
+                    "stage {}: RDF gmeow:stageOutputFamily {} disagrees with the Rust \
+                     executable twin {}",
+                    spec.id,
+                    spec.output_family.iri(),
+                    stage.output_family().iri()
+                ),
+            },
+        ));
+    }
+    Ok(stage)
+}
+
 /// Resolve every stage's `gmeow:stageImpl` against the registry and prove the
 /// Rust impl agrees with the RDF declaration (its own id + capabilities + consumes +
-/// resources + stability + cache disposition + typed dataflow + attach sets). Returns the bound stages in the validated topological order.
+/// resources + memory budget + stability + cache disposition + output family + typed dataflow + attach
+/// sets). Returns the bound stages in the validated topological order.
 pub fn bind(
     spec: &PipelineSpec,
     graph: &StageGraph,
@@ -547,31 +677,7 @@ pub fn bind(
     let mut bound: Vec<Arc<dyn Stage>> = Vec::with_capacity(graph.len());
     for id in graph.order() {
         let s = spec.stage(&id).expect("graph id is a spec stage");
-        let stage = registry.get(&s.impl_key).ok_or_else(|| {
-            gmeow_errors::Diag::of_kind(crate::error::UnknownStageImpl {
-                stage: s.id.clone(),
-                impl_key: s.impl_key.clone(),
-            })
-        })?;
-
-        // Identity agreement: the implementation a stage is bound to must be the stage
-        // the description names. The bound stage answers to the description's id, so
-        // without this check two implementations whose other declarations are equal
-        // could be swapped and each would run the other's body under the other's id.
-        if stage.id() != s.id {
-            return Err(gmeow_errors::Diag::of_kind(
-                crate::error::InvalidDeclaration {
-                    message: format!(
-                        "stage {}: gmeow:stageImpl \"{}\" names an implementation whose own id \
-                         is \"{}\"; a stage is bound only to the implementation that carries \
-                         its id",
-                        s.id,
-                        s.impl_key,
-                        stage.id()
-                    ),
-                },
-            ));
-        }
+        let stage = admit_output_family(s, registry)?;
 
         // Capability agreement (both sides sorted+deduped): the executable twin must
         // declare exactly the capabilities the RDF does, or the executor would read a
@@ -615,6 +721,18 @@ pub fn bind(
                     stage: s.id.clone(),
                     rdf: s.resources.clone(),
                     rust: rust_res,
+                },
+            ));
+        }
+
+        let rust_budget = stage.memory_budget_bytes();
+        if rust_budget != s.memory_budget_bytes {
+            return Err(gmeow_errors::Diag::of_kind(
+                crate::error::InvalidDeclaration {
+                    message: format!(
+                        "stage {}: RDF gmeow:budgetMaxMemoryBytes {:?} disagrees with the Rust executable twin {rust_budget:?}",
+                        s.id, s.memory_budget_bytes,
+                    ),
                 },
             ));
         }
@@ -714,7 +832,7 @@ pub fn bind(
 ///
 /// Every declaration the scheduler reads comes from the description. The implementation
 /// supplies only what a description cannot hold: its body, its implementation version,
-/// the source files it reads from the working tree, and its output family. What the
+/// and the source files it reads from the working tree. What the
 /// description declares about reads also decides retention: which consumed products
 /// keep a live carrier for this stage, which internal artifacts survive a release for
 /// it, and whether it reads the source-span table.
@@ -755,7 +873,7 @@ impl Stage for BoundStage {
         &self.spec.id
     }
     fn output_family(&self) -> crate::node::OutputFamily {
-        self.body.output_family()
+        self.spec.output_family
     }
     fn consumes(&self) -> &[String] {
         &self.spec.consumes
@@ -782,6 +900,9 @@ impl Stage for BoundStage {
     fn resources(&self) -> &[String] {
         &self.spec.resources
     }
+    fn memory_budget_bytes(&self) -> Option<u64> {
+        self.spec.memory_budget_bytes
+    }
     fn stability(&self) -> StageStability {
         self.spec.stability
     }
@@ -790,17 +911,6 @@ impl Stage for BoundStage {
     }
     fn consumed_entities(&self) -> &[(String, Vec<String>)] {
         &self.spec.dataflow_entities
-    }
-    fn consumes_span_table(&self) -> bool {
-        // The span table rides the source-load product. A declaration that PERMITS the
-        // read counts, so a stage that declares the whole carrier and calls
-        // `span_index()` is a counted reader: the scheduler strips the table only after
-        // every counted reader has run.
-        let span_table = Read::BlobRep(crate::stages::carrier::REP_SPAN_TABLE.to_owned());
-        self.spec
-            .reads
-            .get(SPAN_TABLE_PRODUCER)
-            .is_some_and(|reads| crate::reads::permits(reads, &span_table))
     }
     fn attaches_graphs(&self) -> &[String] {
         &self.spec.attaches_graphs
@@ -819,6 +929,13 @@ impl Stage for BoundStage {
         input: crate::node::StageInput<'_>,
     ) -> gmeow_errors::Result<crate::node::StageOutput> {
         self.body.run(input)
+    }
+
+    fn prepare_snapshot_before_digest(
+        &self,
+        input: crate::node::StageInput<'_>,
+    ) -> gmeow_errors::Result<Arc<purrdf::PipelineBundle<crate::bundle::PipelineHandle>>> {
+        self.body.prepare_snapshot_before_digest(input)
     }
 }
 

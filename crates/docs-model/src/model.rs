@@ -12,6 +12,8 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
+use gmeow_errors::PreservedDiagnostic;
+use gmeow_logic_compile::ingest::DslView;
 use serde::{Deserialize, Serialize};
 
 use purrdf::slice::{
@@ -21,6 +23,12 @@ use purrdf::slice::{
 
 use crate::i18n::{self, Translations, UiCatalog};
 use crate::store::{Node, Object, Store};
+
+mod assessment;
+pub use assessment::{
+    ConsistencyAssessment, DiagnosticsDigest, DocDiagFinding, ReasoningVerdict,
+    SchemaFragmentDigest, TermLossDigest, TermLossRow,
+};
 
 /// serde adapters for purrdf slice records. They carry their own JSON form
 /// (`to_json`/`from_json`) and no serde implementation, so a docs-model field
@@ -100,8 +108,6 @@ const RDF_TYPE: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type";
 const RDFS_LABEL: &str = "http://www.w3.org/2000/01/rdf-schema#label";
 const RDFS_COMMENT: &str = "http://www.w3.org/2000/01/rdf-schema#comment";
 const SKOS_DEFINITION: &str = "http://www.w3.org/2004/02/skos/core#definition";
-const RDFS_DOMAIN: &str = "http://www.w3.org/2000/01/rdf-schema#domain";
-const RDFS_RANGE: &str = "http://www.w3.org/2000/01/rdf-schema#range";
 
 const OWL_CLASS: &str = "http://www.w3.org/2002/07/owl#Class";
 const RDFS_CLASS: &str = "http://www.w3.org/2000/01/rdf-schema#Class";
@@ -279,20 +285,6 @@ const GMEOW_CELL_VAR: &str = "https://blackcatinformatics.ca/gmeow/cellVar";
 const GMEOW_CELL_VALUE_LITERAL: &str = "https://blackcatinformatics.ca/gmeow/cellValueLiteral";
 
 // ── Conformance-fixture Do/Don't binding surface ─────────────────────────────
-// The fixtures themselves (`tests/conformance-fixtures/*.ttl` /
-// `tests/counter-examples/*.ttl`) are pure ABox payloads carrying no
-// `sh:message` or shape reference; the expected outcome / violation code /
-// rationale live in a SEPARATE per-slice `tests/example-conformance.ttl`
-// binding file, joined by slice-relative path (`gmeow:exampleFile`).
-
-const GMEOW_EXAMPLE_CONFORMANCE: &str = "https://blackcatinformatics.ca/gmeow/ExampleConformance";
-const GMEOW_EXAMPLE_FILE: &str = "https://blackcatinformatics.ca/gmeow/exampleFile";
-const GMEOW_EXPECTED_OUTCOME: &str = "https://blackcatinformatics.ca/gmeow/expectedOutcome";
-const GMEOW_EXPECTED_VIOLATION_CODE: &str =
-    "https://blackcatinformatics.ca/gmeow/expectedViolationCode";
-const GMEOW_CONFORMANCE_RATIONALE: &str =
-    "https://blackcatinformatics.ca/gmeow/conformanceRationale";
-
 // ── Build-pipeline DAG surface (slices/core/pipeline/module.ttl) ────────────
 // The dogfooded build graph authored as data: `gmeow:PipelineStage` individuals
 // gathered on the one `gmeow:Pipeline` (`gmeow:pipeline-build`) through
@@ -351,9 +343,13 @@ const GMEOW_SEAM_OWNING_DOC: &str = "https://blackcatinformatics.ca/gmeow/seamOw
 pub enum DocsError {
     /// Required ontology-owned translation inputs could not be admitted.
     TranslationCatalog(gmeow_errors::Diag),
+    /// The named canonical and legacy links in an authored property signature disagree.
+    PropertySignature(PreservedDiagnostic),
     /// A test-facing corpus consumer could not find the exact authenticated model
     /// produced before the test process started. Tests may not rebuild it on a miss.
     FixtureUnavailable(String),
+    /// Authenticating or publishing an explicit fixture action failed.
+    FixtureCache(PreservedDiagnostic),
     /// A slice-catalog discovery / parse error.
     Slice(SliceError),
     /// The committed constraint-catalog fanout artifact
@@ -451,9 +447,11 @@ impl std::fmt::Display for DocsError {
                 write!(f, "manifest creator in slice {slice_iri}: {detail}")
             }
             DocsError::TranslationCatalog(error) => write!(f, "translation catalog: {error}"),
+            DocsError::PropertySignature(error) => write!(f, "property signature: {error}"),
             DocsError::FixtureUnavailable(msg) => {
                 write!(f, "documentation corpus fixture unavailable: {msg}")
             }
+            DocsError::FixtureCache(error) => write!(f, "documentation fixture cache: {error}"),
             DocsError::Slice(e) => write!(f, "slice catalog error: {e}"),
             DocsError::ConstraintCatalog(msg) => write!(f, "constraint catalog error: {msg}"),
             DocsError::MappingSets(msg) => write!(f, "central mapping-sets error: {msg}"),
@@ -498,7 +496,14 @@ impl std::fmt::Display for DocsError {
     }
 }
 
-impl std::error::Error for DocsError {}
+impl std::error::Error for DocsError {
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+        match self {
+            Self::PropertySignature(error) | Self::FixtureCache(error) => Some(error),
+            _ => None,
+        }
+    }
+}
 
 impl From<SliceError> for DocsError {
     fn from(e: SliceError) -> Self {
@@ -942,7 +947,7 @@ fn manifest_creators(
         }
         creators.push(
             gmeow_errors::SourceAnnotation::new(subject.clone(), predicate.clone(), literal)
-                .map_err(refused)?,
+                .map_err(|error| refused(error.to_string()))?,
         );
     }
     if creators.is_empty() {
@@ -1067,9 +1072,11 @@ pub struct DocTerm {
     pub owner_slice: String,
     /// `rdfs:subClassOf` / `rdfs:subPropertyOf` parents (IRIs, sorted).
     pub parents: Vec<String>,
-    /// `rdfs:domain` values (IRIs, sorted).
+    /// Sorted named `logic:domain` links. Read `rdfs:domain` only when the canonical
+    /// predicate is absent. Anonymous expressions stay in the authored graph.
     pub domain: Vec<String>,
-    /// `rdfs:range` values (IRIs, sorted).
+    /// Sorted named `logic:range` links. Read `rdfs:range` only when the canonical
+    /// predicate is absent. Anonymous expressions stay in the authored graph.
     pub range: Vec<String>,
     /// `skos:scopeNote` — usage-advice prose (English carrier, sorted).
     pub scope_notes: Vec<String>,
@@ -1238,62 +1245,6 @@ pub struct DocExample {
     pub text: String,
     /// GMEOW CURIEs referenced anywhere in the example (sorted, deduped).
     pub terms_referenced: Vec<String>,
-}
-
-/// Whether a [`DocFixture`] is a well-formed conformance instance or a
-/// deliberately malformed counter-example.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
-pub enum DocFixtureKind {
-    /// A `tests/conformance-fixtures/*.ttl` instance that MUST validate.
-    Wellformed,
-    /// A `tests/counter-examples/*.ttl` instance that MUST be rejected.
-    CounterExample,
-}
-
-/// A conformance Do/Don't fixture — a well-formed instance
-/// ([`DocFixtureKind::Wellformed`]) or a deliberately malformed counter-example
-/// ([`DocFixtureKind::CounterExample`]), carried in full (small Turtle text,
-/// not a blob). The fixture file itself is a pure ABox payload with no
-/// `sh:message` or shape reference; the expected outcome, violation code, and
-/// rationale — when the slice authors a binding — are joined in from that
-/// slice's `tests/example-conformance.ttl` (`gmeow:ExampleConformance`) by
-/// slice-relative path.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct DocFixture {
-    /// The slice IRI that owns the fixture.
-    pub slice: String,
-    /// The logical path within the slice directory (e.g.
-    /// `tests/counter-examples/plan-missing-successmode.ttl`).
-    pub logical_path: String,
-    /// A human title (an `rdfs:label` if any subject carries one, else derived
-    /// from the filename — mirrors [`DocExample::title`]).
-    pub title: String,
-    /// The Turtle source, carried in full.
-    pub text: String,
-    /// Well-formed instance or counter-example.
-    pub kind: DocFixtureKind,
-    /// GMEOW CURIEs referenced anywhere in the fixture (sorted, deduped) —
-    /// reuses [`DocExample`]'s term-reference extraction exactly.
-    pub terms_referenced: Vec<String>,
-    /// `gmeow:expectedOutcome`'s local name (`"conforms"` | `"violates"`), from
-    /// this slice's `tests/example-conformance.ttl` binding. `None` when the
-    /// fixture carries no authored binding — an honest absence (not every
-    /// fixture is bound today).
-    pub expected_outcome: Option<String>,
-    /// `gmeow:expectedViolationCode` (e.g. `"shacl.MinCountConstraintComponent"`).
-    /// `None` for a well-formed fixture or an unbound counter-example.
-    pub violation_code: Option<String>,
-    /// `gmeow:conformanceRationale` — the human-readable "why" the fixture
-    /// conforms or violates, retaining every complete literal. Empty when unbound.
-    #[serde(with = "literal_values")]
-    pub rationales: Vec<purrdf::RdfLiteral>,
-    /// The constraint-catalog rule slug [`violation_code`](Self::violation_code)
-    /// resolves to, when a genuine [`ConstraintRule::code`] match exists in
-    /// [`DocsModel::constraint_rules`]. `None` when the fixture is unbound,
-    /// well-formed, or (the common case today) the catalog carries no
-    /// per-constraint-component rule matching the code — NEVER fabricated to
-    /// avoid an absent link.
-    pub catalog_slug: Option<String>,
 }
 
 /// A SHACL node shape, reverse-mapped to the term it constrains. Parsed from a
@@ -1865,61 +1816,6 @@ pub struct DocsModel {
     pub schema_fragments: Option<SchemaFragmentDigest>,
 }
 
-/// The native reasoner's consistency verdict, attached to a [`DocsModel`] by the
-/// production build so the docs can surface a per-term reasoning-status badge.
-///
-/// The native axes and unsupported observations remain explicit. Proved class
-/// emptiness survives an undecided global result; other classes cannot acquire
-/// a satisfiability claim from the absence of a counterexample.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct ReasoningVerdict {
-    /// Documentation projection of the validated native consistency evidence.
-    pub consistency: ConsistencyAssessment,
-    /// Exact native input-admission token.
-    pub input: String,
-    /// Exact native evaluation token, including unsupported or budget exhaustion.
-    pub evaluation: String,
-    /// Exact native completeness token.
-    pub completeness: String,
-    /// Exact native information-state token.
-    pub information: String,
-    /// Complete native unsupported observations, never discarded to render docs.
-    pub unsupported_constructs: BTreeSet<String>,
-    /// The class IRIs proven unsatisfiable (entailed `rdfs:subClassOf owl:Nothing`).
-    /// Empty for a healthy ontology; a non-empty set lights the affected class
-    /// pages red.
-    pub unsatisfiable: std::collections::BTreeSet<String>,
-}
-
-/// A documentation assessment is an observation, never repository gate approval.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "kebab-case")]
-pub enum ConsistencyAssessment {
-    /// A complete admitted native result establishes consistency.
-    Consistent,
-    /// Validated positive contradiction evidence establishes inconsistency.
-    Inconsistent,
-    /// The native result does not decide global consistency.
-    Undetermined,
-}
-
-impl ReasoningVerdict {
-    /// Shared status projection for RDF and badges. Absence of a proved empty
-    /// class only supports the positive status after conclusive global admission.
-    #[must_use]
-    pub fn term_status(&self, term: &DocTerm) -> &'static str {
-        if term.category != DocTermCategory::Class {
-            "not-evaluated"
-        } else if self.unsatisfiable.contains(&term.iri) {
-            "unsatisfiable"
-        } else if self.consistency == ConsistencyAssessment::Consistent {
-            "satisfiable"
-        } else {
-            "undetermined"
-        }
-    }
-}
-
 /// One `gmeow:ValidationRule` individual from the constraint catalog: the
 /// human-readable record of a constraint the validator enforces. Read from
 /// `generated/catalog/constraint-catalog.nq` (a committed fixed-point projection
@@ -1977,116 +1873,6 @@ pub struct AdviceEntry {
     /// The advice family `gmeow:ValidationRule` IRI this entry hangs beneath
     /// (`gmeow:documentedByRule`), if present.
     pub documented_by_rule: Option<String>,
-}
-
-/// One display row projected from a complete native `gmeow_errors::Finding`.
-/// The report retains all source evidence and standpoint fields; this docs row
-/// carries the visible severity/category/message, first attributed slice, and an
-/// exact constraint-code help link when that code exists in the catalog.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct DocDiagFinding {
-    /// The stable diagnostic code (`Finding::code`, e.g. `shacl.MinCountConstraintComponent`
-    /// or `logic-compile.UNKNOWN_PROFILE`).
-    pub code: String,
-    /// The display spelling of `Finding::severity` (`Severity::as_str()`).
-    pub severity: String,
-    /// The display spelling of `Finding::category` (`FindingCategory::as_str()`).
-    pub category: String,
-    /// The finding's complete human-readable message.
-    pub message: String,
-    /// The primary (first) attribution's slice IRI, when the finding carries one.
-    pub slice_iri: Option<String>,
-    /// The constraint-catalog rule's absolute help URI, resolved by exact `code`
-    /// match against `DocsModel::constraint_rules`. `None` when no rule shares this
-    /// exact code (an honest absence — never a fabricated deep link).
-    pub help_uri: Option<String>,
-}
-
-/// Exact term and slice joins over the compile and validation producers' final
-/// native Reports, or the same report Arcs retained by their snapshot. Primary
-/// term attribution uses every `Finding::documented_terms` entry that names a
-/// known DocTerm. The first logical location supplies a secondary exact match
-/// only when not already documented. Slice joins use every supplied attribution;
-/// no missing term, slice or help link is fabricated.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
-pub struct DiagnosticsDigest {
-    /// Findings keyed by the exact documented or logical term IRI (sorted keys; each
-    /// finding list is in stable normalized report order).
-    pub by_term: BTreeMap<String, Vec<DocDiagFinding>>,
-    /// Findings keyed by every attributed slice IRI (sorted keys; each finding list
-    /// is in stable normalized report order).
-    pub by_slice: BTreeMap<String, Vec<DocDiagFinding>>,
-    /// The total number of findings folded from both upstream products
-    /// (before any term/slice join — the raw union count).
-    pub total: usize,
-}
-
-/// One row of the per-term dynamic projection-loss join: a single
-/// `logic:ProjectionTarget` from the live `GRAPH_PROJECTION_LEDGER` graph whose
-/// `rdfs:label` carries the `property-path:<shape-iri>` prefix and resolved to a
-/// documented term (see [`TermLossDigest`]).
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
-pub struct TermLossRow {
-    /// The FULL `rdfs:label` value carried by the `logic:ProjectionTarget`
-    /// (e.g. `property-path:https://.../nearbyOrgs`), kept whole (not stripped
-    /// of its prefix) so the row is traceable back to its exact ledger entry.
-    pub target: String,
-    /// The local name of the `logic:preservationKind` object IRI (e.g.
-    /// `SoundUnderApproximation`, `ExactPreservation`).
-    pub preservation_kind: String,
-    /// The `logic:complexityClass` plain-string literal.
-    pub complexity_class: String,
-    /// The `gmeow:lossyDrop` plain-string literals, sorted and deduped.
-    pub lossy_drops: Vec<String>,
-}
-
-/// The dynamic per-term projection-loss join, folded from the LIVE
-/// `GRAPH_PROJECTION_LEDGER` named graph — `stage-mappings`'s committed
-/// projection report, attached AFTER source discovery (never a re-run of the
-/// logic compiler; reason/compile-once). DISTINCT from the STATIC whole-program
-/// rows already rendered on `Page::LogicLossLedger`
-/// (`gmeow_logic_compile::projections::projection_ledger_rows`, e.g. `owl-dl`,
-/// `datalog`) and from the authored worked examples
-/// ([`DocsModel::loss_targets`], A4): this digest carries ONLY the per-shape
-/// `property-path:<shape-iri>` rows the ledger emits when a concrete
-/// `logic:PathShape` is compiled, joined to a documented term via
-/// [`DocShape::shape_iri`] → [`DocShape::target_term`] (falling back to an
-/// exact match of the bare shape IRI against a [`DocTerm::iri`] when no
-/// `DocShape` claims it). Whole-program rows never enter `by_term` — they
-/// apply project-wide, not per-term, and stay on the static ledger page. A
-/// property-path row that resolves to no documented term is honestly absent
-/// from `by_term` (never forced) — see [`total_property_path_rows`](
-/// Self::total_property_path_rows) for the raw pre-join count, so a real-repo
-/// non-vacuity assertion can distinguish "the ledger genuinely has no
-/// property-path content" from "content exists but nothing joined a term".
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
-pub struct TermLossDigest {
-    /// Rows keyed by the exact documented term IRI they joined to (sorted keys;
-    /// each row list sorted by `target`).
-    pub by_term: BTreeMap<String, Vec<TermLossRow>>,
-    /// The total count of `property-path:`-prefixed `logic:ProjectionTarget`
-    /// rows found in the live ledger, whether or not they joined to a
-    /// documented term.
-    pub total_property_path_rows: usize,
-}
-
-/// The per-term JSON Schema / OpenAPI fragment join for the term-page
-/// "use this term without RDF" panel + OpenAPI tab.
-///
-/// Both maps are keyed by the exact documented term IRI; each value is the
-/// pretty-printed, deterministic JSON text of that class's `$defs` (respectively
-/// `components/schemas`) fragment, extracted from the generated
-/// `gmeow.schema.json` / `gmeow.openapi.json`. Only documented classes whose
-/// emitter def key (`purrdf::shapes::json_schema::Namespaces::def_key`: a bare
-/// local name for a primary-namespace class, a CURIE otherwise) resolves an
-/// entry appear — a term with no schema fragment is honestly absent, never a
-/// fabricated stub.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
-pub struct SchemaFragmentDigest {
-    /// The JSON Schema `$defs` fragment text keyed by documented term IRI.
-    pub schema_by_term: BTreeMap<String, String>,
-    /// The OpenAPI `components/schemas` fragment text keyed by documented term IRI.
-    pub openapi_by_term: BTreeMap<String, String>,
 }
 
 impl DocsModel {
@@ -2189,7 +1975,9 @@ impl DocsModel {
     /// v20: competency rationales retain all complete native RDF literal records.
     /// v21: fixture rationales retain every native literal and its source language/direction.
     /// v22: slice creators retain their original complete source statements.
-    pub const VERSION: &'static str = "22";
+    /// v23: fixture rationales retain source cell identities and exact locale keys.
+    /// v24: named property signatures reflect the canonical authored predicates.
+    pub const VERSION: &'static str = "24";
 
     /// Build the documentation model from a discovered catalog and a computed
     /// ownership report. `central_mapping_sets` carries the cross-slice SSSOM
@@ -2236,7 +2024,11 @@ impl DocsModel {
         slices.sort_by(|a, b| a.iri.cmp(&b.iri));
 
         // The docs renderer and its typed rendering corpus share this exact selection.
-        let (mut terms, formalizes_edges) = documented_terms(catalog, ownership);
+        let DocumentedTerms {
+            mut terms,
+            formalizes_edges,
+        } = documented_terms(catalog, ownership)
+            .map_err(|error| DocsError::PropertySignature(PreservedDiagnostic(error)))?;
 
         // Bidirectional related terms: if A lists B, ensure B lists A. The
         // forward edges were collected per-term in `extract_terms`; here we mirror
@@ -2458,20 +2250,14 @@ impl DocsModel {
             // slice-relative fixture path each `gmeow:exampleFile` pins. Empty when
             // the slice authors no bindings — fixtures then join to nothing (an
             // honest absence, not an error).
-            let mut bindings: BTreeMap<String, FixtureBinding> = BTreeMap::new();
-            for artifact in &record.artifacts {
-                // The binding overlay lives under tests/example-conformance.ttl,
-                // carried as a TestDsl artifact (same role as competency.ttl;
-                // discriminated by filename suffix).
-                if artifact.role != ArtifactRole::TestDsl
-                    || !artifact.logical_path.ends_with("example-conformance.ttl")
-                {
-                    continue;
-                }
-                let store = parse_turtle_lenient(&artifact.content).unwrap_or_else(|e| {
-                    panic!("example-conformance.ttl for slice {owner} failed to parse: {e}")
-                });
-                bindings.extend(extract_fixture_bindings(&store)?);
+            let mut bindings = BTreeMap::new();
+            for artifact in record
+                .artifacts
+                .iter()
+                .filter(|artifact| conformance::is_registry(artifact))
+            {
+                let store = parse_turtle_lenient(&artifact.content)?;
+                bindings.extend(conformance::extract_bindings(&store)?);
             }
             for artifact in &record.artifacts {
                 let kind = match artifact.role {
@@ -2486,7 +2272,7 @@ impl DocsModel {
                     _ => continue,
                 };
                 let binding = bindings.get(&artifact.logical_path);
-                fixtures.push(extract_fixture(artifact, owner, kind, binding));
+                fixtures.push(conformance::extract_fixture(artifact, owner, kind, binding));
             }
         }
         fixtures.sort_by(|a, b| {
@@ -2581,7 +2367,8 @@ impl DocsModel {
         let (recipes, learning_paths) = extract_guides(catalog);
 
         // ── Translations (built from each slice's i18n/<lang>.po catalogs) ──────
-        let translations = Translations::from_ontology_catalogs(catalog, translation_sources);
+        let translations = Translations::from_ontology_catalogs(catalog, translation_sources)
+            .map_err(DocsError::TranslationCatalog)?;
         let available_languages = i18n::available_languages(&translations);
 
         let model = Self {
@@ -2733,7 +2520,7 @@ impl DocsModel {
         let catalog = SliceCatalog::discover(
             &root.join("slices"),
             gmeow_ns::gmeow_slice_vocab(),
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )?;
         let ownership = OwnershipAnalyzer::new(&catalog).analyze()?;
         let central_sets = read_central_mapping_sets(root)?;
@@ -2829,7 +2616,7 @@ impl DocsModel {
         let catalog = SliceCatalog::discover(
             slice_dir,
             gmeow_ns::gmeow_slice_vocab(),
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .map_err(|e| {
             attribute_mapping_parse_failure(slice_dir, &e).unwrap_or(DocsError::Slice(e))
@@ -3336,21 +3123,29 @@ fn grounding_namespace(owner_slice: &str) -> Option<&'static str> {
 /// Exact term-page inventory selected by the documentation model. This reuses
 /// module terms, the explicit PathShape example exception and validated ownership;
 /// it does not build or enrich a second DocsModel.
+///
+/// # Errors
+/// Refuses contradictory named property signatures under the same rules as [`DocsModel`].
 pub fn documented_term_iris(
     catalog: &SliceCatalog,
     ownership: &OwnershipReport,
-) -> BTreeSet<String> {
-    documented_terms(catalog, ownership)
-        .0
+) -> gmeow_errors::Result<BTreeSet<String>> {
+    Ok(documented_terms(catalog, ownership)?
+        .terms
         .into_iter()
         .map(|term| term.iri)
-        .collect()
+        .collect())
+}
+
+struct DocumentedTerms {
+    terms: Vec<DocTerm>,
+    formalizes_edges: Vec<(String, String)>,
 }
 
 fn documented_terms(
     catalog: &SliceCatalog,
     ownership: &OwnershipReport,
-) -> (Vec<DocTerm>, Vec<(String, String)>) {
+) -> gmeow_errors::Result<DocumentedTerms> {
     let mut terms: Vec<DocTerm> = Vec::new();
     // `logic:formalizes` back-references, collected while modules are parsed.
     let mut formalizes_edges: Vec<(String, String)> = Vec::new();
@@ -3365,7 +3160,7 @@ fn documented_terms(
             // so this should never fail; surface it loudly with full context.
             let store = parse_turtle_lenient(&artifact.content)
                 .unwrap_or_else(|e| panic!("module.ttl for slice {owner} failed to parse: {e}"));
-            terms.extend(extract_terms(&store, owner, record.manifest.tier.as_ref()));
+            terms.extend(extract_terms(&store, owner, record.manifest.tier.as_ref())?);
             formalizes_edges.extend(extract_formalizes(&store));
         }
     }
@@ -3392,7 +3187,7 @@ fn documented_terms(
                 &store,
                 owner,
                 record.manifest.tier.as_ref(),
-            ));
+            )?);
         }
     }
     // A foreign module can redeclare a class without defining it. Use the
@@ -3411,7 +3206,10 @@ fn documented_terms(
             .is_none_or(|owner| *owner == term.owner_slice.as_str())
     });
     terms.sort_by(|a, b| a.iri.cmp(&b.iri));
-    (terms, formalizes_edges)
+    Ok(DocumentedTerms {
+        terms,
+        formalizes_edges,
+    })
 }
 
 /// Whether a module subject is a documentable-term subject for a slice: any
@@ -3426,7 +3224,11 @@ fn is_documented_subject(subject: &str, grounding_ns: Option<&str>) -> bool {
     subject.starts_with(GMEOW_NS) || grounding_ns.is_some_and(|ns| subject.starts_with(ns))
 }
 
-fn extract_terms(store: &Store, owner_slice: &str, tier: Option<&SliceTier>) -> Vec<DocTerm> {
+fn extract_terms(
+    store: &Store,
+    owner_slice: &str,
+    tier: Option<&SliceTier>,
+) -> gmeow_errors::Result<Vec<DocTerm>> {
     // First pass: collect every documentable subject with a recognized vocabulary
     // type, keyed by IRI, recording the strongest category seen. A grounding slice
     // also admits its own-namespace vocabulary (`math:` / `logic:` / `lang:`).
@@ -3474,7 +3276,7 @@ fn extract_path_shape_terms(
     store: &Store,
     owner_slice: &str,
     tier: Option<&SliceTier>,
-) -> Vec<DocTerm> {
+) -> gmeow_errors::Result<Vec<DocTerm>> {
     let mut categories: BTreeMap<String, DocTermCategory> = BTreeMap::new();
     for (subject, object) in store.pattern_subjects_objects(RDF_TYPE) {
         let Some(subject) = subject.as_named() else {
@@ -3504,7 +3306,8 @@ fn build_doc_terms(
     categories: BTreeMap<String, DocTermCategory>,
     owner_slice: &str,
     tier: Option<&SliceTier>,
-) -> Vec<DocTerm> {
+) -> gmeow_errors::Result<Vec<DocTerm>> {
+    let source = DslView::new(store.dataset());
     let mut terms = Vec::new();
     for (iri, category) in categories {
         let label = first_literal(store, &iri, RDFS_LABEL);
@@ -3522,13 +3325,7 @@ fn build_doc_terms(
         parents.sort();
         parents.dedup();
 
-        let mut domain = named_objects(store, &iri, RDFS_DOMAIN);
-        domain.sort();
-        domain.dedup();
-
-        let mut range = named_objects(store, &iri, RDFS_RANGE);
-        range.sort();
-        range.dedup();
+        let signature = source.named_property_signature(&iri)?;
 
         // Per-term usage advice (English carrier from this slice's module.ttl).
         let scope_notes = literals(store, &iri, SKOS_SCOPE_NOTE);
@@ -3597,8 +3394,8 @@ fn build_doc_terms(
             category,
             owner_slice: owner_slice.to_string(),
             parents,
-            domain,
-            range,
+            domain: signature.domain,
+            range: signature.range,
             scope_notes,
             examples,
             use_when,
@@ -3624,7 +3421,7 @@ fn build_doc_terms(
             profiles: Vec::new(),
         });
     }
-    terms
+    Ok(terms)
 }
 
 /// Resolve a term's stability badge: an explicit `gmeow:termStability`
@@ -4342,94 +4139,6 @@ fn render_worked_instance_turtle(
     out
 }
 
-type RationaleKey = (String, String, Option<String>, Option<String>);
-
-/// Conformance bindings for one fixture path, retaining every rationale term.
-struct FixtureBinding {
-    /// `gmeow:expectedOutcome`'s local name (`"conforms"` | `"violates"`).
-    expected_outcome: Option<String>,
-    /// `gmeow:expectedViolationCode`.
-    violation_code: Option<String>,
-    /// `gmeow:conformanceRationale`.
-    rationales: BTreeMap<RationaleKey, purrdf::RdfLiteral>,
-}
-
-/// Extract the per-fixture-path conformance bindings from a slice's
-/// `tests/example-conformance.ttl` store, keyed by the slice-relative
-/// `gmeow:exampleFile` path each `gmeow:ExampleConformance` cell pins.
-fn extract_fixture_bindings(store: &Store) -> Result<BTreeMap<String, FixtureBinding>, DocsError> {
-    let mut out: BTreeMap<String, FixtureBinding> = BTreeMap::new();
-    for cell in subjects_of_type(store, GMEOW_EXAMPLE_CONFORMANCE) {
-        let Some(file) = first_literal(store, &cell, GMEOW_EXAMPLE_FILE) else {
-            continue;
-        };
-        // The lowest-sorted object IRI's local name — deterministic even if a
-        // cell were ever multiply asserted.
-        let expected_outcome = named_objects(store, &cell, GMEOW_EXPECTED_OUTCOME)
-            .into_iter()
-            .min()
-            .map(|iri| local_name(&iri).to_string());
-        let violation_code = first_literal(store, &cell, GMEOW_EXPECTED_VIOLATION_CODE);
-        let rationales = store.rdf_literals(&cell, GMEOW_CONFORMANCE_RATIONALE)?;
-        // Several conformance cells can cite one specimen. Keep every rationale;
-        // the existing deterministic scalar projection remains per fixture path.
-        let binding = out.entry(file).or_insert_with(|| FixtureBinding {
-            expected_outcome: None,
-            violation_code: None,
-            rationales: BTreeMap::new(),
-        });
-        binding.expected_outcome = expected_outcome;
-        binding.violation_code = violation_code;
-        for literal in rationales {
-            let key = (
-                literal.lexical_form.clone(),
-                literal.datatype_iri().to_owned(),
-                literal.language.clone(),
-                literal
-                    .direction
-                    .map(|direction| direction.as_str().to_owned()),
-            );
-            binding.rationales.insert(key, literal);
-        }
-    }
-    Ok(out)
-}
-
-/// Extract a single conformance fixture, reusing [`extract_example`]'s title /
-/// text / term-reference extraction verbatim (the fixture files are structured
-/// identically to worked examples) and joining `binding` — this slice's
-/// `tests/example-conformance.ttl` entry for this fixture's path, if any.
-/// `catalog_slug` starts `None`; [`apply_fixture_catalog_slugs`] resolves it
-/// once `constraint_rules` is populated in `discover()`.
-fn extract_fixture(
-    artifact: &ArtifactRecord,
-    owner_slice: &str,
-    kind: DocFixtureKind,
-    binding: Option<&FixtureBinding>,
-) -> DocFixture {
-    let example = extract_example(artifact, owner_slice);
-    let (expected_outcome, violation_code, rationales) = match binding {
-        Some(b) => (
-            b.expected_outcome.clone(),
-            b.violation_code.clone(),
-            b.rationales.values().cloned().collect(),
-        ),
-        None => (None, None, Vec::new()),
-    };
-    DocFixture {
-        slice: example.slice,
-        logical_path: example.logical_path,
-        title: example.title,
-        text: example.text,
-        kind,
-        terms_referenced: example.terms_referenced,
-        expected_outcome,
-        violation_code,
-        rationales,
-        catalog_slug: None,
-    }
-}
-
 /// A human title derived from a logical path's filename stem (kebab → Title).
 fn filename_title(logical_path: &str) -> String {
     let stem = logical_path
@@ -5069,6 +4778,10 @@ fn to_curie(iri: &str) -> String {
 #[path = "model_test_support.rs"]
 mod test_support;
 
+pub(crate) mod conformance;
+pub use conformance::{
+    DocFixture, DocFixtureKind, DocFixtureRationale, conformance_registry_files,
+};
 mod literal_values;
 
 #[cfg(test)]

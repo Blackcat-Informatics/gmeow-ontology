@@ -29,7 +29,7 @@
 | You want | Run | Notes |
 | --- | --- | --- |
 | To verify your work | `make check` | THE entry point. Its DAG runs the producer in update mode as its first node, then gates. One hold of the host-global lock. |
-| Artifacts, no gate | `make check-sync SYNC_MODE=update` | Rarely what you want. Scope with `SYNC_OUTPUTS={generated,docs,all}`; the scope selects the stages (the runtime-only `stage-export-yaml-ld`, `stage-export-export` and `stage-export-okf` run under `all` only). |
+| Artifacts, no gate | `make check-sync SYNC_MODE=update` | Rarely what you want. Scope with `SYNC_OUTPUTS={generated,docs,all}`; authored output families select stage roots, followed by their complete producer closure. The current independent `stage-export-yaml-ld`, `stage-export-export` and `stage-export-okf` roots run under `all`. |
 | Read-only drift verification | `make check-sync` | `SYNC_MODE=check` is the default, so a bare invocation can never mutate the tree. |
 | The external docs fanout | `make check-sync SYNC_MODE=update SYNC_OUTPUTS=docs` | Adds the materialize-then-`build` ordering that scope alone needs. |
 | A clean-clone bootstrap | `make install` | Builds only the producer, materializes, then builds the consumer CLIs. |
@@ -41,13 +41,12 @@
 separate regeneration step to perform first; performing one runs the whole
 pipeline twice and queues the machine behind you.
 
-The PurRDF manifests select the released registry requirement (`purrdf = "=4"`), and no
+The PurRDF manifests select the released registry requirement (`purrdf = "=5"`), and no
 `purrdf*` requirement or locked package may admit a release below major 3
 (`PURRDF_MAJOR_FLOOR`).
-The partial requirement `=4` admits stable releases throughout major 4; it does
-not select an exact patch release. The three committed lockfiles currently select
-registry release `4.0.0`. JSON source-input macro expansion is a separate reviewed
-capability for `purrdf-lex` `4.0.0`, recorded by `REVIEWED_REGISTRY_VERSION` in
+The partial requirement `=5` admits stable releases throughout major 5. The three
+lockfiles select registry release `5.0.1`. JSON source-input macro expansion is a
+separate reviewed capability for `purrdf-lex` `5.0.1`, recorded by `REVIEWED_REGISTRY_VERSION` in
 `crates/build-inputs/src/json_macros.rs`. A lockfile bump beyond that release must
 review the macro protocol and update that capability boundary alongside ordinary
 dependency and consumer qualification; a matching Cargo requirement alone does not
@@ -101,16 +100,56 @@ Mappings retains its mandatory SPDX substrate reconciliation. Browser bootstrap
 therefore requires a codebook receipt, rather than a mappings receipt that also
 depends on the shipped engines being replaced.
 
+Compiler-owner qualification has a separate explicit producer:
+`make produce-compiler-owner-test-fixtures`. It selects only `stage-compile-logic`
+and its `stage-parse-sources` dependency through the authored production DAG, and
+requires `pipeline/module-validation-fixtures.json`. Its independent selector is
+`.cache/gmeow-sync/compiler-owner-fixture-manifest-v2.json`; publication preserves
+the full finalized selector and warm candidate. The read-only
+`make verify-compiler-owner-test-fixtures` authenticates the existing optimized
+executable and its current checkout source inventory without building or repairing it.
+It rebinds current raw inputs, implementation, toolchain, profile, features and exact
+closure, then authenticates the cached compiler
+product and required artifact commitment. The parser has receipt-only source-catalog
+graph and typed-handle commitments; verification never rebuilds that catalog.
+
+Run existing compiler-owner cases with
+`make nextest-compiler-owner NEXTEST_FILTER='test(finance_grounding)'`. This runner
+binds the separate selector and its exact digest and never invokes a producer. Test
+binaries consume the selected producer identity across build profiles. Missing,
+stale, incomplete or wrong-scope selections fail without searching another selector.
+This scope qualifies generated owner profiles and retained callable inputs.
+Consumers assembling a cross-module owner must select every required canonical record,
+such as kernel determinacy seeds. They must not synthesize missing type evidence.
+Registered slice-spec verdicts, main World reasoning, constraint-shapes export, whole-bundle
+runtime and installed consumer acceptance retain their separate requirements; the full
+fixture profile and normal gate still require their complete outputs.
+
+Run `make produce-docs-test-fixtures` to build the full documentation fixture
+family before bundle materialization. It uses the authenticated constraint
+catalog and term manifest from their declared production closure, including
+native reasoning. The docs model action binds both stage receipts and both
+artifact digests alongside the authored inputs. The producer renders each
+available language and the book, then publishes
+`.cache/gmeow-sync/docs-fixture-manifest-v2.json` atomically.
+
+`make verify-docs-test-fixtures` authenticates the producer, the current
+catalog and authored inputs, and the selected model, language sites and book
+read-only. `make nextest-docs-fixtures` binds the same selector and runs the
+documentation goldens. The full test gate uses its combined selector.
+
 ### Values derived from the canonical profile
 
 Blank-node labels and canonical documents come from PurRDF's canonicalization
 profile, and this repository persists values computed from them. The module
-`crates/gts-profile/src/canon_profile.rs` states the profile identifier, its
-version, its vector corpus digest and the two presentation versions those values
-assume, and asserts each against the linked PurRDF at compile time. A substrate
-bump that changes any of them stops the build there. Updating the constant is the
-last step of that bump: every class below is regenerated or re-blessed in the same
-change, except where the table says that no producer exists.
+`crates/gts-profile/src/canon_profile.rs` pins PurRDF's default nested-refinement
+labelling and line-sequence presentation alongside the explicit RDFC profile.
+The snapshot stratum and coherence certificate use the flat RDFC presentation
+recorded in their metadata. The term release authority uses the same flat
+presentation for term definition digests. The GMN content digest uses the
+RDFC overlay presentation defined by the GMN wire contract. For each substrate
+upgrade, compare the affected values and regenerate them through the producer
+listed below.
 
 | Persisted value | Where it lives | Regenerated by |
 | --- | --- | --- |
@@ -134,20 +173,16 @@ definition change, and until then the generated term
 manifest records each moved term as changed in the current release. Do not use that
 target to settle a profile move.
 
-The reasoner witnesses are refreshed with a substrate bump but do not derive from
-the profile. They move with the substrate because their skolem IRIs fold the native
-contract hash, which folds the linked PurRDF's substrate identity. They do not move
-with the profile because no canonical label reaches a witness identity, for two
-different reasons. The conjecture formulas do hold blank nodes, as argument and
-quantified-variable nodes, and those are read into a formula over IRIs and
-variables, whose terms have no blank-node form. The closure input and both
-knowledge bases hold no blank node; that is true of the inputs as they stand and is
-not enforced, so a blank node added to either needs this paragraph checked again.
-`make maint-refresh-reason-witness` writes
-`crates/reason-wasm/tests/WITNESS.reason.nq` and `WITNESS.conjecture.nq`, and
-`make maint-prepare-wasm-assets` copies `WITNESS.reason.nq` into
-`crates/docs/assets/reason/`. No target copies
-`crates/docs/assets/reason/WITNESS.conjecture.nq`.
+The native reasoner witnesses record complete JSON responses. The reason
+witness carries the closure and its GTS artifact. The conjecture witness
+records the corroborated and refuted responses and their GTS artifacts.
+Skolem IRIs in the closure bind the native contract hash, which includes
+the linked PurRDF substrate identity. Refresh both witnesses when bumping
+the substrate. `make maint-refresh-reason-witness` writes
+`crates/reason-wasm/tests/WITNESS.reason.json` and `WITNESS.conjecture.json`.
+`make maint-prepare-wasm-assets` and `make maint-refresh-reason-asset` copy the
+reason witness into `crates/docs/assets/reason/`. The native and Node conjecture
+parity tests read the conjecture witness directly from `crates/reason-wasm/tests/`.
 
 A stored proof file or a bundle produced under another profile may not verify
 against this one. `gmeow prove --check-proof` recomputes the canonical identity of
@@ -337,7 +372,7 @@ from that crate to `gmeow-docs` would close a first-party cycle, because
 `gmeow-docs` dev-depends on `gmeow-mcp` and `gmeow-mcp` depends on
 `gmeow-slice-quality`, and the layering scan counts dev-dependencies.
 
-The explicit fixture producer now binds the model, every selected language render,
+The full fixture producer binds the model, every selected language render,
 and the book action into the same SHA-256-selected manifest as pipeline and bundle
 fixtures. Documentation consumers authenticate those exact contexts, receipts and
 payloads through the shared bounded selector reader. They never hash the current
@@ -597,7 +632,9 @@ inventory and copies only the requested bytes; corruption in an unselected artif
 still fails the read. The full product blob is read and authenticated, so this removes
 payload copies and native reconstruction without claiming to remove that I/O.
 
-The producer also exports selected compact source observations as bounded actions.
+The producer also exports selected compact source observations and stage artifacts
+as bounded actions. The LinkML conformance case reads the authenticated
+`stage-export-schemas` output `generated/schemas/gmeow.linkml.yaml`.
 Each export binds its original stage action, receipt, product, implementation,
 artifact digest and byte count. The runner verifies those origins against the
 selected parent receipts before starting tests. Consumers open the exported action

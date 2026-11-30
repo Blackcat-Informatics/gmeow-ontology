@@ -9,7 +9,7 @@ use gmeow_gts_profile::archive;
 use gmeow_logic::coherence_observations as coherence;
 use gmeow_logic_compile::action_policy;
 use gmeow_mcp::corpus_observations as mcp_native;
-use gmeow_pipeline::bundle_blobs::{REP_EXAMPLES, REP_MAPPINGS, REP_QUERIES, REP_SHAPES};
+use gmeow_pipeline::bundle_blobs::{REP_MAPPINGS, REP_QUERIES, REP_SHAPES};
 use gmeow_pipeline::stages::conformance::production_shapes::PreparedProductionShapes;
 use gmeow_pipeline::stages::conformance::{advice_wing, contextual_results, flagship_unwired};
 use gmeow_pipeline::stages::validate::norm_claims;
@@ -54,19 +54,16 @@ pub(super) const NAMES: &[&str] = &[
     "validate-queries.ustar",
     "validate-mappings.ustar",
     "validate-constraint-shapes.ttl",
-    "validate-linkml.yaml",
     "validate-statements-owl.ttl",
 ];
 /// Exact archive profile required by every artifact in `NAMES`. Independent
 /// artifact hits do not initialize this profile; any miss shares its one import.
 pub(super) const BLOB_SELECTORS: &[GtsBlobSelector<'static>] = &[
-    GtsBlobSelector::Representation(REP_EXAMPLES),
-    GtsBlobSelector::Representation(archive::REASONING_REP),
+    GtsBlobSelector::Representation(archive::PREPARED_REASONING_REP),
     GtsBlobSelector::Representation("lang-projections-archive"),
     GtsBlobSelector::Representation(REP_SHAPES),
     GtsBlobSelector::Representation(REP_QUERIES),
     GtsBlobSelector::Representation(REP_MAPPINGS),
-    GtsBlobSelector::Representation("generated-opaque-archive"),
     GtsBlobSelector::Representation("statements-archive"),
 ];
 
@@ -185,15 +182,9 @@ impl<'a> Sources<'a> {
                 )
             }
             gmeow_docs::gmn1_primer::teachability::ARTIFACT => {
-                let bytes = self.member(
-                    REP_EXAMPLES,
-                    gmeow_docs::gmn1_primer::teachability::SOURCE,
-                    member_limit,
-                )?;
-                let heldout = purrdf::parse_dataset(&bytes, "text/turtle", None).map_err(fail)?;
                 let observation = gmeow_docs::gmn1_primer::teachability::observe(
                     self.dataset()?,
-                    &heldout,
+                    gmeow_logic::reasoning_graphs::GRAPH_EXAMPLES,
                     self.gmn_codebook()?.dictionary(),
                 )
                 .map_err(fail)?;
@@ -205,7 +196,7 @@ impl<'a> Sources<'a> {
                 )
             }
             "prepared-verify-gates.json" => self.member(
-                archive::REASONING_REP,
+                archive::PREPARED_REASONING_REP,
                 archive::REASONED_GATES_MEMBER,
                 member_limit,
             ),
@@ -218,7 +209,7 @@ impl<'a> Sources<'a> {
                 &action_policy::policy_statements(self.dataset()?),
             )),
             action_policy::CORPUS_ARTIFACT => self.member(
-                archive::REASONING_REP,
+                archive::PREPARED_REASONING_REP,
                 action_policy::BUNDLE_MEMBER,
                 action_policy::MAX_BYTES,
             ),
@@ -292,11 +283,6 @@ impl<'a> Sources<'a> {
             "validate-constraint-shapes.ttl" => self.member(
                 REP_SHAPES,
                 "generated/shapes/constraint-shapes.ttl",
-                member_limit,
-            ),
-            "validate-linkml.yaml" => self.member(
-                "generated-opaque-archive",
-                "generated/schemas/gmeow.linkml.yaml",
                 member_limit,
             ),
             "validate-statements-owl.ttl" => self.member(

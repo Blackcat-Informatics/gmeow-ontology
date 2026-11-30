@@ -164,6 +164,7 @@ members = [
     # across the quality axes, bound by both the dev CLI and the pipeline MCP.
     "crates/slice-quality",
     "crates/validate",
+    "crates/browser-host",
     # wasm32 bindings for the repo-free Tier-1 validator: client-side conformance in
     # editors / browsers / LLM clients, over the wasm-clean gmeow-validate core.
     "crates/validate-wasm",
@@ -190,7 +191,26 @@ members = [
 resolver = "2"
 
 [workspace.dependencies]
+foldhash = "0.1"
+hashbrown = "0.15"
+smallvec = "1"
+petgraph = { version = "0.8", default-features = false }
+rayon = "1"
+chrono = { version = "0.4", default-features = false }
+proptest = "1"
+criterion = { version = "0.5", default-features = false }
+gungraun = "=0.19.4"
+memmap2 = "0.9"
+inventory = "0.3"
+bincode = "1.3"
+bytes = "1"
+unicode-security = "0.1.2"
+ahash = "0.8"
+same-file = "1.0.6"
+rustix = { version = "1.1.4", features = ["fs"] }
 cargo-config2 = "0.1.45"
+# CLI argument parsing; consumers select their own derive feature.
+clap = "4"
 # Compatible PurRDF releases or exact official Git revisions. Cargo.lock is the
 # exact version/source authority (a checksum for registry releases, a commit for Git).
 # fuzz/Cargo.lock must select the same substrate, and every shipped
@@ -199,17 +219,19 @@ cargo-config2 = "0.1.45"
 # major bump edits every requirement here and in fuzz/Cargo.toml first. Every
 # declared `purrdf*` requirement must agree and admit nothing below major 3
 # (`gmeow_validate::substrate::PURRDF_MAJOR_FLOOR`).
-purrdf = { version = "=4" }
+purrdf = { version = "=5" }
 # Diagnostics and gate orchestration use the RDF kernel without parser/query/shape engines.
-purrdf-core = { version = "=4" }
+purrdf-core = { version = "=5" }
 # The substrate's one JSON/YAML/CBOR/XML home; the facade does not re-export it.
-purrdf-lex = { version = "=4" }
+purrdf-lex = { version = "=5" }
 # The substrate JSON Schema engine; meta-schemas are embedded by the validator.
-purrdf-jsonschema = { version = "=4" }
+purrdf-jsonschema = { version = "=5" }
 # The substrate's one Ed25519 implementation (GTS signing and verification keys).
-purrdf-ed25519 = { version = "=4" }
+purrdf-ed25519 = { version = "=5" }
 # The substrate's one BLAKE3/hex home.
-purrdf-hash = { version = "=4" }
+purrdf-hash = { version = "=5" }
+# Native compression bounds for the selected GTS opaque-transport profiles.
+purrdf-zstd = { version = "=5" }
 
 # Harness-scoped allocation accounting. Keeping the path here makes the workspace
 # the single dependency authority while individual crates retain dev-only scope.
@@ -226,6 +248,12 @@ gmeow-cost-measure = { path = "crates/cost-measure" }
 # CBOR value codec: the gts snapshot's per-blob metadata maps and segment payloads
 # are read and written with it, so every reader and writer must share one codec.
 ciborium = "0.2"
+# Developer command configuration, network maintenance and CLI contract harnesses.
+toml = "0.8"
+ureq = "3"
+assert_cmd = "2"
+trycmd = "0.15"
+predicates = "3"
 # Snapshot goldens. The version is fixed here; a crate that asserts JSON snapshots
 # adds `features = ["json"]` at its own site, since not every consumer needs it.
 insta = { version = "1.48" }
@@ -250,7 +278,7 @@ syn = { version = "2", features = ["full", "visit", "extra-traits"] }
 proc-macro2 = { version = "1", features = ["span-locations"] }
 # Derive-based (de)serialization. `derive` is in the shared fact because every
 # consumer here uses `#[derive(Serialize/Deserialize)]` rather than hand impls.
-serde = { version = "1", features = ["derive"] }
+serde = { version = "1", features = ["derive", "rc"] }
 # JSON is a first-class egress format across the workspace: tool envelopes, JSON-RPC
 # frames, the JSON card/schema projections and the JSONL export tiers.
 serde_json = "1"
@@ -273,6 +301,8 @@ tracing = "0.1"
 # glue that loads them. `make *-wasm-pkg` and the CI Node lane install the
 # `wasm-bindgen-cli` matching THIS version.
 wasm-bindgen = "=0.2.130"
+js-sys = { version = "0.3.107", default-features = false }
+gmeow-browser-host = { path = "crates/browser-host" }
 
 [workspace.package]
 version = "0.4.0"

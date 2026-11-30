@@ -50,8 +50,9 @@ use std::collections::BTreeMap;
 use std::path::Path;
 
 use gmeow_errors::Diag;
+use gmeow_gts_profile::GmeowGtsBlob;
 use purrdf::RdfDataset;
-use purrdf::gts_compose::{BlobRow, SnapshotBuilder};
+use purrdf::gts_compose::SnapshotBuilder;
 
 use crate::error::DocsMeasure as DocsMeasureError;
 use crate::node::StageProduct;
@@ -252,11 +253,8 @@ pub fn measure_docs_designs(root: &Path) -> Result<DocsMeasurements, Diag> {
     })
 }
 
-/// One rendered format, ready to be totalled and GTS-framed. Carries the
-/// packed archive bytes + a stable `rep` label rather than an owned
-/// [`BlobRow`] (which does not implement `Clone`), since this format's blob
-/// is framed twice — once alone (its own `l12_bytes` delta) and once
-/// together with every other format (Design B).
+/// One rendered format with the packed bytes shared by its individual
+/// measurement and the combined GTS emission.
 struct RenderedFormat {
     format_name: String,
     family: String,
@@ -271,9 +269,9 @@ struct RenderedFormat {
 }
 
 impl RenderedFormat {
-    fn blob_row(&self) -> BlobRow {
-        BlobRow {
-            data: self.archive.clone(),
+    fn blob_row(&self) -> GmeowGtsBlob<'_> {
+        GmeowGtsBlob {
+            data: self.archive.as_slice().into(),
             media_type: "application/x-tar".to_string(),
             rep: self.rep.clone(),
         }
@@ -299,9 +297,9 @@ fn render_every_format(
         ..Default::default()
     };
 
-    let site = gmeow_docs::render_site_lang_exec(&model, gmeow_docs::i18n::ENGLISH, &exec).files;
+    let site = gmeow_docs::render_site_lang_exec(&model, gmeow_docs::i18n::ENGLISH, &exec)?.files;
     let mdbook =
-        gmeow_docs::mdbook::render_book(&model, &gmeow_docs::ExecutableDocsData::default()).files;
+        gmeow_docs::mdbook::render_book(&model, &gmeow_docs::ExecutableDocsData::default())?.files;
     let print = render_print(&model, products)?;
     let snippets = source_snippets(&site)?;
     let pydantic = pydantic_docs_tree(products)?;
@@ -545,12 +543,13 @@ fn yaml_ld_tree(carrier: &RdfDataset) -> Result<BTreeMap<String, Vec<u8>>, Diag>
 /// committed scope, but opens an uncached context (no per-stage cache I/O) and
 /// performs no post-run disk reconciliation, so it never writes to the tree.
 fn run_pipeline_products(root: &Path, jobs: usize) -> Result<BTreeMap<String, StageProduct>, Diag> {
+    let registry = crate::registry::default_registry();
     let spec = crate::run::spec_for_scope(
         crate::run::full_spec(),
         crate::run::RunOutputScope::Committed,
+        &registry,
     )?;
     let graph = spec.validate()?;
-    let registry = crate::registry::default_registry();
     let bound = crate::loader::bind(&spec, &graph, &registry)?;
     let mut ctx = crate::scheduler::RunContext::open_uncached(root, jobs);
     // After the DAG this module reads two carriers: the snapshot dataset, and the

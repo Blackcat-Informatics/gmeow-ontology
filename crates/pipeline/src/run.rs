@@ -22,8 +22,8 @@
 //! schemas read those bytes from their in-memory upstream product, with no Python
 //! subprocess and no disk-read dependency.
 
-use std::collections::BTreeMap;
-use std::io::ErrorKind;
+use std::collections::{BTreeMap, BTreeSet};
+use std::io::{BufRead, BufReader, ErrorKind};
 use std::path::Path;
 use std::sync::Arc;
 use std::time::Instant;
@@ -39,7 +39,6 @@ use gmeow_logic::result::ReasoningResult;
 use crate::cache::StageReceipt;
 use crate::loader::{PipelineSpec, bind};
 use crate::node::{SINK_CAPABILITY, StageProduct};
-use crate::registry::default_registry;
 use crate::scheduler::{
     CarrierRetention, LevelTiming, RunContext, StagePhaseTiming, StageTiming, run,
 };
@@ -157,8 +156,8 @@ pub enum RunMode {
 /// stage's declared [`crate::node::OutputFamily`]. [`All`](Self::All) runs every stage and
 /// writes the gitignored `dist/*` runtime projections. [`Committed`](Self::Committed) runs
 /// the stages whose outputs the committed scope selects (the bundle, the `generated/`
-/// tree and the codebook) and their transitive producers, so the runtime-only exporters
-/// do not execute. Every selected stage and every gate the selected stages feed stays
+/// tree and the codebook) and their transitive producers. A runtime projection still
+/// runs when a selected stage needs it. Every selected stage and its gates stay
 /// mandatory.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum RunOutputScope {
@@ -325,13 +324,28 @@ const PIPELINE_DESCRIPTION: &str = include_str!("../../../slices/core/pipeline/m
 /// the authored slice, and no run can proceed without a pipeline.
 #[must_use]
 pub fn full_spec() -> PipelineSpec {
-    static SPEC: std::sync::OnceLock<PipelineSpec> = std::sync::OnceLock::new();
-    SPEC.get_or_init(|| {
-        PipelineSpec::from_turtle(&[PIPELINE_DESCRIPTION]).unwrap_or_else(|error| {
+    authored_pipeline().spec.clone()
+}
+
+struct AuthoredPipeline {
+    spec: PipelineSpec,
+    fanout_paths: BTreeSet<String>,
+}
+
+fn authored_pipeline() -> &'static AuthoredPipeline {
+    static DESCRIPTION: std::sync::OnceLock<AuthoredPipeline> = std::sync::OnceLock::new();
+    DESCRIPTION.get_or_init(|| {
+        let load = || -> gmeow_errors::Result<AuthoredPipeline> {
+            let dataset = PipelineSpec::parse_turtle_documents(&[PIPELINE_DESCRIPTION])?;
+            Ok(AuthoredPipeline {
+                spec: PipelineSpec::from_dataset(&dataset)?,
+                fanout_paths: crate::stages::superset::read_expected_outputs(&dataset)?,
+            })
+        };
+        load().unwrap_or_else(|error| {
             panic!("slices/core/pipeline/module.ttl does not describe a pipeline: {error}")
         })
     })
-    .clone()
 }
 
 /// Select the stages one output scope runs, from each stage's declared
@@ -339,28 +353,24 @@ pub fn full_spec() -> PipelineSpec {
 ///
 /// [`RunOutputScope::All`] keeps every stage. [`RunOutputScope::Committed`] keeps the
 /// stages of the `Generated` family plus all of their transitive producers, so a
-/// runtime-projection stage that a selected stage consumes still runs. A stage whose
-/// implementation is not registered is a hard error: a family cannot be read for it.
+/// runtime-projection stage that a selected stage consumes still runs. Every described
+/// stage must agree with the selected executable registry before either scope can
+/// return or filter, including stages the committed scope omits.
 pub fn spec_for_scope(
     spec: PipelineSpec,
     scope: RunOutputScope,
+    registry: &crate::registry::StageRegistry,
 ) -> Result<PipelineSpec, gmeow_errors::Diag> {
+    for stage in &spec.stages {
+        crate::loader::admit_output_family(stage, registry)?;
+    }
     if scope == RunOutputScope::All {
         return Ok(spec);
     }
-    let registry = default_registry();
     let mut selected: std::collections::BTreeSet<String> = std::collections::BTreeSet::new();
     let mut pending: Vec<String> = Vec::new();
     for stage in &spec.stages {
-        let implementation = registry.get(&stage.impl_key).ok_or_else(|| {
-            gmeow_errors::Diag::of_kind(crate::error::InvalidDag {
-                message: format!(
-                    "stage {} binds unregistered implementation {}; its output family is unknown",
-                    stage.id, stage.impl_key
-                ),
-            })
-        })?;
-        if implementation.output_family() == crate::node::OutputFamily::Generated {
+        if stage.output_family == crate::node::OutputFamily::Generated {
             pending.push(stage.id.clone());
         }
     }
@@ -380,6 +390,29 @@ pub fn spec_for_scope(
             .filter(|stage| selected.contains(&stage.id))
             .collect(),
     })
+}
+
+/// Validate an explicit active-work ceiling without running a stage. A caller
+/// reusing a current manifest can check the scoped configuration on its no-work path.
+///
+/// # Errors
+/// Refuses malformed or incompatible configuration and any selected stage that
+/// cannot fit under the ceiling.
+pub fn validate_active_work_ceiling(
+    scope: RunOutputScope,
+    profile: BuildProfile,
+) -> gmeow_errors::Result<()> {
+    if !crate::scheduler::ReadyOrder::active_work_is_requested() {
+        return Ok(());
+    }
+    let order = crate::scheduler::ReadyOrder::from_environment()?;
+    let registry = crate::registry::registry_for(profile);
+    let spec = spec_for_scope(full_spec(), scope, &registry)?;
+    let graph = spec.validate()?;
+    let stages = crate::loader::bind(&spec, &graph, &registry)?;
+    order
+        .active_work_admission(stages.iter().map(|stage| stage.as_ref()))
+        .map(drop)
 }
 
 /// Run the FULL dogfooded build single-pass and either write every produced
@@ -423,6 +456,7 @@ pub fn run_full_scoped_with_progress(
     profile: BuildProfile,
     progress: Option<Arc<dyn Reporter>>,
 ) -> Result<RunReport, gmeow_errors::Diag> {
+    let ready_order = crate::scheduler::ReadyOrder::from_environment()?;
     let total_started = Instant::now();
 
     // The abstract fields are producer-owned inputs to `source_load`, so this
@@ -463,14 +497,14 @@ pub fn run_full_scoped_with_progress(
         progress.stage_end("pipeline:canonical-abstract", canonical_elapsed);
     }
 
-    let spec = spec_for_scope(full_spec(), output_scope)?;
+    let registry = crate::registry::registry_for(profile);
+    let spec = spec_for_scope(full_spec(), output_scope, &registry)?;
 
     // Single-pass: the schemas leaf is now a normal carrier-reading
     // export leaf (it consumes `stage-snapshot`, not the sink bytes), so the whole selected
     // DAG — the terminal gts sink and the schemas tail included — runs in ONE scheduler pass.
     // No producer/serialization re-derivation, no SINK_STAGE-only sub-run.
     let graph = spec.validate()?;
-    let registry = crate::registry::registry_for(profile);
     let bound = bind(&spec, &graph, &registry)?;
     // The whole-run manifest remains the zero-work fixed-point boundary. On a manifest
     // miss, the DAG's exact-one cache dispositions admit independently bounded stage
@@ -484,10 +518,14 @@ pub fn run_full_scoped_with_progress(
     // This path is the whole-repository build — roughly 47 contribution and
     // aggregate products — so retaining every product's bundle for the run's life makes
     // peak memory the SUM over the DAG rather than the live frontier, which is what
-    // OOM-kills a 16 GB CI runner. Everything the reconcile below reads (each product's
-    // COMMITTED byte-artifact lane, every digest) survives the release untouched, so the
-    // written/compared bytes and `combined_digest` are byte-identical either way.
+    // OOM-kills a 16 GB CI runner. Update mode reconciles expired fanout artifacts
+    // from their paths and the terminal bundle. Check mode keeps the stage bytes for
+    // comparison. Both preserve the published product digest.
     ctx.carrier_retention = CarrierRetention::DropAfterLastConsumer;
+    if mode == RunMode::Update {
+        ctx.fanout_paths = authored_pipeline().fanout_paths.clone();
+    }
+    ctx.ready_order = ready_order;
     let gmn_observation_key = (
         "stage-conformance".to_owned(),
         crate::stages::conformance::gmn_grounding::CHANNEL.to_owned(),
@@ -499,6 +537,21 @@ pub fn run_full_scoped_with_progress(
     }
     let scheduler_started = Instant::now();
     let mut result = run(&graph, &bound, &mut ctx)?;
+    tracing::info!(
+        target: crate::memory_record::TARGET,
+        event = "dag-output-identity",
+        combined_digest = %result.combined_digest,
+        stage_receipt_root = %result.receipt_root,
+        observed_reads_sha256 = %purrdf::ContentDigest::of(
+            crate::reads::observed_turtle(&result.recorded_reads).as_bytes(),
+        ).to_hex(),
+        pid = std::process::id(),
+        jobs = result.rayon_workers,
+        stage_limit = ctx.ready_order.stage_limit(result.rayon_workers),
+        stage_count = result.stage_timings.len(),
+        hydrated_stage_count = result.stage_timings.iter().filter(|stage| stage.cached).count(),
+        "selected DAG output identity"
+    );
     let scheduler_elapsed = scheduler_started.elapsed().as_millis();
     let gmn_reports = crate::stages::conformance::gmn_grounding::from_bytes(
         &result
@@ -574,6 +627,7 @@ pub fn run_full_scoped_with_progress(
     let stage_memory = result.memory.clone();
     let level_timings = result.level_timings.clone();
     let stage_receipts = result.stage_receipts.clone();
+    let released_fanout_paths = result.released_fanout_paths;
     let mut products: BTreeMap<String, StageProduct> = result.products;
     // The run-level ledger is the scheduler's FORWARD fold of every producer's
     // diagnostic nodes (their report findings, projected once — the single source). The
@@ -610,8 +664,8 @@ pub fn run_full_scoped_with_progress(
     })?;
 
     let mut drifted = canonical_drifted;
-    let mut produced = canonical_targets.len();
-    let mut reproduced = canonical_reproduced;
+    let mut produced = canonical_targets.len() + released_fanout_paths.len();
+    let mut reproduced = canonical_reproduced + released_fanout_paths.len();
     let mut written = canonical_written;
     let mut skipped_writes = canonical_skipped_writes;
     let mut removed = 0usize;
@@ -627,11 +681,8 @@ pub fn run_full_scoped_with_progress(
         .chain(std::iter::once(terminal_product))
     {
         for (path, bytes) in product.artifact_refs()? {
-            // Internal in-memory dataflow artifacts (under the `pipeline/` logical
-            // prefix: base-graph.nq, composed.nq, documentation.nq) are NOT
-            // committed outputs — they exist only to pass between stages. Skip.
-            // ONE constant with the scheduler's carrier release, which drops exactly
-            // these once their last declared consumer has run.
+            // Reconcile committed outputs. Carrier release uses the same prefix
+            // to identify internal paths.
             if path.starts_with(crate::bundle::INTERNAL_ARTIFACT_PREFIX) {
                 continue;
             }
@@ -907,7 +958,8 @@ pub fn run_full_scoped_with_progress(
         if let Some(progress) = progress.as_ref() {
             progress.stage_start("pipeline:fanout");
         }
-        let report = crate::fanout::fanout(root, jobs)?;
+        let (report, projection) =
+            crate::fanout::fanout_for_update(root, jobs, &released_fanout_paths)?;
         if let Some(progress) = progress.as_ref() {
             progress.stage_end("pipeline:fanout", fanout_started.elapsed());
         }
@@ -926,26 +978,13 @@ pub fn run_full_scoped_with_progress(
         // Update is check-while-writing, not a weaker generation lane. Run the
         // strict carrier/syntax gates against the freshly fanned-out tree without
         // executing the pipeline a second time.
-        // GENERATED-READ-OK: post-update audit re-reads the terminal just emitted by
-        // this run's fanout; it never folds committed generated bytes into a stage.
-        let gts_path = root.join(GTS_PATH);
-        let gts = std::fs::read(&gts_path).map_err(|error| {
-            gmeow_errors::Diag::of_kind(crate::error::StageFailed {
-                cause: None,
-                stage: "pipeline".to_string(),
-                message: format!(
-                    "read freshly emitted {} for post-update gates: {error}",
-                    gts_path.display()
-                ),
-            })
-        })?;
         let gates_started = Instant::now();
         if let Some(progress) = progress.as_ref() {
             progress.stage_start("pipeline:post-update-gates");
         }
         run_post_update_gates(
             root,
-            &gts,
+            projection,
             &gmn_reports,
             &mut ledger,
             &mut drifted,
@@ -958,6 +997,7 @@ pub fn run_full_scoped_with_progress(
 
     drifted.sort();
     drifted.dedup();
+    output_paths.extend(released_fanout_paths);
     output_paths.sort();
     output_paths.dedup();
 
@@ -1011,14 +1051,14 @@ pub fn run_full_scoped_with_progress(
 /// superset and GMN teeth without executing the pipeline a second time.
 fn run_post_update_gates(
     root: &Path,
-    gts: &[u8],
+    projection: crate::fanout::FanoutProjection,
     gmn_reports: &crate::stages::conformance::gmn_grounding::Reports,
     ledger: &mut DiagLedger,
     drifted: &mut Vec<String>,
     timings: &mut Vec<TimingRecord>,
 ) -> Result<(), gmeow_errors::Diag> {
     let started = Instant::now();
-    let report = crate::stages::superset::check_superset(root, gts)?;
+    let report = projection.sweep_materialized_tree(root)?;
     timings.push(TimingRecord {
         phase: "superset".to_string(),
         elapsed_ms: started.elapsed().as_millis(),
@@ -1279,7 +1319,7 @@ fn canonical_quad_set(bytes: &[u8]) -> Option<std::collections::BTreeSet<String>
             let flat = purrdf::flat_dataset_from_quads(&quads).ok()?;
             let set: std::collections::BTreeSet<String> = purrdf::try_canonicalize(
                 &flat,
-                &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
             )
             .ok()?
             .nquads()
@@ -1333,6 +1373,26 @@ fn certify_build_plan(spec: &PipelineSpec) -> Result<ReasoningResult, gmeow_erro
     Ok(cert.into_reasoning_result(BUILD_DAG_CONTRACT, BUILD_DAG_WORLD))
 }
 
+/// Compare file contents exactly with a fixed-size buffer.
+///
+/// Drain the file after a mismatch so that subsequent read errors still surface.
+pub(crate) fn file_matches_bytes(path: &Path, bytes: &[u8]) -> std::io::Result<bool> {
+    let mut file = BufReader::with_capacity(64 * 1024, std::fs::File::open(path)?);
+    let mut remaining = Some(bytes);
+    loop {
+        let chunk = match file.fill_buf() {
+            Err(error) if error.kind() == ErrorKind::Interrupted => continue,
+            result => result?,
+        };
+        let count = chunk.len();
+        if count == 0 {
+            return Ok(remaining.is_some_and(<[u8]>::is_empty));
+        }
+        remaining = remaining.and_then(|expected| expected.strip_prefix(chunk));
+        file.consume(count);
+    }
+}
+
 /// Write `bytes` to `root.join(path)` when content changed, creating parent directories.
 ///
 /// Returns `true` when the file was rewritten and `false` when the existing bytes
@@ -1343,9 +1403,9 @@ pub(crate) fn write_artifact(
     bytes: &[u8],
 ) -> Result<bool, gmeow_errors::Diag> {
     let target = root.join(path);
-    match std::fs::read(&target) {
-        Ok(existing) if existing == bytes => return Ok(false),
-        Ok(_) => {}
+    match file_matches_bytes(&target, bytes) {
+        Ok(true) => return Ok(false),
+        Ok(false) => {}
         Err(e) if e.kind() == ErrorKind::NotFound => {}
         Err(e) => return Err(e.into()),
     }

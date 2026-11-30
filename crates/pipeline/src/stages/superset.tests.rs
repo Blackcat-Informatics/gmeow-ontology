@@ -166,19 +166,29 @@ fn sweep_against_materialized_detects_missing_mismatch_and_orphan() {
         f.write_all(bytes).unwrap();
     };
     write("match.ttl", b"SAME");
-    write("drift.ttl", b"DISK-BYTES");
+    let changed_byte = 128 * 1024;
+    let mut drift_bytes = vec![b'X'; changed_byte];
+    drift_bytes.push(b'D');
+    write("drift.ttl", &drift_bytes);
     write("orphan.ttl", b"UNDECLARED");
 
     // Projection keys: match.ttl agrees with disk; drift.ttl reconstructs to
     // different bytes than disk (mismatch); missing.ttl has NO disk file (missing).
     // orphan.ttl is on disk but is NOT a projection key (orphan).
     let mut files = BTreeMap::new();
-    files.insert("generated/x/match.ttl".to_string(), b"SAME".to_vec());
+    files.insert(
+        "generated/x/match.ttl".to_string(),
+        Bytes::from_static(b"SAME"),
+    );
+    drift_bytes[changed_byte] = b'P';
     files.insert(
         "generated/x/drift.ttl".to_string(),
-        b"BUNDLE-BYTES".to_vec(),
+        Bytes::from(drift_bytes),
     );
-    files.insert("generated/x/missing.ttl".to_string(), b"GONE".to_vec());
+    files.insert(
+        "generated/x/missing.ttl".to_string(),
+        Bytes::from_static(b"GONE"),
+    );
     let projection = BundleProjection { files };
 
     let report = sweep_against_materialized(&projection, dir).unwrap();
@@ -187,6 +197,22 @@ fn sweep_against_materialized_detects_missing_mismatch_and_orphan() {
     assert_eq!(report.mismatch, vec!["generated/x/drift.ttl".to_string()]);
     assert_eq!(report.orphan, vec!["generated/x/orphan.ttl".to_string()]);
     assert!(!report.is_clean());
+
+    let directory = "generated/x/not-a-file.ttl";
+    std::fs::create_dir(dir.join(directory)).expect("create a directory in place of a file");
+    let unreadable = BundleProjection {
+        files: BTreeMap::from([(directory.to_owned(), Bytes::from_static(b"FILE"))]),
+    };
+    let error = sweep_against_materialized(&unreadable, dir).expect_err("file read must fail");
+    let failure = error
+        .downcast_ref::<crate::error::StageFailed>()
+        .expect("retain the strict-sweep diagnostic");
+    assert!(
+        failure
+            .cause
+            .as_deref()
+            .is_some_and(|cause| cause.is::<std::io::Error>())
+    );
 }
 
 #[test]
@@ -196,8 +222,8 @@ fn superset_empty_materialized_tree_hard_fails() {
     // flagged missing. Prove it for both an empty generated/ dir and a wholly
     // absent one.
     let mut files = BTreeMap::new();
-    files.insert("generated/x/a.ttl".to_string(), b"A".to_vec());
-    files.insert("generated/y/b.ttl".to_string(), b"B".to_vec());
+    files.insert("generated/x/a.ttl".to_string(), Bytes::from_static(b"A"));
+    files.insert("generated/y/b.ttl".to_string(), Bytes::from_static(b"B"));
     let projection = BundleProjection { files };
 
     // (a) An empty-but-present generated/ directory. RAII: removed when
@@ -228,21 +254,33 @@ fn superset_empty_materialized_tree_hard_fails() {
     assert!(!report.is_clean());
 }
 
+/// Fanout fields in every graph participate in the same reconstruction contract.
 #[test]
 fn fanout_rules_drive_reconstruction_and_bijection() {
     // The path↔representative map read as DATA (the promoted gmeow:fanoutExtracts rows):
     // parse a small row set, prove the form/family/graph-IRI resolution is data-driven,
     // and prove the bijection HARD-fail fires on an unmapped path AND on a stale row.
-    let ttl = r#"@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
-gmeow:r1 gmeow:extractsPath "generated/evals/scores.ttl" ; gmeow:extractsMatch "exact" ; gmeow:extractsGraphFamily "rdf-fanout" ; gmeow:extractsForm "turtle" .
+    let trig = r#"@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+gmeow:r1 gmeow:extractsPath "generated/evals/scores.ttl" ; gmeow:extractsMatch "exact" ; gmeow:extractsGraphFamily "rdf-fanout" .
+gmeow:contract { gmeow:r1 gmeow:extractsForm "turtle" . }
 gmeow:r2 gmeow:extractsPath "generated/logic/gmeow.correspondence.nt" ; gmeow:extractsMatch "exact" ; gmeow:extractsGraphFamily "rdf-fanout" ; gmeow:extractsForm "ntriples" .
 gmeow:r3 gmeow:extractsPath "generated/diagnostics/shacl.nq" ; gmeow:extractsMatch "exact" ; gmeow:extractsGraphFamily "rdf-fanout" ; gmeow:extractsForm "nquads-diagnostics" .
 gmeow:r4 gmeow:extractsPath "generated/profiles/" ; gmeow:extractsMatch "prefix" ; gmeow:extractsGraphFamily "rdf-fanout" ; gmeow:extractsForm "turtle" .
 gmeow:r5 gmeow:extractsPath "generated/projections/" ; gmeow:extractsMatch "prefix" ; gmeow:extractsSuffix ".edoal.ttl" ; gmeow:extractsGraphFamily "edoal" ; gmeow:extractsForm "turtle" .
 "#;
-    let ds = purrdf::parse_dataset(ttl.as_bytes(), "text/turtle", None).unwrap();
+    let ds = purrdf::parse_dataset(trig.as_bytes(), "application/trig", None).unwrap();
     let rules = read_fanout_rules(&ds).unwrap();
     assert_eq!(rules.len(), 5);
+
+    let duplicate = format!("{trig}\ngmeow:r1 gmeow:extractsForm \"turtle\" .\n");
+    let ds = purrdf::parse_dataset(duplicate.as_bytes(), "application/trig", None)
+        .expect("parse a repeated field in a second graph");
+    let error = read_fanout_rules(&ds).expect_err("each field is checked across every graph");
+    assert!(
+        error
+            .to_string()
+            .contains("has 2 values for gmeow:extractsForm")
+    );
 
     // Form + graph-IRI resolution is driven entirely by the data rows.
     let rep = graph_rep_for_path(&rules, "generated/evals/scores.ttl").unwrap();
@@ -454,8 +492,7 @@ fn completeness_hard_fails_naming_every_dropped_output() {
     // deterministic-drop case the two-generation determinism gate is blind to.
     let expected = authored_expected();
     // A produced set that reconstructs every declared path passes.
-    let full: BTreeMap<String, Vec<u8>> =
-        expected.iter().map(|p| (p.clone(), Vec::new())).collect();
+    let full = expected.iter().map(|p| (p.clone(), Bytes::new())).collect();
     check_expected_completeness(&full, &expected).expect("full production is complete");
     // Drop one declared output (simulate a carrier code change that stops emitting it).
     let dropped = "generated/catalog/constraint-catalog.nq";

@@ -56,7 +56,7 @@ fn result(inferred: Vec<InferredAxiom>) -> ReasoningResult {
 
 /// Build a genuine governed native summary and pin the complete payload to it.
 pub(crate) fn product(result: ReasoningResult) -> StageProduct {
-    let summary = project_reasoning_dataset(&result).expect("valid tiny native result");
+    let (summary, _receipt) = project_reasoning_dataset(&result).expect("valid tiny native result");
     product_over(result, &summary)
 }
 
@@ -78,7 +78,7 @@ fn product_over(result: ReasoningResult, summary: &RdfDataset) -> StageProduct {
     let pinned = bundle
         .graph_digest(
             GRAPH_REASONING,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .unwrap();
     bundle
@@ -86,7 +86,7 @@ fn product_over(result: ReasoningResult, summary: &RdfDataset) -> StageProduct {
             GRAPH_REASONING,
             PipelineHandle::Reasoning(Arc::new(result)),
             pinned,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .expect("native graph pin");
     StageProduct::from_bundle("stage-reason", Arc::new(bundle)).expect("the stage carrier digests")
@@ -200,8 +200,16 @@ fn missing_reason_product_handle_and_wrong_payloads_refuse() {
             .message()
             .contains("missing pinned")
     );
-    let mut wrong_payload = result(Vec::new());
-    wrong_payload.payload = ResultPayload::Empty;
+    let original = result(Vec::new());
+    let wrong_payload = ReasoningResult::new(
+        original.input,
+        original.evaluation,
+        original.completeness,
+        original.preservation,
+        original.information,
+        original.provenance,
+        ResultPayload::Empty,
+    );
     assert!(
         reasoning_verdict_from_reason(&upstream(product(wrong_payload)))
             .unwrap_err()
@@ -213,7 +221,7 @@ fn missing_reason_product_handle_and_wrong_payloads_refuse() {
     let pin = bundle
         .graph_digest(
             GRAPH_REASONING,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .unwrap();
     bundle
@@ -226,7 +234,7 @@ fn missing_reason_product_handle_and_wrong_payloads_refuse() {
                 None,
             ))),
             pin,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .unwrap();
     assert!(
@@ -350,7 +358,7 @@ fn unsupported_native_observation_keeps_all_axes_and_gate_refusal() {
 fn invalid_native_contradiction_without_evidence_refuses() {
     // gmeow-test-input: synthetic-only
     let mut native = result(Vec::new());
-    let summary = project_reasoning_dataset(&native).unwrap();
+    let (summary, _receipt) = project_reasoning_dataset(&native).unwrap();
     native.information = InformationState::Both;
     let error =
         reasoning_verdict_from_reason(&upstream(product_over(native, &summary))).unwrap_err();
@@ -370,17 +378,15 @@ fn changed_native_payload_identity_refuses() {
         "urn:docs-verdict:p",
         "urn:docs-verdict:b",
     )]);
-    let mut changed = original.clone();
-    let ResultPayload::Inferred(rows) = &mut changed.payload else {
-        panic!("the native control has an inferred payload")
-    };
+    let mut rows = original.inferred().to_vec();
     rows[0].object = TermValue::iri("urn:docs-verdict:substituted");
+    let changed = result(rows);
     let mut substituted = product(original);
     let bundle = Arc::make_mut(&mut substituted.bundle);
     let pin = bundle
         .graph_digest(
             GRAPH_REASONING,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .unwrap();
     bundle
@@ -388,7 +394,7 @@ fn changed_native_payload_identity_refuses() {
             GRAPH_REASONING,
             PipelineHandle::Reasoning(Arc::new(changed)),
             pin,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .unwrap();
     assert!(
@@ -411,7 +417,7 @@ fn absent_graph_released_carrier_and_wrong_producer_refuse() {
     let pin = bundle
         .graph_digest(
             GRAPH_REASONING,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .unwrap();
     bundle
@@ -419,7 +425,7 @@ fn absent_graph_released_carrier_and_wrong_producer_refuse() {
             GRAPH_REASONING,
             PipelineHandle::Reasoning(Arc::new(result(Vec::new()))),
             pin,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .unwrap();
     let absent = StageProduct::from_bundle("stage-reason", Arc::new(bundle))

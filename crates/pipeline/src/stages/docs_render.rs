@@ -1,30 +1,98 @@
 // SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 // SPDX-License-Identifier: AGPL-3.0-only
 
-//! The `docs_render` stage: the typed documentation model as data.
-//!
-//! Pure WIRING of the Rust docs crate — no port. It discovers the
-//! `gmeow_docs::DocsModel` from the slice catalog and projects it to the
-//! self-hosting documentation named graph via `gmeow_docs::to_gmeow_rdf` — the
-//! exact N-Quads the Python `DocSet.to_gmeow_rdf()` folds into `gmeow.gts`. The
-//! rendered HTML/Markdown site blobs (`render_site`) are folded by `gts_sink`.
+//! Project the typed slice documentation model into `graph/documentation`.
+//! The renderer streams N-Quads to the native parser. Snapshot
+//! reads the frozen documentation graph from this stage's dataset.
 
 use std::collections::{BTreeMap, BTreeSet};
+use std::io::{self, BufRead, BufReader, BufWriter, PipeWriter, Write};
 use std::path::Path;
+use std::sync::Arc;
+use std::thread;
 
 use gmeow_docs::model::{
     ConsistencyAssessment, ConstraintRule, DiagnosticsDigest, DocDiagFinding, DocsModel,
     ReasoningVerdict,
 };
-use gmeow_docs::rdf::to_gmeow_rdf;
-use purrdf::RdfTerm;
+use gmeow_docs::rdf::write_gmeow_rdf;
+use gmeow_errors::error::NQuadsWriteFailure;
+use purrdf::{RdfDataset, RdfDatasetBuilder, RdfTerm};
 
 use crate::node::{CachePolicy, Stage, StageInput, StageOutput, StageProduct};
-
-/// Logical path of the documentation named graph (N-Quads, in-memory dataflow).
-pub const DOCS_GRAPH_PATH: &str = "pipeline/documentation.nq";
+use crate::stages::carrier::{GRAPH_DOCUMENTATION, require_rooted_graph};
 
 const RDF_TYPE: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type";
+const STAGE: &str = "stage-docs-render";
+
+/// Publish the already named graph the N-Quads renderer supplies.
+fn admit_rendered_documentation(
+    mut rendered: impl BufRead,
+) -> gmeow_errors::Result<Arc<RdfDataset>> {
+    let empty = rendered
+        .fill_buf()
+        .map_err(|source| documentation_io("read rendered N-Quads", source))?
+        .is_empty();
+    let dataset = if empty {
+        let mut builder = RdfDatasetBuilder::new();
+        let graph = builder.intern_iri(GRAPH_DOCUMENTATION)?;
+        builder.declare_named_graph(graph)?;
+        builder.freeze().map_err(gmeow_errors::Diag::from)?
+    } else {
+        purrdf::parse_dataset_from_reader(rendered, "application/n-quads", None)
+            .map_err(gmeow_errors::Diag::from)?
+    };
+    require_rooted_graph(&dataset, STAGE, GRAPH_DOCUMENTATION)?;
+    Ok(dataset)
+}
+
+fn documentation_io(operation: &str, source: io::Error) -> gmeow_errors::Diag {
+    gmeow_errors::Diag::of_kind(crate::error::StageFailed::caused_by(
+        STAGE.to_owned(),
+        format!("{operation}: {source}"),
+        source,
+    ))
+}
+
+fn stream_documentation(
+    emit: impl FnOnce(&mut BufWriter<PipeWriter>) -> gmeow_errors::Result<()>,
+) -> gmeow_errors::Result<Arc<RdfDataset>> {
+    let (reader, writer) =
+        io::pipe().map_err(|source| documentation_io("open the documentation RDF pipe", source))?;
+    thread::scope(|scope| {
+        let parser = thread::Builder::new()
+            .name("documentation-rdf-parser".into())
+            .spawn_scoped(scope, move || {
+                admit_rendered_documentation(BufReader::new(reader))
+            })
+            .map_err(|source| documentation_io("start the documentation RDF parser", source))?;
+        let mut writer = BufWriter::new(writer);
+        let written =
+            emit(&mut writer).and_then(|()| writer.flush().map_err(NQuadsWriteFailure::diagnostic));
+
+        // Close the writer before joining. Discard buffered bytes after a write
+        // failure so the destructor cannot retry them.
+        drop(writer.into_parts());
+        let parsed = parser.join().unwrap_or_else(|_| {
+            Err(gmeow_errors::Diag::of_kind(crate::error::StageFailed {
+                stage: STAGE.to_owned(),
+                message: "documentation RDF parser thread panicked".into(),
+                cause: None,
+            }))
+        });
+        match (written, parsed) {
+            (Err(write), Err(parse))
+                if write
+                    .downcast_ref::<NQuadsWriteFailure>()
+                    .is_some_and(|failure| failure.cause.kind() == io::ErrorKind::BrokenPipe) =>
+            {
+                Err(parse)
+            }
+            (Err(write), _) => Err(write),
+            (Ok(()), parsed) => parsed,
+        }
+    })
+}
 
 /// Select the declared in-DAG reasoning owner. Post-DAG documentation explicitly
 /// selects its retained snapshot and uses the same native admission below.
@@ -68,7 +136,7 @@ pub(crate) fn reasoning_result_from_product<'a>(
         || entry.content_digest
             != bundle.graph_digest(
                 GRAPH_REASONING,
-                &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
             )?
     {
         return Err(fail(
@@ -92,7 +160,7 @@ pub(crate) fn reasoning_result_from_product<'a>(
         ));
     }
     result.validate()?;
-    let ResultPayload::Inferred(_) = &result.payload else {
+    let ResultPayload::Inferred(_) = result.payload() else {
         return Err(fail(
             "the reasoning verdict requires a complete native Inferred payload".into(),
         ));
@@ -638,8 +706,8 @@ pub(crate) fn schema_fragments_from_json(
 
 /// Discover the docs model under `root`, attach the native-reasoner `verdict`, the
 /// diagnostics→term join digest, and the dynamic per-term projection-loss join
-/// digest (all from `upstream`), and project it to the documentation named graph
-/// (N-Quads). The verdict is required so the SPARQL surface always carries the
+/// digest (all from `upstream`), and stream the N-Quads into the documentation
+/// named graph. The verdict is required so the SPARQL surface always carries the
 /// per-term reasoning status (never a fabricated default); the diagnostics digest
 /// is required (hard-fails on a missing `stage-validate`/`stage-compile-logic`
 /// upstream product) so the per-term "Diagnostics you might hit" surface and any
@@ -655,11 +723,11 @@ pub(crate) fn schema_fragments_from_json(
 /// `gmeow_docs::model::DocsModel::discover_with_manifest_and_catalog`, never the committed
 /// `generated/catalog/term-content-manifest.nq`, which lags one regenerate behind
 /// whenever a term's definition digest changes (the same stale-disk-fold class).
-pub fn render_docs_graph(
+fn render_docs_graph(
     root: &Path,
     verdict: ReasoningVerdict,
     upstream: &BTreeMap<String, StageProduct>,
-) -> Result<String, gmeow_errors::Diag> {
+) -> Result<Arc<RdfDataset>, gmeow_errors::Diag> {
     // The per-term content manifest, read off THIS run's stage-term-manifest product
     // (hard-fails on a missing artifact) — never the committed
     // generated/catalog/term-content-manifest.nq, which is the PREVIOUS run's bytes
@@ -697,12 +765,13 @@ pub fn render_docs_graph(
     let mut model =
         DocsModel::discover_with_manifest_and_catalog(root, manifest_bytes, &catalog_bytes)
             .map_err(|e| {
-                gmeow_errors::Diag::of_kind(crate::error::StageFailed {
-                    cause: None,
-                    stage: "stage-docs-render".to_string(),
-                    message: format!("docs model discovery failed: {e}"),
-                })
+                gmeow_errors::Diag::of_kind(crate::error::StageFailed::caused_by(
+                    "stage-docs-render".to_owned(),
+                    format!("docs model discovery failed: {e}"),
+                    e,
+                ))
             })?;
+    drop(catalog_bytes);
     model.attach_reasoning(verdict);
     let known_term_iris: BTreeSet<String> = model.terms.iter().map(|t| t.iri.clone()).collect();
     let diagnostics =
@@ -725,7 +794,8 @@ pub fn render_docs_graph(
     // derivations (rule → conclusion, all premises) as first-class queryable RDF.
     let entailments =
         crate::stages::carrier::term_entailments_from_upstream(upstream, &known_term_iris)?;
-    Ok(to_gmeow_rdf(&model, &entailments))
+    drop(known_term_iris);
+    stream_documentation(move |writer| write_gmeow_rdf(&model, &entailments, writer))
 }
 
 /// Recursively collect every regular file under `dir` into `out` (fail-fast on a
@@ -834,9 +904,23 @@ pub(crate) fn docs_source_files(
     root: &Path,
 ) -> Result<Vec<std::path::PathBuf>, gmeow_errors::Diag> {
     let mut files: Vec<std::path::PathBuf> = Vec::new();
-    // Include selection-only slices too: the catalog documents their manifests
-    // even when they have no module.ttl to contribute to the ontology fold.
-    files.extend(crate::stages::source_load::all_manifest_files(root)?);
+    // Manifest-owned catalogs are inputs even when the slice has no module.
+    for manifest in crate::stages::source_load::all_manifest_files(root)? {
+        let catalogs = manifest.with_file_name("i18n");
+        files.push(manifest);
+        let entries = match std::fs::read_dir(&catalogs) {
+            Ok(entries) => entries,
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => continue,
+            Err(error) => return Err(error.into()),
+        };
+        for entry in entries {
+            let path = entry?.path();
+            if path.extension().is_some_and(|extension| extension == "po") {
+                files.push(path);
+            }
+        }
+    }
+    files.extend(gmeow_docs::model::conformance_registry_files(root)?);
     for module in crate::stages::source_load::module_files(root)? {
         let dir = module.parent().unwrap_or(root);
         files.push(module.clone());
@@ -857,13 +941,7 @@ pub(crate) fn docs_source_files(
         if competency.is_file() {
             files.push(competency);
         }
-        // Conformance Do/Don't fixtures: the well-formed instances / counter-
-        // examples themselves plus the binding overlay that joins them to an
-        // expected outcome / violation code / rationale.
-        let example_conformance = dir.join("tests").join("example-conformance.ttl");
-        if example_conformance.is_file() {
-            files.push(example_conformance);
-        }
+        // The fixture bodies are separate inputs from their registries.
         for fixture_dir in ["conformance-fixtures", "counter-examples"] {
             if let Ok(entries) = std::fs::read_dir(dir.join("tests").join(fixture_dir)) {
                 for entry in entries.flatten() {
@@ -878,14 +956,6 @@ pub(crate) fn docs_source_files(
             for entry in entries.flatten() {
                 let p = entry.path();
                 if p.extension().is_some_and(|x| x == "ttl") {
-                    files.push(p);
-                }
-            }
-        }
-        if let Ok(entries) = std::fs::read_dir(dir.join("i18n")) {
-            for entry in entries.flatten() {
-                let p = entry.path();
-                if p.extension().is_some_and(|x| x == "po") {
                     files.push(p);
                 }
             }
@@ -1012,8 +1082,7 @@ impl Stage for DocsRenderStage {
         crate::stages::attach::blob_reps(self.id())
     }
     fn cache_policy(&self) -> CachePolicy {
-        // Measured contribution: 241.6 MB serialized for a ~6.1 s rebuild. Hydration
-        // cannot amortize the disk/RSS cost, so the typed DAG keeps it recompute-only.
+        // Recompute the aggregate documentation graph for each run that selects it.
         CachePolicy::Recompute
     }
     fn impl_version(&self) -> &str {
@@ -1042,33 +1111,24 @@ impl Stage for DocsRenderStage {
         // v6: adds `term_loss_digest_from_upstream`, folding the dynamic per-term
         // projection-loss join from the `stage-mappings` product's live
         // `GRAPH_PROJECTION_LEDGER` graph.
-        "docs_render.v15-creator-source-statements"
+        "docs_render.v18-admit-rendered-graph"
     }
     fn input_files(&self, root: &Path) -> Result<Vec<std::path::PathBuf>, gmeow_errors::Diag> {
-        // The raw-source half of this DocsRender leaf — declared so a guide /
-        // four-boxes / per-slice i18n catalog edit busts the cache (cache soundness).
-        // The snapshot stage embeds the rendered SITE from these same sources,
-        // so it shares this list via `docs_source_files`.
+        // Guides, four-boxes patterns and locale catalogs contribute to the graph
+        // and belong in the stage's action identity.
         docs_source_files(root)
     }
     fn run(&self, input: StageInput<'_>) -> Result<StageOutput, gmeow_errors::Diag> {
         let verdict = reasoning_verdict_from_reason(input.upstream)?;
-        let graph = render_docs_graph(input.root, verdict, input.upstream)?;
-        let graph_bytes = graph.into_bytes();
-        // Attach the documentation projection as the carrier's `graph/documentation`
-        // named graph so the presenter reads it as a pure keyed fold (PIPELINE_SPINE §4),
-        // never re-parses the byte artifact. The byte lane is kept for the byte readers.
-        let dataset = crate::stages::carrier::parse_into_graph(
-            &graph_bytes,
-            "application/n-quads",
-            crate::stages::carrier::GRAPH_DOCUMENTATION,
+        let dataset = crate::node::measure_stage_phase(
+            self.id(),
+            "render-and-parse-documentation-rdf",
+            || render_docs_graph(input.root, verdict, input.upstream),
         )?;
-        let mut artifacts: BTreeMap<String, Vec<u8>> = BTreeMap::new();
-        artifacts.insert(DOCS_GRAPH_PATH.to_string(), graph_bytes);
         Ok(StageOutput::new(StageProduct::from_artifacts_over(
             self.id(),
             dataset,
-            artifacts,
+            BTreeMap::new(),
         )?))
     }
 }

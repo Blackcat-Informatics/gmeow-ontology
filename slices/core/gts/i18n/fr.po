@@ -1348,3 +1348,55 @@ msgstr "Contrainte de forme du profil canonique de médium"
 msgctxt "https://blackcatinformatics.ca/logic/MediumCanonProfileFormConstraint|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The lexical check for a supplied canonProfileId: lowercase alphanumeric words joined by single hyphens. It does not compare the identifier with the profile a reader implements; that comparison is the reader's, and it runs before any digest."
 msgstr "La vérification lexicale d’un canonProfileId fourni : des mots alphanumériques minuscules joints par des traits d’union simples. Elle ne compare pas l’identifiant au profil qu’un lecteur implémente ; cette comparaison revient au lecteur et s’exécute avant tout condensat."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaNativeExecutionReceipt|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — native execution receipt"
+msgstr "schéma de charge utile — reçu d’exécution native"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaNativeExecutionReceipt|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The complete binary native execution receipt addressed by a reasoning result. Every physical dedicated blob retains its canonical digest, native-execution-receipt representation and application/cbor media type. The distribution frame uses the prooftrace dictionary; its training corpus remains the separately declared textual report family."
+msgstr "Le reçu binaire complet d’exécution native adressé par un résultat de raisonnement. Chaque blob physique dédié conserve son empreinte canonique, sa représentation native-execution-receipt et son type de média application/cbor. La trame de distribution utilise le dictionnaire prooftrace ; son corpus d’entraînement reste la famille de rapports textuels déclarée séparément."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaReasoningArchive|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The native explanations, DL/EL cross-check, and performance ledger from the reasoner's stage product."
+msgstr "Les explications natives, le contrôle croisé DL/EL et le registre de performance issus du produit de l’étape de raisonnement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaPreparedReasoningArchive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — prepared reasoning archive"
+msgstr "schéma de charge utile — archive de raisonnement préparé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaPreparedReasoningArchive|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Prepared operator rules, MCP action policy, and verification gates for the bundle's reasoning result."
+msgstr "Les règles d’opérateurs, la politique d’action MCP et les contrôles de vérification préparés pour le résultat du raisonnement du paquet."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaCanonProofAdmission|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — canon proof admission"
+msgstr "schéma de charge utile — admission des preuves du canon"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaCanonProofAdmission|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The JSON record of admission and refusal for the complete canon proof source."
+msgstr "Le relevé JSON des admissions et des refus pour l’ensemble de la source de preuves du canon."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaPreparedNativeCanon|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — prepared native canon"
+msgstr "schéma de charge utile — canon natif préparé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaPreparedNativeCanon|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The native lowering of the original canon and its source attribution and refusal evidence, encoded as CBOR. Reading this payload does not authorize proof execution."
+msgstr "La traduction du canon d’origine en représentation native, avec l’attribution aux sources et les éléments justifiant les refus, encodée en CBOR. La lecture de cette charge utile n’autorise pas l’exécution d’une preuve."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerContextualResultArtifact|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS producer — the contextual and runtime reasoning result artifacts"
+msgstr "Producteur GTS — les artefacts de résultat de raisonnement contextuel et d’exécution"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerContextualResultArtifact|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The reasoning result publisher. It authors a contextual-result snapshot and a runtime reasoning-result segment, each read back and compared with the original before it is returned. Neither carries a payload-schema registry, so one declared medium governs the whole artifact."
+msgstr "L’éditeur des résultats de raisonnement. Il compose un instantané de résultat contextuel et un segment de résultat de raisonnement d’exécution, chacun relu et comparé à l’original avant d’être renvoyé. Aucun ne porte de registre de schémas de charge utile ; un seul médium déclaré régit donc l’ensemble de l’artefact."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerClosurePublication|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS producer — the reasoning closure publication"
+msgstr "Producteur GTS — la publication de la clôture de raisonnement"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerClosurePublication|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The closure publisher. It serializes the native closure dataset of one reasoning result as a whole-artifact snapshot and checks that every declared world survives ingestion, so one declared medium governs the artifact."
+msgstr "L’éditeur des clôtures. Il sérialise le jeu de données natif de clôture d’un résultat de raisonnement sous forme d’instantané d’artefact entier et vérifie que chaque monde déclaré survit à l’ingestion ; un seul médium déclaré régit donc l’artefact."

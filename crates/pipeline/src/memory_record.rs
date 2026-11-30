@@ -15,7 +15,8 @@
 //!
 //! * The scheduler makes one at each stage's dispatch, publication and carrier release,
 //!   and one for the return of freed allocator pages that follows each publication.
-//! * The reasoning stage makes one for each return of freed pages inside its body.
+//! * Reasoning records each return of freed pages inside its body. Snapshot records
+//!   a return after native handle publication and another after product hashing.
 //! * A stage body makes one at the start and one at the end of each phase it runs
 //!   through [`measure_stage_phase`](crate::node::measure_stage_phase), and the snapshot
 //!   serializer makes one at the end of each of its timed phases and one at the start
@@ -32,7 +33,7 @@
 //! freed pages reads the status file a second time, before the return. A run makes at
 //! most four scheduler records per executed stage plus two per measured phase
 //! execution, so the records make at most `5 × stages + 2 × measured phase executions`
-//! reads, plus two for each return inside the reasoning stage. A stage that is never
+//! reads, plus two for each return within a stage body. A stage that is never
 //! released makes three scheduler records. On a host without Linux procfs the read
 //! fails and the two process figures are absent.
 //!
@@ -44,8 +45,9 @@
 //!
 //! That bound covers the reads made for records only. The scheduler also reads the same
 //! file once per stage, and a second time on a cache hit, for the cache-hydration
-//! figure, and the snapshot reads it once for each owned carrier whose size it logs
-//! (`log_carrier_size` in `stages/carrier.rs`).
+//! figure, and once for each individually detached typed handle. The snapshot reads
+//! it once for each owned carrier whose size it logs (`log_carrier_size` in
+//! `stages/carrier.rs`).
 
 use std::cell::RefCell;
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -95,6 +97,22 @@ impl ProcessMemory {
             peak_rss_kib: value("VmHWM:"),
         }
     }
+}
+
+/// Report an individual dropped handle reference at the scheduler boundary.
+/// Shared handle backing can survive this event through another owner.
+pub(crate) fn handle_release(stage: &str, handle: &str) {
+    let process = ProcessMemory::sample();
+    tracing::info!(
+        target: TARGET,
+        pid = std::process::id(),
+        stage,
+        event = "release-handle",
+        handle,
+        rss_kib = process.rss_kib,
+        peak_rss_kib = process.peak_rss_kib,
+        "typed handle release"
+    );
 }
 
 /// What the process allocator held, in bytes, as its own totals report it.
@@ -192,6 +210,7 @@ impl ProductFootprint {
             internal_lane_bytes: self
                 .internal_lane_bytes
                 .saturating_sub(after.internal_lane_bytes),
+            ..ReleasedFootprint::default()
         }
     }
 }
@@ -211,6 +230,11 @@ pub struct ReleasedFootprint {
     pub committed_lane_bytes: u64,
     /// Internal artifact bytes no longer held.
     pub internal_lane_bytes: u64,
+    /// Named representation records removed from the carrier.
+    pub representation_records: usize,
+    /// Bytes no longer held in this store for removed representations.
+    /// A different store may still own the same allocation.
+    pub representation_payload_bytes: usize,
 }
 
 /// The boundary a [`MemoryRecord`] was made at.
@@ -222,6 +246,8 @@ pub enum MemoryEvent {
     Complete,
     /// The scheduler swapped the stage's carrier for its residue.
     Release,
+    /// The scheduler detached named representations from a live carrier.
+    ReleaseRepBlobs,
     /// A named phase inside a stage body began.
     PhaseStart,
     /// A named phase inside a stage body ended.
@@ -240,6 +266,7 @@ impl MemoryEvent {
             Self::Dispatch => "dispatch",
             Self::Complete => "complete",
             Self::Release => "release",
+            Self::ReleaseRepBlobs => "release-blob-reps",
             Self::PhaseStart => "phase-start",
             Self::PhaseEnd => "phase-end",
             Self::Reclaim => "reclaim",
@@ -268,7 +295,7 @@ pub struct MemoryRecord {
     /// The stage's product: as published for [`MemoryEvent::Complete`], and as left
     /// after the release for [`MemoryEvent::Release`]. Absent for the other events.
     pub product: Option<ProductFootprint>,
-    /// What the release removed, for [`MemoryEvent::Release`].
+    /// What a carrier or representation release removed.
     pub released: Option<ReleasedFootprint>,
     /// The return of freed pages, for [`MemoryEvent::Reclaim`].
     pub reclaim: Option<ReclaimedMemory>,
@@ -363,6 +390,9 @@ fn make(
         released_terms = released.map(|freed| freed.terms),
         released_committed_lane_bytes = released.map(|freed| freed.committed_lane_bytes),
         released_internal_lane_bytes = released.map(|freed| freed.internal_lane_bytes),
+        removed_representation_records = released.map(|freed| freed.representation_records),
+        detached_representation_payload_bytes =
+            released.map(|freed| freed.representation_payload_bytes),
         "stage memory"
     );
     made

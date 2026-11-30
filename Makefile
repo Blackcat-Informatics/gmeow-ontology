@@ -194,6 +194,10 @@ BUNDLE_IMPORT_CACHE_ENV = GMEOW_BUNDLE_IMPORT_CACHE="$(BUNDLE_IMPORT_CACHE_ROOT)
 BUNDLE_IMPORT_CACHE_ARGS = --bundle-import-cache-root "$(BUNDLE_IMPORT_CACHE_ROOT)" --expected-source-digest "$$(sha256sum generated/dist/gmeow.gts | cut -d ' ' -f1)"
 TEST_FIXTURE_MANIFEST ?= $(abspath .cache/gmeow-sync/test-fixture-manifest-v2.json)
 WASM_CODEBOOK_MANIFEST := $(abspath .cache/gmeow-sync/wasm-codebook-manifest-v2.json)
+COMPILER_OWNER_MANIFEST := $(abspath .cache/gmeow-sync/compiler-owner-fixture-manifest-v2.json)
+COMPILER_OWNER_FIXTURE_ENV = GMEOW_TEST_FIXTURE_MANIFEST="$(COMPILER_OWNER_MANIFEST)" GMEOW_TEST_FIXTURE_MANIFEST_SHA256="$$(sha256sum "$(COMPILER_OWNER_MANIFEST)" | cut -d ' ' -f1)"
+DOCS_FIXTURE_MANIFEST := $(abspath .cache/gmeow-sync/docs-fixture-manifest-v2.json)
+DOCS_FIXTURE_ENV = GMEOW_TEST_FIXTURE_MANIFEST="$(DOCS_FIXTURE_MANIFEST)" GMEOW_TEST_FIXTURE_MANIFEST_SHA256="$$(sha256sum "$(DOCS_FIXTURE_MANIFEST)" | cut -d ' ' -f1)"
 # The selector is written only by the explicit producer. Each consumer receives its
 # exact digest before process start, so a missing, stale, or test-mutated selector fails
 # rather than causing a dependency walk or producer fallback.
@@ -343,6 +347,10 @@ producer-build: ## Build and authenticate the O3/full-LTO producer independently
 
 producer-verify: ## Authenticate the staged producer against the current build recipe without compiling it.
 	cargo xtask producer verify
+
+.PHONY: pipeline-scope-check
+pipeline-scope-check: ## Compare the authored pipeline scope query with both executable build profiles without running stage bodies.
+	$(GMEOW_DEV) pipeline-scope-check
 
 producer-recipe: ## Print the resolved producer recipe digest for exact binary-cache admission.
 	@cargo xtask producer recipe
@@ -693,6 +701,30 @@ produce-producer-independent-test-fixtures: ## Explicitly produce optimized DAG-
 produce-wasm-codebook: ## Produce only the authenticated browser codebook closure before rebuilding assets.
 	$(GMEOW_DEV) test-fixtures produce --scope wasm-codebook $(FIXTURE_TIMINGS_ARG)
 
+.PHONY: produce-compiler-owner-test-fixtures verify-compiler-owner-test-fixtures nextest-compiler-owner
+produce-compiler-owner-test-fixtures: ## Explicitly produce only authenticated compiler-owned module fixtures.
+	$(GMEOW_DEV) test-fixtures produce --scope compiler-owner $(FIXTURE_TIMINGS_ARG)
+
+verify-compiler-owner-test-fixtures: ## Authenticate the compiler-owner closure and outputs against current inputs read-only.
+	$(COMPILER_OWNER_FIXTURE_ENV) $(TEST_FIXTURE_TOOL) test-fixtures verify --scope compiler-owner
+
+nextest-compiler-owner: test-corpus-purity verify-compiler-owner-test-fixtures ## Run an explicit NEXTEST_FILTER against compiler-owner fixtures without any producer path.
+	@test -n "$(strip $(NEXTEST_FILTER))" || { echo "NEXTEST_FILTER is required for nextest-compiler-owner"; exit 2; }
+	$(COMPILER_OWNER_FIXTURE_ENV) cargo nextest run --manifest-path $(CURDIR)/Cargo.toml --profile ci -p gmeow-pipeline --lib $(NEXTEST_FILTER_ARG) --no-tests=fail
+
+.PHONY: produce-docs-test-fixtures verify-docs-test-fixtures nextest-docs-fixtures
+produce-docs-test-fixtures: ## Produce the complete authenticated docs fixture selection before bundle materialization.
+	$(GMEOW_DEV) test-fixtures produce --scope docs $(FIXTURE_TIMINGS_ARG)
+
+verify-docs-test-fixtures: ## Authenticate the selected docs model, render actions and catalog artifacts read-only.
+	$(DOCS_FIXTURE_ENV) $(TEST_FIXTURE_TOOL) test-fixtures verify --scope docs
+
+nextest-docs-fixtures: test-corpus-purity ## Run the documentation goldens with the authenticated docs selector.
+	export $(DOCS_FIXTURE_ENV) && \
+	  $(TEST_FIXTURE_TOOL) test-fixtures verify --scope docs && \
+	  cargo nextest run --manifest-path $(CURDIR)/Cargo.toml --profile ci \
+	  -p gmeow-docs --test render_golden --test pydantic_rust_tabs_golden $(NEXTEST_FILTER_ARG) --no-tests=fail
+
 produce-producer-bound-test-fixtures: ## Explicitly produce docs plus exact generated-bundle import fixtures before archive/test execution.
 	$(BUNDLE_IMPORT_CACHE_ENV) $(GMEOW_DEV) test-fixtures produce --scope producer-bound $(BUNDLE_IMPORT_CACHE_ARGS) $(FIXTURE_TIMINGS_ARG)
 
@@ -729,7 +761,7 @@ nextest: rust-build verify-test-fixtures ## Run the Rust workspace test suite on
 	$(TEST_FIXTURE_ENV) $(BUNDLE_IMPORT_CACHE_ENV) cargo nextest run --profile ci $(RUST_TEST_WORKSPACE_ARGS) $(NEXTEST_PARTITION_ARG) $(NEXTEST_FILTER_ARG)
 
 .PHONY: nextest-synthetic test-corpus-scanner
-nextest-synthetic: test-corpus-purity ## Run an explicit NEXTEST_FILTER over synthetic tests without admitting any corpus fixture; development only.
+nextest-synthetic: test-corpus-purity ## Run selected synthetic tests without a corpus. Run make maint-native-receipt-vectors before selecting native receipt reference cases.
 	@test -n "$(strip $(NEXTEST_FILTER))" || { echo "NEXTEST_FILTER is required for nextest-synthetic"; exit 2; }
 	@# This diagnostic selection uses the producer-independent workspace build graph.
 	@# It grants no corpus access: selected corpus consumers fail in their authenticated
@@ -886,6 +918,10 @@ validate-wasm-pkg-test: validate-wasm-pkg ## Build the validator npm package and
 reason-wasm-pkg: ## Build the gmeow-reason-wasm npm/ESM package (release wasm + wasm-bindgen web bindings).
 	$(call BUILD_WASM_PKG,reason,)
 
+.PHONY: maint-native-receipt-vectors
+maint-native-receipt-vectors: ## Refresh strict native receipt references with the authenticated producer; tests only read them.
+	$(GMEOW_DEV) native-receipt-vectors
+
 maint-refresh-reason-witness: ## Refresh both verified native reasoner attestations consumed read-only by parity tests.
 	cargo run -p gmeow-reason-wasm --example refresh-witness-reason
 
@@ -894,6 +930,7 @@ maint-refresh-reason-asset: ## Refresh both native witnesses, prove Node parity,
 	$(MAKE) reason-wasm-pkg
 	cd crates/reason-wasm/js && node --test tests/*.test.mjs
 	@echo "OK: gmeow-reason-wasm Node native↔wasm parity witness lane passed"
+	cp crates/reason-wasm/tests/WITNESS.reason.json crates/reason-wasm/tests/WITNESS.reason.gts crates/docs/assets/reason/
 	$(call REVENDOR_WASM_ASSET,reason,REASON)
 
 reason-wasm-pkg-test: reason-wasm-pkg ## Build the reasoner npm package and run its Node native↔wasm parity witness lane.
@@ -946,7 +983,7 @@ maint-prepare-wasm-assets: ## Prepare all six browser assets and stamps; verific
 	cp crates/mcp-wasm/tests/WITNESS.mcp.json crates/docs/assets/mcp/WITNESS.mcp.json
 	cp crates/mcp-core-wasm/js/index.mjs crates/docs/assets/mcp-core/index.mjs
 	cp crates/mcp-core-wasm/tests/WITNESS.core-deferral.json crates/docs/assets/mcp-core/WITNESS.core-deferral.json
-	cp crates/reason-wasm/tests/WITNESS.reason.nq crates/docs/assets/reason/WITNESS.reason.nq
+	cp crates/reason-wasm/tests/WITNESS.reason.json crates/reason-wasm/tests/WITNESS.reason.gts crates/docs/assets/reason/
 	@# Refresh all metadata in one process, after every embedded asset has changed.
 	cargo run -p gmeow-docs --example refresh-vendored-asset -- all
 	@echo "Prepared assets only; the full gate and six parity lanes are still required."

@@ -70,6 +70,7 @@ mod build_identity_json;
 
 mod receipt_json;
 
+use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
@@ -96,7 +97,7 @@ use crate::node::StageProduct;
 /// subdirectory and the [`CachedBundle`] manifest so a stale cache (e.g. the C4-spine
 /// byte-only stand-in, version-less or an older rev) is treated as a clean MISS, not
 /// mis-decoded. Bump on ANY change to the persisted shape (no migration path).
-pub const CACHE_VERSION: u32 = 23;
+pub const CACHE_VERSION: u32 = 25;
 
 /// Schema revision for the canonical action-key rows and immutable stage receipt.
 pub const RECEIPT_SCHEMA_VERSION: u32 = 2;
@@ -104,7 +105,7 @@ pub const RECEIPT_SCHEMA_VERSION: u32 = 2;
 /// The structural codec identity. This is explicit in every action key rather than
 /// relying only on [`CACHE_VERSION`], because a receipt must name the representation
 /// it authenticates without knowing its storage path.
-pub const CACHE_CODEC_IDENTITY: &str = "bincode-1+purrpack1+typed-ir4+typed-payload7+compiled-logic-cbor2+diagnostics-cbor2+receipt-json-2";
+pub const CACHE_CODEC_IDENTITY: &str = "bincode-1+purrpack1+typed-ir5+typed-payload8-binary-native-receipt+compiled-logic-cbor2+diagnostics-cbor2+receipt-json-2";
 
 /// Complete independently reusable contributions use the shared store's byte
 /// budget. Stage disposition and authenticated output selection determine which
@@ -287,9 +288,9 @@ pub fn stage_key(context: &StageKeyContext) -> String {
 /// The serde-able mirror of a [`PipelineBundle<PipelineHandle>`] sufficient to
 /// reconstruct a digest- and structure-equal bundle. The kernel bundle has no serde
 /// (ring-fence), so this pipeline-side manifest captures every lane the bundle uses.
-/// The same schema owns bytes when publishing and borrows them when reading.
-/// Bincode encodes both byte representations identically; no second wire model
-/// or cached carrier is introduced.
+/// The publisher borrows content-store bytes and owns the lanes it encodes.
+/// The reader borrows all byte lanes from the authenticated entry. Bincode
+/// encodes the byte lanes identically across their in-memory representations.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 struct CachedBundle<Bytes = Vec<u8>> {
     /// The on-disk cache-shape revision; a mismatch is a clean miss (greenfield).
@@ -447,24 +448,41 @@ impl StageReceipt {
         let mut graph_names = selection.graphs.clone();
         graph_names.sort();
         graph_names.dedup();
+        let dataset = bundle.dataset();
+        let mut graph_counts: BTreeMap<_, usize> = graph_names
+            .iter()
+            .filter_map(|graph| dataset.term_id_by_iri(graph))
+            .map(|id| (id, 0))
+            .collect();
+        // The frozen quad table is already deduplicated. Count asserted quads
+        // in one pass without expanding terms or projecting a new dataset.
+        if !graph_counts.is_empty() {
+            for graph_id in dataset.quads().filter_map(|quad| quad.g) {
+                if let Some(count) = graph_counts.get_mut(&graph_id) {
+                    *count += 1;
+                }
+            }
+        }
         let graphs = graph_names
             .into_iter()
             .map(|graph| {
-                let projected = bundle
-                    .dataset()
-                    .project_graph(Some(&purrdf::RdfTerm::iri(&graph)))?;
+                let count = dataset
+                    .term_id_by_iri(&graph)
+                    .and_then(|id| graph_counts.get(&id))
+                    .copied()
+                    .unwrap_or_default();
                 Ok(ReceiptEntity {
                     identity: graph.clone(),
                     digest: bundle
                         .graph_digest(
                             &graph,
                             &mut purrdf::CanonicalizationControl::new(
-                                purrdf::RDFC_V2_CORPUS_POLICY,
+                                purrdf::CANON_CORPUS_POLICY,
                                 None,
                             ),
                         )?
                         .to_hex(),
-                    structural_count: u64::try_from(projected.quad_count()).map_err(|_| {
+                    structural_count: u64::try_from(count).map_err(|_| {
                         gmeow_errors::Diag::of_kind(crate::error::Decode::new(format!(
                             "receipt graph <{graph}> quad count exceeds u64"
                         )))
@@ -886,6 +904,7 @@ pub struct ArtifactCacheHit {
 fn validate_handle_projection(
     handle: &PipelineHandle,
     graph: &purrdf::RdfDataset,
+    receipt_bytes: Option<&[u8]>,
 ) -> Result<(), gmeow_errors::Diag> {
     let error = |detail: String| {
         gmeow_errors::Diag::of_kind(crate::error::Decode::new(format!(
@@ -911,12 +930,30 @@ fn validate_handle_projection(
             true
         }
         PipelineHandle::Reasoning(result) => {
-            let expected = gmeow_logic::result_rdf::project_reasoning_dataset(result)
-                .map_err(|e| error(e.to_string()))?;
+            use gmeow_logic::result_rdf::{
+                NativeReceiptAddress, NativeReceiptRef, ResultProjection,
+            };
+            let address = receipt_bytes.map(NativeReceiptAddress::of_bytes);
+            let receipt = address
+                .as_ref()
+                .zip(receipt_bytes)
+                .map(|(address, bytes)| NativeReceiptRef::admit(address, bytes))
+                .transpose()?;
+            // The original rich result owns the declared payload kind/count and
+            // aggregate address. A parsed summary intentionally omits some rows.
+            // The public borrowed projection authenticates the entire native
+            // record without creating another publication encoding.
+            let (expected, _borrowed_receipt) =
+                ResultProjection::reasoning_with_receipt(result, receipt)
+                    .map_err(|cause| cause.with_context("cache: typed handle projection binding"))?
+                    .into_dataset()
+                    .map_err(|cause| {
+                        cause.with_context("cache: typed handle projection binding")
+                    })?;
             purrdf::datasets_isomorphic(
                 graph,
                 &expected,
-                &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
             )
             .map_err(|e| error(e.to_string()))?
         }
@@ -1009,23 +1046,6 @@ fn encode_handle(handle: &PipelineHandle) -> Result<Vec<u8>, gmeow_errors::Diag>
     })
 }
 
-/// The pin of one restored handle graph: SHA-256 over the canonical document of the
-/// projected graph, in the presentation that renders statement rows through the
-/// profile's reserved terms.
-///
-/// PurRDF's digest entry returns that digest without handing the document back, so
-/// the restore keeps no canonical text of a handle graph. The bytes hashed are those
-/// `try_canonicalize` returns for the same dataset under the same policy.
-fn restored_handle_graph_pin(
-    subgraph: &purrdf::RdfDataset,
-) -> Result<ContentDigest, purrdf::CanonError> {
-    purrdf::try_canonical_sha256_view(
-        subgraph,
-        purrdf::CanonHash::Sha256,
-        &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
-    )
-}
-
 /// Restore a complete native payload without reparsing a governed RDF projection.
 fn rebuild_handle(
     arm: &str,
@@ -1109,6 +1129,51 @@ fn origin_kind_from_str(kind: &str) -> Result<OriginKind, gmeow_errors::Diag> {
             )));
         }
     })
+}
+
+/// Resolve persisted quad content keys to ordinals in the restored dataset.
+fn restore_cached_provenance(
+    dataset: &purrdf::RdfDataset,
+    rows: &[CachedProvRow],
+) -> Result<DatasetProvenance, gmeow_errors::Diag> {
+    let mut provenance = DatasetProvenance::new();
+    if rows.is_empty() {
+        return Ok(provenance);
+    }
+
+    let mut quad_indices = BTreeMap::new();
+    for (index, quad) in dataset.owned_quads().enumerate() {
+        let key = quad_content_key(&quad);
+        if quad_indices.insert(key.clone(), index).is_some() {
+            return Err(gmeow_errors::Diag::of_kind(crate::error::Decode::new(
+                format!("cache: duplicate stable quad content key {key:?}"),
+            )));
+        }
+    }
+    for row in rows {
+        let kind = origin_kind_from_str(&row.kind)?;
+        let unit = provenance.register_unit(row.unit.clone(), kind)?;
+        let artifact = provenance.register_artifact(row.artifact.clone())?;
+        let quad_index = *quad_indices.get(&row.quad_key).ok_or_else(|| {
+            gmeow_errors::Diag::of_kind(crate::error::CacheMismatch {
+                cause: None,
+                expected: format!("restored asserted quad {}", row.quad_key),
+                actual: "no matching quad in restored dataset".to_string(),
+            })
+        })?;
+        let quad_ordinal = u32::try_from(quad_index).map_err(|_| {
+            gmeow_errors::Diag::of_kind(crate::error::Decode::new(format!(
+                "cache: provenance quad ordinal {quad_index} exceeds u32"
+            )))
+        })?;
+        provenance.record_occurrence(
+            QuadHandle::from_index(quad_ordinal),
+            unit,
+            artifact,
+            row.location.clone(),
+        );
+    }
+    Ok(provenance)
 }
 
 impl CachedLookaside {
@@ -1376,10 +1441,10 @@ impl CachedBundle {
     }
 
     /// Project a [`StageProduct`] into its serde manifest (every lane captured).
-    fn from_product(
-        product: &StageProduct,
+    fn from_product<'a>(
+        product: &'a StageProduct,
         selection: &ReceiptOutputSelection,
-    ) -> Result<Self, gmeow_errors::Diag> {
+    ) -> Result<CachedBundle<Cow<'a, [u8]>>, gmeow_errors::Diag> {
         Self::validate_bounded_contribution(product, selection)?;
         let bundle = product.raw_bundle();
 
@@ -1387,7 +1452,7 @@ impl CachedBundle {
         // value and its query indexes without serializing through RDF text.
         let dataset_pack = PackBuilder::build_bytes(
             bundle.dataset(),
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .map_err(|e| {
             gmeow_errors::Diag::of_kind(crate::error::Decode::new(format!(
@@ -1397,11 +1462,11 @@ impl CachedBundle {
 
         let lookaside = CachedLookaside::from_lookaside(bundle.lookaside())?;
 
-        // blobs → digest hex → bytes.
-        let mut blobs: BTreeMap<String, Vec<u8>> = BTreeMap::new();
-        for (digest, bytes) in bundle.blobs().iter() {
-            blobs.insert(digest.to_hex(), bytes.clone());
-        }
+        let blobs = bundle
+            .blobs()
+            .iter()
+            .map(|(digest, bytes)| (digest.to_hex(), Cow::Borrowed(bytes.as_ref())))
+            .collect();
 
         // provenance → PUBLIC projection rows only.
         let provenance = bundle.provenance().public_projection();
@@ -1449,12 +1514,31 @@ impl CachedBundle {
             let backing = bundle
                 .dataset()
                 .project_graph(Some(&purrdf::RdfTerm::iri(graph)))?;
-            validate_handle_projection(&entry.payload, &backing)?;
+            validate_handle_projection(
+                &entry.payload,
+                &backing,
+                crate::bundle::bundle_artifact(bundle, crate::stages::reason::NATIVE_RECEIPT_PATH),
+            )?;
             let arm = handle_arm_tag(&entry.payload);
             let payload_digest = handle_payload_digest(&entry.payload);
             let encoded = encode_handle(&entry.payload)?;
-            let typed_payload = Some(encoded);
-            let rebuilt = rebuild_handle(arm, typed_payload.as_deref())?;
+            let rebuilt = rebuild_handle(arm, Some(&encoded))?;
+            if let PipelineHandle::Reasoning(result) = &rebuilt
+                && result.provenance.native_execution.is_some()
+            {
+                use gmeow_logic::result_rdf::{NativeReceiptAddress, NativeReceiptRef};
+                let bytes = crate::bundle::bundle_artifact(
+                    bundle,
+                    crate::stages::reason::NATIVE_RECEIPT_PATH,
+                )
+                .ok_or_else(|| {
+                    gmeow_errors::Diag::of_kind(crate::error::Decode::new(
+                        "cache: rebuilt native reasoning handle has no retained receipt".into(),
+                    ))
+                })?;
+                let address = NativeReceiptAddress::of_bytes(bytes);
+                NativeReceiptRef::admit(&address, bytes)?.admit_result(result)?;
+            }
             let rebuilt_digest = handle_payload_digest(&rebuilt);
             if rebuilt_digest != payload_digest {
                 return Err(gmeow_errors::Diag::of_kind(crate::error::Decode::new(
@@ -1470,15 +1554,15 @@ impl CachedBundle {
                 graph: graph.clone(),
                 arm: arm.to_string(),
                 payload_digest,
-                typed_payload,
+                typed_payload: Some(Cow::Owned(encoded)),
             });
         }
 
-        Ok(Self {
+        Ok(CachedBundle {
             version: CACHE_VERSION,
             stage_id: product.stage_id.clone(),
             digest: product.digest.clone(),
-            dataset_pack,
+            dataset_pack: Cow::Owned(dataset_pack),
             lookaside,
             blobs,
             provenance,
@@ -1520,49 +1604,17 @@ impl<Bytes: AsRef<[u8]> + Into<Vec<u8>>> CachedBundle<Bytes> {
                     "cache: malformed blob digest hex {hex:?}"
                 )))
             })?;
-            store.insert_checked(digest, bytes.into()).map_err(|e| {
+            let bytes: Vec<u8> = bytes.into();
+            store.insert_checked(digest, bytes).map_err(|e| {
                 gmeow_errors::Diag::of_kind(crate::error::CacheMismatch {
+                    cause: None,
                     expected: hex.clone(),
                     actual: format!("{e}"),
                 })
             })?;
         }
 
-        // Provenance: resolve every stable asserted-quad content key against the
-        // restored dataset, then re-register units/artifacts/occurrences. Numeric
-        // ordinals are deliberately derived here rather than persisted.
-        let mut quad_indices = BTreeMap::new();
-        for (index, quad) in dataset.owned_quads().enumerate() {
-            let key = quad_content_key(&quad);
-            if quad_indices.insert(key.clone(), index).is_some() {
-                return Err(gmeow_errors::Diag::of_kind(crate::error::Decode::new(
-                    format!("cache: duplicate stable quad content key {key:?}"),
-                )));
-            }
-        }
-        let mut provenance = DatasetProvenance::new();
-        for row in &self.provenance {
-            let kind = origin_kind_from_str(&row.kind)?;
-            let unit = provenance.register_unit(row.unit.clone(), kind)?;
-            let artifact = provenance.register_artifact(row.artifact.clone())?;
-            let quad_index = *quad_indices.get(&row.quad_key).ok_or_else(|| {
-                gmeow_errors::Diag::of_kind(crate::error::CacheMismatch {
-                    expected: format!("restored asserted quad {}", row.quad_key),
-                    actual: "no matching quad in restored dataset".to_string(),
-                })
-            })?;
-            let quad_ordinal = u32::try_from(quad_index).map_err(|_| {
-                gmeow_errors::Diag::of_kind(crate::error::Decode::new(format!(
-                    "cache: provenance quad ordinal {quad_index} exceeds u32"
-                )))
-            })?;
-            provenance.record_occurrence(
-                QuadHandle::from_index(quad_ordinal),
-                unit,
-                artifact,
-                row.location.clone(),
-            );
-        }
+        let provenance = restore_cached_provenance(&dataset, &self.provenance)?;
 
         // Assemble the bundle, then re-pin every handle (re-checks the digest invariant).
         let mut bundle = PipelineBundleAlias::new(dataset, lookaside, Arc::new(store), provenance);
@@ -1570,17 +1622,25 @@ impl<Bytes: AsRef<[u8]> + Into<Vec<u8>>> CachedBundle<Bytes> {
             let subgraph = bundle
                 .dataset()
                 .project_graph(Some(&purrdf::RdfTerm::iri(&h.graph)))?;
-            // Derive the pin from the live graph projection; the typed payload is rebuilt
-            // from its persisted bytes and checked against its own recorded digest below.
-            // `pin_handle` independently checks that pin against the restored carrier,
-            // preserving the hard-fail invariant without a duplicate persisted graph.
-            let pinned = restored_handle_graph_pin(&subgraph).map_err(|e| {
-                gmeow_errors::Diag::of_kind(crate::error::Decode::new(format!(
-                    "cache: canonicalize handle graph <{}> failed: {e}",
-                    h.graph
-                )))
-            })?;
+            // Derive the pin using the same canonicalization as a fresh publication.
+            // The carrier reuses this digest when pinning the authenticated typed payload.
+            let pinned = bundle
+                .graph_digest(
+                    &h.graph,
+                    &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+                )
+                .map_err(|e| {
+                    gmeow_errors::Diag::of_kind(crate::error::Decode::new(format!(
+                        "cache: canonicalize handle graph <{}> failed: {e}",
+                        h.graph
+                    )))
+                })?;
             let payload = rebuild_handle(&h.arm, h.typed_payload.as_ref().map(AsRef::as_ref))?;
+            validate_handle_projection(
+                &payload,
+                &subgraph,
+                crate::bundle::bundle_artifact(&bundle, crate::stages::reason::NATIVE_RECEIPT_PATH),
+            )?;
             if let PipelineHandle::Diagnostics(publication) = &payload {
                 publication.validate_binding(&self.stage_id, &h.graph)?;
                 if !crate::handle_identity::contains_graph(&bundle, &h.graph) {
@@ -1592,6 +1652,7 @@ impl<Bytes: AsRef<[u8]> + Into<Vec<u8>>> CachedBundle<Bytes> {
             let payload_digest = handle_payload_digest(&payload);
             if payload_digest != h.payload_digest {
                 return Err(gmeow_errors::Diag::of_kind(crate::error::CacheMismatch {
+                    cause: None,
                     expected: format!("{}:{}", h.graph, h.payload_digest),
                     actual: format!("{}:{payload_digest}", h.graph),
                 }));
@@ -1601,7 +1662,7 @@ impl<Bytes: AsRef<[u8]> + Into<Vec<u8>>> CachedBundle<Bytes> {
                     h.graph.clone(),
                     payload,
                     pinned,
-                    &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+                    &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
                 )
                 .map_err(|e| {
                     gmeow_errors::Diag::of_kind(crate::error::Decode::new(format!(
@@ -1620,7 +1681,7 @@ impl<Bytes: AsRef<[u8]> + Into<Vec<u8>>> CachedBundle<Bytes> {
             let carrier_digest = |bundle: &PipelineBundleAlias| {
                 bundle
                     .digest(&mut purrdf::CanonicalizationControl::new(
-                        purrdf::RDFC_V2_CORPUS_POLICY,
+                        purrdf::CANON_CORPUS_POLICY,
                         None,
                     ))
                     .map_err(|e| {
@@ -1633,6 +1694,7 @@ impl<Bytes: AsRef<[u8]> + Into<Vec<u8>>> CachedBundle<Bytes> {
                 || carrier_digest(product.raw_bundle())? != carrier_digest(&empty)?
             {
                 return Err(gmeow_errors::Diag::of_kind(crate::error::CacheMismatch {
+                    cause: None,
                     expected: self.digest,
                     actual: product.digest,
                 }));
@@ -1689,6 +1751,7 @@ impl<Bytes: AsRef<[u8]>> CachedBundle<Bytes> {
         let actual_names: BTreeSet<&str> = references.keys().copied().collect();
         if actual_names != expected_names {
             return Err(gmeow_errors::Diag::of_kind(crate::error::CacheMismatch {
+                cause: None,
                 expected: format!("logical artifacts {expected_names:?}"),
                 actual: format!("logical artifacts {actual_names:?}"),
             }));
@@ -1698,6 +1761,7 @@ impl<Bytes: AsRef<[u8]>> CachedBundle<Bytes> {
         for entity in &receipt.logical_artifacts {
             if entity.structural_count != 1 {
                 return Err(gmeow_errors::Diag::of_kind(crate::error::CacheMismatch {
+                    cause: None,
                     expected: format!("{} structural-count=1", entity.identity),
                     actual: format!(
                         "{} structural-count={}",
@@ -1708,12 +1772,14 @@ impl<Bytes: AsRef<[u8]>> CachedBundle<Bytes> {
             let referenced_digest = references[entity.identity.as_str()];
             if referenced_digest != entity.digest {
                 return Err(gmeow_errors::Diag::of_kind(crate::error::CacheMismatch {
+                    cause: None,
                     expected: format!("{}:{}", entity.identity, entity.digest),
                     actual: format!("{}:{referenced_digest}", entity.identity),
                 }));
             }
             let bytes = self.blobs.get(referenced_digest).ok_or_else(|| {
                 gmeow_errors::Diag::of_kind(crate::error::CacheMismatch {
+                    cause: None,
                     expected: referenced_digest.to_string(),
                     actual: format!("<missing artifact blob for {}>", entity.identity),
                 })
@@ -1723,6 +1789,7 @@ impl<Bytes: AsRef<[u8]>> CachedBundle<Bytes> {
             let actual_bytes = u64::try_from(bytes.len()).unwrap_or(u64::MAX);
             if actual_digest != entity.digest || actual_bytes != entity.decoded_bytes {
                 return Err(gmeow_errors::Diag::of_kind(crate::error::CacheMismatch {
+                    cause: None,
                     expected: format!("{}:{}", entity.digest, entity.decoded_bytes),
                     actual: format!("{actual_digest}:{actual_bytes}"),
                 }));
@@ -1860,6 +1927,7 @@ impl PipelineCache {
         let product = cached.into_product()?;
         if product.stage_id != context.stage_id || product.digest != receipt.product_digest {
             return Err(gmeow_errors::Diag::of_kind(crate::error::CacheMismatch {
+                cause: None,
                 expected: format!("{}:{}", context.stage_id, receipt.product_digest),
                 actual: format!("{}:{}", product.stage_id, product.digest),
             }));
@@ -1971,6 +2039,7 @@ impl PipelineCache {
         }
         if cached.stage_id != context.stage_id || cached.digest != receipt.product_digest {
             return Err(gmeow_errors::Diag::of_kind(crate::error::CacheMismatch {
+                cause: None,
                 expected: format!("{}:{}", context.stage_id, receipt.product_digest),
                 actual: format!("{}:{}", cached.stage_id, cached.digest),
             }));
@@ -2022,12 +2091,11 @@ impl PipelineCache {
         product: &StageProduct,
     ) -> Result<StageReceipt, gmeow_errors::Diag> {
         let manifest = CachedBundle::from_product(product, selection)?;
-        let bytes = bincode::serialize(&manifest).map_err(|e| {
+        let serialized_bytes = bincode::serialized_size(&manifest).map_err(|e| {
             gmeow_errors::Diag::of_kind(crate::error::Decode::new(format!(
-                "cannot serialize cached bundle: {e}"
+                "cannot measure cached bundle encoding: {e}"
             )))
         })?;
-        let serialized_bytes = u64::try_from(bytes.len()).unwrap_or(u64::MAX);
         if serialized_bytes > MAX_ENTRY_BYTES || serialized_bytes > self.max_bytes {
             return Err(gmeow_errors::Diag::of_kind(crate::error::StageFailed {
                 cause: None,
@@ -2039,25 +2107,44 @@ impl PipelineCache {
                 ),
             }));
         }
-        let digest_hex = gmeow_action_cache::bytes_digest(&bytes);
-        let receipt = StageReceipt::from_product(
-            context.clone(),
-            stability,
-            cache_disposition,
-            selection,
-            product,
-            Some(digest_hex.clone()),
-            serialized_bytes,
-        )?;
         let common = self
             .store
-            .publish(
+            .publish_stream::<_, PipelineActionError>(
                 &context.action_context(),
                 product.digest.clone(),
-                receipt.clone(),
-                &bytes,
+                move |writer| {
+                    bincode::serialize_into(writer, &manifest).map_err(|error| match *error {
+                        bincode::ErrorKind::Io(error) => {
+                            gmeow_action_cache::ActionCacheError::from(error).into()
+                        }
+                        error => gmeow_errors::Diag::of_kind(crate::error::Decode::new(format!(
+                            "cannot serialize cached bundle: {error}"
+                        )))
+                        .into(),
+                    })
+                },
+                |blob| {
+                    if blob.bytes != serialized_bytes {
+                        return Err(gmeow_errors::Diag::of_kind(crate::error::CacheMismatch {
+                            cause: None,
+                            expected: format!("{serialized_bytes} encoded cached bundle bytes"),
+                            actual: format!("{} encoded cached bundle bytes", blob.bytes),
+                        })
+                        .into());
+                    }
+                    StageReceipt::from_product(
+                        context.clone(),
+                        stability,
+                        cache_disposition,
+                        selection,
+                        product,
+                        Some(blob.digest.clone()),
+                        blob.bytes,
+                    )
+                    .map_err(PipelineActionError::from)
+                },
             )
-            .map_err(action_cache_diag)?;
+            .map_err(|error| error.0)?;
         validate_common_receipt(
             context,
             &common.action_key,
@@ -2108,6 +2195,7 @@ impl PipelineCache {
         )?;
         if expected != hit.receipt {
             return Err(gmeow_errors::Diag::of_kind(crate::error::CacheMismatch {
+                cause: None,
                 expected: expected.digest(),
                 actual: hit.receipt.digest(),
             }));
@@ -2130,6 +2218,7 @@ fn action_cache_diag(error: gmeow_action_cache::ActionCacheError) -> gmeow_error
     gmeow_errors::Diag::of_kind(crate::error::CacheMismatch {
         expected: "a verified immutable action-cache entry".to_string(),
         actual: error.to_string(),
+        cause: Some(Arc::new(error)),
     })
 }
 
@@ -2153,6 +2242,7 @@ fn validate_common_receipt(
         || common_blob.bytes != receipt.product_blob_bytes
     {
         return Err(gmeow_errors::Diag::of_kind(crate::error::CacheMismatch {
+            cause: None,
             expected: format!(
                 "key={expected_key};product={};blob={stage_blob_digest}:{}",
                 receipt.product_digest, receipt.product_blob_bytes
@@ -2191,14 +2281,17 @@ pub struct FixtureCoordinator {
     cache: PipelineCache,
 }
 
-enum FixtureCoordinateError {
-    Cache(gmeow_action_cache::ActionCacheError),
-    Pipeline(gmeow_errors::Diag),
+struct PipelineActionError(gmeow_errors::Diag);
+
+impl From<gmeow_action_cache::ActionCacheError> for PipelineActionError {
+    fn from(error: gmeow_action_cache::ActionCacheError) -> Self {
+        Self(action_cache_diag(error))
+    }
 }
 
-impl From<gmeow_action_cache::ActionCacheError> for FixtureCoordinateError {
-    fn from(error: gmeow_action_cache::ActionCacheError) -> Self {
-        Self::Cache(error)
+impl From<gmeow_errors::Diag> for PipelineActionError {
+    fn from(error: gmeow_errors::Diag) -> Self {
+        Self(error)
     }
 }
 
@@ -2236,19 +2329,22 @@ impl FixtureCoordinator {
         let coordinated = self
             .cache
             .store
-            .coordinate::<_, FixtureCoordinateError, _, _>(
+            .coordinate::<_, PipelineActionError, _, _>(
                 &key,
                 || {
                     self.fixture_hit(context, stability, cache_disposition, &select)
-                        .map_err(FixtureCoordinateError::Pipeline)
+                        .map_err(PipelineActionError::from)
                 },
                 || {
-                    let product = build().map_err(FixtureCoordinateError::Pipeline)?;
-                    let selection = select(&product).map_err(FixtureCoordinateError::Pipeline)?;
-                    let receipt = self
-                        .cache
-                        .put(context, stability, cache_disposition, &selection, &product)
-                        .map_err(FixtureCoordinateError::Pipeline)?;
+                    let product = build()?;
+                    let selection = select(&product)?;
+                    let receipt = self.cache.put(
+                        context,
+                        stability,
+                        cache_disposition,
+                        &selection,
+                        &product,
+                    )?;
                     Ok(FixtureOutcome {
                         transferred_bytes: receipt.product_blob_bytes,
                         product,
@@ -2257,10 +2353,7 @@ impl FixtureCoordinator {
                     })
                 },
             )
-            .map_err(|error| match error {
-                FixtureCoordinateError::Cache(error) => action_cache_diag(error),
-                FixtureCoordinateError::Pipeline(error) => error,
-            })?;
+            .map_err(|error| error.0)?;
         let mut outcome = coordinated.value;
         outcome.built = coordinated.built;
         Ok(outcome)

@@ -14,7 +14,7 @@
 //! serializers and dictionary materialization require
 //! [`SERIALIZATION_BUFFER_RESOURCE`] (their peak residency is exclusive).
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 use std::sync::Arc;
 
@@ -186,6 +186,11 @@ pub struct StageProduct {
     pub carrier_released: bool,
     /// Published typed identities survive payload release and avoid repeated lowering.
     handle_commitments: BTreeMap<String, crate::handle_identity::HandleCommitment>,
+    /// The published representation and verified store identities used by attach checks.
+    published_blobs: Option<Arc<ContentRecords>>,
+    published_store_keys: Option<Arc<BTreeSet<String>>>,
+    /// Published commitments of fanout artifacts whose payloads have been detached.
+    released_artifact_records: Option<Arc<ContentRecords>>,
     /// The dataflow edge this view of the product was handed out under. `None` for the
     /// product a stage emits and for the scheduler's, the cache's and the reconcile's own
     /// view; `Some` for the view a consuming stage receives, which records each access made
@@ -198,6 +203,8 @@ pub struct StageProduct {
     /// is served. `bundle` is then an empty carrier.
     lane: Option<ArtifactLane>,
 }
+
+type ContentRecords = BTreeMap<String, BTreeSet<String>>;
 
 /// The producer's carrier as an artifact-only consumer sees it: shared, never copied, and
 /// served only through the artifact accessors.
@@ -243,6 +250,9 @@ impl StageProduct {
             )),
             carrier_released: false,
             handle_commitments: BTreeMap::new(),
+            published_blobs: None,
+            published_store_keys: None,
+            released_artifact_records: None,
             access: None,
             lane: None,
         }
@@ -286,22 +296,51 @@ impl StageProduct {
         stage_id: impl Into<String>,
         bundle: Arc<PipelineBundle<PipelineHandle>>,
     ) -> Result<Self, gmeow_errors::Diag> {
+        Self::from_bundle_releasing_handles(stage_id, bundle, &BTreeSet::new())
+    }
+
+    /// Capture every binding before releasing unread snapshot payloads.
+    pub(crate) fn from_bundle_releasing_handles(
+        stage_id: impl Into<String>,
+        mut bundle: Arc<PipelineBundle<PipelineHandle>>,
+        releases: &BTreeSet<String>,
+    ) -> Result<Self, gmeow_errors::Diag> {
         let stage_id = stage_id.into();
         let handle_commitments =
             measure_stage_phase(&stage_id, "capture-handle-commitments", || {
                 crate::handle_identity::handle_commitments(&bundle)
             });
-        let mut control = purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None);
+        if !releases.is_empty()
+            && Self::detach_unread_handles(&stage_id, &mut bundle, |key| !releases.contains(key))
+        {
+            crate::memory_record::keep(crate::scheduler::reclaim_allocator_slack(
+                &stage_id,
+                Some("release-output-handles"),
+            ));
+        }
+        let mut control = purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None);
         let digest = measure_stage_phase(&stage_id, "digest-stage-product", || {
             crate::handle_identity::product_digest(&bundle, &handle_commitments, &mut control)
         })
         .map_err(|error| carrier_digest_failure(&stage_id, error, &control))?;
+        let mut records = ContentRecords::new();
+        for record in &bundle.lookaside().blobs {
+            if let Some(representation) = &record.representation {
+                records
+                    .entry(representation.clone())
+                    .or_default()
+                    .insert(record.digest.clone());
+            }
+        }
         Ok(Self {
             stage_id,
             digest,
             bundle,
             carrier_released: false,
             handle_commitments,
+            published_blobs: (!records.is_empty()).then(|| Arc::new(records)),
+            published_store_keys: None,
+            released_artifact_records: None,
             access: None,
             lane: None,
         })
@@ -334,13 +373,32 @@ impl StageProduct {
         self,
         kept_internal: &std::collections::BTreeSet<&str>,
     ) -> Result<Self, gmeow_errors::Diag> {
-        let bundle = crate::bundle::release_carrier(&self.bundle, kept_internal)?;
+        self.into_carrier_released_except(kept_internal, &BTreeSet::new())
+    }
+
+    pub(crate) fn into_carrier_released_except(
+        self,
+        kept_internal: &BTreeSet<&str>,
+        expired: &BTreeSet<&str>,
+    ) -> Result<Self, gmeow_errors::Diag> {
+        let bundle = crate::bundle::release_carrier_except(&self.bundle, kept_internal, expired)?;
+        let released_artifact_records = if expired.is_empty() {
+            self.released_artifact_records
+        } else {
+            Some(Arc::new(crate::bundle::artifact_lane_records(
+                &self.bundle,
+                |path| expired.contains(path),
+            )))
+        };
         Ok(Self {
             stage_id: self.stage_id,
             digest: self.digest,
             bundle: Arc::new(bundle),
             carrier_released: true,
             handle_commitments: self.handle_commitments,
+            published_blobs: None,
+            published_store_keys: None,
+            released_artifact_records,
             access: self.access,
             lane: self.lane,
         })
@@ -353,13 +411,95 @@ impl StageProduct {
         &self.handle_commitments
     }
 
-    /// Release a declared payload after its last consumer while preserving the
-    /// published product and entity identities used by immutable receipts.
-    pub(crate) fn with_released_bundle(&self, bundle: PipelineBundle<PipelineHandle>) -> Self {
-        Self {
-            bundle: Arc::new(bundle),
-            ..self.clone()
+    /// Blob attachment identities from the full publication, including records
+    /// subsequently detached from a carrier view.
+    pub(crate) fn published_blob_records(
+        &self,
+    ) -> impl Iterator<Item = (&String, &BTreeSet<String>)> {
+        self.published_blobs.as_deref().into_iter().flatten()
+    }
+
+    /// Validate the publication's full store before a view can drop entries.
+    pub(crate) fn preserve_input_content_keys(&mut self) -> gmeow_errors::Result<()> {
+        if self.published_blobs.is_some() {
+            self.published_store_keys = Some(Arc::new(crate::cache::content_store_keys(self)?));
         }
+        Ok(())
+    }
+
+    /// The original store keys for a persistent consumer's attachment check.
+    pub(crate) fn published_store_keys(&self) -> Option<&BTreeSet<String>> {
+        self.published_store_keys.as_deref()
+    }
+
+    /// Drop unread handles without copying a carrier held by a running consumer.
+    /// The original handle commitments and stage digest remain the published identity.
+    pub(crate) fn release_unread_handles(&mut self, is_live: impl Fn(&str) -> bool) {
+        Self::detach_unread_handles(&self.stage_id, &mut self.bundle, is_live);
+    }
+
+    fn detach_unread_handles(
+        stage_id: &str,
+        bundle: &mut Arc<PipelineBundle<PipelineHandle>>,
+        is_live: impl Fn(&str) -> bool,
+    ) -> bool {
+        let Some(bundle) = Arc::get_mut(bundle) else {
+            return false;
+        };
+        let keys: Vec<_> = bundle
+            .handles()
+            .keys()
+            .filter(|key| !is_live(key))
+            .cloned()
+            .collect();
+        for key in &keys {
+            drop(bundle.detach_handle(key));
+            crate::memory_record::handle_release(stage_id, key);
+        }
+        !keys.is_empty()
+    }
+
+    /// Detach expired representation records after complete stage publication.
+    pub(crate) fn release_unread_rep_blobs(
+        &mut self,
+        is_live: impl Fn(&str) -> bool,
+    ) -> gmeow_errors::Result<Option<crate::memory_record::MemoryRecord>> {
+        let (records, bytes) = crate::bundle::retain_rep_blobs(&mut self.bundle, is_live)?;
+        Ok((records != 0).then(|| {
+            crate::memory_record::record(
+                &self.stage_id,
+                crate::memory_record::MemoryEvent::ReleaseRepBlobs,
+                None,
+                None,
+                Some(crate::memory_record::ReleasedFootprint {
+                    representation_records: records,
+                    representation_payload_bytes: bytes,
+                    ..crate::memory_record::ReleasedFootprint::default()
+                }),
+            )
+        }))
+    }
+
+    /// Keep only the named representation reads in an enforcing consumer view.
+    /// A whole-carrier read retains all representation bytes.
+    pub(crate) fn restrict_rep_blob_reads(&mut self) -> gmeow_errors::Result<()> {
+        use crate::reads::Read;
+
+        let access = self
+            .access
+            .as_ref()
+            .expect("a consumer view records its reads");
+        if access.declared().contains(&Read::Carrier) {
+            return Ok(());
+        }
+        let bundle = self
+            .lane
+            .as_mut()
+            .map_or(&mut self.bundle, |lane| &mut lane.source);
+        crate::bundle::retain_rep_blobs(bundle, |rep| {
+            access.declared().contains(&Read::BlobRep(rep.to_owned()))
+        })?;
+        Ok(())
     }
 
     /// This product as `consumer` may read it: the same carrier, recording each access made through
@@ -397,6 +537,9 @@ impl StageProduct {
             )),
             carrier_released: true,
             handle_commitments: self.handle_commitments.clone(),
+            published_blobs: None,
+            published_store_keys: None,
+            released_artifact_records: self.released_artifact_records.clone(),
             access: Some(access),
             lane: Some(ArtifactLane {
                 source: Arc::clone(&self.bundle),
@@ -405,14 +548,20 @@ impl StageProduct {
         }
     }
 
-    /// The `(logical path → content digests)` of the byte-artifact resources this view
-    /// carries, without recording a read: the lane an artifact-only consumer is served, or
-    /// every lookaside resource of an ordinary product. For the attach verifier.
-    pub(crate) fn artifact_records(&self) -> BTreeMap<String, std::collections::BTreeSet<String>> {
+    /// Artifact identities for attachment verification, including published paths whose
+    /// payloads have been released. Reading this ledger does not read artifact bytes.
+    pub(crate) fn artifact_records(&self) -> ContentRecords {
+        let mut records = self
+            .released_artifact_records
+            .as_deref()
+            .cloned()
+            .unwrap_or_default();
         if let Some(lane) = &self.lane {
-            return crate::bundle::artifact_lane_records(&lane.source, |path| lane.serves(path));
+            records.extend(crate::bundle::artifact_lane_records(&lane.source, |path| {
+                lane.serves(path)
+            }));
+            return records;
         }
-        let mut records: BTreeMap<String, std::collections::BTreeSet<String>> = BTreeMap::new();
         for resource in &self.bundle.lookaside().resources {
             if let (Some(name), Some(digest)) = (&resource.name, &resource.content_digest) {
                 records
@@ -611,11 +760,8 @@ impl StageProduct {
     /// product to lift spans onto their findings.
     ///
     /// The blob being ABSENT is a HARD FAIL ([`crate::error::SpanTableConsumedAfterDrop`]):
-    /// the span table is stripped from the source-load product once the last consumer has
-    /// run (drop-after-last-consumer), so a reader finding it absent is a stage reaching
-    /// for it AFTER the drop — never a legitimate read (the drop level is computed as the
-    /// max consumer level, so real consumers always run before it). A present-but-malformed
-    /// blob is likewise a HARD FAIL (no-optionality).
+    /// enforcing views serve this representation when the reader declares it, and the
+    /// producer releases it once its final reader completes. A malformed blob also fails.
     pub fn span_index(&self) -> gmeow_errors::Result<crate::ingest::SpanIndex> {
         self.record(crate::reads::Read::BlobRep(
             crate::stages::carrier::REP_SPAN_TABLE.to_owned(),
@@ -749,8 +895,8 @@ impl StageStability {
 
 /// The output family of a stage: which output scopes need what it produces.
 ///
-/// Every stage declares one; the trait method has no default, so a stage added without a
-/// declaration does not compile. A run selects its stages from these declarations
+/// The authored description declares one and admission proves agreement with each
+/// executable stage. A run selects its stages from the admitted description
 /// ([`crate::run::spec_for_scope`]): the committed scope runs the stages whose outputs it
 /// selects and their transitive producers.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
@@ -758,9 +904,34 @@ pub enum OutputFamily {
     /// Contributes to what every scope selects: the bundle, the committed `generated/`
     /// tree, the codebook and whatever those need.
     Generated,
-    /// Produces only gitignored `dist/` runtime projections, which only the scope that
-    /// materializes them (`all`) selects, and that no `Generated` stage consumes.
+    /// Produces direct gitignored `dist/` runtime projections. The all scope selects
+    /// these as roots; another scope still retains one when a selected stage needs it.
     RuntimeProjection,
+}
+
+impl OutputFamily {
+    /// Admit one individual from the stage profile's allowed output families.
+    #[must_use]
+    pub(crate) fn from_iri(value: &str) -> Option<Self> {
+        match value {
+            "https://blackcatinformatics.ca/gmeow/outputGenerated" => Some(Self::Generated),
+            "https://blackcatinformatics.ca/gmeow/outputRuntimeProjection" => {
+                Some(Self::RuntimeProjection)
+            }
+            _ => None,
+        }
+    }
+
+    /// The authored individual naming this output family.
+    #[must_use]
+    pub(crate) const fn iri(self) -> &'static str {
+        match self {
+            Self::Generated => "https://blackcatinformatics.ca/gmeow/outputGenerated",
+            Self::RuntimeProjection => {
+                "https://blackcatinformatics.ca/gmeow/outputRuntimeProjection"
+            }
+        }
+    }
 }
 
 /// Whether a stage product should use the persistent structural cache.
@@ -875,6 +1046,11 @@ pub trait Stage: Send + Sync {
     fn resources(&self) -> &[String] {
         &[]
     }
+    /// The authored memory reservation in bytes for explicitly capped scheduling.
+    /// A bound stage returns the RDF value after verifying its Rust twin.
+    fn memory_budget_bytes(&self) -> Option<u64> {
+        None
+    }
     /// The output-stability declaration mirrored by RDF `gmeow:stageStability`.
     /// Deterministic repository stages use the stable-prefix class by default; a
     /// stage with intentional per-run variance must opt in explicitly.
@@ -903,19 +1079,6 @@ pub trait Stage: Send + Sync {
     /// `gmeow:BuildDataFlow` declaration (single source of truth).
     fn consumed_entities(&self) -> &[(String, Vec<String>)] {
         &[]
-    }
-    /// Whether this stage READS `stage-source-load`'s source-span table (via
-    /// [`StageProduct::span_index`]). The bound stage of the production pipeline answers
-    /// `true` exactly when its dataflow edge from `stage-source-load` PERMITS reading the
-    /// `spans:source-table` blob representation, by naming it or by declaring the whole
-    /// carrier; the default, which a
-    /// hand-written stage gets, is `false`. The scheduler folds the
-    /// exact remaining-consumer count into the drop-after-last-consumer point: after the
-    /// final declared reader commits, the span-table blob is stripped from the source-load
-    /// product, so every later stage that reaches for it HARD-fails and the shipped bundle
-    /// never carries it. The default is `false` — a stage that does not read spans.
-    fn consumes_span_table(&self) -> bool {
-        false
     }
     /// The named-graph IRIs this stage ATTACHES to the carrier — the graphs
     /// present in its output product bundle but NOT in its effective input (its
@@ -967,4 +1130,16 @@ pub trait Stage: Send + Sync {
     }
     /// Execute the stage over its upstream products.
     fn run(&self, input: StageInput<'_>) -> gmeow_errors::Result<StageOutput>;
+
+    /// Assemble the flat snapshot before the scheduler releases its input views.
+    fn prepare_snapshot_before_digest(
+        &self,
+        _input: StageInput<'_>,
+    ) -> gmeow_errors::Result<Arc<PipelineBundle<PipelineHandle>>> {
+        Err(gmeow_errors::Diag::of_kind(crate::error::StageFailed {
+            cause: None,
+            stage: self.id().to_owned(),
+            message: "snapshot preparation requires the snapshot stage".to_owned(),
+        }))
+    }
 }

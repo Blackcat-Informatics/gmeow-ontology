@@ -19,7 +19,9 @@ fn counterfactual_depth_refusal_does_not_build_an_unused_base_snapshot() {
                        :- assume(ex:p2(ex:s, ex:o2)).\n\
                        ?- ex:p(ex:s, Z).\n";
 
-    let (answers, status) = resolve_query(nquads, program, HORN_PROFILE, None, None, None).unwrap();
+    let (answers, status, model) =
+        resolve_query(nquads, program, HORN_PROFILE, None, None, None).unwrap();
+    assert!(model.is_none());
     assert!(answers.is_empty());
     assert_eq!(status, "incomplete");
 }
@@ -82,7 +84,8 @@ fn query_json_preserves_complete_authored_response_packets() {
     let references = include_str!("dev_logic/fixtures/query-json-v1.txt");
     assert_eq!(references.lines().count(), 3);
     for (name, answers, status) in cases {
-        let bytes = format!("{}\n", super::query_json(&answers, status).unwrap()).into_bytes();
+        let bytes =
+            format!("{}\n", super::query_json(&answers, status, None).unwrap()).into_bytes();
         let row = references
             .lines()
             .find(|row| row.split_whitespace().next() == Some(name))

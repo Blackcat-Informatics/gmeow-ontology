@@ -14,6 +14,63 @@ The `logic:` namespace is the authoritative ground; the full UFO⁺ foundational
 minted here. External formalisms are projections or typed bridge views of that ground, never a
 second source of truth.
 
+## Complete reasoning artifacts
+
+`logic:resultNativeExecution` carries a canonical `blake3:` address as `xsd:string`.
+The required binary GTS blob uses outer schema `gmeow-native-receipt-v1`, representation
+`native-execution-receipt` and media type `application/cbor`. Its ordered record contains
+`native_schema`, `execution`, `assessment` and `closure`: the explicitly selected
+`gmeow-native-execution-v4` evidence, the constructor-owned assessment commitment, and
+the exact optional closure address. The assessment hashes the projection-stable axes,
+proposition scope, provenance, budget, contradiction witnesses and declared row schema
+under the `gmeow-native-assessment/v1` domain followed by a zero byte. It does not hash
+the execution DAG again or certify rich payload fields omitted from the RDF summary.
+Readers authenticate the address, each physical payload occurrence, and its exact owning
+aggregate before exposing a verdict. A standalone RDF summary cannot authenticate that
+receipt. Strict field order, canonical replay and the compact 256 MiB, expanded 512 MiB,
+and depth 64 admission bounds cover the complete selected receipt; these are encoding
+limits, not host memory measurements. Bare execution envelopes are not receipt bindings.
+
+Operations publishing a complete closure additionally bind `logic:resultClosureBlob`
+before computing the aggregate identity. The native receipt selects either no closure
+or that exact address. An added, omitted or substituted RDF closure link fails under the
+retained receipt, including substitution with an independently valid leaf sharing the
+same world catalog. Reusing a receipt preserves its selected link; materializing a full
+artifact requires the selected leaf bytes. Its `reasoned-closure` blob is an isolated,
+single-segment native GTS leaf containing the asserted and inferred RDF from that same
+engine run. Its authenticated world catalog restores empty named graphs. Imported blank
+identities use the native transport namespace while original typed identities remain in
+the execution receipt. Caller graphs named `graph/reasoning` and source statements that
+resemble result metadata remain ordinary closure data. A closure leaf contains no nested
+application blobs or external blob references; its decoded limit is 1 GiB.
+
+Same-run RDF closure equivalence uses PurRDF's complete dataset-state digest, including
+empty declarations and one global blank bijection. Its equality relies on BLAKE3
+collision resistance, and the forward-mapped graph catalog is checked exactly. This
+comparison accepts arbitrary source IRIs. Native execution evidence and the actual
+transport summary retain separate exact typed comparisons. Publication temporarily
+retains the original/imported datasets and native canonical-state workspace; item
+budgets exclude those allocations and do not establish a host RSS limit.
+
+Before emission, typed inferred-object summary values are normalized into the selected
+native snapshot namespace. This includes blanks inside quoted triples and composite
+literals. The standalone runtime prefix and the pipeline carrier namespace are explicit
+selections; emitted-byte readback must equal that expected summary. The original native
+execution evidence is compared exactly and retains its original identities.
+
+Only the semantic native constructor grants original publication authority over its
+immutable inferred rows and exact execution owner. Summary normalization relinquishes
+that authority even when every row remains unchanged. Generic serialization carries the
+eight semantic result fields without runtime authority. Checked admission against the
+retained receipt restores reuse through shared cache handles; it cannot mint a new
+original receipt or certify a summary as the complete closure. Constructor-owned partial
+conflicts retain their witnesses and information state even when sibling work is exhausted.
+
+The typed result remains authoritative for binding rows, marginals, rich inference fields
+and complete native evidence. The transport summary preserves its governed axes and
+provenance, and the separate closure preserves RDF. Neither projection invents the fields
+the other omits. All payload-bearing frames use the mandated rsyncable level 12 profile.
+
 The vocabulary covers the UFO⁺ foundational sorts
 (`Kind`/`SubKind`/`Phase`/`Role`/`Category`/`Mixin`/`RoleMixin`/`PhaseMixin`/`Relator`/`Event`/`Situation`
 and the wider superset spine), the foundation relations
@@ -30,26 +87,175 @@ is a generated lossy projection of `logic:`, not its ground.
 
 ## The design set
 
-The design is split by genre into documents under [`design/`](./design/), so it can be
-implemented against rather than only read:
+The design is split by genre into the 21 documents under [`design/`](./design/), so it can be
+implemented against rather than only read. Every document in that directory is owned by this slice and
+appears in the table below. Charters outside the directory are linked peers or consumers, not members
+of the set:
 
-| Document | Genre | Realized state | Contents |
+- [`docs/GROUNDING.md`](../../../docs/GROUNDING.md) binds this slice to its co-foundational peers.
+- [`docs/APPLIED_CATEGORY_THEORY/`](../../../docs/APPLIED_CATEGORY_THEORY/) holds the cited rationale and
+  the openEHR worked cases for the correspondence calculus; the calculus document governs where they differ.
+- [`WORK-ORCHESTRATION.md`](../../core/work-orchestration/design/WORK-ORCHESTRATION.md) is the domain
+  binding of the enactment kernel, owned by the work-orchestration slice. Every `gmeow:`-typed edge lives
+  there, because `logic:` takes no axiom edge into `gmeow:`.
+
+The evidence column classifies what backs each document's promises, never the document as a whole:
+
+- **design-only commitment** — the contract is stated; no source or test executes it.
+- **source inspection** — an implementation exists in the named source; no test or corpus case executes
+  the whole contract.
+- **exercised bounded case** — tests, conformance cases or committed fixtures execute the contract over a
+  named finite domain. Agreement on that domain is not a law over every input.
+- **complete proof** — an exhaustive check or checked derivation covers the whole declared domain.
+
+A document that mixes classes states each boundary in [Evidence boundaries](#evidence-boundaries).
+
+| Document | Genre | Evidence | Contents |
 | --- | --- | --- | --- |
-| [`design/LOGIC.md`](./design/LOGIC.md) | manifesto | realized | vision, doctrine, lineage |
-| [`design/LOGIC-FOUNDATION.md`](./design/LOGIC-FOUNDATION.md) | charter | realized (a few named engine-selection strategies not yet engine-backed) | the `gmeow:logic` upper-ontology charter — the gUFO ⊇ baseline, the criticism ledger, the greenfield feature map, the Ithkuil precision ethos, the four-box organization |
-| [`design/LOGIC-CONTRACT.md`](./design/LOGIC-CONTRACT.md) | configuration | realized | the reasoning contract — the orthogonal facets a reasoning request selects; named profiles as presets; the compatibility matrix |
-| [`design/LOGIC-IR.md`](./design/LOGIC-IR.md) | intermediate representation | realized (`crates/logic-compile`) | the typed, full first-order IR every source compiles into and every projection out of; the per-lowering preservation judgment |
-| [`design/LOGIC-SEMANTICS.md`](./design/LOGIC-SEMANTICS.md) | formal semantics | realized | the unified core, triple-term/assertion rules, the reasoning result, modality, the typed context algebra, decidability |
-| [`design/LOGIC-TRANSACTION.md`](./design/LOGIC-TRANSACTION.md) | state change | realized (incl. `logic:SerializationAnomaly` non-serializable-schedule findings) | Transaction Logic — path semantics, serial conjunction, updates as supersession, the state-change facet |
-| [`design/LOGIC-TELEOLOGY.md`](./design/LOGIC-TELEOLOGY.md) | goal/action layer | realized (`crates/logic/src/teleology`) | goals, intentional modes, structured goal expressions, reified goal evaluation, action schemas, goal decomposition and conflict; the intention → plan → action → transaction-path chain |
-| [`design/LOGIC-ENACTMENT.md`](./design/LOGIC-ENACTMENT.md) | charter | **design-only** — the charter is normative; the vocabulary it governs is authored in [`module.ttl`](./module.ttl) against it | the general prescription → enactment → commitment kernel over the existing `logic:Plan`: immutable versioned prescriptions, immutable journalled enactments, checkpoints and continuation kinds, the seven orthogonal lifecycle axes with their transition and liveness laws, the ⊑ₖ knowledge order over external-effect commitment, hierarchical refinement methods and the declared decidable search fragment, and the reuse ledger |
-| `slices/core/work-orchestration/design/WORK-ORCHESTRATION.md` | binding charter (core slice, not this one) | **design-only** — the charter is normative; the vocabulary it governs is authored in that slice's `module.ttl` against it | the domain binding of the kernel above — durable work clusters: the continuing-cluster thesis, guidance versioning, context assembly, recurrence non-identity, the decision-support bindings, and the operator review projection with its Principle-17 preservation judgment. Every `gmeow:`-typed edge lives there, because `logic:` takes no axiom edge into `gmeow:` |
-| [`design/LOGIC-COGNITION.md`](./design/LOGIC-COGNITION.md) | cognitive assessment | realized | the multidimensional cognitive-assessment construct — factored dimensions of reasoning quality, reliability, calibration, and metacognitive posture; reasoning quality over the inference modes; reliability over the typed reasoning result |
-| [`design/LOGIC-RUNTIME.md`](./design/LOGIC-RUNTIME.md) | runtime | realized | solver architecture, the materialization–resolution seam, graph versioning, generated artifacts |
-| [`design/LOGIC-CONFORMANCE.md`](./design/LOGIC-CONFORMANCE.md) | contract | realized (`conformance/logic/cases/*`, `generated/logic/projection-report.ttl`) | the conformance corpus and the loss-ledger preservation contract |
-| [`design/LOGIC-SHACL-AF.md`](./design/LOGIC-SHACL-AF.md) | computation surface | realized (`crates/logic-compile/src/projections/shacl_af.rs`) | derivation/aggregation (map/reduce) authored as canonical `logic:` rules and projected to a SHACL-AF `sh:SPARQLRule` surface — computation added to the canon and emitted, never bolted onto SHACL; the projectable fragment, the declared exit loss, and the placement/purity rule |
-| [`design/LOGIC-RDFQUERY.md`](./design/LOGIC-RDFQUERY.md) | query surface | **design-only** — self-declared "design, P15-gated, language not committed"; no parser or grammar is authored yet | RDFQuery framed as a front-end that parses into `logic:` (which already projects out to SPARQL/SHACL/N3/OWL), not a stack bolted onto SPARQL; P15-gated, language not committed, with the named first consumer |
-| [`design/LOGIC-REFERENCES.md`](./design/LOGIC-REFERENCES.md) | appendix | realized (`metadata/references.ttl`) | external standards, theory, and engines cited — staged for the `metadata/references.ttl` ledger |
+| [`design/LOGIC.md`](./design/LOGIC.md) | manifesto | design-only commitment; the claims it makes are evidenced by the documents it indexes | vision, doctrine, lineage, the document index |
+| [`design/LOGIC-FOUNDATION.md`](./design/LOGIC-FOUNDATION.md) | charter | exercised bounded case (`conformance/logic/cases/foundation`); a few named engine-selection strategies are not engine-backed | the `gmeow:logic` upper-ontology charter — the gUFO ⊇ baseline, the criticism ledger, the greenfield feature map, the Ithkuil precision ethos, the descriptive graph-box roles |
+| [`design/LOGIC-CONTRACT.md`](./design/LOGIC-CONTRACT.md) | configuration | complete proof over the rule-participating facet cross-product (the exhaustive oracle sweep and rule-coverage guard in `crates/logic-compile/src/compat.tests.rs`); a facet no compatibility rule reads is not swept | the reasoning contract — the orthogonal facets a reasoning request selects; named profiles as presets; the compatibility matrix |
+| [`design/LOGIC-IR.md`](./design/LOGIC-IR.md) | intermediate representation | exercised bounded case (`crates/logic-compile`) | the typed, full first-order IR every source compiles into and every projection out of; the per-lowering preservation judgment |
+| [`design/LOGIC-CORRESPONDENCE.md`](./design/LOGIC-CORRESPONDENCE.md) | correspondence calculus | exercised bounded case for the atomic lens, the finite presentation merge and the quantitative composition axes; design-only commitment for the remaining composition axes and typed openEHR execution — see [Correspondence calculus](#correspondence-calculus) | cross-ontology alignment as the ninth IR node kind: the ordered law-spine, mnemomorphism and recovery cases, the four independent law domains, the separated axes, composition and finite merge, the generated lowerings, the openEHR worked subsumption |
+| [`design/LOGIC-SEMANTICS.md`](./design/LOGIC-SEMANTICS.md) | formal semantics | exercised bounded case (the conformance corpus under `conformance/logic/cases`) | the unified core, triple-term/assertion rules, the reasoning result, modality, the typed context algebra, decidability |
+| [`design/LOGIC-AGENTIC-MODALITY.md`](./design/LOGIC-AGENTIC-MODALITY.md) | modal composition | exercised bounded case for the finite ground modal fragment and the finite temporal interpretation (`crates/logic/src/modal`); design-only commitment for norms, intentions, protocols and scheduler adoption — see [Agentic modality](#agentic-modality) | the attributed evaluation context, the finite ground modal fragment over typed accessibility, the information coordinates, `gmeow logic evaluate`, the finite journal temporal operators, and the norm, intention and protocol commitments |
+| [`design/LOGIC-TRANSACTION.md`](./design/LOGIC-TRANSACTION.md) | state change | exercised bounded case (`crates/logic/src/transaction.rs`, `conformance/logic/cases/transaction`), including `logic:SerializationAnomaly` non-serializable-schedule findings | Transaction Logic — path semantics, serial conjunction, updates as supersession, the state-change facet |
+| [`design/LOGIC-TELEOLOGY.md`](./design/LOGIC-TELEOLOGY.md) | goal/action layer | exercised bounded case (`crates/logic/src/teleology.rs`, `conformance/logic/cases/teleology`); the goal kinds are evaluated by this module's own interpreters, not the finite-journal temporal evaluator | goals, intentional modes, structured goal expressions, reified goal evaluation, action schemas, goal decomposition and conflict; the intention → plan → action → transaction-path chain |
+| [`design/LOGIC-ENACTMENT.md`](./design/LOGIC-ENACTMENT.md) | charter | exercised bounded case for the integrity laws, the transition laws of axes 1–4 and 7, the observed-not-derived guard, knowledge-order monotonicity and means–end refinement; design-only commitment for liveness certificates and refinement depth — see [Enactment](#enactment) | the general prescription → enactment → commitment kernel over the existing `logic:Plan`: immutable versioned prescriptions, immutable journalled enactments, checkpoints and continuation kinds, the seven orthogonal lifecycle axes with their transition and liveness laws, the ⊑ₖ knowledge order over external-effect commitment, hierarchical refinement methods and the declared decidable search fragment, and the reuse ledger |
+| [`WORK-ORCHESTRATION.md`](../../core/work-orchestration/design/WORK-ORCHESTRATION.md) | binding charter (core slice, not this one) | exercised bounded case (that slice's `tests` and `conformance/logic/cases/enactment`); governed by the same enactment boundary | the domain binding of the kernel above — durable work clusters: the continuing-cluster thesis, guidance versioning, context assembly, recurrence non-identity, the decision-support bindings, and the review projection with its Principle-17 preservation judgment |
+| [`design/LOGIC-SESSION.md`](./design/LOGIC-SESSION.md) | operational façade | exercised bounded case (`crates/logic/tests/reasoning_session_*.rs`) — see [Session checkpoints](#session-checkpoints) | the stateful `ReasoningSession`: the seven-axis identity, the two delta anchors, the hash-linked journal, content-addressed checkpoints with replay restore, the six-way operation outcome, paged world-source composition, semver governance |
+| [`design/LOGIC-COGNITION.md`](./design/LOGIC-COGNITION.md) | cognitive assessment | exercised bounded case (`conformance/logic/cases/cognition`) | the multidimensional cognitive-assessment construct — factored dimensions of reasoning quality, reliability, calibration, and metacognitive posture; reasoning quality over the inference modes; reliability over the typed reasoning result |
+| [`design/LOGIC-RUNTIME.md`](./design/LOGIC-RUNTIME.md) | runtime | exercised bounded case (`crates/logic/src/physical`, `crates/logic/src/runtime`) | solver architecture, the materialization–resolution seam, graph versioning, generated artifacts |
+| [`design/LOGIC-PERFORMANCE.md`](./design/LOGIC-PERFORMANCE.md) | performance doctrine | source inspection; the document's perf ledger records each non-incremental, refused or demoted fragment, and wall-clock timings are advisory, never a gate | the deterministic-performance contract, data-shape and join doctrines, demand transformation, the incremental algebra, the chase-termination ladder, deterministic parallelism, provenance cost bounds, the measurement regime |
+| [`design/LOGIC-CONFORMANCE.md`](./design/LOGIC-CONFORMANCE.md) | contract | exercised bounded case (`conformance/logic/cases/*`, `generated/logic/projection-report.ttl`) | the conformance corpus and the loss-ledger preservation contract |
+| [`design/LOGIC-VALIDATION.md`](./design/LOGIC-VALIDATION.md) | shape surface | exercised bounded case (`crates/logic-compile/src/projections/shapes.rs` with its SHACL and ShEx tests, `conformance/logic/cases/validation`) | closed-world data-shape validation authored as canonical `logic:` validation shapes and projected to SHACL Core and ShEx, never hand-authored on the surface; the integrity peer of the SHACL-AF derivation projection |
+| [`design/LOGIC-SHACL-AF.md`](./design/LOGIC-SHACL-AF.md) | computation surface | exercised bounded case (`crates/logic-compile/src/projections/shacl_af.rs`) | derivation/aggregation (map/reduce) authored as canonical `logic:` rules and projected to a SHACL-AF `sh:SPARQLRule` surface — computation added to the canon and emitted, never bolted onto SHACL; the projectable fragment, the declared exit loss, and the placement/purity rule |
+| [`design/LOGIC-PATHS.md`](./design/LOGIC-PATHS.md) | traversal | exercised bounded case (`crates/logic-compile/src/projections/paths.rs`, [`examples/predicate-paths.ttl`](./examples/predicate-paths.ttl)); the predicate wildcard is emit-only because no query surface parses it | named and parametric predicate paths — `logic:PathShape`, the predicate wildcard and bounded `{n,m}` depth that SPARQL §9 lacks, by-name parametric invocation, and the property-path and Datalog projections with their declared exit loss; the pattern substrate of the correspondence `get` and `put` legs |
+| [`design/LOGIC-RDFQUERY.md`](./design/LOGIC-RDFQUERY.md) | query surface | design-only commitment — no grammar, parser, vocabulary term or test exists; the language is not committed | RDFQuery framed as a front-end that parses into `logic:` (which already projects out to SPARQL/SHACL/N3/OWL), not a stack bolted onto SPARQL; gated on its named first consumer (Principle 15) |
+| [`design/LOGIC-META-SEMANTICS.md`](./design/LOGIC-META-SEMANTICS.md) | meta-semantics | design-only commitment for the thesis; each axis it catalogs is evidenced by the document named in its row | the projection doctrine turned inward: the orthogonal canonical axes against the simplified surfaces generated from them, and the outward lattice of prior formalisms |
+| [`design/LOGIC-REFERENCES.md`](./design/LOGIC-REFERENCES.md) | appendix | source inspection (`metadata/references.ttl`) | external standards, theory, and engines cited — staged for the `metadata/references.ttl` ledger |
+
+## Evidence boundaries
+
+Each statement is a fact about what executes. A promise whose evidence is weaker than its prose is
+stated here with its boundary, and the document that owns the contract is linked rather than restated.
+
+### Correspondence calculus
+
+The calculus document is the canonical owner. Its consumers are the grounding bridge mappings
+([`mappings/grounding-bridges.ttl`](./mappings/grounding-bridges.ttl)), the pipeline mapping and
+compile-logic stages, and the `gmeow correspondence` commands.
+
+- **Law domains.** GetPut, PutGet, PutPut and source recovery with the required complement are four laws
+  on four input domains ([law domains](./design/LOGIC-CORRESPONDENCE.md#independent-law-domains-and-evidence)).
+  The native atomic property lens executes all four: GetPut against a nonempty prior source, PutGet on
+  independently edited views, PutPut on successive independent edits, and recovery from the augmented
+  view with its residual complement under the `EmptyWithComplement` policy (exercised bounded case:
+  `crates/logic/src/correspondence_exec/atomic_lens/tests.rs` and
+  `atomic_lens/composition/tests.rs`). The production correspondence program discharges only bounded
+  SectionLaw and PutGet evidence over declared seeds
+  (`crates/pipeline/src/correspondence_law.rs`), and atomic-path recovery runs against an explicit empty
+  initial state. PutPut is discharged for no correspondence. The `lang:` bridge declares GetPut discharged
+  for its mnemomorphic (exact) rungs under a syntactic-reachability condition
+  (`crates/lang-bridge/src/registry.rs`, `plain_text.rs`, `grammar.rs`, `conllu.rs`), and carries it as
+  `ObligationUnknown` for its lossy-lens fallbacks; the mapping program does not execute GetPut. A composite
+  path without an authored complete recovery case stays `ObligationUnknown`.
+- **Composition.** The four quantitative axes execute as authored `logic:Formula` rules on the native
+  engine (`crates/logic/src/correspondence_exec/axes.rs`). The Composition gate checks the rung join
+  and the per-law premise bound (`crates/logic-compile/src/projections/correspondence_gates.rs`) and
+  certifies no optic type. No rule executes determinacy, preservation polarity, loss and
+  unsupported-construct composition, or effect and complement composition; the calculus states them as
+  composition-rule obligations, and they are design-only commitments.
+- **Finite presentation merge.** `CheckedPushout`
+  (`crates/logic/src/correspondence_exec/presentation/pushout.rs`, exercised by
+  `presentation/tests.rs`) checks the supplied square, its injections and the factorization over finite
+  standpoint-indexed presentations, and the compile stage emits `generated/logic/presentation-merges.json`
+  from authored merge declarations. The result is an exercised bounded case in the declared presentation
+  category. It is not a rewrite certificate, claims nothing for pushouts of arbitrary theories, and is independent
+  of the openEHR evidence: no openEHR fixture executes a merge, and no merge test reads one.
+- **openEHR.** The openEHR evidence has separate bounds. The conformance case
+  `conformance/logic/cases/correspondence/openehr-bloodpressure-section-retraction` recovers the three
+  declared source edges of one query class. The reconstruction test
+  `crates/logic-compile/tests/openehr_bloodpressure_roundtrip.rs` rebuilds the committed fixture source
+  from the RM slice and its complement with a dedicated JSON reader; it is SectionLaw evidence with a
+  source-replacing initial state and executes no typed source/view/complement correspondence. The OPT
+  reader is exercised on the vendored `Blutdruck.opt` and `TestAllDatatypes.opt`
+  (`crates/logic-compile/src/openehr_opt.walker_tests.rs`), and the half-open interval projection is
+  exercised on a constructed interval (`crates/logic-compile/src/opt_lift.tests.rs`). The external
+  validator observation is a standalone lane the gate does not run, and holds for the two committed
+  compositions, the template and the validator version. The `rchops21` process fixture is projected and
+  recovered by the compile stage under an explicit loop bound, and `gmeow correspondence project-plan`
+  and `recover-plan` expose the same paths over caller-owned RDF. Typed execution of both cases with
+  edited views, nonempty prior state and independent GetPut, PutGet, PutPut and SectionLaw domains is not
+  implemented, and no fixture authorizes store replacement or unrestricted composition or fusion.
+
+### Enactment
+
+The enactment charter is normative, and GMEOW describes enactments without performing them. Five
+portions execute:
+
+- **Integrity laws.** The authored enactment constraints compile to violation-emitting rules and run on
+  the production verification path (`crates/logic/src/reason/enactment.rs`,
+  `crates/logic/tests/enactment_gate.rs`, `conformance/logic/cases/enactment`). Each finding names the
+  law it breaks.
+- **Transition laws of axes 1–4 and 7.** Each axis has a `logic:AxisTransitionLaw` whose
+  `logic:lawAdmits` formula is the integrity formula of its enforcing constraint, so the admitted
+  moves run on the same path. A `logic:AxisMove` whose pair of positions is not an admitted edge is
+  condemned under its origin axis's law. Every ordered pair of positions of the five axes is judged in
+  `crates/logic/src/reason/enactment/axis_moves.tests.rs`.
+- **Observed-not-derived guard.** A derivation that types a subject as an effect attempt or receipt, or
+  stamps derivation provenance on one, is a hard failure (`reject_banned_heads` in the same module).
+- **Knowledge-order monotonicity.** `logic:EffectKnowledgeMonotonicityConstraint` compiles with the other
+  integrity laws and condemns a `logic:ReconciliationResult` whose `logic:effectKnowledge` is neither equal
+  to its probe's value nor above it under the authored `logic:knowledgePrecedes` order. The red and green
+  cases run through `verify()` in `crates/logic/tests/enactment_gate.rs`.
+- **Means–end refinement.** Eleven authored rules run under a budgeted session and return the typed
+  operation outcome (`crates/logic/src/reason/enactment/refine.rs`). Under `logic:FragmentBoundedDepth`
+  the request reads the `logic:fragmentMaxDepth` declared on an episode refining the task, refuses a
+  missing or malformed declaration, and refuses a method set containing a chain of more method
+  applications than that maximum, repeating no task, as an out-of-fragment condition, while a cyclic
+  method set within it is admitted. The method-cycle refusal under the
+  acyclic fragment, the depth refusal, ordered-carrier validation, the four rejection kinds, pins and
+  budget-cut incompleteness are exercised in `refine.tests.rs`.
+
+Two portions are design-only commitments. Axis 6 is a minting-and-supersession law and is not encoded
+as a transition formula. [`examples/axis-transition-laws.ttl`](./examples/axis-transition-laws.ttl) is a
+roster of the positions of the closed axes and carries no moves; the admitted moves of axes 1–4 and 7 are
+the transition laws of the module. No liveness certificate is computed, so deadlock-freedom, reachability
+and no-orphan-intent are vocabulary.
+
+### Agentic modality
+
+The evaluation context, the finite ground modal fragment over typed accessibility, the four information
+states, `gmeow logic evaluate` and the finite temporal operators over a committed journal, including the
+append monitor, are exercised in `crates/logic/src/modal` (contextual, composite, journal and monitor
+tests). The norm, intention and protocol commitments have no vocabulary and no executor: step norms and
+contrary-to-duty activation, intent composition and revision, choreography role projection, and
+Hohfeldian powers are design-only commitments. The achievement, maintenance, avoidance and deadline goals
+are evaluated by `crates/logic/src/teleology.rs` and do not use the finite temporal evaluator the
+document requires of them. The production scheduler does not evaluate readiness through the modal
+kernel.
+
+### Session checkpoints
+
+A checkpoint stores the seven-axis identity, the authorized EDB generation, the journal head and the
+ordered committed deltas, and no circuit state. Restore re-materializes the base closure with `open`,
+replays the stored deltas through the ordinary apply path and refuses unless every delta applies and the
+replayed head equals the recorded head. The content address covers the identity's descriptor hash, the
+generation, the head and the deltas. Head equality shows that the same sequence of accepted transitions
+was reproduced and does not hash the closure; closure agreement after restore is exercised by
+`ac5_committed_delta_is_refused_after_restart` in `crates/logic/tests/reasoning_session_crash_replay.rs`,
+`crates/logic/tests/reasoning_session_restore_rejection.rs` exercises the corrupt-checkpoint refusals, the
+identity-mismatch refusal on six of the seven identity axes (the engine-descriptor axis is fixed per build and
+is folded only by an in-crate fold test), and the replay-head-divergence refusal. No test in that suite
+exercises the refusal of a replayed delta whose outcome is not `Applied`, or the `EngineFailure` refusals of
+re-materialization and of committed-delta reconstruction in `facade.rs`. The
+[session document](./design/LOGIC-SESSION.md#content-addressed-checkpoints) owns the contract.
+
+### Query surface
+
+RDFQuery is a design-only commitment. The grammar is not committed and no consumer is wired. Until a
+query surface parses it, the predicate wildcard of a named path is emit-only.
 
 ## What it commits to
 
@@ -111,6 +317,74 @@ Not every point in the facet product is implementable or coherent. The compiler 
 **compatibility matrix** and validates every contract against it before any reasoning begins. The
 governing rule: an unsupported combination resolves to `unsupported` — it is never silently
 approximated by the nearest supported semantics.
+
+## Selecting a source theory
+
+Use repeatable `gmeow prove --module IRI` options to select one composed theory.
+It includes the supplied documents' top-level obligations and every requested
+module's actual transitive `logic:imports`. Declare each root and imported target
+as a `logic:Module` in the supplied default graph. Missing declarations refuse;
+filenames, slice dependencies and graph names do not imply module membership.
+Selecting several roots combines their admitted sentences without inventing
+import edges. A contradiction across selected modules refutes the composition.
+
+Module membership does not translate a standpoint, time or modality. Those
+coordinates retain their separate admission requirements. Ground module claims
+can assert through a typed, source-resolved module route without invented
+provenance or confidence; evidence-only claims keep their own closed contract.
+Both contracts admit default-graph resource annotations `gmeow:graphBoxRole`
+and outgoing `gmeow:wasDerivedFrom`, and `gmeow:statedRationale` text, as
+descriptive source facts. Preserve the exact role, lineage target, wording,
+language and direction. These annotations supply no evidence or assertion
+authority. Quotations still assert nothing. Named-graph annotations, values
+outside the admitted types, unknown qualifiers, mentions and graph-name uses
+retain their boundaries.
+
+An ordinary default-graph `math:hasElement` row can list a carrier in a set
+explicitly declared as `math:FiniteSet` with `logic:instanceOf` or `rdf:type`.
+Both rows must be selected. An independently admitted claim in the set remains executable, and
+a listed quotation remains a quotation. The original membership is available
+to rules. Other incoming references still qualify the carrier.
+
+Reports preserve the complete supplied source inventory and identify the roots,
+resolved imports, actual consumption and remaining blockers. An unselected module
+is outside this requested theory; an unsupported selected owner is still a
+blocker. Without `--module`, the top-level operation retains its module-scope
+boundaries.
+
+For an accounted native formula, `FormulaEvidence` links each eligible
+default-graph `logic:provenance` row to the original formula obligation IDs.
+An evidence row on shared syntax can name several selected occurrences.
+The source resource remains evidence for those occurrences and supplies no
+object-level premise or assertion authority. Text reports connect each
+`formula-evidence` row to its `formula-origin` by obligation ID and show the
+original source anchor on both lines.
+
+`gmeow prove` evaluates selected `logic:NonEntailmentObligation` declarations
+against the retained native execution. The report links the type and field
+rows to the exact source obligation IDs and names the assessed world.
+When compilation refuses an unread governance field, the source inventory
+identifies the field, its original source coordinates and its diagnostic.
+The selected authored fields determine the authorized discharge conditions.
+Discharge requires a supported absence proof and complete selected source
+coverage. A derived forbidden predicate carries its witness. Invalid fields
+and unresolved obligations leave named completion boundaries. Logical
+inconsistency requires a native or OWL refutation.
+
+Composed FOF output and raw proof export/replay have no composition-bound
+admission. A composed `--out` or `--proof-out` request fails its required output
+and removes stale output; composed `--check-proof` rejects after resolving and
+reporting the request. Output paths must be distinct from selected sources,
+proof inputs and one another; aliases refuse before any output changes. Source
+discovery runs once, and semantic loading and proof replay read the admitted open
+files. Output publication and stale-output removal use held parent directories;
+switching a parent symlink cannot redirect them onto a selected input. Writes
+check the actual opened target before truncation. The boundary does not cover
+arbitrary replacement of entries inside a held directory. The
+`PROOF_NOT_RECORDED` required-output refusal removes the stale selected proof. A native
+verdict remains an attestation. See
+[`LOGIC-SEMANTICS.md`](design/LOGIC-SEMANTICS.md#explicit-module-composition)
+for the assertion and context contract.
 
 ## The typed context algebra
 

@@ -187,7 +187,7 @@ fn compile_mappings_with_sources(
             purrdf::slice::SliceCatalog::discover(
                 &slices_dir,
                 gmeow_ns::gmeow_slice_vocab(),
-                &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
             )
             .map_err(|e| {
                 gmeow_errors::Diag::of_kind(crate::error::StageFailed {
@@ -457,7 +457,7 @@ fn compile_mappings_with_sources(
         message: "selected docs-rendering corpus requires its actual slice catalog and term-page inventory".to_owned(),
     }))?;
     let docs_ownership = purrdf::slice::OwnershipAnalyzer::new(docs_catalog).analyze()?;
-    let documented_pages = gmeow_docs::model::documented_term_iris(docs_catalog, &docs_ownership);
+    let documented_pages = gmeow_docs::model::documented_term_iris(docs_catalog, &docs_ownership)?;
     let docs_rendering_corpus = crate::stages::lang_docs_rendering::build_corpus_from_sources(
         &translation_sources,
         &documented_pages,
@@ -745,7 +745,7 @@ pub fn discharged_section_cells_from_root(
             purrdf::slice::SliceCatalog::discover(
                 &slices_dir,
                 gmeow_ns::gmeow_slice_vocab(),
-                &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
             )
             .map_err(|e| {
                 gmeow_errors::Diag::of_kind(crate::error::StageFailed {
@@ -1265,6 +1265,9 @@ impl Stage for MappingsStage {
     fn id(&self) -> &str {
         "stage-mappings"
     }
+    fn memory_budget_bytes(&self) -> Option<u64> {
+        Some(8_365_936_640)
+    }
     fn output_family(&self) -> crate::node::OutputFamily {
         crate::node::OutputFamily::Generated
     }
@@ -1357,7 +1360,7 @@ impl Stage for MappingsStage {
         Ok(files)
     }
     fn run(&self, input: StageInput<'_>) -> Result<StageOutput, gmeow_errors::Diag> {
-        let compiled = compile_mappings_with_sources(
+        let mut compiled = compile_mappings_with_sources(
             input.root,
             crate::stages::parse_sources::catalog(&input)?,
         )?;
@@ -1379,11 +1382,11 @@ impl Stage for MappingsStage {
             channel.base_correspondence_count,
             channel.base_lawful_uplift_count,
         )?;
-        let report = build_union_report(header, channel, &compiled.ledger, &compiled.loss)?;
-        artifacts.insert(
-            PROJECTION_REPORT_PATH.to_string(),
-            canon_fanout_ttl_bytes(&report)?,
-        );
+        let report_ttl = {
+            let report = build_union_report(header, channel, &compiled.ledger, &compiled.loss)?;
+            canon_fanout_ttl_bytes(&report)?
+        };
+        artifacts.insert(PROJECTION_REPORT_PATH.to_string(), report_ttl);
 
         // The shape-grounding certificate ledger: RE-DERIVE every `logic:formalizes`
         // record's preservation judgment against THIS run's projected constraint
@@ -1436,8 +1439,10 @@ impl Stage for MappingsStage {
         // carried as a named graph so the presenter reads it via `producer_graph`. Like
         // the projection-ledger and alignments graphs it stays OUT of the reasoned EDB
         // (the object-level EDB assembly never selects this named graph).
+        // Each parsed graph owns its terms. Consume the source buffers here so
+        // they can be freed before the union and product digest.
         let lang_translation_graph = crate::stages::carrier::parse_into_graph(
-            &compiled.lang_translation_corpus,
+            &std::mem::take(&mut compiled.lang_translation_corpus),
             "application/n-triples",
             crate::stages::carrier::GRAPH_LANG_TRANSLATION_CORPUS,
         )?;
@@ -1447,7 +1452,7 @@ impl Stage for MappingsStage {
         // translation-corpus graph it stays OUT of the reasoned EDB (the object-level
         // EDB assembly never selects it).
         let lang_form_graph = crate::stages::carrier::parse_into_graph(
-            &compiled.lang_form_corpus,
+            &std::mem::take(&mut compiled.lang_form_corpus),
             "application/n-triples",
             crate::stages::carrier::GRAPH_LANG_FORM_CORPUS,
         )?;
@@ -1457,7 +1462,7 @@ impl Stage for MappingsStage {
         // `producer_graph`; like the other `lang:` corpus graphs it stays OUT of the
         // reasoned EDB (the object-level EDB assembly never selects it).
         let lang_projection_graph = crate::stages::carrier::parse_into_graph(
-            &compiled.lang_projection_corpus,
+            &std::mem::take(&mut compiled.lang_projection_corpus),
             "application/n-triples",
             crate::stages::carrier::GRAPH_LANG_PROJECTION_CORPUS,
         )?;
@@ -1467,7 +1472,7 @@ impl Stage for MappingsStage {
         // it via `producer_graph`; like the other `lang:` corpus graphs it stays OUT of the
         // reasoned EDB (the object-level EDB assembly never selects it).
         let lang_lowering_graph = crate::stages::carrier::parse_into_graph(
-            &compiled.lang_lowering_corpus,
+            &std::mem::take(&mut compiled.lang_lowering_corpus),
             "application/n-triples",
             crate::stages::carrier::GRAPH_LANG_LOWERING_CORPUS,
         )?;
@@ -1477,7 +1482,7 @@ impl Stage for MappingsStage {
         // `producer_graph`; like the other `lang:` corpus graphs it stays OUT of the reasoned
         // EDB (the object-level EDB assembly never selects it).
         let lang_docs_rendering_graph = crate::stages::carrier::parse_into_graph(
-            &compiled.lang_docs_rendering_corpus,
+            &std::mem::take(&mut compiled.lang_docs_rendering_corpus),
             "application/n-triples",
             crate::stages::carrier::GRAPH_LANG_DOCS_RENDERING_CORPUS,
         )?;
@@ -1486,7 +1491,7 @@ impl Stage for MappingsStage {
         // `producer_graph`; like the other `lang:` corpus graphs it stays OUT of the reasoned
         // EDB (the object-level EDB assembly never selects it).
         let lang_glossary_graph = crate::stages::carrier::parse_into_graph(
-            &compiled.lang_glossary_corpus,
+            &std::mem::take(&mut compiled.lang_glossary_corpus),
             "application/n-triples",
             crate::stages::carrier::GRAPH_LANG_GLOSSARY_CORPUS,
         )?;
@@ -1497,7 +1502,7 @@ impl Stage for MappingsStage {
         // graph — the verdicts are
         // presenter/provenance RDF, not reasoned facts).
         let correspondence_laws_graph = crate::stages::carrier::parse_into_graph(
-            &compiled.correspondence_laws_corpus,
+            &std::mem::take(&mut compiled.correspondence_laws_corpus),
             "application/n-triples",
             crate::stages::carrier::GRAPH_CORRESPONDENCE_LAWS,
         )?;
@@ -1529,19 +1534,23 @@ impl Stage for MappingsStage {
             "application/n-triples",
             crate::stages::carrier::GRAPH_SUBSTRATE_SBOM,
         )?;
-        let dataset = std::sync::Arc::new(purrdf::RdfDataset::union(&[
-            rdf_dataset.as_ref(),
-            ledger_graph.as_ref(),
-            alignments_graph.as_ref(),
-            lang_translation_graph.as_ref(),
-            lang_form_graph.as_ref(),
-            lang_projection_graph.as_ref(),
-            lang_lowering_graph.as_ref(),
-            lang_docs_rendering_graph.as_ref(),
-            lang_glossary_graph.as_ref(),
-            correspondence_laws_graph.as_ref(),
-            substrate_sbom_graph.as_ref(),
-        ])?);
+        let dataset = {
+            let inputs = [
+                rdf_dataset,
+                ledger_graph,
+                alignments_graph,
+                lang_translation_graph,
+                lang_form_graph,
+                lang_projection_graph,
+                lang_lowering_graph,
+                lang_docs_rendering_graph,
+                lang_glossary_graph,
+                correspondence_laws_graph,
+                substrate_sbom_graph,
+            ];
+            let dataset_refs = inputs.each_ref().map(std::sync::Arc::as_ref);
+            std::sync::Arc::new(purrdf::RdfDataset::union(&dataset_refs)?)
+        };
         let mut bundle = crate::bundle::bundle_from_artifacts_over(
             dataset,
             artifacts,
@@ -1550,14 +1559,14 @@ impl Stage for MappingsStage {
         let graph = crate::stages::carrier::GRAPH_CORRESPONDENCE_LAWS;
         let pin = bundle.graph_digest(
             graph,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )?;
         bundle
             .pin_handle(
                 graph,
                 PipelineHandle::GroundingCatalog(std::sync::Arc::new(compiled.grounding_catalog)),
                 pin,
-                &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
             )
             .map_err(|error| {
                 crate::error::parse_diag(format!("pin admitted grounding catalog: {error}"))

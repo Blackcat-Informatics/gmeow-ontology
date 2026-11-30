@@ -22,6 +22,27 @@ fn test_context(stage_id: &str, salt: &str) -> StageKeyContext {
         .with_dimension("test-salt", salt)
 }
 
+/// Cache admission preserves the underlying I/O diagnostic when the store path is blocked.
+#[test]
+fn cache_open_preserves_io_cause() {
+    use std::error::Error;
+
+    let file = tempfile::NamedTempFile::new().expect("temporary file");
+    let error = PipelineCache::open(file.path())
+        .err()
+        .expect("a file cannot serve as the cache directory");
+    assert_eq!(error.code(), crate::error::CacheMismatch::register());
+    let source = error
+        .downcast_ref::<crate::error::CacheMismatch>()
+        .and_then(Error::source)
+        .expect("action-cache refusal is retained");
+    assert!(
+        source
+            .source()
+            .is_some_and(|cause| cause.is::<std::io::Error>())
+    );
+}
+
 #[test]
 fn prior_diagnostic_cache_revisions_are_misses_before_hydration() {
     for prior_version in [16, 17] {
@@ -110,9 +131,15 @@ fn diagnostic_contributions_survive_persistent_cache_and_warm_replay() {
                     from: "shacl".into(),
                     to: "json-schema".into(),
                     note: "cross-node constraint is not representable".into(),
-                    location: Some(Box::new(
-                        purrdf::RdfLocation::logical("authored.ttl").with_subject(*subject),
+                    site: purrdf::loss::LossSite::Document {
+                        path: Some("authored.ttl".into()),
+                        line: None,
+                        column: None,
+                    },
+                    subject: purrdf::loss::LossSubject::Term(purrdf::loss::LossTerm::Iri(
+                        (*subject).into(),
                     )),
+                    detail: Vec::new(),
                 }),
                 gmeow_errors::StageId::new(stage),
             );
@@ -226,6 +253,73 @@ fn default_graph_commitment_covers_rdf12_reifiers_and_annotations() {
     assert_eq!(complete.structural_count, 2);
     assert_eq!(reifier_only.structural_count, 1);
     assert_ne!(complete.digest, reifier_only.digest);
+}
+
+/// A named receipt counts unique asserted quads in its own graph and gives
+/// RDF statement metadata and absent graphs zero asserted quads.
+#[test]
+fn named_graph_receipts_count_only_their_asserted_quads() {
+    let overlay = "http://example.org/overlay";
+    let missing = "http://example.org/missing";
+    let mut builder = RdfDatasetBuilder::new();
+    let (s, p, o, graph) = (
+        iri(&mut builder, "s"),
+        iri(&mut builder, "p"),
+        iri(&mut builder, "o"),
+        iri(&mut builder, "graph"),
+    );
+    builder.push_quad(s, p, o, None).expect("default quad");
+    for _ in 0..2 {
+        builder.push_quad(s, p, o, Some(graph)).expect("named quad");
+    }
+    let reifier_term = RdfTerm::iri("http://example.org/reifier");
+    let mut reifier = purrdf::RdfReifier::new(
+        reifier_term.clone(),
+        purrdf::RdfTriple::new(
+            RdfTerm::iri("http://example.org/s"),
+            "http://example.org/p",
+            RdfTerm::iri("http://example.org/o"),
+        ),
+    );
+    reifier.graph = Some(RdfTerm::iri(overlay));
+    builder.push_owned_reifier(&reifier).expect("named reifier");
+    let mut annotation = purrdf::RdfAnnotation::new(
+        reifier_term,
+        "http://example.org/evidence",
+        RdfTerm::iri("http://example.org/source"),
+    );
+    annotation.graph = Some(RdfTerm::iri(overlay));
+    builder
+        .push_owned_annotation(&annotation)
+        .expect("named annotation");
+    let product = StageProduct::from_artifacts_over(
+        "named-counts",
+        builder.freeze().expect("valid named graphs"),
+        BTreeMap::new(),
+    )
+    .expect("the carrier digests");
+    let selection = ReceiptOutputSelection {
+        graphs: [overlay, GRAPH_IRI, missing, GRAPH_IRI]
+            .map(str::to_owned)
+            .to_vec(),
+        ..ReceiptOutputSelection::default()
+    };
+    let receipt = PipelineCache::receipt_only(
+        &test_context("named-counts", "graph-structure"),
+        "stable",
+        "recompute",
+        &selection,
+        &product,
+    )
+    .expect("the named graph identities are admitted");
+    assert_eq!(
+        receipt
+            .graphs
+            .iter()
+            .map(|record| (record.identity.as_str(), record.structural_count))
+            .collect::<Vec<_>>(),
+        [(GRAPH_IRI, 1), (missing, 0), (overlay, 0)],
+    );
 }
 
 fn full_selection(product: &StageProduct) -> ReceiptOutputSelection {
@@ -416,7 +510,7 @@ fn rich_bundle() -> PipelineBundle<PipelineHandle> {
     let pinned = bundle
         .graph_digest(
             GRAPH_IRI,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .unwrap();
     bundle
@@ -424,7 +518,7 @@ fn rich_bundle() -> PipelineBundle<PipelineHandle> {
             GRAPH_IRI,
             PipelineHandle::Logic(program),
             pinned,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .expect("pin handle over the named graph");
     bundle
@@ -495,7 +589,7 @@ fn report_product(publication: crate::bundle::CompiledLogicPublication) -> Stage
     let pin = bundle
         .graph_digest(
             GRAPH_IRI,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .unwrap();
     bundle
@@ -503,7 +597,7 @@ fn report_product(publication: crate::bundle::CompiledLogicPublication) -> Stage
             GRAPH_IRI,
             PipelineHandle::CompiledLogic(Arc::new(publication)),
             pin,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .unwrap();
     StageProduct::from_bundle("stage-compile-logic", Arc::new(bundle))
@@ -557,9 +651,9 @@ fn cached_compiled_logic_rejects_report_metadata_and_loss_tampering() {
     for mutation in 0..8 {
         let product = report_product(report_publication());
         let mut cached = CachedBundle::from_product(&product, &full_selection(&product)).unwrap();
-        let original = cached.handles[0].typed_payload.as_ref().unwrap();
+        let original = cached.handles[0].typed_payload.as_deref().unwrap();
         let mut changed: crate::bundle::CompiledLogicPublication =
-            ciborium::de::from_reader(original.as_slice()).unwrap();
+            ciborium::de::from_reader(original).unwrap();
         match mutation {
             0 => changed.report.header.formula_count += 1,
             1 => changed.report.base_correspondence_count += 1,
@@ -586,7 +680,7 @@ fn cached_compiled_logic_rejects_report_metadata_and_loss_tampering() {
             }
         }
         let changed = PipelineHandle::CompiledLogic(Arc::new(changed));
-        cached.handles[0].typed_payload = Some(encode_handle(&changed).unwrap());
+        cached.handles[0].typed_payload = Some(encode_handle(&changed).unwrap().into());
         let encoded = bincode::serialize(&cached).unwrap();
         let stale_handle: CachedBundle = bincode::deserialize(&encoded).unwrap();
         assert!(
@@ -673,7 +767,7 @@ fn native_publication_codecs_refuse_missing_truncated_and_trailing_payloads() {
 fn canon_hex(ds: &purrdf::RdfDataset) -> String {
     let canonical = purrdf::try_canonicalize(
         ds,
-        &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+        &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
     )
     .expect("the fixture graph canonicalizes");
     ContentDigest::of(canonical.nquads().as_bytes()).to_hex()
@@ -733,11 +827,18 @@ fn cached_bundle_structural_round_trip() {
         recon
             .graph_digest(
                 GRAPH_IRI,
-                &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None)
+                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None)
             )
             .unwrap(),
         "handle pin matches the reconstituted graph"
     );
+    let published_pin = purrdf::try_graph_digest_view(
+        original.dataset(),
+        GRAPH_IRI,
+        &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+    )
+    .expect("the published graph has a canonical line-sequence digest");
+    assert_eq!(entry.content_digest.as_bytes(), published_pin.as_bytes());
 
     // provenance: public projection equal.
     assert_eq!(
@@ -750,13 +851,13 @@ fn cached_bundle_structural_round_trip() {
     assert_eq!(
         recon
             .digest(&mut purrdf::CanonicalizationControl::new(
-                purrdf::RDFC_V2_CORPUS_POLICY,
+                purrdf::CANON_CORPUS_POLICY,
                 None
             ))
             .expect("the restored carrier digests"),
         original
             .digest(&mut purrdf::CanonicalizationControl::new(
-                purrdf::RDFC_V2_CORPUS_POLICY,
+                purrdf::CANON_CORPUS_POLICY,
                 None
             ))
             .expect("the original carrier digests"),
@@ -780,8 +881,18 @@ fn cached_bundle_structural_round_trip() {
 fn cached_payloads_borrow_authenticated_input_without_changing_wire_bytes() {
     let product = StageProduct::from_bundle("stage-rich", Arc::new(rich_bundle()))
         .expect("the stage carrier digests");
-    let owned = CachedBundle::from_product(&product, &full_selection(&product)).unwrap();
-    let encoded = bincode::serialize(&owned).unwrap();
+    let publisher = CachedBundle::from_product(&product, &full_selection(&product)).unwrap();
+    assert!(
+        !publisher.blobs.is_empty(),
+        "the fixture must exercise a blob"
+    );
+    for (digest, bytes) in product.raw_bundle().blobs().iter() {
+        let published = &publisher.blobs[&digest.to_hex()];
+        assert!(std::ptr::eq::<[u8]>(bytes.as_ref(), published.as_ref()));
+    }
+    let encoded = bincode::serialize(&publisher).unwrap();
+    let owned: CachedBundle<Vec<u8>> = bincode::deserialize(&encoded).unwrap();
+    assert_eq!(bincode::serialize(&owned).unwrap(), encoded);
     let borrowed: CachedBundle<&[u8]> = bincode::deserialize(&encoded).unwrap();
     let assert_borrowed = |bytes: &[u8]| {
         assert!(!bytes.is_empty(), "the fixture must exercise a payload");
@@ -1009,7 +1120,7 @@ fn restored_typed_product_rejects_a_changed_payload_under_the_old_digest() {
     let mut program: LogicProgram =
         bincode::deserialize(handle.typed_payload.as_ref().unwrap()).unwrap();
     program.source_iri = Some("https://example.org/forged-source".into());
-    handle.typed_payload = Some(bincode::serialize(&program).unwrap());
+    handle.typed_payload = Some(bincode::serialize(&program).unwrap().into());
     handle.payload_digest = handle_payload_digest(&PipelineHandle::Logic(Arc::new(program)));
     let error = manifest
         .into_product()
@@ -1023,16 +1134,14 @@ fn restored_typed_product_rejects_a_changed_payload_under_the_old_digest() {
 fn reasoning_rows_and_declared_schema_change_native_identity() {
     use gmeow_logic::result::ResultPayload;
     use gmeow_logic::result_shape::{ColumnKind, ResultColumn, ResultShape, RowCardinality};
-    let mut first = sample_reasoning_result();
-    first.payload = ResultPayload::Bindings(vec![BTreeMap::from([(
+    let first = sample_reasoning_result(ResultPayload::Bindings(vec![BTreeMap::from([(
         "x".into(),
         "https://example.org/a".into(),
-    )])]);
-    let mut second = first.clone();
-    second.payload = ResultPayload::Bindings(vec![BTreeMap::from([(
+    )])]));
+    let second = sample_reasoning_result(ResultPayload::Bindings(vec![BTreeMap::from([(
         "x".into(),
         "https://example.org/b".into(),
-    )])]);
+    )])]));
     let mut schema = first.clone();
     schema.row_schema = Some(ResultShape::new(
         vec![ResultColumn::required("x", ColumnKind::Iri)],
@@ -1519,6 +1628,13 @@ fn receipt_is_cold_warm_identical_and_structurally_complete() {
     let context = test_context("stage-rich", "receipt-parity");
     let selection = full_selection(&product);
     let cold = persist_test_product(&cache, &context, &product);
+    let buffered = bincode::serialize(&CachedBundle::from_product(&product, &selection).unwrap())
+        .expect("the legacy encoder renders the same product");
+    let blob = cold.product_blob_digest.as_deref().unwrap();
+    assert_eq!(
+        std::fs::read(cache.store.blob_path(blob)).unwrap(),
+        buffered
+    );
     let warm = cache.get(&context).unwrap().expect("cache hit");
     assert_eq!(cold, warm.receipt);
     assert_eq!(cold.digest(), warm.receipt.digest());
@@ -1693,7 +1809,7 @@ fn concurrent_publication_is_atomic_and_nondeterminism_fails() {
     );
     assert_eq!(PipelineCache::open(dir.path()).unwrap().len(), 1);
 
-    // Different keys publish independently and neither receipt is lost.
+    // Different keys can concurrently publish identical bytes under one blob address.
     let dir = tempfile::tempdir().unwrap();
     let barrier = Arc::new(Barrier::new(2));
     let handles: Vec<_> = ["left", "right"]
@@ -1703,14 +1819,26 @@ fn concurrent_publication_is_atomic_and_nondeterminism_fails() {
             let context = test_context("stage", salt);
             let barrier = Arc::clone(&barrier);
             std::thread::spawn(move || {
-                race(root, context, StageProduct::new("stage", salt), barrier)
+                race(root, context, StageProduct::new("stage", "shared"), barrier)
             })
         })
         .collect();
-    for handle in handles {
-        handle.join().unwrap().unwrap();
-    }
-    assert_eq!(PipelineCache::open(dir.path()).unwrap().len(), 2);
+    let receipts: Vec<_> = handles
+        .into_iter()
+        .map(|handle| handle.join().unwrap().unwrap())
+        .collect();
+    assert_eq!(
+        receipts[0].product_blob_digest,
+        receipts[1].product_blob_digest
+    );
+    let cache = PipelineCache::open(dir.path()).unwrap();
+    assert_eq!(cache.len(), 2);
+    assert_eq!(
+        std::fs::read_dir(cache.store.root().join("blobs"))
+            .unwrap()
+            .count(),
+        1
+    );
 }
 
 #[test]
@@ -1926,16 +2054,28 @@ fn bounded_store_evicts_only_unreachable_entries_and_ignores_crash_temps() {
 /// A `ReasoningResult` whose `graph/reasoning` projection backs a cache handle, so
 /// the cache's re-derivation (`parse_reasoning_graph`) reconstructs a faithful
 /// verdict-and-provenance result (C7).
-fn sample_reasoning_result() -> gmeow_logic::result::ReasoningResult {
+fn sample_reasoning_result(
+    payload: gmeow_logic::result::ResultPayload,
+) -> gmeow_logic::result::ReasoningResult {
     use gmeow_logic::result::{
         CompletenessStatus, EvaluationStatus, InformationState, InputStatus, PreservationClaim,
-        ReasoningResult, ResultPayload, ResultProvenance,
+        ReasoningResult, ResultProvenance,
     };
     // projection_class mirrors the result's `preservation` axis in every real
     // construction; the parser reconstructs it from that axis, so the fixture sets
     // them equal (an inconsistent fixture would test a state no real result holds).
     let mut prov = ResultProvenance::native("contract:cache-test", "http://example.org/world/w");
     prov.projection_class = PreservationClaim::exact();
+    // A complete counterfactual or probabilistic result names its evaluator's fragment.
+    prov.certified_fragment = match &payload {
+        gmeow_logic::result::ResultPayload::Bindings(_) => {
+            Some(gmeow_logic::counterfactual::FRAGMENT.to_owned())
+        }
+        gmeow_logic::result::ResultPayload::Marginals(_) => {
+            Some(gmeow_logic::probabilistic::FRAGMENT.to_owned())
+        }
+        _ => None,
+    };
     ReasoningResult::new(
         InputStatus::Valid,
         EvaluationStatus::Completed,
@@ -1943,15 +2083,15 @@ fn sample_reasoning_result() -> gmeow_logic::result::ReasoningResult {
         PreservationClaim::exact(),
         InformationState::Supported,
         prov,
-        ResultPayload::Empty,
+        payload,
     )
 }
 
 /// A bundle whose dataset carries a `graph/reasoning` named graph (the projection
 /// of [`sample_reasoning_result`]) with a typed Reasoning handle pinned to it.
 fn reasoning_bundle() -> PipelineBundle<PipelineHandle> {
-    let result = sample_reasoning_result();
-    let parsed = gmeow_logic::result_rdf::project_reasoning_dataset(&result).unwrap();
+    let result = sample_reasoning_result(gmeow_logic::result::ResultPayload::Empty);
+    let (parsed, _receipt) = gmeow_logic::result_rdf::project_reasoning_dataset(&result).unwrap();
     reasoning_bundle_with_result(result, &parsed)
 }
 
@@ -1977,7 +2117,7 @@ fn reasoning_bundle_with_result(
     let pinned = bundle
         .graph_digest(
             graph_iri,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .unwrap();
     bundle
@@ -1985,7 +2125,7 @@ fn reasoning_bundle_with_result(
             graph_iri,
             PipelineHandle::Reasoning(Arc::new(result)),
             pinned,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .expect("pin Reasoning handle");
     bundle
@@ -2029,13 +2169,13 @@ fn cached_reasoning_preserves_full_answers_and_schema() {
     for (i, payload) in payloads.into_iter().enumerate() {
         let dir = tempfile::tempdir().unwrap();
         let cache = PipelineCache::open(dir.path()).unwrap();
-        let mut result = sample_reasoning_result();
-        result.payload = payload;
+        let mut result = sample_reasoning_result(payload);
         result.row_schema = Some(ResultShape::new(
             vec![ResultColumn::required("x", ColumnKind::Iri)],
             RowCardinality::Contains,
         ));
-        let graph = gmeow_logic::result_rdf::project_reasoning_dataset(&result).unwrap();
+        let (graph, _receipt) =
+            gmeow_logic::result_rdf::project_reasoning_dataset(&result).unwrap();
         let product = StageProduct::from_bundle(
             "stage-reason",
             Arc::new(reasoning_bundle_with_result(result.clone(), &graph)),
@@ -2063,8 +2203,8 @@ fn cached_reasoning_preserves_full_answers_and_schema() {
 
 #[test]
 fn cached_reasoning_refuses_malformed_governed_summary() {
-    let result = sample_reasoning_result();
-    let graph = gmeow_logic::result_rdf::project_reasoning_dataset(&result).unwrap();
+    let result = sample_reasoning_result(gmeow_logic::result::ResultPayload::Empty);
+    let (graph, _receipt) = gmeow_logic::result_rdf::project_reasoning_dataset(&result).unwrap();
     let string = |value: &str| {
         RdfTerm::Literal(purrdf::RdfLiteral::typed(
             value,
@@ -2126,6 +2266,8 @@ fn cached_reasoning_refuses_malformed_governed_summary() {
     }
 }
 
+/// Cache hydration retains honest no-native results and complete native products;
+/// a native product cannot hydrate after its required binary receipt is removed.
 #[test]
 fn cached_reasoning_handle_re_derives_the_result() {
     use std::sync::Arc;
@@ -2136,10 +2278,16 @@ fn cached_reasoning_handle_re_derives_the_result() {
     let product = StageProduct::from_bundle("stage-reason", Arc::new(original.clone()))
         .expect("the stage carrier digests");
     let context = test_context("stage-reason", "reasoning-round-trip");
-    persist_test_product(&cache, &context, &product);
+    let cold = persist_test_product(&cache, &context, &product);
+    assert!(
+        cold.provenance.is_none(),
+        "fixture has no RDF provenance rows"
+    );
 
     let got = cache.get(&context).unwrap().expect("cache hit");
     let recon = got.product.bundle();
+    assert_eq!(got.receipt, cold, "warm receipt preserved");
+    assert!(recon.provenance().public_projection().is_empty());
 
     let graph_iri = gmeow_logic::result_rdf::GRAPH_REASONING;
     let entry = recon
@@ -2151,7 +2299,7 @@ fn cached_reasoning_handle_re_derives_the_result() {
     // The verdict-and-provenance result round-trips faithfully (axes + provenance).
     assert_eq!(
         result.as_ref(),
-        &sample_reasoning_result(),
+        &sample_reasoning_result(gmeow_logic::result::ResultPayload::Empty),
         "the cache preserved the complete native Reasoning result"
     );
     // The pin matches the reconstituted backing graph.
@@ -2160,7 +2308,7 @@ fn cached_reasoning_handle_re_derives_the_result() {
         recon
             .graph_digest(
                 graph_iri,
-                &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None)
+                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None)
             )
             .unwrap()
     );
@@ -2168,17 +2316,108 @@ fn cached_reasoning_handle_re_derives_the_result() {
     assert_eq!(
         recon
             .digest(&mut purrdf::CanonicalizationControl::new(
-                purrdf::RDFC_V2_CORPUS_POLICY,
+                purrdf::CANON_CORPUS_POLICY,
                 None
             ))
             .expect("the restored carrier digests"),
         original
             .digest(&mut purrdf::CanonicalizationControl::new(
-                purrdf::RDFC_V2_CORPUS_POLICY,
+                purrdf::CANON_CORPUS_POLICY,
                 None
             ))
             .expect("the original carrier digests"),
         "bundle digest preserved"
+    );
+
+    // gmeow-test-input: synthetic-only
+    let native = crate::stages::reason::reason_product(
+        br#"
+<urn:cache:a> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <urn:cache:b> <urn:cache:world> .
+<urn:cache:b> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <urn:cache:c> <urn:cache:world> .
+"#,
+    )
+    .expect("the tiny caller-owned theory produces the real native reasoning product");
+    let native_entry = native
+        .bundle()
+        .handle(graph_iri)
+        .expect("original native handle");
+    let PipelineHandle::Reasoning(expected) = &native_entry.payload else {
+        panic!("the production reason stage owns its typed reasoning result");
+    };
+    let _native_execution = expected
+        .native_execution()
+        .expect("the actual tiny reason product carries original native execution evidence");
+    let receipt_path = crate::stages::reason::NATIVE_RECEIPT_PATH;
+    let receipt_bytes = native
+        .artifact(receipt_path)
+        .expect("the native receipt is a required product artifact");
+    let context = test_context("stage-reason", "native-binary-receipt-round-trip");
+    persist_test_product(&cache, &context, &native);
+    let restored = cache
+        .get(&context)
+        .unwrap()
+        .expect("native product cache hit");
+    let restored_entry = restored
+        .product
+        .bundle()
+        .handle(graph_iri)
+        .expect("hydrated native handle");
+    let PipelineHandle::Reasoning(actual) = &restored_entry.payload else {
+        panic!("native hydration retains the reasoning handle arm");
+    };
+    assert_eq!(
+        actual.as_ref(),
+        expected.as_ref(),
+        "the complete original rich native result survives hydration"
+    );
+    assert_eq!(
+        restored.product.artifact(receipt_path),
+        Some(receipt_bytes),
+        "the exact original receipt bytes survive hydration"
+    );
+    assert!(
+        gmeow_logic::result_rdf::ResultProjection::reasoning(actual).is_err(),
+        "a cache hit restores exact receipt reuse, not original receipt mint authority"
+    );
+
+    // gmeow-test-input: synthetic-only
+    let other = crate::stages::reason::reason_product(
+        b"<urn:cache:other> <urn:cache:predicate> <urn:cache:value> <urn:cache:world> .\n",
+    )
+    .expect("a distinct tiny caller-owned theory produces an independently valid receipt");
+    let other_bytes = other
+        .artifact(receipt_path)
+        .expect("the other real native receipt");
+    let other_address = gmeow_logic::result_rdf::NativeReceiptAddress::of_bytes(other_bytes);
+    let other_receipt =
+        gmeow_logic::result_rdf::NativeReceiptRef::admit(&other_address, other_bytes)
+            .expect("the independently published receipt has its correct address");
+    let Err(error) = gmeow_logic::result_rdf::ResultProjection::reasoning_with_receipt(
+        expected,
+        Some(other_receipt),
+    ) else {
+        panic!("another valid execution receipt cannot authorize this original rich result");
+    };
+    assert!(
+        error
+            .message()
+            .contains("differs from the complete execution or assessment"),
+        "{error}"
+    );
+
+    let mut missing = CachedBundle::from_product(&native, &full_selection(&native)).unwrap();
+    missing
+        .blobs
+        .remove(&ContentDigest::of(receipt_bytes).to_hex())
+        .expect("remove the exact producer-selected native receipt payload");
+    let error = missing
+        .into_product()
+        .expect_err("native hydration requires its published receipt artifact");
+    assert!(
+        error
+            .message()
+            .contains("required binary receipt publication"),
+        "{error}"
     );
 }
 
@@ -2240,7 +2479,7 @@ fn relational_core_bundle() -> (
     let pinned = bundle
         .graph_digest(
             graph_iri,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .unwrap();
     bundle
@@ -2248,7 +2487,7 @@ fn relational_core_bundle() -> (
             graph_iri,
             PipelineHandle::RelationalCore(Arc::new(lowered.clone())),
             pinned,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .expect("pin RelationalCore handle");
     (bundle, lowered)
@@ -2266,7 +2505,7 @@ fn cached_relational_core_refuses_changed_body_order_even_when_semantically_equa
     let digest = bundle
         .graph_digest(
             graph_iri,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .unwrap();
     bundle
@@ -2274,7 +2513,7 @@ fn cached_relational_core_refuses_changed_body_order_even_when_semantically_equa
             graph_iri,
             PipelineHandle::RelationalCore(Arc::new(program)),
             digest,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .unwrap();
     let product = StageProduct::from_bundle("stage-compile-logic", Arc::new(bundle))
@@ -2327,7 +2566,7 @@ fn cached_relational_core_handle_re_derives_the_dialect() {
         recon
             .graph_digest(
                 graph_iri,
-                &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None)
+                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None)
             )
             .unwrap()
     );
@@ -2335,13 +2574,13 @@ fn cached_relational_core_handle_re_derives_the_dialect() {
     assert_eq!(
         recon
             .digest(&mut purrdf::CanonicalizationControl::new(
-                purrdf::RDFC_V2_CORPUS_POLICY,
+                purrdf::CANON_CORPUS_POLICY,
                 None
             ))
             .expect("the restored carrier digests"),
         original
             .digest(&mut purrdf::CanonicalizationControl::new(
-                purrdf::RDFC_V2_CORPUS_POLICY,
+                purrdf::CANON_CORPUS_POLICY,
                 None
             ))
             .expect("the original carrier digests"),
@@ -2358,7 +2597,11 @@ fn correspondence_bundle() -> (
 ) {
     use gmeow_logic_compile::projections::correspondence::project_correspondence;
     use std::sync::Arc;
-    let program = crate::stages::compile_logic::synthetic_affine_program();
+    let mut program = crate::stages::compile_logic::synthetic_affine_program();
+    program.correspondences[0] = program.correspondences[0]
+        .clone()
+        .with_lens("https://example.org/lens")
+        .expect("an absolute named lens");
     let projection = project_correspondence(&program).unwrap();
     let parsed = parse_dataset(projection.as_bytes(), "application/n-triples", None)
         .expect("parse projection");
@@ -2380,7 +2623,7 @@ fn correspondence_bundle() -> (
     let pinned = bundle
         .graph_digest(
             graph_iri,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .unwrap();
     bundle
@@ -2388,7 +2631,7 @@ fn correspondence_bundle() -> (
             graph_iri,
             PipelineHandle::Correspondence(Arc::new(program.clone())),
             pinned,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .expect("pin Correspondence handle");
     (bundle, program)
@@ -2404,7 +2647,7 @@ fn cached_correspondence_publications_refuse_a_changed_standpoint() {
         let backing_digest = bundle
             .graph_digest(
                 graph_iri,
-                &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
             )
             .unwrap();
         program.correspondences[0].according_to = Some("https://example.org/other-observer".into());
@@ -2425,7 +2668,7 @@ fn cached_correspondence_publications_refuse_a_changed_standpoint() {
                 graph_iri,
                 handle,
                 backing_digest,
-                &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
             )
             .expect("graph bytes still match; the cache must also admit the semantic payload");
         let product = StageProduct::from_bundle("stage-compile-logic", Arc::new(bundle))
@@ -2482,72 +2725,23 @@ fn cached_correspondence_handle_re_derives_the_program() {
         recon
             .graph_digest(
                 graph_iri,
-                &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None)
+                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None)
             )
             .unwrap()
     );
     assert_eq!(
         recon
             .digest(&mut purrdf::CanonicalizationControl::new(
-                purrdf::RDFC_V2_CORPUS_POLICY,
+                purrdf::CANON_CORPUS_POLICY,
                 None
             ))
             .expect("the restored carrier digests"),
         original
             .digest(&mut purrdf::CanonicalizationControl::new(
-                purrdf::RDFC_V2_CORPUS_POLICY,
+                purrdf::CANON_CORPUS_POLICY,
                 None
             ))
             .expect("the original carrier digests"),
         "bundle digest preserved"
     );
-}
-
-/// A restored handle graph's pin is the SHA-256 of the canonical document of its
-/// projected graph. The restore takes that digest from PurRDF's digest entry and keeps
-/// no canonical text; this pins that the digest equals the hash of the document the
-/// canonical-text entry returns, for one graph projected out of a two-graph carrier
-/// and for the whole carrier, over blank nodes, a reifier with a triple term, and
-/// language-tagged, directional and typed literals.
-#[test]
-fn restored_handle_pin_equals_the_hash_of_the_canonical_document() {
-    let carrier = parse_dataset(
-        br#"@prefix ex: <https://example.org/> .
-            @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-            @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-            ex:first {
-                _:item ex:name "chat"@fr , "name"@en , "0.70"^^xsd:decimal .
-                _:item ex:next _:other .
-                _:other ex:name "plain" .
-                ex:claim rdf:reifies <<( _:item ex:name "quoted"@ar--rtl )>> ;
-                    ex:confidence "1"^^xsd:integer .
-            }
-            ex:second {
-                _:item ex:next [ ex:name "nested" ] .
-                ex:claim rdf:reifies <<( ex:s ex:p _:item )>> .
-            }"#,
-        "application/trig",
-        None,
-    )
-    .expect("the synthetic two-graph RDF 1.2 carrier parses");
-    let projected = carrier
-        .project_graph(Some(&RdfTerm::iri("https://example.org/first")))
-        .expect("the first graph projects");
-
-    for dataset in [&projected, carrier.as_ref()] {
-        let document = purrdf::try_canonicalize(
-            dataset,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
-        )
-        .expect("the canonical-text entry canonicalizes");
-        assert!(
-            document.nquads().contains("_:c14n") && document.nquads().contains("@fr"),
-            "the fixture exercises blank labels and language tags: {}",
-            document.nquads()
-        );
-        assert_eq!(
-            restored_handle_graph_pin(dataset).expect("the digest entry canonicalizes"),
-            ContentDigest::of(document.nquads().as_bytes()),
-        );
-    }
 }

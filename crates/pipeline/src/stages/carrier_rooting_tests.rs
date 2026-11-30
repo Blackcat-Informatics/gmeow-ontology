@@ -245,7 +245,7 @@ fn logic_handle_commitment_tracks_reinserted_metadata_and_excludes_diagnostics()
     let expected = commitment_bundle(Arc::clone(&source))
         .graph_digest(
             GRAPH_LOGIC,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .unwrap();
     let mut selected = compile_logic_carrier_graphs(&compile_inputs(source)).unwrap();
@@ -255,7 +255,7 @@ fn logic_handle_commitment_tracks_reinserted_metadata_and_excludes_diagnostics()
             GRAPH_LOGIC,
             (),
             expected,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .expect("reinsertion preserves the logic pin");
     assert_eq!(bundle.handle(GRAPH_LOGIC).unwrap().content_digest, expected);
@@ -270,7 +270,7 @@ fn logic_handle_commitment_tracks_reinserted_metadata_and_excludes_diagnostics()
         changed
             .graph_digest(
                 GRAPH_LOGIC,
-                &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None)
+                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None)
             )
             .unwrap(),
         expected
@@ -280,7 +280,7 @@ fn logic_handle_commitment_tracks_reinserted_metadata_and_excludes_diagnostics()
             GRAPH_LOGIC,
             (),
             expected,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None)
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None)
         ),
         Err(purrdf::PipelineBundleError::HandleDigestMismatch { .. })
     ));
@@ -295,7 +295,7 @@ fn logic_handle_commitment_tracks_reinserted_metadata_and_excludes_diagnostics()
         diagnostic_only
             .graph_digest(
                 GRAPH_LOGIC,
-                &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None)
+                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None)
             )
             .unwrap(),
         expected
@@ -426,20 +426,62 @@ fn composed_carrier_certifies_exactly_what_the_rooted_union_did() {
         parts.push_graph("stage-beta", MISSING).unwrap();
         parts.push_placed(Arc::clone(&alpha), WHOLE);
         parts.push_dataset(Arc::clone(&spanning));
-        parts.materialize().expect("composed carrier")
+        parts
     };
-    let composed = compose();
+    let parts = compose();
+    let view = parts.view().expect("pre-certificate carrier view");
+    let composed = parts.materialize().expect("composed carrier");
 
     let canonical = |dataset: &RdfDataset| {
-        purrdf::canonical_flat_nquads(
+        purrdf::canonical_flat_nquads_with(
             dataset,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            purrdf::rdfc12::CanonHash::Sha256,
+            &mut purrdf::CanonicalizationControl::new(purrdf::rdfc12::RDFC_V2_CORPUS_POLICY, None),
         )
         .expect("carrier canonicalizes")
         .nquads()
         .to_owned()
     };
     assert_eq!(canonical(composed.as_ref()), canonical(&former));
+    let view_canonical = purrdf::rdfc12::try_canonicalize_flat_view(
+        &view,
+        purrdf::rdfc12::CanonHash::Sha256,
+        &mut purrdf::CanonicalizationControl::new(purrdf::rdfc12::RDFC_V2_CORPUS_POLICY, None),
+    )
+    .expect("pre-certificate view canonicalizes");
+    let owned_canonical = canonical(composed.as_ref());
+    assert_eq!(view_canonical.nquads(), owned_canonical);
+    let digest = purrdf::gts::writer::digest_string;
+    assert_eq!(
+        gmeow_logic::certificate::per_graph_axiom_hashes(&view, digest),
+        gmeow_logic::certificate::per_graph_axiom_hashes(composed.as_ref(), digest),
+        "scope-bearing axiom hashes must match exactly, including duplicate contributions"
+    );
+    let reasoned = crate::stages::reason::reason_artifacts(
+        b"<https://example.org/A> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://example.org/B> .",
+    )
+    .expect("reason synthetic consistent EDB");
+    let view_outcome = crate::stages::release::build_coherence_outcome(
+        &view,
+        &reasoned.result,
+        digest(view_canonical.nquads().as_bytes()),
+        super::COHERENCE_ISSUED_AT,
+    )
+    .expect("assess pre-certificate view");
+    let owned_outcome = crate::stages::release::build_coherence_outcome(
+        composed.as_ref(),
+        &reasoned.result,
+        digest(owned_canonical.as_bytes()),
+        super::COHERENCE_ISSUED_AT,
+    )
+    .expect("assess materialized carrier");
+    assert!(!view_outcome.is_refused());
+    assert_eq!(view_outcome, owned_outcome);
+    assert_eq!(
+        view_outcome.to_nquads(crate::stages::release::GRAPH_ATTESTATIONS),
+        owned_outcome.to_nquads(crate::stages::release::GRAPH_ATTESTATIONS),
+        "the complete outcome identity and bytes must match, not merely graph isomorphism"
+    );
     let graph_names = |dataset: &RdfDataset| {
         dataset
             .owned_named_graphs()
@@ -506,7 +548,7 @@ fn composed_carrier_certifies_exactly_what_the_rooted_union_did() {
     drop(composed);
 
     let bundle_bytes = || {
-        let carrier = compose();
+        let carrier = compose().materialize().expect("composed carrier");
         let mut builder = purrdf::gts_compose::SnapshotBuilder::new();
         let _ingestion = builder
             .add_view(carrier.as_ref())
@@ -570,7 +612,20 @@ fn axiom_hashes_distinguish_producers_blank_nodes_that_share_a_label() {
         let mut parts = CarrierParts::new(&upstream);
         parts.push_graph("stage-alpha", G).unwrap();
         parts.push_graph("stage-beta", G).unwrap();
-        parts.materialize().expect("composed carrier")
+        let view = parts.view().expect("pre-certificate view");
+        let owned = parts.materialize().expect("composed carrier");
+        assert_eq!(
+            gmeow_logic::certificate::per_graph_axiom_hashes(
+                &view,
+                purrdf::gts::writer::digest_string,
+            ),
+            gmeow_logic::certificate::per_graph_axiom_hashes(
+                owned.as_ref(),
+                purrdf::gts::writer::digest_string,
+            ),
+            "view and materialized carrier must preserve digest-bearing labels and scopes"
+        );
+        owned
     };
     let hashes = |dataset: &RdfDataset| {
         gmeow_logic::certificate::per_graph_axiom_hashes(
@@ -581,7 +636,7 @@ fn axiom_hashes_distinguish_producers_blank_nodes_that_share_a_label() {
     let canonical = |dataset: &RdfDataset| {
         purrdf::canonical_flat_nquads(
             dataset,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .expect("carrier canonicalizes")
         .nquads()
@@ -661,18 +716,32 @@ fn the_carrier_refuses_an_empty_base_or_statement_layer() {
 }
 
 /// The sink reads its artifact-only dependencies through artifact-lane views. Every
-/// internal artifact the reasoning archive folds must be among the internal reads the
+/// internal artifact its reasoning frames carry must be among the internal reads the
 /// pipeline slice declares on the sink's edges (read here off the stage the scheduler
 /// runs), or the view does not serve it and the terminal fails after the whole build.
-/// Viewed with the slice's declarations, the producers still supply the archive; viewed
+/// Viewed with the slice's declarations, the producers still supply the frames; viewed
 /// without them, they do not. Removing a `gmeow:flowReadsArtifact` of the sink that the reasoning
-/// archive folds fails here.
+/// frames carry fails here.
 #[test]
 fn the_sink_declares_every_internal_artifact_its_reasoning_archive_reads() {
     let sink = crate::run::bound_production_stage("stage-gts-sink");
     let declared = sink.internal_artifact_reads();
     let mut artifacts: BTreeMap<&str, BTreeMap<String, Vec<u8>>> = BTreeMap::new();
-    for (_, producer, artifact) in super::REASONING_INTERNAL_MEMBERS {
+    let canon = [
+        (
+            "stage-compile-logic",
+            gmeow_logic_compile::tptp::CANON_ADMISSION_CHANNEL,
+        ),
+        (
+            "stage-compile-logic",
+            gmeow_logic::reason::prepared_canon::CHANNEL,
+        ),
+    ];
+    for (producer, artifact) in super::PREPARED_REASONING_MEMBERS
+        .map(|(_, producer, artifact)| (producer, artifact))
+        .into_iter()
+        .chain(canon)
+    {
         artifacts
             .entry(producer)
             .or_default()
@@ -715,9 +784,9 @@ fn the_sink_declares_every_internal_artifact_its_reasoning_archive_reads() {
             .collect()
     };
 
-    super::build_reasoning_blob(&upstream(true))
+    super::build_reasoning_blobs(&upstream(true))
         .expect("the declared internal reads survive release");
-    let Err(error) = super::build_reasoning_blob(&upstream(false)) else {
+    let Err(error) = super::build_reasoning_blobs(&upstream(false)) else {
         panic!("without the declaration the release drops the internal artifacts");
     };
     assert!(

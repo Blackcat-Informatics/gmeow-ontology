@@ -23,7 +23,8 @@ fn navigation_template_native_values_preserve_empty_and_unicode_strings() {
 #[test]
 fn navigation_template_native_shell_keeps_nested_links_and_language_fallback() {
     // Authored in-memory model; no repository corpus or fixture producer.
-    let html = to_html_lang(&tiny_model(), &Page::Term("foo".to_owned()), "fr");
+    let html = to_html_lang(&tiny_model(), &Page::Term("foo".to_owned()), "fr")
+        .expect("the selected documentation model renders");
     let (_, navigation) = html
         .split_once("<nav class=\"site-nav\" aria-label=\"Primary\">")
         .unwrap();
@@ -59,13 +60,14 @@ fn navigation_template_native_shell_keeps_nested_links_and_language_fallback() {
 #[test]
 fn navigation_template_native_playground_stays_last_when_selected() {
     let model = tiny_model();
-    let base = to_html(&model, &Page::Landing);
+    let base = to_html(&model, &Page::Landing).expect("the selected documentation model renders");
     assert!(!base.contains("href=\"sparql/index.html\">SPARQL</a>"));
     let exec = ExecutableDocsData {
         playground_trig: b"<urn:s> <urn:p> <urn:o> .".to_vec(),
         ..Default::default()
     };
-    let live = to_html_lang_exec(&model, &Page::Landing, "english", &exec);
+    let live = to_html_lang_exec(&model, &Page::Landing, "english", &exec)
+        .expect("the selected documentation model renders");
     let (_, navigation) = live
         .split_once("<nav class=\"site-nav\" aria-label=\"Primary\">")
         .unwrap();
@@ -92,6 +94,138 @@ fn health_renders_undecided_native_reasoning_without_positive_claims() {
     assert!(output.contains("Unsupported observations: **1**"));
     assert!(!output.contains("the rest are satisfiable"));
     assert!(output.contains("other documented classes is undetermined"));
+    for consistency in [
+        crate::model::ConsistencyAssessment::Undetermined,
+        crate::model::ConsistencyAssessment::Consistent,
+    ] {
+        model
+            .reasoning
+            .as_mut()
+            .expect("the native assessment is attached")
+            .consistency = consistency;
+        let page = to_markdown(&model, &Page::Term("foo".into()))
+            .expect("the evidence-based class page renders");
+        assert!(page.contains("**Undetermined**"));
+        assert!(!page.contains("**Satisfiable**"));
+    }
+}
+
+/// Executable term examples retain domain, class and predicate IRIs independently
+/// of display names; a codec refusal retains its cause and provider context.
+#[test]
+fn term_syntax_preserves_domain_identity_and_refuses_codec_failure() {
+    let mut model = tiny_model();
+    model.terms.push(DocTerm {
+        iri: "https://blackcatinformatics.ca/lang/Token".into(),
+        curie: "lang:Token".into(),
+        category: DocTermCategory::Class,
+        ..Default::default()
+    });
+    model.terms.push(DocTerm {
+        iri: format!("{GMEOW_NS}links"),
+        curie: "gmeow:links".into(),
+        category: DocTermCategory::Property,
+        domain: vec!["https://external.example/model#ExactDomain".into()],
+        ..Default::default()
+    });
+    let property = to_markdown(&model, &Page::Term("links".into()))
+        .expect("an external domain remains executable in every selected syntax");
+    assert!(property.contains("a <https://external.example/model#ExactDomain>"));
+    assert!(property.contains(r"**JSON\-LD**"));
+    let language = to_markdown(&model, &Page::Term("token".into()))
+        .expect("the language term renders with its absolute IRI");
+    assert!(language.contains("https://blackcatinformatics.ca/lang/Token"));
+    let class_iri = "https://blackcatinformatics.ca/gmeow/example/Widget";
+    model.terms.push(DocTerm {
+        iri: class_iri.into(),
+        curie: class_iri.into(),
+        slug: "nested-widget".into(),
+        category: DocTermCategory::Class,
+        ..Default::default()
+    });
+    let class = to_markdown(&model, &Page::Term("nested-widget".into()))
+        .expect("a nested class IRI renders without a compact display name");
+    assert!(class.contains(&format!("a <{class_iri}> .")));
+    let predicate_iri = "https://blackcatinformatics.ca/gmeow/example/links";
+    model.terms.push(DocTerm {
+        iri: predicate_iri.into(),
+        curie: predicate_iri.into(),
+        slug: "nested-links".into(),
+        category: DocTermCategory::Property,
+        domain: vec![class_iri.into()],
+        ..Default::default()
+    });
+    for slug in ["nested-widget", "nested-links"] {
+        let page = to_markdown(&model, &Page::Term(slug.into()))
+            .expect("nested class and predicate IRIs form executable syntax");
+        assert!(page.contains(&format!("a <{class_iri}> ;")));
+        assert!(page.contains(&format!("<{predicate_iri}> \"...\" .")));
+        assert!(page.contains(r"**JSON\-LD**"));
+    }
+    let invalid = model
+        .terms
+        .iter_mut()
+        .find(|term| term.curie == "lang:Token")
+        .expect("the selected language term exists");
+    invalid.slug = "token".into();
+    invalid.iri = "not an absolute IRI".into();
+    let error = to_markdown(&model, &Page::Term("token".into()))
+        .expect_err("a selected example with a malformed actual IRI cannot disappear");
+    let kind = error
+        .downcast_ref::<crate::render_error::Syntax>()
+        .expect("the codec refusal keeps its typed renderer diagnostic");
+    assert!(std::error::Error::source(kind).is_some());
+    assert!(format!("{error:#}").contains("jsonld_syntax_tab for not an absolute IRI"));
+}
+
+/// A proof cited for a class in a premise remains visible as an inferred fact.
+/// Only the class named by its unsatisfiability conclusion gets the explanation.
+#[test]
+fn term_page_attributes_unsatisfiability_to_the_concluded_class() {
+    let mut model = tiny_model();
+    let [bar, foo] = model.terms.as_slice() else {
+        panic!("the documentation fixture supplies two classes");
+    };
+    model.reasoning = Some(crate::model::ReasoningVerdict {
+        consistency: crate::model::ConsistencyAssessment::Consistent,
+        input: "valid".into(),
+        evaluation: "completed".into(),
+        completeness: "complete".into(),
+        information: "supported".into(),
+        unsupported_constructs: Default::default(),
+        unsatisfiable: [foo.iri.clone(), bar.iri.clone()].into(),
+    });
+    let proof = crate::exec::Entailment {
+        rule: "logic:SubClassTransitivity".into(),
+        conclusion: "[gmeow:reasoning] gmeow:Bar rdfs:subClassOf owl:Nothing".into(),
+        premises: vec!["[gmeow:reasoning] gmeow:Bar rdfs:subClassOf gmeow:Foo".into()],
+        proves_term_unsatisfiable: true,
+    };
+    let exec = ExecutableDocsData {
+        term_entailments: BTreeMap::from([
+            (bar.iri.clone(), vec![proof.clone()]),
+            (
+                foo.iri.clone(),
+                vec![crate::exec::Entailment {
+                    proves_term_unsatisfiable: false,
+                    ..proof.clone()
+                }],
+            ),
+        ]),
+        ..Default::default()
+    };
+    let foo_page = to_markdown_exec(&model, &Page::Term(term_slug(foo)), &exec)
+        .expect("the premise class page renders");
+    let bar_page = to_markdown_exec(&model, &Page::Term(term_slug(bar)), &exec)
+        .expect("the concluded class page renders");
+    let explanation = format!(
+        "- **{}:**",
+        model.ui("body_reasoning_unsatisfiable_because")
+    );
+    assert!(!foo_page.contains(&explanation));
+    assert!(foo_page.contains(model.ui("body_term_entailments")));
+    assert!(foo_page.contains(&proof.conclusion));
+    assert!(bar_page.contains(&format!("{explanation}\n  - `{}`", proof.conclusion)));
 }
 
 /// `CONTROLLER_HOOKS` equals the hooks the SHIPPED controller module actually binds.
@@ -295,6 +429,61 @@ fn md_escape_neutralizes_table_and_inline_metachars() {
     assert_eq!(md_escape("a|b"), "a\\|b");
     assert_eq!(md_escape("<x>"), "\\<x\\>");
     assert_eq!(md_escape("line\nbreak"), "line break");
+}
+
+/// Named domains from the authored signature remain subject types in rendered
+/// JSON-LD quickstarts even when the Turtle preamble has no matching prefix.
+#[test]
+fn canonical_named_domains_reach_rendered_jsonld_quickstarts() {
+    let slice = tempfile::tempdir().expect("create supplied slice");
+    std::fs::write(
+        slice.path().join("manifest.ttl"),
+        r#"<urn:example:ai> a <https://blackcatinformatics.ca/gmeow/Slice> ;
+    <http://purl.org/dc/terms/creator> "Example author" ."#,
+    )
+    .expect("write the slice manifest");
+    std::fs::write(
+        slice.path().join("module.ttl"),
+        r#"
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix lang: <https://blackcatinformatics.ca/lang/> .
+@prefix logic: <https://blackcatinformatics.ca/logic/> .
+gmeow:analysisFirstChunkKey a logic:DatatypeProperty ;
+    logic:domain lang:Analysis .
+gmeow:hasExternalAgent a logic:ObjectProperty ;
+    logic:domain <https://example.org/Agent> .
+"#,
+    )
+    .expect("write a property with a canonical domain");
+    let model = DocsModel::from_slice_dir(slice.path()).expect("read the supplied signature");
+    for (property, domain_iri) in [
+        (
+            "gmeow:analysisFirstChunkKey",
+            "https://blackcatinformatics.ca/lang/Analysis",
+        ),
+        ("gmeow:hasExternalAgent", "https://example.org/Agent"),
+    ] {
+        let term = model
+            .terms
+            .iter()
+            .find(|term| term.curie == property)
+            .expect("the property has a term page");
+        let page = to_markdown(&model, &Page::Term(term_slug(term)))
+            .expect("render the property with its canonical domain");
+        let (_, example) = page
+            .split_once("\n```json\n")
+            .expect("render the JSON-LD tab");
+        let (jsonld, _) = example
+            .split_once("\n```")
+            .expect("close the JSON-LD fence");
+        let graph = purrdf::parse_dataset(jsonld.as_bytes(), "application/ld+json", None)
+            .expect("the JSON-LD example parses");
+        let domain = purrdf::RdfTerm::iri(domain_iri);
+        assert!(graph.owned_quads().any(|quad| {
+            quad.predicate == "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+                && quad.object == domain
+        }));
+    }
 }
 
 /// Decode a Python double-quoted literal body the way `json.loads` would
@@ -790,7 +979,7 @@ fn render_site_lang_uses_translation_with_english_fallback() {
     let model = tiny_model();
 
     // English page for Foo keeps the carrier values.
-    let en = render_site_lang(&model, "english");
+    let en = render_site_lang(&model, "english").expect("the selected documentation model renders");
     let foo_en = String::from_utf8(en.files["terms/foo/index.md"].clone()).unwrap();
     assert!(foo_en.contains("Foo"), "english label present");
     // Definitions are md-escaped (`.` → `\.`), so match a bare substring.
@@ -798,7 +987,7 @@ fn render_site_lang_uses_translation_with_english_fallback() {
     assert!(!foo_en.contains("Fou"));
 
     // French page for Foo uses the translation.
-    let fr = render_site_lang(&model, "fr");
+    let fr = render_site_lang(&model, "fr").expect("the selected documentation model renders");
     let foo_fr = String::from_utf8(fr.files["terms/foo/index.md"].clone()).unwrap();
     assert!(foo_fr.contains("Fou"), "french label used");
     assert!(foo_fr.contains("Un fou"), "french definition used");
@@ -812,6 +1001,188 @@ fn render_site_lang_uses_translation_with_english_fallback() {
     let en_keys: Vec<&String> = en.files.keys().collect();
     let fr_keys: Vec<&String> = fr.files.keys().collect();
     assert_eq!(en_keys, fr_keys, "no dangling/extra links per language");
+}
+
+/// HTML page links use HTML targets while external links and raw HTML keep their targets.
+#[test]
+fn html_rewrites_only_site_relative_markdown_links() {
+    let html = markdown_to_html(
+        r#"
+[Local](index.md)
+[Absolute](https://example.org/index.md#anchor)
+[Network](//example.org/index.md)
+<a href="../raw/index.md#anchor">Raw</a>
+"#,
+    );
+    for href in [
+        "index.html",
+        "https://example.org/index.md#anchor",
+        "//example.org/index.md",
+        "../raw/index.md#anchor",
+    ] {
+        assert!(
+            html.contains(&format!("href=\"{href}\"")),
+            "missing link: {html}"
+        );
+    }
+}
+
+/// Localized fixture panels and the documentation graph use each registry
+/// cell's own reviewed translation and retain the complete authored literals.
+#[test]
+fn fixture_rationales_localize_by_source_cell_in_pages_and_rdf() {
+    use std::fs;
+
+    use crate::model::ConstraintRule;
+
+    let tmp = tempfile::tempdir().expect("create synthetic slice");
+    let slice = tmp.path().join("demo");
+    for dir in [
+        "tests/conformance-fixtures",
+        "tests/counter-examples",
+        "i18n",
+    ] {
+        fs::create_dir_all(slice.join(dir)).expect("create source directory");
+    }
+    fs::write(
+        slice.join("manifest.ttl"),
+        r#"
+@prefix gm: <https://blackcatinformatics.ca/gmeow/> .
+<urn:demo> a gm:Slice ;
+    gm:sliceTier gm:tierCore ;
+    <http://purl.org/dc/terms/creator> "Example Contributors" .
+"#,
+    )
+    .expect("write synthetic manifest");
+    fs::write(slice.join("module.ttl"), "").expect("write inert module");
+    for path in [
+        "tests/conformance-fixtures/number-ok.ttl",
+        "tests/counter-examples/number-bad.ttl",
+    ] {
+        fs::write(slice.join(path), "<urn:number> a <urn:data:Kind> .")
+            .expect("write supplied specimen");
+    }
+    fs::write(
+        slice.join("tests/example-conformance.ttl"),
+        r#"
+@prefix gm: <https://blackcatinformatics.ca/gmeow/> .
+<urn:control> a gm:ExampleConformance ;
+    gm:exampleFile "tests/conformance-fixtures/number-ok.ttl" ;
+    gm:expectedOutcome gm:conforms ;
+    gm:conformanceRationale "An authored control explanation"@x-gmeow-english .
+<urn:also> a gm:ExampleConformance ;
+    gm:exampleFile "tests/conformance-fixtures/number-ok.ttl" ;
+    gm:expectedOutcome gm:conforms ;
+    gm:conformanceRationale "An authored control explanation"@x-gmeow-english, "علة"@ar--rtl .
+<urn:counter> a gm:ExampleConformance ;
+    gm:exampleFile "tests/counter-examples/number-bad.ttl" ;
+    gm:expectedOutcome gm:violates ;
+    gm:expectedViolationCode "shacl.MinCountConstraintComponent" ;
+    gm:conformanceRationale "Supply the missing record"@x-gmeow-english .
+"#,
+    )
+    .expect("write selected registry");
+    let french = r#"
+msgid ""
+msgstr ""
+"Language: FR\n"
+
+msgctxt "urn:control|https://blackcatinformatics.ca/gmeow/conformanceRationale"
+msgid "An authored control explanation"
+msgstr "Une justification du témoin &lt; dans guide/index.md#anchor"
+
+#, fuzzy
+msgctxt "urn:also|https://blackcatinformatics.ca/gmeow/conformanceRationale"
+msgid "An authored control explanation"
+msgstr "Proposition à relire"
+
+msgctxt "urn:counter|https://blackcatinformatics.ca/gmeow/conformanceRationale"
+msgid "An earlier requirement"
+msgstr "Ancienne exigence"
+"#;
+    fs::write(slice.join("i18n/fr.po"), french).expect("write French catalog");
+
+    let mut model = DocsModel::from_slice_dir(tmp.path()).expect("build docs from supplied slice");
+    let code = "shacl.MinCountConstraintComponent";
+    let slug = gmeow_validate::rule_catalog::slugify(code);
+    model
+        .fixtures
+        .iter_mut()
+        .find(|fixture| fixture.violation_code.as_deref() == Some(code))
+        .expect("counter-example fixture")
+        .catalog_slug = Some(slug.clone());
+    model.constraint_rules.push(ConstraintRule {
+        code: code.to_string(),
+        slug: slug.clone(),
+        category: "https://blackcatinformatics.ca/logic/FindingDataShapeViolation".to_string(),
+        severity: "binding".to_string(),
+        help_uri: format!("https://blackcatinformatics.ca/gmeow/docs/enforced-constraints#{slug}"),
+        label: None,
+        definition: None,
+        applies_to_terms: Vec::new(),
+        formalizes: None,
+    });
+    assert_eq!(model.translations.languages(), &["fr".to_owned()]);
+    let control = model
+        .fixtures
+        .iter()
+        .find(|fixture| fixture.expected_outcome.as_deref() == Some("conforms"))
+        .expect("control fixture");
+    assert_eq!(control.rationales.len(), 3);
+    assert!(control.rationales.iter().any(|rationale| {
+        rationale.cell == "urn:also"
+            && rationale.literal.direction == Some(purrdf::RdfTextDirection::Rtl)
+    }));
+    let site = render_site_lang(&model, "FR").expect("render the localized fixture catalog");
+    let markdown = std::str::from_utf8(&site.files["fixtures/index.md"]).expect("UTF-8 Markdown");
+    let html = std::str::from_utf8(&site.files["fixtures/index.html"]).expect("UTF-8 HTML");
+    assert!(markdown.contains(r"Une justification du témoin \&lt; dans guide/index\.md\#anchor"));
+    assert!(html.contains("Une justification du témoin &amp;lt; dans guide/index.md#anchor"));
+    assert!(markdown.contains(&format!("(../enforced-constraints/index.md#{slug})")));
+    assert!(html.contains(&format!(
+        "href=\"../enforced-constraints/index.html#{slug}\""
+    )));
+    let catalog = std::str::from_utf8(&site.files["enforced-constraints/index.html"])
+        .expect("UTF-8 constraint catalog");
+    assert!(catalog.contains(&format!("<a id=\"{slug}\"></a>")));
+    for page in [markdown, html] {
+        assert!(page.contains("An authored control explanation"));
+        assert!(page.contains("Supply the missing record"));
+        assert!(!page.contains("Proposition à relire") && !page.contains("Ancienne exigence"));
+    }
+    let nquads = crate::rdf::to_gmeow_rdf(&model, &BTreeMap::new());
+    let rationale_lines: Vec<_> = nquads
+        .lines()
+        .filter(|line| line.contains("<https://blackcatinformatics.ca/gmeow/conformanceRationale>"))
+        .collect();
+    assert_eq!(rationale_lines.len(), 4);
+    for expected in [
+        "\"An authored control explanation\"@x-gmeow-english",
+        "\"علة\"@ar--rtl",
+        "\"Une justification du témoin &lt; dans guide/index.md#anchor\"@x-gmeow-fr",
+        "\"Supply the missing record\"@x-gmeow-english",
+    ] {
+        assert!(
+            rationale_lines.iter().any(|line| {
+                line.contains(expected)
+                    && line
+                        .ends_with(" <https://blackcatinformatics.ca/gmeow/graph/documentation> .")
+            }),
+            "missing documentation rationale {expected}"
+        );
+    }
+
+    let conflict = french
+        .replace("Language: FR", "Language: fr")
+        .replace("Une justification du témoin", "Une autre justification");
+    fs::write(slice.join("i18n/fr-alternative.po"), conflict)
+        .expect("write conflicting reviewed value");
+    let error = DocsModel::from_slice_dir(tmp.path()).expect_err("refuse ambiguous reviewed value");
+    assert!(
+        error
+            .to_string()
+            .contains("conflicting reviewed fr rationales for <urn:control>")
+    );
 }
 
 #[test]
@@ -890,6 +1261,7 @@ fn per_term_card_json_and_full_md_are_emitted() {
             rule: "subClassOf-transitivity".to_string(),
             conclusion: "gmeow:Foo rdfs:subClassOf owl:Thing".to_string(),
             premises: vec!["gmeow:Foo rdfs:subClassOf gmeow:Bar".to_string()],
+            proves_term_unsatisfiable: false,
         }],
     );
     let exec = ExecutableDocsData {
@@ -897,7 +1269,8 @@ fn per_term_card_json_and_full_md_are_emitted() {
         ..Default::default()
     };
 
-    let site = render_site_lang_exec(&model, "english", &exec);
+    let site = render_site_lang_exec(&model, "english", &exec)
+        .expect("the selected documentation model renders");
     let foo = model
         .terms
         .iter()
@@ -977,7 +1350,8 @@ fn playground_asset_emitted_only_with_executable_data() {
 
     // A model-only render (empty executable data) ships NO playground asset — the
     // base site is complete without the executable surfaces.
-    let base = render_site_lang(&model, "english");
+    let base =
+        render_site_lang(&model, "english").expect("the selected documentation model renders");
     assert!(
         !base.files.contains_key(PLAYGROUND_TRIG_PATH),
         "the model-only render must not emit the playground asset"
@@ -989,7 +1363,8 @@ fn playground_asset_emitted_only_with_executable_data() {
         playground_trig: b"@prefix ex: <https://e/> .\nex:a ex:b ex:c .\n".to_vec(),
         ..Default::default()
     };
-    let live = render_site_lang_exec(&model, "english", &exec);
+    let live = render_site_lang_exec(&model, "english", &exec)
+        .expect("the selected documentation model renders");
     assert_eq!(
         live.files.get(PLAYGROUND_TRIG_PATH).map(Vec::as_slice),
         Some(exec.playground_trig.as_slice()),
@@ -1002,7 +1377,8 @@ fn bundle_assets_emitted_only_with_bundle_data() {
     let model = tiny_model();
 
     // Model-only render ships none of the browser-bundle assets.
-    let base = render_site_lang(&model, "english");
+    let base =
+        render_site_lang(&model, "english").expect("the selected documentation model renders");
     for path in [FULL_BUNDLE_GTS_PATH, BUNDLE_MANIFEST_PATH] {
         assert!(
             !base.files.contains_key(path),
@@ -1019,7 +1395,8 @@ fn bundle_assets_emitted_only_with_bundle_data() {
         full_bundle_gts: full.clone(),
         ..Default::default()
     };
-    let live = render_site_lang_exec(&model, "english", &exec);
+    let live = render_site_lang_exec(&model, "english", &exec)
+        .expect("the selected documentation model renders");
     assert_eq!(
         live.files.get(FULL_BUNDLE_GTS_PATH).map(Vec::as_slice),
         Some(full.as_slice()),
@@ -1059,7 +1436,8 @@ fn conjecture_playground_ships_page_asset_and_manifest_entry() {
         ..Default::default()
     };
     assert!(exec.has_conjectures(), "the exec must be conjecture-backed");
-    let live = render_site_lang_exec(&model, "english", &exec);
+    let live = render_site_lang_exec(&model, "english", &exec)
+        .expect("the selected documentation model renders");
 
     // The demo library asset is emitted verbatim.
     assert_eq!(
@@ -1109,7 +1487,8 @@ fn conjecture_assets_absent_without_conjecture_data() {
         ..Default::default()
     };
     assert!(!exec.has_conjectures());
-    let live = render_site_lang_exec(&model, "english", &exec);
+    let live = render_site_lang_exec(&model, "english", &exec)
+        .expect("the selected documentation model renders");
     assert!(!live.files.contains_key(CONJECTURES_PATH));
     assert!(
         !live
@@ -1202,7 +1581,8 @@ fn executable_surfaces_render_with_exec() {
         ..Default::default()
     };
 
-    let site = render_site_lang_exec(&model, "english", &exec);
+    let site = render_site_lang_exec(&model, "english", &exec)
+        .expect("the selected documentation model renders");
 
     // Playground page + its assets (incl. the query engine) are present.
     assert!(site.files.contains_key("sparql/index.html"));
@@ -1259,7 +1639,8 @@ fn executable_surfaces_render_with_exec() {
     );
 
     // Non-English trees carry NO executable surfaces (bundle-size gate).
-    let fr = render_site_lang_exec(&model, "fr", &exec);
+    let fr = render_site_lang_exec(&model, "fr", &exec)
+        .expect("the selected documentation model renders");
     assert!(
         !fr.files.contains_key("sparql/index.html") && !fr.files.contains_key(PLAYGROUND_TRIG_PATH),
         "the executable surfaces live only in the English carrier tree"
@@ -1324,7 +1705,8 @@ fn term_page_renders_usage_advice_and_alignments() {
         owner_slice: format!("{GMEOW_NS}slices/demo"),
     });
 
-    let md = to_markdown(&model, &Page::Term("foo".to_string()));
+    let md = to_markdown(&model, &Page::Term("foo".to_string()))
+        .expect("the selected documentation model renders");
 
     // Usage Advice section + every field label, in order.
     assert!(md.contains("## Usage Advice"), "advice heading present");
@@ -1374,7 +1756,8 @@ fn term_page_renders_usage_advice_and_alignments() {
     );
 
     // Bar carries no advice/alignments → neither section appears on its page.
-    let bar_md = to_markdown(&model, &Page::Term("bar".to_string()));
+    let bar_md = to_markdown(&model, &Page::Term("bar".to_string()))
+        .expect("the selected documentation model renders");
     assert!(
         !bar_md.contains("## Usage Advice"),
         "empty advice suppressed"
@@ -1401,14 +1784,16 @@ fn stability_badge_renders_every_state() {
         };
     });
 
-    let foo_md = to_markdown(&model, &Page::Term("foo".to_string()));
+    let foo_md = to_markdown(&model, &Page::Term("foo".to_string()))
+        .expect("the selected documentation model renders");
     assert!(foo_md.contains("## Stability"), "stability heading present");
     assert!(
         foo_md.contains("- **Status:** deprecated"),
         "deprecated badge renders: {foo_md}"
     );
 
-    let bar_md = to_markdown(&model, &Page::Term("bar".to_string()));
+    let bar_md = to_markdown(&model, &Page::Term("bar".to_string()))
+        .expect("the selected documentation model renders");
     assert!(
         bar_md.contains("- **Status:** experimental"),
         "experimental badge renders: {bar_md}"
@@ -1462,7 +1847,8 @@ fn constraint_catalog_anchors_rule_by_helpuri_slug() {
     assert_eq!(rule.slug, fragment, "anchor slug == helpUri fragment");
     model.constraint_rules = vec![rule];
 
-    let md = to_markdown(&model, &Page::ConstraintCatalog);
+    let md = to_markdown(&model, &Page::ConstraintCatalog)
+        .expect("the selected documentation model renders");
     assert!(
         md.contains(&format!("<a id=\"{fragment}\"></a>")),
         "explicit anchor emitted: {md}"
@@ -1484,7 +1870,8 @@ fn constraint_catalog_anchors_rule_by_helpuri_slug() {
 #[test]
 fn constraint_catalog_empty_renders_empty_state() {
     let model = tiny_model(); // constraint_rules empty
-    let md = to_markdown(&model, &Page::ConstraintCatalog);
+    let md = to_markdown(&model, &Page::ConstraintCatalog)
+        .expect("the selected documentation model renders");
     assert!(
         md.contains("No validation rules are declared in the constraint catalog."),
         "empty-state line renders: {md}"

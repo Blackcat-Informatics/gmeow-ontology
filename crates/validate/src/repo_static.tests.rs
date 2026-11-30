@@ -1770,11 +1770,11 @@ fn rdf_stack_ban_allows_the_purrdf_umbrella() {
     assert!(report.ok(), "{:?}", report.errors);
 }
 
-// ── purrdf-source parity + structured-zstd floor ─────────────────────
+// ── purrdf-source parity ─────────────────────
 
 fn pin_gate_errors(root: &Path) -> Vec<String> {
     let mut report = RepoStaticReport::default();
-    check_purrdf_and_zstd_pins(root, &mut report);
+    check_purrdf_pins(root, &mut report);
     report.errors
 }
 
@@ -1796,10 +1796,8 @@ fn write_root_and_fuzz_purrdf(root: &Path, root_dep: &str, fuzz_dep: &str) {
     );
 }
 
-fn write_lock_with_structured_zstd(root: &Path, version: &str) {
-    let mut lock = format!(
-        "version = 4\n\n[[package]]\nname = 'structured-zstd'\nversion = '{version}'\nsource = 'registry+https://github.com/rust-lang/crates.io-index'\n"
-    );
+fn write_lock_with_purrdf(root: &Path) {
+    let mut lock = String::from("version = 4\n");
     for name in ["purrdf", "purrdf-core"] {
         lock.push_str(&format!(
                 "\n[[package]]\nname = '{name}'\nversion = '3.0.0'\nsource = 'registry+https://github.com/rust-lang/crates.io-index'\nchecksum = '{}'\n",
@@ -1811,11 +1809,11 @@ fn write_lock_with_structured_zstd(root: &Path, version: &str) {
 }
 
 #[test]
-fn pin_gate_passes_matching_source_and_zstd_floor() {
+fn pin_gate_passes_matching_source() {
     let temp = tempfile::tempdir().unwrap();
     let root = temp.path();
     write_root_and_fuzz_purrdf(root, PURRDF_RELEASE, PURRDF_RELEASE);
-    write_lock_with_structured_zstd(root, "0.0.49");
+    write_lock_with_purrdf(root);
     assert!(
         pin_gate_errors(root).is_empty(),
         "{:?}",
@@ -1828,7 +1826,7 @@ fn pin_gate_rejects_same_version_checksum_drift_and_asset_key_tracks_release() {
     let temp = tempfile::tempdir().unwrap();
     let root = temp.path();
     write_root_and_fuzz_purrdf(root, PURRDF_RELEASE, PURRDF_RELEASE);
-    write_lock_with_structured_zstd(root, "0.0.49");
+    write_lock_with_purrdf(root);
     let lock_path = root.join("Cargo.lock");
     let lock = format!(
         "{}\n[[package]]\nname = 'wasm-bindgen'\nversion = '0.2.125'\n",
@@ -1877,20 +1875,6 @@ fn pin_gate_flags_fuzz_purrdf_tag_drift() {
     let errs = pin_gate_errors(root);
     assert!(
         errs.iter().any(|e| e.contains("fuzz/Cargo.toml")),
-        "{errs:?}"
-    );
-}
-
-#[test]
-fn pin_gate_flags_structured_zstd_below_floor() {
-    let temp = tempfile::tempdir().unwrap();
-    let root = temp.path();
-    write_root_and_fuzz_purrdf(root, PURRDF_RELEASE, PURRDF_RELEASE);
-    write_lock_with_structured_zstd(root, "0.0.40");
-    let errs = pin_gate_errors(root);
-    assert!(
-        errs.iter()
-            .any(|e| e.contains("structured-zstd") && e.contains("0.0.49")),
         "{errs:?}"
     );
 }
@@ -2222,7 +2206,7 @@ fn live_repo_producer_map_is_total_and_exercises_all_three_source_kinds() {
         "crates/music/src/lib.rs",
         // The MCP engine is its own leaf crate now, and its runtime store opens its own
         // segment, so the census must find BOTH of its authorship doors.
-        "crates/mcp/src/lib.rs",
+        "crates/mcp/src/libraries.rs",
         "crates/mcp/src/storage.rs",
         "crates/pipeline/src/stages/carrier.rs",
         "crates/transcode/src/lib.rs",
@@ -3244,7 +3228,7 @@ fn pin_gate_flags_a_purrdf_release_below_the_major_floor() {
     let temp = tempfile::tempdir().unwrap();
     let root = temp.path();
     write_root_and_fuzz_purrdf(root, r#"purrdf = "2""#, r#"purrdf = "2""#);
-    write_lock_with_structured_zstd(root, "0.0.49");
+    write_lock_with_purrdf(root);
     let lock_path = root.join("Cargo.lock");
     let downgraded = fs::read_to_string(&lock_path)
         .unwrap()

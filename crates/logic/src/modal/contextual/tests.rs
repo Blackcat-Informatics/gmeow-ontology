@@ -429,7 +429,9 @@ fn public_assessment_preserves_the_shared_result_and_complete_proof_addresses() 
         .expect("project the valid native contextual result");
     assert!(rdf.contains("urn:example:yes"));
     assert!(rdf.contains("ContextualJudgment"));
-    let restored = crate::result_rdf::parse_reasoning_graph(&rdf).unwrap();
+    let restored =
+        crate::result_rdf::parse_reasoning_graph(&rdf, &crate::result_rdf::NoNativeReceipts)
+            .unwrap();
     assert_eq!(restored.provenance, assessment.result.provenance);
 }
 
@@ -452,15 +454,123 @@ fn public_budget_stop_is_typed_and_cannot_become_neither() {
     assert!(assessment.inferences.is_empty() && assessment.anchors.is_empty());
 }
 
+/// The four non-positive readings a consumer must keep apart for one named query
+/// under one contract. Silence in an open context is `undetermined` and incomplete;
+/// explicit negation is `opposed` from an attributed counter-claim; an unfinished
+/// search is `budget-exhausted` and `undetermined`; certified non-entailment is
+/// `neither` with `complete-for-fragment`, which only a declared evidence closure
+/// warrants. The completeness claim names the admitted fragment and is bound to the
+/// selected formula, context and evidence basis, so it cannot transfer to the open
+/// context that differs from the closed one only in its declared closure.
+#[test]
+fn consumer_separates_silence_negation_unfinished_search_and_certified_non_entailment() {
+    let requests = r#"
+ex:absentFormula a logic:Formula ; logic:relation ex:absent ;
+  logic:argument [ logic:termIndex 0 ; logic:termIri ex:item ],
+                 [ logic:termIndex 1 ; logic:termIri ex:value ] .
+ex:certified a logic:ContextualEvaluationRequest ;
+  logic:queryFormula ex:absentFormula ; logic:queryContext ex:c .
+ex:silent a logic:ContextualEvaluationRequest ;
+  logic:queryFormula ex:absentFormula ; logic:queryContext ex:open .
+ex:negated a logic:ContextualEvaluationRequest ;
+  logic:queryFormula ex:formula ; logic:queryContext ex:rival .
+"#;
+    let dataset = parse(&format!("{SOURCE}\n{QUERY}\n{requests}"));
+    let assess = |request: &str, budget: Option<u64>| {
+        evaluate_request(&dataset, &format!("urn:example:{request}"), budget, None)
+            .unwrap()
+            .result
+    };
+    let axes =
+        |result: &ReasoningResult| (result.evaluation, result.completeness, result.information);
+
+    let certified = assess("certified", None);
+    assert_eq!(
+        axes(&certified),
+        (
+            EvaluationStatus::Completed,
+            CompletenessStatus::CompleteForFragment,
+            InformationState::Neither,
+        )
+    );
+    assert_eq!(
+        certified.provenance.certified_fragment.as_deref(),
+        Some(FRAGMENT)
+    );
+
+    let silent = assess("silent", None);
+    assert_eq!(
+        axes(&silent),
+        (
+            EvaluationStatus::Completed,
+            CompletenessStatus::Incomplete,
+            InformationState::Undetermined,
+        )
+    );
+    assert_ne!(
+        silent.provenance.contract_hash, certified.provenance.contract_hash,
+        "the contract hash binds the selected context"
+    );
+
+    // Same request, formula and context; only the context's declared evidence
+    // closure differs, so the contract hash can differ only through that closure.
+    let closed_closure =
+        "logic:contextStandpoint ex:s ; logic:evidenceClosure logic:ClosedWorldClosure .";
+    let open_closure =
+        "logic:contextStandpoint ex:s ; logic:evidenceClosure logic:OpenWorldClosure .";
+    assert!(
+        SOURCE.contains(closed_closure),
+        "fixture declares the closed context first"
+    );
+    let reclosed = SOURCE.replacen(closed_closure, open_closure, 1);
+    let open_dataset = parse(&format!("{reclosed}\n{QUERY}\n{requests}"));
+    let closed_dataset = parse(&format!("{SOURCE}\n{QUERY}\n{requests}"));
+    let contract_hash = |dataset: &std::sync::Arc<RdfDataset>| {
+        evaluate_request(dataset, "urn:example:certified", None, None)
+            .unwrap()
+            .result
+            .provenance
+            .contract_hash
+    };
+    assert_ne!(
+        contract_hash(&closed_dataset),
+        contract_hash(&open_dataset),
+        "the contract hash binds the context's declared evidence closure"
+    );
+
+    let negated = assess("negated", None);
+    assert_eq!(
+        axes(&negated),
+        (
+            EvaluationStatus::Completed,
+            CompletenessStatus::CompleteForFragment,
+            InformationState::Opposed,
+        )
+    );
+    assert!(negated.provenance.counterproof.is_some() && negated.provenance.proof.is_none());
+
+    let unfinished = assess("certified", Some(0));
+    assert_eq!(
+        axes(&unfinished),
+        (
+            EvaluationStatus::BudgetExhausted,
+            CompletenessStatus::Incomplete,
+            InformationState::Undetermined,
+        )
+    );
+}
+
 #[test]
 fn native_reasoning_evaluates_requests_without_asserting_their_propositions() {
     let dataset = parse(&format!("{SOURCE}\n{QUERY}"));
     let dataset_input = crate::reason::prepare_reasoning_input(dataset.as_ref()).unwrap();
     let dataset_domains = evidence_domains(&dataset_input);
     let result = crate::reason::reason_all(dataset_input, &dataset_domains).unwrap();
-    let projection = crate::result_rdf::project_reasoning_result(&result)
-        .expect("project the valid native contextual result");
-    let restored = crate::result_rdf::parse_reasoning_graph(&projection).unwrap();
+    let publication = crate::result_rdf::ResultProjection::reasoning(&result)
+        .expect("publish native contextual result");
+    let projection = publication.to_ntriples();
+    let restored =
+        crate::result_rdf::parse_reasoning_graph(&projection, &publication.receipt()).unwrap();
     assert_eq!(restored.provenance, result.provenance);
     assert_eq!(
         restored.inferred().iter().collect::<BTreeSet<_>>(),
@@ -580,9 +690,13 @@ fn lexical_carriers_cannot_silently_erase_rdf12_literal_semantics() {
         );
         let native = crate::result_rdf::project_contextual_assessment_dataset(&assessment).unwrap();
         assert_eq!(
-            crate::result_rdf::parse_reasoning_dataset(&native, GraphMatch::Default)
-                .unwrap()
-                .provenance,
+            crate::result_rdf::parse_reasoning_dataset(
+                &native,
+                GraphMatch::Default,
+                &crate::result_rdf::NoNativeReceipts
+            )
+            .unwrap()
+            .provenance,
             assessment.result.provenance
         );
 
@@ -656,17 +770,20 @@ fn result_components_remain_disjoint_when_multiple_requests_share_one_reasoning_
             .collect::<BTreeSet<_>>();
         assert!(!components.is_empty());
         component_sets.push(components);
-        let restored = crate::result_rdf::parse_reasoning_graph(&rdf).unwrap();
+        let restored =
+            crate::result_rdf::parse_reasoning_graph(&rdf, &crate::result_rdf::NoNativeReceipts)
+                .unwrap();
         assert_eq!(restored.provenance, assessment.result.provenance);
     }
     assert!(component_sets[0].is_disjoint(&component_sets[1]));
     let dataset_input = crate::reason::prepare_reasoning_input(dataset.as_ref()).unwrap();
     let dataset_domains = evidence_domains(&dataset_input);
     let reasoned = crate::reason::reason_all(dataset_input, &dataset_domains).unwrap();
-    let aggregate = crate::result_rdf::project_reasoning_result(&reasoned)
-        .expect("project the valid native contextual result");
+    let publication = crate::result_rdf::ResultProjection::reasoning(&reasoned)
+        .expect("publish native aggregate");
+    let aggregate = publication.to_ntriples();
     assert_eq!(
-        crate::result_rdf::parse_reasoning_graph(&aggregate)
+        crate::result_rdf::parse_reasoning_graph(&aggregate, &publication.receipt())
             .unwrap()
             .provenance,
         reasoned.provenance,
@@ -759,7 +876,7 @@ fn assert_derived_attribution_receipts(anonymous: bool) {
     assert!(graph.reifiers_with_graph().any(|(reifier, _, _)| matches!(graph.as_ref().resolve(reifier), TermRef::Iri(identity) if identity == native.identity())));
     assert!(projection.contains("receipt-rule-identity"));
     assert_eq!(
-        crate::result_rdf::parse_reasoning_graph(&projection)
+        crate::result_rdf::parse_reasoning_graph(&projection, &crate::result_rdf::NoNativeReceipts)
             .unwrap()
             .provenance,
         assessment.result.provenance
@@ -773,9 +890,11 @@ fn assert_derived_attribution_receipts(anonymous: bool) {
     ] {
         assert_contextual_artifact_receipt(&artifact, &native_result, native.identity());
     }
-    let aggregate = crate::result_rdf::project_reasoning_result(&native_result)
-        .expect("project the valid native contextual result");
-    let restored = crate::result_rdf::parse_reasoning_graph(&aggregate).unwrap();
+    let publication = crate::result_rdf::ResultProjection::reasoning(&native_result)
+        .expect("publish native aggregate");
+    let aggregate = publication.to_ntriples();
+    let restored =
+        crate::result_rdf::parse_reasoning_graph(&aggregate, &publication.receipt()).unwrap();
     assert_eq!(restored.provenance, native_result.provenance);
     assert_eq!(
         restored.inferred().iter().collect::<BTreeSet<_>>(),

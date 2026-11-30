@@ -15,9 +15,12 @@ use std::sync::Arc;
 use std::time::Instant;
 use std::time::UNIX_EPOCH;
 
+use gmeow_action_cache::{ActionCacheError, executable::sha256_file};
 use gmeow_cli_core::{ConsoleMode, Reporter};
 use gmeow_pipeline::cache::{BUILD_FINGERPRINT, BuildIdentity};
-use gmeow_pipeline::run::{RunMode, RunOutputScope, RunReport, run_full_scoped_with_progress};
+use gmeow_pipeline::run::{
+    RunMode, RunOutputScope, RunReport, run_full_scoped_with_progress, validate_active_work_ceiling,
+};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
@@ -401,7 +404,14 @@ pub fn sync(
     if verbose {
         reporter.stage_end("sync:validate-manifest", manifest_started.elapsed());
     }
+    let output_scope = match output {
+        SyncOutput::All => RunOutputScope::All,
+        SyncOutput::Generated | SyncOutput::Docs => RunOutputScope::Committed,
+    };
     if let Some(manifest) = current_manifest {
+        if let Err(error) = validate_active_work_ceiling(output_scope, profile.build_profile()) {
+            return fail(format!("sync pipeline failed: {error}"));
+        }
         println!(
             "sync: clean manifest hit (mode={}, output={}); pipeline and docs skipped",
             mode.as_str(),
@@ -465,10 +475,6 @@ pub fn sync(
     let run_mode = match mode {
         SyncMode::Update => RunMode::Update,
         SyncMode::Check => RunMode::Check,
-    };
-    let output_scope = match output {
-        SyncOutput::All => RunOutputScope::All,
-        SyncOutput::Generated | SyncOutput::Docs => RunOutputScope::Committed,
     };
     let progress = verbose.then(|| Arc::clone(&reporter));
     let report = match run_full_scoped_with_progress(
@@ -788,7 +794,12 @@ fn stage_memory_observation(
                 .with("quads", freed.quads)
                 .with("terms", freed.terms)
                 .with("committed_lane_bytes", freed.committed_lane_bytes)
-                .with("internal_lane_bytes", freed.internal_lane_bytes),
+                .with("internal_lane_bytes", freed.internal_lane_bytes)
+                .with("representation_records", freed.representation_records)
+                .with(
+                    "representation_payload_bytes",
+                    freed.representation_payload_bytes,
+                ),
         )
     });
     let reclaim = made.reclaim.map(|returned| {
@@ -983,9 +994,7 @@ fn manifest_is_current(
         if metadata.len() == witness.len && modified_ns(&metadata) == witness.modified_ns {
             return true;
         }
-        std::fs::read(&path)
-            .map(|bytes| sha256(&bytes) == witness.sha256)
-            .unwrap_or(false)
+        sha256_file(&path).is_ok_and(|digest| digest == witness.sha256)
     })
 }
 
@@ -1016,7 +1025,7 @@ fn capture_outputs(
     root: &Path,
     logical_outputs: &[String],
     managed_roots: &[String],
-) -> std::io::Result<Vec<FileWitness>> {
+) -> Result<Vec<FileWitness>, ActionCacheError> {
     let mut paths = logical_outputs
         .iter()
         .filter(|path| root.join(path).is_file())
@@ -1032,12 +1041,11 @@ fn capture_outputs(
         .map(|path| {
             let absolute = root.join(&path);
             let metadata = std::fs::metadata(&absolute)?;
-            let bytes = std::fs::read(&absolute)?;
             Ok(FileWitness {
                 path,
                 len: metadata.len(),
                 modified_ns: modified_ns(&metadata),
-                sha256: sha256(&bytes),
+                sha256: sha256_file(&absolute)?,
             })
         })
         .collect()
@@ -1183,10 +1191,6 @@ fn write_manifest(path: &Path, manifest: &SyncManifest) -> std::io::Result<()> {
     let tmp = parent.join(format!(".sync-manifest-{}.tmp", std::process::id()));
     std::fs::write(&tmp, bytes)?;
     std::fs::rename(tmp, path)
-}
-
-fn sha256(bytes: &[u8]) -> String {
-    purrdf_hash::hex::encode(&Sha256::digest(bytes))
 }
 
 #[path = "dev_sync.tests.rs"]

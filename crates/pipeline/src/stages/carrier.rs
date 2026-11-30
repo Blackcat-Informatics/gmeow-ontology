@@ -15,10 +15,12 @@
 //! It assembles a [`purrdf::gts_compose::SnapshotBuilder`] directly, routing each
 //! source into its named graph.
 
+use std::borrow::Cow;
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
 use crate::node::{CachePolicy, Stage, StageInput, StageOutput, StageProduct, StageRunTiming};
+use gmeow_gts_profile::GmeowGtsBlob;
 use purrdf::RdfDatasetBuilder;
 #[cfg(test)]
 use purrdf::gts_compose::emit_gts;
@@ -40,6 +42,7 @@ use crate::stages::archive_blobs::{
 // member list `axioms-archive` folds, so the two can never disagree about which
 // projections a consumer sees.
 #[cfg(test)]
+#[cfg(feature = "print")]
 use crate::stages::archive_blobs::AXIOM_FILES;
 
 use gmeow_ns::GMEOW_NS;
@@ -227,6 +230,7 @@ pub(crate) use crate::bundle_blobs::REP_DOCS_BOOK;
 /// blob (the `docs-print` archive). Re-exported from the reader-side definition in
 /// [`crate::bundle_blobs`] so the producer and reader share ONE constant.
 #[cfg(test)]
+#[cfg(feature = "print")]
 pub(crate) use crate::bundle_blobs::REP_DOCS_PRINT;
 /// The by-reference blob `representation` under which `stage-source-load` carries its
 /// authored subject→source-position [`SpanIndex`](crate::ingest::SpanIndex) (raw JSON)
@@ -537,18 +541,18 @@ const SNAPSHOT_SERIALIZER: &str = "gts-snapshot-serializer";
 /// opaque archive's members and the manifest graph that DECLARES them are derived
 /// from the same collected set, and separating them would let the bytes and the
 /// declaration disagree about which paths the opaque lane carries.
-pub struct SnapshotFrames {
+pub struct SnapshotFrames<'a> {
     /// The by-reference archives, surface blobs, reasoning report, opaque fanout
     /// archive and typed validation sidecars.
-    pub blobs: Vec<BlobRow>,
+    pub blobs: Vec<GmeowGtsBlob<'a>>,
     /// The SHACL diagnostics sidecars, which ride their own report lane.
-    pub report_blobs: Vec<BlobRow>,
+    pub report_blobs: Vec<GmeowGtsBlob<'a>>,
     /// The carrier-time meta-level named graphs folded alongside the carrier: the
     /// opaque-fanout manifest and the distribution catalog.
     pub extra_graphs: Vec<std::sync::Arc<purrdf::RdfDataset>>,
 }
 
-impl SnapshotFrames {
+impl SnapshotFrames<'_> {
     /// Every payload-bearing blob frame, in emission order — the population the
     /// medium's dictionary-effect measurement is taken over.
     ///
@@ -556,7 +560,7 @@ impl SnapshotFrames {
     /// is the frame whose compressed length is a function of the payload that carries
     /// the measurement (see [`crate::medium::measure`]).
     #[must_use]
-    pub fn payload_frames(&self) -> Vec<&BlobRow> {
+    pub fn payload_frames(&self) -> Vec<&GmeowGtsBlob<'_>> {
         self.blobs.iter().chain(self.report_blobs.iter()).collect()
     }
 }
@@ -569,11 +573,11 @@ impl SnapshotFrames {
 /// # Errors
 /// Any missing upstream artifact (no-optionality: a frame this emission is supposed
 /// to author and cannot is a hard fail, never a smaller bundle).
-pub fn snapshot_frames(
+pub fn snapshot_frames<'a>(
     root: &Path,
-    upstream: &BTreeMap<String, StageProduct>,
+    upstream: &'a BTreeMap<String, StageProduct>,
     carrier: &purrdf::RdfDataset,
-) -> Result<SnapshotFrames, gmeow_errors::Diag> {
+) -> Result<SnapshotFrames<'a>, gmeow_errors::Diag> {
     // THIS run's by-reference TAR archives (mappings / cells / queries / tests /
     // schemas / shapes / axioms / models-python), folded ONCE by the dedicated
     // `stage-archive-blobs` producer and read back off its product here. The terminal
@@ -594,13 +598,26 @@ pub fn snapshot_frames(
     let lang_form_catalog = purrdf::slice::SliceCatalog::discover(
         &root.join("slices"),
         gmeow_ns::gmeow_slice_vocab(),
-        &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+        &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
     )
     .map_err(|e| stage_err(&format!("lang-form slice catalog: {e}")))?;
-    blobs.extend(crate::stages::lang_form::build_surface_blobs(Some(
-        &lang_form_catalog,
-    ))?);
-    blobs.push(build_reasoning_blob(upstream)?);
+    blobs.extend(
+        crate::stages::lang_form::build_surface_blobs(Some(&lang_form_catalog))?
+            .into_iter()
+            .map(GmeowGtsBlob::from),
+    );
+    blobs.extend(build_reasoning_blobs(upstream)?);
+    let native_receipt = upstream
+        .get("stage-reason")
+        .and_then(|product| product.artifact(crate::stages::reason::NATIVE_RECEIPT_PATH))
+        .ok_or_else(|| stage_err("missing reason-stage native execution receipt"))?;
+    // The released product retains only this explicitly declared byte artifact;
+    // the sink does not retain or read the rich reasoning handle for its bytes.
+    blobs.push(GmeowGtsBlob {
+        data: native_receipt.into(),
+        media_type: gmeow_logic::result_rdf::NATIVE_RECEIPT_MEDIA_TYPE.to_owned(),
+        rep: gmeow_logic::result_rdf::NATIVE_RECEIPT_REPRESENTATION.to_owned(),
+    });
     // The opaque-fanout archive: every non-RDF generated/ fanout output, recomputed from
     // THIS run's carrier (superset law — RDF rides as named graphs, not here). Collect the
     // member set ONCE and derive BOTH the archive blob AND the declared `opaque` fanout
@@ -608,7 +625,7 @@ pub fn snapshot_frames(
     // about which paths the opaque lane carries.
     let opaque_members = collect_fanout_opaque_members(carrier, upstream)?;
     let opaque_manifest = build_fanout_opaque_manifest(opaque_members.keys())?;
-    blobs.push(opaque_blob_from_members(opaque_members)?);
+    blobs.push(opaque_blob_from_members(opaque_members)?.into());
     // The typed Shacl/Shex validation-shape sidecars: the SAME validation surfaces the
     // REP_GENERATED archive carries (one source — `validation_shape_surfaces`), ALSO folded
     // as content-addressed blobs whose media type classifies each on decode into its typed
@@ -619,21 +636,19 @@ pub fn snapshot_frames(
     let shacl_json = upstream
         .get("stage-validate")
         .and_then(|p| p.artifact(crate::stages::validate::SHACL_JSON_PATH))
-        .ok_or_else(|| stage_err("missing validate-stage SHACL diagnostics JSON"))?
-        .to_vec();
+        .ok_or_else(|| stage_err("missing validate-stage SHACL diagnostics JSON"))?;
     let shacl_sarif = upstream
         .get("stage-validate")
         .and_then(|p| p.artifact(crate::stages::validate::SHACL_SARIF_PATH))
-        .ok_or_else(|| stage_err("missing validate-stage SHACL diagnostics SARIF"))?
-        .to_vec();
+        .ok_or_else(|| stage_err("missing validate-stage SHACL diagnostics SARIF"))?;
     let report_blobs = vec![
-        BlobRow {
-            data: shacl_sarif,
+        GmeowGtsBlob {
+            data: shacl_sarif.into(),
             media_type: "application/sarif+json".to_string(),
             rep: REP_SHACL_SARIF.to_string(),
         },
-        BlobRow {
-            data: shacl_json,
+        GmeowGtsBlob {
+            data: shacl_json.into(),
             media_type: "application/json".to_string(),
             rep: REP_SHACL_FINDINGS.to_string(),
         },
@@ -872,6 +887,36 @@ fn holds_named_graph(dataset: &purrdf::RdfDataset, graph_iri: &str) -> bool {
         .is_some_and(|graph| dataset.has_named_graph(graph))
 }
 
+/// Check that the promised graph owns the entire native dataset.
+pub(super) fn require_rooted_graph(
+    dataset: &purrdf::RdfDataset,
+    stage: &str,
+    graph_iri: &str,
+) -> gmeow_errors::Result<()> {
+    let invalid = |message| {
+        gmeow_errors::Diag::of_kind(crate::error::StageFailed {
+            stage: stage.to_owned(),
+            message,
+            cause: None,
+        })
+    };
+    let graph = dataset
+        .term_id_by_iri(graph_iri)
+        .filter(|&graph| dataset.named_graphs().eq(std::iter::once(graph)))
+        .ok_or_else(|| invalid(format!("must declare only <{graph_iri}>")))?;
+    if dataset.quads().any(|quad| quad.g != Some(graph))
+        || dataset
+            .reifiers_with_graph()
+            .any(|(_, _, owner)| owner != Some(graph))
+        || dataset
+            .annotations_with_graph()
+            .any(|(_, _, _, owner)| owner != Some(graph))
+    {
+        return Err(invalid(format!("contains RDF rows outside <{graph_iri}>")));
+    }
+    Ok(())
+}
+
 /// Number of ordinary quads `dataset` asserts in the named graph `graph_iri`.
 fn graph_quad_count(dataset: &purrdf::RdfDataset, graph_iri: &str) -> usize {
     dataset.term_id_by_iri(graph_iri).map_or(0, |graph| {
@@ -913,8 +958,8 @@ fn graph_has_quads(dataset: &purrdf::RdfDataset, graph_iri: &str) -> bool {
 /// The snapshot carrier's parts, held as composite sources over the producers' resident
 /// datasets.
 ///
-/// Each part is one producer graph selected and placed into its carrier graph
-/// (`purrdf::CompositeSource::from_selection` plus `purrdf::GraphPlacement::Named`), or
+/// Each part is one producer graph selected and placed into its carrier graph,
+/// a producer dataset that already occupies its sole declared carrier graph, or
 /// a dataset this stage built itself. Selection
 /// carries a graph's quads, reifier declarations, annotations and declaration exactly as
 /// `project_graph` selects them, and named placement moves the whole selected surface
@@ -974,6 +1019,27 @@ impl<'a> CarrierParts<'a> {
         self.producers.clear();
     }
 
+    /// Borrow a declared producer graph as a reusable source selection.
+    fn select_graph_source(
+        &mut self,
+        stage: &str,
+        graph_iri: &str,
+    ) -> Result<purrdf::CompositeSource, gmeow_errors::Diag> {
+        purrdf::CompositeSource::from_selection(
+            self.producer_view(stage)?,
+            [purrdf::TermValue::iri(graph_iri)],
+            CARRIER_VIEW_LIMITS,
+        )
+        .map_err(|e| stage_err(&format!("select <{graph_iri}> off {stage}: {e}")))
+    }
+
+    fn place_graph_source(&mut self, source: purrdf::CompositeSource, placed_iri: &str) {
+        self.sources
+            .push(source.with_graph_placement(purrdf::GraphPlacement::Named(
+                purrdf::TermValue::iri(placed_iri),
+            )));
+    }
+
     /// Select `graph_iri` off `stage`'s dataset and place it in `placed_iri`. A graph the
     /// producer does not hold contributes only the destination declaration, as the empty
     /// `project_graph` result re-rooted by [`rooted_in_graph`] did.
@@ -991,21 +1057,13 @@ impl<'a> CarrierParts<'a> {
         );
         let source =
             if holds_named_graph(dataset.as_ref(), graph_iri) {
-                purrdf::CompositeSource::from_selection(
-                    self.producer_view(stage)?,
-                    [purrdf::TermValue::iri(graph_iri)],
-                    CARRIER_VIEW_LIMITS,
-                )
-                .map_err(|e| stage_err(&format!("select <{graph_iri}> off {stage}: {e}")))?
+                self.select_graph_source(stage, graph_iri)?
             } else {
                 purrdf::CompositeSource::new(RdfDatasetBuilder::new().freeze().map_err(|e| {
                     stage_err(&format!("freeze the empty <{placed_iri}> part: {e}"))
                 })?)
             };
-        self.sources
-            .push(source.with_graph_placement(purrdf::GraphPlacement::Named(
-                purrdf::TermValue::iri(placed_iri),
-            )));
+        self.place_graph_source(source, placed_iri);
         Ok(())
     }
 
@@ -1014,13 +1072,23 @@ impl<'a> CarrierParts<'a> {
         self.push_graph_as(stage, graph_iri, graph_iri)
     }
 
+    /// Place a producer's entire single-graph dataset without building a selection index.
+    fn push_rooted_graph(
+        &mut self,
+        stage: &str,
+        graph_iri: &str,
+    ) -> Result<(), gmeow_errors::Diag> {
+        let dataset = self.producer_dataset(stage)?;
+        require_rooted_graph(&dataset, stage, graph_iri)?;
+        log_carrier_part(stage, graph_iri, dataset.quad_count());
+        self.place_graph_source(purrdf::CompositeSource::new(dataset), graph_iri);
+        Ok(())
+    }
+
     /// Place every record of `dataset` into the carrier graph `placed_iri`.
     fn push_placed(&mut self, dataset: std::sync::Arc<purrdf::RdfDataset>, placed_iri: &str) {
         log_carrier_part("dataset", placed_iri, dataset.quad_count());
-        self.sources
-            .push(purrdf::CompositeSource::new(dataset).with_graph_placement(
-                purrdf::GraphPlacement::Named(purrdf::TermValue::iri(placed_iri)),
-            ));
+        self.place_graph_source(purrdf::CompositeSource::new(dataset), placed_iri);
     }
 
     /// Keep every record of `dataset` in the graph it already names.
@@ -1055,6 +1123,75 @@ impl<'a> CarrierParts<'a> {
             .materialize()
             .map_err(|e| stage_err(&format!("materialize the snapshot carrier: {e}")))
     }
+}
+
+/// Certify the independently loaded report bytes and ledger before sharing the graph.
+/// The report writer emits ordinary statements over IRIs and literals. Frozen rows
+/// are distinct, so equal counts and indexed membership establish equality without
+/// copying either graph's rows or term strings.
+fn check_projection_report(
+    bytes: &[u8],
+    report_iri: &str,
+    ledger: &purrdf::RdfDataset,
+    ledger_graph: purrdf::TermId,
+    ledger_rows: usize,
+) -> Result<(), gmeow_errors::Diag> {
+    let report = parse_dataset(bytes, "text/turtle", None)
+        .map_err(|e| stage_err(&format!("parse <{report_iri}>: {e}")))?;
+    if report.quad_count() != ledger_rows {
+        return Err(stage_err(&format!(
+            "projection report <{report_iri}> has {} rows, ledger <{GRAPH_PROJECTION_LEDGER}> has {ledger_rows}",
+            report.quad_count()
+        )));
+    }
+    if report.reifiers().next().is_some()
+        || report.annotations().next().is_some()
+        || ledger
+            .reifiers_with_graph()
+            .any(|(_, _, graph)| graph == Some(ledger_graph))
+        || ledger
+            .annotations_with_graph()
+            .any(|(_, _, _, graph)| graph == Some(ledger_graph))
+    {
+        return Err(stage_err(&format!(
+            "projection report <{report_iri}> and its native ledger require ordinary statements"
+        )));
+    }
+    let lookup = |id| match report.resolve(id) {
+        purrdf::TermRef::Iri(iri) => ledger.term_id_by_iri(iri),
+        purrdf::TermRef::Literal {
+            lexical,
+            datatype,
+            language,
+            direction,
+        } => {
+            let purrdf::TermRef::Iri(datatype) = report.resolve(datatype) else {
+                return None;
+            };
+            ledger.term_id_by_literal(lexical, datatype, language, direction)
+        }
+        purrdf::TermRef::Blank { .. } | purrdf::TermRef::Triple { .. } => None,
+    };
+    let matches = report.quads().all(|q| {
+        let (Some(s), Some(p), Some(o)) = (lookup(q.s), lookup(q.p), lookup(q.o)) else {
+            return false;
+        };
+        purrdf::DatasetView::quads_for_pattern(
+            ledger,
+            Some(s),
+            Some(p),
+            Some(o),
+            purrdf::GraphMatch::Named(ledger_graph),
+        )
+        .next()
+        .is_some()
+    });
+    if !matches {
+        return Err(stage_err(&format!(
+            "projection report <{report_iri}> differs from native ledger <{GRAPH_PROJECTION_LEDGER}>"
+        )));
+    }
+    Ok(())
 }
 
 fn assemble_carrier(
@@ -1117,7 +1254,7 @@ fn assemble_carrier(
         "stage-source-load",
         crate::stages::provenance_graph::GRAPH_PROVENANCE,
     )?;
-    parts.push_graph("stage-docs-render", GRAPH_DOCUMENTATION)?;
+    parts.push_rooted_graph("stage-docs-render", GRAPH_DOCUMENTATION)?;
     // graph/diagnostics ← SHACL diagnostics (stage-validate) ∪ logic-compile diagnostics
     // (stage-compile-logic) ∪ chase certificates (stage-reason) ∪ schema-export
     // diagnostics, each selected off its producer's attached graph.
@@ -1139,8 +1276,19 @@ fn assemble_carrier(
     // `gmeow project --profile spdx` returns the substrate packages; bundle-internal,
     // so `assemble_object_level_edb` never selects it.
     parts.push_graph("stage-mappings", GRAPH_SUBSTRATE_SBOM)?;
+    let mappings = upstream
+        .get("stage-mappings")
+        .ok_or_else(|| stage_err("missing stage-mappings product for projection graphs"))?;
+    let ledger = mappings.dataset();
+    let ledger_graph = ledger
+        .term_id_by_iri(GRAPH_PROJECTION_LEDGER)
+        .filter(|&graph| ledger.has_named_graph(graph))
+        .ok_or_else(|| stage_err("missing projection ledger graph in stage-mappings"))?;
+    let ledger_rows = graph_quad_count(ledger, GRAPH_PROJECTION_LEDGER);
+    let ledger_source = parts.select_graph_source("stage-mappings", GRAPH_PROJECTION_LEDGER)?;
+    log_carrier_part("stage-mappings", GRAPH_PROJECTION_LEDGER, ledger_rows);
+    parts.place_graph_source(ledger_source.clone(), GRAPH_PROJECTION_LEDGER);
     for graph_iri in [
-        GRAPH_PROJECTION_LEDGER,
         GRAPH_LANG_TRANSLATION_CORPUS,
         GRAPH_LANG_FORM_CORPUS,
         GRAPH_LANG_PROJECTION_CORPUS,
@@ -1253,24 +1401,34 @@ fn assemble_carrier(
     // graph/projections/<name>.edoal ← each committed EDOAL projection, one named
     // graph per file. EDOAL renders through the canonical-Turtle serializer, so the
     // fold of its named graph reproduces the committed bytes exactly (superset law).
-    let mappings = upstream
-        .get("stage-mappings")
-        .ok_or_else(|| stage_err("missing stage-mappings product for projection graphs"))?;
-    // The RDF-fanout attach class, DERIVED from the authored gmeow:fanoutExtracts rows in
-    // the loaded pipeline-slice source (stage-source-load already holds module.ttl in
-    // memory — a source input, not the bundle being produced), so the carrier's attach set
-    // and the superset gate's claim set read ONE inventory (no hand-list to drift).
+    // The authored gmeow:fanoutExtracts inventory classifies the remaining
+    // mappings RDF fanout members. The report has its own required read below.
     let rdf_fanout_classes =
         crate::stages::superset::RdfFanoutClasses::from_source(&authored_default)?;
-    for (path, bytes) in mappings.artifacts() {
-        if let Some(iri) = crate::stages::superset::edoal_projection_graph_iri(&path) {
-            parts.push_parsed(&bytes, "text/turtle", &iri)?;
-        } else if rdf_fanout_classes.contains(&path) {
+    let mut mapping_artifacts = mappings.artifact_refs()?;
+    let report_path = crate::stages::compile_logic::PROJECTION_REPORT_PATH;
+    let report = mappings.artifact(report_path).ok_or_else(|| {
+        stage_err(&format!(
+            "missing {report_path} in stage-mappings for RDF fanout"
+        ))
+    })?;
+    let report_iri = crate::stages::superset::rdf_fanout_graph_iri(report_path)
+        .ok_or_else(|| stage_err(&format!("non-RDF projection report path: {report_path}")))?;
+    // The required report read supplies the same sorted mapping slot as the bulk lane.
+    mapping_artifacts.insert(report_path, report);
+    for (path, bytes) in mapping_artifacts {
+        if path == report_path {
+            check_projection_report(bytes, &report_iri, ledger, ledger_graph, ledger_rows)?;
+            log_carrier_part("stage-mappings", &report_iri, ledger_rows);
+            parts.place_graph_source(ledger_source.clone(), &report_iri);
+        } else if let Some(iri) = crate::stages::superset::edoal_projection_graph_iri(path) {
+            parts.push_parsed(bytes, "text/turtle", &iri)?;
+        } else if rdf_fanout_classes.contains(path)
+            && let Some(iri) = crate::stages::superset::rdf_fanout_graph_iri(path)
+        {
             // The non-EDOAL RDF projections (core-prefixes / functions.fno /
-            // list-functions), now emitted canonically by the mappings stage.
-            if let Some(iri) = crate::stages::superset::rdf_fanout_graph_iri(&path) {
-                parts.push_parsed(&bytes, "text/turtle", &iri)?;
-            }
+            // list-functions) emitted canonically by the mappings stage.
+            parts.push_parsed(bytes, "text/turtle", &iri)?;
         }
     }
     // graph/fanout/<path> ← every other RDF generated/ file, one named graph per file,
@@ -1285,10 +1443,9 @@ fn assemble_carrier(
         "parse-rdf-fanout",
         || -> Result<(), gmeow_errors::Diag> {
             for (path, bytes) in fanout {
-                let iri =
-                    crate::stages::superset::rdf_fanout_graph_iri(&path).ok_or_else(|| {
-                        stage_err(&format!("non-RDF path in rdf_fanout_members: {path}"))
-                    })?;
+                let iri = crate::stages::superset::rdf_fanout_graph_iri(path).ok_or_else(|| {
+                    stage_err(&format!("non-RDF path in rdf_fanout_members: {path}"))
+                })?;
                 let media_type = if path.ends_with(".nt") {
                     "application/n-triples"
                 } else if path.ends_with(".nq") {
@@ -1296,7 +1453,7 @@ fn assemble_carrier(
                 } else {
                     "text/turtle"
                 };
-                parts.push_parsed(&bytes, media_type, &iri)?;
+                parts.push_parsed(bytes, media_type, &iri)?;
             }
             Ok(())
         },
@@ -1335,17 +1492,11 @@ fn assemble_carrier(
     drop(authored_default);
     drop(composed);
     parts.release_views();
-    // The verdicts, when there are any, join the same composition, and the carrier is
-    // built once from the same parts in the same order as before.
-    let phase = if verdicts.quad_count() == 0 {
-        "materialize-carrier-graphs"
-    } else {
+    // Verdicts join the same ordered parts before coherence is assessed. The final
+    // certified carrier is the only owned carrier this assembly materializes.
+    if verdicts.quad_count() != 0 {
         parts.push_dataset(verdicts);
-        "materialize-carrier-with-verdicts"
-    };
-    let composed_final =
-        crate::node::measure_stage_phase("stage-snapshot", phase, || parts.materialize())?;
-    log_carrier_size(phase, &composed_final);
+    }
 
     // Fold the SCOPED COHERENCE CERTIFICATE into the terminal bundle (graph/attestations),
     // so EVERY gmeow.gts carries a budget-free, proof-carrying coherence attestation the
@@ -1353,7 +1504,7 @@ fn assemble_carrier(
     // computed ONCE here, over the fully-composed carrier, reusing stage-reason's single
     // reasoning pass (no second reason) and the ONE `build_coherence_outcome` construction
     // the release lane also uses.
-    fold_coherence_certificate(composed_final, parts, upstream)
+    fold_coherence_certificate(parts, upstream)
 }
 
 /// Parse the three code-authored termination-class worlds through one shared boundary.
@@ -1381,6 +1532,87 @@ fn log_carrier_size(phase: &str, carrier: &purrdf::RdfDataset) {
     );
 }
 
+/// Rows one named graph holds in the owned carrier.
+#[derive(Default, Clone, Copy)]
+struct CarrierGraphRows {
+    quads: usize,
+    reifiers: usize,
+    annotations: usize,
+}
+
+/// Log the rows every graph of the owned carrier holds, one event per graph.
+///
+/// This reads the carrier the terminal serializes, so its table is the authoritative
+/// attribution of the carrier's size: it counts rows after composition, including rows
+/// contributed by parts that name no graph themselves (the OWL/RDFS base projection,
+/// the termination demonstrator worlds, the gate verdicts and the coherence
+/// certificate). Reifier and annotation rows are counted beside ordinary quads because
+/// the flat canonical form serializes all three. A declared graph with no rows appears
+/// with zero counts.
+fn log_carrier_graph_table(carrier: &purrdf::RdfDataset) {
+    if !tracing::enabled!(target: "pipeline_phase", tracing::Level::INFO) {
+        return;
+    }
+    let mut named: Vec<(String, CarrierGraphRows)> = count_carrier_graph_rows(carrier)
+        .into_iter()
+        .map(|(graph, rows)| (carrier_graph_label(carrier, graph), rows))
+        .collect();
+    named.sort_by(|left, right| left.0.cmp(&right.0));
+    let mut total = CarrierGraphRows::default();
+    for (graph, rows) in &named {
+        tracing::info!(
+            target: "pipeline_phase", stage = "stage-snapshot", phase = "carrier-graph-table",
+            graph = graph.as_str(),
+            quads = rows.quads, reifiers = rows.reifiers, annotations = rows.annotations,
+            "carrier graph rows"
+        );
+        total.quads += rows.quads;
+        total.reifiers += rows.reifiers;
+        total.annotations += rows.annotations;
+    }
+    tracing::info!(
+        target: "pipeline_phase", stage = "stage-snapshot", phase = "carrier-graph-table",
+        graphs = named.len(),
+        quads = total.quads, reifiers = total.reifiers, annotations = total.annotations,
+        carrier_quads = carrier.quad_count(),
+        "carrier graph rows total"
+    );
+}
+
+/// Count the rows each graph of the owned carrier holds, keyed by the graph's interned
+/// identity (`None` is the default graph). A declared graph with no rows is present with
+/// zero counts, and two distinct graph terms are two entries even when their labels match.
+fn count_carrier_graph_rows(
+    carrier: &purrdf::RdfDataset,
+) -> BTreeMap<Option<purrdf::TermId>, CarrierGraphRows> {
+    let mut table: BTreeMap<Option<purrdf::TermId>, CarrierGraphRows> = BTreeMap::new();
+    for graph in carrier.named_graphs() {
+        table.entry(Some(graph)).or_default();
+    }
+    for quad in carrier.quads() {
+        table.entry(quad.g).or_default().quads += 1;
+    }
+    for (_, _, graph) in carrier.reifiers_with_graph() {
+        table.entry(graph).or_default().reifiers += 1;
+    }
+    for (_, _, _, graph) in carrier.annotations_with_graph() {
+        table.entry(graph).or_default().annotations += 1;
+    }
+    table
+}
+
+/// The display name of a graph: its IRI, or a fixed placeholder for the default graph and
+/// for a graph name that is not an IRI.
+fn carrier_graph_label(carrier: &purrdf::RdfDataset, graph: Option<purrdf::TermId>) -> String {
+    const DEFAULT_GRAPH: &str = "(default graph)";
+    const NON_IRI_GRAPH: &str = "(non-IRI graph)";
+    match graph.map(|id| carrier.resolve(id)) {
+        None => DEFAULT_GRAPH.to_owned(),
+        Some(purrdf::TermRef::Iri(iri)) => iri.to_owned(),
+        Some(_) => NON_IRI_GRAPH.to_owned(),
+    }
+}
+
 /// The INJECTED issue timestamp the terminal coherence certificate carries. The
 /// regenerate pipeline never samples a clock (the bundle must be byte-stable run to run —
 /// the parity gate), so the certificate's `logic:checkIssuedAt` is pinned to the Unix
@@ -1402,7 +1634,6 @@ const COHERENCE_ISSUED_AT: &str = "1970-01-01T00:00:00Z";
 /// attestation folds as `graph/attestations` — always present, so the consumer read tool
 /// never needs a recompute path.
 fn fold_coherence_certificate(
-    composed: std::sync::Arc<purrdf::RdfDataset>,
     mut parts: CarrierParts<'_>,
     upstream: &BTreeMap<String, StageProduct>,
 ) -> Result<std::sync::Arc<purrdf::RdfDataset>, gmeow_errors::Diag> {
@@ -1419,40 +1650,31 @@ fn fold_coherence_certificate(
             "stage-reason handle for graph/reasoning is not the Reasoning arm",
         ));
     };
+    let composed = crate::node::measure_stage_phase(
+        "stage-snapshot",
+        "compose-coherence-carrier-view",
+        || parts.view(),
+    )?;
 
-    // Bundle identity = digest of the composed carrier's canonical N-Quads, pinned with the
-    // SAME digest primitive as the axiom-set hashes (so the certificate's bundle_hash and
-    // axiom_hashes are computed under one deterministic primitive).
-    let composed_nq = crate::node::measure_stage_phase(
+    // Hash the flat RDFC document for the certificate without retaining the document.
+    let (bundle_hash, canonical_bytes) = crate::node::measure_stage_phase(
         "stage-snapshot",
         "canonicalize-coherence-carrier",
-        || {
-            purrdf::canonical_flat_nquads(
-                composed.as_ref(),
-                &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
-            )
-        },
-    )
-    .map_err(|e| {
-        stage_err(&format!(
-            "serialize composed carrier for the coherence certificate: {e}"
-        ))
-    })?;
-    let bundle_hash = purrdf::gts::writer::digest_string(composed_nq.nquads().as_bytes());
+        || flat_rdfc_digest(&composed, "the coherence carrier"),
+    )?;
     tracing::info!(
         target: "pipeline_phase", stage = "stage-snapshot",
-        carrier_quads = composed.quad_count(), canonical_bytes = composed_nq.nquads().len(),
+        retained_source_rows = composed.stats().retained_rows,
+        canonical_bytes,
         "coherence input size"
     );
-    // Only the digest is needed by the certificate and the final carrier.
-    drop(composed_nq);
 
     // `build_coherence_outcome` renders the carrier's quads once per graph for the axiom
     // hashes; it holds only one graph's text at a time.
     let outcome =
         crate::node::measure_stage_phase("stage-snapshot", "assess-coherence-certificate", || {
             crate::stages::release::build_coherence_outcome(
-                composed.as_ref(),
+                &composed,
                 result.as_ref(),
                 bundle_hash,
                 COHERENCE_ISSUED_AT,
@@ -1460,7 +1682,7 @@ fn fold_coherence_certificate(
         })?;
     tracing::info!(
         target: "pipeline_phase", stage = "stage-snapshot",
-        "coherence outcome assessed; releasing the verdict-bearing carrier next"
+        "coherence outcome assessed; releasing the verdict-bearing carrier view next"
     );
     if outcome.is_refused() {
         return Err(stage_err(
@@ -1478,8 +1700,8 @@ fn fold_coherence_certificate(
     }
     let cert = parse_dataset(nquads.as_bytes(), "application/n-quads", None)
         .map_err(|e| stage_err(&format!("parse coherence certificate quads: {e}")))?;
-    // The certificate joins the same composition as the carrier it certifies. That
-    // carrier is released first, so only one owned carrier is ever resident.
+    // The certificate joins the same ordered composition it certifies. Release the
+    // pre-certificate view before building the only owned carrier.
     drop(composed);
     parts.push_dataset(cert);
     let certified = crate::node::measure_stage_phase(
@@ -1488,58 +1710,37 @@ fn fold_coherence_certificate(
         || parts.materialize(),
     )?;
     log_carrier_size("materialize-certified-carrier", &certified);
+    log_carrier_graph_table(&certified);
     Ok(certified)
 }
 
-/// Every remaining RDF `generated/` file (committed-path → bytes) that rides as an
-/// RDF-fanout named graph, recomputed from THIS run's source. Each is the canonical
-/// fold the producing stage also emits as its committed file. Grows class-by-class.
+/// Borrow the remaining committed RDF artifacts through snapshot parsing.
+/// The sorted map supplies one reconstruction graph per committed path.
 fn rdf_fanout_members(
     upstream: &BTreeMap<String, StageProduct>,
-) -> Result<BTreeMap<String, Vec<u8>>, gmeow_errors::Diag> {
-    let mut out: BTreeMap<String, Vec<u8>> = BTreeMap::new();
-    for (path, bytes) in producer_artifacts("stage-math-producers", upstream)? {
-        if is_rdf_member(&path) {
-            out.insert(path, bytes);
-        }
-    }
-    // profiles — `owl:Ontology` import closures, canonical Turtle. Read off the
-    // stage-export-profiles product (rendered once, in that leaf; keyed by full path).
-    for (path, bytes) in producer_artifacts("stage-export-profiles", upstream)? {
-        out.insert(path, bytes);
-    }
-    // research-objects — the RO-crate `.ttl` re-serializations + the `lillith.dcat.ttl`
-    // CONSTRUCT (opaque JSON/HTML/XML members ride the opaque fanout blob). Read off the
-    // stage-export-research-objects product; keep only the RDF members.
-    for (path, bytes) in producer_artifacts("stage-export-research-objects", upstream)? {
-        if is_rdf_member(&path) {
-            out.insert(path, bytes);
-        }
-    }
-    // evals scores.ttl — the meta-claim Assessments (opaque MD/JSON ride the blob). Read
-    // off the stage-export-evals product; keep only the RDF members.
-    for (path, bytes) in producer_artifacts("stage-export-evals", upstream)? {
-        if is_rdf_member(&path) {
-            out.insert(path, bytes);
-        }
-    }
-    // glossary vartrans.ttl — the OntoLex vartrans:translation lowering of the reviewed
-    // glossary crossings (the readable `.md` table + the `.tbx` termbase are non-RDF and
-    // ride the opaque blob). Read off the stage-export-glossary product; keep only the RDF
-    // member, so the `.ttl` folds as its own `graph/fanout/projections/glossary.vartrans.ttl`
-    // named graph (mirrors evals scores.ttl).
-    for (path, bytes) in producer_artifacts("stage-export-glossary", upstream)? {
-        if is_rdf_member(&path) {
-            out.insert(path, bytes);
-        }
-    }
-    // skos surface gmeow-skos.ttl — the generated SKOS concept-scheme projection of the
-    // lifted NodeKind::Annotation axioms. Read off the stage-export-skos-surface
-    // product; it is a single RDF `.ttl` member, so it folds as its own
-    // graph/fanout/skos/gmeow-skos.ttl named graph (mirrors evals scores.ttl / glossary vartrans).
-    for (path, bytes) in producer_artifacts("stage-export-skos-surface", upstream)? {
-        if is_rdf_member(&path) {
-            out.insert(path, bytes);
+) -> Result<BTreeMap<&str, &[u8]>, gmeow_errors::Diag> {
+    let mut out = BTreeMap::new();
+    for stage in [
+        "stage-math-producers",
+        "stage-export-profiles",
+        "stage-export-research-objects",
+        "stage-export-evals",
+        "stage-export-glossary",
+        "stage-export-skos-surface",
+    ] {
+        let producer = upstream.get(stage).ok_or_else(|| {
+            stage_err(&format!("missing {stage} product for the fanout presenter"))
+        })?;
+        let artifacts = producer.artifact_refs()?;
+        if stage == "stage-export-profiles" {
+            // Every profile output must be accepted by the downstream RDF parser.
+            out.extend(artifacts);
+        } else {
+            out.extend(
+                artifacts
+                    .into_iter()
+                    .filter(|(path, _)| is_rdf_member(path)),
+            );
         }
     }
     // gufo.ttl — the gUFO bridge projection, from the sink-consumed compile-logic
@@ -1547,17 +1748,11 @@ fn rdf_fanout_members(
     let gufo = upstream
         .get("stage-compile-logic")
         .and_then(|p| p.artifact(crate::stages::compile_logic::GUFO_PATH))
-        .map(<[u8]>::to_vec)
         .ok_or_else(|| stage_err("missing generated/foundation/gufo.ttl in stage-compile-logic"))?;
-    out.insert(crate::stages::compile_logic::GUFO_PATH.to_string(), gufo);
+    out.insert(crate::stages::compile_logic::GUFO_PATH, gufo);
 
-    // projection-report loss ledger (mappings) + the relational-core / correspondence
-    // N-Triples programs (compile-logic), each emitted canonically by its stage.
+    // The relational-core and correspondence N-Triples programs from compile-logic.
     for (stage, path) in [
-        (
-            "stage-mappings",
-            crate::stages::compile_logic::PROJECTION_REPORT_PATH,
-        ),
         (
             "stage-compile-logic",
             crate::stages::compile_logic::RELATIONAL_CORE_PATH,
@@ -1590,9 +1785,8 @@ fn rdf_fanout_members(
         let bytes = upstream
             .get(stage)
             .and_then(|p| p.artifact(path))
-            .map(<[u8]>::to_vec)
             .ok_or_else(|| stage_err(&format!("missing {path} in {stage} for RDF fanout")))?;
-        out.insert(path.to_string(), bytes);
+        out.insert(path, bytes);
     }
     Ok(out)
 }
@@ -1698,6 +1892,10 @@ pub fn snapshot_reasoning_edb(
 #[cfg(test)]
 mod reasoning_edb_projection_tests;
 
+#[path = "carrier.graph_rows_tests.rs"]
+#[cfg(test)]
+mod graph_rows_tests;
+
 /// Project the selected compile-logic named graphs off the stage product and re-root
 /// each into its carrier graph. Only the strictly object-level reasoning subset is
 /// selected here (the snapshot selects the complete shipped set through
@@ -1758,8 +1956,8 @@ fn compile_logic_object_graphs(
 fn serialize_snapshot(
     carrier_handle: &std::sync::Arc<purrdf::RdfDataset>,
     extra_graphs: &[std::sync::Arc<purrdf::RdfDataset>],
-    blobs: Vec<BlobRow>,
-    report_blobs: Vec<BlobRow>,
+    blobs: Vec<GmeowGtsBlob<'_>>,
+    report_blobs: Vec<GmeowGtsBlob<'_>>,
     upstream: &BTreeMap<String, StageProduct>,
     selection: &crate::medium::registry::MediumSelection,
     timings: &mut Vec<StageRunTiming>,
@@ -1793,7 +1991,7 @@ fn serialize_snapshot(
     // assignment is total over the frames `emit_gts` will write; an unregistered or
     // unassigned one is a HARD FAIL at this point rather than an unprimed frame on a
     // shipped artifact.
-    let frames: Vec<&BlobRow> = blobs.iter().chain(report_blobs.iter()).collect();
+    let frames: Vec<_> = blobs.iter().chain(report_blobs.iter()).collect();
     let frame_count = frames.len();
     let frame_bytes = frames.iter().map(|row| row.data.len()).sum();
     let phase_started = std::time::Instant::now();
@@ -1852,13 +2050,8 @@ fn serialize_snapshot(
         None,
     ));
 
-    // Bound the terminal's live set. Both identities are over whole-carrier
-    // representations, but the envelope needs only their digests. Materialize each
-    // preimage in its own scope so the canonical buffers are released before envelope
-    // sealing and the terminal writer. Both identities are functions of pass 1, before
-    // the medium selection contributes envelopes; a same-carrier counterfactual can
-    // therefore reuse the terminal's exact keyed receipt instead of allocating either
-    // whole-carrier canonical preimage twice.
+    // Both identities describe pass one, before medium selection contributes envelopes.
+    // The keyed receipt lets the same-carrier counterfactual reuse both digests.
     let pass_one_input_digest = pass_one_receipt_input_digest(upstream, carrier, &strata)?;
     let receipt_started = std::time::Instant::now();
     let (cached_content_digest, snapshot_strata_digest) =
@@ -1881,7 +2074,7 @@ fn serialize_snapshot(
             None => {
                 let phase_started = std::time::Instant::now();
                 // The end of this phase is recorded by its timing below; the start
-                // is recorded here so the pair brackets the canonical document.
+                // is recorded here so the pair brackets canonical digest computation.
                 crate::memory_record::phase(
                     SNAPSHOT_SERIALIZER,
                     "canonicalize-stratum",
@@ -1889,6 +2082,12 @@ fn serialize_snapshot(
                 );
                 let (stratum_digest, stratum_len) =
                     snapshot_stratum_digest(carrier_handle, &strata)?;
+                tracing::info!(
+                    target: "pipeline_phase",
+                    stage = SNAPSHOT_SERIALIZER,
+                    canonical_bytes = stratum_len,
+                    "stratum digest completed"
+                );
                 timings.push(sink_phase_timing(
                     "canonicalize-stratum",
                     phase_started.elapsed(),
@@ -1896,15 +2095,13 @@ fn serialize_snapshot(
                     frame_count,
                     frame_bytes,
                     None,
-                    Some(("stratum-nquads", stratum_len)),
+                    None,
                 ));
                 (None, stratum_digest)
             }
         };
 
-    // Build the snapshot only after the miss-path stratum union and canonical document
-    // have both been released. This ordering is the peak-residency contract: the builder's
-    // carrier-sized interning tables never overlap the stratum's carrier-sized scratch.
+    // Allocate the snapshot builder after the stratum digest has released its workspace.
     let phase_started = std::time::Instant::now();
     let mut builder = SnapshotBuilder::new();
     let _ingestion = builder
@@ -2017,16 +2214,19 @@ fn pass_one_receipt_input_digest(
             "the GTS serializer carrier is not the stage-snapshot product's exact dataset",
         ));
     }
+    require_native_stratum_roles(carrier)?;
 
     let mut hasher = purrdf_hash::blake3::Hasher::new();
     hash_receipt_field(&mut hasher, PASS_ONE_RECEIPT_ALGORITHM.as_bytes());
     hash_receipt_field(&mut hasher, crate::cache::BUILD_FINGERPRINT.as_bytes());
     hash_receipt_field(&mut hasher, snapshot.digest.as_bytes());
     for (index, graph) in extra_graphs.iter().enumerate() {
+        require_native_stratum_roles(graph.as_ref())?;
         hash_receipt_field(&mut hasher, &(index as u64).to_le_bytes());
-        let canonical = purrdf::canonical_flat_nquads(
+        let canonical = purrdf::canonical_flat_nquads_with(
             graph.as_ref(),
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            purrdf::rdfc12::CanonHash::Sha256,
+            &mut purrdf::CanonicalizationControl::new(purrdf::rdfc12::RDFC_V2_CORPUS_POLICY, None),
         )
         .map_err(|e| {
             stage_err(&format!(
@@ -2100,130 +2300,121 @@ fn reusable_pass_one_receipt(
 
 /// The digest and byte length of the canonical pass-one stratum.
 ///
-/// The canonical byte buffer is released before returning, so callers retain only the
-/// compact identities needed by the envelope and report the processed size.
+/// The digest streams the canonical document without retaining its text.
 pub fn snapshot_stratum_digest(
     carrier: &std::sync::Arc<purrdf::RdfDataset>,
     extra_graphs: &[std::sync::Arc<purrdf::RdfDataset>],
 ) -> Result<(String, usize), gmeow_errors::Diag> {
-    with_stratum_canonical(carrier, extra_graphs, |nquads| {
-        (
-            crate::medium::blake3_digest(nquads.as_bytes()),
-            nquads.len(),
-        )
-    })
+    let stratum = compose_stratum(carrier, extra_graphs)?;
+    let (digest, bytes) = flat_rdfc_digest(&stratum, "the pass-one stratum")?;
+    let bytes = usize::try_from(bytes)
+        .map_err(|_| stage_err("canonical stratum byte count exceeds the host size limit"))?;
+    Ok((digest, bytes))
 }
 
-/// Canonicalize the pass-one stratum — the carrier and every extra stratum graph,
-/// each standardized apart — in the flat presentation, and hand the canonical N-Quads
-/// document to `read`.
-///
-/// The stratum is a composite view over the resident sources, so no union dataset is
-/// built: purrdf's flat canonicalizer reads the composite directly and emits every
-/// reifier and annotation row as an ordinary quad, exactly the flattening the stratum
-/// identity is defined over.
-fn with_stratum_canonical<T>(
+/// Compose the resident stratum sources with their blank-node scopes standardized apart.
+fn compose_stratum(
     carrier: &std::sync::Arc<purrdf::RdfDataset>,
     extra_graphs: &[std::sync::Arc<purrdf::RdfDataset>],
-    read: impl FnOnce(&str) -> T,
-) -> Result<T, gmeow_errors::Diag> {
+) -> Result<purrdf::CompositeDatasetView, gmeow_errors::Diag> {
     let mut sources = Vec::with_capacity(1 + extra_graphs.len());
     sources.push(std::sync::Arc::clone(carrier));
     sources.extend(extra_graphs.iter().cloned());
-    let stratum = purrdf::CompositeDatasetView::new(sources, CARRIER_VIEW_LIMITS)
-        .map_err(|e| stage_err(&format!("compose the pass-one stratum: {e}")))?;
-    let canonical = purrdf::try_canonicalize_flat_view(
-        &stratum,
-        purrdf::CanonHash::Sha256,
-        &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+    purrdf::CompositeDatasetView::new(sources, CARRIER_VIEW_LIMITS)
+        .map_err(|e| stage_err(&format!("compose the pass-one stratum: {e}")))
+}
+
+fn flat_rdfc_digest<D: purrdf::FallibleDatasetView<Error = std::convert::Infallible>>(
+    view: &D,
+    name: &str,
+) -> Result<(String, u64), gmeow_errors::Diag> {
+    let measured = purrdf::rdfc12::try_flat_blake3_measured_view(
+        view,
+        purrdf::rdfc12::CanonHash::Sha256,
+        &mut purrdf::CanonicalizationControl::new(purrdf::rdfc12::RDFC_V2_CORPUS_POLICY, None),
     )
-    .map_err(|e| stage_err(&format!("canonicalize the pass-one stratum: {e}")))?;
-    Ok(read(canonical.nquads()))
+    .map_err(|e| {
+        let error = match e {
+            purrdf::ViewCanonError::Refused(error) => error,
+            purrdf::ViewCanonError::NotReady { error, .. } => match error {},
+        };
+        gmeow_errors::Diag::of_kind(crate::error::StageFailed::caused_by(
+            "stage-gts-sink".to_string(),
+            format!("canonicalize {name}: {error}"),
+            error,
+        ))
+    })?;
+    let digest = format!("blake3:{}", purrdf_hash::hex::encode(&measured.digest));
+    Ok((digest, measured.bytes))
 }
 
 #[path = "carrier.stratum_canonical_tests.rs"]
 #[cfg(test)]
 mod stratum_canonical_tests;
 
-/// The `gmeow:stratumPayloadExcludingMediumEnvelope` region of an ALREADY-EMITTED
-/// snapshot payload: its quad set minus the medium-envelope subgraph, canonicalized
-/// exactly as `stratum_nquads` does.
-///
-/// This is the reader-side inverse. It is what makes the stratum CHECKABLE rather
-/// than merely asserted: a consumer folds the bundle, strips the envelope quads by
-/// the declaration alone, and recomputes the digest the envelope carries.
-///
-/// # Errors
-/// The stripped dataset fails validation or canonicalization.
-pub fn snapshot_stratum_nquads(payload: &purrdf::RdfDataset) -> Result<String, gmeow_errors::Diag> {
-    let stripped = purrdf::flat_dataset_from_quads(&snapshot_stratum_quads(payload))
-        .map_err(|e| stage_err(&format!("strip the medium-envelope subgraph: {e}")))?;
-    Ok(purrdf::try_canonicalize(
-        &stripped,
-        &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
-    )
-    .map_err(|e| stage_err(&format!("canonicalize the stratum payload: {e}")))?
-    .nquads()
-    .to_owned())
-}
+/// Refuse ordinary rows that the RDFC overlay decoder would reinterpret.
+fn require_native_stratum_roles(dataset: &purrdf::RdfDataset) -> Result<(), gmeow_errors::Diag> {
+    use purrdf::{DatasetView, GraphMatch};
 
-/// The stratum's quad set: every quad of an emitted snapshot payload EXCEPT the
-/// medium-envelope subgraph.
-///
-/// Membership is keyed on the DECLARATION — a statement in `graph/medium-registry`
-/// whose subject is typed `gmeow:MediumEnvelope` — never on a predicate allow-list.
-/// A list would have to be edited in lockstep with the envelope's field set, and a
-/// field added without editing it would silently fall INSIDE the stratum and break
-/// convergence.
-#[must_use]
-pub fn snapshot_stratum_quads(payload: &purrdf::RdfDataset) -> Vec<purrdf::RdfQuad> {
-    let flat = purrdf::flat_rdf_quads_from_dataset(payload);
-    let envelopes = medium_envelope_subjects(&flat);
-    flat.into_iter()
-        .filter(|quad| !is_medium_envelope_quad(&envelopes, quad))
-        .collect()
-}
-
-/// The medium-envelope subgraph's quad set — the exact complement of
-/// [`snapshot_stratum_quads`] within `payload`.
-#[must_use]
-pub fn medium_envelope_quads(payload: &purrdf::RdfDataset) -> Vec<purrdf::RdfQuad> {
-    let flat = purrdf::flat_rdf_quads_from_dataset(payload);
-    let envelopes = medium_envelope_subjects(&flat);
-    flat.into_iter()
-        .filter(|quad| is_medium_envelope_quad(&envelopes, quad))
-        .collect()
-}
-
-fn is_medium_envelope_quad(
-    envelope_subjects: &std::collections::BTreeSet<String>,
-    quad: &purrdf::RdfQuad,
-) -> bool {
-    if quad.graph_name != Some(purrdf::RdfTerm::iri(crate::medium::MEDIUM_REGISTRY_GRAPH)) {
-        return false;
+    let overlay_reifies = dataset.term_id_by_iri("urn:purrdf:rdfc:reifies");
+    let overlay_annotations = dataset.term_id_by_iri("urn:purrdf:rdfc:annotation");
+    if overlay_reifies.is_some_and(|predicate| {
+        dataset
+            .quads_for_pattern(None, Some(predicate), None, GraphMatch::Any)
+            .next()
+            .is_some()
+    }) || overlay_annotations.is_some_and(|graph| {
+        dataset
+            .quads_for_pattern(None, None, None, GraphMatch::Named(graph))
+            .next()
+            .is_some()
+    }) {
+        return Err(stage_err(
+            "snapshot payload contains an ordinary row in the reserved RDFC overlay spelling",
+        ));
     }
-    match &quad.subject {
-        purrdf::RdfTerm::Iri(subject) => envelope_subjects.contains(subject.as_str()),
-        _ => false,
-    }
+    Ok(())
 }
 
-/// Every subject asserted `a gmeow:MediumEnvelope` inside `graph/medium-registry`.
-fn medium_envelope_subjects(flat: &[purrdf::RdfQuad]) -> std::collections::BTreeSet<String> {
-    const RDF_TYPE: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type";
-    let envelope_class = format!("{}MediumEnvelope", crate::medium::GMEOW);
-    let registry_graph = Some(purrdf::RdfTerm::iri(crate::medium::MEDIUM_REGISTRY_GRAPH));
-    flat.iter()
-        .filter(|quad| {
-            quad.graph_name == registry_graph
-                && quad.predicate == RDF_TYPE
-                && quad.object == purrdf::RdfTerm::iri(&envelope_class)
-        })
-        .filter_map(|quad| match &quad.subject {
-            purrdf::RdfTerm::Iri(iri) => Some(iri.clone()),
-            _ => None,
-        })
-        .collect()
+/// Recompute the snapshot stratum digest through a delta over the folded payload.
+///
+/// Remove only records whose subject is declared as a medium envelope in the
+/// registry graph. The flat renderer reads all surviving RDF 1.2 roles from the view.
+pub(crate) fn verify_snapshot_stratum_digest(
+    payload: &std::sync::Arc<purrdf::RdfDataset>,
+) -> Result<String, gmeow_errors::Diag> {
+    use crate::medium::rdf::{envelope_subjects, registry_records};
+    use purrdf::MutableDataset;
+    use purrdf::ir::{QuadValues, RecordValues};
+
+    let dataset = payload.as_ref();
+    require_native_stratum_roles(dataset)?;
+    let mut stratum = MutableDataset::new(std::sync::Arc::clone(payload));
+    let envelopes = envelope_subjects(dataset);
+    for (kind, row) in registry_records(dataset).filter(|(_, row)| envelopes.contains(&row.s)) {
+        let record = RecordValues {
+            kind,
+            quad: QuadValues {
+                s: dataset.term_value(row.s),
+                p: dataset.term_value(row.p),
+                o: dataset.term_value(row.o),
+                g: row.g.map(|graph| dataset.term_value(graph)),
+            },
+        };
+        if !stratum.remove_record(&record) {
+            return Err(stage_err(
+                "a selected medium-envelope record could not be removed",
+            ));
+        }
+    }
+    let view = stratum
+        .snapshot_view_with_limits(CARRIER_VIEW_LIMITS)
+        .map_err(|e| {
+            stage_err(&format!(
+                "snapshot the stratum without the medium envelopes: {e}"
+            ))
+        })?;
+    flat_rdfc_digest(&view, "the published snapshot stratum").map(|(digest, _)| digest)
 }
 
 /// Parse `bytes` natively and re-root every quad into `graph_iri` (see
@@ -2341,15 +2532,14 @@ fn producer_artifacts(
 }
 
 /// One byte-artifact `path` off a producing `stage`'s product (see [`producer_artifacts`]).
-fn producer_artifact(
+fn producer_artifact<'a>(
     stage: &str,
     path: &str,
-    upstream: &BTreeMap<String, StageProduct>,
-) -> Result<Vec<u8>, gmeow_errors::Diag> {
+    upstream: &'a BTreeMap<String, StageProduct>,
+) -> Result<&'a [u8], gmeow_errors::Diag> {
     upstream
         .get(stage)
         .and_then(|p| p.artifact(path))
-        .map(<[u8]>::to_vec)
         .ok_or_else(|| {
             stage_err(&format!(
                 "missing {path} in {stage} for the fanout presenter"
@@ -2359,11 +2549,11 @@ fn producer_artifact(
 
 /// Fold the opaque (non-RDF, not-already-carried) members of one leaf's output into
 /// the fanout member map.
-fn take_opaque(members: &mut BTreeMap<String, Vec<u8>>, arts: BTreeMap<String, Vec<u8>>) {
+fn take_opaque(members: &mut BTreeMap<String, Cow<'_, [u8]>>, arts: BTreeMap<String, Vec<u8>>) {
     for (path, bytes) in arts {
         if !is_rdf_member(&path) && !is_internal_lane_path(&path) && !opaque_already_carried(&path)
         {
-            members.insert(path, bytes);
+            members.insert(path, bytes.into());
         }
     }
 }
@@ -2465,18 +2655,16 @@ mod claims_archive_rep_tests;
 /// Hard-fails if either surface is absent from the product (no-optionality, fail-closed).
 fn validation_shape_surfaces(
     upstream: &BTreeMap<String, StageProduct>,
-) -> Result<(Vec<u8>, Vec<u8>), gmeow_errors::Diag> {
+) -> Result<(&[u8], &[u8]), gmeow_errors::Diag> {
     let shacl = upstream
         .get("stage-compile-logic")
         .and_then(|p| p.artifact(crate::stages::compile_logic::VALIDATION_SHAPES_TTL_PATH))
-        .map(<[u8]>::to_vec)
         .ok_or_else(|| {
             stage_err("missing generated/shapes/validation-shapes.ttl in stage-compile-logic")
         })?;
     let shex = upstream
         .get("stage-compile-logic")
         .and_then(|p| p.artifact(crate::stages::compile_logic::VALIDATION_SHAPES_SHEX_PATH))
-        .map(<[u8]>::to_vec)
         .ok_or_else(|| {
             stage_err("missing generated/shapes/validation-shapes.shex in stage-compile-logic")
         })?;
@@ -2497,16 +2685,16 @@ fn validation_shape_surfaces(
 /// two blobs carry distinct reps, so the blob-frame sort in `emit_gts` is deterministic.
 fn build_validation_shape_typed_blobs(
     upstream: &BTreeMap<String, StageProduct>,
-) -> Result<Vec<BlobRow>, gmeow_errors::Diag> {
+) -> Result<Vec<GmeowGtsBlob<'_>>, gmeow_errors::Diag> {
     let (shacl, shex) = validation_shape_surfaces(upstream)?;
     Ok(vec![
-        BlobRow {
-            data: shacl,
+        GmeowGtsBlob {
+            data: shacl.into(),
             media_type: VALIDATION_SHACL_MEDIA_TYPE.to_string(),
             rep: REP_VALIDATION_SHACL.to_string(),
         },
-        BlobRow {
-            data: shex,
+        GmeowGtsBlob {
+            data: shex.into(),
             media_type: VALIDATION_SHEX_MEDIA_TYPE.to_string(),
             rep: REP_VALIDATION_SHEX.to_string(),
         },
@@ -2519,10 +2707,9 @@ fn build_validation_shape_typed_blobs(
 /// ([`build_fanout_opaque_manifest`]) from one build-time computation — the rows and the
 /// bytes can never disagree about which paths the opaque archive carries.
 fn opaque_blob_from_members(
-    members: BTreeMap<String, Vec<u8>>,
+    members: BTreeMap<String, Cow<'_, [u8]>>,
 ) -> Result<BlobRow, gmeow_errors::Diag> {
-    let mut members: Vec<(String, Vec<u8>)> = members.into_iter().collect();
-    members.sort_by(|a, b| a.0.cmp(&b.0));
+    let members: Vec<_> = members.into_iter().collect();
     archive_blob(REP_GENERATED, &members)
 }
 
@@ -2536,11 +2723,11 @@ fn opaque_blob_from_members(
 /// byte-identical to the committed files, which the superset gate proves; the member key
 /// set is ALSO the source the `opaque` fanout rows are derived from
 /// ([`build_fanout_opaque_manifest`]).
-fn collect_fanout_opaque_members(
+fn collect_fanout_opaque_members<'a>(
     carrier: &purrdf::RdfDataset,
-    upstream: &BTreeMap<String, StageProduct>,
-) -> Result<BTreeMap<String, Vec<u8>>, gmeow_errors::Diag> {
-    let mut members: BTreeMap<String, Vec<u8>> = BTreeMap::new();
+    upstream: &'a BTreeMap<String, StageProduct>,
+) -> Result<BTreeMap<String, Cow<'a, [u8]>>, gmeow_errors::Diag> {
+    let mut members = BTreeMap::new();
 
     take_opaque(
         &mut members,
@@ -2662,9 +2849,8 @@ fn collect_fanout_opaque_members(
         let bytes = upstream
             .get(stage)
             .and_then(|p| p.artifact(path))
-            .map(<[u8]>::to_vec)
             .ok_or_else(|| stage_err(&format!("missing {path} in {stage} for fanout archive")))?;
-        members.insert(path.to_string(), bytes);
+        members.insert(path.to_string(), bytes.into());
     }
 
     // Byte-decorated RDF artifacts: these are valid RDF, but their committed files
@@ -2681,13 +2867,12 @@ fn collect_fanout_opaque_members(
         let bytes = upstream
             .get(stage)
             .and_then(|p| p.artifact(path))
-            .map(<[u8]>::to_vec)
             .ok_or_else(|| {
                 stage_err(&format!(
                     "missing byte-decorated RDF artifact {path} in {stage}"
                 ))
             })?;
-        members.insert(path.to_string(), bytes);
+        members.insert(path.to_string(), bytes.into());
     }
 
     // NOT HERE: the statement-layer OWL + RDF-1.2 byte projections. They are still
@@ -2704,34 +2889,43 @@ fn collect_fanout_opaque_members(
     // they can never double-carry.
     // metadata (void.ttl + dcat.ttl) — byte-decorated, carried as byte projections; read
     // off the stage-export-metadata product (rendered once from the same snapshot carrier).
-    members.extend(producer_artifacts("stage-export-metadata", upstream)?);
+    members.extend(
+        producer_artifacts("stage-export-metadata", upstream)?
+            .into_iter()
+            .map(|(path, bytes)| (path, bytes.into())),
+    );
     members.insert(
         crate::stages::yaml_ld::PRESERVATION_PATH.to_string(),
-        crate::stages::yaml_ld::preservation_ledger().into_bytes(),
+        crate::stages::yaml_ld::preservation_ledger()
+            .into_bytes()
+            .into(),
     );
 
     // loss matrices: deterministic, code-derived (verified by tests, not stage-built),
     // recomputed verbatim — the committed files equal the function output exactly.
     members.insert(
         "generated/rdf-loss-matrix.json".to_string(),
-        purrdf::loss_matrix_json().into_bytes(),
+        purrdf::loss_matrix_json().into_bytes().into(),
     );
     members.insert(
         "generated/transcode-loss-matrix.json".to_string(),
-        crate::transcode::transcode_loss_matrix_json().into_bytes(),
+        crate::transcode::transcode_loss_matrix_json()
+            .into_bytes()
+            .into(),
     );
     members.insert(
         "generated/transcode-matrix.json".to_string(),
-        crate::transcode::transcode_matrix_json().into_bytes(),
+        crate::transcode::transcode_matrix_json()
+            .into_bytes()
+            .into(),
     );
 
     // n3 rides in from the sink-consumed stage-compile-logic product (no recompute).
     let n3 = upstream
         .get("stage-compile-logic")
         .and_then(|p| p.artifact(crate::stages::compile_logic::N3_PATH))
-        .map(<[u8]>::to_vec)
         .ok_or_else(|| stage_err("missing generated/n3/gmeow.n3 in stage-compile-logic"))?;
-    members.insert(crate::stages::compile_logic::N3_PATH.to_string(), n3);
+    members.insert(crate::stages::compile_logic::N3_PATH.to_string(), n3.into());
 
     // CLIF rides in from the sink-consumed stage-compile-logic product. It is a
     // non-RDF text projection whose committed form carries generated `;;` comments and
@@ -2740,9 +2934,11 @@ fn collect_fanout_opaque_members(
     let clif = upstream
         .get("stage-compile-logic")
         .and_then(|p| p.artifact(crate::stages::compile_logic::CLIF_PATH))
-        .map(<[u8]>::to_vec)
         .ok_or_else(|| stage_err("missing generated/cl/gmeow.clif in stage-compile-logic"))?;
-    members.insert(crate::stages::compile_logic::CLIF_PATH.to_string(), clif);
+    members.insert(
+        crate::stages::compile_logic::CLIF_PATH.to_string(),
+        clif.into(),
+    );
 
     // CGIF (the conceptual-graph dialect) rides in from the same sink-consumed
     // stage-compile-logic product. It is a non-RDF text projection whose committed form carries
@@ -2751,9 +2947,11 @@ fn collect_fanout_opaque_members(
     let cgif = upstream
         .get("stage-compile-logic")
         .and_then(|p| p.artifact(crate::stages::compile_logic::CGIF_PATH))
-        .map(<[u8]>::to_vec)
         .ok_or_else(|| stage_err("missing generated/cl/gmeow.cgif in stage-compile-logic"))?;
-    members.insert(crate::stages::compile_logic::CGIF_PATH.to_string(), cgif);
+    members.insert(
+        crate::stages::compile_logic::CGIF_PATH.to_string(),
+        cgif.into(),
+    );
 
     // XCL (the XML dialect) rides in from the same sink-consumed stage-compile-logic
     // product. It is a non-RDF text projection whose committed form carries an XML
@@ -2762,9 +2960,11 @@ fn collect_fanout_opaque_members(
     let xcl = upstream
         .get("stage-compile-logic")
         .and_then(|p| p.artifact(crate::stages::compile_logic::XCL_PATH))
-        .map(<[u8]>::to_vec)
         .ok_or_else(|| stage_err("missing generated/cl/gmeow.xcl in stage-compile-logic"))?;
-    members.insert(crate::stages::compile_logic::XCL_PATH.to_string(), xcl);
+    members.insert(
+        crate::stages::compile_logic::XCL_PATH.to_string(),
+        xcl.into(),
+    );
 
     // The SHACL-AF rule (computation) surface rides in from the same sink-consumed
     // compile-logic product (byte-decorated Turtle with a GENERATED banner — not a plain
@@ -2772,13 +2972,12 @@ fn collect_fanout_opaque_members(
     let shacl_af = upstream
         .get("stage-compile-logic")
         .and_then(|p| p.artifact(crate::stages::compile_logic::SHACL_AF_PATH))
-        .map(<[u8]>::to_vec)
         .ok_or_else(|| {
             stage_err("missing generated/shacl-af/gmeow.shacl-af.ttl in stage-compile-logic")
         })?;
     members.insert(
         crate::stages::compile_logic::SHACL_AF_PATH.to_string(),
-        shacl_af,
+        shacl_af.into(),
     );
 
     // The validation-shape surfaces (SHACL Core + ShEx) — the OPT/ADL constraint axis lifted
@@ -2788,11 +2987,11 @@ fn collect_fanout_opaque_members(
     let (validation_shacl, validation_shex) = validation_shape_surfaces(upstream)?;
     members.insert(
         crate::stages::compile_logic::VALIDATION_SHAPES_TTL_PATH.to_string(),
-        validation_shacl,
+        validation_shacl.into(),
     );
     members.insert(
         crate::stages::compile_logic::VALIDATION_SHAPES_SHEX_PATH.to_string(),
-        validation_shex,
+        validation_shex.into(),
     );
 
     // context.jsonld + dsl-stats ride in from the sink-consumed stage-mappings product
@@ -2803,7 +3002,8 @@ fn collect_fanout_opaque_members(
             "stage-mappings",
             crate::stages::mappings::JSONLD_CONTEXT_PATH,
             upstream,
-        )?,
+        )?
+        .into(),
     );
     members.insert(
         crate::stages::mappings::DSL_STATS_PATH.to_string(),
@@ -2811,7 +3011,8 @@ fn collect_fanout_opaque_members(
             "stage-mappings",
             crate::stages::mappings::DSL_STATS_PATH,
             upstream,
-        )?,
+        )?
+        .into(),
     );
 
     // The EmotionML XML projection of the affect vocabulary rides in from the sink-consumed
@@ -2825,7 +3026,8 @@ fn collect_fanout_opaque_members(
             "stage-mappings",
             crate::stages::mappings::EMOTIONML_PATH,
             upstream,
-        )?,
+        )?
+        .into(),
     );
 
     // NOT HERE: the `lang:` projection deliverables under `generated/projections/lang/`.
@@ -2954,16 +3156,9 @@ fn nquads_escape(value: &str) -> String {
     out
 }
 
-/// The internal artifacts the reasoning archive folds, as `(bundle member, producer,
-/// internal artifact)`, in archive order. The sink reads each through an artifact-only
-/// dependency, so its `gmeow:BuildDataFlow` edge to the producer declares the read
-/// (`gmeow:flowReadsArtifact`) and the scheduler keeps the artifact through release.
-const REASONING_INTERNAL_MEMBERS: [(&str, &str, &str); 4] = [
-    (
-        gmeow_logic_compile::tptp::CANON_ADMISSION_MEMBER,
-        "stage-compile-logic",
-        gmeow_logic_compile::tptp::CANON_ADMISSION_CHANNEL,
-    ),
+/// The prepared inputs, in archive order, as bundle member, stage, and artifact.
+/// The sink's artifact edges retain these inputs through scheduling.
+const PREPARED_REASONING_MEMBERS: [(&str, &str, &str); 3] = [
     (
         gmeow_logic::operator_rules::PREPARED_OPERATOR_MEMBER,
         "stage-conformance",
@@ -2981,61 +3176,67 @@ const REASONING_INTERNAL_MEMBERS: [(&str, &str, &str); 4] = [
     ),
 ];
 
-/// Fold the native reasoner's explanation + DL/EL cross-check ledger REPORTS into a
-/// deterministic [`REP_REASONING`] archive blob. Sourced from
-/// `stage-reason`'s in-memory product (a `stage-snapshot` consumes-edge), so the fold
-/// is ONE-PASS: no disk read, no dependency on the post-snapshot `stage-export-logic`
-/// leaf, no convergence lag. The reasoning result is NOT re-bundled here: the carrier
-/// already carries its [`gmeow_logic::result_rdf::GRAPH_REASONING`] projection, the only
-/// `stage-reason` graph the snapshot selects. Each artifact MUST exist (no-optionality,
-/// fail-closed): a partial archive would silently strip the reasoning reports.
-fn build_reasoning_blob(
+/// Ship the exact stage products for reports, runtime inputs, and proof admission.
+/// Runtime readers select the small prepared archive independently of the evidence.
+fn build_reasoning_blobs(
     upstream: &BTreeMap<String, StageProduct>,
-) -> Result<BlobRow, gmeow_errors::Diag> {
-    let get = |path: &str| -> Result<Vec<u8>, gmeow_errors::Diag> {
+) -> Result<[GmeowGtsBlob<'_>; 4], gmeow_errors::Diag> {
+    let get = |stage: &str, artifact: &str| {
         upstream
-            .get("stage-reason")
-            .and_then(|p| p.artifact(path))
-            .map(<[u8]>::to_vec)
-            .ok_or_else(|| stage_err(&format!("missing stage-reason artifact {path}")))
-    };
-    let internal = |index: usize| -> Result<(String, Vec<u8>), gmeow_errors::Diag> {
-        let (member, producer, artifact) = REASONING_INTERNAL_MEMBERS[index];
-        let bytes = upstream
-            .get(producer)
+            .get(stage)
             .and_then(|product| product.artifact(artifact))
             .ok_or_else(|| {
                 stage_err(&format!(
-                    "missing {producer} internal artifact {artifact} for the reasoning \
-                     archive; an artifact-only consumer receives it only when its dataflow \
-                     edge to {producer} declares `gmeow:flowReadsArtifact \"{artifact}\"`"
+                    "missing {stage} reasoning artifact {artifact}; the sink edge to \
+                     {stage} must declare gmeow:flowReadsArtifact for this input"
                 ))
-            })?;
-        Ok((member.to_owned(), bytes.to_vec()))
+            })
     };
-    // Bundle-relative keys under `reason/` — deliberately NOT `generated/logic/…`, so
-    // a consumer never mistakes these bundle-consistent reports (over the reasoning result
-    // whose projection rides the carrier) for the full-fold `generated/logic/` files
-    // owned by `stage-export-logic`.
-    let members = vec![
-        internal(0)?,
-        internal(1)?,
-        internal(2)?,
-        (
-            "reason/reasoning-explanations.rdf12.ttl".to_string(),
-            get(crate::stages::reason::EXPLANATIONS_PATH)?,
-        ),
-        (
-            "reason/dl-el-crosscheck-report.ttl".to_string(),
-            get(crate::stages::reason::LEDGER_PATH)?,
-        ),
-        (
-            "reason/perf-ledger.ttl".to_string(),
-            get(crate::stages::reason::PERF_LEDGER_PATH)?,
-        ),
-        internal(3)?,
-    ];
-    archive_blob(REP_REASONING, &members)
+    let prepared_members = PREPARED_REASONING_MEMBERS
+        .into_iter()
+        .map(|(member, stage, artifact)| Ok((member, get(stage, artifact)?)))
+        .collect::<gmeow_errors::Result<Vec<_>>>()?;
+    let prepared = archive_blob(
+        gmeow_gts_profile::archive::PREPARED_REASONING_REP,
+        &prepared_members,
+    )?;
+    // These bundle-relative report names address the stage-reason product.
+    let reports = archive_blob(
+        REP_REASONING,
+        &[
+            (
+                "reason/reasoning-explanations.rdf12.ttl",
+                get("stage-reason", crate::stages::reason::EXPLANATIONS_PATH)?,
+            ),
+            (
+                "reason/dl-el-crosscheck-report.ttl",
+                get("stage-reason", crate::stages::reason::LEDGER_PATH)?,
+            ),
+            (
+                "reason/perf-ledger.ttl",
+                get("stage-reason", crate::stages::reason::PERF_LEDGER_PATH)?,
+            ),
+        ],
+    )?;
+    let canon = GmeowGtsBlob {
+        data: get(
+            "stage-compile-logic",
+            gmeow_logic_compile::tptp::CANON_ADMISSION_CHANNEL,
+        )?
+        .into(),
+        media_type: "application/json".to_owned(),
+        rep: gmeow_gts_profile::archive::CANON_ADMISSION_REP.to_owned(),
+    };
+    let native_canon = GmeowGtsBlob {
+        data: get(
+            "stage-compile-logic",
+            gmeow_logic::reason::prepared_canon::CHANNEL,
+        )?
+        .into(),
+        media_type: gmeow_gts_profile::archive::PREPARED_CANON_MEDIA_TYPE.to_owned(),
+        rep: gmeow_gts_profile::archive::PREPARED_CANON_REP.to_owned(),
+    };
+    Ok([reports.into(), prepared.into(), canon, native_canon])
 }
 
 /// Match documented IRIs in a native RDF 1.2 value without serializing it.
@@ -3064,6 +3265,8 @@ pub(crate) fn term_entailments_from_upstream(
     upstream: &BTreeMap<String, StageProduct>,
     term_iris: &std::collections::BTreeSet<String>,
 ) -> Result<BTreeMap<String, Vec<gmeow_docs::Entailment>>, gmeow_errors::Diag> {
+    use gmeow_logic::reason::dl::EmptyClassAssertion;
+
     // Documentation runs before snapshot assembly and already retains this native
     // carrier for its verdict. No extra dependency or lifetime extension is needed.
     use crate::stages::docs_render::reasoning_verdict_error;
@@ -3137,6 +3340,11 @@ pub(crate) fn term_entailments_from_upstream(
         }
         premises.sort();
         premises.dedup();
+        let proves_unsatisfiability = axiom
+            .object
+            .as_iri()
+            .and_then(|iri| EmptyClassAssertion::classify(&axiom.predicate, iri))
+            == Some(EmptyClassAssertion::Subsumption);
         let object = axiom
             .object
             .as_iri()
@@ -3152,9 +3360,17 @@ pub(crate) fn term_entailments_from_upstream(
                 object
             ),
             premises,
+            proves_term_unsatisfiable: false,
         };
         for iri in matched {
-            entailments.entry(iri).or_default().push(entailment.clone());
+            let proves_term_unsatisfiable = proves_unsatisfiability && iri == axiom.subject;
+            entailments
+                .entry(iri)
+                .or_default()
+                .push(gmeow_docs::Entailment {
+                    proves_term_unsatisfiable,
+                    ..entailment.clone()
+                });
         }
     }
     for entries in entailments.values_mut() {
@@ -3309,10 +3525,15 @@ pub(crate) fn members_relpath(
 /// One archive blob: a deterministic USTAR tar over `members`, tagged with `rep`.
 pub(crate) fn archive_blob(
     rep: &str,
-    members: &[(String, Vec<u8>)],
+    members: &[(impl AsRef<str>, impl AsRef<[u8]>)],
 ) -> Result<BlobRow, gmeow_errors::Diag> {
     Ok(BlobRow {
-        data: purrdf::ustar::write_archive(members).map_err(|cause| {
+        data: purrdf::ustar::write_archive_borrowed(
+            members
+                .iter()
+                .map(|(name, bytes)| (name.as_ref(), bytes.as_ref())),
+        )
+        .map_err(|cause| {
             gmeow_errors::Diag::of_kind(gmeow_gts_profile::error::NativeArchive {
                 cause: std::sync::Arc::new(cause),
             })
@@ -3447,7 +3668,7 @@ impl Stage for SnapshotStage {
     }
     /// Bind the complete snapshot contract, including required canon admission evidence.
     fn impl_version(&self) -> &str {
-        "snapshot.v39-math-target-projections"
+        "snapshot.v43-reuse-rooted-documentation"
     }
     fn input_files(&self, root: &Path) -> Result<Vec<PathBuf>, gmeow_errors::Diag> {
         let mut files = Vec::new();
@@ -3473,16 +3694,32 @@ impl Stage for SnapshotStage {
         // reads off this product's bundle. NOTHING is serialized here: GTS is exit-only,
         // presented as bytes by the sole terminal writer (`gts_sink::GtsSinkStage`),
         // never by this stage — the snapshot product carries the carrier, no byte lane.
+        let bundle = self.prepare_snapshot_before_digest(input)?;
+        // Return free pages from assembly before hashing and from hashing before publication.
+        crate::memory_record::keep(crate::scheduler::reclaim_allocator_slack(
+            self.id(),
+            Some("publish-native-handles"),
+        ));
+        let product = StageProduct::from_bundle(self.id(), bundle)?;
+        crate::memory_record::keep(crate::scheduler::reclaim_allocator_slack(
+            self.id(),
+            Some("digest-stage-product"),
+        ));
+        Ok(StageOutput::new(product))
+    }
+
+    fn prepare_snapshot_before_digest(
+        &self,
+        input: StageInput<'_>,
+    ) -> gmeow_errors::Result<std::sync::Arc<purrdf::PipelineBundle<crate::bundle::PipelineHandle>>>
+    {
         let carrier = crate::node::measure_stage_phase(self.id(), "assemble-carrier", || {
             assemble_carrier(input.upstream)
         })?;
         let bundle = crate::node::measure_stage_phase(self.id(), "publish-native-handles", || {
             build_snapshot_bundle(carrier, input.upstream)
         })?;
-        Ok(StageOutput::new(StageProduct::from_bundle(
-            self.id(),
-            std::sync::Arc::new(bundle),
-        )?))
+        Ok(std::sync::Arc::new(bundle))
     }
 }
 
@@ -3578,7 +3815,7 @@ fn build_snapshot_bundle(
         crate::node::measure_stage_phase("stage-snapshot", "digest-logic-handle", || {
             bundle.graph_digest(
                 crate::stages::compile_logic::GRAPH_LOGIC,
-                &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
             )
         })?;
     bundle
@@ -3586,14 +3823,14 @@ fn build_snapshot_bundle(
             crate::stages::compile_logic::GRAPH_LOGIC,
             crate::bundle::PipelineHandle::Logic(program),
             pinned_logic,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .map_err(|e| stage_err(&format!("re-pin Logic handle on snapshot product: {e}")))?;
     let pinned_reasoning =
         crate::node::measure_stage_phase("stage-snapshot", "digest-reasoning-handle", || {
             bundle.graph_digest(
                 gmeow_logic::result_rdf::GRAPH_REASONING,
-                &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
             )
         })?;
     bundle
@@ -3601,14 +3838,14 @@ fn build_snapshot_bundle(
             gmeow_logic::result_rdf::GRAPH_REASONING,
             crate::bundle::PipelineHandle::Reasoning(result),
             pinned_reasoning,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .map_err(|e| stage_err(&format!("re-pin Reasoning handle on snapshot product: {e}")))?;
     let pinned_rc =
         crate::node::measure_stage_phase("stage-snapshot", "digest-relational-handle", || {
             bundle.graph_digest(
                 crate::stages::compile_logic::GRAPH_RELATIONAL_CORE,
-                &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
             )
         })?;
     bundle
@@ -3616,7 +3853,7 @@ fn build_snapshot_bundle(
             crate::stages::compile_logic::GRAPH_RELATIONAL_CORE,
             crate::bundle::PipelineHandle::RelationalCore(rc_program),
             pinned_rc,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .map_err(|e| {
             stage_err(&format!(
@@ -3627,7 +3864,7 @@ fn build_snapshot_bundle(
         crate::node::measure_stage_phase("stage-snapshot", "digest-correspondence-handle", || {
             bundle.graph_digest(
                 crate::stages::compile_logic::GRAPH_CORRESPONDENCE,
-                &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
             )
         })?;
     bundle
@@ -3635,7 +3872,7 @@ fn build_snapshot_bundle(
             crate::stages::compile_logic::GRAPH_CORRESPONDENCE,
             crate::bundle::PipelineHandle::Correspondence(corr_program),
             pinned_corr,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .map_err(|e| {
             stage_err(&format!(
@@ -3769,12 +4006,12 @@ fn merge_translations(root: &Path, quads: &mut Vec<RdfQuad>) -> Result<(), gmeow
     let catalog = purrdf::slice::SliceCatalog::discover(
         &root.join("slices"),
         gmeow_ns::gmeow_slice_vocab(),
-        &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+        &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
     )
     .map_err(|e| stage_err(&format!("slice catalog: {e}")))?;
     let translation_sources = gmeow_docs::ontology_catalogs::for_repository(root, &catalog)?;
     let translations =
-        gmeow_docs::Translations::from_ontology_catalogs(&catalog, &translation_sources);
+        gmeow_docs::Translations::from_ontology_catalogs(&catalog, &translation_sources)?;
     let langs: Vec<String> = translations.languages().to_vec();
     if langs.is_empty() {
         return Ok(());
@@ -3845,7 +4082,7 @@ fn discover_slice_catalog(root: &Path) -> Result<purrdf::slice::SliceCatalog, gm
     purrdf::slice::SliceCatalog::discover(
         &slices_dir,
         gmeow_ns::gmeow_slice_vocab(),
-        &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+        &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
     )
     .map_err(|e| stage_err(&format!("slice catalog discover: {e}")))
 }
@@ -4300,7 +4537,7 @@ fn canonicalize_nq(nq_bytes: &[u8], _scope: &str) -> Result<String, gmeow_errors
         .map_err(|e| stage_err(&format!("canonicalize parse: {e}")))?;
     purrdf::canonical_flat_nquads(
         &dataset,
-        &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+        &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
     )
     .map(|canonical| canonical.nquads().to_owned())
     .map_err(|e| stage_err(&format!("canonicalize: {e}")))

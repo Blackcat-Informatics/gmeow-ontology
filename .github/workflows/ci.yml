@@ -55,12 +55,9 @@ jobs:
   # generated/dist/gmeow.gts exists.
   producer-build:
     runs-on: ubuntu-latest
-    # Every long job carries an explicit budget. Without one, a job that is OOM-killed
-    # and a job that hangs are INDISTINGUISHABLE from the outside — both surface only as
-    # a runner that stopped responding. A named timeout makes "it ran out of time" a
-    # different signal from "the kernel killed it", which is what a 16 GB runner does to
-    # a build whose peak residency grows with the corpus.
-    timeout-minutes: 45
+    # Bound the cold full-LTO build, including tool installation and cache
+    # restoration. Corpus generation has its own job budget.
+    timeout-minutes: 90
     steps:
       - name: Validate the selected maintenance operation
         if: ${{ github.event_name == 'workflow_dispatch' }}
@@ -302,7 +299,7 @@ jobs:
 
       - name: Install the matching browser binding generator
         if: ${{ inputs.maint_wasm_refresh == 'images' }}
-        uses: taiki-e/install-action@c509219cf42fba86913069efd0ade2458c59337b
+        uses: taiki-e/install-action@75a7c0f87bd666af3cdb75c5b9e9d03ab6044e6f
         with:
           tool: wasm-bindgen-cli@0.2.130
 
@@ -413,7 +410,10 @@ jobs:
     # Cold generation A reached stage-reason at 3m and was still correctly
     # executing when the former 60-minute job budget sent SIGTERM. Preserve both
     # independent cold authorities and budget the measured tail explicitly.
-    timeout-minutes: 120
+    # Temporary budget: cold materialization of the generated product has not
+    # completed within 120 minutes on hosted runners. Lower this figure in the
+    # change that reduces cold materialization time.
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -434,10 +434,11 @@ jobs:
       # SYNC_VERBOSE=1 streams each DAG stage as it starts and ends. On a runner that
       # dies mid-pipeline the last streamed stage NAMES the resident stage, which is the
       # difference between a diagnosable failure and a bare `Killed`.
+      # Keep measured phase boundaries in the console. The maintenance sweep
+      # emits the full allocator and reasoning diagnostics.
       - name: Cold-materialize the generated product
         env:
-          GMEOW_ALLOCATOR_OBSERVATIONS: glibc
-          GMEOW_LOG: warn,pipeline_phase=info,pipeline_reasoning_detail=info,pipeline_memory=info
+          GMEOW_LOG: warn,pipeline_memory=info
           SYNC_VERBOSE: "1"
           SYNC_TIMINGS_JSON: dist/sync/update-timings.json
         run: |
@@ -675,7 +676,7 @@ jobs:
           cache-targets: false
 
       - name: Install cargo-nextest (pinned build inventory semantics)
-        uses: taiki-e/install-action@c509219cf42fba86913069efd0ade2458c59337b # v2
+        uses: taiki-e/install-action@75a7c0f87bd666af3cdb75c5b9e9d03ab6044e6f # v2
         with:
           tool: cargo-nextest@0.9.137
 
@@ -685,7 +686,7 @@ jobs:
       # before the build rather than letting an absent tool masquerade as a Rust
       # compilation failure.
       - name: Install ripgrep
-        uses: taiki-e/install-action@c509219cf42fba86913069efd0ade2458c59337b # v2
+        uses: taiki-e/install-action@75a7c0f87bd666af3cdb75c5b9e9d03ab6044e6f # v2
         with:
           tool: ripgrep
 
@@ -776,8 +777,7 @@ jobs:
 
       - name: Produce optimized corpus fixtures before any test runner starts
         env:
-          GMEOW_ALLOCATOR_OBSERVATIONS: glibc
-          GMEOW_LOG: warn,pipeline_phase=info,pipeline_reasoning_detail=info,pipeline_memory=info
+          GMEOW_LOG: warn,pipeline_memory=info
         run: >-
           bash .github/scripts/observe-producer.sh fixture-prefix dist/nextest/fixture-resources.log --
           make produce-producer-independent-test-fixtures
@@ -1025,7 +1025,7 @@ jobs:
       # so a miss always recomputes the complete requested build rather than failing
       # on an absent Cargo subcommand.
       - name: Install cargo-nextest (pinned archive format and partition semantics)
-        uses: taiki-e/install-action@c509219cf42fba86913069efd0ade2458c59337b # v2
+        uses: taiki-e/install-action@75a7c0f87bd666af3cdb75c5b9e9d03ab6044e6f # v2
         with:
           tool: cargo-nextest@0.9.137
 
@@ -1033,7 +1033,7 @@ jobs:
       # corpus-purity prerequisite requires the same explicit scanner tool as the
       # primary prebuild job.
       - name: Install ripgrep
-        uses: taiki-e/install-action@c509219cf42fba86913069efd0ade2458c59337b # v2
+        uses: taiki-e/install-action@75a7c0f87bd666af3cdb75c5b9e9d03ab6044e6f # v2
         with:
           tool: ripgrep
 
@@ -1251,7 +1251,7 @@ jobs:
           path: .cache/gmeow-bundle-import
 
       - name: Install cargo-nextest (pinned archive format and partition semantics)
-        uses: taiki-e/install-action@c509219cf42fba86913069efd0ade2458c59337b # v2
+        uses: taiki-e/install-action@75a7c0f87bd666af3cdb75c5b9e9d03ab6044e6f # v2
         with:
           tool: cargo-nextest@0.9.137
 
@@ -1398,7 +1398,7 @@ jobs:
           path: .cache/gmeow-bundle-import
 
       - name: Install cargo-nextest (pinned archive format and profile semantics)
-        uses: taiki-e/install-action@c509219cf42fba86913069efd0ade2458c59337b # v2
+        uses: taiki-e/install-action@75a7c0f87bd666af3cdb75c5b9e9d03ab6044e6f # v2
         with:
           tool: cargo-nextest@0.9.137
 
@@ -1470,11 +1470,63 @@ jobs:
           path: target/nextest/maint-heavy/junit.xml
           reporter: java-junit
 
-  # Static Rust surfaces are a sibling of archive construction, not serial work on
-  # test shard 1. This one runner owns all-target clippy, rustdoc/doctests, and the
-  # report-only diagnostics projection instead of cold-building clippy in lint. It
-  # restores the exact same-run prebuild target so docs and static surfaces reuse the
-  # already-compiled dependency graph; Cargo still fingerprints every additional unit.
+  # Static Rust surfaces over every crate that compiles from source alone: all-target
+  # clippy, rustdoc and doctests. The four crates that embed producer output at build
+  # time (gmeow-cli, gmeow-lsp, gmeow-gmn-wasm, gmeow-validate-wasm) are excluded here
+  # and covered by rust-static. This job needs only the same-run prebuild target.
+  rust-static-source:
+    needs: [rust-prebuild]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Rust (nightly)
+        uses: dtolnay/rust-toolchain@29eef336d9b2848a0b548edc03f92a220660cdb8 # nightly
+        with:
+          toolchain: nightly-2026-09-05
+          components: clippy
+
+      - name: Cache Cargo registry
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          cache-targets: false
+
+      - name: Resolve exact Rust toolchain cache identity
+        id: rust-prebuild-identity
+        run: |
+          set -euo pipefail
+          echo "rustc=$(rustc -Vv | sha256sum | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore same-run producer-independent Rust build products
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: target
+          key: rust-prebuild-v1-${{runner.os}}-${{runner.arch}}-${{steps.rust-prebuild-identity.outputs.rustc}}-${{hashFiles('Cargo.lock','Cargo.toml','crates/**/Cargo.toml','.cargo/config.toml','rust-toolchain.toml','.config/nextest.toml')}}-${{github.sha}}-${{github.run_id}}-${{github.run_attempt}}
+          restore-keys: |
+            rust-prebuild-v1-${{runner.os}}-${{runner.arch}}-${{steps.rust-prebuild-identity.outputs.rustc}}-${{hashFiles('Cargo.lock','Cargo.toml','crates/**/Cargo.toml','.cargo/config.toml','rust-toolchain.toml','.config/nextest.toml')}}-${{github.sha}}-
+            rust-prebuild-v1-${{runner.os}}-${{runner.arch}}-${{steps.rust-prebuild-identity.outputs.rustc}}-${{hashFiles('Cargo.lock','Cargo.toml','crates/**/Cargo.toml','.cargo/config.toml','rust-toolchain.toml','.config/nextest.toml')}}-
+
+      - name: Workspace clippy
+        run: cargo clippy --workspace --exclude gmeow-cli --exclude gmeow-lsp --exclude gmeow-gmn-wasm --exclude gmeow-validate-wasm --all-targets -- -D warnings
+
+      - name: Rust API docs (broken-link gate)
+        env:
+          RUSTDOCFLAGS: -D rustdoc::broken_intra_doc_links -D rustdoc::redundant_explicit_links -A rustdoc::private_intra_doc_links
+        run: cargo doc --workspace --exclude gmeow-cli --exclude gmeow-lsp --exclude gmeow-gmn-wasm --exclude gmeow-validate-wasm --no-deps
+
+      - name: Workspace doctests
+        run: cargo test --doc --workspace --exclude gmeow-cli --exclude gmeow-lsp --exclude gmeow-gmn-wasm --exclude gmeow-validate-wasm
+
+  # Static Rust surfaces for the four crates that embed producer output at build time
+  # (gmeow-cli, gmeow-lsp, gmeow-gmn-wasm, gmeow-validate-wasm): all-target clippy,
+  # rustdoc and doctests over those crates only, after the producer codebook is
+  # authenticated, plus the report-only diagnostics projection. Every other crate is
+  # covered by rust-static-source.
   rust-static:
     needs: [producer, rust-prebuild, fixture-prefix]
     runs-on: ubuntu-latest
@@ -1551,14 +1603,18 @@ jobs:
           echo "${FIXTURE_MANIFEST_SHA256}  .cache/gmeow-sync/test-fixture-manifest-v2.json" | sha256sum -c -
           make verify-wasm-codebook
 
-      - name: Workspace clippy
-        run: cargo clippy --all-targets -- -D warnings
+      - name: Clippy over the producer-embedding crates
+        run: cargo clippy -p gmeow-cli -p gmeow-lsp -p gmeow-gmn-wasm -p gmeow-validate-wasm --all-targets -- -D warnings
 
       - name: Rust API docs (broken-link gate)
-        run: make rust-docs
+        env:
+          RUSTDOCFLAGS: -D rustdoc::broken_intra_doc_links -D rustdoc::redundant_explicit_links -A rustdoc::private_intra_doc_links
+        run: |
+          make verify-wasm-codebook
+          cargo doc -p gmeow-cli -p gmeow-lsp -p gmeow-gmn-wasm -p gmeow-validate-wasm --no-deps
 
       - name: Workspace doctests
-        run: cargo test --doc --workspace
+        run: cargo test --doc -p gmeow-cli -p gmeow-lsp -p gmeow-gmn-wasm -p gmeow-validate-wasm
 
       - name: gmeow-lsp rust diagnostics SARIF (non-gating projection)
         continue-on-error: true
@@ -1899,7 +1955,7 @@ jobs:
       # target invokes cargo-nextest. Provision the runner dependency explicitly;
       # the Rust matrix installs it in a different job and jobs share no tools.
       - name: Install cargo-nextest
-        uses: taiki-e/install-action@c509219cf42fba86913069efd0ade2458c59337b # v2
+        uses: taiki-e/install-action@75a7c0f87bd666af3cdb75c5b9e9d03ab6044e6f # v2
         with:
           tool: cargo-nextest
 
@@ -1943,7 +1999,7 @@ jobs:
       # for byte, or it refuses to generate the JS bindings.
       - name: Install wasm-bindgen-cli (pinned to the crate version)
         if: ${{ matrix.task == 'wasm-parity' }}
-        uses: taiki-e/install-action@c509219cf42fba86913069efd0ade2458c59337b # v2
+        uses: taiki-e/install-action@75a7c0f87bd666af3cdb75c5b9e9d03ab6044e6f # v2
         with:
           tool: wasm-bindgen-cli@0.2.130
 
@@ -2030,6 +2086,7 @@ jobs:
       - rust-archive
       - rust
       - rust-static
+      - rust-static-source
       - heavy
       - medium-consumer-surface
       - ontology-validate
@@ -2052,6 +2109,7 @@ jobs:
           RUST_ARCHIVE: ${{ needs.rust-archive.result }}
           RUST: ${{ needs.rust.result }}
           RUST_STATIC: ${{ needs.rust-static.result }}
+          RUST_STATIC_SOURCE: ${{ needs.rust-static-source.result }}
           HEAVY: ${{ needs.heavy.result }}
           MEDIUM_CONSUMER_SURFACE: ${{ needs.medium-consumer-surface.result }}
           ONTOLOGY_VALIDATE: ${{ needs.ontology-validate.result }}
@@ -2061,7 +2119,7 @@ jobs:
         run: |
           printf '%s\n' \
             "results: producer=$PRODUCER lint=$LINT helpers=$HELPERS" \
-            "rust-archive=$RUST_ARCHIVE rust=$RUST rust-static=$RUST_STATIC" \
+            "rust-archive=$RUST_ARCHIVE rust=$RUST rust-static=$RUST_STATIC rust-static-source=$RUST_STATIC_SOURCE" \
             "heavy=$HEAVY medium-consumer-surface=$MEDIUM_CONSUMER_SURFACE" \
             "ontology-validate=$ONTOLOGY_VALIDATE" \
             "ontology-generated=$ONTOLOGY_GENERATED" \
@@ -2073,6 +2131,7 @@ jobs:
             "$RUST_ARCHIVE" \
             "$RUST" \
             "$RUST_STATIC" \
+            "$RUST_STATIC_SOURCE" \
             "$HEAVY" \
             "$MEDIUM_CONSUMER_SURFACE" \
             "$ONTOLOGY_VALIDATE" \

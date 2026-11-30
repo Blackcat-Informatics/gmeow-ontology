@@ -271,3 +271,35 @@ fn literal_oneof_is_not_engaged_as_nominal() {
     // No clash; the literal enumeration blocks `Consistent` ⇒ withhold.
     assert!(withholds(edb.as_ref()));
 }
+
+/// A cardinality restriction over a sub-property is not decided as an isolated atom when
+/// the super-property carries a restriction of its own. With `p ⊑ q`, `∃p.⊤ ⊓ ¬∃q.⊤` is
+/// unsatisfiable: every p-successor is a q-successor. The class model must not report
+/// `Consistent` for it; it withholds.
+#[test]
+fn cardinality_over_a_subproperty_is_not_decided_as_isolated() {
+    const OWL: &str = "http://www.w3.org/2002/07/owl#";
+    let min_one = || {
+        RdfTerm::Literal(RdfLiteral::typed(
+            "1",
+            "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
+        ))
+    };
+    let edb = dataset(vec![
+        quad(
+            "http://ex/p",
+            "http://www.w3.org/2000/01/rdf-schema#subPropertyOf",
+            "http://ex/q",
+        ),
+        quad("http://ex/R1", RDF_TYPE, OWL_RESTRICTION),
+        quad("http://ex/R1", &format!("{OWL}onProperty"), "http://ex/p"),
+        bnode_quad("http://ex/R1", &format!("{OWL}minCardinality"), min_one()),
+        quad("http://ex/x", RDF_TYPE, "http://ex/R1"),
+        quad("http://ex/R2", RDF_TYPE, OWL_RESTRICTION),
+        quad("http://ex/R2", &format!("{OWL}onProperty"), "http://ex/q"),
+        bnode_quad("http://ex/R2", &format!("{OWL}minCardinality"), min_one()),
+        quad("http://ex/B", OWL_COMPLEMENT_OF, "http://ex/R2"),
+        quad("http://ex/x", RDF_TYPE, "http://ex/B"),
+    ]);
+    assert!(withholds(edb.as_ref()));
+}

@@ -9,6 +9,7 @@ use gmeow_errors::Diag;
 use purrdf::{CanonicalRelabeling, RdfDataset, TermId, TermRef, canonical_relabel_with_mapping};
 
 use super::{Diagnostic, LogicProgram};
+use crate::source_inventory::SourceIdentity;
 
 /// An admitted native source selection, canonicalized once before extraction.
 ///
@@ -19,6 +20,7 @@ use super::{Diagnostic, LogicProgram};
 /// constitutes a durable source identity or a rewrite certificate.
 #[derive(Debug)]
 pub struct PreparedLogicSource {
+    identity: SourceIdentity,
     canonical: CanonicalRelabeling,
     source_graph: super::StructuralSourceGraph,
     origins: Vec<super::SourceDocumentOccurrences>,
@@ -32,11 +34,12 @@ impl PreparedLogicSource {
     /// Refuses empty input and every canonicalization failure.
     pub fn new(dataset: &RdfDataset) -> Result<Self, Diag> {
         super::require_nonempty_source(dataset)?;
-        let mut control = purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None);
+        let mut control = purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None);
         let canonical = canonical_relabel_with_mapping(dataset, &mut control)
             .map_err(|error| crate::graphutil::canonicalization_failure(error, &control))?;
         let source_graph = super::StructuralSourceGraph::new(canonical.dataset());
         Ok(Self {
+            identity: SourceIdentity::new(),
             canonical,
             source_graph,
             origins: Vec::new(),
@@ -47,6 +50,11 @@ impl PreparedLogicSource {
     #[must_use]
     pub fn dataset(&self) -> &RdfDataset {
         self.canonical.dataset()
+    }
+
+    #[must_use]
+    pub fn identity(&self) -> SourceIdentity {
+        self.identity.clone()
     }
 
     /// Structural units and uses captured before lowering, not an execution verdict.
@@ -272,8 +280,7 @@ impl PreparedLogicSource {
         &self,
         source_iri: Option<String>,
     ) -> Result<(LogicProgram, Vec<Diagnostic>), Diag> {
-        let compiled = self.compile_with_sources(source_iri)?;
-        Ok((compiled.program, compiled.diagnostics))
+        super::compile_program_from_source(self.dataset(), &self.source_graph, source_iri)
     }
 
     /// Retain native source anchors through formula routing, class-expression
@@ -287,7 +294,7 @@ impl PreparedLogicSource {
         source_iri: Option<String>,
     ) -> Result<super::SourceCompilation<'_>, Diag> {
         let (program, diagnostics, trace) =
-            super::compile_source_graph(self.dataset(), &self.source_graph, source_iri)?;
+            super::compile_source_graph(self.dataset(), &self.source_graph, source_iri, true)?;
         Ok(super::SourceCompilation {
             source: self,
             program,

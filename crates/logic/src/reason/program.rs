@@ -6,7 +6,7 @@
 //! statements remain available to the selected program in their original world.
 
 use crate::timing::Instant;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 #[cfg(test)]
 mod test_support;
@@ -44,10 +44,54 @@ pub(super) struct ProgramClosure {
 pub(super) type InputFacts = BTreeMap<String, Vec<Fact>>;
 pub(super) type WorldGraphs = BTreeMap<String, Option<TermValue>>;
 
+const SELECTED_DEFAULT_INGRESS_DOMAIN: purrdf_hash::Domain =
+    purrdf_hash::Domain::new(b"gmeow-native-selected-default-ingress-v2");
+const INGRESS_THEORY_SELECTION_DOMAIN: purrdf_hash::Domain =
+    purrdf_hash::Domain::new(b"gmeow-native-ingress-theory-selection-v1");
+
+#[derive(Clone, Copy)]
+enum InputGraphSelection {
+    All,
+    Default { selection: [u8; 32] },
+}
+
+impl InputGraphSelection {
+    fn admit(self, graph: &crate::physical::LogicalGraph, role: &str) -> gmeow_errors::Result<()> {
+        if matches!(self, Self::Default { .. }) && *graph != crate::physical::LogicalGraph::Default
+        {
+            return Err(gmeow_errors::Diag::of_kind(crate::error::NativeRefusal {
+                reason: "selected default-graph source profile refuses an unselected logical world"
+                    .to_owned(),
+                gaps: vec![format!("{role}: {graph:?}")],
+                bounds: Vec::new(),
+            }));
+        }
+        Ok(())
+    }
+
+    fn ingress_contract(
+        self,
+        graphs: &WorldGraphs,
+        occurrences: &BTreeMap<String, Arc<[super::refute::RefutationPremise]>>,
+    ) -> [u8; 32] {
+        match self {
+            Self::All => crate::physical::metadata_identity(
+                "gmeow-native-ingress-v1",
+                &(graphs, occurrences),
+            ),
+            Self::Default { selection } => crate::physical::metadata_identity(
+                SELECTED_DEFAULT_INGRESS_DOMAIN.as_str(),
+                &(selection, graphs, occurrences),
+            ),
+        }
+    }
+}
+
 /// One native source ingestion retained for explicit world/domain selection and
 /// consumed exactly once by a selected reasoning operation.
 #[derive(Clone)]
 pub struct PreparedReasoningInput {
+    graph_selection: InputGraphSelection,
     pub(super) facts: InputFacts,
     pub(super) graphs: WorldGraphs,
     pub(super) sources: super::source_existentials::Collector,
@@ -59,6 +103,16 @@ pub struct PreparedReasoningInput {
 }
 
 impl PreparedReasoningInput {
+    pub(super) fn require_default_graph_profile(&self) -> gmeow_errors::Result<()> {
+        if !matches!(self.graph_selection, InputGraphSelection::Default { .. }) {
+            return Err(reason_err(
+                "native source admission requires the selected default-graph input profile"
+                    .to_owned(),
+            ));
+        }
+        Ok(())
+    }
+
     /// Apply one native assertion to an explicitly named source context. Original
     /// source columns remain separate from derived rows; no RDF carrier is rebuilt.
     pub(crate) fn assert_fact(
@@ -77,6 +131,8 @@ impl PreparedReasoningInput {
         graph: &crate::physical::LogicalGraph,
         facts: impl IntoIterator<Item = Fact>,
     ) -> gmeow_errors::Result<bool> {
+        self.graph_selection
+            .admit(graph, "source assertion target")?;
         let world = graph.world()?;
         let graph = graph.graph().cloned();
         if self.graphs.get(&world).is_some_and(|prior| prior != &graph) {
@@ -155,19 +211,26 @@ impl PreparedReasoningInput {
     }
 
     fn refresh_world(&mut self, world: &str) {
-        let rows: BTreeMap<_, _> = self.occurrences[world]
+        let rows: BTreeSet<FactKey> = self.occurrences[world]
             .iter()
             .map(|source| {
-                let fact = Fact {
-                    subject: crate::facts::skolemize(&source.subject).into_owned(),
-                    predicate: source.predicate.clone(),
-                    object: crate::facts::skolemize(&source.object).into_owned(),
-                };
-                (fact.key(), fact)
+                (
+                    crate::facts::skolemize(&source.subject).into_owned(),
+                    source.predicate.clone(),
+                    crate::facts::skolemize(&source.object).into_owned(),
+                )
             })
             .collect();
-        self.facts
-            .insert(world.to_owned(), rows.into_values().collect());
+        self.facts.insert(
+            world.to_owned(),
+            rows.into_iter()
+                .map(|(subject, predicate, object)| Fact {
+                    subject,
+                    predicate,
+                    object,
+                })
+                .collect(),
+        );
     }
 
     fn refresh_source_contract(&mut self) {
@@ -183,12 +246,11 @@ impl PreparedReasoningInput {
                 );
             }
         }
-        self.ingress_contract = crate::physical::metadata_identity(
-            "gmeow-native-ingress-v1",
-            &(&self.graphs, &self.occurrences),
-        );
+        self.ingress_contract = self
+            .graph_selection
+            .ingress_contract(&self.graphs, &self.occurrences);
     }
-    /// Exact original native context identities, including declared empty graphs.
+    /// Exact native contexts admitted by this input's explicit source-graph profile.
     #[must_use]
     pub fn source_contexts(&self) -> &BTreeMap<String, Option<TermValue>> {
         &self.graphs
@@ -213,6 +275,8 @@ impl PreparedReasoningInput {
     ) -> gmeow_errors::Result<()> {
         domains.validate()?;
         for domain in domains.worlds() {
+            self.graph_selection
+                .admit(domain.graph(), "selected logical domain")?;
             let world = domain.world()?;
             let graph = domain.graph().graph().cloned();
             if self
@@ -242,13 +306,37 @@ impl PreparedReasoningInput {
 pub fn prepare_reasoning_input(
     edb: &impl purrdf::DatasetView<ReadError = std::convert::Infallible>,
 ) -> gmeow_errors::Result<PreparedReasoningInput> {
+    prepare_reasoning_input_under(edb, InputGraphSelection::All)
+}
+
+/// Ingest only default-graph assertions while retaining the caller's original
+/// source separately for complete envelope inspection and source accounting.
+pub(super) fn prepare_default_reasoning_input(
+    edb: &impl purrdf::DatasetView<ReadError = std::convert::Infallible>,
+    selection: &gmeow_logic_compile::source_inventory::ResolvedTheorySelection,
+) -> gmeow_errors::Result<PreparedReasoningInput> {
+    prepare_reasoning_input_under(
+        edb,
+        InputGraphSelection::Default {
+            selection: crate::physical::metadata_identity(
+                INGRESS_THEORY_SELECTION_DOMAIN.as_str(),
+                &selection.observation().identity,
+            ),
+        },
+    )
+}
+
+fn prepare_reasoning_input_under(
+    edb: &impl purrdf::DatasetView<ReadError = std::convert::Infallible>,
+    graph_selection: InputGraphSelection,
+) -> gmeow_errors::Result<PreparedReasoningInput> {
     let mut sources = super::source_existentials::Collector::default();
-    let mut partitions = BTreeMap::<String, BTreeMap<FactKey, Fact>>::new();
+    let mut partitions = BTreeMap::<String, BTreeSet<FactKey>>::new();
     let mut origins = BTreeMap::<String, Option<TermValue>>::new();
     let mut occurrences =
         BTreeMap::<String, std::collections::BTreeSet<super::refute::RefutationPremise>>::new();
     let default = super::rl::DEFAULT_WORLD.to_owned();
-    partitions.insert(default.clone(), BTreeMap::new());
+    partitions.insert(default.clone(), BTreeSet::new());
     origins.insert(default, None);
 
     let mut admit_world = |graph: Option<TermValue>| -> gmeow_errors::Result<String> {
@@ -265,7 +353,10 @@ pub fn prepare_reasoning_input(
         Ok(key)
     };
 
-    for graph in edb.named_graphs() {
+    for graph in edb
+        .named_graphs()
+        .filter(|_| matches!(graph_selection, InputGraphSelection::All))
+    {
         let world = admit_world(Some(crate::reason::dataset::native(edb, graph)))?;
         partitions.entry(world).or_default();
     }
@@ -273,6 +364,7 @@ pub fn prepare_reasoning_input(
         .quads()
         .chain(edb.reifier_quads())
         .chain(edb.annotation_quads())
+        .filter(|quad| matches!(graph_selection, InputGraphSelection::All) || quad.g.is_none())
     {
         let graph = quad
             .g
@@ -299,12 +391,7 @@ pub fn prepare_reasoning_input(
             });
         let object = crate::facts::skolemize(&source_object);
         let facts = partitions.entry(world).or_default();
-        let fact = Fact {
-            subject: subject.as_ref().clone(),
-            predicate,
-            object: object.as_ref().clone(),
-        };
-        facts.entry(fact.key()).or_insert(fact);
+        facts.insert((subject.into_owned(), predicate, object.into_owned()));
     }
     let occurrences = partitions
         .keys()
@@ -317,18 +404,30 @@ pub fn prepare_reasoning_input(
             (world.clone(), Arc::from(sources))
         })
         .collect();
-    let ingress_contract =
-        crate::physical::metadata_identity("gmeow-native-ingress-v1", &(&origins, &occurrences));
+    let ingress_contract = graph_selection.ingress_contract(&origins, &occurrences);
     let contextual = Arc::new(crate::contextual::native::NativeContextualProgram::prepare(
         &occurrences,
     )?);
     Ok(PreparedReasoningInput {
+        graph_selection,
         ingress_contract,
         contextual,
         occurrences,
         facts: partitions
             .into_iter()
-            .map(|(world, facts)| (world, facts.into_values().collect()))
+            .map(|(world, facts)| {
+                (
+                    world,
+                    facts
+                        .into_iter()
+                        .map(|(subject, predicate, object)| Fact {
+                            subject,
+                            predicate,
+                            object,
+                        })
+                        .collect(),
+                )
+            })
             .collect(),
         graphs: origins,
         sources,
@@ -339,12 +438,12 @@ pub fn prepare_reasoning_input(
 /// The abstract domain is the small set of constants required by the native laws,
 /// not a retained corpus or a sample. Ordinary rule constants and newly enabled
 /// law heads participate until this finite analysis reaches its fixed point.
-pub(super) fn applicable_schema_laws(
+pub(super) fn applicable_schema_laws<'a>(
     prepared: &crate::program_analysis::PreparedProgram,
     facts: &BTreeMap<String, Vec<Fact>>,
     sources: &super::source_existentials::PreparedSources,
     domains: &crate::physical::SelectedDomains,
-    possible: &[(String, Fact)],
+    possible: impl IntoIterator<Item = &'a (String, Fact)>,
     contextual_effects: &[crate::physical::WorldProducerEffect],
 ) -> Vec<PreparedPropertyRule> {
     use crate::rule_ir::EvalTerm;
@@ -402,7 +501,7 @@ pub(super) fn applicable_schema_laws(
     for fact in facts
         .values()
         .flatten()
-        .chain(possible.iter().map(|(_, fact)| fact))
+        .chain(possible.into_iter().map(|(_, fact)| fact))
     {
         observe_predicate(&fact.predicate, &mut predicates);
         observe(&fact.predicate, &mut present);
@@ -550,11 +649,19 @@ pub(super) fn execute_transaction(
     prepared.admission.admit()?;
     input.admit_domains(domains)?;
     let modal = crate::modal::native::NativeModalProgram::prepare(&input.occurrences)?;
-    for (world, graph) in modal
+    for ((world, graph), role) in modal
         .required_worlds()
         .iter()
-        .chain(input.contextual.required_worlds())
+        .map(|required| (required, "modal source requirement"))
+        .chain(
+            input
+                .contextual
+                .required_worlds()
+                .iter()
+                .map(|required| (required, "contextual source requirement")),
+        )
     {
+        input.graph_selection.admit(graph, role)?;
         let graph = graph.graph().cloned();
         if input.graphs.get(world).is_some_and(|prior| prior != &graph) {
             return Err(reason_err(
@@ -608,13 +715,12 @@ pub(super) fn execute_transaction(
             .or_default()
             .push(source.rule.clone());
     }
-    let selected_potential: Vec<_> = possible.iter().chain(potential).cloned().collect();
     let properties = applicable_schema_laws(
         prepared,
         &facts,
         &sources,
         domains,
-        &selected_potential,
+        possible.iter().chain(potential),
         contextual.effects(),
     );
     tracing::info!(
@@ -623,7 +729,7 @@ pub(super) fn execute_transaction(
         phase = "prepare-native-schema-input",
         event = "end",
         elapsed_ms = schema_started.elapsed().as_millis(),
-        selected_potential = selected_potential.len(),
+        selected_potential = possible.len() + potential.len(),
         selected_schema_laws = properties.len(),
         contextual_effects = contextual.effects().len(),
         "reason phase boundary",

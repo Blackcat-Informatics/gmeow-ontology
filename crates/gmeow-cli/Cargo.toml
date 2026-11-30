@@ -18,8 +18,10 @@ name = "gmeow"
 path = "src/main.rs"
 
 [dependencies]
+same-file.workspace = true
+rustix.workspace = true
 gmeow-cli-core = { path = "../cli-core" }
-clap = { version = "4", features = ["derive"] }
+clap = { workspace = true, features = ["derive"] }
 gmeow-errors = { path = "../errors" }
 gmeow-gts-profile = { path = "../gts-profile" }
 # The registered term namespaces and the ONE definition of a subsumption edge.
@@ -78,13 +80,14 @@ gmeow-docs = { path = "../docs" }
 # (`gts::read`, `flattened_dataset_from_bytes`, `serialize_dataset`). A published
 # runtime dependency, never a repo-maintenance one.
 purrdf.workspace = true
+purrdf-core.workspace = true
 purrdf-hash.workspace = true
 purrdf-lex.workspace = true
 # SHA-256 of the embedded bundle and codebook for `gmeow version --verbose`. The
 # workspace pin is already linked into this binary through gmeow-logic and
 # gmeow-validate, so this adds no package; purrdf-hash has no SHA-256.
 sha2.workspace = true
-# TOCTOU/symlink-safe atomic output writes for `gmeow math` (`write_math_bytes`).
+# Atomic artifact output writes shared by the public command surfaces.
 tempfile.workspace = true
 # (De)serialize the GoEmotions capture envelope for `gmeow affect ingest-goemotions`
 # / `recover-goemotions`.
@@ -94,9 +97,9 @@ serde.workspace = true
 [dev-dependencies]
 gmeow-action-cache = { path = "../action-cache" }
 gmeow-bundle-import = { path = "../bundle-import" }
-assert_cmd = "2"
-trycmd = "0.15"
-predicates = "3"
+assert_cmd.workspace = true
+trycmd.workspace = true
+predicates.workspace = true
 serde_json.workspace = true
 # Mints an ephemeral Ed25519 signing key (the substrate's key type) for the bundle_smoke.rs
 # positive/negative real-crypto verify test, in-process — never a production dependency;

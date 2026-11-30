@@ -30,6 +30,7 @@ use gmeow_action_cache::{
     StoreLimits,
 };
 use purrdf::{ContentDigest, PackBuilder, RdfDataset, restore_pack};
+use purrdf_hash::Domain;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
@@ -55,8 +56,10 @@ pub fn register_all() -> Vec<Code> {
 }
 
 const SCHEMA_VERSION: u32 = 1;
-const CODEC: &str = "gts-events-to-purrpack1-graph-preserving-v1";
-const MAX_PACK_BYTES: u64 = 512 * 1024 * 1024;
+const CODEC: &str = "gts-events-to-purrpack1-graph-preserving-v2";
+const NAMESPACE_DOMAIN: Domain = Domain::new(b"gmeow:bundle-import-namespace:v1");
+// Admit the full graph-preserving fixture while keeping two imports within the store quota.
+const MAX_PACK_BYTES: u64 = 640 * 1024 * 1024;
 const MAX_RECEIPT_BYTES: u64 = 1024 * 1024;
 const RETAINED_IMPORTS: usize = 2;
 const RETAINED_NAMESPACES: usize = 4;
@@ -72,6 +75,15 @@ const BUNDLE_FIXTURE_SELECTOR_SCHEMA_VERSION: u32 = 1;
 /// Exact producer identity over this implementation, dependency lock/configuration,
 /// rustc, target, profile, features, and code-generation flags.
 pub const BUILD_FINGERPRINT: &str = env!("GMEOW_BUNDLE_IMPORT_BUILD_FINGERPRINT");
+
+/// Older codecs remain independently evictable under the store-wide quota.
+fn import_namespace(build_fingerprint: &str) -> String {
+    digest(&[
+        NAMESPACE_DOMAIN.as_bytes(),
+        build_fingerprint.as_bytes(),
+        CODEC.as_bytes(),
+    ])
+}
 
 mod receipt_json;
 
@@ -561,7 +573,7 @@ pub fn load_authenticated_repository_bundle(
 ///
 /// A clean miss imports and publishes. An unreadable GTS input, corrupt receipt,
 /// missing/tampered pack, structurally invalid restore, nondeterministic same-key
-/// publication, or entry above the explicit 512-MiB bound is a hard error.
+/// publication, or an oversized pack is a hard error.
 pub fn import_graph_preserving_cached(
     cache_root: &Path,
     gts_bytes: &[u8],
@@ -619,7 +631,7 @@ fn import_graph_preserving_with(
     // Enforce the bound after hits as well as publications. An outer CI transfer may
     // restore obsolete namespaces alongside a valid current entry; a warm hit cannot
     // make those bytes exempt from the store contract.
-    prune_store(cache_root, BUILD_FINGERPRINT)?;
+    prune_store(cache_root, &import_namespace(BUILD_FINGERPRINT))?;
     Ok(outcome)
 }
 
@@ -720,7 +732,7 @@ fn inspect_graph_preserving_cached(
         CODEC.as_bytes(),
         source_digest.as_bytes(),
     ]);
-    let build_root = cache_root.join(BUILD_FINGERPRINT);
+    let build_root = cache_root.join(import_namespace(BUILD_FINGERPRINT));
     if !build_root.exists() {
         return Ok(None);
     }
@@ -829,7 +841,7 @@ fn load_graph_preserving_for_build(
         CODEC.as_bytes(),
         source_digest.as_bytes(),
     ]);
-    let build_root = cache_root.join(build_fingerprint);
+    let build_root = cache_root.join(import_namespace(build_fingerprint));
     let namespace = build_root.join(format!("v{SCHEMA_VERSION}"));
     ensure_real_directory(&build_root, "build namespace")?;
     validate_build_root(&build_root)?;
@@ -933,10 +945,8 @@ fn import_graph_preserving_under_root(
         CODEC.as_bytes(),
         source_digest.as_bytes(),
     ]);
-    let namespace = cache_root
-        .join(BUILD_FINGERPRINT)
-        .join(format!("v{SCHEMA_VERSION}"));
-    let build_root = cache_root.join(BUILD_FINGERPRINT);
+    let build_root = cache_root.join(import_namespace(BUILD_FINGERPRINT));
+    let namespace = build_root.join(format!("v{SCHEMA_VERSION}"));
     fs::create_dir_all(&build_root).map_err(io_diag)?;
     ensure_real_directory(&build_root, "build namespace")?;
     validate_build_root(&build_root)?;
@@ -988,7 +998,7 @@ fn import_graph_preserving_under_root(
     let dataset = import(gts_bytes)?;
     let pack = PackBuilder::build_bytes(
         dataset.as_ref(),
-        &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+        &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
     )
     .map_err(|error| diag(format!("bundle import: build PURRPCK1 image: {error}")))?;
     let pack_bytes = u64::try_from(pack.len()).unwrap_or(u64::MAX);
@@ -1229,16 +1239,8 @@ fn load_verified_pack(
 }
 
 fn publish_identical(path: &Path, bytes: &[u8]) -> gmeow_errors::Result<()> {
-    let expected_bytes = u64::try_from(bytes.len()).unwrap_or(u64::MAX);
     if path.exists() {
-        let existing = read_bounded(path, expected_bytes, "existing publication")?;
-        if existing == bytes {
-            return Ok(());
-        }
-        return Err(diag(format!(
-            "bundle import: same-key publication differs at {}",
-            path.display()
-        )));
+        return verify_publication_bytes(path, bytes, "existing publication");
     }
     let nonce = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
@@ -1270,21 +1272,40 @@ fn publish_identical(path: &Path, bytes: &[u8]) -> gmeow_errors::Result<()> {
         }
         Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => {
             fs::remove_file(&temporary).map_err(io_diag)?;
-            let existing = read_bounded(path, expected_bytes, "concurrent existing publication")?;
-            if existing == bytes {
-                Ok(())
-            } else {
-                Err(diag(format!(
-                    "bundle import: concurrent same-key publication differs at {}",
-                    path.display()
-                )))
-            }
+            verify_publication_bytes(path, bytes, "concurrent existing publication")
         }
         Err(error) => {
             let _ = fs::remove_file(&temporary);
             Err(io_diag(error))
         }
     }
+}
+
+/// Authenticate an existing immutable publication without holding a second copy.
+fn verify_publication_bytes(path: &Path, bytes: &[u8], lane: &str) -> gmeow_errors::Result<()> {
+    let expected_bytes = u64::try_from(bytes.len()).unwrap_or(u64::MAX);
+    let (mut file, length) = open_bounded(path, expected_bytes, lane)?;
+    let mismatch = || {
+        diag(format!(
+            "bundle import: {lane} differs at {}",
+            path.display()
+        ))
+    };
+    if length != bytes.len() {
+        return Err(mismatch());
+    }
+    let mut buffer = [0_u8; 64 * 1024];
+    for expected in bytes.chunks(buffer.len()) {
+        let observed = &mut buffer[..expected.len()];
+        file.read_exact(observed).map_err(io_diag)?;
+        if observed != expected {
+            return Err(mismatch());
+        }
+    }
+    if file.read(&mut buffer[..1]).map_err(io_diag)? != 0 {
+        return Err(mismatch());
+    }
+    Ok(())
 }
 
 fn open_existing_lock(path: &Path) -> gmeow_errors::Result<File> {

@@ -16,8 +16,8 @@ use crate::cache::{
 };
 use crate::loader::{PipelineSpec, StageSpec, bind};
 use crate::node::{
-    CachePolicy, ENGINE_RESOURCE, SINK_CAPABILITY, SOURCE_ORIGIN, Stage, StageInput, StageOutput,
-    StageProduct, StageStability,
+    CachePolicy, ENGINE_RESOURCE, OutputFamily, SINK_CAPABILITY, SOURCE_ORIGIN, Stage, StageInput,
+    StageOutput, StageProduct, StageStability,
 };
 use crate::provenance::register_stage_unit;
 use crate::registry::StageRegistry;
@@ -52,8 +52,10 @@ fn spec(id: &str, consumes: &[&str]) -> StageSpec {
         impl_key: format!("impl:{id}"),
         consumes: consumes.iter().map(|s| s.to_string()).collect(),
         resources: resources_for(id),
+        memory_budget_bytes: None,
         stability: StageStability::StablePrefix,
         cache_disposition: CachePolicy::Persistent,
+        output_family: OutputFamily::Generated,
         dataflow_entities: Vec::new(),
         // These synthetic stages fold only the identity of what they consume.
         reads: consumes
@@ -271,6 +273,36 @@ fn bind_succeeds_when_rust_agrees() {
     assert_eq!(bound.last().unwrap().id(), "sink");
 }
 
+/// An explicit zero estimate is not the same declaration as an absent memory axis.
+#[test]
+fn bind_refuses_an_authored_memory_budget_missing_from_rust() {
+    let mut pipeline = diamond();
+    pipeline
+        .stages
+        .iter_mut()
+        .find(|stage| stage.id == "a")
+        .expect("diamond declares stage a")
+        .memory_budget_bytes = Some(0);
+    let graph = pipeline.validate().expect("diamond graph");
+    let registry = registry_for(
+        &pipeline,
+        vec![
+            fake("source", &[]),
+            fake("a", &["source"]),
+            fake("b", &["source"]),
+            fake("sink", &["a", "b"]),
+        ],
+    );
+    let Err(refusal) = bind(&pipeline, &graph, &registry) else {
+        panic!("an absent executable declaration must not admit an authored budget");
+    };
+    assert!(
+        refusal
+            .message()
+            .contains("gmeow:budgetMaxMemoryBytes Some(0)")
+    );
+}
+
 #[test]
 fn bind_rejects_consumes_disagreement() {
     let s = diamond();
@@ -323,55 +355,6 @@ fn bind_rejects_swapped_implementations() {
             "stage a: gmeow:stageImpl \"impl:a\" names an implementation whose own id is \"b\""
         ),
         "{text}"
-    );
-}
-
-/// A stage whose edge from the source-load product permits reading the span table is a
-/// counted span reader, whether it names the table or declares the whole carrier: the
-/// scheduler strips the table only after every counted reader has run, so an uncounted
-/// whole-carrier reader would find it gone. An identity-only edge is not a reader.
-#[test]
-fn a_whole_carrier_declaration_counts_as_a_span_table_reader() {
-    use crate::reads::Read;
-
-    let counted = |reads: Read| -> bool {
-        let mut s = PipelineSpec {
-            id: "p".to_string(),
-            stages: vec![
-                spec("stage-source-load", &[]),
-                spec("consumer", &["stage-source-load"]),
-                spec("sink", &["consumer"]),
-            ],
-        };
-        s.stages[1].reads.insert(
-            "stage-source-load".to_string(),
-            std::iter::once(reads).collect(),
-        );
-        let g = s.validate().unwrap();
-        let reg = registry_for(
-            &s,
-            vec![
-                fake("stage-source-load", &[]),
-                fake("consumer", &["stage-source-load"]),
-                fake("sink", &["consumer"]),
-            ],
-        );
-        let bound = bind(&s, &g, &reg).unwrap();
-        bound
-            .iter()
-            .find(|stage| stage.id() == "consumer")
-            .unwrap()
-            .consumes_span_table()
-    };
-    let table = Read::BlobRep(crate::stages::carrier::REP_SPAN_TABLE.to_owned());
-    assert!(counted(table), "naming the table counts");
-    assert!(
-        counted(Read::Carrier),
-        "the whole carrier permits the read, so it counts"
-    );
-    assert!(
-        !counted(Read::Identity),
-        "an identity-only edge reads nothing"
     );
 }
 
@@ -679,12 +662,14 @@ gmeow:pipeline-test a gmeow:Pipeline ;
     gmeow:hasStage gmeow:stageSource , gmeow:stageReason , gmeow:stageSink .
 
 gmeow:stageSource a gmeow:PipelineStage ;
+    gmeow:stageOutputFamily gmeow:outputGenerated ;
     gmeow:hasCapability gmeow:sourceOrigin ;
     gmeow:stageStability gmeow:stabilityStablePrefix ;
     gmeow:stageCacheDisposition gmeow:cachePersistentContribution ;
     gmeow:stageImpl "source_load" .
 
 gmeow:stageReason a gmeow:PipelineStage ;
+    gmeow:stageOutputFamily gmeow:outputGenerated ;
     gmeow:stageImpl "reason" ;
     gmeow:stageStability gmeow:stabilityStablePrefix ;
     gmeow:stageCacheDisposition gmeow:cacheRecomputeAggregate ;
@@ -692,6 +677,7 @@ gmeow:stageReason a gmeow:PipelineStage ;
     gmeow:requiresResource gmeow:engineResource .
 
 gmeow:stageSink a gmeow:PipelineStage ;
+    gmeow:stageOutputFamily gmeow:outputGenerated ;
     gmeow:hasCapability gmeow:sinkCapability ;
     gmeow:stageImpl "gts_sink" ;
     gmeow:stageStability gmeow:stabilityStablePrefix ;
@@ -905,6 +891,90 @@ fn stage_cache_declarations_fail_closed() {
     assert!(
         err.to_string()
             .contains("must declare exactly one gmeow:stageStability; found 0")
+    );
+}
+
+/// Scope selection cannot guess a family from absent, malformed or conflicting RDF.
+#[test]
+fn stage_output_family_declarations_fail_closed() {
+    let declaration = "    gmeow:stageOutputFamily gmeow:outputGenerated ;\n";
+    for (replacement, expected) in [
+        ("", "found 0"),
+        (
+            "    gmeow:stageOutputFamily gmeow:unknown ;\n",
+            "unknown gmeow:stageOutputFamily",
+        ),
+        (
+            "    gmeow:stageOutputFamily \"generated\" ;\n",
+            "must name a closed-vocabulary IRI",
+        ),
+        (
+            "    gmeow:stageOutputFamily [] ;\n",
+            "must name a closed-vocabulary IRI",
+        ),
+        (
+            "    gmeow:stageOutputFamily gmeow:outputGenerated, gmeow:outputRuntimeProjection ;\n",
+            "found 2",
+        ),
+        (
+            "    gmeow:stageOutputFamily gmeow:outputGenerated, \"generated\" ;\n",
+            "found 2",
+        ),
+    ] {
+        let ttl = DAG_TTL.replacen(declaration, replacement, 1);
+        let error = PipelineSpec::from_turtle(&[&ttl])
+            .expect_err("invalid family must fail before scope selection")
+            .to_string();
+        assert!(error.contains("stageSource"), "{error}");
+        assert!(error.contains("stageOutputFamily"), "{error}");
+        assert!(error.contains(expected), "{error}");
+    }
+}
+
+/// Budget admission rejects ambiguity and out-of-range bytes before scheduling.
+#[test]
+fn stage_memory_budget_declarations_fail_closed() {
+    let prefix = r#"
+        @prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+        @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+        gmeow:stageSource gmeow:hasStageBudget gmeow:budget .
+    "#;
+    let budget = |value: &str| {
+        format!("{prefix} gmeow:budget a gmeow:StageBudget ; gmeow:budgetMaxMemoryBytes {value} .")
+    };
+    let zero = budget(r#""0"^^xsd:nonNegativeInteger"#);
+    let pipeline =
+        PipelineSpec::from_turtle(&[DAG_TTL, &zero]).expect("zero is an authored budget");
+    assert_eq!(
+        pipeline
+            .stage("stageSource")
+            .expect("source stage")
+            .memory_budget_bytes,
+        Some(0)
+    );
+    for value in [
+        "6",
+        r#""-1"^^xsd:nonNegativeInteger"#,
+        r#""18446744073709551616"^^xsd:nonNegativeInteger"#,
+        r#""1"^^xsd:nonNegativeInteger, "2"^^xsd:nonNegativeInteger"#,
+    ] {
+        let error = PipelineSpec::from_turtle(&[DAG_TTL, &budget(value)])
+            .expect_err("malformed or ambiguous budget must fail");
+        assert!(
+            error
+                .message()
+                .contains("stage stageSource gmeow:budgetMaxMemoryBytes"),
+            "{error}"
+        );
+    }
+    let duplicate = format!("{zero} gmeow:stageSource gmeow:hasStageBudget gmeow:other .");
+    let error = PipelineSpec::from_turtle(&[DAG_TTL, &duplicate])
+        .expect_err("multiple budget records must be refused");
+    assert!(
+        error
+            .message()
+            .contains("stage stageSource gmeow:hasStageBudget"),
+        "{error}"
     );
 }
 
@@ -1904,7 +1974,7 @@ fn typed_payload_changes_invalidate_selected_and_whole_action_keys() {
         let pin = bundle
             .graph_digest(
                 GRAPH,
-                &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
             )
             .unwrap();
         graph_digests.push(pin);
@@ -1918,7 +1988,7 @@ fn typed_payload_changes_invalidate_selected_and_whole_action_keys() {
                     source.map(str::to_string),
                 ))),
                 pin,
-                &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
             )
             .unwrap();
         let product = StageProduct::from_bundle("source", Arc::new(bundle))
@@ -2575,9 +2645,10 @@ impl CarrierWatch {
 
 /// A synthetic stage that emits a REAL carrier exercising all three lanes
 /// [`crate::bundle::release_carrier`] treats differently: one named graph of its own,
-/// one COMMITTED byte artifact, and one INTERNAL `pipeline/`-prefixed byte artifact.
+/// committed byte artifacts, and one internal `pipeline/`-prefixed byte artifact.
 struct CarrierStage {
     id: String,
+    cache_policy: CachePolicy,
     empty: Vec<String>,
     capabilities: Vec<String>,
     consumes: Vec<String>,
@@ -2633,7 +2704,7 @@ impl Stage for CarrierStage {
         "v1"
     }
     fn cache_policy(&self) -> CachePolicy {
-        CachePolicy::Recompute
+        self.cache_policy
     }
     fn run(&self, input: StageInput<'_>) -> Result<StageOutput, gmeow_errors::Diag> {
         // Record what is STILL RESIDENT at this stage's execution instant — the live
@@ -2724,13 +2795,27 @@ impl Stage for CarrierStage {
             .lock()
             .unwrap()
             .insert(self.id.clone(), Arc::downgrade(&dataset));
-        let artifacts = std::collections::BTreeMap::from([
+        let mut artifacts = std::collections::BTreeMap::from([
             (
                 format!("generated/retention/{}.txt", self.id),
                 self.id.clone().into_bytes(),
             ),
+            (
+                format!("generated/retention/{}.metadata", self.id),
+                format!("metadata for {}", self.id).into_bytes(),
+            ),
+            (
+                format!("generated/retention/{}.report", self.id),
+                format!("report for {}", self.id).into_bytes(),
+            ),
             (format!("pipeline/{}.nq", self.id), nq.into_bytes()),
         ]);
+        if self.id == "late" && self.consumes.iter().any(|producer| producer == "source") {
+            artifacts.insert(
+                "generated/retention/source.metadata".to_owned(),
+                b"metadata for source".to_vec(),
+            );
+        }
         Ok(StageOutput::new(
             StageProduct::from_artifacts_over(self.id.clone(), dataset, artifacts)
                 .expect("the stage carrier digests"),
@@ -2778,11 +2863,13 @@ fn retention_chain() -> PipelineSpec {
         impl_key: format!("impl:{id}"),
         consumes: consumes.iter().map(|s| s.to_string()).collect(),
         resources: Vec::new(),
+        memory_budget_bytes: None,
         stability: StageStability::StablePrefix,
         // This fixture isolates carrier lifetime. Its Rust twin intentionally
         // recomputes, so the RDF half must make the same declaration and let the
         // binding parity gate remain load-bearing.
         cache_disposition: CachePolicy::Recompute,
+        output_family: OutputFamily::Generated,
         dataflow_entities: Vec::new(),
         // Every chain stage reads the dataset of what it consumes.
         reads: {
@@ -2811,6 +2898,7 @@ fn retention_registry(spec: &PipelineSpec, watch: &Arc<CarrierWatch>) -> StageRe
             s.impl_key.clone(),
             Arc::new(CarrierStage {
                 id: s.id.clone(),
+                cache_policy: s.cache_disposition,
                 empty: Vec::new(),
                 capabilities: s.capabilities.clone(),
                 consumes: s.consumes.clone(),
@@ -2838,6 +2926,18 @@ fn run_retention_chain(
     let result = run(&graph, &bound, &mut ctx).expect("retention chain runs");
     (result, watch)
 }
+
+#[path = "scheduler.order_tests.rs"]
+mod scheduling_order;
+
+#[path = "scheduler.handle_retention_tests.rs"]
+mod handle_retention;
+
+#[path = "scheduler.blob_retention_tests.rs"]
+mod blob_retention;
+
+#[path = "scheduler.snapshot_release_tests.rs"]
+mod snapshot_release;
 
 #[test]
 fn last_consumer_level_is_total_over_consumed_stages_and_absent_for_outputs() {
@@ -2872,14 +2972,18 @@ struct ArtifactOnlyPair {
     watch: Arc<CarrierWatch>,
 }
 
-fn artifact_only_pair(internal_reads: Vec<(&'static str, &'static str)>) -> ArtifactOnlyPair {
+fn artifact_only_pair(
+    internal_reads: Vec<(&'static str, &'static str)>,
+    source_cache_policy: CachePolicy,
+) -> ArtifactOnlyPair {
     let chain = retention_chain();
-    let source = chain
+    let mut source = chain
         .stages
         .iter()
         .find(|stage| stage.id == "source")
         .unwrap()
         .clone();
+    source.cache_disposition = source_cache_policy;
     let mut late = chain
         .stages
         .iter()
@@ -2900,6 +3004,7 @@ fn artifact_only_pair(internal_reads: Vec<(&'static str, &'static str)>) -> Arti
             stage.impl_key.clone(),
             Arc::new(CarrierStage {
                 id: stage.id.clone(),
+                cache_policy: stage.cache_disposition,
                 empty: Vec::new(),
                 capabilities: stage.capabilities.clone(),
                 consumes: stage.consumes.clone(),
@@ -2928,7 +3033,7 @@ fn artifact_only_dependency_releases_at_the_producers_own_level() {
         graph,
         bound,
         watch,
-    } = artifact_only_pair(Vec::new());
+    } = artifact_only_pair(Vec::new(), CachePolicy::Recompute);
     let bound = bound.expect("artifact-only graph binds");
     let by_id: std::collections::BTreeMap<&str, &Arc<dyn Stage>> =
         bound.iter().map(|stage| (stage.id(), stage)).collect();
@@ -2956,6 +3061,65 @@ fn artifact_only_dependency_releases_at_the_producers_own_level() {
     );
 }
 
+/// Cache hydration preserves the generated inventory and pending keyed reads.
+/// Identical downstream publication remains inherited after the upstream payload expires.
+#[test]
+fn carrier_release_preserves_fanout_inventory_and_pending_reads() {
+    let ArtifactOnlyPair { graph, bound, .. } = artifact_only_pair(
+        vec![("source", "pipeline/source.nq")],
+        CachePolicy::Persistent,
+    );
+    let bound = bound.expect("the artifact-only graph binds");
+    let dir = tempfile::tempdir().expect("create isolated workspace");
+    let mut check_ctx = RunContext::open(dir.path(), 2).expect("open the shared stage cache");
+    check_ctx.carrier_retention = crate::scheduler::CarrierRetention::DropAfterLastConsumer;
+    let check = run(&graph, &bound, &mut check_ctx).expect("byte reconciliation retains the lane");
+    assert!(check.stage_timings.iter().all(|timing| !timing.cached));
+
+    let released = "generated/retention/source.metadata";
+    let pending = "generated/retention/source.txt";
+    let mut ctx = RunContext::open(dir.path(), 2).expect("reopen the shared stage cache");
+    ctx.carrier_retention = crate::scheduler::CarrierRetention::DropAfterLastConsumer;
+    ctx.fanout_paths = [released.to_owned(), pending.to_owned()].into();
+    let update = run(&graph, &bound, &mut ctx).expect("the keyed reader runs after release");
+    assert!(
+        update
+            .stage_timings
+            .iter()
+            .any(|timing| timing.stage_id == "source" && timing.cached),
+        "the producer must hydrate its output from the stage cache"
+    );
+    assert_eq!(update.released_fanout_paths, [released]);
+    assert_eq!(update.combined_digest, check.combined_digest);
+    assert_eq!(update.receipt_root, check.receipt_root);
+    let downstream_receipt = update
+        .stage_receipts
+        .iter()
+        .find(|receipt| receipt.context.stage_id == "late")
+        .expect("the downstream receipt is present");
+    assert!(
+        downstream_receipt
+            .logical_artifacts
+            .iter()
+            .all(|artifact| artifact.identity != released),
+        "an independently republished identical artifact remains inherited"
+    );
+    assert_eq!(
+        update.products["late"].artifact(released),
+        Some(b"metadata for source".as_slice())
+    );
+    assert!(check.products["source"].artifact(released).is_some());
+    assert!(update.products["source"].artifact(released).is_none());
+    assert_eq!(
+        update.products["source"].artifact(pending),
+        Some(b"source".as_slice())
+    );
+    assert_eq!(
+        update.products["source"].artifact("generated/retention/source.report"),
+        Some(b"report for source".as_slice())
+    );
+}
+
 /// An artifact-only consumer is served an internal artifact only when it declares the
 /// read. The declared bytes reach it whether the producer is whole or was released, and
 /// survive the producer's own release, under either retention policy; the undeclared
@@ -2966,8 +3130,10 @@ fn a_declared_internal_read_survives_every_release_of_its_producer() {
         crate::scheduler::CarrierRetention::DropAfterLastConsumer,
         crate::scheduler::CarrierRetention::RetainAll,
     ] {
-        let ArtifactOnlyPair { graph, bound, .. } =
-            artifact_only_pair(vec![("source", "pipeline/source.nq")]);
+        let ArtifactOnlyPair { graph, bound, .. } = artifact_only_pair(
+            vec![("source", "pipeline/source.nq")],
+            CachePolicy::Recompute,
+        );
         let bound = bound.expect("a declared internal read binds");
         let dir = tempfile::tempdir().unwrap();
         let mut ctx = RunContext::open_uncached(dir.path(), 2);
@@ -2979,6 +3145,40 @@ fn a_declared_internal_read_survives_every_release_of_its_producer() {
             assert!(source.artifact("pipeline/source.nq").is_some());
         }
     }
+}
+
+/// A skipped sink's declared internal input remains in the stage product
+/// after the scheduler releases the carrier. Its bytes and digest agree
+/// with a run that retains the entire carrier.
+#[test]
+fn a_declared_post_run_artifact_stays_borrowable_after_carrier_release() {
+    let ArtifactOnlyPair { graph, bound, .. } = artifact_only_pair(
+        vec![("source", "pipeline/source.nq")],
+        CachePolicy::Recompute,
+    );
+    let bound = bound.expect("the artifact-only graph binds");
+    let sink = bound
+        .iter()
+        .find(|stage| stage.id() == "late")
+        .expect("the graph includes its sink");
+    let skip = std::collections::BTreeSet::from(["late".to_owned()]);
+    let dir = tempfile::tempdir().expect("fixture directory");
+    let mut ctx = RunContext::open_uncached(dir.path(), 2);
+    let reference = crate::scheduler::run_without(&graph, &bound, &mut ctx, &skip)
+        .expect("retain-all control completes");
+
+    ctx.carrier_retention = crate::scheduler::CarrierRetention::DropAfterLastConsumer;
+    ctx.retain_post_run_inputs(sink.reads());
+    let released = crate::scheduler::run_without(&graph, &bound, &mut ctx, &skip)
+        .expect("the post-run input survives");
+    assert_eq!(released.combined_digest, reference.combined_digest);
+    let source = &released.products["source"];
+    assert!(source.carrier_released);
+    let expected = reference.products["source"]
+        .artifact("pipeline/source.nq")
+        .expect("the control published the selected artifact");
+    assert_eq!(source.artifact("pipeline/source.nq"), Some(expected));
+    assert!(released.retained_artifacts.is_empty());
 }
 
 /// Handing a product to an artifact-only consumer copies no byte: the consumer reads the
@@ -2996,7 +3196,10 @@ fn an_artifact_only_consumer_reads_the_producers_own_bytes() {
             graph,
             bound,
             watch,
-        } = artifact_only_pair(vec![("source", "pipeline/source.nq")]);
+        } = artifact_only_pair(
+            vec![("source", "pipeline/source.nq")],
+            CachePolicy::Recompute,
+        );
         let bound = bound.expect("a declared internal read binds");
         let dir = tempfile::tempdir().unwrap();
         let mut ctx = RunContext::open_uncached(dir.path(), 2);

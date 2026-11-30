@@ -28,8 +28,17 @@ than minimize symbol count. Where a tool's decidability ceiling or serialization
 a predecessor to drop a real distinction, `gmeow:logic` keeps the distinction and pushes the
 compromise out to the projection boundary.
 
-The foundation subsumes gUFO as a **minimum baseline**: every gUFO term has a `logic:` counterpart,
-and the `logic:` term is at least as expressive as its gUFO image. It then transcends both gUFO's
+The foundation subsumes gUFO as a **minimum baseline**: the promise is that every gUFO term has a
+`logic:` counterpart at least as expressive as its gUFO image, or an explicit native replacement that
+states what the gUFO view drops. The universal claim is that every vendored gUFO term, except the two
+decided exceptions named here, has such a counterpart. The exceptions are `gufo:inheresIn`, which has
+no generic native counterpart by design (its bearer is named by branch properties), and
+`gufo:externallyDependsOn`, which has none because the commitment relator it would relate is disjoint
+from the gUFO domain, so the gUFO view does not emit the edge. Both keep a validation-only or
+unsupported judgment in the [dependence section](#inherence-external-dependence-and-historical-dependence)
+below. The promise is measured term by term over the vendored declarations, by kind, in
+[`docs/foundational-bridging.md`](../../../../docs/foundational-bridging.md#the-gufo-floor-is-measured-over-every-vendored-term);
+the universal claim does not yet hold, and that document lists the terms that preclude it. The foundation then transcends both gUFO's
 and OWL 2's documented weaknesses — gUFO's because it is a deliberately lightweight OWL realization
 of UFO that drops modal and higher-order content, and OWL 2's because OWL trades expressivity for
 decidability by design. Decidability and tractability are therefore **projection and profile
@@ -343,6 +352,56 @@ lossy, exactly as the standpoint-modality view (below) is a projection of finer 
 This is the Ithkuil discipline applied to systems theory: the loose word "holon" is decomposed into
 the position, the path, the reduction theory, and the profile that the word silently conflates.
 
+## Inherence, external dependence and historical dependence
+
+gUFO separates three dependence relations that surface vocabularies collapse. Each has a native
+home, a signature, time and modal conditions, and an outward correspondence in
+[`grounding-bridges.ttl`](../mappings/grounding-bridges.ttl). Ontological dependence is a crisp,
+modal fact about what an individual requires in order to exist or to have come to be. It is never
+the graded joint distribution a `logic:DependencyModel` expresses, and neither entails the other.
+
+| Relation | Native home | Decision | Signature | Characteristics authored |
+|---|---|---|---|---|
+| Inherence | `gmeow:bearer` (observations) | Reused; no generic primitive | `gmeow:Quality` to `gmeow:Entity` | Functional |
+| External dependence | `gmeow:commitmentBeneficiary` (teleology) | Reused; no primitive | `gmeow:Commitment` to `gmeow:Agent` | None beyond the existing party-distinctness axiom |
+| Historical dependence | `logic:historicallyDependsOn` | New primitive | `logic:ConcreteIndividual` to `logic:ConcreteIndividual` | Transitive |
+
+**Inherence.** A persistent quality exists only in its bearer, and the bearer never changes while
+the quality exists, so the relation is functional and rigid. A generic inherence predicate is
+deliberately absent: each aspect kind names its bearer with its own branch property, and the gUFO
+view is generated from the cell. Inherence is not transitive (a bearer's bearer does not bear the
+quality). It is also irreflexive and asymmetric, which the branch property does not additionally
+carry. A dated observation, its value and the observer are all related to a quality without any of
+them becoming its bearer.
+
+**External dependence.** A commitment is a relator that mediates the committed agent, the
+beneficiaries and the goal. The committed agent is the bearer of the duty, the beneficiary is the
+external individual the duty depends on, and the founding agreement is related by `gmeow:foundedOn`
+and is neither. External dependence here is not functional (several beneficiaries), not transitive
+(a beneficiary's own duties are not this duty's dependencies), and irreflexive at the level of party
+identity through the distinctness of bearer and beneficiary. A party to the founding agreement that
+is neither bearer nor beneficiary is not depended on. `gmeow:foundedOn` keeps its agreement-specific
+range. The gUFO edge is not emitted, because the gUFO domain is disjoint from the relator type that
+a commitment has; the correspondence is judged unsupported and states that loss.
+
+**Historical dependence.** No existing term distinguishes dependence on one's history from
+provenance, derivation, temporal order or parthood, so `logic:historicallyDependsOn` is a primitive.
+It is permanent: once it holds it holds at every later time, so a membership that ended by
+resignation still depends historically on the appointment that began it. In the resignation
+example, the appointment event and its minutes are separate from the closed membership interval.
+It is transitive, not functional, and not asserted asymmetric or irreflexive, because an
+instantaneous founding event coincides with the beginning of what it founds.
+It entails no present state: no membership, no bearer and no occupied seat follows from it, and none
+follows from a provenance link to the minutes of the appointment. The present state comes from the
+interval-scoped relator.
+
+**Correspondence judgments.** The inherence cell is a broad match to the gUFO relation and is
+validation-only. The external-dependence cell is a broad match from `gmeow:commitmentBeneficiary`, a narrower native
+relation than the gUFO relation, and its gUFO downprojection is unsupported for the reason above. The historical-dependence cell is a close match
+with the transitive characteristic; its native claim is earned, and its gUFO preservation is
+validation-only. Each cell holds in the unspecified standpoint, because the
+alignment cell form carries no standpoint index.
+
 ## Factored claim modality
 
 The earlier model gave a claim a single five-valued standpoint-modality (`unequivocal`,
@@ -502,6 +561,16 @@ The discharge conditions above are alternative sufficient proofs: a certified co
 closure can discharge an obligation that syntactic analysis leaves unknown. An actual derived
 counterexample in the selected context justifies violation. A requested but unimplemented discharge
 condition remains a capability error, even when another condition is available.
+
+The public selected-source prover uses the same world-bound assessment as
+the verification gate. Its report links every admitted declaration and field
+to its original source obligation. An unread field retains its source link
+and diagnostic. An absence result requires coverage of the full selected
+theory as well as the native discharge proof. A committed
+derived witness retains its violation even if another selected obligation
+remains undecided or has malformed fields. These outcomes contribute to
+completion of the selected proof account. Refutation of the logical theory
+still requires a supported contradiction.
 
 Two standing examples:
 
@@ -720,13 +789,11 @@ fatal flaw engineered out: the precision is always *available*, but progressive 
 (the bundled standpoint-modality, the unary holon, the union "observation") are *generated from* the
 factored canon, never substituted for it.
 
-## Four-box organization (built in)
+## Graph-box organization
 
-The upper ontology is classified throughout by the **built-in graph-box roles** — the annotation
-property `gmeow:graphBoxRole`, whose four box values are `gmeow:boxTBox`, `gmeow:boxABox`,
-`gmeow:boxRBox`, and `gmeow:boxCBox`, with a fifth meta role, `gmeow:boxConfigBox`, marking the
-module's own header and configuration rather than a reasoned term. The four boxes partition the
-foundation cleanly:
+The annotation property `gmeow:graphBoxRole` describes a construct's role for
+documentation, validation diagnostics and package consumers. Its values are
+`gmeow:GraphBoxRole` resources. The standard roles include:
 
 - **TBox** — the sort and type taxonomy: `logic:Kind`, `logic:SubKind`, `logic:Phase`, `logic:Role`,
   `logic:Category`, `logic:Mixin`, `logic:RoleMixin`, `logic:PhaseMixin`, and the
@@ -736,12 +803,19 @@ foundation cleanly:
 - **RBox** — relation and property axioms: the `logic:properPartOf` characteristics (transitive,
   asymmetric, irreflexive), the profiled mereology relations, `logic:mediates`, and the rest of the
   relational discipline.
-- **CBox** — constraints and shapes, realized by the **built-in** closed-world lane: the closed-world
-  half of the scoped open/closed construct (`logic:closedUnder` / `logic:WorldBoundary`), and the
-  home of `FormalizationCandidate` constraints and `NonEntailmentObligation` checks.
+- **CBox** — statement context and assertion envelopes, including provenance,
+  confidence, standpoint, temporal scope and disclosure metadata. A shape or
+  diagnostic can carry this role when it concerns that assertion context.
+- **ConfigBox** — runtime, package, profile, solver, service and transport
+  configuration, distinct from the context of a particular assertion.
 
-Every authored term carries its graph-box role, so the partition is machine-checkable rather than
-documentary — no term is left unclassified.
+Roles are advisory, multivalued and open to future resource values. They do not
+partition the ontology or confer logical class membership, ownership, imports,
+graph routing or assertion authority. Preserve actual authored roles in consumers;
+do not infer a missing role or force a construct into exactly one box. The native
+carrier contract in [LOGIC-SEMANTICS.md](./LOGIC-SEMANTICS.md#triple-terms-reifiers-and-assertion)
+recognizes descriptive default-graph resource annotations without turning them
+into evidence or discarding their ordinary source rows.
 
 ## Scope and seams
 
@@ -753,16 +827,19 @@ realizes it* is deliberate rather than implied.
 
 - the normative design statement of the `gmeow:logic` foundation;
 - the **gUFO-floor superset vocabulary** — the `logic:` foundational sorts and relations that cover
-  every gUFO term as a minimum baseline;
+  the gUFO terms the measured floor reports as covered;
 - the **feature primitives** of the greenfield map (`logic:WorldBoundary`, `logic:closedUnder`,
   `logic:Fluent`, `logic:Builtin`, the HiLog reification vocabulary, `logic:properPartOf` and its
   characteristics, the profiled mereology and `HolonicPosition` constructs, the factored claim-modality
   axes, the proposition/token/attitude/evaluation constructs, the typed-attack argumentation
   vocabulary, and the `FormalizationCandidate` / `NonEntailmentObligation` governance constructs) —
   declarations that add no axioms to the reasoned core until they pass the formalization lifecycle;
-- the **gUFO ⊇ coverage discipline** — the standing requirement that every gUFO term have a `logic:`
-  counterpart, enforced natively by the `meta:gate-logic-gufo-superset` gate
-  (`crates/logic/tests/gufo_superset.rs`).
+- the **gUFO ⊇ coverage discipline** — the standing requirement that every vendored gUFO term is
+  measured by kind and judged on its native claim, and that every gap is listed by family in the coverage
+  test. The
+  `meta:gate-logic-gufo-superset` gate pins the measured judgments
+  (`crates/pipeline/src/stages/conformance/corpus_tests/gufo_superset.rs`); a class-only count is not
+  evidence for the properties.
 
 **Realized in the engine and the rest of the set:**
 
@@ -857,8 +934,14 @@ are unaffected.
 
 Cross-world rigidity — the world-spanning universal quantifier that no ordinary in-world Datalog rule
 expresses — is evaluated as a bounded closure pass over the finite materialized world set, emitting
-`logic:rigidityViolation` quads in the world where rigidity persistence fails. The pass fires when at
-least two worlds are materialized.
+`logic:rigidityViolation` quads in the world where rigidity persistence fails. Materialized worlds
+alone never fire it: the pass judges a world only when typed accessibility records admit it from
+the typing world (a direct epistemic record, or a chain of temporal succession records, each
+asserted in the graph of its own subject), the individual still exists there, and the world
+carries admissible evidence of the loss — an explicit `logic:notInstanceOf` assertion or a closed-world closure of the individual's type
+statements that the world's reasoning contract declares. The same evidence is the only thing that
+discharges an anti-rigidity witness. The full contract is
+[LOGIC-SEMANTICS.md](LOGIC-SEMANTICS.md#admissible-evidence-for-a-cross-world-judgment).
 
 Anti-rigidity's witness obligation — a world of existence where the instance lacks the type — belongs
 to counterfactual construction in Stratum C; the `"anti_rigidity_policy"` profile field governs the

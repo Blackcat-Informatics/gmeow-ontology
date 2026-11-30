@@ -69,7 +69,7 @@ pub(crate) mod list_corpus;
 mod native_carrier;
 mod projection_fixtures;
 mod roundtrip;
-mod validation_fixtures;
+pub(crate) mod validation_fixtures;
 mod vocabulary_fixtures;
 
 /// The grounding vocabulary document within the complete admitted source catalog.
@@ -504,7 +504,13 @@ impl Stage for CompileLogicStage {
     }
     /// Require producer-owned diagnostics shape-migration parity in validation fixtures.
     fn impl_version(&self) -> &str {
-        "compile-logic.v49-owl-datatype-definitions"
+        static VERSION: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+        VERSION.get_or_init(|| {
+            format!(
+                "compile-logic.v50-prepared-native-canon.{}",
+                gmeow_logic::reason::native_contract_hash()
+            )
+        })
     }
     fn input_files(&self, root: &Path) -> Result<Vec<PathBuf>, gmeow_errors::Diag> {
         // Explicit OPT, worked-example and counterexample selections are direct inputs.
@@ -743,13 +749,25 @@ impl Stage for CompileLogicStage {
         arts.report_header.claimed_uplift_count = 0;
 
         let mut artifacts: BTreeMap<String, Vec<u8>> = BTreeMap::new();
-        // Use the original compiled catalog, not the OPT/example-augmented
-        // projection program. Retain refusals as evidence, not a weaker theory.
-        artifacts.insert(
-            gmeow_logic_compile::tptp::CANON_ADMISSION_CHANNEL.into(),
-            gmeow_logic_compile::tptp::CanonAdmissionPublication::from_compiled_source(&theory)
-                .to_bytes()?,
-        );
+        // Both publications borrow the original catalog, not the projection
+        // program. Release temporary native lowering before encoding the report.
+        {
+            use gmeow_logic::reason::prepared_canon;
+            use gmeow_logic_compile::frontend::SourceSelection;
+            use gmeow_logic_compile::source_inventory::SourceInventory;
+            use gmeow_logic_compile::tptp;
+
+            let inventory =
+                SourceInventory::new(&theory, SourceSelection::all_classical_roots(&theory));
+            let native = prepared_canon::PreparedCanonProof::encode(
+                &inventory,
+                gmeow_gts_profile::archive::MAX_PREPARED_CANON_BYTES,
+            )?;
+            let classical = tptp::CanonAdmissionPublication::from_complete_inventory(&inventory);
+            drop(inventory);
+            artifacts.insert(prepared_canon::CHANNEL.into(), native);
+            artifacts.insert(tptp::CANON_ADMISSION_CHANNEL.into(), classical.to_bytes()?);
+        }
         artifacts.insert(
             CORRESPONDENCE_PLANS_PATH.into(),
             physical_plans.report_json(),
@@ -1050,14 +1068,14 @@ fn build_logic_bundle(
     )?;
     let pinned = bundle.graph_digest(
         GRAPH_LOGIC,
-        &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+        &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
     )?;
     bundle
         .pin_handle(
             GRAPH_LOGIC,
             PipelineHandle::CompiledLogic(Arc::new(publication)),
             pinned,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .map_err(|e| stage_err(format!("pin Logic handle to <{GRAPH_LOGIC}>: {e}")))?;
     // The REAL typed RelationalCore handle (C8): the typed dialect, pinned to its
@@ -1065,14 +1083,14 @@ fn build_logic_bundle(
     // mismatch, so a handle that disagrees with its backing graph can never attach.
     let pinned_rc = bundle.graph_digest(
         GRAPH_RELATIONAL_CORE,
-        &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+        &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
     )?;
     bundle
         .pin_handle(
             GRAPH_RELATIONAL_CORE,
             PipelineHandle::RelationalCore(Arc::new(relational_core)),
             pinned_rc,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .map_err(|e| {
             stage_err(format!(
@@ -1084,14 +1102,14 @@ fn build_logic_bundle(
     // a digest mismatch, so a handle that disagrees with its backing graph can never attach.
     let pinned_corr = bundle.graph_digest(
         GRAPH_CORRESPONDENCE,
-        &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+        &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
     )?;
     bundle
         .pin_handle(
             GRAPH_CORRESPONDENCE,
             PipelineHandle::Correspondence(Arc::new(correspondence)),
             pinned_corr,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .map_err(|e| {
             stage_err(format!(

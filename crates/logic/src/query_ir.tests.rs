@@ -595,3 +595,46 @@ fn answer_set_canonicalize_sorts_bindings() {
     assert_eq!(ans.bindings[1]["Y"], "<https://example.org/b>");
     assert_eq!(ans.bindings[2]["Y"], "<https://example.org/c>");
 }
+
+/// INVARIANT: `probability_model_artifact(...)` is the one explicit selection of a
+/// model artifact. It names an IRI and at least one ground queried fact, and it is the
+/// sole declaration of the distribution: no second model, inline marginal or inline
+/// joint row can accompany it.
+#[test]
+fn probability_model_artifact_selection_is_exclusive_and_names_its_variables() {
+    let prefix = ":- prefix(ex, 'https://ex/').\n";
+    let goal = "?- ex:p(ex:s, X).\n";
+    let selection = ":- probability_model_artifact(ex:m, ex:a(ex:s, ex:o), ex:b(ex:s, ex:o)).\n";
+
+    let program = parse_query_program(&format!("{prefix}{selection}{goal}")).expect("parses");
+    let Some(QProbModel::Artifact(selected)) = program.prob_model else {
+        panic!("the selection is retained in the program");
+    };
+    assert_eq!(selected.artifact, "https://ex/m");
+    assert_eq!(selected.variables.len(), 2);
+
+    for refused in [
+        // No queried variable to cover.
+        ":- probability_model_artifact(ex:m).\n",
+        // A variable that is not ground.
+        ":- probability_model_artifact(ex:m, ex:a(ex:s, X)).\n",
+        // The artifact is not an IRI.
+        ":- probability_model_artifact(\"m\", ex:a(ex:s, ex:o)).\n",
+    ] {
+        assert!(
+            parse_query_program(&format!("{prefix}{refused}{goal}")).is_err(),
+            "{refused}"
+        );
+    }
+    for beside in [
+        ":- probability(ex:a(ex:s, ex:o), 0.5).\n",
+        ":- joint(1.0, ex:a(ex:s, ex:o)).\n",
+        ":- probability_model(full_independence).\n",
+        ":- probability_model_artifact(ex:n, ex:a(ex:s, ex:o)).\n",
+    ] {
+        assert!(
+            parse_query_program(&format!("{prefix}{selection}{beside}{goal}")).is_err(),
+            "{beside}"
+        );
+    }
+}

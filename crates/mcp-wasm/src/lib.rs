@@ -72,6 +72,9 @@ use std::cell::RefCell;
 use gmeow_mcp::{McpServer, SegmentSet};
 use wasm_bindgen::prelude::*;
 
+#[cfg(target_arch = "wasm32")]
+::gmeow_browser_host::install_sparql_host_on_start!();
+
 /// Route a Rust panic's MESSAGE to the host before the trap reaches it.
 ///
 /// Without this a panic in the engine reaches JavaScript as a bare
@@ -209,6 +212,15 @@ pub fn mcp(request_json: &str) -> Result<String, JsError> {
             "no gmeow.gts snapshot loaded — call init(snapshotBytes) before mcp(frame)",
         )),
     })
+}
+
+/// Authenticate a complete result before exposing facets to a browser client.
+///
+/// # Errors
+/// Throws when any required native receipt, closure or transport is invalid.
+#[wasm_bindgen]
+pub fn admit_artifact(bytes: &[u8]) -> Result<String, JsError> {
+    gmeow_mcp::admit_reasoning_response(bytes).map_err(|error| transport_error(error.message()))
 }
 
 #[cfg(all(test, not(target_arch = "wasm32")))]

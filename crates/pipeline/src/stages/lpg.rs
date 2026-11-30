@@ -16,9 +16,10 @@
 //! purrdf's `project_lpg` is a generic `DatasetView → LPG` mapper with no notion
 //! of "business layer" vs. "ontology machinery" — it walks every quad the view
 //! exposes. The full carrier snapshot (`crate::stages::carrier::snapshot_dataset`)
-//! is the WHOLE composed `gmeow.gts` dataset: ~2.3M quads across 111 named
-//! graphs (ontology axioms, reasoning closure, EDOAL correspondence tables,
-//! diagnostics, provenance, math producers, …). Projecting that unscoped
+//! is the WHOLE composed `gmeow.gts` dataset: millions of quads across
+//! many named graphs (ontology axioms, reasoning closure, EDOAL correspondence
+//! tables, diagnostics, provenance, math producers, …); the snapshot stage logs
+//! the exact per-graph rows as `carrier graph rows` events. Projecting that unscoped
 //! balloons `generated/lpg/` from ~276 KB to multiple GIGABYTES and the stage
 //! from milliseconds to many minutes — measured directly: the generic CSV
 //! package alone was 1.73 GB (901 MB `nodes.csv` + 830 MB `edges.csv`) for
@@ -99,18 +100,13 @@ fn lpg_config() -> Result<LpgConfig, gmeow_errors::Diag> {
 /// ledgers largely duplicate one another; grouping by `(code, note)` across all
 /// four collapses that duplication into one entry per distinct loss reason.
 fn report_lpg_losses(ledgers: &[&purrdf::LossLedger]) {
-    let mut grouped: BTreeMap<(&str, &str), Vec<&str>> = BTreeMap::new();
+    let mut grouped: BTreeMap<(&str, &str), Vec<&purrdf::loss::LossSubject>> = BTreeMap::new();
     for ledger in ledgers {
         for loss in ledger.entries() {
-            let subject = loss
-                .location
-                .as_deref()
-                .and_then(|location| location.subject.as_deref())
-                .unwrap_or("<unlocated>");
             grouped
                 .entry((loss.code.as_ref(), loss.note.as_ref()))
                 .or_default()
-                .push(subject);
+                .push(&loss.subject);
         }
     }
     for ((construct, reason), mut subjects) in grouped {
@@ -119,7 +115,7 @@ fn report_lpg_losses(ledgers: &[&purrdf::LossLedger]) {
         let examples = subjects
             .iter()
             .take(5)
-            .copied()
+            .map(|subject| subject.text().unwrap_or_else(|| "<unlocated>".to_owned()))
             .collect::<Vec<_>>()
             .join(", ");
         let suffix = if subjects.len() > 5 {

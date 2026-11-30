@@ -327,13 +327,6 @@
   {
    "kind": "body",
    "members": [
-    "gmeow_docs::fixture::action_store",
-    "gmeow_docs_model::fixture::action_store"
-   ]
-  },
-  {
-   "kind": "body",
-   "members": [
     "gmeow_docs::fixture::render_cache_path",
     "gmeow_docs_model::fixture::cache_path_for_context"
    ]
@@ -379,27 +372,6 @@
    "members": [
     "gmeow_docs::render::precompute_alignment_facets",
     "gmeow_docs_model::slug::precompute_alignment_facets"
-   ]
-  },
-  {
-   "kind": "body",
-   "members": [
-    "gmeow_docs::render::provenance_chain",
-    "gmeow_docs_model::slug::provenance_chain"
-   ]
-  },
-  {
-   "kind": "body",
-   "members": [
-    "gmeow_docs::render::pydantic_class_name",
-    "gmeow_docs_model::slug::pydantic_class_name"
-   ]
-  },
-  {
-   "kind": "body",
-   "members": [
-    "gmeow_docs::render::pydantic_module_slug",
-    "gmeow_docs_model::slug::pydantic_module_slug"
    ]
   },
   {
@@ -742,13 +714,6 @@
   {
    "kind": "body",
    "members": [
-    "gmeow_logic::reason::refute::counting::reads",
-    "gmeow_logic::reason::refute::datatype::reads"
-   ]
-  },
-  {
-   "kind": "body",
-   "members": [
     "gmeow_logic::result::CompletenessStatus::from_local",
     "gmeow_logic::result::CompletenessStatus::from_wire"
    ]
@@ -923,13 +888,6 @@
    "members": [
     "gmeow_logic_compile::cgif::writer::var_token",
     "gmeow_logic_compile::clif::writer::var_token"
-   ]
-  },
-  {
-   "kind": "body",
-   "members": [
-    "gmeow_logic_compile::frontend::source_admission::digest_bytes",
-    "gmeow_logic_compile::tptp::writer::digest_bytes"
    ]
   },
   {
@@ -1576,7 +1534,6 @@
    "members": [
     "gmeow_validate::test_crate::conformance_suite::conformance_places::superseded_capacity_suppressed",
     "gmeow_validate::test_crate::conformance_suite::conformance_places::superseded_coordinate_observation_suppressed",
-    "gmeow_validate::test_crate::conformance_suite::conformance_places::superseded_historical_name_suppressed",
     "gmeow_validate::test_crate::conformance_suite::conformance_places::superseded_network_address_suppressed"
    ]
   },
@@ -1772,14 +1729,6 @@
   {
    "kind": "shim",
    "members": [
-    "gmeow_dev_cli::dev_sync::sha256",
-    "gmeow_logic::conjecture_eval::sha256_hex",
-    "gmeow_mcp::sha256_hex"
-   ]
-  },
-  {
-   "kind": "shim",
-   "members": [
     "gmeow_dev_cli::test_crate::loss_bearing_domain::read",
     "gmeow_dev_cli::test_crate::npm_packaging_contract::read"
    ]
@@ -1889,13 +1838,6 @@
     "gmeow_docs_model::describe::short",
     "gmeow_docs_model::gmn1_primer::curie",
     "gmeow_logic_compile::projections::correspondence_soundness::shorten_iri"
-   ]
-  },
-  {
-   "kind": "shim",
-   "members": [
-    "gmeow_docs_model::fixture::ModelCacheError::from",
-    "gmeow_pipeline::cache::FixtureCoordinateError::from"
    ]
   },
   {
@@ -2075,6 +2017,13 @@
     "gmeow_logic::reason::dl::invalid",
     "gmeow_logic::reason::refute::native::invalid",
     "gmeow_logic::seam::source_error"
+   ]
+  },
+  {
+   "kind": "shim",
+   "members": [
+    "gmeow_logic::conjecture_eval::sha256_hex",
+    "gmeow_mcp::libraries::sha256_hex"
    ]
   },
   {
@@ -2349,8 +2298,7 @@
    "members": [
     "gmeow_mcp::example_crate::refresh_witness_describe::explorer_describe::fail",
     "gmeow_mcp::example_crate::refresh_witness_describe::fail",
-    "gmeow_mcp_wasm::example_crate::refresh_witness_mcp::fail",
-    "gmeow_reason_wasm::example_crate::refresh_witness_reason::conjecture_witness::fail"
+    "gmeow_mcp_wasm::example_crate::refresh_witness_mcp::fail"
    ]
   },
   {
@@ -2710,17 +2658,17 @@
   "cli-shared-stdin": 1,
   "counting-allocator": 2,
   "escape-decode": 8,
-  "fixed-hasher-everywhere": 701,
+  "fixed-hasher-everywhere": 680,
   "fnv1a64": 5,
   "frame-le": 52,
-  "grammar-ws": 14,
+  "grammar-ws": 13,
   "hash-domain": 45,
   "hex": 1,
   "json-pointer": 2,
   "literal-and-iri-escape": 13,
   "media-type-by-extension": 3,
   "percent-encoding": 2,
-  "rdf-collection": 19,
+  "rdf-collection": 18,
   "reifier-rows": 2,
   "term-nesting-depth": 1,
   "term-syntax": 1,

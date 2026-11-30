@@ -48,10 +48,13 @@ pub mod canon_profile;
 pub mod const_str;
 pub mod error;
 mod ingestion_receipt;
+pub mod transport;
 pub use ingestion_receipt::{
     GmeowGtsReceipt, GmeowGtsSourceReceipt, ingestion_receipt, ingestion_receipt_path,
     read_ingestion_receipt, write_ingestion_receipt,
 };
+
+use std::borrow::Cow;
 
 use purrdf::gts::model::{Quad, Term};
 use purrdf::gts::wire::{SELF_DESCRIBE_TAG, iter_items, map_get, unwrap_header};
@@ -66,6 +69,8 @@ pub const GMEOW_GTS_FRAME_TRANSFORM: &str = "zstd-rsyncable";
 
 /// Required zstd compression level on every payload-bearing GMEOW GTS frame.
 pub const GMEOW_GTS_ZSTD_LEVEL: i32 = 12;
+/// The registered media type of a complete native GTS CBOR sequence.
+pub const GMEOW_GTS_MEDIA_TYPE: &str = "application/vnd.blackcat.gts+cbor-seq";
 
 // `emit_gts` applies its public dist-profile level to every blob and snapshot
 // frame.  Turn an upstream default drift into a compile failure rather than a
@@ -337,6 +342,29 @@ fn ingestion_error(cause: GtsIngestError) -> gmeow_errors::Diag {
     gmeow_errors::Diag::of_kind(error::SnapshotAdmission { cause })
 }
 
+/// One decoded blob for the snapshot emitter.
+///
+/// Prebuilt payloads can be borrowed from their producers through sorting and
+/// hashing. The native writer takes ownership of only the frame it is writing.
+pub struct GmeowGtsBlob<'a> {
+    /// Decoded payload bytes.
+    pub data: Cow<'a, [u8]>,
+    /// Declared media type.
+    pub media_type: String,
+    /// Declared representation.
+    pub rep: String,
+}
+
+impl From<BlobRow> for GmeowGtsBlob<'_> {
+    fn from(row: BlobRow) -> Self {
+        Self {
+            data: Cow::Owned(row.data),
+            media_type: row.media_type,
+            rep: row.rep,
+        }
+    }
+}
+
 /// Consume an admitted snapshot and publish it through the sole GMEOW emitter.
 ///
 /// Native view ingestion checks completion before and after draining rows. Its
@@ -344,9 +372,10 @@ fn ingestion_error(cause: GtsIngestError) -> gmeow_errors::Diag {
 /// accepted prefix is never published after a selected input failed. The exact
 /// ingestion receipt is returned beside the bytes.
 ///
-/// The builder's canonical tables are released before the writer encodes and
-/// compresses the owned payload. The explicit transform makes a second payload
-/// serialization for size-dependent codec selection unnecessary.
+/// The writer emits the blob frames before materializing the owned snapshot
+/// payload. The builder's canonical tables are released before the writer
+/// encodes and compresses that payload. The explicit transform makes a second
+/// payload serialization for size-dependent codec selection unnecessary.
 ///
 /// # Errors
 /// Refuses a poisoned builder, a medium outside the mandatory level-12 profile,
@@ -354,8 +383,8 @@ fn ingestion_error(cause: GtsIngestError) -> gmeow_errors::Diag {
 /// selected by one complete [`GmeowGtsSigning`] value.
 pub fn emit_gmeow_gts(
     builder: SnapshotBuilder,
-    archive_blobs: Vec<BlobRow>,
-    report_blobs: Vec<BlobRow>,
+    archive_blobs: Vec<GmeowGtsBlob<'_>>,
+    report_blobs: Vec<GmeowGtsBlob<'_>>,
     signing: Option<GmeowGtsSigning>,
     medium: &MediumPlan,
 ) -> gmeow_errors::Result<GmeowGtsEmission> {
@@ -369,12 +398,18 @@ pub fn emit_gmeow_gts(
         )));
     }
     let ingestion = builder.ingest_totals();
-    let payload = builder.snapshot_payload();
-    // The payload owns all of its wire terms/rows. Releasing the interning tables
-    // before encoding keeps them out of the writer's canonical/compression peak.
-    drop(builder);
-    let bytes =
-        emit_snapshot_payload_with_medium(payload, archive_blobs, report_blobs, signing, medium)?;
+    let build_payload = move || {
+        let payload = builder.snapshot_payload();
+        drop(builder);
+        payload
+    };
+    let bytes = emit_snapshot_payload_with_medium(
+        build_payload,
+        archive_blobs,
+        report_blobs,
+        signing,
+        medium,
+    )?;
     Ok(GmeowGtsEmission {
         bytes,
         ingestion,
@@ -401,9 +436,9 @@ fn selected_dictionary<'a>(
 }
 
 fn emit_snapshot_payload_with_medium(
-    payload: Value,
-    archive_blobs: Vec<BlobRow>,
-    report_blobs: Vec<BlobRow>,
+    build_payload: impl FnOnce() -> Value,
+    archive_blobs: Vec<GmeowGtsBlob<'_>>,
+    report_blobs: Vec<GmeowGtsBlob<'_>>,
     signing: Option<GmeowGtsSigning>,
     medium: &MediumPlan,
 ) -> gmeow_errors::Result<Vec<u8>> {
@@ -447,21 +482,26 @@ fn emit_snapshot_payload_with_medium(
     let mut blobs = archive_blobs;
     blobs.extend(report_blobs);
     blobs.sort_by(|a, b| a.rep.cmp(&b.rep).then_with(|| a.data.cmp(&b.data)));
-    for blob in blobs {
-        let dictionary = selected_dictionary(medium, &FrameSlot::Blob(blob.rep.clone()))?;
+    for GmeowGtsBlob {
+        data,
+        media_type,
+        rep,
+    } in blobs
+    {
+        let dictionary = selected_dictionary(medium, &FrameSlot::Blob(rep.clone()))?;
         let public = Value::Map(vec![
             (
                 "digest".into(),
-                Value::Text(purrdf::gts::writer::digest_string(&blob.data)),
+                Value::Text(purrdf::gts::writer::digest_string(&data)),
             ),
-            ("mt".into(), Value::Text(blob.media_type.clone())),
-            ("rep".into(), Value::Text(blob.rep.clone())),
+            ("mt".into(), Value::Text(media_type)),
+            ("rep".into(), Value::Text(rep)),
         ]);
         writer
             .add_frame_with_options(
                 "blob",
                 FrameOptions {
-                    raw: Some(blob.data),
+                    raw: Some(data.into_owned()),
                     transform: vec![GMEOW_GTS_FRAME_TRANSFORM.to_string()],
                     pub_meta: Some(public),
                     zstd_level: medium.zstd_level,
@@ -473,6 +513,7 @@ fn emit_snapshot_payload_with_medium(
     }
 
     let dictionary = selected_dictionary(medium, &FrameSlot::Snapshot)?;
+    let payload = build_payload();
     writer
         .add_frame_with_options(
             "snapshot",
@@ -664,6 +705,33 @@ impl GmeowGtsWriter {
             rows.push(Value::Array(row));
         }
         self.add_mandated_frame("quads", Value::Array(rows))
+    }
+
+    /// Append complete inline bytes through the native blob writer, with the
+    /// selected store dictionary and mandatory compression profile.
+    ///
+    /// # Errors
+    /// Refuses unavailable dictionaries or native payload encoding failures.
+    pub fn add_blob(
+        &mut self,
+        bytes: Vec<u8>,
+        media_type: &str,
+        representation: &str,
+    ) -> gmeow_errors::Result<Vec<u8>> {
+        self.inner
+            .add_blob_transformed(
+                bytes,
+                Some(media_type),
+                Some(representation),
+                &[GMEOW_GTS_FRAME_TRANSFORM.to_owned()],
+                self.dict.as_deref(),
+            )
+            .map_err(|error| {
+                gmeow_errors::Diag::of_kind(error::Transport::caused_by(
+                    "encode required inline blob".to_owned(),
+                    error,
+                ))
+            })
     }
 
     /// How many term rows this writer's segment already carried before it was

@@ -99,12 +99,89 @@ Identity labels never count as residue. Program-level unowned `lossyDrop` declar
 are unsupported and rejected; each actual distinction must name its correspondence.
 These declarations are evidence disclosures, not discharged laws or fusion certificates.
 
+### Catalogue admission and law execution
+
+The selected native `gmeow prove` operation accounts a successfully compiled
+correspondence through the named `MetatheoryDeclaration` catalogue route. It
+lists the actual owner and its exact consumed record statements. This accounts
+the declaration; it does not execute the correspondence, its laws or its legs.
+Claimed discharge verdicts remain declarations, not proof evidence for the
+surrounding object theory.
+
+The existing correspondence reader issues record support only after the whole
+owner compiles successfully. Support retains original graph placement and every
+physical statement or annotation carrier of a consumed RDF value. It includes
+the fields actually read from law and caveat records and from owned recovery
+Formula and Term syntax. Formula memo hits retain the same source reads through
+shared traces; neither reconstruction reuse nor a serialized observation grants
+ownership. The versioned compiler trace, source inventory, selected masks and
+native admission consume that one authority.
+
+Catalogue statements remain included source obligations while being absent from
+both native object premises and the selected raw OWL view. A record statement
+cannot authorize a deduplicated atomic Formula that the object profile does not
+account for. Independent Formula and reification contributors retain their own
+admission. Pure statement-backed axioms do not acquire a duplicate inventory row.
+
+The module resolver owns the exact physical `logic:inModule` rows consumed by
+each active syntax owner's validated coordinate. These rows retain their owner's
+inclusion, exclusion and diagnostic boundaries. They remain report obligations
+outside native object premises and direct Statement axiom contributors;
+independent Formula and reification contributors keep their own admission. The
+correspondence reader does not claim these selection records as catalogue fields.
+
+Ownership is exact, never subject-wide. An unrelated domain type, object fact or
+unread field on a correspondence, law, caveat or term node remains an ordinary
+obligation. Unsupported fields still block completion. Shared syntax retains its
+actual selected owners, including a rule that shares a carrier with an excluded
+correspondence. Malformed owners publish no accepted partial support; excluded
+modules, untranslated contexts and unsupported owner families retain their named
+boundaries. This catalogue route does not enlarge the FOF admission contract.
+
+`logic:hasLens` remains reserved correspondence syntax when its owner is rejected
+or absent. Its field follows only the correspondence owner; an unrelated role on
+the same node cannot authorize it. Rejected and orphan links retain their source
+boundaries outside native and OWL object premises. Independent assertions through
+reification retain their own admission.
+
+`logic:hasLens` is optional. When present it has exactly one distinct absolute
+IRI value with an actual default-graph `logic:Lens` declaration. The typed IR,
+content identity and faithful transport retain that reference; canonical
+correspondence projection includes its required Lens declaration. Authored-source
+record support owns only the link, leaving the target's declaration, fields and
+any standalone `TransactionProgram` as independent obligations. No link resolves
+an executable leg or discharges a lens law. A present witness-retention flag is
+an untagged `xsd:boolean` literal; Boolean-looking text of another datatype is
+malformed, not a default value.
+
 ### The relation lattice
 
 The correspondence's relation is a typed `logic:CorrespondenceRelation` on an ordered lattice, not a
 free string: `equiv` ⊐ {`subsumes`, `subsumedBy`} ⊐ `overlaps` ⊐ `relatedMatch`, with `disjoint` as
-the negative pole. The lattice lets the compiler **derive** the SSSOM predicate, the EDOAL relation
-symbol, and the OWL-alignment-axiom strength from one authored relation, so the artifacts cannot drift.
+the negative pole. The lattice supplies typed relation strength for projection overclaim checks;
+each lowering retains its documented preservation limits.
+
+Directional predicates describe the object relative to the subject. The
+[SKOS Reference, sections 8 and 10](https://www.w3.org/TR/skos-reference/)
+defines `broadMatch` as a specialization of `broader` and `narrowMatch` as a
+specialization of `narrower`. With the source in subject position, the directions are:
+
+| Canonical relation | Inclusion | Directional SKOS row | Corresponding class edge | EDOAL |
+| --- | --- | --- | --- | --- |
+| `SubsumedBy` | source ⊆ view | source `skos:broadMatch` view | source `subClassOf` view | `<=` |
+| `Subsumes` | source ⊇ view | source `skos:narrowMatch` view | view `subClassOf` source | `>=` |
+
+These inclusions are non-strict: selecting one direction does not assert the
+converse or require that the extensions differ. RDFS subclass and subproperty
+statements likewise place the narrower term in subject position.
+
+This table states semantic direction, not an unconditional export guarantee. The
+canonical correspondence graph retains `Subsumes` or `SubsumedBy`; its conservative
+positive-match projection emits `skos:relatedMatch` for either. The SSSOM lowering
+retains an admitted native cell's original predicate and endpoints, while EDOAL
+profile bindings retain their declared `<=` or `>=` direction. A native alignment
+cell acquires no executable get/put legs, mnemomorphic claim or discharged law from
+its directional predicate. The law-spine and its evidence obligations remain separate.
 
 ### Frontend versus canonical form
 
@@ -423,7 +500,7 @@ integer, decimal, float and double values within the native datatype's supported
 precision; confidence, evidence strength and probability additionally require
 `[0, 1]`. Unsupported precision, a nonnumeric datatype or a conflicting scalar
 fails admission. Range validation uses the declared numeric value, without first
-rounding an exact decimal through binary64. SSSOM and EDOAL's binary64 measures
+rounding an exact decimal through `binary64`. SSSOM and EDOAL's `binary64` measures
 are explicit lossy export boundaries whose loss records name the dropped RDF
 identity; those export values never become canonical input coordinates.
 
