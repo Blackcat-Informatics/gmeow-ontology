@@ -19870,3 +19870,671 @@ msgstr "cycle de"
 msgctxt "https://blackcatinformatics.ca/math/boundaryOf|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "boundary of"
 msgstr "bord de"
+
+msgctxt "https://blackcatinformatics.ca/math/coboundaryOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "coboundary of"
+msgstr "coborde de"
+
+msgctxt "https://blackcatinformatics.ca/math/homologyCycles|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "homology cycles"
+msgstr "cycles d’homologie"
+
+msgctxt "https://blackcatinformatics.ca/math/homologyBoundaries|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "homology boundaries"
+msgstr "bords d’homologie"
+
+msgctxt "https://blackcatinformatics.ca/math/coboundaryAdjoint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "coboundary adjoint"
+msgstr "adjoint du cobord"
+
+msgctxt "https://blackcatinformatics.ca/math/adjointIncidence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "adjoint incidence"
+msgstr "incidence adjointe"
+
+msgctxt "https://blackcatinformatics.ca/math/recoversHomology|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "recovers homology"
+msgstr "retrouve l’homologie"
+
+msgctxt "https://blackcatinformatics.ca/math/ConstantSheaf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Constant Sheaf"
+msgstr "Faisceau constant"
+
+msgctxt "https://blackcatinformatics.ca/math/chainBoundaryRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "chainBoundary(K,∂) ⟺ ∂ is the boundary operator of chain complex K"
+msgstr "chainBoundary(K,∂) ⟺ ∂ est l’opérateur de bord du complexe de chaînes K"
+
+msgctxt "https://blackcatinformatics.ca/math/incidentToRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "incidentTo(c,f) ⟺ f is a codimension-1 face of c"
+msgstr "incidentTo(c,f) ⟺ f est une face de codimension 1 de c"
+
+msgctxt "https://blackcatinformatics.ca/math/cofaceRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "coface(f,c) ⟺ c is a cell whose codimension-1 face is f"
+msgstr "coface(f,c) ⟺ c est une cellule dont une face de codimension 1 est f"
+
+msgctxt "https://blackcatinformatics.ca/math/cancellingPairRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "cancellingPair(b,b′) ⟺ the two intermediate faces of a codim-2 diamond cancel"
+msgstr "cancellingPair(b,b′) ⟺ les deux faces intermédiaires d’un diamant de codimension 2 s’annulent"
+
+msgctxt "https://blackcatinformatics.ca/math/coCancellingPairRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "coCancellingPair(b,b′) ⟺ the two intermediate cofaces of a codim-2 co-diamond cancel"
+msgstr "coCancellingPair(b,b′) ⟺ les deux cofaces intermédiaires d’un co-diamant de codimension 2 s’annulent"
+
+msgctxt "https://blackcatinformatics.ca/math/oppositeIncidenceProductRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "oppositeProduct(b,b′) ⟺ the sign products [c:b][b:a] and [c:b′][b′:a] are opposite"
+msgstr "oppositeProduct(b,b′) ⟺ les produits de signes [c:b][b:a] et [c:b′][b′:a] sont opposés"
+
+msgctxt "https://blackcatinformatics.ca/math/adjointIncidenceRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "adjointIncidence(i,j) ⟺ j is the transpose entry of boundary incidence i"
+msgstr "adjointIncidence(i,j) ⟺ j est l’entrée transposée de l’incidence de bord i"
+
+msgctxt "https://blackcatinformatics.ca/math/incidenceSignRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "incidenceSign(i,s) ⟺ the incidence i carries the ±1 sign s"
+msgstr "incidenceSign(i,s) ⟺ l’incidence i porte le signe ±1 s"
+
+msgctxt "https://blackcatinformatics.ca/math/homologousRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "homologous(z1,z2) ⟺ z1 − z2 is a boundary"
+msgstr "homologous(z1,z2) ⟺ z1 − z2 est un bord"
+
+msgctxt "https://blackcatinformatics.ca/math/chainDifferenceRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "difference(z1,z2,d) ⟺ d = z1 − z2 in the chain group"
+msgstr "difference(z1,z2,d) ⟺ d = z1 − z2 dans le groupe de chaînes"
+
+msgctxt "https://blackcatinformatics.ca/math/isBoundaryRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "isBoundary(d) ⟺ d is a boundary (d ∈ im ∂)"
+msgstr "isBoundary(d) ⟺ d est un bord (d ∈ im ∂)"
+
+msgctxt "https://blackcatinformatics.ca/math/boundarySquareZeroLaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "boundary square zero: the two intermediate faces of a codim-2 diamond cancel (∂∘∂ = 0)"
+msgstr "carré nul du bord : les deux faces intermédiaires d’un diamant de codimension 2 s’annulent (∂∘∂ = 0)"
+
+msgctxt "https://blackcatinformatics.ca/math/cellBoundarySumBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "universal ∂∘∂ = 0 (Σ_b [c:b][b:a] = 0 over ALL complexes): an honest recorded higher-order boundary"
+msgstr "∂∘∂ = 0 universel (Σ_b [c:b][b:a] = 0 sur TOUS les complexes) : une frontière d’ordre supérieur enregistrée fidèlement"
+
+msgctxt "https://blackcatinformatics.ca/math/coboundarySquareZeroLaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "coboundary square zero: the two intermediate cofaces of a co-diamond cancel (δ∘δ = 0)"
+msgstr "carré nul du cobord : les deux cofaces intermédiaires d’un co-diamant s’annulent (δ∘δ = 0)"
+
+msgctxt "https://blackcatinformatics.ca/math/boundaryCoboundaryAdjunctionLaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "adjunction: the coboundary is the transpose of the boundary (δ = ∂*)"
+msgstr "adjonction : le cobord est la transposée du bord (δ = ∂*)"
+
+msgctxt "https://blackcatinformatics.ca/math/homologyQuotientLaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "homology quotient: two cycles are homologous when their difference is a boundary (H = Z/B)"
+msgstr "quotient d’homologie : deux cycles sont homologues lorsque leur différence est un bord (H = Z/B)"
+
+msgctxt "https://blackcatinformatics.ca/math/homologyQuotientBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "quotient-group construction of H = Z/B: an honest recorded higher-order boundary"
+msgstr "construction par groupe quotient de H = Z/B : une frontière d’ordre supérieur enregistrée fidèlement"
+
+msgctxt "https://blackcatinformatics.ca/math/constantSheafRecoversHomologyLaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "constant-sheaf cohomology corresponds to same-degree cellular homology"
+msgstr "la cohomologie du faisceau constant correspond à l’homologie cellulaire de même degré"
+
+msgctxt "https://blackcatinformatics.ca/math/cellularHomologyOfRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "cellularHomologyOf(H,X) ⟺ H is the cellular homology of complex X"
+msgstr "cellularHomologyOf(H,X) ⟺ H est l’homologie cellulaire du complexe X"
+
+msgctxt "https://blackcatinformatics.ca/math/GlobalSection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Global Section"
+msgstr "Section globale"
+
+msgctxt "https://blackcatinformatics.ca/math/LocalSection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Local Section"
+msgstr "Section locale"
+
+msgctxt "https://blackcatinformatics.ca/math/GluingObstruction|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Gluing Obstruction"
+msgstr "Obstruction au recollement"
+
+msgctxt "https://blackcatinformatics.ca/math/RestrictionImage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Restriction Image"
+msgstr "Image de restriction"
+
+msgctxt "https://blackcatinformatics.ca/math/MultiparameterFiltration|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Multiparameter Filtration"
+msgstr "Filtration multiparamétrique"
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceModule|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Persistence Module"
+msgstr "Module de persistance"
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceMorphism|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Persistence Morphism"
+msgstr "Morphisme de persistance"
+
+msgctxt "https://blackcatinformatics.ca/math/ZigzagDiagram|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Zigzag Diagram"
+msgstr "Diagramme en zigzag"
+
+msgctxt "https://blackcatinformatics.ca/math/ArrowDirection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Arrow Direction"
+msgstr "Sens de flèche"
+
+msgctxt "https://blackcatinformatics.ca/math/forwardArrow|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "forward arrow"
+msgstr "flèche directe"
+
+msgctxt "https://blackcatinformatics.ca/math/backwardArrow|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "backward arrow"
+msgstr "flèche rétrograde"
+
+msgctxt "https://blackcatinformatics.ca/math/CombinatorialLaplacian|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Combinatorial Laplacian"
+msgstr "Laplacien combinatoire"
+
+msgctxt "https://blackcatinformatics.ca/math/Connection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Connection"
+msgstr "Connexion"
+
+msgctxt "https://blackcatinformatics.ca/math/ParallelTransport|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Parallel Transport"
+msgstr "Transport parallèle"
+
+msgctxt "https://blackcatinformatics.ca/math/Holonomy|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Holonomy"
+msgstr "Holonomie"
+
+msgctxt "https://blackcatinformatics.ca/math/FlatConnection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Flat Connection"
+msgstr "Connexion plate"
+
+msgctxt "https://blackcatinformatics.ca/math/connectionOn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "connection on"
+msgstr "connexion sur"
+
+msgctxt "https://blackcatinformatics.ca/math/connectionOfSheaf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "connection of sheaf"
+msgstr "connexion du faisceau"
+
+msgctxt "https://blackcatinformatics.ca/math/transportCochain|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "transport cochain"
+msgstr "cochaîne de transport"
+
+msgctxt "https://blackcatinformatics.ca/math/transportConnection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "transport connection"
+msgstr "connexion de transport"
+
+msgctxt "https://blackcatinformatics.ca/math/transportAlong|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "transport along"
+msgstr "transport le long de"
+
+msgctxt "https://blackcatinformatics.ca/math/holonomyLoop|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "holonomy loop"
+msgstr "lacet d’holonomie"
+
+msgctxt "https://blackcatinformatics.ca/math/holonomyOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "holonomy of"
+msgstr "holonomie de"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteConnection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Incomplete Connection"
+msgstr "Connexion incomplète"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteParallelTransport|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Incomplete Parallel Transport"
+msgstr "Transport parallèle incomplet"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteHolonomy|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Incomplete Holonomy"
+msgstr "Holonomie incomplète"
+
+msgctxt "https://blackcatinformatics.ca/math/holonomyCurvatureBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "holonomy curvature: an honest recorded second-order boundary (no first-order formula)"
+msgstr "courbure d’holonomie : une frontière d’ordre deux enregistrée fidèlement (aucune formule du premier ordre)"
+
+msgctxt "https://blackcatinformatics.ca/math/logBaseTwo|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "logarithm base 2"
+msgstr "logarithme de base 2"
+
+msgctxt "https://blackcatinformatics.ca/math/logBaseE|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "logarithm base e"
+msgstr "logarithme de base e"
+
+msgctxt "https://blackcatinformatics.ca/math/logBaseTen|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "logarithm base 10"
+msgstr "logarithme de base 10"
+
+msgctxt "https://blackcatinformatics.ca/math/bit|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "bit (shannon)"
+msgstr "bit (shannon)"
+
+msgctxt "https://blackcatinformatics.ca/math/nat|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "nat"
+msgstr "nat"
+
+msgctxt "https://blackcatinformatics.ca/math/hartley|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "hartley (dit)"
+msgstr "hartley (dit)"
+
+msgctxt "https://blackcatinformatics.ca/math/hasGlobalSection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has global section"
+msgstr "a pour section globale"
+
+msgctxt "https://blackcatinformatics.ca/math/sectionRegion|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "section region"
+msgstr "région de la section"
+
+msgctxt "https://blackcatinformatics.ca/math/obstructionOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "obstruction of"
+msgstr "obstruction de"
+
+msgctxt "https://blackcatinformatics.ca/math/stalkValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stalk value"
+msgstr "valeur de fibre"
+
+msgctxt "https://blackcatinformatics.ca/math/restrictionImage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "restriction image"
+msgstr "image de restriction"
+
+msgctxt "https://blackcatinformatics.ca/math/imageSourceValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "image source value"
+msgstr "valeur source de l’image"
+
+msgctxt "https://blackcatinformatics.ca/math/imageTargetValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "image target value"
+msgstr "valeur cible de l’image"
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationIndexPoset|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "filtration index poset"
+msgstr "poset d’indices de la filtration"
+
+msgctxt "https://blackcatinformatics.ca/math/multiIndex|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "multi-index"
+msgstr "multi-indice"
+
+msgctxt "https://blackcatinformatics.ca/math/moduleIndex|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "module index"
+msgstr "indice du module"
+
+msgctxt "https://blackcatinformatics.ca/math/structureMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "structure map"
+msgstr "application de structure"
+
+msgctxt "https://blackcatinformatics.ca/math/morphismSource|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "morphism source"
+msgstr "source du morphisme"
+
+msgctxt "https://blackcatinformatics.ca/math/morphismTarget|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "morphism target"
+msgstr "cible du morphisme"
+
+msgctxt "https://blackcatinformatics.ca/math/zigzagArrow|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "zigzag arrow"
+msgstr "flèche du zigzag"
+
+msgctxt "https://blackcatinformatics.ca/math/arrowDirection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "arrow direction"
+msgstr "sens de la flèche"
+
+msgctxt "https://blackcatinformatics.ca/math/combinatorialLaplacianComplex|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "combinatorial Laplacian complex"
+msgstr "complexe du laplacien combinatoire"
+
+msgctxt "https://blackcatinformatics.ca/math/laplacianDegree|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Laplacian degree"
+msgstr "degré laplacien"
+
+msgctxt "https://blackcatinformatics.ca/math/upperBoundaryOperator|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "upper boundary operator"
+msgstr "opérateur de bord supérieur"
+
+msgctxt "https://blackcatinformatics.ca/math/lowerBoundaryOperator|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "lower boundary operator"
+msgstr "opérateur de bord inférieur"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteCell|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Incomplete Cell"
+msgstr "Cellule incomplète"
+
+msgctxt "https://blackcatinformatics.ca/math/UnorientedIncidence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unoriented Incidence"
+msgstr "Incidence non orientée"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteCombinatorialLaplacian|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Incomplete Combinatorial Laplacian"
+msgstr "Laplacien combinatoire incomplet"
+
+msgctxt "https://blackcatinformatics.ca/math/BrokenBoundarySquareZero|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Broken Boundary Square Zero"
+msgstr "Carré nul du bord rompu"
+
+msgctxt "https://blackcatinformatics.ca/math/BrokenCoboundarySquareZero|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Broken Coboundary Square Zero"
+msgstr "Carré nul du cobord rompu"
+
+msgctxt "https://blackcatinformatics.ca/math/BrokenBoundaryCoboundaryAdjunction|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Broken Boundary Coboundary Adjunction"
+msgstr "Adjonction bord-cobord rompue"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteCochainComplex|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Incomplete Cochain Complex"
+msgstr "Complexe de cochaînes incomplet"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteCoboundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Incomplete Coboundary"
+msgstr "Cobord incomplet"
+
+msgctxt "https://blackcatinformatics.ca/math/UngroundedChain|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Ungrounded Chain"
+msgstr "Chaîne non fondée"
+
+msgctxt "https://blackcatinformatics.ca/math/UngroundedCycle|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Ungrounded Cycle"
+msgstr "Cycle non fondé"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteGlobalSection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Incomplete Global Section"
+msgstr "Section globale incomplète"
+
+msgctxt "https://blackcatinformatics.ca/math/MisscopedSection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Misscoped Section"
+msgstr "Section mal étendue"
+
+msgctxt "https://blackcatinformatics.ca/math/SectionGluingInconsistency|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Section Gluing Inconsistency"
+msgstr "Incohérence de recollement de sections"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteRestrictionImage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Incomplete Restriction Image"
+msgstr "Image de restriction incomplète"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteSheafSection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Incomplete Sheaf Section"
+msgstr "Section de faisceau incomplète"
+
+msgctxt "https://blackcatinformatics.ca/math/UnanchoredGluingObstruction|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unanchored Gluing Obstruction"
+msgstr "Obstruction au recollement non ancrée"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteMultiparameterFiltration|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Incomplete Multiparameter Filtration"
+msgstr "Filtration multiparamétrique incomplète"
+
+msgctxt "https://blackcatinformatics.ca/math/CollapsedMultiparameterFiltration|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Collapsed Multiparameter Filtration"
+msgstr "Filtration multiparamétrique effondrée"
+
+msgctxt "https://blackcatinformatics.ca/math/DiagonalDegenerateFiltration|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Diagonal Degenerate Filtration"
+msgstr "Filtration dégénérée sur la diagonale"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompletePersistenceModule|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Incomplete Persistence Module"
+msgstr "Module de persistance incomplet"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompletePersistenceMorphism|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Incomplete Persistence Morphism"
+msgstr "Morphisme de persistance incomplet"
+
+msgctxt "https://blackcatinformatics.ca/math/DegenerateZigzagDiagram|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Degenerate Zigzag Diagram"
+msgstr "Diagramme en zigzag dégénéré"
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceModuleLifetimeConflation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Persistence-Module–Lifetime Conflation"
+msgstr "Confusion entre module de persistance et durée de vie"
+
+msgctxt "https://blackcatinformatics.ca/math/multiparameterInvariantBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "multiparameter persistence: no complete discrete invariant (an honest recorded boundary)"
+msgstr "persistance multiparamétrique : aucun invariant discret complet (une frontière enregistrée fidèlement)"
+
+msgctxt "https://blackcatinformatics.ca/math/NormalizationStrengthValueConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "normalization strength is one of the four rungs"
+msgstr "la force de normalisation est l’un des quatre échelons"
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureDefinitionExpression|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Measure Definition Expression"
+msgstr "Expression de définition de mesure"
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceModuleLifetimeConflationConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Persistence-module/lifetime conflation constraint"
+msgstr "Contrainte de confusion entre module de persistance et durée de vie"
+
+msgctxt "https://blackcatinformatics.ca/math/ProbabilityOutOfBounds|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Probability Out Of Bounds"
+msgstr "Probabilité hors bornes"
+
+msgctxt "https://blackcatinformatics.ca/math/ProbabilityScaleConflation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Probability Scale Conflation"
+msgstr "Confusion d’échelle de probabilité"
+
+msgctxt "https://blackcatinformatics.ca/math/ProbabilityEventOccurrentConflation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Probability-Event Occurrent Conflation"
+msgstr "Confusion entre événement de probabilité et occurrent"
+
+msgctxt "https://blackcatinformatics.ca/math/UnframedProbabilityValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unframed Probability Value"
+msgstr "Valeur de probabilité sans cadre"
+
+msgctxt "https://blackcatinformatics.ca/math/ConfidenceAsProbability|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Confidence As Probability"
+msgstr "Confiance comme probabilité"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteProbabilitySpace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Incomplete Probability Space"
+msgstr "Espace probabilisé incomplet"
+
+msgctxt "https://blackcatinformatics.ca/math/UnscopedRandomVariable|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unscoped Random Variable"
+msgstr "Variable aléatoire sans portée"
+
+msgctxt "https://blackcatinformatics.ca/math/MissingDistributionParameterization|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Missing Distribution Parameterization"
+msgstr "Paramétrisation de loi manquante"
+
+msgctxt "https://blackcatinformatics.ca/math/DistributionParameterRoleCardinality|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Distribution Parameter Role Cardinality"
+msgstr "Cardinalité des rôles de paramètre de loi"
+
+msgctxt "https://blackcatinformatics.ca/math/DistributionParameterConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Distribution Parameter Constraint"
+msgstr "Contrainte de paramètre de loi"
+
+msgctxt "https://blackcatinformatics.ca/math/ProjectionConfidenceAsProbability|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Projection Confidence As Probability"
+msgstr "Confiance de la projection comme probabilité"
+
+msgctxt "https://blackcatinformatics.ca/math/ProjectionDroppedParameterization|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Projection Dropped Parameterization"
+msgstr "Paramétrisation abandonnée par la projection"
+
+msgctxt "https://blackcatinformatics.ca/math/MissingPreservationKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Missing Preservation Kind"
+msgstr "Nature de préservation manquante"
+
+msgctxt "https://blackcatinformatics.ca/math/UndeclaredUnsupportedConstruct|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Undeclared Unsupported Construct"
+msgstr "Construction non prise en charge non déclarée"
+
+msgctxt "https://blackcatinformatics.ca/math/UnrecordedProjectionLoss|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unrecorded Projection Loss"
+msgstr "Perte de projection non enregistrée"
+
+msgctxt "https://blackcatinformatics.ca/math/ProjectionRecord|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Projection Record"
+msgstr "Enregistrement de projection"
+
+msgctxt "https://blackcatinformatics.ca/math/projectionSource|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "projection source"
+msgstr "source de la projection"
+
+msgctxt "https://blackcatinformatics.ca/math/projectionTargetName|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "projection target name"
+msgstr "nom de la cible de projection"
+
+msgctxt "https://blackcatinformatics.ca/math/projectsConfidenceAsProbability|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "projects confidence as probability"
+msgstr "projette la confiance comme probabilité"
+
+msgctxt "https://blackcatinformatics.ca/math/declaredConfidenceMapping|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "declared confidence mapping"
+msgstr "correspondance de confiance déclarée"
+
+msgctxt "https://blackcatinformatics.ca/math/GramPositiveDefiniteConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Gram positive-definiteness constraint"
+msgstr "Contrainte de définie positivité de Gram"
+
+msgctxt "https://blackcatinformatics.ca/math/ArgumentSlotContiguityConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Argument-slot contiguity constraint"
+msgstr "Contrainte de contiguïté des emplacements d’argument"
+
+msgctxt "https://blackcatinformatics.ca/math/FlagshipScenarioFailureClassConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Flagship scenario failure-range constraint"
+msgstr "Contrainte de plage d’échec du scénario phare"
+
+msgctxt "https://blackcatinformatics.ca/math/BoundarySquareZeroConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Boundary square-zero constraint (regular/simplicial diamond)"
+msgstr "Contrainte de carré nul du bord (diamant régulier/simplicial)"
+
+msgctxt "https://blackcatinformatics.ca/math/CoboundarySquareZeroConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Coboundary square-zero constraint (regular/simplicial co-diamond)"
+msgstr "Contrainte de carré nul du cobord (co-diamant régulier/simplicial)"
+
+msgctxt "https://blackcatinformatics.ca/math/GeneralBoundarySquareZeroConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "General boundary square-zero constraint (finite signed sum over CW cells)"
+msgstr "Contrainte générale de carré nul du bord (somme signée finie sur les cellules CW)"
+
+msgctxt "https://blackcatinformatics.ca/math/BoundaryCoboundaryAdjunctionConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Boundary/coboundary adjunction constraint (δ = ∂*)"
+msgstr "Contrainte d’adjonction bord/cobord (δ = ∂*)"
+
+msgctxt "https://blackcatinformatics.ca/math/MisscopedSectionConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Misscoped global-section constraint (region = whole base)"
+msgstr "Contrainte de section globale mal étendue (région = base entière)"
+
+msgctxt "https://blackcatinformatics.ca/math/SectionGluingConsistencyConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Global-section gluing-consistency constraint (H¹ obstruction, executable)"
+msgstr "Contrainte de cohérence de recollement de sections globales (obstruction H¹, exécutable)"
+
+msgctxt "https://blackcatinformatics.ca/math/CollapsedMultiparameterFiltrationConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Collapsed-multiparameter-filtration constraint (a stage must carry a multi-index)"
+msgstr "Contrainte de filtration multiparamétrique effondrée (une étape doit porter un multi-indice)"
+
+msgctxt "https://blackcatinformatics.ca/math/StageIndexPresenceConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Stage index-presence constraint (a stage carries a threshold or a multi-index)"
+msgstr "Contrainte de présence d’indice d’étape (une étape porte un seuil ou un multi-indice)"
+
+msgctxt "https://blackcatinformatics.ca/math/DiagonalDegenerateFiltrationConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Diagonal-degenerate-filtration constraint (multi-index coordinates must not be functionally dependent)"
+msgstr "Contrainte de filtration dégénérée sur la diagonale (les coordonnées du multi-indice ne doivent pas être fonctionnellement dépendantes)"
+
+msgctxt "https://blackcatinformatics.ca/math/MultiparameterFunctionalDependenceConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Multiparameter functional-dependence constraint (a coordinate-independence witness is required)"
+msgstr "Contrainte de dépendance fonctionnelle multiparamétrique (un témoin d’indépendance des coordonnées est requis)"
+
+msgctxt "https://blackcatinformatics.ca/math/multiparameterDependenceBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "general multiparameter functional-dependence detection (t₂ = f(t₁) from finite samples): an honest recorded boundary"
+msgstr "détection générale de dépendance fonctionnelle multiparamétrique (t₂ = f(t₁) à partir d’échantillons finis) : une frontière enregistrée fidèlement"
+
+msgctxt "https://blackcatinformatics.ca/math/DegenerateZigzagDiagramConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Degenerate-zigzag-diagram constraint (a backward arrow must exist)"
+msgstr "Contrainte de diagramme en zigzag dégénéré (une flèche rétrograde doit exister)"
+
+msgctxt "https://blackcatinformatics.ca/math/TheoremWarrantConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Theorem warrant constraint"
+msgstr "Contrainte de garantie de théorème"
+
+msgctxt "https://blackcatinformatics.ca/math/ChartDimensionMatchConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Chart dimension-match constraint"
+msgstr "Contrainte de concordance de dimension de la carte"
+
+msgctxt "https://blackcatinformatics.ca/math/StringOnlyComputableExpressionConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "String-only computable expression constraint"
+msgstr "Contrainte d’expression calculable uniquement textuelle"
+
+msgctxt "https://blackcatinformatics.ca/math/UnscopedStatementRoleConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unscoped statement-role constraint"
+msgstr "Contrainte de rôle d’énoncé sans portée"
+
+msgctxt "https://blackcatinformatics.ca/math/UndeclaredNormalFormConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Undeclared normal-form constraint"
+msgstr "Contrainte de forme normale non déclarée"
+
+msgctxt "https://blackcatinformatics.ca/math/FalseStructuralNormalizationClaimConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "False structural-normalization claim constraint"
+msgstr "Contrainte d’affirmation structurelle fausse de normalisation"
+
+msgctxt "https://blackcatinformatics.ca/math/UnattributedNormalizationConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unattributed normalization constraint"
+msgstr "Contrainte de normalisation non attribuée"
+
+msgctxt "https://blackcatinformatics.ca/math/LimitResultOutcomeValueConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Limit-result outcome/value agreement constraint"
+msgstr "Contrainte de concordance entre issue et valeur du résultat de limite"
+
+msgctxt "https://blackcatinformatics.ca/math/E8WeylOrderConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "E8 Weyl-order constraint"
+msgstr "Contrainte d’ordre de Weyl de E8"
+
+msgctxt "https://blackcatinformatics.ca/math/GramMatrixSymmetryConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Gram-matrix symmetry constraint"
+msgstr "Contrainte de symétrie de la matrice de Gram"
+
+msgctxt "https://blackcatinformatics.ca/math/MetricSignatureDimensionConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Metric-signature dimension consistency constraint"
+msgstr "Contrainte de cohérence de dimension de la signature métrique"
+
+msgctxt "https://blackcatinformatics.ca/math/TangentSpaceDimensionConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Tangent-space dimension-match constraint"
+msgstr "Contrainte de concordance de dimension de l’espace tangent"
+
+msgctxt "https://blackcatinformatics.ca/math/LorentzianSignatureConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Lorentzian metric-signature timelike-direction constraint"
+msgstr "Contrainte de direction de genre temps de la signature de métrique lorentzienne"
+
+msgctxt "https://blackcatinformatics.ca/math/RiemannianSignatureConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Riemannian metric-signature positive-definite constraint"
+msgstr "Contrainte de définie positivité de la signature de métrique riemannienne"
+
+msgctxt "https://blackcatinformatics.ca/math/FormalVerificationResultVantageGroundingConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Formal-verification-result vantage-grounding constraint"
+msgstr "Contrainte d’ancrage du point de vue du résultat de vérification formelle"
+
+msgctxt "https://blackcatinformatics.ca/math/ProbabilityValueRangeConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Probability-value range constraint"
+msgstr "Contrainte de plage de la valeur de probabilité"
+
+msgctxt "https://blackcatinformatics.ca/math/ProbabilityValueFramedConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Probability-value framing constraint"
+msgstr "Contrainte de cadrage de la valeur de probabilité"
+
+msgctxt "https://blackcatinformatics.ca/math/ConfidenceAsProbabilityDeclaredConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Confidence-as-probability declared-mapping constraint"
+msgstr "Contrainte de correspondance déclarée de la confiance comme probabilité"
+
+msgctxt "https://blackcatinformatics.ca/math/DistributionParameterizationDeclaredConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Distribution parameterization-declared constraint"
+msgstr "Contrainte de paramétrisation de loi déclarée"
+
+msgctxt "https://blackcatinformatics.ca/math/ParameterRoleUnfilledConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Distribution parameter-role unfilled constraint"
+msgstr "Contrainte de rôle de paramètre de loi non pourvu"
+
+msgctxt "https://blackcatinformatics.ca/math/ParameterRoleOverfilledConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Distribution parameter-role overfilled constraint"
+msgstr "Contrainte de rôle de paramètre de loi surpourvu"
+
+msgctxt "https://blackcatinformatics.ca/math/PValueFrameConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "P-value frame constraint"
+msgstr "Contrainte de cadre de la valeur p"
+
+msgctxt "https://blackcatinformatics.ca/math/MissingnessMechanismDeclaredConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Missingness mechanism-declared constraint"
+msgstr "Contrainte de mécanisme de données manquantes déclaré"
+
+msgctxt "https://blackcatinformatics.ca/math/IntervalKindConflationConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Interval-kind conflation constraint"
+msgstr "Contrainte de confusion entre genres d’intervalle"
+
+msgctxt "https://blackcatinformatics.ca/math/RandomVariableContextConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Random-variable probability-context constraint"
+msgstr "Contrainte de contexte de probabilité de la variable aléatoire"
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureTotalMassValueConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Measure total-mass value constraint"
+msgstr "Contrainte de valeur de masse totale de la mesure"
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceDeathNamedConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Persistence-lifetime named-death constraint"
+msgstr "Contrainte de décès nommé de la durée de vie de persistance"
