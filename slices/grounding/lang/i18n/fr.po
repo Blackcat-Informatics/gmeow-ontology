@@ -8255,3 +8255,291 @@ msgstr "La liaison d'alias dict-v1 pour gmeow:modalForceActual de la tranche de 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryModalPossible|skos:definition"
 msgid "The dict-v1 alias binding for the standpoint slice's gmeow:modalForcePossible (the ◊ alethic register): the compact token poss, the GMN-1 `m` slot value for a claim holding in some admitted precisification."
 msgstr "La liaison d'alias dict-v1 pour gmeow:modalForcePossible de la tranche de point de vue (le registre aléthique ◊) : le jeton compact poss, la valeur de l'emplacement `m` de GMN-1 pour une affirmation valant dans au moins une précisification admise."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryModalCounterfactual|skos:definition"
+msgid "The dict-v1 alias binding for the standpoint slice's gmeow:modalForceCounterfactual: the compact token cf, the GMN-1 `m` slot value for a claim holding in a non-actual world."
+msgstr "La liaison d'alias dict-v1 pour gmeow:modalForceCounterfactual de la tranche de point de vue : le jeton compact cf, la valeur de l'emplacement `m` de GMN-1 pour une affirmation valant dans un monde non actuel."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryEvKindDirect|skos:definition"
+msgid "The dict-v1 alias binding for the observations slice's gmeow:methodDirectObservation: the compact token dir, the GMN-1 `ek` slot value for evidence produced by direct, unmediated observation."
+msgstr "La liaison d'alias dict-v1 pour gmeow:methodDirectObservation de la tranche des observations : le jeton compact dir, la valeur de l'emplacement `ek` de GMN-1 pour une preuve produite par observation directe et non médiatisée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryEvKindInstrumental|skos:definition"
+msgid "The dict-v1 alias binding for the observations slice's gmeow:methodInstrumentalReading: the compact token inst, the GMN-1 `ek` slot value for evidence produced by an instrument reading."
+msgstr "La liaison d'alias dict-v1 pour gmeow:methodInstrumentalReading de la tranche des observations : le jeton compact inst, la valeur de l'emplacement `ek` de GMN-1 pour une preuve produite par une lecture d'instrument."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryEvKindRemote|skos:definition"
+msgid "The dict-v1 alias binding for the observations slice's gmeow:methodRemoteSensing: the compact token rmt, the GMN-1 `ek` slot value for evidence produced by remote sensing."
+msgstr "La liaison d'alias dict-v1 pour gmeow:methodRemoteSensing de la tranche des observations : le jeton compact rmt, la valeur de l'emplacement `ek` de GMN-1 pour une preuve produite par télédétection."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryEvKindComputational|skos:definition"
+msgid "The dict-v1 alias binding for the observations slice's gmeow:methodComputationalModel: the compact token cmp, the GMN-1 `ek` slot value for evidence produced (inferred) by a computational model."
+msgstr "La liaison d'alias dict-v1 pour gmeow:methodComputationalModel de la tranche des observations : le jeton compact cmp, la valeur de l'emplacement `ek` de GMN-1 pour une preuve produite (inférée) par un modèle computationnel."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryEvKindExpert|skos:definition"
+msgid "The dict-v1 alias binding for the observations slice's gmeow:methodExpertJudgement: the compact token exj, the GMN-1 `ek` slot value for evidence produced by an expert's inferred judgement."
+msgstr "La liaison d'alias dict-v1 pour gmeow:methodExpertJudgement de la tranche des observations : le jeton compact exj, la valeur de l'emplacement `ek` de GMN-1 pour une preuve produite par le jugement inféré d'un expert."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryEvKindSurvey|skos:definition"
+msgid "The dict-v1 alias binding for the observations slice's gmeow:methodSurvey: the compact token srv, the GMN-1 `ek` slot value for evidence produced by asking others — the closest of the seven methods to linguistic evidentiality's 'reported' source."
+msgstr "La liaison d'alias dict-v1 pour gmeow:methodSurvey de la tranche des observations : le jeton compact srv, la valeur de l'emplacement `ek` de GMN-1 pour une preuve produite en interrogeant autrui — celle des sept méthodes qui se rapproche le plus de la source « rapportée » de l'évidentialité linguistique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryEvKindStreaming|skos:definition"
+msgid "The dict-v1 alias binding for the observations slice's gmeow:methodStreaming: the compact token strm, the GMN-1 `ek` slot value for evidence produced by a continuous observation stream."
+msgstr "La liaison d'alias dict-v1 pour gmeow:methodStreaming de la tranche des observations : le jeton compact strm, la valeur de l'emplacement `ek` de GMN-1 pour une preuve produite par un flux d'observation continu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryBoundaryOpen|skos:definition"
+msgid "The dict-v1 alias binding for the logic slice's logic:Open (the on-going, unfinished-action occurrent boundary): the compact token open, the GMN-1 `bd` slot value for a `@p` process record whose occurrent is still unfolding."
+msgstr "La liaison d'alias dict-v1 pour logic:Open de la tranche de logique (la borne d'occurrent d'une action en cours, inachevée) : le jeton compact open, la valeur de l'emplacement `bd` de GMN-1 pour un enregistrement de processus `@p` dont l'occurrent est encore en cours de déroulement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictV1EntryBoundaryClosed|skos:definition"
+msgid "The dict-v1 alias binding for the logic slice's logic:Closed (the completed, closed-interval occurrent boundary): the compact token closed, the GMN-1 `bd` slot value for a `@p` process record whose occurrent has finished."
+msgstr "La liaison d'alias dict-v1 pour logic:Closed de la tranche de logique (la borne d'occurrent d'une action achevée, à intervalle fermé) : le jeton compact closed, la valeur de l'emplacement `bd` de GMN-1 pour un enregistrement de processus `@p` dont l'occurrent est terminé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCorrNormalToGts|skos:definition"
+msgid "The judged crossing from the GMN-0 narrow-waist normal form to its GTS encoding: an isomorphism with exact preservation and a retained mnemomorphic witness. The claim is DISCHARGED by execution, not declared on faith: the narrow-waist superset gate re-derives the normal form from the encoded bundle and proves byte reconstruction on every regeneration, so get ∘ put = id is a running check, not prose."
+msgstr "Le franchissement jugé de la forme normale étroite GMN-0 vers son encodage GTS : un isomorphisme à préservation exacte, avec un témoin mnémomorphe conservé. L'affirmation est DÉCHARGÉE par exécution, non déclarée sur parole : la barrière de sur-ensemble de la forme normale étroite recalcule la forme normale à partir du lot encodé et prouve la reconstruction octet par octet à chaque régénération, de sorte que get ∘ put = id est une vérification en cours d'exécution, non de la prose."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnUnitNormalToGts|skos:definition"
+msgid "The dialect crossing from the GMN-0 normal form to the GTS encoding, a grammar-directed conversion carrying its law-spine on gmeow:gmnCorrNormalToGts."
+msgstr "Le franchissement de dialecte de la forme normale GMN-0 vers l'encodage GTS, une conversion dirigée par la grammaire portant son ossature légale sur gmeow:gmnCorrNormalToGts."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCorrNormalToNQuads|skos:definition"
+msgid "The judged crossing from the GMN-0 narrow-waist normal form to its canonical N-Quads encoding: an isomorphism with exact preservation and a retained mnemomorphic witness. The claim is discharged by the RDFC-1.0 canonicalization round-trip: canonicalizing the parsed N-Quads reproduces the normal form's canonical labeling and quad order byte-for-byte, so the crossing's inverse is an executed computation rather than an assertion."
+msgstr "Le franchissement jugé de la forme normale étroite GMN-0 vers son encodage N-Quads canonique : un isomorphisme à préservation exacte, avec un témoin mnémomorphe conservé. L'affirmation est déchargée par l'aller-retour de canonicalisation RDFC-1.0 : canonicaliser les N-Quads analysés reproduit, octet par octet, l'étiquetage canonique et l'ordre des quads de la forme normale, de sorte que l'inverse du franchissement est un calcul exécuté plutôt qu'une assertion."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnUnitNormalToNQuads|skos:definition"
+msgid "The dialect crossing from the GMN-0 normal form to the canonical N-Quads encoding, a grammar-directed conversion carrying its law-spine on gmeow:gmnCorrNormalToNQuads."
+msgstr "Le franchissement de dialecte de la forme normale GMN-0 vers l'encodage N-Quads canonique, une conversion dirigée par la grammaire portant son ossature légale sur gmeow:gmnCorrNormalToNQuads."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCorrNormalToGmn|skos:definition"
+msgid "The judged crossing from the GMN-0 normal form to the GMN-1 model notation: a section/retraction with exact preservation and a retained mnemomorphic witness — put ∘ get = id_S on the normal form, NOT the top logic:Isomorphism rung, because GMN-1 need not recover the exact GMN-0 BYTE serialization, only the underlying model (get ∘ put is idempotent on the view plus its in-band complement, not required to reproduce byte-identical GMN-1 text). The drop list from the prior lossy-lens declaration is ELIMINATED, not merely reduced: full IRIs invert through the codebook's version-pinned alias bijection (gmeow:gmnDictionaryVersion witnesses which alias table an alias resolves through); confidence and every annotation (per-term guidance prose, changelog and provenance notes) ride BY REFERENCE — the record carries an alias or record identifier pointing at the canonical confidence- or annotation-bearing statement, never inlined digits or prose, so the crossing's losslessness never rests on the two-fractional-digit assertion policy (a canon-precision quantization alone would not make the crossing lossless: the product t-norm of two 2-digit confidences is 4-digit, and re-quantizing a derived confidence breaks associativity). The only non-image of the crossing is an uncovered term, typed lang:GmnUncoveredTerm — a HARD FAIL at emit time, never a silent drop. Domain of this mnemomorphic-true claim: the ENTIRE GMN-0 normal form, realized as a convergent coverage contract rather than a narrowed claim — the codec + round-trip gate are total over the grounding slices' GMN-0 (logic, lang, math), hard-failing on any uncovered grounding construct; full coverage of every other slice's GMN-0 vocabulary is measured and gated by the GMN-1 coverage slice-quality axis at a committed floor with monotonic non-regression, never silently assumed complete — an uncovered non-grounding term is a MEASURED quality deficit, never a silent drop. This declaration's honesty is discharged by the executed byte-teeth round-trip gate being green, verified at the full make check: a projected LegPath *Step verdict alone is necessary but not sufficient to establish a Section-Retraction — a Step verdict can hold while the retraction it composes into still fails, so only the executed round-trip gate closes that gap. The alias table itself is a BIJECTION over its covered term set: no two distinct terms of one dictionary/alias table share an alias (injectivity, gated structurally — see lang:GmnDictionaryAliasCollision), and an alias is version-pinned, resolving through exactly one gmeow:gmnDictionaryVersion, never interchangeable across versions."
+msgstr "Le franchissement jugé de la forme normale GMN-0 vers la notation de modèle GMN-1 : une section/rétraction à préservation exacte, avec un témoin mnémomorphe conservé — put ∘ get = id_S sur la forme normale, et NON l'échelon supérieur logic:Isomorphism, car GMN-1 n'a pas à retrouver la sérialisation EN OCTETS exacte de GMN-0, seulement le modèle sous-jacent (get ∘ put est idempotent sur la vue et son complément intrabande, sans devoir reproduire un texte GMN-1 identique octet pour octet). La liste des pertes de la déclaration antérieure de lentille avec perte est ÉLIMINÉE, et non simplement réduite : les IRI complètes s'inversent par la bijection d'alias du livre de codes, épinglée à une version (gmeow:gmnDictionaryVersion atteste par quelle table d'alias un alias se résout) ; la confiance et toute annotation (prose de guidage par terme, notes de journal des modifications et de provenance) voyagent PAR RÉFÉRENCE — l'enregistrement porte un alias ou un identifiant d'enregistrement pointant vers l'énoncé canonique porteur de la confiance ou de l'annotation, jamais des chiffres ou de la prose intégrés, de sorte que l'absence de perte du franchissement ne repose jamais sur la politique d'assertion à deux chiffres fractionnaires (une quantification à la précision canonique ne suffirait pas à rendre le franchissement sans perte : la t-norme produit de deux confiances à 2 chiffres a 4 chiffres, et requantifier une confiance dérivée rompt l'associativité). Le seul non-image du franchissement est un terme non couvert, typé lang:GmnUncoveredTerm — un ÉCHEC DUR à l'émission, jamais une perte silencieuse. Domaine de cette affirmation mnémomorphe vraie : la forme normale GMN-0 ENTIÈRE, réalisée comme un contrat de couverture convergent plutôt que comme une affirmation restreinte — le codec et la barrière d'aller-retour sont totaux sur le GMN-0 des tranches de fondement (logique, langue, mathématiques), et échouent durement sur toute construction de fondement non couverte ; la couverture complète du vocabulaire GMN-0 de toute autre tranche est mesurée et contrôlée par l'axe de qualité de tranche de couverture GMN-1 à un plancher engagé, avec non-régression monotone, jamais supposée complète en silence — un terme non couvert hors fondement est un déficit de qualité MESURÉ, jamais une perte silencieuse. L'honnêteté de cette déclaration est déchargée par la barrière d'aller-retour exécutée octet par octet, au vert, vérifiée au make check complet : un verdict de *Step de LegPath projeté ne suffit pas, à lui seul, à établir une section-rétraction — un verdict de Step peut tenir alors que la rétraction dans laquelle il se compose échoue encore, si bien que seule la barrière d'aller-retour exécutée comble cet écart. La table d'alias elle-même est une BIJECTION sur son ensemble de termes couverts : deux termes distincts d'un même dictionnaire ou d'une même table d'alias ne partagent aucun alias (injectivité, contrôlée structurellement — voir lang:GmnDictionaryAliasCollision), et un alias est épinglé à une version, se résolvant par exactement une gmeow:gmnDictionaryVersion, jamais interchangeable d'une version à l'autre."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnUnitNormalToGmn|skos:definition"
+msgid "The dialect crossing from the GMN-0 normal form to the GMN-1 model notation, a grammar-directed, codebook-witnessed conversion carrying its law-spine on gmeow:gmnCorrNormalToGmn."
+msgstr "Le franchissement de dialecte de la forme normale GMN-0 vers la notation de modèle GMN-1, une conversion dirigée par la grammaire et attestée par le livre de codes, portant son ossature légale sur gmeow:gmnCorrNormalToGmn."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCorrGmnToCompacted|skos:definition"
+msgid "The judged crossing from GMN-1 to the GMN-2 compacted usage level: a bridge view, validation-only — the module's own honest label for bridge views that constrain but do not reason. Compaction produces a NEW provenance-linked claim (a gmeow:GmnCompaction naming its sources through gmeow:gmnCompacts); the crossing is get-leg-only, with no round-trip obligation and no recoverability witness, and its determinacy is vague because what a compaction keeps is a judgment call held on the compaction's own standpoint."
+msgstr "Le franchissement jugé de GMN-1 vers le niveau d'usage compacté GMN-2 : une vue passerelle, de validation seule — l'étiquette propre au module pour les vues passerelles qui contraignent sans raisonner. La compaction produit une NOUVELLE affirmation liée par provenance (une gmeow:GmnCompaction nommant ses sources par gmeow:gmnCompacts) ; le franchissement ne comporte que la jambe get, sans obligation d'aller-retour ni témoin de récupérabilité, et sa déterminabilité est vague, car ce qu'une compaction conserve relève d'un jugement tenu sur le point de vue propre de la compaction."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnUnitGmnToCompacted|skos:definition"
+msgid "The dialect crossing from GMN-1 to its GMN-2 compacted usage level, a grammar-directed conversion discipline (individual compaction runs carry their own provenance on their gmeow:GmnCompaction records) carrying its law-spine on gmeow:gmnCorrGmnToCompacted."
+msgstr "Le franchissement de dialecte de GMN-1 vers son niveau d'usage compacté GMN-2, une discipline de conversion dirigée par la grammaire (chaque exécution de compaction porte sa propre provenance sur ses enregistrements gmeow:GmnCompaction) portant son ossature légale sur gmeow:gmnCorrGmnToCompacted."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnNotationView|skos:definition"
+msgid "A typed surface view of the ONE GMN-1 glyph signature: a satisfaction-preserving comorphism leg that projects the single graph-derived notation (gmeow:gmnModelNotation — every operator's gmeow:gmnFixity, gmeow:gmnPrecedence, gmeow:gmnArity, and its lang:Denotation) into one concrete surface named through gmeow:gmnViewSurface. The tree-producing legs (codec, EBNF, ABNF, GBNF, Lark) all parse the selected glyph signature back to ONE canonical RuleExpr tree, so any two of them commute on that declared corpus — the bounded cross-surface coherence law gmeow:gmnNotationCoherenceLaw recorded by the logic:SectionLaw claim on gmeow:gmnCorrNotationCoherence. A view is not a rival to lang:SignSystem or logic:Correspondence: the notation stays the one gmeow:gmnModelNotation sign system, and each view's law-spine is an ordinary logic:Correspondence; a GmnNotationView only names one surface leg of that single notation so the fan-out is enumerable and gate-checkable rather than implicit in generator code."
+msgstr "Une vue de surface typée de l'UNIQUE signature de glyphes GMN-1 : une jambe de comorphisme préservant la satisfaction qui projette l'unique notation dérivée du graphe (gmeow:gmnModelNotation — gmeow:gmnFixity, gmeow:gmnPrecedence et gmeow:gmnArity de chaque opérateur, et sa lang:Denotation) vers une surface concrète nommée par gmeow:gmnViewSurface. Les jambes productrices d'arbre (codec, EBNF, ABNF, GBNF, Lark) analysent toutes la signature de glyphes sélectionnée vers UN seul arbre RuleExpr canonique, de sorte que deux d'entre elles commutent sur ce corpus déclaré — la loi bornée de cohérence inter-surfaces gmeow:gmnNotationCoherenceLaw enregistrée par l'affirmation logic:SectionLaw sur gmeow:gmnCorrNotationCoherence. Une vue n'est pas une rivale de lang:SignSystem ni de logic:Correspondence : la notation reste l'unique système de signes gmeow:gmnModelNotation, et l'ossature légale de chaque vue est une logic:Correspondence ordinaire ; une GmnNotationView ne fait que nommer une jambe de surface de cette notation unique, afin que l'éventail soit énumérable et vérifiable par barrière plutôt qu'implicite dans le code du générateur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewOf|skos:definition"
+msgid "Relates a gmeow:GmnNotationView to the GMN notation whose one glyph signature it presents. Domain gmeow:GmnNotationView, range lang:SignSystem — in the shipped dialect always gmeow:gmnModelNotation (stated in prose). Every view of one notation names the SAME sign system through this edge; that shared apex is exactly what makes two views' legs a naturality square rather than two unrelated surfaces."
+msgstr "Relie une gmeow:GmnNotationView à la notation GMN dont elle présente l'unique signature de glyphes. Domaine gmeow:GmnNotationView, image lang:SignSystem — dans le dialecte livré, toujours gmeow:gmnModelNotation (énoncé en prose). Toutes les vues d'une même notation nomment le MÊME système de signes par cette arête ; ce sommet partagé est précisément ce qui fait des jambes de deux vues un carré de naturalité plutôt que deux surfaces sans rapport."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewSurface|skos:definition"
+msgid "The stable surface name a gmeow:GmnNotationView projects into — the machine key that binds the ontology view to its crate-side realization (\"codec\", \"ebnf\", \"abnf\", \"gbnf\", \"lark\", \"verbalizer\", \"token-metric\"). Domain gmeow:GmnNotationView, range xsd:string or xsd:token. Functional: one surface per view. The executable coherence gate iterates exactly these surface names, so a view named here without a landed surface is a declared-but-unpopulated leg, never a silent gap."
+msgstr "Le nom de surface stable vers lequel une gmeow:GmnNotationView projette — la clé machine qui lie la vue de l'ontologie à sa réalisation côté crate («codec», «ebnf», «abnf», «gbnf», «lark», «verbalizer», «token-metric»). Domaine gmeow:GmnNotationView, image xsd:string ou xsd:token. Fonctionnelle : une surface par vue. La barrière de cohérence exécutable parcourt exactement ces noms de surface, de sorte qu'une vue nommée ici sans surface livrée est une jambe déclarée mais non peuplée, jamais une lacune silencieuse."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCoheresView|skos:definition"
+msgid "Relates the cross-surface coherence correspondence (gmeow:gmnCorrNotationCoherence, a logic:Correspondence) to a gmeow:GmnNotationView whose leg it binds into the naturality square. Domain logic:Correspondence, range gmeow:GmnNotationView (stated in prose), multi-valued. Only the tree-producing legs (codec, ebnf, abnf, gbnf, lark) — the views that parse back to one canonical RuleExpr — are bound; a non-tree view (the NL verbalizer, the token-metric measurement) is a genuine view of the same signature but carries its own crossing's preservation on its own logic:Correspondence when it lands, never this RuleExpr-tree coherence."
+msgstr "Relie la correspondance de cohérence inter-surfaces (gmeow:gmnCorrNotationCoherence, une logic:Correspondence) à une gmeow:GmnNotationView dont elle lie la jambe dans le carré de naturalité. Domaine logic:Correspondence, image gmeow:GmnNotationView (énoncé en prose), multivaluée. Seules les jambes productrices d'arbre (codec, ebnf, abnf, gbnf, lark) — les vues qui s'analysent vers un seul RuleExpr canonique — sont liées ; une vue non productrice d'arbre (le verbaliseur en langue naturelle, la mesure de métrique de jetons) est une vraie vue de la même signature mais porte la préservation de son propre franchissement sur sa propre logic:Correspondence lorsqu'elle sera livrée, jamais cette cohérence d'arbre RuleExpr."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewCodec|skos:definition"
+msgid "The GMN-1 codec view: the read/write leg (gmn1_read / gmn1_write) whose operator-precedence table IS the shared grammar-notation precedence ladder the coherence gate cross-checks. A tree-producing leg bound into gmeow:gmnCorrNotationCoherence."
+msgstr "La vue codec GMN-1 : la jambe de lecture/écriture (gmn1_read / gmn1_write) dont la table de précédence des opérateurs EST l'échelle de précédence partagée de la notation de grammaire que la barrière de cohérence recoupe. Une jambe productrice d'arbre liée dans gmeow:gmnCorrNotationCoherence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewEbnf|skos:definition"
+msgid "The W3C-EBNF grammar-rendering view of the GMN-1 glyph signature — the formalism gmeow:gmnGrammar is authored in. A tree-producing leg bound into gmeow:gmnCorrNotationCoherence."
+msgstr "La vue de rendu grammatical W3C-EBNF de la signature de glyphes GMN-1 — le formalisme dans lequel gmeow:gmnGrammar est rédigée. Une jambe productrice d'arbre liée dans gmeow:gmnCorrNotationCoherence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewAbnf|skos:definition"
+msgid "The RFC-5234 ABNF grammar-rendering view of the GMN-1 glyph signature. A tree-producing leg bound into gmeow:gmnCorrNotationCoherence."
+msgstr "La vue de rendu grammatical RFC-5234 ABNF de la signature de glyphes GMN-1. Une jambe productrice d'arbre liée dans gmeow:gmnCorrNotationCoherence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewGbnf|skos:definition"
+msgid "The GBNF (llama.cpp constrained-decoding) grammar-rendering view of the GMN-1 glyph signature — named now, its serializer and gate leg populated as the GBNF formalism lands. A tree-producing leg bound into gmeow:gmnCorrNotationCoherence."
+msgstr "La vue de rendu grammatical GBNF (décodage contraint de llama.cpp) de la signature de glyphes GMN-1 — nommée dès maintenant, son sérialiseur et sa jambe de barrière étant peuplés à mesure que le formalisme GBNF est livré. Une jambe productrice d'arbre liée dans gmeow:gmnCorrNotationCoherence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewLark|skos:definition"
+msgid "The Lark (EARLEY/LALR parser) grammar-rendering view of the GMN-1 glyph signature — named now, its serializer and gate leg populated as the Lark formalism lands. A tree-producing leg bound into gmeow:gmnCorrNotationCoherence."
+msgstr "La vue de rendu grammatical Lark (analyseur EARLEY/LALR) de la signature de glyphes GMN-1 — nommée dès maintenant, son sérialiseur et sa jambe de barrière étant peuplés à mesure que le formalisme Lark est livré. Une jambe productrice d'arbre liée dans gmeow:gmnCorrNotationCoherence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewVerbalizer|skos:definition"
+msgid "The natural-language verbalizer view of the GMN-1 glyph signature — the leg that renders a GMN record to English prose. A genuine view of the one signature but NOT a tree-producing leg: it is not bound into the RuleExpr coherence law, and its crossing's preservation is judged on its own logic:Correspondence when the verbalizer lands."
+msgstr "La vue de verbaliseur en langue naturelle de la signature de glyphes GMN-1 — la jambe qui rend un enregistrement GMN en prose anglaise. Une vraie vue de l'unique signature, mais PAS une jambe productrice d'arbre : elle n'est pas liée dans la loi de cohérence RuleExpr, et la préservation de son franchissement est jugée sur sa propre logic:Correspondence lorsque le verbaliseur sera livré."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewTokenMetric|skos:definition"
+msgid "The token-metric measurement view of the GMN-1 glyph signature — the leg that measures a rendering's realized token cost against the codebook's declared rate. A genuine view of the one signature but NOT a tree-producing leg: it is not bound into the RuleExpr coherence law, and its measurement discipline is judged by the token-metric gate when it lands."
+msgstr "La vue de mesure de métrique de jetons de la signature de glyphes GMN-1 — la jambe qui mesure le coût en jetons réalisé d'un rendu par rapport au taux déclaré du livre de codes. Une vraie vue de l'unique signature, mais PAS une jambe productrice d'arbre : elle n'est pas liée dans la loi de cohérence RuleExpr, et sa discipline de mesure est jugée par la barrière de métrique de jetons lorsqu'elle sera livrée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCorrNotationCoherence|skos:definition"
+msgid "The judged cross-surface coherence of GMN-1's typed views for the selected graph-derived glyph signature: every grammar formalism (EBNF, ABNF, GBNF, and Lark) parses its rendering back to ONE canonical RuleExpr, so any two tree-producing legs commute on that declared corpus — an isomorphism with exact preservation and a retained mnemomorphic witness inside that boundary. The native conformance producer renders the selected glyph grammar and checks each formalism against the same canonical tree; its result is bounded-corpus evidence, not a proof over every possible RuleExpr and never authority for an unrestricted optimizer rewrite. The naturality square it witnesses is stated as the logic:Formula gmeow:gmnNotationCoherenceLaw."
+msgstr "La cohérence inter-surfaces jugée des vues typées de GMN-1 pour la signature de glyphes dérivée du graphe sélectionnée : chaque formalisme de grammaire (EBNF, ABNF, GBNF et Lark) analyse son rendu vers UN seul RuleExpr canonique, de sorte que deux jambes productrices d'arbre commutent sur ce corpus déclaré — un isomorphisme à préservation exacte, avec un témoin mnémomorphe conservé, à l'intérieur de cette frontière. Le producteur natif de conformité rend la grammaire de glyphes sélectionnée et vérifie chaque formalisme par rapport au même arbre canonique ; son résultat est une preuve à corpus borné, non une démonstration sur tout RuleExpr possible, et jamais une autorité pour une réécriture d'optimiseur sans restriction. Le carré de naturalité qu'elle atteste est énoncé comme la logic:Formula gmeow:gmnNotationCoherenceLaw."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCorrNotationCoherenceSectionLawClaim|skos:definition"
+msgid "The named executable discharge record for gmeow:gmnCorrNotationCoherence: the native conformance producer checks that the selected graph-derived GMN glyph signature recovers one canonical RuleExpr through the EBNF, ABNF, GBNF, and Lark tree-producing legs. This is exact evidence for that declared corpus only; it does not certify arbitrary RuleExpr values or authorize unrestricted rewrites."
+msgstr "L'enregistrement de décharge exécutable nommé pour gmeow:gmnCorrNotationCoherence : le producteur natif de conformité vérifie que la signature de glyphes GMN sélectionnée, dérivée du graphe, retrouve un seul RuleExpr canonique par les jambes productrices d'arbre EBNF, ABNF, GBNF et Lark. C'est une preuve exacte pour ce seul corpus déclaré ; elle ne certifie pas des valeurs RuleExpr arbitraires et n'autorise pas de réécritures sans restriction."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnNotationCoherenceLaw|skos:definition"
+msgid "For the selected GMN glyph signature, every coherence correspondence and any two views it binds through gmeow:gmnCoheresView name the SAME notation through gmeow:gmnViewOf — the naturality square's shared apex and the graph-expressible precondition of the bounded tree-level commutation check (canonicalize(parse via one formalism) == canonicalize(parse via another)) recorded by gmeow:gmnCorrNotationCoherence as a logic:SectionLaw claim."
+msgstr "Pour la signature de glyphes GMN sélectionnée, toute correspondance de cohérence et deux vues quelconques qu'elle lie par gmeow:gmnCoheresView nomment la MÊME notation par gmeow:gmnViewOf — le sommet partagé du carré de naturalité et la précondition exprimable dans le graphe du contrôle borné de commutation au niveau des arbres (canonicalize(parse via un formalisme) == canonicalize(parse via un autre)) enregistré par gmeow:gmnCorrNotationCoherence comme affirmation logic:SectionLaw."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnNclImplication|skos:definition"
+msgid "The implication AST node of the GMN cross-surface coherence law (gmeow:gmnNotationCoherenceLaw): if the guard holds (two views are both bound into a coherence correspondence and the first names a signature) then the consequent holds (the second view names the SAME signature). Sub-formula of the law, not a free-standing term."
+msgstr "Le nœud d'AST d'implication de la loi de cohérence inter-surfaces GMN (gmeow:gmnNotationCoherenceLaw) : si la garde tient (deux vues sont toutes deux liées dans une correspondance de cohérence et la première nomme une signature), alors le conséquent tient (la seconde vue nomme la MÊME signature). Sous-formule de la loi, non un terme autonome."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnNclGuard|skos:definition"
+msgid "The antecedent conjunction AST node of gmeow:gmnNotationCoherenceLaw: the law fires only when both views v1 and v2 are bound into the coherence correspondence (gmeow:gmnNclBindV1, gmeow:gmnNclBindV2) AND v1 names its signature (gmeow:gmnNclSigV1). Sub-formula of the law, not a free-standing term."
+msgstr "Le nœud d'AST de conjonction antécédente de gmeow:gmnNotationCoherenceLaw : la loi ne se déclenche que si les deux vues v1 et v2 sont liées dans la correspondance de cohérence (gmeow:gmnNclBindV1, gmeow:gmnNclBindV2) ET que v1 nomme sa signature (gmeow:gmnNclSigV1). Sous-formule de la loi, non un terme autonome."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnNclBindV1|skos:definition"
+msgid "The atom AST node binding the coherence correspondence (law) to its first view v1 through gmeow:gmnCoheresView, in gmeow:gmnNotationCoherenceLaw's guard. Sub-formula of the law, not a free-standing term."
+msgstr "Le nœud d'AST atomique liant la correspondance de cohérence (loi) à sa première vue v1 par gmeow:gmnCoheresView, dans la garde de gmeow:gmnNotationCoherenceLaw. Sous-formule de la loi, non un terme autonome."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnNclBindV2|skos:definition"
+msgid "The atom AST node binding the coherence correspondence (law) to its second view v2 through gmeow:gmnCoheresView, in gmeow:gmnNotationCoherenceLaw's guard. Sub-formula of the law, not a free-standing term."
+msgstr "Le nœud d'AST atomique liant la correspondance de cohérence (loi) à sa seconde vue v2 par gmeow:gmnCoheresView, dans la garde de gmeow:gmnNotationCoherenceLaw. Sous-formule de la loi, non un terme autonome."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnNclSigV1|skos:definition"
+msgid "The atom AST node stating that the first view v1 names its notation signature through gmeow:gmnViewOf, in gmeow:gmnNotationCoherenceLaw's guard — one half of the shared-apex premise. Sub-formula of the law, not a free-standing term."
+msgstr "Le nœud d'AST atomique énonçant que la première vue v1 nomme sa signature de notation par gmeow:gmnViewOf, dans la garde de gmeow:gmnNotationCoherenceLaw — une moitié de la prémisse du sommet partagé. Sous-formule de la loi, non un terme autonome."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnNclConsequent|skos:definition"
+msgid "The consequent atom AST node of gmeow:gmnNotationCoherenceLaw: the second view v2 names the SAME notation signature (through gmeow:gmnViewOf) that v1 does — the naturality square's shared apex that makes two coherence-bound views' surface legs commute. Sub-formula of the law, not a free-standing term."
+msgstr "Le nœud d'AST atomique conséquent de gmeow:gmnNotationCoherenceLaw : la seconde vue v2 nomme la MÊME signature de notation (par gmeow:gmnViewOf) que v1 — le sommet partagé du carré de naturalité qui fait commuter les jambes de surface de deux vues liées par cohérence. Sous-formule de la loi, non un terme autonome."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDialectVersions|skos:definition"
+msgid "The version lineage of the GMN dialect: the gmeow:VersionSet its majors belong to through gmeow:VersionMembership relators. Carries the lineage-level acceptance policy gmeow:gmnAcceptWindow 1 — a conforming reader accepts the current major plus one prior (current + N−1), every accepted prior entering only through a judged gmeow:gmnMigratesFrom / gmeow:gmnMigratesTo crossing."
+msgstr "La lignée de versions du dialecte GMN : le gmeow:VersionSet auquel appartiennent ses versions majeures par des relateurs gmeow:VersionMembership. Porte la politique d'acceptation au niveau de la lignée gmeow:gmnAcceptWindow 1 — un lecteur conforme accepte la version majeure courante plus une antérieure (courante + N−1), chaque version antérieure acceptée n'entrant que par un franchissement jugé gmeow:gmnMigratesFrom / gmeow:gmnMigratesTo."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVersionOne|skos:definition"
+msgid "Major version 1 of the GMN dialect — the concrete version entity (a gmeow:InformationObject) the lineage's memberships place. The first major: it is both the canonical and the latest member of gmeow:gmnDialectVersions."
+msgstr "La version majeure 1 du dialecte GMN — l'entité de version concrète (une gmeow:InformationObject) que placent les appartenances de la lignée. La première version majeure : elle est à la fois le membre canonique et le dernier membre de gmeow:gmnDialectVersions."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMembershipCanonical|skos:definition"
+msgid "The reified claim that GMN dialect version 1 is the canonical member of the GMN dialect lineage."
+msgstr "L'affirmation réifiée selon laquelle la version 1 du dialecte GMN est le membre canonique de la lignée du dialecte GMN."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMembershipLatest|skos:definition"
+msgid "The reified claim that GMN dialect version 1 is the latest member of the GMN dialect lineage."
+msgstr "L'affirmation réifiée selon laquelle la version 1 du dialecte GMN est le dernier membre de la lignée du dialecte GMN."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphTokenCost|skos:definition"
+msgid "The measured token cost of a GMN glyph over the LLM token channel: relates a glyph-bearing GMN sign (a lang:Grapheme) to the math:Quantity counting the BPE tokens its rendering encodes to under the pinned codebook vocabulary. This is the per-glyph feed the machine-compression sibling folds into the token-cost matrix, and it is a MEASURED value — the crate-side glyph token-cost primitive is its source of truth, and an authored value that diverges from the measurement is a defect the cross-check catches. Domain a glyph-bearing sign, range math:Quantity (stated in prose)."
+msgstr "Le coût en jetons mesuré d'un glyphe GMN sur le canal de jetons des LLM : relie un signe GMN porteur de glyphe (un lang:Grapheme) à la math:Quantity comptant les jetons BPE en lesquels son rendu s'encode sous le vocabulaire de livre de codes épinglé. C'est l'alimentation par glyphe que le frère de compression machine intègre à la matrice de coûts en jetons, et c'est une valeur MESURÉE — la primitive de coût en jetons de glyphe côté crate en est la source de vérité, et une valeur rédigée qui diverge de la mesure est un défaut que le recoupement détecte. Domaine un signe porteur de glyphe, image math:Quantity (énoncé en prose)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTokenCostOne|skos:definition"
+msgid "A measured token cost of one: the dimensionless math:Quantity carried by every GMN glyph the pinned codebook vocabulary encodes to a single token. A single-token glyph is exactly a glyph that earns a slot in the shared inventory rather than staying a named key."
+msgstr "Un coût en jetons mesuré de un : la math:Quantity sans dimension portée par tout glyphe GMN que le vocabulaire de livre de codes épinglé encode en un seul jeton. Un glyphe à un seul jeton est exactement un glyphe qui mérite une place dans l'inventaire partagé plutôt que de rester une clé nommée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTokenCostTwo|skos:definition"
+msgid "A measured token cost of two: the dimensionless math:Quantity carried by a GMN glyph the pinned codebook vocabulary fragments into two tokens rather than one. A two-token glyph still earns a slot in the shared inventory when no cheaper rendering of its distinction exists — the IPA primary-stress mark is the worked case — but its measured cost is recorded honestly as two, not flattened to the one-token band."
+msgstr "Un coût en jetons mesuré de deux : la math:Quantity sans dimension portée par un glyphe GMN que le vocabulaire de livre de codes épinglé fragmente en deux jetons plutôt qu'un. Un glyphe à deux jetons mérite encore une place dans l'inventaire partagé lorsqu'il n'existe aucun rendu moins coûteux de sa distinction — la marque d'accent primaire de l'alphabet phonétique international (IPA) en est le cas d'école — mais son coût mesuré est consigné honnêtement comme deux, non aplati dans la bande à un jeton."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTokenCostThree|skos:definition"
+msgid "A measured token cost of three: the dimensionless math:Quantity carried by the established description-logic ⊑ sign under the pinned cl100k_base vocabulary. The explicit ASCII fallback is_subclass_of is no cheaper, so the conventional glyph is admitted without a token penalty rather than being misreported as a one-token symbol."
+msgstr "Un coût en jetons mesuré de trois : la math:Quantity sans dimension portée par le signe ⊑ établi de la logique de description sous le vocabulaire cl100k_base épinglé. Le repli ASCII explicite is_subclass_of n'est pas moins coûteux, de sorte que le glyphe conventionnel est admis sans pénalité en jetons plutôt que d'être présenté à tort comme un symbole à un jeton."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnLangGlyphContext|skos:definition"
+msgid "The context object the linguistic-plane glyph and alias denotations name through lang:denotationContext: the GMN glyph-table under which the lang: plane's meaning assignments hold. A denotation is never context-free; this is the shared context of the linguistic symbology plane."
+msgstr "L'objet de contexte que les dénotations de glyphes et d'alias du plan linguistique nomment par lang:denotationContext : la table de glyphes GMN sous laquelle valent les assignations de sens du plan lang:. Une dénotation n'est jamais sans contexte ; c'est le contexte partagé du plan de symbologie linguistique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMathGlyphContext|skos:definition"
+msgid "The context under which the GMN math-plane forms denote math: constants and operations. It pins those readings to @μ records so familiar notation never escapes into an unscoped global alias."
+msgstr "Le contexte sous lequel les formes du plan mathématique GMN dénotent des constantes et opérations math:. Il épingle ces lectures aux enregistrements @μ, de sorte que la notation familière ne s'échappe jamais vers un alias global sans portée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnLogicGlyphContext|skos:definition"
+msgid "The context under which the GMN logic-plane forms denote logic: formula constructors and relations. It pins those readings to @ℒ records rather than treating logical typography as a global RDF alias."
+msgstr "Le contexte sous lequel les formes du plan logique GMN dénotent des constructeurs de formules et des relations logic:. Il épingle ces lectures aux enregistrements @ℒ plutôt que de traiter la typographie logique comme un alias RDF global."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnUnicodeMathWork|skos:definition"
+msgid "The Unicode Standard repertoire and character semantics for the mathematical operators and Greek letters used by the GMN grounding glyph inventory, including ¬, ⊑, ×, π, and γ."
+msgstr "Le répertoire et la sémantique des caractères de la norme Unicode pour les opérateurs mathématiques et les lettres grecques utilisés par l'inventaire de glyphes de fondement GMN, y compris ¬, ⊑, ×, π et γ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnIso80000Work|skos:definition"
+msgid "The ISO 80000 standard for quantities and units, cited as the provenance authority for the GMN dimension-exponent-vector notation: ISO 80000-1 defines a quantity's dimension as the product of powers of the base-quantity dimensions (the ℚ⁷ exponent vector), and the coherent SI derived units it governs — for example the newton, kg·m·s⁻², whose dimension is L¹M¹T⁻²."
+msgstr "La norme ISO 80000 sur les grandeurs et unités, citée comme autorité de provenance pour la notation GMN en vecteur d'exposants de dimension : l'ISO 80000-1 définit la dimension d'une grandeur comme le produit de puissances des dimensions des grandeurs de base (le vecteur d'exposants ℚ⁷), et les unités dérivées cohérentes du SI qu'elle régit — par exemple le newton, kg·m·s⁻², dont la dimension est L¹M¹T⁻²."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnOpenMathWork|skos:definition"
+msgid "The OpenMath content-dictionary corpus cited for the denotations of arithmetic operations and named mathematical constants in the GMN math plane."
+msgstr "Le corpus de dictionnaires de contenu OpenMath cité pour les dénotations des opérations arithmétiques et des constantes mathématiques nommées dans le plan mathématique GMN."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnInformationTheoryWork|skos:definition"
+msgid "The standard information-theory reference cited for the conventional notation of entropy H(P), mutual information I(X;Y), and the Kullback–Leibler divergence D(P‖Q), whose GMN symbol dispositions keep them as framed named keys rather than flattened single glyphs."
+msgstr "La référence standard de théorie de l'information citée pour la notation conventionnelle de l'entropie H(P), de l'information mutuelle I(X;Y) et de la divergence de Kullback–Leibler D(P‖Q), dont les dispositions de symboles GMN les conservent comme clés nommées encadrées plutôt que comme glyphes uniques aplatis."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCommonLogicWork|skos:definition"
+msgid "The ISO Common Logic standard cited for the strong-negation meaning represented by the GMN logic-plane ¬ sign; Unicode supplies the character identity while Common Logic supplies the logical reading."
+msgstr "La norme ISO Common Logic citée pour le sens de négation forte représenté par le signe ¬ du plan logique GMN ; Unicode fournit l'identité du caractère tandis que Common Logic fournit la lecture logique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDescriptionLogicNotationWork|skos:definition"
+msgid "The established description-logic notation practice cited for the square-image-of-or-equal-to sign ⊑ as class subsumption. GMN binds that sign to the canonical logic:subClassOf relation; the grounding correspondence from logic:subClassOf to rdfs:subClassOf owns the downstream RDFS spelling, so the glyph never makes an external projection term the semantic source."
+msgstr "La pratique établie de notation en logique de description citée pour le signe image carrée de ou égale à ⊑ comme subsomption de classe. GMN lie ce signe à la relation canonique logic:subClassOf ; la correspondance de fondement de logic:subClassOf vers rdfs:subClassOf détient l'écriture RDFS en aval, de sorte que le glyphe ne fait jamais d'un terme de projection externe la source sémantique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormalSemanticsNotationWork|skos:definition"
+msgid "The conventional denotation-bracket and translation-arrow repertoire cited when comparing compact GMN named keys with their familiar display notation."
+msgstr "Le répertoire conventionnel de crochets de dénotation et de flèches de traduction cité pour comparer les clés nommées GMN compactes à leur notation d'affichage familière."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnLinguisticNotationWork|skos:definition"
+msgid "The linguistic convention cited for prefixing an unacceptable or ungrammatical form with an asterisk, kept distinct from mathematical multiplication by the @lambda sigil scope."
+msgstr "La convention linguistique citée pour préfixer d'un astérisque une forme inacceptable ou agrammaticale, tenue distincte de la multiplication mathématique par la portée du sigil @lambda."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphLogicNot|skos:definition"
+msgid "The NFC ¬ grapheme (U+00AC) in the @ℒ scope, adopted as the executable GMN sign for logic:not after the pinned BPE measured it at one token."
+msgstr "Le graphème NFC ¬ (U+00AC) dans la portée @ℒ, adopté comme signe GMN exécutable pour logic:not après que le BPE épinglé l'a mesuré à un jeton."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormLogicNot|skos:definition"
+msgid "The prefix unary GMN form rendered by ¬ and denoting logic:not in the logic glyph context."
+msgstr "La forme GMN unaire préfixe rendue par ¬ et dénotant logic:not dans le contexte de glyphes logiques."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenLogicNot|skos:definition"
+msgid "The executable scoped meaning assignment from the GMN ¬ form to logic:not."
+msgstr "L'assignation de sens exécutable à portée, de la forme GMN ¬ vers logic:not."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLogicNot|skos:definition"
+msgid "The audited adoption record for rendering strong formula negation logic:not as ¬ in @ℒ records."
+msgstr "L'enregistrement d'adoption audité pour le rendu de la négation forte de formule logic:not par ¬ dans les enregistrements @ℒ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphLogicSubClassOf|skos:definition"
+msgid "The NFC ⊑ grapheme (U+2291) in the @ℒ scope, adopted as the executable GMN sign for the canonical class-subsumption relation logic:subClassOf. The RDFS rdfs:subClassOf spelling remains a generated grounding target rather than the glyph's denotation owner."
+msgstr "Le graphème NFC ⊑ (U+2291) dans la portée @ℒ, adopté comme signe GMN exécutable pour la relation canonique de subsomption de classe logic:subClassOf. L'écriture RDFS rdfs:subClassOf reste une cible de fondement générée plutôt que le détenteur de la dénotation du glyphe."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormLogicSubClassOf|skos:definition"
+msgid "The binary infix GMN form rendered by ⊑ and denoting canonical logic:subClassOf in the logical glyph context."
+msgstr "La forme GMN binaire infixe rendue par ⊑ et dénotant logic:subClassOf canonique dans le contexte de glyphes logiques."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenLogicSubClassOf|skos:definition"
+msgid "The executable scoped meaning assignment from the GMN ⊑ form to canonical logic:subClassOf. Its grounding correspondence lowers the relation to rdfs:subClassOf without reversing semantic ownership."
+msgstr "L'assignation de sens exécutable à portée, de la forme GMN ⊑ vers logic:subClassOf canonique. Sa correspondance de fondement abaisse la relation vers rdfs:subClassOf sans inverser la propriété sémantique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateLogicSubClassOf|skos:definition"
+msgid "The audited adoption record for rendering canonical class subsumption logic:subClassOf as ⊑ in @ℒ records."
+msgstr "L'enregistrement d'adoption audité pour le rendu de la subsomption de classe canonique logic:subClassOf par ⊑ dans les enregistrements @ℒ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphMathPi|skos:definition"
+msgid "The NFC π grapheme (U+03C0) in the @μ scope, adopted as the executable GMN sign for the exact constant math:pi."
+msgstr "Le graphème NFC π (U+03C0) dans la portée @μ, adopté comme signe GMN exécutable pour la constante exacte math:pi."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathPi|skos:definition"
+msgid "The GMN constant form rendered by π and denoting math:pi in the mathematical glyph context."
+msgstr "La forme GMN de constante rendue par π et dénotant math:pi dans le contexte de glyphes mathématiques."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathPi|skos:definition"
+msgid "The executable scoped meaning assignment from the GMN π form to the exact constant math:pi."
+msgstr "L'assignation de sens exécutable à portée, de la forme GMN π vers la constante exacte math:pi."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathPi|skos:definition"
+msgid "The audited adoption record for rendering the exact constant math:pi as π in @μ records."
+msgstr "L'enregistrement d'adoption audité pour le rendu de la constante exacte math:pi par π dans les enregistrements @μ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphMathEulerMascheroni|skos:definition"
+msgid "The NFC γ grapheme (U+03B3) in the @μ scope, adopted as the executable GMN sign for math:eulerMascheroni."
+msgstr "Le graphème NFC γ (U+03B3) dans la portée @μ, adopté comme signe GMN exécutable pour math:eulerMascheroni."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathEulerMascheroni|skos:definition"
+msgid "The GMN constant form rendered by γ and denoting math:eulerMascheroni in the mathematical glyph context."
+msgstr "La forme GMN de constante rendue par γ et dénotant math:eulerMascheroni dans le contexte de glyphes mathématiques."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathEulerMascheroni|skos:definition"
+msgid "The executable scoped meaning assignment from the GMN γ form to math:eulerMascheroni."
+msgstr "L'assignation de sens exécutable à portée, de la forme GMN γ vers math:eulerMascheroni."
