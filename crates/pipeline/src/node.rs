@@ -385,10 +385,17 @@ impl StageProduct {
         let released_artifact_records = if expired.is_empty() {
             self.released_artifact_records
         } else {
-            Some(Arc::new(crate::bundle::artifact_lane_records(
-                &self.bundle,
-                |path| expired.contains(path),
-            )))
+            let mut records = self
+                .released_artifact_records
+                .as_deref()
+                .cloned()
+                .unwrap_or_default();
+            for (path, digests) in
+                crate::bundle::artifact_lane_records(&self.bundle, |path| expired.contains(path))
+            {
+                records.entry(path).or_default().extend(digests);
+            }
+            Some(Arc::new(records))
         };
         Ok(Self {
             stage_id: self.stage_id,

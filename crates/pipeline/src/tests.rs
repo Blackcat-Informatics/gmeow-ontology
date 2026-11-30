@@ -3061,7 +3061,8 @@ fn artifact_only_dependency_releases_at_the_producers_own_level() {
     );
 }
 
-/// Cache hydration preserves the generated inventory and pending keyed reads.
+/// Cache hydration preserves the generated inventory and pending keyed reads: a path
+/// stays served until its keyed reader completes, then expires with the reader.
 /// Identical downstream publication remains inherited after the upstream payload expires.
 #[test]
 fn carrier_release_preserves_fanout_inventory_and_pending_reads() {
@@ -3089,7 +3090,9 @@ fn carrier_release_preserves_fanout_inventory_and_pending_reads() {
             .any(|timing| timing.stage_id == "source" && timing.cached),
         "the producer must hydrate its output from the stage cache"
     );
-    assert_eq!(update.released_fanout_paths, [released]);
+    let mut expired = update.released_fanout_paths.clone();
+    expired.sort();
+    assert_eq!(expired, [released, pending]);
     assert_eq!(update.combined_digest, check.combined_digest);
     assert_eq!(update.receipt_root, check.receipt_root);
     let downstream_receipt = update
@@ -3110,10 +3113,7 @@ fn carrier_release_preserves_fanout_inventory_and_pending_reads() {
     );
     assert!(check.products["source"].artifact(released).is_some());
     assert!(update.products["source"].artifact(released).is_none());
-    assert_eq!(
-        update.products["source"].artifact(pending),
-        Some(b"source".as_slice())
-    );
+    assert!(update.products["source"].artifact(pending).is_none());
     assert_eq!(
         update.products["source"].artifact("generated/retention/source.report"),
         Some(b"report for source".as_slice())
