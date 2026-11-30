@@ -24662,3 +24662,115 @@ msgstr "读取 besSortalCandidateForall 提供的 sortal，将其与主体所提
 msgctxt "https://blackcatinformatics.ca/logic/WemiChainAbductiveSchema|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Match the Item guard, check gmeow:exemplifies in the supplied graph, and review the suggested manifestation target before asserting the link."
 msgstr "匹配 Item 守卫，检查所提供图中的 gmeow:exemplifies，并在断言该链接之前审查建议的表现目标。"
+
+msgctxt "https://blackcatinformatics.ca/logic/AbductiveSchema|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare constructive repair advice for a subject whose modeled structure leaves a named completeness condition unsatisfied."
+msgstr "用于为这样的主体声明建设性修复建议：其被建模的结构使某个具名的完整性条件未得到满足。"
+
+msgctxt "https://blackcatinformatics.ca/logic/AbductiveRepairStrategy|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to classify the supported way a schema derives additions from its completeness structure."
+msgstr "用于对模式依据其完整性结构推导新增内容的受支持方式进行分类。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StrategyRelatumCompletion|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when each absent participant or goal relation is a separately actionable addition to a relator."
+msgstr "用于每个缺失的参与者或目标关系都是对关系子的一项可单独采取行动的新增内容时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StrategyChainCompletion|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to suggest the missing relation that connects an otherwise detached subject to its declared realization chain."
+msgstr "用于建议缺失的关系，把一个原本游离的主体连接到其所声明的实现链上。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StrategySortalSpecialization|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to offer a more specific top-sortal type when the subject's supplied assertions discriminate among the schema's candidates."
+msgstr "用于当主体所提供的断言能够在模式的候选之间作出区分时，提供更具体的顶层 sortal 类型。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StrategyFrameDeclaration|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a schema's completeness condition requires an absent frame relation on an expression or unit-bearing value."
+msgstr "用于模式的完整性条件要求在表达式或带单位的值上具备缺失的参照系关系时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/repairsDiscipline|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record which modeling discipline a constructive repair schema addresses."
+msgstr "用于记录建设性修复模式所针对的建模纪律。"
+
+msgctxt "https://blackcatinformatics.ca/logic/repairStrategy|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on a schema to select the supported candidate-derivation mechanism appropriate to its declared completeness structure."
+msgstr "用于在模式上选择与其所声明的完整性结构相适应的、受支持的候选推导机制。"
+
+msgctxt "https://blackcatinformatics.ca/logic/completenessFormula|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to attach a schema-owned formula describing the condition that the modeled subject should satisfy after repair."
+msgstr "用于附加由模式拥有的公式，描述被建模的主体在修复后应当满足的条件。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RelatorMediationAbductiveSchema|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to advise which declared participant or goal relation is missing from a commitment individual."
+msgstr "用于指出承诺个体缺少哪一个已声明的参与者或目标关系。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ReferenceFrameAbductiveSchema|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for an expression individual whose realizing language or notation is left without a declared reference frame."
+msgstr "用于其实现语言或记法没有声明参照系的表达式个体。"
+
+msgctxt "https://blackcatinformatics.ca/logic/MeasurementFrameAbductiveSchema|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a subject carries a unit but leaves the measurement's reference frame undeclared."
+msgstr "用于主体带有单位、却未声明测量的参照系时。"
+
+msgctxt "https://blackcatinformatics.ca/logic/BareEntitySortalAbductiveSchema|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to offer discriminating top-sortal specializations for an under-specified entity individual."
+msgstr "用于为描述不足的实体个体提供具有区分力的顶层 sortal 特化。"
+
+msgctxt "https://blackcatinformatics.ca/logic/WemiChainAbductiveSchema|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to identify an item individual missing the manifestation link required by its realization-chain target."
+msgstr "用于识别缺少其实现链目标所要求的表现形式链接的单件个体。"
+
+msgctxt "https://blackcatinformatics.ca/logic/AbductiveSchema|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating a repair suggestion as an asserted fact, an authorization to edit, or a constraint that rejects the live graph."
+msgstr "不要把修复建议当作已断言的事实、编辑授权或拒绝现行图的约束。"
+
+msgctxt "https://blackcatinformatics.ca/logic/AbductiveRepairStrategy|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inventing a strategy value and assuming that naming it implements a new repair mechanism."
+msgstr "不要凭空创造策略取值，并以为只要给它命名就实现了新的修复机制。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StrategyRelatumCompletion|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid presenting one missing-relatum suggestion as proof that every other required relatum is already present."
+msgstr "不要把一条缺失关系项的建议当作所有其他必需关系项都已具备的证明。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StrategyChainCompletion|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating a suggested chain link as reconstruction of every upstream work, expression, and manifestation."
+msgstr "不要把所建议的链接当作对上游每一个作品、表达形式和表现形式的重建。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StrategySortalSpecialization|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid interpreting silence as proof that a bare entity already has an adequate sortal; a wholly unconstrained candidate menu is suppressed."
+msgstr "不要把沉默解释为裸实体已经具备恰当 sortal 的证明；完全不受约束的候选菜单会被抑制。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StrategyFrameDeclaration|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid assuming that a fresh proposed frame witness establishes a language, notation, calibration, or coordinate system."
+msgstr "不要假定所提议的新参照系见证就确立了某种语言、记法、校准或坐标系。"
+
+msgctxt "https://blackcatinformatics.ca/logic/repairsDiscipline|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid following this provenance link as a substitute for the schema's completeness formula or assuming the linked discipline has an integrity formula."
+msgstr "不要把沿此来源链接走当作模式完整性公式的替代，也不要假定所链接的纪律拥有完整性公式。"
+
+msgctxt "https://blackcatinformatics.ca/logic/repairStrategy|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reading the strategy link as the repair itself or as an instruction to assert every possible candidate."
+msgstr "不要把策略链接读作修复本身，也不要读作断言所有可能候选的指令。"
+
+msgctxt "https://blackcatinformatics.ca/logic/completenessFormula|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting the formula as a live-model axiom or confusing satisfaction of one repaired conjunct with satisfaction of an entire multi-part target."
+msgstr "不要把该公式断言为现行模型的公理，也不要把一个被修复合取项的满足与整个多部分目标的满足混为一谈。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RelatorMediationAbductiveSchema|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid collapsing several missing relata into one suggestion whose warrant would imply that the whole commitment is complete."
+msgstr "不要把多个缺失的关系项合并为一条建议，使其依据暗示整个承诺已经完整。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ReferenceFrameAbductiveSchema|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using this expression schema to infer a measurement frame merely because a numeric value is present."
+msgstr "不要仅因存在数值就用这个表达式模式去推断测量的参照系。"
+
+msgctxt "https://blackcatinformatics.ca/logic/MeasurementFrameAbductiveSchema|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid limiting the schema to a particular measurement class or treating the unit alone as a complete frame declaration."
+msgstr "不要把该模式限定于某一特定测量类，也不要把单位本身当作完整的参照系声明。"
+
+msgctxt "https://blackcatinformatics.ca/logic/BareEntitySortalAbductiveSchema|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid replacing the general bare-entity advice guard with this schema's finite candidate list; the two serve different coverage requirements."
+msgstr "不要用该模式有限的候选清单取代通用的裸实体建议守卫；二者服务于不同的覆盖要求。"
+
+msgctxt "https://blackcatinformatics.ca/logic/WemiChainAbductiveSchema|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating the candidate manifestation witness as a catalogued edition or claiming that one link completes every WEMI level."
+msgstr "不要把候选的表现形式见证当作已编目的版本，也不要声称一个链接就补全了 WEMI 的所有层级。"
