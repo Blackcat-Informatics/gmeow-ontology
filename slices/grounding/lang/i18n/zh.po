@@ -9307,3 +9307,1443 @@ msgstr "明确否决将国际音标 ae 用作扁平化的 GMN 引用别名。"
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateIpaT|skos:definition"
 msgid "The explicit rejection of IPA t as a flattened GMN reference alias."
 msgstr "明确否决将国际音标 t 用作扁平化的 GMN 引用别名。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSigilRole|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the class of the record-initial sigil roles of GMN records — the typed record-kind vocabulary a GMN reader dispatches on."
+msgstr "用作 GMN 记录起首印记角色的类——GMN 读取器据以分派的有类型记录种类词汇。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnFixity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the closed value vocabulary for GMN operator fixity — the placement discipline (prefix, infix, postfix, bracketing) an operator's surface syntax follows."
+msgstr "用作 GMN 算符位置的封闭取值词汇——算符表层语法所遵循的位置规则（前缀、中缀、后缀、包围）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSort|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the closed value vocabulary for the syntactic sort of a GMN operator's result and operands."
+msgstr "用作 GMN 算符的结果与操作数的句法种类的封闭取值词汇。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnAssociativity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the closed value vocabulary for how a GMN operator's equal-precedence run groups."
+msgstr "用作 GMN 算符的同优先级序列如何分组的封闭取值词汇。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnArityKind|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the closed value vocabulary for the shape of a GMN operator's operand count — fixed, variadic, or binding."
+msgstr "用作 GMN 算符操作数个数形态的封闭取值词汇——固定、可变或绑定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnArgRole|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the closed value vocabulary for the named role a GMN operator's ordered operand slot fills."
+msgstr "用作 GMN 算符有序操作数槽位所承担的具名角色的封闭取值词汇。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnArgSlot|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the ordered, named operand-slot carrier of a GMN operator signature."
+msgstr "用作 GMN 算符签名中有序、具名操作数槽位的载体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSymbolCandidate|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the evidence-bearing unit of a GMN symbology audit, including proposals that lose to a named key or structured constructor."
+msgstr "用作 GMN 符号体系审计中承载证据的单元，包括输给具名键或结构化构造子的提案。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSymbolDisposition|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the value class of the four exhaustive outcomes of a GMN symbol audit."
+msgstr "用作 GMN 符号审计四种穷尽结果的取值类。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnDispositionBasis|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to classify why a candidate was adopted, keyed, structured, or rejected."
+msgstr "用于对候选被采纳、被指定为键、被结构化或被拒绝的原因进行分类。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSecurityRing|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the class of GMN serialization boundary rings — the factored, lattice-ordered admission classes an envelope declares so the flow rules of its payload are machine-checkable and derived, never hand-chained."
+msgstr "用作 GMN 序列化边界环的类——信封声明的按格排序、可分解的准入类别，使其载荷的流转规则可由机器检查且由推导得出，绝不手工串接。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRingLevel|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the value vocabulary for a GMN ring's classification-level axis — the ordered coordinate gmeow:gmnRingWithin's derivation reads through gmeow:gmnRingLevelDominates."
+msgstr "用作 GMN 环的分级轴取值词汇——gmeow:gmnRingWithin 的推导通过 gmeow:gmnRingLevelDominates 读取的有序坐标。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnCompartment|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the value vocabulary for a GMN ring's compartment/caveat axis — the scope(s) a ring's content is marked with, read via gmeow:gmnRingCompartment and tested by ⊇ containment in the gmeow:gmnRingWithin derivation."
+msgstr "用作 GMN 环的隔间/限制轴取值词汇——环内容所标记的范围，通过 gmeow:gmnRingCompartment 读取，并在 gmeow:gmnRingWithin 的推导中以 ⊇ 包含关系检验。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRingCriterion|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the open value vocabulary for a ring's typed admission/exclusion criteria — what a ring's boundary requires or forbids, referenced via gmeow:gmnRingAdmits / gmeow:gmnRingExcludes."
+msgstr "用作环的类型化准入/排除准则的开放取值词汇——环的边界所要求或禁止的内容，通过 gmeow:gmnRingAdmits / gmeow:gmnRingExcludes 引用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRingPreset|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name a shipped, curated grouping of security rings — e.g. the default three-ring preset — without closing the open ring set."
+msgstr "用于为随附的、经过挑选的安全环分组命名——例如默认的三环预设——而不封闭开放的环集合。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnEnvelope|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the attested, versioned, ring-classified carrier of a GMN document — the unit that crosses a serialization boundary."
+msgstr "用于 GMN 文档的经证明、带版本且按环分级的载体——跨越序列化边界的单元。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnCompaction|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record a GMN-2 compaction — a provenance-linked, standpoint-held new claim that condenses older claims without destroying them."
+msgstr "用于记录 GMN-2 压缩——一条带来源链接、由视点持有的新主张，它浓缩较早的主张而不销毁它们。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnCodebook|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the coding-theoretic frame of GMN — the codebook + declared rate + fidelity triple that makes the dialect a source code over the LLM token channel rather than an ad-hoc syntax."
+msgstr "用于 GMN 的编码理论框架——码本 + 已声明码率 + 保真度这一三元组，使该方言成为 LLM 词元信道上的信源码，而不是临时拼凑的语法。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnConformancePack|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the self-certifying GMN-1 bundle whose content-addressed root is the version identity — the unit that pins a codebook, grammar, and dictionary together and pins the conformance corpus transitively through the codebook digest."
+msgstr "用于自我认证的 GMN-1 包，其按内容寻址的根即版本标识——它把码本、语法和词典钉在一起，并通过码本摘要以传递方式钉住一致性语料。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnErr|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record a GMN @err — a typed, standpoint-held claim that a named prior record was rejected under a named conformance-failure class."
+msgstr "用于记录 GMN @err——一条有类型、由视点持有的主张，指出某条具名的先前记录因某个具名的一致性失败类而被拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnPatch|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record a GMN @patch — a standpoint-held correction that restates fields of a named prior record without destroying it."
+msgstr "用于记录 GMN @patch——一项由视点持有的更正，重述某条具名先前记录的字段而不销毁该记录。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRetract|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record a GMN @retract — a standpoint-held withdrawal of a named prior record that preserves the record it withdraws."
+msgstr "用于记录 GMN @retract——由视点持有的对某条具名先前记录的撤回，并保留被撤回的记录。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCodebookDigest|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to pin the exact codebook an encoding decodes against by its content-addressed Merkle-root identity, rather than trusting a version label alone."
+msgstr "用于通过按内容寻址的默克尔根标识，钉住某个编码据以解码的确切码本，而不是只信任版本标签。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGrammarDigest|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to pin the GMN grammar by its content-addressed leaf so a checkout-free consumer recomputes the conformance pack root from the bundle alone."
+msgstr "用于通过按内容寻址的叶节点钉住 GMN 语法，使无需检出的使用方仅凭该捆绑包就能重新计算一致性包的根。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnPackRoot|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to carry the content-addressed root of a conformance pack — the Merkle root over its parts that serves as the GMN-1 version identity."
+msgstr "用于携带一致性包按内容寻址的根——其各部分的默克尔根，充当 GMN-1 的版本标识。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRepairId|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the stable target-record identifier a GMN repair record addresses."
+msgstr "用于命名 GMN 修复记录所针对的目标记录的稳定标识符。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRepairClass|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to type a GMN @err record by the conformance-failure class it reports, in the shared lang: failure taxonomy."
+msgstr "用于按 GMN @err 记录所报告的一致性失败类，在共享的 lang: 失败分类体系中为其标注类型。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFixity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare where a GMN operator sits relative to its operands — prefix, infix, postfix, or bracketing."
+msgstr "用于声明 GMN 算符相对于其操作数的位置——前缀、中缀、后缀或包围。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnPrecedence|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the binding strength of a GMN operator so nesting is decidable from data."
+msgstr "用于声明 GMN 算符的结合强度，使嵌套可由数据判定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnArity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to make an operator's operand count explicit at the GMN parsing boundary."
+msgstr "用于在 GMN 解析边界上明确算符的操作数个数。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnResultSort|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the syntactic sort a GMN operator yields."
+msgstr "用于声明 GMN 算符所产出的句法种类。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnOperandSorts|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare a GMN operator's ordered, named operand slots as signature data."
+msgstr "用于把 GMN 算符的有序、具名操作数槽位声明为签名数据。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnArgSort|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the syntactic sort a GMN operator's operand slot accepts."
+msgstr "用于声明 GMN 算符的操作数槽位所接受的句法种类。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnArgIndex|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to fix the ordinal position of a GMN operator's operand slot."
+msgstr "用于确定 GMN 算符的操作数槽位的序数位置。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnArgRole|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the role a GMN operator's operand slot fills."
+msgstr "用于命名 GMN 算符的操作数槽位所承担的角色。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnAssociativity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare how a GMN operator's equal-precedence run groups."
+msgstr "用于声明 GMN 算符的同优先级序列如何分组。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnArityKind|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the shape of a GMN operator's operand count."
+msgstr "用于声明 GMN 算符操作数个数的形态。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMaximalScope|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare a GMN binder's body-scope extent so quantifier parsing is decidable from data; the modal box and diamond, being fixed-arity operators, do not use it."
+msgstr "用于声明 GMN 绑定子的体辖域范围，使量词解析可由数据判定；模态的方框与菱形作为定元数算符，不使用它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphInScope|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to enrol a canonical grounding term in a GMN glyph plane's coverage denominator."
+msgstr "用于把规范的接地术语纳入 GMN 字形平面覆盖率的分母。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphNamedKeyRuled|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to rule a named-key non-target out of a GMN glyph plane's gap denominator."
+msgstr "用于把已由具名键涵盖的非目标从 GMN 字形平面的缺口分母中排除。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenotationGrapheme|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the executable join from a sign's denotation record to its scoped glyph."
+msgstr "用作从符号的指称记录到其限定范围字形的可执行连接。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateTarget|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind a symbol-decision record to the term whose GMN rendering it decides."
+msgstr "用于把符号决策记录绑定到其所决定 GMN 呈现的术语。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSymbolDisposition|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the outcome of a GMN symbol audit in a closed machine-readable vocabulary."
+msgstr "用于以机器可读的封闭词汇记录 GMN 符号审计的结果。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionBasis|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to expose why a symbol proposal won or lost."
+msgstr "用于说明符号提案为何胜出或落选。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateDenotation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to make the candidate-to-sign-to-meaning chain explicit and auditable."
+msgstr "用于使“候选—符号—含义”这条链显式且可审计。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateGlyph|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the measured Unicode proposal in a symbol decision record."
+msgstr "用作符号决策记录中经度量的 Unicode 提案。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnAsciiFallback|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to carry the accessible non-Unicode spelling of an audited GMN symbol."
+msgstr "用于携带已审计 GMN 符号的无障碍非 Unicode 拼写。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSpokenLabel|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to make the GMN symbol inventory accessible to speech and assistive tooling."
+msgstr "用于使 GMN 符号清单可供语音和辅助工具使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionRationale|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to preserve the human-auditable argument behind a machine-readable disposition."
+msgstr "用于保留机器可读处置背后可供人工核查的论证。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilGlyph|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to carry the concrete record-initial sigil string of a GMN sigil role."
+msgstr "用于携带 GMN 印记角色的具体起首印记字符串。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilScope|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to disambiguate a glyph that is reused across GMN planes by naming the record scope each reading belongs to."
+msgstr "用于通过指明每种读法所属的记录范围，消除在 GMN 各平面间复用的字形的歧义。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyph|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to read the writer-projected display glyph of a term in a generated GMN surface — a derived convenience, not an authored fact."
+msgstr "用于读取生成的 GMN 表层中某术语由写入器投影的显示字形——这是派生的便利信息，而不是撰写的事实。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCodepoints|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on a GMN lang:Grapheme as the unambiguous canonical spelling consumed by tooling and confusables checks; read projected copies elsewhere only as derived conveniences."
+msgstr "用于 GMN 的 lang:Grapheme，作为工具与易混淆检查所使用的无歧义规范拼写；其他位置的投影副本只能当作派生的便利信息来读取。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnConfusableWith|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name a visually-confusable grapheme pair in the GMN inventory — the data-level anchor of the UTS #39 skeleton rule the orthography enforces."
+msgstr "用于在 GMN 清单中指明视觉上易混淆的字素对——正字法所强制执行的 UTS #39 骨架规则在数据层面的锚点。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSecurityRing|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to classify a GMN envelope with the boundary ring its payload was admitted under."
+msgstr "用于按 GMN 信封的载荷所获准入的边界环对其分级。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnContentRing|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to classify an inner GMN payload claim with the security ring it is admitted at, so the consume-path serialization filter can exclude out-of-ring content when projecting to a target ring."
+msgstr "用于按 GMN 内部载荷主张所获准入的安全环对其分级，使消费路径的序列化过滤器在向目标环投影时能够排除环外内容。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingWithin|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to QUERY the derived GMN security ring lattice order — never to author it."
+msgstr "用于查询推导得出的 GMN 安全环格序——绝不用于撰写它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingLevel|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the classification-level coordinate of a GMN security ring."
+msgstr "用于声明 GMN 安全环的分级坐标。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingCompartment|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the compartment/caveat coordinate(s) of a GMN security ring."
+msgstr "用于声明 GMN 安全环的隔间/限制坐标。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingLevelDominates|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to order the GMN ring level axis — the coordinate gmeow:ruleGmnRingWithinDerive tests for dominance."
+msgstr "用于为 GMN 环的级别轴排序——gmeow:ruleGmnRingWithinDerive 检验其支配关系的坐标。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingAdmits|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record a criterion a ring's boundary requires of admitted content."
+msgstr "用于记录环的边界对获准入内容所要求的准则。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingExcludes|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record a criterion a ring's boundary forbids of admitted content."
+msgstr "用于记录环的边界对获准入内容所禁止的准则。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingPresetMember|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the ring members of a shipped GMN ring preset."
+msgstr "用于命名随附 GMN 环预设中的成员环。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingCompartmentGap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Internal use only — the compartment-containment negation guard the gmeow:gmnRingWithin derivation rule depends on."
+msgstr "仅限内部使用——gmeow:gmnRingWithin 推导规则所依赖的隔间包含否定守卫。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSchemaVersion|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to pin the grammar/record-shape major an envelope's payload conforms to."
+msgstr "用于钉住信封载荷所符合的语法/记录形态主版本。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryVersion|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to pin which alias table a GMN payload's compressed names resolve through."
+msgstr "用于钉住 GMN 载荷中压缩名称所经由解析的别名表。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnDictionary|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to make one version of the GMN dictionary/alias table a first-class, queryable object whose entries can be gated for injectivity — never a bare version string with no term-level structure behind it."
+msgstr "用于使某一版本的 GMN 词典/别名表成为一等的、可查询的对象，其条目可接受单射性检查——绝不是一个背后没有术语层结构的裸版本字符串。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnDictionaryEntry|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the reified per-term binding of a GMN alias table, so alias uniqueness within one dictionary version is a gated graph property rather than an unchecked codec convention."
+msgstr "用作 GMN 别名表中逐术语的具体化绑定，使同一词典版本内别名的唯一性成为经过检查的图属性，而不是未经核查的编解码约定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryEntry|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the entry members of a GMN dictionary version."
+msgstr "用于命名 GMN 词典版本的成员条目。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryEntryTerm|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the GMEOW term a dictionary entry's alias stands for."
+msgstr "用于命名词典条目的别名所代表的 GMEOW 术语。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryEntryAlias|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the compact alias token a dictionary entry binds its term to."
+msgstr "用于声明词典条目把其术语绑定到的紧凑别名词元。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GlossaryEntry|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the reified per-term rendering in a glossary, so cross-batch terminology consistency is a gated graph property rather than an unchecked catalog convention."
+msgstr "用作术语表中逐术语的具体化呈现，使跨批次的术语一致性成为经过检查的图属性，而不是未经核查的目录约定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryLanguage|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the target language a glossary's renderings are in."
+msgstr "用于声明术语表中各呈现所使用的目标语言。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryEntry|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the entry members of a glossary."
+msgstr "用于命名术语表的成员条目。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryTerm|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the GMEOW term a glossary entry renders."
+msgstr "用于命名术语表条目所呈现的 GMEOW 术语。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryPredicate|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record which annotation predicate a glossary entry's literal came from."
+msgstr "用于记录术语表条目的字面量来自哪个注释谓词。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossarySource|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the English term a glossary entry renders into its target language."
+msgstr "用于记录术语表条目译入其目标语言的英文术语。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryTranslation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the agreed target-language rendering of a term."
+msgstr "用于记录某术语在目标语言中约定的呈现。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryConcept|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the sense anchor a glossary entry's consistency is judged against."
+msgstr "用作衡量术语表条目一致性的词义锚点。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossarySense|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reach the OntoLex Frege-triangle sense of a glossary entry — the lexeme's way of meaning that evokes the shared lexical concept."
+msgstr "用于到达术语表条目在 OntoLex 弗雷格三角意义上的义项——词素借以表意、并唤起共享词汇概念的方式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryUnit|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reach the law-spine (preservation judgment, residue) of a glossary entry's crossing."
+msgstr "用于到达术语表条目所跨越的定律骨架（保持性判断、残余）。"
+
+msgctxt "https://blackcatinformatics.ca/lang/DeclaredTerminologyHomograph|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare, as a modelled semantic fact, that one English term has two senses that may legitimately render differently — the honest alternative to a tuned exception list."
+msgstr "用于把“同一个英文术语有两个可以合理地译成不同形式的义项”声明为被建模的语义事实——这是对手工调校例外清单的诚实替代。"
+
+msgctxt "https://blackcatinformatics.ca/lang/homographSource|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the English surface a homograph declaration exempts from the raw-source consistency check."
+msgstr "用于指明同形异义词声明使其免于原始源一致性检查的英文表层形式。"
+
+msgctxt "https://blackcatinformatics.ca/lang/homographConcept|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to enumerate the two-or-more senses a declared homograph surface carries."
+msgstr "用于枚举已声明的同形异义词表层形式所携带的两个或更多义项。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphTableVersion|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to pin which projected glyph table a GMN payload's symbols render and validate against."
+msgstr "用于钉住 GMN 载荷的符号据以呈现和验证的投影字形表。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnEnvelopeCorrespondence|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to attach the losslessness judgment of a GMN envelope's crossing — a judged correspondence, never a boolean."
+msgstr "用于附加 GMN 信封所跨越处的无损性判断——一项经判断的对应，绝不是布尔值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCompacts|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to link a GMN-2 compaction record to every source claim it condenses."
+msgstr "用于把 GMN-2 压缩记录链接到它所浓缩的每一条源主张。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMigratesFrom|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the source major of a GMN version-migration crossing."
+msgstr "用于命名 GMN 版本迁移跨越的源主版本。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMigratesTo|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the destination major of a GMN version-migration crossing."
+msgstr "用于命名 GMN 版本迁移跨越的目标主版本。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnMigrationRewrite|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reify one operator's cross-version surface delta so the migration executor can re-emit a stored GMN document at the target major and hard-fail on any unbridged drop."
+msgstr "用于把某个算符的跨版本表层差异具体化，使迁移执行器能够以目标主版本重新输出已存储的 GMN 文档，并对任何未被桥接的丢失硬性失败。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMigrationRewrite|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the operator-grain rewrite legs of a GMN version-migration crossing."
+msgstr "用于命名 GMN 版本迁移跨越中算符粒度的重写分支。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnTrainingExample|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a verified, proof-carrying GMN training pair the corpus stage admitted."
+msgstr "用于语料阶段所接纳的、经过验证且携带证明的 GMN 训练对。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRejectedCandidate|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record a rejection-sampled candidate the corpus stage dropped, with its typed, auditable cause."
+msgstr "用于记录语料阶段丢弃的拒绝采样候选，并附其有类型、可审计的原因。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTrainingTask|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to label which task a GMN training pair is an example of."
+msgstr "用于标明某条 GMN 训练对是哪项任务的示例。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTrainingInput|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to carry the input half of a verified GMN training pair."
+msgstr "用于携带经过验证的 GMN 训练对的输入部分。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTrainingTarget|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to carry the target GMN-1 half of a verified GMN training pair."
+msgstr "用于携带经过验证的 GMN 训练对的 GMN-1 目标部分。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRejectionStage|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record which verifier stage rejected a training candidate."
+msgstr "用于记录是哪个验证阶段拒绝了某个训练候选。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictParsed|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the parse acceptance verdict of a GMN training pair."
+msgstr "用于记录 GMN 训练对的解析通过裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictRoundTrip|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the lossless round-trip acceptance verdict of a GMN training pair."
+msgstr "用于记录 GMN 训练对的无损往返通过裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictTypechecked|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the typecheck acceptance verdict of a GMN training pair."
+msgstr "用于记录 GMN 训练对的类型检查通过裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictProofObligation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record that a GMN training pair's proof obligation was discharged."
+msgstr "用于记录 GMN 训练对的证明义务已被消解。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictRingClean|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the security-ring cleanliness acceptance verdict of a GMN training pair."
+msgstr "用于记录 GMN 训练对的安全环洁净通过裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTrainingProofDerivation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the discharged proof derivation certifying a GMN training pair."
+msgstr "用于命名为 GMN 训练对提供认证的已消解证明推导。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRejectionReason|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the typed failure class that caused a training candidate to be rejected."
+msgstr "用于命名导致某个训练候选被拒绝的有类型失败类。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteTerm|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the version-stable denoted term a migration rewrite re-surfaces."
+msgstr "用于命名迁移重写重新呈现的、跨版本稳定的被指称术语。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteFromGlyph|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the source-major glyph a migration rewrite rewrites from."
+msgstr "用于声明迁移重写据以重写的源主版本字形。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteToGlyph|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the target-major glyph a migration rewrite rewrites to."
+msgstr "用于声明迁移重写所重写成的目标主版本字形。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteFromPrecedence|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the source-major binding strength a migration rewrite rewrites from."
+msgstr "用于声明迁移重写据以重写的源主版本结合强度。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteToPrecedence|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the target-major binding strength a migration rewrite rewrites to."
+msgstr "用于声明迁移重写所重写成的目标主版本结合强度。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVersionDefinesOperator|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the version-stable operator terms a GMN dialect major defines natively, so the migration executor can derive the target-major inventory from the graph."
+msgstr "用于声明某一 GMN 方言主版本原生定义的、跨版本稳定的算符术语，使迁移执行器能够从图中推导目标主版本的清单。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnAcceptWindow|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare how many prior GMN majors a reader accepts via migration."
+msgstr "用于声明读取器通过迁移可接受多少个更早的 GMN 主版本。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDeclaredRate|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the expected tokens-per-statement rate of the GMN code on its codebook."
+msgstr "用于在码本上声明 GMN 码预期的每条陈述词元数（码率）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDeterminismClass|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare that a grammar is deterministically parseable — LL(1)/prefix-decodable — as a machine-checkable contract on the grammar object."
+msgstr "用于把“语法可被确定性解析——LL(1)/前缀可解码”声明为语法对象上可由机器检查的契约。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnNotationView|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the class of the typed surface views of GMN-1 — the enumerable comorphism legs (codec, ebnf, abnf, gbnf, lark, verbalizer, token-metric) out of the one graph-derived glyph signature."
+msgstr "用作 GMN-1 有类型表层视图的类——由唯一的、从图推导的字形签名引出的可枚举共态射分支（codec、ebnf、abnf、gbnf、lark、verbalizer、token-metric）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the one notation (its glyph signature) a GMN notation view is a comorphism leg out of."
+msgstr "用于命名某个 GMN 记法视图作为共态射分支所出自的那一种记法（其字形签名）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewSurface|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the concrete surface a GMN notation view renders into, keyed to its crate-side realization."
+msgstr "用于命名 GMN 记法视图呈现成的具体表层，并与其 crate 侧实现相对应。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCoheresView|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind a tree-producing GMN notation view into the cross-surface coherence law-spine."
+msgstr "用于把产生树的 GMN 记法视图绑定到跨表层一致性定律骨架。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphTokenCost|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to read a glyph's measured token cost when deriving the token-cost matrix or the glyph-versus-named-key disposition."
+msgstr "用于在推导词元成本矩阵或“字形对具名键”的处置时，读取字形实测的词元成本。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSecurityRingFunctionality|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the native coherence gate must enforce that gmeow:gmnSecurityRing names exactly one value; this record is the canonical carrier the gate joins, so the obligation is reasoned rather than restated on a shape surface."
+msgstr "用于原生一致性门禁必须强制 gmeow:gmnSecurityRing 恰好指明一个取值时；此记录是门禁所连接的规范载体，使该义务由推理得出，而不是在形状表层上重述。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/linearRegex|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to retain a textual pattern's exact declared dialect independently of a cue application."
+msgstr "用于独立于线索应用，保留文本模式所声明的确切方言。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSigilRole|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting a sigil role for an in-record operator or symbol — sigils are record-initial only — and avoid overloading one sigil string across two roles; the role table is the codebook's closed record-type inventory."
+msgstr "不要为记录内部的算符或符号创建印记角色——印记只出现在记录起首——也不要让同一个印记字符串在两个角色之间重载；角色表是码本封闭的记录类型清单。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnFixity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting a fifth fixity individual — the class is closed by the dialect grammar — and avoid using fixity to carry precedence; binding strength is the separate integer gmeow:gmnPrecedence."
+msgstr "不要创建第五个算符位置个体——该类由方言语法封闭——也不要用算符位置来承载优先级；结合强度是独立的整数 gmeow:gmnPrecedence。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSort|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting a ninth sort without a design revision of the dialect — the set is closed by the signature grammar — and avoid using a sort to carry a record kind or a fixity, which are gmeow:GmnSigilRole and gmeow:GmnFixity."
+msgstr "不要在方言设计未修订的情况下创建第九个种类——该集合由签名语法封闭——也不要用种类来承载记录种类或算符位置，它们分别是 gmeow:GmnSigilRole 和 gmeow:GmnFixity。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnAssociativity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting a fifth associativity individual — the class is closed by the grammar — and avoid conflating semantic associativity (a flatten-under-canonical-identity fact) with the parse-grouping value here."
+msgstr "不要创建第五个结合性个体——该类由语法封闭——也不要把语义结合性（规范同一性下的展平事实）与此处的解析分组取值混为一谈。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnArityKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting a fourth arity kind — the class is closed by the grammar — and avoid using it in place of the integer gmeow:gmnArity for a fixed-arity operator."
+msgstr "不要创建第四种元数种类——该类由语法封闭——也不要对定元数算符用它来代替整数 gmeow:gmnArity。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnArgRole|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting a role individual for a purely positional operand with no canonical logic: carrier — use the ordinal gmeow:gmnArgIndex — and avoid overloading one role across two distinct logic: carriers."
+msgstr "不要为没有规范 logic: 载体的纯位置操作数创建角色个体——请使用序数 gmeow:gmnArgIndex——也不要让同一个角色在两个不同的 logic: 载体之间重载。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnArgSlot|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid encoding operand order in RDF list position — use the integer gmeow:gmnArgIndex — and avoid a slot that omits its index, sort, or role; the signature carrier requires all three."
+msgstr "不要用 RDF 列表中的位置来编码操作数顺序——请使用整数 gmeow:gmnArgIndex——也不要让槽位缺少其索引、种类或角色；签名载体三者都要求。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSymbolCandidate|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting a candidate for a purely decorative glyph with no semantic target, and avoid deleting a losing candidate — retain it with the named-key, structured-constructor, or semantic-rejection disposition so the audit has no silent gaps."
+msgstr "不要为没有语义目标的纯装饰字形创建候选，也不要删除落选的候选——应以具名键、结构化构造子或语义拒绝的处置保留它，使审计没有无声的缺口。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSymbolDisposition|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid free-text disposition labels and avoid treating no decision as a rejection; every audited candidate names exactly one of the four individuals."
+msgstr "不要使用自由文本的处置标签，也不要把未作决定当作拒绝；每个被审计的候选恰好指明四个个体之一。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnDispositionBasis|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using the basis as the outcome itself (that is gmeow:gmnSymbolDisposition) and avoid an untyped prose-only reason."
+msgstr "不要把依据当作结果本身（那是 gmeow:gmnSymbolDisposition），也不要给出无类型、仅为散文的理由。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSecurityRing|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using a ring for licensing or usage rights (that is the gmeow:RightsStatement deontic layer); NEVER hand-assert a gmeow:gmnRingWithin edge — the order is DERIVED from gmeow:gmnRingLevel and gmeow:gmnRingCompartment, and a zero-authored-triples structural gate fails the build on one; and avoid an OWL oneOf closure — the ring set is open, the three defaults are a shipped preset, not the whole universe."
+msgstr "不要把环用于许可或使用权（那是 gmeow:RightsStatement 的道义层）；绝不要手工断言 gmeow:gmnRingWithin 边——该序由 gmeow:gmnRingLevel 和 gmeow:gmnRingCompartment 推导得出，零撰写三元组的结构门禁一旦发现此类边就会使构建失败；也不要使用 OWL oneOf 封闭——环集合是开放的，三个默认环是随附的预设，而不是全部范围。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRingLevel|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting per-level subclasses (levels are individuals, Principle 9) and avoid reusing the kernel gmeow:SensitivityLevel or its gmeow:coarserThan — the domain/range mismatch documented above makes that reuse unsound; extend this lang-local ladder instead."
+msgstr "不要创建按级别划分的子类（级别是个体，原则 9），也不要重用内核的 gmeow:SensitivityLevel 或其 gmeow:coarserThan——上文记录的定义域/值域不匹配使这种重用不可靠；应改为扩展这个 lang 本地的阶梯。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnCompartment|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for the classification level (that is gmeow:GmnRingLevel) and avoid treating an empty compartment set as an error — the three shipped default-preset rings carry no compartment at all, and that is well-formed (the ⊇ containment test is vacuously true against an empty set)."
+msgstr "不要把它用于分级（那是 gmeow:GmnRingLevel），也不要把空的隔间集合当作错误——随附默认预设的三个环根本不带隔间，这是良构的（⊇ 包含检验对空集空真）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRingCriterion|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid encoding a criterion as a literal string on the ring and avoid conflating it with the lattice coordinates (gmeow:gmnRingLevel / gmeow:gmnRingCompartment) — a criterion is a boundary CHECK the ring documents, not the coordinate that drives gmeow:gmnRingWithin's derivation."
+msgstr "不要把准则编码为环上的字面字符串，也不要把它与格坐标（gmeow:gmnRingLevel / gmeow:gmnRingCompartment）混为一谈——准则是环所记录的边界检查，而不是驱动 gmeow:gmnRingWithin 推导的坐标。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRingPreset|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating preset membership as the definition of the ring set — the ring class stays open — and avoid using a preset in place of the lattice coordinates; a preset only groups, it carries no level or compartment semantics of its own."
+msgstr "不要把预设成员资格当作环集合的定义——环类保持开放——也不要用预设代替格坐标；预设只做分组，自身不带任何级别或隔间语义。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnEnvelope|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid carrying a losslessness boolean on the envelope — the judgment lives on the logic:Correspondence named by gmeow:gmnEnvelopeCorrespondence — and avoid re-minting digest, fingerprint, or standpoint properties that attestation and versions already provide."
+msgstr "不要在信封上携带无损性布尔值——该判断位于由 gmeow:gmnEnvelopeCorrespondence 指明的 logic:Correspondence 上——也不要重新创建证明与版本已提供的摘要、指纹或视点属性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnCompaction|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating a compaction as a replacement for its sources — it is an additional claim, and deleting or rewriting the compacted records fabricates certainty — and avoid a compaction that names no source through gmeow:gmnCompacts; an unsourced summary is unauditable."
+msgstr "不要把压缩当作其来源的替代——它是一条额外的主张，删除或改写被压缩的记录会制造出虚假的确定性——也不要创建没有通过 gmeow:gmnCompacts 指明任何来源的压缩；无来源的摘要无法审计。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnCodebook|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid folding the codebook into the grammar or the script — the grammar licenses forms and the script holds glyphs, while the codebook is the coding-theoretic frame binding script, sigil table, alias-table version, and declared rate — and avoid asserting a measured rate here; the declared rate is the expectation the token metrics measure against."
+msgstr "不要把码本并入语法或文字——语法许可形式，文字承载字形，而码本是把文字、印记表、别名表版本和已声明码率联系起来的编码理论框架——也不要在此断言实测码率；已声明码率是词元度量所对照的预期。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnConformancePack|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid publishing a pack root that is not the recomputed Merkle root over the digests of the parts the pack gmeow:references — a root that does not recompute makes the pack self-certify a bundle it does not actually pin — and avoid a pack that omits any of its three referenced parts or leaves the conformance corpus unpinned to the codebook it was derived against."
+msgstr "不要发布并非对该包 gmeow:references 的各部分摘要重新计算所得默克尔根的包根——无法重新计算的根会使该包自我认证一个它实际上并未钉住的捆绑包——也不要发布缺少三个被引用部分中任何一个、或使一致性语料没有钉到其所据以推导的码本的包。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnErr|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating an @err as an edit or deletion of the rejected record — it is an additional claim about it — and avoid an @err that names neither its target through gmeow:gmnRepairId nor its failure class through gmeow:gmnRepairClass."
+msgstr "不要把 @err 当作对被拒绝记录的编辑或删除——它是关于该记录的一条额外主张——也不要产生既没有通过 gmeow:gmnRepairId 指明目标、也没有通过 gmeow:gmnRepairClass 指明失败类的 @err。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnPatch|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating a patch as an in-place rewrite of its target — it is an additional claim restating fields, and deleting or overwriting the prior record fabricates certainty — and avoid a patch that names no target through gmeow:gmnRepairId."
+msgstr "不要把补丁当作对其目标的原地改写——它是重述字段的一条额外主张，删除或覆盖先前的记录会制造出虚假的确定性——也不要产生没有通过 gmeow:gmnRepairId 指明任何目标的补丁。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRetract|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating a retraction as a deletion of its target — it is an additional claim withdrawing the record, and erasing the prior record fabricates a history — and avoid a retraction that names no target through gmeow:gmnRepairId."
+msgstr "不要把撤回当作对其目标的删除——它是撤销该记录的一条额外主张，抹去先前的记录会伪造历史——也不要产生没有通过 gmeow:gmnRepairId 指明任何目标的撤回。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCodebookDigest|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid hashing a single serialization of the codebook rather than its per-part leaves — a Merkle root over the parts is stable across renderings — and avoid making it functional; one codebook may legitimately carry digests under several algorithms."
+msgstr "不要对码本的单一序列化做哈希，而不对其逐部分叶节点做哈希——对各部分取的默克尔根在不同呈现之间保持稳定——也不要把它设为函数性的；一个码本可以合理地带有多种算法下的摘要。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGrammarDigest|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid prefixing the grammar leaf with an algorithm tag or hashing a rendered grammar rather than the authored template bytes — the leaf must fold byte-identically to gmeow:gmnPackRoot part two — and avoid making it functional; one grammar may carry leaves under several algorithms."
+msgstr "不要给语法叶节点加上算法标签前缀，也不要对已呈现的语法而不是撰写的模板字节做哈希——该叶节点必须与 gmeow:gmnPackRoot 的第二部分按字节一致地折叠——也不要把它设为函数性的；一份语法可以带有多种算法下的叶节点。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnPackRoot|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating the pack root as a free label — it is a recomputed Merkle root over the pack's named parts, not an asserted version string — and avoid making it functional; one pack may carry roots under several algorithms."
+msgstr "不要把包根当作自由标签——它是对包的各具名部分重新计算得到的默克尔根，而不是被断言的版本字符串——也不要把它设为函数性的；一个包可以带有多种算法下的根。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRepairId|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid identifying the target by document position or by mutating the original record — a repair addresses a stable record id and leaves the target in place — and avoid reusing one id for two distinct records."
+msgstr "不要通过文档位置或修改原始记录来标识目标——修复针对的是稳定的记录标识符，并保持目标原样——也不要把同一个标识符重用于两条不同的记录。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRepairClass|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid carrying the failure as a free-text string or minting a rival error vocabulary — a gmeow:GmnErr names a lang:LangConformanceFailure subclass the gates already define — and avoid pointing it at a class outside that hierarchy."
+msgstr "不要把失败当作自由文本字符串携带，也不要创建与之竞争的错误词汇——gmeow:GmnErr 指明门禁已定义的 lang:LangConformanceFailure 子类——也不要让它指向该层次之外的类。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFixity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting fixity on anything but an operator sign of the GMN notation, and avoid two fixity values on one operator — the grammar dispatches on exactly one."
+msgstr "不要在 GMN 记法的算符符号以外的对象上断言算符位置，也不要给同一个算符两个算符位置取值——语法恰好据其中一个分派。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnPrecedence|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid encoding record kind or fixity into the precedence integer — those are gmeow:GmnSigilRole and gmeow:gmnFixity — and avoid gaps that carry meaning; the integers order, they do not measure."
+msgstr "不要把记录种类或算符位置编码进优先级整数——它们分别是 gmeow:GmnSigilRole 和 gmeow:gmnFixity——也不要让空缺携带含义；整数只排序，不度量。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnArity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring arity from a familiar glyph and avoid putting two arities on one operator form; use a structured constructor when the surface cannot disambiguate."
+msgstr "不要从熟悉的字形推断元数，也不要给同一种算符形式两个元数；当表层无法消歧时，请使用结构化构造子。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnResultSort|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting a result sort on anything but an operator sign, and avoid two result sorts on one operator — a signature produces exactly one sort."
+msgstr "不要在算符符号以外的对象上断言结果种类，也不要给同一个算符两个结果种类——一个签名恰好产生一个种类。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnOperandSorts|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid carrying operand order in RDF list position rather than the slot's gmeow:gmnArgIndex, and avoid attaching bare sorts here — each operand is a gmeow:GmnArgSlot carrying its index, sort, and role."
+msgstr "不要用 RDF 列表中的位置而不是槽位的 gmeow:gmnArgIndex 来承载操作数顺序，也不要在此附加裸的种类——每个操作数都是携带其索引、种类和角色的 gmeow:GmnArgSlot。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnArgSort|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting an argument sort on anything but a gmeow:GmnArgSlot, and avoid two sorts on one slot."
+msgstr "不要在 gmeow:GmnArgSlot 以外的对象上断言参数种类，也不要给同一个槽位两个种类。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnArgIndex|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid gaps or duplicate indexes within one operator's slot set, and avoid inferring order from triple or list position."
+msgstr "不要在同一个算符的槽位集合内留下空缺或重复的索引，也不要从三元组或列表位置推断顺序。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnArgRole|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting a role on anything but a gmeow:GmnArgSlot, and avoid two roles on one slot."
+msgstr "不要在 gmeow:GmnArgSlot 以外的对象上断言角色，也不要给同一个槽位两个角色。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnAssociativity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting associativity on anything but an operator sign, and avoid encoding precedence into it — binding strength is the integer gmeow:gmnPrecedence."
+msgstr "不要在算符符号以外的对象上断言结合性，也不要把优先级编码进去——结合强度是整数 gmeow:gmnPrecedence。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnArityKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting an arity kind on anything but an operator sign, and avoid using it in place of the integer gmeow:gmnArity for a fixed-arity operator."
+msgstr "不要在算符符号以外的对象上断言元数种类，也不要对定元数算符用它来代替整数 gmeow:gmnArity。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMaximalScope|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting maximal scope on a non-binder operator, and avoid using it to encode precedence — scope extent and binding strength are distinct."
+msgstr "不要在非绑定子算符上断言最大辖域，也不要用它来编码优先级——辖域范围与结合强度是不同的。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphInScope|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid marking a term in scope for a plane it has no glyph target in, and avoid using this marker to rule a named-key non-target out of the gap denominator — that is gmeow:gmnGlyphNamedKeyRuled."
+msgstr "不要把某术语标记为属于它在其中没有字形目标的平面的范围，也不要用此标记把具名键的非目标从缺口分母中排除——那是 gmeow:gmnGlyphNamedKeyRuled。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphNamedKeyRuled|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid ruling out a term that genuinely wants a dedicated glyph — mark it gmeow:gmnGlyphInScope instead — and avoid using this marker as a silent omission with no recorded named-key rationale."
+msgstr "不要排除确实需要专用字形的术语——应改为将其标记为 gmeow:gmnGlyphInScope——也不要把此标记用作没有记录具名键理由的无声遗漏。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenotationGrapheme|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid attaching it to a named-key, structured, or rejected candidate and avoid projecting the glyph directly onto the denoted domain term."
+msgstr "不要把它附加到具名键、结构化或被拒绝的候选上，也不要把字形直接投影到被指称的领域术语上。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateTarget|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid naming the grapheme or form here; this edge names the semantic term under audit."
+msgstr "不要在此指明字素或形式；此边指明的是被审计的语义术语。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSymbolDisposition|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a free-text status or multiple outcomes; uncertainty belongs in the rationale, not in an ambiguous disposition set."
+msgstr "不要使用自由文本状态或多个结果；不确定性属于理由说明，而不属于含糊的处置集合。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionBasis|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it without a rationale and citation, or as a substitute for the actual disposition."
+msgstr "不要在没有理由说明和引用的情况下使用它，也不要把它用作实际处置的替代。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateDenotation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid attaching a sign denotation to a structured-constructor or semantically rejected proposal."
+msgstr "不要把符号指称附加到结构化构造子提案或被语义拒绝的提案上。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateGlyph|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating this audit literal as the executable binding; adopted identity comes from the denotation-to-grapheme graph join."
+msgstr "不要把这个审计字面量当作可执行绑定；被采纳的标识来自“指称到字素”的图连接。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnAsciiFallback|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid an empty, Unicode-bearing, or semantically weaker fallback; use a structured constructor when a flat key cannot preserve arity."
+msgstr "不要使用空的、含有 Unicode 的或语义更弱的回退；当扁平键无法保持元数时，请使用结构化构造子。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSpokenLabel|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid merely copying a codepoint name when it obscures the operator's semantic reading."
+msgstr "当码点名称掩盖了算符的语义读法时，不要只是照抄它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionRationale|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid generic prose such as 'best symbol'; state the measured result or semantic collision that makes the decision falsifiable."
+msgstr "不要使用“最佳符号”之类的泛泛说法；请陈述使决策可被证伪的实测结果或语义冲突。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilGlyph|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reusing one sigil string across two roles and avoid treating the string as meaningful anywhere but the first position of a record — elsewhere it is ordinary content."
+msgstr "不要让同一个印记字符串在两个角色之间复用，也不要把该字符串当作在记录第一个位置以外有意义——在别处它只是普通内容。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilScope|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it to assign a record its role — the role is fixed by the record-initial sigil itself — and avoid minting a scope edge for a glyph whose reading is plane-independent."
+msgstr "不要用它来为记录指派角色——角色由起首印记本身确定——也不要为读法与平面无关的字形创建范围边。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyph|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid authoring it by hand on a domain term — it is generated by the GMN writer from the denotation layer — and avoid reading it as the glyph's identity; the identity lives in the lang:Grapheme and lang:Denotation structure it projects."
+msgstr "不要在领域术语上手工撰写它——它由 GMN 写入器从指称层生成——也不要把它读作字形的标识；标识位于它所投影的 lang:Grapheme 与 lang:Denotation 结构之中。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCodepoints|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid hand-authoring it on denoted domain terms and avoid deriving glyph identity from the literal alone — author it on the lang:Grapheme, whose identity and denotation remain explicit graph structure."
+msgstr "不要在被指称的领域术语上手工撰写它，也不要仅凭字面量推导字形标识——请在 lang:Grapheme 上撰写，其标识与指称保持为显式的图结构。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnConfusableWith|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid curating the pair list as if it were exhaustive — the UTS #39 skeleton rule is normative and the validator computes it — and avoid asserting confusability between non-grapheme signs."
+msgstr "不要把配对清单整理得好像它是穷尽的——UTS #39 骨架规则是规范性的，由验证器计算——也不要在非字素的符号之间断言易混淆性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSecurityRing|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting two rings on one envelope — one admission class per carrier — and avoid using it on the payload's records; the ring classifies the envelope crossing, not each inner claim."
+msgstr "不要在同一个信封上断言两个环——每个载体一个准入类别——也不要把它用于载荷中的记录；环对信封的跨越分级，而不是对每条内部主张分级。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnContentRing|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it on a gmeow:GmnEnvelope (that is gmeow:gmnSecurityRing's job — the envelope crossing, not the inner claim), avoid asserting two rings on one content subject (one admission class per claim — the filter treats zero-or-many as a lang:GmnRingLeak), and avoid pointing it at anything but a gmeow:GmnSecurityRing individual."
+msgstr "不要把它用于 gmeow:GmnEnvelope（那是 gmeow:gmnSecurityRing 的职责——信封的跨越，而不是内部主张）；不要在同一个内容主体上断言两个环（每条主张一个准入类别——过滤器把零个或多个视为 lang:GmnRingLeak）；也不要让它指向 gmeow:GmnSecurityRing 个体以外的任何对象。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingWithin|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "NEVER hand-author a gmeow:gmnRingWithin edge — a zero-authored-triples structural gate fails the build on one (GREENFIELD, no duplicate of the derivation); avoid reading it as a containment of content — it orders admission classes, not payloads — and avoid asserting acyclicity or the ⊇ test as an OWL characteristic (OWL irreflexive / OWL AsymmetricProperty are out-of-EL and would HARD-FAIL make reason-verify); those checks are SHACL/SPARQL competency gates over the AUTHORED coordinates instead (lang:GmnRingLatticeMalformed)."
+msgstr "绝不要手工撰写 gmeow:gmnRingWithin 边——零撰写三元组的结构门禁一旦发现此类边就会使构建失败（GREENFIELD，不重复推导）；不要把它读作内容的包含——它为准入类别排序，而不是为载荷排序；也不要把无环性或 ⊇ 检验断言为 OWL 特征（OWL irreflexive / OWL AsymmetricProperty 超出 EL，会使 make reason-verify 硬性失败）；这些检查应改为针对撰写坐标的 SHACL/SPARQL 能力门禁（lang:GmnRingLatticeMalformed）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingLevel|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid leaving it unset — the lattice well-formedness gate (lang:GmnRingLatticeMalformed) requires exactly one level on every ring — and avoid pointing it at anything but a gmeow:GmnRingLevel individual."
+msgstr "不要使其未设置——格的良构性门禁（lang:GmnRingLatticeMalformed）要求每个环恰好有一个级别——也不要让它指向 gmeow:GmnRingLevel 个体以外的任何对象。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingCompartment|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating a missing gmeow:gmnRingCompartment as ill-formed — an empty set is a legitimate coordinate — and avoid pointing it at anything but a gmeow:GmnCompartment individual."
+msgstr "不要把缺少 gmeow:gmnRingCompartment 当作非良构——空集合是合法的坐标——也不要让它指向 gmeow:GmnCompartment 个体以外的任何对象。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingLevelDominates|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting only the adjacent hop and relying on runtime transitive inference to fill the rest — hand-assert the full reflexive-transitive closure on every level individual, exactly as logic:levelAtOrAbove does, so the derivation rule's body atoms need no chaining."
+msgstr "不要只断言相邻一跳而依赖运行时的传递推理补全其余——应像 logic:levelAtOrAbove 那样，在每个级别个体上手工断言完整的自反传递闭包，使推导规则体中的原子无需串接。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingAdmits|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a bare literal reason on the ring — reference a typed gmeow:GmnRingCriterion instead — and avoid conflating it with the lattice coordinates that drive gmeow:gmnRingWithin."
+msgstr "不要在环上给出裸字面量理由——请改为引用有类型的 gmeow:GmnRingCriterion——也不要把它与驱动 gmeow:gmnRingWithin 的格坐标混为一谈。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingExcludes|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a bare literal reason on the ring — reference a typed gmeow:GmnRingCriterion instead — and avoid asserting the same criterion as both gmeow:gmnRingAdmits and gmeow:gmnRingExcludes on one ring."
+msgstr "不要在环上给出裸字面量理由——请改为引用有类型的 gmeow:GmnRingCriterion——也不要在同一个环上把同一条准则同时断言为 gmeow:gmnRingAdmits 和 gmeow:gmnRingExcludes。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingPresetMember|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it to imply the ring set is closed to preset members — the ring class stays open; a preset only groups a shipped subset."
+msgstr "不要用它暗示环集合对预设成员是封闭的——环类保持开放；预设只是对随附子集的分组。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingCompartmentGap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "NEVER hand-author this predicate — it is a derivation-internal negation guard, materialized only by gmeow:ruleGmnRingCompartmentGap at reason time, and consulted only by gmeow:ruleGmnRingWithinDerive's negatedBody."
+msgstr "绝不要手工撰写此谓词——它是推导内部的否定守卫，仅由 gmeow:ruleGmnRingCompartmentGap 在推理时物化，且仅被 gmeow:ruleGmnRingWithinDerive 的 negatedBody 查阅。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSchemaVersion|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid folding dictionary or glyph-table state into this coordinate — those move independently on gmeow:gmnDictionaryVersion and gmeow:gmnGlyphTableVersion."
+msgstr "不要把词典或字形表的状态并入此坐标——它们分别在 gmeow:gmnDictionaryVersion 和 gmeow:gmnGlyphTableVersion 上独立演变。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryVersion|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid resolving aliases against any dictionary but the pinned version and avoid reusing a dictionary version after its alias table changes — a changed table is a new version."
+msgstr "不要依据被钉住的版本以外的任何词典解析别名，也不要在别名表改变后重用词典版本——改变后的表就是新版本。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnDictionary|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting a dictionary without a gmeow:gmnDictionaryVersion (an unversioned alias table cannot be resolved) and avoid letting two entries of one dictionary alias the same string — that is the injectivity gate's business, never a hand-checked invariant."
+msgstr "不要创建没有 gmeow:gmnDictionaryVersion 的词典（未带版本的别名表无法解析），也不要让同一词典的两个条目为同一字符串设置别名——那是单射性门禁的职责，绝不是手工核对的不变式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnDictionaryEntry|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid an entry with no gmeow:gmnDictionaryEntryTerm or no gmeow:gmnDictionaryEntryAlias — both are the functional payload of the binding — and avoid reusing one entry across two dictionaries; a changed alias table is a new gmeow:GmnDictionary with its own entries."
+msgstr "不要产生没有 gmeow:gmnDictionaryEntryTerm 或没有 gmeow:gmnDictionaryEntryAlias 的条目——二者都是该绑定的函数性载荷——也不要在两个词典之间重用条目；改变后的别名表是新的 gmeow:GmnDictionary，并带有它自己的条目。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryEntry|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid pointing it at an entry owned by a different dictionary version — an entry belongs to exactly the one alias table it was minted for."
+msgstr "不要让它指向属于另一个词典版本的条目——条目恰好只属于它所创建对应的那一张别名表。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryEntryTerm|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid leaving it unset — an entry with no aliased term carries an alias for nothing — and avoid two entries of one dictionary naming the SAME term with two different aliases (that is a different failure, ambiguous emission, not the gated alias-collision case)."
+msgstr "不要使其未设置——没有被设置别名术语的条目是为虚无携带别名——也不要让同一词典的两个条目用两个不同别名指明同一个术语（那是另一种失败，即歧义输出，而不是受门禁检查的别名冲突情形）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryEntryAlias|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reusing an alias string for a second, different term within one dictionary version — that is exactly the injectivity gate's failure case — and avoid an alias that is not identifier-shaped (a GMN-1 alias has the same lexical shape as any other GMN identifier)."
+msgstr "不要在同一词典版本内把别名字符串重用于第二个不同的术语——这正是单射性门禁的失败情形——也不要使用不具标识符形状的别名（GMN-1 别名与其他任何 GMN 标识符具有相同的词法形状）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GlossaryEntry|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid authoring an entry by hand (it is projected from the catalog) and avoid an entry with no gmeow:glossarySource or no gmeow:glossaryTranslation — both are the functional payload of the binding."
+msgstr "不要手工撰写条目（它由目录投影而来），也不要产生没有 gmeow:glossarySource 或没有 gmeow:glossaryTranslation 的条目——二者都是该绑定的函数性载荷。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossarySlice|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a glossary with no gmeow:glossarySlice — an unscoped glossary belongs to no catalog."
+msgstr "不要产生没有 gmeow:glossarySlice 的术语表——没有限定范围的术语表不属于任何目录。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryLanguage|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid folding two target languages into one glossary — French and Mandarin consistency are separate functions, so each language is its own gmeow:Glossary."
+msgstr "不要把两种目标语言并入同一个术语表——法语与普通话的一致性是各自独立的函数，因此每种语言都是它自己的 gmeow:Glossary。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryTerm|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid leaving it unset — an entry with no term renders a literal for nothing."
+msgstr "不要使其未设置——没有术语的条目是为虚无呈现字面量。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryPredicate|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid an entry with no gmeow:glossaryPredicate — the predicate is half of the catalog msgctxt key."
+msgstr "不要产生没有 gmeow:glossaryPredicate 的条目——谓词是目录 msgctxt 键的一半。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossarySource|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid an entry with no gmeow:glossarySource — the source is the term being rendered."
+msgstr "不要产生没有 gmeow:glossarySource 的条目——源就是被呈现的术语。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryTranslation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid an entry with no gmeow:glossaryTranslation — an entry with no rendering carries no terminology — and avoid two entries of one concept rendering it two different ways (the gated inconsistency case)."
+msgstr "不要产生没有 gmeow:glossaryTranslation 的条目——没有呈现的条目不携带任何术语——也不要让同一概念的两个条目以两种不同方式呈现它（受门禁检查的不一致情形）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryConcept|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid keying consistency on the raw source string instead of the concept — that mis-fires on homographs (distinct senses forced to one rendering) and misses synonyms (variants that should render alike)."
+msgstr "不要把一致性建立在原始源字符串而不是概念上——那会对同形异义词误触发（把不同义项强制归为同一种呈现），并漏掉同义词（本应一致呈现的变体）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossarySense|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid keying consistency on the sense instead of the concept — the sense is per (term, source), so two synonymous terms carry distinct senses and grouping on the sense would miss the very disagreement the concept-keyed invariant catches. Avoid asserting a flat synonymy edge between two senses; synonymy is derived from two senses evoking one lang:LexicalConcept."
+msgstr "不要把一致性建立在义项而不是概念上——义项是按（术语，源）划分的，因此两个同义术语带有不同的义项，按义项分组会漏掉以概念为键的不变式所能发现的那种分歧。不要在两个义项之间断言扁平的同义边；同义关系由两个唤起同一 lang:LexicalConcept 的义项推导得出。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryUnit|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting a preservation grade on the entry itself — the judgment lives on the unit's logic:Correspondence, never shadowed here."
+msgstr "不要在条目本身上断言保持度等级——该判断位于该单元的 logic:Correspondence 上，在此绝不重复。"
+
+msgctxt "https://blackcatinformatics.ca/lang/DeclaredTerminologyHomograph|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid declaring a homograph to silence a real inconsistency — the escape costs two genuinely distinct lang:LexicalConcepts, and a declaration naming fewer than two grants no exemption. Avoid using it for a term that has one meaning and simply drifted in translation; that is the inconsistency the gate is meant to catch."
+msgstr "不要为了掩盖真实的不一致而声明同形异义词——这条出路要求两个确实不同的 lang:LexicalConcept，指明少于两个的声明不授予任何豁免。不要把它用于只有一个含义、只是在翻译中发生漂移的术语；那正是门禁要抓住的不一致。"
+
+msgctxt "https://blackcatinformatics.ca/lang/homographSource|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a declaration with no lang:homographSource — it exempts nothing."
+msgstr "不要产生没有 lang:homographSource 的声明——它不豁免任何内容。"
+
+msgctxt "https://blackcatinformatics.ca/lang/homographConcept|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid naming only one lang:homographConcept — a single-sense surface is not a homograph, so it grants no exemption and its source stays under the consistency check."
+msgstr "不要只指明一个 lang:homographConcept——单义的表层形式不是同形异义词，因此不授予豁免，其源仍须接受一致性检查。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphTableVersion|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid bumping it for dictionary or schema changes — it tracks only the glyph/codepoint table — and avoid interpreting glyphs against a mismatched table version."
+msgstr "不要因词典或模式的变更而提升它——它只跟踪字形/码点表——也不要依据不匹配的表版本来解释字形。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnEnvelopeCorrespondence|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid shadowing the correspondence's judgment with any envelope-level flag and avoid more than one correspondence per envelope — one crossing, one law-spine."
+msgstr "不要用信封层面的标志重复该对应的判断，也不要让每个信封有多于一个对应——一次跨越，一条定律骨架。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCompacts|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a compaction with a partial source list — an unnamed source is a hidden loss — and avoid pointing it at another compaction's sources transitively; each compaction names what IT compacted."
+msgstr "不要产生来源清单不完整的压缩——未指明的来源就是隐藏的损失——也不要让它以传递方式指向另一次压缩的来源；每次压缩都指明它自己所压缩的内容。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMigratesFrom|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for dictionary or glyph-table drift within one major — those are version literals on the envelope — and avoid a migration leg without its gmeow:gmnMigratesTo partner."
+msgstr "不要把它用于同一主版本内的词典或字形表漂移——那些是信封上的版本字面量——也不要产生没有 gmeow:gmnMigratesTo 配对的迁移分支。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMigratesTo|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a migration leg without its gmeow:gmnMigratesFrom partner and avoid pointing it at anything but a version entity of the dialect lineage."
+msgstr "不要产生没有 gmeow:gmnMigratesFrom 配对的迁移分支，也不要让它指向方言谱系的版本实体以外的任何对象。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnMigrationRewrite|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid carrying a preservation grade on the rewrite — the judgment lives on the owning logic:Correspondence, never shadowed here — and avoid using a rewrite for within-major dictionary or glyph-table drift, which moves on the version literals, not on a migration leg."
+msgstr "不要在重写上携带保持度等级——该判断位于所属的 logic:Correspondence 上，在此绝不重复——也不要把重写用于同一主版本内的词典或字形表漂移，那类漂移体现在版本字面量上，而不是迁移分支上。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMigrationRewrite|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid hanging a rewrite off anything but the migration's own logic:Correspondence, and avoid a rewrite whose gmeow:gmnRewriteTerm names a term the migration does not actually re-surface."
+msgstr "不要把重写挂到迁移自身的 logic:Correspondence 以外的任何对象上，也不要产生其 gmeow:gmnRewriteTerm 指明了迁移实际并未重新呈现的术语的重写。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnTrainingExample|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting a training example for a pair that failed any verdict or whose proof obligation was not discharged — a rejected candidate is a gmeow:GmnRejectedCandidate, never a training example with a false verdict — and avoid a training example that carries no gmeow:gmnTrainingProofDerivation, which would be an uncertified surface pair."
+msgstr "不要为未通过任何裁定或其证明义务未被消解的对创建训练示例——被拒绝的候选是 gmeow:GmnRejectedCandidate，绝不是带有假裁定的训练示例——也不要产生没有 gmeow:gmnTrainingProofDerivation 的训练示例，那会是一个未经认证的表层对。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRejectedCandidate|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a rejected candidate that names no gmeow:gmnRejectionReason or gmeow:gmnRejectionStage — an unexplained drop is exactly the silent discard this class exists to forbid — and avoid reusing it for a pair that actually passed verification (that is a gmeow:GmnTrainingExample)."
+msgstr "不要产生既没有指明 gmeow:gmnRejectionReason 也没有指明 gmeow:gmnRejectionStage 的被拒绝候选——无法解释的丢弃正是此类所要禁止的无声舍弃——也不要把它重用于实际通过验证的对（那是 gmeow:GmnTrainingExample）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTrainingTask|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid folding input or target surface text into the task label — those are gmeow:gmnTrainingInput and gmeow:gmnTrainingTarget — and avoid an empty task, which leaves the pair's operation unnamed."
+msgstr "不要把输入或目标表层文本并入任务标签——它们分别是 gmeow:gmnTrainingInput 和 gmeow:gmnTrainingTarget——也不要留下空任务，那会使该对的运算没有名称。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTrainingInput|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid storing the target surface here (that is gmeow:gmnTrainingTarget) and avoid an input that was never actually the source of the paired target — the pair must be the verified mapping the verdicts certified."
+msgstr "不要在此存放目标表层（那是 gmeow:gmnTrainingTarget），也不要使用实际上从未成为所配对目标之来源的输入——该对必须是各裁定所认证的经过验证的映射。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTrainingTarget|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid storing the input surface here (that is gmeow:gmnTrainingInput) and avoid a target that did not survive every acceptance verdict — an unverified target is a gmeow:GmnRejectedCandidate, not a training example."
+msgstr "不要在此存放输入表层（那是 gmeow:gmnTrainingInput），也不要使用未能通过所有接受裁定的目标——未经验证的目标是 gmeow:GmnRejectedCandidate，而不是训练示例。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRejectionStage|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid conflating the stage with the reason — the typed failure class is gmeow:gmnRejectionReason — and avoid a rejection carrying no stage, which hides where verification failed."
+msgstr "不要把阶段与原因混为一谈——有类型的失败类是 gmeow:gmnRejectionReason——也不要产生没有阶段的拒绝，那会掩盖验证在何处失败。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictParsed|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it false on a gmeow:GmnTrainingExample — a failed verdict belongs to a gmeow:GmnRejectedCandidate — and avoid using it as a proxy for the other four verdicts, which are checked independently."
+msgstr "不要在 gmeow:GmnTrainingExample 上把它断言为假——失败的裁定属于 gmeow:GmnRejectedCandidate——也不要把它用作其他四个裁定的替身，那些裁定是独立检查的。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictRoundTrip|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it false on a gmeow:GmnTrainingExample — a failed round-trip belongs to a gmeow:GmnRejectedCandidate — and avoid treating it as a proof of typechecking or ring cleanliness, which are separate verdicts."
+msgstr "不要在 gmeow:GmnTrainingExample 上把它断言为假——失败的往返属于 gmeow:GmnRejectedCandidate——也不要把它当作类型检查或环洁净的证明，那些是独立的裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictTypechecked|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it false on a gmeow:GmnTrainingExample — a type error belongs to a gmeow:GmnRejectedCandidate — and avoid conflating typechecking with the discharged proof obligation, which is gmeow:gmnVerdictProofObligation."
+msgstr "不要在 gmeow:GmnTrainingExample 上把它断言为假——类型错误属于 gmeow:GmnRejectedCandidate——也不要把类型检查与已消解的证明义务混为一谈，后者是 gmeow:gmnVerdictProofObligation。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictProofObligation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it true without a corresponding gmeow:gmnTrainingProofDerivation — the verdict without the derivation is an unbacked claim — and avoid asserting it false on a gmeow:GmnTrainingExample."
+msgstr "不要在没有相应 gmeow:gmnTrainingProofDerivation 的情况下把它断言为真——没有推导的裁定是无依据的主张——也不要在 gmeow:GmnTrainingExample 上把它断言为假。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictRingClean|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it false on a gmeow:GmnTrainingExample — a ring leak belongs to a gmeow:GmnRejectedCandidate — and avoid using it as a proxy for the other verdicts, which are checked independently."
+msgstr "不要在 gmeow:GmnTrainingExample 上把它断言为假——环泄漏属于 gmeow:GmnRejectedCandidate——也不要把它用作其他裁定的替身，那些裁定是独立检查的。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTrainingProofDerivation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid pointing it at anything but the derivation that actually discharged the pair's proof obligation, and avoid leaving it unset on a kept pair, which would leave gmeow:gmnVerdictProofObligation unbacked."
+msgstr "不要让它指向实际消解了该对证明义务的推导以外的任何对象，也不要在被保留的对上使其未设置，那会使 gmeow:gmnVerdictProofObligation 失去依据。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRejectionReason|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid pointing it at a free-text string (the typed failure class is the anchor, not prose) and avoid a rejection carrying no reason, which is exactly the silent drop this property exists to forbid."
+msgstr "不要让它指向自由文本字符串（锚点是有类型的失败类，而不是散文），也不要产生没有原因的拒绝，那正是此属性所要禁止的无声舍弃。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteTerm|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid pointing it at a glyph string or a version-specific surface token — the anchor is the denoted term, which is stable across the crossing — and avoid leaving it unset, which would leave the rewrite anchored to nothing."
+msgstr "不要让它指向字形字符串或特定版本的表层词元——锚点是被指称的术语，它在跨越前后保持稳定——也不要使其未设置，那会使重写没有任何锚点。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteFromGlyph|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid setting it to the target spelling — that is gmeow:gmnRewriteToGlyph — and avoid a glyph carrying a GMN grammar delimiter or whitespace, which the glyph surface discipline already forbids."
+msgstr "不要把它设为目标拼写——那是 gmeow:gmnRewriteToGlyph——也不要使用带有 GMN 语法分隔符或空白的字形，字形表层纪律已经禁止这样做。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteToGlyph|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid setting it to the source spelling — that is gmeow:gmnRewriteFromGlyph — and avoid a glyph carrying a GMN grammar delimiter or whitespace."
+msgstr "不要把它设为源拼写——那是 gmeow:gmnRewriteFromGlyph——也不要使用带有 GMN 语法分隔符或空白的字形。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteFromPrecedence|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid folding fixity or record kind into this integer — those are gmeow:gmnFixity and gmeow:GmnSigilRole — and avoid setting it to the target strength, which is gmeow:gmnRewriteToPrecedence."
+msgstr "不要把算符位置或记录种类并入此整数——它们分别是 gmeow:gmnFixity 和 gmeow:GmnSigilRole——也不要把它设为目标强度，后者是 gmeow:gmnRewriteToPrecedence。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteToPrecedence|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid folding fixity or record kind into this integer, and avoid setting it to the source strength, which is gmeow:gmnRewriteFromPrecedence."
+msgstr "不要把算符位置或记录种类并入此整数，也不要把它设为源强度，后者是 gmeow:gmnRewriteFromPrecedence。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVersionDefinesOperator|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid pointing it at a glyph string or a version-specific surface token — the inventory is keyed on the version-stable denoted term — and avoid using it to re-state operators a rewrite already bridges; a rewrite's gmeow:gmnRewriteTerm carries those, and this inventory is consulted only for operators WITHOUT a covering rewrite."
+msgstr "不要让它指向字形字符串或特定版本的表层词元——清单以跨版本稳定的被指称术语为键——也不要用它重述重写已经桥接的算符；重写的 gmeow:gmnRewriteTerm 承载这些算符，而此清单只在查询没有覆盖性重写的算符时才被查阅。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnAcceptWindow|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid stamping it per envelope — it is a lineage-level policy on the version set — and avoid widening it as a substitute for authoring migration legs; acceptance without a migration crossing is silent tolerance."
+msgstr "不要按信封标注它——它是版本集合上谱系层面的策略——也不要为了省去撰写迁移分支而放宽它；没有迁移跨越的接受就是无声的容忍。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDeclaredRate|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid pointing it at a bare number — the rate is a dimensioned math:Quantity — and avoid updating the declared value to chase measurements; a changed expectation is a design revision of the codebook."
+msgstr "不要让它指向裸数字——码率是带量纲的 math:Quantity——也不要为了追随测量值而更新已声明的值；预期改变就是码本的一次设计修订。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDeterminismClass|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid conflating it with lang:grammarFormalism (EBNF is a notation, not a determinism class) and avoid asserting a class the grammar's rules do not machine-check to."
+msgstr "不要把它与 lang:grammarFormalism 混为一谈（EBNF 是一种记法，而不是确定性类别），也不要断言语法规则无法经机器检查确认的类别。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnNotationView|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting a GmnNotationView for a surface that is not a projection of the ONE gmeow:gmnModelNotation glyph signature, and avoid using it to shadow a second notation identity — the notation is the single sign system gmeow:gmnModelNotation, and a view is only one of its surface legs, never a rival canon."
+msgstr "不要为并非唯一的 gmeow:gmnModelNotation 字形签名之投影的表层创建 GmnNotationView，也不要用它来替代第二个记法标识——记法是唯一的符号系统 gmeow:gmnModelNotation，视图只是其表层分支之一，绝不是对立的规范。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid pointing a view at a grammar, a grapheme, or a formalism individual — those are the view's target SURFACE (named by gmeow:gmnViewSurface), not the notation the view presents — and avoid naming two notations on one view."
+msgstr "不要让视图指向语法、字素或形式化体系个体——它们是视图的目标表层（由 gmeow:gmnViewSurface 指明），而不是视图所呈现的记法——也不要在同一个视图上指明两种记法。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewSurface|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a free-form label here — the value is the machine key the crate-side registry/formalism name matches — and avoid two surface names on one view."
+msgstr "不要在此给出自由标签——取值是 crate 侧注册表/形式化体系名称所匹配的机器键——也不要给同一个视图两个表层名称。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCoheresView|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid binding a non-tree view (verbalizer, token-metric) into the RuleExpr coherence law — its crossing is judged on its own logic:Correspondence — and avoid asserting coherence over views of two different signatures."
+msgstr "不要把非树视图（verbalizer、token-metric）绑定到 RuleExpr 一致性定律——其跨越由它自己的 logic:Correspondence 判断——也不要对两个不同签名的视图断言一致性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphTokenCost|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid hand-tuning the value away from the measured cost — the crate-side primitive is authoritative and the cross-check enforces equality — and avoid reading it as a rate declaration; the declared code rate is gmeow:gmnDeclaredRate, this is a per-glyph measurement."
+msgstr "不要手工把该值调离实测成本——crate 侧原语具有权威性，交叉检查强制要求相等——也不要把它读作码率声明；已声明的码率是 gmeow:gmnDeclaredRate，这是逐字形的测量。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSecurityRingFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
+msgstr "当第二个取值会使该记录含糊时，不要使用此记录——应撤销该断言而不是削弱它，并且绝不要把它复制为手工撰写的形状。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/linearRegex|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid equating this datatype with SPARQL REGEX, SHACL pattern syntax or a guarantee that enumeration of all matches is linear."
+msgstr "不要把此数据类型等同于 SPARQL REGEX、SHACL 模式语法，也不要等同于对枚举全部匹配为线性的保证。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSigilRole|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference the ten seeded gmeow:gmnSigil* individuals from the codebook; a new record type means a new sigil-role individual with its own gmeow:gmnSigilGlyph, minted by design revision of the dialect, never ad hoc."
+msgstr "从码本引用预置的十个 gmeow:gmnSigil* 个体；新的记录类型意味着一个带有自己 gmeow:gmnSigilGlyph 的新印记角色个体，由方言的设计修订创建，绝不临时创建。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnFixity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point each GMN operator at exactly one of the four seeded fixity individuals through gmeow:gmnFixity and pair it with a gmeow:gmnPrecedence integer so the parse is decidable from data."
+msgstr "通过 gmeow:gmnFixity 让每个 GMN 算符恰好指向预置的四个算符位置个体之一，并为其配上整数 gmeow:gmnPrecedence，使解析可由数据判定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSort|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point each GMN operator's gmeow:gmnResultSort and each of its operand slots' gmeow:gmnArgSort at one of the eight seeded sort individuals so the signature is decidable from data."
+msgstr "让每个 GMN 算符的 gmeow:gmnResultSort 及其每个操作数槽位的 gmeow:gmnArgSort 指向预置的八个种类个体之一，使签名可由数据判定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnAssociativity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point each GMN operator at one associativity individual so equal-precedence runs parse deterministically."
+msgstr "让每个 GMN 算符指向一个结合性个体，使同优先级序列能够确定性地解析。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnArityKind|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point each GMN operator at one arity-kind individual; pair a fixed-arity operator with gmeow:gmnArity and a binder with gmeow:gmnMaximalScope."
+msgstr "让每个 GMN 算符指向一个元数种类个体；为定元数算符配上 gmeow:gmnArity，为绑定子配上 gmeow:gmnMaximalScope。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnArgRole|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point each gmeow:GmnArgSlot's gmeow:gmnArgRole at one seeded role individual matching the canonical logic: carrier the operand fills."
+msgstr "让每个 gmeow:GmnArgSlot 的 gmeow:gmnArgRole 指向与该操作数所承担的规范 logic: 载体相对应的预置角色个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnArgSlot|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one gmeow:GmnArgSlot per operand, set its zero-based gmeow:gmnArgIndex, point gmeow:gmnArgSort at a gmeow:GmnSort and gmeow:gmnArgRole at a gmeow:GmnArgRole, and attach it to the operator through gmeow:gmnOperandSorts."
+msgstr "为每个操作数创建一个 gmeow:GmnArgSlot，设置其从零开始的 gmeow:gmnArgIndex，让 gmeow:gmnArgSort 指向 gmeow:GmnSort、让 gmeow:gmnArgRole 指向 gmeow:GmnArgRole，并通过 gmeow:gmnOperandSorts 把它附加到算符上。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSymbolCandidate|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one record per audited (target, proposed rendering) pair; add its target, proposed NFC glyph, ASCII fallback, spoken label, cited source, rationale, decision basis, and exactly one disposition; adopted or named signs also point at their lang:Denotation through gmeow:gmnCandidateDenotation."
+msgstr "为每个被审计的（目标，拟议呈现）对创建一条记录；为其添加目标、拟议的 NFC 字形、ASCII 回退、口语标签、所引来源、理由、决策依据和恰好一个处置；被采纳或具名的符号还通过 gmeow:gmnCandidateDenotation 指向其 lang:Denotation。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSymbolDisposition|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point each candidate through gmeow:gmnSymbolDisposition at exactly one seeded value; pair it with the evidence category in gmeow:gmnDispositionBasis."
+msgstr "通过 gmeow:gmnSymbolDisposition 让每个候选恰好指向一个预置取值；并把它与 gmeow:gmnDispositionBasis 中的证据类别配对。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnDispositionBasis|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Choose exactly one basis that captures the decisive evidence and spell out the measurement or semantic boundary in gmeow:gmnDispositionRationale with a gmeow:cites anchor."
+msgstr "恰好选择一个能概括决定性证据的依据，并在 gmeow:gmnDispositionRationale 中用 gmeow:cites 锚点说明实测或语义边界。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnSecurityRing|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint a ring as an individual carrying exactly one gmeow:gmnRingLevel and zero or more gmeow:gmnRingCompartment values; classify each gmeow:GmnEnvelope with exactly one ring through gmeow:gmnSecurityRing; a serializer admits content into an envelope only when the content's ring equals the envelope's ring or is gmeow:gmnRingWithin it (the derived closure)."
+msgstr "把环创建为恰好带有一个 gmeow:gmnRingLevel 和零个或多个 gmeow:gmnRingCompartment 取值的个体；通过 gmeow:gmnSecurityRing 为每个 gmeow:GmnEnvelope 恰好分配一个环；只有当内容的环等于信封的环或 gmeow:gmnRingWithin 于它（推导闭包）时，序列化器才会把内容准入该信封。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRingLevel|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference the three seeded gmeow:GmnRingLevel individuals from a ring's gmeow:gmnRingLevel; order a new level with gmeow:gmnRingLevelDominates and hand-assert its full reflexive-transitive closure against the existing ladder, exactly as logic:levelAtOrAbove does."
+msgstr "从环的 gmeow:gmnRingLevel 引用预置的三个 gmeow:GmnRingLevel 个体；用 gmeow:gmnRingLevelDominates 为新级别排序，并像 logic:levelAtOrAbove 那样，针对现有阶梯手工断言其完整的自反传递闭包。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnCompartment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference a seeded gmeow:GmnCompartment individual from a ring's gmeow:gmnRingCompartment (repeatable); mint a fresh individual with rdfs:label when a new scope or caveat is needed — the set is open, never closed by design."
+msgstr "从环的 gmeow:gmnRingCompartment 引用预置的 gmeow:GmnCompartment 个体（可重复）；当需要新的范围或限制时，创建带 rdfs:label 的新个体——该集合是开放的，绝不在设计上封闭。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRingCriterion|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference a seeded gmeow:GmnRingCriterion individual from a ring's gmeow:gmnRingAdmits / gmeow:gmnRingExcludes; mint a fresh individual with rdfs:label when a new boundary check is needed."
+msgstr "从环的 gmeow:gmnRingAdmits / gmeow:gmnRingExcludes 引用预置的 gmeow:GmnRingCriterion 个体；当需要新的边界检查时，创建带 rdfs:label 的新个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRingPreset|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one gmeow:GmnRingPreset per shipped bundle, and link each member ring with gmeow:gmnRingPresetMember."
+msgstr "为每个随附的集合创建一个 gmeow:GmnRingPreset，并用 gmeow:gmnRingPresetMember 链接每个成员环。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnEnvelope|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one envelope per serialized GMN payload; set gmeow:contentDigest for byte identity, the three gmeow:gmn*Version literals for its dialect coordinates, gmeow:gmnCodebookDigest for the codebook identity it decodes against, one gmeow:gmnSecurityRing, and point gmeow:gmnEnvelopeCorrespondence at the logic:Correspondence judging its crossing back to the normal form."
+msgstr "为每个序列化的 GMN 载荷创建一个信封；设置 gmeow:contentDigest 以确定字节标识，设置三个 gmeow:gmn*Version 字面量以确定其方言坐标，设置 gmeow:gmnCodebookDigest 以确定其据以解码的码本标识，设置一个 gmeow:gmnSecurityRing，并让 gmeow:gmnEnvelopeCorrespondence 指向判断其回到规范形式之跨越的 logic:Correspondence。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnCompaction|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one compaction per summarization act, point gmeow:gmnCompacts at every source claim or record it compacts, and carry the compaction's own standpoint and confidence on the StandpointClaim layer; leave the sources untouched."
+msgstr "为每次摘要行为创建一次压缩，让 gmeow:gmnCompacts 指向其所压缩的每条源主张或记录，并在 StandpointClaim 层携带该压缩自身的视点与置信度；保持各来源不变。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnCodebook|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one codebook per dialect state; link the script and the ten sigil roles through gmeow:references, pin the alias-table and glyph-table versions with gmeow:gmnDictionaryVersion / gmeow:gmnGlyphTableVersion, and declare the expected rate by pointing gmeow:gmnDeclaredRate at a math:Quantity individual."
+msgstr "为方言的每个状态创建一个码本；通过 gmeow:references 链接文字与十个印记角色，用 gmeow:gmnDictionaryVersion / gmeow:gmnGlyphTableVersion 钉住别名表与字形表的版本，并让 gmeow:gmnDeclaredRate 指向 math:Quantity 个体来声明预期码率。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnConformancePack|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one gmeow:GmnConformancePack per shipped GMN-1 version; link its codebook, grammar, and dictionary bijection through gmeow:references, set one gmeow:gmnPackRoot to the Merkle root recomputed over their digests, and pin the frozen conformance-vector corpus transitively through the codebook digest its vector manifest declares."
+msgstr "为每个随附的 GMN-1 版本创建一个 gmeow:GmnConformancePack；通过 gmeow:references 链接其码本、语法和词典双射，把一个 gmeow:gmnPackRoot 设为对它们的摘要重新计算所得的默克尔根，并通过其向量清单所声明的码本摘要以传递方式钉住冻结的一致性向量语料。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnErr|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one gmeow:GmnErr per rejected record; name the rejected record with gmeow:gmnRepairId, the raised failure with gmeow:gmnRepairClass, and carry the error's own standpoint and confidence on the StandpointClaim layer; leave the rejected record in place."
+msgstr "为每条被拒绝的记录创建一个 gmeow:GmnErr；用 gmeow:gmnRepairId 指明被拒绝的记录，用 gmeow:gmnRepairClass 指明所引发的失败，并在 StandpointClaim 层携带该错误自身的视点与置信度；保持被拒绝的记录原样。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnPatch|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one gmeow:GmnPatch per correction; name the corrected record with gmeow:gmnRepairId, carry the restated field values, and hold the patch's own standpoint and confidence on the StandpointClaim layer; leave the prior record in place."
+msgstr "为每次更正创建一个 gmeow:GmnPatch；用 gmeow:gmnRepairId 指明被更正的记录，携带重述的字段值，并在 StandpointClaim 层持有该补丁自身的视点与置信度；保持先前的记录原样。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRetract|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one gmeow:GmnRetract per withdrawal; name the withdrawn record with gmeow:gmnRepairId and hold the retraction's own standpoint and confidence on the StandpointClaim layer; leave the withdrawn record in place."
+msgstr "为每次撤回创建一个 gmeow:GmnRetract；用 gmeow:gmnRepairId 指明被撤回的记录，并在 StandpointClaim 层持有该撤回自身的视点与置信度；保持被撤回的记录原样。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCodebookDigest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:gmnCodebookDigest with an algorithm-prefixed literal (\"blake3:…\") naming the recomputed Merkle root of the codebook's parts; an envelope carries it to declare which codebook frame it decodes against, and the native GMN gate rejects a declaration that does not equal the codebook's recomputed root."
+msgstr "用带算法前缀的字面量（“blake3:…”）断言 gmeow:gmnCodebookDigest，以指明对码本各部分重新计算所得的默克尔根；信封携带它来声明其据以解码的码本框架，原生 GMN 门禁会拒绝与码本重新计算的根不相等的声明。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGrammarDigest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:gmnGrammarDigest on gmeow:gmnGrammar with the lowercase-hex blake3 digest of the authored grammar bytes; the shipped conformance surface reads it to recompute gmeow:gmnPackRoot from the bundle without a source checkout."
+msgstr "在 gmeow:gmnGrammar 上以所撰写语法字节的小写十六进制 blake3 摘要断言 gmeow:gmnGrammarDigest；随附的一致性表层读取它，从而无需检出源码就能凭捆绑包重新计算 gmeow:gmnPackRoot。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnPackRoot|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Compute one gmeow:gmnPackRoot per gmeow:GmnConformancePack as the Merkle root over the parts it gmeow:references, and publish it as the pack's content-addressed identity; a consumer recomputes it from the parts to certify the pack."
+msgstr "为每个 gmeow:GmnConformancePack 计算一个 gmeow:gmnPackRoot，作为对其 gmeow:references 各部分所取的默克尔根，并把它发布为该包按内容寻址的标识；使用方据各部分重新计算它以认证该包。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRepairId|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:gmnRepairId on each gmeow:GmnErr, gmeow:GmnPatch, or gmeow:GmnRetract to the stable id of the record it addresses; the reader joins the repair to its target by this id."
+msgstr "在每个 gmeow:GmnErr、gmeow:GmnPatch 或 gmeow:GmnRetract 上把 gmeow:gmnRepairId 设为其所针对记录的稳定标识符；读取器据此标识符把修复与其目标连接起来。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRepairClass|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:gmnRepairClass from a gmeow:GmnErr at the lang:LangConformanceFailure subclass its rejection raised; pair it with gmeow:gmnRepairId to name the rejected record."
+msgstr "让 gmeow:gmnRepairClass 从 gmeow:GmnErr 指向其拒绝所引发的 lang:LangConformanceFailure 子类；并与 gmeow:gmnRepairId 配对以指明被拒绝的记录。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFixity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point each GMN operator at one gmeow:GmnFixity individual; pair it with gmeow:gmnPrecedence so the operator grammar is fully table-driven."
+msgstr "让每个 GMN 算符指向一个 gmeow:GmnFixity 个体；并与 gmeow:gmnPrecedence 配对，使算符语法完全由表驱动。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnPrecedence|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assign one integer per operator alongside its gmeow:gmnFixity; keep the table dense enough that a reader can reconstruct the parse without consulting parser code."
+msgstr "在为每个算符指定 gmeow:gmnFixity 的同时指定一个整数；保持表足够稠密，使读者无需查阅解析器代码就能重建解析。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnArity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set one integer on every audited operator candidate and executable operator form; pair it with fixity and precedence."
+msgstr "在每个被审计的算符候选和每个可执行的算符形式上设置一个整数；并与算符位置和优先级配对。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnResultSort|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point each GMN operator at one gmeow:GmnSort through this edge; declare its operands through gmeow:gmnOperandSorts."
+msgstr "通过此边让每个 GMN 算符指向一个 gmeow:GmnSort；通过 gmeow:gmnOperandSorts 声明其操作数。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnOperandSorts|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one gmeow:GmnArgSlot per operand; set each slot's zero-based gmeow:gmnArgIndex, gmeow:gmnArgSort, and gmeow:gmnArgRole."
+msgstr "为每个操作数附加一个 gmeow:GmnArgSlot；设置每个槽位从零开始的 gmeow:gmnArgIndex、gmeow:gmnArgSort 和 gmeow:gmnArgRole。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnArgSort|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point each gmeow:GmnArgSlot at one gmeow:GmnSort through this edge."
+msgstr "通过此边让每个 gmeow:GmnArgSlot 指向一个 gmeow:GmnSort。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnArgIndex|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set one zero-based integer per gmeow:GmnArgSlot so operand order is decidable from data."
+msgstr "为每个 gmeow:GmnArgSlot 设置一个从零开始的整数，使操作数顺序可由数据判定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnArgRole|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point each gmeow:GmnArgSlot at one gmeow:GmnArgRole matching the canonical logic: carrier the operand fills."
+msgstr "让每个 gmeow:GmnArgSlot 指向与该操作数所承担的规范 logic: 载体相对应的 gmeow:GmnArgRole。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnAssociativity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point each GMN operator at one gmeow:GmnAssociativity individual; pair it with gmeow:gmnPrecedence and gmeow:gmnFixity."
+msgstr "让每个 GMN 算符指向一个 gmeow:GmnAssociativity 个体；并与 gmeow:gmnPrecedence 和 gmeow:gmnFixity 配对。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnArityKind|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point each GMN operator at one gmeow:GmnArityKind individual; pair a fixed operator with gmeow:gmnArity and a binder with gmeow:gmnMaximalScope."
+msgstr "让每个 GMN 算符指向一个 gmeow:GmnArityKind 个体；为定元数算符配上 gmeow:gmnArity，为绑定子配上 gmeow:gmnMaximalScope。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMaximalScope|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set true on a binder operator whose body extends maximally to the right; pair it with gmeow:gmnArityKindBinder."
+msgstr "在其体向右尽可能延伸的绑定子算符上把它设为 true；并与 gmeow:gmnArityKindBinder 配对。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphInScope|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert true on each canonical term a GMN glyph plane is responsible for rendering so the coverage anti-join has a complete denominator."
+msgstr "在 GMN 字形平面负责呈现的每个规范术语上把它断言为 true，使覆盖率反连接拥有完整的分母。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphNamedKeyRuled|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert true on a canonical term that a glyph plane deliberately renders by named key so the gap anti-join skips it."
+msgstr "在字形平面有意以具名键呈现的规范术语上把它断言为 true，使缺口反连接跳过它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenotationGrapheme|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach exactly one grapheme to each adopted-glyph denotation; put codepoints and sigil scope on that grapheme and the semantic target on lang:denotationTarget."
+msgstr "为每个被采纳字形的指称恰好附加一个字素；把码点和印记范围放在该字素上，把语义目标放在 lang:denotationTarget 上。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateTarget|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one target per candidate; use separate candidates for distinct semantic terms even when they propose the same visible symbol."
+msgstr "为每个候选设置恰好一个目标；即使不同的语义术语拟议了相同的可见符号，也要使用各自独立的候选。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSymbolDisposition|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point every candidate at exactly one seeded disposition individual."
+msgstr "让每个候选恰好指向一个预置的处置个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionBasis|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Choose one seeded basis per candidate and record the concrete measurement or boundary in the rationale."
+msgstr "为每个候选选择一个预置的依据，并在理由中记录具体的实测或边界。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateDenotation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point adopted and named candidates at exactly one denotation whose lang:denotationTarget equals the candidate target."
+msgstr "让被采纳和具名的候选恰好指向一个其 lang:denotationTarget 等于该候选目标的指称。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateGlyph|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record exactly one NFC rendering per candidate, including rejected proposals, and keep the adopted value equal to its grapheme codepoints."
+msgstr "为每个候选（包括被拒绝的提案）记录恰好一个 NFC 呈现，并使被采纳的值与其字素码点保持一致。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnAsciiFallback|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Provide one readable ASCII key or constructor name for every candidate and compare its real token cost when token economy decides the outcome."
+msgstr "为每个候选提供一个可读的 ASCII 键或构造子名称，并在词元经济性决定结果时比较其实际词元成本。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSpokenLabel|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Add one concise English speech label to every candidate; distinguish unary and binary readings explicitly."
+msgstr "为每个候选添加一个简洁的英文口语标签；明确区分一元与二元读法。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionRationale|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Write one concise, falsifiable rationale and pair it with one typed basis plus at least one gmeow:cites evidence anchor."
+msgstr "撰写一条简洁且可被证伪的理由，并将其与一个有类型的依据以及至少一个 gmeow:cites 证据锚点配对。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilGlyph|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one sigil string per gmeow:GmnSigilRole; when the glyph inventory changes, bump gmeow:gmnGlyphTableVersion on the codebook and envelope rather than editing a role in place."
+msgstr "为每个 gmeow:GmnSigilRole 设置恰好一个印记字符串；字形清单变化时，应在码本和信封上提升 gmeow:gmnGlyphTableVersion，而不是原地修改角色。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSigilScope|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one gmeow:gmnSigilScope edge per scoped reading of a reused glyph, pointing at the sigil role whose records that reading is valid inside."
+msgstr "为复用字形的每种限定范围的读法附加一条 gmeow:gmnSigilScope 边，指向该读法在其记录内有效的印记角色。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyph|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Let the GMN writer emit it when projecting the glyph table; pair it with gmeow:gmnCodepoints for the codepoint-explicit form, and record symbol provenance with gmeow:cites on the glyph's source record."
+msgstr "让 GMN 写入器在投影字形表时输出它；将其与 gmeow:gmnCodepoints 配对以得到显式码点形式，并在字形的源记录上用 gmeow:cites 记录符号的来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCodepoints|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Author one canonical uppercase \"U+XXXX\" sequence on each GMN lang:Grapheme, let the writer reconstruct its surface from that sequence, and bump gmeow:gmnGlyphTableVersion when the executable table changes."
+msgstr "在每个 GMN lang:Grapheme 上撰写一个规范的大写“U+XXXX”序列，让写入器据该序列重建其表层，并在可执行表改变时提升 gmeow:gmnGlyphTableVersion。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnConfusableWith|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Seed illustrative pairs between lang:Grapheme individuals where a design discussion needs them named; rely on the validator's skeleton computation for the enforced blocklist."
+msgstr "在设计讨论需要点名的地方，在 lang:Grapheme 个体之间预置示例性配对；强制执行的阻断清单则依赖验证器的骨架计算。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSecurityRing|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one ring per gmeow:GmnEnvelope; admit content whose ring is the envelope's ring or within it under the transitive gmeow:gmnRingWithin closure."
+msgstr "为每个 gmeow:GmnEnvelope 设置恰好一个环；准入其环为信封之环、或在传递闭包 gmeow:gmnRingWithin 下包含于信封之环的内容。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnContentRing|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert exactly one gmeow:gmnContentRing per classified content subject, pointing at one of the shipped gmeow:GmnSecurityRing individuals (gmeow:gmnRingCore / gmnRingTrusted / gmnRingRestricted / gmnRingNato or a minted ring); the consume-path filter (`gmeow gmn project --ring`) reads it to admit the claim into a target ring under the derived gmeow:gmnRingWithin closure."
+msgstr "为每个已分级的内容主体断言恰好一个 gmeow:gmnContentRing，指向随附的 gmeow:GmnSecurityRing 个体之一（gmeow:gmnRingCore / gmnRingTrusted / gmnRingRestricted / gmnRingNato 或新创建的环）；消费路径过滤器（`gmeow gmn project --ring`）读取它，以便在推导闭包 gmeow:gmnRingWithin 下把该主张准入目标环。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingWithin|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "NEVER assert this edge directly — author gmeow:gmnRingLevel and gmeow:gmnRingCompartment on each ring and let gmeow:ruleGmnRingWithinDerive compute the closure at reason time; check a flow by querying whether the content's ring equals or is gmeow:gmnRingWithin the destination's ring."
+msgstr "绝不要直接断言此边——在每个环上撰写 gmeow:gmnRingLevel 和 gmeow:gmnRingCompartment，让 gmeow:ruleGmnRingWithinDerive 在推理时计算闭包；通过查询内容的环是否等于目标的环、或 gmeow:gmnRingWithin 于目标的环，来检查某一流转。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingLevel|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:gmnRingLevel per ring individual; pair it with zero or more gmeow:gmnRingCompartment values so gmeow:gmnRingWithin can be derived."
+msgstr "为每个环个体设置恰好一个 gmeow:gmnRingLevel；并与零个或多个 gmeow:gmnRingCompartment 取值配对，使 gmeow:gmnRingWithin 能够被推导。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingCompartment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert zero or more gmeow:gmnRingCompartment edges per ring individual; two rings sharing a level but differing in this set are distinct lattice points (the NATO demonstrator, gmeow:gmnRingNato)."
+msgstr "为每个环个体断言零条或多条 gmeow:gmnRingCompartment 边；级别相同但此集合不同的两个环是格上不同的点（北约演示环 gmeow:gmnRingNato）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingLevelDominates|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Hand-assert the full reflexive-transitive closure on each gmeow:GmnRingLevel individual against the existing ladder when adding a new level."
+msgstr "添加新级别时，针对现有阶梯，在每个 gmeow:GmnRingLevel 个体上手工断言完整的自反传递闭包。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingAdmits|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:gmnRingAdmits from a ring to each gmeow:GmnRingCriterion its boundary requires."
+msgstr "从环到其边界所要求的每个 gmeow:GmnRingCriterion 断言 gmeow:gmnRingAdmits。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingExcludes|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:gmnRingExcludes from a ring to each gmeow:GmnRingCriterion its boundary forbids."
+msgstr "从环到其边界所禁止的每个 gmeow:GmnRingCriterion 断言 gmeow:gmnRingExcludes。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingPresetMember|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert one gmeow:gmnRingPresetMember edge per ring a preset ships."
+msgstr "为预设所随附的每个环断言一条 gmeow:gmnRingPresetMember 边。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingCompartmentGap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Never assert directly; read only as a byproduct of the reasoned closure if debugging the gmeow:gmnRingWithin derivation."
+msgstr "绝不要直接断言它；仅在调试 gmeow:gmnRingWithin 的推导时，才把它当作推理闭包的副产物来读取。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSchemaVersion|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Stamp one schema-version literal per envelope at serialization time; on a major bump, mint the migration legs (gmeow:gmnMigratesFrom / gmeow:gmnMigratesTo) rather than widening acceptance silently."
+msgstr "在序列化时为每个信封标注一个模式版本字面量；主版本提升时，应创建迁移分支（gmeow:gmnMigratesFrom / gmeow:gmnMigratesTo），而不是无声地放宽接受范围。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryVersion|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Stamp the dictionary version on every envelope and on the codebook; treat an alias + version pair as the resolvable unit."
+msgstr "在每个信封和码本上标注词典版本；把“别名 + 版本”这一对视为可解析的单元。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnDictionary|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one gmeow:GmnDictionary per alias-table version, stamp its gmeow:gmnDictionaryVersion, and add one gmeow:gmnDictionaryEntry per aliased term; a codebook references its current dictionary through gmeow:references (the same flat-first linkage GmnCodebook already uses for the script and sigil roles)."
+msgstr "为每个别名表版本创建一个 gmeow:GmnDictionary，标注其 gmeow:gmnDictionaryVersion，并为每个设置了别名的术语添加一个 gmeow:gmnDictionaryEntry；码本通过 gmeow:references 引用其当前词典（与 GmnCodebook 已用于文字和印记角色的扁平优先链接相同）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnDictionaryEntry|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one entry per aliased term, set its gmeow:gmnDictionaryEntryTerm and gmeow:gmnDictionaryEntryAlias, and link it from its owning gmeow:GmnDictionary through gmeow:gmnDictionaryEntry."
+msgstr "为每个设置了别名的术语创建一个条目，设置其 gmeow:gmnDictionaryEntryTerm 和 gmeow:gmnDictionaryEntryAlias，并通过 gmeow:gmnDictionaryEntry 从其所属的 gmeow:GmnDictionary 链接到它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryEntry|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert one gmeow:gmnDictionaryEntry edge per aliased term a dictionary version covers."
+msgstr "为词典版本所涵盖的每个设置了别名的术语断言一条 gmeow:gmnDictionaryEntry 边。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryEntryTerm|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:gmnDictionaryEntryTerm per entry, paired with exactly one gmeow:gmnDictionaryEntryAlias."
+msgstr "为每个条目设置恰好一个 gmeow:gmnDictionaryEntryTerm，并与恰好一个 gmeow:gmnDictionaryEntryAlias 配对。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryEntryAlias|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:gmnDictionaryEntryAlias string per entry, distinct from every other entry's alias in the same gmeow:GmnDictionary."
+msgstr "为每个条目设置恰好一个 gmeow:gmnDictionaryEntryAlias 字符串，且与同一 gmeow:GmnDictionary 中其他任何条目的别名都不相同。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GlossaryEntry|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Consume it: each entry is minted by the glossary projection from one non-fuzzy catalog entry. Read gmeow:glossaryConcept to group synonymous renderings and gmeow:glossaryUnit to reach the preservation judgment of the crossing."
+msgstr "使用它：每个条目由术语表投影根据一条非模糊的目录条目创建。读取 gmeow:glossaryConcept 以把同义的呈现分组，读取 gmeow:glossaryUnit 以到达该跨越的保持性判断。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryLanguage|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one BCP-47 tag per glossary, matching the Language header of the projected catalog."
+msgstr "为每个术语表设置恰好一个 BCP-47 标签，与所投影目录的 Language 头相匹配。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryEntry|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "One gmeow:glossaryEntry edge per catalog literal the glossary covers."
+msgstr "术语表所涵盖的每个目录字面量对应一条 gmeow:glossaryEntry 边。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryTerm|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:glossaryTerm per entry, the term the projected catalog msgctxt names."
+msgstr "为每个条目设置恰好一个 gmeow:glossaryTerm，即所投影目录的 msgctxt 所指明的术语。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryPredicate|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set the CURIE of the predicate the projected catalog msgctxt names, paired with gmeow:glossaryTerm."
+msgstr "设置所投影目录的 msgctxt 所指明谓词的 CURIE，并与 gmeow:glossaryTerm 配对。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossarySource|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set the English msgid literal the projected catalog entry carries."
+msgstr "设置所投影目录条目所携带的英文 msgid 字面量。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryTranslation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set the reviewed (non-fuzzy) target-language msgstr the projected catalog entry carries."
+msgstr "设置所投影目录条目所携带的、已审阅（非模糊）的目标语言 msgstr。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryConcept|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read it to group entries by sense; the projection sets it from the source skeleton, splitting declared homographs onto distinct concepts."
+msgstr "读取它以按义项对条目分组；投影根据源骨架设置它，并把已声明的同形异义词拆分到不同的概念上。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossarySense|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read it to reach the entry's lang:Sense, then follow lang:evokes to the lang:LexicalConcept it shares with every synonymous entry; the projection sets it from the (term, source-skeleton) pair, language-independent."
+msgstr "读取它以到达条目的 lang:Sense，然后沿 lang:evokes 到达它与每个同义条目所共享的 lang:LexicalConcept；投影根据（术语，源骨架）对设置它，与语言无关。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/glossaryUnit|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Follow it to the lang:TranslationUnit to reach the crossing's preservation judgment and any recorded gap."
+msgstr "沿它到达 lang:TranslationUnit，以获得该跨越的保持性判断以及任何已记录的缺口。"
+
+msgctxt "https://blackcatinformatics.ca/lang/DeclaredTerminologyHomograph|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Where one English surface genuinely means two things (an epistemic vs. a physical \"standpoint\"), mint one lang:DeclaredTerminologyHomograph, set its lang:homographSource, and name its two-or-more distinct lang:homographConcept senses; the glossary projection then splits that source onto those concepts and the gate exempts it."
+msgstr "当同一个英文表层形式确实表示两件事（认识论意义上的“standpoint”与物理意义上的“standpoint”）时，创建一个 lang:DeclaredTerminologyHomograph，设置其 lang:homographSource，并指明其两个或更多互不相同的 lang:homographConcept 义项；术语表投影随后把该源拆分到这些概念上，门禁也会豁免它。"
+
+msgctxt "https://blackcatinformatics.ca/lang/homographSource|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set the exact English surface form (the msgid text) that is a homograph."
+msgstr "设置属于同形异义词的确切英文表层形式（msgid 文本）。"
+
+msgctxt "https://blackcatinformatics.ca/lang/homographConcept|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name each distinct lang:LexicalConcept the homograph surface evokes; at least two."
+msgstr "指明该同形异义词表层形式所唤起的每个不同的 lang:LexicalConcept；至少两个。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphTableVersion|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Stamp the glyph-table version on every envelope and on the codebook; bump it whenever the writer's projected glyph table changes."
+msgstr "在每个信封和码本上标注字形表版本；每当写入器所投影的字形表改变时就提升它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnEnvelopeCorrespondence|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point each envelope at exactly one logic:Correspondence; author the preservation axes there and let consumers read the judgment from the correspondence, never from the envelope."
+msgstr "让每个信封恰好指向一个 logic:Correspondence；在其中撰写保持性维度，并让使用方从该对应而不是从信封读取判断。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCompacts|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert one gmeow:gmnCompacts edge per compacted source on the gmeow:GmnCompaction record; chains of compaction each carry their own complete edge set."
+msgstr "在 gmeow:GmnCompaction 记录上为每个被压缩的来源断言一条 gmeow:gmnCompacts 边；压缩链中的每一次压缩都携带它自己完整的边集合。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMigratesFrom|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "On each major-version migration crossing, set gmeow:gmnMigratesFrom to the older version entity and gmeow:gmnMigratesTo to the newer, and judge the crossing on its carried logic:Correspondence."
+msgstr "在每次主版本迁移跨越上，把 gmeow:gmnMigratesFrom 设为较旧的版本实体，把 gmeow:gmnMigratesTo 设为较新的版本实体，并依据其所携带的 logic:Correspondence 判断该跨越。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMigratesTo|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair it with gmeow:gmnMigratesFrom on the migration's translation unit or correspondence; the crossing's fidelity is judged on the carried logic:Correspondence."
+msgstr "把它与迁移的翻译单元或对应上的 gmeow:gmnMigratesFrom 配对；该跨越的忠实度依据所携带的 logic:Correspondence 判断。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnMigrationRewrite|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one rewrite per operator whose surface changes across the migration; set its gmeow:gmnRewriteTerm to the denoted GMEOW term and its from/to glyph and from/to precedence, and link it from the migration's logic:Correspondence through gmeow:gmnMigrationRewrite."
+msgstr "为每个在迁移中表层发生变化的算符创建一次重写；把其 gmeow:gmnRewriteTerm 设为被指称的 GMEOW 术语，并设置其起止字形和起止优先级，再通过 gmeow:gmnMigrationRewrite 从迁移的 logic:Correspondence 链接到它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnMigrationRewrite|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert one gmeow:gmnMigrationRewrite edge per operator surface delta the migration bridges, from the gmeow:gmnMigratesFrom / gmeow:gmnMigratesTo correspondence to its gmeow:GmnMigrationRewrite."
+msgstr "为迁移所桥接的每个算符表层差异断言一条 gmeow:gmnMigrationRewrite 边，从 gmeow:gmnMigratesFrom / gmeow:gmnMigratesTo 对应指向其 gmeow:GmnMigrationRewrite。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnTrainingExample|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit one gmeow:GmnTrainingExample per kept pair with its task, input, and target literals, all five verdicts set true, exactly one gmeow:gmnSchemaVersion, and a gmeow:gmnTrainingProofDerivation pointing at the discharged derivation."
+msgstr "为每个被保留的对输出一个 gmeow:GmnTrainingExample，带上其任务、输入和目标字面量，五个裁定均设为 true，恰好一个 gmeow:gmnSchemaVersion，以及指向已消解推导的 gmeow:gmnTrainingProofDerivation。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnRejectedCandidate|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit one gmeow:GmnRejectedCandidate per dropped candidate, setting gmeow:gmnRejectionStage to the verifier stage it failed at and gmeow:gmnRejectionReason to the typed lang: failure class it triggered."
+msgstr "为每个被丢弃的候选输出一个 gmeow:GmnRejectedCandidate，把 gmeow:gmnRejectionStage 设为其失败所在的验证阶段，把 gmeow:gmnRejectionReason 设为其所触发的有类型 lang: 失败类。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTrainingTask|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:gmnTrainingTask literal per training example naming the operation the input→target pair demonstrates."
+msgstr "为每个训练示例设置恰好一个 gmeow:gmnTrainingTask 字面量，指明输入→目标对所演示的运算。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTrainingInput|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:gmnTrainingInput literal per training example carrying the input surface the target was produced from."
+msgstr "为每个训练示例设置恰好一个 gmeow:gmnTrainingInput 字面量，携带生成目标所依据的输入表层。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTrainingTarget|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:gmnTrainingTarget literal per training example carrying the GMN-1 target surface the verdicts certified."
+msgstr "为每个训练示例设置恰好一个 gmeow:gmnTrainingTarget 字面量，携带各裁定所认证的 GMN-1 目标表层。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRejectionStage|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:gmnRejectionStage literal per rejected candidate naming the verifier stage whose gate it failed."
+msgstr "为每个被拒绝的候选设置恰好一个 gmeow:gmnRejectionStage 字面量，指明其未能通过门禁的验证阶段。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictParsed|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:gmnVerdictParsed true on a kept training example once its GMN surface has parsed under the pinned grammar."
+msgstr "当被保留训练示例的 GMN 表层已按所钉住的语法解析成功时，把其 gmeow:gmnVerdictParsed 设为 true。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictRoundTrip|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:gmnVerdictRoundTrip true on a kept training example once its GMN surface has round-tripped losslessly."
+msgstr "当被保留训练示例的 GMN 表层已无损往返成功时，把其 gmeow:gmnVerdictRoundTrip 设为 true。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictTypechecked|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:gmnVerdictTypechecked true on a kept training example once its decoded content has typechecked."
+msgstr "当被保留训练示例的已解码内容已通过类型检查时，把其 gmeow:gmnVerdictTypechecked 设为 true。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictProofObligation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:gmnVerdictProofObligation true on a kept training example whose proof obligation has been discharged, and point gmeow:gmnTrainingProofDerivation at the checked derivation."
+msgstr "在证明义务已被消解的被保留训练示例上把 gmeow:gmnVerdictProofObligation 设为 true，并让 gmeow:gmnTrainingProofDerivation 指向已检查的推导。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVerdictRingClean|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:gmnVerdictRingClean true on a kept training example once it has been shown to carry no security-ring leak."
+msgstr "当已证明被保留训练示例不带任何安全环泄漏时，把其 gmeow:gmnVerdictRingClean 设为 true。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnTrainingProofDerivation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:gmnTrainingProofDerivation per kept training example, pointing at the checked derivation that discharged its proof obligation."
+msgstr "为每个被保留的训练示例设置恰好一个 gmeow:gmnTrainingProofDerivation，指向消解其证明义务的已检查推导。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRejectionReason|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:gmnRejectionReason per rejected candidate, pointing at the typed lang: failure class it triggered."
+msgstr "为每个被拒绝的候选设置恰好一个 gmeow:gmnRejectionReason，指向其所触发的有类型 lang: 失败类。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteTerm|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:gmnRewriteTerm per rewrite to the GMEOW term the operator denotes; the from/to glyph and precedence then describe how that one term's surface changes."
+msgstr "为每次重写把恰好一个 gmeow:gmnRewriteTerm 设为该算符所指称的 GMEOW 术语；起止字形与优先级随后描述该术语的表层如何变化。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteFromGlyph|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set the operator's source-version glyph so the executor can locate its occurrences before rewriting them to gmeow:gmnRewriteToGlyph."
+msgstr "设置算符在源版本中的字形，使执行器能够先定位其出现位置，再把它们重写为 gmeow:gmnRewriteToGlyph。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteToGlyph|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set the operator's target-version glyph; the executor substitutes it for gmeow:gmnRewriteFromGlyph when it re-emits the document at the target major."
+msgstr "设置算符在目标版本中的字形；执行器在以目标主版本重新输出文档时，用它替换 gmeow:gmnRewriteFromGlyph。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteFromPrecedence|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set the operator's source-version gmeow:gmnPrecedence so the executor records the binding strength the source document parsed under."
+msgstr "设置算符在源版本中的 gmeow:gmnPrecedence，使执行器记录源文档解析时所依据的结合强度。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnRewriteToPrecedence|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set the operator's target-version gmeow:gmnPrecedence; the executor records it as the migrated operator's binding strength."
+msgstr "设置算符在目标版本中的 gmeow:gmnPrecedence；执行器把它记录为迁移后算符的结合强度。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnVersionDefinesOperator|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "On the target dialect version entity, name each operator term the major defines natively; the migration executor treats an un-rewritten source operator as a survivor exactly when its term appears here, and as an unbridged drop otherwise."
+msgstr "在目标方言的版本实体上，指明该主版本原生定义的每个算符术语；当未被重写的源算符的术语出现在此处时，迁移执行器才把它视为保留项，否则视为未被桥接的丢失。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnAcceptWindow|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set one integer on the dialect's gmeow:VersionSet; when the window admits a prior major, author its gmeow:gmnMigratesFrom / gmeow:gmnMigratesTo crossing with a judged correspondence."
+msgstr "在方言的 gmeow:VersionSet 上设置一个整数；当窗口接纳更早的主版本时，撰写其 gmeow:gmnMigratesFrom / gmeow:gmnMigratesTo 跨越，并附带经判断的对应。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDeclaredRate|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the codebook at one math:Quantity individual carrying math:hasDimension math:dimensionless and its expected numeric magnitude; compare measured token metrics against it, never overwrite it with them."
+msgstr "让码本指向一个携带 math:hasDimension math:dimensionless 及其预期数值大小的 math:Quantity 个体；把实测的词元度量与之比较，绝不要用它们覆盖它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDeterminismClass|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert one determinism-class literal on the lang:Grammar individual and keep it consistent with the grammar rendering; the validator's table construction is the check, the literal is the declared contract."
+msgstr "在 lang:Grammar 个体上断言一个确定性类别字面量，并使其与语法呈现保持一致；验证器的表构造是检查，该字面量是所声明的契约。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GmnNotationView|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one GmnNotationView per surface leg of GMN-1; point it at the notation through gmeow:gmnViewOf, name its surface through gmeow:gmnViewSurface (keyed to the crate-side registry/formalism name), and — for a tree-producing leg — bind it into the coherence law through gmeow:gmnCoheresView on gmeow:gmnCorrNotationCoherence."
+msgstr "为 GMN-1 的每个表层分支创建一个 GmnNotationView；通过 gmeow:gmnViewOf 让它指向该记法，通过 gmeow:gmnViewSurface 指明其表层（对应 crate 侧注册表/形式化体系名称），对产生树的分支，还要通过 gmeow:gmnCorrNotationCoherence 上的 gmeow:gmnCoheresView 把它绑定到一致性定律。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:gmnViewOf per view, pointing at gmeow:gmnModelNotation; the coherence gate reads the shared signature through this edge."
+msgstr "为每个视图设置恰好一个 gmeow:gmnViewOf，指向 gmeow:gmnModelNotation；一致性门禁通过此边读取共享签名。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnViewSurface|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set one surface string per view, byte-identical to the crate-side registry target or grammar-formalism name the coherence gate iterates."
+msgstr "为每个视图设置一个表层字符串，与一致性门禁所遍历的 crate 侧注册表目标或语法形式化体系名称逐字节一致。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCoheresView|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "From gmeow:gmnCorrNotationCoherence, point gmeow:gmnCoheresView at each tree-producing view; the naturality formula gmeow:gmnNotationCoherenceLaw quantifies over exactly these bindings."
+msgstr "从 gmeow:gmnCorrNotationCoherence 出发，让 gmeow:gmnCoheresView 指向每个产生树的视图；自然性公式 gmeow:gmnNotationCoherenceLaw 恰好对这些绑定进行量化。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphTokenCost|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one gmeow:gmnGlyphTokenCost edge per authored glyph, pointing at a dimensionless math:Quantity whose math:quantityValue is the token count the crate-side primitive measures for the glyph's rendering."
+msgstr "为每个撰写的字形附加一条 gmeow:gmnGlyphTokenCost 边，指向一个无量纲的 math:Quantity，其 math:quantityValue 是 crate 侧原语为该字形的呈现所测得的词元数。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnSecurityRingFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read together with logic:characteristicSort: the pair (logic:characterizes gmeow:gmnSecurityRing, logic:characteristicSort logic:functionalProperty) is the whole obligation, and the OWL grounding view projects OWL FunctionalProperty from it."
+msgstr "与 logic:characteristicSort 一并阅读：二元组（logic:characterizes gmeow:gmnSecurityRing，logic:characteristicSort logic:functionalProperty）就是全部义务，OWL 接地视图据此投影出 OWL FunctionalProperty。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/linearRegex|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Retain the typed lexical form and explicit inline flags. A conforming matcher must validate syntax, reject every possible zero-width match and preserve original text positions; a check against only the empty input is insufficient."
+msgstr "保留有类型的词法形式和显式的内联标志。符合规范的匹配器必须验证语法、拒绝一切可能的零宽匹配并保持原文位置；仅针对空输入的检查是不够的。"
