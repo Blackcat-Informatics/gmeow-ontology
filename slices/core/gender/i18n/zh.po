@@ -76,3 +76,295 @@ msgstr "普通修订通过显示抑制保留被替代记录。独立授权的受
 msgctxt "https://blackcatinformatics.ca/gmeow/SupersededGenderIdentitySuppressionConstraint|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A closed-world integrity constraint (Warning): a superseded identity facet — a gmeow:GenderIdentity, gmeow:GenderExpression, gmeow:SexualOrientation, or gmeow:RomanticOrientation carrying gmeow:validUntil — should set gmeow:displayable false, suppressed from display, never deleted (Principle 10). The guard names the facet classes explicitly (gmeow:GenderIdentity, gmeow:GenderExpression, gmeow:SexualOrientation, gmeow:RomanticOrientation and gmeow:IdentityFacet itself) and requires gmeow:validUntil, so it selects a facet by its own recorded type, needs no class hierarchy to be loaded, and reaches nothing else: an observation, a participation or any other node whose validity ended is not reported, and a facet that another party disputes or corrects, with no validity end of its own, is not reported either. It is a global safety case, hidden from every reader."
 msgstr "封闭世界完整性约束（警告）：被取代的身份面向——带有 gmeow:validUntil 的 gmeow:GenderIdentity、gmeow:GenderExpression、gmeow:SexualOrientation 或 gmeow:RomanticOrientation——应设置 gmeow:displayable false，隐藏，绝不删除（原则 10）。守卫条件明确列出各面向类（gmeow:GenderIdentity、gmeow:GenderExpression、gmeow:SexualOrientation、gmeow:RomanticOrientation 以及 gmeow:IdentityFacet 本身）并要求 gmeow:validUntil，因此它依据面向自身记录的类型选取，无需加载任何类层级，也不涉及其他任何对象：有效期已结束的观察、参与或任何其他节点不会被报告，被另一方质疑或更正而自身没有有效期终点的面向同样不会被报告。这是对所有读者隐藏的全局安全情形。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Gender|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Gender"
+msgstr "性别"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GenderExpression|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Gender Expression"
+msgstr "性别表达"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GenderExpressionStyle|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Gender Expression Style"
+msgstr "性别表达风格"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GenderIdentity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Gender Identity"
+msgstr "性别认同"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IdentityFacet|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Identity Facet"
+msgstr "身份侧面"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SexAssignedAtBirth|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Sex Assigned at Birth"
+msgstr "出生时指定性别"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressionAndrogynous|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "androgynous"
+msgstr "雌雄同体风格"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressionFeminine|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "feminine"
+msgstr "女性化"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressionFluid|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fluid"
+msgstr "流动"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressionMasculine|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "masculine"
+msgstr "男性化"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressionNeutral|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "neutral"
+msgstr "中性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressionValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "expression value"
+msgstr "表达值"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genderAgender|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "agender"
+msgstr "无性别"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genderBigender|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "bigender"
+msgstr "双性别"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genderDemiboy|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "demiboy"
+msgstr "半男孩"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genderDemigirl|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "demigirl"
+msgstr "半女孩"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genderGenderfluid|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "genderfluid"
+msgstr "性别流动"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genderGenderqueer|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "genderqueer"
+msgstr "性别酷儿"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genderMan|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "man"
+msgstr "男性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genderNonBinary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "non-binary"
+msgstr "女性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genderQuestioning|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "questioning"
+msgstr "非二元性别"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genderTwoSpirit|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Two-Spirit"
+msgstr "探索中"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genderValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "gender value"
+msgstr "双灵"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genderWoman|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "woman"
+msgstr "性别值"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasGenderExpression|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has gender expression"
+msgstr "具有性别表达"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasGenderIdentity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has gender identity"
+msgstr "具有性别认同"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/intersexVariation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "intersex variation"
+msgstr "间性变异"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/saabFemale|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "assigned female"
+msgstr "指定为女性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/saabIntersex|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "intersex"
+msgstr "间性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/saabMale|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "assigned male"
+msgstr "指定为男性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/saabUnknown|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "unknown / not recorded"
+msgstr "未知 / 未记录"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/selfAsserted|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "self-asserted"
+msgstr "自我声明"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sexAssignedAtBirth|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sex assigned at birth"
+msgstr "出生时指定的性别"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/gender|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Gender Module"
+msgstr "GMEOW 性别模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/identityAxisDisjointness|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "identity-axis disjointness"
+msgstr "身份轴不相交性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SupersededGenderIdentitySuppressionConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Superseded gender-identity facet suppression constraint"
+msgstr "已被取代的性别认同侧面屏蔽显示约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Gender|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A gender a person may identify with — a VALUE, never a gmeow:Person subclass. The set is open and culturally diverse; a gender not among the seed individuals is a FRESH gmeow:Gender individual carrying rdfs:label, not a new class. Pointed at by gmeow:genderValue."
+msgstr "一个人可能认同的性别——是一个值，绝不是 gmeow:Person 的子类。该集合是开放的且具有文化多样性；不在预置个体中的性别是一个带有 rdfs:label 的新 gmeow:Gender 个体，而非新的类。由 gmeow:genderValue 指向。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GenderExpression|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A person's SELF-ASSERTED gender expression — how they present (a gmeow:GenderExpressionStyle value via gmeow:expressionValue). A distinct axis from gender identity: expression is never inferred from identity (or vice versa), nor from sex or address."
+msgstr "一个人自我声明的性别表达——其呈现方式（经由 gmeow:expressionValue 指向的 gmeow:GenderExpressionStyle 值）。这是与性别认同不同的轴：表达绝不从认同推断（反之亦然），也不从生理性别或称呼推断。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GenderExpressionStyle|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A style of gender expression — a VALUE pointed at by gmeow:expressionValue, never a subclass. Open: a style not seeded here is a fresh individual with rdfs:label."
+msgstr "一种性别表达风格——由 gmeow:expressionValue 指向的值，绝不是子类。开放：此处未预置的风格是一个带有 rdfs:label 的新个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GenderIdentity|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A person's SELF-ASSERTED gender identity — what they are — as a reified facet pointing (via gmeow:genderValue) to an open gmeow:Gender value. Independent of pronouns/honorifics (address), of gender expression, and of sex-assigned-at-birth; nothing infers any of these from another. Multiple co-equal GenderIdentity facets express bigender/genderfluid/transition without privileging any."
+msgstr "一个人自我声明的性别认同——其所是——以具体化侧面的形式（经由 gmeow:genderValue）指向一个开放的 gmeow:Gender 值。独立于代词和敬称（称呼）、性别表达以及出生时指定性别；其中任何一项都不从另一项推断。多个同等的 GenderIdentity 侧面可表达双性别、性别流动或性别过渡，而不偏重其中任何一个。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IdentityFacet|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A reified, SELF-ASSERTED claim about an aspect of a person's identity — an observation in the universal claim stack (observation-spine bridge): gender identity, gender expression, or (in the sexuality module) sexual/romantic orientation — mediating the person (facetSubject / observedFeature) and an open identity value. A gufo:Relator and a gmeow:Observation, the same idiom as gmeow:NameUsage. A person bears MANY co-equal facets (e.g. bigender); none is privileged, there is no preferred/primary marker, and a superseded facet is kept with gmeow:displayable false rather than deleted. Self-assertion (gmeow:selfAsserted) is the top authority; the optional validity period is carried by gmeow:validFrom/validUntil on the facet."
+msgstr "关于一个人身份某一方面的具体化、自我声明的主张——普遍主张栈中的一项观察（观察主干桥接）：性别认同、性别表达，或（在性取向模块中）性取向或浪漫取向——连接该人（facetSubject / observedFeature）与一个开放的身份值。它是一个 gufo:Relator 和一个 gmeow:Observation，与 gmeow:NameUsage 同一惯用法。一个人可拥有多个同等的侧面（例如双性别）；没有任何一个被偏重，不存在首选或主要标记，被取代的侧面以 gmeow:displayable false 保留而非删除。自我声明（gmeow:selfAsserted）是最高权威；可选的有效期由侧面上的 gmeow:validFrom/validUntil 承载。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SexAssignedAtBirth|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A recorded sex-assigned-at-birth value pointed at by gmeow:sexAssignedAtBirth — a VALUE, never a subclass. Deliberately coarse and inclusive (incl. intersex); finer sex-characteristic detail is an optional free-text gmeow:intersexVariation note, not a clinical taxonomy."
+msgstr "由 gmeow:sexAssignedAtBirth 指向的、记录在案的出生时指定性别值——是一个值，绝不是子类。刻意保持粗粒度且具包容性（包括间性）；更细的性征细节是可选的自由文本 gmeow:intersexVariation 注释，而非临床分类法。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressionAndrogynous|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The androgynous gender expression style — a stylistic presentation of gender through behavior, appearance, or self-presentation."
+msgstr "雌雄同体风格的性别表达风格——通过行为、外表或自我呈现对性别的风格化呈现。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressionFeminine|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The feminine gender expression style — a stylistic presentation of gender through behavior, appearance, or self-presentation."
+msgstr "女性化的性别表达风格——通过行为、外表或自我呈现对性别的风格化呈现。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressionFluid|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The fluid gender expression style — a stylistic presentation of gender through behavior, appearance, or self-presentation."
+msgstr "流动的性别表达风格——通过行为、外表或自我呈现对性别的风格化呈现。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressionMasculine|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The masculine gender expression style — a stylistic presentation of gender through behavior, appearance, or self-presentation."
+msgstr "男性化的性别表达风格——通过行为、外表或自我呈现对性别的风格化呈现。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressionNeutral|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The neutral gender expression style — a stylistic presentation of gender through behavior, appearance, or self-presentation."
+msgstr "中性的性别表达风格——通过行为、外表或自我呈现对性别的风格化呈现。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressionValue|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The gmeow:GenderExpressionStyle value a gender-expression facet asserts (functional per facet). A predefined individual or a fresh one with rdfs:label; the single path to the value."
+msgstr "性别表达侧面所断言的 gmeow:GenderExpressionStyle 值（每个侧面为函数式）。可以是预置个体，也可以是带有 rdfs:label 的新个体；是通往该值的唯一路径。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genderAgender|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The agender gender — a gender identity value that an agent may self-assert or be described by."
+msgstr "无性别——行为体可以自我声明或被用来描述的一种性别认同值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genderBigender|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The bigender gender — a gender identity value that an agent may self-assert or be described by."
+msgstr "双性别——行为体可以自我声明或被用来描述的一种性别认同值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genderDemiboy|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The demiboy gender — a gender identity value that an agent may self-assert or be described by."
+msgstr "半男孩——行为体可以自我声明或被用来描述的一种性别认同值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genderDemigirl|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The demigirl gender — a gender identity value that an agent may self-assert or be described by."
+msgstr "半女孩——行为体可以自我声明或被用来描述的一种性别认同值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genderGenderfluid|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The genderfluid gender — a gender identity value that an agent may self-assert or be described by."
+msgstr "性别流动——行为体可以自我声明或被用来描述的一种性别认同值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genderGenderqueer|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The genderqueer gender — a gender identity value that an agent may self-assert or be described by."
+msgstr "性别酷儿——行为体可以自我声明或被用来描述的一种性别认同值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genderMan|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The man gender — a gender identity value that an agent may self-assert or be described by."
+msgstr "男性——行为体可以自我声明或被用来描述的一种性别认同值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genderNonBinary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The non binary gender — a gender identity value that an agent may self-assert or be described by."
+msgstr "非二元性别——行为体可以自我声明或被用来描述的一种性别认同值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genderQuestioning|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The questioning gender — a gender identity value that an agent may self-assert or be described by."
+msgstr "探索中——行为体可以自我声明或被用来描述的一种性别认同值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genderTwoSpirit|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The two spirit gender — a gender identity value that an agent may self-assert or be described by."
+msgstr "双灵——行为体可以自我声明或被用来描述的一种性别认同值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genderValue|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The gmeow:Gender value a gender-identity facet asserts (functional PER FACET — one value each; multiplicity is expressed by multiple facets). The value is a gmeow:Gender individual: a predefined one, or — when none fits — a fresh individual carrying rdfs:label (the custom-PronounSet idiom). The single path to the gender value; there is deliberately no flat datatype shortcut."
+msgstr "性别认同侧面所断言的 gmeow:Gender 值（每个侧面为函数式——每个侧面一个值；多重性通过多个侧面表达）。该值是一个 gmeow:Gender 个体：预置个体，或——在都不合适时——带有 rdfs:label 的新个体（自定义 PronounSet 的惯用法）。是通往性别值的唯一路径；刻意不提供扁平数据类型捷径。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genderWoman|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The woman gender — a gender identity value that an agent may self-assert or be described by."
+msgstr "女性——行为体可以自我声明或被用来描述的一种性别认同值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasGenderExpression|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a person to a self-asserted gender-expression facet. Non-functional and contextual. MUST NOT be inferred from gmeow:hasGenderIdentity, gmeow:sexAssignedAtBirth, pronouns or honorifics."
+msgstr "将一个人关联到一个自我声明的性别表达侧面。非函数式且依赖语境。不得从 gmeow:hasGenderIdentity、gmeow:sexAssignedAtBirth、代词或敬称推断。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasGenderIdentity|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a person to a self-asserted gender-identity facet they hold. Non-functional and contextual — a person bears many co-equal identities; a superseded one is kept with gmeow:displayable false, never deleted. MUST NOT be inferred from gmeow:hasPronounSet, gmeow:honorific, gmeow:hasGenderExpression or gmeow:sexAssignedAtBirth."
+msgstr "将一个人关联到其所持有的自我声明的性别认同侧面。非函数式且依赖语境——一个人可拥有多个同等的身份；被取代的身份以 gmeow:displayable false 保留，绝不删除。不得从 gmeow:hasPronounSet、gmeow:honorific、gmeow:hasGenderExpression 或 gmeow:sexAssignedAtBirth 推断。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/intersexVariation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An optional free-text note recording an intersex variation, for inclusivity where gmeow:sexAssignedAtBirth gmeow:saabIntersex is insufficient. Deliberately a plain note, NOT a clinical DSD taxonomy and NOT a value vocabulary — GMEOW does not model medical sex characteristics in depth."
+msgstr "一条可选的自由文本注释，记录一种间性变异，以便在 gmeow:sexAssignedAtBirth gmeow:saabIntersex 不足以表达时体现包容性。刻意只是普通注释，不是 DSD 临床分类法，也不是值词汇表——GMEOW 不对医学性征作深入建模。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/saabFemale|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The female sex assigned at birth — a category used to record sex assigned to a person at birth."
+msgstr "出生时指定的女性——用于记录一个人出生时被指定性别的类别。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/saabIntersex|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The intersex sex assigned at birth — a category used to record sex assigned to a person at birth."
+msgstr "出生时指定的间性——用于记录一个人出生时被指定性别的类别。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/saabMale|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The male sex assigned at birth — a category used to record sex assigned to a person at birth."
+msgstr "出生时指定的男性——用于记录一个人出生时被指定性别的类别。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/saabUnknown|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The unknown sex assigned at birth — a category used to record sex assigned to a person at birth."
+msgstr "未知的出生时指定性别——用于记录一个人出生时被指定性别的类别。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/selfAsserted|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Whether an identity facet was asserted by the person themselves (true — the top authority) rather than recorded or inferred by a third party (false). Also usable as a statement-level annotation (RDF 1.2 / OWL axiom) to mark a quoted claim as self-asserted. Non-functional: a multi-source merge may carry both a self-assertion and a third-party record, which coexist rather than force a contradiction."
+msgstr "表示一个身份侧面是否由本人自己断言（true——最高权威），而非由第三方记录或推断（false）。也可用作陈述级注释（RDF 1.2 / OWL 公理），把被引用的主张标记为自我声明。非函数式：多来源合并可能同时带有自我声明和第三方记录，二者并存而不强制形成矛盾。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sexAssignedAtBirth|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The sex recorded for a person at birth (a gmeow:SexAssignedAtBirth value) — a RECORDED administrative datum, NOT a self-asserted identity and NOT a gufo IdentityFacet. Deliberately separate from gender identity/expression, which it never implies and is never implied by. Non-functional: a correction and a prior record coexist rather than contradict."
+msgstr "为一个人在出生时记录的生理性别（一个 gmeow:SexAssignedAtBirth 值）——是记录在案的行政数据，不是自我声明的身份，也不是 gufo IdentityFacet。刻意与性别认同和性别表达分开，它绝不蕴含二者，也绝不被二者蕴含。非函数式：更正与先前记录并存而不相互矛盾。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/gender|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Gender Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "GMEOW 性别模块——GMEOW 超级词汇表的类、属性和个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/identityAxisDisjointness|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The named carrier of the seven-axis identity-orthogonality axiom: GenderIdentity, GenderExpression, SexAssignedAtBirth, SexualOrientation, RomanticOrientation, PronounSet, and Honorific are mutually disjoint — no individual fills two (Principle 9, anti-overtyping). Named (not a blank axiom node) so the generated SHACL orthogonality shape can carry a logic:formalizes back-reference to it."
+msgstr "七轴身份正交公理的命名载体：GenderIdentity、GenderExpression、SexAssignedAtBirth、SexualOrientation、RomanticOrientation、PronounSet 和 Honorific 两两不相交——没有任何个体同时属于其中两个（原则 9，反过度类型化）。之所以命名（而非使用空白公理节点），是为了让生成的 SHACL 正交性形状能够带有指向它的 logic:formalizes 反向引用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genderTwoSpirit|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "An umbrella term specific to certain Indigenous North American cultures; not a generic synonym for non-binary and to be used only self-referentially within those contexts."
+msgstr "某些北美原住民文化特有的统称；并非“非二元性别”的通用同义词，仅应在这些语境中用于自我指称。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/gender|http://www.w3.org/2000/01/rdf-schema#comment"
+msgid "A respectful, inclusive model of a person's gender, grounded on a shared gmeow:IdentityFacet — a reified, SELF-ASSERTED claim (a gufo:Relator, the same idiom as names' NameUsage) that mediates a person and an identity value, carrying an optional validity period and the gmeow:displayable display control. This module covers gender IDENTITY, gender EXPRESSION, and the recorded sex-assigned-at-birth datum; the sibling sexuality module reuses the same IdentityFacet base for sexual/romantic orientation. GOVERNING TENETS: (1) ADDRESS ≠ IDENTITY — pronouns and honorifics (in the names module) are how a person is addressed and carry NO inferential bridge to gender; nothing infers one from the other. (2) SEX ≠ GENDER — gmeow:sexAssignedAtBirth is a recorded administrative datum, NOT an IdentityFacet and never equated with gender identity/expression. (3) SELF-ASSERTION is the top authority (gmeow:selfAsserted). (4) CO-EQUALITY — a person may bear many co-equal identities (e.g. bigender = two facets); there is deliberately NO preferred/primary gender term; only display SUPPRESSION (gmeow:displayable false, the deadname analog for a superseded label) is modelled, never deletion. (5) INCLUSIVE WITHOUT OVERTYPING — gmeow:Gender, gmeow:GenderExpressionStyle and gmeow:SexAssignedAtBirth are OPEN value vocabularies of individuals (never per-value Person subclasses, never a forced enum); an identity not among the seeds is expressed by minting a FRESH value individual carrying rdfs:label, the names' custom-PronounSet idiom — there is deliberately no parallel flat-literal shortcut. Aligns (lossily) to GSSO, Homosaurus, schema.org, Wikidata, FOAF and HL7/FHIR; the reified self-asserted-co-equal machinery is canonical."
+msgstr "一个尊重且包容的个人性别模型，建立在共享的 gmeow:IdentityFacet 之上——一种具体化的、自我声明的主张（一个 gufo:Relator，与姓名模块的 NameUsage 同一惯用法），连接一个人与一个身份值，带有可选的有效期以及 gmeow:displayable 显示控制。本模块涵盖性别认同、性别表达以及所记录的出生时指定性别数据；同级的性取向模块复用同一 IdentityFacet 基础来表示性取向与浪漫取向。指导原则：(1) 称呼 ≠ 身份——代词和敬称（位于姓名模块）是对一个人的称呼方式，与性别之间不存在任何推理桥梁；二者互不推出。(2) 生理性别 ≠ 社会性别——gmeow:sexAssignedAtBirth 是记录在案的行政数据，不是 IdentityFacet，绝不等同于性别认同或性别表达。(3) 自我声明是最高权威（gmeow:selfAsserted）。(4) 同等地位——一个人可以拥有多个同等的身份（例如双性别 = 两个侧面）；刻意不设任何首选或主要性别术语；只建模显示屏蔽（gmeow:displayable false，即被取代标签对应的“旧名”类比），绝不删除。(5) 包容而不过度类型化——gmeow:Gender、gmeow:GenderExpressionStyle 和 gmeow:SexAssignedAtBirth 是由个体构成的开放值词汇表（绝不按值建立 Person 子类，绝不强制枚举）；不在预置值中的身份通过新建一个带有 rdfs:label 的值个体来表达，即姓名模块中自定义 PronounSet 的惯用法——刻意不提供并行的扁平字面量捷径。（有损地）对齐到 GSSO、Homosaurus、schema.org、Wikidata、FOAF 和 HL7/FHIR；具体化、自我声明、同等地位的机制是规范性的。"
