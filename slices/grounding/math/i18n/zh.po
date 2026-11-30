@@ -18989,7 +18989,7 @@ msgstr "T4（正规性）：两个不相交的闭集具有不相交的开邻域"
 
 msgctxt "https://blackcatinformatics.ca/math/Chart|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Chart"
-msgstr "坐标卡"
+msgstr "坐标图"
 
 msgctxt "https://blackcatinformatics.ca/math/Atlas|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Atlas"
@@ -19009,11 +19009,11 @@ msgstr "流形维数"
 
 msgctxt "https://blackcatinformatics.ca/math/hasChart|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "has chart"
-msgstr "具有坐标卡"
+msgstr "具有坐标图"
 
 msgctxt "https://blackcatinformatics.ca/math/chartDomain|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "chart domain"
-msgstr "坐标卡定义域"
+msgstr "坐标图定义域"
 
 msgctxt "https://blackcatinformatics.ca/math/coordinateMap|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "coordinate map"
@@ -20826,3 +20826,291 @@ msgstr "对表达式与其 math:normalForm 之间所声明的等价强度分级�
 msgctxt "https://blackcatinformatics.ca/math/structuralNormalization|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The finest normalization strength: the source and target are the SAME operator applied to the SAME slot-indexed operands with the SAME binding structure, up to bound-variable renaming (α-equivalence) — decided directly by comparing the two expressions' math:structuralKey digests, requiring no attributed math:normalizationProcedure."
 msgstr "最细的规范化强度：源与目标是同一个算子作用于相同的按槽索引的操作数，且绑定结构相同，仅差约束变量改名（α 等价）——直接通过比较两个表达式的 math:structuralKey 摘要判定，无需归属的 math:normalizationProcedure。"
+
+msgctxt "https://blackcatinformatics.ca/math/commutativeNormalization|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The normalization strength one rung coarser than structural: the source and target agree once a commutative operator's slot-indexed operands are considered unordered — a·b and b·a are commutatively but not structurally equal. A declared, attributed equivalence layered on top of structural identity (math:coarserNormalizationThan math:structuralNormalization)."
+msgstr "比结构规范化粗一级的规范化强度：当把交换算子的按槽索引的操作数视为无序时，源与目标一致——a·b 与 b·a 在交换意义下相等，但在结构意义下不相等。这是叠加在结构同一性之上的、已声明且有归属的等价（math:coarserNormalizationThan math:structuralNormalization）。"
+
+msgctxt "https://blackcatinformatics.ca/math/algebraicNormalization|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The normalization strength one rung coarser than commutative: the source and target agree under the algebraic laws of the ambient structure (associativity, distributivity, ring/field identities) — a rewrite an attributed math:normalizationProcedure such as a Gröbner basis reduction certifies, not a bare structural or commutative match. Layered on top of commutative equivalence (math:coarserNormalizationThan math:commutativeNormalization)."
+msgstr "比交换规范化粗一级的规范化强度：源与目标在环境结构的代数律（结合律、分配律、环或域的恒等式）下一致——这是一种由归属的 math:normalizationProcedure（例如格罗布纳基约化）所证明的改写，而不是单纯的结构或交换一致。叠加在交换等价之上（math:coarserNormalizationThan math:commutativeNormalization）。"
+
+msgctxt "https://blackcatinformatics.ca/math/semanticNormalization|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The coarsest normalization strength: the source and target denote the same value or truth under the domain's semantics even where no algebraic rewrite connects them syntactically (e.g. two closed forms proven equal by an external theorem). The strongest attribution obligation applies here — a semantic equivalence is a claim held by a vantage, never a lexical fact. Layered on top of algebraic equivalence (math:coarserNormalizationThan math:algebraicNormalization)."
+msgstr "最粗的规范化强度：即使没有任何代数改写在语法上将源与目标联系起来，二者在该领域的语义下仍指称相同的值或相同的真值（例如由外部定理证明相等的两个封闭形式）。此处适用最强的归属义务——语义等价是由某一视点持有的断言，绝不是词法事实。叠加在代数等价之上（math:coarserNormalizationThan math:algebraicNormalization）。"
+
+msgctxt "https://blackcatinformatics.ca/math/coarserNormalizationThan|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Orders the math:NormalizationStrength ladder: relates a normalization strength to the strictly finer strength it is layered on top of. Domain math:NormalizationStrength, range math:NormalizationStrength (stated in prose, matching every sibling property in this slice — a named-class rdfs:domain/rdfs:range pair would make a reasoner INFER math:NormalizationStrength membership from any use of the edge). Named after gmeow:coarserThan (the granularity-axis ordering relation over the differently-domained gmeow:GranularityLevel) as a naming precedent only — math:coarserNormalizationThan is not a sub-property of it and does not reuse its domain, since normalization strength and disclosure granularity are genuinely different axes. Transitive, so math:semanticNormalization math:coarserNormalizationThan math:structuralNormalization is entailed from the three adjacent links between the four rungs."
+msgstr "为 math:NormalizationStrength 阶梯排序：将一个规范化强度关联到它所叠加其上的、严格更细的强度。定义域 math:NormalizationStrength，值域 math:NormalizationStrength（在文字中说明，与本切片中每个同级属性一致——具名类的 rdfs:domain/rdfs:range 对会使推理机从该边的任何使用推断出 math:NormalizationStrength 的成员关系）。其命名仅以 gmeow:coarserThan（作用于定义域不同的 gmeow:GranularityLevel 的粒度轴排序关系）为命名先例——math:coarserNormalizationThan 不是它的子属性，也不沿用它的定义域，因为规范化强度与披露粒度确实是不同的轴。具有传递性，因此 math:semanticNormalization math:coarserNormalizationThan math:structuralNormalization 可由四级之间的三个相邻链接蕴涵。"
+
+msgctxt "https://blackcatinformatics.ca/math/UndeclaredNormalForm|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure raised when a math:normalForm edge from a source expression to a target expression has no node TYPED math:NormalizationDeclaration naming that SAME pair (math:normalizes the source, math:normalizesTo the target). A normal-form claim is never a bare edge; it always has an attributed reason, even at the finest (structural) strength — and that reason must itself be a declared math:NormalizationDeclaration, never any node that merely happens to carry the two mediating edges."
+msgstr "当从源表达式到目标表达式的 math:normalForm 边没有任何类型为 math:NormalizationDeclaration 且命名同一对（math:normalizes 源、math:normalizesTo 目标）的节点时所引发的失败。范式断言绝不是一条裸边；即使在最细（结构）强度下，它也总有一个有归属的理由——而且该理由本身必须是已声明的 math:NormalizationDeclaration，绝不能是恰好带有这两条中介边的任意节点。"
+
+msgctxt "https://blackcatinformatics.ca/math/UndeclaredNormalizationStrength|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure raised when a math:NormalizationDeclaration correctly names its (source, target) pair through math:normalizes/math:normalizesTo but does not hold that pair at exactly one of the four closed math:NormalizationStrength rungs — either naming no math:normalizationStrength at all, naming more than one, or naming an IRI outside the ladder. All three leave the declaration with no DECLARED strength: math:FalseStructuralNormalizationClaimConstraint's structural guard and math:UnattributedNormalizationConstraint's coarser-than-structural guard are both gated on an asserted rung before their existential body ever runs, so without this failure a bare or off-ladder declaration would silently satisfy the entire normal-form contract for free."
+msgstr "当 math:NormalizationDeclaration 通过 math:normalizes/math:normalizesTo 正确命名了其（源、目标）对，却没有把该对恰好置于四个封闭的 math:NormalizationStrength 级之一时所引发的失败——要么完全没有命名 math:normalizationStrength，要么命名了多个，要么命名了阶梯之外的 IRI。这三种情形都使该声明没有已声明的强度：math:FalseStructuralNormalizationClaimConstraint 的结构守卫与 math:UnattributedNormalizationConstraint 的粗于结构守卫，都以已断言的级为前提，之后才会运行其存在量化主体；因此若没有此失败，裸声明或阶梯之外的声明就会无偿地悄悄满足整个范式契约。"
+
+msgctxt "https://blackcatinformatics.ca/math/FalseStructuralNormalizationClaim|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure raised when a math:NormalizationDeclaration held at math:structuralNormalization has a math:normalizes source and a math:normalizesTo target whose math:structuralKey values disagree, or when either end carries no math:structuralKey at all. Structural identity is decided directly against the computed digests, never asserted on faith."
+msgstr "当一个处于 math:structuralNormalization 的 math:NormalizationDeclaration，其 math:normalizes 源与 math:normalizesTo 目标的 math:structuralKey 值不一致，或任一端根本没有 math:structuralKey 时所引发的失败。结构同一性直接依据计算所得的摘要判定，绝不凭信任而断言。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnattributedNormalization|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure raised when a math:NormalizationDeclaration held at any math:NormalizationStrength coarser than math:structuralNormalization lacks a math:normalizationProcedure, is not named by a gmeow:Observation (through gmeow:observationResult) that itself carries a gmeow:vantage, or lacks a logic:preservationKind. 'These formulas are the same' is an inferential act, not a lexical fact: a coarser-than-structural equivalence is a claim held by a vantage, attributed to a procedure, and preservation-judged, never asserted for free."
+msgstr "当一个处于粗于 math:structuralNormalization 的任一 math:NormalizationStrength 的 math:NormalizationDeclaration 缺少 math:normalizationProcedure、没有被某个本身带有 gmeow:vantage 的 gmeow:Observation（通过 gmeow:observationResult）命名、或缺少 logic:preservationKind 时所引发的失败。“这些公式相同”是一种推断行为，而不是词法事实：粗于结构的等价是由某一视点持有、归属于某一过程并经保留判定的断言，绝不无偿断言。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnrecognizedExpressionType|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure raised when a node in an expression position carries one or more math: types, none of which the expression grammar recognizes — a mistyped class, a math:MathematicalStatement, or a bare math:VariableOccurrence used where an expression belongs. It is distinct from a malformed argument slot: the SLOT may be perfectly well formed, carrying exactly one index and exactly one slot expression, and the fault lies in what that expression turned out to be."
+msgstr "当处于表达式位置的节点带有一个或多个 math: 类型，而表达式文法不识别其中任何一个时所引发的失败——例如类型拼错的类、math:MathematicalStatement，或用在应放表达式之处的裸 math:VariableOccurrence。它有别于格式错误的参数槽：槽本身可能完全合乎格式，恰好带有一个索引和一个槽表达式，而错误在于该表达式最终是什么。"
+
+msgctxt "https://blackcatinformatics.ca/math/NumberLiteralMissingValue|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure raised when a math:NumberLiteral carries no math:literalValue. A number literal's entire content IS its value; without one there is nothing to intern, so the expression containing it has no computable structural identity. It is distinct from a malformed argument slot: the slot that reaches the literal may be entirely well formed."
+msgstr "当 math:NumberLiteral 不带任何 math:literalValue 时所引发的失败。数字字面量的全部内容就是它的值；没有值就无物可驻留，因此包含它的表达式没有可计算的结构同一性。它有别于格式错误的参数槽：通向该字面量的槽可能完全合乎格式。"
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedStructuralKey|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure raised when a math:MathematicalExpression's math:structuralKey usage is not a well-formed singleton literal: two or more asserted values (of any kind), or a single non-literal value. The key is a single computed digest string; a plural or wrongly-typed usage can never be safely read as \"the first value found\" without silently masking a contradictory or ill-typed second value, so it is reported once and excluded from the drift and rejected-expression populations rather than compared against an arbitrarily chosen candidate."
+msgstr "当 math:MathematicalExpression 的 math:structuralKey 用法不是格式良好的单例字面量时所引发的失败：断言了两个或更多值（任何种类），或只有一个非字面量值。该键是单个计算所得的摘要字符串；复数或类型错误的用法绝不能安全地读作“找到的第一个值”，否则会悄悄掩盖相互矛盾或类型错误的第二个值，因此只报告一次，并从漂移与被拒绝表达式的总体中排除，而不是与任意选定的候选值比较。"
+
+msgctxt "https://blackcatinformatics.ca/math/StructuralKeyDrift|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure raised when a math:MathematicalExpression's authored math:structuralKey does not equal the digest recomputed from its own structure by the math: expression lowering. The key is a computed projection of the expression's α-equivalence class identity — same operator, same slot-indexed operands, same binding structure up to bound-variable renaming — never an independent authored value; a divergent string is drift, exactly as a divergent math:dimensionVector string is math:MalformedDimension."
+msgstr "当 math:MathematicalExpression 的人工撰写的 math:structuralKey 不等于 math: 表达式降级根据其自身结构重新计算的摘要时所引发的失败。该键是表达式 α 等价类同一性的计算投影——算子相同、按槽索引的操作数相同、绑定结构在约束变量改名意义下相同——绝不是独立撰写的值；不一致的字符串即为漂移，正如不一致的 math:dimensionVector 字符串即为 math:MalformedDimension。"
+
+msgctxt "https://blackcatinformatics.ca/math/SurfaceLeakInNormalForm|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure raised when a math:NormalizationDeclaration's structural-identity computation is contaminated by surface-stratum material: the declaration itself, its math:normalizes source, or its math:normalizesTo target directly carries math:rendersAs. Normal-form identity — like the math:structuralKey it is decided from — is computed over structural content alone, independent of rendering or notation; a crossing that lets a rendered surface into that computation has leaked the surface into identity, mirroring lang:SurfaceLeakInContentKey one stratum over."
+msgstr "当 math:NormalizationDeclaration 的结构同一性计算被表层材料污染时所引发的失败：该声明本身、其 math:normalizes 源或其 math:normalizesTo 目标直接带有 math:rendersAs。范式同一性——与据以判定它的 math:structuralKey 一样——仅依据结构内容计算，与渲染或记法无关；让已渲染的表层进入该计算的跨越，就使表层泄漏进了同一性，这与 lang:SurfaceLeakInContentKey 相映，只是相差一个层。"
+
+msgctxt "https://blackcatinformatics.ca/math/StructuralKeyOnRejectedExpression|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure raised when a math:MathematicalExpression carries an authored math:structuralKey while the math: expression lowering rejects its own AST — a malformed argument-slot family, an unscoped variable occurrence, a cyclic or over-deep math:slotExpression graph, or another ill-formed construct the grammar refutes. A structural identity is a claim about a well-formed expression's shape; it cannot be claimed for an expression the grammar itself says is not one."
+msgstr "当 math:MathematicalExpression 带有人工撰写的 math:structuralKey，而 math: 表达式降级拒绝其自身 AST 时所引发的失败——例如格式错误的参数槽族、无作用域的变量出现、循环或过深的 math:slotExpression 图，或文法所否定的其他格式错误构造。结构同一性是关于格式良好的表达式形状的断言；对于文法本身判定其并非表达式的东西，不能声称具有结构同一性。"
+
+msgctxt "https://blackcatinformatics.ca/math/denotationKind|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:MathematicalExpression to the math:DenotationKind naming what it denotes when it crosses into reasoning — object/value, proposition, type, operator, or proof. Domain math:MathematicalExpression, range math:DenotationKind (stated in prose). A truth-valued expression declares this before lowering to a logic: formula; an undeclared lowering is ill-formed (math:UndeclaredLogicLowering)."
+msgstr "将 math:MathematicalExpression 关联到 math:DenotationKind，后者命名该表达式在进入推理时所指称的内容——对象/值、命题、类型、算子或证明。定义域 math:MathematicalExpression，值域 math:DenotationKind（在文字中说明）。具有真值的表达式在降级为 logic: 公式之前须先声明此项；未声明的降级格式错误（math:UndeclaredLogicLowering）。"
+
+msgctxt "https://blackcatinformatics.ca/math/compilesToLogicTerm|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:MathematicalExpression that denotes an object/value to the logic: term it lowers to. Domain math:MathematicalExpression (math:denotationKind math:denotesObject), range a logic: term (stated in prose). The explicit, preservation-judged map that keeps the mathematical AST from re-implementing the logic: IR."
+msgstr "将指称对象/值的 math:MathematicalExpression 关联到它所降级成的 logic: 项。定义域 math:MathematicalExpression（math:denotationKind math:denotesObject），值域为 logic: 项（在文字中说明）。这是显式的、经保留判定的映射，使数学 AST 不会重新实现 logic: 的中间表示。"
+
+msgctxt "https://blackcatinformatics.ca/math/compilesToLogicFormula|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a truth-valued math:MathematicalExpression to the logic:Formula it lowers to. Domain math:MathematicalExpression (math:denotationKind math:denotesProposition), range logic:Formula (stated in prose). Present only with a declared math:denotationKind and math:logicLoweringPreservation; silent promotion to a logical assertion is forbidden (math:UndeclaredLogicLowering)."
+msgstr "将具有真值的 math:MathematicalExpression 关联到它所降级成的 logic:Formula。定义域 math:MathematicalExpression（math:denotationKind math:denotesProposition），值域 logic:Formula（在文字中说明）。仅在已声明 math:denotationKind 与 math:logicLoweringPreservation 时出现；禁止悄悄提升为逻辑断言（math:UndeclaredLogicLowering）。"
+
+msgctxt "https://blackcatinformatics.ca/math/compilesToLogicType|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:MathematicalExpression that denotes a type/sort to the logic: type it lowers to. Domain math:MathematicalExpression (math:denotationKind math:denotesType), range a logic: type (stated in prose)."
+msgstr "将指称类型/sort 的 math:MathematicalExpression 关联到它所降级成的 logic: 类型。定义域 math:MathematicalExpression（math:denotationKind math:denotesType），值域为 logic: 类型（在文字中说明）。"
+
+msgctxt "https://blackcatinformatics.ca/math/logicLoweringPreservation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:MathematicalExpression to the preservation polarity of its lowering into logic:, reusing the shared loss-ledger vocabulary (logic:preservationKind values such as logic:ExactPreservation, logic:SoundUnderApproximation, logic:CompleteOverApproximation). Domain math:MathematicalExpression, range a logic:preservationKind value (stated in prose). No near-synonym is minted — mathematics lowering loss is queryable in the same ledger as every other GMEOW projection (Principle 17)."
+msgstr "将 math:MathematicalExpression 关联到其降级为 logic: 的保留极性，复用共享的损失账本词汇（logic:preservationKind 的取值，如 logic:ExactPreservation、logic:SoundUnderApproximation、logic:CompleteOverApproximation）。定义域 math:MathematicalExpression，值域为 logic:preservationKind 的取值（在文字中说明）。不创设近义词——数学的降级损失可在与其他所有 GMEOW 投影相同的账本中查询（原则 17）。"
+
+msgctxt "https://blackcatinformatics.ca/math/separationAxiom|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:TopologicalSpace to a separation axiom it satisfies — T0, T1, T2 (Hausdorff), T3, T4. Domain math:TopologicalSpace, range a math:SeparationAxiom individual (stated in prose). The separation axioms grade how finely neighbourhoods distinguish points; math:hausdorffSeparation (T2) is the one manifolds require. Each axiom in the family is backed by a first-order defining law — math:t0SeparationLaw, math:t1SeparationLaw, math:hausdorffLaw, math:regularitySeparationLaw, math:normalitySeparationLaw — so a separation axiom is a real quantified statement over the reified point/open-set/closed-set signature, not a bare token."
+msgstr "将 math:TopologicalSpace 关联到它所满足的分离公理——T0、T1、T2（豪斯多夫）、T3、T4。定义域 math:TopologicalSpace，值域为 math:SeparationAxiom 个体（在文字中说明）。分离公理按邻域区分点的精细程度分级；math:hausdorffSeparation（T2）是流形所要求的那一个。该族中的每条公理都由一条一阶定义律支撑——math:t0SeparationLaw、math:t1SeparationLaw、math:hausdorffLaw、math:regularitySeparationLaw、math:normalitySeparationLaw——因此分离公理是关于具体化的点/开集/闭集签名的真正量化陈述，而不是一个裸记号。"
+
+msgctxt "https://blackcatinformatics.ca/math/SeparationAxiom|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A separation axiom of a topological space: math:t0Separation, math:t1Separation, math:hausdorffSeparation (T2), math:t3Separation, or math:t4Separation, graded by how finely neighbourhoods separate points. A math:TopologicalSpace names those it satisfies through math:separationAxiom."
+msgstr "拓扑空间的分离公理：math:t0Separation、math:t1Separation、math:hausdorffSeparation（T2）、math:t3Separation 或 math:t4Separation，按邻域分离点的精细程度分级。math:TopologicalSpace 通过 math:separationAxiom 命名它所满足的公理。"
+
+msgctxt "https://blackcatinformatics.ca/math/hausdorffSeparation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The Hausdorff separation axiom T2: any two distinct points have disjoint neighbourhoods. The separation a manifold's underlying space requires so limits are unique. Its defining law is math:hausdorffLaw (rdfs:seeAlso)."
+msgstr "豪斯多夫分离公理 T2：任意两个不同点都有不相交的邻域。流形的底空间所要求的分离性，使极限唯一。其定义律为 math:hausdorffLaw（rdfs:seeAlso）。"
+
+msgctxt "https://blackcatinformatics.ca/math/t0Separation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The T0 separation axiom: any two distinct points are topologically distinguishable (some open set contains one but not the other). Its defining law is math:t0SeparationLaw (rdfs:seeAlso)."
+msgstr "T0 分离公理：任意两个不同点在拓扑上可区分（存在一个开集含其一而不含另一个）。其定义律为 math:t0SeparationLaw（rdfs:seeAlso）。"
+
+msgctxt "https://blackcatinformatics.ca/math/t1Separation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The T1 separation axiom: for any two distinct points each has a neighbourhood not containing the other; equivalently, singletons are closed. Its defining law is math:t1SeparationLaw (rdfs:seeAlso)."
+msgstr "T1 分离公理：对任意两个不同点，每一点都有一个不含另一点的邻域；等价地，单点集是闭集。其定义律为 math:t1SeparationLaw（rdfs:seeAlso）。"
+
+msgctxt "https://blackcatinformatics.ca/math/t3Separation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The T3 separation axiom (regularity): a point and a closed set not containing it have disjoint open neighbourhoods (with T1, a regular space). Its defining law is math:regularitySeparationLaw (rdfs:seeAlso)."
+msgstr "T3 分离公理（正则性）：一个点与不含该点的闭集有不相交的开邻域（与 T1 合起来即为正则空间）。其定义律为 math:regularitySeparationLaw（rdfs:seeAlso）。"
+
+msgctxt "https://blackcatinformatics.ca/math/t4Separation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The T4 separation axiom (normality): any two disjoint closed sets have disjoint open neighbourhoods (with T1, a normal space). Its defining law is math:normalitySeparationLaw (rdfs:seeAlso)."
+msgstr "T4 分离公理（正规性）：任意两个不相交的闭集都有不相交的开邻域（与 T1 合起来即为正规空间）。其定义律为 math:normalitySeparationLaw（rdfs:seeAlso）。"
+
+msgctxt "https://blackcatinformatics.ca/math/isContinuousRel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The HiLog reflection of continuity as a unary relation individual, so the continuity law can predicate 'f is continuous' inside a logic:Formula atom. Reflects the existing math:isContinuous declaration (rdfs:seeAlso), minting no second relation."
+msgstr "连续性作为一元关系个体的 HiLog 反射，使连续性定律能在 logic:Formula 原子内谓述“f 连续”。它反射已有的 math:isContinuous 声明（rdfs:seeAlso），不创设第二个关系。"
+
+msgctxt "https://blackcatinformatics.ca/math/openSetRel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The HiLog reflection of open-set membership as a unary relation individual, so the continuity law can predicate 'V is open' inside a logic:Formula atom. Reflects math:hasOpenSet / the math:OpenSet type (rdfs:seeAlso)."
+msgstr "开集成员关系作为一元关系个体的 HiLog 反射，使连续性定律能在 logic:Formula 原子内谓述“V 是开集”。它反射 math:hasOpenSet / math:OpenSet 类型（rdfs:seeAlso）。"
+
+msgctxt "https://blackcatinformatics.ca/math/preimageRel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The preimage relation the continuity law quantifies over: preimage(U,f,V) holds exactly when U is the preimage f⁻¹(V) = {x : f(x) ∈ V}. A HiLog relation individual over which the law states 'the preimage of an open set is open'; no first-class asserted property is minted, because the preimage is a derived construction, not authored data."
+msgstr "连续性定律对其作量化的原像关系：当且仅当 U 是原像 f⁻¹(V) = {x : f(x) ∈ V} 时，preimage(U,f,V) 成立。这是一个 HiLog 关系个体，定律据此陈述“开集的原像是开集”；不创设一等的断言属性，因为原像是派生构造，而不是人工撰写的数据。"
+
+msgctxt "https://blackcatinformatics.ca/math/isConnectedRel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The HiLog reflection of connectedness as a unary relation individual, so the connectedness law can predicate 'X is connected' inside a logic:Formula atom. Reflects the existing math:isConnected declaration (rdfs:seeAlso), minting no second relation."
+msgstr "连通性作为一元关系个体的 HiLog 反射，使连通性定律能在 logic:Formula 原子内谓述“X 连通”。它反射已有的 math:isConnected 声明（rdfs:seeAlso），不创设第二个关系。"
+
+msgctxt "https://blackcatinformatics.ca/math/disjointRel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The disjointness relation the connectedness law quantifies over: disjoint(U,V) holds exactly when U ∩ V = ∅. A HiLog relation individual over which the law states the two open sets of a splitting are disjoint; no first-class asserted property is minted, because disjointness is a derived construction over set membership, not authored data."
+msgstr "连通性定律对其作量化的不相交关系：当且仅当 U ∩ V = ∅ 时，disjoint(U,V) 成立。这是一个 HiLog 关系个体，定律据此陈述分割的两个开集不相交；不创设一等的断言属性，因为不相交是基于集合成员关系的派生构造，而不是人工撰写的数据。"
+
+msgctxt "https://blackcatinformatics.ca/math/nonEmptyRel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The non-emptiness relation the connectedness law quantifies over: nonEmpty(U) holds exactly when ∃x ∈ U. A HiLog relation individual over which the law requires each half of a splitting to be inhabited; no first-class asserted property is minted, because non-emptiness is a derived construction over set membership, not authored data."
+msgstr "连通性定律对其作量化的非空关系：当且仅当 ∃x ∈ U 时，nonEmpty(U) 成立。这是一个 HiLog 关系个体，定律据此要求分割的每一半都有元素；不创设一等的断言属性，因为非空是基于集合成员关系的派生构造，而不是人工撰写的数据。"
+
+msgctxt "https://blackcatinformatics.ca/math/coversSpaceRel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The covering relation the connectedness law quantifies over: coversSpace(U,V,X) holds exactly when U ∪ V equals the whole space X. A ternary HiLog relation individual over which the law states the two open sets of a splitting cover the space; no first-class asserted property is minted, because covering is a derived construction over union and equality, not authored data."
+msgstr "连通性定律对其作量化的覆盖关系：当且仅当 U ∪ V 等于整个空间 X 时，coversSpace(U,V,X) 成立。这是一个三元 HiLog 关系个体，定律据此陈述分割的两个开集覆盖该空间；不创设一等的断言属性，因为覆盖是基于并集与相等的派生构造，而不是人工撰写的数据。"
+
+msgctxt "https://blackcatinformatics.ca/math/continuityLaw|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The defining law of continuity as a universally-quantified first-order logic:Formula: for a continuous map f, if V is an open set and U is the preimage f⁻¹(V), then U is open. math: expresses the law; logic: owns reasoning over it. It is the structure a math:ContinuousMap preserves (math:preservesStructure), so continuity is backed by a real law rather than a bare boolean."
+msgstr "连续性的定义律，为全称量化的一阶 logic:Formula：对连续映射 f，若 V 是开集且 U 是原像 f⁻¹(V)，则 U 是开集。math: 表达该定律；logic: 掌管对它的推理。它是 math:ContinuousMap 所保持的结构（math:preservesStructure），因此连续性由真正的定律支撑，而不是一个裸布尔值。"
+
+msgctxt "https://blackcatinformatics.ca/math/connectednessLaw|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The defining law of connectedness as a universally-quantified first-order logic:Formula over the reified point/open-set signature: for a connected space X, there do not exist two open sets U and V that are non-empty, disjoint, and together cover X. math: expresses the law; logic: owns reasoning over it. It is the structure a math:ConnectedSpace preserves (math:preservesStructure), so connectedness is backed by a real law rather than a bare boolean."
+msgstr "连通性的定义律，为在具体化的点/开集签名上全称量化的一阶 logic:Formula：对连通空间 X，不存在两个非空、不相交且合起来覆盖 X 的开集 U 与 V。math: 表达该定律；logic: 掌管对它的推理。它是 math:ConnectedSpace 所保持的结构（math:preservesStructure），因此连通性由真正的定律支撑，而不是一个裸布尔值。"
+
+msgctxt "https://blackcatinformatics.ca/math/compactnessBoundary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The loss-ledger boundary record backing math:CompactSpace/math:isCompact: compactness ('every open cover has a finite subcover') is genuinely second-order — it ∀-quantifies over open COVERS (families of open sets) AND requires a FINITE subfamily. HiLog reflection could reify the covers, but finiteness is not first-order axiomatizable (the FOL compactness theorem), so a first-order witness would be an unsound uninterpreted predicate. Hence compactness is carried as an honest boundary (logic:expressivenessBoundary logic:SecondOrder, logic:preservationKind logic:Unsupported), residue disclosed in the ledger and never silent prose (Principle 17). Contrast its siblings math:continuityLaw and math:connectednessLaw, which ARE first-order logic:Formula laws."
+msgstr "支撑 math:CompactSpace/math:isCompact 的损失账本边界记录：紧性（“每个开覆盖都有有限子覆盖”）确实是二阶的——它对开覆盖（开集族）作全称量化，并且要求有限子族。HiLog 反射可以具体化这些覆盖，但有限性在一阶中不可公理化（一阶逻辑的紧致性定理），因此一阶见证将是一个不可靠的未解释谓词。故紧性作为一个诚实边界承载（logic:expressivenessBoundary logic:SecondOrder、logic:preservationKind logic:Unsupported），残余在账本中披露而绝非无声散文（原则 17）。这与其姊妹 math:continuityLaw 和 math:connectednessLaw 形成对照，后两者是一阶 logic:Formula 定律。"
+
+msgctxt "https://blackcatinformatics.ca/math/membershipRel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The membership relation the separation-axiom laws quantify over: member(x,U) holds exactly when the point x is an element of the set U. A HiLog relation individual so the laws can predicate 'x lies in the open set U' inside a logic:Formula atom. Reflects math:hasElement (rdfs:seeAlso), minting no second relation."
+msgstr "分离公理的定律对其作量化的成员关系：当且仅当点 x 是集合 U 的元素时，member(x,U) 成立。这是一个 HiLog 关系个体，使这些定律能在 logic:Formula 原子内谓述“x 属于开集 U”。它反射 math:hasElement（rdfs:seeAlso），不创设第二个关系。"
+
+msgctxt "https://blackcatinformatics.ca/math/pointOfRel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The point-of-space relation the separation-axiom laws quantify over: pointOf(x,X) holds exactly when x is a point of the topological space X. A HiLog relation individual over which the laws range their points; no first-class asserted property is minted, because no point-of-space property exists in the ontology — a point is a derived element of a space's underlying set, not authored data."
+msgstr "分离公理的定律对其作量化的空间之点关系：当且仅当 x 是拓扑空间 X 的点时，pointOf(x,X) 成立。这是一个 HiLog 关系个体，这些定律在其上取点；不创设一等的断言属性，因为本体中不存在空间之点属性——点是空间底层集合的派生元素，而不是人工撰写的数据。"
+
+msgctxt "https://blackcatinformatics.ca/math/distinctPointsRel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The distinctness relation the separation-axiom laws quantify over: distinct(x,y) holds exactly when the points x and y are not equal. A HiLog relation individual so the laws can require the two separated points to differ; no first-class asserted property is minted, and no logic: equality/inequality relation atom exists for first-order formula use (logic:distinctBody / logic:distinctnessRole are rule-guards, not formula atoms), so distinctness is a derived atom — equality is genuinely first-order here."
+msgstr "分离公理的定律对其作量化的相异关系：当且仅当点 x 与 y 不相等时，distinct(x,y) 成立。这是一个 HiLog 关系个体，使这些定律能要求被分离的两个点相异；不创设一等的断言属性，并且 logic: 中也不存在可供一阶公式使用的相等/不等关系原子（logic:distinctBody / logic:distinctnessRole 是规则守卫，不是公式原子），因此相异是派生原子——此处的相等确实是一阶的。"
+
+msgctxt "https://blackcatinformatics.ca/math/closedSetRel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The HiLog reflection of closed-set membership as a unary relation individual, so the regularity and normality laws can predicate 'C is closed' inside a logic:Formula atom. Reflects the math:ClosedSet type (rdfs:seeAlso)."
+msgstr "闭集成员关系作为一元关系个体的 HiLog 反射，使正则性与正规性定律能在 logic:Formula 原子内谓述“C 是闭集”。它反射 math:ClosedSet 类型（rdfs:seeAlso）。"
+
+msgctxt "https://blackcatinformatics.ca/math/supersetRel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The containment relation the regularity and normality laws quantify over: superset(V,C) holds exactly when the closed set C is a subset of the open set V (V ⊇ C). A HiLog relation individual so the laws can require an open neighbourhood to engulf a closed set. Reflects math:subsetOf (rdfs:seeAlso), read with its arguments in superset order."
+msgstr "正则性与正规性定律对其作量化的包含关系：当且仅当闭集 C 是开集 V 的子集（V ⊇ C）时，superset(V,C) 成立。这是一个 HiLog 关系个体，使这些定律能要求开邻域包住闭集。它反射 math:subsetOf（rdfs:seeAlso），按超集顺序读取其参数。"
+
+msgctxt "https://blackcatinformatics.ca/math/t0SeparationLaw|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The defining law of the T0 separation axiom as a universally-quantified first-order logic:Formula over the reified point/open-set signature: for any two distinct points x and y of a space X, there is an open set containing one but not the other. math: expresses the law; logic: owns reasoning over it. A math:TopologicalSpace names it through math:separationAxiom / rdfs:seeAlso math:t0Separation."
+msgstr "T0 分离公理的定义律，为在具体化的点/开集签名上全称量化的一阶 logic:Formula：对空间 X 的任意两个不同点 x 与 y，存在一个开集含其一而不含另一个。math: 表达该定律；logic: 掌管对它的推理。math:TopologicalSpace 通过 math:separationAxiom / rdfs:seeAlso math:t0Separation 命名它。"
+
+msgctxt "https://blackcatinformatics.ca/math/t1SeparationLaw|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The defining law of the T1 separation axiom as a universally-quantified first-order logic:Formula over the reified point/open-set signature: for any two distinct points x and y of a space X, there is an open set containing x but not y. math: expresses the law; logic: owns reasoning over it. A math:TopologicalSpace names it through math:separationAxiom / rdfs:seeAlso math:t1Separation."
+msgstr "T1 分离公理的定义律，为在具体化的点/开集签名上全称量化的一阶 logic:Formula：对空间 X 的任意两个不同点 x 与 y，存在一个含 x 而不含 y 的开集。math: 表达该定律；logic: 掌管对它的推理。math:TopologicalSpace 通过 math:separationAxiom / rdfs:seeAlso math:t1Separation 命名它。"
+
+msgctxt "https://blackcatinformatics.ca/math/hausdorffLaw|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The defining law of the Hausdorff (T2) separation axiom as a universally-quantified first-order logic:Formula over the reified point/open-set signature: for any two distinct points x and y of a space X, there exist disjoint open sets U and V with x in U and y in V. math: expresses the law; logic: owns reasoning over it. A math:TopologicalSpace names it through math:separationAxiom / rdfs:seeAlso math:hausdorffSeparation, and this is the law a Hausdorff space references through math:preservesStructure."
+msgstr "豪斯多夫（T2）分离公理的定义律，为在具体化的点/开集签名上全称量化的一阶 logic:Formula：对空间 X 的任意两个不同点 x 与 y，存在不相交的开集 U 与 V，使 x 属于 U 且 y 属于 V。math: 表达该定律；logic: 掌管对它的推理。math:TopologicalSpace 通过 math:separationAxiom / rdfs:seeAlso math:hausdorffSeparation 命名它，豪斯多夫空间通过 math:preservesStructure 引用的正是这条定律。"
+
+msgctxt "https://blackcatinformatics.ca/math/regularitySeparationLaw|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The defining law of the T3 separation axiom (regularity) as a universally-quantified first-order logic:Formula over the reified point/open-set/closed-set signature: for a point x not in a closed set C of a space X, there exist disjoint open sets U and V with x in U and C contained in V. math: expresses the law; logic: owns reasoning over it. A math:TopologicalSpace names it through math:separationAxiom / rdfs:seeAlso math:t3Separation."
+msgstr "T3 分离公理（正则性）的定义律，为在具体化的点/开集/闭集签名上全称量化的一阶 logic:Formula：对不属于空间 X 的闭集 C 的点 x，存在不相交的开集 U 与 V，使 x 属于 U 且 C 包含于 V。math: 表达该定律；logic: 掌管对它的推理。math:TopologicalSpace 通过 math:separationAxiom / rdfs:seeAlso math:t3Separation 命名它。"
+
+msgctxt "https://blackcatinformatics.ca/math/normalitySeparationLaw|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The defining law of the T4 separation axiom (normality) as a universally-quantified first-order logic:Formula over the reified open-set/closed-set signature: for any two disjoint closed sets C and D, there exist disjoint open sets U and V with C contained in U and D contained in V. math: expresses the law; logic: owns reasoning over it. A math:TopologicalSpace names it through math:separationAxiom / rdfs:seeAlso math:t4Separation."
+msgstr "T4 分离公理（正规性）的定义律，为在具体化的开集/闭集签名上全称量化的一阶 logic:Formula：对任意两个不相交的闭集 C 与 D，存在不相交的开集 U 与 V，使 C 包含于 U 且 D 包含于 V。math: 表达该定律；logic: 掌管对它的推理。math:TopologicalSpace 通过 math:separationAxiom / rdfs:seeAlso math:t4Separation 命名它。"
+
+msgctxt "https://blackcatinformatics.ca/math/Chart|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A chart (coordinate patch) on a manifold: it names the region it covers through math:chartDomain, the math:CoordinateMap taking that region to coordinates through math:coordinateMap, and the target coordinate space (ℝⁿ or ℂⁿ) through math:targetCoordinateSpace. A chart missing its domain, coordinate map, or target space is ill-formed (math:UnderspecifiedChart). Its coordinate map is a homeomorphism onto its image, and the target space's dimension must match the manifold's (math:DimensionMismatch)."
+msgstr "流形上的坐标图（坐标片）：它通过 math:chartDomain 命名所覆盖的区域，通过 math:coordinateMap 命名把该区域映为坐标的 math:CoordinateMap，并通过 math:targetCoordinateSpace 命名目标坐标空间（ℝⁿ 或 ℂⁿ）。缺少定义域、坐标映射或目标空间的坐标图格式错误（math:UnderspecifiedChart）。其坐标映射是到其像上的同胚，且目标空间的维数必须与流形的维数一致（math:DimensionMismatch）。"
+
+msgctxt "https://blackcatinformatics.ca/math/Atlas|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An atlas of a manifold: a covering family of charts (math:hasChart) whose domains cover the manifold, together with the transition maps φᵢ∘φⱼ⁻¹ on chart overlaps (math:transitionMap, reusing the landed math:functionComposition to express the composite). The transition maps' regularity (continuous, smooth, holomorphic) is what fixes the manifold's structure kind — the real mathematical content of an atlas, not just a bag of charts."
+msgstr "流形的图册：一族覆盖性的坐标图（math:hasChart），其定义域覆盖该流形，并带有坐标图重叠处的转移映射 φᵢ∘φⱼ⁻¹（math:transitionMap，复用已落地的 math:functionComposition 来表达复合）。转移映射的正则性（连续、光滑、全纯）决定流形的结构种类——这才是图册真正的数学内容，而不只是一堆坐标图。"
+
+msgctxt "https://blackcatinformatics.ca/math/CoordinateMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A coordinate map of a chart: a homeomorphism from the chart's domain onto an open subset of the target coordinate space, assigning coordinates to points. A subclass of math:Function, so it declares its math:domain (the chart region) and math:codomain (the coordinate space). Transition maps between charts are compositions of coordinate maps and their inverses."
+msgstr "坐标图的坐标映射：从该坐标图的定义域到目标坐标空间某开子集的同胚，为各点指定坐标。是 math:Function 的子类，因此声明其 math:domain（坐标图区域）与 math:codomain（坐标空间）。坐标图之间的转移映射是坐标映射及其逆映射的复合。"
+
+msgctxt "https://blackcatinformatics.ca/math/DimensionMismatch|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure raised when a geometric dimension does not agree: a math:Chart on an n-manifold whose math:targetCoordinateSpace does not have dimension n, a math:TangentSpace whose math:spaceDimension differs from its manifold's math:manifoldDimension, or a math:MetricSignature whose p + q does not equal the manifold's dimension. The analysis-geometry analogue of dimensional homogeneity — a silent-error class the charter forbids."
+msgstr "当几何维数不一致时所引发的失败：n 维流形上的 math:Chart，其 math:targetCoordinateSpace 的维数不是 n；math:TangentSpace 的 math:spaceDimension 与其流形的 math:manifoldDimension 不同；或 math:MetricSignature 的 p + q 不等于流形的维数。这是分析-几何中量纲齐次性的类比——章程所禁止的一类静默错误。"
+
+msgctxt "https://blackcatinformatics.ca/math/manifoldDimension|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The dimension of a math:Manifold — the n such that it is locally homeomorphic to ℝⁿ. Domain math:Manifold, range xsd:nonNegativeInteger (stated in prose). Every manifold declares exactly one; a manifold without a dimension is ill-formed (math:UnderspecifiedManifold). A chart's target space and a tangent space must match it (math:DimensionMismatch)."
+msgstr "math:Manifold 的维数——使其局部同胚于 ℝⁿ 的 n。定义域 math:Manifold，值域 xsd:nonNegativeInteger（在文字中说明）。每个流形恰好声明一个；没有维数的流形格式错误（math:UnderspecifiedManifold）。坐标图的目标空间与切空间必须与之一致（math:DimensionMismatch）。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasChart|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:Manifold or math:Atlas to a math:Chart covering part of it. Domain a math:Manifold or math:Atlas, range math:Chart (stated in prose). An atlas is the covering family of charts named through this property."
+msgstr "将 math:Manifold 或 math:Atlas 关联到覆盖其一部分的 math:Chart。定义域为 math:Manifold 或 math:Atlas，值域 math:Chart（在文字中说明）。图册就是通过此属性命名的覆盖性坐标图族。"
+
+msgctxt "https://blackcatinformatics.ca/math/chartDomain|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:Chart to the region of the manifold it covers — an open subset, or the whole manifold for a global chart. Domain math:Chart, range a math:TopologicalSpace or math:OpenSet (stated in prose). Every chart names exactly one; a chart without it is ill-formed (math:UnderspecifiedChart)."
+msgstr "将 math:Chart 关联到它所覆盖的流形区域——一个开子集，或对全局坐标图而言整个流形。定义域 math:Chart，值域为 math:TopologicalSpace 或 math:OpenSet（在文字中说明）。每个坐标图恰好命名一个；没有它的坐标图格式错误（math:UnderspecifiedChart）。"
+
+msgctxt "https://blackcatinformatics.ca/math/coordinateMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:Chart to its math:CoordinateMap — the homeomorphism assigning coordinates to points of its domain. Domain math:Chart, range math:CoordinateMap (stated in prose). Every chart names exactly one; a chart without it is ill-formed (math:UnderspecifiedChart)."
+msgstr "将 math:Chart 关联到其 math:CoordinateMap——为其定义域中的点指定坐标的同胚。定义域 math:Chart，值域 math:CoordinateMap（在文字中说明）。每个坐标图恰好命名一个；没有它的坐标图格式错误（math:UnderspecifiedChart）。"
+
+msgctxt "https://blackcatinformatics.ca/math/targetCoordinateSpace|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:Chart to the coordinate space its map lands in — ℝⁿ for a real manifold, ℂⁿ for a complex one, carrying its math:spaceDimension. Domain math:Chart, range a math:Set or math:VectorSpace (stated in prose). Every chart names exactly one; its dimension must equal the manifold's (math:DimensionMismatch); a chart without it is ill-formed (math:UnderspecifiedChart)."
+msgstr "将 math:Chart 关联到其映射所落入的坐标空间——实流形为 ℝⁿ，复流形为 ℂⁿ，并带有其 math:spaceDimension。定义域 math:Chart，值域为 math:Set 或 math:VectorSpace（在文字中说明）。每个坐标图恰好命名一个；其维数必须等于流形的维数（math:DimensionMismatch）；没有它的坐标图格式错误（math:UnderspecifiedChart）。"
+
+msgctxt "https://blackcatinformatics.ca/math/transitionMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:Atlas to a transition map φᵢ∘φⱼ⁻¹ on a chart overlap — a math:Function expressed as a composition (math:functionComposition / math:compositionOuter / math:compositionInner) of one chart's coordinate map with another's inverse. Domain math:Atlas, range math:Function (stated in prose). The transition maps' regularity fixes the manifold's structure kind."
+msgstr "将 math:Atlas 关联到坐标图重叠处的转移映射 φᵢ∘φⱼ⁻¹——一个表达为复合（math:functionComposition / math:compositionOuter / math:compositionInner）的 math:Function，即一个坐标图的坐标映射与另一个坐标图的坐标映射之逆的复合。定义域 math:Atlas，值域 math:Function（在文字中说明）。转移映射的正则性决定流形的结构种类。"
+
+msgctxt "https://blackcatinformatics.ca/math/DefinitenessKind|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The definiteness of a math:BilinearForm or math:Matrix: one of math:positiveDefinite, math:positiveSemidefinite, math:indefinite, or math:negativeDefinite. An open value vocabulary (individuals, never OWL oneOf), named through math:definiteness. Positive-definiteness is the condition under which a symmetric form induces a genuine math:Norm; the sign structure is the object-layer counterpart of a math:MetricSignature."
+msgstr "math:BilinearForm 或 math:Matrix 的定性：math:positiveDefinite、math:positiveSemidefinite、math:indefinite 或 math:negativeDefinite 之一。这是开放的取值词汇（个体，绝非 OWL oneOf），通过 math:definiteness 命名。正定性是对称型诱导出真正 math:Norm 的条件；符号结构是 math:MetricSignature 在对象层的对应物。"
+
+msgctxt "https://blackcatinformatics.ca/math/VectorComponent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An indexed component of a math:Vector: the cell pairing a position math:atIndex (a zero-based non-negative integer) with a math:componentValue (an exact math:RationalValue). A subclass of math:MathematicalObject named by a vector through math:hasComponent. The component-at-index model keeps coordinates exact and inspectable rather than inlining a decimal tuple."
+msgstr "math:Vector 的带索引分量：将位置 math:atIndex（从零开始的非负整数）与 math:componentValue（精确的 math:RationalValue）配对的单元。是 math:MathematicalObject 的子类，由向量通过 math:hasComponent 命名。“按索引取分量”的模型使坐标保持精确且可检视，而不是内嵌一个小数元组。"
+
+msgctxt "https://blackcatinformatics.ca/math/MatrixEntry|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An indexed entry of a math:Matrix: the cell pairing a position math:atRow and math:atColumn (zero-based non-negative integers) with a math:entryValue (an exact math:RationalValue). A subclass of math:MathematicalObject named by a matrix through math:hasEntry. The row/column/value model makes a matrix's symmetry checkable entry-by-entry (a math:SymmetricMatrix's transpose entries carry equal value)."
+msgstr "math:Matrix 的带索引元素：将位置 math:atRow 与 math:atColumn（从零开始的非负整数）与 math:entryValue（精确的 math:RationalValue）配对的单元。是 math:MathematicalObject 的子类，由矩阵通过 math:hasEntry 命名。行/列/值模型使矩阵的对称性可逐元素检验（math:SymmetricMatrix 的转置元素取值相等）。"
+
+msgctxt "https://blackcatinformatics.ca/math/ZeroDivisor|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure raised when a division or remainder builtin is asked to divide by zero: an integer `//` or exact `/` by 0, or a division of a dimensioned magnitude by the zero rational. Division by zero has no value in a field, so the moded numeric evaluator raises this typed conformance failure rather than fabricate a quotient — a declared gap, never a wrong answer. Distinct from math:ZeroDenominator, which is an ill-formed math:RationalValue carrier (a stored p/0), whereas this is a runtime division operation whose divisor evaluated to zero."
+msgstr "当除法或取余内建操作被要求除以零时所引发的失败：整数 `//` 或精确 `/` 除以 0，或将带量纲的量值除以零有理数。除以零在域中没有值，因此带模式的数值求值器引发这一有类型的合规失败，而不是编造商——这是已声明的缺口，绝不是错误答案。有别于 math:ZeroDenominator，后者是格式错误的 math:RationalValue 载体（存储的 p/0），而此处是运行时的除法运算，其除数求值为零。"
+
+msgctxt "https://blackcatinformatics.ca/math/Overflow|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure raised when an exact-numeric builtin computation exceeds the machine-integer range of its exact carrier: a checked integer `+ - *` or `//` that overflows i64, an exact-ℚ operation whose i128 numerator/denominator overflows, or an unrepresentable i64::MIN magnitude / sign-flip during rational normalization. The evaluator computes over checked arithmetic and raises this typed conformance failure rather than wrap or truncate — a declared gap the caller surfaces, never a silently wrong (wrapped) answer."
+msgstr "当精确数值内建计算超出其精确载体的机器整数范围时所引发的失败：带检查的整数 `+ - *` 或 `//` 使 i64 溢出，精确 ℚ 运算的 i128 分子/分母溢出，或在有理数规范化期间出现不可表示的 i64::MIN 绝对值或符号翻转。求值器在带检查的算术上计算，并引发这一有类型的合规失败，而不是回绕或截断——这是调用方须予呈现的已声明缺口，绝不是悄悄出错（回绕）的答案。"
+
+msgctxt "https://blackcatinformatics.ca/math/NonPositiveDefiniteNorm|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure raised when a math:Norm is induced (math:inducedByForm) by a symmetric bilinear form whose math:definiteness is not math:positiveDefinite. ‖x‖ = √⟨x, x⟩ is a genuine norm only for a positive-definite form; a norm resting on an indefinite or semidefinite form is ill-formed."
+msgstr "当 math:Norm 由其 math:definiteness 不是 math:positiveDefinite 的对称双线性型诱导（math:inducedByForm）时所引发的失败。‖x‖ = √⟨x, x⟩ 仅对正定型才是真正的范数；建立在不定型或半定型上的范数格式错误。"
+
+msgctxt "https://blackcatinformatics.ca/math/AsymmetricGramMatrix|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure raised when a math:GramMatrix carries a math:MatrixEntry with no transpose entry of equal value — an entry at (row, column) whose (column, row) mate is absent or carries a different math:entryValue. A Gram matrix is the matrix of a symmetric form and must be symmetric; a non-symmetric one is ill-formed."
+msgstr "当 math:GramMatrix 带有一个 math:MatrixEntry，却没有取值相等的转置元素时所引发的失败——位于（行，列）的元素，其（列，行）的对应元素缺失或带有不同的 math:entryValue。格拉姆矩阵是对称型的矩阵，必须对称；不对称者格式错误。"
+
+msgctxt "https://blackcatinformatics.ca/math/positiveDefinite|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Positive-definite: xᵀAx > 0 for every non-zero x. The definiteness under which a symmetric bilinear form is an inner product and induces a math:Norm; the object-layer counterpart of a Riemannian metric signature (n, 0)."
+msgstr "正定：对每个非零 x 都有 xᵀAx > 0。在此定性下，对称双线性型是内积并诱导出 math:Norm；是黎曼度量符号差 (n, 0) 在对象层的对应物。"
+
+msgctxt "https://blackcatinformatics.ca/math/positiveSemidefinite|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Positive-semidefinite: xᵀAx ≥ 0 for every x, with equality possible for some non-zero x. A math:CovarianceOperator is positive-semidefinite; it induces a seminorm, not a norm."
+msgstr "半正定：对每个 x 都有 xᵀAx ≥ 0，对某些非零 x 可取等号。math:CovarianceOperator 是半正定的；它诱导半范数，而不是范数。"
+
+msgctxt "https://blackcatinformatics.ca/math/indefinite|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Indefinite: xᵀAx takes both positive and negative values. A Lorentzian metric is indefinite; an indefinite form does not induce a norm."
+msgstr "不定：xᵀAx 既取正值又取负值。洛伦兹度量是不定的；不定型不诱导范数。"
+
+msgctxt "https://blackcatinformatics.ca/math/negativeDefinite|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Negative-definite: xᵀAx < 0 for every non-zero x — the negation of a positive-definite form. It induces a norm on the negated form, not on itself."
+msgstr "负定：对每个非零 x 都有 xᵀAx < 0——正定型的取负。它在取负之后的型上诱导范数，而不是在其自身上。"
+
+msgctxt "https://blackcatinformatics.ca/math/inducedByForm|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:Norm to the math:SymmetricBilinearForm that induces it (‖x‖ = √⟨x, x⟩). Domain math:Norm, range math:SymmetricBilinearForm (stated in prose). The form must be positive-definite for the norm to be well-defined (math:NonPositiveDefiniteNorm otherwise)."
+msgstr "将 math:Norm 关联到诱导它的 math:SymmetricBilinearForm（‖x‖ = √⟨x, x⟩）。定义域 math:Norm，值域 math:SymmetricBilinearForm（在文字中说明）。该型必须正定，范数才有良好定义（否则为 math:NonPositiveDefiniteNorm）。"
+
+msgctxt "https://blackcatinformatics.ca/math/inducedByNorm|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:Distance to the math:Norm that induces its metric (d(x, y) = ‖x − y‖). Domain math:Distance, range math:Norm (stated in prose). The norm-induced metric is the distance function of the length structure."
+msgstr "将 math:Distance 关联到诱导其度量的 math:Norm（d(x, y) = ‖x − y‖）。定义域 math:Distance，值域 math:Norm（在文字中说明）。由范数诱导的度量是长度结构的距离函数。"
+
+msgctxt "https://blackcatinformatics.ca/math/representsForm|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:GramMatrix to the math:SymmetricBilinearForm it is the matrix of in a basis (Gᵢⱼ = B(eᵢ, eⱼ)). Domain math:GramMatrix, range math:SymmetricBilinearForm (stated in prose). Paired with math:inBasis — the matrix represents THIS form in THAT basis."
+msgstr "将 math:GramMatrix 关联到它在某个基下作为其矩阵的 math:SymmetricBilinearForm（Gᵢⱼ = B(eᵢ, eⱼ)）。定义域 math:GramMatrix，值域 math:SymmetricBilinearForm（在文字中说明）。与 math:inBasis 配对——该矩阵在那个基下表示这个型。"
+
+msgctxt "https://blackcatinformatics.ca/math/definiteness|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:BilinearForm or math:Matrix to its math:DefinitenessKind — positive-definite, positive-semidefinite, indefinite, or negative-definite. Domain a math:BilinearForm or math:Matrix, range math:DefinitenessKind (stated in prose). Positive-definiteness is the precondition for inducing a math:Norm."
+msgstr "将 math:BilinearForm 或 math:Matrix 关联到其 math:DefinitenessKind——正定、半正定、不定或负定。定义域为 math:BilinearForm 或 math:Matrix，值域 math:DefinitenessKind（在文字中说明）。正定性是诱导 math:Norm 的前提。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasComponent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:Vector to one of its indexed math:VectorComponent cells. Domain math:Vector, range math:VectorComponent (stated in prose). Each component carries a math:atIndex position and a math:componentValue; the vector is the family of its components."
+msgstr "将 math:Vector 关联到其某个带索引的 math:VectorComponent 单元。定义域 math:Vector，值域 math:VectorComponent（在文字中说明）。每个分量带有 math:atIndex 位置与 math:componentValue；向量就是其分量之族。"
