@@ -8543,3 +8543,291 @@ msgstr "在数学字形上下文中由 γ 呈现并指称 math:eulerMascheroni �
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathEulerMascheroni|skos:definition"
 msgid "The executable scoped meaning assignment from the GMN γ form to math:eulerMascheroni."
 msgstr "从 GMN γ 形式到 math:eulerMascheroni 的可执行、限定作用域的意义指派。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathEulerMascheroni|skos:definition"
+msgid "The audited adoption record for rendering math:eulerMascheroni as γ in @μ records."
+msgstr "针对将 math:eulerMascheroni 在 @μ 记录中渲染为 γ 的已审定采纳记录。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphMathAddition|skos:definition"
+msgid "The NFC + grapheme (U+002B) in the @μ scope, adopted as the executable GMN sign for binary math:Addition."
+msgstr "@μ 作用域中 NFC 形式的 + 字素（U+002B），被采纳为二元 math:Addition 的可执行 GMN 符号。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathAddition|skos:definition"
+msgid "The binary infix GMN form rendered by + and denoting math:Addition."
+msgstr "以 + 渲染并指称 math:Addition 的二元中缀 GMN 形式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathAddition|skos:definition"
+msgid "The executable scoped meaning assignment from the GMN + form to math:Addition."
+msgstr "从 GMN + 形式到 math:Addition 的可执行、限定作用域的意义指派。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathAddition|skos:definition"
+msgid "The audited adoption record for rendering binary math:Addition as + in @μ records."
+msgstr "针对将二元 math:Addition 在 @μ 记录中渲染为 + 的已审定采纳记录。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphMathMultiplication|skos:definition"
+msgid "The NFC × grapheme (U+00D7) in the @μ scope, adopted as the executable GMN sign for binary math:Multiplication."
+msgstr "@μ 作用域中 NFC 形式的 × 字素（U+00D7），被采纳为二元 math:Multiplication 的可执行 GMN 符号。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathMultiplication|skos:definition"
+msgid "The binary infix GMN form rendered by × and denoting math:Multiplication."
+msgstr "以 × 渲染并指称 math:Multiplication 的二元中缀 GMN 形式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathMultiplication|skos:definition"
+msgid "The executable scoped meaning assignment from the GMN × form to math:Multiplication."
+msgstr "从 GMN × 形式到 math:Multiplication 的可执行、限定作用域的意义指派。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathMultiplication|skos:definition"
+msgid "The audited adoption record for rendering binary math:Multiplication as × in @μ records."
+msgstr "针对将二元 math:Multiplication 在 @μ 记录中渲染为 × 的已审定采纳记录。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphMathExponentiation|skos:definition"
+msgid "The NFC ^ grapheme (U+005E) in the @μ scope, adopted as the executable GMN sign for binary math:Exponentiation."
+msgstr "@μ 作用域中 NFC 形式的 ^ 字素（U+005E），被采纳为二元 math:Exponentiation 的可执行 GMN 符号。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathExponentiation|skos:definition"
+msgid "The binary infix GMN form rendered by ^ and denoting math:Exponentiation."
+msgstr "以 ^ 渲染并指称 math:Exponentiation 的二元中缀 GMN 形式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathExponentiation|skos:definition"
+msgid "The executable scoped meaning assignment from the GMN ^ form to math:Exponentiation."
+msgstr "从 GMN ^ 形式到 math:Exponentiation 的可执行、限定作用域的意义指派。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathExponentiation|skos:definition"
+msgid "The audited adoption record for rendering binary math:Exponentiation as ^ in @μ records."
+msgstr "针对将二元 math:Exponentiation 在 @μ 记录中渲染为 ^ 的已审定采纳记录。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ipaChart|skos:definition"
+msgid "The International Phonetic Alphabet as an imported notation plane: the lang:SignSystem the GMN linguistic surface draws its phonological glyphs from, imported by citation rather than re-minted. lang:Phone content is notated in IPA, and each IPA glyph the plane admits joins the shared GMN script by reference to this plane's cited, versioned repertoire."
+msgstr "国际音标作为导入的记法平面：GMN 语言学表层从中取得音系字形的 lang:SignSystem，以引用方式导入而非重新生成。lang:Phone 内容以国际音标记写，该平面所容许的每个国际音标字形都通过引用本平面所引证、带版本的字形库而加入共享的 GMN 文字。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ipaChartWork|skos:definition"
+msgid "The published International Phonetic Alphabet chart — the cited source work the IPA notation plane imports its phonological glyph repertoire from."
+msgstr "已出版的国际音标表——国际音标记法平面从中导入其音系字形库的被引源作品。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ipaPlaneSourceRecord|skos:definition"
+msgid "The source record of the IPA notation plane: the information object that references the plane and cites the IPA Chart, carrying the plane's provenance as the citing entity of the conformance citation."
+msgstr "国际音标记法平面的来源记录：引用该平面并引证国际音标表的信息对象，作为一致性引文的引用实体承载该平面的出处。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ipaChartCitation|skos:definition"
+msgid "The typed citation act recording that the GMN linguistic plane's phonological glyphs conform to the International Phonetic Alphabet — the plane's provenance, carried by the citations vocabulary rather than a bespoke provenance property."
+msgstr "有类型的引用行为，记录 GMN 语言学平面的音系字形符合国际音标——该平面的出处，由引文词汇而非专设的出处属性承载。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leipzigGlossingRules|skos:definition"
+msgid "The Leipzig Glossing Rules as an imported alias plane: the lang:SignSystem whose standard interlinear-gloss abbreviations (NOM, ACC, PL, SG, PST, PRS, the person values, the morpheme boundary) the GMN linguistic surface imports verbatim by citation. Each gloss is a named-key alias denoting a lang: grammatical-feature term, never a re-minted parallel code."
+msgstr "莱比锡标注规则作为导入的别名平面：其标准行间注释缩写（NOM、ACC、PL、SG、PST、PRS、各人称值、语素边界）被 GMN 语言学表层以引用方式原样导入的 lang:SignSystem。每个注释都是指称某个 lang: 语法特征术语的具名键别名，绝不是重新生成的平行代码。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leipzigWork|skos:definition"
+msgid "The published Leipzig Glossing Rules — the cited source work the Leipzig alias plane imports its interlinear-gloss abbreviations from."
+msgstr "已出版的莱比锡标注规则——莱比锡别名平面从中导入其行间注释缩写的被引源作品。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leipzigPlaneSourceRecord|skos:definition"
+msgid "The source record of the Leipzig alias plane: the information object that references the plane and cites the Leipzig Glossing Rules, carrying the plane's provenance as the citing entity of the conformance citation."
+msgstr "莱比锡别名平面的来源记录：引用该平面并引证莱比锡标注规则的信息对象，作为一致性引文的引用实体承载该平面的出处。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leipzigCitation|skos:definition"
+msgid "The typed citation act recording that the GMN linguistic plane's grammatical-gloss aliases conform to the Leipzig Glossing Rules — the plane's provenance, carried by the citations vocabulary rather than a bespoke provenance property."
+msgstr "有类型的引用行为，记录 GMN 语言学平面的语法注释别名符合莱比锡标注规则——该平面的出处，由引文词汇而非专设的出处属性承载。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/phoneVoicelessVelarPlosive|skos:definition"
+msgid "The voiceless velar plosive phone, notated [k] in the IPA — the onset segment of the worked phonological form /ˈkæt/."
+msgstr "清软腭塞音音素，国际音标记作 [k]——所演示的音系形式 /ˈkæt/ 的声头片段。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphIpaK|skos:definition"
+msgid "The IPA glyph [k] as a member of the shared GMN script repertoire: the codepoint-explicit rendering of the voiceless velar plosive, drawn from the IPA notation plane and costing a single token."
+msgstr "国际音标字形 [k]，作为共享 GMN 文字字形库的成员：清软腭塞音以码点显式给出的呈现，取自国际音标记法平面，成本为单个词元。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormIpaK|skos:definition"
+msgid "The IPA-plane notational form the glyph [k] realizes — the sign whose denotation binds it to the voiceless velar plosive phone."
+msgstr "字形 [k] 所实现的国际音标平面记法形式——其指称把它绑定到清软腭塞音音素的符号。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenIpaK|skos:definition"
+msgid "The reified meaning assignment binding the IPA [k] form to the voiceless velar plosive phone it denotes — the canonical fact the writer-projected glyph flattens."
+msgstr "把国际音标 [k] 形式绑定到其所指称的清软腭塞音音素的具体化意义指派——写出器所投影的字形将其压平的规范事实。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/phoneNearOpenFrontUnrounded|skos:definition"
+msgid "The near-open front unrounded vowel phone, notated [æ] in the IPA — the nucleus segment of the worked phonological form /ˈkæt/."
+msgstr "近开前不圆唇元音音素，国际音标记作 [æ]——所演示的音系形式 /ˈkæt/ 的韵核片段。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphIpaAe|skos:definition"
+msgid "The IPA glyph [æ] as a member of the shared GMN script repertoire: the codepoint-explicit rendering of the near-open front unrounded vowel, drawn from the IPA notation plane and costing a single token."
+msgstr "国际音标字形 [æ]，作为共享 GMN 文字字形库的成员：近开前不圆唇元音以码点显式给出的呈现，取自国际音标记法平面，成本为单个词元。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormIpaAe|skos:definition"
+msgid "The IPA-plane notational form the glyph [æ] realizes — the sign whose denotation binds it to the near-open front unrounded vowel phone."
+msgstr "字形 [æ] 所实现的国际音标平面记法形式——其指称把它绑定到近开前不圆唇元音音素的符号。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenIpaAe|skos:definition"
+msgid "The reified meaning assignment binding the IPA [æ] form to the near-open front unrounded vowel phone it denotes."
+msgstr "把国际音标 [æ] 形式绑定到其所指称的近开前不圆唇元音音素的具体化意义指派。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/phoneVoicelessAlveolarPlosive|skos:definition"
+msgid "The voiceless alveolar plosive phone, notated [t] in the IPA — the coda segment of the worked phonological form /ˈkæt/."
+msgstr "清齿龈塞音音素，国际音标记作 [t]——所演示的音系形式 /ˈkæt/ 的韵尾片段。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphIpaT|skos:definition"
+msgid "The IPA glyph [t] as a member of the shared GMN script repertoire: the codepoint-explicit rendering of the voiceless alveolar plosive, drawn from the IPA notation plane and costing a single token."
+msgstr "国际音标字形 [t]，作为共享 GMN 文字字形库的成员：清齿龈塞音以码点显式给出的呈现，取自国际音标记法平面，成本为单个词元。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormIpaT|skos:definition"
+msgid "The IPA-plane notational form the glyph [t] realizes — the sign whose denotation binds it to the voiceless alveolar plosive phone."
+msgstr "字形 [t] 所实现的国际音标平面记法形式——其指称把它绑定到清齿龈塞音音素的符号。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenIpaT|skos:definition"
+msgid "The reified meaning assignment binding the IPA [t] form to the voiceless alveolar plosive phone it denotes."
+msgstr "把国际音标 [t] 形式绑定到其所指称的清齿龈塞音音素的具体化意义指派。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/suprasegmentalPrimaryStress|skos:definition"
+msgid "The primary-stress suprasegmental: the prosodic prominence borne by the head syllable of a phonological word, notated by the IPA primary-stress mark placed before the stressed syllable — the prosodic feature marked in the worked form /ˈkæt/. Unlike a segmental phone it spans a syllable rather than a single sound segment, but IPA notates it inline in the phone stream, so it is carried here as a phone-stream constituent."
+msgstr "主重音超音段：音系词的中心音节所承载的韵律凸显，由置于重读音节之前的国际音标主重音标记记写——所演示的形式 /ˈkæt/ 中被标记的韵律特征。与音段性音素不同，它覆盖的是一个音节而非单个声音片段，但国际音标把它在音素流中行内记写，因此这里将其作为音素流的构成成分。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphIpaStress|skos:definition"
+msgid "The IPA primary-stress mark `ˈ` (U+02C8) as a member of the shared GMN script repertoire: the codepoint-explicit rendering of the primary-stress suprasegmental, drawn from the IPA notation plane. The pinned codebook fragments it into two tokens, so its measured cost is two — dearer than the one-token segmental glyphs, but it earns its slot as the prosodic head marker of the worked form with no cheaper rendering of the distinction."
+msgstr "国际音标主重音标记 `ˈ`（U+02C8），作为共享 GMN 文字字形库的成员：主重音超音段以码点显式给出的呈现，取自国际音标记法平面。钉定的码本把它切分为两个词元，因此其实测成本为二——比单词元的音段字形更高，但作为所演示形式的韵律中心标记，它因这一区别没有更廉价的呈现而赢得其槽位。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormIpaStress|skos:definition"
+msgid "The IPA-plane notational form the primary-stress mark `ˈ` realizes — the sign whose denotation binds it to the primary-stress suprasegmental."
+msgstr "主重音标记 `ˈ` 所实现的国际音标平面记法形式——其指称把它绑定到主重音超音段的符号。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenIpaStress|skos:definition"
+msgid "The reified meaning assignment binding the IPA `ˈ` form to the primary-stress suprasegmental it denotes — the canonical fact the writer-projected glyph flattens."
+msgstr "把国际音标 `ˈ` 形式绑定到其所指称的主重音超音段的具体化意义指派——写出器所投影的字形将其压平的规范事实。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphAsterisk|skos:definition"
+msgid "The `*` glyph (U+002A) as a member of the shared GMN script repertoire: the established linguistics notation for an ungrammatical form, costing a single token. Because the codepoint is reused by mathematical multiplication in the shared inventory, its linguistic reading is scoped to the lang-AST record role through gmeow:gmnSigilScope."
+msgstr "字形 `*`（U+002A），作为共享 GMN 文字字形库的成员：表示不合语法形式的既定语言学记法，成本为单个词元。由于该码点在共享清单中被数学乘法复用，其语言学读法通过 gmeow:gmnSigilScope 限定在语言学 AST 记录角色内。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormUngrammatical|skos:definition"
+msgid "The GMN operator form the `*` glyph realizes — the sign whose denotation binds it to the ill-formedness it marks."
+msgstr "字形 `*` 所实现的 GMN 运算符形式——其指称把它绑定到其所标记的非良构性的符号。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenUngrammatical|skos:definition"
+msgid "The reified meaning assignment binding the `*` operator form to lang:Ungrammaticality, the ill-formedness the standard linguistics notation marks."
+msgstr "把运算符形式 `*` 绑定到 lang:Ungrammaticality 的具体化意义指派，后者即标准语言学记法所标记的非良构性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormDenotation|skos:definition"
+msgid "The GMN operator form for the denotation relation, rendered as the ASCII named key `den`. The established formal-semantics notation is the ⟦·⟧ bracket pair, but it costs more than one token under the pinned codebook vocabulary, so — read off the measurement — the denotation term stays a named key and ⟦/⟧ never enter the glyph table."
+msgstr "表示指称关系的 GMN 运算符形式，以 ASCII 具名键 `den` 渲染。形式语义学的既定记法是括号对 ⟦·⟧，但它在钉定的码本词汇下成本超过一个词元，因此依据实测，指称术语仍为具名键，⟦/⟧ 绝不进入字形表。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenDenotation|skos:definition"
+msgid "The reified meaning assignment binding the `den` named key to lang:Denotation, the meaning-assignment relation of formal semantics it names."
+msgstr "把具名键 `den` 绑定到 lang:Denotation 的具体化意义指派，后者即其所命名的形式语义学意义指派关系。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormTranslationLeg|skos:definition"
+msgid "The GMN operator form for a translation leg, rendered as the ASCII named key `xl`. The established notation is the ⇝ squiggle arrow, but it costs three tokens under the pinned codebook vocabulary, so — read off the measurement — the translation-leg term stays a named key and ⇝ never enters the glyph table."
+msgstr "表示翻译段的 GMN 运算符形式，以 ASCII 具名键 `xl` 渲染。既定记法是波浪箭头 ⇝，但它在钉定的码本词汇下成本为三个词元，因此依据实测，翻译段术语仍为具名键，⇝ 绝不进入字形表。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenTranslationLeg|skos:definition"
+msgid "The reified meaning assignment binding the `xl` named key to lang:Translation, the translation leg it names."
+msgstr "把具名键 `xl` 绑定到 lang:Translation 的具体化意义指派，后者即其所命名的翻译段。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossNom|skos:definition"
+msgid "The Leipzig interlinear gloss NOM, a named-key alias of the Leipzig plane for the nominative case value."
+msgstr "莱比锡行间注释 NOM，莱比锡平面中表示主格值的具名键别名。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossNomDenotation|skos:definition"
+msgid "The reified meaning assignment binding the Leipzig gloss NOM to the nominative case value lang:valNom."
+msgstr "把莱比锡注释 NOM 绑定到主格值 lang:valNom 的具体化意义指派。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossAcc|skos:definition"
+msgid "The Leipzig interlinear gloss ACC, a named-key alias of the Leipzig plane for the accusative case value."
+msgstr "莱比锡行间注释 ACC，莱比锡平面中表示宾格值的具名键别名。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossAccDenotation|skos:definition"
+msgid "The reified meaning assignment binding the Leipzig gloss ACC to the accusative case value lang:valAcc."
+msgstr "把莱比锡注释 ACC 绑定到宾格值 lang:valAcc 的具体化意义指派。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossPl|skos:definition"
+msgid "The Leipzig interlinear gloss PL, a named-key alias of the Leipzig plane for the plural number value."
+msgstr "莱比锡行间注释 PL，莱比锡平面中表示复数值的具名键别名。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossPlDenotation|skos:definition"
+msgid "The reified meaning assignment binding the Leipzig gloss PL to the plural number value lang:valPlur."
+msgstr "把莱比锡注释 PL 绑定到复数值 lang:valPlur 的具体化意义指派。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossSg|skos:definition"
+msgid "The Leipzig interlinear gloss SG, a named-key alias of the Leipzig plane for the singular number value."
+msgstr "莱比锡行间注释 SG，莱比锡平面中表示单数值的具名键别名。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossSgDenotation|skos:definition"
+msgid "The reified meaning assignment binding the Leipzig gloss SG to the singular number value lang:valSing."
+msgstr "把莱比锡注释 SG 绑定到单数值 lang:valSing 的具体化意义指派。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossPst|skos:definition"
+msgid "The Leipzig interlinear gloss PST, a named-key alias of the Leipzig plane for the past tense value."
+msgstr "莱比锡行间注释 PST，莱比锡平面中表示过去时值的具名键别名。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossPstDenotation|skos:definition"
+msgid "The reified meaning assignment binding the Leipzig gloss PST to the past tense value lang:valPast."
+msgstr "把莱比锡注释 PST 绑定到过去时值 lang:valPast 的具体化意义指派。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossPrs|skos:definition"
+msgid "The Leipzig interlinear gloss PRS, a named-key alias of the Leipzig plane for the present tense value."
+msgstr "莱比锡行间注释 PRS，莱比锡平面中表示现在时值的具名键别名。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossPrsDenotation|skos:definition"
+msgid "The reified meaning assignment binding the Leipzig gloss PRS to the present tense value lang:valPres."
+msgstr "把莱比锡注释 PRS 绑定到现在时值 lang:valPres 的具体化意义指派。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossThird|skos:definition"
+msgid "The Leipzig interlinear gloss 3, a named-key alias of the Leipzig plane for the third-person value."
+msgstr "莱比锡行间注释 3，莱比锡平面中表示第三人称值的具名键别名。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossThirdDenotation|skos:definition"
+msgid "The reified meaning assignment binding the Leipzig gloss 3 to the third-person value lang:valThirdPerson."
+msgstr "把莱比锡注释 3 绑定到第三人称值 lang:valThirdPerson 的具体化意义指派。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGloss3Sg|skos:definition"
+msgid "The Leipzig portmanteau gloss 3SG, a named-key alias of the Leipzig plane condensing the third-person and singular values into one interlinear label."
+msgstr "莱比锡合并注释 3SG，莱比锡平面中把第三人称值和单数值压缩为一个行间标签的具名键别名。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGloss3SgDenotation|skos:definition"
+msgid "The reified meaning assignment binding the Leipzig portmanteau gloss 3SG to both the third-person value lang:valThirdPerson and the singular number value lang:valSing it condenses."
+msgstr "把莱比锡合并注释 3SG 同时绑定到其所压缩的第三人称值 lang:valThirdPerson 和单数值 lang:valSing 的具体化意义指派。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMorphemeBoundary|skos:definition"
+msgid "The GMN named-key form `mb` for the Leipzig morpheme-boundary marker. The conventional display sign is hyphen-minus (U+002D), but it stays outside the executable glyph table because it is confusable with U+2010 (hyphen), U+2212 (minus sign), and U+00AD (soft hyphen); the ASCII key remains unambiguous at serialization and transport boundaries."
+msgstr "莱比锡语素边界标记的 GMN 具名键形式 `mb`。常规的显示符号是连字符减号（U+002D），但它因与 U+2010（连字符）、U+2212（减号）和 U+00AD（软连字符）易混淆而不进入可执行字形表；ASCII 键在序列化和传输边界上仍无歧义。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMorphemeBoundary|skos:definition"
+msgid "The reified meaning assignment binding the GMN `mb` key to lang:MorphemeBoundary, the segmentation point conventionally displayed with a hyphen between adjacent morphs."
+msgstr "把 GMN 键 `mb` 绑定到 lang:MorphemeBoundary 的具体化意义指派，后者即习惯上以相邻形素之间的连字符显示的切分点。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathDivision|skos:definition"
+msgid "The binary GMN named-key form `div` for math:Division; the familiar division sign is retained as display notation because it fragments under the pinned BPE."
+msgstr "math:Division 的二元 GMN 具名键形式 `div`；常用的除号保留为显示记法，因为它在钉定的 BPE 下会被切碎。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathDivision|skos:definition"
+msgid "The meaning assignment from the `div` named key to math:Division; it deliberately carries no executable grapheme."
+msgstr "从具名键 `div` 到 math:Division 的意义指派；它有意不携带任何可执行字素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathSheafLaplacian|skos:definition"
+msgid "The unary prefix GMN named-key form `sheaf_laplacian` for math:SheafLaplacian; the capital-L glyph remains non-executable display notation because it is overloaded with the graph Laplacian, the Lagrangian, and a lower-triangular factor."
+msgstr "math:SheafLaplacian 的一元前缀 GMN 具名键形式 `sheaf_laplacian`；大写 L 字形仍是不可执行的显示记法，因为它与图拉普拉斯算子、拉格朗日量和下三角因子重载。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathSheafLaplacian|skos:definition"
+msgid "The meaning assignment from `sheaf_laplacian` to the class math:SheafLaplacian; it deliberately carries no executable grapheme."
+msgstr "从 `sheaf_laplacian` 到类 math:SheafLaplacian 的意义指派；它有意不携带任何可执行字素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathEntropy|skos:definition"
+msgid "The unary prefix GMN named-key form `entropy` for math:Entropy; the capital-H glyph remains non-executable display notation because it is overloaded with enthalpy, the Hamiltonian, and a hypothesis, and cannot carry the distribution/base/unit frame."
+msgstr "math:Entropy 的一元前缀 GMN 具名键形式 `entropy`；大写 H 字形仍是不可执行的显示记法，因为它与焓、哈密顿量和假设重载，且无法承载分布/底数/单位框架。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathEntropy|skos:definition"
+msgid "The meaning assignment from `entropy` to the class math:Entropy; it deliberately carries no executable grapheme."
+msgstr "从 `entropy` 到类 math:Entropy 的意义指派；它有意不携带任何可执行字素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathMutualInformation|skos:definition"
+msgid "The binary prefix GMN named-key form `mutual_information` for math:MutualInformation; the capital-I glyph remains non-executable display notation because it is confusable with an identity matrix, an index, and Fisher information, and cannot carry the joint-distribution frame of I(X;Y)."
+msgstr "math:MutualInformation 的二元前缀 GMN 具名键形式 `mutual_information`；大写 I 字形仍是不可执行的显示记法，因为它易与单位矩阵、下标和费希尔信息混淆，且无法承载 I(X;Y) 的联合分布框架。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathMutualInformation|skos:definition"
+msgid "The meaning assignment from `mutual_information` to the class math:MutualInformation; it deliberately carries no executable grapheme."
+msgstr "从 `mutual_information` 到类 math:MutualInformation 的意义指派；它有意不携带任何可执行字素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathKullbackLeibler|skos:definition"
+msgid "The binary prefix GMN named-key form `kl_divergence` for math:KullbackLeiblerDivergence; the capital-D glyph remains non-executable display notation because it is overloaded with a derivative and a determinant, and cannot carry the directed double-bar frame of D(P‖Q)."
+msgstr "math:KullbackLeiblerDivergence 的二元前缀 GMN 具名键形式 `kl_divergence`；大写 D 字形仍是不可执行的显示记法，因为它与导数和行列式重载，且无法承载 D(P‖Q) 的有向双竖线框架。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathKullbackLeibler|skos:definition"
+msgid "The meaning assignment from `kl_divergence` to the class math:KullbackLeiblerDivergence; it deliberately carries no executable grapheme."
+msgstr "从 `kl_divergence` 到类 math:KullbackLeiblerDivergence 的意义指派；它有意不携带任何可执行字素。"

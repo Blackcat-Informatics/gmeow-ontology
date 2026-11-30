@@ -8543,3 +8543,291 @@ msgstr "La forme GMN de constante rendue par γ et dénotant math:eulerMascheron
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathEulerMascheroni|skos:definition"
 msgid "The executable scoped meaning assignment from the GMN γ form to math:eulerMascheroni."
 msgstr "L'assignation de sens exécutable à portée, de la forme GMN γ vers math:eulerMascheroni."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathEulerMascheroni|skos:definition"
+msgid "The audited adoption record for rendering math:eulerMascheroni as γ in @μ records."
+msgstr "Le registre d'adoption audité pour le rendu de math:eulerMascheroni par γ dans les enregistrements @μ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphMathAddition|skos:definition"
+msgid "The NFC + grapheme (U+002B) in the @μ scope, adopted as the executable GMN sign for binary math:Addition."
+msgstr "Le graphème + en NFC (U+002B) dans la portée @μ, adopté comme signe GMN exécutable de math:Addition binaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathAddition|skos:definition"
+msgid "The binary infix GMN form rendered by + and denoting math:Addition."
+msgstr "La forme GMN infixe binaire rendue par + et dénotant math:Addition."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathAddition|skos:definition"
+msgid "The executable scoped meaning assignment from the GMN + form to math:Addition."
+msgstr "L'attribution de sens exécutable à portée limitée de la forme GMN + à math:Addition."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathAddition|skos:definition"
+msgid "The audited adoption record for rendering binary math:Addition as + in @μ records."
+msgstr "Le registre d'adoption audité pour le rendu de math:Addition binaire par + dans les enregistrements @μ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphMathMultiplication|skos:definition"
+msgid "The NFC × grapheme (U+00D7) in the @μ scope, adopted as the executable GMN sign for binary math:Multiplication."
+msgstr "Le graphème × en NFC (U+00D7) dans la portée @μ, adopté comme signe GMN exécutable de math:Multiplication binaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathMultiplication|skos:definition"
+msgid "The binary infix GMN form rendered by × and denoting math:Multiplication."
+msgstr "La forme GMN infixe binaire rendue par × et dénotant math:Multiplication."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathMultiplication|skos:definition"
+msgid "The executable scoped meaning assignment from the GMN × form to math:Multiplication."
+msgstr "L'attribution de sens exécutable à portée limitée de la forme GMN × à math:Multiplication."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathMultiplication|skos:definition"
+msgid "The audited adoption record for rendering binary math:Multiplication as × in @μ records."
+msgstr "Le registre d'adoption audité pour le rendu de math:Multiplication binaire par × dans les enregistrements @μ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphMathExponentiation|skos:definition"
+msgid "The NFC ^ grapheme (U+005E) in the @μ scope, adopted as the executable GMN sign for binary math:Exponentiation."
+msgstr "Le graphème ^ en NFC (U+005E) dans la portée @μ, adopté comme signe GMN exécutable de math:Exponentiation binaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathExponentiation|skos:definition"
+msgid "The binary infix GMN form rendered by ^ and denoting math:Exponentiation."
+msgstr "La forme GMN infixe binaire rendue par ^ et dénotant math:Exponentiation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathExponentiation|skos:definition"
+msgid "The executable scoped meaning assignment from the GMN ^ form to math:Exponentiation."
+msgstr "L'attribution de sens exécutable à portée limitée de la forme GMN ^ à math:Exponentiation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateMathExponentiation|skos:definition"
+msgid "The audited adoption record for rendering binary math:Exponentiation as ^ in @μ records."
+msgstr "Le registre d'adoption audité pour le rendu de math:Exponentiation binaire par ^ dans les enregistrements @μ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ipaChart|skos:definition"
+msgid "The International Phonetic Alphabet as an imported notation plane: the lang:SignSystem the GMN linguistic surface draws its phonological glyphs from, imported by citation rather than re-minted. lang:Phone content is notated in IPA, and each IPA glyph the plane admits joins the shared GMN script by reference to this plane's cited, versioned repertoire."
+msgstr "L'Alphabet phonétique international comme plan de notation importé : le lang:SignSystem auquel la surface linguistique GMN emprunte ses glyphes phonologiques, importé par citation plutôt que re-minté. Le contenu lang:Phone est noté en API, et chaque glyphe API que le plan admet rejoint l'écriture GMN partagée par référence au répertoire cité et versionné de ce plan."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ipaChartWork|skos:definition"
+msgid "The published International Phonetic Alphabet chart — the cited source work the IPA notation plane imports its phonological glyph repertoire from."
+msgstr "Le tableau publié de l'Alphabet phonétique international — l'œuvre source citée dont le plan de notation API importe son répertoire de glyphes phonologiques."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ipaPlaneSourceRecord|skos:definition"
+msgid "The source record of the IPA notation plane: the information object that references the plane and cites the IPA Chart, carrying the plane's provenance as the citing entity of the conformance citation."
+msgstr "L'enregistrement source du plan de notation API : l'objet d'information qui référence le plan et cite le tableau de l'API, portant la provenance du plan en tant qu'entité citante de la citation de conformité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ipaChartCitation|skos:definition"
+msgid "The typed citation act recording that the GMN linguistic plane's phonological glyphs conform to the International Phonetic Alphabet — the plane's provenance, carried by the citations vocabulary rather than a bespoke provenance property."
+msgstr "L'acte de citation typé enregistrant que les glyphes phonologiques du plan linguistique GMN sont conformes à l'Alphabet phonétique international — la provenance du plan, portée par le vocabulaire des citations plutôt que par une propriété de provenance ad hoc."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leipzigGlossingRules|skos:definition"
+msgid "The Leipzig Glossing Rules as an imported alias plane: the lang:SignSystem whose standard interlinear-gloss abbreviations (NOM, ACC, PL, SG, PST, PRS, the person values, the morpheme boundary) the GMN linguistic surface imports verbatim by citation. Each gloss is a named-key alias denoting a lang: grammatical-feature term, never a re-minted parallel code."
+msgstr "Les Règles de glose de Leipzig comme plan d'alias importé : le lang:SignSystem dont les abréviations standard de glose interlinéaire (NOM, ACC, PL, SG, PST, PRS, les valeurs de personne, la frontière de morphème) sont importées telles quelles par citation par la surface linguistique GMN. Chaque glose est un alias à clé nommée dénotant un terme de trait grammatical de lang:, jamais un code parallèle re-minté."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leipzigWork|skos:definition"
+msgid "The published Leipzig Glossing Rules — the cited source work the Leipzig alias plane imports its interlinear-gloss abbreviations from."
+msgstr "Les Règles de glose de Leipzig publiées — l'œuvre source citée dont le plan d'alias de Leipzig importe ses abréviations de glose interlinéaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leipzigPlaneSourceRecord|skos:definition"
+msgid "The source record of the Leipzig alias plane: the information object that references the plane and cites the Leipzig Glossing Rules, carrying the plane's provenance as the citing entity of the conformance citation."
+msgstr "L'enregistrement source du plan d'alias de Leipzig : l'objet d'information qui référence le plan et cite les Règles de glose de Leipzig, portant la provenance du plan en tant qu'entité citante de la citation de conformité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leipzigCitation|skos:definition"
+msgid "The typed citation act recording that the GMN linguistic plane's grammatical-gloss aliases conform to the Leipzig Glossing Rules — the plane's provenance, carried by the citations vocabulary rather than a bespoke provenance property."
+msgstr "L'acte de citation typé enregistrant que les alias de glose grammaticale du plan linguistique GMN sont conformes aux Règles de glose de Leipzig — la provenance du plan, portée par le vocabulaire des citations plutôt que par une propriété de provenance ad hoc."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/phoneVoicelessVelarPlosive|skos:definition"
+msgid "The voiceless velar plosive phone, notated [k] in the IPA — the onset segment of the worked phonological form /ˈkæt/."
+msgstr "Le phone occlusif vélaire sourd, noté [k] en API — le segment d'attaque de la forme phonologique traitée en exemple /ˈkæt/."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphIpaK|skos:definition"
+msgid "The IPA glyph [k] as a member of the shared GMN script repertoire: the codepoint-explicit rendering of the voiceless velar plosive, drawn from the IPA notation plane and costing a single token."
+msgstr "Le glyphe API [k] comme membre du répertoire d'écriture GMN partagé : le rendu explicite au point de code de l'occlusive vélaire sourde, tiré du plan de notation API et coûtant un seul jeton."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormIpaK|skos:definition"
+msgid "The IPA-plane notational form the glyph [k] realizes — the sign whose denotation binds it to the voiceless velar plosive phone."
+msgstr "La forme notationnelle du plan API que réalise le glyphe [k] — le signe dont la dénotation le lie au phone occlusif vélaire sourd."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenIpaK|skos:definition"
+msgid "The reified meaning assignment binding the IPA [k] form to the voiceless velar plosive phone it denotes — the canonical fact the writer-projected glyph flattens."
+msgstr "L'attribution de sens réifiée liant la forme API [k] au phone occlusif vélaire sourd qu'elle dénote — le fait canonique que le glyphe projeté à l'écriture aplatit."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/phoneNearOpenFrontUnrounded|skos:definition"
+msgid "The near-open front unrounded vowel phone, notated [æ] in the IPA — the nucleus segment of the worked phonological form /ˈkæt/."
+msgstr "Le phone vocalique antérieur non arrondi mi-ouvert, noté [æ] en API — le segment de noyau de la forme phonologique traitée en exemple /ˈkæt/."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphIpaAe|skos:definition"
+msgid "The IPA glyph [æ] as a member of the shared GMN script repertoire: the codepoint-explicit rendering of the near-open front unrounded vowel, drawn from the IPA notation plane and costing a single token."
+msgstr "Le glyphe API [æ] comme membre du répertoire d'écriture GMN partagé : le rendu explicite au point de code de la voyelle antérieure non arrondie quasi ouverte, tiré du plan de notation API et coûtant un seul jeton."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormIpaAe|skos:definition"
+msgid "The IPA-plane notational form the glyph [æ] realizes — the sign whose denotation binds it to the near-open front unrounded vowel phone."
+msgstr "La forme notationnelle du plan API que réalise le glyphe [æ] — le signe dont la dénotation le lie au phone vocalique antérieur non arrondi quasi ouvert."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenIpaAe|skos:definition"
+msgid "The reified meaning assignment binding the IPA [æ] form to the near-open front unrounded vowel phone it denotes."
+msgstr "L'attribution de sens réifiée liant la forme API [æ] au phone vocalique antérieur non arrondi quasi ouvert qu'elle dénote."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/phoneVoicelessAlveolarPlosive|skos:definition"
+msgid "The voiceless alveolar plosive phone, notated [t] in the IPA — the coda segment of the worked phonological form /ˈkæt/."
+msgstr "Le phone occlusif alvéolaire sourd, noté [t] en API — le segment de coda de la forme phonologique traitée en exemple /ˈkæt/."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphIpaT|skos:definition"
+msgid "The IPA glyph [t] as a member of the shared GMN script repertoire: the codepoint-explicit rendering of the voiceless alveolar plosive, drawn from the IPA notation plane and costing a single token."
+msgstr "Le glyphe API [t] comme membre du répertoire d'écriture GMN partagé : le rendu explicite au point de code de l'occlusive alvéolaire sourde, tiré du plan de notation API et coûtant un seul jeton."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormIpaT|skos:definition"
+msgid "The IPA-plane notational form the glyph [t] realizes — the sign whose denotation binds it to the voiceless alveolar plosive phone."
+msgstr "La forme notationnelle du plan API que réalise le glyphe [t] — le signe dont la dénotation le lie au phone occlusif alvéolaire sourd."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenIpaT|skos:definition"
+msgid "The reified meaning assignment binding the IPA [t] form to the voiceless alveolar plosive phone it denotes."
+msgstr "L'attribution de sens réifiée liant la forme API [t] au phone occlusif alvéolaire sourd qu'elle dénote."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/suprasegmentalPrimaryStress|skos:definition"
+msgid "The primary-stress suprasegmental: the prosodic prominence borne by the head syllable of a phonological word, notated by the IPA primary-stress mark placed before the stressed syllable — the prosodic feature marked in the worked form /ˈkæt/. Unlike a segmental phone it spans a syllable rather than a single sound segment, but IPA notates it inline in the phone stream, so it is carried here as a phone-stream constituent."
+msgstr "Le suprasegmental d'accent primaire : la proéminence prosodique portée par la syllabe tête d'un mot phonologique, notée par la marque d'accent primaire de l'API placée avant la syllabe accentuée — le trait prosodique marqué dans la forme traitée en exemple /ˈkæt/. Contrairement à un phone segmental, il s'étend sur une syllabe plutôt que sur un seul segment sonore, mais l'API le note en ligne dans le flux de phones ; il est donc porté ici comme constituant du flux de phones."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphIpaStress|skos:definition"
+msgid "The IPA primary-stress mark `ˈ` (U+02C8) as a member of the shared GMN script repertoire: the codepoint-explicit rendering of the primary-stress suprasegmental, drawn from the IPA notation plane. The pinned codebook fragments it into two tokens, so its measured cost is two — dearer than the one-token segmental glyphs, but it earns its slot as the prosodic head marker of the worked form with no cheaper rendering of the distinction."
+msgstr "La marque d'accent primaire de l'API `ˈ` (U+02C8) comme membre du répertoire d'écriture GMN partagé : le rendu explicite au point de code du suprasegmental d'accent primaire, tiré du plan de notation API. Le livre de codes épinglé la fragmente en deux jetons, son coût mesuré est donc de deux — plus cher que les glyphes segmentaux d'un jeton, mais elle gagne sa place comme marqueur de tête prosodique de la forme traitée en exemple, sans rendu moins coûteux de la distinction."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormIpaStress|skos:definition"
+msgid "The IPA-plane notational form the primary-stress mark `ˈ` realizes — the sign whose denotation binds it to the primary-stress suprasegmental."
+msgstr "La forme notationnelle du plan API que réalise la marque d'accent primaire `ˈ` — le signe dont la dénotation le lie au suprasegmental d'accent primaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenIpaStress|skos:definition"
+msgid "The reified meaning assignment binding the IPA `ˈ` form to the primary-stress suprasegmental it denotes — the canonical fact the writer-projected glyph flattens."
+msgstr "L'attribution de sens réifiée liant la forme API `ˈ` au suprasegmental d'accent primaire qu'elle dénote — le fait canonique que le glyphe projeté à l'écriture aplatit."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphAsterisk|skos:definition"
+msgid "The `*` glyph (U+002A) as a member of the shared GMN script repertoire: the established linguistics notation for an ungrammatical form, costing a single token. Because the codepoint is reused by mathematical multiplication in the shared inventory, its linguistic reading is scoped to the lang-AST record role through gmeow:gmnSigilScope."
+msgstr "Le glyphe `*` (U+002A) comme membre du répertoire d'écriture GMN partagé : la notation linguistique établie pour une forme agrammaticale, coûtant un seul jeton. Comme le point de code est repris par la multiplication mathématique dans l'inventaire partagé, sa lecture linguistique est limitée au rôle d'enregistrement d'AST linguistique par gmeow:gmnSigilScope."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormUngrammatical|skos:definition"
+msgid "The GMN operator form the `*` glyph realizes — the sign whose denotation binds it to the ill-formedness it marks."
+msgstr "La forme d'opérateur GMN que réalise le glyphe `*` — le signe dont la dénotation le lie à la mauvaise formation qu'il marque."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenUngrammatical|skos:definition"
+msgid "The reified meaning assignment binding the `*` operator form to lang:Ungrammaticality, the ill-formedness the standard linguistics notation marks."
+msgstr "L'attribution de sens réifiée liant la forme d'opérateur `*` à lang:Ungrammaticality, la mauvaise formation que marque la notation linguistique standard."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormDenotation|skos:definition"
+msgid "The GMN operator form for the denotation relation, rendered as the ASCII named key `den`. The established formal-semantics notation is the ⟦·⟧ bracket pair, but it costs more than one token under the pinned codebook vocabulary, so — read off the measurement — the denotation term stays a named key and ⟦/⟧ never enter the glyph table."
+msgstr "La forme d'opérateur GMN de la relation de dénotation, rendue par la clé nommée ASCII `den`. La notation établie de la sémantique formelle est la paire de crochets ⟦·⟧, mais elle coûte plus d'un jeton sous le vocabulaire de livre de codes épinglé ; le terme de dénotation reste donc, d'après la mesure, une clé nommée, et ⟦/⟧ n'entrent jamais dans la table de glyphes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenDenotation|skos:definition"
+msgid "The reified meaning assignment binding the `den` named key to lang:Denotation, the meaning-assignment relation of formal semantics it names."
+msgstr "L'attribution de sens réifiée liant la clé nommée `den` à lang:Denotation, la relation d'attribution de sens de la sémantique formelle qu'elle nomme."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormTranslationLeg|skos:definition"
+msgid "The GMN operator form for a translation leg, rendered as the ASCII named key `xl`. The established notation is the ⇝ squiggle arrow, but it costs three tokens under the pinned codebook vocabulary, so — read off the measurement — the translation-leg term stays a named key and ⇝ never enters the glyph table."
+msgstr "La forme d'opérateur GMN d'un tronçon de traduction, rendue par la clé nommée ASCII `xl`. La notation établie est la flèche ondulée ⇝, mais elle coûte trois jetons sous le vocabulaire de livre de codes épinglé ; le terme de tronçon de traduction reste donc, d'après la mesure, une clé nommée, et ⇝ n'entre jamais dans la table de glyphes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenTranslationLeg|skos:definition"
+msgid "The reified meaning assignment binding the `xl` named key to lang:Translation, the translation leg it names."
+msgstr "L'attribution de sens réifiée liant la clé nommée `xl` à lang:Translation, le tronçon de traduction qu'elle nomme."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossNom|skos:definition"
+msgid "The Leipzig interlinear gloss NOM, a named-key alias of the Leipzig plane for the nominative case value."
+msgstr "La glose interlinéaire de Leipzig NOM, alias à clé nommée du plan de Leipzig pour la valeur de cas nominatif."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossNomDenotation|skos:definition"
+msgid "The reified meaning assignment binding the Leipzig gloss NOM to the nominative case value lang:valNom."
+msgstr "L'attribution de sens réifiée liant la glose de Leipzig NOM à la valeur de cas nominatif lang:valNom."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossAcc|skos:definition"
+msgid "The Leipzig interlinear gloss ACC, a named-key alias of the Leipzig plane for the accusative case value."
+msgstr "La glose interlinéaire de Leipzig ACC, alias à clé nommée du plan de Leipzig pour la valeur de cas accusatif."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossAccDenotation|skos:definition"
+msgid "The reified meaning assignment binding the Leipzig gloss ACC to the accusative case value lang:valAcc."
+msgstr "L'attribution de sens réifiée liant la glose de Leipzig ACC à la valeur de cas accusatif lang:valAcc."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossPl|skos:definition"
+msgid "The Leipzig interlinear gloss PL, a named-key alias of the Leipzig plane for the plural number value."
+msgstr "La glose interlinéaire de Leipzig PL, alias à clé nommée du plan de Leipzig pour la valeur de nombre pluriel."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossPlDenotation|skos:definition"
+msgid "The reified meaning assignment binding the Leipzig gloss PL to the plural number value lang:valPlur."
+msgstr "L'attribution de sens réifiée liant la glose de Leipzig PL à la valeur de nombre pluriel lang:valPlur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossSg|skos:definition"
+msgid "The Leipzig interlinear gloss SG, a named-key alias of the Leipzig plane for the singular number value."
+msgstr "La glose interlinéaire de Leipzig SG, alias à clé nommée du plan de Leipzig pour la valeur de nombre singulier."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossSgDenotation|skos:definition"
+msgid "The reified meaning assignment binding the Leipzig gloss SG to the singular number value lang:valSing."
+msgstr "L'attribution de sens réifiée liant la glose de Leipzig SG à la valeur de nombre singulier lang:valSing."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossPst|skos:definition"
+msgid "The Leipzig interlinear gloss PST, a named-key alias of the Leipzig plane for the past tense value."
+msgstr "La glose interlinéaire de Leipzig PST, alias à clé nommée du plan de Leipzig pour la valeur de temps passé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossPstDenotation|skos:definition"
+msgid "The reified meaning assignment binding the Leipzig gloss PST to the past tense value lang:valPast."
+msgstr "L'attribution de sens réifiée liant la glose de Leipzig PST à la valeur de temps passé lang:valPast."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossPrs|skos:definition"
+msgid "The Leipzig interlinear gloss PRS, a named-key alias of the Leipzig plane for the present tense value."
+msgstr "La glose interlinéaire de Leipzig PRS, alias à clé nommée du plan de Leipzig pour la valeur de temps présent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossPrsDenotation|skos:definition"
+msgid "The reified meaning assignment binding the Leipzig gloss PRS to the present tense value lang:valPres."
+msgstr "L'attribution de sens réifiée liant la glose de Leipzig PRS à la valeur de temps présent lang:valPres."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossThird|skos:definition"
+msgid "The Leipzig interlinear gloss 3, a named-key alias of the Leipzig plane for the third-person value."
+msgstr "La glose interlinéaire de Leipzig 3, alias à clé nommée du plan de Leipzig pour la valeur de troisième personne."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlossThirdDenotation|skos:definition"
+msgid "The reified meaning assignment binding the Leipzig gloss 3 to the third-person value lang:valThirdPerson."
+msgstr "L'attribution de sens réifiée liant la glose de Leipzig 3 à la valeur de troisième personne lang:valThirdPerson."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGloss3Sg|skos:definition"
+msgid "The Leipzig portmanteau gloss 3SG, a named-key alias of the Leipzig plane condensing the third-person and singular values into one interlinear label."
+msgstr "La glose portemanteau de Leipzig 3SG, alias à clé nommée du plan de Leipzig condensant les valeurs de troisième personne et de singulier en une seule étiquette interlinéaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnGloss3SgDenotation|skos:definition"
+msgid "The reified meaning assignment binding the Leipzig portmanteau gloss 3SG to both the third-person value lang:valThirdPerson and the singular number value lang:valSing it condenses."
+msgstr "L'attribution de sens réifiée liant la glose portemanteau de Leipzig 3SG à la fois à la valeur de troisième personne lang:valThirdPerson et à la valeur de nombre singulier lang:valSing qu'elle condense."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMorphemeBoundary|skos:definition"
+msgid "The GMN named-key form `mb` for the Leipzig morpheme-boundary marker. The conventional display sign is hyphen-minus (U+002D), but it stays outside the executable glyph table because it is confusable with U+2010 (hyphen), U+2212 (minus sign), and U+00AD (soft hyphen); the ASCII key remains unambiguous at serialization and transport boundaries."
+msgstr "La forme GMN à clé nommée `mb` pour le marqueur de frontière de morphème de Leipzig. Le signe d'affichage conventionnel est le trait d'union-moins (U+002D), mais il reste hors de la table de glyphes exécutable parce qu'il est confondable avec U+2010 (trait d'union), U+2212 (signe moins) et U+00AD (trait d'union conditionnel) ; la clé ASCII demeure non ambiguë aux frontières de sérialisation et de transport."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMorphemeBoundary|skos:definition"
+msgid "The reified meaning assignment binding the GMN `mb` key to lang:MorphemeBoundary, the segmentation point conventionally displayed with a hyphen between adjacent morphs."
+msgstr "L'attribution de sens réifiée liant la clé GMN `mb` à lang:MorphemeBoundary, le point de segmentation conventionnellement affiché par un trait d'union entre morphes adjacents."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathDivision|skos:definition"
+msgid "The binary GMN named-key form `div` for math:Division; the familiar division sign is retained as display notation because it fragments under the pinned BPE."
+msgstr "La forme GMN binaire à clé nommée `div` pour math:Division ; le signe de division usuel est conservé comme notation d'affichage parce qu'il se fragmente sous le BPE épinglé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathDivision|skos:definition"
+msgid "The meaning assignment from the `div` named key to math:Division; it deliberately carries no executable grapheme."
+msgstr "L'attribution de sens de la clé nommée `div` à math:Division ; elle ne porte délibérément aucun graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathSheafLaplacian|skos:definition"
+msgid "The unary prefix GMN named-key form `sheaf_laplacian` for math:SheafLaplacian; the capital-L glyph remains non-executable display notation because it is overloaded with the graph Laplacian, the Lagrangian, and a lower-triangular factor."
+msgstr "La forme GMN unaire préfixe à clé nommée `sheaf_laplacian` pour math:SheafLaplacian ; le glyphe L majuscule reste une notation d'affichage non exécutable parce qu'il est surchargé par le laplacien de graphe, le lagrangien et un facteur triangulaire inférieur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathSheafLaplacian|skos:definition"
+msgid "The meaning assignment from `sheaf_laplacian` to the class math:SheafLaplacian; it deliberately carries no executable grapheme."
+msgstr "L'attribution de sens de `sheaf_laplacian` à la classe math:SheafLaplacian ; elle ne porte délibérément aucun graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathEntropy|skos:definition"
+msgid "The unary prefix GMN named-key form `entropy` for math:Entropy; the capital-H glyph remains non-executable display notation because it is overloaded with enthalpy, the Hamiltonian, and a hypothesis, and cannot carry the distribution/base/unit frame."
+msgstr "La forme GMN unaire préfixe à clé nommée `entropy` pour math:Entropy ; le glyphe H majuscule reste une notation d'affichage non exécutable parce qu'il est surchargé par l'enthalpie, le hamiltonien et une hypothèse, et ne peut porter le cadre distribution/base/unité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathEntropy|skos:definition"
+msgid "The meaning assignment from `entropy` to the class math:Entropy; it deliberately carries no executable grapheme."
+msgstr "L'attribution de sens de `entropy` à la classe math:Entropy ; elle ne porte délibérément aucun graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathMutualInformation|skos:definition"
+msgid "The binary prefix GMN named-key form `mutual_information` for math:MutualInformation; the capital-I glyph remains non-executable display notation because it is confusable with an identity matrix, an index, and Fisher information, and cannot carry the joint-distribution frame of I(X;Y)."
+msgstr "La forme GMN binaire préfixe à clé nommée `mutual_information` pour math:MutualInformation ; le glyphe I majuscule reste une notation d'affichage non exécutable parce qu'il est confondable avec une matrice identité, un indice et l'information de Fisher, et ne peut porter le cadre de loi conjointe de I(X;Y)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathMutualInformation|skos:definition"
+msgid "The meaning assignment from `mutual_information` to the class math:MutualInformation; it deliberately carries no executable grapheme."
+msgstr "L'attribution de sens de `mutual_information` à la classe math:MutualInformation ; elle ne porte délibérément aucun graphème exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormMathKullbackLeibler|skos:definition"
+msgid "The binary prefix GMN named-key form `kl_divergence` for math:KullbackLeiblerDivergence; the capital-D glyph remains non-executable display notation because it is overloaded with a derivative and a determinant, and cannot carry the directed double-bar frame of D(P‖Q)."
+msgstr "La forme GMN binaire préfixe à clé nommée `kl_divergence` pour math:KullbackLeiblerDivergence ; le glyphe D majuscule reste une notation d'affichage non exécutable parce qu'il est surchargé par une dérivée et un déterminant, et ne peut porter le cadre orienté à double barre de D(P‖Q)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenMathKullbackLeibler|skos:definition"
+msgid "The meaning assignment from `kl_divergence` to the class math:KullbackLeiblerDivergence; it deliberately carries no executable grapheme."
+msgstr "L'attribution de sens de `kl_divergence` à la classe math:KullbackLeiblerDivergence ; elle ne porte délibérément aucun graphème exécutable."
