@@ -3074,27 +3074,27 @@ msgstr "Personne"
 
 msgctxt "https://blackcatinformatics.ca/lang/valPlur|rdfs:label"
 msgid "Plur"
-msgstr "Plur"
+msgstr "pluriel"
 
 msgctxt "https://blackcatinformatics.ca/lang/valSing|rdfs:label"
 msgid "Sing"
-msgstr "Sing"
+msgstr "singulier"
 
 msgctxt "https://blackcatinformatics.ca/lang/valPast|rdfs:label"
 msgid "Past"
-msgstr "Past"
+msgstr "passé"
 
 msgctxt "https://blackcatinformatics.ca/lang/valPres|rdfs:label"
 msgid "Pres"
-msgstr "Pres"
+msgstr "présent"
 
 msgctxt "https://blackcatinformatics.ca/lang/valNom|rdfs:label"
 msgid "Nom"
-msgstr "Nom"
+msgstr "nominatif"
 
 msgctxt "https://blackcatinformatics.ca/lang/valAcc|rdfs:label"
 msgid "Acc"
-msgstr "Acc"
+msgstr "accusatif"
 
 msgctxt "https://blackcatinformatics.ca/lang/LangConformanceFailure|rdfs:label"
 msgid "Lang Conformance Failure"

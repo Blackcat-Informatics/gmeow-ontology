@@ -2902,7 +2902,7 @@ msgstr "语素"
 
 msgctxt "https://blackcatinformatics.ca/lang/Morph|rdfs:label"
 msgid "Morph"
-msgstr "词素变体"
+msgstr "形素"
 
 msgctxt "https://blackcatinformatics.ca/lang/MorphemeBoundary|rdfs:label"
 msgid "Morpheme Boundary"
