@@ -3152,3 +3152,47 @@ msgstr "Affirme sur le porteur canonique que gmeow:executesStage est fonctionnel
 msgctxt "https://blackcatinformatics.ca/gmeow/receiptOfExecutionFunctionality|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Asserts on the canonical carrier that gmeow:receiptOfExecution is functional: a gmeow:StageReceipt records exactly one gmeow:StageExecution — the single occurrence whose product it content-addresses, so a receipt bound to two executions is two receipts, not one. This record is not a definition of the term and never a shape: the obligation is reasoned from the record, not restated elsewhere."
 msgstr "Affirme sur le porteur canonique que gmeow:receiptOfExecution est fonctionnelle : un gmeow:StageReceipt enregistre exactement une gmeow:StageExecution — l’occurrence unique dont il adresse le produit par contenu, de sorte qu’un reçu lié à deux exécutions fait deux reçus, non un. Cet enregistrement n’est ni une définition du terme ni jamais une forme : l’obligation est raisonnée à partir de l’enregistrement, non redite ailleurs."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-verify-attestation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this stage evaluates the embedded reasoned bad-example battery against the one upstream native reasoning result and emits its bounded attestation. It does not construct, replace, or weaken that reasoning result."
+msgstr "Périmètre : cette étape évalue la batterie de mauvais exemples raisonnés embarquée contre l’unique résultat de raisonnement natif amont et émet son attestation bornée. Elle ne construit, ne remplace ni n’affaiblit ce résultat de raisonnement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-archive-blobs|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this stage covers the FOLD of the eleven by-reference TAR archives onto its own product's blob-representation lanes, and nothing else. It does not render any member — every generated member arrives from its producing leaf's in-memory product, so rendering one here would be a second producer of those bytes — it does not train or pin dictionaries and does not seal envelopes (gmeow:stage-medium-dictionaries and gmeow:stage-gts-sink own those), and it does not write gmeow.gts: the terminal READS these archives rather than re-folding them."
+msgstr "Périmètre : cette étape couvre uniquement le repli des onze archives TAR par référence sur les voies de représentation de blob de son propre produit. Elle ne rend aucun membre — chaque membre engendré arrive du produit en mémoire de sa feuille productrice, et le rendre ici serait un second producteur de ces octets — elle n’entraîne ni ne fixe de dictionnaires et ne scelle aucune enveloppe (gmeow:stage-medium-dictionaries et gmeow:stage-gts-sink s’en chargent), et elle n’écrit pas gmeow.gts : le terminal lit ces archives au lieu de les replier à nouveau."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stage-medium-dictionaries|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this stage covers TRAINING and MEASURING the declared dictionaries into the graph/medium-registry named graph — what the shipped dictionaries ARE. It does not decide which payload rep uses which dictionary (that is authored on gmeow:PayloadSchema, never derived here), it does not pin them into the shipped segment header or seal a gmeow:MediumEnvelope (gmeow:stage-gts-sink does both), and it does not price them: whether a dictionary pays for itself is measured at the terminal into graph/medium-measurement, because only there does the whole emitted frame set exist."
+msgstr "Périmètre : cette étape couvre l’entraînement et la mesure des dictionnaires déclarés dans le graphe nommé graph/medium-registry — ce que les dictionnaires livrés SONT. Elle ne décide pas quelle représentation de charge utile emploie quel dictionnaire (cela est rédigé sur gmeow:PayloadSchema, jamais dérivé ici), ne les fixe pas dans l’en-tête de segment livré et ne scelle pas d’enveloppe gmeow:MediumEnvelope (gmeow:stage-gts-sink fait les deux), et n’en évalue pas le coût : savoir si un dictionnaire se rentabilise est mesuré au terminal dans graph/medium-measurement, car seul là existe l’ensemble complet des trames émises."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StageOutputFamily|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: output selection for a declared pipeline stage. A runtime projection can still be required by a generated stage; the two profile values do not close this class globally."
+msgstr "Périmètre : sélection des sorties pour une étape de pipeline déclarée. Une projection d’exécution peut encore être requise par une étape engendrée ; les deux valeurs de profil ne ferment pas globalement cette classe."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageOutputFamily|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: the declared output selection role of one stage, separate from its cache disposition, dependencies and execution outcome."
+msgstr "Périmètre : le rôle de sélection de sortie déclaré d’une étape, distinct de sa disposition de cache, de ses dépendances et de son issue d’exécution."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/outputGenerated|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: selection of generated output roots, including internal work in that family. This value does not assert that every member writes a file."
+msgstr "Périmètre : sélection des racines de sortie engendrée, y compris le travail interne de cette famille. Cette valeur n’affirme pas que chaque membre écrit un fichier."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/outputRuntimeProjection|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: direct runtime projection roots. The current independent runtime exporters are omitted from committed selection because no generated root needs them."
+msgstr "Périmètre : racines de projection d’exécution directes. Les exporteurs d’exécution indépendants actuels sont omis de la sélection versionnée, car aucune racine engendrée n’en a besoin."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StageCacheDisposition|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this closed value class classifies how one deterministic stage output is materialized between runs. It does not classify correctness, completion, or feature selection."
+msgstr "Périmètre : cette classe de valeurs closes classe la manière dont la sortie déterministe d’une étape est matérialisée d’une exécution à l’autre. Elle ne classe ni l’exactitude, ni l’achèvement, ni la sélection de fonctionnalités."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageCacheDisposition|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this property records only the persistence policy for a declared pipeline stage's exact output contribution; execution outcome remains on gmeow:stageDisposition."
+msgstr "Périmètre : cette propriété ne consigne que la politique de persistance de la contribution de sortie exacte d’une étape de pipeline déclarée ; l’issue d’exécution demeure sur gmeow:stageDisposition."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/executesStageFunctionality|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this record carries ONE integrity obligation about gmeow:executesStage and nothing else. It is not a definition of the term (that lives on the term itself), not a shape, and not a second place to state its meaning — retire the record rather than broaden it."
+msgstr "Périmètre : cet enregistrement porte UNE obligation d’intégrité sur gmeow:executesStage, et rien d’autre. Ce n’est ni une définition du terme (elle réside sur le terme lui-même), ni une forme, ni un second lieu où en énoncer le sens — retirer l’enregistrement plutôt que de l’élargir."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptOfExecutionFunctionality|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this record carries ONE integrity obligation about gmeow:receiptOfExecution and nothing else. It is not a definition of the term (that lives on the term itself), not a shape, and not a second place to state its meaning — retire the record rather than broaden it."
+msgstr "Périmètre : cet enregistrement porte UNE obligation d’intégrité sur gmeow:receiptOfExecution, et rien d’autre. Ce n’est ni une définition du terme (elle réside sur le terme lui-même), ni une forme, ni un second lieu où en énoncer le sens — retirer l’enregistrement plutôt que de l’élargir."
