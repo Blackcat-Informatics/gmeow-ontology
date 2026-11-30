@@ -40,3 +40,171 @@ msgstr "gmeow:teacherFunctionality logic:characterizes gmeow:teacher ."
 msgctxt "https://blackcatinformatics.ca/gmeow/teacherFunctionality|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Scope: this record carries ONE integrity obligation about gmeow:teacher and nothing else. It is not a definition of gmeow:teacher (that lives on the term itself), not a shape, and not a second place to state the term's meaning — retire the record rather than broaden it."
 msgstr "Portée : cet enregistrement porte UNE seule obligation d'intégrité au sujet de gmeow:teacher, et rien d'autre. Ce n'est pas une définition de gmeow:teacher (celle-ci figure sur le terme lui-même), ni une forme, ni un second endroit où énoncer le sens du terme — retirez l'enregistrement plutôt que de l'élargir."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LearningEvent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Learning Event"
+msgstr "Événement d’apprentissage"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LearningEventType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Learning Event Type"
+msgstr "Type d’événement d’apprentissage"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Teaching|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Teaching"
+msgstr "Enseignement"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fromLevel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "from level"
+msgstr "depuis le niveau"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/learnedFrom|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "learned from"
+msgstr "appris de"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/learner|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "learner"
+msgstr "apprenant"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/learningBeingTaught|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "being taught"
+msgstr "recevoir un enseignement"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/learningConceptFormation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "concept formation"
+msgstr "formation de concept"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/learningConsolidation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "consolidation"
+msgstr "consolidation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/learningSkillAcquisition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "skill acquisition"
+msgstr "acquisition de compétence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/learningTransfer|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "transfer"
+msgstr "transfert"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/learningType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "learning type"
+msgstr "type d’apprentissage"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/learningUnlearning|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "unlearning"
+msgstr "désapprentissage"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/produces|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "produces"
+msgstr "produit"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/subjectTaught|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "subject taught"
+msgstr "sujet enseigné"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/teacher|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "teacher"
+msgstr "enseignant"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/toLevel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "to level"
+msgstr "jusqu’au niveau"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/learning|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Learning Module"
+msgstr "Module Apprentissage GMEOW"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TeachingSelfTeachConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Teaching non-self-teach constraint"
+msgstr "Contrainte d’absence d’auto-enseignement"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SkillProficiencyScaleMatchConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Skill proficiency scale-match constraint"
+msgstr "Contrainte de concordance d’échelle de maîtrise de compétence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LearningEvent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The occurrent that transitions an agent along the cognition knowledge spectrum or the expertise proficiency scale — learning as it unfolds in time: an acquisition, a being-taught, a consolidation, a transfer, an unlearning. The perdurant complement of the endurant knowledge STATES (cognition's gmeow:KnowledgeProficiency, expertise's gmeow:SkillProficiency): those say what an agent knows, a gmeow:LearningEvent is the event that CHANGED what it knows. A gmeow:MentalProcess (the reparenting hook the mentation slice reserves), so it is borne by exactly one gmeow:experiencer and joins the agent's single occurrent mental-timeline stream; its variety is a gmeow:learningType value, never a subclass (Principle 9)."
+msgstr "L’occurrent qui fait progresser un agent le long du spectre de connaissance de la cognition ou de l’échelle de maîtrise de l’expertise — l’apprentissage tel qu’il se déroule dans le temps : une acquisition, un enseignement reçu, une consolidation, un transfert, un désapprentissage. Le complément perdurant des ÉTATS de connaissance endurants (gmeow:KnowledgeProficiency de la cognition, gmeow:SkillProficiency de l’expertise) : ceux-ci disent ce qu’un agent sait, un gmeow:LearningEvent est l’événement qui a CHANGÉ ce qu’il sait. Un gmeow:MentalProcess (le point de rattachement que réserve la tranche mentation), il est donc porté par exactement un gmeow:experiencer et rejoint le flux unique de la chronologie mentale occurrente de l’agent ; sa variété est une valeur gmeow:learningType, jamais une sous-classe (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LearningEventType|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The variety of a learning event — a value vocabulary spanning concept-formation, skill-acquisition, being-taught, consolidation, transfer, and unlearning: gmeow:learningConceptFormation, gmeow:learningSkillAcquisition, gmeow:learningBeingTaught, gmeow:learningConsolidation, gmeow:learningTransfer, gmeow:learningUnlearning. Its members are individuals, never subclasses (Principle 9), more than one may co-apply to a single event, and the set is OPEN — a variety not among the seeds is a fresh gmeow:LearningEventType individual. The dedicated learning analogue of the inference slice's gmeow:InferenceMode."
+msgstr "La variété d’un événement d’apprentissage — un vocabulaire de valeurs couvrant la formation de concept, l’acquisition de compétence, l’enseignement reçu, la consolidation, le transfert et le désapprentissage : gmeow:learningConceptFormation, gmeow:learningSkillAcquisition, gmeow:learningBeingTaught, gmeow:learningConsolidation, gmeow:learningTransfer, gmeow:learningUnlearning. Ses membres sont des individus, jamais des sous-classes (Principe 9), plusieurs peuvent s’appliquer conjointement à un même événement, et l’ensemble est OUVERT — une variété absente des valeurs prévues est un nouvel individu gmeow:LearningEventType. L’analogue dédié à l’apprentissage du gmeow:InferenceMode de la tranche inférence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Teaching|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A reified teaching relation — one teacher, one or more learners, and the subject taught, mediated as a gufo:Relator so the roles, period, confidence, and evidence of instruction are first-class (the gmeow:Participation / gmeow:KnowledgeProficiency relator idiom). The being-taught face of learning: a learner's gmeow:LearningEvent of variety gmeow:learningBeingTaught participates in a gmeow:Teaching, which carries who taught it (gmeow:teacher) and what was taught (gmeow:subjectTaught). The teacher must differ from the learner — a closed-world rule enforced by gmeow:TeachingShape (SHACL), not a DL axiom."
+msgstr "Une relation d’enseignement réifiée — un enseignant, un ou plusieurs apprenants et le sujet enseigné, médiatisée comme gufo:Relator afin que les rôles, la période, la confiance et les preuves de l’instruction soient de premier rang (l’idiome de relateur gmeow:Participation / gmeow:KnowledgeProficiency). La face « enseignement reçu » de l’apprentissage : le gmeow:LearningEvent d’un apprenant de variété gmeow:learningBeingTaught participe à un gmeow:Teaching, qui porte qui a enseigné (gmeow:teacher) et ce qui a été enseigné (gmeow:subjectTaught). L’enseignant doit différer de l’apprenant — une règle en monde clos imposée par gmeow:TeachingShape (SHACL), non un axiome DL."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fromLevel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The proficiency or knowledge level an agent held BEFORE a learning event — the start of the trajectory. The RANGE is left intentionally open: the level is a cognition gmeow:KnowledgeLevel (gmeow:knowledgeAware … gmeow:knowledgeMastered) or a kernel / expertise gmeow:ProficiencyLevel (e.g. a Dreyfus stage), but asserting a range would close the surface, so it stays open and is documented in prose. NOT functional — an event may move along more than one dimension. A RISE over time is a SEQUENCE of reified proficiency tenures (Principle 10), never the mutation of one relator."
+msgstr "Le niveau de maîtrise ou de connaissance qu’un agent détenait AVANT un événement d’apprentissage — le début de la trajectoire. Le CODOMAINE est volontairement laissé ouvert : le niveau est un gmeow:KnowledgeLevel de la cognition (gmeow:knowledgeAware … gmeow:knowledgeMastered) ou un gmeow:ProficiencyLevel du kernel ou de l’expertise (par exemple un stade de Dreyfus), mais affirmer un codomaine fermerait la surface ; il reste donc ouvert et est documenté en prose. NON fonctionnelle — un événement peut progresser selon plus d’une dimension. Une PROGRESSION dans le temps est une SÉQUENCE de tenures de maîtrise réifiées (Principe 10), jamais la mutation d’un relateur unique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/learnedFrom|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a learning event to what the agent learned from — the provenance of acquired knowledge. The RANGE is left intentionally open: the source is typically a gmeow:CreativeWork (a document, a corpus), a teaching gmeow:Agent, or a body of evidence, but asserting a range (or an OWL unionOf) would prematurely close the surface, so it stays open and is documented in prose. The retired gmeow:Source class is deliberately not the range; provenance bottoms out in gmeow:CreativeWork plus a source-role. NOT functional — a learning event may draw on several sources."
+msgstr "Relie un événement d’apprentissage à ce dont l’agent a appris — la provenance de la connaissance acquise. Le CODOMAINE est volontairement laissé ouvert : la source est généralement une gmeow:CreativeWork (un document, un corpus), un gmeow:Agent qui enseigne ou un ensemble de preuves, mais affirmer un codomaine (ou un OWL unionOf) fermerait prématurément la surface ; il reste donc ouvert et est documenté en prose. La classe retirée gmeow:Source n’est délibérément pas le codomaine ; la provenance aboutit à gmeow:CreativeWork plus un rôle de source. NON fonctionnelle — un événement d’apprentissage peut puiser à plusieurs sources."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/learner|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An agent receiving instruction in a gmeow:Teaching relation. NON-functional: several learners may be taught together in one Teaching. Each learner's own acquisition is a gmeow:LearningEvent of variety gmeow:learningBeingTaught participating in this Teaching. Every learner must differ from the gmeow:teacher (gmeow:TeachingShape)."
+msgstr "Un agent recevant une instruction dans une relation gmeow:Teaching. NON fonctionnelle : plusieurs apprenants peuvent être instruits ensemble dans un même Teaching. L’acquisition propre de chaque apprenant est un gmeow:LearningEvent de variété gmeow:learningBeingTaught participant à ce Teaching. Chaque apprenant doit différer du gmeow:teacher (gmeow:TeachingShape)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/learningBeingTaught|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A learning event in which the agent learns through instruction from a teacher — the learner-side face of a gmeow:Teaching relator. The teacher and the taught subject are carried by the gmeow:Teaching the event participates in; gmeow:learnedFrom points at the teacher or the teaching material."
+msgstr "Un événement d’apprentissage dans lequel l’agent apprend par l’instruction d’un enseignant — la face côté apprenant d’un relateur gmeow:Teaching. L’enseignant et le sujet enseigné sont portés par le gmeow:Teaching auquel l’événement participe ; gmeow:learnedFrom pointe vers l’enseignant ou le matériel d’enseignement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/learningConceptFormation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A learning event in which the agent forms a new concept — acquiring a category, schema, or abstraction it did not previously hold. Bridges the forthcoming concepts slice: the concept formed is the gmeow:Concept that slice will define; until then the product rides gmeow:produces with an open range. The bridge is documented routing, not an axiom."
+msgstr "Un événement d’apprentissage dans lequel l’agent forme un nouveau concept — acquérant une catégorie, un schéma ou une abstraction qu’il ne détenait pas auparavant. Fait le pont avec la future tranche des concepts : le concept formé est le gmeow:Concept que cette tranche définira ; d’ici là, le produit passe par gmeow:produces avec un codomaine ouvert. Le pont est un acheminement documenté, non un axiome."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/learningConsolidation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A learning event that strengthens or stabilises already-acquired knowledge or skill — rehearsal, practice, or sleep-based memory consolidation — without introducing new content. It raises the durability or fluency of a knowledge state rather than its level, so gmeow:fromLevel and gmeow:toLevel may coincide while gmeow:produces re-affirms the state."
+msgstr "Un événement d’apprentissage qui renforce ou stabilise une connaissance ou une compétence déjà acquise — répétition, pratique ou consolidation mnésique liée au sommeil — sans introduire de contenu nouveau. Il élève la durabilité ou la fluidité d’un état de connaissance plutôt que son niveau, de sorte que gmeow:fromLevel et gmeow:toLevel peuvent coïncider tandis que gmeow:produces réaffirme l’état."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/learningSkillAcquisition|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A learning event that raises an agent's procedural competence — moving it up the expertise proficiency scale (e.g. a Dreyfus step from novice toward expert). The transition is recorded by gmeow:fromLevel / gmeow:toLevel and the raised state by gmeow:produces, typically an expertise gmeow:SkillProficiency."
+msgstr "Un événement d’apprentissage qui élève la compétence procédurale d’un agent — le faisant monter sur l’échelle de maîtrise de l’expertise (par exemple une étape de Dreyfus du novice vers l’expert). La transition est consignée par gmeow:fromLevel / gmeow:toLevel et l’état élevé par gmeow:produces, généralement une gmeow:SkillProficiency de l’expertise."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/learningTransfer|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A learning event in which knowledge or skill acquired in one domain is applied to a new domain — analogical transfer. Bridges the inference slice: the source-to-target structure-mapping that warrants the transfer is an inference gmeow:Analogy (Gentner), so a transfer event routes to that relator for its mapping. The bridge is documented routing, not an axiom."
+msgstr "Un événement d’apprentissage dans lequel une connaissance ou une compétence acquise dans un domaine est appliquée à un nouveau domaine — transfert analogique. Fait le pont avec la tranche inférence : la mise en correspondance structurelle de la source vers la cible qui justifie le transfert est une gmeow:Analogy d’inférence (Gentner), de sorte qu’un événement de transfert s’achemine vers ce relateur pour sa mise en correspondance. Le pont est un acheminement documenté, non un axiome."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/learningType|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Classifies a learning event by its variety — one or more of the gmeow:LearningEventType value vocabulary. NOT functional: a single event may carry several varieties at once (a transfer that also consolidates is both gmeow:learningTransfer and gmeow:learningConsolidation), so the property admits multiple values rather than forcing one. The learning analogue of gmeow:inferenceMode / gmeow:mentalProcessType."
+msgstr "Classe un événement d’apprentissage selon sa variété — une ou plusieurs valeurs du vocabulaire gmeow:LearningEventType. NON fonctionnelle : un même événement peut porter plusieurs variétés à la fois (un transfert qui consolide aussi est à la fois gmeow:learningTransfer et gmeow:learningConsolidation), la propriété admet donc plusieurs valeurs plutôt que d’en imposer une. L’analogue pour l’apprentissage de gmeow:inferenceMode / gmeow:mentalProcessType."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/learningUnlearning|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A learning event of revision — the agent retires or supersedes previously-held knowledge or skill as it learns. Unlearning is modelled as suppression of the prior state (cognition's gmeow:remembers withdrawn by gmeow:displayable false), never deletion (Principle 10); this individual names the revision event, not a new deletion construct."
+msgstr "Un événement d’apprentissage de révision — l’agent retire ou remplace une connaissance ou une compétence détenue auparavant à mesure qu’il apprend. Le désapprentissage est modélisé comme le masquage de l’état antérieur (le gmeow:remembers de la cognition retiré par gmeow:displayable false), jamais comme un effacement (Principe 10) ; cet individu nomme l’événement de révision, non une nouvelle construction d’effacement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/produces|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a learning event to the knowledge state it raised or settled — its product. The RANGE is left intentionally open: the product is typically a cognition gmeow:CognitiveState or gmeow:KnowledgeProficiency, an expertise gmeow:SkillProficiency, or (once the concepts slice lands) a gmeow:Concept, but asserting a range (or an OWL unionOf) would prematurely close the surface, so it stays open and is documented in prose. NOT functional — one event may settle several states. The occurrent / endurant bridge: the event PRODUCES the enduring state, keeping the gUFO split clean."
+msgstr "Relie un événement d’apprentissage à l’état de connaissance qu’il a élevé ou établi — son produit. Le CODOMAINE est volontairement laissé ouvert : le produit est généralement un gmeow:CognitiveState ou une gmeow:KnowledgeProficiency de la cognition, une gmeow:SkillProficiency de l’expertise ou (une fois la tranche des concepts intégrée) un gmeow:Concept, mais affirmer un codomaine (ou un OWL unionOf) fermerait prématurément la surface ; il reste donc ouvert et est documenté en prose. NON fonctionnelle — un événement peut établir plusieurs états. Le pont occurrent / endurant : l’événement PRODUIT l’état durable, ce qui garde nette la séparation gUFO."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/subjectTaught|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The content taught in a gmeow:Teaching relation — the topic, skill, or proposition instruction conveyed. The RANGE is left intentionally open: the subject is typically a concept (the gmeow:Concept the concepts slice will define), a gmeow:Skill (expertise), or a gmeow:Proposition, but asserting a range (or an OWL unionOf) would prematurely close the surface, so it stays open and is documented in prose. NOT functional — a lesson may cover several subjects."
+msgstr "Le contenu enseigné dans une relation gmeow:Teaching — le thème, la compétence ou la proposition que l’instruction a transmis. Le CODOMAINE est volontairement laissé ouvert : le sujet est généralement un concept (le gmeow:Concept que définira la tranche des concepts), une gmeow:Skill (expertise) ou une gmeow:Proposition, mais affirmer un codomaine (ou un OWL unionOf) fermerait prématurément la surface ; il reste donc ouvert et est documenté en prose. NON fonctionnelle — une leçon peut couvrir plusieurs sujets."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/teacher|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The agent providing instruction in a gmeow:Teaching relation. Functional: one teaching, one teacher; co-teaching is several gmeow:Teaching relators sharing a gmeow:subjectTaught and a gmeow:learner set. The teacher must differ from every gmeow:learner of the same Teaching (gmeow:TeachingShape)."
+msgstr "L’agent qui dispense l’instruction dans une relation gmeow:Teaching. Fonctionnelle : un enseignement, un enseignant ; le co-enseignement correspond à plusieurs relateurs gmeow:Teaching partageant un gmeow:subjectTaught et un ensemble de gmeow:learner. L’enseignant doit différer de chaque gmeow:learner du même Teaching (gmeow:TeachingShape)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/toLevel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The proficiency or knowledge level an agent reached AFTER a learning event — the end of the trajectory. The RANGE is left intentionally open, exactly as gmeow:fromLevel: a cognition gmeow:KnowledgeLevel or a kernel / expertise gmeow:ProficiencyLevel, documented in prose rather than asserted. NOT functional. For a consolidation event gmeow:toLevel may equal gmeow:fromLevel (the level is stabilised, not raised). A rise over time is a SEQUENCE of proficiency tenures (Principle 10), never the mutation of one relator."
+msgstr "Le niveau de maîtrise ou de connaissance qu’un agent a atteint APRÈS un événement d’apprentissage — la fin de la trajectoire. Le CODOMAINE est volontairement laissé ouvert, exactement comme gmeow:fromLevel : un gmeow:KnowledgeLevel de la cognition ou un gmeow:ProficiencyLevel du kernel ou de l’expertise, documenté en prose plutôt qu’affirmé. NON fonctionnelle. Pour un événement de consolidation, gmeow:toLevel peut être égal à gmeow:fromLevel (le niveau est stabilisé, non élevé). Une progression dans le temps est une SÉQUENCE de tenures de maîtrise (Principe 10), jamais la mutation d’un relateur unique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/learning|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Learning Module — learning as PROCESS: gmeow:LearningEvent, the occurrent that transitions an agent along the cognition knowledge spectrum or the expertise proficiency scale, together with the gmeow:LearningEventType value vocabulary for its varieties, the gmeow:Teaching relator, and the provenance / trajectory / product relations that tie an event to what it was learned from and the state it raised."
+msgstr "Le Module Apprentissage GMEOW — l’apprentissage comme PROCESSUS : gmeow:LearningEvent, l’occurrent qui fait progresser un agent le long du spectre de connaissance de la cognition ou de l’échelle de maîtrise de l’expertise, avec le vocabulaire de valeurs gmeow:LearningEventType pour ses variétés, le relateur gmeow:Teaching, et les relations de provenance, de trajectoire et de produit qui relient un événement à ce dont il a été appris et à l’état qu’il a élevé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TeachingSelfTeachConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A procedural integrity constraint: a gmeow:Teaching relation's gmeow:teacher and gmeow:learner must differ; a self-teaching relation is ill-formed."
+msgstr "Une contrainte d’intégrité procédurale : le gmeow:teacher et le gmeow:learner d’une relation gmeow:Teaching doivent différer ; une relation d’auto-enseignement est mal formée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SkillProficiencyScaleMatchConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:SkillProficiency's level scale matches its gmeow:skillProficiencyScale."
+msgstr "Une contrainte d’intégrité en monde clos : l’échelle du niveau d’une gmeow:SkillProficiency concorde avec son gmeow:skillProficiencyScale."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LearningEvent|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A gmeow:LearningEvent carries gmeow:mentalProcessType gmeow:processLearning (the value minted on the mentation spine) so it indexes uniformly on the agent's occurrent mental timeline, exactly as a gmeow:InferenceProcess carries gmeow:processReasoning — mentalProcessType is the uniform occurrent query handle (it mirrors gmeow:eventType), carried regardless of the class name. The variety rides gmeow:learningType (a gmeow:LearningEventType value); the agent rides the inherited gmeow:experiencer; the knowledge state it settles rides gmeow:produces. No redundant second occurrent marker is minted (Principle 4 — one canonical source): processLearning is the single canonical kind, gmeow:learningType the single canonical variety."
+msgstr "Un gmeow:LearningEvent porte gmeow:mentalProcessType gmeow:processLearning (la valeur créée sur la colonne de la mentation) afin d’être indexé uniformément sur la chronologie mentale occurrente de l’agent, exactement comme un gmeow:InferenceProcess porte gmeow:processReasoning — mentalProcessType est la poignée de requête occurrente uniforme (elle reflète gmeow:eventType), portée quel que soit le nom de la classe. La variété passe par gmeow:learningType (une valeur gmeow:LearningEventType) ; l’agent passe par le gmeow:experiencer hérité ; l’état de connaissance qu’il établit passe par gmeow:produces. Aucun second marqueur occurrent redondant n’est créé (Principe 4 — une source canonique unique) : processLearning est l’unique genre canonique, gmeow:learningType l’unique variété canonique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fromLevel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Trajectory, not mutation (Principle 10): gmeow:fromLevel / gmeow:toLevel record the endpoints of one learning event; the agent's standing over time is a sequence of cognition gmeow:KnowledgeProficiency / expertise gmeow:SkillProficiency tenures, each scoped by its own interval (the temporal gmeow:TimeScopedRelation idiom), the prior tenure kept with gmeow:displayable false rather than overwritten."
+msgstr "Trajectoire, non mutation (Principe 10) : gmeow:fromLevel / gmeow:toLevel consignent les extrémités d’un événement d’apprentissage ; la position de l’agent au fil du temps est une séquence de tenures cognition gmeow:KnowledgeProficiency / expertise gmeow:SkillProficiency, chacune délimitée par son propre intervalle (l’idiome temporel gmeow:TimeScopedRelation), la tenure antérieure étant conservée avec gmeow:displayable false plutôt qu’écrasée."
