@@ -20538,3 +20538,291 @@ msgstr "测度总质量值约束"
 msgctxt "https://blackcatinformatics.ca/math/PersistenceDeathNamedConstraint|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Persistence-lifetime named-death constraint"
 msgstr "持续寿命具名死亡约束"
+
+msgctxt "https://blackcatinformatics.ca/math/ExpressionRendering|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A reified record of realizing a mathematical expression as a notation form: the lang:Rendering whose lang:renderedContent is a math:MathematicalExpression, whose lang:renderingKind is lang:renderingNotation, whose lang:renderingConvention names a mathematical notation system (the LaTeX, MathML, or OpenMath convention that fixes how the expression AST becomes a surface), and whose lang:renderingPreservation carries a logic:PreservationKind judging the crossing. It grafts onto the general lang:Rendering theory rather than forking it — no math: display class ladder and no math: preservation enum are minted. A projection target reads renderedContent, renderingConvention, and renderingPreservation directly off this record to emit MathML or LaTeX, which attaches later without re-shaping this class; the convenience shortcut math:rendersAs points at the expression whose reified rendering this is."
+msgstr "将数学表达式实现为某种记法形式的具体化记录：即 lang:Rendering，其 lang:renderedContent 是一个 math:MathematicalExpression，其 lang:renderingKind 是 lang:renderingNotation，其 lang:renderingConvention 命名一种数学记法体系（LaTeX、MathML 或 OpenMath 约定，它们确定表达式 AST 如何成为表层），其 lang:renderingPreservation 承载一个对该跨越作出判定的 logic:PreservationKind。它嫁接到通用的 lang:Rendering 理论之上而不另起分支——不创设 math: 显示类阶梯，也不创设 math: 保留枚举。投影目标直接从该记录读取 renderedContent、renderingConvention 和 renderingPreservation 以输出 MathML 或 LaTeX，这在以后接入时无需重塑本类；便捷简写 math:rendersAs 指向以此记录为其具体化渲染的表达式。"
+
+msgctxt "https://blackcatinformatics.ca/math/rendersAs|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The convenience shortcut from a mathematical expression to the notation form it is rendered as. Domain math:MathematicalExpression, range lang:Form (stated in prose). The shortcut whose reified record is a math:ExpressionRendering: the rendering node carries the notation convention through lang:renderingConvention and the preservation judgment through lang:renderingPreservation, so math:rendersAs is a lossy read-off that names only the produced form, while the ExpressionRendering holds the full crossing."
+msgstr "从数学表达式到其所渲染成的记法形式的便捷简写。定义域 math:MathematicalExpression，值域 lang:Form（在文字中说明）。其具体化记录是 math:ExpressionRendering：渲染节点通过 lang:renderingConvention 承载记法约定，通过 lang:renderingPreservation 承载保留判定，因此 math:rendersAs 是只命名所产生形式的有损读出，而 ExpressionRendering 保存完整的跨越。"
+
+msgctxt "https://blackcatinformatics.ca/math/normalForm|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:MathematicalExpression to a declared normalized expression under an identified mathematical convention or procedure. Equality is never inferred from coincident strings: the normalized target is another AST, and any stronger semantic-equivalence claim remains attributable and preservation-judged. The plain edge stays a plain edge — its own strength, procedure, attribution, and preservation are never hung directly onto it; they are carried by the mediating math:NormalizationDeclaration that names this same source/target pair (an unattributed edge is math:UndeclaredNormalForm)."
+msgstr "将一个 math:MathematicalExpression 关联到在某种已确认的数学约定或过程下所声明的规范化表达式。相等绝不从偶然一致的字符串推断：规范化目标是另一棵 AST，任何更强的语义等价声称仍须可归属并经保留判定。这条简单边仍然只是简单边——其强度、过程、归属和保留绝不直接挂在它上面，而是由命名同一源/目标对的居间 math:NormalizationDeclaration 承载（未经归属的边属于 math:UndeclaredNormalForm）。"
+
+msgctxt "https://blackcatinformatics.ca/math/structuralKey|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The computed structural-identity digest of a math:MathematicalExpression: its α-equivalence class identity under structural (finest) normalization — same operator, same slot-indexed operands, same binding structure up to bound-variable renaming — computed over structural content alone, independent of rendering or notation. Domain math:MathematicalExpression, range xsd:string (stated in prose). Single-valued: an expression digests to exactly one structural key. A computed projection of the expression's own structure, never a divergent second source — exactly as math:dimensionVector is a computed projection of a dimension's structured exponent list, never an independent authored value. Two expressions with equal structural keys are structurally (α-)identical; math:FalseStructuralNormalizationClaim catches a math:structuralNormalization claim whose keys disagree or are absent."
+msgstr "math:MathematicalExpression 的计算所得结构同一性摘要：其在结构（最细）规范化下的 α 等价类标识——算子相同、按槽索引的操作数相同、绑定结构在约束变量改名意义下相同——仅依据结构内容计算，与渲染或记法无关。定义域 math:MathematicalExpression，值域 xsd:string（在文字中说明）。单值：一个表达式恰好摘要为一个结构键。它是表达式自身结构的计算投影，绝不是分歧的第二来源——正如 math:dimensionVector 是量纲的结构化指数列表的计算投影，绝不是独立撰写的值。结构键相等的两个表达式在结构上（α）同一；math:FalseStructuralNormalizationClaim 捕获结构键不一致或缺失的 math:structuralNormalization 声称。"
+
+msgctxt "https://blackcatinformatics.ca/math/alphaEquivalenceClass|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:MathematicalExpression to its math:AlphaEquivalenceClass — the content-addressed individual named directly by the SAME digest math:structuralKey carries as a literal. Domain math:MathematicalExpression, range math:AlphaEquivalenceClass (stated in prose). Single-valued, exactly as math:structuralKey is: an expression's α-equivalence class is a computed projection of its own recomputed digest, materialized by the math: expression-identity derivation, never an independently authored edge. That derivation ships its edges in the reasoned closure, so the node is present in gmeow.gts and in generated/logic/inferred-closure.rdf12.ttl rather than only inside a gate process. Two α-equivalent expressions' math:alphaEquivalenceClass edges resolve to the SAME individual by construction, giving any consumer a graph node to JOIN on where math:structuralKey alone offers only a literal to compare."
+msgstr "将一个 math:MathematicalExpression 关联到它的 math:AlphaEquivalenceClass——由内容寻址的个体，直接以 math:structuralKey 作为字面量所携带的同一个摘要命名。定义域 math:MathematicalExpression，值域 math:AlphaEquivalenceClass（在文字中说明）。与 math:structuralKey 一样是单值的：表达式的 α 等价类是其自身重新计算所得摘要的计算投影，由 math: 表达式同一性推导物化，绝不是独立撰写的边。该推导在推理闭包中输出其边，因此该节点出现在 gmeow.gts 和 generated/logic/inferred-closure.rdf12.ttl 之中，而不仅仅存在于某个门禁进程内部。两个 α 等价表达式的 math:alphaEquivalenceClass 边依构造解析到同一个个体，使任何使用方都有一个可供连接（JOIN）的图节点，而仅靠 math:structuralKey 只能提供一个供比较的字面量。"
+
+msgctxt "https://blackcatinformatics.ca/math/xsdByteValueSpace|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The value space of the xsd:byte datatype: the 256 integers from −128 to 127 inclusive. A finite math:Set whose exact size (math:quantityValue 256, finiteness math:cardinalityFinite) is the pigeonhole bound the native datatype value-space refutation subsolver counts against — a datatype property required to carry 257 distinct xsd:byte values cannot be satisfied (WebOnt I5.8, inconsistent). Authored here as the single source of truth; the reasoner's Rust lookup is a proven projection of it."
+msgstr "xsd:byte 数据类型的值空间：从 −128 到 127（含）的 256 个整数。一个有限的 math:Set，其精确大小（math:quantityValue 256，有限性 math:cardinalityFinite）是原生数据类型值空间反驳子求解器所依据计数的鸽巢界——要求携带 257 个互不相同 xsd:byte 值的数据类型属性不可满足（WebOnt I5.8，不一致）。在此撰写为唯一事实来源；推理器的 Rust 查表是它的一个经证明的投影。"
+
+msgctxt "https://blackcatinformatics.ca/math/StringOnlyMemberCondition|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure raised when a math:SetBuilderExpression names its math:memberCondition as an opaque literal instead of denoting a logic: formula. The intensional condition is the denotation seam; it must denote a formula, never a string."
+msgstr "当一个 math:SetBuilderExpression 将其 math:memberCondition 命名为不透明字面量而不是指称某个 logic: 公式时所引发的失败。内涵条件是指称接缝；它必须指称一个公式，绝不能是字符串。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnqualifiedComplement|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure raised when a math:Complement does not name its ambient space through math:ambientSpace or its complement-semantics through math:complementSemantics. A complement is relative to an ambient space under a declared notion of complement (set-theoretic, orthogonal, complex-linear, topological, or quotient); a complement missing either is ambiguous and ill-formed."
+msgstr "当一个 math:Complement 没有通过 math:ambientSpace 命名其环绕空间，或没有通过 math:complementSemantics 命名其补语义时所引发的失败。补是相对于某个环绕空间、在某种已声明的补概念（集合论的、正交的、复线性的、拓扑的或商的）之下而言的；缺少其中任一者的补是歧义且格式错误的。"
+
+msgctxt "https://blackcatinformatics.ca/math/AmbiguousSetExtent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure raised when a set is given both extensionally (math:hasElement) and intensionally (math:memberCondition) without a declared equality. A set is extensional or intensional, not silently both."
+msgstr "当一个集合同时以外延（math:hasElement）和内涵（math:memberCondition）给出而没有声明相等时所引发的失败。集合要么是外延的，要么是内涵的，而不是悄悄地两者兼具。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnframedFunction|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure raised when a math:Function does not declare both its math:domain and its math:codomain. A function without its frame is ill-formed."
+msgstr "当一个 math:Function 没有同时声明其 math:domain 和 math:codomain 时所引发的失败。缺少框架的函数是格式错误的。"
+
+msgctxt "https://blackcatinformatics.ca/math/formalizes|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A bridge annotation from a math: grounding term to the gmeow: domain concept it formalizes, so the domain term's documentation can surface the formalization without the domain slice ever asserting a math: triple. Subject a math: term, object a gmeow: term, both stated in prose; an annotation property, never a reasoned axiom, so it carries no DL or EL profile weight."
+msgstr "从 math: 基础词项到它所形式化的 gmeow: 领域概念的桥接注释，使领域词项的文档能够呈现该形式化，而领域切片无需断言任何 math: 三元组。主语是 math: 词项，宾语是 gmeow: 词项，二者均在文字中说明；它是注释属性，绝非推理公理，因此不带任何 DL 或 EL 概要的权重。"
+
+msgctxt "https://blackcatinformatics.ca/math/definingLaw|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The machine-readable backing edge relating a declared property concept to the logic:Formula defining law, or the loss-ledger boundary record (logic:expressivenessBoundary), that grounds it. The law-backing audit requires every concept carrying it to resolve to a real logic:Formula or a recorded boundary — never a bare type or a dangling reference. Its presence is the marker of a concept that must be grounded, so the invariant is open: a new grounded property joins it by carrying math:definingLaw, with no list to maintain. An annotation property (its subjects are classes and individuals, so it is DL-clean exactly like rdfs:seeAlso), never a reasoned axiom."
+msgstr "将已声明的属性概念关联到为其奠基的 logic:Formula 定义定律，或损失台账边界记录（logic:expressivenessBoundary）的机器可读支撑边。定律支撑审计要求每个携带它的概念都解析为真正的 logic:Formula 或已记录的边界——绝不是裸类型或悬空引用。它的出现标志着该概念必须被奠基，因此该不变式是开放的：新的有依据属性只需携带 math:definingLaw 即可加入，无需维护列表。它是注释属性（其主语是类和个体，因此与 rdfs:seeAlso 一样对 DL 无害），绝非推理公理。"
+
+msgctxt "https://blackcatinformatics.ca/math/rootCount|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The number of roots in a math:RootSystem — a validatable invariant of the system. Domain math:RootSystem, range a non-negative integer (stated in prose). E8 has 240 roots."
+msgstr "math:RootSystem 中根的个数——该系统的可验证不变量。定义域 math:RootSystem，值域为非负整数（在文字中说明）。E8 有 240 个根。"
+
+msgctxt "https://blackcatinformatics.ca/math/WrongE8WeylOrder|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure raised when a math:RootSystem carries the E8 fingerprint (240 roots in rank 8) yet declares a math:weylGroup whose math:groupOrder is not 696,729,600 — the true order of W(E8). The flagship's numbers are a validatable invariant, not decoration: a root system claiming to be E8 with a corrupted Weyl order is ill-formed, and the gate rejects it rather than trusting the value."
+msgstr "当一个 math:RootSystem 带有 E8 的特征（秩 8 中的 240 个根），却声明了一个 math:groupOrder 不等于 696,729,600（W(E8) 的真实阶）的 math:weylGroup 时所引发的失败。旗舰系统的数值是可验证的不变量，而非装饰：自称为 E8 而外尔群阶被破坏的根系是格式错误的，门禁会拒绝它，而不是信任该值。"
+
+msgctxt "https://blackcatinformatics.ca/math/EncryptionScheme|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A scheme mapping plaintexts to ciphertexts under a key, with encrypt and decrypt operations. The parent of math:HomomorphicEncryptionScheme; an ordinary scheme need not preserve any algebraic operation."
+msgstr "在密钥下将明文映射到密文的方案，带有加密和解密运算。它是 math:HomomorphicEncryptionScheme 的父类；普通方案不必保持任何代数运算。"
+
+msgctxt "https://blackcatinformatics.ca/math/HomomorphicEncryptionScheme|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An encryption scheme that is (partially or fully) a math:RingHomomorphism — computation on ciphertexts corresponds to computation on plaintexts. It names the operation it is math:homomorphicOver, its math:securityAssumption (a math:LatticeHardnessAssumption), and its math:noiseModel; its math:preservationLaw is Dec(E(a) ⊗ E(b)) = a ⊕ b as a logic: formula; and its encrypt/evaluate/decrypt steps are gmeow:Activity processes. Both a math:EncryptionScheme and a math:RingHomomorphism — the same map+law object as det and the Weyl action."
+msgstr "（部分或完全）是一个 math:RingHomomorphism 的加密方案——对密文的计算对应于对明文的计算。它命名其 math:homomorphicOver 所针对的运算、其 math:securityAssumption（一个 math:LatticeHardnessAssumption）及其 math:noiseModel；其 math:preservationLaw 以 logic: 公式表示为 Dec(E(a) ⊗ E(b)) = a ⊕ b；其加密、求值和解密步骤是 gmeow:Activity 过程。它既是 math:EncryptionScheme 又是 math:RingHomomorphism——与 det 和外尔作用相同的映射加定律对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/LatticeHardnessAssumption|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A computational-hardness assumption over lattices on which a scheme's security rests — Learning With Errors (LWE) or its ring variant (RLWE). Its instances are math:learningWithErrors and math:ringLearningWithErrors. A homomorphic-encryption scheme names one through math:securityAssumption."
+msgstr "方案的安全性所依赖的格上计算困难性假设——带误差学习（Learning With Errors，LWE）或其环上变体（RLWE）。其实例是 math:learningWithErrors 和 math:ringLearningWithErrors。同态加密方案通过 math:securityAssumption 命名其中之一。"
+
+msgctxt "https://blackcatinformatics.ca/math/learningWithErrors|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The Learning With Errors problem: recovering a secret from noisy linear equations mod q, conjectured hard even for quantum computers. The hardness assumption of many lattice-based schemes."
+msgstr "带误差学习（Learning With Errors）问题：从模 q 的带噪线性方程中恢复秘密，据推测即便对量子计算机也是困难的。许多基于格的方案的困难性假设。"
+
+msgctxt "https://blackcatinformatics.ca/math/ringLearningWithErrors|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The ring variant of Learning With Errors, over a math:PolynomialRing — more efficient and the basis of most practical homomorphic-encryption schemes."
+msgstr "带误差学习的环上变体，定义在 math:PolynomialRing 上——效率更高，是大多数实用同态加密方案的基础。"
+
+msgctxt "https://blackcatinformatics.ca/math/homomorphicOver|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the ring operation a homomorphic-encryption scheme carries from plaintext to ciphertext — the operation the homomorphic property holds for. Domain math:HomomorphicEncryptionScheme, range math:Operation (stated in prose). A refinement of math:preservedOperation: being homomorphic over an operation is preserving it."
+msgstr "命名同态加密方案从明文带到密文的环运算——同态性质对其成立的运算。定义域 math:HomomorphicEncryptionScheme，值域 math:Operation（在文字中说明）。它是 math:preservedOperation 的细化：对某运算同态即保持该运算。"
+
+msgctxt "https://blackcatinformatics.ca/math/securityAssumption|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the hardness assumption a scheme's security rests on. Domain math:EncryptionScheme, range math:LatticeHardnessAssumption (stated in prose). A homomorphic-encryption scheme without a stated hardness assumption is ill-formed."
+msgstr "命名方案的安全性所依赖的困难性假设。定义域 math:EncryptionScheme，值域 math:LatticeHardnessAssumption（在文字中说明）。没有所述困难性假设的同态加密方案是格式错误的。"
+
+msgctxt "https://blackcatinformatics.ca/math/noiseModel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the noise-growth model of a lattice-based scheme — noise accumulates with each homomorphic operation and must stay below a decryption threshold. Domain math:HomomorphicEncryptionScheme, range a noise-model object (stated in prose). A homomorphic scheme without a noise model is ill-formed."
+msgstr "命名基于格的方案的噪声增长模型——噪声随每次同态运算累积，且必须保持在解密阈值之下。定义域 math:HomomorphicEncryptionScheme，值域为噪声模型对象（在文字中说明）。没有噪声模型的同态方案是格式错误的。"
+
+msgctxt "https://blackcatinformatics.ca/math/encryptOperation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an encryption scheme to its encryption process — a gmeow:Activity mapping plaintext to ciphertext. Domain math:EncryptionScheme, range gmeow:Activity (stated in prose). The process, not the result or the claim."
+msgstr "将加密方案关联到其加密过程——将明文映射为密文的 gmeow:Activity。定义域 math:EncryptionScheme，值域 gmeow:Activity（在文字中说明）。它是过程，而不是结果或声称。"
+
+msgctxt "https://blackcatinformatics.ca/math/evaluateOperation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a homomorphic-encryption scheme to its homomorphic-evaluation process — a gmeow:Activity computing on ciphertexts. Domain math:HomomorphicEncryptionScheme, range gmeow:Activity (stated in prose)."
+msgstr "将同态加密方案关联到其同态求值过程——对密文进行计算的 gmeow:Activity。定义域 math:HomomorphicEncryptionScheme，值域 gmeow:Activity（在文字中说明）。"
+
+msgctxt "https://blackcatinformatics.ca/math/decryptOperation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an encryption scheme to its decryption process — a gmeow:Activity mapping ciphertext back to plaintext. Domain math:EncryptionScheme, range gmeow:Activity (stated in prose)."
+msgstr "将加密方案关联到其解密过程——将密文映射回明文的 gmeow:Activity。定义域 math:EncryptionScheme，值域 gmeow:Activity（在文字中说明）。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedEncryptionScheme|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure raised when a math:HomomorphicEncryptionScheme does not declare the operation it is math:homomorphicOver, its math:securityAssumption, and its math:noiseModel. These are what make the homomorphic claim meaningful and its security stateable; a scheme asserted without them is ill-formed."
+msgstr "当一个 math:HomomorphicEncryptionScheme 没有声明其 math:homomorphicOver 所针对的运算、其 math:securityAssumption 和其 math:noiseModel 时所引发的失败。正是它们使同态声称有意义并使其安全性可陈述；缺少它们而被断言的方案是格式错误的。"
+
+msgctxt "https://blackcatinformatics.ca/math/forceDimension|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The dimension of force, M·L·T⁻² — the coherent SI derived quantity realized by the newton (kg·m·s⁻²). A math:DerivedDimension whose structured exponent cells are mass¹, length¹, time⁻²; it is exactly dim(mass) + dim(acceleration) in the ℚ-vector space of dimensions (Newton's second law). The canonical subject its external unit provenance aligns to (QUDT, Wikidata, ISO 80000 in the math mappings)."
+msgstr "力的量纲 M·L·T⁻²——由牛顿（kg·m·s⁻²）实现的 SI 一致导出量。一个 math:DerivedDimension，其结构化指数单元为质量¹、长度¹、时间⁻²；它恰好等于 ℚ 向量空间中量纲的 dim(质量) + dim(加速度)（牛顿第二定律）。其外部单位来源（math 映射中的 QUDT、Wikidata、ISO 80000）所对齐的规范主体。"
+
+msgctxt "https://blackcatinformatics.ca/math/forceMassExponent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The mass cell of the force dimension's exponent vector: math:massDimension raised to the exact-rational power 1/1. One of the three math:baseDimensionExponent cells of math:forceDimension (M¹L¹T⁻²)."
+msgstr "力的量纲指数向量的质量单元：math:massDimension 的精确有理幂 1/1。math:forceDimension 的三个 math:baseDimensionExponent 单元之一（M¹L¹T⁻²）。"
+
+msgctxt "https://blackcatinformatics.ca/math/forceLengthExponent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The length cell of the force dimension's exponent vector: math:lengthDimension raised to the exact-rational power 1/1. One of the three math:baseDimensionExponent cells of math:forceDimension (M¹L¹T⁻²)."
+msgstr "力的量纲指数向量的长度单元：math:lengthDimension 的精确有理幂 1/1。math:forceDimension 的三个 math:baseDimensionExponent 单元之一（M¹L¹T⁻²）。"
+
+msgctxt "https://blackcatinformatics.ca/math/forceTimeExponent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The time cell of the force dimension's exponent vector: math:timeDimension raised to the exact-rational power −2/1 (the inverse-square-time of Newton's second law). One of the three math:baseDimensionExponent cells of math:forceDimension (M¹L¹T⁻²)."
+msgstr "力的量纲指数向量的时间单元：math:timeDimension 的精确有理幂 −2/1（牛顿第二定律中时间平方的倒数）。math:forceDimension 的三个 math:baseDimensionExponent 单元之一（M¹L¹T⁻²）。"
+
+msgctxt "https://blackcatinformatics.ca/math/homogeneousOperandRel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The HiLog reflection of math:homogeneousOperand as a binary relation individual, so the homogeneity law can predicate over it inside a logic:Formula atom. It reflects the existing property (rdfs:seeAlso), keeping the object level first-order rather than minting a second relation."
+msgstr "math:homogeneousOperand 作为二元关系个体的 HiLog 反射，使齐次性定律能在 logic:Formula 原子内对它作谓述。它反射已有属性（rdfs:seeAlso），使对象层保持一阶，而不创设第二个关系。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasDimensionRel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The HiLog reflection of math:hasDimension as a binary relation individual, so a law can predicate 'x carries dimension d' inside a logic:Formula atom. Reflects the existing property (rdfs:seeAlso), minting no second relation."
+msgstr "math:hasDimension 作为二元关系个体的 HiLog 反射，使定律能在 logic:Formula 原子内谓述“x 具有量纲 d”。它反射已有属性（rdfs:seeAlso），不创设第二个关系。"
+
+msgctxt "https://blackcatinformatics.ca/math/integrandRel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The HiLog reflection of math:integrand as a binary relation individual, so the integral-composition law can predicate over it inside a logic:Formula atom. Reflects the existing property (rdfs:seeAlso)."
+msgstr "math:integrand 作为二元关系个体的 HiLog 反射，使积分合成定律能在 logic:Formula 原子内对它作谓述。它反射已有属性（rdfs:seeAlso）。"
+
+msgctxt "https://blackcatinformatics.ca/math/withRespectToRel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The HiLog reflection of math:withRespectTo as a binary relation individual, so the integral-composition law can predicate over it inside a logic:Formula atom. Reflects the existing property (rdfs:seeAlso)."
+msgstr "math:withRespectTo 作为二元关系个体的 HiLog 反射，使积分合成定律能在 logic:Formula 原子内对它作谓述。它反射已有属性（rdfs:seeAlso）。"
+
+msgctxt "https://blackcatinformatics.ca/math/dimensionEqualityRel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The dimension-level equality relation the homogeneity law concludes: dimEqual(d1,d2) holds exactly when d1 and d2 have identical exact-rational exponent vectors over the seven SI base dimensions — the derived commensurability the native validator computes by exact rational arithmetic. It is the dimension-carrier of the same equivalence math:commensurableWith carries at the quantity level (rdfs:seeAlso); a HiLog reflection individual, not a first-class asserted property (the equality is derived, never authored)."
+msgstr "齐次性定律所得出的量纲层面相等关系：dimEqual(d1,d2) 恰在 d1 与 d2 在七个 SI 基本量纲上具有相同的精确有理指数向量时成立——即原生验证器通过精确有理算术计算的导出可公度性。它是 math:commensurableWith 在量层面所承载的同一等价关系在量纲层面的载体（rdfs:seeAlso）；它是 HiLog 反射个体，而不是一等断言属性（相等是导出的，绝非撰写的）。"
+
+msgctxt "https://blackcatinformatics.ca/math/dimensionProductRel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The dimension-product relation the integral-composition law concludes: dimProduct(dA,dB,dC) holds exactly when dC's exact-rational exponent vector is the vector sum of dA's and dB's — a product of dimensions adds exponent vectors in the ℚ-vector space of dimensions. A HiLog reflection individual over which the law predicates 'result = integrand ⊕ measure'; the native validator discharges it by exact rational vector addition."
+msgstr "积分合成定律所得出的量纲乘积关系：dimProduct(dA,dB,dC) 恰在 dC 的精确有理指数向量等于 dA 与 dB 的指数向量之和时成立——量纲的乘积在量纲的 ℚ 向量空间中使指数向量相加。它是 HiLog 反射个体，定律在其上谓述“结果 = 被积函数 ⊕ 测度”；原生验证器通过精确有理向量加法对其予以消解。"
+
+msgctxt "https://blackcatinformatics.ca/math/dimensionalHomogeneityLaw|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The homogeneity invariant of a math:DimensionalExpression as a universally-quantified first-order logic:Formula: for any two math:homogeneousOperand operands of the same expression, their carried dimensions have equal ℚ⁷ exponent vectors (dimEqual). math: expresses the law; logic: owns reasoning over it; the native validator is its exact executable lowering (math:dimensionalHomogeneityLowering)."
+msgstr "math:DimensionalExpression 的齐次性不变式，表示为全称量化的一阶 logic:Formula：对同一表达式的任意两个 math:homogeneousOperand 操作数，它们所携带的量纲具有相等的 ℚ⁷ 指数向量（dimEqual）。math: 表达该定律；logic: 拥有对它的推理；原生验证器是其精确的可执行降级（math:dimensionalHomogeneityLowering）。"
+
+msgctxt "https://blackcatinformatics.ca/math/integralDimensionCompositionLaw|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The dimensional-composition invariant of a math:Integral as a universally-quantified first-order logic:Formula: for an integral with integrand f (math:integrand) and measure μ (math:withRespectTo), the integral's declared result dimension equals f's dimension composed with μ's (dimProduct — exponent-vector addition in the ℚ-vector space). math: expresses the law; logic: owns reasoning over it; the native validator is its exact executable lowering (math:dimensionalHomogeneityLowering)."
+msgstr "math:Integral 的量纲合成不变式，表示为全称量化的一阶 logic:Formula：对被积函数为 f（math:integrand）、测度为 μ（math:withRespectTo）的积分，该积分所声明的结果量纲等于 f 的量纲与 μ 的量纲的合成（dimProduct——ℚ 向量空间中指数向量相加）。math: 表达该定律；logic: 拥有对它的推理；原生验证器是其精确的可执行降级（math:dimensionalHomogeneityLowering）。"
+
+msgctxt "https://blackcatinformatics.ca/math/dimensionalHomogeneityLowering|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The declaration that the native measure-and-dimension gate — the reasoned-graph check that computes each dimension's exact-rational ℚ⁷ exponent vector — is the executable lowering of math:dimensionalHomogeneityLaw and math:integralDimensionCompositionLaw. It runs at reasoning speed over the frozen reasoned graph, in the same native reason + reasoned-graph verify closure as the typed-formalization-governance obligation checks, and decides the laws' dimEqual and dimProduct conclusions by exact rational arithmetic over the exponent vectors — never rounding, never reading a divergent asserted label — so it neither misses a genuine inhomogeneity nor reports a spurious one: it yields exactly the answers the canonical laws entail. Hence logic:preservationKind logic:ExactPreservation, reusing the existing loss-ledger polarity vocabulary (Principle 17, no near-synonym minted). It also decides math:dimensionVector string drift and the positive-definiteness of every math:GramMatrix used as a metric form through the same exact-rational engine; a homogeneity/composition violation raises math:DimensionalInhomogeneity, a drifted or ill-formed dimension raises math:MalformedDimension, and a non-positive-definite metric form raises math:NonPositiveDefiniteNorm. The laws are the source, the reasoned gate the enforcement, and this record their preservation judgment in the loss ledger."
+msgstr "声明原生测度与量纲门禁——计算每个量纲的精确有理 ℚ⁷ 指数向量的推理图检查——是 math:dimensionalHomogeneityLaw 和 math:integralDimensionCompositionLaw 的可执行降级。它在冻结的推理图上以推理速度运行，处于与类型化形式化治理义务检查相同的原生推理加推理图验证闭包之中，并通过对指数向量的精确有理算术判定定律的 dimEqual 与 dimProduct 结论——从不舍入，也从不读取分歧的断言标签——因此既不漏报真正的不齐次，也不误报虚假的不齐次：它给出的恰是规范定律所蕴涵的答案。故为 logic:preservationKind logic:ExactPreservation，复用既有的损失台账极性词汇（原则 17，不创设近义词）。它还通过同一精确有理引擎判定 math:dimensionVector 字符串漂移以及每个用作度量形式的 math:GramMatrix 的正定性；齐次性或合成违例引发 math:DimensionalInhomogeneity，漂移或格式错误的量纲引发 math:MalformedDimension，非正定的度量形式引发 math:NonPositiveDefiniteNorm。定律是来源，推理门禁是执行，本记录是它们在损失台账中的保留判定。"
+
+msgctxt "https://blackcatinformatics.ca/math/DimensionalHomogeneityConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The closed-world integrity constraint binding math:dimensionalHomogeneityLaw to the native measure-and-dimension reasoned-graph gate: any two math:homogeneousOperand operands of one math:DimensionalExpression must carry dimensions with equal ℚ⁷ exponent vectors (dimEqual). The exact-rational decision exceeds the flat-triple SHACL fragment, so the reasoned gate is the sole enforcement; a violation raises math:DimensionalInhomogeneity."
+msgstr "将 math:dimensionalHomogeneityLaw 绑定到原生测度与量纲推理图门禁的封闭世界完整性约束：同一 math:DimensionalExpression 的任意两个 math:homogeneousOperand 操作数所携带的量纲必须具有相等的 ℚ⁷ 指数向量（dimEqual）。精确有理判定超出了平坦三元组 SHACL 片段，因此推理门禁是唯一的执行手段；违例引发 math:DimensionalInhomogeneity。"
+
+msgctxt "https://blackcatinformatics.ca/math/IntegralDimensionCompositionConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The closed-world integrity constraint binding math:integralDimensionCompositionLaw to the native measure-and-dimension reasoned-graph gate: a math:Integral's declared result dimension must equal its integrand's dimension composed (⊕, exponent-vector addition) with its measure's (dimProduct). The exact-rational decision exceeds the flat-triple SHACL fragment, so the reasoned gate is the sole enforcement; a violation raises math:DimensionalInhomogeneity."
+msgstr "将 math:integralDimensionCompositionLaw 绑定到原生测度与量纲推理图门禁的封闭世界完整性约束：math:Integral 所声明的结果量纲必须等于其被积函数的量纲与其测度的量纲的合成（⊕，指数向量相加；dimProduct）。精确有理判定超出了平坦三元组 SHACL 片段，因此推理门禁是唯一的执行手段；违例引发 math:DimensionalInhomogeneity。"
+
+msgctxt "https://blackcatinformatics.ca/math/HomogeneousOperandDimensionedConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The closed-world integrity constraint requiring every math:homogeneousOperand of any math:DimensionalExpression to itself carry a math:hasDimension — a math:homogeneousOperand target need not be a math:Quantity (it may be a math:MeasurableFunction or another dimensioned expression), so the math:Quantity-scoped math:hasDimension min-1 restriction alone does not reach it. A violation raises math:UndimensionedQuantity."
+msgstr "要求任意 math:DimensionalExpression 的每个 math:homogeneousOperand 自身携带 math:hasDimension 的封闭世界完整性约束——math:homogeneousOperand 的目标不必是 math:Quantity（它可以是 math:MeasurableFunction 或另一个带量纲的表达式），因此仅限于 math:Quantity 的 math:hasDimension 最小 1 限制并不能覆盖它。违例引发 math:UndimensionedQuantity。"
+
+msgctxt "https://blackcatinformatics.ca/math/homogeneousOperandDimensionedLaw|http://www.w3.org/2004/02/skos/core#definition"
+msgid "∀o,E: homogeneousOperand(E,o) → ∃d. hasDimension(o,d) — every homogeneous operand of any dimensional expression itself carries at least one dimension."
+msgstr "∀o,E: homogeneousOperand(E,o) → ∃d. hasDimension(o,d)——任意量纲表达式的每个同量纲操作数自身至少携带一个量纲。"
+
+msgctxt "https://blackcatinformatics.ca/math/IntegrandDimensionedConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The closed-world integrity constraint requiring the math:integrand of a DIMENSIONAL math:Integral — one that declares a result math:hasDimension, and is therefore subject to the dimensional-composition law dim(result) = dim(integrand) ⊕ dim(measure) — to itself carry a math:hasDimension. An integrand is a math:MeasurableFunction, never a math:Quantity, so the math:Quantity-scoped math:hasDimension min-1 restriction alone does not reach it. A purely framed math:Integral that declares no result dimension carries no dimensional obligation, so its integrand need not be dimensioned. A violation raises math:UndimensionedQuantity."
+msgstr "要求量纲 math:Integral（即声明了结果 math:hasDimension 因而受量纲合成定律 dim(结果) = dim(被积函数) ⊕ dim(测度) 约束的积分）的 math:integrand 自身携带 math:hasDimension 的封闭世界完整性约束。被积函数是 math:MeasurableFunction，绝不是 math:Quantity，因此仅限于 math:Quantity 的 math:hasDimension 最小 1 限制并不能覆盖它。仅设定框架而未声明结果量纲的 math:Integral 不带量纲义务，因此其被积函数无需带量纲。违例引发 math:UndimensionedQuantity。"
+
+msgctxt "https://blackcatinformatics.ca/math/integrandDimensionedLaw|http://www.w3.org/2004/02/skos/core#definition"
+msgid "∀f,I,dR: integrand(I,f) ∧ hasDimension(I,dR) → ∃d. hasDimension(f,d) — the integrand of any integral that declares a result dimension itself carries at least one dimension. A framed integral with no declared result dimension is unconstrained."
+msgstr "∀f,I,dR: integrand(I,f) ∧ hasDimension(I,dR) → ∃d. hasDimension(f,d)——任何声明了结果量纲的积分的被积函数自身至少携带一个量纲。未声明结果量纲的带框架积分不受约束。"
+
+msgctxt "https://blackcatinformatics.ca/math/WithRespectToDimensionedConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The closed-world integrity constraint requiring the math:withRespectTo measure of a DIMENSIONAL math:Integral — one that declares a result math:hasDimension, and is therefore subject to the dimensional-composition law dim(result) = dim(integrand) ⊕ dim(measure) — to itself carry a math:hasDimension. A measure is a math:Measure, never a math:Quantity, so the math:Quantity-scoped math:hasDimension min-1 restriction alone does not reach it. A purely framed math:Integral that declares no result dimension carries no dimensional obligation, so its measure need not be dimensioned. A violation raises math:UndimensionedQuantity."
+msgstr "要求量纲 math:Integral（即声明了结果 math:hasDimension 因而受量纲合成定律 dim(结果) = dim(被积函数) ⊕ dim(测度) 约束的积分）的 math:withRespectTo 测度自身携带 math:hasDimension 的封闭世界完整性约束。测度是 math:Measure，绝不是 math:Quantity，因此仅限于 math:Quantity 的 math:hasDimension 最小 1 限制并不能覆盖它。仅设定框架而未声明结果量纲的 math:Integral 不带量纲义务，因此其测度无需带量纲。违例引发 math:UndimensionedQuantity。"
+
+msgctxt "https://blackcatinformatics.ca/math/withRespectToDimensionedLaw|http://www.w3.org/2004/02/skos/core#definition"
+msgid "∀mu,I,dR: withRespectTo(I,mu) ∧ hasDimension(I,dR) → ∃d. hasDimension(mu,d) — the measure of any integral that declares a result dimension itself carries at least one dimension. A framed integral with no declared result dimension is unconstrained."
+msgstr "∀mu,I,dR: withRespectTo(I,mu) ∧ hasDimension(I,dR) → ∃d. hasDimension(mu,d)——任何声明了结果量纲的积分的测度自身至少携带一个量纲。未声明结果量纲的带框架积分不受约束。"
+
+msgctxt "https://blackcatinformatics.ca/math/DenotationKind|http://www.w3.org/2004/02/skos/core#definition"
+msgid "What a math:MathematicalExpression denotes when it crosses into reasoning: one of math:denotesObject (a mathematical object/value → a logic: term), math:denotesProposition (a proposition → a logic: formula), math:denotesType (a type/sort → a logic: type), math:denotesOperator (a function/relation/operator → a logic: predicate or function symbol), or math:denotesProof (a proof-term → a logic: proof object). The AST is not a second logic: an expression declares its denotation kind and its lowering so the mathematical surface and the reasoning surface compose instead of duplicating."
+msgstr "数学表达式 math:MathematicalExpression 在进入推理时所指称的内容：math:denotesObject（数学对象或值 → logic: 项）、math:denotesProposition（命题 → logic: 公式）、math:denotesType（类型或排序 → logic: 类型）、math:denotesOperator（函数、关系或算子 → logic: 谓词或函数符号）或 math:denotesProof（证明项 → logic: 证明对象）之一。AST 不是第二套逻辑：表达式声明其指称类别及其降级，使数学表层与推理表层相互组合而不是重复。"
+
+msgctxt "https://blackcatinformatics.ca/math/denotesObject|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The denotation kind of an expression standing for a mathematical object or value — a number, a limit, a definite integral, a tensor. It lowers to a logic: term through math:compilesToLogicTerm. The default kind of a computed value expression."
+msgstr "代表数学对象或值——数、极限、定积分、张量——的表达式的指称类别。它通过 math:compilesToLogicTerm 降级为 logic: 项。计算值表达式的默认类别。"
+
+msgctxt "https://blackcatinformatics.ca/math/denotesProposition|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The denotation kind of a truth-valued expression — an equation, an inequality, a convergence claim ∀ε∃δ. It lowers to a logic: formula through math:compilesToLogicFormula. A truth-valued expression does not become a logic: assertion until this kind and its lowering preservation are declared; silent promotion is forbidden (math:UndeclaredLogicLowering)."
+msgstr "代表具有真值的表达式——方程、不等式、收敛声称 ∀ε∃δ——的指称类别。它通过 math:compilesToLogicFormula 降级为 logic: 公式。在声明该类别及其降级保留之前，具有真值的表达式不会成为 logic: 断言；禁止静默提升（math:UndeclaredLogicLowering）。"
+
+msgctxt "https://blackcatinformatics.ca/math/denotesType|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The denotation kind of an expression standing for a type, class, or sort — a function space, a manifold's structure kind. It lowers to a logic: type through math:compilesToLogicType."
+msgstr "代表类型、类或排序——函数空间、流形的结构种类——的表达式的指称类别。它通过 math:compilesToLogicType 降级为 logic: 类型。"
+
+msgctxt "https://blackcatinformatics.ca/math/denotesOperator|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The denotation kind of an expression standing for a function, relation, or operator — the differentiation operator, a continuous map. It lowers to a logic: predicate or function symbol."
+msgstr "代表函数、关系或算子——微分算子、连续映射——的表达式的指称类别。它降级为 logic: 谓词或函数符号。"
+
+msgctxt "https://blackcatinformatics.ca/math/denotesProof|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The denotation kind of an expression standing for a proof or proof-term. It lowers to a logic: proof object. The rarest kind, used where a proof term is carried as structured content rather than as prose."
+msgstr "代表证明或证明项的表达式的指称类别。它降级为 logic: 证明对象。最罕见的类别，用于证明项以结构化内容而非文字承载之处。"
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedArgumentSlot|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure raised when a math:ArgumentSlot does not carry exactly one math:slotIndex and exactly one math:slotExpression. Operand order is carried by unique indexed slots; a slot missing its index or expression is ill-formed. Distinct from math:DuplicateArgumentSlotIndex (two slots sharing one index) and math:NonContiguousArgumentSlots (a gap in the index sequence), which are each their own failure class."
+msgstr "当一个 math:ArgumentSlot 没有恰好携带一个 math:slotIndex 和恰好一个 math:slotExpression 时所引发的失败。操作数顺序由唯一的带索引槽承载；缺少索引或表达式的槽是格式错误的。有别于 math:DuplicateArgumentSlotIndex（两个槽共用一个索引）和 math:NonContiguousArgumentSlots（索引序列中有缺口），它们各自是独立的失败类。"
+
+msgctxt "https://blackcatinformatics.ca/math/DuplicateArgumentSlotIndex|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure raised when two math:argumentSlot cells of one parent share the same math:slotIndex. Operand order is carried by unique indexed slots; a duplicated index makes that order ambiguous."
+msgstr "当同一父节点的两个 math:argumentSlot 单元共用同一个 math:slotIndex 时所引发的失败。操作数顺序由唯一的带索引槽承载；重复的索引使该顺序产生歧义。"
+
+msgctxt "https://blackcatinformatics.ca/math/NonContiguousArgumentSlots|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure raised when the math:argumentSlot indexes of a mathematical expression are not the strict zero-based contiguous sequence 0..n−1. Together with non-negativity and sibling-index uniqueness, the predecessor rule rejects leading gaps and interior gaps while preserving explicit operand order."
+msgstr "当数学表达式的 math:argumentSlot 索引不是从零开始的严格连续序列 0..n−1 时所引发的失败。结合非负性和同级索引唯一性，前驱规则拒绝开头缺口和内部缺口，同时保留显式的操作数顺序。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnresolvedSymbolReference|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure raised when a math:SymbolReference expression resolves to no math:MathematicalSymbol, resolves to more than one symbol, or points outside that class. A reference occurrence has exactly one local symbol identity; glyph and external-identifier ambiguity is represented on that symbol rather than by leaving the AST leaf unresolved."
+msgstr "当一个 math:SymbolReference 表达式解析不到任何 math:MathematicalSymbol、解析到多于一个符号，或指向该类之外时所引发的失败。一次引用出现恰有一个局部符号同一性；字素和外部标识符的歧义表示在该符号上，而不是让 AST 叶节点处于未解析状态。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnscopedVariableOccurrence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure raised when a math:VariableOccurrence neither resolves to a math:VariableDeclaration through math:declaredVariable nor is marked free through a math:FreeVariableDeclaration. There is no implicit free variable; an occurrence that binds to nothing is ill-formed."
+msgstr "当一个 math:VariableOccurrence 既没有通过 math:declaredVariable 解析到某个 math:VariableDeclaration，也没有通过 math:FreeVariableDeclaration 标记为自由时所引发的失败。不存在隐式自由变量；不绑定到任何东西的出现是格式错误的。"
+
+msgctxt "https://blackcatinformatics.ca/math/UntypedFreeVariable|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure raised when a math:FreeVariableDeclaration does not declare, through math:variableDomain, the math:Set it ranges over. A free variable is the explicit marker that an occurrence is not bound by a binder; without a declared domain it names no type/domain context and is ill-formed."
+msgstr "当一个 math:FreeVariableDeclaration 没有通过 math:variableDomain 声明其取值所在的 math:Set 时所引发的失败。自由变量是某次出现未被约束符绑定的显式标记；没有已声明的定义域，它就不命名任何类型或定义域上下文，是格式错误的。"
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedBindingExpression|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure raised when a math:BindingExpression does not name the math:VariableDeclaration it binds through math:boundVariable, or does not name its body through math:argumentSlot. A binder binds a variable over a body; a binder missing either is ill-formed."
+msgstr "当一个 math:BindingExpression 没有通过 math:boundVariable 命名其所绑定的 math:VariableDeclaration，或没有通过 math:argumentSlot 命名其主体时所引发的失败。约束符在主体上绑定变量；缺少其中任一者的约束符是格式错误的。"
+
+msgctxt "https://blackcatinformatics.ca/math/CyclicExpressionGraph|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure raised when the math:argumentSlot / math:slotExpression graph of an application or binding expression loops back to a node already being lowered. A mathematical expression AST is a tree grounded in leaves, never a graph with a cycle through its own operand/body positions; a cycle makes the expression's structure — and therefore its structural identity — undecidable by any finite walk. Decided by the native math: expression lowering's own cycle guard (a graph-traversal computation over the authored math:argumentSlot/math:slotExpression edges), never a flat relational join the SHACL/Datalog fragment can express."
+msgstr "当应用表达式或绑定表达式的 math:argumentSlot / math:slotExpression 图回到某个正在被降级的节点时所引发的失败。数学表达式 AST 是以叶节点为根基的树，绝不是在其自身操作数或主体位置上存在环的图；环使表达式的结构——进而其结构同一性——无法由任何有限遍历判定。由 math: 表达式原生降级自身的环防护判定（对所撰写的 math:argumentSlot/math:slotExpression 边进行的图遍历计算），绝不是 SHACL/Datalog 片段所能表达的平坦关系连接。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExpressionDepthExceeded|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure raised when lowering an application or binding expression recurses past the native lowering's maximum supported expression-graph depth. A generous but finite recursion bound turns a pathologically deep (or, absent the sibling cycle guard, cyclic) authoring into a typed, catchable rejection rather than an unbounded stack dive. Decided by the native math: expression lowering's own recursion-depth guard, never a flat relational join the SHACL/Datalog fragment can express."
+msgstr "当应用表达式或绑定表达式的降级递归超过原生降级所支持的最大表达式图深度时所引发的失败。一个宽松但有限的递归界，将病态深度（或在缺少同类环防护时为循环）的撰写转变为带类型、可捕获的拒绝，而不是无界的栈下潜。由 math: 表达式原生降级自身的递归深度防护判定，绝不是 SHACL/Datalog 片段所能表达的平坦关系连接。"
+
+msgctxt "https://blackcatinformatics.ca/math/UndeclaredLogicLowering|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure raised when a truth-valued math:MathematicalExpression is lowered into logic: (math:compilesToLogicFormula) without declaring its math:denotationKind and its math:logicLoweringPreservation. Silent promotion of a mathematical expression to a logical assertion is forbidden — an equation is a denotable object until something declares it a proposition and lowers it, with recorded preservation, into the reasoning layer."
+msgstr "当具有真值的 math:MathematicalExpression 被降级到 logic:（math:compilesToLogicFormula）而没有声明其 math:denotationKind 及其 math:logicLoweringPreservation 时所引发的失败。禁止将数学表达式静默提升为逻辑断言——在某物声明方程为命题并以已记录的保留将其降级到推理层之前，方程只是一个可指称的对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/StringOnlyComputableExpression|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure raised when a math:MathematicalExpression participates in checking, normalization, evaluation, or content-projection — carrying a math:normalForm, a math:compilesToLogicFormula, or a math:expressionType edge — yet carries none of the four structured-child edges (math:argumentSlot, math:boundVariable, math:hasMathematicalSymbol, or math:literalValue). An expression represented only by a string is not a computable AST node; a computable expression's structure is data, never prose."
+msgstr "当一个 math:MathematicalExpression 参与检查、规范化、求值或内容投影——携带 math:normalForm、math:compilesToLogicFormula 或 math:expressionType 边——却不携带四种结构化子边（math:argumentSlot、math:boundVariable、math:hasMathematicalSymbol 或 math:literalValue）中的任何一种时所引发的失败。仅以字符串表示的表达式不是可计算的 AST 节点；可计算表达式的结构是数据，绝不是文字。"
+
+msgctxt "https://blackcatinformatics.ca/math/NormalizationDeclaration|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The attributed reason for a math:normalForm edge: the mediating node naming the source expression it normalizes (math:normalizes), the target expression it normalizes to (math:normalizesTo — the SAME object the corresponding math:normalForm edge names), the math:NormalizationStrength the claim is held at (math:normalizationStrength), and, for a claim coarser than structural, the math:NormalizationProcedure that licenses it (math:normalizationProcedure). 'These formulas are the same' is an inferential act, not a lexical fact: every math:normalForm edge needs a declaration naming its pair (an edge with none is math:UndeclaredNormalForm), and a coarser-than-structural declaration is additionally a claim held by a vantage, attributed and preservation-judged, never a bare edge (math:UnattributedNormalization)."
+msgstr "math:normalForm 边的归属理由：居间节点，命名它所规范化的源表达式（math:normalizes）、所规范化到的目标表达式（math:normalizesTo——与对应 math:normalForm 边所命名的是同一个对象）、该声称所持的 math:NormalizationStrength（math:normalizationStrength），并且对于比结构层更粗的声称，还命名授权它的 math:NormalizationProcedure（math:normalizationProcedure）。“这些公式相同”是推断行为，而非词法事实：每条 math:normalForm 边都需要一个命名其表达式对的声明（没有声明的边属于 math:UndeclaredNormalForm），并且比结构层更粗的声明还是由某个立足点所持有的声称，须经归属并经保留判定，绝不是裸边（math:UnattributedNormalization）。"
+
+msgctxt "https://blackcatinformatics.ca/math/normalizes|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:NormalizationDeclaration to the source math:MathematicalExpression it normalizes. Domain math:NormalizationDeclaration, range math:MathematicalExpression (stated in prose)."
+msgstr "将一个 math:NormalizationDeclaration 关联到它所规范化的源 math:MathematicalExpression。定义域 math:NormalizationDeclaration，值域 math:MathematicalExpression（在文字中说明）。"
+
+msgctxt "https://blackcatinformatics.ca/math/normalizesTo|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:NormalizationDeclaration to the target math:MathematicalExpression it normalizes to — the SAME object the source expression's own math:normalForm edge names. Domain math:NormalizationDeclaration, range math:MathematicalExpression (stated in prose). The declaration is the attributed reason FOR that math:normalForm edge, never a second, competing target."
+msgstr "将一个 math:NormalizationDeclaration 关联到它所规范化到的目标 math:MathematicalExpression——与源表达式自身 math:normalForm 边所命名的是同一个对象。定义域 math:NormalizationDeclaration，值域 math:MathematicalExpression（在文字中说明）。该声明是那条 math:normalForm 边的归属理由，绝不是第二个相互竞争的目标。"
+
+msgctxt "https://blackcatinformatics.ca/math/normalizationStrength|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:NormalizationDeclaration to the math:NormalizationStrength it is held at. Domain math:NormalizationDeclaration, range math:NormalizationStrength (stated in prose). Single-valued: one declaration is held at exactly one strength."
+msgstr "将一个 math:NormalizationDeclaration 关联到它所持的 math:NormalizationStrength。定义域 math:NormalizationDeclaration，值域 math:NormalizationStrength（在文字中说明）。单值：一个声明恰好持有一种强度。"
+
+msgctxt "https://blackcatinformatics.ca/math/normalizationProcedure|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:NormalizationDeclaration to the math:NormalizationProcedure that licenses it — the named convention or algorithm under which the source expression is claimed to reduce to the target. Domain math:NormalizationDeclaration, range math:NormalizationProcedure (stated in prose). Required for any declaration held at a strength coarser than math:structuralNormalization; a coarser declaration missing it is math:UnattributedNormalization."
+msgstr "将一个 math:NormalizationDeclaration 关联到授权它的 math:NormalizationProcedure——据以声称源表达式可化简为目标的具名约定或算法。定义域 math:NormalizationDeclaration，值域 math:NormalizationProcedure（在文字中说明）。对于任何所持强度比 math:structuralNormalization 更粗的声明都是必需的；缺少它的更粗声明属于 math:UnattributedNormalization。"
+
+msgctxt "https://blackcatinformatics.ca/math/NormalizationProcedure|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A named normalization procedure or convention — a computer-algebra canonical form, a Gröbner basis reduction, a ring's normal-form rewrite system — that a math:NormalizationDeclaration cites through math:normalizationProcedure to license a claim coarser than structural identity. Deliberately open: new procedures are minted as individuals as needed, unlike the closed four-rung math:NormalizationStrength ladder they are attributed against."
+msgstr "具名的规范化过程或约定——计算机代数规范形式、Gröbner 基约化、环的范式重写系统——math:NormalizationDeclaration 通过 math:normalizationProcedure 引用它以授权比结构同一性更粗的声称。有意保持开放：新过程按需作为个体创设，不同于它们据以归属的封闭四级阶梯 math:NormalizationStrength。"
+
+msgctxt "https://blackcatinformatics.ca/math/NormalizationStrength|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The closed, four-rung ladder grading how strong a declared equivalence between an expression and its math:normalForm is: math:structuralNormalization (finest — same operator, same slot-indexed operands, same binding structure up to bound-variable renaming), math:commutativeNormalization, math:algebraicNormalization, and math:semanticNormalization (coarsest), each a declared, attributed equivalence layered on top of the one beneath it and ordered by math:coarserNormalizationThan. The set is closed: a normalization claim is held at exactly one of these four rungs, never an unranked fifth."
+msgstr "对表达式与其 math:normalForm 之间所声明的等价强度分级的封闭四级阶梯：math:structuralNormalization（最细——算子相同、按槽索引的操作数相同、绑定结构在约束变量改名意义下相同）、math:commutativeNormalization、math:algebraicNormalization 和 math:semanticNormalization（最粗），每一级都是叠加在其下一级之上、由 math:coarserNormalizationThan 排序的已声明且经归属的等价。该集合是封闭的：规范化声称恰好持有这四级之一，绝不会有未分级的第五级。"
+
+msgctxt "https://blackcatinformatics.ca/math/structuralNormalization|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The finest normalization strength: the source and target are the SAME operator applied to the SAME slot-indexed operands with the SAME binding structure, up to bound-variable renaming (α-equivalence) — decided directly by comparing the two expressions' math:structuralKey digests, requiring no attributed math:normalizationProcedure."
+msgstr "最细的规范化强度：源与目标是同一个算子作用于相同的按槽索引的操作数，且绑定结构相同，仅差约束变量改名（α 等价）——直接通过比较两个表达式的 math:structuralKey 摘要判定，无需归属的 math:normalizationProcedure。"
