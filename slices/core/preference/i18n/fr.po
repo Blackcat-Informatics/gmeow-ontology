@@ -325,3 +325,447 @@ msgstr "ex:eng1 a gmeow:EngineContract ; gmeow:contentDigest \"0123456789abcdef0
 msgctxt "https://blackcatinformatics.ca/gmeow/OptimizerContract|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:opt1 a gmeow:OptimizerContract ; gmeow:contentDigest \"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\"^^gmeow:blake3_256Digest ."
 msgstr "ex:opt1 a gmeow:OptimizerContract ; gmeow:contentDigest \"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\"^^gmeow:blake3_256Digest ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CandidateSet|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the complete, closed-world field of alternatives a contextual comparison ranges over — the roster every gmeow:PreferenceObservation and gmeow:ProjectionReceipt is relative to."
+msgstr "Utiliser pour le champ complet et clos (monde clos) des alternatives sur lesquelles porte une comparaison contextuelle — la liste par rapport à laquelle chaque gmeow:PreferenceObservation et gmeow:ProjectionReceipt est relatif."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ComparisonContext|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the content-addressed task/world/standpoint/time/policy/generation frame a contextual comparison is made under — the thing that makes a preference contextual, not universal."
+msgstr "Utiliser pour nommer le cadre tâche/monde/point de vue/temps/politique/génération, adressé par contenu, dans lequel une comparaison contextuelle est faite — ce qui rend une préférence contextuelle et non universelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PreferenceObservation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for one vantage's contextual comparative judgment over a candidate set — the atomic, attributed, defeasible unit that conflicting evaluators express as co-equal cells."
+msgstr "Utiliser pour le jugement comparatif contextuel d’un point de vue sur un ensemble de candidats — l’unité atomique, attribuée et réfutable que des évaluateurs en conflit expriment comme cellules à égalité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PreferenceClaim|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the truth-apt, vantage-attributed wrapper that may — only under a discharged whole-base consensus — assert a global winner; the sole construct Principle 9 permits to name one."
+msgstr "Utiliser pour l’enveloppe apte à la vérité, attribuée à un point de vue, qui peut — seulement sous un consensus sur toute la base dûment établi — affirmer un vainqueur global ; la seule construction que le Principe 9 permet d’employer à cette fin."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/observationPrefers|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record which candidate a single vantage's strict-preference observation judges the winner, as the coexisting, vantage-indexed carrier that keeps cross-vantage cycles legal."
+msgstr "Utiliser pour consigner quel candidat l’observation de préférence stricte d’un seul point de vue juge vainqueur, comme porteur coexistant et indexé par point de vue qui maintient légaux les cycles entre points de vue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/observationDisprefers|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the losing candidate of a single vantage's strict-preference observation."
+msgstr "Utiliser pour consigner le candidat perdant de l’observation de préférence stricte d’un seul point de vue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PreferenceEvaluation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the attributed activity that produces one vantage's gmeow:PreferenceObservation by applying a rubric and criteria to a candidate set under a context."
+msgstr "Utiliser pour l’activité attribuée qui produit la gmeow:PreferenceObservation d’un point de vue en appliquant une grille et des critères à un ensemble de candidats dans un contexte."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PreferenceProjection|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a single vantage's local strict partial order over the candidate set — the cell within which gmeow:strictlyOver is strict and the math:LocalSection the sheaf glues."
+msgstr "Utiliser pour l’ordre partiel strict local d’un seul point de vue sur l’ensemble de candidats — la cellule au sein de laquelle gmeow:strictlyOver est strict et la math:LocalSection que le faisceau recolle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ComparisonCompilation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the attributed activity that compiles a candidate set and its vantage-indexed observations into a math:CellComplex carried by a math:CellularSheaf — the input to consensus/obstruction analysis."
+msgstr "Utiliser pour l’activité attribuée qui compile un ensemble de candidats et ses observations indexées par point de vue en un math:CellComplex porté par un math:CellularSheaf — l’entrée de l’analyse de consensus et d’obstruction."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CandidateSourceCorrespondence|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the per-compilation record that traces each cell of the preference complex back to the vantage-indexed observation it was built from."
+msgstr "Utiliser pour l’enregistrement par compilation qui retrace chaque cellule du complexe de préférence jusqu’à l’observation indexée par point de vue dont elle est issue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProjectionPreservationRecord|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the per-compilation preservation/loss judgment, reusing the shipped logic: loss ledger verbatim."
+msgstr "Utiliser pour le jugement de préservation et de perte par compilation, réutilisant telle quelle le registre de pertes logic: livré."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PreferenceOrder|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the attributed, auditable wrapper around a cell's raw math:Relation order — the wrapper that is never itself the math object."
+msgstr "Utiliser pour l’enveloppe attribuée et auditable autour de l’ordre math:Relation brut d’une cellule — l’enveloppe qui n’est jamais elle-même l’objet mathématique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConsensusSection|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the whole-base H0 consensus lift a gmeow:PreferenceClaim must extend to before any global winner is legal."
+msgstr "Utiliser pour le relèvement de consensus H0 sur toute la base auquel une gmeow:PreferenceClaim doit se prolonger avant qu’un vainqueur global soit légal."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DisagreementObstruction|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the H1 obstruction-to-gluing wrapper — the computable witness of why consistent local orders may not assemble into one global winner."
+msgstr "Utiliser pour l’enveloppe d’obstruction H1 au recollement — le témoin calculable de la raison pour laquelle des ordres locaux cohérents peuvent ne pas s’assembler en un seul vainqueur global."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/VerifierVerdict|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a hard-or-soft verifier's contract verdict on a candidate — the structurally-disjoint check that a hard failure of makes a candidate unrankable-as-winner regardless of soft score."
+msgstr "Utiliser pour le verdict contractuel d’un vérificateur dur ou souple sur un candidat — le contrôle structurellement disjoint dont un échec dur rend un candidat impossible à classer vainqueur, quel que soit le score souple."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConstraintHardness|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the hard/soft value axis a gmeow:VerifierVerdict draws from via gmeow:hardConstraintClass."
+msgstr "Utiliser comme axe de valeurs dur/souple dans lequel un gmeow:VerifierVerdict puise via gmeow:hardConstraintClass."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PreferenceProof|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the defeasible, proof-carrying argument that warrants a gmeow:PreferenceClaim from evidence and criteria."
+msgstr "Utiliser pour l’argument réfutable portant sa preuve qui justifie une gmeow:PreferenceClaim à partir d’éléments de preuve et de critères."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PreferenceCounterexample|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a concrete, auditable witness that refutes a preference proof or claim."
+msgstr "Utiliser pour un témoin concret et auditable qui réfute une preuve ou une affirmation de préférence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProjectionReceipt|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for one lossy, disclosed, content-addressed derived ranking over a candidate set — a projection of the canonical sheaf, mandatory to disclose but never the canon."
+msgstr "Utiliser pour un classement dérivé, avec perte, divulgué et adressé par contenu sur un ensemble de candidats — une projection du faisceau canonique, dont la divulgation est obligatoire mais qui n’est jamais la référence canonique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProjectionKind|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the projection-shape value axis a gmeow:ProjectionReceipt draws from."
+msgstr "Utiliser comme axe de valeurs de forme de projection dans lequel une gmeow:ProjectionReceipt puise."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProjectionDeterminism|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the determinism value axis a gmeow:ProjectionReceipt draws from."
+msgstr "Utiliser comme axe de valeurs de déterminisme dans lequel une gmeow:ProjectionReceipt puise."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DisclosedLossEntry|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for one line item of a projection's disclosed loss — a dropped canonical relation or a scalarization choice."
+msgstr "Utiliser pour une ligne de la perte divulguée d’une projection — une relation canonique abandonnée ou un choix de scalarisation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DpoView|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a DPO chosen/rejected training view — a derived-only projection receipt, never the canonical preference."
+msgstr "Utiliser pour une vue d’entraînement DPO choisi/rejeté — un reçu de projection uniquement dérivé, jamais la préférence canonique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PreferenceLearningEvent|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a training or evaluation run that learns from preference projection receipts and produces a model/config delta."
+msgstr "Utiliser pour une exécution d’entraînement ou d’évaluation qui apprend à partir de reçus de projection de préférence et produit un delta de modèle ou de configuration."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ModelConfigDelta|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the content-addressed, fully-specified model/config change a preference learning run produced — the reproducible identity tuple AC5 requires."
+msgstr "Utiliser pour le changement de modèle ou de configuration, adressé par contenu et entièrement spécifié, produit par une exécution d’apprentissage de préférence — le tuple d’identité reproductible qu’exige AC5."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TokenizerContract|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the exact tokenization recipe leg of a model-config delta identity tuple."
+msgstr "Utiliser pour le volet recette exacte de tokenisation d’un tuple d’identité de delta de modèle ou de configuration."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CodebookContract|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the exact codebook/quantization recipe leg of a model-config delta identity tuple."
+msgstr "Utiliser pour le volet recette exacte de livre de codes et de quantification d’un tuple d’identité de delta de modèle ou de configuration."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SelectionQuery|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the stored-not-executed data-selection query leg of a model-config delta identity tuple."
+msgstr "Utiliser pour le volet requête de sélection de données, stockée mais non exécutée, d’un tuple d’identité de delta de modèle ou de configuration."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/EngineContract|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the inference/execution engine leg of a model-config delta identity tuple."
+msgstr "Utiliser pour le volet moteur d’inférence ou d’exécution d’un tuple d’identité de delta de modèle ou de configuration."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OptimizerContract|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the optimizer/training-algorithm leg of a model-config delta identity tuple."
+msgstr "Utiliser pour le volet optimiseur ou algorithme d’entraînement d’un tuple d’identité de delta de modèle ou de configuration."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LifecycleReceipt|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a promotion/rejection/rollback/evaluation decision about a learned model/config change — a recommendation that defers activation authority to the consumer gate."
+msgstr "Utiliser pour une décision de promotion, de rejet, de retour arrière ou d’évaluation à propos d’un changement de modèle ou de configuration appris — une recommandation qui laisse l’autorité d’activation à la barrière du consommateur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ReceiptKind|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the lifecycle-decision value axis a gmeow:LifecycleReceipt draws from."
+msgstr "Utiliser comme axe de valeurs de décision de cycle de vie dans lequel un gmeow:LifecycleReceipt puise."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PromotionReceipt|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a promotion recommendation that defers activation authority to the consumer gate."
+msgstr "Utiliser pour une recommandation de promotion qui laisse l’autorité d’activation à la barrière du consommateur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RejectionReceipt|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a rejection recommendation about a learned change."
+msgstr "Utiliser pour une recommandation de rejet à propos d’un changement appris."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RollbackReceipt|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a rollback recommendation reverting a previously advanced change."
+msgstr "Utiliser pour une recommandation de retour arrière qui annule un changement précédemment avancé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/EvaluationReceipt|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for an assessment of a learned change that recommends neither advance nor revert."
+msgstr "Utiliser pour une évaluation d’un changement appris qui ne recommande ni d’avancer ni de revenir en arrière."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConsumerImprovementGate|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the authoritative consumer-improvement verdict whose held value alone permits activation of a learned change."
+msgstr "Utiliser pour le verdict d’amélioration du consommateur faisant autorité, dont la seule valeur détenue permet l’activation d’un changement appris."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CandidateSet|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid leaving the roster open (membership is closed-world — an omitted alternative is asserted absent, not unknown) and avoid treating the first-listed member as a default winner; the set is an unordered field, and preference is expressed separately and contextually."
+msgstr "Ne pas laisser la liste ouverte (l’appartenance est en monde clos — une alternative omise est affirmée absente, non inconnue) et ne pas traiter le premier membre listé comme vainqueur par défaut ; l’ensemble est un champ non ordonné, et la préférence s’exprime séparément et contextuellement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ComparisonContext|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid folding a single evaluator's judgment into the context (that is a gmeow:PreferenceObservation with a gmeow:vantage) and avoid reusing one context object across genuinely different tasks/worlds — a distinct frame is a distinct content-addressed context."
+msgstr "Ne pas replier le jugement d’un seul évaluateur dans le contexte (c’est une gmeow:PreferenceObservation avec un gmeow:vantage) et ne pas réutiliser un même objet de contexte pour des tâches ou des mondes réellement différents — un cadre distinct est un contexte distinct adressé par contenu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PreferenceObservation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting a preference observation with no gmeow:comparisonContext (a context-free preference is exactly the forbidden universal winner — gmeow:PreferenceContextRequiredConstraint) and avoid resolving conflicting observations by rank; rival vantages coexist (Principle 9) and their disagreement is the H1 obstruction."
+msgstr "Ne pas affirmer une observation de préférence sans gmeow:comparisonContext (une préférence sans contexte est précisément le vainqueur universel interdit — gmeow:PreferenceContextRequiredConstraint) et ne pas résoudre des observations conflictuelles par le rang ; les points de vue rivaux coexistent (Principe 9) et leur désaccord est l’obstruction H1."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PreferenceClaim|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid setting gmeow:assertsGlobalWinner true without a typed gmeow:ConsensusSection over the whole vantage base and a discharged gmeow:DisagreementObstruction (that is the forbidden context-free winner) and avoid treating a claim as indefeasible; it carries a defeasible status and may be attacked."
+msgstr "Ne pas mettre gmeow:assertsGlobalWinner à vrai sans une gmeow:ConsensusSection typée sur toute la base de points de vue et une gmeow:DisagreementObstruction dûment établie (ce serait le vainqueur sans contexte interdit) et ne pas traiter une affirmation comme irréfutable ; elle porte un statut réfutable et peut être attaquée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/observationPrefers|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using gmeow:strictlyOver from an observation (a logic:Relator cannot be its InformationObject subject); avoid it for a tie (gmeow:preferentiallyEquivalentWith) or a positive incomparability (gmeow:incomparableWith), which name no winner."
+msgstr "Ne pas employer gmeow:strictlyOver depuis une observation (un logic:Relator ne peut pas avoir pour sujet son InformationObject) ; ne pas l’employer pour une égalité (gmeow:preferentiallyEquivalentWith) ni pour une incomparabilité positive (gmeow:incomparableWith), qui ne désignent aucun vainqueur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/observationDisprefers|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid naming a dispreferred side for a tie or a positive incomparability (neither has a loser); avoid gmeow:strictlyOver from the observation (a logic:Relator subject is ill-typed)."
+msgstr "Ne pas nommer un côté dispréféré pour une égalité ou une incomparabilité positive (aucune n’a de perdant) ; ne pas employer gmeow:strictlyOver depuis l’observation (un sujet logic:Relator est mal typé)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PreferenceEvaluation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid conflating the evaluation activity with the gmeow:PreferenceObservation it produces (the observation gmeow:wasGeneratedBy the evaluation) and avoid folding cross-vantage assembly into it — that is the separate gmeow:ComparisonCompilation."
+msgstr "Ne pas confondre l’activité d’évaluation avec la gmeow:PreferenceObservation qu’elle produit (l’observation est gmeow:wasGeneratedBy l’évaluation) et ne pas y replier l’assemblage entre points de vue — c’est la gmeow:ComparisonCompilation distincte."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PreferenceProjection|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid enforcing the strict-order characteristics across cells (they are cell-scoped — cross-vantage cycles are the legal obstruction, not an error) and avoid treating a cell as a global winner; a cell is one math:LocalSection."
+msgstr "Ne pas imposer les caractéristiques d’ordre strict d’une cellule à l’autre (elles sont limitées à la cellule — les cycles entre points de vue sont l’obstruction légale, non une erreur) et ne pas traiter une cellule comme un vainqueur global ; une cellule est une math:LocalSection."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ComparisonCompilation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid pointing gmeow:compilesToPreferenceComplex at anything but a math:CellComplex (the wrapper never IS the math object — gmeow:ProjectionObjectConflationConstraint) and avoid omitting the correspondence or preservation record; an uncorresponded, unledgered compilation is a black box."
+msgstr "Ne pas faire pointer gmeow:compilesToPreferenceComplex vers autre chose qu’un math:CellComplex (l’enveloppe n’EST jamais l’objet mathématique — gmeow:ProjectionObjectConflationConstraint) et ne pas omettre l’enregistrement de correspondance ou de préservation ; une compilation sans correspondance ni registre est une boîte noire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CandidateSourceCorrespondence|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a correspondence record that names no gmeow:correspondsToCell row (a black box wearing an audit label) and avoid confusing it with the preservation record; this maps provenance, that records loss."
+msgstr "Ne pas fournir un enregistrement de correspondance qui ne nomme aucune ligne gmeow:correspondsToCell (une boîte noire portant une étiquette d’audit) et ne pas le confondre avec l’enregistrement de préservation ; celui-ci cartographie la provenance, l’autre consigne la perte."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProjectionPreservationRecord|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a record naming zero preservation kinds (a hollow ledger entry) and avoid a lossy/unsupported kind with no named boundary; both only LOOK honest."
+msgstr "Ne pas fournir un enregistrement qui ne nomme aucun genre de préservation (une entrée de registre creuse) et ne pas déclarer un genre avec perte ou non pris en charge sans frontière nommée ; les deux ne font que PARAÎTRE honnêtes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PreferenceOrder|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid typing a gmeow:PreferenceOrder in the math: namespace (that conflates the wrapper with the referent) and avoid treating it as the cell; the cell (gmeow:PreferenceProjection) carries the order, the order references the raw relation."
+msgstr "Ne pas typer une gmeow:PreferenceOrder dans l’espace de noms math: (cela confond l’enveloppe avec le référent) et ne pas la traiter comme la cellule ; la cellule (gmeow:PreferenceProjection) porte l’ordre, et l’ordre référence la relation brute."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConsensusSection|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a consensus section that reconciles fewer than all observations registered on its context (a cherry-picked section is not a whole-base H0 lift — F2) and avoid typing it in the math: namespace."
+msgstr "Ne pas fournir une section de consensus qui ne réconcilie pas toutes les observations enregistrées sur son contexte (une section choisie à la carte n’est pas un relèvement H0 sur toute la base — F2) et ne pas la typer dans l’espace de noms math:."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DisagreementObstruction|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating a non-vanishing obstruction as an error (a Condorcet cycle is the LEGAL obstruction, not a bug) and avoid typing the wrapper in the math: namespace."
+msgstr "Ne pas traiter une obstruction non nulle comme une erreur (un cycle de Condorcet est l’obstruction LÉGALE, non un défaut) et ne pas typer l’enveloppe dans l’espace de noms math:."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/VerifierVerdict|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid folding a verifier verdict into a gmeow:strictlyOver edge (the hard and soft axes are disjoint — gmeow:HardSoftDisjointnessConstraint) and avoid overriding a hard gmeow:verdictNotHeld with a high soft score."
+msgstr "Ne pas replier un verdict de vérificateur dans une arête gmeow:strictlyOver (les axes dur et souple sont disjoints — gmeow:HardSoftDisjointnessConstraint) et ne pas passer outre un gmeow:verdictNotHeld dur par un score souple élevé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConstraintHardness|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting a hardness SUBCLASS of gmeow:VerifierVerdict (the hardness is a value, Principle 9) and avoid a third rung; hardness is exactly the hard/soft dichotomy the disjointness gate rests on."
+msgstr "Ne pas créer de SOUS-CLASSE de rigueur de gmeow:VerifierVerdict (la rigueur est une valeur, Principe 9) et ne pas ajouter un troisième échelon ; la rigueur est exactement la dichotomie dur/souple sur laquelle repose la barrière de disjonction."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PreferenceProof|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting a parallel argument/attack/defeat vocabulary (reuse the core gmeow:Argument / gmeow:Attack / gmeow:defeatedBy) and avoid treating a proof as indefeasible; it is attackable and defeasible."
+msgstr "Ne pas créer un vocabulaire parallèle d’argument, d’attaque et de défaite (réutiliser gmeow:Argument, gmeow:Attack et gmeow:defeatedBy du noyau) et ne pas traiter une preuve comme irréfutable ; elle est attaquable et réfutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PreferenceCounterexample|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a counterexample with no gmeow:counterexampleWitness (a bare denial) and avoid conflating it with the attack edge; the counterexample is the witnessed CASE, the attack is the argumentation move."
+msgstr "Ne pas fournir un contre-exemple sans gmeow:counterexampleWitness (un simple déni) et ne pas le confondre avec l’arête d’attaque ; le contre-exemple est le CAS attesté, l’attaque est le coup d’argumentation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProjectionReceipt|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating a projection receipt as the canonical model (it is a disclosed derivative — the sheaf is canonical), avoid an undisclosed dropped relation (gmeow:CompleteLossDisclosureConstraint), and avoid a non-exact receipt with no named boundary."
+msgstr "Ne pas traiter un reçu de projection comme le modèle canonique (c’est un dérivé divulgué — le faisceau est canonique), ne pas omettre une relation abandonnée sans le divulguer (gmeow:CompleteLossDisclosureConstraint) et ne pas fournir un reçu non exact sans frontière nommée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProjectionKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting a projection-kind SUBCLASS of gmeow:ProjectionReceipt (the kind is a value, Principle 9) and avoid treating DPO as a kind — a DPO view is a gmeow:DpoView subtype of receipt, not a projection kind."
+msgstr "Ne pas créer de SOUS-CLASSE de genre de projection de gmeow:ProjectionReceipt (le genre est une valeur, Principe 9) et ne pas traiter DPO comme un genre — une vue DPO est un sous-type gmeow:DpoView de reçu, non un genre de projection."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProjectionDeterminism|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid leaving determinism undeclared (non-determinism must be positively asserted) and avoid claiming deterministic without a gmeow:tieBreakRule."
+msgstr "Ne pas laisser le déterminisme non déclaré (le non-déterminisme doit être affirmé positivement) et ne pas déclarer le caractère déterministe sans gmeow:tieBreakRule."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DisclosedLossEntry|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a loss entry that names neither a gmeow:droppedRelation nor a gmeow:scalarizationChoice (an empty disclosure) and avoid using it as the ledger summary; the summary is the receipt's logic:preservationKind."
+msgstr "Ne pas fournir une entrée de perte qui ne nomme ni gmeow:droppedRelation ni gmeow:scalarizationChoice (une divulgation vide) et ne pas l’employer comme résumé du registre ; le résumé est le logic:preservationKind du reçu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DpoView|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid deriving a canonical gmeow:PreferenceObservation from a gmeow:DpoView (DPO is derived-only — gmeow:DpoNotCanonicalConstraint) and avoid treating the training view as the preference model."
+msgstr "Ne pas dériver une gmeow:PreferenceObservation canonique d’une gmeow:DpoView (DPO est uniquement dérivé — gmeow:DpoNotCanonicalConstraint) et ne pas traiter la vue d’entraînement comme le modèle de préférence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PreferenceLearningEvent|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid conflating the run with the gmeow:ModelConfigDelta it produces and avoid folding a lifecycle decision (promotion/rejection) into it — that is a separate gmeow:LifecycleReceipt."
+msgstr "Ne pas confondre l’exécution avec le gmeow:ModelConfigDelta qu’elle produit et ne pas y replier une décision de cycle de vie (promotion ou rejet) — c’est une gmeow:LifecycleReceipt distincte."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ModelConfigDelta|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting any of the eleven legs (a partial delta is not a reproducible identity — gmeow:ModelConfigDeltaCompletenessConstraint) and avoid minting a separate delta id; the reused gmeow:contentDigest over the whole tuple IS the identity."
+msgstr "Ne pas omettre l’un des onze volets (un delta partiel n’est pas une identité reproductible — gmeow:ModelConfigDeltaCompletenessConstraint) et ne pas créer d’identifiant de delta distinct ; le gmeow:contentDigest réutilisé sur tout le tuple EST l’identité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TokenizerContract|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid folding tokenizer identity into the base artifact or the prompt; tokenization is a distinct, separately-addressed leg of the delta tuple."
+msgstr "Ne pas replier l’identité du tokeniseur dans l’artefact de base ou l’invite ; la tokenisation est un volet distinct et adressé séparément du tuple de delta."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CodebookContract|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid conflating the codebook with the tokenizer; the tokenizer maps text to tokens, the codebook maps representations to codes — distinct legs."
+msgstr "Ne pas confondre le livre de codes avec le tokeniseur ; le tokeniseur fait correspondre le texte à des jetons, le livre de codes fait correspondre des représentations à des codes — des volets distincts."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SelectionQuery|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid executing the query in the ontology (it is stored, not executed — Principle 12) and avoid conflating it with the dataset projection it selects over."
+msgstr "Ne pas exécuter la requête dans l’ontologie (elle est stockée, non exécutée — Principe 12) et ne pas la confondre avec la projection de jeu de données sur laquelle elle sélectionne."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/EngineContract|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid conflating the engine (execution runtime) with the optimizer (training algorithm); they are distinct legs."
+msgstr "Ne pas confondre le moteur (environnement d’exécution) avec l’optimiseur (algorithme d’entraînement) ; ce sont des volets distincts."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OptimizerContract|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid conflating the optimizer (training algorithm) with the engine (execution runtime) and avoid treating the optimizer's DPO view as the canonical preference."
+msgstr "Ne pas confondre l’optimiseur (algorithme d’entraînement) avec le moteur (environnement d’exécution) et ne pas traiter la vue DPO de l’optimiseur comme la préférence canonique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LifecycleReceipt|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid attaching an activation-granting edge to a promotion receipt (promotion ≠ activation authority — gmeow:PromotionNotActivationConstraint) and avoid treating a promotion as sufficient to activate; the consumer improvement gate is authoritative."
+msgstr "Ne pas attacher une arête d’octroi d’activation à un reçu de promotion (promotion ≠ autorité d’activation — gmeow:PromotionNotActivationConstraint) et ne pas traiter une promotion comme suffisante pour activer ; la barrière d’amélioration du consommateur fait autorité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ReceiptKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting a receipt-kind SUBCLASS of gmeow:LifecycleReceipt where a value suffices; the four subclasses exist for typed querying, the kind value for the axis."
+msgstr "Ne pas créer de SOUS-CLASSE de genre de reçu de gmeow:LifecycleReceipt là où une valeur suffit ; les quatre sous-classes existent pour l’interrogation typée, la valeur de genre pour l’axe."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PromotionReceipt|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid attaching gmeow:grantsActivation to a promotion receipt; promotion is a recommendation, not an activation."
+msgstr "Ne pas attacher gmeow:grantsActivation à un reçu de promotion ; la promotion est une recommandation, non une activation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RejectionReceipt|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using a rejection receipt to delete the change record; supersede, never erase (Principle 10)."
+msgstr "Ne pas employer un reçu de rejet pour supprimer l’enregistrement du changement ; remplacer, ne jamais effacer (Principe 10)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RollbackReceipt|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a rollback that erases the prior receipt; the lifecycle is an audit trail (Principle 10)."
+msgstr "Ne pas faire un retour arrière qui efface le reçu antérieur ; le cycle de vie est une piste d’audit (Principe 10)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/EvaluationReceipt|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reading an evaluation receipt as a promotion; it recommends nothing, it assesses."
+msgstr "Ne pas lire un reçu d’évaluation comme une promotion ; il ne recommande rien, il évalue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConsumerImprovementGate|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating a promotion receipt as an activation authority (only a held gmeow:ConsumerImprovementGate is authoritative) and avoid an unattributed gate; it is a vantage-attributed observation."
+msgstr "Ne pas traiter un reçu de promotion comme une autorité d’activation (seule une gmeow:ConsumerImprovementGate détenue fait autorité) et ne pas fournir une barrière sans attribution ; c’est une observation attribuée à un point de vue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CandidateSet|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the field of alternatives gmeow:CandidateSet, enumerate its members with gmeow:hasCandidate (⊑ gmeow:hasPart), and record how the candidates were produced with gmeow:candidateGeneratedBy; membership is closed, so the roster is the complete field every derived ranking must account for."
+msgstr "Typer le champ d’alternatives avec gmeow:CandidateSet, énumérer ses membres avec gmeow:hasCandidate (⊑ gmeow:hasPart) et consigner la manière dont les candidats ont été produits avec gmeow:candidateGeneratedBy ; l’appartenance est en monde clos, de sorte que la liste est le champ complet dont tout classement dérivé doit rendre compte."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ComparisonContext|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the comparison frame gmeow:ComparisonContext, bind its task/world/standpoint/time/policy/generation legs, content-address the whole with the existing gmeow:contentDigest, and register the observations made under it with gmeow:registersObservation so the vantage base a consensus section must reconcile is closed and complete."
+msgstr "Typer le cadre de comparaison avec gmeow:ComparisonContext, lier ses volets tâche, monde, point de vue, temps, politique et génération, adresser l’ensemble par contenu avec le gmeow:contentDigest existant, et enregistrer les observations faites sous ce cadre avec gmeow:registersObservation, afin que la base de points de vue qu’une section de consensus doit réconcilier soit close et complète."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PreferenceObservation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type one evaluator's comparative judgment gmeow:PreferenceObservation, attribute it with the inherited gmeow:vantage, bind its required gmeow:comparisonContext, carry the compared relation with gmeow:strictlyOver / gmeow:preferentiallyEquivalentWith / gmeow:incomparableWith, ground it in evidence (gmeow:groundedIn) and confidence (gmeow:confidence), and let it be reconciled — never overruled — across vantages."
+msgstr "Typer le jugement comparatif d’un évaluateur avec gmeow:PreferenceObservation, l’attribuer avec le gmeow:vantage hérité, lier son gmeow:comparisonContext obligatoire, porter la relation comparée avec gmeow:strictlyOver, gmeow:preferentiallyEquivalentWith ou gmeow:incomparableWith, l’ancrer dans des preuves (gmeow:groundedIn) et une confiance (gmeow:confidence), et la laisser être réconciliée — jamais écartée — entre points de vue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PreferenceClaim|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the vantage-attributed preference assertion gmeow:PreferenceClaim, attribute it with gmeow:vantage; to assert a global winner set gmeow:assertsGlobalWinner true ONLY together with gmeow:extendsToConsensusSection over the whole base and gmeow:dischargesDisagreement, so the governing gate can certify the winner is a genuine H0 lift with a discharged H1 obstruction."
+msgstr "Typer l’affirmation de préférence attribuée à un point de vue avec gmeow:PreferenceClaim, l’attribuer avec gmeow:vantage ; pour affirmer un vainqueur global, mettre gmeow:assertsGlobalWinner à vrai UNIQUEMENT avec gmeow:extendsToConsensusSection sur toute la base et gmeow:dischargesDisagreement, afin que la barrière de gouvernance puisse certifier que le vainqueur est un véritable relèvement H0 dont l’obstruction H1 est acquittée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/observationPrefers|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "On each gmeow:PreferenceObservation that records a strict preference, point gmeow:observationPrefers at the winning candidate and gmeow:observationDisprefers at the loser; carry the pair on gmeow:observedFeature and the frame on gmeow:vantage."
+msgstr "Sur chaque gmeow:PreferenceObservation qui consigne une préférence stricte, pointer gmeow:observationPrefers vers le candidat gagnant et gmeow:observationDisprefers vers le perdant ; porter la paire sur gmeow:observedFeature et le cadre sur gmeow:vantage."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/observationDisprefers|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:observationDisprefers at the losing candidate of a strict-preference observation, paired with gmeow:observationPrefers on the winner."
+msgstr "Pointer gmeow:observationDisprefers vers le candidat perdant d’une observation de préférence stricte, apparié avec gmeow:observationPrefers sur le gagnant."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PreferenceEvaluation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the judging activity gmeow:PreferenceEvaluation, attribute it with the existing provenance (gmeow:wasAssociatedWith / gmeow:usedModel), and link the observation it produces back to it with the existing gmeow:wasGeneratedBy."
+msgstr "Typer l’activité de jugement avec gmeow:PreferenceEvaluation, l’attribuer avec la provenance existante (gmeow:wasAssociatedWith / gmeow:usedModel), et relier l’observation qu’elle produit à elle avec le gmeow:wasGeneratedBy existant."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PreferenceProjection|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type one vantage's local order gmeow:PreferenceProjection, attribute it with gmeow:vantage, and carry its order via gmeow:projectionOrder; the cell is the scope the gmeow:VantageScopedStrictOrderConstraint enforces strict-order coherence within."
+msgstr "Typer l’ordre local d’un point de vue avec gmeow:PreferenceProjection, l’attribuer avec gmeow:vantage et porter son ordre via gmeow:projectionOrder ; la cellule est le périmètre dans lequel la gmeow:VantageScopedStrictOrderConstraint impose la cohérence d’ordre strict."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ComparisonCompilation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the assembly activity gmeow:ComparisonCompilation, bind its input candidate set (gmeow:compilesComparison), its produced math:CellComplex (gmeow:compilesToPreferenceComplex) and math:CellularSheaf (gmeow:carriedBySheaf), and record the cell↔observation correspondence and the preservation/loss judgment."
+msgstr "Typer l’activité d’assemblage avec gmeow:ComparisonCompilation, lier son ensemble de candidats en entrée (gmeow:compilesComparison), son math:CellComplex produit (gmeow:compilesToPreferenceComplex) et son math:CellularSheaf (gmeow:carriedBySheaf), et consigner la correspondance cellule↔observation ainsi que le jugement de préservation et de perte."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CandidateSourceCorrespondence|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint a gmeow:CandidateSourceCorrespondence per compilation, cover each math:Cell with gmeow:correspondsToCell, and let each cell name its source observation with gmeow:cellObservation (⊑ gmeow:wasDerivedFrom) so every cell is auditable to its evaluation."
+msgstr "Créer une gmeow:CandidateSourceCorrespondence par compilation, couvrir chaque math:Cell avec gmeow:correspondsToCell, et laisser chaque cellule nommer son observation source avec gmeow:cellObservation (⊑ gmeow:wasDerivedFrom), de sorte que chaque cellule soit auditable jusqu’à son évaluation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProjectionPreservationRecord|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint a gmeow:ProjectionPreservationRecord per compilation, name its rung with exactly one logic:preservationKind, and for any non-exact rung name the logic:ExpressivenessBoundary it drops through logic:expressivenessBoundary."
+msgstr "Créer un gmeow:ProjectionPreservationRecord par compilation, nommer son échelon avec exactement un logic:preservationKind et, pour tout échelon non exact, nommer par logic:expressivenessBoundary la logic:ExpressivenessBoundary à travers laquelle il perd de l’information."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PreferenceOrder|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint a gmeow:PreferenceOrder wrapper and point gmeow:orderRelation at the raw math:Relation it references; carry attribution and versioning on the wrapper, keep the mathematics on the referent."
+msgstr "Créer une enveloppe gmeow:PreferenceOrder et pointer gmeow:orderRelation vers la math:Relation brute qu’elle référence ; porter l’attribution et le versionnage sur l’enveloppe, et garder les mathématiques sur le référent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConsensusSection|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint a gmeow:ConsensusSection wrapping the math:GlobalSection (gmeow:consensusGlobalSection), bind its gmeow:sectionContext, and enumerate every observation it reconciles with gmeow:reconcilesObservation so the governing gate can verify it covers the whole vantage base."
+msgstr "Créer une gmeow:ConsensusSection enveloppant la math:GlobalSection (gmeow:consensusGlobalSection), lier son gmeow:sectionContext et énumérer chaque observation qu’elle réconcilie avec gmeow:reconcilesObservation, afin que la barrière de gouvernance puisse vérifier qu’elle couvre toute la base de points de vue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DisagreementObstruction|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint a gmeow:DisagreementObstruction wrapping the math:GluingObstruction (gmeow:obstructionClass); when the disagreement is a cycle, also record its non-flat math:Holonomy via gmeow:obstructionHolonomy; a claim asserting a winner must gmeow:dischargesDisagreement it."
+msgstr "Créer une gmeow:DisagreementObstruction enveloppant la math:GluingObstruction (gmeow:obstructionClass) ; lorsque le désaccord est un cycle, consigner aussi sa math:Holonomy non plate via gmeow:obstructionHolonomy ; une affirmation d’un vainqueur doit la décharger avec gmeow:dischargesDisagreement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/VerifierVerdict|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the check gmeow:VerifierVerdict, attribute it with gmeow:vantage, bind the candidate (gmeow:verifiesCandidate) and contract (gmeow:verifierContract), classify its hardness (gmeow:hardConstraintClass), and carry the outcome value with gmeow:verifierOutcome reusing the observations verdict vocabulary."
+msgstr "Typer la vérification avec gmeow:VerifierVerdict, l’attribuer avec gmeow:vantage, lier le candidat (gmeow:verifiesCandidate) et le contrat (gmeow:verifierContract), classer sa rigueur (gmeow:hardConstraintClass) et porter la valeur du résultat avec gmeow:verifierOutcome en réutilisant le vocabulaire de verdicts des observations."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConstraintHardness|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference gmeow:constraintHardnessHard or gmeow:constraintHardnessSoft from a gmeow:VerifierVerdict via gmeow:hardConstraintClass."
+msgstr "Référencer gmeow:constraintHardnessHard ou gmeow:constraintHardnessSoft depuis un gmeow:VerifierVerdict via gmeow:hardConstraintClass."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PreferenceProof|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the warrant gmeow:PreferenceProof (⊑ gmeow:Argument), ground its premises with the existing gmeow:groundedIn / gmeow:onCriterion, carry its warrant via a gmeow:InferenceApplication + gmeow:appliedRule, and let counterproofs attack it via the core gmeow:Attack vocabulary."
+msgstr "Typer la garantie avec gmeow:PreferenceProof (⊑ gmeow:Argument), ancrer ses prémisses avec les gmeow:groundedIn et gmeow:onCriterion existants, porter sa garantie via une gmeow:InferenceApplication et gmeow:appliedRule, et laisser des contre-preuves l’attaquer via le vocabulaire gmeow:Attack du noyau."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PreferenceCounterexample|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint a gmeow:PreferenceCounterexample and point gmeow:counterexampleWitness at the concrete case that refutes the target proof/claim; attach it to the argument graph via the core gmeow:Attack vocabulary."
+msgstr "Créer un gmeow:PreferenceCounterexample et pointer gmeow:counterexampleWitness vers le cas concret qui réfute la preuve ou l’affirmation visée ; le rattacher au graphe d’arguments via le vocabulaire gmeow:Attack du noyau."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProjectionReceipt|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the derived ranking gmeow:ProjectionReceipt, declare its gmeow:projectionKind, bind its gmeow:projectionSourceSet, declare gmeow:projectionDeterminism (and a gmeow:tieBreakRule when deterministic, gmeow:scalarizationWeights when scalarized), name its logic:preservationKind and a gmeow:DisclosedLossEntry per dropped relation, and content-address the whole with the existing gmeow:contentDigest."
+msgstr "Typer le classement dérivé avec gmeow:ProjectionReceipt, déclarer son gmeow:projectionKind, lier son gmeow:projectionSourceSet, déclarer gmeow:projectionDeterminism (et une gmeow:tieBreakRule lorsqu’il est déterministe, des gmeow:scalarizationWeights lorsqu’il est scalarisé), nommer son logic:preservationKind et une gmeow:DisclosedLossEntry par relation abandonnée, et adresser l’ensemble par contenu avec le gmeow:contentDigest existant."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProjectionKind|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference one of the five gmeow:ProjectionKind individuals from a gmeow:ProjectionReceipt via gmeow:projectionKind."
+msgstr "Référencer l’un des cinq individus gmeow:ProjectionKind depuis un gmeow:ProjectionReceipt via gmeow:projectionKind."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProjectionDeterminism|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference a gmeow:ProjectionDeterminism individual from a gmeow:ProjectionReceipt via gmeow:projectionDeterminism."
+msgstr "Référencer un individu gmeow:ProjectionDeterminism depuis un gmeow:ProjectionReceipt via gmeow:projectionDeterminism."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DisclosedLossEntry|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one gmeow:DisclosedLossEntry per dropped relation (gmeow:droppedRelation) or scalarization choice (gmeow:scalarizationChoice), and attach it to the receipt with gmeow:disclosesLoss."
+msgstr "Créer une gmeow:DisclosedLossEntry par relation abandonnée (gmeow:droppedRelation) ou par choix de scalarisation (gmeow:scalarizationChoice), et la rattacher au reçu avec gmeow:disclosesLoss."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DpoView|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the training view gmeow:DpoView (⊑ gmeow:ProjectionReceipt), carry its kind/source/loss-ledger/digest like any receipt, and consume it downstream only — never source a canonical observation from it."
+msgstr "Typer la vue d’entraînement avec gmeow:DpoView (⊑ gmeow:ProjectionReceipt), porter son genre, sa source, son registre de pertes et son condensat comme n’importe quel reçu, et ne la consommer qu’en aval — ne jamais en tirer une observation canonique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PreferenceLearningEvent|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the training/eval run gmeow:PreferenceLearningEvent (⊑ gmeow:LearningEvent), link the projection receipts it consumes via the existing gmeow:wasDerivedFrom, its invocation via gmeow:usedModel, and the delta it produces via the existing gmeow:wasGeneratedBy on the delta."
+msgstr "Typer l’exécution d’entraînement ou d’évaluation avec gmeow:PreferenceLearningEvent (⊑ gmeow:LearningEvent), relier les reçus de projection qu’elle consomme via le gmeow:wasDerivedFrom existant, son invocation via gmeow:usedModel, et le delta qu’elle produit via le gmeow:wasGeneratedBy existant sur le delta."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ModelConfigDelta|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the change gmeow:ModelConfigDelta, fill ALL eleven legs (base artifact, tokenizer, codebook, dataset projection, selection query, prompt, rubric, engine, optimizer, seed, evaluation evidence), and content-address the whole tuple with the existing gmeow:contentDigest — that digest is the delta's identity."
+msgstr "Typer le changement avec gmeow:ModelConfigDelta, renseigner TOUS les onze volets (artefact de base, tokeniseur, livre de codes, projection de jeu de données, requête de sélection, invite, grille d’évaluation, moteur, optimiseur, graine, preuves d’évaluation) et adresser tout le tuple par contenu avec le gmeow:contentDigest existant — ce condensat est l’identité du delta."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TokenizerContract|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the tokenization recipe gmeow:TokenizerContract, content-address it, and bind it to a delta via gmeow:deltaTokenizer."
+msgstr "Typer la recette de tokenisation avec gmeow:TokenizerContract, l’adresser par contenu et la lier à un delta via gmeow:deltaTokenizer."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CodebookContract|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the codebook recipe gmeow:CodebookContract, content-address it, and bind it to a delta via gmeow:deltaCodebook."
+msgstr "Typer la recette du livre de codes avec gmeow:CodebookContract, l’adresser par contenu et la lier à un delta via gmeow:deltaCodebook."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SelectionQuery|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the stored selection recipe gmeow:SelectionQuery, content-address it, and bind it to a delta via gmeow:deltaSelectionQuery; the consumer executes it, the ontology gates its content-addressing."
+msgstr "Typer la recette de sélection stockée avec gmeow:SelectionQuery, l’adresser par contenu et la lier à un delta via gmeow:deltaSelectionQuery ; le consommateur l’exécute, l’ontologie contrôle son adressage par contenu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/EngineContract|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the execution engine recipe gmeow:EngineContract, content-address it, and bind it to a delta via gmeow:deltaEngine."
+msgstr "Typer la recette du moteur d’exécution avec gmeow:EngineContract, l’adresser par contenu et la lier à un delta via gmeow:deltaEngine."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OptimizerContract|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the training-algorithm recipe gmeow:OptimizerContract, content-address it, and bind it to a delta via gmeow:deltaOptimizer."
+msgstr "Typer la recette de l’algorithme d’entraînement avec gmeow:OptimizerContract, l’adresser par contenu et la lier à un delta via gmeow:deltaOptimizer."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LifecycleReceipt|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the decision gmeow:LifecycleReceipt (or a subtype), classify it with gmeow:receiptKind, attribute it with the existing provenance, and cite its evidence with gmeow:groundedIn; defer activation to a held gmeow:ConsumerImprovementGate."
+msgstr "Typer la décision avec gmeow:LifecycleReceipt (ou un sous-type), la classer avec gmeow:receiptKind, l’attribuer avec la provenance existante et citer ses preuves avec gmeow:groundedIn ; renvoyer l’activation à une gmeow:ConsumerImprovementGate détenue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ReceiptKind|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference a gmeow:ReceiptKind individual from a gmeow:LifecycleReceipt via gmeow:receiptKind."
+msgstr "Référencer un individu gmeow:ReceiptKind depuis un gmeow:LifecycleReceipt via gmeow:receiptKind."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PromotionReceipt|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the advance recommendation gmeow:PromotionReceipt, cite its evidence, and defer activation to a held gmeow:ConsumerImprovementGate."
+msgstr "Typer la recommandation d’avancer avec gmeow:PromotionReceipt, citer ses preuves et renvoyer l’activation à une gmeow:ConsumerImprovementGate détenue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RejectionReceipt|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the non-advance recommendation gmeow:RejectionReceipt and cite its evidence."
+msgstr "Typer la recommandation de ne pas avancer avec gmeow:RejectionReceipt et citer ses preuves."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RollbackReceipt|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the revert recommendation gmeow:RollbackReceipt and cite its evidence."
+msgstr "Typer la recommandation de revenir en arrière avec gmeow:RollbackReceipt et citer ses preuves."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/EvaluationReceipt|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the assessment gmeow:EvaluationReceipt and cite its evidence."
+msgstr "Typer l’appréciation avec gmeow:EvaluationReceipt et citer ses preuves."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConsumerImprovementGate|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the authoritative gate gmeow:ConsumerImprovementGate, attribute it with gmeow:vantage, carry its verdict with gmeow:gateVerdict, and require a held verdict before any activation edge is asserted."
+msgstr "Typer la barrière faisant autorité avec gmeow:ConsumerImprovementGate, l’attribuer avec gmeow:vantage, porter son verdict avec gmeow:gateVerdict et exiger un verdict détenu avant d’affirmer toute arête d’activation."
