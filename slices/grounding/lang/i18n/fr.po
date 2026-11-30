@@ -4803,3 +4803,323 @@ msgstr "Nomme le formalisme dans lequel une grammaire est exprimée. Domaine lan
 msgctxt "https://blackcatinformatics.ca/lang/grammarRuleOf|skos:definition"
 msgid "Relates a grammar rule to the grammar it belongs to. Domain lang:GrammarRule, range lang:Grammar (stated in prose)."
 msgstr "Relie une règle de grammaire à la grammaire à laquelle elle appartient. Domaine lang:GrammarRule, portée lang:Grammar (énoncés en prose)."
+
+msgctxt "https://blackcatinformatics.ca/lang/informalGloss|skos:definition"
+msgid "An informal human-readable gloss of a sign-system reference object. Domain a reference-layer individual, range a string literal (stated in prose)."
+msgstr "Une glose informelle, lisible par un humain, d’un objet de référence de système de signes. Le domaine est un individu de la couche de référence et la portée un littéral de chaîne (énoncés en prose)."
+
+msgctxt "https://blackcatinformatics.ca/lang/inFeatureInventory|skos:definition"
+msgid "Relates a feature key or value to the inventory it belongs to. Domain lang:FeatureKey or lang:FeatureValue, range lang:FeatureInventory (stated in prose)."
+msgstr "Relie une clé de trait ou une valeur de trait à l’inventaire auquel elle appartient. Le domaine est lang:FeatureKey ou lang:FeatureValue et la portée lang:FeatureInventory (énoncés en prose)."
+
+msgctxt "https://blackcatinformatics.ca/lang/inSignSystem|skos:definition"
+msgid "Situates a form in the sign system it belongs to. Domain lang:Form, range lang:SignSystem (stated in prose). Every lang:Form declares exactly one — an unsituated form is ill-formed. Code-switching is compositional: a composed form belongs to its matrix system while embedded constituents carry their own."
+msgstr "Situe une forme dans le système de signes auquel elle appartient. Le domaine est lang:Form et la portée lang:SignSystem (énoncés en prose). Toute lang:Form en déclare exactement un — une forme non située est mal formée. L’alternance codique est compositionnelle : une forme composée appartient à son système matrice, tandis que les constituants enchâssés portent le leur."
+
+msgctxt "https://blackcatinformatics.ca/lang/realizes|skos:definition"
+msgid "Relates a surface form to the analyzed form it realizes. Domain lang:SurfaceForm, range lang:Form (stated in prose). Re-encoding, re-normalizing, or re-transliterating a text creates new surface forms but no new forms — the realization fan-out widens while the form stands."
+msgstr "Relie une forme de surface à la forme analysée qu’elle réalise. Le domaine est lang:SurfaceForm et la portée lang:Form (énoncés en prose). Réencoder, renormaliser ou retranslittérer un texte crée de nouvelles formes de surface mais aucune nouvelle forme — l’éventail de réalisations s’élargit tandis que la forme demeure."
+
+msgctxt "https://blackcatinformatics.ca/lang/surfaceText|skos:definition"
+msgid "The concrete text a surface form carries. Domain lang:SurfaceForm, range a string literal (stated in prose). The only identity-bearing byte content in the AST, and only at the surface stratum. A document-scale surface holds its bytes by reference through lang:surfaceBlob instead, never inline here."
+msgstr "Le texte concret que porte une forme de surface. Le domaine est lang:SurfaceForm et la portée un littéral de chaîne (énoncés en prose). C’est le seul contenu d’octets porteur d’identité dans l’arbre syntaxique, et seulement à la strate de surface. Une surface à l’échelle d’un document détient plutôt ses octets par référence au moyen de lang:surfaceBlob, jamais en ligne ici."
+
+msgctxt "https://blackcatinformatics.ca/lang/surfaceBlob|skos:definition"
+msgid "A by-reference handle to the concrete bytes a document-scale surface form carries — the content-addressed blob digest (a \"blake3:<hex>\" reference literal) of those bytes, held in the bundle's content-addressed blob channel rather than inline. Domain lang:SurfaceForm, range a blob-reference string literal (stated in prose). A surface whose text byte-length exceeds the document-scale threshold carries lang:surfaceBlob in place of lang:surfaceText so the graph never inlines document-scale payload bytes; the digest is content-addressed, so the reference is deterministic and the bytes resolve through the blob store. A surface carries exactly one of lang:surfaceText or lang:surfaceBlob."
+msgstr "Un descripteur par référence des octets concrets que porte une forme de surface à l’échelle d’un document — l’empreinte de blob adressée par contenu (un littéral de référence « blake3:<hex> ») de ces octets, conservée dans le canal de blobs adressés par contenu du lot plutôt qu’en ligne. Le domaine est lang:SurfaceForm et la portée un littéral de chaîne de référence de blob (énoncés en prose). Une surface dont la longueur en octets du texte dépasse le seuil d’échelle documentaire porte lang:surfaceBlob à la place de lang:surfaceText, de sorte que le graphe n’inclut jamais en ligne des octets de charge utile à l’échelle d’un document ; l’empreinte étant adressée par contenu, la référence est déterministe et les octets se résolvent par le magasin de blobs. Une surface porte exactement un de lang:surfaceText ou lang:surfaceBlob."
+
+msgctxt "https://blackcatinformatics.ca/lang/inScript|skos:definition"
+msgid "Names the script a surface form is written in, or the script a grapheme belongs to. Domain lang:SurfaceForm or lang:Grapheme, range lang:Script (stated in prose)."
+msgstr "Nomme l’écriture dans laquelle une forme de surface est notée, ou l’écriture à laquelle appartient un graphème. Le domaine est lang:SurfaceForm ou lang:Grapheme et la portée lang:Script (énoncés en prose)."
+
+msgctxt "https://blackcatinformatics.ca/lang/encoding|skos:definition"
+msgid "The character encoding a surface form's bytes are in, such as UTF-8. Domain lang:SurfaceForm, range a string literal (stated in prose)."
+msgstr "L’encodage de caractères dans lequel se trouvent les octets d’une forme de surface, par exemple UTF-8. Le domaine est lang:SurfaceForm et la portée un littéral de chaîne (énoncés en prose)."
+
+msgctxt "https://blackcatinformatics.ca/lang/unicodeNormalization|skos:definition"
+msgid "The Unicode normalization form a surface's text is in — NFC, NFD, NFKC, or NFKD (UAX #15). Domain lang:SurfaceForm, range a string literal (stated in prose). Two surfaces differing only in normalization are distinct surfaces of possibly the same form."
+msgstr "La forme de normalisation Unicode dans laquelle se trouve le texte d’une surface — NFC, NFD, NFKC ou NFKD (UAX #15). Le domaine est lang:SurfaceForm et la portée un littéral de chaîne (énoncés en prose). Deux surfaces qui ne diffèrent que par la normalisation sont des surfaces distinctes d’une forme possiblement identique."
+
+msgctxt "https://blackcatinformatics.ca/lang/collationLocale|skos:definition"
+msgid "The locale whose collation and case-folding rules apply to a surface, such as a CLDR/ICU locale identifier. Domain lang:SurfaceForm, range a string literal (stated in prose). Canonicalization is sign-system-relative, so a well-defined hash names the locale it folds under."
+msgstr "La locale dont les règles de classement et de repliement de casse s’appliquent à une surface, par exemple un identifiant de locale CLDR/ICU. Le domaine est lang:SurfaceForm et la portée un littéral de chaîne (énoncés en prose). La canonicalisation est relative au système de signes, de sorte qu’un hachage bien défini nomme la locale sous laquelle il replie."
+
+msgctxt "https://blackcatinformatics.ca/lang/surfaceAnchor|skos:definition"
+msgid "Relates a surface form to a stand-off anchor locating it in a source. Domain lang:SurfaceForm, range lang:SurfaceAnchor (stated in prose)."
+msgstr "Relie une forme de surface à une ancre externe qui la localise dans une source. Le domaine est lang:SurfaceForm et la portée lang:SurfaceAnchor (énoncés en prose)."
+
+msgctxt "https://blackcatinformatics.ca/lang/anchorSource|skos:definition"
+msgid "Names the source document or blob an anchor points into. Domain lang:SurfaceAnchor, range a resource (stated in prose)."
+msgstr "Nomme le document source ou le blob dans lequel pointe une ancre. Le domaine est lang:SurfaceAnchor et la portée une ressource (énoncés en prose)."
+
+msgctxt "https://blackcatinformatics.ca/lang/anchorStart|skos:definition"
+msgid "The start offset of an anchor's span, measured in its declared offset space. Domain lang:SurfaceAnchor, range xsd:integer (stated in prose)."
+msgstr "Le décalage de début de l’étendue d’une ancre, mesuré dans son espace de décalage déclaré. Le domaine est lang:SurfaceAnchor et la portée xsd:integer (énoncés en prose)."
+
+msgctxt "https://blackcatinformatics.ca/lang/anchorEnd|skos:definition"
+msgid "The end offset of an anchor's span, measured in its declared offset space. Domain lang:SurfaceAnchor, range xsd:integer (stated in prose)."
+msgstr "Le décalage de fin de l’étendue d’une ancre, mesuré dans son espace de décalage déclaré. Le domaine est lang:SurfaceAnchor et la portée xsd:integer (énoncés en prose)."
+
+msgctxt "https://blackcatinformatics.ca/lang/offsetSpace|skos:definition"
+msgid "Names the unit an anchor's offsets are measured in. Domain lang:SurfaceAnchor, range lang:OffsetSpace (stated in prose)."
+msgstr "Nomme l’unité dans laquelle sont mesurés les décalages d’une ancre. Le domaine est lang:SurfaceAnchor et la portée lang:OffsetSpace (énoncés en prose)."
+
+msgctxt "https://blackcatinformatics.ca/lang/analysisLevel|skos:definition"
+msgid "Names how far a surface form has been analyzed. Domain lang:SurfaceForm, range lang:AnalysisLevel (stated in prose). Exactly one per surface, and the surface's structure must match the declared level."
+msgstr "Nomme le degré d’analyse atteint par une forme de surface. Le domaine est lang:SurfaceForm et la portée lang:AnalysisLevel (énoncés en prose). Exactement un par surface, et la structure de la surface doit correspondre au niveau déclaré."
+
+msgctxt "https://blackcatinformatics.ca/lang/CanonicalizationProfile|skos:definition"
+msgid "A first-class, versionable canonicalization frame held as an individual: the declared (script, encoding, Unicode normalization, collation locale) tuple a text is folded under, carried through lang:profileScript, lang:profileEncoding, lang:profileNormalization, and lang:profileCollation as IDENTITY-bearing properties. Canonicalization is sign-system-relative, so the well-defined hash a surface takes names the frame it folds under; a profile makes that frame a citable individual a downstream engine can mint, pin, and reference from its analysis outputs through lang:analyzedUnderProfile rather than repeating the four-tuple on every surface. The profile IRI plus its declared version (lang:profileVersion) is the comparability key: two outputs produced under the same profile IRI at the same version are comparable, and outputs under any other profile-or-version are comparable ONLY through a DECLARED lang:TranslationUnit correspondence, never silently — the 'no silent normalization of variants' rule (design/LANG-TRANSLATION.md), where en-US/en-GB and every other frame variant is a declared map, not noise to collapse."
+msgstr "Un cadre de canonicalisation de première classe et versionnable, tenu comme individu : le n-uplet déclaré (écriture, encodage, normalisation Unicode, locale de collation) sous lequel un texte est replié, porté par lang:profileScript, lang:profileEncoding, lang:profileNormalization et lang:profileCollation comme propriétés PORTEUSES D’IDENTITÉ. La canonicalisation étant relative au système de signes, le hachage bien défini que prend une surface nomme le cadre sous lequel elle se replie ; un profil fait de ce cadre un individu citable qu’un moteur en aval peut créer, épingler et référencer depuis ses sorties d’analyse par lang:analyzedUnderProfile, plutôt que de répéter le quadruplet sur chaque surface. L’IRI du profil et sa version déclarée (lang:profileVersion) forment la clé de comparabilité : deux sorties produites sous le même IRI de profil à la même version sont comparables, et les sorties sous tout autre profil ou version ne le sont QUE par une correspondance lang:TranslationUnit DÉCLARÉE, jamais silencieusement — la règle « pas de normalisation silencieuse des variantes » (design/LANG-TRANSLATION.md), où en-US/en-GB et toute autre variante de cadre sont une correspondance déclarée, non un bruit à écraser."
+
+msgctxt "https://blackcatinformatics.ca/lang/AnalyzerProfile|skos:definition"
+msgid "The analyzer specialization of lang:CanonicalizationProfile: a canonicalization frame extended with the ordered analysis pipeline an analyzer runs over the folded text — segmentation, normalization, stemming/folding, and phonetic stages — carried as lang:ProfileStage individuals through lang:hasStage and totally ordered by lang:stageOrder. It inherits the frame identity of its parent and adds stage identity: each stage names and version-pins its implementation the same oracle-not-authority way an interpretation act pins its engine, so an analyzer output cites one profile whose substrate AND whose pipeline are both fully declared."
+msgstr "La spécialisation analyseur de lang:CanonicalizationProfile : un cadre de canonicalisation étendu de la chaîne d’analyse ordonnée qu’un analyseur exécute sur le texte replié — étapes de segmentation, de normalisation, de racinisation/repliement et phonétiques — portée par des individus lang:ProfileStage au moyen de lang:hasStage et totalement ordonnée par lang:stageOrder. Il hérite de l’identité de cadre de son parent et y ajoute l’identité d’étape : chaque étape nomme son implémentation et en épingle la version de la même manière « oracle, non autorité » qu’un acte d’interprétation épingle son moteur, de sorte qu’une sortie d’analyseur cite un profil dont le substrat ET la chaîne sont tous deux entièrement déclarés."
+
+msgctxt "https://blackcatinformatics.ca/lang/ProfileStage|skos:definition"
+msgid "A single pipeline stage of a lang:AnalyzerProfile: one step of the analysis pipeline, naming its kind through lang:stageKind (one of the closed set segmentation / normalization / stemming-folding / phonetic), its position in the profile's total order through lang:stageOrder, and its exact implementation identity through lang:stageImplementation with lang:stageVersion and lang:stageDigest. The stage's implementation is an ORACLE that produces the stage's output, named and pinned rather than treated as authoritative: a stage names the tool and the exact version/digest that ran, so a re-run under a different implementation is a different stage of a different profile version, never a silent substitution."
+msgstr "Une étape unique de la chaîne d’un lang:AnalyzerProfile : un pas de la chaîne d’analyse, qui nomme son genre par lang:stageKind (l’un de l’ensemble fermé segmentation / normalisation / racinisation-repliement / phonétique), sa position dans l’ordre total du profil par lang:stageOrder, et l’identité exacte de son implémentation par lang:stageImplementation avec lang:stageVersion et lang:stageDigest. L’implémentation de l’étape est un ORACLE qui produit la sortie de l’étape, nommé et épinglé plutôt que traité comme faisant autorité : une étape nomme l’outil et la version/empreinte exacte qui s’est exécutée, de sorte qu’une réexécution sous une autre implémentation est une étape différente d’une version de profil différente, jamais une substitution silencieuse."
+
+msgctxt "https://blackcatinformatics.ca/lang/StageKind|skos:definition"
+msgid "The kind of an analyzer pipeline stage — segmentation, normalization, stemming/folding, or phonetic. Its instances are the named individuals lang:stageKindSegmentation, lang:stageKindNormalization, lang:stageKindStemming, and lang:stageKindPhonetic; a lang:ProfileStage points at exactly one through lang:stageKind. The closed kind-individual set keeps the TBox small and the ABox expressive, the same discipline as lang:SignSystemKind and lang:AnalysisLevel, rather than minting an OWL class per stage kind."
+msgstr "Le genre d’une étape de chaîne d’analyse — segmentation, normalisation, racinisation/repliement ou phonétique. Ses instances sont les individus nommés lang:stageKindSegmentation, lang:stageKindNormalization, lang:stageKindStemming et lang:stageKindPhonetic ; un lang:ProfileStage en désigne exactement un par lang:stageKind. L’ensemble fermé d’individus de genre garde la TBox petite et l’ABox expressive, selon la même discipline que lang:SignSystemKind et lang:AnalysisLevel, plutôt que de créer une classe OWL par genre d’étape."
+
+msgctxt "https://blackcatinformatics.ca/lang/AnalysisOutput|skos:definition"
+msgid "A first-class analyzer-produced result — a segmentation, a folded collation key, a stem, a phonetic code, or any comparable output of running a lang:CanonicalizationProfile — that MUST cite the profile it was produced under through lang:analyzedUnderProfile. The typed marker that makes profile attribution a hard rule: an output is comparable to another only through its cited profile's (IRI, version) identity, so an output that names no profile, or names a profile whose pipeline is undeclared, has entered the graph as an unattributed canonicalization claim (lang:UnattributedAnalysisProfile) — the analyzer-stratum twin of lang:UnattributedEngineClaim, where an engine reading with no vantage is an unattributed fact."
+msgstr "Un résultat de première classe produit par un analyseur — une segmentation, une clé de classement repliée, un radical, un code phonétique ou toute sortie comparable de l’exécution d’un lang:CanonicalizationProfile — qui DOIT citer le profil sous lequel elle a été produite par lang:analyzedUnderProfile. Le marqueur typé qui fait de l’attribution de profil une règle stricte : une sortie n’est comparable à une autre qu’à travers l’identité (IRI, version) du profil cité, de sorte qu’une sortie qui ne nomme aucun profil, ou qui nomme un profil dont la chaîne n’est pas déclarée, est entrée dans le graphe comme une assertion de canonicalisation sans attribution (lang:UnattributedAnalysisProfile) — le jumeau, à la strate de l’analyseur, de lang:UnattributedEngineClaim, où un moteur qui lit sans point de vue est un fait sans attribution."
+
+msgctxt "https://blackcatinformatics.ca/lang/profileScript|skos:definition"
+msgid "The script a canonicalization profile folds under — the profile-stratum twin of lang:inScript, scoped to lang:CanonicalizationProfile rather than lang:SurfaceForm. An IDENTITY-bearing frame property: two profiles differing in script are distinct substrates."
+msgstr "L’écriture sous laquelle un profil de canonicalisation replie — le jumeau, à la strate du profil, de lang:inScript, restreint à lang:CanonicalizationProfile plutôt qu’à lang:SurfaceForm. Une propriété de cadre PORTEUSE D’IDENTITÉ : deux profils qui diffèrent par l’écriture sont des substrats distincts."
+
+msgctxt "https://blackcatinformatics.ca/lang/profileEncoding|skos:definition"
+msgid "The character encoding a canonicalization profile folds under, such as UTF-8 — the profile-stratum twin of lang:encoding, scoped to lang:CanonicalizationProfile. An IDENTITY-bearing frame property."
+msgstr "L’encodage de caractères sous lequel un profil de canonicalisation replie, par exemple UTF-8 — le jumeau, à la strate du profil, de lang:encoding, restreint à lang:CanonicalizationProfile. Une propriété de cadre PORTEUSE D’IDENTITÉ."
+
+msgctxt "https://blackcatinformatics.ca/lang/profileNormalization|skos:definition"
+msgid "The Unicode normalization form a canonicalization profile folds under — NFC, NFD, NFKC, or NFKD (UAX #15) — the profile-stratum twin of lang:unicodeNormalization, scoped to lang:CanonicalizationProfile. An IDENTITY-bearing frame property: two profiles differing only in normalization are distinct substrates."
+msgstr "La forme de normalisation Unicode sous laquelle un profil de canonicalisation replie — NFC, NFD, NFKC ou NFKD (UAX #15) — le jumeau, à la strate du profil, de lang:unicodeNormalization, restreint à lang:CanonicalizationProfile. Une propriété de cadre PORTEUSE D’IDENTITÉ : deux profils qui ne diffèrent que par la normalisation sont des substrats distincts."
+
+msgctxt "https://blackcatinformatics.ca/lang/profileCollation|skos:definition"
+msgid "The collation locale a canonicalization profile folds under, such as a CLDR/ICU locale identifier — the profile-stratum twin of lang:collationLocale, scoped to lang:CanonicalizationProfile. An IDENTITY-bearing frame property: canonicalization is locale-relative, so the profile names the locale it folds under."
+msgstr "La locale de collation sous laquelle un profil de canonicalisation replie, par exemple un identifiant de locale CLDR/ICU — le jumeau, à la strate du profil, de lang:collationLocale, restreint à lang:CanonicalizationProfile. Une propriété de cadre PORTEUSE D’IDENTITÉ : la canonicalisation étant relative à la locale, le profil nomme la locale sous laquelle il replie."
+
+msgctxt "https://blackcatinformatics.ca/lang/profileVersion|skos:definition"
+msgid "The declared version of a canonicalization profile — the second half of the comparability key alongside the profile IRI. Two analysis outputs are directly comparable exactly when they cite the same profile IRI at the same lang:profileVersion; a profile is versioned rather than mutated in place, so any frame or pipeline change mints a new version and a cited (IRI, version) pin resolves to one substrate forever."
+msgstr "La version déclarée d’un profil de canonicalisation — la seconde moitié de la clé de comparabilité avec l’IRI du profil. Deux sorties d’analyse sont directement comparables exactement lorsqu’elles citent le même IRI de profil à la même lang:profileVersion ; un profil est versionné plutôt que modifié en place, de sorte que tout changement de cadre ou de chaîne crée une nouvelle version et qu’une épingle citée (IRI, version) se résout à jamais vers un seul substrat."
+
+msgctxt "https://blackcatinformatics.ca/lang/hasStage|skos:definition"
+msgid "Relates a canonicalization profile to one pipeline stage it runs. Domain lang:CanonicalizationProfile, range lang:ProfileStage. A profile's stages are totally ordered by lang:stageOrder; the analyzer specialization declares segmentation, normalization, stemming/folding, and phonetic stages this way, and a profile with no declared stage is an undeclared pipeline (lang:UnattributedAnalysisProfile when an output cites it)."
+msgstr "Relie un profil de canonicalisation à une étape de chaîne qu’il exécute. Le domaine est lang:CanonicalizationProfile et la portée lang:ProfileStage. Les étapes d’un profil sont totalement ordonnées par lang:stageOrder ; la spécialisation analyseur déclare ainsi des étapes de segmentation, de normalisation, de racinisation/repliement et phonétiques, et un profil sans étape déclarée est une chaîne non déclarée (lang:UnattributedAnalysisProfile lorsqu’une sortie le cite)."
+
+msgctxt "https://blackcatinformatics.ca/lang/stageOrder|skos:definition"
+msgid "The position of a lang:ProfileStage in its profile's total order. Domain lang:ProfileStage, range xsd:nonNegativeInteger. The pipeline is an ordered program, not a set: two stages of one profile never share a stageOrder, and the analyzer runs them in ascending order."
+msgstr "La position d’un lang:ProfileStage dans l’ordre total de son profil. Le domaine est lang:ProfileStage et la portée xsd:nonNegativeInteger. La chaîne est un programme ordonné, non un ensemble : deux étapes d’un même profil ne partagent jamais un stageOrder, et l’analyseur les exécute par ordre croissant."
+
+msgctxt "https://blackcatinformatics.ca/lang/stageKind|skos:definition"
+msgid "Names the kind of a pipeline stage. Domain lang:ProfileStage, range lang:StageKind — one of the closed set lang:stageKindSegmentation, lang:stageKindNormalization, lang:stageKindStemming, lang:stageKindPhonetic. Exactly one per stage."
+msgstr "Nomme le genre d’une étape de chaîne. Le domaine est lang:ProfileStage et la portée lang:StageKind — l’un de l’ensemble fermé lang:stageKindSegmentation, lang:stageKindNormalization, lang:stageKindStemming, lang:stageKindPhonetic. Exactement un par étape."
+
+msgctxt "https://blackcatinformatics.ca/lang/stageImplementation|skos:definition"
+msgid "Relates a lang:ProfileStage to the implementation (a tokenizer, normalizer, stemmer, or phonetic coder) that runs it, carrying the implementation identity as provenance. Domain lang:ProfileStage, range an implementation agent (stated in prose). The SAME oracle-not-authority discipline as lang:interpretationEngine: the implementation is NAMED and PINNED — through lang:stageVersion and lang:stageDigest — as the oracle that produced the stage's output, never an authority whose output is a fact; a stage naming an implementation with no exact version-or-digest pin has entered the pipeline as an unpinned substrate."
+msgstr "Relie un lang:ProfileStage à l’implémentation (un segmenteur, normaliseur, raciniseur ou codeur phonétique) qui l’exécute, en portant l’identité de l’implémentation comme provenance. Le domaine est lang:ProfileStage et la portée un agent d’implémentation (énoncés en prose). La MÊME discipline « oracle, non autorité » que lang:interpretationEngine : l’implémentation est NOMMÉE et ÉPINGLÉE — par lang:stageVersion et lang:stageDigest — comme l’oracle qui a produit la sortie de l’étape, jamais comme une autorité dont la sortie serait un fait ; une étape qui nomme une implémentation sans épingle exacte de version ou d’empreinte est entrée dans la chaîne comme un substrat non épinglé."
+
+msgctxt "https://blackcatinformatics.ca/lang/stageVersion|skos:definition"
+msgid "The exact version string of a stage's lang:stageImplementation. Domain lang:ProfileStage, range a version string literal. Part of the stage's substrate pin: a re-run under a different implementation version is a different stage of a different profile version, never a silent substitution."
+msgstr "La chaîne de version exacte du lang:stageImplementation d’une étape. Le domaine est lang:ProfileStage et la portée un littéral de chaîne de version. Fait partie de l’épingle de substrat de l’étape : une réexécution sous une autre version d’implémentation est une étape différente d’une version de profil différente, jamais une substitution silencieuse."
+
+msgctxt "https://blackcatinformatics.ca/lang/stageDigest|skos:definition"
+msgid "The supplied scheme identifier pinning a profile stage's declared implementation and data. Retain its complete xsd:string or xsd:token literal and spelling. The source declares no byte-preimage encoding or digest algorithm, so this identifier alone neither proves identical artifact bytes nor verifies reproducible output."
+msgstr "L’identifiant de schéma fourni qui épingle l’implémentation et les données déclarées d’une étape de profil. Conserver son littéral xsd:string ou xsd:token complet et son orthographe. La source ne déclare aucun encodage de préimage d’octets ni algorithme d’empreinte, de sorte que cet identifiant seul ne prouve pas que les octets de l’artefact sont identiques et ne vérifie pas la reproductibilité de la sortie."
+
+msgctxt "https://blackcatinformatics.ca/lang/analyzedUnderProfile|skos:definition"
+msgid "Relates a lang:SurfaceForm or a lang:AnalysisOutput to the lang:CanonicalizationProfile it was canonicalized or analyzed under. Domain a surface or an analysis output, range lang:CanonicalizationProfile (stated in prose). A surface MAY carry it to declare its frame P once rather than repeating the (script, encoding, normalization, collation) four-tuple; an lang:AnalysisOutput MUST carry it, and the cited profile's (IRI, lang:profileVersion) pair is the comparability key. This COMPOSES WITH, and never replaces, lang:InterpretationAct provenance: the profile records the CANONICALIZATION substrate a text was folded under (which script/encoding/normalization/collation, which ordered analyzer stages), while the interpretation act and its lang:interpretationEngine record the vantage-held READING an engine produced over that substrate — an output cites both, the profile for what it was comparable under and the act for who read it and from what vantage, and neither subsumes the other."
+msgstr "Relie une lang:SurfaceForm ou une lang:AnalysisOutput au lang:CanonicalizationProfile sous lequel elle a été canonicalisée ou analysée. Le domaine est une surface ou une sortie d’analyse et la portée lang:CanonicalizationProfile (énoncés en prose). Une surface PEUT le porter pour déclarer son cadre P une fois plutôt que de répéter le quadruplet (écriture, encodage, normalisation, collation) ; une lang:AnalysisOutput DOIT le porter, et le couple (IRI, lang:profileVersion) du profil cité est la clé de comparabilité. Cela SE COMPOSE AVEC la provenance lang:InterpretationAct sans jamais la remplacer : le profil consigne le substrat de CANONICALISATION sous lequel un texte a été replié (quelle écriture/encodage/normalisation/collation, quelles étapes ordonnées d’analyseur), tandis que l’acte d’interprétation et son lang:interpretationEngine consignent la LECTURE, tenue depuis un point de vue, qu’un moteur a produite sur ce substrat — une sortie cite les deux, le profil pour ce sous quoi elle était comparable et l’acte pour qui l’a lue et depuis quel point de vue, et aucun ne subsume l’autre."
+
+msgctxt "https://blackcatinformatics.ca/lang/stageKindSegmentation|skos:definition"
+msgid "The pipeline-stage kind that splits folded text into units — graphemes, tokens, or words. The first stage kind of a typical analyzer pipeline."
+msgstr "Le genre d’étape de chaîne qui découpe le texte replié en unités — graphèmes, jetons ou mots. Le premier genre d’étape d’une chaîne d’analyse typique."
+
+msgctxt "https://blackcatinformatics.ca/lang/stageKindNormalization|skos:definition"
+msgid "The pipeline-stage kind that normalizes units — case folding, Unicode normalization applied per-unit, accent stripping, or width folding — under the profile's declared frame."
+msgstr "Le genre d’étape de chaîne qui normalise les unités — repliement de casse, normalisation Unicode appliquée par unité, suppression des accents ou repliement de largeur — sous le cadre déclaré du profil."
+
+msgctxt "https://blackcatinformatics.ca/lang/stageKindStemming|skos:definition"
+msgid "The pipeline-stage kind that reduces a unit to a stem or fold key — a stemmer, a lemmatizer used as a folder, or a collation-key folder — collapsing inflectional variants for comparison."
+msgstr "Le genre d’étape de chaîne qui réduit une unité à un radical ou à une clé de repliement — un raciniseur, un lemmatiseur employé comme replieur, ou un replieur de clé de classement — en fusionnant les variantes flexionnelles pour la comparaison."
+
+msgctxt "https://blackcatinformatics.ca/lang/stageKindPhonetic|skos:definition"
+msgid "The pipeline-stage kind that maps a unit to a phonetic code — Soundex, Metaphone, or a comparable coder — so two spellings that sound alike share a key."
+msgstr "Le genre d’étape de chaîne qui associe une unité à un code phonétique — Soundex, Metaphone ou un codeur comparable — de sorte que deux graphies qui se prononcent de façon semblable partagent une clé."
+
+msgctxt "https://blackcatinformatics.ca/lang/levelRank|skos:definition"
+msgid "The integer rank ordering the analysis levels from raw (0) to parsed (4). Domain lang:AnalysisLevel, range xsd:integer (stated in prose). Data-driven ordering, so the level lattice is queryable without hard-coding names."
+msgstr "Le rang entier qui ordonne les niveaux d’analyse de brut (0) à analysé syntaxiquement (4). Le domaine est lang:AnalysisLevel et la portée xsd:integer (énoncés en prose). Un ordonnancement piloté par les données, de sorte que le treillis des niveaux est interrogeable sans coder les noms en dur."
+
+msgctxt "https://blackcatinformatics.ca/lang/morphemeOf|skos:definition"
+msgid "Relates a morph to the abstract morpheme it realizes. Domain lang:Morph, range lang:Morpheme (stated in prose)."
+msgstr "Relie un morphe au morphème abstrait qu’il réalise. Le domaine est lang:Morph et la portée lang:Morpheme (énoncés en prose)."
+
+msgctxt "https://blackcatinformatics.ca/lang/allomorphOf|skos:definition"
+msgid "Relates a morph to another morph it is a context-conditioned variant of — /z/ as an allomorph of the plural /s/. Domain and range lang:Morph (stated in prose)."
+msgstr "Relie un morphe à un autre morphe dont il est une variante conditionnée par le contexte — /z/ comme allomorphe du pluriel /s/. Le domaine et la portée sont lang:Morph (énoncés en prose)."
+
+msgctxt "https://blackcatinformatics.ca/lang/lexemeOf|skos:definition"
+msgid "Relates a word form to the lexeme it realizes. Domain lang:WordForm, range lang:Lexeme (stated in prose). The general form-to-lexeme membership that lang:inflectionOf refines."
+msgstr "Relie une forme de mot au lexème qu’elle réalise. Le domaine est lang:WordForm et la portée lang:Lexeme (énoncés en prose). L’appartenance générale de forme à lexème que précise lang:inflectionOf."
+
+msgctxt "https://blackcatinformatics.ca/lang/inflectionOf|skos:definition"
+msgid "Relates a word form to the lexeme it is an inflection of — cats as an inflection of cat. Domain lang:WordForm, range lang:Lexeme (stated in prose). A refinement of lang:lexemeOf carrying the inflectional relation."
+msgstr "Relie une forme de mot au lexème dont elle est une flexion — cats comme flexion de cat. Le domaine est lang:WordForm et la portée lang:Lexeme (énoncés en prose). Un raffinement de lang:lexemeOf qui porte la relation flexionnelle."
+
+msgctxt "https://blackcatinformatics.ca/lang/partOfSpeech|skos:definition"
+msgid "Names the part of speech of a lexeme. Domain lang:Lexeme, range lang:PartOfSpeech (stated in prose)."
+msgstr "Nomme la partie du discours d’un lexème. Le domaine est lang:Lexeme et la portée lang:PartOfSpeech (énoncés en prose)."
+
+msgctxt "https://blackcatinformatics.ca/lang/spansWords|skos:definition"
+msgid "Relates an orthographic word to a syntactic word it spans. Domain lang:OrthographicWord, range lang:SyntacticWord (stated in prose). One orthographic token can span several syntactic words."
+msgstr "Relie un mot orthographique à un mot syntaxique qu’il couvre. Le domaine est lang:OrthographicWord et la portée lang:SyntacticWord (énoncés en prose). Un jeton orthographique peut couvrir plusieurs mots syntaxiques."
+
+msgctxt "https://blackcatinformatics.ca/lang/tokenOf|skos:definition"
+msgid "Relates a syntactic word to the orthographic word it belongs to — the reading counterpart of lang:spansWords, documented as its inverse in prose rather than asserted as an OWL characteristic to keep the term profile-clean. Domain lang:SyntacticWord, range lang:OrthographicWord (stated in prose)."
+msgstr "Relie un mot syntaxique au mot orthographique auquel il appartient — le pendant de lecture de lang:spansWords, documenté comme son inverse en prose plutôt qu’affirmé comme caractéristique OWL afin de garder le terme propre au profil. Le domaine est lang:SyntacticWord et la portée lang:OrthographicWord (énoncés en prose)."
+
+msgctxt "https://blackcatinformatics.ca/lang/morphFeature|skos:definition"
+msgid "Relates a word form or morph to a typed morphological feature it carries. Domain lang:WordForm or lang:Morph, range lang:MorphFeature (stated in prose)."
+msgstr "Relie une forme de mot ou un morphe à un trait morphologique typé qu’il porte. Le domaine est lang:WordForm ou lang:Morph et la portée lang:MorphFeature (énoncés en prose)."
+
+msgctxt "https://blackcatinformatics.ca/lang/featureKey|skos:definition"
+msgid "Names the key of a morphological feature. Domain lang:MorphFeature, range lang:FeatureKey (stated in prose). An inventory individual, never a bare string."
+msgstr "Nomme la clé d’un trait morphologique. Le domaine est lang:MorphFeature et la portée lang:FeatureKey (énoncés en prose). Un individu d’inventaire, jamais une chaîne nue."
+
+msgctxt "https://blackcatinformatics.ca/lang/featureValue|skos:definition"
+msgid "Names the value (or, for disjunctive underspecification, values) of a morphological feature. Domain lang:MorphFeature, range lang:FeatureValue (stated in prose). An inventory individual, never a bare string; a value set is unordered."
+msgstr "Nomme la valeur (ou, pour une sous-spécification disjonctive, les valeurs) d’un trait morphologique. Le domaine est lang:MorphFeature et la portée lang:FeatureValue (énoncés en prose). Un individu d’inventaire, jamais une chaîne nue ; un ensemble de valeurs est non ordonné."
+
+msgctxt "https://blackcatinformatics.ca/lang/featureLayer|skos:definition"
+msgid "The layer of a layered morphological feature — the psor in the UD Number[psor] convention. Domain lang:MorphFeature, range a string literal (stated in prose)."
+msgstr "La couche d’un trait morphologique stratifié — le psor de la convention UD Number[psor]. Le domaine est lang:MorphFeature et la portée un littéral de chaîne (énoncés en prose)."
+
+msgctxt "https://blackcatinformatics.ca/lang/compositionLevel|skos:definition"
+msgid "Names the level at which a composed form composes. Domain lang:ComposedForm, range lang:CompositionLevel (stated in prose)."
+msgstr "Nomme le niveau auquel une forme composée se compose. Le domaine est lang:ComposedForm et la portée lang:CompositionLevel (énoncés en prose)."
+
+msgctxt "https://blackcatinformatics.ca/lang/formSlot|skos:definition"
+msgid "Relates a composed form to one of its constituent slots. Domain lang:ComposedForm, range lang:FormSlot (stated in prose)."
+msgstr "Relie une forme composée à l’un de ses emplacements de constituant. Le domaine est lang:ComposedForm et la portée lang:FormSlot (énoncés en prose)."
+
+msgctxt "https://blackcatinformatics.ca/lang/slotIndex|skos:definition"
+msgid "The integer position of a slot in its composed form's constituent order. Domain lang:FormSlot, range xsd:integer (stated in prose). Unique per composed form; zero-based and contiguous in strict canonical mode. Identity-bearing — word order distinguishes forms."
+msgstr "La position entière d’un emplacement dans l’ordre des constituants de sa forme composée. Le domaine est lang:FormSlot et la portée xsd:integer (énoncés en prose). Unique par forme composée ; à base zéro et contigu en mode canonique strict. Porteur d’identité — l’ordre des mots distingue les formes."
+
+msgctxt "https://blackcatinformatics.ca/lang/slotForm|skos:definition"
+msgid "Relates a slot to the constituent form it holds. Domain lang:FormSlot, range lang:Form (stated in prose). A structured form, never a string literal."
+msgstr "Relie un emplacement à la forme constituante qu’il contient. Le domaine est lang:FormSlot et la portée lang:Form (énoncés en prose). Une forme structurée, jamais un littéral de chaîne."
+
+msgctxt "https://blackcatinformatics.ca/lang/slotRole|skos:definition"
+msgid "Names the grammatical role a slot's constituent plays. Domain lang:FormSlot, range lang:FormRole (stated in prose)."
+msgstr "Nomme le rôle grammatical que joue le constituant d’un emplacement. Le domaine est lang:FormSlot et la portée lang:FormRole (énoncés en prose)."
+
+msgctxt "https://blackcatinformatics.ca/lang/dependencyRelation|skos:definition"
+msgid "Names the Universal-Dependencies dependency relation a slot bears to its head. Domain lang:FormSlot, range lang:FormRole (stated in prose). Co-resident with constituency slots, so non-projective and discontinuous structure a nested tree cannot express is representable."
+msgstr "Nomme la relation de dépendance des Universal Dependencies qu’un emplacement entretient avec sa tête. Le domaine est lang:FormSlot et la portée lang:FormRole (énoncés en prose). Coexiste avec les emplacements de constituance, de sorte que la structure non projective et discontinue qu’un arbre imbriqué ne peut exprimer est représentable."
+
+msgctxt "https://blackcatinformatics.ca/lang/dependsOn|skos:definition"
+msgid "Relates a slot to its head slot in a dependency analysis. Domain and range lang:FormSlot (stated in prose). Scoped to one lang:Analysis and acyclic; a head reference leaving its analysis or forming a cycle is ill-formed."
+msgstr "Relie un emplacement à son emplacement tête dans une analyse en dépendances. Le domaine et la portée sont lang:FormSlot (énoncés en prose). Limité à une lang:Analysis et acyclique ; une référence de tête qui sort de son analyse ou forme un cycle est mal formée."
+
+msgctxt "https://blackcatinformatics.ca/lang/inAnalysis|skos:definition"
+msgid "Relates a slot or constituent to the analysis it belongs to, so competing analyses of one surface stay separate. Domain lang:FormSlot or lang:Form, range lang:Analysis (stated in prose)."
+msgstr "Relie un emplacement ou un constituant à l’analyse à laquelle il appartient, de sorte que des analyses concurrentes d’une même surface restent séparées. Le domaine est lang:FormSlot ou lang:Form et la portée lang:Analysis (énoncés en prose)."
+
+msgctxt "https://blackcatinformatics.ca/lang/formHead|skos:definition"
+msgid "Names the head constituent of a composed form where headedness is analyzed. Domain lang:ComposedForm, range lang:Form (stated in prose)."
+msgstr "Nomme le constituant tête d’une forme composée lorsque la tête est analysée. Le domaine est lang:ComposedForm et la portée lang:Form (énoncés en prose)."
+
+msgctxt "https://blackcatinformatics.ca/lang/licensedBy|skos:definition"
+msgid "Relates a form to a grammar rule that licenses it. Domain lang:Form, range lang:GrammarRule (stated in prose). Non-identity-bearing: a grammar licenses a form but never owns its identity."
+msgstr "Relie une forme à une règle de grammaire qui la licencie. Le domaine est lang:Form et la portée lang:GrammarRule (énoncés en prose). Non porteur d’identité : une grammaire licencie une forme mais n’en possède jamais l’identité."
+
+msgctxt "https://blackcatinformatics.ca/lang/UnwiredFlagshipScenario|skos:definition"
+msgid "The failure raised when a gmeow:FlagshipScenario in the language grounding layer is not fully wired: it is missing its worked example (gmeow:demonstratedByExample), its competency question (gmeow:demonstratedByCompetency), its producer (gmeow:demonstratedByProducer), its counter-example (gmeow:guardedByCounterExample), or its enforcing failure class (gmeow:enforcesFailureClass); or the class it names as enforcing is not a lang:LangConformanceFailure subclass. The depth bar is a contract, not a suggestion: an acceptance scenario that does not bind all realizing/enforcing artifacts cannot claim the scenario is met, and the gate rejects it. This layer's concrete realization of the shared gmeow:UnwiredFlagshipScenario marker (enforced uniformly by the shared gmeow:FlagshipScenarioShape), and a subclass of lang:LangConformanceFailure, so it is a typed, queryable object in this layer's own failure lattice."
+msgstr "L’échec levé lorsqu’un gmeow:FlagshipScenario de la couche d’ancrage linguistique n’est pas entièrement câblé : il lui manque son exemple travaillé (gmeow:demonstratedByExample), sa question de compétence (gmeow:demonstratedByCompetency), son producteur (gmeow:demonstratedByProducer), son contre-exemple (gmeow:guardedByCounterExample) ou sa classe d’échec d’application (gmeow:enforcesFailureClass) ; ou bien la classe qu’il nomme comme appliquant n’est pas une sous-classe de lang:LangConformanceFailure. Le seuil de profondeur est un contrat, non une suggestion : un scénario d’acceptation qui ne lie pas tous les artefacts de réalisation/application ne peut prétendre être satisfait, et la barrière le rejette. La réalisation concrète, par cette couche, du marqueur partagé gmeow:UnwiredFlagshipScenario (appliqué uniformément par la gmeow:FlagshipScenarioShape partagée), et une sous-classe de lang:LangConformanceFailure, de sorte que c’est un objet typé et interrogeable dans le propre treillis d’échecs de cette couche."
+
+msgctxt "https://blackcatinformatics.ca/lang/Sense|skos:definition"
+msgid "A sense: a lexicalized or constructed way of meaning, attached to a lexeme or a composed form through lang:senseOf — the middle corner of the Frege triangle. The morning star and the evening star are two forms with two senses that reach one referent. A sense is what WordNet synsets, dictionary sense numbers, and OntoLex LexicalSenses approximate, and what translation tries to preserve. Disjoint from lang:Form and lang:Denotation: sense identity never implies co-reference and form identity never implies sense identity. Sense-to-sense relations (hypernymy, meronymy, antonymy) are reasoned in logic: over the logic:Type a sense denotes, or aligned to WordNet-RDF/lexinfo — never a second is-a graph forked inside lang:."
+msgstr "Un sens : une manière de signifier lexicalisée ou construite, rattachée à un lexème ou à une forme composée par lang:senseOf — le coin médian du triangle de Frege. L’étoile du matin et l’étoile du soir sont deux formes de deux sens qui atteignent un même référent. Un sens est ce que les synsets de WordNet, les numéros de sens des dictionnaires et les LexicalSenses d’OntoLex approximent, et ce que la traduction tente de préserver. Disjoint de lang:Form et de lang:Denotation : l’identité de sens n’implique jamais la co-référence et l’identité de forme n’implique jamais l’identité de sens. Les relations de sens à sens (hyperonymie, méronymie, antonymie) se raisonnent dans logic: sur le logic:Type qu’un sens dénote, ou s’alignent sur WordNet-RDF/lexinfo — jamais un second graphe de subsomption forké dans lang:."
+
+msgctxt "https://blackcatinformatics.ca/lang/LexicalConcept|skos:definition"
+msgid "A lexical concept: the shared concept a set of synonymous senses evoke — the synset. Senses point at one through lang:evokes, so synonymy is derived (two senses evoking one concept) rather than asserted as a primitive sense-to-sense edge. The OntoLex-Lemon ontolex:LexicalConcept peer; concept-to-concept structure is reasoned in logic: over the denoted logic:Type."
+msgstr "Un concept lexical : le concept partagé qu’évoque un ensemble de sens synonymes — le synset. Les sens en désignent un par lang:evokes, de sorte que la synonymie est dérivée (deux sens qui évoquent un même concept) plutôt qu’affirmée comme arête primitive de sens à sens. Le pair de ontolex:LexicalConcept d’OntoLex-Lemon ; la structure de concept à concept se raisonne dans logic: sur le logic:Type dénoté."
+
+msgctxt "https://blackcatinformatics.ca/lang/DenotationKind|skos:definition"
+msgid "The kind of thing a denotation means: a closed, per-release vocabulary of named individuals — lang:denotesEntity, lang:denotesClass, lang:denotesLogicFormula, lang:denotesLogicTerm, lang:denotesLogicType, lang:denotesByDescription, and lang:denotesQuery. A denotation points at exactly one through lang:denotationKind, and the kind fixes the type its lang:denotationTarget must carry. Extended by design, never ad hoc."
+msgstr "Le genre de chose que signifie une dénotation : un vocabulaire fermé, par publication, d’individus nommés — lang:denotesEntity, lang:denotesClass, lang:denotesLogicFormula, lang:denotesLogicTerm, lang:denotesLogicType, lang:denotesByDescription et lang:denotesQuery. Une dénotation en désigne exactement un par lang:denotationKind, et le genre fixe le type que doit porter son lang:denotationTarget. Étendu par conception, jamais ad hoc."
+
+msgctxt "https://blackcatinformatics.ca/lang/Intension|skos:definition"
+msgid "The intensional structure a lang:denotesByDescription denotation holds when no extensional referent is identified — a way of picking out a thing (an open logic: condition, a description) carried as structure rather than resolved to an individual. The intensional target of a denotation whose reference is described, not named."
+msgstr "La structure intensionnelle que tient une dénotation lang:denotesByDescription lorsqu’aucun référent extensionnel n’est identifié — une manière de désigner une chose (une condition logic: ouverte, une description) portée comme structure plutôt que résolue vers un individu. La cible intensionnelle d’une dénotation dont la référence est décrite, non nommée."
+
+msgctxt "https://blackcatinformatics.ca/lang/IndexicalAnchor|skos:definition"
+msgid "An anchor resolving deixis for an interpretation act: speaker, time, place, or discourse state relative to which an indexical form (I, here, yesterday, this term) denotes. A declared object on the act through lang:anchorsIndexical, kind-typed through lang:anchorKind, so the same form lawfully denotes differently under different anchors. An indexical denotation without an anchor is ill-formed — deixis is anchored, never resolved away."
+msgstr "Une ancre qui résout la deixis pour un acte d’interprétation : locuteur, temps, lieu ou état de discours relativement auxquels une forme indexicale (je, ici, hier, ce terme) dénote. Un objet déclaré sur l’acte par lang:anchorsIndexical, typé par genre au moyen de lang:anchorKind, de sorte que la même forme dénote légitimement différemment sous différentes ancres. Une dénotation indexicale sans ancre est mal formée — la deixis est ancrée, jamais résolue par élimination."
+
+msgctxt "https://blackcatinformatics.ca/lang/IndexicalAnchorKind|skos:definition"
+msgid "The kind of deixis an indexical anchor resolves — person, time, place, discourse, or social. Its instances are the named individuals lang:personDeixis, lang:timeDeixis, lang:placeDeixis, lang:discourseDeixis, and lang:socialDeixis. An anchor points at one through lang:anchorKind."
+msgstr "Le genre de deixis qu’une ancre indexicale résout — personne, temps, lieu, discours ou social. Ses instances sont les individus nommés lang:personDeixis, lang:timeDeixis, lang:placeDeixis, lang:discourseDeixis et lang:socialDeixis. Une ancre en désigne une par lang:anchorKind."
+
+msgctxt "https://blackcatinformatics.ca/lang/DiscourseReferent|skos:definition"
+msgid "A discourse referent: the entity a referring expression introduces into a discourse and later expressions may co-refer with (the anaphora primitive). A form introduces one through lang:introducesReferent; two referring expressions naming the same referent are linked through lang:corefersWith. The referent's nature is the domain slices' and logic:'s business — lang: holds only the discourse-level identity that later reference reuses."
+msgstr "Un référent de discours : l’entité qu’une expression référentielle introduit dans un discours et avec laquelle des expressions ultérieures peuvent être co-référentes (la primitive d’anaphore). Une forme en introduit un par lang:introducesReferent ; deux expressions référentielles qui nomment le même référent sont reliées par lang:corefersWith. La nature du référent relève des tranches de domaine et de logic: — lang: ne tient que l’identité au niveau du discours que la référence ultérieure réutilise."
+
+msgctxt "https://blackcatinformatics.ca/lang/CommunicativeAct|skos:definition"
+msgid "What a use of a form does — assert, ask, order, define, promise — recorded through lang:communicativeForce. Force is not content: the door is closed and is the door closed? share propositional content and differ in force, and only an assertion lowers to an asserted logic: formula. GMEOW's own competency questions are communicative acts with interrogative force whose content denotes a query."
+msgstr "Ce que fait un emploi d’une forme — asserter, demander, ordonner, définir, promettre — consigné par lang:communicativeForce. La force n’est pas le contenu : la porte est fermée et la porte est-elle fermée ? partagent un contenu propositionnel et diffèrent par la force, et seule une assertion se réduit en une formule logic: affirmée. Les propres questions de compétence de GMEOW sont des actes communicatifs de force interrogative dont le contenu dénote une requête."
+
+msgctxt "https://blackcatinformatics.ca/lang/CommunicativeForce|skos:definition"
+msgid "The illocutionary force of a communicative act — a theory-neutral flat vocabulary of named individuals lang:assertForce, lang:askForce, lang:orderForce, lang:promiseForce, and lang:defineForce. A communicative act points at one through lang:communicativeForce. Speech-act meta-classifications (Searle's assertive/directive/commissive/expressive/declarative, ISO 24617 DiAML dialogue-act classes) are theory-scoped and carried as alignment, not minted here as a second class layer."
+msgstr "La force illocutoire d’un acte communicatif — un vocabulaire plat, neutre quant aux théories, d’individus nommés : lang:assertForce, lang:askForce, lang:orderForce, lang:promiseForce et lang:defineForce. Un acte communicatif en désigne un par lang:communicativeForce. Les méta-classifications d’actes de langage (assertifs/directifs/commissifs/expressifs/déclaratifs de Searle, classes d’actes de dialogue ISO 24617 DiAML) sont propres à une théorie et portées comme alignement, non créées ici comme seconde couche de classes."
+
+msgctxt "https://blackcatinformatics.ca/lang/SenseRelation|skos:definition"
+msgid "A reified relation between two senses, so the relation can be sourced and vantage-held rather than asserted flat: it names the two senses through lang:relatesSense and its kind through lang:senseRelationKind. Only the taxonomic kinds (hypernymy, hyponymy) are minted here, and even they resolve through the logic: subsumption over the denoted logic:Type; the wider WordNet relation inventory (antonymy, meronymy, holonymy, troponymy) is carried as alignment to WordNet-RDF/lexinfo, never as canonical lang: structure."
+msgstr "Une relation réifiée entre deux sens, afin que la relation puisse être sourcée et tenue depuis un point de vue plutôt qu’affirmée à plat : elle nomme les deux sens par lang:relatesSense et son genre par lang:senseRelationKind. Seuls les genres taxonomiques (hyperonymie, hyponymie) sont créés ici, et même eux se résolvent par la subsomption logic: sur le logic:Type dénoté ; l’inventaire plus large des relations de WordNet (antonymie, méronymie, holonymie, troponymie) est porté comme alignement vers WordNet-RDF/lexinfo, jamais comme structure canonique de lang:."
+
+msgctxt "https://blackcatinformatics.ca/lang/SenseRelationKind|skos:definition"
+msgid "The kind of a sense relation. Its instances are the named individuals lang:hypernymy and lang:hyponymy — the taxonomic relations that recover as logic: subsumption over the senses' denoted logic:Types. A sense relation points at one through lang:senseRelationKind."
+msgstr "Le genre d’une relation de sens. Ses instances sont les individus nommés lang:hypernymy et lang:hyponymy — les relations taxonomiques qui se retrouvent comme subsomption logic: sur les logic:Types dénotés par les sens. Une relation de sens en désigne un par lang:senseRelationKind."
+
+msgctxt "https://blackcatinformatics.ca/lang/CompositionRule|skos:definition"
+msgid "A named rule of the compositional program (the Montagovian fragment GMEOW needs): it says how a composed form's denotation is built from its constituents' denotations. A composed denotation names the rule that built it through lang:composedBy and its constituent denotations through lang:composedFrom, so the lowering is inspectable and each compositional step carries a logic:preservationKind judgment. Where composition does not reach, the form's surface stays honest lang:UnanalyzedProse — the unliftable remainder is marked, never approximated."
+msgstr "Une règle nommée du programme compositionnel (le fragment montagovien dont GMEOW a besoin) : elle dit comment la dénotation d’une forme composée se construit à partir des dénotations de ses constituants. Une dénotation composée nomme la règle qui l’a construite par lang:composedBy et les dénotations de ses constituants par lang:composedFrom, de sorte que l’abaissement est inspectable et que chaque pas compositionnel porte un jugement logic:preservationKind. Là où la composition n’atteint pas, la surface de la forme reste honnêtement lang:UnanalyzedProse — le reste non élevable est marqué, jamais approximé."
+
+msgctxt "https://blackcatinformatics.ca/lang/FregeDisjointnessAxiom|skos:definition"
+msgid "The named OWL disjointness axiom separating lang:Form, lang:Sense, and lang:Denotation. It is the canonical open-world authority behind the retained validation-only overtyping surface; it does not identify a spelling with a sense or a sense with a referent."
+msgstr "L’axiome d’OWL de disjonction nommé qui sépare lang:Form, lang:Sense et lang:Denotation. C’est l’autorité canonique en monde ouvert derrière la surface de surtypage conservée, réservée à la validation ; il n’identifie ni une graphie à un sens ni un sens à un référent."
+
+msgctxt "https://blackcatinformatics.ca/lang/ActObservationDisjointnessAxiom|skos:definition"
+msgid "The named OWL disjointness axiom separating lang:InterpretationAct from gmeow:Observation. It is the canonical open-world authority behind the retained validation-only overtyping surface: the interpretation process is not the claim that records its result."
+msgstr "L’axiome d’OWL de disjonction nommé qui sépare lang:InterpretationAct de gmeow:Observation. C’est l’autorité canonique en monde ouvert derrière la surface de surtypage conservée, réservée à la validation : le processus d’interprétation n’est pas l’assertion qui en consigne le résultat."
+
+msgctxt "https://blackcatinformatics.ca/lang/denotesEntity|skos:definition"
+msgid "The denotation kind whose target is a GMEOW individual — a referring expression denoting a named entity."
+msgstr "Le genre de dénotation dont la cible est un individu GMEOW — une expression référentielle qui dénote une entité nommée."
+
+msgctxt "https://blackcatinformatics.ca/lang/denotesClass|skos:definition"
+msgid "The denotation kind whose target is an OWL Class — a common noun denoting a class."
+msgstr "Le genre de dénotation dont la cible est une Classe OWL — un nom commun qui dénote une classe."
+
+msgctxt "https://blackcatinformatics.ca/lang/denotesLogicFormula|skos:definition"
+msgid "The logic:-bridge denotation kind whose target is a logic:Formula — a declarative sentence denoting a full-FOL formula. Nothing about natural language forces a decidable fragment; whether the formula entails another is logic:'s question, not lang:'s."
+msgstr "Le genre de dénotation passerelle vers logic: dont la cible est une logic:Formula — une phrase déclarative qui dénote une formule FOL complète. Rien dans le langage naturel n’impose un fragment décidable ; savoir si la formule en entraîne une autre est une question de logic:, non de lang:."
+
+msgctxt "https://blackcatinformatics.ca/lang/denotesLogicTerm|skos:definition"
+msgid "The logic:-bridge denotation kind whose target is a logic:Individual — a referring expression bottoming out at a logic individual (logic: reifies terms as term-carrier positions and individuals, so there is no separate term node to point at)."
+msgstr "Le genre de dénotation passerelle vers logic: dont la cible est un logic:Individual — une expression référentielle qui aboutit à un individu logique (logic: réifie les termes comme positions porteuses de termes et individus, de sorte qu’il n’existe pas de nœud de terme distinct vers lequel pointer)."
+
+msgctxt "https://blackcatinformatics.ca/lang/denotesLogicType|skos:definition"
+msgid "The logic:-bridge denotation kind whose target is a logic:Type — a common noun or predicate denoting a type (logic: reifies relations as logic:Type individuals, the HiLog reflection, so a predicate denotation is a type denotation)."
+msgstr "Le genre de dénotation passerelle vers logic: dont la cible est un logic:Type — un nom commun ou un prédicat qui dénote un type (logic: réifie les relations comme individus logic:Type, la réflexion HiLog, de sorte qu’une dénotation de prédicat est une dénotation de type)."
+
+msgctxt "https://blackcatinformatics.ca/lang/denotesByDescription|skos:definition"
+msgid "The denotation kind whose target is a lang:Intension held as structure when no referent is identified — an intensional target, a way of picking out a thing rather than the thing."
+msgstr "Le genre de dénotation dont la cible est une lang:Intension tenue comme structure lorsqu’aucun référent n’est identifié — une cible intensionnelle, une manière de désigner une chose plutôt que la chose elle-même."
