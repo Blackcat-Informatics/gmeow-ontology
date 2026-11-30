@@ -18989,7 +18989,7 @@ msgstr "T4（正规性）：两个不相交的闭集具有不相交的开邻域"
 
 msgctxt "https://blackcatinformatics.ca/math/Chart|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Chart"
-msgstr "坐标卡"
+msgstr "坐标图"
 
 msgctxt "https://blackcatinformatics.ca/math/Atlas|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Atlas"
@@ -19009,11 +19009,11 @@ msgstr "流形维数"
 
 msgctxt "https://blackcatinformatics.ca/math/hasChart|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "has chart"
-msgstr "具有坐标卡"
+msgstr "具有坐标图"
 
 msgctxt "https://blackcatinformatics.ca/math/chartDomain|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "chart domain"
-msgstr "坐标卡定义域"
+msgstr "坐标图定义域"
 
 msgctxt "https://blackcatinformatics.ca/math/coordinateMap|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "coordinate map"
@@ -21013,15 +21013,15 @@ msgstr "T4 分离公理（正规性）的定义律，为在具体化的开集/�
 
 msgctxt "https://blackcatinformatics.ca/math/Chart|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A chart (coordinate patch) on a manifold: it names the region it covers through math:chartDomain, the math:CoordinateMap taking that region to coordinates through math:coordinateMap, and the target coordinate space (ℝⁿ or ℂⁿ) through math:targetCoordinateSpace. A chart missing its domain, coordinate map, or target space is ill-formed (math:UnderspecifiedChart). Its coordinate map is a homeomorphism onto its image, and the target space's dimension must match the manifold's (math:DimensionMismatch)."
-msgstr "流形上的坐标卡（坐标片）：它通过 math:chartDomain 命名所覆盖的区域，通过 math:coordinateMap 命名把该区域映为坐标的 math:CoordinateMap，并通过 math:targetCoordinateSpace 命名目标坐标空间（ℝⁿ 或 ℂⁿ）。缺少定义域、坐标映射或目标空间的坐标卡格式错误（math:UnderspecifiedChart）。其坐标映射是到其像上的同胚，且目标空间的维数必须与流形的维数一致（math:DimensionMismatch）。"
+msgstr "流形上的坐标图（坐标片）：它通过 math:chartDomain 命名所覆盖的区域，通过 math:coordinateMap 命名把该区域映为坐标的 math:CoordinateMap，并通过 math:targetCoordinateSpace 命名目标坐标空间（ℝⁿ 或 ℂⁿ）。缺少定义域、坐标映射或目标空间的坐标图格式错误（math:UnderspecifiedChart）。其坐标映射是到其像上的同胚，且目标空间的维数必须与流形的维数一致（math:DimensionMismatch）。"
 
 msgctxt "https://blackcatinformatics.ca/math/Atlas|http://www.w3.org/2004/02/skos/core#definition"
 msgid "An atlas of a manifold: a covering family of charts (math:hasChart) whose domains cover the manifold, together with the transition maps φᵢ∘φⱼ⁻¹ on chart overlaps (math:transitionMap, reusing the landed math:functionComposition to express the composite). The transition maps' regularity (continuous, smooth, holomorphic) is what fixes the manifold's structure kind — the real mathematical content of an atlas, not just a bag of charts."
-msgstr "流形的图册：一族覆盖性的坐标卡（math:hasChart），其定义域覆盖该流形，并带有坐标卡重叠处的转移映射 φᵢ∘φⱼ⁻¹（math:transitionMap，复用已落地的 math:functionComposition 来表达复合）。转移映射的正则性（连续、光滑、全纯）决定流形的结构种类——这才是图册真正的数学内容，而不只是一堆坐标卡。"
+msgstr "流形的图册：一族覆盖性的坐标图（math:hasChart），其定义域覆盖该流形，并带有坐标图重叠处的转移映射 φᵢ∘φⱼ⁻¹（math:transitionMap，复用已落地的 math:functionComposition 来表达复合）。转移映射的正则性（连续、光滑、全纯）决定流形的结构种类——这才是图册真正的数学内容，而不只是一堆坐标图。"
 
 msgctxt "https://blackcatinformatics.ca/math/CoordinateMap|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A coordinate map of a chart: a homeomorphism from the chart's domain onto an open subset of the target coordinate space, assigning coordinates to points. A subclass of math:Function, so it declares its math:domain (the chart region) and math:codomain (the coordinate space). Transition maps between charts are compositions of coordinate maps and their inverses."
-msgstr "坐标卡的坐标映射：从该坐标卡的定义域到目标坐标空间某开子集的同胚，为各点指定坐标。是 math:Function 的子类，因此声明其 math:domain（坐标卡区域）与 math:codomain（坐标空间）。坐标卡之间的转移映射是坐标映射及其逆映射的复合。"
+msgstr "坐标图的坐标映射：从该坐标图的定义域到目标坐标空间某开子集的同胚，为各点指定坐标。是 math:Function 的子类，因此声明其 math:domain（坐标图区域）与 math:codomain（坐标空间）。坐标图之间的转移映射是坐标映射及其逆映射的复合。"
 
 msgctxt "https://blackcatinformatics.ca/math/DimensionMismatch|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The failure raised when a geometric dimension does not agree: a math:Chart on an n-manifold whose math:targetCoordinateSpace does not have dimension n, a math:TangentSpace whose math:spaceDimension differs from its manifold's math:manifoldDimension, or a math:MetricSignature whose p + q does not equal the manifold's dimension. The analysis-geometry analogue of dimensional homogeneity — a silent-error class the charter forbids."
@@ -21029,27 +21029,27 @@ msgstr "当几何维数不一致时所引发的失败：n 维流形上的 math:C
 
 msgctxt "https://blackcatinformatics.ca/math/manifoldDimension|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The dimension of a math:Manifold — the n such that it is locally homeomorphic to ℝⁿ. Domain math:Manifold, range xsd:nonNegativeInteger (stated in prose). Every manifold declares exactly one; a manifold without a dimension is ill-formed (math:UnderspecifiedManifold). A chart's target space and a tangent space must match it (math:DimensionMismatch)."
-msgstr "math:Manifold 的维数——使其局部同胚于 ℝⁿ 的 n。定义域 math:Manifold，值域 xsd:nonNegativeInteger（在文字中说明）。每个流形恰好声明一个；没有维数的流形格式错误（math:UnderspecifiedManifold）。坐标卡的目标空间与切空间必须与之一致（math:DimensionMismatch）。"
+msgstr "math:Manifold 的维数——使其局部同胚于 ℝⁿ 的 n。定义域 math:Manifold，值域 xsd:nonNegativeInteger（在文字中说明）。每个流形恰好声明一个；没有维数的流形格式错误（math:UnderspecifiedManifold）。坐标图的目标空间与切空间必须与之一致（math:DimensionMismatch）。"
 
 msgctxt "https://blackcatinformatics.ca/math/hasChart|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Relates a math:Manifold or math:Atlas to a math:Chart covering part of it. Domain a math:Manifold or math:Atlas, range math:Chart (stated in prose). An atlas is the covering family of charts named through this property."
-msgstr "将 math:Manifold 或 math:Atlas 关联到覆盖其一部分的 math:Chart。定义域为 math:Manifold 或 math:Atlas，值域 math:Chart（在文字中说明）。图册就是通过此属性命名的覆盖性坐标卡族。"
+msgstr "将 math:Manifold 或 math:Atlas 关联到覆盖其一部分的 math:Chart。定义域为 math:Manifold 或 math:Atlas，值域 math:Chart（在文字中说明）。图册就是通过此属性命名的覆盖性坐标图族。"
 
 msgctxt "https://blackcatinformatics.ca/math/chartDomain|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Relates a math:Chart to the region of the manifold it covers — an open subset, or the whole manifold for a global chart. Domain math:Chart, range a math:TopologicalSpace or math:OpenSet (stated in prose). Every chart names exactly one; a chart without it is ill-formed (math:UnderspecifiedChart)."
-msgstr "将 math:Chart 关联到它所覆盖的流形区域——一个开子集，或对全局坐标卡而言整个流形。定义域 math:Chart，值域为 math:TopologicalSpace 或 math:OpenSet（在文字中说明）。每个坐标卡恰好命名一个；没有它的坐标卡格式错误（math:UnderspecifiedChart）。"
+msgstr "将 math:Chart 关联到它所覆盖的流形区域——一个开子集，或对全局坐标图而言整个流形。定义域 math:Chart，值域为 math:TopologicalSpace 或 math:OpenSet（在文字中说明）。每个坐标图恰好命名一个；没有它的坐标图格式错误（math:UnderspecifiedChart）。"
 
 msgctxt "https://blackcatinformatics.ca/math/coordinateMap|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Relates a math:Chart to its math:CoordinateMap — the homeomorphism assigning coordinates to points of its domain. Domain math:Chart, range math:CoordinateMap (stated in prose). Every chart names exactly one; a chart without it is ill-formed (math:UnderspecifiedChart)."
-msgstr "将 math:Chart 关联到其 math:CoordinateMap——为其定义域中的点指定坐标的同胚。定义域 math:Chart，值域 math:CoordinateMap（在文字中说明）。每个坐标卡恰好命名一个；没有它的坐标卡格式错误（math:UnderspecifiedChart）。"
+msgstr "将 math:Chart 关联到其 math:CoordinateMap——为其定义域中的点指定坐标的同胚。定义域 math:Chart，值域 math:CoordinateMap（在文字中说明）。每个坐标图恰好命名一个；没有它的坐标图格式错误（math:UnderspecifiedChart）。"
 
 msgctxt "https://blackcatinformatics.ca/math/targetCoordinateSpace|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Relates a math:Chart to the coordinate space its map lands in — ℝⁿ for a real manifold, ℂⁿ for a complex one, carrying its math:spaceDimension. Domain math:Chart, range a math:Set or math:VectorSpace (stated in prose). Every chart names exactly one; its dimension must equal the manifold's (math:DimensionMismatch); a chart without it is ill-formed (math:UnderspecifiedChart)."
-msgstr "将 math:Chart 关联到其映射所落入的坐标空间——实流形为 ℝⁿ，复流形为 ℂⁿ，并带有其 math:spaceDimension。定义域 math:Chart，值域为 math:Set 或 math:VectorSpace（在文字中说明）。每个坐标卡恰好命名一个；其维数必须等于流形的维数（math:DimensionMismatch）；没有它的坐标卡格式错误（math:UnderspecifiedChart）。"
+msgstr "将 math:Chart 关联到其映射所落入的坐标空间——实流形为 ℝⁿ，复流形为 ℂⁿ，并带有其 math:spaceDimension。定义域 math:Chart，值域为 math:Set 或 math:VectorSpace（在文字中说明）。每个坐标图恰好命名一个；其维数必须等于流形的维数（math:DimensionMismatch）；没有它的坐标图格式错误（math:UnderspecifiedChart）。"
 
 msgctxt "https://blackcatinformatics.ca/math/transitionMap|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Relates a math:Atlas to a transition map φᵢ∘φⱼ⁻¹ on a chart overlap — a math:Function expressed as a composition (math:functionComposition / math:compositionOuter / math:compositionInner) of one chart's coordinate map with another's inverse. Domain math:Atlas, range math:Function (stated in prose). The transition maps' regularity fixes the manifold's structure kind."
-msgstr "将 math:Atlas 关联到坐标卡重叠处的转移映射 φᵢ∘φⱼ⁻¹——一个表达为复合（math:functionComposition / math:compositionOuter / math:compositionInner）的 math:Function，即一个坐标卡的坐标映射与另一个坐标卡的坐标映射之逆的复合。定义域 math:Atlas，值域 math:Function（在文字中说明）。转移映射的正则性决定流形的结构种类。"
+msgstr "将 math:Atlas 关联到坐标图重叠处的转移映射 φᵢ∘φⱼ⁻¹——一个表达为复合（math:functionComposition / math:compositionOuter / math:compositionInner）的 math:Function，即一个坐标图的坐标映射与另一个坐标图的坐标映射之逆的复合。定义域 math:Atlas，值域 math:Function（在文字中说明）。转移映射的正则性决定流形的结构种类。"
 
 msgctxt "https://blackcatinformatics.ca/math/DefinitenessKind|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The definiteness of a math:BilinearForm or math:Matrix: one of math:positiveDefinite, math:positiveSemidefinite, math:indefinite, or math:negativeDefinite. An open value vocabulary (individuals, never OWL oneOf), named through math:definiteness. Positive-definiteness is the condition under which a symmetric form induces a genuine math:Norm; the sign structure is the object-layer counterpart of a math:MetricSignature."
