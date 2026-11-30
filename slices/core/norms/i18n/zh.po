@@ -886,8 +886,8 @@ msgid "gmeow:opinionRoleDissenting a gmeow:OpinionRole ."
 msgstr "gmeow:opinionRoleDissenting a gmeow:OpinionRole ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/OpinionRole|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid it for the force a claim asserts (use gmeow:AuthorityForce); the role says where the proposition appears, not what status it has."
-msgstr "避免用于主张所断言的效力（应使用 gmeow:AuthorityForce）；角色说明命题出现在何处，而非其地位。"
+msgid "Avoid it for the force a claim asserts (use gmeow:AuthorityForce); the role indicates where the proposition appears, not what status it has."
+msgstr "避免用于主张所断言的效力（应使用 gmeow:AuthorityForce）；角色指明命题出现在何处，而非其地位。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/OpinionRole|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Attach one value to an authority claim with gmeow:opinionRole; a dissenting role cannot carry binding force."
@@ -2176,3 +2176,563 @@ msgstr "条件表达式文本存在性约束"
 msgctxt "https://blackcatinformatics.ca/gmeow/ConditionParameterNameConstraint|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "ConditionParameter name-present constraint"
 msgstr "条件参数名称存在性约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AuthorityLevel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The claimed authority grade of a norm within its issuing system — an ordered value vocabulary (absolute ≻ high ≻ medium ≻ conditional), the kernel GranularityLevel pattern. The ordering is carried by gmeow:strongerThan on the LEVELS; what the ordering does to conflicting norms is solver work over recorded precedence claims, never a reasoner entailment (Principle 12)."
+msgstr "规范在其发布体系内声称的权威等级——一个有序值词汇表（绝对 ≻ 高 ≻ 中 ≻ 有条件），采用内核 GranularityLevel 模式。排序由各等级上的 gmeow:strongerThan 承载；排序对冲突规范产生的作用，是基于已记录优先关系主张的求解器工作，绝非推理机的蕴涵（Principle 12）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ComplianceAssessment|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An observation that an event complied with or violated a norm — vantage = the assessor. The reified form of gmeow:violates / gmeow:complies, for when who-judged, on-what-evidence, and how-confidently must be first-class. Two assessors disagreeing are two coexisting cells; a global compliance verdict does not exist (Principle 9). It is the JUDGEMENT, not the norm judged (gmeow:Norm) and not the event judged (the gmeow:assessedEvent)."
+msgstr "某一事件遵从或违反某一规范的观察——视角为评估者。gmeow:violates / gmeow:complies 的具象化形式，使“由谁判断、依据何种证据、置信度多高”成为一等信息。两名意见相左的评估者是两个并存的单元；不存在全局合规裁定（Principle 9）。它是判断本身，而非被判断的规范（gmeow:Norm），也非被判断的事件（gmeow:assessedEvent）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionEvaluation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An observation that a condition held, did not hold, or could not be determined at some moment — vantage = the evaluator (an agent, a solver run, a model). The verdict is a recorded observation, NEVER a graph entailment: two evaluators returning different verdicts for one condition are two coexisting cells (Principle 9). The evaluation run itself attaches via gmeow:observationEvent; the evaluated condition rides gmeow:evaluatedCondition ⊑ gmeow:observedFeature."
+msgstr "某一条件在某一时刻成立、不成立或无法确定的观察——视角为评估者（主体、求解器运行或模型）。裁定是已记录的观察，绝非图中的蕴涵：两名评估者对同一条件给出不同裁定，即是两个并存的单元（Principle 9）。评估运行本身通过 gmeow:observationEvent 关联；被评估的条件经由 gmeow:evaluatedCondition ⊑ gmeow:observedFeature 承载。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionExpression|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A machine formalization of a condition in a named expression language. STORED, NEVER EXECUTED: no CI step, test, or tool may evaluate a ConditionExpression against the graph as part of validation (Principle 12 made operational). Attaching one to a Condition (gmeow:formalizedAs) is a claim that the expression captures the prose — a claim like any other, carrying confidence and vantage through the statement layer."
+msgstr "某一条件以命名表达语言写成的机器形式化。仅存储，绝不执行：在验证过程中，任何 CI 步骤、测试或工具都不得针对图谱求值 ConditionExpression（即落实 Principle 12）。将其关联到某个 Condition（gmeow:formalizedAs）即是断言该表达式捕获了散文的内容——与其他断言无异，通过语句层承载置信度与视角。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionGroup|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A composite condition — all-of, any-of, or none-of its members (arbitrary and/or/not trees by nesting groups). Requires an operator and at least two members (SHACL). A group is itself a Condition: it carries its own prose summary and can be evaluated, formalized, and reused like any other."
+msgstr "复合条件——其成员全部成立、至少一个成立或全部不成立（通过嵌套分组可构成任意 and/or/not 树）。要求指定运算符且至少包含两个成员（SHACL）。组本身即是一个 Condition：它带有自己的散文摘要，并可像其他条件一样被评估、形式化和复用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionParameter|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A named binding that instantiates a condition template — 'threshold = 0.8', 'jurisdiction = Canada'. Lets one Condition serve many norms with different bindings. It binds a name in a condition template rather than stating a condition itself: a parameter is not a gmeow:Condition and carries no truth value."
+msgstr "实例化某条件模板的命名绑定——“threshold = 0.8”、“jurisdiction = Canada”。使同一 Condition 能以不同绑定服务于多条规范。它是在条件模板中绑定一个名称，而非自身陈述某个条件：参数不是 gmeow:Condition，也不承载真值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CriterionDomain|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The subject domain of a criterion — an OPEN value vocabulary (relational, factual, aesthetic, safety, stylistic, …). It is open because evaluation traditions disagree about the domain inventory itself (Principle 9). It names the SUBJECT MATTER a criterion judges, never the criterion's poles or its score scale."
+msgstr "标准的主题领域——一个开放值词汇表（关系、事实、审美、安全、文体……）。之所以开放，是因为评估传统对领域清单本身存在分歧（Principle 9）。它指明标准所评判的主题内容，而不指其极性或分值量表。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CriterionPole|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A NAMED extreme of a criterion — a small information object carrying its own label and definition. Poles are content, not numbers: 'Power from the Bottom' names what the high end rewards; 'Passive Victimhood' names what the low end penalizes. The numeric mapping lives on the scale and anchors."
+msgstr "标准的一个具名极端——一个小型信息对象，带有自身的标签与定义。极性是内容，而非数字：“`Power from the Bottom`”指明高端所奖励的内容；“`Passive Victimhood`”指明低端所惩罚的内容。数值映射位于分值量表与分值锚点之中。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DeonticModality|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The deontic force of a norm — an OPEN value vocabulary (individuals, never subclasses) seeded with obligation (must), prohibition (must not), permission (may), and recommendation (should). Open so that supererogation, exemption, and other forces can join without schema change (Principle 9). Distinct from gmeow:standpointModality (doxastic — what a frame believes) and from gmeow:hasDeterminacy (ontic): deontic modality is what an issuer demands."
+msgstr "规范的义务力——一个开放值词汇表（个体，绝非子类），初始包含义务（须）、禁止（不得）、许可（可）和建议（应）。保持开放，使越义务行为（supererogation）、豁免及其他力可以在不改变模式的情况下加入（Principle 9）。有别于 gmeow:standpointModality（认知性的，即某一立场所相信的内容）和 gmeow:hasDeterminacy（本体性的）：义务情态是发布者所要求的内容。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Exemplar|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A citation act that holds something up as an example — positively, negatively, or as a cautionary boundary case. Pins into the cited work via the citation Selector machinery (page, quote, locator) AND/OR names an entity subject (gmeow:exemplarSubject — a character's conduct across a whole work, foundation-corpus coordination): at least one of the two (SHACL). The kernel aboutness axis carries the phase-gate: an exemplar whose span DESCRIBES trust is source material; one whose span ENACTS it is embodiment — same selector, different gmeow:hasAboutness, different anchored range. CiTO alignment arrives free through CitationAct. An exemplar is a citation ACT, not the cited work and not a norm: holding conduct up as exemplary asserts nothing about whether it complied."
+msgstr "一种将某物树为范例的引证行为——正面、反面，或作为警示性边界案例。通过引证选择器机制（页码、引文、定位符）锚定到被引作品，和/或指定一个实体主体（gmeow:exemplarSubject——某一角色贯穿整部作品的行为，基础语料库的协调）：二者至少其一（SHACL）。内核的所指（aboutness）轴承担阶段门控：跨度描述信任的范例是源材料；跨度体现信任的范例是具身化（embodiment）——选择器相同，gmeow:hasAboutness 不同，锚定范围不同。CiTO 对齐经由 CitationAct 自动获得。范例是一个引证行为，而非被引作品，也非规范：将某一行为树为典范，并不断言其是否合规。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ExemplarPolarity|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The direction of an exemplar — a CLOSED three-member value vocabulary: positive (emulate this), negative (avoid this), cautionary (a boundary case that LOOKS positive but redirects or warns). Closed because the trichotomy is the design: finer judgement nuance belongs in the rationale and the anchored range, not in new polarities."
+msgstr "范例极性——一个封闭的三成员值词汇表：正面（效仿此行为）、负面（避免此行为）、警示（一个表面看似正面、实则转向或警示的边界案例）。之所以封闭，是因为三分法即是设计：更细的判断细微差别应置于理由说明与锚定范围中，而非新增极性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ExpressionLanguage|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The language of a condition expression — an OPEN value vocabulary seeded with the policy-engine and query languages GMEOW projects to: prose, SPARQL ASK, CEL, Rego, Cedar, XACML, SHACL. It is open so new engines join without schema change. It names the language a condition is WRITTEN in, not the engine that evaluates it and never the expression text itself (gmeow:expressionText)."
+msgstr "条件表达式的语言——一个开放值词汇表，初始包含 GMEOW 所投射到的策略引擎与查询语言：散文（prose）、SPARQL ASK、CEL、Rego、Cedar、XACML、SHACL。保持开放，使新引擎无需改变模式即可加入。它指明条件所书写的语言，而非执行求值的引擎，更绝非表达式文本本身（gmeow:expressionText）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GroupOperator|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The combination operator of a condition group — a closed three-member value vocabulary: all (conjunction), any (disjunction), none (negated disjunction). It combines member conditions and is not itself a condition, nor a deontic force (gmeow:deonticModality)."
+msgstr "条件组的组运算符——一个封闭的三成员值词汇表：全部（合取）、任一（析取）、无一（否定析取）。它组合成员条件，本身既非条件，也非义务力（gmeow:deonticModality）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Norm|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A prescription existing by social convention — an obligation, prohibition, permission, or recommendation issued by an agent or standpoint over some conduct. A norm asserts nothing about the world and is not a claim that anything is the case: it records only that an issuer prescribes. Whether anything complies is a vantage-indexed ComplianceAssessment; what wins when norms conflict is solver work over the recorded precedence claims (Principle 12). Every modality-bearing norm must name its issuer (SHACL): there is no ought, only ought-according-to (Principles 1, 9). GROUNDING: a gufo:Category at Entity level — the IntentionalMoment precedent — because the rights graft places gmeow:Rule (⊑ gufo:Relator) beneath it while plain standalone norms are object-like social descriptions; committing Norm to gufo:Object OR gufo:Relator would make one branch inconsistent (Object ⟂ Aspect), and a Kind would stack identities under the rights trio (OntoUML MixIden). The social-convention reading lives on the concrete classes: NormativeSystem ⊑ SocialObject, the trio ⊑ Relator."
+msgstr "一种基于社会约定而存在的规定——由某一主体或立场就某种行为发布的义务、禁止、许可或建议。规范不对世界作任何断言，也不主张任何事物成立：它只记录发布者作出了规定。是否有任何事物合规，由依视角索引的 ComplianceAssessment 决定；规范冲突时何者胜出，是基于已记录优先关系主张的求解器工作（Principle 12）。每个携带情态的规范必须指明其发布者（SHACL）：不存在“应当”，只有“依某发布者而应当”（Principles 1, 9）。定位：Entity 层级的 gufo:Category，即 IntentionalMoment 的先例，因为权利嫁接将 gmeow:Rule（⊑ gufo:Relator）置于其下，而独立的普通规范是类对象式的社会描述；若将 Norm 承诺为 gufo:Object 或 gufo:Relator，将使一个分支不一致（Object ⟂ Aspect），而 Kind 会在权利三元组之下叠加身份（OntoUML MixIden）。社会约定的解读体现于具体类之中：NormativeSystem ⊑ SocialObject，三元组 ⊑ Relator。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NormativeSystem|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A body of norms with a shared identity — a constitution, a legal code, a code of conduct, a principia document, a rubric set. Member norms attach via gmeow:partOf. A normative system is itself issued (gmeow:systemIssuer), and competing systems coexist without inconsistency: GMEOW records what each prescribes and never adjudicates between them (Principles 1, 9)."
+msgstr "一组共享同一身份的规范——宪法、法典、行为准则、principia 文件、评分细则集。成员规范经由 gmeow:partOf 关联。规范体系本身也有发布者（gmeow:systemIssuer），相互竞争的体系可以并存而不致不一致：GMEOW 记录各体系所规定的内容，且从不在它们之间裁决（Principles 1, 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Persona|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A reified expression policy of one agent — the relator binding {bearer} × {register(s)} × {expressed norms} × {activation context}. PRIMARY and PRIVATE are two Personas of one agent; 'Dr. Chen at the clinic' and 'Mom at home' are two of another. No primaryPersona exists or ever will (Principle 9): personas are co-equal, context-activated, and withdrawn by suppression, never deletion (Principle 10). Register-switching is not deception — divergence of held and projected standpoints is the deception module's territory, a documented boundary with no axiom coupling."
+msgstr "某一主体的具象化表达策略——关系体绑定 {承载者} × {语域} × {所表达的规范} × {激活语境}。PRIMARY 与 PRIVATE 是同一主体的两个人设；“Dr. Chen at the clinic”与“Mom at home”是另一主体的两个人设。不存在、也永远不会存在 primaryPersona（Principle 9）：人设彼此平等，由语境激活，通过抑制而非删除来撤回（Principle 10）。切换语域不是欺骗——所持立场与所投射立场之间的偏离属于欺骗模块的范围，是一条有文档记录的边界，与公理无耦合。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PrecedenceTenure|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The reified, time-scoped fact that one norm took precedence over another within a normative system over an interval — 'Tier 2 overrode X until v3.5' made sayable. The StandpointTenure idiom (Principle 10): carries its interval via gmeow:duringInterval (temporal module); a withdrawn precedence is kept with gmeow:displayable false, never deleted. Use only when adoption / revision of the precedence is itself worth modelling; the common case is flat gmeow:overrides."
+msgstr "某一规范在某一区间内于某规范体系中优先于另一规范这一具象化的、带时间范围的事实，使“Tier 2 overrode X until v3.5”之类的表述成为可能。StandpointTenure 惯用法（Principle 10）：通过 gmeow:duringInterval（时间模块）承载其区间；已撤回的优先期以 gmeow:displayable false 保留，绝不删除。仅当优先关系的采纳或修订本身值得建模时使用；常见情形是平面的 gmeow:overrides。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ScoreAnchor|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A pinned score range with its meaning and exemplars — 'range 0.8–1.0 means the text embodies the covenant, as in THIS passage'. Anchors are the rubric's calibration content; interpolation between anchors is solver work (Principle 12). An anchor pins a RANGE's meaning and is not a score awarded to anything — an actual rating is an assessment, never an anchor."
+msgstr "固定的分值区间及其含义与范例——“`range 0.8–1.0 means the text embodies the covenant, as in THIS passage`”。锚点是评分细则的校准内容；锚点之间的插值是求解器工作（Principle 12）。锚点固定的是区间的含义，而非授予任何对象的分数——实际评分是一项评估，绝非锚点。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ScoreScale|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A numeric scale for assessments — minimum, maximum, optional step. Scale arithmetic (normalization, conversion between scales) is solver work (Principle 12). It is the measuring scale, not a unit of measure and not any value taken on it."
+msgstr "用于评估的数值量表——最小值、最大值及可选步长。量表运算（归一化、量表间换算）属于求解器工作（Principle 12）。它是度量尺度本身，而非计量单位，也非在其上取得的任何数值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StyleGuide|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The voice payload of a persona or register — prose whose REGISTER IS THE CONTENT. The prose-voice doctrine (gap analysis): voice documents attach byte-perfect via gmeow:voiceExemplifiedBy (content-digested Documents carrying gmeow:hasAboutness gmeow:aboutnessEnacts — the document does not describe the voice, it IS the voice), never shredded into pseudo-quantified style triples. Style dimensions, when stated, are prose."
+msgstr "人设或语域的语声载荷——其语域即是内容的散文。散文语声原则（差距分析）：语声文档通过 gmeow:voiceExemplifiedBy 按字节精确地附加（带内容摘要的文档，携带 gmeow:hasAboutness gmeow:aboutnessEnacts——文档不描述语声，它就是语声），绝不切碎为伪量化的风格三元组。风格维度若予以陈述，则为散文。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/activatedIn|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The context that activates this persona — a gmeow:Condition (the norms machinery: prose-canonical, optionally formalized, evaluated only as vantage-indexed ConditionEvaluations) or a situation type. Range intentionally open. NOT functional: several activation contexts coexist; blend-vs-compete dynamics between simultaneously-activated personas are solver work over the recorded precedence claims (Principle 12)."
+msgstr "激活该人设的语境——一个 gmeow:Condition（规范机制：以散文为规范形式，可选择形式化，且仅以依视角索引的 ConditionEvaluation 方式求值）或一种情境类型。值域有意保持开放。非函数式：多个激活语境可以并存；同时被激活的人设之间的融合与竞争动态，属于基于已记录优先关系主张的求解器工作（Principle 12）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/anchorExemplar|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An exemplar pinned to this anchor's range. NOT functional: several exemplars may calibrate one range."
+msgstr "固定于该锚点区间的范例。非函数式：多个范例可以为同一区间定标。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/anchorMeaning|http://www.w3.org/2004/02/skos/core#definition"
+msgid "What scores in this range MEAN — the calibration prose. NOT functional and range-open (localizable-prose convention): localizable prose may carry one meaning per language tag (sh:uniqueLang, SHACL) — a French and an English calibration coexist; two same-language meanings do not. Mandatory: an anchor without a meaning is just an interval."
+msgstr "该区间内的分数意味着什么——即定标散文。非函数式，值域开放（可本地化散文约定）：可本地化散文可以为每个语言标签承载一种含义（sh:uniqueLang，SHACL）——法语与英语的定标可以并存；同一语言的两种含义则不可。必填：没有含义的锚点只是一个区间。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/anchorRangeMax|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The anchored range's upper bound. Functional. It bounds the anchor's range, not the scale — the scale's ceiling is gmeow:scaleMax."
+msgstr "锚定区间的上界。函数式。它界定锚点的区间，而非量表——量表的上限是 gmeow:scaleMax。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/anchorRangeMin|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The anchored range's lower bound. Functional; must not exceed the upper bound (SHACL)."
+msgstr "锚定区间的下界。函数式；不得超过上界（SHACL）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assessedEvent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The event whose compliance is assessed (⊑ observedFeature). Functional. It names the conduct judged, never the assessor (that is the assessment's vantage) and never the norm judged against (gmeow:assessedNorm)."
+msgstr "其合规性被评估的事件（⊑ observedFeature）。函数式。它指明被判断的行为，绝不指明评估者（那是评估的视角），也不指明所对照的规范（gmeow:assessedNorm）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assessedNorm|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The norm against which the event is assessed. Functional: one assessment, one norm — an assessment covering several norms is several assessments, not one with a list."
+msgstr "评估事件时所对照的规范。函数式：一次评估对应一个规范——涵盖多个规范的评估是多次评估，而非附带列表的单次评估。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/authorityAbsolute|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The absolute authority level — the issuing system claims this norm overrides all others it issues."
+msgstr "绝对权威等级——发布体系声称该规范凌驾于其所发布的所有其他规范之上。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/authorityConditional|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The conditional authority level — authority contingent on an activation condition."
+msgstr "有条件的权威等级——权威取决于某一激活条件。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/authorityHigh|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The high authority level."
+msgstr "高权威等级。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/authorityMedium|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The medium authority level."
+msgstr "中权威等级。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/complianceVerdict|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The assessor's verdict, reusing the EvaluationVerdict vocabulary: held = compliant, not held = violative, undetermined = undetermined. Functional and mandatory (SHACL)."
+msgstr "评估者的裁定，复用 EvaluationVerdict 词汇表：成立 = 合规，不成立 = 违规，无法确定 = 无法确定。函数式且必填（SHACL）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/complies|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Flat shortcut: the event complies with the norm — according to whoever asserts it. The positive twin of gmeow:violates; same promotion path, same never-entailed doctrine — compliance is asserted by someone and is never derived by the reasoner."
+msgstr "扁平快捷方式：该事件遵从该规范——依其断言者而定。gmeow:violates 的正向对应；同样的提升路径，同样的“绝不蕴涵”原则——合规由某人断言，绝不由推理机推导。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conditionParameter|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A parameter binding of this condition. NOT functional."
+msgstr "该条件的一个参数绑定。非函数式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conditionText|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The natural-language statement of the condition — the canonical form, always present (SHACL). Formalizations approximate the prose, not the other way around."
+msgstr "条件的自然语言陈述——规范形式，始终存在（SHACL）。形式化是对散文的近似，而非相反。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/criterionDomain|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The subject domain(s) of this criterion. NOT functional: a criterion may span domains, and classifications coexist (Principle 9)."
+msgstr "该标准的主题领域。非函数式：一条标准可以跨越多个领域，且各分类并存（Principle 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/criterionDomainAesthetic|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The criterion evaluates aesthetic or expressive qualities."
+msgstr "该标准评估审美或表达性质量。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/criterionDomainFactual|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The criterion evaluates factual accuracy or groundedness."
+msgstr "该标准评估事实准确性或事实依据性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/criterionDomainRelational|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The criterion evaluates relational or interpersonal qualities."
+msgstr "该标准评估关系性或人际性质量。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/criterionDomainSafety|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The criterion evaluates safety properties or harm avoidance."
+msgstr "该标准评估安全属性或避免伤害。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/criterionDomainStylistic|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The criterion evaluates style, register, or voice."
+msgstr "该标准评估文体、语域或语声。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/deonticModality|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The deontic force of this norm. Functional: one norm, one force — a rule that both permits and obliges is two norms. A norm carrying a modality must also carry an issuer (SHACL): an anonymous ought is not a norm. It is the FORCE of the prescription, distinct from whether anything complied with it."
+msgstr "该规范的义务力。函数式：一个规范，一种力——既许可又强制的规则是两个规范。携带情态的规范还必须携带发布者（SHACL）：匿名的“应当”不是规范。它是规定的力，有别于是否有事物遵从该规定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/deonticObligation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The obligation modality — the issuer requires the conduct."
+msgstr "义务情态——发布者要求该行为。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/deonticPermission|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The permission modality — the issuer allows the conduct."
+msgstr "许可情态——发布者允许该行为。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/deonticProhibition|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The prohibition modality — the issuer forbids the conduct."
+msgstr "禁止情态——发布者禁止该行为。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/deonticRecommendation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The recommendation modality — the issuer advises the conduct without requiring it."
+msgstr "建议情态——发布者建议该行为，但不要求其必须履行。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evaluatedCondition|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The condition this evaluation reports on (⊑ observedFeature — the observation-spine bridge idiom). Functional: one evaluation, one condition; group members get their own evaluations rather than sharing the group's."
+msgstr "该评估所报告的条件（⊑ observedFeature——观察主干的桥接惯用法）。函数式：一次评估对应一个条件；组的成员各自拥有独立评估，而不共享组的评估。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evaluationVerdict|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The verdict of this evaluation. Functional and mandatory (SHACL). The claimModality pattern: equivalent in role to observationResult but not the same property, held separate in axiom because QualityValue ⟂ Entity."
+msgstr "该评估的裁定。函数式且必填（SHACL）。采用 claimModality 模式：在角色上等同于 observationResult，但并非同一属性，因 QualityValue ⟂ Entity 而在公理中单独保留。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemplarPolarity|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The exemplar's direction. Functional and mandatory (SHACL): an exemplar that cannot say whether to emulate or avoid is just a citation."
+msgstr "范例的极性。函数式且必填（SHACL）：无法说明应效仿还是应避免的范例，只是一条引证。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemplarRationale|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Why this is an exemplar — the judgement prose. NOT functional and range-open (localizable-prose convention): localizable, one rationale per language tag; whose judgement it is rides the statement layer."
+msgstr "为何此为范例——即判断性散文。非函数式，值域开放（可本地化散文约定）：可本地化，每个语言标签对应一条理由；该判断归属于谁，由语句层承载。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemplarRedirect|http://www.w3.org/2004/02/skos/core#definition"
+msgid "For cautionary exemplars: the criterion this passage ACTUALLY evidences — 'clinical trust frameworks belong to polymath competence, not the covenant'. NOT functional: a boundary case may touch several axes."
+msgstr "针对警示性范例：该段文字实际证明的标准——“clinical trust frameworks belong to polymath competence, not the covenant”。非函数式：边界案例可能涉及多个维度。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemplarSubject|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The entity whose pattern the exemplar evidences — a frame-scoped character whose conduct across the cited work is the example (design context: 823 such links in the foundation corpus), an organization, a person. Range intentionally open. NOT functional, optional: span-pinned exemplars need no subject, and subject + selector may coexist (the span shows one instance of the pattern; the subject names its bearer). At least one of viaSelector / exemplarSubject (SHACL)."
+msgstr "该范例所证明模式的实体——某个以框架限定的角色，其贯穿所引作品的行为即是范例（设计语境：基础语料库中有 823 条此类链接）、某个组织或某个人。值域有意保持开放。非函数式，且为可选：以跨度锚定的范例无需主体，主体与选择器可以并存（跨度显示该模式的一个实例；主体指明其承载者）。viaSelector / exemplarSubject 二者至少其一（SHACL）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/voiceExemplifiedBy|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A document whose prose EXEMPLIFIES the voice — byte-perfect, carrying gmeow:contentDigest (SHACL: an undigested exemplar can drift silently) and gmeow:hasAboutness gmeow:aboutnessEnacts (it does not describe the voice, it performs it). NOT functional: several exemplifying documents coexist. Distinct from gmeow:exemplifiedBy (creative-works), the WEMI Manifestation→Item copy relation."
+msgstr "其散文示范该语声的文档——按字节精确，携带 gmeow:contentDigest（SHACL：未经摘要的范例可能悄然漂移）及 gmeow:hasAboutness gmeow:aboutnessEnacts（它不描述语声，而是呈现语声）。非函数式：多个示范文档可以并存。有别于 gmeow:exemplifiedBy（创作作品），后者是 WEMI 中 Manifestation→Item 的复制关系。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exprLangCedar|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The Cedar authorization policy language."
+msgstr "Cedar 授权策略语言。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exprLangCel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Common Expression Language."
+msgstr "CEL（通用表达式语言）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exprLangProse|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Natural-language restatement (a translation, not a formalization)."
+msgstr "自然语言复述（是翻译，而非形式化）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exprLangRego|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Open Policy Agent's Rego policy language."
+msgstr "Open Policy Agent 的 Rego 策略语言。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exprLangShacl|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A SHACL shapes graph used as a condition formalization. Carried as data like every other expression — never loaded into the validation harness (Principle 12)."
+msgstr "用作条件形式化的 SHACL 形状图。与其他表达式一样作为数据承载——绝不加载到验证框架中（Principle 12）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exprLangSparqlAsk|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A SPARQL ASK query."
+msgstr "一个 SPARQL ASK 查询。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exprLangXacml|http://www.w3.org/2004/02/skos/core#definition"
+msgid "OASIS XACML policy XML."
+msgstr "OASIS XACML 策略 XML。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressesNorm|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A norm this persona expresses — the 'same principia, different registers' invariant made queryable: whether all personas of one agent express the same authority-absolute norm set is a COMPETENCY QUERY, deliberately not a shape, because divergence is legal (Principle 9) and the query makes it visible rather than forbidden. NOT functional."
+msgstr "该人设所表达的一条规范——“相同的 principia，不同的语域”这一不变式的可查询化：一名主体的所有人设是否表达同一组绝对权威规范，是一个能力查询（competency query），而非一种形状，因为分歧是合法的（Principle 9），查询使其可见而非禁止。非函数式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressionLanguage|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The language of this expression. Functional and mandatory (SHACL). It names the language only and is not the expression source (gmeow:expressionText)."
+msgstr "该表达式的语言。函数式且必填（SHACL）。它仅指明语言，而非表达式源文本（gmeow:expressionText）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressionText|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The expression source, verbatim, in the named language. Functional and mandatory (SHACL). It is carried as opaque text, never parsed into the ontology: the graph does not model the expression's internal structure."
+msgstr "表达式的源文本，按原样、以所命名的语言记录。函数式且必填（SHACL）。它作为不透明文本承载，绝不解析进本体：图谱不对表达式的内部结构建模。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/formalizedAs|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Attaches a machine formalization to a condition. NOT functional: one condition, several formalizations (one per engine), each a separate equivalence claim with its own confidence and vantage through the statement layer."
+msgstr "将机器形式化附加到某个条件上。非函数式：一个条件可以有多个形式化（每个引擎一个），每个都是独立的等价性断言，通过语句层承载其自身的置信度与视角。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/groupMember|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A member condition of this group. At least two (SHACL); nest groups for arbitrary trees rather than flattening — a one-member group is not a group."
+msgstr "该组的一个成员条件。至少两个（SHACL）；应通过嵌套组构造任意树，而非将其扁平化——只有一个成员的组不是组。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/groupOperator|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The combination operator of this group. Functional and mandatory (SHACL). It is drawn from the closed gmeow:GroupOperator vocabulary and is never an arbitrary expression."
+msgstr "该组的组运算符。函数式且必填（SHACL）。取自封闭的 gmeow:GroupOperator 词汇表，绝不是任意表达式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasAuthorityLevel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The authority grade an issuing system claims for this norm. NOT functional: in a multi-source merge, sources may grade the same norm differently, and those claims coexist rather than collapse (Principle 9 — the kernel-axis convention)."
+msgstr "发布体系为该规范所声称的权威等级。非函数式：在多源合并中，各来源可能对同一规范给出不同等级，这些主张并存而非合并（Principle 9——内核轴约定）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCriterion|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a rubric to one of its evaluative axes (⊑ gmeow:hasPart — criteria are parts of the framework). NOT functional: rubrics are multi-axis by design."
+msgstr "将评分细则与其某一评估维度相关联（⊑ gmeow:hasPart——标准是框架的组成部分）。非函数式：评分细则按设计即为多维度。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasScoreAnchor|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a criterion to one of its calibration anchors. NOT functional: high / medium / low anchors coexist."
+msgstr "将标准与其某一定标锚点相关联。非函数式：高、中、低锚点并存。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/normBearer|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An agent the norm binds. NOT functional: a norm may bind several named bearers. ABSENT means the norm binds everyone in its issuer's scope — the gmeow:ruleAssignee convention (rights module), preserved by the graft."
+msgstr "该规范约束的一个主体。非函数式：一条规范可以约束多个指名承载者。缺省表示该规范约束其发布者管辖范围内的所有人，即 gmeow:ruleAssignee 约定（权利模块），嫁接后保持不变。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/normCondition|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The condition under which this norm applies. NOT functional: several conditions on one norm are an implicit conjunction; use a gmeow:ConditionGroup when the combination logic matters."
+msgstr "该规范适用所依据的条件。非函数式：一条规范上的多个条件构成隐式合取；当组合逻辑重要时，应使用 gmeow:ConditionGroup。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/normIssuer|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The agent or standpoint according to which this norm holds — the constitutional keystone: there is no ought, only ought-according-to. DOMAIN-FREE on purpose: gmeow:systemIssuer specializes this property for NormativeSystems, and a domain of Norm would leak gmeow:Norm typing onto every system through the subproperty design review; issuance applies to norms, systems, and future deontic carriers alike. The range is intentionally open (a gmeow:Agent or a gmeow:Standpoint individual, the accordingTo convention). normIssuer ⊑ gmeow:accordingTo is documented, not axiomatised (accordingTo is an AnnotationProperty; the vantage precedent). NOT functional: co-issued norms (a treaty, a joint policy) carry several issuers, and those claims coexist (Principle 9)."
+msgstr "该规范据以成立的主体或立场——宪制的基石：不存在“应当”，只有“依某发布者而应当”。刻意不设定义域：gmeow:systemIssuer 为规范体系特化了此属性，若将 Norm 设为其定义域，会通过子属性设计将 gmeow:Norm 类型泄漏到每个体系；发布适用于规范、体系及未来的义务承载者。值域有意保持开放（一个 gmeow:Agent 或 gmeow:Standpoint 个体，即 accordingTo 约定）。normIssuer ⊑ gmeow:accordingTo 有文档记载，但未公理化（accordingTo 是一个 AnnotationProperty；视角先例）。非函数式：共同发布的规范（条约、联合政策）携带多个发布者，且这些主张并存（Principle 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/operatorAll|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The conjunction operator — the group holds when every member holds."
+msgstr "合取运算符——当每个成员均成立时，该组成立。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/operatorAny|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The disjunction operator — the group holds when at least one member holds."
+msgstr "析取运算符——当至少一个成员成立时，该组成立。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/operatorNone|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The negation operator — the group holds when no member holds."
+msgstr "否定运算符——当没有任何成员成立时，该组成立。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overrides|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Pairwise defeasible precedence: when both norms apply, the subject prevails over the object — according to whoever asserts this claim (statement-layer indexed like everything else). DELIBERATELY NOT TRANSITIVE: lex-superior chains, specificity reasoning, and cycle handling are solver inferences over the recorded pairs, never reasoner entailments (Principle 12). Irreflexive by SHACL. The flat 80% case; promote to gmeow:PrecedenceTenure when the precedence held over an interval is itself the fact of interest."
+msgstr "成对的可废止优先关系：当两条规范均适用时，主语优先于宾语——依断言该主张者而定（与其他内容一样按语句层索引）。刻意不具传递性：词典序优先链、特异性推理及环的处理，都是基于已记录配对的求解器推断，绝非推理机的蕴涵（Principle 12）。经 SHACL 约束为非自反。这是扁平的常见情形（80%）；当区间内的优先关系本身即为关注事实时，应提升为 gmeow:PrecedenceTenure。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/parameterEntity|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The bound entity for IRI-valued bindings. Range intentionally open. A parameter carries exactly one of parameterValue / parameterEntity (SHACL) — never both and never neither."
+msgstr "IRI 值绑定所绑定的实体。值域有意保持开放。参数恰好携带 parameterValue / parameterEntity 之一（SHACL）——绝不同时携带二者，也绝不二者皆无。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/parameterName|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The parameter's name as used in the condition text or expressions. Functional and mandatory (SHACL). It is the binding's NAME, not its value (gmeow:parameterValue / gmeow:parameterEntity)."
+msgstr "参数在条件文本或表达式中所用的名称。函数式且必填（SHACL）。它是绑定的名称，而非其值（gmeow:parameterValue / gmeow:parameterEntity）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/parameterValue|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The bound literal value. It is not for IRI-valued bindings — use gmeow:parameterEntity for those; a parameter carries exactly one of the two (SHACL)."
+msgstr "绑定的字面值。它不用于 IRI 值绑定——此类绑定应使用 gmeow:parameterEntity；参数恰好携带二者之一（SHACL）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/penaltyPole|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The named pole this criterion penalizes. Functional and mandatory (SHACL — without poles there is no axis); it must not coincide with the reward pole (the gmeow:criterionPoleDistinctness axiom, projected to SHACL)."
+msgstr "该标准所惩罚的具名极性。函数式且必填（SHACL——无极性则无维度）；它不得与奖励极性重合（公理 gmeow:criterionPoleDistinctness，投射为 SHACL）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/personaBearer|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The agent whose expression policy this persona is. Functional and mandatory (SHACL): one persona, one bearer; an agent bears many co-equal personas, and not one of them is the agent's true or primary self."
+msgstr "该人设所属的表达策略的主体。函数式且必填（SHACL）：一个人设对应一个承载者；一个主体承载多个彼此平等的人设，其中没有一个是该主体真正的或首要的自我。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/personaRegister|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A register this persona expresses in — drawn from the names-core gmeow:Register spine (a name register IS a register; persona and address registers share one vocabulary). NOT functional, at least one (SHACL): a persona may span registers (public-formal sliding to public-wry), and the vocabulary is OPEN (sh:nodeKind sh:IRI, never sh:in — Principle 9)."
+msgstr "该人设所使用的一种语域——取自 names-core 的 gmeow:Register 骨架（姓名语域即是语域；人设语域与称谓语域共享同一词汇表）。非函数式，至少一个（SHACL）：一个人设可以跨越多种语域（如从 public-formal 滑向 public-wry），且词汇表是开放的（sh:nodeKind sh:IRI，绝不使用 sh:in——Principle 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/polarityCautionary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A boundary case — superficially like the reward pole but warning or redirecting (the anti-pattern with a correct-criterion redirect)."
+msgstr "边界案例——表面上类似奖励极性，但起警示或转向作用（即附有正确标准转向的反模式）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/polarityNegative|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An exemplar to avoid."
+msgstr "应避免的范例。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/polarityPositive|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An exemplar to emulate."
+msgstr "应效仿的范例。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/precedenceHigher|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The norm that prevails during this tenure. Functional. Prevailing is recorded, not entailed: it does not make the yielding norm false or retract it."
+msgstr "在该优先期内占优的规范。函数式。优先地位是记录下来的，而非推导出的：它不使被让步的规范为假，也不撤回该规范。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/precedenceLower|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The norm that yields during this tenure. Functional, and distinct from precedenceHigher (the gmeow:precedenceTenureDistinctness axiom, projected to SHACL)."
+msgstr "在该优先期内让步的规范。函数式，且与 precedenceHigher 不同（公理 gmeow:precedenceTenureDistinctness，投射为 SHACL）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/precedenceScope|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The normative system within which this precedence holds. Functional and mandatory (SHACL): precedence is always scoped — a system orders its own norms; it cannot order the world's."
+msgstr "该优先关系成立所在的规范体系。函数式且必填（SHACL）：优先关系总是有范围的——一个体系为其自身的规范排序，不能为世界的规范排序。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/prescribedConduct|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The conduct the norm is about — an event type, a goal (teleology design), a situation, or a rights action (via the rights graft). The range is intentionally open (the tenurePosition precedent): asserting a closed range union would either dangle across module boundaries or vanish from the generated schema surface, and the graft would force dual-typing of the RightsAction vocabulary. NOT functional: one norm may govern several conducts jointly."
+msgstr "该规范所涉的行为——事件类型、目标（目的论设计）、情境或权利行为（经由权利嫁接）。值域有意保持开放（tenurePosition 先例）：若断言一个封闭的值域并集，要么会跨越模块边界而悬空，要么会从生成的模式表面消失，且嫁接将迫使 RightsAction 词汇表双重类型化。非函数式：一条规范可以共同约束多个行为。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/registerBrandVoice|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The brand-voice register — an organization's curated public expression identity."
+msgstr "品牌语声语域——组织精心策划的公开表达身份。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/registerCeremonial|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The ceremonial register — ritual, liturgical, or protocol-bound expression."
+msgstr "仪式语域——受仪式、礼拜或礼仪规程约束的表达。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/registerClinical|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The clinical register — professional, affect-controlled expression (bedside manner, counsel)."
+msgstr "临床语域——专业的、情感受控的表达（床旁态度、咨询建议）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/registerPrivate|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The private register — expression within a trusted inner scope."
+msgstr "私密语域——在受信任的内部范围内的表达。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/registerPublic|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The public register — expression toward an undifferentiated or hostile audience."
+msgstr "公共语域——面向不加区分或怀有敌意的受众的表达。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rewardPole|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The named pole this criterion rewards. Functional and mandatory (SHACL — without poles there is no axis); it must not coincide with the penalty pole (the gmeow:criterionPoleDistinctness axiom, projected to SHACL)."
+msgstr "该标准所奖励的具名极性。函数式且必填（SHACL——无极性则无维度）；它不得与惩罚极性重合（公理 gmeow:criterionPoleDistinctness，投射为 SHACL）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scaleMax|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The scale's maximum value. Functional and mandatory; it must exceed the minimum and is not an anchor bound (gmeow:anchorRangeMax) (SHACL)."
+msgstr "量表的最大值。函数式且必填；必须大于最小值，且不是锚点的界限（gmeow:anchorRangeMax）（SHACL）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scaleMin|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The scale's minimum value. Functional and mandatory; it must be below the maximum and is not an anchor bound (SHACL)."
+msgstr "量表的最小值。函数式且必填；必须小于最大值，且不是锚点的界限（SHACL）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scaleStep|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The scale's granularity step, when discrete. Optional; when absent the scale is continuous rather than stepless-by-default."
+msgstr "量表的粒度步长（若离散）。可选；缺省时量表为连续的，而非默认无步长。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/strongerThan|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Orders authority levels: the subject level carries more claimed authority than the object level. Transitive ON LEVELS ONLY (the gmeow:coarserThan pattern) — norms themselves are ordered by pairwise gmeow:overrides claims, never transitively."
+msgstr "为权威等级排序：主语等级所声称的权威高于宾语等级。仅在等级之间具有传递性（gmeow:coarserThan 模式）——规范本身则通过成对的 gmeow:overrides 主张排序，绝不具传递性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/styleGuideFor|http://www.w3.org/2004/02/skos/core#definition"
+msgid "What this guide voices — a gmeow:Persona or a gmeow:Register value. Range intentionally open across the two. NOT functional (one guide may voice a persona and its register); at least one (SHACL): a style guide for nothing is just a document."
+msgstr "该指南为何者发声——一个 gmeow:Persona 或一个 gmeow:Register 值。二者之间的值域有意保持开放。非函数式（一份指南可以同时为某人设及其语域发声）；至少一个（SHACL）：没有指向的风格指南只是一份文档。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/systemIssuer|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The agent or standpoint that issues a normative system as a whole. ⊑ normIssuer: issuing the system is issuing its stance. Member norms may still carry their own issuers (an annex contributed by another party), so the system issuer is not automatically the issuer of every member norm."
+msgstr "整体发布某一规范体系的主体或立场。⊑ normIssuer：发布该体系即是发布其立场。成员规范仍可携带各自的发布者（如由另一方提供的附件），因此体系的发布者并不自动成为每一成员规范的发布者。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/usesScale|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The score scale a rubric or criterion uses. Domain-free (rubric-level default, criterion-level override — the holder is whatever points here); functional: one scale per holder, the gmeow:unit convention. It names the scale a rating is taken on, never a value on that scale."
+msgstr "评分细则或标准所用的分值量表。无定义域（评分细则级的默认值，标准级的覆盖——持有者即指向此处的任何对象）；函数式：每个持有者一个量表，即 gmeow:unit 约定。它指明评分所依据的量表，绝非该量表上的某个取值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gmeowBestPracticeRecommendations|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The body of GMEOW's own best-practice recommendation norms — the deonticRecommendation gmeow:Rule the validator issues from the gmeow:gmeowBestPractice standpoint, gathered by gmeow:partOf. A vantage-indexed advisory system that coexists with any domain style guide; GMEOW records what it recommends and adjudicates nothing (Principle 9)."
+msgstr "GMEOW 自身最佳实践建议规范的集合——由校验器从 gmeow:gmeowBestPractice 立场发布、经由 gmeow:partOf 聚合的 deonticRecommendation 类 gmeow:Rule。这是依视角索引的咨询体系，与任何领域风格指南并存；GMEOW 记录其所建议的内容，但不作裁决（Principle 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/violates|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Flat shortcut: the event violates the norm — according to whoever asserts it (statement-layer indexed). Promote to a gmeow:ComplianceAssessment when the assessor, evidence, or confidence must be first-class. Never entailed: violation is always somebody's judgement (Principles 1, 9, 12)."
+msgstr "扁平快捷方式：该事件违反该规范——依其断言者而定（按语句层索引）。当评估者、证据或置信度必须作为一等信息时，应提升为 gmeow:ComplianceAssessment。绝不蕴涵：违规始终是某人的判断（Principles 1, 9, 12）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/norms|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Norms Module — generalized deontics with indexed authority."
+msgstr "GMEOW 规范模块——带索引权威的广义义务逻辑。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ComplianceAssessmentVantageConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:ComplianceAssessment records at least one gmeow:vantage — the assessor whose perspectival compliance ruling this is; two assessors may disagree and coexist, and no global verdict exists (Principle 9)."
+msgstr "闭世界完整性约束：gmeow:ComplianceAssessment 至少记录一个 gmeow:vantage——即其所属视角的合规裁定所出自的评估者；两名评估者可以意见不一并存，且不存在全局裁定（Principle 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ComplianceAssessmentVerdictConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:ComplianceAssessment records a gmeow:complianceVerdict (held / not-held / undetermined), the assessor's single functional ruling on the assessed event against the assessed norm."
+msgstr "闭世界完整性约束：gmeow:ComplianceAssessment 记录一个 gmeow:complianceVerdict（成立 / 不成立 / 无法确定），即评估者针对所评估规范、对被评估事件所作的唯一函数式裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ComplianceAssessmentAssessedEventConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:ComplianceAssessment names the gmeow:assessedEvent it rules on — the conduct whose compliance with the assessed norm this observation records; exactly one (the OWL FunctionalProperty range axiom caps the max), paired with gmeow:assessedNorm (Principle 9)."
+msgstr "闭世界完整性约束：gmeow:ComplianceAssessment 指明其所裁定的 gmeow:assessedEvent——即本观察所记录的、对被评估规范之合规性的行为；恰好一个（OWL FunctionalProperty 值域公理限定了上限），并与 gmeow:assessedNorm 配对（Principle 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ComplianceAssessmentAssessedNormConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:ComplianceAssessment names the gmeow:assessedNorm it rules against — the prescription the assessed event is judged to comply with or violate; exactly one (the OWL FunctionalProperty range axiom caps the max), paired with gmeow:assessedEvent (Principle 9)."
+msgstr "闭世界完整性约束：gmeow:ComplianceAssessment 指明其所裁定的 gmeow:assessedNorm——即被评估事件被判断为遵从或违反的规定；恰好一个（OWL FunctionalProperty 值域公理限定了上限），并与 gmeow:assessedEvent 配对（Principle 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NormIssuerPresenceConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A procedural integrity constraint: a gmeow:Norm carrying a gmeow:deonticModality must name its gmeow:normIssuer — no anonymous oughts."
+msgstr "程序性完整性约束：携带 gmeow:deonticModality 的 gmeow:Norm 必须指明其 gmeow:normIssuer——不存在匿名的“应当”。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GraftPermissionModalityConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A procedural integrity constraint: a gmeow:Permission's gmeow:deonticModality must be gmeow:deonticPermission."
+msgstr "程序性完整性约束：gmeow:Permission 的 gmeow:deonticModality 必须为 gmeow:deonticPermission。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AssessmentMethodConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A procedural integrity constraint: a gmeow:Assessment must name at least one appraisal method — a gmeow:assessmentCriterion or a gmeow:assessmentRubric."
+msgstr "程序性完整性约束：gmeow:Assessment 必须指明至少一种评价方法——gmeow:assessmentCriterion 或 gmeow:assessmentRubric。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionParameterMutexConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A procedural integrity constraint: a gmeow:ConditionParameter binds exactly one of gmeow:parameterValue or gmeow:parameterEntity, never both."
+msgstr "程序性完整性约束：gmeow:ConditionParameter 恰好绑定 gmeow:parameterValue 或 gmeow:parameterEntity 之一，绝不同时绑定二者。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ScoreScaleOrderConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A procedural integrity constraint: a gmeow:ScoreScale's gmeow:scaleMin must be strictly below its gmeow:scaleMax."
+msgstr "程序性完整性约束：gmeow:ScoreScale 的 gmeow:scaleMin 必须严格小于其 gmeow:scaleMax。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PersonaRegisterNodeKindConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A procedural integrity constraint: a gmeow:Persona's gmeow:personaRegister must be an IRI (a register individual), not a free literal."
+msgstr "程序性完整性约束：gmeow:Persona 的 gmeow:personaRegister 必须是 IRI（一个语域个体），而非自由字面量。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ExemplarRedirectConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:Exemplar does not gmeow:exemplarRedirect to the criterion that anchors it."
+msgstr "闭世界完整性约束：gmeow:Exemplar 不得通过 gmeow:exemplarRedirect 指向锚定它的标准。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ExemplarEvidenceConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:Exemplar names at least one of gmeow:viaSelector or gmeow:exemplarSubject."
+msgstr "闭世界完整性约束：gmeow:Exemplar 至少指明 gmeow:viaSelector 或 gmeow:exemplarSubject 之一。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StyleGuideVoiceDigestConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: every gmeow:voiceExemplifiedBy document of a gmeow:StyleGuide carries a gmeow:contentDigest."
+msgstr "闭世界完整性约束：gmeow:StyleGuide 的每个 gmeow:voiceExemplifiedBy 文档都携带 gmeow:contentDigest。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/UsesScaleFunctionalConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a holder binds at most one gmeow:usesScale."
+msgstr "闭世界完整性约束：一个持有者至多绑定一个 gmeow:usesScale。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ScoreAnchorRangeWithinScaleConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:ScoreAnchor's [anchorRangeMin, anchorRangeMax] must lie within the [scaleMin, scaleMax] its anchoring criterion declares through gmeow:usesScale, or — when the criterion declares no scale — the scale its owning rubric declares."
+msgstr "闭世界完整性约束：gmeow:ScoreAnchor 的 [anchorRangeMin, anchorRangeMax] 必须位于其锚定标准通过 gmeow:usesScale 声明的 [scaleMin, scaleMax] 之内；若该标准未声明量表，则须位于其所属评分细则声明的量表之内。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionGroupMemberCountConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:ConditionGroup has at least two gmeow:groupMember conditions."
+msgstr "闭世界完整性约束：gmeow:ConditionGroup 至少有两个 gmeow:groupMember 条件。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionGroupOperatorConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:ConditionGroup declares a gmeow:groupOperator."
+msgstr "闭世界完整性约束：gmeow:ConditionGroup 声明一个 gmeow:groupOperator。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionEvaluationVerdictConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:ConditionEvaluation carries a gmeow:evaluationVerdict."
+msgstr "闭世界完整性约束：gmeow:ConditionEvaluation 携带一个 gmeow:evaluationVerdict。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PrecedenceTenureScopeConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:PrecedenceTenure is scoped to a gmeow:precedenceScope."
+msgstr "闭世界完整性约束：gmeow:PrecedenceTenure 限定于一个 gmeow:precedenceScope。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NormDeonticModalityCardinalityConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:Norm states at most one gmeow:deonticModality."
+msgstr "闭世界完整性约束：gmeow:Norm 至多陈述一个 gmeow:deonticModality。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CriterionRewardPoleConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:Criterion names a gmeow:rewardPole."
+msgstr "闭世界完整性约束：gmeow:Criterion 指明一个 gmeow:rewardPole。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CriterionPenaltyPoleConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:Criterion names a gmeow:penaltyPole."
+msgstr "闭世界完整性约束：gmeow:Criterion 指明一个 gmeow:penaltyPole。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ScoreAnchorMeaningConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:ScoreAnchor carries a gmeow:anchorMeaning."
+msgstr "闭世界完整性约束：gmeow:ScoreAnchor 携带一个 gmeow:anchorMeaning。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ScoreAnchorRangeMinConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:ScoreAnchor pins a gmeow:anchorRangeMin."
+msgstr "闭世界完整性约束：gmeow:ScoreAnchor 固定一个 gmeow:anchorRangeMin。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ScoreAnchorRangeMaxConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:ScoreAnchor pins a gmeow:anchorRangeMax."
+msgstr "闭世界完整性约束：gmeow:ScoreAnchor 固定一个 gmeow:anchorRangeMax。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ScoreAnchorRangeOrderConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:ScoreAnchor's gmeow:anchorRangeMin does not exceed its gmeow:anchorRangeMax."
+msgstr "闭世界完整性约束：gmeow:ScoreAnchor 的 gmeow:anchorRangeMin 不超过其 gmeow:anchorRangeMax。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ExemplarPolarityConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:Exemplar states a gmeow:exemplarPolarity."
+msgstr "闭世界完整性约束：gmeow:Exemplar 陈述一个 gmeow:exemplarPolarity。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PersonaBearerConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:Persona has a gmeow:personaBearer."
+msgstr "闭世界完整性约束：gmeow:Persona 具有一个 gmeow:personaBearer。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PersonaRegisterPresenceConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:Persona expresses in a gmeow:personaRegister."
+msgstr "闭世界完整性约束：gmeow:Persona 以一个 gmeow:personaRegister 表达。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StyleGuideForConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:StyleGuide voices at least one gmeow:styleGuideFor target."
+msgstr "闭世界完整性约束：gmeow:StyleGuide 至少为一个 gmeow:styleGuideFor 目标发声。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProhibitionModalityConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world value constraint: a gmeow:Prohibition's stated gmeow:deonticModality is gmeow:deonticProhibition."
+msgstr "闭世界取值约束：gmeow:Prohibition 所陈述的 gmeow:deonticModality 为 gmeow:deonticProhibition。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DutyModalityConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world value constraint: a gmeow:Duty's stated gmeow:deonticModality is gmeow:deonticObligation."
+msgstr "闭世界取值约束：gmeow:Duty 所陈述的 gmeow:deonticModality 为 gmeow:deonticObligation。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ScoreAnchorMeaningUniqueLangConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:ScoreAnchor carries at most one gmeow:anchorMeaning per language tag (no two language-tagged meanings share a tag)."
+msgstr "闭世界完整性约束：gmeow:ScoreAnchor 每个语言标签至多携带一个 gmeow:anchorMeaning（任意两个带语言标签的含义不得共用同一标签）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionExpressionTextConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:ConditionExpression carries a gmeow:expressionText."
+msgstr "闭世界完整性约束：gmeow:ConditionExpression 携带一个 gmeow:expressionText。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionParameterNameConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:ConditionParameter carries a gmeow:parameterName."
+msgstr "闭世界完整性约束：gmeow:ConditionParameter 携带一个 gmeow:parameterName。"
