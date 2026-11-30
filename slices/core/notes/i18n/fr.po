@@ -570,3 +570,287 @@ msgstr "Une citation sur une autre entrée ne peut satisfaire la liaison exacte 
 msgctxt "https://blackcatinformatics.ca/gmeow/NotebookStatementConstraint|https://blackcatinformatics.ca/logic/message"
 msgid "Each notebookStatement shares its exact same native RDF 1.2 triple term with rdf:reifies on that entry. Quotation is neither assertion nor a generic triple-term validator."
 msgstr "Chaque notebookStatement partage son terme de triplet RDF 1.2 natif exact avec rdf:reifies sur cette entrée. La citation n’est ni une affirmation ni un validateur générique de termes de triplet."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Annotation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Annotation"
+msgstr "Annotation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AnnotationMotivation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Annotation Motivation"
+msgstr "Motivation d’annotation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Bookmark|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Bookmark"
+msgstr "Signet"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Comment|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Comment"
+msgstr "Commentaire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Highlight|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Highlight"
+msgstr "Surlignage"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Note|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Note"
+msgstr "Note"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/annotationBody|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "annotation body"
+msgstr "corps d’annotation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/annotationMotivation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "annotation motivation"
+msgstr "motivation d’annotation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/annotationTarget|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "annotation target"
+msgstr "cible d’annotation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/annotationTargetSpan|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "annotation target span"
+msgstr "segment cible d’annotation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/commentParent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "comment parent"
+msgstr "parent du commentaire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasDirectReply|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has direct reply"
+msgstr "a pour réponse directe"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasReply|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has reply"
+msgstr "a pour réponse"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasWikilink|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has wikilink"
+msgstr "a pour lien wiki"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mentionedIn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mentioned in"
+msgstr "mentionné dans"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mentions|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mentions"
+msgstr "mentionne"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationAssessing|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "assessing"
+msgstr "évaluation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationBookmarking|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "bookmarking"
+msgstr "mise en signet"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationCommenting|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "commenting"
+msgstr "commentaire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationDescribing|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "describing"
+msgstr "description"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationHighlighting|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "highlighting"
+msgstr "surlignage"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationLinking|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "linking"
+msgstr "liaison"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationModerating|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "moderating"
+msgstr "modération"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationQuestioning|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "questioning"
+msgstr "interrogation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationReplying|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "replying"
+msgstr "réponse"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationTagging|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tagging"
+msgstr "étiquetage"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/noteAuthor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "note author"
+msgstr "auteur ou autrice de la note"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/noteContent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "note content"
+msgstr "contenu de la note"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/noteCreatedAt|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "note created at"
+msgstr "note créée le"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/noteModifiedAt|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "note modified at"
+msgstr "note modifiée le"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relatedNote|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "related note"
+msgstr "note connexe"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/notes|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Notes & Annotation Module"
+msgstr "Module GMEOW des notes et annotations"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CommentParentSuppressionConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Comment parent-suppression constraint"
+msgstr "Contrainte de masquage du parent de commentaire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NoteContentConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Note has content or label constraint"
+msgstr "Contrainte : la note a un contenu ou une étiquette"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Annotation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A reified binding of a body to a target with a motivation — the W3C Web Annotation idiom expressed as a gufo:Relator. Mediates annotationBody (the note or literal), annotationTarget (the annotated entity), and annotationMotivation (the purpose). A highlight is an Annotation with a target span but no body; a bookmark is an Annotation motivated by bookmarking. Standpoint, confidence, and suppression are carried by the relator's provenance layer (accordingTo, displayable) or by RDF-star annotations on the shortcut."
+msgstr "Liaison réifiée d’un corps à une cible avec une motivation — l’idiome W3C Web Annotation exprimé sous forme de gufo:Relator. Relie annotationBody (la note ou le littéral), annotationTarget (l’entité annotée) et annotationMotivation (la finalité). Un surlignage est une Annotation dotée d’un segment cible mais sans corps ; un signet est une Annotation motivée par la mise en signet. Le point de vue, la confiance et le masquage sont portés par la couche de provenance du relateur (accordingTo, displayable) ou par des annotations RDF-star sur le raccourci."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AnnotationMotivation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The purpose for which an annotation is created — a VALUE vocabulary (individuals, never subclasses) aligned to the W3C Web Annotation motivation set. Co-equal: no motivation is primary or default. The set is open."
+msgstr "Finalité pour laquelle une annotation est créée — un vocabulaire de VALEURS (des individus, jamais des sous-classes) aligné sur l’ensemble des motivations de W3C Web Annotation. Co-égal : aucune motivation n’est principale ni par défaut. L’ensemble est ouvert."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Bookmark|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An annotation that records a target resource for later retrieval, motivated by bookmarking. Typically has no body and no selector (the target entity itself is the bookmarked resource)."
+msgstr "Annotation qui consigne une ressource cible en vue d’une consultation ultérieure, motivée par la mise en signet. N’a généralement ni corps ni sélecteur (l’entité cible elle-même est la ressource mise en signet)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Comment|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A note that replies to an annotation or another comment — a threaded discussion node. Every Comment has exactly one commentParent (the annotation or comment being replied to). The transitive hasReply reaches all descendants in the thread. A note without a parent is a plain Note, not a Comment."
+msgstr "Note qui répond à une annotation ou à un autre commentaire — un nœud de discussion en fil. Chaque Comment a exactement un commentParent (l’annotation ou le commentaire auquel il répond). La propriété transitive hasReply atteint tous les descendants du fil. Une note sans parent est une Note ordinaire, pas un Comment."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Highlight|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An annotation that marks an anchored span within a target and carries no body — a pure target+selector binding motivated by highlighting."
+msgstr "Annotation qui marque un segment ancré dans une cible et ne porte aucun corps — une pure liaison cible+sélecteur motivée par le surlignage."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Note|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A piece of content in a personal or collective knowledge graph — an annotation body, a Zettelkasten card, a comment, or a standalone thought. Grounded as an information object whose authorship is mediated by Participation / wasAttributedTo, whose temporal scope is carried by the four clocks, and whose standpoint is indexed by accordingTo. Reuses isAbout and hasTag / Tagging for topic and tagging; does not mint parallel properties."
+msgstr "Élément de contenu dans un graphe de connaissances personnel ou collectif — un corps d’annotation, une fiche Zettelkasten, un commentaire ou une pensée autonome. Fondée comme objet d’information dont la paternité passe par Participation / wasAttributedTo, dont la portée temporelle est portée par les quatre horloges et dont le point de vue est indexé par accordingTo. Réutilise isAbout et hasTag / Tagging pour le sujet et l’étiquetage ; ne crée pas de propriétés parallèles."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/annotationBody|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The note that serves as the body of an annotation — the content being attached. Functional per relator: one body per Annotation. Optional: a highlight or bookmark has no body."
+msgstr "Note qui sert de corps à une annotation — le contenu attaché. Fonctionnelle par relateur : un corps par Annotation. Facultative : un surlignage ou un signet n’a pas de corps."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/annotationMotivation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The motivation of an annotation — the purpose for which the body is attached to the target. Functional per relator: one motivation per Annotation. An open value vocabulary of individuals (Principle 9); no motivation is privileged as primary."
+msgstr "Motivation d’une annotation — la finalité pour laquelle le corps est attaché à la cible. Fonctionnelle par relateur : une motivation par Annotation. Vocabulaire de valeurs ouvert composé d’individus (Principe 9) ; aucune motivation n’est privilégiée comme principale."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/annotationTarget|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The entity that is annotated — the target of the annotation. Functional per relator: one target per Annotation."
+msgstr "Entité annotée — la cible de l’annotation. Fonctionnelle par relateur : une cible par Annotation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/annotationTargetSpan|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An optional anchored span within the annotation target — a text quote, position, or fragment selector. Non-functional: an annotation may reference multiple spans (e.g. several disjoint highlights in the same document). Reuses EvidenceSpan and its selector properties; no second selector model is minted."
+msgstr "Segment ancré facultatif dans la cible de l’annotation — un sélecteur de citation textuelle, de position ou de fragment. Non fonctionnelle : une annotation peut référencer plusieurs segments (par exemple plusieurs surlignages disjoints dans un même document). Réutilise EvidenceSpan et ses propriétés de sélecteur ; aucun second modèle de sélecteur n’est créé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/commentParent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The annotation or comment that this comment replies to. Every Comment has exactly one commentParent. The range is gmeow:Entity (encompassing Annotation and Comment) so that a comment may reply to any annotatable entity without identity clash."
+msgstr "Annotation ou commentaire auquel ce commentaire répond. Chaque Comment a exactement un commentParent. L’image est gmeow:Entity (qui englobe Annotation et Comment), de sorte qu’un commentaire peut répondre à toute entité annotable sans conflit d’identité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasDirectReply|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an annotation or comment to its immediate reply comment. Non-transitive inverse of commentParent. HasReply is the transitive superproperty that reaches the full reply tree."
+msgstr "Relie une annotation ou un commentaire au commentaire qui y répond immédiatement. Inverse non transitive de commentParent. HasReply est la superpropriété transitive qui atteint l’arbre complet des réponses."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasReply|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an annotation or comment to a reply comment. Transitive: the full reply tree is reachable. Superproperty of hasDirectReply. Intentionally kept free of OWL cardinality so that deep thread trees remain DL-regular (no cardinality explosion)."
+msgstr "Relie une annotation ou un commentaire à un commentaire de réponse. Transitive : l’arbre complet des réponses est atteignable. Superpropriété de hasDirectReply. Délibérément maintenue sans cardinalité OWL afin que les arbres de fils profonds restent DL-réguliers (pas d’explosion de cardinalité)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasWikilink|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A directed wikilink edge projected from mentions or relatedNote for Markdown / PKM round-trip. Not asserted in the canonical graph; materialized by the markdown projection (queries/projections/markdown.rq)."
+msgstr "Arête de lien wiki orientée, projetée depuis mentions ou relatedNote pour l’aller-retour Markdown / PKM. Non affirmée dans le graphe canonique ; matérialisée par la projection Markdown (queries/projections/markdown.rq)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mentionedIn|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The inverse of mentions: an entity is mentioned in a note — the backlink view. Materialized by projection or inference, never hand-maintained."
+msgstr "Inverse de mentions : une entité est mentionnée dans une note — la vue des rétroliens. Matérialisée par projection ou par inférence, jamais maintenue à la main."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mentions|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A note mentions another entity (typically another note or a resource) — the source of a directed backlink edge. Non-functional: a note may mention many entities. Kept cardinality-free for DL regularity; the inverse mentionedIn provides the backlink view."
+msgstr "Une note mentionne une autre entité (généralement une autre note ou une ressource) — la source d’une arête de rétrolien orientée. Non fonctionnelle : une note peut mentionner de nombreuses entités. Maintenue sans cardinalité pour la régularité DL ; l’inverse mentionedIn fournit la vue des rétroliens."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationAssessing|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The annotation assesses or evaluates the target."
+msgstr "L’annotation évalue ou apprécie la cible."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationBookmarking|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The annotation bookmarks the target for later retrieval."
+msgstr "L’annotation met la cible en signet en vue d’une consultation ultérieure."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationCommenting|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The annotation comments on the target."
+msgstr "L’annotation commente la cible."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationDescribing|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The annotation describes the target."
+msgstr "L’annotation décrit la cible."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationHighlighting|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The annotation highlights a span within the target."
+msgstr "L’annotation surligne un segment de la cible."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationLinking|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The annotation links the target to another resource."
+msgstr "L’annotation relie la cible à une autre ressource."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationModerating|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The annotation moderates or curates the target."
+msgstr "L’annotation modère ou organise la cible."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationQuestioning|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The annotation poses a question about the target."
+msgstr "L’annotation pose une question sur la cible."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationReplying|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The annotation replies to another annotation or comment."
+msgstr "L’annotation répond à une autre annotation ou à un commentaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/motivationTagging|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The annotation tags the target with a label or topic."
+msgstr "L’annotation étiquette la cible avec une étiquette ou un sujet."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/noteAuthor|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The agent who authored a note — the flat 80% shortcut. Non-functional: a note may have multiple co-authors. Promote to a reified gmeow:Participation or prov:wasAttributedTo when the authorship act itself must carry period, confidence, or standpoint (Principle 9)."
+msgstr "Agent qui a rédigé une note — le raccourci plat des 80 %. Non fonctionnelle : une note peut avoir plusieurs coautrices ou coauteurs. Promouvoir en gmeow:Participation réifiée ou en prov:wasAttributedTo lorsque l’acte de rédaction lui-même doit porter une période, une confiance ou un point de vue (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/noteContent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The textual or markdown content of a note. The flat 80% case; promote to a structured CreativeWork or a reified annotation when provenance, versioning, or multipart structure is needed."
+msgstr "Contenu textuel ou Markdown d’une note. Le cas plat des 80 % ; promouvoir en CreativeWork structurée ou en annotation réifiée lorsque la provenance, le versionnage ou une structure en plusieurs parties sont nécessaires."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/noteCreatedAt|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The creation timestamp of a note — a lightweight four-clock shortcut. The heavy case uses a reified gmeow:Participation or prov:wasAttributedTo with full temporal scope."
+msgstr "Horodatage de création d’une note — un raccourci léger des quatre horloges. Le cas complet utilise une gmeow:Participation réifiée ou prov:wasAttributedTo avec une portée temporelle complète."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/noteModifiedAt|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The last-modification timestamp of a note — a lightweight four-clock shortcut."
+msgstr "Horodatage de dernière modification d’une note — un raccourci léger des quatre horloges."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relatedNote|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An undirected associative link between two notes — the semantic sibling of relatedTag, applied to the note graph. Symmetric. Optional: the note graph stays flat-first."
+msgstr "Lien associatif non orienté entre deux notes — le pendant sémantique de relatedTag, appliqué au graphe de notes. Symétrique. Facultatif : le graphe de notes reste d’abord plat."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CommentParentSuppressionConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:Comment whose gmeow:commentParent is suppressed (gmeow:displayable false) should itself set gmeow:displayable false — suppressed from display, never deleted (Principle 10)."
+msgstr "Contrainte d’intégrité en monde clos : un gmeow:Comment dont le gmeow:commentParent est masqué (gmeow:displayable false) devrait lui-même définir gmeow:displayable false — masqué à l’affichage, jamais effacé (Principe 10)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NoteContentConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:Note carries gmeow:noteContent or at least one rdfs:label."
+msgstr "Contrainte d’intégrité en monde clos : une gmeow:Note porte gmeow:noteContent ou au moins une rdfs:label."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/notes|http://www.w3.org/2000/01/rdf-schema#comment"
+msgid "First-class annotation and personal-knowledge-management layer — notes, highlights, bookmarks, comments, and the bidirectional backlink graph (the RDF gap GMEOW fills). Reuses, never duplicates: EvidenceSpan/Selector for anchored targets (EvidenceSpan audit machinery), aboutness/Tagging for topics, accordingTo for standpoint (standpoint facility), displayable for suppression (P10). Grounded in gUFO; aligned to W3C Web Annotation, schema.org, ActivityStreams, and SIOC by reference (P5)."
+msgstr "Couche de premier ordre pour l’annotation et la gestion des connaissances personnelles — notes, surlignages, signets, commentaires et le graphe bidirectionnel de rétroliens (la lacune du RDF que GMEOW comble). Réutilise sans jamais dupliquer : EvidenceSpan/Selector pour les cibles ancrées (mécanisme d’audit EvidenceSpan), aboutness/Tagging pour les sujets, accordingTo pour le point de vue (dispositif de point de vue), displayable pour le masquage (P10). Fondé sur gUFO ; aligné par référence sur W3C Web Annotation, schema.org, ActivityStreams et SIOC (P5)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/purposeAsWritten|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to retain an unresolved source purpose on a Note."
+msgstr "À utiliser pour conserver sur une Note une finalité source non résolue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/purposeAsWritten|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid substituting the words for an established motivation or choosing a preferred purpose."
+msgstr "À éviter pour substituer les mots à une motivation établie ou pour choisir une finalité préférée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/purposeAsWritten|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Keep the original text and supplied language and direction; assert an established purpose or motivation separately when justified."
+msgstr "Conserver le texte original ainsi que la langue et la direction fournies ; affirmer séparément une finalité ou une motivation établie lorsque cela est justifié."
