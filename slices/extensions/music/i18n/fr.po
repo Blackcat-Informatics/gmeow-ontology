@@ -2852,3 +2852,2983 @@ msgstr "Appartenance contestée du raga Yaman"
 msgctxt "https://blackcatinformatics.ca/gmeow/fixtureRagaYamanContestedMembership|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A rival scholar's contested membership claim, retained and attributed to that scholar's standpoint beside the memberships the Kirana tradition itself holds. It takes no display flag from being contested; a reader's projection decides what is shown."
 msgstr "Revendication d’appartenance contestée d’un spécialiste rival, conservée et attribuée au point de vue de ce spécialiste, à côté des appartenances que la tradition Kirana elle-même tient. Elle ne reçoit aucun indicateur d’affichage du fait d’être contestée ; la projection d’un lecteur décide de ce qui est montré."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AnalysisProperty|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Analysis Property"
+msgstr "Propriété d’analyse"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ArticulationKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Articulation Kind"
+msgstr "Genre d’articulation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CollectionMemberRole|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Collection Member Role"
+msgstr "Rôle de membre de collection"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DegreeOfFreedom|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Degree of Freedom"
+msgstr "Degré de liberté"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DeterminationStatus|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Determination Status"
+msgstr "Statut de détermination"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DynamicsValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Dynamics Value"
+msgstr "Valeur de dynamique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FormFunction|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Form Function"
+msgstr "Fonction de forme"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GenerativeProcess|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Generative Process"
+msgstr "Processus génératif"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GenerativeProcessKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Generative Process Kind"
+msgstr "Genre de processus génératif"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GrooveProfile|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Groove Profile"
+msgstr "Profil de groove"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GrooveProfileKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Groove Profile Kind"
+msgstr "Genre de profil de groove"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HarmonicFunction|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Harmonic Function"
+msgstr "Fonction harmonique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/InstrumentConfiguration|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Instrument Configuration"
+msgstr "Configuration d’instrument"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/InstrumentModification|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Instrument Modification"
+msgstr "Modification d’instrument"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/InstrumentType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Instrument Type"
+msgstr "Type d’instrument"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MeterAssignment|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Meter Assignment"
+msgstr "Assignation de mesure"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MetricGroup|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Metric Group"
+msgstr "Groupe métrique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MetricModulation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Metric Modulation"
+msgstr "Modulation métrique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MetricStructure|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Metric Structure"
+msgstr "Structure métrique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MusicAnalysisClaim|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Music Analysis Claim"
+msgstr "Affirmation d’analyse musicale"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MusicalParameter|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Musical Parameter"
+msgstr "Paramètre musical"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MusicalSegment|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Musical Segment"
+msgstr "Segment musical"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MusicalTimeFrame|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Musical Time Frame"
+msgstr "Cadre de temps musical"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MusicalTimeSpan|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Musical Time Span"
+msgstr "Intervalle de temps musical"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NeoRiemannianOperation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Neo-Riemannian Operation"
+msgstr "Opération néo-riemannienne"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OrnamentProfile|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Ornament Profile"
+msgstr "Profil d’ornement"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OrnamentProfileKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Ornament Profile Kind"
+msgstr "Genre de profil d’ornement"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PerformanceDecision|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Performance Decision"
+msgstr "Décision d’interprétation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PerformanceParticipation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Performance Participation"
+msgstr "Participation à l’interprétation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PitchAnchor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Pitch Anchor"
+msgstr "Ancrage de hauteur"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PitchCollection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Pitch Collection"
+msgstr "Collection de hauteurs"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PitchCollectionKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Pitch Collection Kind"
+msgstr "Genre de collection de hauteurs"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PitchCollectionMembership|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Pitch Collection Membership"
+msgstr "Appartenance à une collection de hauteurs"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PitchExpression|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Pitch Expression"
+msgstr "Expression de hauteur"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PitchInterval|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Pitch Interval"
+msgstr "Intervalle de hauteur"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PitchSpelling|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Pitch Spelling"
+msgstr "Épellation de hauteur"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PitchSpellingSystem|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Pitch Spelling System"
+msgstr "Système d’épellation des hauteurs"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PitchTrajectory|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Pitch Trajectory"
+msgstr "Trajectoire de hauteur"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PitchTrajectoryControlPoint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Pitch Trajectory Control Point"
+msgstr "Point de contrôle de trajectoire de hauteur"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PitchTrajectoryInterpolationKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Pitch Trajectory Interpolation Kind"
+msgstr "Genre d’interpolation de trajectoire de hauteur"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PitchValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Pitch Value"
+msgstr "Valeur de hauteur"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PlayingTechnique|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Playing Technique"
+msgstr "Technique de jeu"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SchenkerLevel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Schenker Level"
+msgstr "Niveau schenkérien"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SegmentKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Segment Kind"
+msgstr "Genre de segment"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SegmentTransformation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Segment Transformation"
+msgstr "Transformation de segment"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SetClassLabel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Set Class Label"
+msgstr "Étiquette de classe d’ensemble"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Spectrum|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Spectrum"
+msgstr "Spectre"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TempoMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Tempo Map"
+msgstr "Carte de tempo"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TempoMapKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Tempo Map Kind"
+msgstr "Genre de carte de tempo"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TempoMapSegment|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Tempo Map Segment"
+msgstr "Segment de carte de tempo"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TimbreDescriptor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Timbre Descriptor"
+msgstr "Descripteur de timbre"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TimeMapping|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Time Mapping"
+msgstr "Correspondance temporelle"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TimeMappingKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Time Mapping Kind"
+msgstr "Genre de correspondance temporelle"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ToneEvent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Tone Event"
+msgstr "Événement sonore"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TransformationType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Transformation Type"
+msgstr "Type de transformation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TraversalConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Traversal Constraint"
+msgstr "Contrainte de parcours"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TuningSystem|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Tuning System"
+msgstr "Système d’accord"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TuningSystemKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Tuning System Kind"
+msgstr "Genre de système d’accord"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Voice|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Voice"
+msgstr "Voix"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/analysisFrame|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "analysis frame"
+msgstr "cadre d’analyse"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/analysisProperty|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "analysis property"
+msgstr "propriété d’analyse"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/analysisPropertyFormFunction|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "form function"
+msgstr "fonction formelle"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/analysisPropertyGroove|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "groove"
+msgstr "groove"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/analysisPropertyHarmonyLabel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "harmony label"
+msgstr "étiquette d’harmonie"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/analysisPropertyKey|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "key"
+msgstr "tonalité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/analysisPropertyMeter|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "meter"
+msgstr "métrique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/analysisPropertyMode|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mode"
+msgstr "mode"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/analysisPropertyMotifIdentity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "motif identity"
+msgstr "identité du motif"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/analysisPropertySchema|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "schema"
+msgstr "schéma"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/analysisPropertySegment|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "segment"
+msgstr "segment"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/analysisPropertyTuningIdentification|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tuning identification"
+msgstr "identification de l’accord"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/analysisResult|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "analysis result"
+msgstr "résultat d’analyse"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/analysisTarget|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "analysis target"
+msgstr "cible d’analyse"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/anchorDegree|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "anchor degree"
+msgstr "degré d’ancrage"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/anchorFrequency|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "anchor frequency"
+msgstr "fréquence d’ancrage"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/appliesToSegment|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "applies to segment"
+msgstr "s’applique au segment"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/appliesToTimeFrame|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "applies to time frame"
+msgstr "s’applique au cadre temporel"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/appliesToVoice|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "applies to voice"
+msgstr "s’applique à la voix"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/articulationAccent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "accent"
+msgstr "accent"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/articulationHarmonic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "harmonic"
+msgstr "harmonique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/articulationLegato|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "legato"
+msgstr "legato"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/articulationMarcato|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "marcato"
+msgstr "marcato"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/articulationPizzicato|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "pizzicato"
+msgstr "pizzicato"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/articulationStaccato|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "staccato"
+msgstr "staccato"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/articulationTenuto|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tenuto"
+msgstr "tenuto"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assignedMeter|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "assigned meter"
+msgstr "métrique assignée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assignmentSpan|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "assignment span"
+msgstr "étendue de l’assignation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisMusicAnalysis|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "music analysis axis"
+msgstr "axe d’analyse musicale"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/centsFromOrigin|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "cents from origin"
+msgstr "cents depuis l’origine"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/collectionKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "collection kind"
+msgstr "genre de collection"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/collectionMemberRoleAscentOnly|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ascent only"
+msgstr "seule la montée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/collectionMemberRoleDescentOnly|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "descent only"
+msgstr "seule la descente"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/collectionMemberRoleGhammaz|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ghammāz"
+msgstr "note ghammāz"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/collectionMemberRoleMember|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "member"
+msgstr "membre"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/collectionMemberRoleOrnamental|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ornamental"
+msgstr "ornemental"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/collectionMemberRoleSamvadi|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "samvādī"
+msgstr "note samvādī"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/collectionMemberRoleTonicFinalis|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tonic / finalis"
+msgstr "tonique / finalis"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/collectionMemberRoleVadi|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "vādī"
+msgstr "note vādī"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/collectionPartOrder|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "collection part order"
+msgstr "ordre de partie de la collection"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/configurationInstrumentType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "configuration instrument type"
+msgstr "type d’instrument de configuration"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/configurationInterval|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "configuration interval"
+msgstr "intervalle de configuration"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/configurationModification|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "configuration modification"
+msgstr "modification de configuration"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/configurationOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "configuration of"
+msgstr "configuration de"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/configurationTuningFrame|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "configuration tuning frame"
+msgstr "cadre d’accord de configuration"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/constraintAppliesTo|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "constraint applies to"
+msgstr "la contrainte s’applique à"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/constraintFunction|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "constraint function"
+msgstr "fonction de contrainte"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/constraintText|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "constraint text"
+msgstr "texte de contrainte"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/controlPointOfTrajectory|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "control point of trajectory"
+msgstr "point de contrôle de la trajectoire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/controlPointOrder|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "control point order"
+msgstr "ordre du point de contrôle"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/controlPointPitch|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "control point pitch"
+msgstr "hauteur du point de contrôle"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/controlPointTimeFrame|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "control point time frame"
+msgstr "cadre temporel du point de contrôle"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/controlPointTimePositionDenominator|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "control point time position denominator"
+msgstr "dénominateur de position temporelle du point de contrôle"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/controlPointTimePositionNumerator|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "control point time position numerator"
+msgstr "numérateur de position temporelle du point de contrôle"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/decisionConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "decision constraint"
+msgstr "contrainte de décision"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/decisionPerformance|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "decision performance"
+msgstr "interprétation de la décision"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/decisionSequence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "decision sequence"
+msgstr "séquence de décisions"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/degreeCount|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "degree count"
+msgstr "nombre de degrés"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/derivedFromSpectrum|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "derived from spectrum"
+msgstr "dérivé du spectre"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/determinationConstrained|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "constrained"
+msgstr "contraint"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/determinationDelegatedEnvironment|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "delegated to environment"
+msgstr "délégué à l’environnement"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/determinationDelegatedPerformer|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "delegated to performer"
+msgstr "délégué à l’interprète"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/determinationDelegatedProcess|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "delegated to process"
+msgstr "délégué au processus"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/determinationFixed|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fixed"
+msgstr "fixé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/determinationFree|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "free"
+msgstr "libre"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dividedIntervalDenominator|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "divided interval denominator"
+msgstr "numérateur de l’intervalle divisé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dividedIntervalNumerator|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "divided interval numerator"
+msgstr "dénominateur de l’intervalle divisé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/divisionCount|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "division count"
+msgstr "nombre de divisions"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dofConstraintFunction|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "degree-of-freedom constraint function"
+msgstr "contrainte de degré de liberté, fonction"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dofConstraintText|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "degree-of-freedom constraint text"
+msgstr "contrainte de degré de liberté, texte"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dofExpression|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "degree-of-freedom expression"
+msgstr "expression de degré de liberté"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dofFourThirtyThreeDuration|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "4′33″ duration constrained"
+msgstr "durée 4′33″ contrainte"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dofFourThirtyThreeInstrumentation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "4′33″ instrumentation free"
+msgstr "instrumentation 4′33″ libre"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dofFourThirtyThreeSoundContent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "4′33″ sound content delegated to environment"
+msgstr "contenu sonore 4′33″ délégué à l’environnement"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dofFourThirtyThreeTacet|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "4′33″ tacet fixed"
+msgstr "4′33″ tacet fixé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dofGraphicScoreDuration|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "graphic score duration delegated to performer"
+msgstr "durée de partition graphique déléguée à l’interprète"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dofGraphicScoreOrder|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "graphic score order delegated to performer"
+msgstr "ordre de partition graphique délégué à l’interprète"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dofGraphicScorePitch|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "graphic score pitch delegated to performer"
+msgstr "hauteur de partition graphique déléguée à l’interprète"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dofParameter|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "degree-of-freedom parameter"
+msgstr "paramètre de degré de liberté"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dofStatus|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "degree-of-freedom status"
+msgstr "statut de degré de liberté"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dofWork|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "degree-of-freedom work"
+msgstr "œuvre de degré de liberté"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dynamicsF|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "forte"
+msgstr "forte"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dynamicsFf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fortissimo"
+msgstr "fortissimo"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dynamicsFff|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fortississimo"
+msgstr "fortississimo"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dynamicsMf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mezzo-forte"
+msgstr "mezzo-forte (mf)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dynamicsMp|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mezzo-piano"
+msgstr "mezzo-piano (mp)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dynamicsP|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "piano"
+msgstr "piano"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dynamicsPp|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "pianissimo"
+msgstr "pianissimo"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dynamicsPpp|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "pianississimo"
+msgstr "pianississimo"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixture1959LesPaul|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "1959 Les Paul fixture"
+msgstr "fixture 1959 Les Paul"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixture1959LesPaulConfiguration|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "1959 Les Paul stage configuration"
+msgstr "configuration de scène 1959 Les Paul"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureAnalystA|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fixture analyst A"
+msgstr "fixture analyste A"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureDropDGuitarConfiguration|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "drop-D electric guitar configuration"
+msgstr "configuration de guitare électrique en drop D"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureFourThirtyThreeWork|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "4′33″"
+msgstr "4′33″"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureGraphicScoreExpression|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "graphic score expression"
+msgstr "expression de partition graphique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureGraphicScoreTranscription|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "graphic score CMN transcription"
+msgstr "transcription en notation musicale occidentale de partition graphique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureGraphicScoreVisual|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "graphic score visual manifestation"
+msgstr "manifestation visuelle de partition graphique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureGraphicScoreWork|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "graphic score work fixture"
+msgstr "fixture d’œuvre en partition graphique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureHumanListener|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "human listener fixture"
+msgstr "fixture d’auditeur humain"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureHumanTimbreObservation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "human timbre observation fixture"
+msgstr "fixture d’observation timbrale humaine"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureKiranaGharanaStandpoint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Kirana gharana standpoint fixture"
+msgstr "fixture de point de vue de la lignée Kirana"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureKiranaLearnerParticipation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Kirana transmission learner participation"
+msgstr "participation de l’apprenant à la transmission Kirana"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureKiranaTransmissionEvent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Kirana gharana transmission event fixture"
+msgstr "fixture d’événement de transmission de la lignée Kirana"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureKiranaTransmitterParticipation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Kirana transmission transmitter participation"
+msgstr "participation du transmetteur à la transmission Kirana"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureKlavierstuckConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Klavierstück XI traversal constraint"
+msgstr "contrainte de parcours de Klavierstück XI"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureKlavierstuckDecisionOne|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Klavierstück XI decision 1"
+msgstr "décision 1 de Klavierstück XI"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureKlavierstuckDecisionTwo|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Klavierstück XI decision 2"
+msgstr "décision 2 de Klavierstück XI"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureKlavierstuckFragmentA|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Klavierstück XI fragment A"
+msgstr "fragment A de Klavierstück XI"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureKlavierstuckFragmentB|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Klavierstück XI fragment B"
+msgstr "fragment B de Klavierstück XI"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureKlavierstuckFragmentC|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Klavierstück XI fragment C"
+msgstr "fragment C de Klavierstück XI"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureKlavierstuckFragmentD|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Klavierstück XI fragment D"
+msgstr "fragment D de Klavierstück XI"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureKlavierstuckPerformanceOne|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Klavierstück XI performance traversal 1"
+msgstr "parcours d’interprétation 1 de Klavierstück XI"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureKlavierstuckPerformanceTwo|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Klavierstück XI performance traversal 2"
+msgstr "parcours d’interprétation 2 de Klavierstück XI"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureKlavierstuckXIWork|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Klavierstück XI"
+msgstr "Klavierstück XI (pièce pour piano)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureMIRAgent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "MIR extractor fixture"
+msgstr "fixture d’extracteur MIR"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureMIRTimbreObservation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "MIR timbre observation fixture"
+msgstr "fixture d’observation timbrale MIR"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureMathRockWork|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fixture math-rock work"
+msgstr "fixture d’œuvre math-rock"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureOralRagaYamanWork|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Raga Yaman — oral tradition work fixture"
+msgstr "fixture d’œuvre de tradition orale, raga Yaman"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixturePreparedPianoConfiguration|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Cage prepared piano configuration"
+msgstr "configuration de piano préparé de Cage"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureRagaYamanImprovised1975|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Raga Yaman improvised expression, 1975"
+msgstr "expression improvisée du raga Yaman, 1975"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureRagaYamanKiranaMembership1960|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Raga Yaman 1960 Kirana gharana membership"
+msgstr "appartenance du raga Yaman à la lignée Kirana, 1960"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureRagaYamanKiranaMembership1975|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Raga Yaman 1975 Kirana gharana membership"
+msgstr "appartenance du raga Yaman à la lignée Kirana, 1975"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureRagaYamanKiranaMembership1980|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Raga Yaman 1980 Kirana gharana membership"
+msgstr "appartenance du raga Yaman à la lignée Kirana, 1980"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureRagaYamanKiranaSet|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Raga Yaman as performed in the Kirana gharana"
+msgstr "raga Yaman tel qu’interprété dans la lignée Kirana"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureRagaYamanOralExpression|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Raga Yaman oral expression"
+msgstr "expression orale du raga Yaman"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureRagaYamanPerformed1960|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Raga Yaman performed expression, 1960"
+msgstr "expression interprétée du raga Yaman, 1960"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureRagaYamanPerformed1980|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Raga Yaman performed expression, 1980"
+msgstr "expression interprétée du raga Yaman, 1980"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureReichPhasingExpression|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Reich-style phasing realization"
+msgstr "réalisation de déphasage de style Reich"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureReichPhasingProcess|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Reich-style phasing process"
+msgstr "processus de déphasage de style Reich"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureReichPhasingWork|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Reich-style phasing work"
+msgstr "œuvre de déphasage de style Reich"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureRivalScholarStandpoint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "rival scholar standpoint fixture"
+msgstr "fixture de point de vue d’un savant rival"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureRomanNumeralClaim|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fixture Roman-numeral dominant claim"
+msgstr "fixture de revendication de dominante en chiffrage romain"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureAnalystAI|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fixture AI chord-analysis agent"
+msgstr "fixture d’agent IA d’analyse d’accords"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureRomanNumeralGermanSixthClaim|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fixture Roman-numeral German-sixth claim (AI standpoint)"
+msgstr "fixture de revendication de sixte augmentée allemande en chiffrage romain (point de vue IA)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureSessionBassist|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fixture session bassist"
+msgstr "fixture de bassiste de session"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureSessionComposite|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fixture composite recording"
+msgstr "fixture d’enregistrement composite"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureSessionDrummer|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fixture session drummer"
+msgstr "fixture de batteur de session"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureSessionEvent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fixture recording session event"
+msgstr "fixture d’événement de session d’enregistrement"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureSessionExpression|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "session expression fixture"
+msgstr "fixture d’expression de session"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureSessionOverdubEvent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fixture overdub event"
+msgstr "fixture d’événement de surimpression"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureSessionOverdubRecording|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fixture overdub recording"
+msgstr "fixture d’enregistrement en surimpression"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureSessionTake1Event|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fixture take 1 event"
+msgstr "fixture d’événement de prise 1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureSessionTake1Recording|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fixture take 1 recording"
+msgstr "fixture d’enregistrement de prise 1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureSessionTake2Event|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fixture take 2 event"
+msgstr "fixture d’événement de prise 2"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureSessionTake2Recording|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fixture take 2 recording"
+msgstr "fixture d’enregistrement de prise 2"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureSessionTake3Event|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fixture take 3 event"
+msgstr "fixture d’événement de prise 3"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureSessionTake3Recording|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fixture take 3 recording"
+msgstr "fixture d’enregistrement de prise 3"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureSessionWork|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "session work fixture"
+msgstr "fixture d’œuvre de session"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureStructureGlissPointC4|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "glissando start C4"
+msgstr "début du glissando do4"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureStructureGlissPointG4|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "glissando end G4"
+msgstr "fin du glissando sol4"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureStructureGlissando|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fixture glissando trajectory"
+msgstr "fixture de trajectoire de glissando"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureStructureReaccentuation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "riff A transposed → riff A re-accented"
+msgstr "riff A transposé → riff A réaccentué"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureStructureRiffA|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "riff A"
+msgstr "phrase de riff A"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureStructureRiffAReaccented|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "riff A re-accented"
+msgstr "riff A réaccentué"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureStructureRiffATransposed|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "riff A transposed"
+msgstr "riff A transposé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureStructureToneEventC4|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fixture tone event C4"
+msgstr "fixture d’événement sonore do4"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureStructureTransposition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "riff A → riff A transposed"
+msgstr "riff A → riff A transposé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureStructureVoiceBass|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "bass voice"
+msgstr "voix de basse"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureStructureWork|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fixture structure work"
+msgstr "fixture d’œuvre de structure"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureTake3BassParticipation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fixture take 3 bass participation"
+msgstr "fixture de participation de basse, prise 3"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureTake3DrumParticipation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fixture take 3 drum participation"
+msgstr "fixture de participation de batterie, prise 3"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureTimbreToneEvent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fixture timbre tone event"
+msgstr "fixture d’événement sonore timbral"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureXenakisStochasticProcess|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Xenakis-style stochastic process"
+msgstr "processus stochastique de style Xenakis"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureYamanOrnamentProfile|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Raga Yaman ornament profile"
+msgstr "profil d’ornement du raga Yaman"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fixtureYamanVoice|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Raga Yaman demo voice"
+msgstr "voix de démonstration du raga Yaman"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fnParticipationToContribution|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "participation to contribution"
+msgstr "de la participation à la contribution"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/formFunctionAlap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ālāp"
+msgstr "ālāp (section d’ouverture)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/formFunctionBridge|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "bridge"
+msgstr "pont"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/formFunctionChorus|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "chorus"
+msgstr "refrain"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/formFunctionDevelopment|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "development"
+msgstr "développement"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/formFunctionDrop|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "drop"
+msgstr "drop"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/formFunctionExposition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "exposition"
+msgstr "exposition"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/formFunctionGat|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "gat"
+msgstr "gat"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/formFunctionIntro|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "intro"
+msgstr "introduction"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/formFunctionOutro|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "outro"
+msgstr "outro"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/formFunctionRecapitulation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "recapitulation"
+msgstr "réexposition"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/formFunctionRiff|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "riff"
+msgstr "riff"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/formFunctionVerse|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "verse"
+msgstr "couplet"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKindAnalytical|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "analytical"
+msgstr "analytique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealmMusicAnalysis|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "music analysis"
+msgstr "analyse musicale"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/generativeProcessKindAlgorithmic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "algorithmic"
+msgstr "algorithmique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/generativeProcessKindPhasing|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "phasing"
+msgstr "déphasage"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/generativeProcessKindRuleBased|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "rule-based"
+msgstr "fondé sur des règles"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/generativeProcessKindStochastic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stochastic"
+msgstr "stochastique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/generativeProcessKindVerbalScore|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "verbal score"
+msgstr "partition verbale"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genreBlues|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "blues"
+msgstr "blues"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genreClassical|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "classical"
+msgstr "classique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genreDisco|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "disco"
+msgstr "disco"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genreElectronic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "electronic"
+msgstr "électronique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genreFunk|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "funk"
+msgstr "funk"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genreFusion|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fusion"
+msgstr "fusion"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genreHipHop|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "hip hop"
+msgstr "hip-hop"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genreJazz|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "jazz"
+msgstr "jazz"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genreMathRock|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "math rock"
+msgstr "math-rock"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genrePostRock|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "post-rock"
+msgstr "post-rock (genre)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genreProgressiveRock|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "progressive rock"
+msgstr "rock progressif"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genreRock|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "rock"
+msgstr "rock"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genreSoul|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "soul"
+msgstr "soul"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/grooveGridUnit|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "groove grid unit"
+msgstr "unité de grille de groove"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/grooveKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "groove kind"
+msgstr "genre de groove"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/grooveProfileData|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "groove profile data"
+msgstr "données de profil de groove"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/grooveProfileKindMeasured|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "measured groove"
+msgstr "groove mesuré"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/grooveProfileKindPositionOffsets|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "position offsets"
+msgstr "décalages de position"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/grooveProfileKindSwingRatio|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "swing ratio"
+msgstr "rapport de swing"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/grooveProfileSwing|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "swing groove profile"
+msgstr "profil de groove swing"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/groupAccentWeight|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "group accent weight"
+msgstr "poids d’accent de groupe"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/groupLengthDenominator|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "group length denominator"
+msgstr "dénominateur de longueur de groupe"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/groupLengthNumerator|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "group length numerator"
+msgstr "numérateur de longueur de groupe"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/harmonicFunctionDominant|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dominant"
+msgstr "dominante"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/harmonicFunctionGermanSixth|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "German sixth"
+msgstr "sixte allemande"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/harmonicFunctionLeadingTone|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "leading-tone"
+msgstr "sensible"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/harmonicFunctionMediant|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mediant"
+msgstr "médiante"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/harmonicFunctionSubdominant|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "subdominant"
+msgstr "sous-dominante"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/harmonicFunctionSubmediant|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "submediant"
+msgstr "sus-dominante"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/harmonicFunctionSupertonic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "supertonic"
+msgstr "sus-tonique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/harmonicFunctionTonic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tonic"
+msgstr "tonique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasMetricGroup|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has metric group"
+msgstr "a un groupe métrique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasMusicalTimeFrame|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has musical time frame"
+msgstr "a un cadre de temps musical"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasTempoMapSegment|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has tempo map segment"
+msgstr "a un segment de carte de tempo"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasTuningFrame|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has tuning frame"
+msgstr "a un cadre d’accord"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasVoice|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has voice"
+msgstr "a une voix"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hsNumber|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Hornbostel–Sachs number"
+msgstr "numéro Hornbostel–Sachs"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/instrumentModificationCapo|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "capo"
+msgstr "capodastre"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/instrumentModificationElectrified|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "electrified"
+msgstr "électrifié"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/instrumentModificationExtendedRange|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "extended range"
+msgstr "tessiture étendue"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/instrumentModificationMute|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mute"
+msgstr "sourdine"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/instrumentModificationPrepared|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "prepared"
+msgstr "préparé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/instrumentModificationScordatura|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "scordatura"
+msgstr "scordatura"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/instrumentTypeAdaptedGuitar|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "adapted guitar"
+msgstr "guitare adaptée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/instrumentTypeDoubleBass|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "double bass"
+msgstr "contrebasse"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/instrumentTypeDrumKit|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "drum kit"
+msgstr "batterie"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/instrumentTypeElectricGuitar|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "electric guitar"
+msgstr "guitare électrique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/instrumentTypeGamelan|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "gamelan"
+msgstr "gamelan"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/instrumentTypeModularSynth|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "modular synthesizer"
+msgstr "synthétiseur modulaire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/instrumentTypePiano|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "piano"
+msgstr "piano"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/instrumentTypeSitar|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sitar"
+msgstr "sitar"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/instrumentTypeTabla|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tabla"
+msgstr "tabla"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/instrumentTypeTurntables|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "turntables"
+msgstr "platines"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/instrumentTypeViolin|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "violin"
+msgstr "violon"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/instrumentTypeVoice|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "voice"
+msgstr "voix"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/interpolationExponential|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "exponential"
+msgstr "exponentielle"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/interpolationKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "interpolation kind"
+msgstr "genre d’interpolation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/interpolationLinearCents|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "linear cents"
+msgstr "cents linéaires"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/interpolationStochasticByReference|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stochastic by reference"
+msgstr "stochastique par référence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/lossDropsDynamics|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "loss: drops dynamics"
+msgstr "perte : abandonne les dynamiques"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/lossDropsInstrumentation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "loss: drops instrumentation"
+msgstr "perte : abandonne l’instrumentation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/lossDropsMicrotiming|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "loss: drops microtiming"
+msgstr "perte : abandonne le microtiming"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/lossDropsPerformerCount|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "loss: drops performer count"
+msgstr "perte : abandonne le nombre d’interprètes"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/lossDropsSpatialSoundContext|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "loss: drops spatial/sound context"
+msgstr "perte : abandonne le contexte spatial/sonore"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/lossDropsSpectralDerivation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "loss: drops spectral derivation"
+msgstr "perte : abandonne la dérivation spectrale"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/lossDropsTacet|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "loss: drops tacet"
+msgstr "perte : abandonne le tacet"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/lossDropsTimbre|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "loss: drops timbre"
+msgstr "perte : abandonne le timbre"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/lossDropsTraversalConstraints|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "loss: drops traversal constraints"
+msgstr "perte : abandonne les contraintes de parcours"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/lossDropsTuningFrame|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "loss: drops tuning frame"
+msgstr "perte : abandonne le cadre d’accord"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/lossQuantizesPitchTo12Edo|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "loss: quantizes pitch to 12-EDO"
+msgstr "perte : quantifie la hauteur en 12-EDO"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/lossQuantizesTimeToRationalGrid|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "loss: quantizes time to a rational grid"
+msgstr "perte : quantifie le temps sur une grille rationnelle"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/lossSymbolizesContinuousTrajectory|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "loss: symbolizes continuous trajectory"
+msgstr "perte : symbolise une trajectoire continue"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mapRatioDenominator|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "map ratio denominator"
+msgstr "dénominateur du rapport de correspondance"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mapRatioNumerator|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "map ratio numerator"
+msgstr "numérateur du rapport de correspondance"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mapsFrame|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "maps frame"
+msgstr "cadre source de correspondance"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mapsFromSpan|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "maps from span"
+msgstr "intervalle source de correspondance"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mapsToFrame|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "maps to frame"
+msgstr "cadre cible de correspondance"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mapsToSpan|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "maps to span"
+msgstr "intervalle cible de correspondance"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mayFollow|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "may follow"
+msgstr "peut suivre"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipCollection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "membership collection"
+msgstr "collection d’appartenance"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipContext|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "membership context"
+msgstr "contexte d’appartenance"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipDegreeIndex|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "membership degree index"
+msgstr "indice de degré d’appartenance"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipMessiaenASharp|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Messiaen ASharp membership"
+msgstr "appartenance Messiaen A♯"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipMessiaenC|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Messiaen C membership"
+msgstr "appartenance Messiaen C"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipMessiaenD|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Messiaen D membership"
+msgstr "appartenance Messiaen D"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipMessiaenE|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Messiaen E membership"
+msgstr "appartenance Messiaen E"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipMessiaenFSharp|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Messiaen FSharp membership"
+msgstr "appartenance Messiaen F♯"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipMessiaenGSharp|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Messiaen GSharp membership"
+msgstr "appartenance Messiaen G♯"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipPCSet0|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "PCSet 0 membership"
+msgstr "appartenance PCSet 0"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipPCSet2|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "PCSet 2 membership"
+msgstr "appartenance PCSet 2"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipPCSet7|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "PCSet 7 membership"
+msgstr "appartenance PCSet 7"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipPitch|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "membership pitch"
+msgstr "hauteur d’appartenance"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipRastA|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Rast A membership"
+msgstr "appartenance Rast A"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipRastBHalfFlat|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Rast BHalf Flat membership"
+msgstr "appartenance Rast B demi-bémol"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipRastC|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Rast C membership"
+msgstr "appartenance Rast C"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipRastD|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Rast D membership"
+msgstr "appartenance Rast D"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipRastEHalfFlat|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Rast EHalf Flat membership"
+msgstr "appartenance Rast E demi-bémol"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipRastF|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Rast F membership"
+msgstr "appartenance Rast F"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipRastG|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Rast G membership"
+msgstr "appartenance Rast G"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipRastHighC|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Rast High C membership"
+msgstr "appartenance Rast C aigu"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipRastJinsCD|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Rast Jins CD membership"
+msgstr "appartenance Rast Jins C-D"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipRastJinsCEHalfFlat|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Rast Jins CEHalf Flat membership"
+msgstr "appartenance Rast Jins C-E demi-bémol"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipRastJinsCF|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Rast Jins CF membership"
+msgstr "appartenance Rast Jins C-F"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipRastJinsCTonic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Rast Jins CTonic membership"
+msgstr "appartenance Rast Jins C tonique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipRastThirdArabic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Rast third per Arabic theory"
+msgstr "appartenance de la tierce du Rast selon la théorie arabe"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipRastThirdTurkish|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Rast third per Turkish theory"
+msgstr "appartenance de la tierce du Rast selon la théorie turque"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipRole|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "membership role"
+msgstr "rôle d’appartenance"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipShruti00|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 0 membership"
+msgstr "appartenance au degré 0 des 22 śrutis"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipShruti01|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 1 membership"
+msgstr "appartenance au degré 1 des 22 śrutis"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipShruti02|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 2 membership"
+msgstr "appartenance au degré 2 des 22 śrutis"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipShruti03|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 3 membership"
+msgstr "appartenance au degré 3 des 22 śrutis"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipShruti04|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 4 membership"
+msgstr "appartenance au degré 4 des 22 śrutis"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipShruti05|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 5 membership"
+msgstr "appartenance au degré 5 des 22 śrutis"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipShruti06|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 6 membership"
+msgstr "appartenance au degré 6 des 22 śrutis"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipShruti07|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 7 membership"
+msgstr "appartenance au degré 7 des 22 śrutis"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipShruti08|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 8 membership"
+msgstr "appartenance au degré 8 des 22 śrutis"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipShruti09|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 9 membership"
+msgstr "appartenance au degré 9 des 22 śrutis"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipShruti10|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 10 membership"
+msgstr "appartenance au degré 10 des 22 śrutis"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipShruti11|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 11 membership"
+msgstr "appartenance au degré 11 des 22 śrutis"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipShruti12|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 12 membership"
+msgstr "appartenance au degré 12 des 22 śrutis"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipShruti13|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 13 membership"
+msgstr "appartenance au degré 13 des 22 śrutis"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipShruti14|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 14 membership"
+msgstr "appartenance au degré 14 des 22 śrutis"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipShruti15|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 15 membership"
+msgstr "appartenance au degré 15 des 22 śrutis"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipShruti16|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 16 membership"
+msgstr "appartenance au degré 16 des 22 śrutis"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipShruti17|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 17 membership"
+msgstr "appartenance au degré 17 des 22 śrutis"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipShruti18|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 18 membership"
+msgstr "appartenance au degré 18 des 22 śrutis"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipShruti19|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 19 membership"
+msgstr "appartenance au degré 19 des 22 śrutis"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipShruti20|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 20 membership"
+msgstr "appartenance au degré 20 des 22 śrutis"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipShruti21|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 21 membership"
+msgstr "appartenance au degré 21 des 22 śrutis"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipWustaJinsGA|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Wusta Jins GA membership"
+msgstr "appartenance Wusta Jins G-A"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipWustaJinsGBHalfFlat|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Wusta Jins GBHalf Flat membership"
+msgstr "appartenance Wusta Jins G-B demi-bémol"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipWustaJinsGC|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Wusta Jins GC membership"
+msgstr "appartenance Wusta Jins G-C"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipWustaJinsGTonic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Wusta Jins GTonic membership"
+msgstr "appartenance Wusta Jins G tonique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipYamanA|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Yaman A membership"
+msgstr "appartenance Yaman A"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipYamanB|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Yaman B membership"
+msgstr "appartenance Yaman B"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipYamanC|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Yaman C membership"
+msgstr "appartenance Yaman C"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipYamanD|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Yaman D membership"
+msgstr "appartenance Yaman D"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipYamanE|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Yaman E membership"
+msgstr "appartenance Yaman E"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipYamanFSharp|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Yaman FSharp membership"
+msgstr "appartenance Yaman F♯"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/membershipYamanG|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Yaman G membership"
+msgstr "appartenance Yaman G"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/meterAssignment44|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "4/4 meter assignment"
+msgstr "assignation de mesure 4/4"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/meterAssignment58|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "5/8 meter assignment"
+msgstr "assignation de mesure 5/8"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/meterAssignment78|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "7/8 meter assignment"
+msgstr "assignation de mesure 7/8"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/meterAssignmentDrums44|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "drums 4/4 polymeter assignment"
+msgstr "assignation polymétrique 4/4 de la batterie"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/meterAssignmentGuitar78|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "guitar 7/8 polymeter assignment"
+msgstr "assignation polymétrique 7/8 de la guitare"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/meterCarrier|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "meter carrier"
+msgstr "porteur de mesure"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/metricGroup44|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "4/4 group"
+msgstr "groupe 4/4"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/metricGroup58|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "5/8 group"
+msgstr "groupe 5/8"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/metricGroup78Three|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "7/8 3/8 group"
+msgstr "groupe 3/8 du 7/8"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/metricGroup78Two1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "7/8 first 2/8 group"
+msgstr "premier groupe 2/8 du 7/8"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/metricGroup78Two2|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "7/8 second 2/8 group"
+msgstr "second groupe 2/8 du 7/8"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/metricGroupOrder|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "metric group order"
+msgstr "ordre de groupe métrique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/metricLogarithmic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "logarithmic (cents)"
+msgstr "logarithmique (cents)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/metricModulationCarter|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Carter metric modulation"
+msgstr "modulation métrique de Carter"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/metricStructure44|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "4/4 metric structure"
+msgstr "structure métrique 4/4"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/metricStructure58|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "5/8 metric structure"
+msgstr "structure métrique 5/8"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/metricStructure78|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "7/8 metric structure (2+2+3)"
+msgstr "structure métrique 7/8 (2+2+3)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/metricStructureOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "metric structure of"
+msgstr "structure métrique de"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modulationFromFrame|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "modulation from frame"
+msgstr "cadre de départ de la modulation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modulationToFrame|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "modulation to frame"
+msgstr "cadre d’arrivée de la modulation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/musicalParameterDuration|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "duration"
+msgstr "durée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/musicalParameterDynamics|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dynamics"
+msgstr "dynamique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/musicalParameterInstrumentation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "instrumentation"
+msgstr "instrumentation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/musicalParameterLocation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "location"
+msgstr "localisation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/musicalParameterOrder|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "order"
+msgstr "ordre"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/musicalParameterPerformerCount|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "performer count"
+msgstr "nombre d’interprètes"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/musicalParameterPitch|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "pitch"
+msgstr "hauteur"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/musicalParameterSoundContent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sound content"
+msgstr "contenu sonore"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/musicalParameterTacet|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tacet"
+msgstr "tacet"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/musicalParameterTempo|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tempo"
+msgstr "tempo"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/musicalParameterTimbre|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "timbre"
+msgstr "timbre"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/musicalTimeFrameCommon|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "common musical time frame"
+msgstr "cadre de temps musical commun"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/musicalTimeFrameVoiceDrums|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "drums voice musical time frame"
+msgstr "cadre de temps musical de la voix de batterie"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/musicalTimeFrameVoiceGuitar|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "guitar voice musical time frame"
+msgstr "cadre de temps musical de la voix de guitare"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/musicalTimeSpanBarOne|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "bar one span"
+msgstr "intervalle de la mesure un"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/musicalTimeSpanBarThree|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "bar three span"
+msgstr "intervalle de la mesure trois"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/musicalTimeSpanBarTwo|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "bar two span"
+msgstr "intervalle de la mesure deux"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/musicalTimeSpanWholeSection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "whole section span"
+msgstr "intervalle de la section entière"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/neoRiemannianL|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "leading-tone exchange (L)"
+msgstr "échange de sensible (L)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/neoRiemannianN|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Nebenverwandt (N)"
+msgstr "transformation Nebenverwandt (N)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/neoRiemannianP|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "parallel (P)"
+msgstr "parallèle (P)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/neoRiemannianR|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "relative (R)"
+msgstr "tonalité relative (R)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/neoRiemannianS|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "slide (S)"
+msgstr "glissement (S)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationABC|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ABC notation"
+msgstr "notation ABC"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationByzantineNeume|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Byzantine neumatic notation"
+msgstr "notation neumatique byzantine"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationCMNStaff|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Common Music Notation (staff)"
+msgstr "Notation musicale occidentale (portée)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationGraphic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Graphic notation"
+msgstr "Notation graphique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationHEJI|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Helmholtz-Ellis JI Pitch Notation"
+msgstr "Notation de hauteur Helmholtz-Ellis en intonation juste"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationJianpu|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Jianpu"
+msgstr "Jianpu"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationJohnstonJI|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Ben Johnston just-intonation notation"
+msgstr "notation en intonation juste de Ben Johnston"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationKern|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Humdrum **kern"
+msgstr "format Humdrum **kern"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationKlavarskribo|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Klavarskribo"
+msgstr "notation Klavarskribo"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationLilyPond|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "LilyPond"
+msgstr "LilyPond"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationMEI|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "MEI"
+msgstr "MEI"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationMIDI|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "MIDI"
+msgstr "MIDI"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationMensural|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Mensural notation"
+msgstr "Notation mensurale"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationMusicXML|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "MusicXML"
+msgstr "MusicXML"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationSCL|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Scala .scl"
+msgstr "format Scala .scl"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationSagittal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Sagittal notation"
+msgstr "notation Sagittal"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationSargam|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Sargam"
+msgstr "Sargam"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/notationTablature|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Tablature"
+msgstr "Tablature"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ornamentDescription|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ornament description"
+msgstr "description de l’ornement"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ornamentProfileKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ornament profile kind"
+msgstr "genre de profil d’ornement"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ornamentProfileKindBaroqueAgrement|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "baroque agrément"
+msgstr "agrément baroque"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ornamentProfileKindGamaka|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "gamaka"
+msgstr "gamaka"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ornamentProfileKindGraceNote|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "grace note"
+msgstr "note d’agrément"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ornamentProfileKindJazzTurn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "jazz turn"
+msgstr "doublé de jazz"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ornamentProfileKindMordent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mordent"
+msgstr "mordant"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ornamentReferenceFrame|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ornament reference frame"
+msgstr "référentiel de l’ornement"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/participationConfiguration|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "participation configuration"
+msgstr "configuration de participation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/participationInstrument|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "participation instrument"
+msgstr "instrument de participation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/participationInstrumentItem|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "participation instrument item"
+msgstr "exemplaire d’instrument de participation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/participationPart|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "participation part"
+msgstr "partie de participation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/participationTechnique|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "participation technique"
+msgstr "technique de participation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/performanceOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "performance of"
+msgstr "interprétation de"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchAnchorA415|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "A415 Baroque anchor"
+msgstr "ancrage baroque A415"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchAnchorA440|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "A440 anchor"
+msgstr "ancrage A440"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchAnchorOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "pitch anchor of"
+msgstr "ancrage de hauteur de"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchCollectionExample|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "example pitch collection"
+msgstr "collection de hauteurs exemple"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchCollectionKindJins|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "jins"
+msgstr "jins"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchCollectionKindMaqam|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "maqam"
+msgstr "maqam"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchCollectionKindMode|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mode"
+msgstr "mode"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchCollectionKindModeOfLimitedTransposition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mode of limited transposition"
+msgstr "mode à transpositions limitées"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchCollectionKindPCSet|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "pitch-class set"
+msgstr "ensemble de classes de hauteurs"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchCollectionKindPathet|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "pathet"
+msgstr "pathet"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchCollectionKindRaga|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "raga"
+msgstr "raga"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchCollectionKindRowSeries|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "row or series"
+msgstr "série ou rangée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchCollectionKindScale|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "scale"
+msgstr "gamme"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchCollectionKindSpectrumCollection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "spectrum collection"
+msgstr "collection de spectre"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchCollectionKindThaat|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "thaat"
+msgstr "thaat"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchCollectionMessiaenMode1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Messiaen mode of limited transposition 1"
+msgstr "mode de Messiaen à transpositions limitées 1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchCollectionPCSet027|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "pitch-class set [0,2,7]"
+msgstr "ensemble de classes de hauteurs [0,2,7]"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchCollectionRastJinsC|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Rast jins on C"
+msgstr "jins Rast sur do"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchCollectionRastJinsHighC|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Rast jins on high C"
+msgstr "jins Rast sur do aigu"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchCollectionRastMaqam|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Rast maqam on C"
+msgstr "maqam Rast sur do"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchCollectionShruti22|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti gamut"
+msgstr "échelle de 22 śrutis"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchCollectionWustaJinsG|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Wusta jins on G"
+msgstr "jins Wusta sur sol"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchCollectionYamanRaga|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Raga Yaman"
+msgstr "Yaman (raga)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchDegree|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "pitch degree"
+msgstr "degré de hauteur"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchIntervalMajorSecondDown|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "major second down"
+msgstr "seconde majeure descendante"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchIntervalPerfectFifth|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "perfect fifth"
+msgstr "quinte juste"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchIntervalSeptimalComma|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "septimal comma"
+msgstr "comma septimal"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchIntervalSyntonicComma|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "syntonic comma"
+msgstr "comma syntonique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchSpellingCSharp4CMN|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "C♯4 in CMN"
+msgstr "do♯4 en notation musicale occidentale"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchSpellingDFlat4CMN|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "D♭4 in CMN"
+msgstr "ré♭4 en notation musicale occidentale"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchSpellingGaSargam|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Ga in sargam"
+msgstr "Ga en sargam"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchSpellingPlus7Johnston|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "+7 in Johnston accidentals"
+msgstr "+7 dans les altérations de Johnston"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchSpellingSystemCMN|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Common Music Notation staff"
+msgstr "portée de notation musicale occidentale"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchSpellingSystemFixedDo|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fixed-do solfège"
+msgstr "solfège en do fixe"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchSpellingSystemHelmholtz|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Helmholtz pitch notation"
+msgstr "notation de hauteur de Helmholtz"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchSpellingSystemJohnston|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Ben Johnston accidentals"
+msgstr "altérations de Ben Johnston"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchSpellingSystemMovableDo|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "movable-do solfège"
+msgstr "solfège en do mobile"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchSpellingSystemSargam|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sargam"
+msgstr "sargam"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValue12EDOA4|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "12-EDO A4"
+msgstr "12-EDO la4"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValue12EDOASharp4|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "12-EDO A♯4 / B♭4"
+msgstr "12-EDO la♯4 / si♭4"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValue12EDOB4|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "12-EDO B4"
+msgstr "12-EDO si4"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValue12EDOC5|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "12-EDO C5"
+msgstr "12-EDO do5"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValue12EDOCSharp4|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "12-EDO C♯4 / D♭4"
+msgstr "12-EDO do♯4 / ré♭4"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValue12EDOD4|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "12-EDO D4"
+msgstr "12-EDO ré4"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValue12EDOE4|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "12-EDO E4"
+msgstr "12-EDO mi4"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValue12EDOF4|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "12-EDO F4"
+msgstr "12-EDO fa4"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValue12EDOFSharp4|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "12-EDO F♯4"
+msgstr "12-EDO fa♯4"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValue12EDOFifth|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "12-EDO fifth (G)"
+msgstr "quinte 12-EDO (sol)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValue12EDOGSharp4|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "12-EDO G♯4 / A♭4"
+msgstr "12-EDO sol♯4 / la♭4"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValue12EDOOrigin|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "12-EDO origin (C)"
+msgstr "origine 12-EDO (do)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValue24EDOA4|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "24-EDO A4"
+msgstr "24-EDO la4"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValue24EDOBHalfFlat4|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "24-EDO B half-flat 4"
+msgstr "24-EDO si demi-bémol 4"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValue24EDOC4|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "24-EDO C4"
+msgstr "24-EDO do4"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValue24EDOC5|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "24-EDO C5"
+msgstr "24-EDO do5"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValue24EDOD4|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "24-EDO D4"
+msgstr "24-EDO ré4"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValue24EDOE4|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "24-EDO E4"
+msgstr "24-EDO mi4"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValue24EDOEHalfFlat4|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "24-EDO E half-flat 4"
+msgstr "24-EDO mi demi-bémol 4"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValue24EDOF4|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "24-EDO F4"
+msgstr "24-EDO fa4"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValue24EDOG4|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "24-EDO G4"
+msgstr "24-EDO sol4"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValueC4Fixture|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "C4 fixture pitch value"
+msgstr "valeur de hauteur de fixture do4"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValueG4Fixture|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "G4 fixture pitch value"
+msgstr "valeur de hauteur de fixture sol4"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValueJI7Over4|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "just-intonation 7/4"
+msgstr "intonation juste 7/4"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValueShruti00|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 0 (1/1)"
+msgstr "degré 0 des 22 śrutis (1/1)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValueShruti01|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 1 (256/243)"
+msgstr "degré 1 des 22 śrutis (256/243)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValueShruti02|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 2 (16/15)"
+msgstr "degré 2 des 22 śrutis (16/15)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValueShruti03|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 3 (10/9)"
+msgstr "degré 3 des 22 śrutis (10/9)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValueShruti04|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 4 (9/8)"
+msgstr "degré 4 des 22 śrutis (9/8)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValueShruti05|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 5 (32/27)"
+msgstr "degré 5 des 22 śrutis (32/27)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValueShruti06|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 6 (6/5)"
+msgstr "degré 6 des 22 śrutis (6/5)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValueShruti07|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 7 (5/4)"
+msgstr "degré 7 des 22 śrutis (5/4)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValueShruti08|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 8 (81/64)"
+msgstr "degré 8 des 22 śrutis (81/64)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValueShruti09|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 9 (4/3)"
+msgstr "degré 9 des 22 śrutis (4/3)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValueShruti10|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 10 (27/20)"
+msgstr "degré 10 des 22 śrutis (27/20)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValueShruti11|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 11 (45/32)"
+msgstr "degré 11 des 22 śrutis (45/32)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValueShruti12|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 12 (729/512)"
+msgstr "degré 12 des 22 śrutis (729/512)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValueShruti13|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 13 (3/2)"
+msgstr "degré 13 des 22 śrutis (3/2)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValueShruti14|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 14 (128/81)"
+msgstr "degré 14 des 22 śrutis (128/81)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValueShruti15|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 15 (8/5)"
+msgstr "degré 15 des 22 śrutis (8/5)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValueShruti16|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 16 (5/3)"
+msgstr "degré 16 des 22 śrutis (5/3)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValueShruti17|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 17 (27/16)"
+msgstr "degré 17 des 22 śrutis (27/16)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValueShruti18|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 18 (16/9)"
+msgstr "degré 18 des 22 śrutis (16/9)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValueShruti19|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 19 (9/5)"
+msgstr "degré 19 des 22 śrutis (9/5)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValueShruti20|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 20 (15/8)"
+msgstr "degré 20 des 22 śrutis (15/8)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitchValueShruti21|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti degree 21 (243/128)"
+msgstr "degré 21 des 22 śrutis (243/128)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pivotSourceValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "pivot source value"
+msgstr "valeur source du pivot"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pivotTargetValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "pivot target value"
+msgstr "valeur cible du pivot"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/playingTechniqueArco|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "arco"
+msgstr "arco"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/playingTechniqueBentNote|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "bent note"
+msgstr "note infléchie"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/playingTechniqueColLegno|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "col legno"
+msgstr "col legno (avec le bois)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/playingTechniqueGrowl|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "growl"
+msgstr "growl"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/playingTechniqueHarmonics|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "harmonics"
+msgstr "harmoniques"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/playingTechniqueKonnakol|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "konnakol"
+msgstr "konnakol"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/playingTechniqueMultiphonics|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "multiphonics"
+msgstr "multiphoniques"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/playingTechniquePizzicato|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "pizzicato"
+msgstr "pizzicato"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/playingTechniquePreparedPiano|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "prepared piano"
+msgstr "piano préparé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/playingTechniqueSlap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "slap"
+msgstr "slap"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/playingTechniqueTapping|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tapping"
+msgstr "tapping"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/polymeterPattern|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "polymeter pattern"
+msgstr "motif polymétrique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/primeLimit|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "prime limit"
+msgstr "limite de nombres premiers"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processFunction|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "process function"
+msgstr "fonction de processus"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "process kind"
+msgstr "genre de processus"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processParameter|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "process parameter"
+msgstr "paramètre de processus"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/processRuleText|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "process rule text"
+msgstr "texte de règle de processus"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/profileABC|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ABC notation projection profile"
+msgstr "profil de projection de la notation ABC"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/profileByzantineNeume|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Byzantine neume projection profile"
+msgstr "profil de projection des neumes byzantins"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/profileCMNStaff|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Common Music Notation staff projection profile"
+msgstr "profil de projection de la portée de notation musicale occidentale"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/profileGraphic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Graphic notation projection profile"
+msgstr "profil de projection de la notation graphique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/profileHEJI|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "HEJI projection profile"
+msgstr "profil de projection HEJI"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/profileJianpu|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Jianpu projection profile"
+msgstr "profil de projection Jianpu"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/profileJohnstonJI|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Johnston JI notation projection profile"
+msgstr "profil de projection de la notation JI de Johnston"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/profileKern|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Humdrum **kern projection profile"
+msgstr "profil de projection Humdrum **kern"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/profileKlavarskribo|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Klavarskribo projection profile"
+msgstr "profil de projection Klavarskribo"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/profileLilyPond|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "LilyPond projection profile"
+msgstr "profil de projection LilyPond"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/profileMEI|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "MEI projection profile"
+msgstr "profil de projection MEI"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/profileMIDI|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "MIDI projection profile"
+msgstr "profil de projection MIDI"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/profileMensural|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Mensural notation projection profile"
+msgstr "profil de projection de la notation mensurale"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/profileMusicXML|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "MusicXML projection profile"
+msgstr "profil de projection MusicXML"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/profileSCL|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Scala .scl projection profile"
+msgstr "profil de projection Scala .scl"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/profileSagittal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Sagittal notation projection profile"
+msgstr "profil de projection de la notation Sagittal"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/profileSargam|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Sargam projection profile"
+msgstr "profil de projection Sargam"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/profileTablature|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Tablature projection profile"
+msgstr "profil de projection de la tablature"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ratioDenominator|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ratio denominator"
+msgstr "dénominateur du rapport"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ratioNumerator|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ratio numerator"
+msgstr "numérateur du rapport"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/schenkerLevelBackground|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "background"
+msgstr "arrière-plan"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/schenkerLevelForeground|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "foreground"
+msgstr "avant-plan"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/schenkerLevelMiddleground|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "middleground"
+msgstr "plan intermédiaire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/segmentKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "segment kind"
+msgstr "genre de segment"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/segmentKindCell|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "cell"
+msgstr "cellule"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/segmentKindColor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "color"
+msgstr "color"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/segmentKindDrone|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "drone"
+msgstr "bourdon"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/segmentKindFragment|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fragment"
+msgstr "fragment"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/segmentKindLoop|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "loop"
+msgstr "boucle"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/segmentKindMotif|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "motif"
+msgstr "motif"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/segmentKindPhrase|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "phrase"
+msgstr "phrase"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/segmentKindRiff|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "riff"
+msgstr "riff"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/segmentKindSection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "section"
+msgstr "section"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/segmentKindTalea|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "talea"
+msgstr "talea"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/segmentKindToneEventContainer|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tone-event container"
+msgstr "conteneur d’événements sonores"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/segmentMapRatioDenominator|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "segment map ratio denominator"
+msgstr "dénominateur du rapport de correspondance de segment"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/segmentMapRatioNumerator|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "segment map ratio numerator"
+msgstr "numérateur du rapport de correspondance de segment"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/segmentSpan|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "segment span"
+msgstr "intervalle de segment"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/segmentTempoMapKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "segment tempo map kind"
+msgstr "genre de carte de tempo de segment"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/spectrumExample|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "example spectrum"
+msgstr "spectre exemple"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/spelledName|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "spelled name"
+msgstr "nom épelé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/spellingPitch|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "spelling pitch"
+msgstr "hauteur épelée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/spellingSystem|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "spelling system"
+msgstr "système d’épellation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/standpointArabicTheory|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Arabic maqam theory"
+msgstr "théorie arabe du maqam"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/standpointTranscriberA|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "transcriber A"
+msgstr "transcripteur A"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/standpointTurkishTheory|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Turkish makam theory"
+msgstr "théorie turque du makam"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tempoMapCommon|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "common constant tempo map"
+msgstr "carte de tempo constant commune"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tempoMapKindConstant|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "constant tempo"
+msgstr "tempo constant"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tempoMapKindCurve|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "curved tempo"
+msgstr "tempo en courbe"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tempoMapKindLinearRamp|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "linear ramp"
+msgstr "rampe linéaire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tempoMapKindMeasured|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "measured tempo"
+msgstr "tempo mesuré"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tempoMapSegmentCommon|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "common tempo map segment"
+msgstr "segment de carte de tempo commun"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tempoMapSegmentOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tempo map segment of"
+msgstr "segment de carte de tempo de"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tempoRatioApprox|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tempo ratio approximation"
+msgstr "approximation du rapport de tempo"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tempoRatioExpression|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tempo ratio expression"
+msgstr "expression du rapport de tempo"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/theoryFrameAIModel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "AI-model analysis frame"
+msgstr "cadre d’analyse par modèle d’IA"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/theoryFrameCorpusStatistical|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "corpus-statistical analysis frame"
+msgstr "cadre d’analyse statistique de corpus"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/theoryFrameMaqamTheory|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "maqam-theory frame"
+msgstr "cadre de la théorie du maqam"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/theoryFramePathet|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "pathet frame"
+msgstr "cadre pathet"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/theoryFramePitchClassSet|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "pitch-class-set analysis frame"
+msgstr "cadre d’analyse par ensembles de classes de hauteurs"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/theoryFrameRagaGrammar|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "raga-grammar frame"
+msgstr "cadre de grammaire du raga"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/theoryFrameRomanNumeral|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Roman-numeral analysis frame"
+msgstr "cadre d’analyse en chiffrage romain"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/theoryFrameSchenkerian|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Schenkerian analysis frame"
+msgstr "cadre d’analyse schenkérienne"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/theoryFrameTransformational|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "transformational analysis frame"
+msgstr "cadre d’analyse transformationnelle"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/timbreDescriptorBreathy|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "breathy"
+msgstr "soufflé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/timbreDescriptorBright|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "bright"
+msgstr "brillant"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/timbreDescriptorDark|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dark"
+msgstr "sombre"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/timbreDescriptorGritty|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "gritty"
+msgstr "rugueux"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/timbreDescriptorHollow|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "hollow"
+msgstr "creux"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/timbreObservationResult|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "timbre observation result"
+msgstr "résultat d’observation de timbre"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/timeDurationDenominator|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "time duration denominator"
+msgstr "dénominateur de durée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/timeDurationNumerator|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "time duration numerator"
+msgstr "numérateur de durée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/timeMappingKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "time mapping kind"
+msgstr "genre de correspondance temporelle"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/timeMappingKindSyncUnsynchronized|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "unsynchronized ad-lib"
+msgstr "ad lib non synchronisé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/timeMappingKindTempoCanon|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tempo canon"
+msgstr "canon de tempo"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/timeMappingKindTempoMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tempo map"
+msgstr "carte de tempo"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/timeMappingKindTuplet|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tuplet"
+msgstr "n-olet"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/timeMappingSqrt2Canon|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sqrt(2):2 tempo canon mapping"
+msgstr "correspondance de canon de tempo sqrt(2):2"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/timeMappingTuplet32|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "3:2 tuplet mapping"
+msgstr "correspondance de n-olet 3:2"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/timeMappingTuplet54|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "5:4 tuplet mapping"
+msgstr "correspondance de n-olet 5:4"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/timeStartDenominator|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "time start denominator"
+msgstr "dénominateur de début temporel"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/timeStartNumerator|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "time start numerator"
+msgstr "numérateur de début temporel"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/toneEventArticulation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tone event articulation"
+msgstr "articulation de l’événement sonore"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/toneEventDynamics|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tone event dynamics"
+msgstr "dynamique de l’événement sonore"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/toneEventIsUnpitched|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tone event is unpitched"
+msgstr "l’événement sonore n’a pas de hauteur"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/toneEventPitchTrajectory|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tone event pitch trajectory"
+msgstr "trajectoire de hauteur de l’événement sonore"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/toneEventPitchValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tone event pitch value"
+msgstr "valeur de hauteur de l’événement sonore"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/toneEventTimbre|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tone event timbre"
+msgstr "timbre de l’événement sonore"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/trajectoryControlPoint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "trajectory control point"
+msgstr "point de contrôle de trajectoire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/transformAugmentation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "augmentation"
+msgstr "augmentation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/transformDiminution|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "diminution"
+msgstr "diminution"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/transformInversion|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "inversion"
+msgstr "renversement"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/transformOctaveDisplacement|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "octave displacement"
+msgstr "déplacement d’octave"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/transformOrnamentation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ornamentation"
+msgstr "ornementation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/transformPhaseShift|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "phase shift"
+msgstr "décalage de phase"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/transformQuotation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "quotation"
+msgstr "citation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/transformReaccentuation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "reaccentuation"
+msgstr "réaccentuation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/transformReduction|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "reduction"
+msgstr "réduction"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/transformRetrograde|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "retrograde"
+msgstr "rétrograde"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/transformSpectralCompression|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "spectral compression"
+msgstr "compression spectrale"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/transformTimbreReorchestration|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "timbre reorchestration"
+msgstr "réorchestration du timbre"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/transformTransposition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "transposition"
+msgstr "transposition"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/transformationParameter|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "transformation parameter"
+msgstr "paramètre de transformation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/transformationSource|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "transformation source"
+msgstr "source de transformation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/transformationTarget|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "transformation target"
+msgstr "cible de transformation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/transformationType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "transformation type"
+msgstr "type de transformation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tuningAnchor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tuning anchor"
+msgstr "ancrage d’accord"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tuningKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tuning kind"
+msgstr "genre d’accord"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tuningSystem12EDO|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "12-tone equal temperament"
+msgstr "tempérament égal à 12 sons"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tuningSystem19EDO|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "19-tone equal temperament"
+msgstr "tempérament égal à 19 sons"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tuningSystem24EDO|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "24-tone equal temperament"
+msgstr "tempérament égal à 24 sons"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tuningSystem31EDO|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "31-tone equal temperament"
+msgstr "tempérament égal à 31 sons"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tuningSystemBohlenPierce|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Bohlen-Pierce"
+msgstr "gamme de Bohlen-Pierce"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tuningSystemGuitarDropD|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "guitar drop-D tablature frame"
+msgstr "cadre de tablature de guitare en drop D"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tuningSystemJustIntonation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "just intonation lattice"
+msgstr "réseau d’intonation juste"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tuningSystemKindAdaptive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "adaptive"
+msgstr "adaptatif"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tuningSystemKindEqualDivision|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "equal division"
+msgstr "division égale"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tuningSystemKindInstrumentRelative|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "instrument-relative"
+msgstr "relatif à l’instrument"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tuningSystemKindJustIntonation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "just intonation"
+msgstr "intonation juste"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tuningSystemKindSpectralDerived|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "spectral-derived"
+msgstr "dérivé du spectre"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tuningSystemKindTablatureRelative|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tablature-relative"
+msgstr "relatif à la tablature"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tuningSystemKindUnpitched|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "unpitched"
+msgstr "sans hauteur"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tuningSystemKindWellTemperament|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "well temperament"
+msgstr "tempérament inégal"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tuningSystemPartch43|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Partch 43-tone just intonation"
+msgstr "intonation juste à 43 sons de Partch"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tuningSystemPelog|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "pelog"
+msgstr "pelog"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tuningSystemPythagorean|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Pythagorean tuning"
+msgstr "accord pythagoricien"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tuningSystemQuarterCommaMeantone|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "quarter-comma meantone"
+msgstr "tempérament mésotonique au quart de comma"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tuningSystemShruti22|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti Hindustani tuning"
+msgstr "accord hindoustani à 22 śrutis"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/workNatyashastra|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "the Nāṭyaśāstra"
+msgstr "le Nāṭyaśāstra"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/workSangitaratnakara|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "the Saṅgītaratnākara"
+msgstr "le Saṅgītaratnākara"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/workRagasOfNorthernIndianMusic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "The Ragas of Northern Indian Music"
+msgstr "Les ragas de la musique de l’Inde du Nord"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/workRagsOfNorthIndianMusic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "The Rāgs of North Indian Music"
+msgstr "Les rāgs de la musique de l’Inde du Nord"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/shruti22DivisionCitation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti division citation"
+msgstr "citation de la division en 22 śrutis"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/shruti22PlacementCitation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti śuddha placement citation"
+msgstr "citation du placement śuddha des 22 śrutis"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/shruti22RatioCitation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "22-śruti JI ratio citation"
+msgstr "citation des rapports en intonation juste des 22 śrutis"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/yamanRagaCitation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Raga Yaman degree-selection citation"
+msgstr "citation du choix des degrés du raga Yaman"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tuningSystemSlendro|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "slendro"
+msgstr "slendro"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/voiceDrumsPlaceholder|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "drums voice placeholder"
+msgstr "emplacement réservé de la voix de batterie"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/voiceGuitarPlaceholder|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "guitar voice placeholder"
+msgstr "emplacement réservé de la voix de guitare"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/voiceMetricStructure|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "voice metric structure"
+msgstr "structure métrique de la voix"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/voiceOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "voice of"
+msgstr "voix de"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/voiceTimeFrame|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "voice time frame"
+msgstr "cadre temporel de la voix"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/voiceTuningFrame|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "voice tuning frame"
+msgstr "cadre d’accord de la voix"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/music|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Music Module"
+msgstr "Module de musique GMEOW"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MusicalParameterNoSubclassConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Musical parameter no-subclass constraint"
+msgstr "Contrainte d’absence de sous-classe du paramètre musical"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DeterminationStatusNoSubclassConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Determination status no-subclass constraint"
+msgstr "Contrainte d’absence de sous-classe du statut de détermination"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GenerativeProcessKindNoSubclassConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Generative process kind no-subclass constraint"
+msgstr "Contrainte d’absence de sous-classe du genre de processus génératif"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OrnamentProfileKindNoSubclassConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Ornament profile kind no-subclass constraint"
+msgstr "Contrainte d’absence de sous-classe du genre de profil d’ornement"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/InstrumentTypeNoSubclassConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Instrument type no-subclass constraint"
+msgstr "Contrainte d’absence de sous-classe du type d’instrument"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PlayingTechniqueNoSubclassConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Playing technique no-subclass constraint"
+msgstr "Contrainte d’absence de sous-classe de la technique de jeu"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/InstrumentModificationNoSubclassConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Instrument modification no-subclass constraint"
+msgstr "Contrainte d’absence de sous-classe de la modification d’instrument"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GenreNoSubclassConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Genre no-subclass constraint"
+msgstr "Contrainte d’absence de sous-classe du genre musical"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MetricGroupOrderUniquenessConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Metric group order uniqueness constraint"
+msgstr "Contrainte d’unicité de l’ordre des groupes métriques"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SegmentTransformationDistinctConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Segment transformation distinct constraint"
+msgstr "Contrainte de distinction de la transformation de segment"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OrnamentProfileApplicationConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Ornament profile application constraint"
+msgstr "Contrainte d’application du profil d’ornement"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fnInputPitchValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "input pitch value"
+msgstr "valeur de hauteur en entrée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fnInputPitchAnchor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "input pitch anchor"
+msgstr "ancrage de hauteur en entrée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fnInputTuningSystem|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "input tuning system"
+msgstr "système d’accord en entrée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fnInputSpectrum|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "input spectrum"
+msgstr "spectre en entrée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fnOutputCents|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "output cents"
+msgstr "cents en sortie"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fnOutputFrequency|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "output frequency"
+msgstr "fréquence en sortie"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fnOutputPitchValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "output pitch value"
+msgstr "valeur de hauteur en sortie"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fnOutputPitchCollection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "output pitch collection"
+msgstr "collection de hauteurs en sortie"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fnInputTimeMappingA|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "input time mapping A"
+msgstr "correspondance temporelle A en entrée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fnInputTimeMappingB|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "input time mapping B"
+msgstr "correspondance temporelle B en entrée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fnInputMusicalTimeSpan|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "input musical time span"
+msgstr "intervalle de temps musical en entrée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fnInputTempoMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "input tempo map"
+msgstr "carte de tempo en entrée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fnInputClockFrame|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "input clock frame"
+msgstr "cadre d’horloge en entrée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fnInputGrooveProfile|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "input groove profile"
+msgstr "profil de groove en entrée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fnInputGrooveSpan|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "input groove span"
+msgstr "intervalle de groove en entrée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fnOutputComposedTimeMapping|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "output composed time mapping"
+msgstr "correspondance temporelle composée en sortie"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fnOutputClockTimeSpan|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "output clock time span"
+msgstr "intervalle de temps d’horloge en sortie"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fnOutputGroovedSpan|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "output grooved span"
+msgstr "intervalle groové en sortie"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fnInputTraversalConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "input traversal constraint"
+msgstr "contrainte de parcours en entrée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fnInputStartingFragment|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "input starting fragment"
+msgstr "fragment de départ en entrée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fnInputGenerativeProcess|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "input generative process"
+msgstr "processus génératif en entrée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fnInputRealizationSpan|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "input realization span"
+msgstr "intervalle de réalisation en entrée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fnInputPitchTrajectory|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "input pitch trajectory"
+msgstr "trajectoire de hauteur en entrée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fnInputEvaluationTimeNumerator|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "input evaluation time numerator"
+msgstr "numérateur du temps d’évaluation en entrée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fnInputEvaluationTimeDenominator|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "input evaluation time denominator"
+msgstr "dénominateur du temps d’évaluation en entrée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fnOutputTraversalSequence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "output traversal sequence"
+msgstr "séquence de parcours en sortie"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fnOutputRealizedExpression|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "output realized expression"
+msgstr "expression réalisée en sortie"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fnOutputEvaluatedPitchValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "output evaluated pitch value"
+msgstr "valeur de hauteur évaluée en sortie"
