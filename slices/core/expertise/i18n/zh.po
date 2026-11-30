@@ -352,3 +352,227 @@ msgstr "一条封闭世界必备性约束：gmeow:SkillProficiency 关系体必�
 msgctxt "https://blackcatinformatics.ca/gmeow/SkillProficiencyLevelRequiredConstraint|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A closed-world requiredness constraint: a gmeow:SkillProficiency relator must carry a gmeow:ProficiencyLevel through gmeow:skillProficiencyLevel."
 msgstr "一条封闭世界必备性约束：gmeow:SkillProficiency 关系体必须通过 gmeow:skillProficiencyLevel 带有一个 gmeow:ProficiencyLevel。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Credential|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a degree, certification, badge, or license that qualifies an agent in a skill or occupation — the credential carries the qualification content, an agent holds it via gmeow:holdsCredential."
+msgstr "用于使行为体在某项技能或职业上获得资格的学位、认证、徽章或执照——证书承载资格内容，行为体通过 gmeow:holdsCredential 持有它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Skill|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to mint a competency or ability an agent can apply to a task — a skill in its own right, independent of any occupation, that an agent reaches via gmeow:hasSkill or a leveled gmeow:SkillProficiency."
+msgstr "用于新建行为体可应用于任务的能力或才能——一项独立于任何职业的技能本身，行为体通过 gmeow:hasSkill 或分级的 gmeow:SkillProficiency 与之关联。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SkillProficiency|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to promote a flat gmeow:hasSkill to a leveled claim — when the attained level, the scale it is rated on, the temporal scope, or a standpoint (who avows or attributes it) must become first-class; contested levels then coexist as separate standpoint-indexed relators (Principle 9)."
+msgstr "用于把扁平的 gmeow:hasSkill 提升为分级主张——当所达级别、评级量表、时间范围或立场（由谁自认或归属）必须成为一等对象时；有争议的级别随后作为按立场索引的独立关系体并存（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/credentialFor|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name what a credential certifies — a gmeow:Skill, a gmeow:Occupation, or both — when relating the qualification to its subject matter."
+msgstr "用于在把资格与其所认证对象相关联时，命名证书所认证的内容——一个 gmeow:Skill、一个 gmeow:Occupation，或二者兼有。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/credentialIssuer|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single organization that issued a credential — the awarding body whose identity is constitutive of which credential this is."
+msgstr "用于命名颁发资质证书的唯一组织——其身份决定这是哪一份证书的授予机构。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasOccupation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to relate a person to an occupation or job role they hold or have held — distinct from the skills that role exercises."
+msgstr "用于将一个人关联到其从事或曾从事的职业或岗位角色——与该角色所运用的技能相区分。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasSkill|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the flat 80% shortcut stating that an agent possesses a skill, when the level, scale, temporal scope, and standpoint do not need to be first-class."
+msgstr "用作覆盖 80% 情形的扁平捷径，表明行为体具备某项技能，适用于级别、量表、时间范围和立场无需成为一等对象的情况。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/holdsCredential|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state that an agent holds a credential — a degree, certification, badge, or license — when the bare holding relation is what matters."
+msgstr "用于表明行为体持有资质证书——学位、认证、徽章或执照——适用于只需表达单纯持有关系的情况。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/occupationClassification|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to attach an external occupation-classification code (ESCO, SOC, O*NET, ISCO, NOC) to a gmeow:Occupation as a raw literal — the cross-walk handle a solver resolves to a scheme (Principle 12)."
+msgstr "用于把外部职业分类代码（ESCO、SOC、O*NET、ISCO、NOC）以原始字面量形式附加到 gmeow:Occupation——即求解器解析到某一体系的对照句柄（原则 12）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyAgent|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single agent a gmeow:SkillProficiency relator is about — the person, organization, or software agent whose level in the skill it records."
+msgstr "用于命名 gmeow:SkillProficiency 关系体所涉及的唯一行为体——其在该技能上的级别被记录的个人、组织或软件行为体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyInterval|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bound a gmeow:SkillProficiency in time when the span over which a level held is itself a first-class gmeow:TimeInterval — a proficiency that rose and then lapsed over a career."
+msgstr "当某一级别所持续的时段本身是一等 gmeow:TimeInterval 时，用于在时间上限定 gmeow:SkillProficiency——例如在职业生涯中先提升后失效的熟练度。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyLevel|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the attained level of a gmeow:SkillProficiency — a gmeow:ProficiencyLevel value such as dreyfusExpert or assessedCompetent — read against the scale named by gmeow:skillProficiencyScale."
+msgstr "用于记录 gmeow:SkillProficiency 所达到的级别——一个 gmeow:ProficiencyLevel 值，例如 dreyfusExpert 或 assessedCompetent——并依据 gmeow:skillProficiencyScale 所指的量表解读。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single gmeow:Skill a gmeow:SkillProficiency relator rates — the competency the level is attained in."
+msgstr "用于命名 gmeow:SkillProficiency 关系体所评定的唯一 gmeow:Skill——即所达级别所属的能力。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyScale|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the rating framework a gmeow:SkillProficiency level is measured on — Dreyfus, NIH, assessed, self-reported — so the level read against it is meaningful and comparable only within that scale."
+msgstr "用于命名衡量 gmeow:SkillProficiency 级别所用的评级框架——Dreyfus、NIH、评估型、自述型——使依据它解读的级别只在该量表内有意义且可比。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Credential|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the signed verification envelope (that is a gmeow:Attestation, attestation.ttl — expertise supplies the content, attestation the proof) and for the bare skill or occupation a credential certifies (gmeow:Skill, gmeow:Occupation)."
+msgstr "避免用于带签名的核验封套（那是 gmeow:Attestation，见 attestation.ttl——专业能力模块提供内容，证明模块提供证明），也避免用于证书所认证的单纯技能或职业（gmeow:Skill、gmeow:Occupation）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Skill|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the agent's leveled standing in the skill (that is gmeow:SkillProficiency) and for an occupation or job role (gmeow:Occupation); a skill is the ability itself, not the rating of it nor the role it serves."
+msgstr "避免用于行为体在该技能上的分级水平（那是 gmeow:SkillProficiency），也避免用于职业或岗位角色（gmeow:Occupation）；技能是能力本身，既不是对它的评级，也不是它所服务的角色。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SkillProficiency|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the 80% case where merely having the skill is enough (assert flat gmeow:hasSkill and reify on demand) and for language ratings specifically (use gmeow:LanguageProficiency, which specializes the same machinery)."
+msgstr "避免用于只需具备技能即可的 80% 情形（断言扁平的 gmeow:hasSkill，按需再具体化），也避免专门用于语言评级（请使用 gmeow:LanguageProficiency，它特化了同一机制）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/credentialFor|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the issuer (gmeow:credentialIssuer) or the holder (gmeow:holdsCredential); and avoid asserting a direct rdfs:range union — the Skill|Occupation union is carried by the existential restriction on gmeow:Credential instead."
+msgstr "避免用于颁发方（gmeow:credentialIssuer）或持有人（gmeow:holdsCredential）；也避免断言直接的 rdfs:range 并集——Skill|Occupation 并集改由 gmeow:Credential 上的存在限制承载。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/credentialIssuer|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the holder (gmeow:holdsCredential) or the certified subject matter (gmeow:credentialFor); and avoid two issuers — it is functional, so the same qualification from a different body is a different credential."
+msgstr "避免用于持有人（gmeow:holdsCredential）或所认证对象（gmeow:credentialFor）；也避免两个颁发方——它是函数式的，因此由不同机构授予的同一资格是另一份证书。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasOccupation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for an individual competency (that is gmeow:hasSkill) or a qualifying credential (gmeow:holdsCredential); an occupation is the role, not the ability nor the certificate. Avoid forcing one — a person may hold several over time."
+msgstr "避免用于单项能力（那是 gmeow:hasSkill）或资质证书（gmeow:holdsCredential）；职业是角色，既不是能力也不是证书。避免强制只有一种——一个人在不同时期可以从事多种职业。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasSkill|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid when the attained level or its scale matters (promote to gmeow:SkillProficiency, the paired reified form) and avoid reading it as a knowing, understanding, or mastery claim — a skill is the orthogonal 'can do' axis and provides only defeasible evidence for gmeow:knowsAbout, never entailment (Principle 9)."
+msgstr "当所达级别或其量表重要时避免使用（提升为配对的具体化形式 gmeow:SkillProficiency），也避免把它解读为知晓、理解或精通的主张——技能是正交的“能做”轴，只为 gmeow:knowsAbout 提供可废止证据，绝不构成蕴含（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/holdsCredential|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the issuing organization (gmeow:credentialIssuer) or the certified subject matter (gmeow:credentialFor), and avoid treating it as proof of validity — verification is a gmeow:Attestation over the credential (Principle 4)."
+msgstr "避免用于颁发组织（gmeow:credentialIssuer）或所认证对象（gmeow:credentialFor），也避免把它当作有效性证明——核验是针对证书的 gmeow:Attestation（原则 4）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/occupationClassification|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid trying to encode the scheme in the property or value (the scheme is solver-side; keep the literal the raw code) and avoid forcing one code — an occupation legitimately carries codes from several schemes at once."
+msgstr "避免试图在属性或值中编码体系（体系由求解器一侧确定；字面量保持为原始代码），也避免强制只有一个代码——一种职业理应同时带有多个体系的代码。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyAgent|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the skill itself (gmeow:skillProficiencyOf) and for the agent who attributes the rating when that differs (carry the asserter on the statement layer's gmeow:accordingTo); and avoid two agents — it is functional, one per relator."
+msgstr "避免用于技能本身（gmeow:skillProficiencyOf），也避免用于与之不同的评级归属者（在陈述层的 gmeow:accordingTo 上承载断言者）；并避免两个行为体——它是函数式的，每个关系体一个。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyInterval|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the lighter case where a simple statement-layer gmeow:validFrom/validUntil is enough (reserve the reified interval for when the span needs its own identity) and for the attained level (gmeow:skillProficiencyLevel)."
+msgstr "避免用于陈述层简单的 gmeow:validFrom/validUntil 已足够的较轻情形（只在时段需要自身身份时才使用具体化区间），也避免用于所达级别（gmeow:skillProficiencyLevel）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyLevel|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid naming a level without its scale (a Dreyfus level and an NIH level are not comparable bare — pair it with gmeow:skillProficiencyScale) and avoid minting per-level subclasses; levels are gmeow:ProficiencyLevel individuals (Principle 9). Functional, so one level per relator — a different level is a different proficiency."
+msgstr "避免只命名级别而不给出量表（Dreyfus 级别与 NIH 级别单独不可比——须与 gmeow:skillProficiencyScale 配对），也避免按级别建子类；级别是 gmeow:ProficiencyLevel 个体（原则 9）。函数式，因此每个关系体一个级别——不同级别即不同的熟练度。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the bearing agent (gmeow:skillProficiencyAgent) or the attained level (gmeow:skillProficiencyLevel); and avoid binding two skills — it is functional, so a second skill is a second proficiency relator."
+msgstr "避免用于承载行为体（gmeow:skillProficiencyAgent）或所达级别（gmeow:skillProficiencyLevel）；也避免绑定两项技能——它是函数式的，因此第二项技能是第二个熟练度关系体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyScale|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the attained level itself (gmeow:skillProficiencyLevel) and avoid comparing levels across scales without an explicit alignment; and avoid two scales on one relator — it is functional."
+msgstr "避免用于所达级别本身（gmeow:skillProficiencyLevel），也避免在没有明确对齐的情况下跨量表比较级别；并避免在一个关系体上使用两个量表——它是函数式的。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Credential|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the credential, name its gmeow:credentialIssuer and gmeow:credentialFor, link the holder with gmeow:holdsCredential, and route verification through a gmeow:Attestation rather than re-modelling the signature here (Principle 4)."
+msgstr "新建证书，命名其 gmeow:credentialIssuer 和 gmeow:credentialFor，用 gmeow:holdsCredential 关联持有人，并通过 gmeow:Attestation 进行核验，而不是在此重新建模签名（原则 4）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Skill|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the skill, align it to esco:Skill by reference where one exists, and link agents through gmeow:hasSkill for the flat case or gmeow:SkillProficiency when level, scale, or temporal scope matters."
+msgstr "新建技能，在存在对应项时通过引用将其对齐到 esco:Skill，并在扁平情形下通过 gmeow:hasSkill、在级别、量表或时间范围重要时通过 gmeow:SkillProficiency 关联行为体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SkillProficiency|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one relator per (agent, skill), bind the functional roles gmeow:skillProficiencyAgent / gmeow:skillProficiencyOf / gmeow:skillProficiencyLevel / gmeow:skillProficiencyScale and the temporal gmeow:skillProficiencyInterval; carry an avowed-versus-attributed distinction through the statement layer's gmeow:accordingTo, and route any endorsement through a gmeow:Attestation over the relator."
+msgstr "每个（行为体，技能）对新建一个关系体，绑定函数式角色 gmeow:skillProficiencyAgent / gmeow:skillProficiencyOf / gmeow:skillProficiencyLevel / gmeow:skillProficiencyScale 以及时间性的 gmeow:skillProficiencyInterval；通过陈述层的 gmeow:accordingTo 承载自认与归属之分，并通过针对该关系体的 gmeow:Attestation 处理任何背书。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/credentialFor|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the credential at one or more gmeow:Skill or gmeow:Occupation targets; it is non-functional, so a credential certifying several skills lists them all, and the derived SHACL shape enforces the union range."
+msgstr "让证书指向一个或多个 gmeow:Skill 或 gmeow:Occupation 目标；它是非函数式的，因此认证多项技能的证书会全部列出，派生的 SHACL 形状强制执行并集值域。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/credentialIssuer|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the credential at one issuing gmeow:Organization; model a jointly-awarded qualification as separate credentials per issuer rather than asserting several issuers on one."
+msgstr "让证书指向一个颁发的 gmeow:Organization；把联合授予的资格建模为每个颁发方各一份证书，而不是在一份证书上断言多个颁发方。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasOccupation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert the person → occupation triple; record temporal scope with statement-layer gmeow:validFrom/validUntil where the occupation has start and end, and attach external classification codes through gmeow:occupationClassification on the occupation itself."
+msgstr "断言 个人 → 职业 三元组；当职业有起止时间时，用陈述层的 gmeow:validFrom/validUntil 记录时间范围，并通过职业本身上的 gmeow:occupationClassification 附加外部分类代码。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasSkill|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert the flat triple agent → skill; when level, scale, interval, or a contested standpoint appears, mint a gmeow:SkillProficiency for the same (agent, skill). Do not expect generic consumers to read gmeow:knowsAbout from a skill — that link is defeasible evidence (logic:skillEvidenceForKnowsAbout), not a subproperty entailment; record a logic:CognitiveAssessment on the declarative-familiarity dimension when knowing-about should hold."
+msgstr "断言扁平三元组 行为体 → 技能；当出现级别、量表、区间或有争议的立场时，为同一（行为体，技能）新建 gmeow:SkillProficiency。不要指望通用消费方从技能读出 gmeow:knowsAbout——该关联是可废止证据（logic:skillEvidenceForKnowsAbout），而非子属性蕴含；当知晓应当成立时，在陈述性熟悉度维度上记录一个 logic:CognitiveAssessment。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/holdsCredential|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert the agent → credential triple; many-to-many is allowed (shared licenses, group certifications), and a signed gmeow:Attestation carries whether the holding is verified rather than this property asserting it."
+msgstr "断言 行为体 → 证书 三元组；允许多对多（共享执照、团体认证），持有是否经核验由带签名的 gmeow:Attestation 表达，而不是由此属性断言。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/occupationClassification|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State the bare code string per scheme on the occupation; let the solver layer map each literal to its classification scheme rather than over-typing the value here (Principle 12)."
+msgstr "在职业上按体系给出原始代码字符串；让求解器层把每个字面量映射到其分类体系，而不是在此对值作过度类型化（原则 12）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyAgent|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the bearer agent on the relator; for an avowed claim the agent and the gmeow:accordingTo standpoint coincide, while an attributed claim keeps the asserting standpoint distinct so avowed and attributed levels coexist (Principle 9)."
+msgstr "在关系体上绑定承载行为体；对于自认的主张，行为体与 gmeow:accordingTo 立场一致，而归属的主张则保持断言立场的区分，使自认级别与归属级别并存（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyInterval|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the relator at a gmeow:TimeInterval covering the span the level held; model a rise from competent to expert as successive gmeow:SkillProficiency relators, each with its own interval, rather than mutating one."
+msgstr "让关系体指向覆盖该级别持续时段的 gmeow:TimeInterval；把从胜任者到专家的提升建模为相继的 gmeow:SkillProficiency 关系体，各有自己的区间，而不是修改同一个。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyLevel|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference one seeded gmeow:ProficiencyLevel individual and always pair it with the gmeow:skillProficiencyScale it sits on; record contested levels as separate standpoint-indexed gmeow:SkillProficiency relators rather than overwriting one."
+msgstr "引用一个预置的 gmeow:ProficiencyLevel 个体，并始终与其所属的 gmeow:skillProficiencyScale 配对；把有争议的级别记录为按立场索引的独立 gmeow:SkillProficiency 关系体，而不是覆盖其中一个。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the relator at one gmeow:Skill; mint a separate gmeow:SkillProficiency per skill so an agent's per-skill levels each carry their own scale, interval, and standpoint."
+msgstr "让关系体指向一个 gmeow:Skill；每项技能新建一个独立的 gmeow:SkillProficiency，使行为体在各技能上的级别各自带有自己的量表、区间和立场。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyScale|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference one gmeow:ProficiencyScale individual and keep the level (gmeow:skillProficiencyLevel) consistent with it; for a self-reported versus assessed contrast, mint distinct standpoint-indexed relators each naming their own scale."
+msgstr "引用一个 gmeow:ProficiencyScale 个体，并使级别（gmeow:skillProficiencyLevel）与之保持一致；对于自述与评估的对比，新建按立场索引的独立关系体，各自命名自己的量表。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Credential|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:rnLicense a gmeow:Credential ; gmeow:credentialIssuer ex:nursingBoard ; gmeow:credentialFor ex:nursing ."
+msgstr "ex:rnLicense a gmeow:Credential ; gmeow:credentialIssuer ex:nursingBoard ; gmeow:credentialFor ex:nursing ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Skill|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:welding a gmeow:Skill ; rdfs:label \"arc welding\"@en ."
+msgstr "ex:welding a gmeow:Skill ; rdfs:label \"arc welding\"@en ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SkillProficiency|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:aliceWeldingProf a gmeow:SkillProficiency ; gmeow:skillProficiencyAgent ex:alice ; gmeow:skillProficiencyOf ex:welding ; gmeow:skillProficiencyLevel gmeow:dreyfusExpert ."
+msgstr "ex:aliceWeldingProf a gmeow:SkillProficiency ; gmeow:skillProficiencyAgent ex:alice ; gmeow:skillProficiencyOf ex:welding ; gmeow:skillProficiencyLevel gmeow:dreyfusExpert ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/credentialFor|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:rnLicense gmeow:credentialFor ex:nursing ."
+msgstr "ex:rnLicense gmeow:credentialFor ex:nursing ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/credentialIssuer|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:rnLicense gmeow:credentialIssuer ex:nursingBoard ."
+msgstr "ex:rnLicense gmeow:credentialIssuer ex:nursingBoard ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasOccupation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:alice gmeow:hasOccupation ex:nurse ."
+msgstr "ex:alice gmeow:hasOccupation ex:nurse ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasSkill|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:alice gmeow:hasSkill ex:welding ."
+msgstr "ex:alice gmeow:hasSkill ex:welding ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/holdsCredential|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:alice gmeow:holdsCredential ex:rnLicense ."
+msgstr "ex:alice gmeow:holdsCredential ex:rnLicense ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/occupationClassification|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:nurse gmeow:occupationClassification \"29-1141\" ."
+msgstr "ex:nurse gmeow:occupationClassification \"29-1141\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyAgent|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:aliceWeldingProf gmeow:skillProficiencyAgent ex:alice ."
+msgstr "ex:aliceWeldingProf gmeow:skillProficiencyAgent ex:alice ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyInterval|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:aliceWeldingProf gmeow:skillProficiencyInterval ex:apprenticeshipYears ."
+msgstr "ex:aliceWeldingProf gmeow:skillProficiencyInterval ex:apprenticeshipYears ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyLevel|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:aliceWeldingProf gmeow:skillProficiencyLevel gmeow:dreyfusExpert ."
+msgstr "ex:aliceWeldingProf gmeow:skillProficiencyLevel gmeow:dreyfusExpert ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:aliceWeldingProf gmeow:skillProficiencyOf ex:welding ."
+msgstr "ex:aliceWeldingProf gmeow:skillProficiencyOf ex:welding ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyScale|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:aliceWeldingProf gmeow:skillProficiencyScale gmeow:scaleDreyfus ."
+msgstr "ex:aliceWeldingProf gmeow:skillProficiencyScale gmeow:scaleDreyfus ."
