@@ -3090,3 +3090,755 @@ msgstr "不要在同一 Geocode 上将其与其他系统混用。"
 msgctxt "https://blackcatinformatics.ca/gmeow/yaw|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid stating Euler angles without gmeow:eulerOrder (the rotation order disambiguates them)."
 msgstr "不要在没有 gmeow:eulerOrder 的情况下陈述欧拉角（旋转顺序可消除其歧义）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Axis|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach Axis instances to a frame via gmeow:hasAxis; for high-dimensional spaces carry the structure in a single axis matrix, not many individuals."
+msgstr "通过 gmeow:hasAxis 把 Axis 实例挂到参照系上；对于高维空间，在单个轴矩阵中携带结构，而不是使用众多个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/BiologicalSequenceLocation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type as BiologicalSequenceLocation and attach features via gmeow:hasSequenceFeature; the features carry their own coordinates and types."
+msgstr "将其类型设为 BiologicalSequenceLocation，并通过 gmeow:hasSequenceFeature 附加特征；特征自带坐标和类型。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CadastralReference|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint CadastralReference, set the functional gmeow:referenceValue, gmeow:referenceType, gmeow:referenceAuthority, gmeow:referenceJurisdiction, and link from the place via gmeow:hasCadastralReference; carry re-survey validity with validFrom / validUntil."
+msgstr "创建 CadastralReference，设置函数性属性 gmeow:referenceValue、gmeow:referenceType、gmeow:referenceAuthority、gmeow:referenceJurisdiction，并通过 gmeow:hasCadastralReference 从地点链接到它；用 validFrom / validUntil 携带重新测量后的有效期。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CadastralReferenceType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the kind as a gmeow:CadastralReferenceType individual and reference it via gmeow:referenceType."
+msgstr "把该类型创建为 gmeow:CadastralReferenceType 个体，并通过 gmeow:referenceType 引用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Capacity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint Capacity, set gmeow:capacityOf, point gmeow:observationResult at a math:Quantity carrying math:dimensionless and its count value, and index competing claims with gmeow:accordingTo."
+msgstr "创建 Capacity，设置 gmeow:capacityOf，使 gmeow:observationResult 指向携带 math:dimensionless 及其计数值的 math:Quantity，并用 gmeow:accordingTo 为相互竞争的主张建立索引。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CelestialCoordinates|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint CelestialCoordinates with gmeow:rightAscension / gmeow:declination / gmeow:celestialEpoch and declare the frame via gmeow:coordinateFrame."
+msgstr "创建带有 gmeow:rightAscension / gmeow:declination / gmeow:celestialEpoch 的 CelestialCoordinates，并通过 gmeow:coordinateFrame 声明参照系。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CelestialLocation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type as CelestialLocation, set gmeow:celestialObjectType, attach gmeow:hasCelestialCoordinates, and coreference external catalogues (SIMBAD, NED, VizieR) via the coreference slice."
+msgstr "将其类型设为 CelestialLocation，设置 gmeow:celestialObjectType，附加 gmeow:hasCelestialCoordinates，并通过共指切片与外部星表（SIMBAD、NED、VizieR）建立共指。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CelestialObjectType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the kind as a gmeow:CelestialObjectType individual and reference it via gmeow:celestialObjectType."
+msgstr "把该类型创建为 gmeow:CelestialObjectType 个体，并通过 gmeow:celestialObjectType 引用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CelestialReferenceOrigin|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the origin as a gmeow:CelestialReferenceOrigin individual and reference it from a celestial frame via gmeow:hasReferencePosition."
+msgstr "把该原点创建为 gmeow:CelestialReferenceOrigin 个体，并通过 gmeow:hasReferencePosition 从天球参照系引用它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ContainmentTenure|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint ContainmentTenure, set gmeow:containmentChild / gmeow:containmentParent, and scope with gmeow:duringInterval."
+msgstr "创建 ContainmentTenure，设置 gmeow:containmentChild / gmeow:containmentParent，并用 gmeow:duringInterval 限定时间。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoordinateObservation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint CoordinateObservation, set gmeow:coordinateObservationOf, point gmeow:coordinateResult / gmeow:geometryResult at the value, and declare gmeow:hasReferenceFrame plus method/confidence."
+msgstr "创建 CoordinateObservation，设置 gmeow:coordinateObservationOf，使 gmeow:coordinateResult / gmeow:geometryResult 指向该值，并声明 gmeow:hasReferenceFrame 以及方法和置信度。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FrameKind|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the kind as a gmeow:FrameKind individual and reference it from a frame via the functional gmeow:frameKind."
+msgstr "把该种类创建为 gmeow:FrameKind 个体，并通过函数性属性 gmeow:frameKind 从参照系引用它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FrameRealm|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the realm as a gmeow:FrameRealm individual and reference it from a frame via the functional gmeow:frameRealm."
+msgstr "把该领域创建为 gmeow:FrameRealm 个体，并通过函数性属性 gmeow:frameRealm 从参照系引用它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GeoCoordinates|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint GeoCoordinates with gmeow:latitude / gmeow:longitude / gmeow:elevation; reach it from a place via gmeow:hasCoordinates or via CoordinateObservation → gmeow:coordinateResult carrying frame and provenance."
+msgstr "创建带有 gmeow:latitude / gmeow:longitude / gmeow:elevation 的 GeoCoordinates；从地点通过 gmeow:hasCoordinates 或通过 CoordinateObservation → gmeow:coordinateResult 到达它，后者携带参照系和来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Geocode|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint a Geocode, set the functional gmeow:geocodeFrame and one gmeow:geocodeValue (or a per-system accessor like gmeow:plusCode), and link from the place via gmeow:hasGeocode."
+msgstr "创建 Geocode，设置函数性属性 gmeow:geocodeFrame 和一个 gmeow:geocodeValue（或各系统专属的访问器，如 gmeow:plusCode），并通过 gmeow:hasGeocode 从地点链接到它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Geometry|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint Geometry with gmeow:geometryType and gmeow:asWKT / gmeow:asGeoJSON; reach it from a place via gmeow:hasGeometry or CoordinateObservation → gmeow:geometryResult."
+msgstr "创建带有 gmeow:geometryType 和 gmeow:asWKT / gmeow:asGeoJSON 的 Geometry；从地点通过 gmeow:hasGeometry 或 CoordinateObservation → gmeow:geometryResult 到达它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GeometryType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint or reuse a gmeow:GeometryType individual and reference it from a Geometry via gmeow:geometryType."
+msgstr "创建或复用 gmeow:GeometryType 个体，并通过 gmeow:geometryType 从 Geometry 引用它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/JurisdictionTenure|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint JurisdictionTenure, set gmeow:jurisdictionPlace and gmeow:jurisdictionPolity, scope with gmeow:duringInterval, and index competing claims with gmeow:accordingTo."
+msgstr "创建 JurisdictionTenure，设置 gmeow:jurisdictionPlace 和 gmeow:jurisdictionPolity，用 gmeow:duringInterval 限定时间，并用 gmeow:accordingTo 为相互竞争的主张建立索引。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LandTenure|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint LandTenure, set gmeow:tenurePlace / gmeow:tenureParty / gmeow:tenureType, reference rights via gmeow:tenureRights, and model joint ownership or contested titles as multiple standpoint-indexed instances (Principle 9)."
+msgstr "创建 LandTenure，设置 gmeow:tenurePlace / gmeow:tenureParty / gmeow:tenureType，通过 gmeow:tenureRights 引用权利，并把共同所有权或有争议的权属建模为多个按立场索引的实例（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LandTenureType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the kind as a gmeow:LandTenureType individual and reference it from a tenure via gmeow:tenureType."
+msgstr "把该类型创建为 gmeow:LandTenureType 个体，并通过 gmeow:tenureType 从权属期引用它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Location|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the locus with its most specific Location subkind and hang gmeow:locatedAt, gmeow:containedInLocation, and the RCC-8 topology relations off the Location spine."
+msgstr "用最具体的 Location 子类型标注该位点的类型，并把 gmeow:locatedAt、gmeow:containedInLocation 和 RCC-8 拓扑关系挂在 Location 主干上。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LocationState|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint LocationState, set gmeow:stateOf, scope it with gmeow:stateAtInstant or gmeow:stateDuringInterval, and declare gmeow:stateReferenceFrame; samples compose a Trajectory via gmeow:hasTrajectorySample."
+msgstr "创建 LocationState，设置 gmeow:stateOf，用 gmeow:stateAtInstant 或 gmeow:stateDuringInterval 限定其范围，并声明 gmeow:stateReferenceFrame；采样通过 gmeow:hasTrajectorySample 组成 Trajectory。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MetricKind|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the metric as a gmeow:MetricKind individual and reference it from a frame via the functional gmeow:hasMetricKind."
+msgstr "把该度量创建为 gmeow:MetricKind 个体，并通过函数性属性 gmeow:hasMetricKind 从参照系引用它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NetworkAddress|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type as NetworkAddress, set gmeow:networkAddressType and gmeow:networkAddressValue, and declare gmeow:networkAddressFrame nested under gmeow:referenceFrameInternet via gmeow:parentFrame."
+msgstr "将其类型设为 NetworkAddress，设置 gmeow:networkAddressType 和 gmeow:networkAddressValue，并声明通过 gmeow:parentFrame 嵌套在 gmeow:referenceFrameInternet 之下的 gmeow:networkAddressFrame。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NetworkAddressType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the scheme as a gmeow:NetworkAddressType individual and reference it from a NetworkAddress via gmeow:networkAddressType."
+msgstr "把该方案创建为 gmeow:NetworkAddressType 个体，并通过 gmeow:networkAddressType 从 NetworkAddress 引用它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Occupancy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint Occupancy, set gmeow:occupancyOf, and point gmeow:observationResult at a math:Quantity; pair with Capacity to derive Utilization."
+msgstr "创建 Occupancy，设置 gmeow:occupancyOf，并使 gmeow:observationResult 指向 math:Quantity；与 Capacity 配对以推导 Utilization。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Orientation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint Orientation and fill whichever facet applies — quaternion (X/Y/Z/W), Euler (yaw/pitch/roll + gmeow:eulerOrder), or compass (heading/bearing); multiple facets may co-occur."
+msgstr "创建 Orientation 并填写适用的侧面——四元数（X/Y/Z/W）、欧拉角（偏航/俯仰/横滚加 gmeow:eulerOrder）或罗盘（heading/bearing）；多个侧面可以并存。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Place|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type as Place, set gmeow:placeType, chain the containment ladder with gmeow:containedInPlace, and attach coordinates via gmeow:hasCoordinates or the reified CoordinateObservation."
+msgstr "将其类型设为 Place，设置 gmeow:placeType，通过 gmeow:containedInPlace 串联包含阶梯，并通过 gmeow:hasCoordinates 或具体化的 CoordinateObservation 附加坐标。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PlaceType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the kind as a gmeow:PlaceType individual and reference it from a Place via gmeow:placeType."
+msgstr "把该类型创建为 gmeow:PlaceType 个体，并通过 gmeow:placeType 从 Place 引用它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Pose|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint Pose, link gmeow:hasPosePosition (SpatialCoordinates) and gmeow:hasPoseOrientation (Orientation), and declare exactly one gmeow:poseFrame."
+msgstr "创建 Pose，链接 gmeow:hasPosePosition（SpatialCoordinates）和 gmeow:hasPoseOrientation（Orientation），并声明恰好一个 gmeow:poseFrame。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProximityMeasurement|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint ProximityMeasurement, set gmeow:observedFeature (the from-entity) and gmeow:proximityTo (the target), and point gmeow:observationResult at a math:Quantity in a frame with gmeow:hasMetricKind."
+msgstr "创建 ProximityMeasurement，设置 gmeow:observedFeature（起点实体）和 gmeow:proximityTo（目标），并使 gmeow:observationResult 指向带有 gmeow:hasMetricKind 的参照系中的 math:Quantity。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ReferenceFrame|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint a ReferenceFrame, set gmeow:frameRealm / gmeow:frameKind / gmeow:hasMetricKind, nest it via gmeow:parentFrame, and point coordinate values at it via gmeow:hasReferenceFrame."
+msgstr "创建 ReferenceFrame，设置 gmeow:frameRealm / gmeow:frameKind / gmeow:hasMetricKind，通过 gmeow:parentFrame 嵌套它，并通过 gmeow:hasReferenceFrame 使坐标值指向它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RegulatoryOverlay|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint RegulatoryOverlay, set gmeow:overlayPlace / gmeow:overlayAuthority / gmeow:overlayType, link deontic rules via gmeow:overlayRegulation, and carry 3D bounds via gmeow:overlayLowerBound / gmeow:overlayUpperBound."
+msgstr "创建 RegulatoryOverlay，设置 gmeow:overlayPlace / gmeow:overlayAuthority / gmeow:overlayType，通过 gmeow:overlayRegulation 链接道义规则，并用 gmeow:overlayLowerBound / gmeow:overlayUpperBound 携带三维界限。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RegulatoryOverlayType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the kind as a gmeow:RegulatoryOverlayType individual and reference it from an overlay via gmeow:overlayType."
+msgstr "把该类型创建为 gmeow:RegulatoryOverlayType 个体，并通过 gmeow:overlayType 从叠加层引用它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SequenceCoordinates|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint SequenceCoordinates, set gmeow:sequenceStart / gmeow:sequenceEnd / gmeow:sequenceStrand, and declare gmeow:inReferenceAssembly."
+msgstr "创建 SequenceCoordinates，设置 gmeow:sequenceStart / gmeow:sequenceEnd / gmeow:sequenceStrand，并声明 gmeow:inReferenceAssembly。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SequenceFeature|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint SequenceFeature, set gmeow:sequenceFeatureType, attach gmeow:hasSequenceCoordinates, and link from the container via gmeow:hasSequenceFeature."
+msgstr "创建 SequenceFeature，设置 gmeow:sequenceFeatureType，附加 gmeow:hasSequenceCoordinates，并通过 gmeow:hasSequenceFeature 从容器链接到它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SequenceFeatureType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the kind as a gmeow:SequenceFeatureType individual and reference it via gmeow:sequenceFeatureType."
+msgstr "把该类型创建为 gmeow:SequenceFeatureType 个体，并通过 gmeow:sequenceFeatureType 引用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SpatialCoordinates|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint SpatialCoordinates, declare gmeow:coordinateFrame, and carry n-D values via gmeow:hasCoordinateMatrix when beyond a simple triple."
+msgstr "创建 SpatialCoordinates，声明 gmeow:coordinateFrame，并在超出简单三元组时通过 gmeow:hasCoordinateMatrix 携带 n 维值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SpatialMeasurement|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint a SpatialMeasurement (or subkind), set gmeow:spatialMeasurementOf and gmeow:vantage, and carry the result via the observation-result spine."
+msgstr "创建 SpatialMeasurement（或其子类型），设置 gmeow:spatialMeasurementOf 和 gmeow:vantage，并通过观测结果主干携带结果。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StorageLocation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type as StorageLocation, set the functional gmeow:storageMedium, give gmeow:storagePath / gmeow:storageService, and point gmeow:physicalPlace at the holding Place when the device is geographically located."
+msgstr "将其类型设为 StorageLocation，设置函数性属性 gmeow:storageMedium，给出 gmeow:storagePath / gmeow:storageService，并在设备有地理位置时使 gmeow:physicalPlace 指向承载它的 Place。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StorageMedium|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the medium as a gmeow:StorageMedium individual and reference it from a StorageLocation via the functional gmeow:storageMedium."
+msgstr "把该介质创建为 gmeow:StorageMedium 个体，并通过函数性属性 gmeow:storageMedium 从 StorageLocation 引用它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StrandOrientation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference a seeded gmeow:StrandOrientation individual from SequenceCoordinates via gmeow:sequenceStrand."
+msgstr "通过 gmeow:sequenceStrand 从 SequenceCoordinates 引用预置的 gmeow:StrandOrientation 个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Trajectory|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint Trajectory, set gmeow:trajectoryOf and gmeow:trajectoryReferenceFrame, attach LocationStates via gmeow:hasTrajectorySample, and record gmeow:wasDerivedFrom the source Stream."
+msgstr "创建 Trajectory，设置 gmeow:trajectoryOf 和 gmeow:trajectoryReferenceFrame，通过 gmeow:hasTrajectorySample 附加 LocationState，并为来源 Stream 记录 gmeow:wasDerivedFrom。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Utilization|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint Utilization, set gmeow:utilizationOf, and point gmeow:observationResult at a ratio/percentage math:Quantity."
+msgstr "创建 Utilization，设置 gmeow:utilizationOf，并使 gmeow:observationResult 指向比率或百分比形式的 math:Quantity。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/VirtualLocation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type as VirtualLocation, set gmeow:virtualLocationType, give gmeow:accessUrl for the flat case and promote to gmeow:hasNetworkAddress / NetworkAddress when frame and provenance matter."
+msgstr "将其类型设为 VirtualLocation，设置 gmeow:virtualLocationType，在扁平情形下给出 gmeow:accessUrl，并在参照系和来源很重要时提升为 gmeow:hasNetworkAddress / NetworkAddress。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/VirtualLocationType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the kind as a gmeow:VirtualLocationType individual and reference it from data via gmeow:virtualLocationType."
+msgstr "把该类型创建为 gmeow:VirtualLocationType 个体，并通过 gmeow:virtualLocationType 从数据引用它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accessUrl|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:accessUrl on a VirtualLocation for the common case; pairsWith the reified NetworkAddress for the promoted form."
+msgstr "在常见情形下于 VirtualLocation 上设置 gmeow:accessUrl；提升后的形式则与具体化的 NetworkAddress 配合（pairsWith）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/adjacentTo|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:adjacentTo between Locations; for precise mereotopology use the RCC-8 relations."
+msgstr "在 Location 之间断言 gmeow:adjacentTo；需要精确的拓扑部分整体关系时，使用 RCC-8 关系。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/asGeoJSON|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Put gmeow:asGeoJSON on a Geometry; data may tag the literal ^^geo:geoJSONLiteral."
+msgstr "把 gmeow:asGeoJSON 放在 Geometry 上；数据可以给字面量加上 ^^geo:geoJSONLiteral 标记。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/asWKT|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Put gmeow:asWKT on a Geometry; data may tag the literal ^^geo:wktLiteral, and gmeow:geometryType records its structural kind."
+msgstr "把 gmeow:asWKT 放在 Geometry 上；数据可以给字面量加上 ^^geo:wktLiteral 标记，并由 gmeow:geometryType 记录其结构种类。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bearing|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:bearing on the Orientation; pair with gmeow:heading for the compass facet."
+msgstr "在 Orientation 上设置 gmeow:bearing；与 gmeow:heading 配对构成罗盘侧面。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/capacityOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:capacityOf; generic observation queries reach it via the observedFeature spine."
+msgstr "设置恰好一个 gmeow:capacityOf；通用观测查询通过 observedFeature 主干到达它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/celestialEpoch|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Add gmeow:celestialEpoch to CelestialCoordinates alongside the frame; frame-relative per Principle 11."
+msgstr "在 CelestialCoordinates 上与参照系一并添加 gmeow:celestialEpoch；依原则 11 相对于参照系。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/celestialObjectType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one or more gmeow:CelestialObjectType individuals; competing classifications coexist as evidence (Principle 9)."
+msgstr "附加一个或多个 gmeow:CelestialObjectType 个体；相互竞争的分类作为证据并存（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containedInLocation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:containedInLocation between Locations; gmeow:generalizesVia walks it during coarsening, and gmeow:locatedAt propagates through it."
+msgstr "在 Location 之间断言 gmeow:containedInLocation；gmeow:generalizesVia 在粗化时沿它遍历，gmeow:locatedAt 也经它传播。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containedInPlace|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:containedInPlace to the immediate enclosing Place and let transitivity build the ladder; for contestation or boundary changes over time, promote to gmeow:ContainmentTenure or annotate the base triple with gmeow:accordingTo."
+msgstr "断言 gmeow:containedInPlace 指向直接包围它的 Place，让传递性构建阶梯；若存在争议或边界随时间变化，则提升为 gmeow:ContainmentTenure，或用 gmeow:accordingTo 注释基础三元组。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containmentChild|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:containmentChild per ContainmentTenure."
+msgstr "每个 ContainmentTenure 设置恰好一个 gmeow:containmentChild。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containmentParent|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:containmentParent per ContainmentTenure."
+msgstr "每个 ContainmentTenure 设置恰好一个 gmeow:containmentParent。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containsPlace|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Prefer asserting gmeow:containedInPlace and read gmeow:containsPlace by inversion; state it explicitly only in whole-rooted projections."
+msgstr "优先断言 gmeow:containedInPlace，并通过取逆读取 gmeow:containsPlace；仅在以整体为根的投影中才显式陈述它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coordinateFrame|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set one gmeow:coordinateFrame per SpatialCoordinates; for celestial points use it on CelestialCoordinates too."
+msgstr "每个 SpatialCoordinates 设置一个 gmeow:coordinateFrame；对于天球点，也在 CelestialCoordinates 上使用它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coordinateObservationOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:coordinateObservationOf on the CoordinateObservation; generic observation queries reach it via the spine."
+msgstr "在 CoordinateObservation 上设置 gmeow:coordinateObservationOf；通用观测查询通过主干到达它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coordinateResult|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:coordinateResult at a GeoCoordinates; the flat gmeow:hasCoordinates is its property-chain projection."
+msgstr "使 gmeow:coordinateResult 指向 GeoCoordinates；扁平的 gmeow:hasCoordinates 是它的属性链投影。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/currencyCode|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set one gmeow:currencyCode on a frame in gmeow:frameRealmCurrency; it projects to schema:currenciesAccepted and similar consumer terms."
+msgstr "在 gmeow:frameRealmCurrency 的参照系上设置一个 gmeow:currencyCode；它投影到 schema:currenciesAccepted 及类似的消费者术语。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/declination|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair gmeow:declination with gmeow:rightAscension and a declared gmeow:coordinateFrame."
+msgstr "把 gmeow:declination 与 gmeow:rightAscension 以及已声明的 gmeow:coordinateFrame 配对。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/determinacyModel|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set one gmeow:Determinacy individual as the frame default; individual values may still override via gmeow:hasDeterminacy."
+msgstr "设置一个 gmeow:Determinacy 个体作为参照系的默认值；个别值仍可通过 gmeow:hasDeterminacy 覆盖它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dimensionCount|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set one gmeow:dimensionCount; for high-D spaces leave actual dimensionality to gmeow:hasCoordinateMatrix shape."
+msgstr "设置一个 gmeow:dimensionCount；对于高维空间，把实际维数交给 gmeow:hasCoordinateMatrix 的形状。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/elevation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Add gmeow:elevation alongside gmeow:latitude / gmeow:longitude; for explicit vertical datums use the altitude/depth reference frames."
+msgstr "在 gmeow:latitude / gmeow:longitude 旁添加 gmeow:elevation；需要显式垂直基准时，使用高度或深度参照系。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/eulerOrder|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:eulerOrder alongside gmeow:yaw / gmeow:pitch / gmeow:roll."
+msgstr "在 gmeow:yaw / gmeow:pitch / gmeow:roll 旁设置 gmeow:eulerOrder。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKind|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set one gmeow:FrameKind individual on the frame."
+msgstr "在参照系上设置一个 gmeow:FrameKind 个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealm|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set one gmeow:FrameRealm individual on the frame."
+msgstr "在参照系上设置一个 gmeow:FrameRealm 个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameSolver|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:frameSolver as a literal naming the method; it directs the solver layer that executes gmeow:transformsTo."
+msgstr "把 gmeow:frameSolver 设置为命名方法的字面量；它指引执行 gmeow:transformsTo 的求解器层。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geocodeFrame|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:geocodeFrame; conversion to WGS84 is a solver computation (Principle 12)."
+msgstr "设置恰好一个 gmeow:geocodeFrame；向 WGS84 的转换是求解器的计算（原则 12）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geocodeValue|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set one gmeow:geocodeValue, or a per-system accessor (gmeow:plusCode, gmeow:geohash, …) which it backs."
+msgstr "设置一个 gmeow:geocodeValue，或由它支撑的各系统专属访问器（gmeow:plusCode、gmeow:geohash 等）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geohash|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:geohash on a Geocode whose gmeow:geocodeFrame is gmeow:referenceFrameGeohash."
+msgstr "在 gmeow:geocodeFrame 为 gmeow:referenceFrameGeohash 的 Geocode 上设置 gmeow:geohash。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geometryDeterminacy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:geometryDeterminacy to a gmeow:Determinacy individual; competing classifications coexist."
+msgstr "把 gmeow:geometryDeterminacy 设置为一个 gmeow:Determinacy 个体；相互竞争的分类并存。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geometryResult|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:geometryResult at a Geometry; the flat gmeow:hasGeometry is its property-chain projection."
+msgstr "使 gmeow:geometryResult 指向 Geometry；扁平的 gmeow:hasGeometry 是它的属性链投影。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geometryType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach a gmeow:GeometryType individual to the Geometry alongside gmeow:asWKT / gmeow:asGeoJSON."
+msgstr "在 gmeow:asWKT / gmeow:asGeoJSON 旁，把一个 gmeow:GeometryType 个体附加到 Geometry 上。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/h3|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:h3 on a Geocode whose gmeow:geocodeFrame is gmeow:referenceFrameH3; pair with gmeow:h3Resolution for the cell's declared resolution."
+msgstr "在 gmeow:geocodeFrame 为 gmeow:referenceFrameH3 的 Geocode 上设置 gmeow:h3；与 gmeow:h3Resolution 配对以给出单元所声明的分辨率。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/h3Resolution|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:h3Resolution on a Geocode alongside gmeow:h3; choose the resolution (0-15) matching the intended granularity, and coarsen (lower the resolution) before disclosing to gmeow:consumerPublicSite."
+msgstr "在 Geocode 上于 gmeow:h3 旁设置 gmeow:h3Resolution；选择与目标粒度相符的分辨率（0-15），并在向 gmeow:consumerPublicSite 披露前先粗化（降低分辨率）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasAxis|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach gmeow:Axis instances via gmeow:hasAxis; pair with gmeow:dimensionCount for the declared dimensionality."
+msgstr "通过 gmeow:hasAxis 附加 gmeow:Axis 实例；与 gmeow:dimensionCount 配对以给出所声明的维数。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCadastralReference|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:hasCadastralReference at a CadastralReference carrying value, type, authority, and jurisdiction."
+msgstr "使 gmeow:hasCadastralReference 指向携带值、类型、机构和管辖区的 CadastralReference。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCapacity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Use gmeow:hasCapacity for the common case; the measurement carries the result scalar, unit, and provenance."
+msgstr "在常见情形下使用 gmeow:hasCapacity；测量携带结果标量、单位和来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCelestialCoordinates|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:hasCelestialCoordinates at a CelestialCoordinates instance carrying gmeow:coordinateFrame and gmeow:celestialEpoch."
+msgstr "使 gmeow:hasCelestialCoordinates 指向携带 gmeow:coordinateFrame 和 gmeow:celestialEpoch 的 CelestialCoordinates 实例。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCentroid|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Use flat gmeow:hasCentroid for the common case; the full form carries frame and solver reference."
+msgstr "在常见情形下使用扁平的 gmeow:hasCentroid；完整形式携带参照系和求解器引用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCoordinateMatrix|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Put gmeow:hasCoordinateMatrix on the appropriate carrier; the matrix shape carries dimensionality the ontology does not assert as individuals."
+msgstr "把 gmeow:hasCoordinateMatrix 放在合适的载体上；矩阵的形状携带本体不以个体形式断言的维数。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCoordinateObservation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach CoordinateObservations via gmeow:hasCoordinateObservation; the flat gmeow:hasCoordinates / gmeow:hasGeometry follow from the chain through gmeow:coordinateResult / gmeow:geometryResult."
+msgstr "通过 gmeow:hasCoordinateObservation 附加 CoordinateObservation；扁平的 gmeow:hasCoordinates / gmeow:hasGeometry 由经过 gmeow:coordinateResult / gmeow:geometryResult 的链得出。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCoordinates|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Use the flat gmeow:hasCoordinates for one trusted point; otherwise reify via gmeow:hasCoordinateObservation → gmeow:coordinateResult, and pair with gmeow:coarsenTo + gmeow:hasSensitivity for disclosure control."
+msgstr "对于单个可信点使用扁平的 gmeow:hasCoordinates；否则通过 gmeow:hasCoordinateObservation → gmeow:coordinateResult 具体化，并与 gmeow:coarsenTo + gmeow:hasSensitivity 配对以控制披露。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasGeocode|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:hasGeocode at a Geocode carrying gmeow:geocodeFrame and a value; a place may bear geohash, Plus Code, and what3words at once."
+msgstr "使 gmeow:hasGeocode 指向携带 gmeow:geocodeFrame 和一个值的 Geocode；一个地点可同时带有 geohash、Plus Code 和 what3words。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasGeometry|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Use flat gmeow:hasGeometry for one trusted shape; otherwise reify via gmeow:hasCoordinateObservation → gmeow:geometryResult, and coarsen via gmeow:coarsenTo for sensitive extents."
+msgstr "对于单个可信形状使用扁平的 gmeow:hasGeometry；否则通过 gmeow:hasCoordinateObservation → gmeow:geometryResult 具体化，并对敏感范围通过 gmeow:coarsenTo 粗化。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasMetricKind|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set one gmeow:MetricKind individual; gmeow:ProximityMeasurement values in this frame are resolved by the solver using it."
+msgstr "设置一个 gmeow:MetricKind 个体；该参照系中的 gmeow:ProximityMeasurement 值由求解器借助它来解析。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasNetworkAddress|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:hasNetworkAddress at a NetworkAddress carrying gmeow:networkAddressType, gmeow:networkAddressValue, and gmeow:networkAddressFrame."
+msgstr "使 gmeow:hasNetworkAddress 指向携带 gmeow:networkAddressType、gmeow:networkAddressValue 和 gmeow:networkAddressFrame 的 NetworkAddress。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasOccupancy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Use gmeow:hasOccupancy for the common case; the measurement carries the count, unit, and time scope."
+msgstr "在常见情形下使用 gmeow:hasOccupancy；测量携带计数、单位和时间范围。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasPose|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:hasPose at a Pose carrying gmeow:hasPosePosition, gmeow:hasPoseOrientation, and gmeow:poseFrame."
+msgstr "使 gmeow:hasPose 指向携带 gmeow:hasPosePosition、gmeow:hasPoseOrientation 和 gmeow:poseFrame 的 Pose。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasPoseOrientation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:hasPoseOrientation at an Orientation carrying quaternion, Euler, or compass facets."
+msgstr "使 gmeow:hasPoseOrientation 指向携带四元数、欧拉角或罗盘侧面的 Orientation。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasPosePosition|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:hasPosePosition at SpatialCoordinates expressed in the gmeow:poseFrame."
+msgstr "使 gmeow:hasPosePosition 指向以 gmeow:poseFrame 表达的 SpatialCoordinates。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasReferenceFrame|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Prefer the most specific frame subproperty and let gmeow:hasReferenceFrame follow; generic consumers query the spine."
+msgstr "优先使用最具体的参照系子属性，让 gmeow:hasReferenceFrame 随之得出；通用消费者查询主干。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasReferencePosition|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set one gmeow:CelestialReferenceOrigin individual (aligned to IVOA refposition)."
+msgstr "设置一个 gmeow:CelestialReferenceOrigin 个体（与 IVOA 的 refposition 对齐）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasSequenceCoordinates|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:hasSequenceCoordinates at a SequenceCoordinates carrying start, end, strand, and gmeow:inReferenceAssembly."
+msgstr "使 gmeow:hasSequenceCoordinates 指向携带起点、终点、链和 gmeow:inReferenceAssembly 的 SequenceCoordinates。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasSequenceFeature|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach gmeow:SequenceFeature instances via gmeow:hasSequenceFeature; each carries its own coordinates and type."
+msgstr "通过 gmeow:hasSequenceFeature 附加 gmeow:SequenceFeature 实例；每个实例自带坐标和类型。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasSpatialMeasurement|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Use gmeow:hasSpatialMeasurement (or the place-specific gmeow:hasCoordinateObservation) to reach the measurement carrying frame and provenance."
+msgstr "使用 gmeow:hasSpatialMeasurement（或地点专用的 gmeow:hasCoordinateObservation）来到达携带参照系和来源的测量。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasTimeScale|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set one gmeow:TimeScale individual on the celestial frame."
+msgstr "在天球参照系上设置一个 gmeow:TimeScale 个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasTrajectorySample|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach LocationStates via gmeow:hasTrajectorySample; each sample carries its own instant/interval and frame."
+msgstr "通过 gmeow:hasTrajectorySample 附加 LocationState；每个采样自带时刻或区间以及参照系。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasUtilization|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Use gmeow:hasUtilization for the common case; the ratio is solver-derived from capacity and occupancy."
+msgstr "在常见情形下使用 gmeow:hasUtilization；比率由求解器根据容量和占用推导。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/heading|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:heading (and optionally gmeow:bearing) on the Orientation for the compass facet."
+msgstr "在 Orientation 上设置 gmeow:heading（以及可选的 gmeow:bearing）构成罗盘侧面。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/inReferenceAssembly|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:inReferenceAssembly; liftover to another assembly is a solver computation via gmeow:transformsTo."
+msgstr "设置恰好一个 gmeow:inReferenceAssembly；向另一装配的 liftover 是通过 gmeow:transformsTo 完成的求解器计算。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/isHostedBy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:isHostedBy at the hosting Entity; when the host ceases to exist the frame deactivates via its lifecycle interval."
+msgstr "使 gmeow:isHostedBy 指向承载它的 Entity；当宿主不再存在时，参照系通过其生命周期区间停用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/jurisdictionDeterminacy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:jurisdictionDeterminacy to a gmeow:Determinacy individual; sources may disagree and those claims coexist."
+msgstr "把 gmeow:jurisdictionDeterminacy 设置为一个 gmeow:Determinacy 个体；来源之间可以不一致，这些主张并存。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/jurisdictionPlace|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:jurisdictionPlace per JurisdictionTenure."
+msgstr "每个 JurisdictionTenure 设置恰好一个 gmeow:jurisdictionPlace。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/jurisdictionPolity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:jurisdictionPolity per JurisdictionTenure (an Agent)."
+msgstr "每个 JurisdictionTenure 设置恰好一个 gmeow:jurisdictionPolity（一个 Agent）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/latitude|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair gmeow:latitude with gmeow:longitude on the same GeoCoordinates; precise values are coarsenGuarded upstream via gmeow:hasCoordinates."
+msgstr "在同一 GeoCoordinates 上把 gmeow:latitude 与 gmeow:longitude 配对；精确值通过 gmeow:hasCoordinates 在上游受 coarsenGuarded 保护。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/locatedAt|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:locatedAt to the most specific Location; enclosing locations are derived by the property chain, so do not also assert every ancestor by hand."
+msgstr "把 gmeow:locatedAt 断言到最具体的 Location；包围它的位置由属性链推导，因此不要再手工断言每一个祖先。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/longitude|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair gmeow:longitude with gmeow:latitude on the same GeoCoordinates; precise values are coarsenGuarded upstream."
+msgstr "在同一 GeoCoordinates 上把 gmeow:longitude 与 gmeow:latitude 配对；精确值在上游受 coarsenGuarded 保护。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mgrs|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:mgrs on a Geocode whose gmeow:geocodeFrame is gmeow:referenceFrameMGRS."
+msgstr "在 gmeow:geocodeFrame 为 gmeow:referenceFrameMGRS 的 Geocode 上设置 gmeow:mgrs。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mileMarker|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:mileMarker on a Geocode whose gmeow:geocodeFrame is gmeow:referenceFrameMileMarker."
+msgstr "在 gmeow:geocodeFrame 为 gmeow:referenceFrameMileMarker 的 Geocode 上设置 gmeow:mileMarker。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressFrame|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set one gmeow:networkAddressFrame nested under gmeow:referenceFrameInternet via gmeow:parentFrame."
+msgstr "设置一个通过 gmeow:parentFrame 嵌套在 gmeow:referenceFrameInternet 之下的 gmeow:networkAddressFrame。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach a gmeow:NetworkAddressType individual to the NetworkAddress alongside its gmeow:networkAddressValue."
+msgstr "在 NetworkAddress 上，于其 gmeow:networkAddressValue 旁附加一个 gmeow:NetworkAddressType 个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressValue|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:networkAddressValue per NetworkAddress and pair it with gmeow:networkAddressType."
+msgstr "每个 NetworkAddress 设置恰好一个 gmeow:networkAddressValue，并与 gmeow:networkAddressType 配对。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/occupancyOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:occupancyOf per Occupancy."
+msgstr "每个 Occupancy 设置恰好一个 gmeow:occupancyOf。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayAuthority|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:overlayAuthority (an Agent) per RegulatoryOverlay."
+msgstr "每个 RegulatoryOverlay 设置恰好一个 gmeow:overlayAuthority（一个 Agent）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayDesignator|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:overlayDesignator literal per RegulatoryOverlay."
+msgstr "每个 RegulatoryOverlay 设置恰好一个 gmeow:overlayDesignator 字面量。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayDeterminacy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:overlayDeterminacy to a gmeow:Determinacy individual; sources may disagree and those claims coexist."
+msgstr "把 gmeow:overlayDeterminacy 设置为一个 gmeow:Determinacy 个体；来源之间可以不一致，这些主张并存。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayLowerBound|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:overlayLowerBound at a math:Quantity with QUDT unit in an altitude/depth reference frame; pair with gmeow:overlayUpperBound."
+msgstr "使 gmeow:overlayLowerBound 指向带有 QUDT 单位、位于高度或深度参照系中的 math:Quantity；与 gmeow:overlayUpperBound 配对。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayPlace|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:overlayPlace; the place holds the geometry, the overlay holds the regulation and temporal scope."
+msgstr "设置恰好一个 gmeow:overlayPlace；地点携带几何，叠加层携带法规和时间范围。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayRegulation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:overlayRegulation at one or more gmeow:RightsStatement instances; multiple legal instruments may apply."
+msgstr "使 gmeow:overlayRegulation 指向一个或多个 gmeow:RightsStatement 实例；可能适用多个法律文书。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one or more gmeow:RegulatoryOverlayType individuals; competing classifications coexist as evidence."
+msgstr "附加一个或多个 gmeow:RegulatoryOverlayType 个体；相互竞争的分类作为证据并存。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayUpperBound|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:overlayUpperBound at a math:Quantity with QUDT unit in an explicit vertical frame; pair with gmeow:overlayLowerBound."
+msgstr "使 gmeow:overlayUpperBound 指向带有 QUDT 单位、位于显式垂直参照系中的 math:Quantity；与 gmeow:overlayLowerBound 配对。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/parentFrame|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set one gmeow:parentFrame; static-vs-dynamic transforms are distinguished by statement-level temporal metadata, not new properties."
+msgstr "设置一个 gmeow:parentFrame；静态与动态变换通过语句级时间元数据区分，而不是新增属性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/physicalPlace|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:physicalPlace at the Place holding the device, then chain that place's geography via gmeow:containedInPlace."
+msgstr "使 gmeow:physicalPlace 指向承载设备的 Place，然后通过 gmeow:containedInPlace 串联该地点的地理层级。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitch|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:pitch with gmeow:yaw, gmeow:roll, and gmeow:eulerOrder."
+msgstr "把 gmeow:pitch 与 gmeow:yaw、gmeow:roll 和 gmeow:eulerOrder 一起设置。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeDeterminacy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:placeDeterminacy to a gmeow:Determinacy individual; competing source models coexist."
+msgstr "把 gmeow:placeDeterminacy 设置为一个 gmeow:Determinacy 个体；相互竞争的来源模型并存。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeSupersededBy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:placeSupersededBy from the old place to the new; read the inverse via gmeow:placeSupersedes."
+msgstr "从旧地点向新地点断言 gmeow:placeSupersededBy；通过 gmeow:placeSupersedes 读取其逆。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeSupersedes|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:placeSupersedes from the successor; merged municipalities point to all predecessors."
+msgstr "从后继地点断言 gmeow:placeSupersedes；合并的市镇指向其所有前身。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one or more gmeow:PlaceType individuals; competing source classifications coexist rather than collapse (Principle 9)."
+msgstr "附加一个或多个 gmeow:PlaceType 个体；相互竞争的来源分类并存，而不是被压缩为一个（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/plusCode|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:plusCode on a Geocode whose gmeow:geocodeFrame is gmeow:referenceFramePlusCode."
+msgstr "在 gmeow:geocodeFrame 为 gmeow:referenceFramePlusCode 的 Geocode 上设置 gmeow:plusCode。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/poseFrame|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set one gmeow:poseFrame matching the gmeow:hasPosePosition coordinate frame."
+msgstr "设置一个与 gmeow:hasPosePosition 的坐标参照系一致的 gmeow:poseFrame。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/proximity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Use flat gmeow:proximity for the common case; the measurement still carries gmeow:proximityTo, the frame, and the result scalar."
+msgstr "在常见情形下使用扁平的 gmeow:proximity；测量仍然携带 gmeow:proximityTo、参照系和结果标量。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/proximityTo|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:proximityTo per ProximityMeasurement."
+msgstr "每个 ProximityMeasurement 设置恰好一个 gmeow:proximityTo。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/quaternionW|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:quaternionW with X/Y/Z on the same Orientation."
+msgstr "在同一 Orientation 上把 gmeow:quaternionW 与 X/Y/Z 一起设置。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/quaternionX|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:quaternionX with Y/Z/W on the same Orientation as one coherent quaternion."
+msgstr "在同一 Orientation 上把 gmeow:quaternionX 与 Y/Z/W 一起设置，构成一个连贯的四元数。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/quaternionY|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:quaternionY with X/Z/W on the same Orientation."
+msgstr "在同一 Orientation 上把 gmeow:quaternionY 与 X/Z/W 一起设置。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/quaternionZ|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:quaternionZ with X/Y/W on the same Orientation."
+msgstr "在同一 Orientation 上把 gmeow:quaternionZ 与 X/Y/W 一起设置。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8dc|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert one RCC-8 relation per region pair; the gmeow:rcc8* relations are declared pairwise-disjoint."
+msgstr "每对区域断言一种 RCC-8 关系；gmeow:rcc8* 关系被声明为两两互斥。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8ec|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert exactly one RCC-8 relation per region pair from the pairwise-disjoint set."
+msgstr "每对区域从两两互斥的集合中断言恰好一种 RCC-8 关系。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8eq|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert exactly one RCC-8 relation per region pair; EQ states coincident extent only."
+msgstr "每对区域断言恰好一种 RCC-8 关系；EQ 仅表示范围重合。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8ntpp|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert exactly one RCC-8 relation per region pair; NTPP feeds the containment/part spine."
+msgstr "每对区域断言恰好一种 RCC-8 关系；NTPP 为包含/部分主干提供输入。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8ntppi|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert exactly one RCC-8 relation per region pair; NTPPi feeds the has-part spine."
+msgstr "每对区域断言恰好一种 RCC-8 关系；NTPPi 为“拥有部分”主干提供输入。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8po|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert exactly one RCC-8 relation per region pair."
+msgstr "每对区域断言恰好一种 RCC-8 关系。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8tpp|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert exactly one RCC-8 relation per region pair; TPP feeds the containment/part spine."
+msgstr "每对区域断言恰好一种 RCC-8 关系；TPP 为包含/部分主干提供输入。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8tppi|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert exactly one RCC-8 relation per region pair; TPPi feeds the has-part spine."
+msgstr "每对区域断言恰好一种 RCC-8 关系；TPPi 为“拥有部分”主干提供输入。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceAuthority|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:referenceAuthority (an Agent) per CadastralReference."
+msgstr "每个 CadastralReference 设置恰好一个 gmeow:referenceAuthority（一个 Agent）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceJurisdiction|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:referenceJurisdiction (a Place) per CadastralReference."
+msgstr "每个 CadastralReference 设置恰好一个 gmeow:referenceJurisdiction（一个 Place）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach a gmeow:CadastralReferenceType individual; competing source classifications coexist."
+msgstr "附加一个 gmeow:CadastralReferenceType 个体；相互竞争的来源分类并存。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceValue|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:referenceValue and pair it with gmeow:referenceType."
+msgstr "设置恰好一个 gmeow:referenceValue，并与 gmeow:referenceType 配对。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requiresHost|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:requiresHost true for frames bound to a host (a robot base, a building grid) and pair with gmeow:isHostedBy on instances."
+msgstr "对绑定到宿主的参照系（机器人底座、建筑网格）把 gmeow:requiresHost 设为真，并在实例上与 gmeow:isHostedBy 配对。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rightAscension|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair gmeow:rightAscension with gmeow:declination and a declared gmeow:coordinateFrame (Principle 11)."
+msgstr "把 gmeow:rightAscension 与 gmeow:declination 以及已声明的 gmeow:coordinateFrame 配对（原则 11）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/roll|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:roll with gmeow:yaw, gmeow:pitch, and gmeow:eulerOrder."
+msgstr "把 gmeow:roll 与 gmeow:yaw、gmeow:pitch 和 gmeow:eulerOrder 一起设置。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceEnd|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:sequenceEnd with gmeow:sequenceStart; meaning depends on gmeow:inReferenceAssembly."
+msgstr "把 gmeow:sequenceEnd 与 gmeow:sequenceStart 一起设置；其含义取决于 gmeow:inReferenceAssembly。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceFeatureType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one or more gmeow:SequenceFeatureType individuals to the SequenceFeature."
+msgstr "把一个或多个 gmeow:SequenceFeatureType 个体附加到 SequenceFeature 上。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceStart|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:sequenceStart with gmeow:sequenceEnd on the SequenceCoordinates; meaning depends on gmeow:inReferenceAssembly."
+msgstr "在 SequenceCoordinates 上把 gmeow:sequenceStart 与 gmeow:sequenceEnd 一起设置；其含义取决于 gmeow:inReferenceAssembly。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceStrand|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:sequenceStrand to a gmeow:StrandOrientation individual."
+msgstr "把 gmeow:sequenceStrand 设置为一个 gmeow:StrandOrientation 个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/spatialCoverage|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:spatialCoverage at a Place; it projects to dcterms:spatial and schema:spatialCoverage."
+msgstr "使 gmeow:spatialCoverage 指向 Place；它投影到 dcterms:spatial 和 schema:spatialCoverage。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/spatialMeasurementOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:spatialMeasurementOf on the SpatialMeasurement; gmeow:coordinateObservationOf specializes it for places."
+msgstr "在 SpatialMeasurement 上设置 gmeow:spatialMeasurementOf；gmeow:coordinateObservationOf 为地点对其进行特化。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/spatiallyConnectsTo|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:spatiallyConnectsTo between Locations; it carries traversability, distinct from adjacency and containment."
+msgstr "在 Location 之间断言 gmeow:spatiallyConnectsTo；它表示可通行性，不同于毗邻和包含。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateAtInstant|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:stateAtInstant at an Instant; samples of a Trajectory typically use this."
+msgstr "使 gmeow:stateAtInstant 指向 Instant；Trajectory 的采样通常使用它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateDuringInterval|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:stateDuringInterval at a TimeInterval; choose interval-vs-instant per the state's temporal nature."
+msgstr "使 gmeow:stateDuringInterval 指向 TimeInterval；根据状态的时间性质选择区间或时刻。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateHasAngularVelocity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:stateHasAngularVelocity at a math:Quantity expressed in the gmeow:stateReferenceFrame."
+msgstr "使 gmeow:stateHasAngularVelocity 指向以 gmeow:stateReferenceFrame 表达的 math:Quantity。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateHasVelocity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:stateHasVelocity at a math:Quantity (value + unit) expressed in the gmeow:stateReferenceFrame."
+msgstr "使 gmeow:stateHasVelocity 指向以 gmeow:stateReferenceFrame 表达的 math:Quantity（值加单位）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:stateOf per LocationState; the inverse view is the entity's collection of states."
+msgstr "每个 LocationState 设置恰好一个 gmeow:stateOf；逆向视图是该实体的状态集合。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateReferenceFrame|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:stateReferenceFrame; relative-frame transforms are computed by the solver."
+msgstr "设置恰好一个 gmeow:stateReferenceFrame；相对参照系之间的变换由求解器计算。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storageMedium|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:StorageMedium individual; a change of medium is a different StorageLocation, not a second value."
+msgstr "设置恰好一个 gmeow:StorageMedium 个体；更换介质即是另一个 StorageLocation，而不是第二个值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storagePath|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Add gmeow:storagePath alongside gmeow:storageService and the functional gmeow:storageMedium."
+msgstr "在 gmeow:storageService 和函数性属性 gmeow:storageMedium 旁添加 gmeow:storagePath。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storageService|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Add gmeow:storageService as a descriptive literal alongside gmeow:storageMedium and gmeow:storagePath."
+msgstr "在 gmeow:storageMedium 和 gmeow:storagePath 旁，把 gmeow:storageService 作为描述性字面量添加。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storedIn|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:storedIn from the digital object to a StorageLocation, and link that store's device site via gmeow:physicalPlace when geography matters."
+msgstr "从数字对象向 StorageLocation 断言 gmeow:storedIn，并在地理位置重要时通过 gmeow:physicalPlace 链接该存储的设备站点。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureDeterminacy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:tenureDeterminacy to a gmeow:Determinacy individual; sources may disagree and those claims coexist."
+msgstr "把 gmeow:tenureDeterminacy 设置为一个 gmeow:Determinacy 个体；来源之间可以不一致，这些主张并存。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureParty|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:tenureParty (an Agent) per LandTenure."
+msgstr "每个 LandTenure 设置恰好一个 gmeow:tenureParty（一个 Agent）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenurePlace|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:tenurePlace per LandTenure."
+msgstr "每个 LandTenure 设置恰好一个 gmeow:tenurePlace。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureRights|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:tenureRights at one or more gmeow:RightsStatement instances; multiple instruments may apply."
+msgstr "使 gmeow:tenureRights 指向一个或多个 gmeow:RightsStatement 实例；可能适用多个文书。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one or more gmeow:LandTenureType individuals; competing classifications coexist as evidence."
+msgstr "附加一个或多个 gmeow:LandTenureType 个体；相互竞争的分类作为证据并存。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/timezone|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Add one or more gmeow:timezone literals to the Location; multiple zones coexist for a spanning place."
+msgstr "在 Location 上添加一个或多个 gmeow:timezone 字面量；跨越多个时区的地点可有多个时区并存。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/trajectoryOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:trajectoryOf per Trajectory."
+msgstr "每个 Trajectory 设置恰好一个 gmeow:trajectoryOf。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/trajectoryReferenceFrame|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:trajectoryReferenceFrame, a subproperty of gmeow:hasReferenceFrame."
+msgstr "设置恰好一个 gmeow:trajectoryReferenceFrame，它是 gmeow:hasReferenceFrame 的子属性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/transformsTo|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:transformsTo between frames and let gmeow:frameSolver name the method; the computation stays out of the OWL core."
+msgstr "在参照系之间断言 gmeow:transformsTo，并让 gmeow:frameSolver 命名方法；计算保留在 OWL 内核之外。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/unLocode|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:unLocode on a Geocode whose gmeow:geocodeFrame is gmeow:referenceFrameUNLocode."
+msgstr "在 gmeow:geocodeFrame 为 gmeow:referenceFrameUNLocode 的 Geocode 上设置 gmeow:unLocode。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/utilizationOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:utilizationOf per Utilization."
+msgstr "每个 Utilization 设置恰好一个 gmeow:utilizationOf。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/virtualLocationType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one or more gmeow:VirtualLocationType individuals; competing classifications coexist as evidence."
+msgstr "附加一个或多个 gmeow:VirtualLocationType 个体；相互竞争的分类作为证据并存。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/virtualPlatform|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Add gmeow:virtualPlatform as a descriptive literal alongside gmeow:virtualLocationType and gmeow:accessUrl."
+msgstr "在 gmeow:virtualLocationType 和 gmeow:accessUrl 旁，把 gmeow:virtualPlatform 作为描述性字面量添加。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/what3words|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:what3words on a Geocode whose gmeow:geocodeFrame is gmeow:referenceFrameWhat3Words."
+msgstr "在 gmeow:geocodeFrame 为 gmeow:referenceFrameWhat3Words 的 Geocode 上设置 gmeow:what3words。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/yaw|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:yaw with gmeow:pitch, gmeow:roll, and gmeow:eulerOrder on the Orientation."
+msgstr "在 Orientation 上把 gmeow:yaw 与 gmeow:pitch、gmeow:roll 和 gmeow:eulerOrder 一起设置。"

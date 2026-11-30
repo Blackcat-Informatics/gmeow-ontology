@@ -3152,3 +3152,755 @@ msgstr "Ne pas le mêler à un autre système sur un même Geocode."
 msgctxt "https://blackcatinformatics.ca/gmeow/yaw|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid stating Euler angles without gmeow:eulerOrder (the rotation order disambiguates them)."
 msgstr "Ne pas énoncer des angles d’Euler sans gmeow:eulerOrder (l’ordre de rotation lève leur ambiguïté)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Axis|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach Axis instances to a frame via gmeow:hasAxis; for high-dimensional spaces carry the structure in a single axis matrix, not many individuals."
+msgstr "Rattacher des instances d’Axis à un référentiel par gmeow:hasAxis ; pour les espaces de grande dimension, porter la structure dans une seule matrice d’axe, non dans de nombreux individus."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/BiologicalSequenceLocation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type as BiologicalSequenceLocation and attach features via gmeow:hasSequenceFeature; the features carry their own coordinates and types."
+msgstr "Typer comme BiologicalSequenceLocation et rattacher les caractéristiques par gmeow:hasSequenceFeature ; les caractéristiques portent leurs propres coordonnées et types."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CadastralReference|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint CadastralReference, set the functional gmeow:referenceValue, gmeow:referenceType, gmeow:referenceAuthority, gmeow:referenceJurisdiction, and link from the place via gmeow:hasCadastralReference; carry re-survey validity with validFrom / validUntil."
+msgstr "Créer une CadastralReference, renseigner les propriétés fonctionnelles gmeow:referenceValue, gmeow:referenceType, gmeow:referenceAuthority, gmeow:referenceJurisdiction, et la lier depuis le lieu par gmeow:hasCadastralReference ; porter la validité d’un nouveau levé avec validFrom / validUntil."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CadastralReferenceType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the kind as a gmeow:CadastralReferenceType individual and reference it via gmeow:referenceType."
+msgstr "Créer le genre comme individu gmeow:CadastralReferenceType et le référencer par gmeow:referenceType."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Capacity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint Capacity, set gmeow:capacityOf, point gmeow:observationResult at a math:Quantity carrying math:dimensionless and its count value, and index competing claims with gmeow:accordingTo."
+msgstr "Créer une Capacity, renseigner gmeow:capacityOf, pointer gmeow:observationResult vers une math:Quantity portant math:dimensionless et sa valeur de dénombrement, et indexer les revendications concurrentes par gmeow:accordingTo."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CelestialCoordinates|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint CelestialCoordinates with gmeow:rightAscension / gmeow:declination / gmeow:celestialEpoch and declare the frame via gmeow:coordinateFrame."
+msgstr "Créer des CelestialCoordinates avec gmeow:rightAscension / gmeow:declination / gmeow:celestialEpoch et déclarer le référentiel par gmeow:coordinateFrame."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CelestialLocation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type as CelestialLocation, set gmeow:celestialObjectType, attach gmeow:hasCelestialCoordinates, and coreference external catalogues (SIMBAD, NED, VizieR) via the coreference slice."
+msgstr "Typer comme CelestialLocation, renseigner gmeow:celestialObjectType, rattacher gmeow:hasCelestialCoordinates, et mettre en coréférence les catalogues externes (SIMBAD, NED, VizieR) via la tranche de coréférence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CelestialObjectType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the kind as a gmeow:CelestialObjectType individual and reference it via gmeow:celestialObjectType."
+msgstr "Créer le genre comme individu gmeow:CelestialObjectType et le référencer par gmeow:celestialObjectType."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CelestialReferenceOrigin|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the origin as a gmeow:CelestialReferenceOrigin individual and reference it from a celestial frame via gmeow:hasReferencePosition."
+msgstr "Créer l’origine comme individu gmeow:CelestialReferenceOrigin et la référencer depuis un référentiel céleste par gmeow:hasReferencePosition."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ContainmentTenure|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint ContainmentTenure, set gmeow:containmentChild / gmeow:containmentParent, and scope with gmeow:duringInterval."
+msgstr "Créer une ContainmentTenure, renseigner gmeow:containmentChild / gmeow:containmentParent, et borner par gmeow:duringInterval."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoordinateObservation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint CoordinateObservation, set gmeow:coordinateObservationOf, point gmeow:coordinateResult / gmeow:geometryResult at the value, and declare gmeow:hasReferenceFrame plus method/confidence."
+msgstr "Créer une CoordinateObservation, renseigner gmeow:coordinateObservationOf, pointer gmeow:coordinateResult / gmeow:geometryResult vers la valeur, et déclarer gmeow:hasReferenceFrame ainsi que la méthode et la confiance."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FrameKind|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the kind as a gmeow:FrameKind individual and reference it from a frame via the functional gmeow:frameKind."
+msgstr "Créer le genre comme individu gmeow:FrameKind et le référencer depuis un référentiel par la propriété fonctionnelle gmeow:frameKind."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FrameRealm|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the realm as a gmeow:FrameRealm individual and reference it from a frame via the functional gmeow:frameRealm."
+msgstr "Créer le domaine comme individu gmeow:FrameRealm et le référencer depuis un référentiel par la propriété fonctionnelle gmeow:frameRealm."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GeoCoordinates|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint GeoCoordinates with gmeow:latitude / gmeow:longitude / gmeow:elevation; reach it from a place via gmeow:hasCoordinates or via CoordinateObservation → gmeow:coordinateResult carrying frame and provenance."
+msgstr "Créer des GeoCoordinates avec gmeow:latitude / gmeow:longitude / gmeow:elevation ; y accéder depuis un lieu par gmeow:hasCoordinates ou par CoordinateObservation → gmeow:coordinateResult, qui porte référentiel et provenance."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Geocode|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint a Geocode, set the functional gmeow:geocodeFrame and one gmeow:geocodeValue (or a per-system accessor like gmeow:plusCode), and link from the place via gmeow:hasGeocode."
+msgstr "Créer un Geocode, renseigner la propriété fonctionnelle gmeow:geocodeFrame et un gmeow:geocodeValue (ou un accesseur propre au système comme gmeow:plusCode), et le lier depuis le lieu par gmeow:hasGeocode."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Geometry|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint Geometry with gmeow:geometryType and gmeow:asWKT / gmeow:asGeoJSON; reach it from a place via gmeow:hasGeometry or CoordinateObservation → gmeow:geometryResult."
+msgstr "Créer une Geometry avec gmeow:geometryType et gmeow:asWKT / gmeow:asGeoJSON ; y accéder depuis un lieu par gmeow:hasGeometry ou par CoordinateObservation → gmeow:geometryResult."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GeometryType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint or reuse a gmeow:GeometryType individual and reference it from a Geometry via gmeow:geometryType."
+msgstr "Créer ou réutiliser un individu gmeow:GeometryType et le référencer depuis une Geometry par gmeow:geometryType."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/JurisdictionTenure|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint JurisdictionTenure, set gmeow:jurisdictionPlace and gmeow:jurisdictionPolity, scope with gmeow:duringInterval, and index competing claims with gmeow:accordingTo."
+msgstr "Créer une JurisdictionTenure, renseigner gmeow:jurisdictionPlace et gmeow:jurisdictionPolity, borner par gmeow:duringInterval, et indexer les revendications concurrentes par gmeow:accordingTo."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LandTenure|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint LandTenure, set gmeow:tenurePlace / gmeow:tenureParty / gmeow:tenureType, reference rights via gmeow:tenureRights, and model joint ownership or contested titles as multiple standpoint-indexed instances (Principle 9)."
+msgstr "Créer une LandTenure, renseigner gmeow:tenurePlace / gmeow:tenureParty / gmeow:tenureType, référencer les droits par gmeow:tenureRights, et modéliser la copropriété ou les titres contestés comme plusieurs instances indexées par point de vue (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LandTenureType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the kind as a gmeow:LandTenureType individual and reference it from a tenure via gmeow:tenureType."
+msgstr "Créer le genre comme individu gmeow:LandTenureType et le référencer depuis une tenure par gmeow:tenureType."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Location|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the locus with its most specific Location subkind and hang gmeow:locatedAt, gmeow:containedInLocation, and the RCC-8 topology relations off the Location spine."
+msgstr "Typer le lieu par son sous-genre de Location le plus spécifique et suspendre gmeow:locatedAt, gmeow:containedInLocation et les relations topologiques RCC-8 à l’épine Location."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LocationState|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint LocationState, set gmeow:stateOf, scope it with gmeow:stateAtInstant or gmeow:stateDuringInterval, and declare gmeow:stateReferenceFrame; samples compose a Trajectory via gmeow:hasTrajectorySample."
+msgstr "Créer un LocationState, renseigner gmeow:stateOf, le borner par gmeow:stateAtInstant ou gmeow:stateDuringInterval, et déclarer gmeow:stateReferenceFrame ; les échantillons composent une Trajectory par gmeow:hasTrajectorySample."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MetricKind|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the metric as a gmeow:MetricKind individual and reference it from a frame via the functional gmeow:hasMetricKind."
+msgstr "Créer la métrique comme individu gmeow:MetricKind et la référencer depuis un référentiel par la propriété fonctionnelle gmeow:hasMetricKind."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NetworkAddress|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type as NetworkAddress, set gmeow:networkAddressType and gmeow:networkAddressValue, and declare gmeow:networkAddressFrame nested under gmeow:referenceFrameInternet via gmeow:parentFrame."
+msgstr "Typer comme NetworkAddress, renseigner gmeow:networkAddressType et gmeow:networkAddressValue, et déclarer gmeow:networkAddressFrame imbriqué sous gmeow:referenceFrameInternet par gmeow:parentFrame."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NetworkAddressType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the scheme as a gmeow:NetworkAddressType individual and reference it from a NetworkAddress via gmeow:networkAddressType."
+msgstr "Créer le schéma comme individu gmeow:NetworkAddressType et le référencer depuis une NetworkAddress par gmeow:networkAddressType."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Occupancy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint Occupancy, set gmeow:occupancyOf, and point gmeow:observationResult at a math:Quantity; pair with Capacity to derive Utilization."
+msgstr "Créer une Occupancy, renseigner gmeow:occupancyOf, et pointer gmeow:observationResult vers une math:Quantity ; l’apparier à une Capacity pour dériver l’Utilization."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Orientation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint Orientation and fill whichever facet applies — quaternion (X/Y/Z/W), Euler (yaw/pitch/roll + gmeow:eulerOrder), or compass (heading/bearing); multiple facets may co-occur."
+msgstr "Créer une Orientation et renseigner la facette applicable — quaternion (X/Y/Z/W), Euler (lacet/tangage/roulis + gmeow:eulerOrder) ou boussole (heading/bearing) ; plusieurs facettes peuvent coexister."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Place|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type as Place, set gmeow:placeType, chain the containment ladder with gmeow:containedInPlace, and attach coordinates via gmeow:hasCoordinates or the reified CoordinateObservation."
+msgstr "Typer comme Place, renseigner gmeow:placeType, enchaîner l’échelle de confinement par gmeow:containedInPlace, et rattacher les coordonnées par gmeow:hasCoordinates ou par la CoordinateObservation réifiée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PlaceType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the kind as a gmeow:PlaceType individual and reference it from a Place via gmeow:placeType."
+msgstr "Créer le genre comme individu gmeow:PlaceType et le référencer depuis un Place par gmeow:placeType."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Pose|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint Pose, link gmeow:hasPosePosition (SpatialCoordinates) and gmeow:hasPoseOrientation (Orientation), and declare exactly one gmeow:poseFrame."
+msgstr "Créer une Pose, lier gmeow:hasPosePosition (SpatialCoordinates) et gmeow:hasPoseOrientation (Orientation), et déclarer exactement un gmeow:poseFrame."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProximityMeasurement|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint ProximityMeasurement, set gmeow:observedFeature (the from-entity) and gmeow:proximityTo (the target), and point gmeow:observationResult at a math:Quantity in a frame with gmeow:hasMetricKind."
+msgstr "Créer une ProximityMeasurement, renseigner gmeow:observedFeature (l’entité d’origine) et gmeow:proximityTo (la cible), et pointer gmeow:observationResult vers une math:Quantity dans un référentiel doté de gmeow:hasMetricKind."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ReferenceFrame|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint a ReferenceFrame, set gmeow:frameRealm / gmeow:frameKind / gmeow:hasMetricKind, nest it via gmeow:parentFrame, and point coordinate values at it via gmeow:hasReferenceFrame."
+msgstr "Créer un ReferenceFrame, renseigner gmeow:frameRealm / gmeow:frameKind / gmeow:hasMetricKind, l’imbriquer par gmeow:parentFrame, et pointer les valeurs de coordonnées vers lui par gmeow:hasReferenceFrame."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RegulatoryOverlay|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint RegulatoryOverlay, set gmeow:overlayPlace / gmeow:overlayAuthority / gmeow:overlayType, link deontic rules via gmeow:overlayRegulation, and carry 3D bounds via gmeow:overlayLowerBound / gmeow:overlayUpperBound."
+msgstr "Créer une RegulatoryOverlay, renseigner gmeow:overlayPlace / gmeow:overlayAuthority / gmeow:overlayType, lier les règles déontiques par gmeow:overlayRegulation, et porter les bornes 3D par gmeow:overlayLowerBound / gmeow:overlayUpperBound."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RegulatoryOverlayType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the kind as a gmeow:RegulatoryOverlayType individual and reference it from an overlay via gmeow:overlayType."
+msgstr "Créer le genre comme individu gmeow:RegulatoryOverlayType et le référencer depuis une surcouche par gmeow:overlayType."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SequenceCoordinates|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint SequenceCoordinates, set gmeow:sequenceStart / gmeow:sequenceEnd / gmeow:sequenceStrand, and declare gmeow:inReferenceAssembly."
+msgstr "Créer des SequenceCoordinates, renseigner gmeow:sequenceStart / gmeow:sequenceEnd / gmeow:sequenceStrand, et déclarer gmeow:inReferenceAssembly."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SequenceFeature|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint SequenceFeature, set gmeow:sequenceFeatureType, attach gmeow:hasSequenceCoordinates, and link from the container via gmeow:hasSequenceFeature."
+msgstr "Créer une SequenceFeature, renseigner gmeow:sequenceFeatureType, rattacher gmeow:hasSequenceCoordinates, et la lier depuis le conteneur par gmeow:hasSequenceFeature."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SequenceFeatureType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the kind as a gmeow:SequenceFeatureType individual and reference it via gmeow:sequenceFeatureType."
+msgstr "Créer le genre comme individu gmeow:SequenceFeatureType et le référencer par gmeow:sequenceFeatureType."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SpatialCoordinates|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint SpatialCoordinates, declare gmeow:coordinateFrame, and carry n-D values via gmeow:hasCoordinateMatrix when beyond a simple triple."
+msgstr "Créer des SpatialCoordinates, déclarer gmeow:coordinateFrame, et porter les valeurs n-D par gmeow:hasCoordinateMatrix au-delà d’un simple triplet."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SpatialMeasurement|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint a SpatialMeasurement (or subkind), set gmeow:spatialMeasurementOf and gmeow:vantage, and carry the result via the observation-result spine."
+msgstr "Créer une SpatialMeasurement (ou un sous-genre), renseigner gmeow:spatialMeasurementOf et gmeow:vantage, et porter le résultat par l’épine du résultat d’observation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StorageLocation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type as StorageLocation, set the functional gmeow:storageMedium, give gmeow:storagePath / gmeow:storageService, and point gmeow:physicalPlace at the holding Place when the device is geographically located."
+msgstr "Typer comme StorageLocation, renseigner la propriété fonctionnelle gmeow:storageMedium, donner gmeow:storagePath / gmeow:storageService, et pointer gmeow:physicalPlace vers le Place qui l’héberge lorsque l’appareil est situé géographiquement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StorageMedium|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the medium as a gmeow:StorageMedium individual and reference it from a StorageLocation via the functional gmeow:storageMedium."
+msgstr "Créer le support comme individu gmeow:StorageMedium et le référencer depuis une StorageLocation par la propriété fonctionnelle gmeow:storageMedium."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StrandOrientation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference a seeded gmeow:StrandOrientation individual from SequenceCoordinates via gmeow:sequenceStrand."
+msgstr "Référencer un individu prédéfini gmeow:StrandOrientation depuis des SequenceCoordinates par gmeow:sequenceStrand."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Trajectory|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint Trajectory, set gmeow:trajectoryOf and gmeow:trajectoryReferenceFrame, attach LocationStates via gmeow:hasTrajectorySample, and record gmeow:wasDerivedFrom the source Stream."
+msgstr "Créer une Trajectory, renseigner gmeow:trajectoryOf et gmeow:trajectoryReferenceFrame, rattacher des LocationStates par gmeow:hasTrajectorySample, et consigner gmeow:wasDerivedFrom pour le Stream source."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Utilization|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint Utilization, set gmeow:utilizationOf, and point gmeow:observationResult at a ratio/percentage math:Quantity."
+msgstr "Créer une Utilization, renseigner gmeow:utilizationOf, et pointer gmeow:observationResult vers une math:Quantity de type rapport ou pourcentage."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/VirtualLocation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type as VirtualLocation, set gmeow:virtualLocationType, give gmeow:accessUrl for the flat case and promote to gmeow:hasNetworkAddress / NetworkAddress when frame and provenance matter."
+msgstr "Typer comme VirtualLocation, renseigner gmeow:virtualLocationType, donner gmeow:accessUrl pour le cas à plat et promouvoir en gmeow:hasNetworkAddress / NetworkAddress lorsque le référentiel et la provenance comptent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/VirtualLocationType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the kind as a gmeow:VirtualLocationType individual and reference it from data via gmeow:virtualLocationType."
+msgstr "Créer le genre comme individu gmeow:VirtualLocationType et le référencer depuis les données par gmeow:virtualLocationType."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accessUrl|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:accessUrl on a VirtualLocation for the common case; pairsWith the reified NetworkAddress for the promoted form."
+msgstr "Renseigner gmeow:accessUrl sur une VirtualLocation pour le cas courant ; pairsWith la NetworkAddress réifiée pour la forme promue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/adjacentTo|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:adjacentTo between Locations; for precise mereotopology use the RCC-8 relations."
+msgstr "Affirmer gmeow:adjacentTo entre des Locations ; pour une méréotopologie précise, employer les relations RCC-8."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/asGeoJSON|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Put gmeow:asGeoJSON on a Geometry; data may tag the literal ^^geo:geoJSONLiteral."
+msgstr "Placer gmeow:asGeoJSON sur une Geometry ; les données peuvent étiqueter le littéral ^^geo:geoJSONLiteral."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/asWKT|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Put gmeow:asWKT on a Geometry; data may tag the literal ^^geo:wktLiteral, and gmeow:geometryType records its structural kind."
+msgstr "Placer gmeow:asWKT sur une Geometry ; les données peuvent étiqueter le littéral ^^geo:wktLiteral, et gmeow:geometryType consigne son genre structurel."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bearing|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:bearing on the Orientation; pair with gmeow:heading for the compass facet."
+msgstr "Renseigner gmeow:bearing sur l’Orientation ; l’apparier à gmeow:heading pour la facette boussole."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/capacityOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:capacityOf; generic observation queries reach it via the observedFeature spine."
+msgstr "Renseigner exactement un gmeow:capacityOf ; les requêtes d’observation génériques l’atteignent par l’épine observedFeature."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/celestialEpoch|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Add gmeow:celestialEpoch to CelestialCoordinates alongside the frame; frame-relative per Principle 11."
+msgstr "Ajouter gmeow:celestialEpoch aux CelestialCoordinates à côté du référentiel ; relatif au référentiel selon le Principe 11."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/celestialObjectType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one or more gmeow:CelestialObjectType individuals; competing classifications coexist as evidence (Principle 9)."
+msgstr "Rattacher un ou plusieurs individus gmeow:CelestialObjectType ; des classifications concurrentes coexistent comme preuves (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containedInLocation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:containedInLocation between Locations; gmeow:generalizesVia walks it during coarsening, and gmeow:locatedAt propagates through it."
+msgstr "Affirmer gmeow:containedInLocation entre des Locations ; gmeow:generalizesVia le parcourt lors de l’amincissement, et gmeow:locatedAt se propage à travers elle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containedInPlace|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:containedInPlace to the immediate enclosing Place and let transitivity build the ladder; for contestation or boundary changes over time, promote to gmeow:ContainmentTenure or annotate the base triple with gmeow:accordingTo."
+msgstr "Affirmer gmeow:containedInPlace vers le Place englobant immédiat et laisser la transitivité construire l’échelle ; pour une contestation ou des changements de limites dans le temps, promouvoir en gmeow:ContainmentTenure ou annoter le triplet de base avec gmeow:accordingTo."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containmentChild|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:containmentChild per ContainmentTenure."
+msgstr "Renseigner exactement un gmeow:containmentChild par ContainmentTenure."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containmentParent|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:containmentParent per ContainmentTenure."
+msgstr "Renseigner exactement un gmeow:containmentParent par ContainmentTenure."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containsPlace|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Prefer asserting gmeow:containedInPlace and read gmeow:containsPlace by inversion; state it explicitly only in whole-rooted projections."
+msgstr "Préférer l’affirmation de gmeow:containedInPlace et lire gmeow:containsPlace par inversion ; ne l’énoncer explicitement que dans des projections enracinées dans le tout."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coordinateFrame|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set one gmeow:coordinateFrame per SpatialCoordinates; for celestial points use it on CelestialCoordinates too."
+msgstr "Renseigner un gmeow:coordinateFrame par SpatialCoordinates ; pour les points célestes, l’employer aussi sur les CelestialCoordinates."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coordinateObservationOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:coordinateObservationOf on the CoordinateObservation; generic observation queries reach it via the spine."
+msgstr "Renseigner gmeow:coordinateObservationOf sur la CoordinateObservation ; les requêtes d’observation génériques l’atteignent par l’épine."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coordinateResult|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:coordinateResult at a GeoCoordinates; the flat gmeow:hasCoordinates is its property-chain projection."
+msgstr "Pointer gmeow:coordinateResult vers des GeoCoordinates ; gmeow:hasCoordinates à plat en est la projection par chaîne de propriétés."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/currencyCode|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set one gmeow:currencyCode on a frame in gmeow:frameRealmCurrency; it projects to schema:currenciesAccepted and similar consumer terms."
+msgstr "Renseigner un gmeow:currencyCode sur un référentiel de gmeow:frameRealmCurrency ; il se projette vers schema:currenciesAccepted et des termes de consommateurs semblables."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/declination|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair gmeow:declination with gmeow:rightAscension and a declared gmeow:coordinateFrame."
+msgstr "Apparier gmeow:declination à gmeow:rightAscension et à un gmeow:coordinateFrame déclaré."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/determinacyModel|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set one gmeow:Determinacy individual as the frame default; individual values may still override via gmeow:hasDeterminacy."
+msgstr "Renseigner un individu gmeow:Determinacy comme défaut du référentiel ; des valeurs individuelles peuvent encore le remplacer par gmeow:hasDeterminacy."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dimensionCount|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set one gmeow:dimensionCount; for high-D spaces leave actual dimensionality to gmeow:hasCoordinateMatrix shape."
+msgstr "Renseigner un gmeow:dimensionCount ; pour les espaces de grande dimension, laisser la dimensionnalité réelle à la forme de gmeow:hasCoordinateMatrix."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/elevation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Add gmeow:elevation alongside gmeow:latitude / gmeow:longitude; for explicit vertical datums use the altitude/depth reference frames."
+msgstr "Ajouter gmeow:elevation à côté de gmeow:latitude / gmeow:longitude ; pour des datums verticaux explicites, employer les référentiels d’altitude ou de profondeur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/eulerOrder|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:eulerOrder alongside gmeow:yaw / gmeow:pitch / gmeow:roll."
+msgstr "Renseigner gmeow:eulerOrder à côté de gmeow:yaw / gmeow:pitch / gmeow:roll."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKind|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set one gmeow:FrameKind individual on the frame."
+msgstr "Renseigner un individu gmeow:FrameKind sur le référentiel."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealm|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set one gmeow:FrameRealm individual on the frame."
+msgstr "Renseigner un individu gmeow:FrameRealm sur le référentiel."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameSolver|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:frameSolver as a literal naming the method; it directs the solver layer that executes gmeow:transformsTo."
+msgstr "Renseigner gmeow:frameSolver comme littéral nommant la méthode ; il oriente la couche solveur qui exécute gmeow:transformsTo."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geocodeFrame|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:geocodeFrame; conversion to WGS84 is a solver computation (Principle 12)."
+msgstr "Renseigner exactement un gmeow:geocodeFrame ; la conversion vers WGS84 est un calcul de solveur (Principe 12)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geocodeValue|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set one gmeow:geocodeValue, or a per-system accessor (gmeow:plusCode, gmeow:geohash, …) which it backs."
+msgstr "Renseigner un gmeow:geocodeValue, ou un accesseur propre au système (gmeow:plusCode, gmeow:geohash, …) qu’il sous-tend."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geohash|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:geohash on a Geocode whose gmeow:geocodeFrame is gmeow:referenceFrameGeohash."
+msgstr "Renseigner gmeow:geohash sur un Geocode dont le gmeow:geocodeFrame est gmeow:referenceFrameGeohash."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geometryDeterminacy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:geometryDeterminacy to a gmeow:Determinacy individual; competing classifications coexist."
+msgstr "Renseigner gmeow:geometryDeterminacy avec un individu gmeow:Determinacy ; des classifications concurrentes coexistent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geometryResult|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:geometryResult at a Geometry; the flat gmeow:hasGeometry is its property-chain projection."
+msgstr "Pointer gmeow:geometryResult vers une Geometry ; gmeow:hasGeometry à plat en est la projection par chaîne de propriétés."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geometryType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach a gmeow:GeometryType individual to the Geometry alongside gmeow:asWKT / gmeow:asGeoJSON."
+msgstr "Rattacher un individu gmeow:GeometryType à la Geometry à côté de gmeow:asWKT / gmeow:asGeoJSON."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/h3|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:h3 on a Geocode whose gmeow:geocodeFrame is gmeow:referenceFrameH3; pair with gmeow:h3Resolution for the cell's declared resolution."
+msgstr "Renseigner gmeow:h3 sur un Geocode dont le gmeow:geocodeFrame est gmeow:referenceFrameH3 ; l’apparier à gmeow:h3Resolution pour la résolution déclarée de la cellule."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/h3Resolution|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:h3Resolution on a Geocode alongside gmeow:h3; choose the resolution (0-15) matching the intended granularity, and coarsen (lower the resolution) before disclosing to gmeow:consumerPublicSite."
+msgstr "Renseigner gmeow:h3Resolution sur un Geocode à côté de gmeow:h3 ; choisir la résolution (0-15) qui correspond à la granularité voulue, et amincir (abaisser la résolution) avant de divulguer à gmeow:consumerPublicSite."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasAxis|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach gmeow:Axis instances via gmeow:hasAxis; pair with gmeow:dimensionCount for the declared dimensionality."
+msgstr "Rattacher des instances gmeow:Axis par gmeow:hasAxis ; les apparier à gmeow:dimensionCount pour la dimensionnalité déclarée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCadastralReference|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:hasCadastralReference at a CadastralReference carrying value, type, authority, and jurisdiction."
+msgstr "Pointer gmeow:hasCadastralReference vers une CadastralReference portant valeur, type, autorité et juridiction."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCapacity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Use gmeow:hasCapacity for the common case; the measurement carries the result scalar, unit, and provenance."
+msgstr "Employer gmeow:hasCapacity pour le cas courant ; la mesure porte le scalaire résultat, l’unité et la provenance."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCelestialCoordinates|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:hasCelestialCoordinates at a CelestialCoordinates instance carrying gmeow:coordinateFrame and gmeow:celestialEpoch."
+msgstr "Pointer gmeow:hasCelestialCoordinates vers une instance de CelestialCoordinates portant gmeow:coordinateFrame et gmeow:celestialEpoch."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCentroid|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Use flat gmeow:hasCentroid for the common case; the full form carries frame and solver reference."
+msgstr "Employer gmeow:hasCentroid à plat pour le cas courant ; la forme complète porte le référentiel et la référence du solveur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCoordinateMatrix|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Put gmeow:hasCoordinateMatrix on the appropriate carrier; the matrix shape carries dimensionality the ontology does not assert as individuals."
+msgstr "Placer gmeow:hasCoordinateMatrix sur le porteur approprié ; la forme de la matrice porte une dimensionnalité que l’ontologie n’affirme pas sous forme d’individus."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCoordinateObservation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach CoordinateObservations via gmeow:hasCoordinateObservation; the flat gmeow:hasCoordinates / gmeow:hasGeometry follow from the chain through gmeow:coordinateResult / gmeow:geometryResult."
+msgstr "Rattacher des CoordinateObservations par gmeow:hasCoordinateObservation ; gmeow:hasCoordinates / gmeow:hasGeometry à plat en découlent par la chaîne passant par gmeow:coordinateResult / gmeow:geometryResult."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCoordinates|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Use the flat gmeow:hasCoordinates for one trusted point; otherwise reify via gmeow:hasCoordinateObservation → gmeow:coordinateResult, and pair with gmeow:coarsenTo + gmeow:hasSensitivity for disclosure control."
+msgstr "Employer gmeow:hasCoordinates à plat pour un point de confiance unique ; sinon réifier par gmeow:hasCoordinateObservation → gmeow:coordinateResult, et apparier à gmeow:coarsenTo + gmeow:hasSensitivity pour le contrôle de divulgation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasGeocode|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:hasGeocode at a Geocode carrying gmeow:geocodeFrame and a value; a place may bear geohash, Plus Code, and what3words at once."
+msgstr "Pointer gmeow:hasGeocode vers un Geocode portant gmeow:geocodeFrame et une valeur ; un lieu peut porter à la fois geohash, Plus Code et what3words."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasGeometry|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Use flat gmeow:hasGeometry for one trusted shape; otherwise reify via gmeow:hasCoordinateObservation → gmeow:geometryResult, and coarsen via gmeow:coarsenTo for sensitive extents."
+msgstr "Employer gmeow:hasGeometry à plat pour une forme de confiance unique ; sinon réifier par gmeow:hasCoordinateObservation → gmeow:geometryResult, et amincir par gmeow:coarsenTo pour les étendues sensibles."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasMetricKind|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set one gmeow:MetricKind individual; gmeow:ProximityMeasurement values in this frame are resolved by the solver using it."
+msgstr "Renseigner un individu gmeow:MetricKind ; les valeurs gmeow:ProximityMeasurement de ce référentiel sont résolues par le solveur au moyen de celui-ci."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasNetworkAddress|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:hasNetworkAddress at a NetworkAddress carrying gmeow:networkAddressType, gmeow:networkAddressValue, and gmeow:networkAddressFrame."
+msgstr "Pointer gmeow:hasNetworkAddress vers une NetworkAddress portant gmeow:networkAddressType, gmeow:networkAddressValue et gmeow:networkAddressFrame."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasOccupancy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Use gmeow:hasOccupancy for the common case; the measurement carries the count, unit, and time scope."
+msgstr "Employer gmeow:hasOccupancy pour le cas courant ; la mesure porte le décompte, l’unité et la portée temporelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasPose|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:hasPose at a Pose carrying gmeow:hasPosePosition, gmeow:hasPoseOrientation, and gmeow:poseFrame."
+msgstr "Pointer gmeow:hasPose vers une Pose portant gmeow:hasPosePosition, gmeow:hasPoseOrientation et gmeow:poseFrame."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasPoseOrientation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:hasPoseOrientation at an Orientation carrying quaternion, Euler, or compass facets."
+msgstr "Pointer gmeow:hasPoseOrientation vers une Orientation portant des facettes quaternion, Euler ou boussole."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasPosePosition|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:hasPosePosition at SpatialCoordinates expressed in the gmeow:poseFrame."
+msgstr "Pointer gmeow:hasPosePosition vers des SpatialCoordinates exprimées dans gmeow:poseFrame."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasReferenceFrame|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Prefer the most specific frame subproperty and let gmeow:hasReferenceFrame follow; generic consumers query the spine."
+msgstr "Préférer la sous-propriété de référentiel la plus spécifique et laisser gmeow:hasReferenceFrame en découler ; les consommateurs génériques interrogent l’épine."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasReferencePosition|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set one gmeow:CelestialReferenceOrigin individual (aligned to IVOA refposition)."
+msgstr "Renseigner un individu gmeow:CelestialReferenceOrigin (aligné sur refposition de l’IVOA)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasSequenceCoordinates|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:hasSequenceCoordinates at a SequenceCoordinates carrying start, end, strand, and gmeow:inReferenceAssembly."
+msgstr "Pointer gmeow:hasSequenceCoordinates vers des SequenceCoordinates portant début, fin, brin et gmeow:inReferenceAssembly."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasSequenceFeature|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach gmeow:SequenceFeature instances via gmeow:hasSequenceFeature; each carries its own coordinates and type."
+msgstr "Rattacher des instances gmeow:SequenceFeature par gmeow:hasSequenceFeature ; chacune porte ses propres coordonnées et son type."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasSpatialMeasurement|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Use gmeow:hasSpatialMeasurement (or the place-specific gmeow:hasCoordinateObservation) to reach the measurement carrying frame and provenance."
+msgstr "Employer gmeow:hasSpatialMeasurement (ou gmeow:hasCoordinateObservation, propre au lieu) pour atteindre la mesure portant référentiel et provenance."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasTimeScale|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set one gmeow:TimeScale individual on the celestial frame."
+msgstr "Renseigner un individu gmeow:TimeScale sur le référentiel céleste."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasTrajectorySample|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach LocationStates via gmeow:hasTrajectorySample; each sample carries its own instant/interval and frame."
+msgstr "Rattacher des LocationStates par gmeow:hasTrajectorySample ; chaque échantillon porte son propre instant ou intervalle et son référentiel."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasUtilization|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Use gmeow:hasUtilization for the common case; the ratio is solver-derived from capacity and occupancy."
+msgstr "Employer gmeow:hasUtilization pour le cas courant ; le taux est dérivé par le solveur à partir de la capacité et de l’occupation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/heading|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:heading (and optionally gmeow:bearing) on the Orientation for the compass facet."
+msgstr "Renseigner gmeow:heading (et facultativement gmeow:bearing) sur l’Orientation pour la facette boussole."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/inReferenceAssembly|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:inReferenceAssembly; liftover to another assembly is a solver computation via gmeow:transformsTo."
+msgstr "Renseigner exactement un gmeow:inReferenceAssembly ; le liftover vers un autre assemblage est un calcul de solveur par gmeow:transformsTo."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/isHostedBy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:isHostedBy at the hosting Entity; when the host ceases to exist the frame deactivates via its lifecycle interval."
+msgstr "Pointer gmeow:isHostedBy vers l’Entity hôte ; lorsque l’hôte cesse d’exister, le référentiel se désactive par son intervalle de cycle de vie."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/jurisdictionDeterminacy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:jurisdictionDeterminacy to a gmeow:Determinacy individual; sources may disagree and those claims coexist."
+msgstr "Renseigner gmeow:jurisdictionDeterminacy avec un individu gmeow:Determinacy ; les sources peuvent diverger et ces revendications coexistent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/jurisdictionPlace|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:jurisdictionPlace per JurisdictionTenure."
+msgstr "Renseigner exactement un gmeow:jurisdictionPlace par JurisdictionTenure."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/jurisdictionPolity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:jurisdictionPolity per JurisdictionTenure (an Agent)."
+msgstr "Renseigner exactement un gmeow:jurisdictionPolity par JurisdictionTenure (un Agent)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/latitude|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair gmeow:latitude with gmeow:longitude on the same GeoCoordinates; precise values are coarsenGuarded upstream via gmeow:hasCoordinates."
+msgstr "Apparier gmeow:latitude à gmeow:longitude sur les mêmes GeoCoordinates ; les valeurs précises sont coarsenGuarded en amont via gmeow:hasCoordinates."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/locatedAt|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:locatedAt to the most specific Location; enclosing locations are derived by the property chain, so do not also assert every ancestor by hand."
+msgstr "Affirmer gmeow:locatedAt vers la Location la plus spécifique ; les lieux englobants sont dérivés par la chaîne de propriétés, donc ne pas affirmer aussi chaque ancêtre à la main."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/longitude|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair gmeow:longitude with gmeow:latitude on the same GeoCoordinates; precise values are coarsenGuarded upstream."
+msgstr "Apparier gmeow:longitude à gmeow:latitude sur les mêmes GeoCoordinates ; les valeurs précises sont coarsenGuarded en amont."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mgrs|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:mgrs on a Geocode whose gmeow:geocodeFrame is gmeow:referenceFrameMGRS."
+msgstr "Renseigner gmeow:mgrs sur un Geocode dont le gmeow:geocodeFrame est gmeow:referenceFrameMGRS."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mileMarker|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:mileMarker on a Geocode whose gmeow:geocodeFrame is gmeow:referenceFrameMileMarker."
+msgstr "Renseigner gmeow:mileMarker sur un Geocode dont le gmeow:geocodeFrame est gmeow:referenceFrameMileMarker."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressFrame|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set one gmeow:networkAddressFrame nested under gmeow:referenceFrameInternet via gmeow:parentFrame."
+msgstr "Renseigner un gmeow:networkAddressFrame imbriqué sous gmeow:referenceFrameInternet par gmeow:parentFrame."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach a gmeow:NetworkAddressType individual to the NetworkAddress alongside its gmeow:networkAddressValue."
+msgstr "Rattacher un individu gmeow:NetworkAddressType à la NetworkAddress à côté de son gmeow:networkAddressValue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressValue|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:networkAddressValue per NetworkAddress and pair it with gmeow:networkAddressType."
+msgstr "Renseigner exactement un gmeow:networkAddressValue par NetworkAddress et l’apparier à gmeow:networkAddressType."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/occupancyOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:occupancyOf per Occupancy."
+msgstr "Renseigner exactement un gmeow:occupancyOf par Occupancy."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayAuthority|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:overlayAuthority (an Agent) per RegulatoryOverlay."
+msgstr "Renseigner exactement un gmeow:overlayAuthority (un Agent) par RegulatoryOverlay."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayDesignator|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:overlayDesignator literal per RegulatoryOverlay."
+msgstr "Renseigner exactement un littéral gmeow:overlayDesignator par RegulatoryOverlay."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayDeterminacy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:overlayDeterminacy to a gmeow:Determinacy individual; sources may disagree and those claims coexist."
+msgstr "Renseigner gmeow:overlayDeterminacy avec un individu gmeow:Determinacy ; les sources peuvent diverger et ces revendications coexistent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayLowerBound|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:overlayLowerBound at a math:Quantity with QUDT unit in an altitude/depth reference frame; pair with gmeow:overlayUpperBound."
+msgstr "Pointer gmeow:overlayLowerBound vers une math:Quantity avec une unité QUDT dans un référentiel d’altitude ou de profondeur ; l’apparier à gmeow:overlayUpperBound."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayPlace|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:overlayPlace; the place holds the geometry, the overlay holds the regulation and temporal scope."
+msgstr "Renseigner exactement un gmeow:overlayPlace ; le lieu porte la géométrie, la surcouche porte la réglementation et la portée temporelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayRegulation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:overlayRegulation at one or more gmeow:RightsStatement instances; multiple legal instruments may apply."
+msgstr "Pointer gmeow:overlayRegulation vers une ou plusieurs instances gmeow:RightsStatement ; plusieurs instruments juridiques peuvent s’appliquer."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one or more gmeow:RegulatoryOverlayType individuals; competing classifications coexist as evidence."
+msgstr "Rattacher un ou plusieurs individus gmeow:RegulatoryOverlayType ; des classifications concurrentes coexistent comme preuves."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayUpperBound|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:overlayUpperBound at a math:Quantity with QUDT unit in an explicit vertical frame; pair with gmeow:overlayLowerBound."
+msgstr "Pointer gmeow:overlayUpperBound vers une math:Quantity avec une unité QUDT dans un référentiel vertical explicite ; l’apparier à gmeow:overlayLowerBound."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/parentFrame|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set one gmeow:parentFrame; static-vs-dynamic transforms are distinguished by statement-level temporal metadata, not new properties."
+msgstr "Renseigner un gmeow:parentFrame ; les transformations statiques ou dynamiques se distinguent par les métadonnées temporelles au niveau de l’énoncé, non par de nouvelles propriétés."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/physicalPlace|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:physicalPlace at the Place holding the device, then chain that place's geography via gmeow:containedInPlace."
+msgstr "Pointer gmeow:physicalPlace vers le Place qui héberge l’appareil, puis enchaîner la géographie de ce lieu par gmeow:containedInPlace."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitch|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:pitch with gmeow:yaw, gmeow:roll, and gmeow:eulerOrder."
+msgstr "Renseigner gmeow:pitch avec gmeow:yaw, gmeow:roll et gmeow:eulerOrder."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeDeterminacy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:placeDeterminacy to a gmeow:Determinacy individual; competing source models coexist."
+msgstr "Renseigner gmeow:placeDeterminacy avec un individu gmeow:Determinacy ; des modèles de sources concurrents coexistent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeSupersededBy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:placeSupersededBy from the old place to the new; read the inverse via gmeow:placeSupersedes."
+msgstr "Affirmer gmeow:placeSupersededBy de l’ancien lieu vers le nouveau ; lire l’inverse par gmeow:placeSupersedes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeSupersedes|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:placeSupersedes from the successor; merged municipalities point to all predecessors."
+msgstr "Affirmer gmeow:placeSupersedes depuis le successeur ; des municipalités fusionnées pointent vers tous leurs prédécesseurs."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one or more gmeow:PlaceType individuals; competing source classifications coexist rather than collapse (Principle 9)."
+msgstr "Rattacher un ou plusieurs individus gmeow:PlaceType ; des classifications de sources concurrentes coexistent au lieu de s’effondrer en une (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/plusCode|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:plusCode on a Geocode whose gmeow:geocodeFrame is gmeow:referenceFramePlusCode."
+msgstr "Renseigner gmeow:plusCode sur un Geocode dont le gmeow:geocodeFrame est gmeow:referenceFramePlusCode."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/poseFrame|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set one gmeow:poseFrame matching the gmeow:hasPosePosition coordinate frame."
+msgstr "Renseigner un gmeow:poseFrame correspondant au référentiel de coordonnées de gmeow:hasPosePosition."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/proximity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Use flat gmeow:proximity for the common case; the measurement still carries gmeow:proximityTo, the frame, and the result scalar."
+msgstr "Employer gmeow:proximity à plat pour le cas courant ; la mesure porte toujours gmeow:proximityTo, le référentiel et le scalaire résultat."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/proximityTo|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:proximityTo per ProximityMeasurement."
+msgstr "Renseigner exactement un gmeow:proximityTo par ProximityMeasurement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/quaternionW|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:quaternionW with X/Y/Z on the same Orientation."
+msgstr "Renseigner gmeow:quaternionW avec X/Y/Z sur la même Orientation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/quaternionX|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:quaternionX with Y/Z/W on the same Orientation as one coherent quaternion."
+msgstr "Renseigner gmeow:quaternionX avec Y/Z/W sur la même Orientation comme un quaternion cohérent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/quaternionY|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:quaternionY with X/Z/W on the same Orientation."
+msgstr "Renseigner gmeow:quaternionY avec X/Z/W sur la même Orientation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/quaternionZ|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:quaternionZ with X/Y/W on the same Orientation."
+msgstr "Renseigner gmeow:quaternionZ avec X/Y/W sur la même Orientation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8dc|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert one RCC-8 relation per region pair; the gmeow:rcc8* relations are declared pairwise-disjoint."
+msgstr "Affirmer une relation RCC-8 par paire de régions ; les relations gmeow:rcc8* sont déclarées disjointes deux à deux."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8ec|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert exactly one RCC-8 relation per region pair from the pairwise-disjoint set."
+msgstr "Affirmer exactement une relation RCC-8 par paire de régions parmi l’ensemble disjoint deux à deux."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8eq|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert exactly one RCC-8 relation per region pair; EQ states coincident extent only."
+msgstr "Affirmer exactement une relation RCC-8 par paire de régions ; EQ n’énonce qu’une étendue coïncidente."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8ntpp|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert exactly one RCC-8 relation per region pair; NTPP feeds the containment/part spine."
+msgstr "Affirmer exactement une relation RCC-8 par paire de régions ; NTPP alimente l’épine confinement/partie."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8ntppi|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert exactly one RCC-8 relation per region pair; NTPPi feeds the has-part spine."
+msgstr "Affirmer exactement une relation RCC-8 par paire de régions ; NTPPi alimente l’épine possède-une-partie."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8po|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert exactly one RCC-8 relation per region pair."
+msgstr "Affirmer exactement une relation RCC-8 par paire de régions."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8tpp|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert exactly one RCC-8 relation per region pair; TPP feeds the containment/part spine."
+msgstr "Affirmer exactement une relation RCC-8 par paire de régions ; TPP alimente l’épine confinement/partie."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8tppi|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert exactly one RCC-8 relation per region pair; TPPi feeds the has-part spine."
+msgstr "Affirmer exactement une relation RCC-8 par paire de régions ; TPPi alimente l’épine possède-une-partie."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceAuthority|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:referenceAuthority (an Agent) per CadastralReference."
+msgstr "Renseigner exactement un gmeow:referenceAuthority (un Agent) par CadastralReference."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceJurisdiction|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:referenceJurisdiction (a Place) per CadastralReference."
+msgstr "Renseigner exactement un gmeow:referenceJurisdiction (un Place) par CadastralReference."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach a gmeow:CadastralReferenceType individual; competing source classifications coexist."
+msgstr "Rattacher un individu gmeow:CadastralReferenceType ; des classifications de sources concurrentes coexistent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceValue|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:referenceValue and pair it with gmeow:referenceType."
+msgstr "Renseigner exactement un gmeow:referenceValue et l’apparier à gmeow:referenceType."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requiresHost|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:requiresHost true for frames bound to a host (a robot base, a building grid) and pair with gmeow:isHostedBy on instances."
+msgstr "Mettre gmeow:requiresHost à vrai pour les référentiels liés à un hôte (base de robot, grille de bâtiment) et l’apparier à gmeow:isHostedBy sur les instances."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rightAscension|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair gmeow:rightAscension with gmeow:declination and a declared gmeow:coordinateFrame (Principle 11)."
+msgstr "Apparier gmeow:rightAscension à gmeow:declination et à un gmeow:coordinateFrame déclaré (Principe 11)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/roll|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:roll with gmeow:yaw, gmeow:pitch, and gmeow:eulerOrder."
+msgstr "Renseigner gmeow:roll avec gmeow:yaw, gmeow:pitch et gmeow:eulerOrder."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceEnd|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:sequenceEnd with gmeow:sequenceStart; meaning depends on gmeow:inReferenceAssembly."
+msgstr "Renseigner gmeow:sequenceEnd avec gmeow:sequenceStart ; la signification dépend de gmeow:inReferenceAssembly."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceFeatureType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one or more gmeow:SequenceFeatureType individuals to the SequenceFeature."
+msgstr "Rattacher un ou plusieurs individus gmeow:SequenceFeatureType à la SequenceFeature."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceStart|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:sequenceStart with gmeow:sequenceEnd on the SequenceCoordinates; meaning depends on gmeow:inReferenceAssembly."
+msgstr "Renseigner gmeow:sequenceStart avec gmeow:sequenceEnd sur les SequenceCoordinates ; la signification dépend de gmeow:inReferenceAssembly."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceStrand|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:sequenceStrand to a gmeow:StrandOrientation individual."
+msgstr "Renseigner gmeow:sequenceStrand avec un individu gmeow:StrandOrientation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/spatialCoverage|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:spatialCoverage at a Place; it projects to dcterms:spatial and schema:spatialCoverage."
+msgstr "Pointer gmeow:spatialCoverage vers un Place ; il se projette vers dcterms:spatial et schema:spatialCoverage."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/spatialMeasurementOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:spatialMeasurementOf on the SpatialMeasurement; gmeow:coordinateObservationOf specializes it for places."
+msgstr "Renseigner gmeow:spatialMeasurementOf sur la SpatialMeasurement ; gmeow:coordinateObservationOf la spécialise pour les lieux."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/spatiallyConnectsTo|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:spatiallyConnectsTo between Locations; it carries traversability, distinct from adjacency and containment."
+msgstr "Affirmer gmeow:spatiallyConnectsTo entre des Locations ; elle porte la parcourabilité, distincte de l’adjacence et du confinement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateAtInstant|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:stateAtInstant at an Instant; samples of a Trajectory typically use this."
+msgstr "Pointer gmeow:stateAtInstant vers un Instant ; les échantillons d’une Trajectory l’emploient typiquement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateDuringInterval|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:stateDuringInterval at a TimeInterval; choose interval-vs-instant per the state's temporal nature."
+msgstr "Pointer gmeow:stateDuringInterval vers un TimeInterval ; choisir intervalle ou instant selon la nature temporelle de l’état."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateHasAngularVelocity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:stateHasAngularVelocity at a math:Quantity expressed in the gmeow:stateReferenceFrame."
+msgstr "Pointer gmeow:stateHasAngularVelocity vers une math:Quantity exprimée dans gmeow:stateReferenceFrame."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateHasVelocity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:stateHasVelocity at a math:Quantity (value + unit) expressed in the gmeow:stateReferenceFrame."
+msgstr "Pointer gmeow:stateHasVelocity vers une math:Quantity (valeur + unité) exprimée dans gmeow:stateReferenceFrame."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:stateOf per LocationState; the inverse view is the entity's collection of states."
+msgstr "Renseigner exactement un gmeow:stateOf par LocationState ; la vue inverse est la collection d’états de l’entité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateReferenceFrame|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:stateReferenceFrame; relative-frame transforms are computed by the solver."
+msgstr "Renseigner exactement un gmeow:stateReferenceFrame ; les transformations entre référentiels relatifs sont calculées par le solveur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storageMedium|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:StorageMedium individual; a change of medium is a different StorageLocation, not a second value."
+msgstr "Renseigner exactement un individu gmeow:StorageMedium ; un changement de support est un autre StorageLocation, non une seconde valeur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storagePath|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Add gmeow:storagePath alongside gmeow:storageService and the functional gmeow:storageMedium."
+msgstr "Ajouter gmeow:storagePath à côté de gmeow:storageService et de la propriété fonctionnelle gmeow:storageMedium."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storageService|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Add gmeow:storageService as a descriptive literal alongside gmeow:storageMedium and gmeow:storagePath."
+msgstr "Ajouter gmeow:storageService comme littéral descriptif à côté de gmeow:storageMedium et gmeow:storagePath."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storedIn|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:storedIn from the digital object to a StorageLocation, and link that store's device site via gmeow:physicalPlace when geography matters."
+msgstr "Affirmer gmeow:storedIn de l’objet numérique vers un StorageLocation, et lier le site de l’appareil de ce stockage par gmeow:physicalPlace lorsque la géographie compte."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureDeterminacy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:tenureDeterminacy to a gmeow:Determinacy individual; sources may disagree and those claims coexist."
+msgstr "Renseigner gmeow:tenureDeterminacy avec un individu gmeow:Determinacy ; les sources peuvent diverger et ces revendications coexistent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureParty|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:tenureParty (an Agent) per LandTenure."
+msgstr "Renseigner exactement un gmeow:tenureParty (un Agent) par LandTenure."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenurePlace|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:tenurePlace per LandTenure."
+msgstr "Renseigner exactement un gmeow:tenurePlace par LandTenure."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureRights|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:tenureRights at one or more gmeow:RightsStatement instances; multiple instruments may apply."
+msgstr "Pointer gmeow:tenureRights vers une ou plusieurs instances gmeow:RightsStatement ; plusieurs instruments peuvent s’appliquer."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one or more gmeow:LandTenureType individuals; competing classifications coexist as evidence."
+msgstr "Rattacher un ou plusieurs individus gmeow:LandTenureType ; des classifications concurrentes coexistent comme preuves."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/timezone|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Add one or more gmeow:timezone literals to the Location; multiple zones coexist for a spanning place."
+msgstr "Ajouter un ou plusieurs littéraux gmeow:timezone à la Location ; plusieurs fuseaux coexistent pour un lieu qui en recouvre plusieurs."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/trajectoryOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:trajectoryOf per Trajectory."
+msgstr "Renseigner exactement un gmeow:trajectoryOf par Trajectory."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/trajectoryReferenceFrame|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:trajectoryReferenceFrame, a subproperty of gmeow:hasReferenceFrame."
+msgstr "Renseigner exactement un gmeow:trajectoryReferenceFrame, sous-propriété de gmeow:hasReferenceFrame."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/transformsTo|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:transformsTo between frames and let gmeow:frameSolver name the method; the computation stays out of the OWL core."
+msgstr "Affirmer gmeow:transformsTo entre référentiels et laisser gmeow:frameSolver nommer la méthode ; le calcul reste hors du noyau OWL."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/unLocode|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:unLocode on a Geocode whose gmeow:geocodeFrame is gmeow:referenceFrameUNLocode."
+msgstr "Renseigner gmeow:unLocode sur un Geocode dont le gmeow:geocodeFrame est gmeow:referenceFrameUNLocode."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/utilizationOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:utilizationOf per Utilization."
+msgstr "Renseigner exactement un gmeow:utilizationOf par Utilization."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/virtualLocationType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one or more gmeow:VirtualLocationType individuals; competing classifications coexist as evidence."
+msgstr "Rattacher un ou plusieurs individus gmeow:VirtualLocationType ; des classifications concurrentes coexistent comme preuves."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/virtualPlatform|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Add gmeow:virtualPlatform as a descriptive literal alongside gmeow:virtualLocationType and gmeow:accessUrl."
+msgstr "Ajouter gmeow:virtualPlatform comme littéral descriptif à côté de gmeow:virtualLocationType et gmeow:accessUrl."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/what3words|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:what3words on a Geocode whose gmeow:geocodeFrame is gmeow:referenceFrameWhat3Words."
+msgstr "Renseigner gmeow:what3words sur un Geocode dont le gmeow:geocodeFrame est gmeow:referenceFrameWhat3Words."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/yaw|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set gmeow:yaw with gmeow:pitch, gmeow:roll, and gmeow:eulerOrder on the Orientation."
+msgstr "Renseigner gmeow:yaw avec gmeow:pitch, gmeow:roll et gmeow:eulerOrder sur l’Orientation."
