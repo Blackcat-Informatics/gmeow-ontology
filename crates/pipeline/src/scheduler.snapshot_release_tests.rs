@@ -21,6 +21,10 @@ use crate::scheduler::{CarrierRetention, ReadyOrder, RunContext, RunResult, run}
 const ARTIFACT: &str = "generated/shared.txt";
 const SNAPSHOT_ARTIFACT: &str = "generated/snapshot-only.txt";
 const POST_RUN_ARTIFACT: &str = "pipeline/post-run.txt";
+const FANOUT_ARTIFACTS: [(&str, &[u8]); 2] = [
+    ("generated/first.txt", b"first payload"),
+    ("generated/second.txt", b"second payload"),
+];
 const POST_RUN_BYTES: &[u8] = b"retained for the post-run reader";
 const USED_HANDLE: &str = "urn:handle:snapshot-used";
 const UNREAD_HANDLE: &str = "urn:handle:snapshot-unread";
@@ -376,4 +380,133 @@ fn snapshot_progress_panic_reaches_terminal_failure() {
             .message()
             .contains("snapshot publication panicked: snapshot progress panic")
     );
+}
+
+struct FanoutProducer {
+    spec: StageSpec,
+}
+
+impl Stage for FanoutProducer {
+    fn id(&self) -> &str {
+        &self.spec.id
+    }
+
+    fn impl_version(&self) -> &str {
+        "fanout-expiry-fixture-v1"
+    }
+
+    fn output_family(&self) -> OutputFamily {
+        self.spec.output_family
+    }
+
+    fn consumes(&self) -> &[String] {
+        &self.spec.consumes
+    }
+
+    fn capabilities(&self) -> &[String] {
+        &self.spec.capabilities
+    }
+
+    fn cache_policy(&self) -> CachePolicy {
+        self.spec.cache_disposition
+    }
+
+    fn attaches_graphs(&self) -> &[String] {
+        &self.spec.attaches_graphs
+    }
+
+    fn run(&self, input: StageInput<'_>) -> gmeow_errors::Result<StageOutput> {
+        let read = match self.id() {
+            "first-reader" => Some(FANOUT_ARTIFACTS[0]),
+            "second-reader" => Some(FANOUT_ARTIFACTS[1]),
+            _ => None,
+        };
+        if let Some((path, bytes)) = read {
+            assert_eq!(input.upstream["producer"].artifact(path), Some(bytes));
+        }
+        let artifacts = if self.id() == "producer" {
+            FANOUT_ARTIFACTS
+                .map(|(path, bytes)| (path.to_owned(), bytes.to_vec()))
+                .into()
+        } else {
+            BTreeMap::new()
+        };
+        Ok(StageOutput::new(StageProduct::from_artifacts(
+            self.id(),
+            artifacts,
+        )?))
+    }
+}
+
+/// A producer whose carrier is released while two readers are still outstanding
+/// expires each fanout artifact when its own reader completes. The released
+/// carrier keeps being narrowed: each path is reported released exactly once, the
+/// later expiry is a fanout-expire record and not a second carrier release, and the
+/// artifact records still return the digests of both expired payloads.
+#[test]
+fn released_carrier_expires_fanout_artifacts_as_readers_complete() {
+    let mut first = spec("first-reader", &["producer"]);
+    first.reads.insert(
+        "producer".to_owned(),
+        [Read::Artifact(FANOUT_ARTIFACTS[0].0.to_owned())].into(),
+    );
+    let mut second = spec("second-reader", &["first-reader", "producer"]);
+    second.reads.insert(
+        "producer".to_owned(),
+        [Read::Artifact(FANOUT_ARTIFACTS[1].0.to_owned())].into(),
+    );
+    let pipeline = PipelineSpec {
+        id: "fanout-expiry".to_owned(),
+        stages: vec![
+            spec("producer", &[]),
+            first,
+            second,
+            spec("sink", &["second-reader"]),
+        ],
+    };
+    let graph = pipeline.validate().expect("valid fanout expiry graph");
+    let registry = registry_for(
+        &pipeline,
+        pipeline
+            .stages
+            .iter()
+            .map(|spec| Arc::new(FanoutProducer { spec: spec.clone() }) as Arc<dyn Stage>)
+            .collect(),
+    );
+    let bound = crate::loader::bind(&pipeline, &graph, &registry).expect("bound fanout graph");
+    let root = tempfile::tempdir().expect("synthetic pipeline root");
+    let mut ctx = RunContext::open_ephemeral(root.path(), 1).expect("ephemeral run context");
+    ctx.carrier_retention = CarrierRetention::DropAfterLastConsumer;
+    ctx.ready_order = ReadyOrder::StageId;
+    ctx.fanout_paths
+        .extend(FANOUT_ARTIFACTS.map(|(path, _)| path.to_owned()));
+    let result = run(&graph, &bound, &mut ctx).expect("fanout expiry run publishes");
+
+    let mut released = result.released_fanout_paths.clone();
+    released.sort();
+    assert_eq!(released, FANOUT_ARTIFACTS.map(|(path, _)| path));
+    let count = |event| {
+        result
+            .memory
+            .iter()
+            .filter(|record| record.stage_id == "producer" && record.event == event)
+            .count()
+    };
+    assert_eq!(count(MemoryEvent::Release), 1);
+    assert_eq!(count(MemoryEvent::FanoutExpire), 2);
+    let producer = &result.products["producer"];
+    assert!(
+        FANOUT_ARTIFACTS
+            .iter()
+            .all(|(path, _)| producer.artifact(path).is_none())
+    );
+    let expected = StageProduct::from_artifacts(
+        "producer",
+        FANOUT_ARTIFACTS
+            .map(|(path, bytes)| (path.to_owned(), bytes.to_vec()))
+            .into(),
+    )
+    .expect("reference product")
+    .artifact_records();
+    assert_eq!(producer.artifact_records(), expected);
 }

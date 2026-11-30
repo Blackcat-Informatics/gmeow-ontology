@@ -1745,15 +1745,12 @@ fn release_carrier(
     fanout: Option<FanoutRelease<'_>>,
     memory: &mut Vec<MemoryRecord>,
 ) -> Result<Option<u64>, gmeow_errors::Diag> {
-    let Some(product) = products
-        .get(producer)
-        .filter(|product| !product.carrier_released)
-    else {
+    let Some(product) = products.get(producer) else {
         return Ok(None);
     };
-    let before = product.footprint();
+    let already_released = product.carrier_released;
     let mut expired = BTreeSet::new();
-    if let Some(fanout) = fanout {
+    if let Some(fanout) = &fanout {
         for path in product.artifact_refs()?.into_keys() {
             if fanout.expected.contains(path)
                 && path != crate::run::GTS_PATH
@@ -1766,10 +1763,13 @@ fn release_carrier(
                     .any(|(stage, selected)| stage == producer && selected == path)
             {
                 expired.insert(path);
-                fanout.paths.push(path.to_owned());
             }
         }
     }
+    if already_released && expired.is_empty() {
+        return Ok(None);
+    }
+    let before = product.footprint();
     let released = product
         .clone()
         .into_carrier_released_except(kept, &expired)?;
@@ -1779,17 +1779,22 @@ fn release_carrier(
         detached.representation_records,
         detached.representation_payload_bytes,
     ) = crate::bundle::released_rep_blobs(product.raw_bundle(), released.raw_bundle())?;
+    if let Some(fanout) = fanout {
+        fanout
+            .paths
+            .extend(expired.iter().map(|path| (*path).to_owned()));
+    }
     products.insert(producer.to_owned(), released);
-    let record = crate::memory_record::record(
-        producer,
-        MemoryEvent::Release,
-        None,
-        Some(after),
-        Some(detached),
-    );
+    let event = if already_released {
+        MemoryEvent::FanoutExpire
+    } else {
+        MemoryEvent::Release
+    };
+    let record = crate::memory_record::record(producer, event, None, Some(after), Some(detached));
     let seq = record.seq;
     memory.push(record);
-    Ok(Some(seq))
+    // A later expiry on a released carrier is not a second carrier release.
+    Ok((!already_released).then_some(seq))
 }
 
 fn prepare_snapshot(
