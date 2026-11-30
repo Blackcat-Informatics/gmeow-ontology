@@ -4648,3 +4648,2039 @@ msgstr "ex:w3wLoc gmeow:what3words \"filled.county.limes\" ."
 msgctxt "https://blackcatinformatics.ca/gmeow/yaw|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:ori gmeow:yaw 90.0 ; gmeow:eulerOrder \"ZYX\" ."
 msgstr "ex:ori gmeow:yaw 90.0 ; gmeow:eulerOrder \"ZYX\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Axis|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Axis"
+msgstr "Axe"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/BiologicalSequenceLocation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Biological Sequence Location"
+msgstr "Lieu de séquence biologique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CadastralReference|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Cadastral Reference"
+msgstr "Référence cadastrale"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CadastralReferenceType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Cadastral Reference Type"
+msgstr "Type de référence cadastrale"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Capacity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Capacity"
+msgstr "Capacité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CelestialCoordinates|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Celestial Coordinates"
+msgstr "Coordonnées célestes"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CelestialLocation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Celestial Location"
+msgstr "Lieu céleste"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CelestialObjectType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Celestial Object Type"
+msgstr "Type d’objet céleste"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CelestialReferenceOrigin|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Celestial Reference Origin"
+msgstr "Origine de référence céleste"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ContainmentTenure|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Containment Tenure"
+msgstr "Tenure de confinement"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoordinateObservation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Coordinate Observation"
+msgstr "Observation de coordonnées"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FrameKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Frame Kind"
+msgstr "Genre de référentiel"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FrameRealm|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Frame Realm"
+msgstr "Domaine de référentiel"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GeoCoordinates|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Geo Coordinates"
+msgstr "Coordonnées géographiques"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Geocode|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Geocode"
+msgstr "Géocode"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Geometry|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Geometry"
+msgstr "Géométrie"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GeometryType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Geometry Type"
+msgstr "Type de géométrie"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/JurisdictionTenure|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Jurisdiction Tenure"
+msgstr "Tenure de juridiction"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LandTenure|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Land Tenure"
+msgstr "Tenure foncière"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LandTenureType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Land Tenure Type"
+msgstr "Type de tenure foncière"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Location|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Location"
+msgstr "Localisation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LocationState|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Location State"
+msgstr "État de localisation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MetricKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Metric Kind"
+msgstr "Genre de métrique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NetworkAddress|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Network Address"
+msgstr "Adresse réseau"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NetworkAddressType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Network Address Type"
+msgstr "Type d’adresse réseau"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Occupancy|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Occupancy"
+msgstr "Occupation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Orientation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Orientation"
+msgstr "Orientation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Place|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Place"
+msgstr "Lieu"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PlaceType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Place Type"
+msgstr "Type de lieu"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Pose|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Pose"
+msgstr "Pose"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProximityMeasurement|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Proximity Measurement"
+msgstr "Mesure de proximité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ReferenceFrame|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Reference Frame"
+msgstr "Référentiel"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RegulatoryOverlay|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Regulatory Overlay"
+msgstr "Surcouche réglementaire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RegulatoryOverlayType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Regulatory Overlay Type"
+msgstr "Type de surcouche réglementaire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SequenceCoordinates|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Sequence Coordinates"
+msgstr "Coordonnées de séquence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SequenceFeature|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Sequence Feature"
+msgstr "Caractéristique de séquence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SequenceFeatureType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Sequence Feature Type"
+msgstr "Type de caractéristique de séquence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SpatialCoordinates|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Spatial Coordinates"
+msgstr "Coordonnées spatiales"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SpatialMeasurement|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Spatial Measurement"
+msgstr "Mesure spatiale"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StorageLocation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Storage Location"
+msgstr "Lieu de stockage"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StorageMedium|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Storage Medium"
+msgstr "Support de stockage"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StrandOrientation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Strand Orientation"
+msgstr "Sens du brin"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Trajectory|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Trajectory"
+msgstr "Trajectoire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Utilization|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Utilization"
+msgstr "Utilisation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/VirtualLocation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Virtual Location"
+msgstr "Lieu virtuel"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/VirtualLocationType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Virtual Location Type"
+msgstr "Type de lieu virtuel"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accessUrl|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "access URL"
+msgstr "URL d’accès"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/adjacentTo|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "adjacent to"
+msgstr "adjacent à"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/asGeoJSON|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "as GeoJSON"
+msgstr "en GeoJSON"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/asWKT|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "as WKT"
+msgstr "en WKT"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisAddressLocality|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "address locality axis"
+msgstr "axe de la localité de l’adresse"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisAddressRegion|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "address region axis"
+msgstr "axe de la région de l’adresse"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisAllocentricX|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "allocentric X"
+msgstr "X allocentrique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisAllocentricY|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "allocentric Y"
+msgstr "Y allocentrique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisAltitude|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "altitude"
+msgstr "altitude"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisAngularVelocityX|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "angular velocity X axis"
+msgstr "axe X de la vitesse angulaire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisAngularVelocityY|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "angular velocity Y axis"
+msgstr "axe Y de la vitesse angulaire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisAngularVelocityZ|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "angular velocity Z axis"
+msgstr "axe Z de la vitesse angulaire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisArousal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "arousal"
+msgstr "éveil"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisAstar|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "CIE a* red-green"
+msgstr "CIE a* rouge-vert"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisBGPAS|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "BGP autonomous system axis"
+msgstr "axe du système autonome BGP"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisBearing|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "bearing axis"
+msgstr "axe du relèvement"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisBlue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "blue channel"
+msgstr "canal bleu"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisBstar|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "CIE b* blue-yellow"
+msgstr "CIE b* bleu-jaune"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisConceptualSimilarity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "conceptual similarity"
+msgstr "similarité conceptuelle"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisConfigurationVector|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "configuration vector axis"
+msgstr "axe du vecteur de configuration"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisCountryCode|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "country code axis"
+msgstr "axe du code de pays"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisCyan|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "cyan channel"
+msgstr "canal cyan"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisDNSName|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "DNS name axis"
+msgstr "axe du nom DNS"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisDay|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "day"
+msgstr "jour"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisDayOfWeek|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "day of week"
+msgstr "jour de la semaine"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisDeclination|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "declination"
+msgstr "déclinaison"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisDepth|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "depth"
+msgstr "profondeur"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisEgocentricForward|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "egocentric forward"
+msgstr "avant égocentrique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisEgocentricLateral|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "egocentric lateral"
+msgstr "latéral égocentrique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisElevation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "elevation"
+msgstr "élévation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisExtendedAddress|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "extended address axis"
+msgstr "axe de l’adresse étendue"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisFlightLevel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "flight level"
+msgstr "niveau de vol"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisFrequency|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "frequency"
+msgstr "fréquence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisGalacticLatitude|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "galactic latitude"
+msgstr "latitude galactique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisGalacticLongitude|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "galactic longitude"
+msgstr "longitude galactique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisGeneralizedCoordinate|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "generalized coordinate"
+msgstr "coordonnée généralisée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisGeneralizedMomentum|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "generalized momentum"
+msgstr "quantité de mouvement généralisée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisGeohash|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "geohash string"
+msgstr "chaîne geohash"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisGreen|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "green channel"
+msgstr "canal vert"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisHeading|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "heading axis"
+msgstr "axe du cap"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisHilbertState|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Hilbert state vector"
+msgstr "vecteur d’état de Hilbert"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisHour|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "hour"
+msgstr "heure"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisIPv4Address|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "IPv4 address axis"
+msgstr "axe de l’adresse IPv4"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisIPv6Address|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "IPv6 address axis"
+msgstr "axe de l’adresse IPv6"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisImaginedSpaceX|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "imagined space X"
+msgstr "X de l’espace imaginé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisImaginedSpaceY|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "imagined space Y"
+msgstr "Y de l’espace imaginé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisImaginedSpaceZ|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "imagined space Z"
+msgstr "Z de l’espace imaginé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisJointAngle1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "joint angle 1"
+msgstr "angle d’articulation 1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisJointAngle2|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "joint angle 2"
+msgstr "angle d’articulation 2"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisJointAngle3|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "joint angle 3"
+msgstr "angle d’articulation 3"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisJointAngle4|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "joint angle 4"
+msgstr "angle d’articulation 4"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisJointAngle5|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "joint angle 5"
+msgstr "angle d’articulation 5"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisJointAngle6|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "joint angle 6"
+msgstr "angle d’articulation 6"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisKey|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "key (black) channel"
+msgstr "canal clé (noir)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisLatentVector|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "latent vector"
+msgstr "vecteur latent"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisLatitude|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "latitude"
+msgstr "latitude"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisLightness|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "CIE L* lightness"
+msgstr "clarté CIE L*"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisLinearVelocityX|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "linear velocity X axis"
+msgstr "axe X de la vitesse linéaire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisLinearVelocityY|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "linear velocity Y axis"
+msgstr "axe Y de la vitesse linéaire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisLinearVelocityZ|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "linear velocity Z axis"
+msgstr "axe Z de la vitesse linéaire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisLongitude|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "longitude"
+msgstr "longitude"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisMACAddress|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "MAC address axis"
+msgstr "axe de l’adresse MAC"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisMGRS|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "MGRS grid reference"
+msgstr "référence de grille MGRS"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisMagenta|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "magenta channel"
+msgstr "canal magenta"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisMagnitude|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "magnitude"
+msgstr "magnitude"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisMileMarker|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mile marker / chainage"
+msgstr "borne kilométrique / chaînage"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisMinute|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "minute"
+msgstr "minute"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisMomentumX|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "momentum X"
+msgstr "quantité de mouvement X"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisMomentumY|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "momentum Y"
+msgstr "quantité de mouvement Y"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisMomentumZ|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "momentum Z"
+msgstr "quantité de mouvement Z"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisMonth|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "month"
+msgstr "mois"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisPitch|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "pitch axis"
+msgstr "axe de tangage"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisPlusCode|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Plus Code cell"
+msgstr "cellule Plus Code"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisPortNumber|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "port number axis"
+msgstr "axe du numéro de port"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisPostOfficeBox|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "post office box axis"
+msgstr "axe de la case postale"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisPostalCode|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "postal code axis"
+msgstr "axe du code postal"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisPredictedMeanVote|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "predicted mean vote (PMV)"
+msgstr "vote moyen prévu (PMV)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisPredictedPercentageDissatisfied|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "predicted percentage dissatisfied (PPD)"
+msgstr "pourcentage prévu d’insatisfaits (PPD)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisQuaternionW|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "quaternion W axis"
+msgstr "axe W du quaternion"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisQuaternionX|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "quaternion X axis"
+msgstr "axe X du quaternion"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisQuaternionY|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "quaternion Y axis"
+msgstr "axe Y du quaternion"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisQuaternionZ|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "quaternion Z axis"
+msgstr "axe Z du quaternion"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisRed|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "red channel"
+msgstr "canal rouge"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisRightAscension|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "right ascension"
+msgstr "ascension droite"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisRoll|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "roll axis"
+msgstr "axe de roulis"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisScalar|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "scalar axis"
+msgstr "axe scalaire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisSecond|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "second"
+msgstr "seconde"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisSequencePosition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sequence position"
+msgstr "position dans la séquence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisStreetAddress|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "street address axis"
+msgstr "axe de l’adresse civique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisTime|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "musical time axis"
+msgstr "axe du temps musical"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisTristimulusX|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "CIE X tristimulus"
+msgstr "tristimulus CIE X"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisTristimulusY|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "CIE Y tristimulus"
+msgstr "tristimulus CIE Y"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisTristimulusZ|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "CIE Z tristimulus"
+msgstr "tristimulus CIE Z"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisUNLocode|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "UN/LOCODE code"
+msgstr "code UN/LOCODE"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisURL|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "URL axis"
+msgstr "axe d’URL"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisValence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "valence"
+msgstr "valence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisVirtualAddress|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "virtual address axis"
+msgstr "axe de l’adresse virtuelle"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisWeek|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "week"
+msgstr "semaine"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisWhat3Words|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "what3words word triple"
+msgstr "triplet de mots what3words"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisX|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "X axis"
+msgstr "axe X"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisY|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Y axis"
+msgstr "axe Y"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisYaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "yaw axis"
+msgstr "axe de lacet"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisYear|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "year"
+msgstr "année"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisYellow|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "yellow channel"
+msgstr "canal jaune"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/axisZ|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Z axis"
+msgstr "axe Z"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bearing|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "bearing"
+msgstr "relèvement"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/capacityOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "capacity of"
+msgstr "capacité de"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/celestialEpoch|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "celestial epoch"
+msgstr "époque céleste"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/celestialObjectType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "celestial object type"
+msgstr "type d’objet céleste"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/celestialObjectTypeAsteroid|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "asteroid"
+msgstr "astéroïde"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/celestialObjectTypeCluster|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "star cluster"
+msgstr "amas d’étoiles"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/celestialObjectTypeComet|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "comet"
+msgstr "comète"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/celestialObjectTypeGalaxy|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "galaxy"
+msgstr "galaxie"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/celestialObjectTypeNebula|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "nebula"
+msgstr "nébuleuse"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/celestialObjectTypePlanet|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "planet"
+msgstr "planète"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/celestialObjectTypeSpacecraft|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "spacecraft / artificial satellite"
+msgstr "engin spatial / satellite artificiel"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/celestialObjectTypeStar|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "star"
+msgstr "étoile"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containedInLocation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "contained in location"
+msgstr "contenu dans la localisation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containedInPlace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "contained in place"
+msgstr "contenu dans le lieu"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containmentChild|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "containment child"
+msgstr "enfant de confinement"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containmentParent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "containment parent"
+msgstr "parent de confinement"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containsPlace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "contains place"
+msgstr "contient le lieu"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coordinateFrame|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "coordinate frame"
+msgstr "référentiel de coordonnées"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coordinateObservationOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "coordinate observation of"
+msgstr "observation de coordonnées de"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coordinateResult|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "coordinate result"
+msgstr "résultat de coordonnées"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/currencyCode|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "currency code"
+msgstr "code de devise"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/declination|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "declination"
+msgstr "déclinaison"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/determinacyModel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "determinacy model"
+msgstr "modèle de déterminacité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dimensionCount|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dimension count"
+msgstr "nombre de dimensions"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/elevation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "elevation"
+msgstr "élévation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/eulerOrder|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Euler order"
+msgstr "ordre d’Euler"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "frame kind"
+msgstr "genre de référentiel"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKindCartesian|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "cartesian"
+msgstr "cartésien"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKindConfigurationSpace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "configuration space"
+msgstr "espace de configuration"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKindCylindrical|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "cylindrical"
+msgstr "cylindrique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKindGeocoding|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "geocoding / discrete location code"
+msgstr "géocodage / code de localisation discret"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKindGeodetic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "geodetic"
+msgstr "géodésique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKindGrid|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "grid"
+msgstr "grille"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKindHilbert|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Hilbert space"
+msgstr "espace de Hilbert"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKindLatentSpace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "latent vector space"
+msgstr "espace vectoriel latent"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKindLinear|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "linear referencing / distance-along"
+msgstr "référencement linéaire / distance le long"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKindLinearSequence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "linear sequence"
+msgstr "séquence linéaire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKindManifold|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "manifold"
+msgstr "variété"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKindNarrative|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "narrative"
+msgstr "narratif"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKindPhaseSpace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "phase space"
+msgstr "espace des phases"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKindPolar|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "polar"
+msgstr "polaire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKindScalar|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "scalar"
+msgstr "scalaire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKindTemporal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "temporal"
+msgstr "temporel"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKindTopological|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "topological"
+msgstr "topologique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealm|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "frame realm"
+msgstr "domaine de référentiel"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealmBiological|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "biological / genomic sequence"
+msgstr "séquence biologique / génomique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealmCelestial|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "celestial / astronomical"
+msgstr "céleste / astronomique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealmColourspace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "colourspace"
+msgstr "espace colorimétrique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealmCurrency|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "currency"
+msgstr "monnaie"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealmIndoor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "indoor"
+msgstr "intérieur"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealmLinguistic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "linguistic"
+msgstr "linguistique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealmMathematical|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mathematical / n-D"
+msgstr "mathématique / n-D"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealmMeasurement|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "measurement"
+msgstr "mesure"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealmMusicalPitch|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "musical pitch"
+msgstr "hauteur musicale"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealmMusicalTime|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "musical time"
+msgstr "temps musical"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealmNarrative|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "narrative / fictional"
+msgstr "narratif / fictif"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealmPerceptual|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "perceptual"
+msgstr "perceptuel"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealmPsychological|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "psychological / cognitive"
+msgstr "psychologique / cognitif"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealmRobotic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "robotic"
+msgstr "robotique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealmTemporal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "temporal"
+msgstr "temporel"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealmTerrestrial|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "terrestrial"
+msgstr "terrestre"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealmVirtual|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "virtual / network"
+msgstr "virtuel / réseau"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameSolver|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "frame solver"
+msgstr "solveur de référentiel"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geocodeFrame|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "geocode frame"
+msgstr "référentiel de géocodage"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geocodeValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "geocode value"
+msgstr "valeur de géocode"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geohash|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "geohash"
+msgstr "code geohash"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geometryDeterminacy|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "geometry determinacy"
+msgstr "déterminacité de la géométrie"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geometryResult|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "geometry result"
+msgstr "résultat de géométrie"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geometryType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "geometry type"
+msgstr "type de géométrie"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geometryTypeLineString|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "line string"
+msgstr "polyligne"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geometryTypeMultiLineString|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "multi-line string"
+msgstr "multipolyligne"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geometryTypeMultiPoint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "multi-point"
+msgstr "multipoint"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geometryTypeMultiPolygon|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "multi-polygon"
+msgstr "multipolygone"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geometryTypePoint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "point"
+msgstr "point"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geometryTypePolygon|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "polygon"
+msgstr "polygone"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/granularityAddress|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "address level"
+msgstr "niveau adresse"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/granularityCity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "city level"
+msgstr "niveau ville"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/granularityCountry|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "country level"
+msgstr "niveau pays"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/granularityPoint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "point / exact coordinate level"
+msgstr "niveau point / coordonnée exacte"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/granularityRegion|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "region level"
+msgstr "niveau région"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasAxis|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has axis"
+msgstr "a pour axe"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCadastralReference|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has cadastral reference"
+msgstr "a une référence cadastrale"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCapacity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has capacity"
+msgstr "a une capacité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCelestialCoordinates|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has celestial coordinates"
+msgstr "a des coordonnées célestes"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCentroid|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has centroid"
+msgstr "a un centroïde"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCoordinateMatrix|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has coordinate matrix"
+msgstr "a une matrice de coordonnées"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCoordinateObservation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has coordinate observation"
+msgstr "a une observation de coordonnées"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCoordinates|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has coordinates"
+msgstr "a des coordonnées"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasGeocode|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has geocode"
+msgstr "a un géocode"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasGeometry|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has geometry"
+msgstr "a une géométrie"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasMetricKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has metric kind"
+msgstr "a un genre de métrique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasNetworkAddress|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has network address"
+msgstr "a une adresse réseau"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasOccupancy|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has occupancy"
+msgstr "a une occupation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasPose|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has pose"
+msgstr "a une pose"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasPoseOrientation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has pose orientation"
+msgstr "a une orientation de pose"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasPosePosition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has pose position"
+msgstr "a une position de pose"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasReferenceFrame|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has reference frame"
+msgstr "a un référentiel"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasReferencePosition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has reference position"
+msgstr "a une position de référence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasSequenceCoordinates|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has sequence coordinates"
+msgstr "a des coordonnées de séquence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasSequenceFeature|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has sequence feature"
+msgstr "a une caractéristique de séquence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasSpatialMeasurement|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has spatial measurement"
+msgstr "a une mesure spatiale"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasTimeScale|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has time scale"
+msgstr "a une échelle de temps"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasTrajectorySample|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has trajectory sample"
+msgstr "a un échantillon de trajectoire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasUtilization|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has utilization"
+msgstr "a une utilisation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/heading|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "heading"
+msgstr "cap"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/inReferenceAssembly|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "in reference assembly"
+msgstr "dans l’assemblage de référence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/isHostedBy|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "is hosted by"
+msgstr "est hébergé par"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/jurisdictionDeterminacy|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "jurisdiction determinacy"
+msgstr "déterminacité de la juridiction"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/jurisdictionPlace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "jurisdiction place"
+msgstr "lieu de juridiction"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/jurisdictionPolity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "jurisdiction polity"
+msgstr "entité politique de juridiction"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/latitude|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "latitude"
+msgstr "latitude"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/locatedAt|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "located at"
+msgstr "situé à"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/longitude|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "longitude"
+msgstr "longitude"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/methodGNSSRTK|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GNSS RTK survey"
+msgstr "levé GNSS RTK"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/methodGPS|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GPS survey"
+msgstr "levé GPS"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/methodLiDAR|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "LiDAR survey"
+msgstr "levé LiDAR"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/methodPhotogrammetry|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "photogrammetry"
+msgstr "photogrammétrie"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/methodTotalStation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "total station survey"
+msgstr "levé à la station totale"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/metricCosine|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "cosine similarity"
+msgstr "similarité cosinus"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/metricEditDistance|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "edit distance"
+msgstr "distance d’édition"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/metricEuclidean|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Euclidean"
+msgstr "euclidienne"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/metricGeodesic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "geodesic"
+msgstr "géodésique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/metricGraphHops|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "graph hops"
+msgstr "sauts de graphe"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/metricPositionalDistance|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "positional distance"
+msgstr "distance positionnelle"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/metricSymplectic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "phase-space Euclidean"
+msgstr "euclidienne dans l’espace des phases"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mgrs|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "MGRS"
+msgstr "MGRS (système de référence de grille militaire)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mileMarker|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mile marker"
+msgstr "borne kilométrique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressFrame|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "network address frame"
+msgstr "référentiel d’adresse réseau"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "network address type"
+msgstr "type d’adresse réseau"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressTypeBGP|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "BGP autonomous system"
+msgstr "système autonome BGP"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressTypeDNS|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "DNS name"
+msgstr "nom DNS"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressTypeIPv4|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "IPv4 address"
+msgstr "adresse IPv4"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressTypeIPv6|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "IPv6 address"
+msgstr "adresse IPv6"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressTypeMAC|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "MAC address"
+msgstr "adresse MAC"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressTypePort|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "port number"
+msgstr "numéro de port"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressTypeURL|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "URL"
+msgstr "adresse URL"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "network address value"
+msgstr "valeur d’adresse réseau"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/occupancyOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "occupancy of"
+msgstr "occupation de"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayAuthority|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "overlay authority"
+msgstr "autorité de surcouche"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayDesignator|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "overlay designator"
+msgstr "désignation de surcouche"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayDeterminacy|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "overlay determinacy"
+msgstr "déterminacité de surcouche"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayLowerBound|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "overlay lower bound"
+msgstr "borne inférieure de surcouche"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayPlace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "overlay place"
+msgstr "lieu de surcouche"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayRegulation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "overlay regulation"
+msgstr "réglementation de surcouche"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "overlay type"
+msgstr "type de surcouche"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeAerodromeTrafficZone|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "aerodrome traffic zone (ATZ)"
+msgstr "zone de trafic d’aérodrome (ATZ)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeAirway|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "airway"
+msgstr "voie aérienne"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeAlertArea|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "alert area"
+msgstr "zone d’alerte"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeCivilTimeZone|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "civil time zone"
+msgstr "fuseau horaire civil"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeContiguousZone|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "contiguous zone"
+msgstr "zone contiguë"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeContinentalShelf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "continental shelf"
+msgstr "plateau continental"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeControlZone|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "control zone (CTR)"
+msgstr "zone de contrôle (CTR)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeCustomsZone|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "customs zone"
+msgstr "zone douanière"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeElectoralDistrict|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "electoral district"
+msgstr "circonscription électorale"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeFishingZone|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fishing zone / EEZ"
+msgstr "zone de pêche / ZEE"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeFlightInformationRegion|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "flight information region (FIR)"
+msgstr "région d’information de vol (FIR)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeHighSeas|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "high seas"
+msgstr "haute mer"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeMarineProtectedArea|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "marine protected area"
+msgstr "aire marine protégée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeMilitaryOperationsArea|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "military operations area (MOA)"
+msgstr "zone d’opérations militaires (MOA)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeNOTAM|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "notice to air missions (NOTAM)"
+msgstr "avis aux navigants (NOTAM)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypePostalZone|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "postal zone"
+msgstr "zone postale"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeProtectedArea|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "protected area"
+msgstr "aire protégée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeRestrictedAirspace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "restricted airspace"
+msgstr "espace aérien réglementé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeSanctions|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sanctions / embargo"
+msgstr "sanctions / embargo"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeTaxDistrict|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tax district"
+msgstr "district fiscal"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeTerminalControlArea|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "terminal control area (TMA/TCA)"
+msgstr "région de contrôle terminale (TMA/TCA)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeTerritorialSea|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "territorial sea"
+msgstr "mer territoriale"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeWarningArea|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "warning area"
+msgstr "zone d’avertissement"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeZoning|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "zoning / land-use regulation"
+msgstr "zonage / réglementation de l’utilisation du sol"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayUpperBound|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "overlay upper bound"
+msgstr "borne supérieure de surcouche"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/parentFrame|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "parent frame"
+msgstr "référentiel parent"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/physicalPlace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "physical place"
+msgstr "lieu physique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitch|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "pitch"
+msgstr "tangage"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeDeterminacy|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "place determinacy"
+msgstr "déterminacité du lieu"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeSupersededBy|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "place superseded by"
+msgstr "lieu remplacé par"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeSupersedes|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "place supersedes"
+msgstr "lieu qui remplace"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "place type"
+msgstr "type de lieu"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeTypeAdministrativeArea|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "administrative area"
+msgstr "division administrative"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeTypeBuilding|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "building"
+msgstr "bâtiment"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeTypeCity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "city / populated place"
+msgstr "ville / lieu habité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeTypeCountry|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "country"
+msgstr "pays"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeTypeFloor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "floor / level"
+msgstr "étage / niveau"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeTypeNaturalFeature|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "natural feature"
+msgstr "élément naturel"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeTypeNeighborhood|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "neighborhood"
+msgstr "quartier"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeTypeParcel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "parcel / lot"
+msgstr "parcelle / lot"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeTypePointOfInterest|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "point of interest"
+msgstr "point d’intérêt"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeTypePremises|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "premises / address point"
+msgstr "locaux / point d’adresse"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeTypeRegion|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "region / state / province"
+msgstr "région / État / province"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeTypeRoom|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "room"
+msgstr "pièce"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeTypeSite|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "site / campus"
+msgstr "site / campus"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeTypeThoroughfare|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "thoroughfare / street"
+msgstr "voie / rue"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/plusCode|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Plus Code"
+msgstr "Plus Code (Open Location Code)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/poseFrame|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "pose frame"
+msgstr "référentiel de pose"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/proximity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "proximity"
+msgstr "proximité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/proximityTo|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "proximity to"
+msgstr "proximité à"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/quaternionW|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "quaternion W"
+msgstr "composante W du quaternion"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/quaternionX|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "quaternion X"
+msgstr "composante X du quaternion"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/quaternionY|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "quaternion Y"
+msgstr "composante Y du quaternion"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/quaternionZ|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "quaternion Z"
+msgstr "composante Z du quaternion"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8dc|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "rcc8 dc"
+msgstr "RCC-8 déconnectées (dc)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8ec|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "rcc8 ec"
+msgstr "RCC-8 connectées extérieurement (ec)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8eq|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "rcc8 eq"
+msgstr "RCC-8 égales (eq)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8ntpp|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "rcc8 ntpp"
+msgstr "RCC-8 partie propre non tangentielle (ntpp)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8ntppi|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "rcc8 ntppi"
+msgstr "RCC-8 inverse de partie propre non tangentielle (ntppi)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8po|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "rcc8 po"
+msgstr "RCC-8 chevauchement partiel (po)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8tpp|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "rcc8 tpp"
+msgstr "RCC-8 partie propre tangentielle (tpp)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8tppi|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "rcc8 tppi"
+msgstr "RCC-8 inverse de partie propre tangentielle (tppi)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refOriginBarycentric|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "barycentric (solar system)"
+msgstr "barycentrique (système solaire)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refOriginGeocentric|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "geocentric"
+msgstr "géocentrique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refOriginHeliocentric|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "heliocentric"
+msgstr "héliocentrique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refOriginTopocentric|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "topocentric (observatory site)"
+msgstr "topocentrique (site d’observatoire)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceAuthority|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "reference authority"
+msgstr "autorité de référence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameAUD|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Australian Dollar Currency Reference Frame"
+msgstr "Référentiel monétaire du dollar australien"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameAltitudeAGL|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Altitude Above Ground Level Reference Frame"
+msgstr "Référentiel d’altitude au-dessus du sol"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameAltitudeMSL|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Altitude Above Mean Sea Level Reference Frame"
+msgstr "Référentiel d’altitude au-dessus du niveau moyen de la mer"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameBGP|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "BGP Autonomous System Reference Frame"
+msgstr "Référentiel des systèmes autonomes BGP"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameBTC|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Bitcoin Currency Reference Frame"
+msgstr "Référentiel monétaire du bitcoin"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameCAD|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Canadian Dollar Currency Reference Frame"
+msgstr "Référentiel monétaire du dollar canadien"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameCHF|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Swiss Franc Currency Reference Frame"
+msgstr "Référentiel monétaire du franc suisse"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameCMYK|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "CMYK Colourspace Reference Frame"
+msgstr "Référentiel colorimétrique CMYK"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameCNY|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Chinese Yuan Currency Reference Frame"
+msgstr "Référentiel monétaire du yuan chinois"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameCelestialEquatorial|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Celestial Equatorial Reference Frame"
+msgstr "Référentiel équatorial céleste"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameConfigurationSpace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Robot Configuration-Space Reference Frame"
+msgstr "Référentiel de l’espace de configuration d’un robot"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameDNS|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "DNS Name Space Reference Frame"
+msgstr "Référentiel de l’espace de noms DNS"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameDepthBelowChartDatum|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Depth Below Chart Datum Reference Frame"
+msgstr "Référentiel de profondeur sous le zéro des cartes"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameDepthBelowSeaLevel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Depth Below Mean Sea Level Reference Frame"
+msgstr "Référentiel de profondeur sous le niveau moyen de la mer"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameETH|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Ethereum Currency Reference Frame"
+msgstr "Référentiel monétaire d’Ethereum"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameEUR|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Euro Currency Reference Frame"
+msgstr "Référentiel monétaire de l’euro"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameEnglish|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "English Language Reference Frame"
+msgstr "Référentiel de la langue anglaise"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameFK5|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "FK5 Equatorial Reference Frame"
+msgstr "Référentiel équatorial FK5"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameFlightLevel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ICAO Flight Level Reference Frame"
+msgstr "Référentiel de niveau de vol OACI"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameGBP|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "British Pound Currency Reference Frame"
+msgstr "Référentiel monétaire de la livre sterling"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameGRCh38|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GRCh38 Human Reference Assembly"
+msgstr "Assemblage de référence humain GRCh38"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameGalactic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Galactic Coordinate Reference Frame"
+msgstr "Référentiel de coordonnées galactiques"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameGeohash|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Geohash Reference Frame"
+msgstr "Référentiel Geohash"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameGregorian|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Gregorian Calendar Reference Frame"
+msgstr "Référentiel du calendrier grégorien"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameHilbertSpace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Hilbert Space Reference Frame"
+msgstr "Référentiel de l’espace de Hilbert"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameICRS|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ICRS Celestial Reference Frame"
+msgstr "Référentiel céleste ICRS"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameIPv4|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "IPv4 Address Space Reference Frame"
+msgstr "Référentiel de l’espace d’adresses IPv4"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameIPv6|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "IPv6 Address Space Reference Frame"
+msgstr "Référentiel de l’espace d’adresses IPv6"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameInternet|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Internet Topology Reference Frame"
+msgstr "Référentiel de la topologie d’Internet"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameJPY|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Japanese Yen Currency Reference Frame"
+msgstr "Référentiel monétaire du yen japonais"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameLatentVectorSpace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Latent Vector Space Reference Frame"
+msgstr "Référentiel de l’espace vectoriel latent"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameLocalGrid|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Local Grid Cartesian Reference Frame"
+msgstr "Référentiel cartésien à grille locale"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameMAC|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "MAC Address Space Reference Frame"
+msgstr "Référentiel de l’espace d’adresses MAC"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameMGRS|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "MGRS Reference Frame"
+msgstr "Référentiel MGRS"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameMileMarker|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Linear Referencing (Mile Marker) Reference Frame"
+msgstr "Référentiel de référencement linéaire (borne kilométrique)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameMusicalTime|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Musical-Time Reference Frame (metrical beats)"
+msgstr "Référentiel du temps musical (temps métriques)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameNarrativeSpace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Narrative / Fictional Reference Frame"
+msgstr "Référentiel narratif / fictif"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameNavigationCylindrical|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Cylindrical Navigation Reference Frame"
+msgstr "Référentiel de navigation cylindrique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameOrientationQuaternion|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unit-Quaternion Orientation Reference Frame"
+msgstr "Référentiel d’orientation en quaternion unitaire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFramePhaseSpace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Hamiltonian Phase-Space Reference Frame (3-DOF)"
+msgstr "Référentiel de l’espace des phases hamiltonien (3 ddl)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFramePhaseSpace3DOF|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Abstract Phase Space Reference Frame (q,p axes)"
+msgstr "Référentiel d’espace des phases abstrait (axes q, p)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFramePlusCode|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Plus Code (Open Location Code) Reference Frame"
+msgstr "Référentiel Plus Code (Open Location Code)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFramePort|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Port Number Space Reference Frame"
+msgstr "Référentiel de l’espace des numéros de port"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFramePostalAddress|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Postal Address Reference Frame"
+msgstr "Référentiel d’adresse postale"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameRobotArm6DOF|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "6-DOF Robot Arm Configuration Space"
+msgstr "Espace de configuration d’un bras de robot à 6 ddl"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameRobotBase|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Robot Base Cartesian Reference Frame"
+msgstr "Référentiel cartésien de la base du robot"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameRobotCspace6DOF|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "6-DOF Robot Configuration Space Reference Frame"
+msgstr "Référentiel de l’espace de configuration d’un robot à 6 ddl"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameRobotSLAM|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Robot SLAM Occupancy Grid Reference Frame"
+msgstr "Référentiel de grille d’occupation SLAM d’un robot"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameRobotTaskSpace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Robot End-Effector Task Space Reference Frame"
+msgstr "Référentiel de l’espace de tâche de l’effecteur terminal d’un robot"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameRobotVelocity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Robot Velocity Reference Frame"
+msgstr "Référentiel de vitesse d’un robot"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameSI|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "SI Measurement Reference Frame"
+msgstr "Référentiel de mesure SI"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameSRGB|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sRGB Colourspace Reference Frame"
+msgstr "Référentiel colorimétrique sRGB"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameStringEditSpace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "String Edit-Distance Reference Frame"
+msgstr "Référentiel de distance d’édition de chaînes"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameUNLocode|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "UN/LOCODE Reference Frame"
+msgstr "Référentiel UN/LOCODE"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameURL|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "URL Space Reference Frame"
+msgstr "Référentiel de l’espace d’URL"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameUSD|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "US Dollar Currency Reference Frame"
+msgstr "Référentiel monétaire du dollar américain"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameUnixEpoch|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unix Epoch Timestamp Reference Frame"
+msgstr "Référentiel d’horodatage de l’époque Unix"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameVirtualPlatform|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Virtual Platform Reference Frame"
+msgstr "Référentiel de plateforme virtuelle"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameWGS84|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "WGS 84 Geodetic Reference Frame"
+msgstr "Référentiel géodésique WGS 84"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceFrameWhat3Words|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "what3words Reference Frame"
+msgstr "Référentiel what3words"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceJurisdiction|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "reference jurisdiction"
+msgstr "juridiction de référence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "reference type"
+msgstr "type de référence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceTypeFolio|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "folio number"
+msgstr "numéro de folio"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceTypeLot|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "lot number"
+msgstr "numéro de lot"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceTypeParcelId|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "parcel identifier"
+msgstr "identifiant de parcelle"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceTypeSurveyPlan|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "survey plan reference"
+msgstr "référence de plan d’arpentage"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceTypeTitle|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "title number"
+msgstr "numéro de titre"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "reference value"
+msgstr "valeur de référence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requiresHost|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "requires host"
+msgstr "nécessite un hôte"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rightAscension|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "right ascension"
+msgstr "ascension droite"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/roll|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "roll"
+msgstr "roulis"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceEnd|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sequence end"
+msgstr "fin de séquence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceFeatureType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sequence feature type"
+msgstr "type de caractéristique de séquence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceFeatureTypeCDS|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "coding sequence (CDS)"
+msgstr "séquence codante (CDS)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceFeatureTypeChromosome|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "chromosome"
+msgstr "chromosome"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceFeatureTypeExon|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "exon"
+msgstr "exon"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceFeatureTypeGene|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "gene"
+msgstr "gène"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceFeatureTypeIntron|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "intron"
+msgstr "intron"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceFeatureTypeSNP|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "single nucleotide polymorphism (SNP)"
+msgstr "polymorphisme nucléotidique (SNP)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceStart|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sequence start"
+msgstr "début de séquence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceStrand|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sequence strand"
+msgstr "brin de séquence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/spatialCoverage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "spatial coverage"
+msgstr "couverture spatiale"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/spatialMeasurementOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "spatial measurement of"
+msgstr "mesure spatiale de"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/spatiallyConnectsTo|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "spatially connects to"
+msgstr "relié spatialement à"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateAtInstant|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "state at instant"
+msgstr "état à l’instant"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateDuringInterval|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "state during interval"
+msgstr "état pendant l’intervalle"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateHasAngularVelocity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "state has angular velocity"
+msgstr "l’état a une vitesse angulaire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateHasVelocity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "state has velocity"
+msgstr "l’état a une vitesse"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "state of"
+msgstr "état de"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateReferenceFrame|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "state reference frame"
+msgstr "référentiel de l’état"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storageMedium|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "storage medium"
+msgstr "support de stockage"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storageMediumCloudService|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "cloud service"
+msgstr "service infonuagique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storageMediumContentAddressed|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "content-addressed store"
+msgstr "stockage adressé par contenu"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storageMediumLocalFilesystem|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "local filesystem"
+msgstr "système de fichiers local"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storageMediumObjectStore|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "object store"
+msgstr "stockage d’objets"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storageMediumPhysicalDisk|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "physical disk"
+msgstr "disque physique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storageMediumRemovableMedia|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "removable media"
+msgstr "support amovible"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storagePath|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "storage path"
+msgstr "chemin de stockage"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storageService|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "storage service"
+msgstr "service de stockage"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storedIn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stored in"
+msgstr "stocké dans"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/strandBoth|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "both strands"
+msgstr "les deux brins"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/strandForward|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "forward / Watson strand"
+msgstr "brin direct / Watson"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/strandReverse|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "reverse / Crick strand"
+msgstr "brin inverse / Crick"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureDeterminacy|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tenure determinacy"
+msgstr "déterminacité de la tenure"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureParty|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tenure party"
+msgstr "partie de la tenure"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenurePlace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tenure place"
+msgstr "lieu de la tenure"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureRights|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tenure rights"
+msgstr "droits de la tenure"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tenure type"
+msgstr "type de tenure"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureTypeCrownLease|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "crown lease"
+msgstr "bail de la Couronne"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureTypeEasement|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "easement"
+msgstr "servitude"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureTypeFreehold|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "freehold"
+msgstr "propriété pleine"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureTypeLeasehold|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "leasehold"
+msgstr "bail"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureTypeMortgage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mortgage"
+msgstr "hypothèque"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureTypeOwnership|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ownership"
+msgstr "propriété"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureTypeUsufruct|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "usufruct"
+msgstr "usufruit"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/timezone|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "timezone"
+msgstr "fuseau horaire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/trajectoryOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "trajectory of"
+msgstr "trajectoire de"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/trajectoryReferenceFrame|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "trajectory reference frame"
+msgstr "référentiel de trajectoire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/transformsTo|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "transforms to"
+msgstr "se transforme en"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/unLocode|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "UN/LOCODE"
+msgstr "UN/LOCODE (code de lieu de transport)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/utilizationOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "utilization of"
+msgstr "utilisation de"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/virtualLocationType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "virtual location type"
+msgstr "type de lieu virtuel"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/virtualLocationTypeChatSpace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "chat space"
+msgstr "espace de clavardage"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/virtualLocationTypeMetaverseRoom|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "metaverse room"
+msgstr "salle du métavers"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/virtualLocationTypeOnlineForum|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "online forum"
+msgstr "forum en ligne"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/virtualLocationTypeSocialMediaPage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "social media page"
+msgstr "page de médias sociaux"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/virtualLocationTypeStreamingChannel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "streaming channel"
+msgstr "chaîne de diffusion en continu"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/virtualLocationTypeVideoConference|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "video conference"
+msgstr "vidéoconférence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/virtualLocationTypeVirtualEventSpace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "virtual event space"
+msgstr "espace d’événement virtuel"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/virtualLocationTypeWebsite|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "website"
+msgstr "site web"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/virtualPlatform|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "virtual platform"
+msgstr "plateforme virtuelle"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/what3words|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "what3words"
+msgstr "what3words (adresse à trois mots)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/yaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "yaw"
+msgstr "lacet"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/places|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Locations Module"
+msgstr "Module GMEOW des localisations"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FrameAxisTypeConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Reference-frame axis type constraint"
+msgstr "Contrainte de type d’axe de référentiel"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FrameDimensionCountConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Reference-frame dimension-count constraint"
+msgstr "Contrainte du nombre de dimensions d’un référentiel"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoarsenToReachabilityConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "coarsenTo target-level reachability constraint"
+msgstr "Contrainte d’atteignabilité du niveau cible de coarsenTo"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GeocodeCodeChoiceConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Geocode code-value choice constraint"
+msgstr "Contrainte de choix de valeur de code de géocode"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OrientationRepresentationConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Orientation representation constraint"
+msgstr "Contrainte de représentation d’orientation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProximityResultTypeConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Proximity result-type constraint"
+msgstr "Contrainte de type de résultat de proximité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PlaceNamingAppellationBindingConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Place-naming appellation-binding constraint"
+msgstr "Contrainte de liaison de l’appellation du nom de lieu"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FrameRealmPresentConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Reference-frame realm-present constraint"
+msgstr "Contrainte de présence du domaine de référentiel"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FrameAxisPresentConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Reference-frame axis-present constraint"
+msgstr "Contrainte de présence d’axe de référentiel"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProximityObservedFeaturePresentConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Proximity observed-feature present constraint"
+msgstr "Contrainte de présence de l’élément observé de proximité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProximityToPresentConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Proximity target present constraint"
+msgstr "Contrainte de présence de la cible de proximité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProximityResultPresentConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Proximity result present constraint"
+msgstr "Contrainte de présence du résultat de proximité"
