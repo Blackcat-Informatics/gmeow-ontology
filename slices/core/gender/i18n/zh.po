@@ -368,3 +368,195 @@ msgstr "某些北美原住民文化特有的统称；并非“非二元性别”
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/gender|http://www.w3.org/2000/01/rdf-schema#comment"
 msgid "A respectful, inclusive model of a person's gender, grounded on a shared gmeow:IdentityFacet — a reified, SELF-ASSERTED claim (a gufo:Relator, the same idiom as names' NameUsage) that mediates a person and an identity value, carrying an optional validity period and the gmeow:displayable display control. This module covers gender IDENTITY, gender EXPRESSION, and the recorded sex-assigned-at-birth datum; the sibling sexuality module reuses the same IdentityFacet base for sexual/romantic orientation. GOVERNING TENETS: (1) ADDRESS ≠ IDENTITY — pronouns and honorifics (in the names module) are how a person is addressed and carry NO inferential bridge to gender; nothing infers one from the other. (2) SEX ≠ GENDER — gmeow:sexAssignedAtBirth is a recorded administrative datum, NOT an IdentityFacet and never equated with gender identity/expression. (3) SELF-ASSERTION is the top authority (gmeow:selfAsserted). (4) CO-EQUALITY — a person may bear many co-equal identities (e.g. bigender = two facets); there is deliberately NO preferred/primary gender term; only display SUPPRESSION (gmeow:displayable false, the deadname analog for a superseded label) is modelled, never deletion. (5) INCLUSIVE WITHOUT OVERTYPING — gmeow:Gender, gmeow:GenderExpressionStyle and gmeow:SexAssignedAtBirth are OPEN value vocabularies of individuals (never per-value Person subclasses, never a forced enum); an identity not among the seeds is expressed by minting a FRESH value individual carrying rdfs:label, the names' custom-PronounSet idiom — there is deliberately no parallel flat-literal shortcut. Aligns (lossily) to GSSO, Homosaurus, schema.org, Wikidata, FOAF and HL7/FHIR; the reified self-asserted-co-equal machinery is canonical."
 msgstr "一个尊重且包容的个人性别模型，建立在共享的 gmeow:IdentityFacet 之上——一种具体化的、自我声明的主张（一个 gufo:Relator，与姓名模块的 NameUsage 同一惯用法），连接一个人与一个身份值，带有可选的有效期以及 gmeow:displayable 显示控制。本模块涵盖性别认同、性别表达以及所记录的出生时指定性别数据；同级的性取向模块复用同一 IdentityFacet 基础来表示性取向与浪漫取向。指导原则：(1) 称呼 ≠ 身份——代词和敬称（位于姓名模块）是对一个人的称呼方式，与性别之间不存在任何推理桥梁；二者互不推出。(2) 生理性别 ≠ 社会性别——gmeow:sexAssignedAtBirth 是记录在案的行政数据，不是 IdentityFacet，绝不等同于性别认同或性别表达。(3) 自我声明是最高权威（gmeow:selfAsserted）。(4) 同等地位——一个人可以拥有多个同等的身份（例如双性别 = 两个侧面）；刻意不设任何首选或主要性别术语；只建模显示屏蔽（gmeow:displayable false，即被取代标签对应的“旧名”类比），绝不删除。(5) 包容而不过度类型化——gmeow:Gender、gmeow:GenderExpressionStyle 和 gmeow:SexAssignedAtBirth 是由个体构成的开放值词汇表（绝不按值建立 Person 子类，绝不强制枚举）；不在预置值中的身份通过新建一个带有 rdfs:label 的值个体来表达，即姓名模块中自定义 PronounSet 的惯用法——刻意不提供并行的扁平字面量捷径。（有损地）对齐到 GSSO、Homosaurus、schema.org、Wikidata、FOAF 和 HL7/FHIR；具体化、自我声明、同等地位的机制是规范性的。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Gender|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the open value vocabulary for the gender a gmeow:genderValue points at; mint a fresh individual with rdfs:label when no seeded value fits the culture or identity."
+msgstr "用作 gmeow:genderValue 所指性别的开放值词汇表；当没有预置值适合该文化或身份时，新建一个带有 rdfs:label 的个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GenderExpression|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record how a person presents — the expression axis — as a self-asserted facet pointing at an open gmeow:GenderExpressionStyle value, held separately from what they identify as."
+msgstr "用于记录一个人的呈现方式——表达轴——作为指向开放 gmeow:GenderExpressionStyle 值的自我声明侧面，与其所认同的身份分开保存。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GenderExpressionStyle|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the open value vocabulary for the presentation style a gmeow:expressionValue points at; mint a fresh individual with rdfs:label when no seeded style fits."
+msgstr "用作 gmeow:expressionValue 所指呈现风格的开放值词汇表；当没有预置风格适合时，新建一个带有 rdfs:label 的个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GenderIdentity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record what a person identifies as, as a self-asserted facet pointing at an open gmeow:Gender value; mint one facet per co-equal identity so bigender, genderfluid, or a transition are all expressible without privileging any."
+msgstr "用于记录一个人所认同的身份，作为指向开放 gmeow:Gender 值的自我声明侧面；每个同等身份各建一个侧面，使双性别、性别流动或性别过渡都能得到表达，而不偏重其中任何一个。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IdentityFacet|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the shared reification base whenever an identity claim must be first-class — carrying who asserted it, a validity period, a sensitivity level, and display control — rather than flattened into an attribute; the parent the concrete gender, expression, and orientation facets specialize."
+msgstr "当身份主张必须作为一等对象——承载由谁断言、有效期、敏感级别和显示控制——而非被扁平化为属性时，用作共享的具体化基础；是具体的性别、表达和取向侧面所特化的父类。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SexAssignedAtBirth|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the deliberately coarse value vocabulary for the recorded sex-assigned-at-birth datum (female, male, intersex, unknown)."
+msgstr "用作所记录的出生时指定性别数据的刻意粗粒度值词汇表（女性、男性、间性、未知）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressionValue|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single gmeow:GenderExpressionStyle value a gender-expression facet asserts; mint a fresh value individual with rdfs:label when no seeded style fits."
+msgstr "用于命名性别表达侧面所断言的唯一 gmeow:GenderExpressionStyle 值；当没有预置风格适合时，新建一个带有 rdfs:label 的值个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genderValue|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single gmeow:Gender value a gender-identity facet asserts; reach for a fresh value individual with rdfs:label when no seeded gender fits."
+msgstr "用于命名性别认同侧面所断言的唯一 gmeow:Gender 值；当没有预置性别适合时，改用一个带有 rdfs:label 的新值个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasGenderExpression|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to link a person to each self-asserted gender-expression facet; non-functional, so several presentation facets (e.g. context-varying) coexist."
+msgstr "用于将一个人关联到每个自我声明的性别表达侧面；非函数式，因此多个呈现侧面（例如随语境变化）可以并存。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasGenderIdentity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to link a person to each gender-identity facet they hold; assert it once per co-equal identity, leaving it non-functional so multiple facets coexist."
+msgstr "用于将一个人关联到其持有的每个性别认同侧面；每个同等身份断言一次，保持非函数式，使多个侧面可以并存。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/intersexVariation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use only to carry a brief free-text inclusivity note about an intersex variation that the coarse gmeow:saabIntersex value cannot capture."
+msgstr "仅用于承载一条简短的自由文本包容性注释，说明粗粒度的 gmeow:saabIntersex 值无法涵盖的间性变异。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sexAssignedAtBirth|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the administrative sex datum captured at a person's birth, as a value distinct from and never equated with their gender identity or expression."
+msgstr "用于记录在一个人出生时采集的行政性别数据，作为与其性别认同或性别表达不同、且绝不等同的值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Gender|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid modelling a gender as a gmeow:Person subclass or a forced enum, and avoid treating the binary seeds as a default — every value is co-equal (Principle 9), so none is primary."
+msgstr "避免将性别建模为 gmeow:Person 的子类或强制枚举，也避免把预置的二元值当作默认值——所有值地位同等（原则 9），因此没有任何一个是主要的。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GenderExpression|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid conflating it with gender identity (gmeow:GenderIdentity) or reading either from the other, and avoid inferring it from sex-assigned-at-birth, pronouns, or honorifics."
+msgstr "避免将其与性别认同（gmeow:GenderIdentity）相混淆或从一方推读另一方，也避免从出生时指定性别、代词或敬称推断它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GenderExpressionStyle|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid modelling a style as a subclass or a forced enum, and avoid treating any seeded style as a default; the values are co-equal (Principle 9)."
+msgstr "避免将风格建模为子类或强制枚举，也避免把任何预置风格当作默认值；这些值地位同等（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GenderIdentity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for how a person presents (gmeow:GenderExpression), for how they are addressed (pronouns/honorifics in names), and for the recorded sex datum (gmeow:sexAssignedAtBirth); never infer one of these from another."
+msgstr "避免用于一个人的呈现方式（gmeow:GenderExpression）、对其的称呼方式（姓名模块中的代词和敬称）以及所记录的生理性别数据（gmeow:sexAssignedAtBirth）；绝不从其中一项推断另一项。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IdentityFacet|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid typing an instance as a bare gmeow:IdentityFacet when a concrete subkind (GenderIdentity, GenderExpression, SexualOrientation) applies, and avoid using it for the recorded sex-assigned-at-birth datum, which is deliberately NOT a facet."
+msgstr "避免在适用具体子类（GenderIdentity、GenderExpression、SexualOrientation）时将实例仅类型化为 gmeow:IdentityFacet，也避免将其用于所记录的出生时指定性别数据，该数据刻意不是侧面。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SexAssignedAtBirth|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it as gender identity/expression or as a clinical sex-characteristic taxonomy, and avoid adding finer medical values; use the free-text gmeow:intersexVariation note instead."
+msgstr "避免将其用作性别认同或性别表达，或用作临床性征分类法，也避免添加更细的医学值；请改用自由文本注释 gmeow:intersexVariation。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressionValue|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid placing more than one value on a facet (it is functional per facet) and avoid a flat datatype shortcut; this object path is deliberately the only one."
+msgstr "避免在一个侧面上放置多个值（它对每个侧面是函数式的），也避免使用扁平数据类型捷径；此对象路径刻意是唯一路径。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genderValue|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid hanging more than one value on a facet (it is functional per facet — express multiplicity with more facets) and avoid inventing a flat gmeow:gender datatype shortcut; this object path is deliberately the only one."
+msgstr "避免在一个侧面上挂多个值（它对每个侧面是函数式的——用更多侧面表达多重性），也避免自创扁平数据类型捷径 gmeow:gender；此对象路径刻意是唯一路径。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasGenderExpression|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring it from gender identity, sex-assigned-at-birth, pronouns, or honorifics, and avoid treating it as a privileged selector — it is a co-equal facet axis (Principle 9)."
+msgstr "避免从性别认同、出生时指定性别、代词或敬称推断它，也避免把它当作特权选择器——它是同等侧面的一条轴（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasGenderIdentity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring it from pronouns, honorifics, gender expression, or sex-assigned-at-birth — there is deliberately no bridge — and avoid using it as a single privileged-gender selector (this is a co-equal facet axis, Principle 9)."
+msgstr "避免从代词、敬称、性别表达或出生时指定性别推断它——刻意不存在任何桥梁——也避免将其用作单一特权性别选择器（这是同等侧面的一条轴，原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/intersexVariation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it as a clinical DSD taxonomy or a value vocabulary, and avoid it for ordinary sex-assigned-at-birth recording (use gmeow:sexAssignedAtBirth); GMEOW does not model medical sex characteristics in depth."
+msgstr "避免将其用作 DSD 临床分类法或值词汇表，也避免将其用于普通的出生时指定性别记录（请使用 gmeow:sexAssignedAtBirth）；GMEOW 不对医学性征作深入建模。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sexAssignedAtBirth|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it as, or inferring it from, gender identity/expression, and avoid it for historical genealogical records (those keep external gedcom:sex); it is a co-equal axis, never a privileged gender selector."
+msgstr "避免将其用作性别认同或性别表达，或从二者推断它，也避免将其用于历史家谱记录（这些记录保留外部的 gedcom:sex）；它是同等地位的轴，绝不是特权性别选择器。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Gender|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference a seeded gmeow:Gender individual or add a fresh one carrying rdfs:label and the GSSO/Homosaurus alignments; expose it only through a gmeow:GenderIdentity facet, never a flat literal."
+msgstr "引用一个预置的 gmeow:Gender 个体，或新增一个带有 rdfs:label 及 GSSO/Homosaurus 对齐的个体；只通过 gmeow:GenderIdentity 侧面暴露它，绝不使用扁平字面量。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GenderExpression|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach via gmeow:hasGenderExpression and set gmeow:expressionValue to a seeded or fresh gmeow:GenderExpressionStyle individual; keep it on its own facet so identity and expression remain orthogonal."
+msgstr "通过 gmeow:hasGenderExpression 附加，并将 gmeow:expressionValue 设为预置或新建的 gmeow:GenderExpressionStyle 个体；将其保留在独立的侧面上，使认同与表达保持正交。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GenderExpressionStyle|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference a seeded gmeow:GenderExpressionStyle individual or add a fresh one with rdfs:label; expose it only through a gmeow:GenderExpression facet."
+msgstr "引用一个预置的 gmeow:GenderExpressionStyle 个体，或新增一个带有 rdfs:label 的个体；只通过 gmeow:GenderExpression 侧面暴露它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GenderIdentity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach via gmeow:hasGenderIdentity, set gmeow:genderValue to a seeded or freshly minted gmeow:Gender individual, and carry gmeow:hasDeterminacy when the identity is fuzzy or fluid; supersede a label with gmeow:displayable false, never deletion."
+msgstr "通过 gmeow:hasGenderIdentity 附加，将 gmeow:genderValue 设为预置或新建的 gmeow:Gender 个体，并在身份模糊或流动时带上 gmeow:hasDeterminacy；用 gmeow:displayable false 取代旧标签，绝不删除。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IdentityFacet|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the facet, link the person with gmeow:facetSubject and the asserting agent with gmeow:facetVantage, set gmeow:selfAsserted, point at the open value through the subkind's value property, and bound it with gmeow:validFrom/validUntil; mark a superseded facet gmeow:displayable false rather than deleting it."
+msgstr "新建侧面，用 gmeow:facetSubject 关联该人、用 gmeow:facetVantage 关联断言行为体，设置 gmeow:selfAsserted，通过子类的值属性指向开放值，并用 gmeow:validFrom/validUntil 限定其时间范围；将被取代的侧面标记为 gmeow:displayable false，而不是删除。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SexAssignedAtBirth|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference a seeded gmeow:SexAssignedAtBirth individual from gmeow:sexAssignedAtBirth; treat the datum as sensitive personal data and keep it out of public projections."
+msgstr "从 gmeow:sexAssignedAtBirth 引用一个预置的 gmeow:SexAssignedAtBirth 个体；将该数据视为敏感个人数据，并使其不进入公开投影。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressionValue|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:GenderExpressionStyle individual per gmeow:GenderExpression facet; for varying presentations create several facets, each with its own gmeow:expressionValue."
+msgstr "每个 gmeow:GenderExpression 侧面恰好设置一个 gmeow:GenderExpressionStyle 个体；对于变化的呈现，建立多个侧面，每个都有自己的 gmeow:expressionValue。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genderValue|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:Gender individual per gmeow:GenderIdentity facet; for bigender or genderfluid persons create several facets, each with its own gmeow:genderValue."
+msgstr "每个 gmeow:GenderIdentity 侧面恰好设置一个 gmeow:Gender 个体；对于双性别或性别流动的人，建立多个侧面，每个都有自己的 gmeow:genderValue。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasGenderExpression|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the person at a gmeow:GenderExpression facet whose gmeow:expressionValue carries the style; supersede a presentation with gmeow:displayable false rather than deletion."
+msgstr "让该人指向一个 gmeow:GenderExpression 侧面，其 gmeow:expressionValue 承载风格；用 gmeow:displayable false 取代某种呈现，而不是删除。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasGenderIdentity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the person at a gmeow:GenderIdentity facet whose gmeow:genderValue carries the value; for a superseded identity keep the facet and set gmeow:displayable false rather than retracting the triple."
+msgstr "让该人指向一个 gmeow:GenderIdentity 侧面，其 gmeow:genderValue 承载值；对于被取代的身份，保留该侧面并设置 gmeow:displayable false，而不是撤回该三元组。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/intersexVariation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach a short plain literal alongside gmeow:sexAssignedAtBirth gmeow:saabIntersex; treat it as the deepest sensitivity and keep it out of public projections."
+msgstr "在 gmeow:sexAssignedAtBirth gmeow:saabIntersex 旁附加一个简短的普通字面量；按最高敏感级别处理，并使其不进入公开投影。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sexAssignedAtBirth|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the person at a gmeow:SexAssignedAtBirth value; leave it non-functional so a correction coexists with a prior record, and add a gmeow:intersexVariation note only where the coarse value is insufficient."
+msgstr "让该人指向一个 gmeow:SexAssignedAtBirth 值；保持非函数式，使更正与先前记录并存，并且只在粗粒度值不足时才添加 gmeow:intersexVariation 注释。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Gender|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:genderXochihua a gmeow:Gender ; rdfs:label \"xochihua\"@en ."
+msgstr "ex:genderXochihua a gmeow:Gender ; rdfs:label \"xochihua\"@en ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GenderExpression|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ge a gmeow:GenderExpression ; gmeow:expressionValue gmeow:expressionAndrogynous ; gmeow:selfAsserted true ."
+msgstr "ex:ge a gmeow:GenderExpression ; gmeow:expressionValue gmeow:expressionAndrogynous ; gmeow:selfAsserted true ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GenderExpressionStyle|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:expressionButch a gmeow:GenderExpressionStyle ; rdfs:label \"butch\"@en ."
+msgstr "ex:expressionButch a gmeow:GenderExpressionStyle ; rdfs:label \"butch\"@en ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GenderIdentity|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:gi a gmeow:GenderIdentity ; gmeow:genderValue gmeow:genderNonBinary ; gmeow:selfAsserted true ; gmeow:hasDeterminacy gmeow:determinacyFuzzy ."
+msgstr "ex:gi a gmeow:GenderIdentity ; gmeow:genderValue gmeow:genderNonBinary ; gmeow:selfAsserted true ; gmeow:hasDeterminacy gmeow:determinacyFuzzy ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IdentityFacet|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:facet a gmeow:IdentityFacet ; gmeow:facetSubject ex:lillith ; gmeow:selfAsserted true ; gmeow:hasSensitivity gmeow:sensitivitySensitivePersonal ."
+msgstr "ex:facet a gmeow:IdentityFacet ; gmeow:facetSubject ex:lillith ; gmeow:selfAsserted true ; gmeow:hasSensitivity gmeow:sensitivitySensitivePersonal ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SexAssignedAtBirth|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lillith gmeow:sexAssignedAtBirth gmeow:saabIntersex ."
+msgstr "ex:lillith gmeow:sexAssignedAtBirth gmeow:saabIntersex ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressionValue|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ge gmeow:expressionValue gmeow:expressionFeminine ."
+msgstr "ex:ge gmeow:expressionValue gmeow:expressionFeminine ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genderValue|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:gi gmeow:genderValue gmeow:genderGenderfluid ."
+msgstr "ex:gi gmeow:genderValue gmeow:genderGenderfluid ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasGenderExpression|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lillith gmeow:hasGenderExpression ex:ge ."
+msgstr "ex:lillith gmeow:hasGenderExpression ex:ge ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasGenderIdentity|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lillith gmeow:hasGenderIdentity ex:gi ."
+msgstr "ex:lillith gmeow:hasGenderIdentity ex:gi ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/intersexVariation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lillith gmeow:intersexVariation \"variation noted on record\"@en ."
+msgstr "ex:lillith gmeow:intersexVariation \"variation noted on record\"@en ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sexAssignedAtBirth|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lillith gmeow:sexAssignedAtBirth gmeow:saabFemale ; gmeow:hasSensitivity gmeow:sensitivitySensitivePersonal ."
+msgstr "ex:lillith gmeow:sexAssignedAtBirth gmeow:saabFemale ; gmeow:hasSensitivity gmeow:sensitivitySensitivePersonal ."

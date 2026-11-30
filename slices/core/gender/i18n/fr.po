@@ -368,3 +368,195 @@ msgstr "Terme générique propre à certaines cultures autochtones d’Amérique
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/gender|http://www.w3.org/2000/01/rdf-schema#comment"
 msgid "A respectful, inclusive model of a person's gender, grounded on a shared gmeow:IdentityFacet — a reified, SELF-ASSERTED claim (a gufo:Relator, the same idiom as names' NameUsage) that mediates a person and an identity value, carrying an optional validity period and the gmeow:displayable display control. This module covers gender IDENTITY, gender EXPRESSION, and the recorded sex-assigned-at-birth datum; the sibling sexuality module reuses the same IdentityFacet base for sexual/romantic orientation. GOVERNING TENETS: (1) ADDRESS ≠ IDENTITY — pronouns and honorifics (in the names module) are how a person is addressed and carry NO inferential bridge to gender; nothing infers one from the other. (2) SEX ≠ GENDER — gmeow:sexAssignedAtBirth is a recorded administrative datum, NOT an IdentityFacet and never equated with gender identity/expression. (3) SELF-ASSERTION is the top authority (gmeow:selfAsserted). (4) CO-EQUALITY — a person may bear many co-equal identities (e.g. bigender = two facets); there is deliberately NO preferred/primary gender term; only display SUPPRESSION (gmeow:displayable false, the deadname analog for a superseded label) is modelled, never deletion. (5) INCLUSIVE WITHOUT OVERTYPING — gmeow:Gender, gmeow:GenderExpressionStyle and gmeow:SexAssignedAtBirth are OPEN value vocabularies of individuals (never per-value Person subclasses, never a forced enum); an identity not among the seeds is expressed by minting a FRESH value individual carrying rdfs:label, the names' custom-PronounSet idiom — there is deliberately no parallel flat-literal shortcut. Aligns (lossily) to GSSO, Homosaurus, schema.org, Wikidata, FOAF and HL7/FHIR; the reified self-asserted-co-equal machinery is canonical."
 msgstr "Modèle respectueux et inclusif du genre d’une personne, fondé sur une gmeow:IdentityFacet partagée — une affirmation réifiée et AUTO-DÉCLARÉE (un gufo:Relator, le même idiome que la NameUsage des noms) qui relie une personne à une valeur d’identité, avec une période de validité facultative et le contrôle d’affichage gmeow:displayable. Ce module couvre l’IDENTITÉ de genre, l’EXPRESSION de genre et la donnée consignée du sexe assigné à la naissance ; le module frère de sexualité réutilise la même base IdentityFacet pour l’orientation sexuelle et romantique. PRINCIPES DIRECTEURS : (1) ADRESSE ≠ IDENTITÉ — les pronoms et les titres de civilité (dans le module des noms) indiquent comment on s’adresse à une personne et ne portent AUCUN pont inférentiel vers le genre ; rien n’infère l’un de l’autre. (2) SEXE ≠ GENRE — gmeow:sexAssignedAtBirth est une donnée administrative consignée, NON une IdentityFacet, et n’est jamais assimilé à l’identité ou à l’expression de genre. (3) L’AUTO-DÉCLARATION est l’autorité suprême (gmeow:selfAsserted). (4) CO-ÉGALITÉ — une personne peut porter plusieurs identités co-égales (par exemple bigenre = deux facettes) ; il n’existe délibérément AUCUN terme de genre préféré ou principal ; seul le MASQUAGE à l’affichage est modélisé (gmeow:displayable false, l’analogue de l’ancien nom rejeté pour une étiquette remplacée), jamais l’effacement. (5) INCLUSIF SANS SURTYPAGE — gmeow:Gender, gmeow:GenderExpressionStyle et gmeow:SexAssignedAtBirth sont des vocabulaires de valeurs OUVERTS composés d’individus (jamais de sous-classes de Person par valeur, jamais d’énumération imposée) ; une identité absente des valeurs prévues s’exprime en créant un NOUVEL individu de valeur portant rdfs:label, l’idiome du PronounSet personnalisé des noms — il n’existe délibérément aucun raccourci parallèle par littéral plat. S’aligne (avec perte) sur GSSO, Homosaurus, schema.org, Wikidata, FOAF et HL7/FHIR ; le mécanisme réifié, auto-déclaré et co-égal est canonique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Gender|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the open value vocabulary for the gender a gmeow:genderValue points at; mint a fresh individual with rdfs:label when no seeded value fits the culture or identity."
+msgstr "À utiliser comme vocabulaire de valeurs ouvert pour le genre que désigne gmeow:genderValue ; créer un nouvel individu portant rdfs:label lorsqu’aucune valeur prévue ne convient à la culture ou à l’identité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GenderExpression|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record how a person presents — the expression axis — as a self-asserted facet pointing at an open gmeow:GenderExpressionStyle value, held separately from what they identify as."
+msgstr "À utiliser pour consigner la manière dont une personne se présente — l’axe de l’expression — sous forme de facette auto-déclarée pointant vers une valeur gmeow:GenderExpressionStyle ouverte, distincte de ce à quoi elle s’identifie."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GenderExpressionStyle|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the open value vocabulary for the presentation style a gmeow:expressionValue points at; mint a fresh individual with rdfs:label when no seeded style fits."
+msgstr "À utiliser comme vocabulaire de valeurs ouvert pour le style de présentation que désigne gmeow:expressionValue ; créer un nouvel individu portant rdfs:label lorsqu’aucun style prévu ne convient."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GenderIdentity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record what a person identifies as, as a self-asserted facet pointing at an open gmeow:Gender value; mint one facet per co-equal identity so bigender, genderfluid, or a transition are all expressible without privileging any."
+msgstr "À utiliser pour consigner ce à quoi une personne s’identifie, sous forme de facette auto-déclarée pointant vers une valeur gmeow:Gender ouverte ; créer une facette par identité co-égale afin que le bigenre, la fluidité de genre ou une transition puissent tous s’exprimer sans en privilégier aucune."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IdentityFacet|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the shared reification base whenever an identity claim must be first-class — carrying who asserted it, a validity period, a sensitivity level, and display control — rather than flattened into an attribute; the parent the concrete gender, expression, and orientation facets specialize."
+msgstr "À utiliser comme base de réification commune chaque fois qu’une affirmation d’identité doit être de premier rang — portant qui l’a affirmée, une période de validité, un niveau de sensibilité et le contrôle d’affichage — plutôt qu’aplatie en attribut ; le parent que spécialisent les facettes concrètes de genre, d’expression et d’orientation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SexAssignedAtBirth|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the deliberately coarse value vocabulary for the recorded sex-assigned-at-birth datum (female, male, intersex, unknown)."
+msgstr "À utiliser comme vocabulaire de valeurs délibérément grossier pour la donnée consignée du sexe assigné à la naissance (féminin, masculin, intersexe, inconnu)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressionValue|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single gmeow:GenderExpressionStyle value a gender-expression facet asserts; mint a fresh value individual with rdfs:label when no seeded style fits."
+msgstr "À utiliser pour nommer l’unique valeur gmeow:GenderExpressionStyle qu’affirme une facette d’expression de genre ; créer un nouvel individu de valeur portant rdfs:label lorsqu’aucun style prévu ne convient."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genderValue|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single gmeow:Gender value a gender-identity facet asserts; reach for a fresh value individual with rdfs:label when no seeded gender fits."
+msgstr "À utiliser pour nommer l’unique valeur gmeow:Gender qu’affirme une facette d’identité de genre ; recourir à un nouvel individu de valeur portant rdfs:label lorsqu’aucun genre prévu ne convient."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasGenderExpression|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to link a person to each self-asserted gender-expression facet; non-functional, so several presentation facets (e.g. context-varying) coexist."
+msgstr "À utiliser pour relier une personne à chaque facette d’expression de genre auto-déclarée ; non fonctionnelle, de sorte que plusieurs facettes de présentation (par exemple variant selon le contexte) coexistent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasGenderIdentity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to link a person to each gender-identity facet they hold; assert it once per co-equal identity, leaving it non-functional so multiple facets coexist."
+msgstr "À utiliser pour relier une personne à chaque facette d’identité de genre qu’elle détient ; l’affirmer une fois par identité co-égale, en la laissant non fonctionnelle afin que plusieurs facettes coexistent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/intersexVariation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use only to carry a brief free-text inclusivity note about an intersex variation that the coarse gmeow:saabIntersex value cannot capture."
+msgstr "À utiliser uniquement pour porter une brève note libre d’inclusion sur une variation intersexe que la valeur grossière gmeow:saabIntersex ne peut pas saisir."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sexAssignedAtBirth|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the administrative sex datum captured at a person's birth, as a value distinct from and never equated with their gender identity or expression."
+msgstr "À utiliser pour consigner la donnée administrative de sexe relevée à la naissance d’une personne, comme une valeur distincte de son identité ou de son expression de genre et jamais assimilée à celles-ci."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Gender|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid modelling a gender as a gmeow:Person subclass or a forced enum, and avoid treating the binary seeds as a default — every value is co-equal (Principle 9), so none is primary."
+msgstr "À éviter de modéliser un genre comme une sous-classe de gmeow:Person ou une énumération imposée, et à éviter de traiter les valeurs binaires prévues comme valeur par défaut — toutes les valeurs sont co-égales (Principe 9), aucune n’est donc principale."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GenderExpression|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid conflating it with gender identity (gmeow:GenderIdentity) or reading either from the other, and avoid inferring it from sex-assigned-at-birth, pronouns, or honorifics."
+msgstr "À éviter de la confondre avec l’identité de genre (gmeow:GenderIdentity) ou de déduire l’une de l’autre, et à éviter de l’inférer du sexe assigné à la naissance, des pronoms ou des titres de civilité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GenderExpressionStyle|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid modelling a style as a subclass or a forced enum, and avoid treating any seeded style as a default; the values are co-equal (Principle 9)."
+msgstr "À éviter de modéliser un style comme une sous-classe ou une énumération imposée, et à éviter de traiter un style prévu comme valeur par défaut ; les valeurs sont co-égales (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GenderIdentity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for how a person presents (gmeow:GenderExpression), for how they are addressed (pronouns/honorifics in names), and for the recorded sex datum (gmeow:sexAssignedAtBirth); never infer one of these from another."
+msgstr "À éviter pour la manière dont une personne se présente (gmeow:GenderExpression), pour la manière dont on s’adresse à elle (pronoms et titres de civilité dans le module des noms) et pour la donnée de sexe consignée (gmeow:sexAssignedAtBirth) ; ne jamais inférer l’un de ces éléments d’un autre."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IdentityFacet|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid typing an instance as a bare gmeow:IdentityFacet when a concrete subkind (GenderIdentity, GenderExpression, SexualOrientation) applies, and avoid using it for the recorded sex-assigned-at-birth datum, which is deliberately NOT a facet."
+msgstr "À éviter de typer une instance comme simple gmeow:IdentityFacet lorsqu’une sous-espèce concrète (GenderIdentity, GenderExpression, SexualOrientation) s’applique, et à éviter de l’utiliser pour la donnée consignée du sexe assigné à la naissance, qui n’est délibérément PAS une facette."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SexAssignedAtBirth|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it as gender identity/expression or as a clinical sex-characteristic taxonomy, and avoid adding finer medical values; use the free-text gmeow:intersexVariation note instead."
+msgstr "À éviter de l’utiliser comme identité ou expression de genre ou comme taxonomie clinique des caractéristiques sexuelles, et à éviter d’ajouter des valeurs médicales plus fines ; utiliser plutôt la note libre gmeow:intersexVariation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressionValue|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid placing more than one value on a facet (it is functional per facet) and avoid a flat datatype shortcut; this object path is deliberately the only one."
+msgstr "À éviter de placer plus d’une valeur sur une facette (elle est fonctionnelle par facette) et à éviter un raccourci par type de données plat ; ce chemin d’objet est délibérément le seul."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genderValue|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid hanging more than one value on a facet (it is functional per facet — express multiplicity with more facets) and avoid inventing a flat gmeow:gender datatype shortcut; this object path is deliberately the only one."
+msgstr "À éviter d’accrocher plus d’une valeur à une facette (elle est fonctionnelle par facette — exprimer la multiplicité par davantage de facettes) et à éviter d’inventer un raccourci par type de données plat gmeow:gender ; ce chemin d’objet est délibérément le seul."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasGenderExpression|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring it from gender identity, sex-assigned-at-birth, pronouns, or honorifics, and avoid treating it as a privileged selector — it is a co-equal facet axis (Principle 9)."
+msgstr "À éviter de l’inférer de l’identité de genre, du sexe assigné à la naissance, des pronoms ou des titres de civilité, et à éviter de la traiter comme un sélecteur privilégié — c’est un axe de facettes co-égales (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasGenderIdentity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring it from pronouns, honorifics, gender expression, or sex-assigned-at-birth — there is deliberately no bridge — and avoid using it as a single privileged-gender selector (this is a co-equal facet axis, Principle 9)."
+msgstr "À éviter de l’inférer des pronoms, des titres de civilité, de l’expression de genre ou du sexe assigné à la naissance — il n’existe délibérément aucun pont — et à éviter de l’utiliser comme sélecteur d’un genre unique privilégié (c’est un axe de facettes co-égales, Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/intersexVariation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it as a clinical DSD taxonomy or a value vocabulary, and avoid it for ordinary sex-assigned-at-birth recording (use gmeow:sexAssignedAtBirth); GMEOW does not model medical sex characteristics in depth."
+msgstr "À éviter de l’utiliser comme taxonomie clinique des DSD ou comme vocabulaire de valeurs, et à éviter de l’employer pour la consignation ordinaire du sexe assigné à la naissance (utiliser gmeow:sexAssignedAtBirth) ; GMEOW ne modélise pas en profondeur les caractéristiques sexuelles médicales."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sexAssignedAtBirth|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it as, or inferring it from, gender identity/expression, and avoid it for historical genealogical records (those keep external gedcom:sex); it is a co-equal axis, never a privileged gender selector."
+msgstr "À éviter de l’utiliser comme identité ou expression de genre, ou de l’en inférer, et à éviter de l’employer pour les registres généalogiques historiques (ceux-ci conservent le gedcom:sex externe) ; c’est un axe co-égal, jamais un sélecteur de genre privilégié."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Gender|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference a seeded gmeow:Gender individual or add a fresh one carrying rdfs:label and the GSSO/Homosaurus alignments; expose it only through a gmeow:GenderIdentity facet, never a flat literal."
+msgstr "Référencer un individu gmeow:Gender prévu ou en ajouter un nouveau portant rdfs:label et les alignements GSSO/Homosaurus ; ne l’exposer qu’au travers d’une facette gmeow:GenderIdentity, jamais d’un littéral plat."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GenderExpression|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach via gmeow:hasGenderExpression and set gmeow:expressionValue to a seeded or fresh gmeow:GenderExpressionStyle individual; keep it on its own facet so identity and expression remain orthogonal."
+msgstr "Rattacher via gmeow:hasGenderExpression et fixer gmeow:expressionValue sur un individu gmeow:GenderExpressionStyle prévu ou nouveau ; la conserver sur sa propre facette afin que l’identité et l’expression restent orthogonales."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GenderExpressionStyle|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference a seeded gmeow:GenderExpressionStyle individual or add a fresh one with rdfs:label; expose it only through a gmeow:GenderExpression facet."
+msgstr "Référencer un individu gmeow:GenderExpressionStyle prévu ou en ajouter un nouveau portant rdfs:label ; ne l’exposer qu’au travers d’une facette gmeow:GenderExpression."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GenderIdentity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach via gmeow:hasGenderIdentity, set gmeow:genderValue to a seeded or freshly minted gmeow:Gender individual, and carry gmeow:hasDeterminacy when the identity is fuzzy or fluid; supersede a label with gmeow:displayable false, never deletion."
+msgstr "Rattacher via gmeow:hasGenderIdentity, fixer gmeow:genderValue sur un individu gmeow:Gender prévu ou nouvellement créé, et porter gmeow:hasDeterminacy lorsque l’identité est floue ou fluide ; remplacer une étiquette par gmeow:displayable false, jamais par effacement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IdentityFacet|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the facet, link the person with gmeow:facetSubject and the asserting agent with gmeow:facetVantage, set gmeow:selfAsserted, point at the open value through the subkind's value property, and bound it with gmeow:validFrom/validUntil; mark a superseded facet gmeow:displayable false rather than deleting it."
+msgstr "Créer la facette, relier la personne par gmeow:facetSubject et l’agent affirmant par gmeow:facetVantage, fixer gmeow:selfAsserted, pointer vers la valeur ouverte par la propriété de valeur de la sous-espèce, et la borner par gmeow:validFrom/validUntil ; marquer une facette remplacée gmeow:displayable false plutôt que de l’effacer."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SexAssignedAtBirth|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference a seeded gmeow:SexAssignedAtBirth individual from gmeow:sexAssignedAtBirth; treat the datum as sensitive personal data and keep it out of public projections."
+msgstr "Référencer un individu gmeow:SexAssignedAtBirth prévu depuis gmeow:sexAssignedAtBirth ; traiter la donnée comme une donnée personnelle sensible et la tenir à l’écart des projections publiques."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressionValue|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:GenderExpressionStyle individual per gmeow:GenderExpression facet; for varying presentations create several facets, each with its own gmeow:expressionValue."
+msgstr "Fixer exactement un individu gmeow:GenderExpressionStyle par facette gmeow:GenderExpression ; pour des présentations variables, créer plusieurs facettes, chacune avec son propre gmeow:expressionValue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genderValue|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:Gender individual per gmeow:GenderIdentity facet; for bigender or genderfluid persons create several facets, each with its own gmeow:genderValue."
+msgstr "Fixer exactement un individu gmeow:Gender par facette gmeow:GenderIdentity ; pour les personnes bigenres ou de genre fluide, créer plusieurs facettes, chacune avec son propre gmeow:genderValue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasGenderExpression|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the person at a gmeow:GenderExpression facet whose gmeow:expressionValue carries the style; supersede a presentation with gmeow:displayable false rather than deletion."
+msgstr "Faire pointer la personne vers une facette gmeow:GenderExpression dont le gmeow:expressionValue porte le style ; remplacer une présentation par gmeow:displayable false plutôt que par effacement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasGenderIdentity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the person at a gmeow:GenderIdentity facet whose gmeow:genderValue carries the value; for a superseded identity keep the facet and set gmeow:displayable false rather than retracting the triple."
+msgstr "Faire pointer la personne vers une facette gmeow:GenderIdentity dont le gmeow:genderValue porte la valeur ; pour une identité remplacée, conserver la facette et fixer gmeow:displayable false plutôt que de retirer le triplet."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/intersexVariation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach a short plain literal alongside gmeow:sexAssignedAtBirth gmeow:saabIntersex; treat it as the deepest sensitivity and keep it out of public projections."
+msgstr "Joindre un court littéral simple à côté de gmeow:sexAssignedAtBirth gmeow:saabIntersex ; le traiter au plus haut niveau de sensibilité et le tenir à l’écart des projections publiques."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sexAssignedAtBirth|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the person at a gmeow:SexAssignedAtBirth value; leave it non-functional so a correction coexists with a prior record, and add a gmeow:intersexVariation note only where the coarse value is insufficient."
+msgstr "Faire pointer la personne vers une valeur gmeow:SexAssignedAtBirth ; la laisser non fonctionnelle afin qu’une correction coexiste avec un enregistrement antérieur, et n’ajouter une note gmeow:intersexVariation que là où la valeur grossière est insuffisante."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Gender|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:genderXochihua a gmeow:Gender ; rdfs:label \"xochihua\"@en ."
+msgstr "ex:genderXochihua a gmeow:Gender ; rdfs:label \"xochihua\"@en ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GenderExpression|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ge a gmeow:GenderExpression ; gmeow:expressionValue gmeow:expressionAndrogynous ; gmeow:selfAsserted true ."
+msgstr "ex:ge a gmeow:GenderExpression ; gmeow:expressionValue gmeow:expressionAndrogynous ; gmeow:selfAsserted true ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GenderExpressionStyle|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:expressionButch a gmeow:GenderExpressionStyle ; rdfs:label \"butch\"@en ."
+msgstr "ex:expressionButch a gmeow:GenderExpressionStyle ; rdfs:label \"butch\"@en ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GenderIdentity|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:gi a gmeow:GenderIdentity ; gmeow:genderValue gmeow:genderNonBinary ; gmeow:selfAsserted true ; gmeow:hasDeterminacy gmeow:determinacyFuzzy ."
+msgstr "ex:gi a gmeow:GenderIdentity ; gmeow:genderValue gmeow:genderNonBinary ; gmeow:selfAsserted true ; gmeow:hasDeterminacy gmeow:determinacyFuzzy ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IdentityFacet|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:facet a gmeow:IdentityFacet ; gmeow:facetSubject ex:lillith ; gmeow:selfAsserted true ; gmeow:hasSensitivity gmeow:sensitivitySensitivePersonal ."
+msgstr "ex:facet a gmeow:IdentityFacet ; gmeow:facetSubject ex:lillith ; gmeow:selfAsserted true ; gmeow:hasSensitivity gmeow:sensitivitySensitivePersonal ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SexAssignedAtBirth|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lillith gmeow:sexAssignedAtBirth gmeow:saabIntersex ."
+msgstr "ex:lillith gmeow:sexAssignedAtBirth gmeow:saabIntersex ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressionValue|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ge gmeow:expressionValue gmeow:expressionFeminine ."
+msgstr "ex:ge gmeow:expressionValue gmeow:expressionFeminine ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/genderValue|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:gi gmeow:genderValue gmeow:genderGenderfluid ."
+msgstr "ex:gi gmeow:genderValue gmeow:genderGenderfluid ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasGenderExpression|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lillith gmeow:hasGenderExpression ex:ge ."
+msgstr "ex:lillith gmeow:hasGenderExpression ex:ge ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasGenderIdentity|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lillith gmeow:hasGenderIdentity ex:gi ."
+msgstr "ex:lillith gmeow:hasGenderIdentity ex:gi ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/intersexVariation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lillith gmeow:intersexVariation \"variation noted on record\"@en ."
+msgstr "ex:lillith gmeow:intersexVariation \"variation noted on record\"@en ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sexAssignedAtBirth|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lillith gmeow:sexAssignedAtBirth gmeow:saabFemale ; gmeow:hasSensitivity gmeow:sensitivitySensitivePersonal ."
+msgstr "ex:lillith gmeow:sexAssignedAtBirth gmeow:saabFemale ; gmeow:hasSensitivity gmeow:sensitivitySensitivePersonal ."
