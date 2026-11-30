@@ -5123,3 +5123,323 @@ msgstr "Le genre de dénotation passerelle vers logic: dont la cible est un logi
 msgctxt "https://blackcatinformatics.ca/lang/denotesByDescription|skos:definition"
 msgid "The denotation kind whose target is a lang:Intension held as structure when no referent is identified — an intensional target, a way of picking out a thing rather than the thing."
 msgstr "Le genre de dénotation dont la cible est une lang:Intension tenue comme structure lorsqu’aucun référent n’est identifié — une cible intensionnelle, une manière de désigner une chose plutôt que la chose elle-même."
+
+msgctxt "https://blackcatinformatics.ca/lang/denotesQuery|skos:definition"
+msgid "The logic:-bridge denotation kind whose target is a query — an interrogative communicative act whose content denotes a query rather than an asserted formula. This is what makes GMEOW reading its own competency questions more than label-matching: the question's prose denotes the query it asks."
+msgstr "Le type de dénotation passerelle vers logic: dont la cible est une requête — un acte communicatif interrogatif dont le contenu dénote une requête plutôt qu’une formule affirmée. C’est ce qui fait que GMEOW lisant ses propres questions de compétence est plus que de l’appariement d’étiquettes : la prose de la question dénote la requête qu’elle pose."
+
+msgctxt "https://blackcatinformatics.ca/lang/hypernymy|skos:definition"
+msgid "The is-a-kind-of taxonomic relation from a narrower sense to a broader one — dog to animal. Recovered as logic: subsumption over the senses' denoted logic:Types, never a forked lang: is-a graph."
+msgstr "La relation taxonomique « est une sorte de » d’un sens plus étroit vers un sens plus large — chien vers animal. Elle est retrouvée comme subsomption logic: sur les logic:Type dénotés par les sens, jamais comme un graphe lang: d’est-un dupliqué."
+
+msgctxt "https://blackcatinformatics.ca/lang/hyponymy|skos:definition"
+msgid "The taxonomic relation from a broader sense to a narrower one — animal to dog, the reading counterpart of lang:hypernymy. Recovered as logic: subsumption over the denoted logic:Types."
+msgstr "La relation taxonomique d’un sens plus large vers un sens plus étroit — animal vers chien, pendant de lecture de lang:hypernymy. Elle est retrouvée comme subsomption logic: sur les logic:Type dénotés."
+
+msgctxt "https://blackcatinformatics.ca/lang/personDeixis|skos:definition"
+msgid "Person deixis — the speaker/addressee anchor for indexicals like I, you, we."
+msgstr "Déixis de personne — l’ancrage locuteur/destinataire des indexicaux comme je, tu, nous."
+
+msgctxt "https://blackcatinformatics.ca/lang/timeDeixis|skos:definition"
+msgid "Time deixis — the utterance-time anchor for indexicals like now, yesterday, this term."
+msgstr "Déixis de temps — l’ancrage du moment d’énonciation des indexicaux comme maintenant, hier, ce trimestre."
+
+msgctxt "https://blackcatinformatics.ca/lang/placeDeixis|skos:definition"
+msgid "Place deixis — the utterance-location anchor for indexicals like here, there, this place."
+msgstr "Déixis de lieu — l’ancrage du lieu d’énonciation des indexicaux comme ici, là, cet endroit."
+
+msgctxt "https://blackcatinformatics.ca/lang/discourseDeixis|skos:definition"
+msgid "Discourse deixis — the discourse-state anchor for expressions pointing at prior or following stretches of discourse (the former, as mentioned above)."
+msgstr "Déixis de discours — l’ancrage de l’état du discours des expressions qui renvoient à des segments de discours antérieurs ou postérieurs (le premier, comme mentionné ci-dessus)."
+
+msgctxt "https://blackcatinformatics.ca/lang/socialDeixis|skos:definition"
+msgid "Social deixis — the social-relationship anchor for honorifics and register-marking forms (the T/V distinction, formal address)."
+msgstr "Déixis sociale — l’ancrage de la relation sociale des termes honorifiques et des formes marquant le registre (l’opposition T/V, l’adresse formelle)."
+
+msgctxt "https://blackcatinformatics.ca/lang/assertForce|skos:definition"
+msgid "Assertive force — a use of a form that asserts its propositional content. The only force that lowers to an asserted logic: formula."
+msgstr "Force assertive — un emploi d’une forme qui affirme son contenu propositionnel. La seule force qui se réduit à une formule logic: affirmée."
+
+msgctxt "https://blackcatinformatics.ca/lang/askForce|skos:definition"
+msgid "Interrogative force — a use of a form that asks. Its content denotes a query (lang:denotesQuery), not an asserted formula."
+msgstr "Force interrogative — un emploi d’une forme qui interroge. Son contenu dénote une requête (lang:denotesQuery), non une formule affirmée."
+
+msgctxt "https://blackcatinformatics.ca/lang/orderForce|skos:definition"
+msgid "Directive force — a use of a form that orders or requests an action. Does not lower to an asserted formula."
+msgstr "Force directive — un emploi d’une forme qui ordonne ou demande une action. Ne se réduit pas à une formule affirmée."
+
+msgctxt "https://blackcatinformatics.ca/lang/promiseForce|skos:definition"
+msgid "Commissive force — a use of a form that commits the speaker to a future course of action."
+msgstr "Force commissive — un emploi d’une forme qui engage le locuteur dans une future ligne de conduite."
+
+msgctxt "https://blackcatinformatics.ca/lang/defineForce|skos:definition"
+msgid "Declarative/definitional force — a performative use of a form that fixes a definition or, more broadly, brings about the state it names by being uttered."
+msgstr "Force déclarative/définitionnelle — un emploi performatif d’une forme qui fixe une définition ou, plus largement, produit l’état qu’elle nomme du seul fait d’être énoncée."
+
+msgctxt "https://blackcatinformatics.ca/lang/FregeConflation|skos:definition"
+msgid "The failure raised when form, sense, and denotation-record kinds are conflated — a node typed as two corners of the Frege triangle. String identity never implies form identity; form identity never implies sense identity; sense identity never implies co-reference. Every conflation fabricates information and is a typed conformance failure. Primary gate: the OWL disjointness of lang:Form, lang:Sense, lang:Denotation."
+msgstr "L’échec levé lorsque les types forme, sens et enregistrement de dénotation sont confondus — un nœud typé comme deux sommets du triangle de Frege. L’identité de chaîne n’implique jamais l’identité de forme ; l’identité de forme n’implique jamais l’identité de sens ; l’identité de sens n’implique jamais la co-référence. Toute confusion fabrique de l’information et constitue un échec de conformité typé. Garde principale : la disjonction OWL de lang:Form, lang:Sense et lang:Denotation."
+
+msgctxt "https://blackcatinformatics.ca/lang/UnderspecifiedDenotation|skos:definition"
+msgid "The failure raised when a lang:Denotation does not name its form (lang:denotedForm), kind (lang:denotationKind), target (lang:denotationTarget), and context (lang:denotationContext). A meaning assignment is a fully specified reified record, never a bare edge; a context-free denotation is ill-formed, not conveniently universal. The denotesByDescription case holds a lang:Intension in place of an extensional target."
+msgstr "L’échec levé lorsqu’une lang:Denotation ne nomme pas sa forme (lang:denotedForm), son type (lang:denotationKind), sa cible (lang:denotationTarget) et son contexte (lang:denotationContext). Une attribution de sens est un enregistrement réifié entièrement spécifié, jamais une simple arête ; une dénotation sans contexte est mal formée, non commodément universelle. Le cas denotesByDescription porte une lang:Intension à la place d’une cible extensionnelle."
+
+msgctxt "https://blackcatinformatics.ca/lang/SurfaceLevelDenotation|skos:definition"
+msgid "The failure raised when a denotation attaches to a lang:SurfaceForm through lang:denotedForm. Meaning attaches above the byte level; a denotation hung on a surface form is ill-formed."
+msgstr "L’échec levé lorsqu’une dénotation se rattache à une lang:SurfaceForm par lang:denotedForm. Le sens se rattache au-dessus du niveau des octets ; une dénotation accrochée à une forme de surface est mal formée."
+
+msgctxt "https://blackcatinformatics.ca/lang/UnroutedAmbiguousDenotation|skos:definition"
+msgid "The failure raised when a denotation's head lexeme has more than one recorded lang:Sense but the denotation omits lang:viaSense. Routing through the triangle is exactly what prevents the record from silently resolving an ambiguity it never examined."
+msgstr "L’échec levé lorsque le lexème tête d’une dénotation possède plus d’un lang:Sense enregistré mais que la dénotation omet lang:viaSense. Le passage par le triangle est précisément ce qui empêche l’enregistrement de résoudre silencieusement une ambiguïté qu’il n’a jamais examinée."
+
+msgctxt "https://blackcatinformatics.ca/lang/DenotationKindMismatch|skos:definition"
+msgid "The failure raised when a lang:denotationKind does not match its target's type — a denotesLogicFormula denotation whose target is not a logic:Formula, a denotesLogicType whose target is not a logic:Type, a denotesLogicTerm whose target is not a logic:Individual, a denotesClass whose target is not an OWL Class, a denotesByDescription whose target is not a lang:Intension. The kind fixes the target's type."
+msgstr "L’échec levé lorsqu’un lang:denotationKind ne correspond pas au type de sa cible — une dénotation denotesLogicFormula dont la cible n’est pas une logic:Formula, une denotesLogicType dont la cible n’est pas un logic:Type, une denotesLogicTerm dont la cible n’est pas un logic:Individual, une denotesClass dont la cible n’est pas une classe OWL, une denotesByDescription dont la cible n’est pas une lang:Intension. Le type fixe celui de la cible."
+
+msgctxt "https://blackcatinformatics.ca/lang/ActObservationConflation|skos:definition"
+msgid "The failure raised when a lang:InterpretationAct is typed as a gmeow:Observation. The act is the process and is never the claim: the process/result/claim separation forbids collapsing the interpretation act into the observation that a reading is correct. Primary gate: the OWL disjointness of lang:InterpretationAct and gmeow:Observation."
+msgstr "L’échec levé lorsqu’un lang:InterpretationAct est typé comme gmeow:Observation. L’acte est le processus et n’est jamais l’affirmation : la séparation processus/résultat/affirmation interdit de confondre l’acte d’interprétation avec l’observation selon laquelle une lecture est correcte. Garde principale : la disjonction OWL de lang:InterpretationAct et gmeow:Observation."
+
+msgctxt "https://blackcatinformatics.ca/lang/UngroundedReadingClaim|skos:definition"
+msgid "The failure raised when a gmeow:Observation about a lang:Reading (through lang:aboutReading) carries no gmeow:vantage. The claim that a reading is correct is a vantage-held observation, never a groundless assertion; a second annotator may hold the other reading."
+msgstr "L’échec levé lorsqu’une gmeow:Observation portant sur une lang:Reading (par lang:aboutReading) ne porte aucun gmeow:vantage. L’affirmation qu’une lecture est correcte est une observation tenue depuis un point de vue, jamais une assertion sans fondement ; un second annotateur peut tenir l’autre lecture."
+
+msgctxt "https://blackcatinformatics.ca/lang/SilentDisambiguation|skos:definition"
+msgid "The failure raised when co-resident lang:Reading objects are structurally collapsed — a form or interpretation act with more than one produced reading carrying a single resolved reading that erases the others without a vantage-held gmeow:Observation selecting among them. Silent disambiguation is the meaning-layer form of fabricating certainty: the data's ambiguity is its shape, and imposing a single reading the source does not license is fabrication."
+msgstr "L’échec levé lorsque des objets lang:Reading coexistants sont fusionnés structurellement — une forme ou un acte d’interprétation avec plus d’une lecture produite portant une unique lecture résolue qui efface les autres sans gmeow:Observation tenue depuis un point de vue qui choisisse parmi elles. La désambiguïsation silencieuse est la forme, au niveau du sens, de la fabrication de certitude : l’ambiguïté des données est leur forme, et imposer une lecture unique que la source n’autorise pas est de la fabrication."
+
+msgctxt "https://blackcatinformatics.ca/lang/UnanchoredIndexical|skos:definition"
+msgid "The failure raised when an indexical denotation's interpretation act names no lang:IndexicalAnchor. Indexical forms denote only relative to an anchor; an indexical denotation without one is ill-formed."
+msgstr "L’échec levé lorsque l’acte d’interprétation d’une dénotation indexicale ne nomme aucun lang:IndexicalAnchor. Les formes indexicales ne dénotent que relativement à un ancrage ; une dénotation indexicale sans ancrage est mal formée."
+
+msgctxt "https://blackcatinformatics.ca/lang/ConfidenceAsProbability|skos:definition"
+msgid "The failure raised when a reading-preference claim treats a preference weight as a logic:probability without a declared logic:ProbabilityModel. Reading-preference weights are logic:confidence unless an actual probability model is present — the discipline inherited verbatim from the logic: and math: siblings."
+msgstr "L’échec levé lorsqu’une assertion de préférence de lecture traite un poids de préférence comme une logic:probability sans logic:ProbabilityModel déclaré. Les poids de préférence de lecture relèvent de logic:confidence tant qu’aucun véritable modèle de probabilité n’est présent — la discipline héritée telle quelle des cousins logic: et math:."
+
+msgctxt "https://blackcatinformatics.ca/lang/UndeclaredLoweringStage|skos:definition"
+msgid "The failure raised when a compositional lowering into logic: (a denotation whose kind bridges into logic: — denotesLogicFormula, denotesLogicTerm, denotesLogicType, denotesQuery) does not declare a logic:preservationKind. Every lowering carries a preservation judgment like every other lowering in the project; being a lowering is derived from the denotation kind, never an optional flag."
+msgstr "L’échec levé lorsqu’un abaissement compositionnel vers logic: (une dénotation dont le type fait pont vers logic: — denotesLogicFormula, denotesLogicTerm, denotesLogicType, denotesQuery) ne déclare pas de logic:preservationKind. Tout abaissement porte un jugement de préservation comme tous les autres abaissements du projet ; être un abaissement se déduit du type de dénotation, jamais d’un indicateur facultatif."
+
+msgctxt "https://blackcatinformatics.ca/lang/senseOf|skos:definition"
+msgid "Relates a sense to the lexeme or composed form it is a way of meaning. Domain lang:Sense, range lang:Lexeme or lang:Form (stated in prose)."
+msgstr "Relie un sens au lexème ou à la forme composée dont il est une manière de signifier. Domaine lang:Sense, portée lang:Lexeme ou lang:Form (énoncés en prose)."
+
+msgctxt "https://blackcatinformatics.ca/lang/evokes|skos:definition"
+msgid "Relates a sense to the lexical concept it evokes. Domain lang:Sense, range lang:LexicalConcept (stated in prose). Two senses evoking one concept are synonymous — synonymy derived, not asserted flat. The OntoLex ontolex:evokes peer."
+msgstr "Relie un sens au concept lexical qu’il évoque. Domaine lang:Sense, portée lang:LexicalConcept (énoncés en prose). Deux sens évoquant un même concept sont synonymes — la synonymie est dérivée, non affirmée à plat. Le pair de ontolex:evokes d’OntoLex."
+
+msgctxt "https://blackcatinformatics.ca/lang/relatesSense|skos:definition"
+msgid "Relates a reified sense relation to a sense it holds between. Domain lang:SenseRelation, range lang:Sense (stated in prose). A sense relation names two."
+msgstr "Relie une relation de sens réifiée à un sens entre lesquels elle tient. Domaine lang:SenseRelation, portée lang:Sense (énoncés en prose). Une relation de sens en nomme deux."
+
+msgctxt "https://blackcatinformatics.ca/lang/senseRelationKind|skos:definition"
+msgid "Names the kind of a sense relation. Domain lang:SenseRelation, range lang:SenseRelationKind (stated in prose)."
+msgstr "Nomme le type d’une relation de sens. Domaine lang:SenseRelation, portée lang:SenseRelationKind (énoncés en prose)."
+
+msgctxt "https://blackcatinformatics.ca/lang/denotedForm|skos:definition"
+msgid "Relates a denotation to the form it assigns meaning to. Domain lang:Denotation, range lang:Form (stated in prose). Never a lang:SurfaceForm — meaning attaches above the byte level."
+msgstr "Relie une dénotation à la forme à laquelle elle attribue un sens. Domaine lang:Denotation, portée lang:Form (énoncés en prose). Jamais une lang:SurfaceForm — le sens se rattache au-dessus du niveau des octets."
+
+msgctxt "https://blackcatinformatics.ca/lang/denotationKind|skos:definition"
+msgid "Names what kind of thing a denotation means. Domain lang:Denotation, range lang:DenotationKind (stated in prose). The kind fixes the type of lang:denotationTarget."
+msgstr "Nomme le type de chose qu’une dénotation signifie. Domaine lang:Denotation, portée lang:DenotationKind (énoncés en prose). Le type fixe celui de lang:denotationTarget."
+
+msgctxt "https://blackcatinformatics.ca/lang/denotationTarget|skos:definition"
+msgid "Relates a denotation to the referent or lowered object it means, typed consistently with lang:denotationKind — a logic:Formula, logic:Type, logic:Individual, a GMEOW entity, an OWL Class, a query, or a lang:Intension. Domain lang:Denotation, range a resource (stated in prose). The one-way bridge into logic: runs through this property and never reverses."
+msgstr "Relie une dénotation au référent ou à l’objet abaissé qu’elle signifie, typé de manière cohérente avec lang:denotationKind — une logic:Formula, un logic:Type, un logic:Individual, une entité GMEOW, une classe OWL, une requête ou une lang:Intension. Domaine lang:Denotation, portée une ressource (énoncés en prose). Le pont à sens unique vers logic: passe par cette propriété et ne s’inverse jamais."
+
+msgctxt "https://blackcatinformatics.ca/lang/denotationContext|skos:definition"
+msgid "Names the context under which a denotation holds — sign-system stage, theory, register, discourse. Domain lang:Denotation, range a resource (stated in prose). The same form denotes differently in different contexts; a context-free denotation is ill-formed."
+msgstr "Nomme le contexte dans lequel une dénotation tient — étape du système de signes, théorie, registre, discours. Domaine lang:Denotation, portée une ressource (énoncés en prose). Une même forme dénote différemment selon les contextes ; une dénotation sans contexte est mal formée."
+
+msgctxt "https://blackcatinformatics.ca/lang/viaSense|skos:definition"
+msgid "Routes a denotation through the sense under which it means. Domain lang:Denotation, range lang:Sense (stated in prose). Required where the denoted form's head lexeme has more than one recorded sense."
+msgstr "Fait passer une dénotation par le sens selon lequel elle signifie. Domaine lang:Denotation, portée lang:Sense (énoncés en prose). Requis lorsque le lexème tête de la forme dénotée possède plus d’un sens enregistré."
+
+msgctxt "https://blackcatinformatics.ca/lang/composedBy|skos:definition"
+msgid "Relates a composed denotation to the composition rule that built it. Domain lang:Denotation, range lang:CompositionRule (stated in prose). Makes the Montagovian lowering inspectable."
+msgstr "Relie une dénotation composée à la règle de composition qui l’a construite. Domaine lang:Denotation, portée lang:CompositionRule (énoncés en prose). Rend l’abaissement montagovien inspectable."
+
+msgctxt "https://blackcatinformatics.ca/lang/composedFrom|skos:definition"
+msgid "Relates a composed denotation to a constituent denotation it was built from. Domain and range lang:Denotation (stated in prose). A composed form's denotation is constructed from its constituents' denotations by the declared composition rule."
+msgstr "Relie une dénotation composée à une dénotation constituante à partir de laquelle elle a été construite. Domaine et portée lang:Denotation (énoncés en prose). La dénotation d’une forme composée est construite à partir des dénotations de ses constituants par la règle de composition déclarée."
+
+msgctxt "https://blackcatinformatics.ca/lang/presupposes|skos:definition"
+msgid "Relates a form or denotation to a logic: formula it presupposes — content taken for granted rather than asserted, distinct from the asserted content. Domain lang:Form or lang:Denotation, range logic:Formula (stated in prose). Presupposition and assertion are separate lowerings."
+msgstr "Relie une forme ou une dénotation à une formule logic: qu’elle présuppose — un contenu tenu pour acquis plutôt qu’affirmé, distinct du contenu affirmé. Domaine lang:Form ou lang:Denotation, portée logic:Formula (énoncés en prose). La présupposition et l’assertion sont des abaissements distincts."
+
+msgctxt "https://blackcatinformatics.ca/lang/readingOf|skos:definition"
+msgid "Relates a reading to the form it interprets. Domain lang:Reading, range lang:Form (stated in prose)."
+msgstr "Relie une lecture à la forme qu’elle interprète. Domaine lang:Reading, portée lang:Form (énoncés en prose)."
+
+msgctxt "https://blackcatinformatics.ca/lang/denotation|skos:definition"
+msgid "Relates a reading to the denotation record it carries. Domain lang:Reading, range lang:Denotation (stated in prose)."
+msgstr "Relie une lecture à l’enregistrement de dénotation qu’elle porte. Domaine lang:Reading, portée lang:Denotation (énoncés en prose)."
+
+msgctxt "https://blackcatinformatics.ca/lang/interpretedForm|skos:definition"
+msgid "Relates an interpretation act to the form it interprets. Domain lang:InterpretationAct, range lang:Form (stated in prose)."
+msgstr "Relie un acte d’interprétation à la forme qu’il interprète. Domaine lang:InterpretationAct, portée lang:Form (énoncés en prose)."
+
+msgctxt "https://blackcatinformatics.ca/lang/producedReading|skos:definition"
+msgid "Relates an interpretation act to a reading it produced. Domain lang:InterpretationAct, range lang:Reading (stated in prose). An ambiguous form's act produces multiple co-resident readings, none collapsed."
+msgstr "Relie un acte d’interprétation à une lecture qu’il a produite. Domaine lang:InterpretationAct, portée lang:Reading (énoncés en prose). L’acte portant sur une forme ambiguë produit plusieurs lectures coexistantes, aucune n’étant fusionnée."
+
+msgctxt "https://blackcatinformatics.ca/lang/interpretationEngine|skos:definition"
+msgid "Relates a lang:InterpretationAct to the external NLP engine (a parser, tagger, lemmatizer, or MT system) that produced its readings, carrying the engine and version as provenance. Domain lang:InterpretationAct, range an engine agent (stated in prose). Its presence marks the act as an engine run — an oracle that produces claims, never an authority that produces facts — so every lang:producedReading of such an act MUST be a vantage-held reading (carrying gmeow:vantage); an engine act whose reading carries no vantage has entered engine output as unattributed structure (lang:UnattributedEngineClaim)."
+msgstr "Relie une lang:InterpretationAct au moteur NLP externe (analyseur syntaxique, étiqueteur, lemmatiseur ou système de traduction automatique) qui a produit ses lectures, en portant le moteur et sa version comme provenance. Domaine lang:InterpretationAct, portée un agent moteur (énoncés en prose). Sa présence marque l’acte comme une exécution de moteur — un oracle qui produit des affirmations, jamais une autorité qui produit des faits — de sorte que chaque lang:producedReading d’un tel acte DOIT être une lecture tenue depuis un point de vue (portant gmeow:vantage) ; un acte de moteur dont la lecture ne porte aucun point de vue a fait entrer la sortie du moteur comme structure non attribuée (lang:UnattributedEngineClaim)."
+
+msgctxt "https://blackcatinformatics.ca/lang/resolvedReading|skos:definition"
+msgid "Relates an interpretation act to the single reading it selects as canonical. Domain lang:InterpretationAct, range lang:Reading (stated in prose). Selecting a winner among co-resident readings is lawful ONLY when a vantage-held gmeow:Observation (through lang:aboutReading, with gmeow:vantage) grounds the choice; an act that resolves to one reading with no such observation has silently disambiguated — the meaning-layer form of fabricating certainty — and is ill-formed."
+msgstr "Relie un acte d’interprétation à l’unique lecture qu’il retient comme canonique. Domaine lang:InterpretationAct, portée lang:Reading (énoncés en prose). Choisir un gagnant parmi des lectures coexistantes n’est licite QUE si une gmeow:Observation tenue depuis un point de vue (par lang:aboutReading, avec gmeow:vantage) fonde le choix ; un acte qui se résout en une lecture sans telle observation a désambiguïsé silencieusement — la forme, au niveau du sens, de la fabrication de certitude — et est mal formé."
+
+msgctxt "https://blackcatinformatics.ca/lang/anchorsIndexical|skos:definition"
+msgid "Relates an interpretation act to the indexical anchor it resolves deixis against. Domain lang:InterpretationAct, range lang:IndexicalAnchor (stated in prose)."
+msgstr "Relie un acte d’interprétation à l’ancrage indexical par rapport auquel il résout la déixis. Domaine lang:InterpretationAct, portée lang:IndexicalAnchor (énoncés en prose)."
+
+msgctxt "https://blackcatinformatics.ca/lang/anchorKind|skos:definition"
+msgid "Names the kind of deixis an indexical anchor resolves. Domain lang:IndexicalAnchor, range lang:IndexicalAnchorKind (stated in prose)."
+msgstr "Nomme le type de déixis qu’un ancrage indexical résout. Domaine lang:IndexicalAnchor, portée lang:IndexicalAnchorKind (énoncés en prose)."
+
+msgctxt "https://blackcatinformatics.ca/lang/isIndexical|skos:definition"
+msgid "Whether a denotation is indexical — its referent varies with a lang:IndexicalAnchor. Domain lang:Denotation, range xsd:boolean (stated in prose). An indexical denotation (this is true) denotes only relative to an anchor on its interpretation act; an indexical denotation whose act names no anchor is ill-formed. Declared, like the analysis level, rather than inferred."
+msgstr "Indique si une dénotation est indexicale — son référent varie avec un lang:IndexicalAnchor. Domaine lang:Denotation, portée xsd:boolean (énoncés en prose). Une dénotation indexicale (ceci est vrai) ne dénote que relativement à un ancrage sur son acte d’interprétation ; une dénotation indexicale dont l’acte ne nomme aucun ancrage est mal formée. Déclaré, comme le niveau d’analyse, plutôt qu’inféré."
+
+msgctxt "https://blackcatinformatics.ca/lang/introducesReferent|skos:definition"
+msgid "Relates a form to the discourse referent it introduces. Domain lang:Form, range lang:DiscourseReferent (stated in prose)."
+msgstr "Relie une forme au référent de discours qu’elle introduit. Domaine lang:Form, portée lang:DiscourseReferent (énoncés en prose)."
+
+msgctxt "https://blackcatinformatics.ca/lang/corefersWith|skos:definition"
+msgid "Relates two referring expressions naming the same discourse referent — the anaphora link. Domain and range lang:Form (stated in prose). Symmetric in reading, documented in prose rather than asserted as an OWL characteristic to keep the term profile-clean."
+msgstr "Relie deux expressions référentielles qui nomment le même référent de discours — le lien anaphorique. Domaine et portée lang:Form (énoncés en prose). Symétrique dans la lecture, documenté en prose plutôt qu’affirmé comme caractéristique OWL afin de garder le terme propre vis-à-vis du profil."
+
+msgctxt "https://blackcatinformatics.ca/lang/communicativeForce|skos:definition"
+msgid "Names the illocutionary force of a communicative act. Domain lang:CommunicativeAct, range lang:CommunicativeForce (stated in prose). Force is not content."
+msgstr "Nomme la force illocutoire d’un acte communicatif. Domaine lang:CommunicativeAct, portée lang:CommunicativeForce (énoncés en prose). La force n’est pas le contenu."
+
+msgctxt "https://blackcatinformatics.ca/lang/isPerformative|skos:definition"
+msgid "Whether a communicative act is performative (brings about the state it names by being uttered) rather than constative. Domain lang:CommunicativeAct, range xsd:boolean (stated in prose)."
+msgstr "Indique si un acte communicatif est performatif (il produit l’état qu’il nomme du seul fait d’être énoncé) plutôt que constatif. Domaine lang:CommunicativeAct, portée xsd:boolean (énoncés en prose)."
+
+msgctxt "https://blackcatinformatics.ca/lang/performedOn|skos:definition"
+msgid "Relates a communicative act to the lang:Form whose use it is — the form the act is performed on. A communicative act is the use of a form, so it names that form here. Domain lang:CommunicativeAct, range lang:Form (stated in prose)."
+msgstr "Relie un acte communicatif à la lang:Form dont il est l’emploi — la forme sur laquelle l’acte est accompli. Un acte communicatif est l’emploi d’une forme, il la nomme donc ici. Domaine lang:CommunicativeAct, portée lang:Form (énoncés en prose)."
+
+msgctxt "https://blackcatinformatics.ca/lang/aboutReading|skos:definition"
+msgid "Relates a gmeow:Observation to the lang:Reading it is a claim about — the reading-correctness claim's subject. A sub-property of gmeow:observedFeature, so a reading claim is an ordinary vantage-held observation about a feature. Domain gmeow:Observation, range lang:Reading (stated in prose)."
+msgstr "Relie une gmeow:Observation à la lang:Reading sur laquelle elle porte — le sujet de l’affirmation d’exactitude de lecture. Sous-propriété de gmeow:observedFeature, de sorte qu’une affirmation de lecture est une observation ordinaire tenue depuis un point de vue sur un trait. Domaine gmeow:Observation, portée lang:Reading (énoncés en prose)."
+
+msgctxt "https://blackcatinformatics.ca/lang/RenderingKind|skos:definition"
+msgid "The kind of a rendering — serialization, prose, transliteration, notation, docs page, book, print, or snippet. Its instances are the named individuals lang:renderingSerialization, lang:renderingProse, lang:renderingTransliteration, lang:renderingNotation, lang:renderingDocsPage, lang:renderingBook, lang:renderingPrint, and lang:renderingSnippet. A lang:Rendering points at one through lang:renderingKind; the kind-individual pattern keeps the TBox small rather than minting a class per rendering mode, and it is a facet only — the preservation and morphism class of the crossing live on the linked logic:Correspondence."
+msgstr "Le type d’un rendu — sérialisation, prose, translittération, notation, page de documentation, livre, impression ou extrait. Ses instances sont les individus nommés lang:renderingSerialization, lang:renderingProse, lang:renderingTransliteration, lang:renderingNotation, lang:renderingDocsPage, lang:renderingBook, lang:renderingPrint et lang:renderingSnippet. Un lang:Rendering en désigne un par lang:renderingKind ; le motif d’individu-type garde la TBox petite au lieu de frapper une classe par mode de rendu, et il n’est qu’une facette — la préservation et la classe de morphisme du passage résident sur la logic:Correspondence liée."
+
+msgctxt "https://blackcatinformatics.ca/lang/TransliterationMap|skos:definition"
+msgid "A form-to-form map across orthographies of one sign system — Hepburn Japanese to Latin, Cyrillic Serbian to Latin Serbian. Names its source and target orthographies through lang:transliterationSourceOrthography and lang:transliterationTargetOrthography and the naming scheme it grafts through lang:transliterationScheme, which references a gmeow:TransliterationScheme individual (the FnO-backed romanization scheme in the core language slice). Transliteration is a rendering-layer map that changes the script surface, not form identity: two orthographic surfaces linked by a transliteration map may realize one and the same form. Its preservation is judged on the carried logic:Correspondence, never restated as a lang: kind."
+msgstr "Une table de forme à forme entre orthographes d’un même système de signes — japonais Hepburn vers latin, serbe cyrillique vers serbe latin. Elle nomme ses orthographes source et cible par lang:transliterationSourceOrthography et lang:transliterationTargetOrthography, et le schéma de nommage qu’elle greffe par lang:transliterationScheme, qui référence un individu gmeow:TransliterationScheme (le schéma de romanisation adossé à FnO dans la tranche de langue du noyau). La translittération est une table de la couche de rendu qui change la surface de l’écriture, non l’identité de la forme : deux surfaces orthographiques reliées par une table de translittération peuvent réaliser une seule et même forme. Sa préservation est jugée sur la logic:Correspondence portée, jamais reformulée comme un type lang:."
+
+msgctxt "https://blackcatinformatics.ca/lang/Translation|skos:definition"
+msgid "A document-level translation: a crossing of content from a source sign system to a target sign system, aggregating the reified lang:TranslationUnit pairings that make it up. Names its constituent units through lang:rollsUpFrom and the method that produced it through lang:translationMethod (a lang:TranslationMethod individual). A translation is a whole assembled from units; its adequacy is the join of its units' preservation judgments, each carried by that unit's logic:Correspondence, never a document-level preservation flag minted in lang:. The document roll-up is derived from the units, never asserted independently of them."
+msgstr "Une traduction au niveau du document : un passage de contenu d’un système de signes source vers un système de signes cible, agrégeant les appariements réifiés lang:TranslationUnit qui la composent. Elle nomme ses unités constituantes par lang:rollsUpFrom et la méthode qui l’a produite par lang:translationMethod (un individu lang:TranslationMethod). Une traduction est un tout assemblé à partir d’unités ; son adéquation est la jointure des jugements de préservation de ses unités, chacun porté par la logic:Correspondence de cette unité, jamais un indicateur de préservation au niveau du document frappé dans lang:. Le cumul au niveau du document est dérivé des unités, jamais affirmé indépendamment d’elles."
+
+msgctxt "https://blackcatinformatics.ca/lang/TranslationMethod|skos:definition"
+msgid "How a translation was produced — human, machine, or compositional. Its instances are the named individuals lang:methodHuman, lang:methodMachine, and lang:methodCompositional. A lang:Translation or lang:TranslationUnit points at one through lang:translationMethod; the method is provenance for the crossing, not a substitute for the preservation judgment carried by the logic:Correspondence."
+msgstr "La manière dont une traduction a été produite — humaine, automatique ou compositionnelle. Ses instances sont les individus nommés lang:methodHuman, lang:methodMachine et lang:methodCompositional. Une lang:Translation ou lang:TranslationUnit en désigne une par lang:translationMethod ; la méthode est de la provenance du passage, non un substitut au jugement de préservation porté par la logic:Correspondence."
+
+msgctxt "https://blackcatinformatics.ca/lang/Paraphrase|skos:definition"
+msgid "A form-to-form crossing within one sign system under a declared sameness kind — a restatement, a plain-language rewrite, a definitional gloss. Names its source form through lang:paraphraseOf, its produced form through lang:paraphraseForm, the sameness it claims to preserve through lang:paraphraseSamenessKind (a lang:ParaphraseSamenessKind individual — same denotation, same sense, or same force and content), and, where the crossing is judged, a preservation kind through lang:paraphrasePreservation, which carries a logic:preservationKind. Sameness is never a bare assertion: a paraphrase claim is vantage-held, so that a paraphrase-correctness claim is a gmeow:Observation from a gmeow:vantage rather than a groundless equivalence. Unlike translation, both forms belong to one sign system; unlike rendering, both sides are forms rather than content and form."
+msgstr "Un passage de forme à forme au sein d’un même système de signes sous un type d’identité déclaré — une reformulation, une réécriture en langage clair, une glose définitionnelle. Elle nomme sa forme source par lang:paraphraseOf, sa forme produite par lang:paraphraseForm, l’identité qu’elle prétend préserver par lang:paraphraseSamenessKind (un individu lang:ParaphraseSamenessKind — même dénotation, même sens, ou même force et même contenu) et, lorsque le passage est évalué, un type de préservation par lang:paraphrasePreservation, qui porte un logic:preservationKind. L’identité n’est jamais une simple assertion : une assertion de paraphrase est tenue depuis un point de vue, de sorte qu’une affirmation d’exactitude de paraphrase est une gmeow:Observation issue d’un gmeow:vantage plutôt qu’une équivalence sans fondement. Contrairement à la traduction, les deux formes appartiennent à un même système de signes ; contrairement au rendu, les deux côtés sont des formes et non contenu et forme."
+
+msgctxt "https://blackcatinformatics.ca/lang/ParaphraseSamenessKind|skos:definition"
+msgid "The kind of sameness a paraphrase claims to preserve. Its instances are the named individuals lang:sameDenotation, lang:sameSense, and lang:sameForceAndContent. A paraphrase points at one through lang:paraphraseSamenessKind; the kind fixes which corner of the Frege triangle the paraphrase holds fixed, and it is a facet only — how well the crossing preserves that sameness is the logic:preservationKind on the paraphrase's logic:Correspondence, not a second lang: judgment."
+msgstr "Le type d’identité qu’une paraphrase prétend préserver. Ses instances sont les individus nommés lang:sameDenotation, lang:sameSense et lang:sameForceAndContent. Une paraphrase en désigne un par lang:paraphraseSamenessKind ; le type fixe quel sommet du triangle de Frege la paraphrase maintient constant, et il n’est qu’une facette — la qualité avec laquelle le passage préserve cette identité est le logic:preservationKind de la logic:Correspondence de la paraphrase, non un second jugement lang:."
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingSerialization|skos:definition"
+msgid "The rendering kind that serializes structured content to a formal-language surface — the ontology rendered to Turtle or GTS."
+msgstr "Le type de rendu qui sérialise un contenu structuré vers une surface de langage formel — l’ontologie rendue en Turtle ou en GTS."
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingProse|skos:definition"
+msgid "The rendering kind that realizes content as natural-language prose — a denotation or a term description rendered to an @x-gmeow-english surface."
+msgstr "Le type de rendu qui réalise un contenu en prose en langue naturelle — une dénotation ou une description de terme rendue en une surface @x-gmeow-english."
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingTransliteration|skos:definition"
+msgid "The rendering kind that realizes a form in a different orthography of its own sign system, governed by a lang:TransliterationMap — a romanization of a name."
+msgstr "Le type de rendu qui réalise une forme dans une autre orthographe de son propre système de signes, régi par une lang:TransliterationMap — une romanisation d’un nom."
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingNotation|skos:definition"
+msgid "The rendering kind that realizes content in a notation — a phonological form written in IPA, a formula written in mathematical notation."
+msgstr "Le type de rendu qui réalise un contenu dans une notation — une forme phonologique écrite en API, une formule écrite en notation mathématique."
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingDocsPage|skos:definition"
+msgid "The rendering kind that lifts ontology content into a documentation page — a term or slice rendered to a human-facing docs surface."
+msgstr "Le type de rendu qui élève le contenu de l’ontologie vers une page de documentation — un terme ou une tranche rendu en une surface documentaire destinée aux humains."
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingBook|skos:definition"
+msgid "The rendering kind that lifts ontology documentation into a self-contained book surface — the linked-chapter mdbook tree, a paginated navigable projection of the documentation body-set."
+msgstr "Le type de rendu qui élève la documentation de l’ontologie vers une surface de livre autonome — l’arborescence mdbook à chapitres liés, une projection paginée et navigable de l’ensemble des corps de documentation."
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingPrint|skos:definition"
+msgid "The rendering kind that lifts ontology documentation into a print surface — the single typeset PDF of term text, tables, and bibliography, with the interactive and cross-link surfaces of the live site dropped."
+msgstr "Le type de rendu qui élève la documentation de l’ontologie vers une surface d’impression — l’unique PDF composé du texte des termes, des tableaux et de la bibliographie, sans les surfaces interactives et de liens croisés du site en ligne."
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingSnippet|skos:definition"
+msgid "The rendering kind that lifts ontology documentation into flat per-term snippets — standalone Markdown blocks carrying no cross-links, search, or diagrams, the poorest surface on the documentation loss chain."
+msgstr "Le type de rendu qui élève la documentation de l’ontologie vers des extraits plats par terme — des blocs Markdown autonomes sans liens croisés, recherche ni diagrammes, la surface la plus pauvre de la chaîne de pertes documentaire."
+
+msgctxt "https://blackcatinformatics.ca/lang/methodHuman|skos:definition"
+msgid "The translation method of a human translator."
+msgstr "La méthode de traduction d’un traducteur humain."
+
+msgctxt "https://blackcatinformatics.ca/lang/methodMachine|skos:definition"
+msgid "The translation method of a machine-translation engine."
+msgstr "La méthode de traduction d’un moteur de traduction automatique."
+
+msgctxt "https://blackcatinformatics.ca/lang/methodCompositional|skos:definition"
+msgid "The translation method that builds a target form from an abstract-form tree by composition — the Grammatical Framework mode, where a strong-by-construction preservation rung can be derived from the composition rather than asserted flat. The compositional path is optional and never a mandate; when present it is declared through lang:composedThroughAbstract."
+msgstr "La méthode de traduction qui construit une forme cible à partir d’un arbre de forme abstraite par composition — le mode Grammatical Framework, où un échelon de préservation fort par construction peut être dérivé de la composition plutôt qu’affirmé à plat. Le chemin compositionnel est facultatif et n’est jamais une obligation ; lorsqu’il est présent, il est déclaré par lang:composedThroughAbstract."
+
+msgctxt "https://blackcatinformatics.ca/lang/sameDenotation|skos:definition"
+msgid "The paraphrase sameness kind that holds the referent fixed while sense and form may vary — two forms picking out the same thing (the morning star / the evening star as descriptions of one referent)."
+msgstr "Le type d’identité de paraphrase qui maintient le référent constant tandis que le sens et la forme peuvent varier — deux formes désignant la même chose (l’étoile du matin / l’étoile du soir comme descriptions d’un même référent)."
+
+msgctxt "https://blackcatinformatics.ca/lang/sameSense|skos:definition"
+msgid "The paraphrase sameness kind that holds the sense fixed while the form varies — a synonymous restatement that means the same way, not merely reaching the same referent."
+msgstr "Le type d’identité de paraphrase qui maintient le sens constant tandis que la forme varie — une reformulation synonymique qui signifie de la même manière, et pas seulement qui atteint le même référent."
+
+msgctxt "https://blackcatinformatics.ca/lang/sameForceAndContent|skos:definition"
+msgid "The paraphrase sameness kind that holds both the propositional content and the communicative force fixed — a restatement that asserts, asks, or orders the same thing in the same way, the strongest sameness a paraphrase can claim."
+msgstr "Le type d’identité de paraphrase qui maintient constants à la fois le contenu propositionnel et la force communicative — une reformulation qui affirme, demande ou ordonne la même chose de la même manière, la plus forte identité qu’une paraphrase puisse revendiquer."
+
+msgctxt "https://blackcatinformatics.ca/lang/renderedContent|skos:definition"
+msgid "Relates a lang:Rendering to the content it realizes — a lang:Form, a lang:Denotation, a composed form, or a document node. Domain lang:Rendering, range a content resource (stated in prose). The content side of the rendering's crossing; the form side is lang:renderingForm."
+msgstr "Relie un lang:Rendering au contenu qu’il réalise — une lang:Form, une lang:Denotation, une forme composée ou un nœud documentaire. Domaine lang:Rendering, portée une ressource de contenu (énoncés en prose). Le côté contenu du passage du rendu ; le côté forme est lang:renderingForm."
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingForm|skos:definition"
+msgid "Relates a lang:Rendering to the concrete form it produces — a lang:Form or lang:SurfaceForm. Domain lang:Rendering, range lang:Form (stated in prose). The form side of the rendering's crossing; the content side is lang:renderedContent."
+msgstr "Relie un lang:Rendering à la forme concrète qu’il produit — une lang:Form ou lang:SurfaceForm. Domaine lang:Rendering, portée lang:Form (énoncés en prose). Le côté forme du passage du rendu ; le côté contenu est lang:renderedContent."
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingKind|skos:definition"
+msgid "Names the kind of a rendering. Domain lang:Rendering, range lang:RenderingKind (stated in prose). A facet only; the preservation and morphism class of the crossing live on the linked logic:Correspondence."
+msgstr "Nomme le type d’un rendu. Domaine lang:Rendering, portée lang:RenderingKind (énoncés en prose). Une simple facette ; la préservation et la classe de morphisme du passage résident sur la logic:Correspondence liée."
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingConvention|skos:definition"
+msgid "Names the convention governing a rendering — a lang:Grammar, a lang:Orthography, or a gmeow:TransliterationScheme that fixes how content becomes form. Domain lang:Rendering, range a convention resource (stated in prose). The convention licenses the surface; it does not own the rendered form's identity."
+msgstr "Nomme la convention qui régit un rendu — une lang:Grammar, une lang:Orthography ou un gmeow:TransliterationScheme qui fixe comment le contenu devient forme. Domaine lang:Rendering, portée une ressource de convention (énoncés en prose). La convention autorise la surface ; elle ne possède pas l’identité de la forme rendue."
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingPreservation|skos:definition"
+msgid "Relates a lang:Rendering to the preservation judgment of its crossing, carried as a logic:preservationKind on the rendering's logic:Correspondence. Domain lang:Rendering, range logic:PreservationKind (stated in prose). Preservation is never a lang: enum: this property is the facet handle onto the shared logic: judgment, not a second grade."
+msgstr "Relie un lang:Rendering au jugement de préservation de son passage, porté comme logic:preservationKind sur la logic:Correspondence du rendu. Domaine lang:Rendering, portée logic:PreservationKind (énoncés en prose). La préservation n’est jamais une énumération lang: : cette propriété est la poignée de facette vers le jugement logic: partagé, non une seconde échelle."
+
+msgctxt "https://blackcatinformatics.ca/lang/transliterationSourceOrthography|skos:definition"
+msgid "Relates a lang:TransliterationMap to the orthography its input surfaces are written in. Domain lang:TransliterationMap, range lang:Orthography (stated in prose). The source side of the orthography-to-orthography map; the target is lang:transliterationTargetOrthography."
+msgstr "Relie une lang:TransliterationMap à l’orthographe dans laquelle ses surfaces d’entrée sont écrites. Domaine lang:TransliterationMap, portée lang:Orthography (énoncés en prose). Le côté source de la table d’orthographe à orthographe ; la cible est lang:transliterationTargetOrthography."
+
+msgctxt "https://blackcatinformatics.ca/lang/transliterationTargetOrthography|skos:definition"
+msgid "Relates a lang:TransliterationMap to the orthography its output surfaces are written in. Domain lang:TransliterationMap, range lang:Orthography (stated in prose). The target side of the orthography-to-orthography map; the source is lang:transliterationSourceOrthography."
+msgstr "Relie une lang:TransliterationMap à l’orthographe dans laquelle ses surfaces de sortie sont écrites. Domaine lang:TransliterationMap, portée lang:Orthography (énoncés en prose). Le côté cible de la table d’orthographe à orthographe ; la source est lang:transliterationSourceOrthography."
+
+msgctxt "https://blackcatinformatics.ca/lang/transliterationScheme|skos:definition"
+msgid "Relates a lang:TransliterationMap to the named romanization or transliteration scheme it grafts — a gmeow:TransliterationScheme individual in the core language slice, whose FnO transform the projection layer resolves. Domain lang:TransliterationMap, range gmeow:TransliterationScheme (stated in prose). The scheme names the convention; the map's preservation is judged on its logic:Correspondence."
+msgstr "Relie une lang:TransliterationMap au schéma nommé de romanisation ou de translittération qu’elle greffe — un individu gmeow:TransliterationScheme de la tranche de langue du noyau, dont la transformation FnO est résolue par la couche de projection. Domaine lang:TransliterationMap, portée gmeow:TransliterationScheme (énoncés en prose). Le schéma nomme la convention ; la préservation de la table est jugée sur sa logic:Correspondence."
+
+msgctxt "https://blackcatinformatics.ca/lang/translationSource|skos:definition"
+msgid "Relates a lang:TranslationUnit to its source form. Domain lang:TranslationUnit, range lang:Form or lang:SurfaceForm (stated in prose). A translation source is a structured form, never a bare string; an unmarked surface source is ill-formed. The target side is lang:translationTarget."
+msgstr "Relie une lang:TranslationUnit à sa forme source. Domaine lang:TranslationUnit, portée lang:Form ou lang:SurfaceForm (énoncés en prose). Une source de traduction est une forme structurée, jamais une simple chaîne ; une source de surface non marquée est mal formée. Le côté cible est lang:translationTarget."
