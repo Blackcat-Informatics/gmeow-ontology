@@ -26734,3 +26734,1967 @@ msgstr "用于使单个轴转移定律不命名多个不同的生命周期轴。
 msgctxt "https://blackcatinformatics.ca/logic/lensGovernsFunctionality|https://blackcatinformatics.ca/gmeow/useWhen"
 msgid "Use to preserve the single-plan subject of a revision lens's law evidence."
 msgstr "用于保持修订透镜定律证据中单一计划的主体。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ConversionTarget|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use a conversion target as a reasoning-contract output preference or let it change which entailments hold."
+msgstr "不要把转换目标用作推理契约的输出偏好，也不要让它改变哪些蕴涵成立。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Relator|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for a comparative relation that holds directly in virtue of the relata's qualities with no mediating truthmaker (model that as logic:ComparativeRelationshipType instead), and avoid leaving a concrete subclass whose instances mediate fewer than two distinct entities — that is the RelComp violation this class exists to forbid."
+msgstr "不要把它用于直接凭借关系项的质而成立、且没有居间真值制造者的比较关系（应改为建模为 logic:ComparativeRelationshipType）；也不要留下实例居间联结少于两个不同实体的具体子类——那正是此类存在所要禁止的 RelComp 违规。"
+
+msgctxt "https://blackcatinformatics.ca/logic/refinesGoal|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid confusing it with step decomposition: goals refine into goals, tasks decompose into tasks."
+msgstr "不要把它与步骤分解混为一谈：目标细化为目标，任务分解为任务。"
+
+msgctxt "https://blackcatinformatics.ca/logic/asymmetricProperty|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using asymmetry as a synonym for a relation that simply lacks a known reverse edge; absence of evidence is weaker than exclusion."
+msgstr "不要把不对称性当作仅仅缺少已知逆边的关系的同义词；缺乏证据弱于排除。"
+
+msgctxt "https://blackcatinformatics.ca/logic/irreflexiveProperty|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid assuming irreflexivity also forbids all two-way relations between distinct individuals; that is a separate asymmetry requirement."
+msgstr "不要假定非自反性同时禁止了不同个体之间的所有双向关系；那是另一项不对称性要求。"
+
+msgctxt "https://blackcatinformatics.ca/logic/transitiveProperty|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid choosing transitivity merely because a relation often occurs in chains; immediate succession need not hold between the chain's endpoints."
+msgstr "不要仅仅因为某关系常出现在链中就选择传递性；直接后继关系不必在链的端点之间成立。"
+
+msgctxt "https://blackcatinformatics.ca/logic/symmetricProperty|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating bidirectional implication as transitivity or as a requirement that every individual participate in the relation."
+msgstr "不要把双向蕴涵当作传递性，也不要当作要求每个个体都参与该关系。"
+
+msgctxt "https://blackcatinformatics.ca/logic/functionalProperty|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reading functionality as required presence, inverse uniqueness, or an automatic error merely because two target IRIs have different spellings."
+msgstr "不要把函数性读作必需的存在、逆向唯一性，或仅仅因为两个目标 IRI 拼写不同就自动报错。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PropertyCharacteristicAssertion|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid duplicating the characteristic as a hand-authored OWL declaration or treating the record as the property's definition."
+msgstr "不要把该特征重复为手工撰写的 OWL 声明，也不要把记录当作属性的定义。"
+
+msgctxt "https://blackcatinformatics.ca/logic/characterizes|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid linking to a property value, an example subject, or the characteristic marker itself instead of the governed property."
+msgstr "不要链接到某个属性值、示例主体或特征标记本身，而不是链接到所约束的属性。"
+
+msgctxt "https://blackcatinformatics.ca/logic/characteristicSort|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using a prose label or the property itself as the characteristic-sort value, or assuming every characteristic survives the selected projection."
+msgstr "不要把散文标签或属性本身用作特征种类的取值，也不要假定每个特征都能在所选投影中保留。"
+
+msgctxt "https://blackcatinformatics.ca/logic/overAccessibilityFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
+msgstr "当第二个取值会使该记录含糊时，不要使用此记录——应撤销该断言而不是削弱它，并且绝不要把它复制为手工撰写的形状。"
+
+msgctxt "https://blackcatinformatics.ca/logic/candidateExtractionProvenance|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating a provenance description as proof of successful extraction, reviewer approval or a uniquely identified event."
+msgstr "不要把来源描述当作抽取成功、审阅者批准或唯一可识别事件的证明。"
+
+msgctxt "https://blackcatinformatics.ca/logic/candidateScope|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring a formal scope boundary or a different reasoning contract from a description alone."
+msgstr "不要仅凭描述推断形式化的范围边界或另一种推理契约。"
+
+msgctxt "https://blackcatinformatics.ca/logic/GroundingCorrespondence|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use for an ordinary domain projection or for a row whose external term is presented as the canonical source."
+msgstr "不要用于普通的领域投影，也不要用于把外部术语呈现为规范来源的行。"
+
+msgctxt "https://blackcatinformatics.ca/logic/sourceEndpoint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not reverse this edge merely because an external vocabulary was encountered during ingest."
+msgstr "不要仅因为在摄取时遇到外部词汇就反转此边。"
+
+msgctxt "https://blackcatinformatics.ca/logic/targetEndpoint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use an external target as a replacement source for canonical grounding content."
+msgstr "不要把外部目标用作规范接地内容的替代来源。"
+
+msgctxt "https://blackcatinformatics.ca/logic/TransitionJournal|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid as a record of state history (that is logic:Path) and avoid minting one per step (a journal spans the whole enactment)."
+msgstr "不要把它用作状态历史的记录（那是 logic:Path），也不要为每一步创建一个（日志覆盖整个实施过程）。"
+
+msgctxt "https://blackcatinformatics.ca/logic/JournalEntry|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for an attempted-but-uncommitted operation (that has no entry until it commits) and avoid rewriting an entry in place."
+msgstr "不要把它用于已尝试但未提交的操作（在提交之前没有对应条目），也不要就地重写条目。"
+
+msgctxt "https://blackcatinformatics.ca/logic/journalPrevHead|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it: an entry naming only where it ended cannot be linked, and an unlinkable chain cannot detect a duplicate."
+msgstr "不要省略它：只指明结束位置的条目无法被链接，而无法链接的链也无法检测重复。"
+
+msgctxt "https://blackcatinformatics.ca/logic/journalNewHead|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reusing a newHead across entries; the head is a position, and two entries claiming the same one make the order unrecoverable."
+msgstr "不要在多个条目之间重用 newHead；头部是一个位置，两个条目声称同一位置会使顺序无法恢复。"
+
+msgctxt "https://blackcatinformatics.ca/logic/journalDeltaIdentity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a mutable identifier here; the point is that the same change always addresses the same way."
+msgstr "此处不要使用可变标识符；关键在于同一变更始终以同一方式寻址。"
+
+msgctxt "https://blackcatinformatics.ca/logic/journalOutcomeTag|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid encoding rich outcome structure in the tag; a typed outcome record carries that, and a string cannot be reasoned over."
+msgstr "不要在标签中编码丰富的结果结构；有类型的结果记录承载它，而字符串无法被推理。"
+
+msgctxt "https://blackcatinformatics.ca/logic/journalHead|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid letting two writers advance the head independently; the chain is what makes a stale resubmission detectable, and a forked chain detects nothing."
+msgstr "不要让两个写入方独立推进头部；正是链使过期的重新提交可被检测到，而分叉的链什么也检测不到。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SnapshotDelta|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid as a substitute for the snapshot itself, and avoid ordering-sensitive construction (the content address must not depend on enumeration order)."
+msgstr "不要把它当作快照本身的替代，也不要依赖顺序构造（内容地址不得依赖枚举顺序）。"
+
+msgctxt "https://blackcatinformatics.ca/logic/deltaAddition|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid re-listing inputs the base already carries: the delta's value lies in being exactly the difference, and restating carried-forward inputs destroys that."
+msgstr "不要重新列出基线已携带的输入：增量的价值在于恰好是差异，重述已延续的输入会破坏这一点。"
+
+msgctxt "https://blackcatinformatics.ca/logic/deltaSuppression|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it to express that an input was wrong: withdrawal from a generation is not a retraction of the datum, and conflating the two loses the record."
+msgstr "不要用它表示某个输入有误：从某代撤出并不等于撤回数据本身，二者混同会丢失记录。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PrescriptionVersion|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid mutating a landed version in place, and avoid minting one per enactment (many enactments share one version)."
+msgstr "不要就地修改已落地的版本，也不要为每次实施创建一个（多次实施共享同一版本）。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid pointing at another version; a version is a version OF a plan, and chaining versions loses the plan."
+msgstr "不要让它指向另一个版本；版本是某个计划的版本，串联版本会丢失该计划。"
+
+msgctxt "https://blackcatinformatics.ca/logic/InputSnapshot|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid sharing one snapshot across enactments that ran at different times, and avoid treating a live query result as a snapshot."
+msgstr "不要在不同时刻运行的实施之间共享同一快照，也不要把实时查询结果当作快照。"
+
+msgctxt "https://blackcatinformatics.ca/logic/snapshotDigest|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a timestamp in place of a digest; two snapshots taken at the same moment may differ, and the same snapshot re-taken later is still the same snapshot."
+msgstr "不要用时间戳代替摘要：同一时刻拍摄的两个快照可能不同，而稍后重新拍摄的同一快照仍是同一快照。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Enactment|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid identifying an enactment with the scheduled occurrence that generated it, and avoid reusing one enactment for a repeat (a repeat is a new enactment)."
+msgstr "不要把实施等同于产生它的计划发生，也不要为重复运行而重用同一实施（重复是新的实施）。"
+
+msgctxt "https://blackcatinformatics.ca/logic/enactsPrescriptionVersion|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid pointing at the plan rather than a version; without the version, two occurrences are not comparable."
+msgstr "不要指向计划而非版本；没有版本，两次发生就无法比较。"
+
+msgctxt "https://blackcatinformatics.ca/logic/enactmentInputSnapshot|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid leaving it unbound: a run whose inputs are 'whatever was current' cannot be reproduced or compared to its siblings."
+msgstr "不要使其未绑定：输入为“当时有效的内容”的运行既无法复现，也无法与其同级运行比较。"
+
+msgctxt "https://blackcatinformatics.ca/logic/enactmentJournal|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid sharing one journal across enactments; the chain would interleave and stop meaning anything."
+msgstr "不要在多个实施之间共享同一日志；链会相互交织，从而失去意义。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentCohort|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid as a substitute for the schedule that generated the members, and avoid grouping enactments of different prescriptions."
+msgstr "不要把它当作生成成员的日程的替代，也不要把不同规定的实施归为一组。"
+
+msgctxt "https://blackcatinformatics.ca/logic/cohortMember|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating a cohort statement as an enactment statement: 'the class is behind' and 'this learner is behind' are different claims."
+msgstr "不要把群组陈述当作实施陈述：“该班落后”与“该学习者落后”是不同的断言。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentCheckpoint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid restoring across an identity mismatch, and avoid treating a checkpoint as a snapshot of engine state (it re-materializes deterministically instead)."
+msgstr "不要在身份不一致的情况下恢复，也不要把检查点当作引擎状态的快照（它以确定方式重新物化）。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StepCheckpoint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using a step checkpoint to resume the enactment, and avoid minting one per trivial step."
+msgstr "不要用步骤检查点来恢复实施，也不要为琐碎的步骤逐一创建。"
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointDescriptorHash|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating it as a substitute for the individual axes: the fold tells you the checkpoint does not match, and only the axes tell you why."
+msgstr "不要把它当作各个轴的替代：折叠值只表明检查点不匹配，只有各轴才能说明原因。"
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointDataDigest|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid digesting a filtered or projected view of the data; the restore compares this against what was actually loaded, so a narrowed digest matches a state that never existed."
+msgstr "不要对数据的过滤或投影视图计算摘要：恢复时会将其与实际加载的内容比较，而被收窄的摘要所匹配的状态从未存在过。"
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointRulesDigest|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting rules that were compiled but never fired: a rule set that could have fired differently is a different rule set, even when the run's output was identical."
+msgstr "不要省略已编译但从未触发的规则：可能以不同方式触发的规则集是另一个规则集，即使该次运行的输出完全相同。"
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointSliceDigest|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid digesting only the slices the run touched; a slice that was present and unused still changes what the next step could have seen."
+msgstr "不要只对运行所触及的切片计算摘要：存在但未被使用的切片仍会改变下一步可能看到的内容。"
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointContractDigest|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating two contracts as equal because they produced the same answer here; a contract governs what CAN be concluded, not only what was."
+msgstr "不要因为两个契约在此处产生了相同的答案就认为二者相等；契约约束的是可以得出什么结论，而不只是实际得出了什么。"
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointEngineDigest|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid pinning a version string in place of the engine's content: two builds of the same version can differ, and the restore would accept a build that reasons differently."
+msgstr "不要用固定的版本字符串代替引擎内容：同一版本的两次构建可能不同，恢复时就会接受一个推理方式不同的构建。"
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointAnnotationDigest|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid ignoring the annotation algebra because it looks like metadata; provenance and attribution decide which derivations are admissible, so changing it changes the closure."
+msgstr "不要因为注释代数看起来像元数据就忽略它；来源与归属决定哪些推导是可接受的，因此改变它就会改变闭包。"
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointFragmentDigest|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid restoring across a fragment change: a result that was complete for a narrower fragment is merely incomplete for a wider one, and nothing in the data says so."
+msgstr "不要跨越片段变化进行恢复：对较窄片段而言完整的结果，对较宽片段而言只是不完整，而数据中没有任何信息表明这一点。"
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointOfEnactment|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a floating checkpoint: one that names no enactment can never be restored into anything."
+msgstr "不要让检查点悬空：没有指明任何实施的检查点永远无法恢复到任何东西中。"
+
+msgctxt "https://blackcatinformatics.ca/logic/checkpointOfStep|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using a step checkpoint as an enactment checkpoint; the state it captures is narrower than the run."
+msgstr "不要把步骤检查点当作实施检查点使用；它所捕获的状态比整个运行更窄。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ContinuationKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inventing a fourth value and avoid leaving the kind unstated when work continues."
+msgstr "不要发明第四个取值，也不要在工作继续时不陈述其种类。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ContinuationResume|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it when any identity axis has moved: the resume would be reading a state the current engine did not produce, which is the drifted-fold error the checkpoint gate exists to catch."
+msgstr "当任一身份轴已发生变化时不要使用：恢复将读取当前引擎并未产生的状态，这正是检查点门禁所要捕获的漂移折叠错误。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ContinuationRepeat|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it to restart a run that merely stalled: repeating discards the prior journal position, and a stalled run that holds a checkpoint should resume so its history stays continuous."
+msgstr "不要用它重启仅仅停滞的运行：重复会丢弃先前的日志位置，而持有检查点的停滞运行应当恢复，以保持其历史连续。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ContinuationRevise|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it to patch a running enactment: editing a version under a live run is what the kernel forbids, and the counter-example for it is a revised version observed beneath a running occurrence."
+msgstr "不要用它给正在运行的实施打补丁：在运行中修改版本正是内核所禁止的，其对应反例是在正在运行的发生之下观察到被修订的版本。"
+
+msgctxt "https://blackcatinformatics.ca/logic/continuationKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid claiming two kinds: they carry different required bindings and different consequences, so a record claiming both has not said what happened."
+msgstr "不要声称两种种类：它们带有不同的必需绑定和不同的后果，因此同时声称两者的记录并未说明究竟发生了什么。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PriorEnactmentRequirement|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for a condition on world state (use logic:precondition) and avoid encoding a mere ordering preference as a requirement."
+msgstr "不要用于对世界状态的条件（应使用 logic:precondition），也不要把单纯的顺序偏好编码为要求。"
+
+msgctxt "https://blackcatinformatics.ca/logic/requiredPriorPrescription|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid naming a particular enactment: the requirement would then apply to one subject's history and could not be reused."
+msgstr "不要指明某个特定的实施：否则该要求只适用于单个主体的历史，无法复用。"
+
+msgctxt "https://blackcatinformatics.ca/logic/requiredPriorState|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it and assuming completion: many real prerequisites are met by a run that stopped short deliberately."
+msgstr "不要省略它并假定已完成：许多现实中的先决条件由故意提前停止的运行满足。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Deviation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid as a way to silence a constraint violation, and avoid recording a deviation with no authorizing party."
+msgstr "不要用它来压制约束违规，也不要记录没有授权方的偏差。"
+
+msgctxt "https://blackcatinformatics.ca/logic/deviationFromStep|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid editing the prescription instead; that destroys the immutability the version pin depends on."
+msgstr "不要改为修改规定：那会破坏版本固定所依赖的不可变性。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PrescriptionKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting a logic:Plan subclass per genre, and avoid treating the kind as licensing different execution semantics."
+msgstr "不要为每种体裁创建一个 logic:Plan 子类，也不要把种类当作允许不同执行语义的依据。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reading the kind as changing the plan's semantics; it classifies, and the kernel treats all kinds alike."
+msgstr "不要把种类读作改变计划的语义；它只做分类，内核对所有种类一视同仁。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindAgentFlow|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for an organizational workflow that happens to be automated: the steps there are roles and handoffs, and the agent is an implementation detail."
+msgstr "不要用于恰好被自动化的组织工作流：其中的步骤是角色与交接，智能体只是实现细节。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindBusinessProcess|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for normative guidance nobody enacts as a tracked occurrence: that is an organizational guide, and enactment records would be fabricated."
+msgstr "不要用于无人作为被跟踪的发生来实施的规范性指导：那是组织指南，为其创建实施记录会是捏造。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindCiBuild|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for a pipeline whose products are datasets: the compensation story differs, and the kind is what tells a reader which one applies."
+msgstr "不要用于产物为数据集的流水线：补偿的叙述不同，而种类正是告诉读者适用哪一种的依据。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindDataPipeline|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for the narrower act of bringing external material in: ingestion names that, and it carries its own posture and unresolved-claim steps."
+msgstr "不要用于引入外部材料这一更窄的行为：摄取已对其命名，并带有自己的姿态与未解决断言步骤。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindIngestion|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for transformations over material already inside the canonical layout: that is a data pipeline, and the ingestion posture steps would be vacuous."
+msgstr "不要用于对已在规范布局内的材料进行的转换：那是数据流水线，摄取姿态步骤将毫无意义。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindLabProtocol|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it where substitution is acceptable: a recipe says so honestly, and a protocol would make ordinary flexibility look like a violation."
+msgstr "不要用于允许替换的场合：食谱会如实说明这一点，而协议会把普通的灵活性显得像是违规。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindRecipe|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it where exact execution determines whether the result may be used at all: that is a lab protocol."
+msgstr "不要用于精确执行决定结果是否可用的场合：那是实验室协议。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindResearchPlan|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for an inquiry with a fixed deliverable and settled acceptance criteria: that is productive work, and one of the other kinds describes it better."
+msgstr "不要用于交付物固定且验收标准已定的探究：那是生产性工作，其他种类之一能更好地描述它。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindCurriculum|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for a walkthrough with no attainment criteria: a repeatable guide describes that honestly, and a curriculum would imply an assessment that does not exist."
+msgstr "不要用于没有达成标准的操作演示：可重复指南能如实描述它，而课程会暗示并不存在的评估。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindControlPlan|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for a one-shot physical procedure with an achievement goal: that closes on success, and this kind asserts the opposite."
+msgstr "不要用于有达成目标的一次性实体操作：它在成功时结束，而此种类断言的恰恰相反。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindOrganizationalGuide|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for something whose occurrences are tracked and journalled: that is a business process, and calling it a guide loses the enactment record."
+msgstr "不要用于其发生被跟踪并记入日志的事物：那是业务流程，称之为指南会丢失实施记录。"
+
+msgctxt "https://blackcatinformatics.ca/logic/prescriptionKindRepeatableGuide|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it where competency attainment is assessed: that is a curriculum, and this kind would drop the criteria that make progression meaningful."
+msgstr "不要用于评估能力达成的场合：那是课程，此种类会丢掉使进阶有意义的标准。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentState|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reading a completed state as goal satisfaction, and avoid using it for a single step."
+msgstr "不要把已完成状态读作目标已满足，也不要用于单个步骤。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentPending|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for an enactment that has not yet pinned a version: an unpinned run is not pending, it is not yet an enactment."
+msgstr "不要用于尚未固定版本的实施：未固定的运行不是待处理，而是尚不是实施。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentRunning|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reading it as healthy: use the frontier to distinguish a running enactment that can act from one whose every entry is blocked."
+msgstr "不要把它读作健康的标志：应使用前沿来区分能够行动的运行中实施与每个条目都被阻塞的实施。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentPaused|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for a step that is merely waiting on an external signal: that is a step-level position, and raising it to the enactment hides which step is blocked."
+msgstr "不要用于仅仅在等待外部信号的步骤：那是步骤级位置，把它提升到实施级会掩盖是哪个步骤被阻塞。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentCompleted|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it to assert that the governing goal is now satisfied: goal evaluation is a separate judgment with its own status vocabulary."
+msgstr "不要用它断言所约束的目标现已满足：目标评估是另一项判断，有自己的状态词汇。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentCancelled|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it when a step failed terminally with no continuation available: that is failure, and reporting it as cancellation invents a decider who never acted."
+msgstr "不要用于某步骤终局性失败且无可用延续的情形：那是失败，把它报告为取消会凭空捏造一个从未采取行动的决定者。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentFailed|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it while any frontier entry is still actionable: an enactment with a live compensation path has not failed, it has more work to do."
+msgstr "当前沿中仍有可执行条目时不要使用：拥有有效补偿路径的实施并未失败，只是还有工作要做。"
+
+msgctxt "https://blackcatinformatics.ca/logic/enactmentState|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid carrying a step's state or an approval's state here; each axis has its own property precisely so they cannot blur."
+msgstr "不要在此携带步骤的状态或批准的状态；每个轴都有自己的属性，正是为了使它们不被混淆。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StepState|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid promoting one step's state to the enactment, and avoid using it to express approval or effect position."
+msgstr "不要把某一步骤的状态提升为实施的状态，也不要用它表达批准或效果位置。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StepPending|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for a step whose preconditions were evaluated and found false: that step is blocked, and pending would hide a known obstruction."
+msgstr "不要用于前置条件已被评估且为假的步骤：该步骤已被阻塞，而“待处理”会掩盖一个已知的障碍。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StepReady|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating it as a dispatch licence: the frontier label, not the step state, says whether an effect may leave unattended."
+msgstr "不要把它当作分派许可：是前沿标签而非步骤状态说明某个效果是否可以无人值守地发出。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StepRunning|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for a step blocked on an external signal: waiting is what lets an operator see that nothing will change until something arrives."
+msgstr "不要用于被外部信号阻塞的步骤：等待状态使操作员能够看出，在有事物到来之前不会有任何变化。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StepWaiting|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for a step that has not begun at all: pending covers that, and waiting implies work already under way."
+msgstr "不要用于尚未开始的步骤：待处理（pending）已涵盖此情形，而等待（waiting）意味着工作已在进行。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StepCompleted|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reading it as a guarantee about the external world: the effect protocol position is what says whether anything committed."
+msgstr "不要把它读作对外部世界的保证：是效果协议位置说明是否有任何内容已提交。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StepSkipped|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it without a typed reason: an unexplained skip is indistinguishable from a step nobody noticed, which is the failure mode the typing exists to prevent."
+msgstr "不要在没有类型化原因的情况下使用：无法解释的跳过与无人注意的步骤无从区分，而这正是类型化所要预防的失败模式。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StepCancelled|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for a step that never started: that is a skip, and cancelling implies work was under way that had to be interrupted."
+msgstr "不要用于从未启动的步骤：那是跳过，而取消意味着有工作正在进行且必须被中断。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StepFailed|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for an external effect whose commitment is merely unknown: that is a knowledge gap closed by reconciliation, not a failure."
+msgstr "不要用于提交状态仅仅未知的外部效果：那是一个由对账弥补的知识缺口，而不是失败。"
+
+msgctxt "https://blackcatinformatics.ca/logic/stepState|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it on the plan step rather than the occurrence: a plan step is a specification and has no lifecycle position of its own."
+msgstr "不要把它放在计划步骤而非发生上：计划步骤是规约，自身没有生命周期位置。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalState|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid collapsing to approved/not-approved, and avoid reading a detached commitment as a completed one."
+msgstr "不要把它压缩为已批准/未批准，也不要把已分离的承诺读作已完成的承诺。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalNull|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it to stand in for an authorization that exists but is not yet detached: that is logic:ApprovalCreated, and flattening the two hides an approval that is about to become live."
+msgstr "不要用它代替已存在但尚未分离的授权：那是 logic:ApprovalCreated，把二者压平会掩盖一个即将生效的批准。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalCreated|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it once the antecedent has been met: leaving a detached commitment marked created hides live authority, which is worse than showing none at all."
+msgstr "前提一旦满足就不要使用：把已分离的承诺标为“已创建”会掩盖有效的权限，这比完全不显示更糟。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalDetached|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for an intent whose digest differs from the one named, however small the revision: a re-digested intent is a different intent and needs its own commitment."
+msgstr "不要用于摘要与所指明摘要不同的意图，无论修订多么细微：重新计算摘要的意图是另一个意图，需要它自己的承诺。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalDischarged|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reusing a discharged commitment as the licence for a retry: a retry is a fresh act and needs a fresh commitment, which is precisely the borrowed-licence pattern the kernel refuses."
+msgstr "不要把已履行的承诺重用为重试的许可：重试是新的行为，需要新的承诺，这正是内核所拒绝的借用许可模式。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalExpired|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it when a party ended the commitment deliberately: cancellation and release are decisions and expiry is the absence of one, and reporting a decision as a lapse loses the accountable actor."
+msgstr "不要用于一方有意终止承诺的情形：取消和解除是决定，而到期是没有决定，把决定报告为失效会丢失责任行为人。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalViolated|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it when the window had already closed, which is expiry: a commitment cannot be violated after it stopped obliging anyone."
+msgstr "窗口已关闭时不要使用，那属于到期：承诺在不再约束任何人之后就不可能被违反。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalCancelled|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it when the commitment simply ran out of time — that is expiry — and when the beneficiary rather than the issuer gave it up, which is release."
+msgstr "不要用于承诺仅仅到期的情形——那是到期——也不要用于放弃者是受益方而非签发方的情形，那是解除。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalReleased|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for a withdrawal by the issuer, which is cancellation: the two differ in who acted, and that is exactly what an accountability trail must retain."
+msgstr "不要用于签发方的撤回，那是取消：二者的区别在于行为人是谁，而这正是问责轨迹必须保留的内容。"
+
+msgctxt "https://blackcatinformatics.ca/logic/approvalState|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid collapsing created and detached: a commitment that exists is not yet one that has attached to a specific intent."
+msgstr "不要混淆“已创建”和“已分离”：已存在的承诺并不等于已附着于特定意图的承诺。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectProtocolPosition|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reading a position as evidence that the effect committed, and avoid using it to express epistemic state."
+msgstr "不要把某个位置读作效果已提交的证据，也不要用它表达认知状态。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectIntended|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid leaving a record here once a call has been made: the whole value of this position is that it excludes external change, and an attempted call breaks that."
+msgstr "一旦发出调用就不要把记录留在这里：该位置的全部价值在于排除外部变更，而已尝试的调用会打破这一点。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectAttempted|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it once any authoritative determination exists, whether receipt or probe verdict: leaving the record here understates what is known."
+msgstr "一旦存在权威性判定（无论是回执还是探测裁定）就不要使用：把记录留在此处会低估已知的信息。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectReceipted|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid recording a receipt that names no attempt: a receipt without an attempt is a claim about an exchange that was never begun, and the kernel rejects it."
+msgstr "不要记录未指明任何尝试的回执：没有尝试的回执是对从未开始的交换的断言，内核会拒绝它。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectReconciling|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it as a substitute for a retry decision: reconciling answers what happened, and only the idempotency contract answers whether the act may be repeated."
+msgstr "不要用它代替重试决定：对账回答发生了什么，而只有幂等契约才能回答该行为是否可以重复。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectReconciled|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for a probe that came back still unknown: that verdict exists, and collapsing it into reconciled would claim knowledge the probe did not deliver."
+msgstr "不要用于探测结果仍为未知的情形：该裁定本身存在，把它并入“已对账”会宣称探测并未给出的知识。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectCompensating|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it against an effect whose commitment is still unknown: compensating an effect that may never have happened can create the very change it was meant to reverse."
+msgstr "不要用于提交状态仍未知的效果：补偿一个可能从未发生的效果，可能恰恰造成本要撤销的那个变更。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectCompensated|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it without a compensation receipt: an outcome asserted with no receipt behind it is the compensation-outcome-without-receipt error the kernel rejects."
+msgstr "不要在没有补偿回执的情况下使用：没有回执支撑而被断言的结果，正是内核所拒绝的无回执补偿结果错误。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectAbandoned|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it while a probe is still possible: abandoning early destroys the one route by which commitment knowledge could still increase."
+msgstr "只要探测仍然可行就不要使用：过早放弃会毁掉提交知识仍可增加的唯一途径。"
+
+msgctxt "https://blackcatinformatics.ca/logic/effectProtocolPosition|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid conflating it with commitment knowledge: an effect can be at position 'receipted' while knowledge is contradictory."
+msgstr "不要把它与提交知识混淆：效果可以处于“已回执”位置，而知识却是相互矛盾的。"
+
+msgctxt "https://blackcatinformatics.ca/logic/effectKnowledge|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting conclusive-absence for an external effect: the provider's state is not in our records, so 'conclusively no effect' is a claim we cannot make."
+msgstr "不要对外部效果断言结论性缺失：提供方的状态不在我们的记录中，“确定无效果”是我们无法作出的断言。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RecurrenceState|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid conflating with the state of a generated occurrence, and avoid using it to record that one occurrence was skipped."
+msgstr "不要把它与已生成发生的状态混淆，也不要用它记录某次发生被跳过。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RecurrenceScheduled|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it once an occurrence exists, even a skipped one: the recurrence has begun acting, and scheduled would understate what has already happened."
+msgstr "一旦存在发生（即使被跳过）就不要使用：重复已开始起作用，而“已排程”会低估已经发生的事情。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RecurrenceActive|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it to report that the latest occurrence is going well: the occurrence carries its own enactment state, and this one would mask it."
+msgstr "不要用它表示最近一次发生进展顺利：该发生自带其实施状态，而此状态会将其掩盖。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RecurrenceSkipped|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it when generation was deliberately halted across many points: that is suspension, and per-point skips would obscure the standing decision."
+msgstr "不要用于生成在许多时间点被有意中止的情形：那是挂起，逐点跳过会掩盖这一持续性决定。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RecurrenceSuspended|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it when no resumption is contemplated: ended is the honest terminal value, and suspension would leave a reader waiting for a restart that will not come."
+msgstr "不要用于不打算恢复的情形：“已结束”才是如实的终止取值，而挂起会让读者等待一个不会到来的重启。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RecurrenceEnded|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for a pause that may be lifted: suspension exists for that, and ending discards the expectation of resumption."
+msgstr "不要用于可能被解除的暂停：挂起正是为此而设，而结束会抛弃对恢复的预期。"
+
+msgctxt "https://blackcatinformatics.ca/logic/recurrenceState|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid putting it on an enactment: an occurrence carries an enactment state, and this axis governs the generator instead."
+msgstr "不要放在实施上：发生自带实施状态，而此轴约束的是生成器。"
+
+msgctxt "https://blackcatinformatics.ca/logic/knowledgePrecedes|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid relying on declaration order in its place: that order is an artifact of the file, and the law would silently follow whatever an editor last did."
+msgstr "不要依赖声明顺序来代替它：该顺序是文件的产物，定律会悄然跟随编辑器最后所做的修改。"
+
+msgctxt "https://blackcatinformatics.ca/logic/AxisTransitionLaw|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid stating the transitions only in prose, and avoid one law spanning two axes."
+msgstr "不要仅用散文陈述转移，也不要让一条定律跨越两个轴。"
+
+msgctxt "https://blackcatinformatics.ca/logic/lawGovernsAxis|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reading one axis per law as one law per axis, or combining distinct laws without identifying the applicable scope and law version."
+msgstr "不要把“每条定律一个轴”读作“每个轴一条定律”，也不要在不指明适用范围和定律版本的情况下合并不同的定律。"
+
+msgctxt "https://blackcatinformatics.ca/logic/lawAdmits|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid enumerating pairs in its place: an enumeration cannot be re-evaluated when a value is added, and the certificate would quietly go stale."
+msgstr "不要用枚举的序对代替它：增加取值时枚举无法被重新评估，证书会悄然过期。"
+
+msgctxt "https://blackcatinformatics.ca/logic/LivenessCertificate|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting liveness without a check, and avoid treating a safety constraint set as evidence of progress."
+msgstr "不要在没有检查的情况下断言活性，也不要把一组安全性约束当作进展的证据。"
+
+msgctxt "https://blackcatinformatics.ca/logic/certifiesDeadlockFreedom|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it true by hand: the value is meant to be derived from the transition laws, and a hand-written true claims a check nobody ran."
+msgstr "不要手工断言为真：该值应从转移定律推导得出，手工写下的“真”是在宣称一项无人执行的检查。"
+
+msgctxt "https://blackcatinformatics.ca/logic/certifiesReachability|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reading a false value as a data problem: it says the vocabulary itself has a dead or trapping value, which is fixed by editing the axis."
+msgstr "不要把假值读作数据问题：它表明词汇本身含有死值或陷阱值，应通过修改该轴来修复。"
+
+msgctxt "https://blackcatinformatics.ca/logic/certifiesNoOrphanIntent|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating a clean per-record validation as evidence for it: orphaning is a relation between records, and no single record shows it."
+msgstr "不要把逐条记录的验证通过当作该性质的证据：孤立是记录之间的关系，任何单条记录都无法显示它。"
+
+msgctxt "https://blackcatinformatics.ca/logic/DecompositionMethod|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inlining a decomposition into a single episode with no reusable schema, and avoid mutating a landed method in place."
+msgstr "不要把分解内联到没有可复用模式的单个情节中，也不要就地修改已落地的方法。"
+
+msgctxt "https://blackcatinformatics.ca/logic/methodDecomposes|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a method decomposing a task into itself, directly or transitively; that is a cycle and no expansion terminates."
+msgstr "不要让方法把任务分解为其自身（无论直接还是传递）：那是循环，任何展开都不会终止。"
+
+msgctxt "https://blackcatinformatics.ca/logic/methodApplicability|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid leaving it unbound where the method is not universally applicable; an unconditioned method will be proposed in situations it cannot serve."
+msgstr "当方法并非普遍适用时不要使其未绑定：无条件的方法会在其无法胜任的情形下被提出。"
+
+msgctxt "https://blackcatinformatics.ca/logic/methodYields|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a second logic:methodYields list on one method, and avoid a chain terminating anywhere but rdf:nil; either makes the sequence depend on which triple a reader happened to see first."
+msgstr "不要在同一方法上声明第二个 logic:methodYields 列表，也不要让链终止于 rdf:nil 之外的位置：二者都会使序列取决于读者碰巧先看到哪个三元组。"
+
+msgctxt "https://blackcatinformatics.ca/logic/methodDigest|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid revising a method in place; supersede it, or past pins silently change meaning."
+msgstr "不要就地修订方法；应取代它，否则过去的固定会悄然改变含义。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RefinementEpisode|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid an unbounded episode, and avoid one that reports candidates without reporting what it searched under."
+msgstr "不要创建无界的情节，也不要创建只报告候选而不说明其搜索条件的情节。"
+
+msgctxt "https://blackcatinformatics.ca/logic/refinesStep|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid refining a step that is already primitive; there is nothing to decompose and the episode records nothing."
+msgstr "不要细化已经是原语的步骤：没有可分解之物，该情节也不会记录任何内容。"
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementServesGoal|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it: a decomposition with no served goal cannot be judged better or worse than an alternative."
+msgstr "不要省略它：没有所服务目标的分解，无法判断其优于或劣于其他方案。"
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementWorldSnapshot|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid re-deriving a past episode against today's world; the candidates would differ and the record would look wrong rather than historical."
+msgstr "不要针对今天的世界重新推导过去的情节：候选会不同，记录会显得有误而不是历史性的。"
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementBudget|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid an unbounded episode: hierarchical decomposition is undecidable in general, so an unbounded search has no honest completeness answer."
+msgstr "不要创建无界的情节：层次分解在一般情况下是不可判定的，因此无界搜索没有关于其完备性的如实答案。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RefinementCandidateSet|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid claiming closure without a saturation witness, and avoid omitting rejected candidates (their rejections are the audit trail)."
+msgstr "不要在没有饱和见证的情况下声称闭合，也不要省略被拒绝的候选（它们的拒绝是审计轨迹）。"
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementCandidate|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid presenting a candidate list as closed without a completeness status; a cut search yields real candidates and an open roster."
+msgstr "不要在没有完备性状态的情况下把候选列表呈现为已封闭：被截断的搜索得到真实的候选，但名单是开放的。"
+
+msgctxt "https://blackcatinformatics.ca/logic/candidateInstantiatesMethod|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid naming two methods on one candidate, and avoid leaving it unbound on a candidate that may be authorized: an authorized candidate with no method yields no pin at all, which reads exactly like an episode that found nothing."
+msgstr "不要在同一候选上指明两个方法，也不要在可能被授权的候选上使其未绑定：没有方法的已授权候选根本不会产生固定，这看起来恰如一个什么也没找到的情节。"
+
+msgctxt "https://blackcatinformatics.ca/logic/producedCandidateSet|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid attaching a second roster to one episode: re-running the search under different conditions is a new episode, and merging them hides which budget produced which candidate."
+msgstr "不要给同一情节附加第二份名单：在不同条件下重新搜索是新的情节，把它们合并会掩盖哪个预算产生了哪个候选。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RejectionKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid an untyped rejection and avoid using it for a candidate that was applicable but simply not preferred."
+msgstr "不要使用无类型的拒绝，也不要把它用于适用但仅仅未被偏好的候选。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RejectedPrecondition|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it as a general failure bucket: the other three kinds each name something a precondition change cannot fix."
+msgstr "不要把它当作通用失败桶：其余三种种类各自指明的，都是前置条件的改变所无法修复的事物。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RejectedCapability|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it when the capability exists but its means are exhausted: that is a resource rejection, and the two point at different remedies."
+msgstr "不要用于能力存在但其手段已耗尽的情形：那是资源拒绝，二者指向不同的补救办法。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RejectedResource|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it when nobody holds the ability at all: that gap is structural, and a resource report would suggest waiting would help."
+msgstr "不要用于根本无人具备该能力的情形：那一缺口是结构性的，资源报告会暗示等待会有帮助。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RejectedApproval|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it when policy forbids the action outright: that is not a missing permission but a standing exclusion, and no approver can grant it."
+msgstr "不要用于政策完全禁止该行为的情形：那不是缺少许可，而是常设排除，任何批准者都无法授予。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RefinementRejection|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid discarding rejections, and avoid recording one without the witness that justifies it."
+msgstr "不要丢弃拒绝，也不要在没有为其提供依据的见证时记录拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/logic/rejectionKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid choosing the most severe of several grounds: the others then disappear, and the search report understates what would have to change."
+msgstr "不要在多个理由中只选最严重的一个：其余理由会随之消失，搜索报告会低估需要改变的内容。"
+
+msgctxt "https://blackcatinformatics.ca/logic/rejectedCandidate|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid grouping several declined candidates under one rejection: each needs its own kind and witness for its remedy to be actionable."
+msgstr "不要把多个被拒绝的候选归入同一拒绝：每个都需要自己的种类和见证，其补救办法才可操作。"
+
+msgctxt "https://blackcatinformatics.ca/logic/rejectionWitness|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid substituting a prose explanation: prose cannot be re-evaluated against a newer world snapshot, and the witness is what makes a retry meaningful."
+msgstr "不要用散文解释代替它：散文无法针对更新的世界快照重新评估，而见证才使重试有意义。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasRejection|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting rejections to keep a roster tidy: a roster showing only what passed cannot be audited for what it failed to consider."
+msgstr "不要为使名单整洁而省略拒绝：只显示通过者的名单，无法审计其未曾考虑的内容。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PreparationStep|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid folding preparation into the prepared action, and avoid preparation with no named beneficiary."
+msgstr "不要把准备折叠进被准备的行为，也不要创建没有指明受益方的准备。"
+
+msgctxt "https://blackcatinformatics.ca/logic/preparationOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for work that is itself prescribed: a prescribed activity is a step, and modelling it as preparation removes it from the frontier."
+msgstr "不要用于本身被规定的工作：被规定的活动是步骤，把它建模为准备会使其脱离前沿。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PreparationReceipt|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for an external outcome, and avoid emitting one for preparation that did not finish."
+msgstr "不要用于外部结果，也不要为未完成的准备出具。"
+
+msgctxt "https://blackcatinformatics.ca/logic/receiptOfPreparation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring preparation from the absence of an error; a preparation that silently did nothing looks identical."
+msgstr "不要从没有错误推断出准备已完成：悄然什么也没做的准备看起来完全一样。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PinnedExecutableSubgraph|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid editing a landed pin, and avoid pinning without recording which method version produced it."
+msgstr "不要修改已落地的固定，也不要在不记录是哪个方法版本产生它的情况下进行固定。"
+
+msgctxt "https://blackcatinformatics.ca/logic/pinInstantiatesMethod|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid naming a method the pin's frozen steps were never yielded by: a pin whose steps its method never produced is a rejected pattern."
+msgstr "不要指明一个从未产生该固定所冻结步骤的方法：其方法从未产生过其步骤的固定是被拒绝的模式。"
+
+msgctxt "https://blackcatinformatics.ca/logic/pinAuthority|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid pointing it at an advisory or at an operator identity: neither is a proof, and both would let motivation stand in for licence."
+msgstr "不要让它指向咨询意见或操作员身份：二者都不是证明，都会让动机充当许可。"
+
+msgctxt "https://blackcatinformatics.ca/logic/pinDigest|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid recording an unprefixed digest: the comparison an approval performs is only well defined when the algorithm travels with the value."
+msgstr "不要记录无前缀的摘要：只有算法随值一同传递时，批准所执行的比较才有明确定义。"
+
+msgctxt "https://blackcatinformatics.ca/logic/pinnedStepSequence|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid restating the steps in a label and calling the pin content-addressed; prose is not a fragment a digest can address or a law can join against."
+msgstr "不要在标签中重述步骤并声称固定是内容寻址的：散文不是摘要可以寻址、定律可以连接的片段。"
+
+msgctxt "https://blackcatinformatics.ca/logic/selectedPin|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid leaving both this and the capability-gap proposal absent: an episode that produced neither has not reported an outcome at all."
+msgstr "不要让它与能力缺口提案同时缺失：两者都没有产生的情节根本没有报告任何结果。"
+
+msgctxt "https://blackcatinformatics.ca/logic/OperationalCapabilityGap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid conflating with reasoner-fragment gaps, and avoid recording one without a proposal that says what would close it."
+msgstr "不要把它与推理器片段缺口混淆，也不要在没有说明如何弥补的提案时记录缺口。"
+
+msgctxt "https://blackcatinformatics.ca/logic/gapBlockedStep|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a gap with no blocked step: it is a general complaint about provisioning that no operator can act on."
+msgstr "不要创建没有被阻塞步骤的缺口：那是对供给的笼统抱怨，没有任何操作员能据此采取行动。"
+
+msgctxt "https://blackcatinformatics.ca/logic/CapabilityGapProposal|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid an incomplete proposal, and avoid substituting a weaker capability in place of raising one."
+msgstr "不要留下不完整的提案，也不要用较弱的能力代替提出所需能力。"
+
+msgctxt "https://blackcatinformatics.ca/logic/proposalMissingCapability|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid naming a product or a vendor here; the gap is a capability the deployment lacks, and pinning it to one implementation forecloses the alternatives an operator may prefer."
+msgstr "不要在此指明产品或供应商：缺口是部署所缺少的能力，把它绑定到某一实现会排除操作员可能更倾向的替代方案。"
+
+msgctxt "https://blackcatinformatics.ca/logic/proposalRequiredContract|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid describing the contract in terms of the current caller; a contract written around one call site cannot be satisfied by anything reusable."
+msgstr "不要依据当前调用方来描述契约：围绕单个调用点写成的契约，没有任何可复用的东西能够满足。"
+
+msgctxt "https://blackcatinformatics.ca/logic/proposalExpectedInputs|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid listing inputs the blocked step does not actually have; a proposal demanding data nobody can supply cannot be acted on."
+msgstr "不要列出被阻塞步骤实际上并不具备的输入：要求无人能提供的数据的提案无法执行。"
+
+msgctxt "https://blackcatinformatics.ca/logic/proposalExpectedOutputs|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid specifying outputs richer than the blocked step consumes: over-specifying rules out simpler implementations for no benefit."
+msgstr "不要指定比被阻塞步骤所消耗的更丰富的输出：过度规定会无谓地排除更简单的实现。"
+
+msgctxt "https://blackcatinformatics.ca/logic/proposalExpectedEffects|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting effects outside the obvious data path — writes, deletions, external calls; an unstated effect is the one that surprises an operator in production."
+msgstr "不要省略明显数据路径之外的效果——写入、删除、外部调用：未陈述的效果恰是在生产环境中让操作员意外的那一个。"
+
+msgctxt "https://blackcatinformatics.ca/logic/proposalVerificationMethod|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a verification method with no threshold: 'tested for accuracy' cannot be passed or failed, so it will be declared passed."
+msgstr "不要采用没有阈值的验证方法：“已测试准确性”无法通过也无法失败，因此必然会被宣布为通过。"
+
+msgctxt "https://blackcatinformatics.ca/logic/proposalSecurityLifecycle|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid deferring security to the deployment: a capability whose data handling is unstated will be deployed with whatever handling is convenient."
+msgstr "不要把安全推给部署：数据处理方式未陈述的能力，将以任何方便的处理方式被部署。"
+
+msgctxt "https://blackcatinformatics.ca/logic/proposalBlockedStep|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid naming the plan rather than the step; a proposal answerable to a whole plan cannot be checked as having unblocked anything."
+msgstr "不要指明计划而非步骤：针对整个计划的提案无法被检验是否解除了任何阻塞。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Advisory|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid letting an Advisory authorize, decide or prove; avoid confusing it with authored term guidance."
+msgstr "不要让咨询意见授权、决定或证明；也不要把它与所撰写的术语指导混淆。"
+
+msgctxt "https://blackcatinformatics.ca/logic/advisoryAbout|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid letting an advisory occupy an authority position: advice is never authority, and a heuristic relabelled as proof is the failure this separation exists to prevent."
+msgstr "不要让咨询意见占据权威位置：建议从来不是权威，把启发式改称证明正是这一分离所要防止的失败。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SearchFragment|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid an undeclared fragment, and avoid reporting an out-of-fragment method set as a budget exhaustion."
+msgstr "不要使用未声明的片段，也不要把超出片段的方法集报告为预算耗尽。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FragmentTotallyOrdered|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it where subtasks may legitimately run in either order: the cheap certification is bought by excluding those plans, and the exclusion is silent."
+msgstr "不要用于子任务可以合法地以任一顺序运行的场合：廉价的认证是靠排除这些计划换来的，而且这种排除是无声的。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FragmentAcyclicMethod|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it when any method can reach itself transitively: the admission would then be false, and termination would be resting on a budget rather than on the fragment."
+msgstr "当任一方法可传递地到达自身时不要使用：此时准入将为假，终止将依赖预算而非片段。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FragmentBoundedDepth|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it to express a performance limit: a budget is a resource policy, and stating it as a fragment makes an exhaustion look like an inadmissible question."
+msgstr "不要用它表达性能限制：预算是资源策略，把它陈述为片段会使耗尽看起来像是一个不可接受的问题。"
+
+msgctxt "https://blackcatinformatics.ca/logic/searchFragment|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it on an exploratory search: the roster then cannot be read as complete for anything, which is worse than a narrow declared fragment."
+msgstr "不要在探索性搜索中省略它：名单将无法被读作对任何事物是完备的，这比一个狭窄但已声明的片段更糟。"
+
+msgctxt "https://blackcatinformatics.ca/logic/methodYieldCell|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it: a hand-written cell membership that disagrees with the rdf:rest chain makes the plan depend on which of the two a reader trusts."
+msgstr "不要断言它：手工撰写且与 rdf:rest 链不一致的单元成员关系，会使计划取决于读者信任二者中的哪一个。"
+
+msgctxt "https://blackcatinformatics.ca/logic/methodStep|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reading an execution order off it: it is a set, and any order a reader imposed on it would be a plan nobody authored."
+msgstr "不要从中读出执行顺序：它是一个集合，读者强加的任何顺序都是无人撰写的计划。"
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementExpands|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it where the TRANSITIVE reach is meant; one application is not the whole expansion."
+msgstr "不要用于意在传递可达的场合：一次应用并不是完整的展开。"
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementReaches|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reading a self-edge as an ordinary expansion: it means no expansion of that task terminates, which no budget increase repairs."
+msgstr "不要把自环边读作普通展开：它表示该任务的任何展开都不会终止，增加预算无法修复这一点。"
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementCandidateMethod|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid presenting the roster as closed without the operation outcome that says the derivation ran to completion."
+msgstr "不要在没有表明推导已运行完毕的操作结果时，把名单呈现为已封闭。"
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementRejectedOnPrecondition|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for an absent capability: no change of world state supplies a capability the deployment does not have."
+msgstr "不要用于缺失的能力：世界状态的任何改变都无法提供部署所没有的能力。"
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementRejectedOnCapability|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for a reasoning-profile gap: 'install an OCR service' and 'this needs full first-order logic' are not the same finding."
+msgstr "不要用于推理画像缺口：“安装 OCR 服务”与“这需要完整的一阶逻辑”不是同一个发现。"
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementRejectedOnResource|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it where the capability itself is absent; a lease on a capability nobody has is not what stands in the way."
+msgstr "不要用于能力本身缺失的情形：对无人拥有的能力的租约并不是阻碍之所在。"
+
+msgctxt "https://blackcatinformatics.ca/logic/refinementRejectedOnApproval|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reading it as a defect: an approval-gated step is working exactly as the policy intends, and only the roster's silence about it would be the failure."
+msgstr "不要把它读作缺陷：受批准约束的步骤正按策略所愿运行，只有名单对此保持沉默才是失败。"
+
+msgctxt "https://blackcatinformatics.ca/logic/DispatchIntent|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid dispatching without one, and avoid reusing an intent for a second dispatch (a repeat mints a new intent)."
+msgstr "不要在没有它的情况下分派，也不要为第二次分派重用意图（重复会创建新的意图）。"
+
+msgctxt "https://blackcatinformatics.ca/logic/intentOfEnactment|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid an intent with no enactment: nothing owns it, so nothing is accountable for reconciling it."
+msgstr "不要创建没有实施的意图：没有任何事物拥有它，因此无人对其对账负责。"
+
+msgctxt "https://blackcatinformatics.ca/logic/intentOfStep|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting the step; without it the intent cannot be placed on the frontier."
+msgstr "不要省略步骤：没有它，意图就无法被放置在前沿上。"
+
+msgctxt "https://blackcatinformatics.ca/logic/intentActionSchemaVersion|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid pointing at an unversioned schema; a schema that changes after approval changes what was approved."
+msgstr "不要指向没有版本的模式：批准之后发生变化的模式会改变被批准的内容。"
+
+msgctxt "https://blackcatinformatics.ca/logic/intentNormalizedArguments|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid two normalizations of the same arguments: approve the benign serialization and dispatch the other, and the approval has been bypassed."
+msgstr "不要允许对同一参数有两种规范化：批准无害的序列化而分派另一种，就绕过了批准。"
+
+msgctxt "https://blackcatinformatics.ca/logic/intentTarget|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a target that can be repointed after approval; approval binds by digest precisely because references move."
+msgstr "不要使用批准后可被重新指向的目标；批准按摘要绑定，正是因为引用会移动。"
+
+msgctxt "https://blackcatinformatics.ca/logic/intentPolicy|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid leaving it unbound on an approval-gated dispatch; the approver needs to know what they are approving under."
+msgstr "不要在需批准的分派上使其未绑定：批准者需要知道自己是在什么之下批准。"
+
+msgctxt "https://blackcatinformatics.ca/logic/intentApprovalRequired|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid defaulting everything to true: a system that gates everything trains its operator to approve without reading."
+msgstr "不要把一切默认设为真：对一切都设门禁的系统会训练操作员不读就批准。"
+
+msgctxt "https://blackcatinformatics.ca/logic/intentDigest|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid binding an approval by reference instead; a reference can be repointed after approval and a digest cannot."
+msgstr "不要改为按引用绑定批准：引用在批准之后可被重新指向，而摘要不能。"
+
+msgctxt "https://blackcatinformatics.ca/logic/expectedJournalHead|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it on a retry path: without it a resubmission is indistinguishable from a first submission, which is exactly the blind retry the binding forbids."
+msgstr "不要在重试路径上省略它：没有它，重新提交与首次提交无从区分，这正是该绑定所禁止的盲目重试。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ArgumentNormalization|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid an unpinned recipe, and avoid admitting a runtime handle into a digested surface."
+msgstr "不要使用未固定的配方，也不要把运行时句柄纳入有摘要的表面。"
+
+msgctxt "https://blackcatinformatics.ca/logic/normalizationRecipe|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid leaving it implicit because a single tool computes both sides: an independent verifier has no way to reproduce an unnamed reduction."
+msgstr "不要因为单个工具计算双方就让它保持隐式：独立的验证者无法复现未命名的归约。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EffectAttempt|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid deriving one, and avoid recording an attempt with no correlation identity (an uncorrelatable attempt cannot be reconciled)."
+msgstr "不要推导出一个，也不要记录没有关联标识的尝试（无法关联的尝试无法对账）。"
+
+msgctxt "https://blackcatinformatics.ca/logic/attemptOfIntent|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid deriving an attempt: a reasoner that can conclude an attempt happened can conclude the world changed."
+msgstr "不要推导尝试：能够得出某次尝试发生了的推理器，也能得出世界已发生改变。"
+
+msgctxt "https://blackcatinformatics.ca/logic/providerCorrelationId|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid substituting the local intent digest: the provider does not know it, and a probe carrying it can ask no answerable question."
+msgstr "不要用本地意图摘要代替：提供方并不知晓它，携带它的探测无法提出任何可回答的问题。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ExternalEffectReceipt|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a receipt with no attempt behind it, and avoid deriving one."
+msgstr "不要创建背后没有尝试的回执，也不要推导回执。"
+
+msgctxt "https://blackcatinformatics.ca/logic/receiptOfAttempt|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a receipt with no attempt; it asserts an outcome nobody caused, which is the shape of a fabricated or mis-imported record."
+msgstr "不要创建没有尝试的回执：它断言了无人引起的结果，这正是伪造或误导入记录的形态。"
+
+msgctxt "https://blackcatinformatics.ca/logic/receiptEvidence|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a receipt whose only evidence is our own log line; that records what we sent, not what happened."
+msgstr "不要创建唯一证据是我们自己日志行的回执：它记录的是我们发送了什么，而不是发生了什么。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ExternalOutcomeUnknown|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating it as a failure, and avoid retrying from it without a licence."
+msgstr "不要把它当作失败，也不要在没有许可的情况下据此重试。"
+
+msgctxt "https://blackcatinformatics.ca/logic/unknownOfAttempt|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid an unknown naming no attempt: it is unresolvable in principle, so nothing could ever close it or license a retry from it."
+msgstr "不要创建未指明任何尝试的未知结果：它在原则上无法解决，因此没有任何事物能关闭它，也无法据此许可重试。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ReconciliationImpossible|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid conflating with an unknown outcome, and avoid using it merely because a probe failed once."
+msgstr "不要把它与未知结果混淆，也不要仅仅因为探测失败过一次就使用它。"
+
+msgctxt "https://blackcatinformatics.ca/logic/impossibleOfAttempt|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid recording it while a probe channel remains open, however slow: foreclosure is permanent and discards the only knowledge-increasing move."
+msgstr "只要探测通道仍然开放（无论多慢）就不要记录它：排除是永久的，会丢弃唯一能增加知识的举措。"
+
+msgctxt "https://blackcatinformatics.ca/logic/DeliverySemantics|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid assuming exactly-once, and avoid omitting it from an idempotency contract."
+msgstr "不要假定恰好一次，也不要在幂等契约中省略它。"
+
+msgctxt "https://blackcatinformatics.ca/logic/DeliveryAtMostOnce|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for a provider that merely lacks a documented guarantee: an unknown semantics is not at-most-once, and recording a guess here makes an undetermined position look settled."
+msgstr "不要用于仅仅缺乏文档化保证的提供方：未知语义不是至多一次，在此记录猜测会使未定的位置显得已有定论。"
+
+msgctxt "https://blackcatinformatics.ca/logic/DeliveryAtLeastOnce|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it as shorthand for safe to retry: the retention window is what makes a retry safe, and this value alone leaves that window unstated."
+msgstr "不要把它用作“可安全重试”的简称：使重试安全的是保留窗口，而仅此取值并未陈述该窗口。"
+
+msgctxt "https://blackcatinformatics.ca/logic/DeliveryExactlyOnce|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it as a standing property of the provider: once the retention lapses the guarantee is gone, and a stale claim here is what turns a safe retry into a double charge."
+msgstr "不要把它用作提供方的长期属性：保留期一过，保证即告消失，在此保留过期的断言会使安全的重试变成重复扣款。"
+
+msgctxt "https://blackcatinformatics.ca/logic/IdempotencyContract|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting one without provider evidence, and avoid relying on it past its retention window."
+msgstr "不要在没有提供方证据的情况下断言它，也不要在超出其保留窗口后依赖它。"
+
+msgctxt "https://blackcatinformatics.ca/logic/idempotencyScope|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid assuming global uniqueness; the same key under a different merchant or controller is a different key."
+msgstr "不要假定全局唯一：同一个键在不同商户或控制方之下是另一个键。"
+
+msgctxt "https://blackcatinformatics.ca/logic/idempotencyKey|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a key derived from the time of sending; a retry would carry a different key and duplicate the effect."
+msgstr "不要使用由发送时间派生的键：重试会携带不同的键，从而使效果重复。"
+
+msgctxt "https://blackcatinformatics.ca/logic/idempotencyRetention|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid retrying after it elapses: that is not an idempotent repeat, it is a second effect, and it is the classic production bug."
+msgstr "到期之后不要重试：那不是幂等重复而是第二次效果，也是经典的生产缺陷。"
+
+msgctxt "https://blackcatinformatics.ca/logic/idempotencyDuplicateSemantics|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid assuming collapse-to-original; some providers error, and the retry policy differs accordingly."
+msgstr "不要假定会折叠为原始请求；有些提供方会返回错误，重试策略也相应不同。"
+
+msgctxt "https://blackcatinformatics.ca/logic/idempotencyProviderEvidence|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid claiming idempotency the provider never documented or was never probed for; the whole retry policy rests on it."
+msgstr "不要声称提供方从未文档化或从未被探测过的幂等性：整个重试策略都取决于它。"
+
+msgctxt "https://blackcatinformatics.ca/logic/intentIdempotency|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid retrying without one; a retry with no idempotency contract is a second effect, not a repeat of the first."
+msgstr "不要在没有它的情况下重试：没有幂等契约的重试是第二次效果，而不是第一次的重复。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ReconciliationVerdict|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid forcing a still-unknown result into committed or not-committed."
+msgstr "不要把仍然未知的结果强行归为已提交或未提交。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ReconciledCommitted|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring it from a receipt alone: a receipt is the provider's report at dispatch time, and reconciliation is the after-the-fact determination that outranks it."
+msgstr "不要仅从回执推断：回执是提供方在分派时的报告，而对账是事后的判定，其优先于回执。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ReconciledNotCommitted|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for a probe that simply found no record: absence of evidence at the provider is the still-unknown verdict, not a confirmation of non-occurrence."
+msgstr "不要用于探测仅仅没有找到记录的情形：提供方处缺乏证据是“仍未知”的裁定，而不是对未发生的确认。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ReconciledStillUnknown|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it when the probe itself failed to run: an unexecuted probe leaves no verdict, and recording one would claim an answer nobody gave."
+msgstr "当探测本身未能运行时不要使用：未执行的探测不会留下裁定，记录一个就是在宣称无人给出的答案。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ReconciliationProbe|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid probing without a correlation identity, and avoid substituting a retry for a probe."
+msgstr "不要在没有关联标识的情况下探测，也不要用重试代替探测。"
+
+msgctxt "https://blackcatinformatics.ca/logic/probesAttempt|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid probing an intent rather than an attempt; the provider correlates on what was actually sent."
+msgstr "不要探测意图而非尝试：提供方依据实际发送的内容进行关联。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ReconciliationResult|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid recording a downward knowledge move as a correction; route disagreement to adjudication."
+msgstr "不要把知识的倒退记录为更正；应把分歧交给裁决处理。"
+
+msgctxt "https://blackcatinformatics.ca/logic/resultOfProbe|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid recording a verdict with no probe behind it: an unattributed verdict claims an answer nobody asked for and cannot be re-checked."
+msgstr "不要记录背后没有探测的裁定：没有归属的裁定宣称了无人请求的答案，且无法重新核查。"
+
+msgctxt "https://blackcatinformatics.ca/logic/reconciliationVerdict|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a completed probe that records no verdict; it is indistinguishable from a probe that never ran, and the difference decides what happens next."
+msgstr "不要让已完成的探测没有裁定：它与从未运行的探测无从区分，而这一差别决定了接下来会发生什么。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ContradictionAdjudication|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid deriving an adjudication, and avoid resolving a contradiction by discarding one side silently."
+msgstr "不要推导裁决，也不要通过悄悄丢弃一方来化解矛盾。"
+
+msgctxt "https://blackcatinformatics.ca/logic/adjudicatesAttempt|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for an attempt whose outcome is merely unknown: an undetermined position is not a contradiction, and adjudicating it would settle a question no evidence answered."
+msgstr "不要用于结果仅仅未知的尝试：未定的位置不是矛盾，对其裁决会解决一个没有任何证据能回答的问题。"
+
+msgctxt "https://blackcatinformatics.ca/logic/CompensationAttempt|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating it as a guaranteed inverse, avoid marking it successful without its own receipt, and avoid compensating an effect not known to have committed."
+msgstr "不要把它当作有保证的逆操作，不要在没有其自身回执的情况下将其标为成功，也不要补偿未知是否已提交的效果。"
+
+msgctxt "https://blackcatinformatics.ca/logic/compensatesEffect|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid typing the compensation as the forward receipt; that collapses the counteraction into the thing counteracted and makes a FAILED compensation invisible."
+msgstr "不要把补偿类型化为正向回执：那会把反向操作并入被抵消之物，使失败的补偿变得不可见。"
+
+msgctxt "https://blackcatinformatics.ca/logic/CompensationOutcome|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring success from attempt, and avoid omitting the receipt."
+msgstr "不要从尝试推断成功，也不要省略回执。"
+
+msgctxt "https://blackcatinformatics.ca/logic/outcomeOfCompensation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid recording an outcome for a compensation nobody attempted: that is the outcome-without-receipt pattern the kernel rejects."
+msgstr "不要为无人尝试过的补偿记录结果：那是内核所拒绝的无回执结果模式。"
+
+msgctxt "https://blackcatinformatics.ca/logic/compensationReceipt|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid marking a compensation successful without one; 'we sent the reversal' is not 'the reversal took effect'."
+msgstr "不要在没有回执的情况下把补偿标为成功：“我们发出了撤销”不等于“撤销已生效”。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ResourceLease|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a lease without a fencing identity, and avoid treating expiry alone as sufficient protection."
+msgstr "不要创建没有围栏标识的租约，也不要认为仅靠到期就足以提供保护。"
+
+msgctxt "https://blackcatinformatics.ca/logic/leaseOwner|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid an ownerless lease: exclusivity with no holder excludes nobody."
+msgstr "不要创建没有所有者的租约：没有持有者的排他性不会排除任何人。"
+
+msgctxt "https://blackcatinformatics.ca/logic/leaseScope|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a vague scope; two leases whose scopes cannot be compared cannot be checked for overlap."
+msgstr "不要使用含糊的范围：范围无法比较的两个租约，无法检查是否重叠。"
+
+msgctxt "https://blackcatinformatics.ca/logic/fencingIdentity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it; expiry alone cannot stop a holder that lost its lease without noticing."
+msgstr "不要省略它：仅靠到期无法阻止失去租约却毫无察觉的持有者。"
+
+msgctxt "https://blackcatinformatics.ca/logic/leaseExpiry|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid relying on expiry alone for safety: a paused holder can wake after expiry and still write, which is what fencing prevents."
+msgstr "不要仅依赖到期来保证安全：被暂停的持有者可能在到期后醒来仍然写入，而这正是围栏所要阻止的。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ClockAttribution|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid evaluating a window against an unattributed clock."
+msgstr "不要依据没有归属的时钟来评估窗口。"
+
+msgctxt "https://blackcatinformatics.ca/logic/clockSource|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid an unattributed 'still valid': it is unfalsifiable, which makes it worse than no judgement because it reads as one."
+msgstr "不要写没有归属的“仍然有效”：它不可证伪，这比没有判断更糟，因为它读起来像一个判断。"
+
+msgctxt "https://blackcatinformatics.ca/logic/clockObservedAt|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reusing an old reading for a new judgement; a stale reading makes an expired lease look live."
+msgstr "不要把旧读数重用于新的判断：过期的读数会使已过期的租约看起来仍然有效。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalCommitment|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a boolean approved flag, and avoid an approval bound to anything looser than the exact intent digest."
+msgstr "不要使用布尔型的已批准标志，也不要使用绑定得比精确意图摘要更宽松的批准。"
+
+msgctxt "https://blackcatinformatics.ca/logic/approvalIntentDigest|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid binding by reference: a reference can be repointed after approval, so the approved thing and the dispatched thing could differ."
+msgstr "不要按引用绑定：引用在批准之后可被重新指向，因而被批准之物与被分派之物可能不同。"
+
+msgctxt "https://blackcatinformatics.ca/logic/approvalEnactment|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid an approval that floats across enactments; authorization for one run is not authorization for another."
+msgstr "不要让批准在多个实施之间悬空：对某次运行的授权不是对另一次运行的授权。"
+
+msgctxt "https://blackcatinformatics.ca/logic/approvalOperator|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid an unattributed approval; nobody is accountable for it and it cannot be checked against authority."
+msgstr "不要使用没有归属的批准：无人对其负责，也无法对照权限进行检查。"
+
+msgctxt "https://blackcatinformatics.ca/logic/approvalPolicy|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it: when the policy changes, an approval with no policy cannot be re-examined."
+msgstr "不要省略它：当策略变化时，没有策略的批准无法被重新审查。"
+
+msgctxt "https://blackcatinformatics.ca/logic/approvalDecision|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring a grant from the presence of an approval record; a refusal is also a decision worth recording."
+msgstr "不要仅凭存在批准记录就推断为授予：拒绝同样是值得记录的决定。"
+
+msgctxt "https://blackcatinformatics.ca/logic/approvalValidityWindow|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid an open-ended approval; authorization granted once should not license a dispatch a year later."
+msgstr "不要使用没有期限的批准：曾经授予的授权不应许可一年之后的分派。"
+
+msgctxt "https://blackcatinformatics.ca/logic/AuthorizationProof|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid substituting a citation list for a proof term, and avoid accepting a proof whose conclusion was not recomputed."
+msgstr "不要用引用列表代替证明项，也不要接受其结论未经重新计算的证明。"
+
+msgctxt "https://blackcatinformatics.ca/logic/proofEstablishes|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reusing one proof across intents: each intent digests differently, and a shared proof would license an act nobody argued for."
+msgstr "不要在多个意图之间重用同一证明：每个意图的摘要各不相同，共享证明会许可无人论证过的行为。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ApprovalBindingFault|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid one undifferentiated refusal code for the four cases."
+msgstr "不要对四种情形使用单一、无区分的拒绝代码。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FaultDigestMismatch|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it when the digests agree and something else diverged: the other three binding faults name those cases precisely."
+msgstr "摘要一致而其他方面出现分歧时不要使用：其余三种绑定故障恰好指明了这些情形。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FaultDifferentEnactment|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it when the run matches but the intent was revised: that is a digest mismatch, and the two faults tell an operator to do quite different things."
+msgstr "不要用于运行匹配但意图已被修订的情形：那是摘要不一致，两种故障告诉操作员去做的事情截然不同。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FaultExpiredWindow|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for a commitment that was ended by a party: cancellation and release are decisions, and this fault records the absence of one."
+msgstr "不要用于被某一方终止的承诺：取消和解除是决定，而此故障记录的是没有决定。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FaultOperatorPolicyMismatch|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it to record a delegation: a delegated authority is a new commitment naming the delegate, not the old commitment exercised by someone else."
+msgstr "不要用它记录委托：被委托的权限是指明受托人的新承诺，而不是由他人行使的旧承诺。"
+
+msgctxt "https://blackcatinformatics.ca/logic/approvalBindingFault|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid one generic binding failure; an operator debugging a refused dispatch needs to know which of the four ways it failed."
+msgstr "不要使用笼统的绑定失败：调试被拒绝分派的操作员需要知道是四种方式中的哪一种失败。"
+
+msgctxt "https://blackcatinformatics.ca/logic/DeadlineConsumption|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid duplicating step or answer budgets here; those already have carriers."
+msgstr "不要在此重复步骤预算或回答预算：它们已有各自的载体。"
+
+msgctxt "https://blackcatinformatics.ca/logic/deadlineOfEnactment|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it to give an enactment its deadline: the deadline belongs to the plan or the contract, and this relates the consumption of it."
+msgstr "不要用它为实施指定截止期限：截止期限属于计划或契约，而此处关联的是对它的消耗。"
+
+msgctxt "https://blackcatinformatics.ca/logic/deadlineExhausted|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it as a soft warning flag: the value blocks dispatch, so setting it true on a run that should continue stops work rather than annotating it."
+msgstr "不要把它用作软警告标志：该值会阻止分派，因此在应继续的运行上将其设为真会停止工作，而不只是加注释。"
+
+msgctxt "https://blackcatinformatics.ca/logic/derivationIdentifier|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid putting it on an effect attempt or receipt: those record what the world reported, and a derivation identifier there claims the boundary was computed."
+msgstr "不要放在效果尝试或回执上：它们记录的是世界所报告的内容，在其上放置推导标识符会声称边界是被计算出来的。"
+
+msgctxt "https://blackcatinformatics.ca/logic/scopeExclusiveHolder|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid binding two holders to one scope, and avoid leaving it unbound on a contended scope: an unheld scope excludes nobody and the exclusivity law has nothing to compare a claimant against."
+msgstr "不要把两个持有者绑定到同一范围，也不要在有争用的范围上使其未绑定：没有持有者的范围不排除任何人，排他性定律也就没有可用来对照请求方的对象。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RevisionLens|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid replacing the laws with per-case revision rules, and avoid a lens whose legs are not both executable."
+msgstr "不要用逐案修订规则代替这些定律，也不要使用两个分支并非都可执行的透镜。"
+
+msgctxt "https://blackcatinformatics.ca/logic/lensGoverns|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid sharing one lens across unrelated plans: the laws are checked per plan, and a shared lens would report one plan's result for another."
+msgstr "不要在互不相关的计划之间共享同一透镜：定律是逐计划检查的，共享的透镜会把一个计划的结果报告为另一个计划的结果。"
+
+msgctxt "https://blackcatinformatics.ca/logic/lensPutGetHolds|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reading a false value as a bug in the observation: it says the revision failed to take, which is a defect in the revision rather than in what was seen."
+msgstr "不要把假值读作观测中的缺陷：它表明修订未能生效，这是修订的缺陷，而不是所观察内容的缺陷。"
+
+msgctxt "https://blackcatinformatics.ca/logic/lensGetPutHolds|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it true without checking a no-op revision: the law is exactly about the case nobody tests, and an untested true is a claim about the machinery rather than a report on it."
+msgstr "不要在没有检查空操作修订的情况下断言为真：该定律所针对的正是无人测试的情形，未经测试的“真”是对机制的宣称而不是对机制的报告。"
+
+msgctxt "https://blackcatinformatics.ca/logic/recoveryWitness|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating a stored digest as one: a digest supports refusal but not recovery, and a checkpoint carrying only a digest cannot restore, only reject."
+msgstr "不要把存储的摘要当作见证：摘要支持拒绝但不支持恢复，只携带摘要的检查点只能拒绝，无法恢复。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ActionableFrontier|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid claiming closure without a saturation witness, and avoid hand-maintaining a frontier as data."
+msgstr "不要在没有饱和见证的情况下声称闭合，也不要手工把前沿作为数据来维护。"
+
+msgctxt "https://blackcatinformatics.ca/logic/frontierOfEnactment|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a frontier spanning enactments; what is actionable is relative to one run's state."
+msgstr "不要使用跨多个实施的前沿：什么可执行是相对于单次运行的状态而言的。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SaturationWitness|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a witness carrying neither settled predicates nor a budget: a citation with no content reads as certification and is strictly worse than no witness at all. Avoid typing one as a logic:FrontierEntry."
+msgstr "不要使用既不携带已确定谓词也不携带预算的见证：没有内容的引用读起来像认证，严格来说比没有见证更糟。不要把见证类型化为 logic:FrontierEntry。"
+
+msgctxt "https://blackcatinformatics.ca/logic/settledPredicate|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid naming a predicate the run never reached, and avoid leaving the witness empty; an unnamed predicate is an uncertified one, and no named predicate is no certification."
+msgstr "不要指明运行从未到达的谓词，也不要让见证为空：未命名的谓词即未认证，没有任何已命名的谓词就是没有任何认证。"
+
+msgctxt "https://blackcatinformatics.ca/logic/frontierSaturationWitness|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid claiming closure without one: an unwitnessed claim is exactly how a roster truncated by a budget cut passes for exhaustive, after which the system confidently omits the action it should have taken."
+msgstr "不要在没有它的情况下声称闭合：没有见证的断言恰是被预算截断的名单冒充穷尽的方式，此后系统会自信地遗漏本应采取的行动。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierEntry|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid an entry carrying a label with no axis tuple behind it."
+msgstr "不要使用带有标签却没有轴元组支撑的条目。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasFrontierEntry|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid hand-authoring entries onto a frontier: the frontier is derived, and a hand-added entry claims an action the derivation did not license."
+msgstr "不要手工往前沿上撰写条目：前沿是推导出来的，手工添加的条目声称了推导并未许可的行动。"
+
+msgctxt "https://blackcatinformatics.ca/logic/entryAction|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid an entry with no action; there is nothing for an operator to do or decline."
+msgstr "不要使用没有动作的条目：操作员既没有可做也没有可拒绝的事。"
+
+msgctxt "https://blackcatinformatics.ca/logic/entryAxisWitness|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid recording only one axis: the label is a function of the whole tuple, and a partial witness cannot explain it."
+msgstr "不要只记录一个轴：标签是整个元组的函数，部分见证无法解释它。"
+
+msgctxt "https://blackcatinformatics.ca/logic/entryAwaits|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a waiting entry with nothing awaited: an unattributed wait is indistinguishable from a stall, and it cannot be told from a capability block either."
+msgstr "不要使用没有所等待内容的等待条目：没有归属的等待与停滞无从区分，也无法与能力阻塞区分。"
+
+msgctxt "https://blackcatinformatics.ca/logic/entryExcludes|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid expressing exclusivity as a per-action flag; a flag cannot name the other candidate, so an operator cannot see what taking this one costs."
+msgstr "不要用逐动作标志来表达排他性：标志无法指明另一个候选，操作员也就看不出选择此项要付出什么代价。"
+
+msgctxt "https://blackcatinformatics.ca/logic/entryLabel|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it by hand: the label is a total function of the axis tuple, and a hand-written one that disagrees with the derivation is a silent lie about what the system concluded."
+msgstr "不要手工断言：标签是轴元组的全函数，与推导不一致的手写标签是对系统所得结论的无声谎言。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierLabel|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid assigning a label directly, and avoid adding one without extending the derivation that produces it."
+msgstr "不要直接指派标签，也不要在不扩展产生它的推导的情况下添加标签。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierReadyAuthorized|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it by hand on an entry: it is the label that licenses unattended external effects, so a hand-written one claims a clearance no derivation gave."
+msgstr "不要在条目上手工断言：这是许可无人值守外部效果的标签，手写的标签宣称了任何推导都未给出的许可。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierReadyApprovalRequired|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it when a precondition is also unmet: showing an approval prompt for a step that could not run even once approved wastes the approver's decision."
+msgstr "当前置条件同样未满足时不要使用：为即使获批也无法运行的步骤展示批准提示，会浪费批准者的决定。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierBlockedPrecondition|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for a step waiting on an external signal that no local action can produce: that is waiting, and it is resumed rather than remedied."
+msgstr "不要用于等待任何本地行动都无法产生的外部信号的步骤：那是等待，应当恢复而非补救。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierBlockedCapabilityOrResource|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it when the capability exists but a precondition is false: that block is cleared by acting on the world, and mislabelling it sends the operator hunting for a permission they already have."
+msgstr "不要用于能力存在但某前置条件为假的情形：该阻塞通过对世界采取行动来解除，错误标注会让操作员去寻找他早已拥有的许可。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierWaitingOnEventTimeOrInput|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for a precondition another step in the same enactment will establish: that dependency is internal and should be visible as sequencing."
+msgstr "不要用于同一实施中另一步骤将建立的前置条件：该依赖是内部的，应当表现为顺序安排。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierMutuallyExclusive|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for a step blocked by a precondition that another step happens to establish: that is ordinary sequencing, not exclusion."
+msgstr "不要用于被恰好由另一步骤建立的前置条件所阻塞的步骤：那是普通的顺序安排，而不是互斥。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierReconciliationRequired|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it once a verdict has arrived, including a verdict of still unknown: that verdict changes what is licensed next and should not be hidden behind an unchanged label."
+msgstr "一旦裁定到达就不要使用，包括“仍未知”的裁定：该裁定会改变接下来被许可的事项，不应隐藏在不变的标签之后。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierCompensationEligible|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it when the enactment cannot reach a consistent terminal state without compensating: that is the required label, and eligible understates the obligation."
+msgstr "当实施不经补偿就无法达到一致的终止状态时不要使用：该情形应使用“必需”标签，而“可选”会低估这一义务。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierCompensationRequired|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it when the forward effect's commitment is still undetermined: reconciliation comes first, because compensating an effect that may never have happened can create it."
+msgstr "当正向效果的提交状态仍未确定时不要使用：应先对账，因为补偿一个可能从未发生的效果可能反而造成它。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierCompleted|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it to signal that the goal is met: goal evaluation is a separate judgment, and a maintenance goal stays open across completed occurrences."
+msgstr "不要用它表示目标已达成：目标评估是另一项判断，而维持型目标在已完成的多次发生之间仍保持开放。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierSkippedWithTypedReason|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it with a free-text justification only: the label claims a typed reason, and prose in its place makes the skip unqueryable while looking accounted for."
+msgstr "不要只配以自由文本理由来使用：该标签声称有类型化的原因，用散文代替会使跳过无法被查询，却看似已有交代。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierCancelled|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it when an effect was still in flight at the moment of cancellation: that case has its own label precisely because a plain cancelled reading hides the outstanding obligation."
+msgstr "不要用于取消时仍有效果在途的情形：该情形有自己的标签，正因为单纯的“已取消”读法会掩盖悬而未决的义务。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierTerminallyFailed|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for an effect whose commitment is undetermined: that is a knowledge gap, and it is closed by reconciliation rather than by declaring failure."
+msgstr "不要用于提交状态未定的效果：那是知识缺口，应通过对账而非宣告失败来弥补。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierCompensationFailedForwardCommitted|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it while another compensation attempt is genuinely licensed: the label asserts that automatic recovery is exhausted, which a live retry path would contradict."
+msgstr "只要另一次补偿尝试确实被许可就不要使用：该标签断言自动恢复已耗尽，而有效的重试路径会与此矛盾。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierReconciliationImpossible|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it while any probe remains available, even an expensive one: foreclosing reconciliation early discards the only knowledge-increasing move."
+msgstr "只要仍有探测可用（即使代价高昂）就不要使用：过早排除对账会丢弃唯一能增加知识的举措。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FrontierCancelledWithInFlightEffects|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it once every outstanding effect has been reconciled or abandoned: at that point the cancellation is quiet and the plain label is the honest one."
+msgstr "一旦每个未决效果都已对账或放弃就不要使用：此时取消已无声息，普通标签才是如实的。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SkipReason|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid free-text skip reasons and avoid skipping without one."
+msgstr "不要使用自由文本的跳过原因，也不要在没有原因的情况下跳过。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SkipNotApplicable|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it when an operator simply chose not to act: that decision has an attributed reason of its own, and this value would erase the decider."
+msgstr "不要用于操作员仅仅选择不行动的情形：该决定有其自身带归属的原因，而此取值会抹去决定者。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SkipAlreadySatisfied|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it when the applicability condition never held: the action was not called for at all, and recording it as already done misdescribes the occurrence."
+msgstr "不要用于适用条件从未成立的情形：该行动根本不被需要，把它记录为已完成会错误描述该发生。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SkipPolicyExcluded|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it when policy merely demands an authorization: that is a live approval requirement, not an exclusion."
+msgstr "不要用于策略仅仅要求授权的情形：那是有效的批准要求，而不是排除。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SkipOperatorDeclined|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it where governing policy removed the option: the operator had no choice to exercise, and attributing the omission to them is unfair as well as inaccurate."
+msgstr "不要用于现行策略已取消该选项的情形：操作员没有可行使的选择，把遗漏归咎于他既不公平也不准确。"
+
+msgctxt "https://blackcatinformatics.ca/logic/skipReason|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it on an entry that was blocked rather than skipped: a block is an obstruction the frontier may clear, and a skip is a decision not to act."
+msgstr "不要用于被阻塞而非被跳过的条目：阻塞是前沿可以清除的障碍，而跳过是不行动的决定。"
+
+msgctxt "https://blackcatinformatics.ca/logic/frontierVantage|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid presenting a policy-relative classification as absolute; two policies can disagree about whether an action requires approval."
+msgstr "不要把相对于策略的分类呈现为绝对的：两个策略可能对某一行动是否需要批准有分歧。"
+
+msgctxt "https://blackcatinformatics.ca/logic/OperationOutcome|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid collapsing cancellation, invalidity and engine failure into a single incomplete result."
+msgstr "不要把取消、无效和引擎失败合并为单一的不完整结果。"
+
+msgctxt "https://blackcatinformatics.ca/logic/OutcomeApplied|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for a sound but partial run: incomplete exists so a consumer can tell a closed-world reading from an open one."
+msgstr "不要用于健全但不完整的运行：“不完整”的存在是为了让消费者区分封闭世界读法与开放世界读法。"
+
+msgctxt "https://blackcatinformatics.ca/logic/OutcomeRequiresFullRebuild|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it as a catch-all for an incremental step that merely failed: the outcome asserts that the incremental algebra does not cover the change, which is a claim about the change and not about the run."
+msgstr "不要把它用作仅仅失败的增量步骤的通用桶：该结果断言增量代数不覆盖该变更，这是关于变更而非关于运行的断言。"
+
+msgctxt "https://blackcatinformatics.ca/logic/OutcomeUnsupportedFragment|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for an input inside the fragment that merely ran long: raising a budget can fix that, and this outcome tells the caller not to bother trying."
+msgstr "不要用于片段之内仅仅运行过久的输入：提高预算即可解决，而此结果会告诉调用方不必尝试。"
+
+msgctxt "https://blackcatinformatics.ca/logic/OutcomeIncomplete|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it without naming the cause: the four causes differ in what would fix them, and an unattributed incompleteness cannot be remedied."
+msgstr "不要在不指明原因的情况下使用：四种原因的修复办法各不相同，没有归属的不完整无法得到补救。"
+
+msgctxt "https://blackcatinformatics.ca/logic/OutcomeInvalid|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it when work began and then stopped: that leaves a sound partial result, and invalid would discard evidence that exists."
+msgstr "不要用于工作已开始然后停止的情形：这会留下健全的部分结果，而“无效”会丢弃现存的证据。"
+
+msgctxt "https://blackcatinformatics.ca/logic/OutcomeEngineFailure|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for a malformed request: invalid names an input defect, and reporting it as an engine failure invites an endless retry of something that can never succeed."
+msgstr "不要用于格式错误的请求：“无效”指明的是输入缺陷，把它报告为引擎失败会诱使人们无休止地重试永远不会成功的事情。"
+
+msgctxt "https://blackcatinformatics.ca/logic/operationOutcome|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid leaving it absent and inferring the outcome from the presence of results: an empty result set is ambiguous between applied-with-no-answers and never attempted."
+msgstr "不要让其缺失并从结果的存在来推断结局：空结果集在“已应用但无答案”与“从未尝试”之间含糊不清。"
+
+msgctxt "https://blackcatinformatics.ca/logic/IncompleteCause|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid an untyped incomplete result."
+msgstr "不要使用没有类型的不完整结果。"
+
+msgctxt "https://blackcatinformatics.ca/logic/IncompleteStepBudget|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for an input outside the certified fragment: no budget would have sufficed there, and the honest outcome is unsupported fragment."
+msgstr "不要用于超出已认证片段的输入：那里任何预算都不够，如实的结果是“不支持的片段”。"
+
+msgctxt "https://blackcatinformatics.ca/logic/IncompleteCancellation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for a deadline the caller set: an elapsed deadline is a limit the caller chose, and reporting it as cancellation hides the budget that was actually binding."
+msgstr "不要用于调用方设定的截止期限：已过的期限是调用方选择的限制，把它报告为取消会掩盖真正起约束作用的预算。"
+
+msgctxt "https://blackcatinformatics.ca/logic/IncompleteDeadline|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it where the declared step budget was the binding limit: only the step budget gives a machine-independent account of what was affordable."
+msgstr "不要用于声明的步数预算才是起约束作用的限制的情形：只有步数预算才能给出与机器无关的、关于能负担多少的说明。"
+
+msgctxt "https://blackcatinformatics.ca/logic/IncompletePageBudget|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it when the derivation stopped early: that is a step budget or a deadline, and confusing the two hides whether more reasoning remains to be done."
+msgstr "不要用于推导提前停止的情形：那是步数预算或截止期限，混淆二者会掩盖是否还有推理有待完成。"
+
+msgctxt "https://blackcatinformatics.ca/logic/incompleteCause|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it on a record that is invalid or unsupported: those carry their own typed vocabularies, and reusing this one would blur what is remediable."
+msgstr "不要用于无效或不受支持的记录：它们带有自己的类型化词汇，重用此词汇会模糊哪些是可补救的。"
+
+msgctxt "https://blackcatinformatics.ca/logic/IntegrityFault|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reporting an identity mismatch for input that failed the content-integrity check."
+msgstr "不要对未通过内容完整性检查的输入报告身份不一致。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FaultContentIntegrity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for a state that read back intact but replayed differently: that is re-materialization, and the distinction is what tells storage failure from engine drift."
+msgstr "不要用于读回完好但重放结果不同的状态：那是重新物化，这一区别正是区分存储故障与引擎漂移之处。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FaultRematerialization|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it when the digest itself failed: that is content integrity, and the ordering of the gates exists so the two are never confused."
+msgstr "不要用于摘要本身校验失败的情形：那是内容完整性，门禁的顺序正是为了使二者永不混淆。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FaultIdentityMismatch|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it when only the data generation moved: that has its own fault precisely because it is the one a caller may re-authorize."
+msgstr "不要用于仅数据代发生变化的情形：它有自己的故障，正因为那是调用方唯一可以重新授权的。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FaultDataGeneration|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it when an identity axis other than the data generation moved: those are identity mismatches, and merging them would lose which axis actually drifted."
+msgstr "不要用于数据代以外的身份轴发生变化的情形：那些是身份不一致，合并它们会丢失究竟是哪个轴发生了漂移。"
+
+msgctxt "https://blackcatinformatics.ca/logic/integrityFault|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid recording a second fault for the same record: the gate ordering means only the first is a sound observation."
+msgstr "不要为同一记录记录第二个故障：由于门禁的顺序，只有第一个才是健全的观测。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RebuildReason|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid an unexplained rebuild."
+msgstr "不要留下没有解释的重建。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RebuildRuleSetChanged|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it when the fragment itself changed: that is a change of entitlement rather than of content, and the two are worth telling apart in a rebuild audit."
+msgstr "不要用于片段本身发生变化的情形：那是资格而非内容的变化，二者在重建审计中值得区分。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RebuildNonIncrementalRetraction|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it to describe a rejected retraction: the retraction is accepted here, and only the way of applying it changes."
+msgstr "不要用它描述被拒绝的撤回：撤回在此被接受，改变的只是应用它的方式。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RebuildFragmentChanged|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it when only the rules inside an unchanged fragment were edited: that has its own reason, and the two carry different implications for what may be reused."
+msgstr "不要用于仅修改了未变片段内部规则的情形：那有自己的原因，二者对哪些内容可以复用有不同的含义。"
+
+msgctxt "https://blackcatinformatics.ca/logic/rebuildReason|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it on an operation that failed: a rebuild is a recoverable outcome, and reporting a failure this way suggests a remedy that does not apply."
+msgstr "不要用于失败的操作：重建是可恢复的结局，以此方式报告失败会暗示一个并不适用的补救办法。"
+
+msgctxt "https://blackcatinformatics.ca/logic/UnsupportedFragmentCondition|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid an opaque unsupported refusal."
+msgstr "不要使用不透明的“不支持”拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/logic/UnsupportedConstruct|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for an input with no termination certificate: rephrasing will not help there, and the honest condition is the non-terminating one."
+msgstr "不要用于没有终止证书的输入：改写在那里无济于事，如实的条件是不终止。"
+
+msgctxt "https://blackcatinformatics.ca/logic/UnsupportedNonTerminating|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for an admitted pattern that was merely slow: an exhaustion is remediable and this is not, and the two must not be confused in an operator report."
+msgstr "不要用于已被准入但仅仅较慢的模式：耗尽是可补救的而此情形不可，二者在操作员报告中不得混淆。"
+
+msgctxt "https://blackcatinformatics.ca/logic/UnsupportedMethodSet|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it when the methods are admitted and the search merely ran out of budget: that is an exhaustion, and it is remediable."
+msgstr "不要用于方法已被准入而搜索仅仅耗尽预算的情形：那是耗尽，是可补救的。"
+
+msgctxt "https://blackcatinformatics.ca/logic/unsupportedCondition|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for an admitted input that merely exhausted its budget: that is an incompleteness, and it is remediable where this is not."
+msgstr "不要用于已被准入、仅仅耗尽预算的输入：那是不完整，是可补救的，而此情形不可。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ContextAssembly|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid recording inclusions without exclusions, and avoid conflating the assembly with the decision."
+msgstr "不要只记录纳入而不记录排除，也不要把装配与决策混为一谈。"
+
+msgctxt "https://blackcatinformatics.ca/logic/assemblyForEnactment|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid an assembly with no enactment: without it, there is no answer to 'what was in front of the decider'."
+msgstr "不要创建没有实施的装配：没有它，就无法回答“决策者面前有什么”。"
+
+msgctxt "https://blackcatinformatics.ca/logic/assemblyIncluded|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid listing what was available rather than what was shown; availability is not visibility."
+msgstr "不要列出可用的内容而非已展示的内容：可用不等于可见。"
+
+msgctxt "https://blackcatinformatics.ca/logic/assemblyExcluded|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid recording only inclusions: 'I would have objected had I seen X' is checkable only if the record says whether X was shown."
+msgstr "不要只记录纳入：“如果我看到 X 我会反对”只有在记录说明 X 是否被展示时才可检验。"
+
+msgctxt "https://blackcatinformatics.ca/logic/assemblyExclusionReason|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid an unexplained exclusion; it is indistinguishable from an oversight."
+msgstr "不要留下没有解释的排除：它与疏忽无从区分。"
+
+msgctxt "https://blackcatinformatics.ca/logic/assemblyGuidanceVersion|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid leaving it unbound; a decision made under revision 2 must not later be judged by revision 3."
+msgstr "不要使其未绑定：在第 2 版修订下作出的决策，之后不得依第 3 版修订来评判。"
+
+msgctxt "https://blackcatinformatics.ca/logic/CheckpointRestore|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for a repeat or a revision (both mint new records rather than recovering an existing run), and avoid restoring without recording the act: an unrecorded restore is exactly the one whose identity nobody checked."
+msgstr "不要用于重复或修订（二者都会创建新记录，而不是恢复已有的运行），也不要在不记录该行为的情况下恢复：未记录的恢复恰恰是无人核对过身份的那一个。"
+
+msgctxt "https://blackcatinformatics.ca/logic/restoresCheckpoint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a restore naming a logic:StepCheckpoint as the resume point for a whole enactment; a step checkpoint is never a valid restore point for the run."
+msgstr "不要把 logic:StepCheckpoint 指明为整个实施的恢复点：步骤检查点永远不是运行的有效恢复点。"
+
+msgctxt "https://blackcatinformatics.ca/logic/restoreDescriptorHash|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid copying the checkpoint's hash into it: a value read from the thing being compared cannot disagree with it, and the gate silently becomes a no-op."
+msgstr "不要把检查点的哈希复制到其中：从被比较对象读出的值不可能与其不一致，门禁会悄然变成空操作。"
+
+msgctxt "https://blackcatinformatics.ca/logic/restoreOfEnactment|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid pointing it at a fresh enactment: that is a repeat, and repeat mints its own journal rather than inheriting one."
+msgstr "不要指向全新的实施：那是重复，而重复会创建自己的日志而不是继承。"
+
+msgctxt "https://blackcatinformatics.ca/logic/enactedPrescriptionDigest|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid recomputing it from the version at read time: a value derived from the thing under test cannot testify against it, and the check silently becomes a tautology."
+msgstr "不要在读取时根据版本重新计算它：由被测对象派生出的值无法对其作证，检查会悄然变成同义反复。"
+
+msgctxt "https://blackcatinformatics.ca/logic/journalPredecessor|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid binding one on the genesis entry (it succeeds nothing), and avoid pointing two entries at one predecessor — that is the fork the chain exists to make impossible."
+msgstr "不要在创世条目上绑定前驱（它不接续任何内容），也不要让两个条目指向同一前驱——那正是链所要杜绝的分叉。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RetryDispatch|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the first dispatch of an intent, avoid for a reconciliation probe (that reads rather than acts), and above all avoid re-sending without minting one: an unrecorded retry is a blind retry by construction."
+msgstr "不要用于意图的首次分派，也不要用于对账探测（它是读取而非行动），尤其不要在不创建它的情况下重新发送：未记录的重试在构造上就是盲目重试。"
+
+msgctxt "https://blackcatinformatics.ca/logic/retryOfAttempt|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid naming the intent instead; the provider correlates on what was actually sent, and so must the licence."
+msgstr "不要改为指明意图：提供方依据实际发送的内容进行关联，许可也必须如此。"
+
+msgctxt "https://blackcatinformatics.ca/logic/retryLicence|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a licence that names no attempt (it covers nothing), and avoid an operator's judgement in this position — a decision to retry is not a demonstration that retrying is safe."
+msgstr "不要使用未指明任何尝试的许可（它什么也不覆盖），也不要在此位置使用操作员的判断——决定重试并不等于证明重试是安全的。"
+
+msgctxt "https://blackcatinformatics.ca/logic/licenceCoversAttempt|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid extending it past the licence's own bounds — an idempotency contract whose retention window has elapsed covers nothing, and a retry after that is a second effect, not a repeat of the first."
+msgstr "不要将其扩展到许可自身的界限之外——保留窗口已过的幂等契约什么也不覆盖，此后的重试是第二次效果，而不是第一次的重复。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FunctionTerm|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use a function term for a nullary constant; a 0-ary function symbol is an individual and is carried by logic:termIri, so an empty-argument function term would give one constant two spellings."
+msgstr "不要对零元常量使用函数项：0 元函数符号是个体，由 logic:termIri 承载，因此空参数的函数项会使同一常量有两种写法。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ReasoningProgram|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not author a separate forward-only or backward-only program class; author one logic:ReasoningProgram and select the strategy on logic:evaluationMode, since the clause set itself is strategy-neutral."
+msgstr "不要另行撰写仅前向或仅后向的程序类；应撰写单一的 logic:ReasoningProgram，并在 logic:evaluationMode 上选择策略，因为子句集本身对策略是中立的。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ConstraintSugar|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use a sugar class when the integrity condition needs a formula shape the selected closed pattern cannot preserve."
+msgstr "当完整性条件需要所选封闭模式无法保持的公式形态时，不要使用语法糖类。"
+
+msgctxt "https://blackcatinformatics.ca/logic/GuardedImplicationConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use guarded implication for an unconditional required property or for a trigger whose value needs an open-ended expression."
+msgstr "不要把受保护蕴涵用于无条件的必需属性，也不要用于其值需要开放式表达式的触发器。"
+
+msgctxt "https://blackcatinformatics.ca/logic/DisjunctiveRequirednessConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use disjunctive requiredness when the alternatives are mutually exclusive; use a choice-group cardinality constraint instead."
+msgstr "当各选项互斥时不要使用析取必需性；应改用选择组基数约束。"
+
+msgctxt "https://blackcatinformatics.ca/logic/PathValueTypeConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use a path-value type constraint to require that the path exist; it constrains every present value but does not add minimum cardinality."
+msgstr "不要用路径值类型约束来要求路径存在：它约束每个现有的值，但不增加最小基数。"
+
+msgctxt "https://blackcatinformatics.ca/logic/CrossNodeConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use a cross-node constraint for independent cardinalities; it compares the presence or values of two named roles on the same focus."
+msgstr "不要把跨节点约束用于相互独立的基数：它比较同一焦点上两个具名角色的存在性或取值。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ForbiddenPatternConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use a forbidden pattern to express an open-world negation claim; this is a closed validation prohibition over observed data."
+msgstr "不要用禁止模式表达开放世界的否定主张：它是针对已观测数据的封闭世界验证禁令。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ValueRangeConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use a value-range constraint for an exclusive endpoint, a string-length or pattern facet, or a comparison between two properties of one focus; those need the string-pattern or comparison forms."
+msgstr "不要把值域约束用于开区间端点、字符串长度或模式分面，也不要用于同一焦点上两个属性之间的比较；这些需要字符串模式或比较形式。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StringPatternConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it for a numeric bound (use logic:ValueRangeConstraint) or a fixed forbidden value (use logic:ForbiddenPatternConstraint); this is a regex/prefix test over every present value."
+msgstr "不要用于数值界限（应使用 logic:ValueRangeConstraint）或固定的禁止值（应使用 logic:ForbiddenPatternConstraint）；这是对每个现有值的正则表达式或前缀测试。"
+
+msgctxt "https://blackcatinformatics.ca/logic/UniqueLangConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it to cap total values (that is a cardinality restriction) or to constrain a non-language-tagged predicate; uniqueLang only bites language-tagged literals."
+msgstr "不要用它限制取值总数（那是基数限制），也不要用于不带语言标签的谓词；uniqueLang 仅对带语言标签的字面量起作用。"
+
+msgctxt "https://blackcatinformatics.ca/logic/AggregateConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use an aggregate constraint for a per-value condition that needs no grouping; use the narrower path-value or forbidden-pattern sugar."
+msgstr "不要把聚合约束用于不需要分组的逐值条件；应使用更窄的路径值或禁止模式语法糖。"
+
+msgctxt "https://blackcatinformatics.ca/logic/JoinAggregateConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use a join-aggregate constraint for a single-predicate focus aggregate (use logic:AggregateConstraint) or for a per-value condition that needs no join; and do not use it to derive triples (a reduce head belongs on a logic:Rule)."
+msgstr "不要把连接聚合约束用于单谓词焦点聚合（应使用 logic:AggregateConstraint），也不要用于不需要连接的逐值条件；也不要用它推导三元组（归约头属于 logic:Rule）。"
+
+msgctxt "https://blackcatinformatics.ca/logic/JoinLeg|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use a JoinLeg outside a logic:joinPath list, and do not confuse it with the incidence record it describes: a leg names role/value PREDICATES, not endpoints or signs."
+msgstr "不要在 logic:joinPath 列表之外使用 JoinLeg，也不要把它与其所描述的关联记录混淆：一跳指明的是角色或值的谓词，而不是端点或符号。"
+
+msgctxt "https://blackcatinformatics.ca/logic/AggregateBalanceConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it for a single aggregate compared to a constant (that is logic:AggregateConstraint) or when there is no debit/credit partition and per-currency grouping."
+msgstr "不要用于与常量比较的单个聚合（那是 logic:AggregateConstraint），也不要用于没有借贷分区及按币种分组的情形。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termIn|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use as an RDF container-membership or mereological relation."
+msgstr "不要把它用作 RDF 容器成员关系或部分整体关系。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termRegex|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not claim exact preservation across SPARQL and SHACL regex dialects without a dialect proof."
+msgstr "不要在没有方言证明的情况下，声称 SPARQL 与 SHACL 正则方言之间精确保持。"
+
+msgctxt "https://blackcatinformatics.ca/logic/directType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use when ordinary entailment-aware class targeting is intended."
+msgstr "不要用于意在使用感知蕴涵的普通类目标定位的情形。"
+
+msgctxt "https://blackcatinformatics.ca/logic/sparqlTarget|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not embed the violation test itself in this guard."
+msgstr "不要把违规测试本身嵌入此守卫。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FormulaConstructorConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use this constraint to limit how many operands a selected constructor carries; arity is a separate typed-IR invariant."
+msgstr "不要用此约束限制所选构造子所携带的操作数个数；元数是类型化 IR 的另一项不变式。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ImplicationConsequentConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not read the required edge as logical modus ponens; it only completes the serialized constructor."
+msgstr "不要把所要求的边读作逻辑上的假言推理；它只是补全序列化的构造子。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ImplicationAntecedentConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use the constraint to infer that a consequent semantically entails its antecedent."
+msgstr "不要用此约束推断后件在语义上蕴涵其前件。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ModalNecessityAccessibilityConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not read the required edge as evaluating the modal; it only completes the typed-modal constructor."
+msgstr "不要把所要求的边读作对模态的求值；它只是补全有类型的模态构造子。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ModalPossibilityAccessibilityConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not read the required edge as evaluating the modal; it only completes the typed-modal constructor."
+msgstr "不要把所要求的边读作对模态的求值；它只是补全有类型的模态构造子。"
+
+msgctxt "https://blackcatinformatics.ca/logic/TermCarrierValueConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not collapse IRI, variable, literal, sequence-marker, and application values into a shared field; their kinds affect formula meaning."
+msgstr "不要把 IRI、变量、字面量、序列标记和应用的取值合并到共享字段中；它们的种类会影响公式的含义。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FunctionSymbolConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not infer a function symbol from an argument; a symbol-less function term is malformed, not defaulted."
+msgstr "不要从参数推断函数符号：没有符号的函数项是格式错误的，而不是取默认值。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FunctionTermArityConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use a function term to wrap a constant; carry the constant IRI directly on logic:termIri instead."
+msgstr "不要用函数项包装常量；应直接在 logic:termIri 上携带常量 IRI。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ReasoningProgramClauseConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use this constraint to check clause well-formedness; each clause's own logic:Formula constructor-selection constraints apply independently."
+msgstr "不要用此约束检查子句的良构性；每个子句自身 logic:Formula 的构造子选择约束独立适用。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ReasoningProgramQueryConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not infer a default goal from the clause set; a query-less program is malformed, not defaulted to some implicit answer atom."
+msgstr "不要从子句集推断默认目标：没有查询的程序是格式错误的，而不是默认为某个隐式答案原子。"
+
+msgctxt "https://blackcatinformatics.ca/logic/TermCarrierIndexConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not infer an omitted index from RDF statement order, which has no semantic ordering."
+msgstr "不要从 RDF 语句顺序推断被省略的索引，该顺序没有语义上的次序。"
+
+msgctxt "https://blackcatinformatics.ca/logic/LiteralDatatypeConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not attach logic:termLiteralDatatype to an IRI, variable, or sequence-marker carrier."
+msgstr "不要把 logic:termLiteralDatatype 附加到 IRI、变量或序列标记载体上。"
+
+msgctxt "https://blackcatinformatics.ca/logic/DischargeCondition|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not claim a discharge condition merely because a search timed out or found no witness."
+msgstr "不要仅仅因为搜索超时或没有找到见证就声称解除条件成立。"
+
+msgctxt "https://blackcatinformatics.ca/logic/DischargeVerdict|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use logic:ObligationDischarged as a synonym for 'not observed yet'."
+msgstr "不要把 logic:ObligationDischarged 用作“尚未观察到”的同义词。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Formula|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not encode a trivially Horn binary fact as a top-level formula; place it in the axiom or rule collection."
+msgstr "不要把平凡的 Horn 二元事实编码为顶层公式；应将其放入公理或规则集合。"
+
+msgctxt "https://blackcatinformatics.ca/logic/FormulaShape|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not treat a formula-shape tag as an evaluation profile or as the formula's truth value."
+msgstr "不要把公式形状标签当作求值画像，也不要当作公式的真值。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Lens|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not call an unpaired one-way transform a lens or infer put by naively reversing get."
+msgstr "不要把未配对的单向变换称为透镜，也不要通过简单反转 get 来推断 put。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Module|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use a module IRI as a world, standpoint, provenance agent, or source document."
+msgstr "不要把模块 IRI 用作世界、立场、来源行为人或源文档。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ModuleContextAxis|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not replace the world or standpoint axis with the module axis; the dimensions coexist."
+msgstr "不要用模块轴取代世界轴或立场轴；这些维度并存。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ProjectionTarget|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use a projection target to select semantics or suppress unsupported canonical content."
+msgstr "不要用投影目标来选择语义或压制不受支持的规范内容。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RelationalCore|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not force disjunctive or genuinely variadic formula structure into the relational core."
+msgstr "不要把析取或真正可变长的公式结构强行塞进关系核心。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Rule|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not encode disjunction, strong negation, or an unstratified negative cycle as a Horn rule."
+msgstr "不要把析取、强否定或未分层的负循环编码为 Horn 规则。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SequenceMarker|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not substitute a sequence marker for an ordinary variable that binds exactly one term."
+msgstr "不要用序列标记代替恰好绑定一个项的普通变量。"
+
+msgctxt "https://blackcatinformatics.ca/logic/TermCarrier|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not place two value kinds on one carrier or infer its position from Turtle serialization order."
+msgstr "不要在同一载体上放置两种值类别，也不要从 Turtle 序列化顺序推断其位置。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Type|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use logic:Type as OWL punning or assume every OWL class participates in the deep-instantiation tower."
+msgstr "不要把 logic:Type 用作 OWL 双关，也不要假定每个 OWL 类都参与深度实例化塔。"
+
+msgctxt "https://blackcatinformatics.ca/logic/and|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use logic:and for serial program composition or with fewer than two operands."
+msgstr "不要把 logic:and 用于程序的串行组合，也不要用于少于两个操作数的情形。"
+
+msgctxt "https://blackcatinformatics.ca/logic/antecedent|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use logic:antecedent without a paired logic:consequent or as an unordered biconditional operand."
+msgstr "不要在没有配对的 logic:consequent 时使用 logic:antecedent，也不要把它用作无序的双条件操作数。"
+
+msgctxt "https://blackcatinformatics.ca/logic/argument|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not link a raw term value directly or rely on RDF edge order to recover argument order."
+msgstr "不要直接链接原始项值，也不要依赖 RDF 边的顺序来恢复参数顺序。"
+
+msgctxt "https://blackcatinformatics.ca/logic/consequent|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use logic:consequent without a paired logic:antecedent or treat it as a derived rule head."
+msgstr "不要在没有配对的 logic:antecedent 时使用 logic:consequent，也不要把它当作派生的规则头。"
+
+msgctxt "https://blackcatinformatics.ca/logic/exists|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not put a Skolem witness on the formula node or omit the indexed bound-variable block."
+msgstr "不要把斯科伦见证放在公式节点上，也不要省略带索引的约束变量块。"
+
+msgctxt "https://blackcatinformatics.ca/logic/forall|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use an empty binder or read universal quantification as iteration over serialized RDF nodes."
+msgstr "不要使用空的绑定子，也不要把全称量化读作对序列化 RDF 节点的迭代。"
+
+msgctxt "https://blackcatinformatics.ca/logic/iff|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use logic:iff with other than two operands or when only one implication direction is justified."
+msgstr "不要在操作数个数不是两个时使用 logic:iff，也不要在仅有一个蕴涵方向成立时使用。"
+
+msgctxt "https://blackcatinformatics.ca/logic/imports|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use logic:imports for file inclusion, provenance, or cross-world accessibility."
+msgstr "不要把 logic:imports 用于文件包含、来源或跨世界可达性。"
+
+msgctxt "https://blackcatinformatics.ca/logic/inModule|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not attach logic:inModule as a substitute for source provenance or epistemic perspective."
+msgstr "不要附加 logic:inModule 来代替来源出处或认知视角。"
+
+msgctxt "https://blackcatinformatics.ca/logic/instanceOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not replace ordinary rdf:type indiscriminately or assume distinct names denote distinct instances."
+msgstr "不要不加区分地取代普通的 rdf:type，也不要假定不同的名称指向不同的实例。"
+
+msgctxt "https://blackcatinformatics.ca/logic/loadBearing|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not mark presentation prose as load-bearing or silently drop an annotation marked true."
+msgstr "不要把展示性散文标记为承载性的，也不要悄悄丢弃标记为真的注释。"
+
+msgctxt "https://blackcatinformatics.ca/logic/naryArg0|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use logic:naryArg0 as an AST carrier or for any position other than zero."
+msgstr "不要把 logic:naryArg0 用作 AST 载体，也不要用于零以外的位置。"
+
+msgctxt "https://blackcatinformatics.ca/logic/naryArg1|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use logic:naryArg1 for the first or third tuple position."
+msgstr "不要把 logic:naryArg1 用于元组的第一个或第三个位置。"
+
+msgctxt "https://blackcatinformatics.ca/logic/naryArg2|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not emit logic:naryArg2 for a binary atom or reuse it for later positions."
+msgstr "不要为二元原子发出 logic:naryArg2，也不要将其重用于后续位置。"
+
+msgctxt "https://blackcatinformatics.ca/logic/not|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use logic:not for closed-world negation-as-failure or with more than one operand."
+msgstr "不要把 logic:not 用于封闭世界的失败即否定，也不要用于多于一个操作数的情形。"
+
+msgctxt "https://blackcatinformatics.ca/logic/or|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use logic:or for program choice or with fewer than two operands."
+msgstr "不要把 logic:or 用于程序选择，也不要用于少于两个操作数的情形。"
+
+msgctxt "https://blackcatinformatics.ca/logic/quantifiedVariable|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not bind an IRI, literal, sequence marker, duplicate index, or gapped index through this property."
+msgstr "不要通过此属性绑定 IRI、字面量、序列标记、重复索引或有缺口的索引。"
+
+msgctxt "https://blackcatinformatics.ca/logic/relation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not put a variable or literal in the relation slot or combine it with a connective constructor on the same formula."
+msgstr "不要把变量或字面量放入关系槽，也不要在同一公式上将其与连接词构造子组合。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termIndex|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not repeat an index, leave a gap, use a negative value, or infer position from RDF serialization."
+msgstr "不要重复索引、留下缺口、使用负值，也不要从 RDF 序列化推断位置。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termIri|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not store a variable name, lexical literal, or sequence marker in logic:termIri."
+msgstr "不要在 logic:termIri 中存放变量名、词法字面量或序列标记。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termLiteral|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not place an IRI or variable in the literal slot or attach two datatype IRIs."
+msgstr "不要把 IRI 或变量放入字面量槽，也不要附加两个数据类型 IRI。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termLiteralDatatype|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not attach a datatype without logic:termLiteral or use a literal string in place of the datatype IRI."
+msgstr "不要在没有 logic:termLiteral 的情况下附加数据类型，也不要用字面量字符串代替数据类型 IRI。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termSequenceMarker|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use a sequence marker for one ordinary term or combine it with logic:termVariable."
+msgstr "不要把序列标记用于单个普通项，也不要将其与 logic:termVariable 组合。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termVariable|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not include a surface sigil, use an empty name, or combine the variable with another term-value kind."
+msgstr "不要包含表面符号，不要使用空名称，也不要把变量与另一种项值类别组合。"
+
+msgctxt "https://blackcatinformatics.ca/logic/reifiedStatementSubject|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it by hand: an authored copy that disagrees with the rdf:reifies term is a second source of truth for the same statement, and the reasoner would join on the wrong one."
+msgstr "不要手工断言：与 rdf:reifies 项不一致的手写副本是同一语句的第二个真值来源，推理器会在错误的那个上进行连接。"
+
+msgctxt "https://blackcatinformatics.ca/logic/reifiedStatementPredicate|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it from a join over the other two: subject and object alone identify a pair of things, not a claim."
+msgstr "不要在对另外两者的连接中省略它：仅有主语和客体只能识别一对事物，而不是一条断言。"
+
+msgctxt "https://blackcatinformatics.ca/logic/reifiedStatementObject|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it by hand, for the same reason as its two siblings: the rdf:reifies term is the authority."
+msgstr "不要手工断言，理由与其两个兄弟相同：rdf:reifies 项才是权威。"
+
+msgctxt "https://blackcatinformatics.ca/logic/contestedByAttribution|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it: a hand-written contestation is an opinion about a disagreement rather than the disagreement itself, and it would survive the withdrawal of the objection that caused it."
+msgstr "不要断言它：手写的争议是对分歧的意见而不是分歧本身，并且在引发它的异议撤回之后仍会留存。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ruleAttributionContestedByOpposingVantage|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid citing it for a FLAT reified statement: those are lowered and reasoned over, and quoting this record there would report a withhold that did not happen — the failure mode the record was written to end."
+msgstr "不要对扁平的具体化语句引用它：那些语句会被降级并参与推理，在此引用该记录会报告一次并未发生的搁置——而这正是该记录所要终结的失败模式。"
+
+msgctxt "https://blackcatinformatics.ca/logic/mcpToolNameKey|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid this record when logic:ActionSchema no longer bears the condition — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
+msgstr "当 logic:ActionSchema 不再承载该条件时，不要使用此记录——应撤销该断言而不是削弱它，并且绝不要把它复制为手工撰写的形状。"
+
+msgctxt "https://blackcatinformatics.ca/logic/EnactmentIntegrityViolation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it by hand on a well-formed record: it is a reasoner-materialized marker, and hand-asserting it claims a violation no law derived."
+msgstr "不要在结构良好的记录上手工断言：它是推理器物化的标记，手工断言会声称一项没有任何定律推导出的违规。"
+
+msgctxt "https://blackcatinformatics.ca/logic/violatedLaw|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it by hand: like the marker it accompanies it is reasoner-materialized, and a hand-written one claims a derivation no law made."
+msgstr "不要手工断言：与其所伴随的标记一样，它由推理器物化，手写的值会声称一项没有任何定律作出的推导。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FlagshipScenario|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for ordinary well-formedness invariants (use gmeow:StructuralAssertion) or example-validation outcomes (use gmeow:ExampleConformance); a flagship scenario reifies a depth-bar acceptance case, not a single graph constraint."
+msgstr "不要用于普通的良构性不变式（应使用 gmeow:StructuralAssertion）或示例验证结果（应使用 gmeow:ExampleConformance）；旗舰场景具体化的是深度标准的验收用例，而不是单个图约束。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/UnwiredFlagshipScenario|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid pointing gmeow:enforcesFailureClass at this abstract marker on a scenario individual; the enforcing class of a real scenario is a concrete slice-local conformance failure, and this marker only names the WIRING failure of the acceptance object itself."
+msgstr "不要在场景个体上让 gmeow:enforcesFailureClass 指向此抽象标记；真实场景的执行类是相对于切片的具体一致性失败，而此标记只指明验收对象本身的连线失败。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/demonstratedByExample|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a repo-root-relative path (this property is slice-relative, like gmeow:exampleFile) and avoid naming more than one worked example per scenario."
+msgstr "不要使用相对于仓库根的路径（此属性相对于切片，与 gmeow:exampleFile 相同），也不要为每个场景指明多于一个工作示例。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/demonstratedByCompetency|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a literal here (the value is an IRI into tests/competency.ttl) and avoid pointing at a competency question that carries no gmeow:cqExpectRow — the cross-check requires a pinned green competency."
+msgstr "不要在此放置字面量（取值是指向 tests/competency.ttl 的 IRI），也不要指向没有 gmeow:cqExpectRow 的能力问题——交叉检查需要已固定的通过状态的能力问题。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/demonstratedByProducer|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it (the producer binding is required) and avoid naming a producer the explicit production DAG does not own and receipt — an unowned label is not a discharged acceptance bar."
+msgstr "不要省略它（生产者绑定是必需的），也不要指明显式生产 DAG 既不拥有也不出具回执的生产者——没有所有者的标签并不是已满足的验收标准。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/guardedByCounterExample|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a repo-root-relative path (this property is slice-relative) and avoid a counter-example that raises any failure class other than the scenario's gmeow:enforcesFailureClass."
+msgstr "不要使用相对于仓库根的路径（此属性相对于切片），也不要使用会触发场景的 gmeow:enforcesFailureClass 以外失败类的反例。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/enforcesFailureClass|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating it as a reasoned axiom (it is an annotation) and avoid pointing it at a class that is not one of the owning slice's conformance-failure subclasses."
+msgstr "不要把它当作被推理的公理（它是注释），也不要让它指向不属于所属切片一致性失败子类的类。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Restriction|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not author OWL Restriction as a second canonical source."
+msgstr "不要把 OWL Restriction 撰写为第二个规范来源。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Enumeration|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use for an open code list that may gain unlisted members."
+msgstr "不要用于可能增加未列出成员的开放代码列表。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Datarange|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use for a bare datatype that has no facet restrictions."
+msgstr "不要用于没有分面限制的裸数据类型。"
+
+msgctxt "https://blackcatinformatics.ca/logic/subClassOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use for topic grouping, navigation, or a merely approximate taxonomic relation."
+msgstr "不要用于主题分组、导航，或仅仅近似的分类关系。"
+
+msgctxt "https://blackcatinformatics.ca/logic/equivalentClass|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use for commitment-shifting upper-ontology bridges or approximate matches."
+msgstr "不要用于改变承诺的上层本体桥接，也不要用于近似匹配。"
+
+msgctxt "https://blackcatinformatics.ca/logic/disjointWith|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use merely because two labels contrast or current data has no shared instance."
+msgstr "不要仅仅因为两个标签形成对比，或当前数据没有共同实例就使用。"
+
+msgctxt "https://blackcatinformatics.ca/logic/subPropertyOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use for two predicates that are only associated by subject matter."
+msgstr "不要用于仅因主题而关联的两个谓词。"
+
+msgctxt "https://blackcatinformatics.ca/logic/equivalentProperty|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use for inverse, broader, narrower, or merely similar relations."
+msgstr "不要用于互逆、更宽、更窄或仅仅相似的关系。"
+
+msgctxt "https://blackcatinformatics.ca/logic/inverseOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use when the two relations merely tend to co-occur or differ in scope."
+msgstr "不要用于两个关系仅仅倾向于共现或范围不同的情形。"
+
+msgctxt "https://blackcatinformatics.ca/logic/domain|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use to reject untyped subjects or to express a disjunctive validation menu."
+msgstr "不要用于拒绝无类型的主语，也不要用于表达析取式的验证选项。"
+
+msgctxt "https://blackcatinformatics.ca/logic/range|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use to reject an object or to express a disjunctive validation menu."
+msgstr "不要用于拒绝某个客体，也不要用于表达析取式的验证选项。"
+
+msgctxt "https://blackcatinformatics.ca/logic/inverseFunctionalProperty|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use for a property that merely has unique values in the current dataset."
+msgstr "不要用于其取值仅仅在当前数据集中唯一的属性。"
+
+msgctxt "https://blackcatinformatics.ca/logic/reflexiveProperty|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use for a relation whose self-cases are merely permitted or commonly observed."
+msgstr "不要用于其自反情形仅仅被允许或常被观察到的关系。"
+
+msgctxt "https://blackcatinformatics.ca/logic/onProperty|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use as the constrained domain relation itself."
+msgstr "不要把它用作被约束的领域关系本身。"
+
+msgctxt "https://blackcatinformatics.ca/logic/someValuesFrom|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use when all fillers must qualify or when no filler existence is intended."
+msgstr "不要用于所有填充值都必须满足限定、或并不要求存在填充值的情形。"
+
+msgctxt "https://blackcatinformatics.ca/logic/allValuesFrom|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not rely on it to require at least one filler."
+msgstr "不要依赖它来要求至少有一个填充值。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasValue|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use to constrain fillers by class; use logic:someValuesFrom or logic:allValuesFrom instead."
+msgstr "不要用它按类约束填充值；应改用 logic:someValuesFrom 或 logic:allValuesFrom。"
+
+msgctxt "https://blackcatinformatics.ca/logic/minCardinality|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use to set a lower bound when only fillers of a qualifying class or datarange should be counted; use logic:minQualifiedCardinality instead."
+msgstr "当只应对符合限定类或数据范围的填充值计数时，不要用它设定下界；应改用 logic:minQualifiedCardinality。"
+
+msgctxt "https://blackcatinformatics.ca/logic/maxCardinality|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use to set an upper bound when only fillers of a qualifying class or datarange should be counted; use logic:maxQualifiedCardinality instead."
+msgstr "当只应对符合限定类或数据范围的填充值计数时，不要用它设定上界；应改用 logic:maxQualifiedCardinality。"
+
+msgctxt "https://blackcatinformatics.ca/logic/cardinality|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use when the count is a data-quality expectation rather than an ontological commitment."
+msgstr "不要用于计数是数据质量期望而非本体承诺的情形。"
+
+msgctxt "https://blackcatinformatics.ca/logic/qualifiedCardinality|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not omit the qualifier or attach both class and datarange qualifiers."
+msgstr "不要省略限定词，也不要同时附加类限定词和数据范围限定词。"
+
+msgctxt "https://blackcatinformatics.ca/logic/minQualifiedCardinality|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use to set a lower bound without exactly one qualifier, or when all fillers should be counted; use logic:minCardinality instead."
+msgstr "不要在没有恰好一个限定词时用它设定下界，也不要用于应对所有填充值计数的情形；应改用 logic:minCardinality。"
+
+msgctxt "https://blackcatinformatics.ca/logic/maxQualifiedCardinality|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use to set an upper bound without exactly one qualifier, or when all fillers should be counted; use logic:maxCardinality instead."
+msgstr "不要在没有恰好一个限定词时用它设定上界，也不要用于应对所有填充值计数的情形；应改用 logic:maxCardinality。"
+
+msgctxt "https://blackcatinformatics.ca/logic/onDataRange|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use on an object-valued qualified restriction; use logic:onClass there."
+msgstr "不要用于以对象为取值的限定型约束；在那里应使用 logic:onClass。"
+
+msgctxt "https://blackcatinformatics.ca/logic/oneOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use when unlisted values remain permitted."
+msgstr "不要用于未列出的值仍被允许的情形。"
+
+msgctxt "https://blackcatinformatics.ca/logic/onDatatype|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use as a qualified-cardinality filler constraint; use logic:onDataRange there."
+msgstr "不要用作限定基数的填充值约束；在那里应使用 logic:onDataRange。"
+
+msgctxt "https://blackcatinformatics.ca/logic/withRestrictions|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use for object-property restrictions or an unconstrained datatype."
+msgstr "不要用于对象属性约束或无约束的数据类型。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Class|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not author the OWL Class projection as a second canonical source."
+msgstr "不要把 OWL 类投影撰写为第二个规范来源。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ObjectProperty|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use for a relation whose values are literals; use logic:DatatypeProperty."
+msgstr "不要用于取值为字面量的关系；应使用 logic:DatatypeProperty。"
+
+msgctxt "https://blackcatinformatics.ca/logic/DatatypeProperty|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use for a relation whose values are individuals; use logic:ObjectProperty."
+msgstr "不要用于取值为个体的关系；应使用 logic:ObjectProperty。"
+
+msgctxt "https://blackcatinformatics.ca/logic/AnnotationProperty|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use for a relation whose triples must participate in entailment."
+msgstr "不要用于其三元组必须参与蕴涵的关系。"
+
+msgctxt "https://blackcatinformatics.ca/logic/NamedIndividual|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use to type a class or a property."
+msgstr "不要用于为类或属性标注类型。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Ontology|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use for a domain class or an individual."
+msgstr "不要用于领域类或个体。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Thing|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use as a substitute for a real domain superclass."
+msgstr "不要用作真正领域超类的替代。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Nothing|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use to represent an as-yet-unpopulated but satisfiable class."
+msgstr "不要用于表示尚未有成员但可满足的类。"
+
+msgctxt "https://blackcatinformatics.ca/logic/unionOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use for an open-ended or approximate grouping."
+msgstr "不要用于开放式或近似的分组。"
+
+msgctxt "https://blackcatinformatics.ca/logic/intersectionOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use where a single subclass edge already captures the intended narrowing."
+msgstr "不要用于单个子类边已经能表达所需收窄的情形。"
+
+msgctxt "https://blackcatinformatics.ca/logic/disjointUnionOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use when the subclasses may overlap or need not cover the parent; use logic:unionOf."
+msgstr "不要用于子类可能重叠或不必覆盖父类的情形；应使用 logic:unionOf。"
+
+msgctxt "https://blackcatinformatics.ca/logic/sameAs|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use for two merely similar or closely related individuals."
+msgstr "不要用于仅仅相似或关系密切的两个个体。"
+
+msgctxt "https://blackcatinformatics.ca/logic/differentFrom|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use for classes; use logic:disjointWith there."
+msgstr "不要用于类；在那里应使用 logic:disjointWith。"
+
+msgctxt "https://blackcatinformatics.ca/logic/propertyChainAxiom|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use where a plain logic:subPropertyOf edge suffices."
+msgstr "不要用于简单的 logic:subPropertyOf 边已经足够的情形。"
+
+msgctxt "https://blackcatinformatics.ca/logic/propertyDisjointWith|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use merely because two relations rarely co-occur in current data."
+msgstr "不要仅仅因为两个关系在当前数据中很少共现就使用。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasKey|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use to constrain cardinality; a key licenses identity, not counting."
+msgstr "不要用它约束基数：键赋予的是同一性，而不是计数。"
+
+msgctxt "https://blackcatinformatics.ca/logic/members|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use to state that an individual is a member of a class."
+msgstr "不要用它陈述某个个体是某个类的成员。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasSelf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use to declare a property globally reflexive; use logic:reflexiveProperty."
+msgstr "不要用它声明全局自反的属性；应使用 logic:reflexiveProperty。"
+
+msgctxt "https://blackcatinformatics.ca/logic/AllDisjointClasses|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use for a single pair; use logic:disjointWith."
+msgstr "不要用于单个配对；应使用 logic:disjointWith。"
+
+msgctxt "https://blackcatinformatics.ca/logic/AllDisjointProperties|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use for a single pair; use logic:propertyDisjointWith."
+msgstr "不要用于单个配对；应使用 logic:propertyDisjointWith。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Axiom|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use as an ordinary domain class."
+msgstr "不要用作普通的领域类。"
+
+msgctxt "https://blackcatinformatics.ca/logic/deprecated|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use to delete a term; remove it under the greenfield discipline instead."
+msgstr "不要用它删除术语；应按照绿地原则直接移除。"
+
+msgctxt "https://blackcatinformatics.ca/logic/versionInfo|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use for structured provenance that a dedicated property already carries."
+msgstr "不要用于已由专用属性承载的结构化来源信息。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ExistentialChaseDemonstrand|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid widening it (its whole point is that ONLY the two seeded demonstrand individuals inhabit it, so the invented nulls drive no cascading inference) and avoid adding an OWL disjointWith or a functional/cardinality axiom to it or its logic:ChaseWitnessLeaf — a demonstrand whose invented null is forced into a contradiction stops demonstrating the chase and starts breaking it."
+msgstr "不要扩大它（其全部意义在于只有两个预置的演示个体居住其中，使生成的空值不引发级联推理），也不要给它或 logic:ChaseWitnessLeaf 添加 OWL disjointWith 或函数性、基数公理——生成的空值被迫陷入矛盾的演示体，就不再演示 chase，而是开始破坏它。"
+
+msgctxt "https://blackcatinformatics.ca/logic/demonstratesChaseWitness|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it by hand on a demonstrand (leaving it UNasserted is exactly what forces the chase to invent the witness) and avoid pointing it at an ordinary domain individual instead of a logic:ChaseWitnessLeaf — it is the existential head whose obligation the chase discharges."
+msgstr "不要在演示个体上手工断言（保持不断言恰恰迫使 chase 生成见证），也不要让它指向普通领域个体而非 logic:ChaseWitnessLeaf——它是 chase 所要解除其义务的存在性头部。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ChaseWitnessLeaf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid giving it any existential obligation, OWL disjointWith, or functional/cardinality axiom, and avoid letting it reach logic:ExistentialChaseDemonstrand — a self-referential or disjointness-bearing witness leaf turns the demonstrator's invented null into a provenance cycle or a global inconsistency."
+msgstr "不要给它任何存在性义务、OWL disjointWith 或函数性、基数公理，也不要让它到达 logic:ExistentialChaseDemonstrand——自指或带互斥的见证叶会把演示体生成的空值变成来源环或全局不一致。"
+
+msgctxt "https://blackcatinformatics.ca/logic/receiptOfPreparationFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using this assertion to choose a receipt for resumption or to treat evidence from an earlier run as completion of the current run."
+msgstr "不要用此断言为恢复选择回执，也不要把先前运行的证据当作当前运行已完成。"
+
+msgctxt "https://blackcatinformatics.ca/logic/lawGovernsAxisFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring one law per axis, agreement between law versions, or authority to combine their admitted transitions."
+msgstr "不要据此推断每个轴一条定律、各定律版本之间的一致，或合并其所允许转移的权限。"
+
+msgctxt "https://blackcatinformatics.ca/logic/lensGovernsFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using a shared plan to merge lens identities, choose a lens, or substitute one lens's revision and restore results for another's."
+msgstr "不要利用共享计划来合并透镜身份、选择透镜，或用一个透镜的修订与恢复结果替代另一个透镜的结果。"
