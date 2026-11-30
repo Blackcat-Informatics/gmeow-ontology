@@ -140,3 +140,131 @@ msgstr "Affirmer gmeow:supersededBy du prédécesseur vers le successeur ; consi
 msgctxt "https://blackcatinformatics.ca/gmeow/SupersededEntitySuppressionConstraint|skos:definition"
 msgid "Warns when a gmeow:Appellation carrying gmeow:supersededBy lacks gmeow:displayable false. The flag hides the superseded name from every reader and preserves the record (Principle 10). Readers apply their own display policies at projection for other superseded resources and for claims another party disputes or corrects."
 msgstr "Émet un avertissement lorsqu’un gmeow:Appellation lié par gmeow:supersededBy n’a pas le marqueur gmeow:displayable false. Ce marqueur masque le nom remplacé à tous les lecteurs et préserve son enregistrement (principe 10). Au moment de la projection, les lecteurs appliquent leurs propres politiques d’affichage aux autres ressources remplacées et aux assertions qu’une autre partie conteste ou corrige."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/EntityExistenceEntityConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "EntityExistence entity-present constraint"
+msgstr "Contrainte d’EntityExistence : entité présente"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/EntityExistenceIntervalConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "EntityExistence interval-present constraint"
+msgstr "Contrainte d’EntityExistence : intervalle présent"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SupersededEntitySuppressionConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Superseded entity suppression constraint"
+msgstr "Contrainte de suppression d’entité remplacée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/EntityExistenceEntityConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:EntityExistence records a gmeow:existenceEntity."
+msgstr "Une contrainte d’intégrité en monde clos : une gmeow:EntityExistence consigne un gmeow:existenceEntity."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/EntityExistenceIntervalConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:EntityExistence records a gmeow:duringInterval."
+msgstr "Une contrainte d’intégrité en monde clos : une gmeow:EntityExistence consigne un gmeow:duringInterval."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/EntityExistence|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use the reified form when the existence claim itself must carry standpoint, confidence, evidence, or contestation — two sources disagreeing on when a place ceased to exist, or a dated founding needing a citation."
+msgstr "Utiliser la forme réifiée lorsque l’affirmation d’existence elle-même doit porter un point de vue, une confiance, des preuves ou une contestation — deux sources en désaccord sur le moment où un lieu a cessé d’exister, ou une fondation datée exigeant une citation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/existenceCreationEvent|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on an EntityExistence to name its creation event when the existence claim is reified and the bringing-into-being is known."
+msgstr "À utiliser sur une EntityExistence pour nommer son événement de création lorsque l’affirmation d’existence est réifiée et que la venue à l’existence est connue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/existenceDestructionEvent|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on an EntityExistence to name its destruction event when the existence claim is reified and the entity has ceased to exist."
+msgstr "À utiliser sur une EntityExistence pour nommer son événement de destruction lorsque l’affirmation d’existence est réifiée et que l’entité a cessé d’exister."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/existenceEntity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on an EntityExistence to name the single entity whose existence-over-time the situation records."
+msgstr "À utiliser sur une EntityExistence pour nommer l’unique entité dont la situation consigne l’existence dans la durée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/existenceInterval|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the span over which an entity exists — open-ended while it is still extant — as the flat companion to its creation and destruction events."
+msgstr "À utiliser pour consigner l’étendue sur laquelle une entité existe — ouverte tant qu’elle subsiste — comme pendant à plat de ses événements de création et de destruction."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCreationEvent|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the flat 80% case — linking any entity to the event that brought it into existence (birth, founding, minting, realization) without reifying the existence claim."
+msgstr "À utiliser pour le cas courant à plat des 80 % — relier toute entité à l’événement qui l’a fait exister (naissance, fondation, frappe, réalisation) sans réifier l’affirmation d’existence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasDestructionEvent|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the flat case — linking an entity to the event that ended its existence (death, dissolution, destruction, retirement) as an ontic fact, the entity being retained, never deleted (Principle 10)."
+msgstr "À utiliser pour le cas à plat — relier une entité à l’événement qui a mis fin à son existence (mort, dissolution, destruction, retrait) comme fait ontique, l’entité étant conservée, jamais supprimée (Principe 10)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/EntityExistence|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the ordinary case — flat gmeow:hasCreationEvent / gmeow:hasDestructionEvent / gmeow:existenceInterval on the entity carry it more cheaply; promote to this relator only when the claim needs to be argued about."
+msgstr "Éviter pour le cas ordinaire — les gmeow:hasCreationEvent / gmeow:hasDestructionEvent / gmeow:existenceInterval à plat sur l’entité le portent à moindre coût ; ne promouvoir vers ce relateur que lorsque l’affirmation doit être débattue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/existenceCreationEvent|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it on the flat form (use gmeow:hasCreationEvent directly on the entity) and do not require it — an existence record may carry only an interval when the creation event is unknown."
+msgstr "Éviter sur la forme à plat (utiliser gmeow:hasCreationEvent directement sur l’entité) et ne pas l’exiger — un enregistrement d’existence peut ne porter qu’un intervalle lorsque l’événement de création est inconnu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/existenceDestructionEvent|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it on the flat form (use gmeow:hasDestructionEvent directly on the entity) and omit it entirely for a still-extant entity, whose existence record leaves the interval open."
+msgstr "Éviter sur la forme à plat (utiliser gmeow:hasDestructionEvent directement sur l’entité) et l’omettre entièrement pour une entité toujours subsistante, dont l’enregistrement d’existence laisse l’intervalle ouvert."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/existenceEntity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid pointing it at more than one entity (it is functional and identity-constitutive — mint a separate EntityExistence per entity) and avoid using it on the flat form, which attaches existence directly to the entity."
+msgstr "Éviter de la pointer vers plus d’une entité (elle est fonctionnelle et constitutive de l’identité — créer une EntityExistence distincte par entité) et de s’en servir sur la forme à plat, qui rattache l’existence directement à l’entité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/existenceInterval|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid baking the temporal frame into the bounds (carry it via gmeow:hasTemporalFrame on the TimeInterval) and avoid forcing a single span in a merge — divergent source bounds coexist as standpoint-indexed claims, so keep it non-functional."
+msgstr "Éviter d’inscrire le cadre temporel dans les bornes (le porter par gmeow:hasTemporalFrame sur la TimeInterval) et de forcer un seul intervalle lors d’une fusion — des bornes de sources divergentes coexistent comme affirmations indexées par point de vue, donc la laisser non fonctionnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCreationEvent|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid when the creation claim is itself contested, needs evidence, or must be standpoint-indexed (promote to gmeow:EntityExistence with gmeow:existenceCreationEvent) and avoid forcing one event — keep it non-functional so competing claims coexist."
+msgstr "Éviter lorsque l’affirmation de création est elle-même contestée, exige des preuves ou doit être indexée par point de vue (promouvoir vers gmeow:EntityExistence avec gmeow:existenceCreationEvent) et de forcer un seul événement — la garder non fonctionnelle pour que des affirmations concurrentes coexistent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasDestructionEvent|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid confusing it with suppression (gmeow:displayable false is a display contract, not an end of existence), avoid it when the claim needs standpoint or evidence (promote to gmeow:EntityExistence), and keep it non-functional."
+msgstr "Éviter de la confondre avec la suppression (gmeow:displayable false est un contrat d’affichage, non une fin d’existence), de s’en servir lorsque l’affirmation exige un point de vue ou des preuves (promouvoir vers gmeow:EntityExistence), et la garder non fonctionnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/EntityExistence|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint a gmeow:EntityExistence, attach the subject with gmeow:existenceEntity, the bounding events with gmeow:existenceCreationEvent/existenceDestructionEvent, the period via the inherited gmeow:duringInterval, and standpoint/evidence via the statement layer."
+msgstr "Créer une gmeow:EntityExistence, y rattacher le sujet par gmeow:existenceEntity, les événements bornants par gmeow:existenceCreationEvent/existenceDestructionEvent, la période par le gmeow:duringInterval hérité, et le point de vue ou les preuves par la couche d’énoncés."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/existenceCreationEvent|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:existenceCreationEvent from the EntityExistence to a gmeow:Event co-typed with the appropriate EventType; pair with gmeow:existenceDestructionEvent and the interval to complete the reified record."
+msgstr "Affirmer gmeow:existenceCreationEvent depuis l’EntityExistence vers un gmeow:Event co-typé avec l’EventType approprié ; l’associer à gmeow:existenceDestructionEvent et à l’intervalle pour compléter l’enregistrement réifié."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/existenceDestructionEvent|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:existenceDestructionEvent from the EntityExistence to a gmeow:Event co-typed with the appropriate EventType; leave it absent while the entity remains extant."
+msgstr "Affirmer gmeow:existenceDestructionEvent depuis l’EntityExistence vers un gmeow:Event co-typé avec l’EventType approprié ; le laisser absent tant que l’entité subsiste."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/existenceEntity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:existenceEntity once from the EntityExistence to its subject; the someValuesFrom axiom requires it and SHACL closes the exactly-one cardinality."
+msgstr "Affirmer gmeow:existenceEntity une fois depuis l’EntityExistence vers son sujet ; l’axiome someValuesFrom l’exige et SHACL referme la cardinalité exactement un."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/existenceInterval|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:existenceInterval at a gmeow:TimeInterval bearing gmeow:validFrom/validUntil and a temporal frame; leave the end open while the entity is extant, and reify to gmeow:EntityExistence when the interval claim is contested."
+msgstr "Pointer gmeow:existenceInterval vers un gmeow:TimeInterval portant gmeow:validFrom/validUntil et un cadre temporel ; laisser la fin ouverte tant que l’entité subsiste, et réifier vers gmeow:EntityExistence lorsque l’affirmation d’intervalle est contestée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCreationEvent|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:hasCreationEvent from the entity to a gmeow:Event and co-type that event with the right EventType value (gmeow:eventTypeBirth, founding, …); reify to gmeow:EntityExistence only when the claim itself needs standpoint or evidence."
+msgstr "Affirmer gmeow:hasCreationEvent depuis l’entité vers un gmeow:Event et co-typer cet événement avec la bonne valeur EventType (gmeow:eventTypeBirth, fondation, …) ; ne réifier vers gmeow:EntityExistence que lorsque l’affirmation elle-même exige un point de vue ou des preuves."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/EntityExistence|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:troyExistence a gmeow:EntityExistence ; gmeow:existenceEntity ex:troy ; gmeow:existenceDestructionEvent ex:sack ; gmeow:accordingTo ex:homer ."
+msgstr "ex:troyExistence a gmeow:EntityExistence ; gmeow:existenceEntity ex:troy ; gmeow:existenceDestructionEvent ex:sack ; gmeow:accordingTo ex:homer ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/existenceCreationEvent|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:troyExistence gmeow:existenceCreationEvent ex:founding ."
+msgstr "ex:troyExistence gmeow:existenceCreationEvent ex:founding ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/existenceDestructionEvent|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:troyExistence gmeow:existenceDestructionEvent ex:sack ."
+msgstr "ex:troyExistence gmeow:existenceDestructionEvent ex:sack ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/existenceEntity|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:troyExistence gmeow:existenceEntity ex:troy ."
+msgstr "ex:troyExistence gmeow:existenceEntity ex:troy ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/existenceInterval|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:sovietUnion gmeow:existenceInterval ex:ussrSpan . ex:ussrSpan a gmeow:TimeInterval ; gmeow:validFrom \"1922\" ; gmeow:validUntil \"1991\" ."
+msgstr "ex:sovietUnion gmeow:existenceInterval ex:ussrSpan . ex:ussrSpan a gmeow:TimeInterval ; gmeow:validFrom \"1922\" ; gmeow:validUntil \"1991\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCreationEvent|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lillith gmeow:hasCreationEvent ex:lillithBirth . ex:lillithBirth a gmeow:Event ; gmeow:hasEventType gmeow:eventTypeBirth ."
+msgstr "ex:lillith gmeow:hasCreationEvent ex:lillithBirth . ex:lillithBirth a gmeow:Event ; gmeow:hasEventType gmeow:eventTypeBirth ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasDestructionEvent|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:sovietUnion gmeow:hasDestructionEvent ex:dissolution1991 . ex:dissolution1991 a gmeow:Event ; gmeow:hasEventType gmeow:eventTypeDeath ."
+msgstr "ex:sovietUnion gmeow:hasDestructionEvent ex:dissolution1991 . ex:dissolution1991 a gmeow:Event ; gmeow:hasEventType gmeow:eventTypeDeath ."
