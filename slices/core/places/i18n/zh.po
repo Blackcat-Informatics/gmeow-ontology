@@ -1594,3 +1594,751 @@ msgstr ""
 "gmeow:InformationObject）。边界测量记录其确定性，实测边界通常明确，存在争议的边界主张则标为有争议。存在争议的权属以多个按立场索引的 LandTenure 并存，"
 "地位平等（原则 9）。期满或失效的权属记录保留并设置 gmeow:displayable false（原则 10）。面积和相交运算由求解器层处理（原则 12）。通过引用与 ISO "
 "19152 LADM 和 INSPIRE Cadastral Parcels 对齐（SSSOM）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Axis|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a coordinate axis or dimension of a reference frame (X, Y, Z, latitude, time, a joint angle)."
+msgstr "用于参照系的坐标轴或维度（X、Y、Z、纬度、时间、关节角）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/BiologicalSequenceLocation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a sequence-level container locus — a chromosome, contig, scaffold, or the sequence itself — that hosts feature annotations."
+msgstr "用于序列层面的容器位点——染色体、重叠群、支架或序列本身——它承载特征注释。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CadastralReference|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a structured land-administration identifier — parcel number, folio, title, lot, or survey-plan reference issued by a registry."
+msgstr "用于结构化的土地管理标识符——由登记机构签发的地块号、册页、权属证书、地段或测量图参考。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CadastralReferenceType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to mint a new kind of cadastral reference as an individual on the open value vocabulary."
+msgstr "用于在开放值词汇上创建一种新的地籍参考类型个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Capacity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reify the maximum number of entities a location can hold, as a Measurement; contested capacities coexist as standpoint-indexed instances."
+msgstr "用于把某个位置所能容纳的实体最大数量具体化为 Measurement；有争议的容量以按立场索引的实例并存。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CelestialCoordinates|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a point on the celestial sphere — right ascension, declination, optional epoch — when the sky frame (ICRS, FK5, Galactic) is explicit."
+msgstr "用于天球上的点——赤经、赤纬以及可选的历元——且天空参考系（ICRS、FK5、银道）明确时。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CelestialLocation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for an astronomical locus — a sky position, solar-system body, spacecraft, or deep-sky object — typed by gmeow:celestialObjectType."
+msgstr "用于天文位置——天空位置、太阳系天体、航天器或深空天体——由 gmeow:celestialObjectType 标注类型。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CelestialObjectType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to mint or reference a kind of astronomical object (the IVOA object-type superset) as a value individual."
+msgstr "用于创建或引用一种天文对象类型（IVOA 对象类型的超集），作为值个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CelestialReferenceOrigin|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to mint or reference the origin of a celestial coordinate system (topocentric, geocentric, barycentric, heliocentric), aligned to IVOA refposition."
+msgstr "用于创建或引用天球坐标系的原点（站心、地心、质心、日心），与 IVOA 的 refposition 对齐。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ContainmentTenure|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reify time-scoped place-in-place containment for boundary changes, re-organisations, or disputed parallel parents."
+msgstr "用于把限定时间的地点包含关系具体化，适用于边界变更、重组或有争议的并行父级。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoordinateObservation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reify a survey that assigned coordinates or geometry to a place, so multiple surveys (GPS 2023, LiDAR 2024) coexist as standpoint-indexed observations."
+msgstr "用于把为某地点指派坐标或几何的测量具体化，使多次测量（GPS 2023、LiDAR 2024）作为按立场索引的观测并存。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FrameKind|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the structural type of a reference frame (geodetic, Cartesian, polar, grid, narrative) as a value individual."
+msgstr "用于把参照系的结构类型（大地、笛卡尔、极坐标、格网、叙事）命名为值个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FrameRealm|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the physical, virtual, or conceptual domain of a reference frame (terrestrial, celestial, currency, temporal, …) as a value individual."
+msgstr "用于把参照系的物理、虚拟或概念领域（地球、天球、货币、时间等）命名为值个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GeoCoordinates|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a geographic point value — latitude, longitude, optional elevation — as the result of a coordinate observation or the target of gmeow:hasCoordinates."
+msgstr "用于地理点值——纬度、经度以及可选的海拔——作为坐标观测的结果或 gmeow:hasCoordinates 的目标。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Geocode|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for an alternative geocoding identifier — Plus Code, what3words, geohash, MGRS, UN/LOCODE, mile-marker — carried in its own reference frame."
+msgstr "用于另一种地理编码标识符——Plus Code、what3words、geohash、MGRS、UN/LOCODE、里程碑——在其自己的参照系中携带。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Geometry|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the spatial extent of a place richer than a point — a line or polygon — serialized as WKT or GeoJSON."
+msgstr "用于比点更丰富的地点空间范围——线或多边形——以 WKT 或 GeoJSON 序列化。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GeometryType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to mint or reference a structural geometry kind (point, line, polygon, multi*) aligned to GeoSPARQL simple features."
+msgstr "用于创建或引用一种结构几何类型（点、线、多边形、multi*），与 GeoSPARQL 简单要素对齐。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/JurisdictionTenure|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reify a time-scoped sovereignty/administrative-jurisdiction fact when period, standpoint, or contestation matter."
+msgstr "用于把限定时间的主权或行政管辖事实具体化，适用于时期、立场或争议很重要的情形。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LandTenure|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reify a time-scoped property right (ownership, lease, easement, mortgage, usufruct) a party holds over a place, bridging to the rights slice."
+msgstr "用于把某一方对某地点所持有的限定时间的产权（所有权、租赁、地役权、抵押、用益权）具体化，并与权利切片衔接。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LandTenureType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to mint a new kind of land tenure as an individual on the open value vocabulary."
+msgstr "用于在开放值词汇上创建一种新的土地权属类型个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Location|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the umbrella domain for anything an entity can be situated at — geographic, virtual, storage, or celestial — when the kind of locus is not yet committed."
+msgstr "用作实体可处于其中的一切事物（地理、虚拟、存储或天体）的总括领域，适用于位置种类尚未确定时。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LocationState|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the state of a moving entity at an instant or interval — its location, pose, and velocity in an explicit frame."
+msgstr "用于移动实体在某一时刻或区间的状态——其在显式参照系中的位置、位姿和速度。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MetricKind|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name how distance or dissimilarity is computed in a frame — geodesic, Euclidean, cosine, edit-distance, graph-hops — as a value individual."
+msgstr "用于把参照系中距离或相异度的计算方式（测地、欧几里得、余弦、编辑距离、图跳数）命名为值个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NetworkAddress|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to promote a virtual location's address to a frame-relative coordinate when the IP/MAC/DNS/URL/port/BGP-AS value needs an explicit frame, provenance, confidence, or standpoint."
+msgstr "当 IP/MAC/DNS/URL/端口/BGP-AS 值需要显式的参照系、来源、置信度或立场时，用于把虚拟位置的地址提升为相对于参照系的坐标。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NetworkAddressType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to mint a new kind of network address as an individual on the open value vocabulary."
+msgstr "用于在开放值词汇上创建一种新的网络地址类型个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Occupancy|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reify the current number of entities at a location, as a Measurement (sensor reading, manual count, or solver-derived)."
+msgstr "用于把某位置当前的实体数量具体化为 Measurement（传感器读数、人工计数或求解器推导）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Orientation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the rotational component of a pose, in any of the co-equal facets — quaternion, Euler angles, or compass heading/bearing."
+msgstr "用于位姿的旋转分量，采用任一地位平等的侧面——四元数、欧拉角或罗盘航向/方位。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Place|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a geographic locus at ANY granularity — country, region, city, building, floor, room — letting gmeow:placeType say which."
+msgstr "用于任何粒度的地理位点——国家、地区、城市、建筑、楼层、房间——由 gmeow:placeType 说明具体是哪一种。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PlaceType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to mint a new kind of geographic place (the GeoNames feature-code superset) as an individual on the open value vocabulary."
+msgstr "用于在开放值词汇上创建一种新的地理地点类型（GeoNames 要素代码的超集）个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Pose|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a frame-relative 6-DOF position-plus-orientation of an object (IEEE 1872 / OGC GeoPose alignment)."
+msgstr "用于对象相对于参照系的六自由度位置加方向的位姿（与 IEEE 1872 / OGC GeoPose 对齐）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProximityMeasurement|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reify a measured distance, dissimilarity, or proximity between two entities in a frame that declares its metric kind."
+msgstr "用于把两个实体在声明了度量种类的参照系中所测得的距离、相异度或邻近度具体化。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ReferenceFrame|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for any reference system — coordinate system, datum, grid, or platform space — relative to which coordinates and measurements are expressed (Principle 11)."
+msgstr "用于任何参考系统——坐标系、基准、格网或平台空间——坐标和测量值相对于它来表达（原则 11）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RegulatoryOverlay|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reify a time-scoped fact that a specific regulation (zoning, protected area, restricted airspace, sanctions, tax/electoral/postal/time/maritime/aviation zone) applies over a place."
+msgstr "用于把限定时间的事实具体化：某项特定法规（分区、保护区、限制空域、制裁、税务/选举/邮政/时区/海事/航空区域）适用于某一地点。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RegulatoryOverlayType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to mint a new kind of regulatory overlay as an individual on the open value vocabulary (zoning, maritime, aviation, …)."
+msgstr "用于在开放值词汇上创建一种新的监管叠加层类型个体（分区、海事、航空等）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SequenceCoordinates|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for frame-relative coordinates on a biological sequence — start, end, and strand in an explicit reference assembly (FALDO alignment)."
+msgstr "用于生物序列上相对于参照系的坐标——在显式参考装配中的起点、终点和链（与 FALDO 对齐）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SequenceFeature|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a feature/annotation on a biological sequence — a gene, exon, SNP, or CDS with start, end, strand, and type in an assembly frame."
+msgstr "用于生物序列上的特征或注释——基因、外显子、SNP 或 CDS，带有在装配参照系中的起点、终点、链和类型。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SequenceFeatureType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to mint or reference a kind of sequence feature (the Sequence Ontology superset) as a value individual."
+msgstr "用于创建或引用一种序列特征类型（Sequence Ontology 的超集），作为值个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SpatialCoordinates|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a position expressed as coordinate values in a specific reference frame — the general frame-relative coordinate carrier."
+msgstr "用于以特定参照系中的坐标值表达的位置——通用的相对于参照系的坐标载体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SpatialMeasurement|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the parent for any reified measurement assigning a spatial property — coordinates, geometry, pose, extent — realising Principle 3 for space."
+msgstr "用作任何指派空间属性（坐标、几何、位姿、范围）的具体化测量的父类，对空间实现原则 3。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StorageLocation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for where digital bytes reside — a cloud folder, object-store bucket, filesystem path, content-addressed store, or physical disk — as the structured form of gmeow:storedIn."
+msgstr "用于数字字节所在之处——云文件夹、对象存储桶、文件系统路径、内容寻址存储或物理磁盘——作为 gmeow:storedIn 的结构化形式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StorageMedium|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to mint a new storage-medium kind as an individual on the open value vocabulary."
+msgstr "用于在开放值词汇上创建一种新的存储介质类型个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StrandOrientation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reference the strand direction of a sequence feature (forward/Watson, reverse/Crick, or both) as a value individual."
+msgstr "用于引用序列特征的链方向（正向/Watson、反向/Crick 或双向），作为值个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Trajectory|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the continuous space-time path of a moving entity, sampled by LocationStates."
+msgstr "用于移动实体在时空中的连续路径，由 LocationStates 采样。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Utilization|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reify the occupancy-to-capacity ratio at a location, as a Measurement."
+msgstr "用于把某位置的占用与容量之比具体化为 Measurement。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/VirtualLocation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a non-geographic locus reachable online — a conference room, chat space, website, or social-media page — typed by gmeow:virtualLocationType."
+msgstr "用于可在线访问的非地理位置——会议室、聊天空间、网站或社交媒体页面——由 gmeow:virtualLocationType 标注类型。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/VirtualLocationType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to mint a new kind of virtual location as an individual on the open value vocabulary."
+msgstr "用于在开放值词汇上创建一种新的虚拟位置类型个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accessUrl|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the flat shortcut for a virtual location's join/access URL."
+msgstr "用作虚拟位置的加入或访问 URL 的扁平快捷方式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/adjacentTo|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for locations that border one another; symmetric."
+msgstr "用于相互毗邻的位置；对称。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/asGeoJSON|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to carry a GeoJSON serialization of a geometry; aligns to geo:asGeoJSON for spatial engines."
+msgstr "用于携带几何的 GeoJSON 序列化；与 geo:asGeoJSON 对齐，供空间引擎使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/asWKT|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to carry a Well-Known Text serialization of a geometry; aligns to geo:asWKT for spatial engines."
+msgstr "用于携带几何的 Well-Known Text 序列化；与 geo:asWKT 对齐，供空间引擎使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bearing|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the angle between an entity's forward direction and a reference direction (typically north), in degrees."
+msgstr "用于实体前进方向与参考方向（通常为北）之间的角度，以度为单位。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/capacityOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single location a capacity measurement concerns; functional, a subproperty of gmeow:observedFeature."
+msgstr "用于指明容量测量所涉及的唯一位置；函数性，是 gmeow:observedFeature 的子属性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/celestialEpoch|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the epoch (Julian year) for which celestial coordinates are expressed — required for proper-motion propagation."
+msgstr "用于天球坐标所表达的历元（儒略年）——自行传播所必需。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/celestialObjectType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to classify a celestial location by one or more gmeow:CelestialObjectType values; non-functional, so multi-source classifications coexist."
+msgstr "用于以一个或多个 gmeow:CelestialObjectType 值对天体位置分类；非函数性，使多来源分类并存。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containedInLocation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for spatial/topological containment of any Location in a larger one; transitive, a specialization of gmeow:partOf, and the property the locatedAt chain walks."
+msgstr "用于任何 Location 在更大位置中的空间或拓扑包含；传递性，是 gmeow:partOf 的特化，也是 locatedAt 链所遍历的属性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containedInPlace|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to chain geographic place-in-place nesting (room ⊂ building ⊂ city ⊂ region ⊂ country); transitive, a specialization of the universal gmeow:partOf spine."
+msgstr "用于串联地理地点的层层嵌套（房间 ⊂ 建筑 ⊂ 城市 ⊂ 地区 ⊂ 国家）；传递性，是通用 gmeow:partOf 主干的特化。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containmentChild|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single contained (child) place of a containment tenure; functional."
+msgstr "用于指明包含权属期中唯一被包含（子级）的地点；函数性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containmentParent|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single containing (parent) place of a containment tenure; functional."
+msgstr "用于指明包含权属期中唯一的包含（父级）地点；函数性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containsPlace|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to read or assert the whole-to-part direction of geographic containment — the inverse of gmeow:containedInPlace."
+msgstr "用于读取或断言地理包含从整体到部分的方向——gmeow:containedInPlace 的逆。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coordinateFrame|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the single frame a SpatialCoordinates value is expressed in; functional, a subproperty of gmeow:hasReferenceFrame."
+msgstr "用于声明 SpatialCoordinates 值所表达的唯一参照系；函数性，是 gmeow:hasReferenceFrame 的子属性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coordinateObservationOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the place a coordinate observation observed; a subproperty of gmeow:spatialMeasurementOf (and thence gmeow:observedFeature)."
+msgstr "用于指明坐标观测所观测的地点；是 gmeow:spatialMeasurementOf 的子属性（进而是 gmeow:observedFeature 的子属性）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coordinateResult|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the GeoCoordinates result of a coordinate observation; a subproperty of gmeow:observationResult."
+msgstr "用于坐标观测的 GeoCoordinates 结果；是 gmeow:observationResult 的子属性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/currencyCode|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the canonical short code of a currency reference frame — ISO 4217 for fiat, conventional ticker for crypto; functional."
+msgstr "用于货币参照系的规范短代码——法定货币用 ISO 4217，加密货币用惯例代码；函数性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/declination|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for declination in degrees on a CelestialCoordinates value; frame-relative."
+msgstr "用于 CelestialCoordinates 值的赤纬（以度计）；相对于参照系。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/determinacyModel|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a reference frame's default determinacy model; functional."
+msgstr "用于参照系的默认确定性模型；函数性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dimensionCount|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the number of dimensions a reference frame spans; functional."
+msgstr "用于参照系所跨越的维数；函数性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/elevation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for elevation above sea level in metres on a GeoCoordinates point."
+msgstr "用于 GeoCoordinates 点的海拔，以米为单位，相对于海平面。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/eulerOrder|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the rotation order of an Euler-angle orientation (e.g. 'XYZ', 'ZYX', 'ZXZ')."
+msgstr "用于声明欧拉角方向的旋转顺序（例如“XYZ”“ZYX”“ZXZ”）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKind|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to relate a reference frame to its structural frame kind; functional."
+msgstr "用于把参照系与其结构性的参照系种类相关联；函数性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealm|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to relate a reference frame to its realm; functional."
+msgstr "用于把参照系与其领域相关联；函数性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameSolver|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to identify the external solver or transformation method that resolves coordinates in a frame."
+msgstr "用于标识在参照系中解析坐标的外部求解器或变换方法。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geocodeFrame|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the single geocoding frame a code is expressed in; functional, a subproperty of gmeow:hasReferenceFrame."
+msgstr "用于声明某代码所表达的唯一地理编码参照系；函数性，是 gmeow:hasReferenceFrame 的子属性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geocodeValue|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the canonical string value of a geocode in its frame; functional, the literal carrier behind the per-system accessors."
+msgstr "用于地理编码在其参照系中的规范字符串值；函数性，是各系统专属访问器背后的字面量载体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geohash|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a geohash base32 string on a Geocode."
+msgstr "用于 Geocode 上的 geohash base32 字符串。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geometryDeterminacy|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the ontic determinacy of a geometry's boundary — crisp (surveyed), vague, fuzzy, or disputed; a subproperty of gmeow:hasDeterminacy, non-functional."
+msgstr "用于几何边界的本体确定性——明确（经测量）、模糊、不确定或有争议；是 gmeow:hasDeterminacy 的子属性，非函数性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geometryResult|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the Geometry result of a coordinate observation; a subproperty of gmeow:observationResult."
+msgstr "用于坐标观测的 Geometry 结果；是 gmeow:observationResult 的子属性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geometryType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to classify a geometry by its structural kind; non-functional, so competing source classifications coexist."
+msgstr "用于按结构种类对几何分类；非函数性，使相互竞争的来源分类并存。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/h3|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for an H3 cell index string on a Geocode."
+msgstr "用于 Geocode 上的 H3 单元索引字符串。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/h3Resolution|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the resolution (0-15) of an H3 cell index; coarsenGuarded, so guard it before public projection."
+msgstr "用于声明 H3 单元索引的分辨率（0-15）；coarsenGuarded，因此在公开投影前应先加以保护。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasAxis|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to relate a reference frame to its coordinate axes."
+msgstr "用于把参照系与其坐标轴相关联。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCadastralReference|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to relate a place (parcel, lot, spatial unit) to a structured cadastral reference issued by a registry."
+msgstr "用于把地点（地块、地段、空间单元）与登记机构签发的结构化地籍参考相关联。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCapacity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the flat inverse link from a location to a capacity measurement."
+msgstr "用作从位置指向容量测量的扁平逆链接。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCelestialCoordinates|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to attach equatorial or other sky coordinates to a celestial location."
+msgstr "用于给天体位置附加赤道坐标或其他天空坐标。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCentroid|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the flat shortcut for a place's geometric centroid."
+msgstr "用作地点几何质心的扁平快捷方式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCoordinateMatrix|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to carry a transformation matrix, a 4x4 homogeneous pose matrix, an n-D coordinate matrix, or a geocode identifier (1x1) on an Axis, Pose, SpatialCoordinates, or Geocode."
+msgstr "用于在 Axis、Pose、SpatialCoordinates 或 Geocode 上携带变换矩阵、4x4 齐次位姿矩阵、n 维坐标矩阵或地理编码标识符（1x1）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCoordinateObservation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to link a place to the coordinate observations that assigned coordinates/geometry to it; non-functional, so multiple surveys coexist."
+msgstr "用于把地点与为其指派坐标或几何的坐标观测相关联；非函数性，使多次测量并存。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCoordinates|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the flat shortcut to attach a place's point coordinates for the common, single-survey case."
+msgstr "用作在常见的单次测量情形下附加地点点坐标的扁平快捷方式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasGeocode|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to relate a place to an alternative geocoding identifier expressed in a specific frame; non-functional, so multiple systems and competing codes coexist."
+msgstr "用于把地点与在特定参照系中表达的另一种地理编码标识符相关联；非函数性，使多个系统和相互竞争的代码并存。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasGeometry|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the flat shortcut to attach a place's geometry (point, line, polygon) for the common, single-survey case."
+msgstr "用作在常见的单次测量情形下附加地点几何（点、线、多边形）的扁平快捷方式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasMetricKind|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the distance/dissimilarity metric a frame uses for all proximity computations; functional."
+msgstr "用于声明参照系在所有邻近度计算中使用的距离或相异度度量；函数性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasNetworkAddress|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to attach a network address that locates a virtual location within a network topology."
+msgstr "用于附加在网络拓扑中定位虚拟位置的网络地址。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasOccupancy|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the flat inverse link from a location to an occupancy measurement."
+msgstr "用作从位置指向占用测量的扁平逆链接。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasPose|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to associate an entity with a frame-relative pose (position + orientation)."
+msgstr "用于把实体与相对于参照系的位姿（位置加方向）相关联。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasPoseOrientation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the rotational component of a pose; a part of the pose."
+msgstr "用于位姿的旋转分量；位姿的一部分。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasPosePosition|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the translational component of a pose, as SpatialCoordinates in the pose frame; a part of the pose."
+msgstr "用于位姿的平移分量，表示为位姿参照系中的 SpatialCoordinates；位姿的一部分。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasReferenceFrame|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the universal spine relating any entity or value to the reference frame it is expressed in (Principle 11)."
+msgstr "用作把任何实体或值与其所表达的参照系相关联的通用主干（原则 11）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasReferencePosition|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the origin of a celestial reference frame (topocentric, geocentric, barycentric, heliocentric); functional."
+msgstr "用于天球参照系的原点（站心、地心、质心、日心）；函数性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasSequenceCoordinates|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to link a sequence feature to its frame-relative coordinates; non-functional, so claims from different assemblies coexist."
+msgstr "用于把序列特征与其相对于参照系的坐标相关联；非函数性，使来自不同装配的主张并存。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasSequenceFeature|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to link a biological sequence location to a feature annotation on it; non-functional, so overlapping/nested features coexist."
+msgstr "用于把生物序列位点与其上的特征注释相关联；非函数性，使重叠或嵌套的特征并存。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasSpatialMeasurement|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the flat inverse link from an entity to a spatial measurement about it."
+msgstr "用作从实体指向其相关空间测量的扁平逆链接。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasTimeScale|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the time standard associated with a celestial reference frame; functional."
+msgstr "用于与天球参照系关联的时间标准；函数性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasTrajectorySample|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to attach discrete LocationState samples to a trajectory; non-functional, so several sampling strategies coexist."
+msgstr "用于给轨迹附加离散的 LocationState 采样；非函数性，使多种采样策略并存。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasUtilization|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the flat inverse link from a location to a utilization measurement."
+msgstr "用作从位置指向利用率测量的扁平逆链接。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/heading|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the compass direction an entity faces, clockwise from north, in degrees — the compass orientation facet."
+msgstr "用于实体所面对的罗盘方向，自北起顺时针，以度为单位——罗盘方向侧面。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/inReferenceAssembly|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the single reference assembly sequence coordinates are expressed in; functional, a subproperty of gmeow:hasReferenceFrame."
+msgstr "用于声明序列坐标所表达的唯一参考装配；函数性，是 gmeow:hasReferenceFrame 的子属性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/isHostedBy|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to relate a reference frame to the entity whose existence bounds it — a building, robot, or perceiver; non-functional, so shared/contested host claims coexist."
+msgstr "用于把参照系与其存在范围所依附的实体（建筑、机器人或感知者）相关联；非函数性，使共享或有争议的宿主主张并存。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/jurisdictionDeterminacy|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the ontic determinacy model of a jurisdiction claim — crisp, vague, fuzzy, or disputed; a subproperty of gmeow:hasDeterminacy, non-functional."
+msgstr "用于管辖主张的本体确定性模型——明确、模糊、不确定或有争议；是 gmeow:hasDeterminacy 的子属性，非函数性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/jurisdictionPlace|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single place a jurisdiction tenure governs; functional, constitutive of the situation's identity."
+msgstr "用于指明管辖权属期所治理的唯一地点；函数性，构成该情境标识的要素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/jurisdictionPolity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single governing polity (state, administrative body, organization) of a jurisdiction tenure; functional."
+msgstr "用于指明管辖权属期的唯一治理政体（国家、行政机构、组织）；函数性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/latitude|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the latitude of a GeoCoordinates point in decimal degrees."
+msgstr "用于 GeoCoordinates 点的纬度，以十进制度表示。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/locatedAt|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to situate any entity at a geographic, virtual, or storage location; location propagates up the containment ladder via the locatedAt ∘ containedInLocation chain."
+msgstr "用于把任何实体置于地理、虚拟或存储位置；位置沿包含阶梯经 locatedAt ∘ containedInLocation 链向上传播。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/longitude|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the longitude of a GeoCoordinates point in decimal degrees."
+msgstr "用于 GeoCoordinates 点的经度，以十进制度表示。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mgrs|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a Military Grid Reference System coordinate on a Geocode."
+msgstr "用于 Geocode 上的军事格网参考系统（MGRS）坐标。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mileMarker|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a linear-referencing mile-marker / chainage on a Geocode — distance along a road, railway, or pipeline."
+msgstr "用于 Geocode 上的线性参照里程标或桩号——沿道路、铁路或管道的距离。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressFrame|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the single network reference frame in which an address is expressed; functional, a subproperty of gmeow:hasReferenceFrame."
+msgstr "用于声明地址所表达的唯一网络参照系；函数性，是 gmeow:hasReferenceFrame 的子属性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to classify a network address by its scheme (a gmeow:NetworkAddressType value)."
+msgstr "用于按其方案对网络地址分类（gmeow:NetworkAddressType 值）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressValue|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the literal string of a network address — the single functional value of an IP, MAC, DNS name, URL, or port."
+msgstr "用于网络地址的字面量字符串——IP、MAC、DNS 名称、URL 或端口的唯一函数性值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/occupancyOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single location an occupancy measurement concerns; functional, a subproperty of gmeow:observedFeature."
+msgstr "用于指明占用测量所涉及的唯一位置；函数性，是 gmeow:observedFeature 的子属性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayAuthority|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single authority that imposed a regulatory overlay; functional."
+msgstr "用于指明施加某项监管叠加层的唯一机构；函数性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayDesignator|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the code or designator an authority assigns an overlay (ICAO airspace ID, NOTAM number, fisheries-zone code); functional, constitutive of administrative identity."
+msgstr "用于机构指派给叠加层的代码或名称（ICAO 空域标识、NOTAM 编号、渔区代码）；函数性，构成行政标识的要素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayDeterminacy|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the ontic determinacy of an overlay's boundary — crisp, vague, fuzzy, or disputed; a subproperty of gmeow:hasDeterminacy, non-functional."
+msgstr "用于叠加层边界的本体确定性——明确、模糊、不确定或有争议；是 gmeow:hasDeterminacy 的子属性，非函数性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayLowerBound|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the lower vertical bound of an overlay (altitude/depth/elevation) as a frame-relative math:Quantity."
+msgstr "用于叠加层的垂直下界（高度、深度、海拔），表示为相对于参照系的 math:Quantity。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayPlace|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single place a regulatory overlay applies over; functional, constitutive of identity."
+msgstr "用于指明监管叠加层所适用的唯一地点；函数性，构成其标识的要素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayRegulation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to link a regulatory overlay to the machine-readable rights statement (permissions, prohibitions, duties) governing it; non-functional."
+msgstr "用于把监管叠加层与约束它的机器可读权利声明（许可、禁止、义务）相关联；非函数性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to classify a regulatory overlay by one or more gmeow:RegulatoryOverlayType values; non-functional, so multi-source classifications coexist."
+msgstr "用于以一个或多个 gmeow:RegulatoryOverlayType 值对监管叠加层分类；非函数性，使多来源分类并存。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayUpperBound|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the upper vertical bound of an overlay as a frame-relative math:Quantity."
+msgstr "用于叠加层的垂直上界，表示为相对于参照系的 math:Quantity。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/parentFrame|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to nest a reference frame under its parent in a frame hierarchy (TF tree, Internet topology); functional."
+msgstr "用于把参照系嵌套在其父参照系之下，构成参照系层次结构（TF 树、互联网拓扑）；函数性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/physicalPlace|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the geographic Place where a storage location's device physically sits."
+msgstr "用于记录存储位置的设备实际所处的地理地点。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitch|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for rotation about the lateral axis in the Euler-angle facet."
+msgstr "用于欧拉角侧面中绕横轴的旋转。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeDeterminacy|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the ontic determinacy of a place's existence or boundary; a subproperty of gmeow:hasDeterminacy, non-functional."
+msgstr "用于地点存在或边界的本体确定性；是 gmeow:hasDeterminacy 的子属性，非函数性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeSupersedes|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to link a newer place to a prior one it supersedes; inverse of gmeow:placeSupersededBy, non-functional, so one successor may consolidate several predecessors."
+msgstr "用于把较新的地点与其所取代的先前地点相关联；是 gmeow:placeSupersededBy 的逆，非函数性，因此一个后继可以合并多个前身。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to classify a place by one or more gmeow:PlaceType values; non-functional, so multi-source classifications coexist as evidence."
+msgstr "用于以一个或多个 gmeow:PlaceType 值对地点分类；非函数性，使多来源分类作为证据并存。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/plusCode|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for an Open Location Code (Plus Code) on a Geocode."
+msgstr "用于 Geocode 上的开放位置码（Plus Code）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/poseFrame|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the frame in which a pose's position and orientation are expressed; a subproperty of gmeow:hasReferenceFrame, exactly-one per Pose."
+msgstr "用于声明位姿的位置和方向所表达的参照系；是 gmeow:hasReferenceFrame 的子属性，每个 Pose 恰好一个。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/proximity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the flat link from an entity to a proximity measurement about its distance/dissimilarity to another."
+msgstr "用作从实体指向有关其与另一实体距离或相异度的邻近度测量的扁平链接。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/proximityTo|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single target entity a proximity is measured to; functional, constitutive of the measurement's identity."
+msgstr "用于指明邻近度所测量到的唯一目标实体；函数性，构成测量标识的要素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/quaternionW|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the w (scalar) component of a unit quaternion orientation facet."
+msgstr "用于单位四元数方向侧面的 w（标量）分量。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/quaternionX|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the x component of a unit quaternion orientation facet."
+msgstr "用于单位四元数方向侧面的 x 分量。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/quaternionY|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the y component of a unit quaternion orientation facet."
+msgstr "用于单位四元数方向侧面的 y 分量。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/quaternionZ|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the z component of a unit quaternion orientation facet."
+msgstr "用于单位四元数方向侧面的 z 分量。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8dc|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to assert RCC-8 Disconnected — two regions share no point; symmetric."
+msgstr "用于断言 RCC-8 分离（Disconnected）——两个区域没有任何公共点；对称。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8ec|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to assert RCC-8 Externally Connected — regions share only boundary points; symmetric."
+msgstr "用于断言 RCC-8 外部相连（Externally Connected）——区域仅共享边界点；对称。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8eq|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to assert RCC-8 Equal — two regions are spatially identical; symmetric."
+msgstr "用于断言 RCC-8 相等（Equal）——两个区域在空间上完全相同；对称。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8ntpp|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to assert RCC-8 Non-Tangential Proper Part — a region lies entirely within another's interior; a specialization of gmeow:containedInLocation / gmeow:partOf, inverse of gmeow:rcc8ntppi."
+msgstr "用于断言 RCC-8 非相切真部分（Non-Tangential Proper Part）——一个区域完全位于另一个区域的内部；是 gmeow:containedInLocation / gmeow:partOf 的特化，是 gmeow:rcc8ntppi 的逆。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8ntppi|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to assert RCC-8 Non-Tangential Proper Part Inverse — the inverse of gmeow:rcc8ntpp; a specialization of gmeow:hasPart."
+msgstr "用于断言 RCC-8 非相切真部分之逆（Non-Tangential Proper Part Inverse）——gmeow:rcc8ntpp 的逆；是 gmeow:hasPart 的特化。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8po|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to assert RCC-8 Partial Overlap — regions overlap but neither is part of the other; symmetric."
+msgstr "用于断言 RCC-8 部分重叠（Partial Overlap）——区域相互重叠，但互不为对方的部分；对称。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8tpp|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to assert RCC-8 Tangential Proper Part — a region is a proper part sharing boundary; a specialization of gmeow:containedInLocation / gmeow:partOf, inverse of gmeow:rcc8tppi."
+msgstr "用于断言 RCC-8 相切真部分（Tangential Proper Part）——一个区域是共享边界的真部分；是 gmeow:containedInLocation / gmeow:partOf 的特化，是 gmeow:rcc8tppi 的逆。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8tppi|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to assert RCC-8 Tangential Proper Part Inverse — the whole-to-part inverse of gmeow:rcc8tpp; a specialization of gmeow:hasPart."
+msgstr "用于断言 RCC-8 相切真部分之逆（Tangential Proper Part Inverse）——gmeow:rcc8tpp 从整体到部分的逆；是 gmeow:hasPart 的特化。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceAuthority|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single registry or surveying authority that issued a cadastral reference; functional."
+msgstr "用于指明签发地籍参考的唯一登记机构或测量机构；函数性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceJurisdiction|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single jurisdiction under whose legal framework a cadastral reference is valid; functional."
+msgstr "用于指明地籍参考在其法律框架下有效的唯一管辖区；函数性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to classify a cadastral reference by its kind (parcel ID, folio, title, lot, survey plan); non-functional."
+msgstr "用于按类型对地籍参考分类（地块标识、册页、权属证书、地段、测量图）；非函数性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceValue|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the single identifier string of a cadastral reference; functional."
+msgstr "用于地籍参考的唯一标识符字符串；函数性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requiresHost|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to assert whether a reference frame needs a hosting entity to exist; functional boolean."
+msgstr "用于断言参照系是否需要宿主实体才能存在；函数性布尔值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rightAscension|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for right ascension in degrees on a CelestialCoordinates value; frame-relative."
+msgstr "用于 CelestialCoordinates 值的赤经（以度计）；相对于参照系。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/roll|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for rotation about the longitudinal axis in the Euler-angle facet."
+msgstr "用于欧拉角侧面中绕纵轴的旋转。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceEnd|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the 1-based inclusive end position of a feature on a sequence; functional, frame-relative."
+msgstr "用于序列上特征的终点位置，从 1 起计且包含端点；函数性，相对于参照系。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceFeatureType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to classify a sequence feature by one or more gmeow:SequenceFeatureType values; non-functional, so multi-source classifications coexist."
+msgstr "用于以一个或多个 gmeow:SequenceFeatureType 值对序列特征分类；非函数性，使多来源分类并存。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceStart|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the 1-based inclusive start position of a feature on a sequence; functional, frame-relative."
+msgstr "用于序列上特征的起点位置，从 1 起计且包含端点；函数性，相对于参照系。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceStrand|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the strand orientation of a feature on a double-stranded sequence; functional."
+msgstr "用于双链序列上特征的链方向；函数性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/spatialCoverage|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the spatial extent or scope a creative work is about (Dublin Core spatial alignment)."
+msgstr "用于创作作品所涉及的空间范围或覆盖面（与 Dublin Core 空间属性对齐）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/spatialMeasurementOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the entity whose spatial property a measurement observes; a subproperty of gmeow:observedFeature."
+msgstr "用于指明测量所观测其空间属性的实体；是 gmeow:observedFeature 的子属性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/spatiallyConnectsTo|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for locations that are traversable to one another — a road segment, network link, portal, or transit connection; symmetric, a specialization of gmeow:connectsTo."
+msgstr "用于可相互通行的位置——路段、网络链路、门户或交通换乘；对称，是 gmeow:connectsTo 的特化。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateAtInstant|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to scope a point-like location state to a single instant."
+msgstr "用于把点状位置状态限定在单个时刻。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateDuringInterval|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to scope a location state to a time interval over which it holds."
+msgstr "用于把位置状态限定在其成立的时间区间。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateHasAngularVelocity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the angular velocity at a location state, as a math:Quantity in the state's frame; non-functional."
+msgstr "用于位置状态的角速度，表示为该状态参照系中的 math:Quantity；非函数性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateHasVelocity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the linear velocity at a location state, as a math:Quantity in the state's frame; non-functional, so competing sensor readings coexist."
+msgstr "用于位置状态的线速度，表示为该状态参照系中的 math:Quantity；非函数性，使相互竞争的传感器读数并存。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single entity whose location state this is; functional."
+msgstr "用于指明该位置状态所属的唯一实体；函数性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateReferenceFrame|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the single frame in which a location state's pose and velocity are expressed; functional, a subproperty of gmeow:hasReferenceFrame."
+msgstr "用于声明位置状态的位姿和速度所表达的唯一参照系；函数性，是 gmeow:hasReferenceFrame 的子属性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storageMedium|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the constitutive medium of a storage location; functional, because a different medium is a different store."
+msgstr "用于声明存储位置的构成介质；函数性，因为不同的介质即是不同的存储。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storagePath|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the path, key, or URI of a storage location within its service."
+msgstr "用于存储位置在其服务中的路径、键或 URI。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storageService|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the service or system hosting a storage location."
+msgstr "用于指明托管存储位置的服务或系统。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storedIn|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record where a digital object's bytes reside — the structured form of a source's location — as a specialization of gmeow:locatedAt."
+msgstr "用于记录数字对象的字节所在之处——来源位置的结构化形式——是 gmeow:locatedAt 的特化。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureDeterminacy|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the ontic determinacy of a tenure's boundary or claim — crisp, vague, fuzzy, or disputed; a subproperty of gmeow:hasDeterminacy, non-functional."
+msgstr "用于权属期的边界或主张的本体确定性——明确、模糊、不确定或有争议；是 gmeow:hasDeterminacy 的子属性，非函数性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureParty|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single party holding the tenure's rights; functional."
+msgstr "用于指明持有该权属期各项权利的唯一当事方；函数性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenurePlace|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single place (parcel, lot, spatial unit) a land tenure applies over; functional, constitutive of identity."
+msgstr "用于指明土地权属所适用的唯一地点（地块、地段、空间单元）；函数性，构成其标识的要素。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureRights|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to link a land tenure to the machine-readable rights statement governing it; non-functional."
+msgstr "用于把土地权属与约束它的机器可读权利声明相关联；非函数性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to classify a land tenure by one or more gmeow:LandTenureType values; non-functional, so multi-source classifications coexist."
+msgstr "用于以一个或多个 gmeow:LandTenureType 值对土地权属分类；非函数性，使多来源分类并存。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/timezone|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for an IANA time-zone identifier on a location; non-functional, so a large place may span several zones."
+msgstr "用于位置上的 IANA 时区标识符；非函数性，因为大型地点可以跨越多个时区。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/trajectoryOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single entity whose path a trajectory describes; functional."
+msgstr "用于指明轨迹所描述其路径的唯一实体；函数性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/trajectoryReferenceFrame|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the single frame in which a trajectory's samples are expressed; functional."
+msgstr "用于声明轨迹的采样所表达的唯一参照系；函数性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/transformsTo|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare that one frame can be mathematically transformed to another (e.g. liftover, datum conversion)."
+msgstr "用于声明一个参照系可以通过数学变换转换为另一个（例如 liftover、基准转换）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/unLocode|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a UN/LOCODE transport-location code on a Geocode."
+msgstr "用于 Geocode 上的 UN/LOCODE 运输地点代码。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/utilizationOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single location a utilization measurement concerns; functional, a subproperty of gmeow:observedFeature."
+msgstr "用于指明利用率测量所涉及的唯一位置；函数性，是 gmeow:observedFeature 的子属性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/virtualLocationType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to classify a virtual location by one or more gmeow:VirtualLocationType values; non-functional, so multi-source classifications coexist."
+msgstr "用于以一个或多个 gmeow:VirtualLocationType 值对虚拟位置分类；非函数性，使多来源分类并存。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/virtualPlatform|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the platform hosting a virtual location (Zoom, Meet, a chat service)."
+msgstr "用于指明托管虚拟位置的平台（Zoom、Meet、聊天服务）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/what3words|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a what3words three-word address on a Geocode."
+msgstr "用于 Geocode 上的 what3words 三词地址。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/yaw|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for rotation about the vertical axis in the Euler-angle orientation facet."
+msgstr "用于欧拉角方向侧面中绕垂直轴的旋转。"

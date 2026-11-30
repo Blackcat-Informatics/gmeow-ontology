@@ -1656,3 +1656,751 @@ msgstr ""
 "caduques restent enregistrées avec gmeow:displayable false (principe 10). Le calcul des "
 "superficies et des intersections relève du solveur (principe 12). L’alignement sur ISO "
 "19152 LADM et INSPIRE Cadastral Parcels se fait par référence (SSSOM)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Axis|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a coordinate axis or dimension of a reference frame (X, Y, Z, latitude, time, a joint angle)."
+msgstr "Utiliser pour un axe de coordonnées ou une dimension d’un référentiel (X, Y, Z, latitude, temps, angle d’articulation)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/BiologicalSequenceLocation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a sequence-level container locus — a chromosome, contig, scaffold, or the sequence itself — that hosts feature annotations."
+msgstr "Utiliser pour un lieu conteneur au niveau de la séquence — un chromosome, un contig, un scaffold ou la séquence elle-même — qui héberge des annotations de caractéristiques."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CadastralReference|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a structured land-administration identifier — parcel number, folio, title, lot, or survey-plan reference issued by a registry."
+msgstr "Utiliser pour un identifiant structuré d’administration foncière — numéro de parcelle, folio, titre, lot ou référence de plan d’arpentage délivrés par un registre."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CadastralReferenceType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to mint a new kind of cadastral reference as an individual on the open value vocabulary."
+msgstr "Utiliser pour créer un nouveau genre de référence cadastrale comme individu du vocabulaire de valeurs ouvert."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Capacity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reify the maximum number of entities a location can hold, as a Measurement; contested capacities coexist as standpoint-indexed instances."
+msgstr "Utiliser pour réifier le nombre maximal d’entités qu’un lieu peut contenir, comme Measurement ; les capacités contestées coexistent comme instances indexées par point de vue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CelestialCoordinates|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a point on the celestial sphere — right ascension, declination, optional epoch — when the sky frame (ICRS, FK5, Galactic) is explicit."
+msgstr "Utiliser pour un point de la sphère céleste — ascension droite, déclinaison, époque facultative — lorsque le repère du ciel (ICRS, FK5, galactique) est explicite."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CelestialLocation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for an astronomical locus — a sky position, solar-system body, spacecraft, or deep-sky object — typed by gmeow:celestialObjectType."
+msgstr "Utiliser pour un lieu astronomique — position dans le ciel, corps du système solaire, engin spatial ou objet du ciel profond — typé par gmeow:celestialObjectType."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CelestialObjectType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to mint or reference a kind of astronomical object (the IVOA object-type superset) as a value individual."
+msgstr "Utiliser pour créer ou référencer un genre d’objet astronomique (le sur-ensemble de types d’objets de l’IVOA) comme individu de valeur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CelestialReferenceOrigin|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to mint or reference the origin of a celestial coordinate system (topocentric, geocentric, barycentric, heliocentric), aligned to IVOA refposition."
+msgstr "Utiliser pour créer ou référencer l’origine d’un système de coordonnées célestes (topocentrique, géocentrique, barycentrique, héliocentrique), aligné sur refposition de l’IVOA."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ContainmentTenure|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reify time-scoped place-in-place containment for boundary changes, re-organisations, or disputed parallel parents."
+msgstr "Utiliser pour réifier l’inclusion d’un lieu dans un autre bornée dans le temps, pour des changements de limites, des réorganisations ou des parents parallèles contestés."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoordinateObservation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reify a survey that assigned coordinates or geometry to a place, so multiple surveys (GPS 2023, LiDAR 2024) coexist as standpoint-indexed observations."
+msgstr "Utiliser pour réifier un relevé qui a attribué des coordonnées ou une géométrie à un lieu, de sorte que plusieurs relevés (GPS 2023, LiDAR 2024) coexistent comme observations indexées par point de vue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FrameKind|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the structural type of a reference frame (geodetic, Cartesian, polar, grid, narrative) as a value individual."
+msgstr "Utiliser pour nommer le type structurel d’un référentiel (géodésique, cartésien, polaire, grille, narratif) comme individu de valeur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FrameRealm|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the physical, virtual, or conceptual domain of a reference frame (terrestrial, celestial, currency, temporal, …) as a value individual."
+msgstr "Utiliser pour nommer le domaine physique, virtuel ou conceptuel d’un référentiel (terrestre, céleste, monétaire, temporel, …) comme individu de valeur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GeoCoordinates|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a geographic point value — latitude, longitude, optional elevation — as the result of a coordinate observation or the target of gmeow:hasCoordinates."
+msgstr "Utiliser pour une valeur de point géographique — latitude, longitude, élévation facultative — comme résultat d’une observation de coordonnées ou cible de gmeow:hasCoordinates."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Geocode|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for an alternative geocoding identifier — Plus Code, what3words, geohash, MGRS, UN/LOCODE, mile-marker — carried in its own reference frame."
+msgstr "Utiliser pour un identifiant de géocodage alternatif — Plus Code, what3words, geohash, MGRS, UN/LOCODE, borne kilométrique — porté dans son propre référentiel."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Geometry|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the spatial extent of a place richer than a point — a line or polygon — serialized as WKT or GeoJSON."
+msgstr "Utiliser pour l’étendue spatiale d’un lieu plus riche qu’un point — une ligne ou un polygone — sérialisée en WKT ou en GeoJSON."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GeometryType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to mint or reference a structural geometry kind (point, line, polygon, multi*) aligned to GeoSPARQL simple features."
+msgstr "Utiliser pour créer ou référencer un genre de géométrie structurelle (point, ligne, polygone, multi*) aligné sur les entités simples de GeoSPARQL."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/JurisdictionTenure|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reify a time-scoped sovereignty/administrative-jurisdiction fact when period, standpoint, or contestation matter."
+msgstr "Utiliser pour réifier un fait de souveraineté ou de juridiction administrative borné dans le temps, lorsque la période, le point de vue ou la contestation comptent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LandTenure|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reify a time-scoped property right (ownership, lease, easement, mortgage, usufruct) a party holds over a place, bridging to the rights slice."
+msgstr "Utiliser pour réifier un droit de propriété borné dans le temps (propriété, bail, servitude, hypothèque, usufruit) qu’une partie détient sur un lieu, en faisant le pont avec la tranche des droits."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LandTenureType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to mint a new kind of land tenure as an individual on the open value vocabulary."
+msgstr "Utiliser pour créer un nouveau genre de tenure foncière comme individu du vocabulaire de valeurs ouvert."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Location|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the umbrella domain for anything an entity can be situated at — geographic, virtual, storage, or celestial — when the kind of locus is not yet committed."
+msgstr "Utiliser comme domaine englobant pour tout ce où une entité peut être située — géographique, virtuel, de stockage ou céleste — lorsque le genre de lieu n’est pas encore arrêté."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LocationState|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the state of a moving entity at an instant or interval — its location, pose, and velocity in an explicit frame."
+msgstr "Utiliser pour l’état d’une entité mobile à un instant ou sur un intervalle — sa localisation, sa pose et sa vitesse dans un référentiel explicite."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MetricKind|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name how distance or dissimilarity is computed in a frame — geodesic, Euclidean, cosine, edit-distance, graph-hops — as a value individual."
+msgstr "Utiliser pour nommer la manière dont la distance ou la dissimilarité est calculée dans un référentiel — géodésique, euclidienne, cosinus, distance d’édition, sauts de graphe — comme individu de valeur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NetworkAddress|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to promote a virtual location's address to a frame-relative coordinate when the IP/MAC/DNS/URL/port/BGP-AS value needs an explicit frame, provenance, confidence, or standpoint."
+msgstr "Utiliser pour promouvoir l’adresse d’un lieu virtuel en coordonnée relative à un référentiel lorsque la valeur IP/MAC/DNS/URL/port/AS BGP requiert un référentiel, une provenance, une confiance ou un point de vue explicites."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NetworkAddressType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to mint a new kind of network address as an individual on the open value vocabulary."
+msgstr "Utiliser pour créer un nouveau genre d’adresse réseau comme individu du vocabulaire de valeurs ouvert."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Occupancy|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reify the current number of entities at a location, as a Measurement (sensor reading, manual count, or solver-derived)."
+msgstr "Utiliser pour réifier le nombre actuel d’entités à un lieu, comme Measurement (relevé de capteur, comptage manuel ou dérivé d’un solveur)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Orientation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the rotational component of a pose, in any of the co-equal facets — quaternion, Euler angles, or compass heading/bearing."
+msgstr "Utiliser pour la composante rotationnelle d’une pose, selon l’une des facettes à égalité — quaternion, angles d’Euler ou cap/relèvement de boussole."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Place|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a geographic locus at ANY granularity — country, region, city, building, floor, room — letting gmeow:placeType say which."
+msgstr "Utiliser pour un lieu géographique à N’IMPORTE QUELLE granularité — pays, région, ville, bâtiment, étage, pièce — en laissant gmeow:placeType dire laquelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PlaceType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to mint a new kind of geographic place (the GeoNames feature-code superset) as an individual on the open value vocabulary."
+msgstr "Utiliser pour créer un nouveau genre de lieu géographique (le sur-ensemble des codes de caractéristiques de GeoNames) comme individu du vocabulaire de valeurs ouvert."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Pose|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a frame-relative 6-DOF position-plus-orientation of an object (IEEE 1872 / OGC GeoPose alignment)."
+msgstr "Utiliser pour une position à six degrés de liberté, relative à un référentiel, combinant position et orientation d’un objet (alignement IEEE 1872 / OGC GeoPose)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProximityMeasurement|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reify a measured distance, dissimilarity, or proximity between two entities in a frame that declares its metric kind."
+msgstr "Utiliser pour réifier une distance, une dissimilarité ou une proximité mesurée entre deux entités dans un référentiel qui déclare son genre de métrique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ReferenceFrame|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for any reference system — coordinate system, datum, grid, or platform space — relative to which coordinates and measurements are expressed (Principle 11)."
+msgstr "Utiliser pour tout système de référence — système de coordonnées, datum, grille ou espace de plateforme — relativement auquel coordonnées et mesures sont exprimées (Principe 11)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RegulatoryOverlay|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reify a time-scoped fact that a specific regulation (zoning, protected area, restricted airspace, sanctions, tax/electoral/postal/time/maritime/aviation zone) applies over a place."
+msgstr "Utiliser pour réifier un fait borné dans le temps selon lequel une réglementation précise (zonage, aire protégée, espace aérien restreint, sanctions, zone fiscale/électorale/postale/horaire/maritime/aérienne) s’applique sur un lieu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RegulatoryOverlayType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to mint a new kind of regulatory overlay as an individual on the open value vocabulary (zoning, maritime, aviation, …)."
+msgstr "Utiliser pour créer un nouveau genre de surcouche réglementaire comme individu du vocabulaire de valeurs ouvert (zonage, maritime, aviation, …)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SequenceCoordinates|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for frame-relative coordinates on a biological sequence — start, end, and strand in an explicit reference assembly (FALDO alignment)."
+msgstr "Utiliser pour des coordonnées relatives à un référentiel sur une séquence biologique — début, fin et brin dans un assemblage de référence explicite (alignement FALDO)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SequenceFeature|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a feature/annotation on a biological sequence — a gene, exon, SNP, or CDS with start, end, strand, and type in an assembly frame."
+msgstr "Utiliser pour une caractéristique ou une annotation sur une séquence biologique — un gène, un exon, un SNP ou une CDS avec début, fin, brin et type dans un référentiel d’assemblage."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SequenceFeatureType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to mint or reference a kind of sequence feature (the Sequence Ontology superset) as a value individual."
+msgstr "Utiliser pour créer ou référencer un genre de caractéristique de séquence (le sur-ensemble de la Sequence Ontology) comme individu de valeur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SpatialCoordinates|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a position expressed as coordinate values in a specific reference frame — the general frame-relative coordinate carrier."
+msgstr "Utiliser pour une position exprimée en valeurs de coordonnées dans un référentiel précis — le support général de coordonnées relatives à un référentiel."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SpatialMeasurement|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the parent for any reified measurement assigning a spatial property — coordinates, geometry, pose, extent — realising Principle 3 for space."
+msgstr "Utiliser comme parent de toute mesure réifiée attribuant une propriété spatiale — coordonnées, géométrie, pose, étendue — réalisant le Principe 3 pour l’espace."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StorageLocation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for where digital bytes reside — a cloud folder, object-store bucket, filesystem path, content-addressed store, or physical disk — as the structured form of gmeow:storedIn."
+msgstr "Utiliser pour l’endroit où résident des octets numériques — un dossier infonuagique, un seau de stockage d’objets, un chemin de système de fichiers, un stockage adressé par contenu ou un disque physique — comme forme structurée de gmeow:storedIn."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StorageMedium|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to mint a new storage-medium kind as an individual on the open value vocabulary."
+msgstr "Utiliser pour créer un nouveau genre de support de stockage comme individu du vocabulaire de valeurs ouvert."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StrandOrientation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reference the strand direction of a sequence feature (forward/Watson, reverse/Crick, or both) as a value individual."
+msgstr "Utiliser pour référencer le sens du brin d’une caractéristique de séquence (direct/Watson, inverse/Crick ou les deux) comme individu de valeur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Trajectory|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the continuous space-time path of a moving entity, sampled by LocationStates."
+msgstr "Utiliser pour le trajet continu dans l’espace-temps d’une entité mobile, échantillonné par des LocationStates."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Utilization|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reify the occupancy-to-capacity ratio at a location, as a Measurement."
+msgstr "Utiliser pour réifier le rapport occupation/capacité à un lieu, comme Measurement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/VirtualLocation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a non-geographic locus reachable online — a conference room, chat space, website, or social-media page — typed by gmeow:virtualLocationType."
+msgstr "Utiliser pour un lieu non géographique accessible en ligne — une salle de conférence, un espace de clavardage, un site web ou une page de médias sociaux — typé par gmeow:virtualLocationType."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/VirtualLocationType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to mint a new kind of virtual location as an individual on the open value vocabulary."
+msgstr "Utiliser pour créer un nouveau genre de lieu virtuel comme individu du vocabulaire de valeurs ouvert."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accessUrl|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the flat shortcut for a virtual location's join/access URL."
+msgstr "Utiliser comme raccourci à plat de l’URL d’accès ou de participation d’un lieu virtuel."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/adjacentTo|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for locations that border one another; symmetric."
+msgstr "Utiliser pour des lieux qui se jouxtent ; symétrique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/asGeoJSON|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to carry a GeoJSON serialization of a geometry; aligns to geo:asGeoJSON for spatial engines."
+msgstr "Utiliser pour porter une sérialisation GeoJSON d’une géométrie ; aligné sur geo:asGeoJSON pour les moteurs spatiaux."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/asWKT|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to carry a Well-Known Text serialization of a geometry; aligns to geo:asWKT for spatial engines."
+msgstr "Utiliser pour porter une sérialisation Well-Known Text d’une géométrie ; aligné sur geo:asWKT pour les moteurs spatiaux."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bearing|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the angle between an entity's forward direction and a reference direction (typically north), in degrees."
+msgstr "Utiliser pour l’angle entre la direction avant d’une entité et une direction de référence (typiquement le nord), en degrés."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/capacityOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single location a capacity measurement concerns; functional, a subproperty of gmeow:observedFeature."
+msgstr "Utiliser pour nommer l’unique lieu que concerne une mesure de capacité ; fonctionnelle, sous-propriété de gmeow:observedFeature."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/celestialEpoch|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the epoch (Julian year) for which celestial coordinates are expressed — required for proper-motion propagation."
+msgstr "Utiliser pour l’époque (année julienne) à laquelle les coordonnées célestes sont exprimées — requise pour la propagation du mouvement propre."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/celestialObjectType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to classify a celestial location by one or more gmeow:CelestialObjectType values; non-functional, so multi-source classifications coexist."
+msgstr "Utiliser pour classer un lieu céleste par une ou plusieurs valeurs gmeow:CelestialObjectType ; non fonctionnelle, de sorte que des classifications de sources multiples coexistent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containedInLocation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for spatial/topological containment of any Location in a larger one; transitive, a specialization of gmeow:partOf, and the property the locatedAt chain walks."
+msgstr "Utiliser pour l’inclusion spatiale ou topologique de tout Location dans un plus grand ; transitive, spécialisation de gmeow:partOf, et propriété que parcourt la chaîne locatedAt."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containedInPlace|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to chain geographic place-in-place nesting (room ⊂ building ⊂ city ⊂ region ⊂ country); transitive, a specialization of the universal gmeow:partOf spine."
+msgstr "Utiliser pour enchaîner l’imbrication géographique lieu-dans-lieu (pièce ⊂ bâtiment ⊂ ville ⊂ région ⊂ pays) ; transitive, spécialisation de l’épine universelle gmeow:partOf."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containmentChild|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single contained (child) place of a containment tenure; functional."
+msgstr "Utiliser pour nommer l’unique lieu contenu (enfant) d’une tenure de confinement ; fonctionnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containmentParent|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single containing (parent) place of a containment tenure; functional."
+msgstr "Utiliser pour nommer l’unique lieu contenant (parent) d’une tenure de confinement ; fonctionnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/containsPlace|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to read or assert the whole-to-part direction of geographic containment — the inverse of gmeow:containedInPlace."
+msgstr "Utiliser pour lire ou affirmer le sens du tout vers la partie de l’inclusion géographique — l’inverse de gmeow:containedInPlace."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coordinateFrame|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the single frame a SpatialCoordinates value is expressed in; functional, a subproperty of gmeow:hasReferenceFrame."
+msgstr "Utiliser pour déclarer l’unique référentiel dans lequel une valeur SpatialCoordinates est exprimée ; fonctionnelle, sous-propriété de gmeow:hasReferenceFrame."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coordinateObservationOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the place a coordinate observation observed; a subproperty of gmeow:spatialMeasurementOf (and thence gmeow:observedFeature)."
+msgstr "Utiliser pour nommer le lieu qu’une observation de coordonnées a observé ; sous-propriété de gmeow:spatialMeasurementOf (et donc de gmeow:observedFeature)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coordinateResult|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the GeoCoordinates result of a coordinate observation; a subproperty of gmeow:observationResult."
+msgstr "Utiliser pour le résultat GeoCoordinates d’une observation de coordonnées ; sous-propriété de gmeow:observationResult."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/currencyCode|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the canonical short code of a currency reference frame — ISO 4217 for fiat, conventional ticker for crypto; functional."
+msgstr "Utiliser pour le code court canonique d’un référentiel monétaire — ISO 4217 pour les monnaies fiduciaires, symbole boursier conventionnel pour les cryptomonnaies ; fonctionnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/declination|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for declination in degrees on a CelestialCoordinates value; frame-relative."
+msgstr "Utiliser pour la déclinaison en degrés d’une valeur CelestialCoordinates ; relative à un référentiel."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/determinacyModel|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a reference frame's default determinacy model; functional."
+msgstr "Utiliser pour le modèle de déterminacité par défaut d’un référentiel ; fonctionnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dimensionCount|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the number of dimensions a reference frame spans; functional."
+msgstr "Utiliser pour le nombre de dimensions que couvre un référentiel ; fonctionnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/elevation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for elevation above sea level in metres on a GeoCoordinates point."
+msgstr "Utiliser pour l’élévation au-dessus du niveau de la mer, en mètres, d’un point GeoCoordinates."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/eulerOrder|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the rotation order of an Euler-angle orientation (e.g. 'XYZ', 'ZYX', 'ZXZ')."
+msgstr "Utiliser pour déclarer l’ordre de rotation d’une orientation en angles d’Euler (p. ex. « XYZ », « ZYX », « ZXZ »)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameKind|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to relate a reference frame to its structural frame kind; functional."
+msgstr "Utiliser pour relier un référentiel à son genre structurel de référentiel ; fonctionnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameRealm|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to relate a reference frame to its realm; functional."
+msgstr "Utiliser pour relier un référentiel à son domaine ; fonctionnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/frameSolver|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to identify the external solver or transformation method that resolves coordinates in a frame."
+msgstr "Utiliser pour identifier le solveur externe ou la méthode de transformation qui résout les coordonnées dans un référentiel."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geocodeFrame|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the single geocoding frame a code is expressed in; functional, a subproperty of gmeow:hasReferenceFrame."
+msgstr "Utiliser pour déclarer l’unique référentiel de géocodage dans lequel un code est exprimé ; fonctionnelle, sous-propriété de gmeow:hasReferenceFrame."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geocodeValue|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the canonical string value of a geocode in its frame; functional, the literal carrier behind the per-system accessors."
+msgstr "Utiliser pour la valeur chaîne canonique d’un géocode dans son référentiel ; fonctionnelle, le support littéral derrière les accesseurs propres à chaque système."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geohash|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a geohash base32 string on a Geocode."
+msgstr "Utiliser pour une chaîne geohash en base 32 sur un Geocode."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geometryDeterminacy|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the ontic determinacy of a geometry's boundary — crisp (surveyed), vague, fuzzy, or disputed; a subproperty of gmeow:hasDeterminacy, non-functional."
+msgstr "Utiliser pour la déterminacité ontique de la frontière d’une géométrie — nette (arpentée), vague, floue ou contestée ; sous-propriété de gmeow:hasDeterminacy, non fonctionnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geometryResult|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the Geometry result of a coordinate observation; a subproperty of gmeow:observationResult."
+msgstr "Utiliser pour le résultat Geometry d’une observation de coordonnées ; sous-propriété de gmeow:observationResult."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/geometryType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to classify a geometry by its structural kind; non-functional, so competing source classifications coexist."
+msgstr "Utiliser pour classer une géométrie selon son genre structurel ; non fonctionnelle, de sorte que des classifications concurrentes de sources coexistent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/h3|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for an H3 cell index string on a Geocode."
+msgstr "Utiliser pour une chaîne d’index de cellule H3 sur un Geocode."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/h3Resolution|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the resolution (0-15) of an H3 cell index; coarsenGuarded, so guard it before public projection."
+msgstr "Utiliser pour déclarer la résolution (0-15) d’un index de cellule H3 ; coarsenGuarded, donc à protéger avant toute projection publique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasAxis|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to relate a reference frame to its coordinate axes."
+msgstr "Utiliser pour relier un référentiel à ses axes de coordonnées."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCadastralReference|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to relate a place (parcel, lot, spatial unit) to a structured cadastral reference issued by a registry."
+msgstr "Utiliser pour relier un lieu (parcelle, lot, unité spatiale) à une référence cadastrale structurée délivrée par un registre."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCapacity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the flat inverse link from a location to a capacity measurement."
+msgstr "Utiliser comme lien inverse à plat d’un lieu vers une mesure de capacité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCelestialCoordinates|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to attach equatorial or other sky coordinates to a celestial location."
+msgstr "Utiliser pour rattacher des coordonnées équatoriales ou autres du ciel à un lieu céleste."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCentroid|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the flat shortcut for a place's geometric centroid."
+msgstr "Utiliser comme raccourci à plat du centroïde géométrique d’un lieu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCoordinateMatrix|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to carry a transformation matrix, a 4x4 homogeneous pose matrix, an n-D coordinate matrix, or a geocode identifier (1x1) on an Axis, Pose, SpatialCoordinates, or Geocode."
+msgstr "Utiliser pour porter une matrice de transformation, une matrice de pose homogène 4x4, une matrice de coordonnées n-D ou un identifiant de géocode (1x1) sur un Axis, un Pose, un SpatialCoordinates ou un Geocode."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCoordinateObservation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to link a place to the coordinate observations that assigned coordinates/geometry to it; non-functional, so multiple surveys coexist."
+msgstr "Utiliser pour relier un lieu aux observations de coordonnées qui lui ont attribué des coordonnées ou une géométrie ; non fonctionnelle, de sorte que plusieurs relevés coexistent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCoordinates|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the flat shortcut to attach a place's point coordinates for the common, single-survey case."
+msgstr "Utiliser comme raccourci à plat pour rattacher les coordonnées ponctuelles d’un lieu dans le cas courant d’un relevé unique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasGeocode|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to relate a place to an alternative geocoding identifier expressed in a specific frame; non-functional, so multiple systems and competing codes coexist."
+msgstr "Utiliser pour relier un lieu à un identifiant de géocodage alternatif exprimé dans un référentiel précis ; non fonctionnelle, de sorte que plusieurs systèmes et codes concurrents coexistent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasGeometry|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the flat shortcut to attach a place's geometry (point, line, polygon) for the common, single-survey case."
+msgstr "Utiliser comme raccourci à plat pour rattacher la géométrie d’un lieu (point, ligne, polygone) dans le cas courant d’un relevé unique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasMetricKind|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the distance/dissimilarity metric a frame uses for all proximity computations; functional."
+msgstr "Utiliser pour déclarer la métrique de distance ou de dissimilarité qu’un référentiel emploie pour tous les calculs de proximité ; fonctionnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasNetworkAddress|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to attach a network address that locates a virtual location within a network topology."
+msgstr "Utiliser pour rattacher une adresse réseau qui situe un lieu virtuel dans une topologie de réseau."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasOccupancy|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the flat inverse link from a location to an occupancy measurement."
+msgstr "Utiliser comme lien inverse à plat d’un lieu vers une mesure d’occupation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasPose|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to associate an entity with a frame-relative pose (position + orientation)."
+msgstr "Utiliser pour associer une entité à une pose relative à un référentiel (position + orientation)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasPoseOrientation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the rotational component of a pose; a part of the pose."
+msgstr "Utiliser pour la composante rotationnelle d’une pose ; partie de la pose."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasPosePosition|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the translational component of a pose, as SpatialCoordinates in the pose frame; a part of the pose."
+msgstr "Utiliser pour la composante de translation d’une pose, comme SpatialCoordinates dans le référentiel de la pose ; partie de la pose."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasReferenceFrame|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the universal spine relating any entity or value to the reference frame it is expressed in (Principle 11)."
+msgstr "Utiliser comme épine universelle reliant toute entité ou valeur au référentiel dans lequel elle est exprimée (Principe 11)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasReferencePosition|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the origin of a celestial reference frame (topocentric, geocentric, barycentric, heliocentric); functional."
+msgstr "Utiliser pour l’origine d’un référentiel céleste (topocentrique, géocentrique, barycentrique, héliocentrique) ; fonctionnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasSequenceCoordinates|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to link a sequence feature to its frame-relative coordinates; non-functional, so claims from different assemblies coexist."
+msgstr "Utiliser pour relier une caractéristique de séquence à ses coordonnées relatives à un référentiel ; non fonctionnelle, de sorte que des affirmations issues d’assemblages différents coexistent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasSequenceFeature|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to link a biological sequence location to a feature annotation on it; non-functional, so overlapping/nested features coexist."
+msgstr "Utiliser pour relier un lieu de séquence biologique à une annotation de caractéristique qui s’y trouve ; non fonctionnelle, de sorte que des caractéristiques chevauchantes ou imbriquées coexistent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasSpatialMeasurement|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the flat inverse link from an entity to a spatial measurement about it."
+msgstr "Utiliser comme lien inverse à plat d’une entité vers une mesure spatiale qui la concerne."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasTimeScale|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the time standard associated with a celestial reference frame; functional."
+msgstr "Utiliser pour l’étalon de temps associé à un référentiel céleste ; fonctionnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasTrajectorySample|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to attach discrete LocationState samples to a trajectory; non-functional, so several sampling strategies coexist."
+msgstr "Utiliser pour rattacher des échantillons LocationState discrets à une trajectoire ; non fonctionnelle, de sorte que plusieurs stratégies d’échantillonnage coexistent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasUtilization|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the flat inverse link from a location to a utilization measurement."
+msgstr "Utiliser comme lien inverse à plat d’un lieu vers une mesure d’utilisation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/heading|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the compass direction an entity faces, clockwise from north, in degrees — the compass orientation facet."
+msgstr "Utiliser pour la direction de boussole vers laquelle une entité fait face, dans le sens horaire depuis le nord, en degrés — la facette d’orientation boussole."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/inReferenceAssembly|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the single reference assembly sequence coordinates are expressed in; functional, a subproperty of gmeow:hasReferenceFrame."
+msgstr "Utiliser pour déclarer l’unique assemblage de référence dans lequel des coordonnées de séquence sont exprimées ; fonctionnelle, sous-propriété de gmeow:hasReferenceFrame."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/isHostedBy|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to relate a reference frame to the entity whose existence bounds it — a building, robot, or perceiver; non-functional, so shared/contested host claims coexist."
+msgstr "Utiliser pour relier un référentiel à l’entité dont l’existence le borne — un bâtiment, un robot ou un observateur ; non fonctionnelle, de sorte que des affirmations d’hôte partagées ou contestées coexistent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/jurisdictionDeterminacy|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the ontic determinacy model of a jurisdiction claim — crisp, vague, fuzzy, or disputed; a subproperty of gmeow:hasDeterminacy, non-functional."
+msgstr "Utiliser pour le modèle de déterminacité ontique d’une revendication de juridiction — nette, vague, floue ou contestée ; sous-propriété de gmeow:hasDeterminacy, non fonctionnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/jurisdictionPlace|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single place a jurisdiction tenure governs; functional, constitutive of the situation's identity."
+msgstr "Utiliser pour nommer l’unique lieu qu’une tenure de juridiction régit ; fonctionnelle, constitutive de l’identité de la situation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/jurisdictionPolity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single governing polity (state, administrative body, organization) of a jurisdiction tenure; functional."
+msgstr "Utiliser pour nommer l’unique entité politique gouvernante (État, organisme administratif, organisation) d’une tenure de juridiction ; fonctionnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/latitude|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the latitude of a GeoCoordinates point in decimal degrees."
+msgstr "Utiliser pour la latitude d’un point GeoCoordinates en degrés décimaux."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/locatedAt|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to situate any entity at a geographic, virtual, or storage location; location propagates up the containment ladder via the locatedAt ∘ containedInLocation chain."
+msgstr "Utiliser pour situer toute entité à un lieu géographique, virtuel ou de stockage ; la localisation se propage le long de l’échelle d’inclusion par la chaîne locatedAt ∘ containedInLocation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/longitude|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the longitude of a GeoCoordinates point in decimal degrees."
+msgstr "Utiliser pour la longitude d’un point GeoCoordinates en degrés décimaux."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mgrs|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a Military Grid Reference System coordinate on a Geocode."
+msgstr "Utiliser pour une coordonnée du Military Grid Reference System sur un Geocode."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mileMarker|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a linear-referencing mile-marker / chainage on a Geocode — distance along a road, railway, or pipeline."
+msgstr "Utiliser pour une borne kilométrique ou un chaînage de référencement linéaire sur un Geocode — la distance le long d’une route, d’une voie ferrée ou d’un pipeline."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressFrame|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the single network reference frame in which an address is expressed; functional, a subproperty of gmeow:hasReferenceFrame."
+msgstr "Utiliser pour déclarer l’unique référentiel réseau dans lequel une adresse est exprimée ; fonctionnelle, sous-propriété de gmeow:hasReferenceFrame."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to classify a network address by its scheme (a gmeow:NetworkAddressType value)."
+msgstr "Utiliser pour classer une adresse réseau selon son schéma (une valeur gmeow:NetworkAddressType)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/networkAddressValue|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the literal string of a network address — the single functional value of an IP, MAC, DNS name, URL, or port."
+msgstr "Utiliser pour la chaîne littérale d’une adresse réseau — la valeur fonctionnelle unique d’une IP, d’une adresse MAC, d’un nom DNS, d’une URL ou d’un port."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/occupancyOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single location an occupancy measurement concerns; functional, a subproperty of gmeow:observedFeature."
+msgstr "Utiliser pour nommer l’unique lieu que concerne une mesure d’occupation ; fonctionnelle, sous-propriété de gmeow:observedFeature."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayAuthority|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single authority that imposed a regulatory overlay; functional."
+msgstr "Utiliser pour nommer l’unique autorité qui a imposé une surcouche réglementaire ; fonctionnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayDesignator|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the code or designator an authority assigns an overlay (ICAO airspace ID, NOTAM number, fisheries-zone code); functional, constitutive of administrative identity."
+msgstr "Utiliser pour le code ou la désignation qu’une autorité attribue à une surcouche (identifiant d’espace aérien OACI, numéro de NOTAM, code de zone de pêche) ; fonctionnelle, constitutive de l’identité administrative."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayDeterminacy|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the ontic determinacy of an overlay's boundary — crisp, vague, fuzzy, or disputed; a subproperty of gmeow:hasDeterminacy, non-functional."
+msgstr "Utiliser pour la déterminacité ontique de la frontière d’une surcouche — nette, vague, floue ou contestée ; sous-propriété de gmeow:hasDeterminacy, non fonctionnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayLowerBound|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the lower vertical bound of an overlay (altitude/depth/elevation) as a frame-relative math:Quantity."
+msgstr "Utiliser pour la borne verticale inférieure d’une surcouche (altitude, profondeur, élévation) comme math:Quantity relative à un référentiel."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayPlace|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single place a regulatory overlay applies over; functional, constitutive of identity."
+msgstr "Utiliser pour nommer l’unique lieu sur lequel s’applique une surcouche réglementaire ; fonctionnelle, constitutive de l’identité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayRegulation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to link a regulatory overlay to the machine-readable rights statement (permissions, prohibitions, duties) governing it; non-functional."
+msgstr "Utiliser pour relier une surcouche réglementaire à l’énoncé de droits lisible par machine (permissions, interdictions, devoirs) qui la régit ; non fonctionnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to classify a regulatory overlay by one or more gmeow:RegulatoryOverlayType values; non-functional, so multi-source classifications coexist."
+msgstr "Utiliser pour classer une surcouche réglementaire par une ou plusieurs valeurs gmeow:RegulatoryOverlayType ; non fonctionnelle, de sorte que des classifications de sources multiples coexistent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overlayUpperBound|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the upper vertical bound of an overlay as a frame-relative math:Quantity."
+msgstr "Utiliser pour la borne verticale supérieure d’une surcouche comme math:Quantity relative à un référentiel."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/parentFrame|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to nest a reference frame under its parent in a frame hierarchy (TF tree, Internet topology); functional."
+msgstr "Utiliser pour imbriquer un référentiel sous son parent dans une hiérarchie de référentiels (arbre TF, topologie Internet) ; fonctionnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/physicalPlace|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the geographic Place where a storage location's device physically sits."
+msgstr "Utiliser pour consigner le lieu géographique où l’appareil d’un lieu de stockage se trouve physiquement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pitch|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for rotation about the lateral axis in the Euler-angle facet."
+msgstr "Utiliser pour la rotation autour de l’axe latéral dans la facette des angles d’Euler."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeDeterminacy|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the ontic determinacy of a place's existence or boundary; a subproperty of gmeow:hasDeterminacy, non-functional."
+msgstr "Utiliser pour la déterminacité ontique de l’existence ou de la frontière d’un lieu ; sous-propriété de gmeow:hasDeterminacy, non fonctionnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeSupersedes|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to link a newer place to a prior one it supersedes; inverse of gmeow:placeSupersededBy, non-functional, so one successor may consolidate several predecessors."
+msgstr "Utiliser pour relier un lieu plus récent à un lieu antérieur qu’il remplace ; inverse de gmeow:placeSupersededBy, non fonctionnelle, de sorte qu’un successeur peut regrouper plusieurs prédécesseurs."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placeType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to classify a place by one or more gmeow:PlaceType values; non-functional, so multi-source classifications coexist as evidence."
+msgstr "Utiliser pour classer un lieu par une ou plusieurs valeurs gmeow:PlaceType ; non fonctionnelle, de sorte que des classifications de sources multiples coexistent comme preuves."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/plusCode|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for an Open Location Code (Plus Code) on a Geocode."
+msgstr "Utiliser pour un Open Location Code (Plus Code) sur un Geocode."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/poseFrame|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the frame in which a pose's position and orientation are expressed; a subproperty of gmeow:hasReferenceFrame, exactly-one per Pose."
+msgstr "Utiliser pour déclarer le référentiel dans lequel la position et l’orientation d’une pose sont exprimées ; sous-propriété de gmeow:hasReferenceFrame, exactement un par Pose."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/proximity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the flat link from an entity to a proximity measurement about its distance/dissimilarity to another."
+msgstr "Utiliser comme lien à plat d’une entité vers une mesure de proximité concernant sa distance ou dissimilarité à une autre."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/proximityTo|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single target entity a proximity is measured to; functional, constitutive of the measurement's identity."
+msgstr "Utiliser pour nommer l’unique entité cible vers laquelle une proximité est mesurée ; fonctionnelle, constitutive de l’identité de la mesure."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/quaternionW|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the w (scalar) component of a unit quaternion orientation facet."
+msgstr "Utiliser pour la composante w (scalaire) d’une facette d’orientation en quaternion unitaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/quaternionX|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the x component of a unit quaternion orientation facet."
+msgstr "Utiliser pour la composante x d’une facette d’orientation en quaternion unitaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/quaternionY|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the y component of a unit quaternion orientation facet."
+msgstr "Utiliser pour la composante y d’une facette d’orientation en quaternion unitaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/quaternionZ|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the z component of a unit quaternion orientation facet."
+msgstr "Utiliser pour la composante z d’une facette d’orientation en quaternion unitaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8dc|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to assert RCC-8 Disconnected — two regions share no point; symmetric."
+msgstr "Utiliser pour affirmer RCC-8 Disconnected — deux régions ne partagent aucun point ; symétrique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8ec|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to assert RCC-8 Externally Connected — regions share only boundary points; symmetric."
+msgstr "Utiliser pour affirmer RCC-8 Externally Connected — des régions ne partagent que des points de frontière ; symétrique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8eq|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to assert RCC-8 Equal — two regions are spatially identical; symmetric."
+msgstr "Utiliser pour affirmer RCC-8 Equal — deux régions sont spatialement identiques ; symétrique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8ntpp|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to assert RCC-8 Non-Tangential Proper Part — a region lies entirely within another's interior; a specialization of gmeow:containedInLocation / gmeow:partOf, inverse of gmeow:rcc8ntppi."
+msgstr "Utiliser pour affirmer RCC-8 Non-Tangential Proper Part — une région se trouve entièrement à l’intérieur d’une autre ; spécialisation de gmeow:containedInLocation / gmeow:partOf, inverse de gmeow:rcc8ntppi."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8ntppi|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to assert RCC-8 Non-Tangential Proper Part Inverse — the inverse of gmeow:rcc8ntpp; a specialization of gmeow:hasPart."
+msgstr "Utiliser pour affirmer RCC-8 Non-Tangential Proper Part Inverse — l’inverse de gmeow:rcc8ntpp ; spécialisation de gmeow:hasPart."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8po|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to assert RCC-8 Partial Overlap — regions overlap but neither is part of the other; symmetric."
+msgstr "Utiliser pour affirmer RCC-8 Partial Overlap — des régions se chevauchent sans qu’aucune ne soit partie de l’autre ; symétrique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8tpp|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to assert RCC-8 Tangential Proper Part — a region is a proper part sharing boundary; a specialization of gmeow:containedInLocation / gmeow:partOf, inverse of gmeow:rcc8tppi."
+msgstr "Utiliser pour affirmer RCC-8 Tangential Proper Part — une région est une partie propre partageant la frontière ; spécialisation de gmeow:containedInLocation / gmeow:partOf, inverse de gmeow:rcc8tppi."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rcc8tppi|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to assert RCC-8 Tangential Proper Part Inverse — the whole-to-part inverse of gmeow:rcc8tpp; a specialization of gmeow:hasPart."
+msgstr "Utiliser pour affirmer RCC-8 Tangential Proper Part Inverse — l’inverse du tout vers la partie de gmeow:rcc8tpp ; spécialisation de gmeow:hasPart."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceAuthority|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single registry or surveying authority that issued a cadastral reference; functional."
+msgstr "Utiliser pour nommer l’unique registre ou autorité d’arpentage qui a délivré une référence cadastrale ; fonctionnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceJurisdiction|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single jurisdiction under whose legal framework a cadastral reference is valid; functional."
+msgstr "Utiliser pour nommer l’unique juridiction dans le cadre légal de laquelle une référence cadastrale est valide ; fonctionnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to classify a cadastral reference by its kind (parcel ID, folio, title, lot, survey plan); non-functional."
+msgstr "Utiliser pour classer une référence cadastrale selon son genre (identifiant de parcelle, folio, titre, lot, plan d’arpentage) ; non fonctionnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/referenceValue|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the single identifier string of a cadastral reference; functional."
+msgstr "Utiliser pour la chaîne d’identifiant unique d’une référence cadastrale ; fonctionnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requiresHost|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to assert whether a reference frame needs a hosting entity to exist; functional boolean."
+msgstr "Utiliser pour affirmer si un référentiel nécessite une entité hôte pour exister ; booléen fonctionnel."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rightAscension|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for right ascension in degrees on a CelestialCoordinates value; frame-relative."
+msgstr "Utiliser pour l’ascension droite en degrés d’une valeur CelestialCoordinates ; relative à un référentiel."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/roll|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for rotation about the longitudinal axis in the Euler-angle facet."
+msgstr "Utiliser pour la rotation autour de l’axe longitudinal dans la facette des angles d’Euler."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceEnd|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the 1-based inclusive end position of a feature on a sequence; functional, frame-relative."
+msgstr "Utiliser pour la position de fin inclusive, comptée à partir de 1, d’une caractéristique sur une séquence ; fonctionnelle, relative à un référentiel."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceFeatureType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to classify a sequence feature by one or more gmeow:SequenceFeatureType values; non-functional, so multi-source classifications coexist."
+msgstr "Utiliser pour classer une caractéristique de séquence par une ou plusieurs valeurs gmeow:SequenceFeatureType ; non fonctionnelle, de sorte que des classifications de sources multiples coexistent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceStart|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the 1-based inclusive start position of a feature on a sequence; functional, frame-relative."
+msgstr "Utiliser pour la position de début inclusive, comptée à partir de 1, d’une caractéristique sur une séquence ; fonctionnelle, relative à un référentiel."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sequenceStrand|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the strand orientation of a feature on a double-stranded sequence; functional."
+msgstr "Utiliser pour le sens du brin d’une caractéristique sur une séquence bicaténaire ; fonctionnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/spatialCoverage|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the spatial extent or scope a creative work is about (Dublin Core spatial alignment)."
+msgstr "Utiliser pour l’étendue ou la portée spatiale sur laquelle porte une œuvre créative (alignement spatial Dublin Core)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/spatialMeasurementOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the entity whose spatial property a measurement observes; a subproperty of gmeow:observedFeature."
+msgstr "Utiliser pour nommer l’entité dont une mesure observe une propriété spatiale ; sous-propriété de gmeow:observedFeature."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/spatiallyConnectsTo|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for locations that are traversable to one another — a road segment, network link, portal, or transit connection; symmetric, a specialization of gmeow:connectsTo."
+msgstr "Utiliser pour des lieux qui sont parcourables de l’un à l’autre — tronçon routier, lien de réseau, portail ou correspondance de transport ; symétrique, spécialisation de gmeow:connectsTo."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateAtInstant|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to scope a point-like location state to a single instant."
+msgstr "Utiliser pour borner un état de localisation ponctuel à un seul instant."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateDuringInterval|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to scope a location state to a time interval over which it holds."
+msgstr "Utiliser pour borner un état de localisation à l’intervalle de temps pendant lequel il tient."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateHasAngularVelocity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the angular velocity at a location state, as a math:Quantity in the state's frame; non-functional."
+msgstr "Utiliser pour la vitesse angulaire d’un état de localisation, comme math:Quantity dans le référentiel de l’état ; non fonctionnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateHasVelocity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the linear velocity at a location state, as a math:Quantity in the state's frame; non-functional, so competing sensor readings coexist."
+msgstr "Utiliser pour la vitesse linéaire d’un état de localisation, comme math:Quantity dans le référentiel de l’état ; non fonctionnelle, de sorte que des lectures de capteurs concurrentes coexistent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single entity whose location state this is; functional."
+msgstr "Utiliser pour nommer l’unique entité dont c’est l’état de localisation ; fonctionnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateReferenceFrame|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the single frame in which a location state's pose and velocity are expressed; functional, a subproperty of gmeow:hasReferenceFrame."
+msgstr "Utiliser pour déclarer l’unique référentiel dans lequel la pose et la vitesse d’un état de localisation sont exprimées ; fonctionnelle, sous-propriété de gmeow:hasReferenceFrame."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storageMedium|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the constitutive medium of a storage location; functional, because a different medium is a different store."
+msgstr "Utiliser pour déclarer le support constitutif d’un lieu de stockage ; fonctionnelle, car un support différent est un stockage différent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storagePath|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the path, key, or URI of a storage location within its service."
+msgstr "Utiliser pour le chemin, la clé ou l’URI d’un lieu de stockage au sein de son service."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storageService|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the service or system hosting a storage location."
+msgstr "Utiliser pour nommer le service ou le système qui héberge un lieu de stockage."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/storedIn|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record where a digital object's bytes reside — the structured form of a source's location — as a specialization of gmeow:locatedAt."
+msgstr "Utiliser pour consigner où résident les octets d’un objet numérique — la forme structurée de l’emplacement d’une source — comme spécialisation de gmeow:locatedAt."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureDeterminacy|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the ontic determinacy of a tenure's boundary or claim — crisp, vague, fuzzy, or disputed; a subproperty of gmeow:hasDeterminacy, non-functional."
+msgstr "Utiliser pour la déterminacité ontique de la frontière ou de la revendication d’une tenure — nette, vague, floue ou contestée ; sous-propriété de gmeow:hasDeterminacy, non fonctionnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureParty|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single party holding the tenure's rights; functional."
+msgstr "Utiliser pour nommer l’unique partie qui détient les droits de la tenure ; fonctionnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenurePlace|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single place (parcel, lot, spatial unit) a land tenure applies over; functional, constitutive of identity."
+msgstr "Utiliser pour nommer l’unique lieu (parcelle, lot, unité spatiale) sur lequel s’applique une tenure foncière ; fonctionnelle, constitutive de l’identité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureRights|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to link a land tenure to the machine-readable rights statement governing it; non-functional."
+msgstr "Utiliser pour relier une tenure foncière à l’énoncé de droits lisible par machine qui la régit ; non fonctionnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tenureType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to classify a land tenure by one or more gmeow:LandTenureType values; non-functional, so multi-source classifications coexist."
+msgstr "Utiliser pour classer une tenure foncière par une ou plusieurs valeurs gmeow:LandTenureType ; non fonctionnelle, de sorte que des classifications de sources multiples coexistent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/timezone|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for an IANA time-zone identifier on a location; non-functional, so a large place may span several zones."
+msgstr "Utiliser pour un identifiant de fuseau horaire IANA sur un lieu ; non fonctionnelle, car un grand lieu peut couvrir plusieurs fuseaux."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/trajectoryOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single entity whose path a trajectory describes; functional."
+msgstr "Utiliser pour nommer l’unique entité dont une trajectoire décrit le chemin ; fonctionnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/trajectoryReferenceFrame|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the single frame in which a trajectory's samples are expressed; functional."
+msgstr "Utiliser pour déclarer l’unique référentiel dans lequel les échantillons d’une trajectoire sont exprimés ; fonctionnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/transformsTo|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare that one frame can be mathematically transformed to another (e.g. liftover, datum conversion)."
+msgstr "Utiliser pour déclarer qu’un référentiel peut être transformé mathématiquement en un autre (p. ex. liftover, conversion de datum)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/unLocode|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a UN/LOCODE transport-location code on a Geocode."
+msgstr "Utiliser pour un code de lieu de transport UN/LOCODE sur un Geocode."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/utilizationOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single location a utilization measurement concerns; functional, a subproperty of gmeow:observedFeature."
+msgstr "Utiliser pour nommer l’unique lieu que concerne une mesure d’utilisation ; fonctionnelle, sous-propriété de gmeow:observedFeature."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/virtualLocationType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to classify a virtual location by one or more gmeow:VirtualLocationType values; non-functional, so multi-source classifications coexist."
+msgstr "Utiliser pour classer un lieu virtuel par une ou plusieurs valeurs gmeow:VirtualLocationType ; non fonctionnelle, de sorte que des classifications de sources multiples coexistent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/virtualPlatform|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the platform hosting a virtual location (Zoom, Meet, a chat service)."
+msgstr "Utiliser pour nommer la plateforme qui héberge un lieu virtuel (Zoom, Meet, un service de clavardage)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/what3words|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a what3words three-word address on a Geocode."
+msgstr "Utiliser pour une adresse what3words à trois mots sur un Geocode."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/yaw|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for rotation about the vertical axis in the Euler-angle orientation facet."
+msgstr "Utiliser pour la rotation autour de l’axe vertical dans la facette d’orientation en angles d’Euler."
