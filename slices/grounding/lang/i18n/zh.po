@@ -4483,3 +4483,323 @@ msgstr "把汉语普通话符号系统（lang:mandarin）与汉字绑定起来�
 msgctxt "https://blackcatinformatics.ca/lang/gmeowEnglish|skos:definition"
 msgid "The internal GMEOW English carrier: the controlled variety of English under which every @x-gmeow-english source prose literal is authored — a lang:LanguageVariety of lang:english, a language individual rather than a bare tag. Its internal language tag x-gmeow-english is carried machine-readably through lang:carrierTag; its script is bound through lang:gmeowEnglishOrthography. Resolving the carrier tag to its lang:Script is a data lookup over this model, never a hard-coded mapping."
 msgstr "GMEOW 内部英语载体：一种受控的英语变体，每个 @x-gmeow-english 源文本字面量都在其下撰写——它是 lang:english 的一个 lang:LanguageVariety，是语言个体而不是单纯的标签。其内部语言标签 x-gmeow-english 通过 lang:carrierTag 以机器可读的方式携带；其文字通过 lang:gmeowEnglishOrthography 绑定。将载体标签解析为其 lang:Script 是对该模型的数据查询，绝不是硬编码的映射。"
+
+msgctxt "https://blackcatinformatics.ca/lang/gmeowEnglishOrthography|skos:definition"
+msgid "The writing convention binding the internal GMEOW English carrier (lang:gmeowEnglish) to the Latin script: a lang:Orthography that serves that variety through lang:orthographyFor and uses lang:latinScript through lang:usesScript. This is the data edge that makes carrier-tag-to-script resolution a lookup rather than a Rust match."
+msgstr "将 GMEOW 内部英语载体（lang:gmeowEnglish）与拉丁文字绑定起来的书写约定：一个 lang:Orthography，通过 lang:orthographyFor 服务该变体，并通过 lang:usesScript 使用 lang:latinScript。这条数据边使载体标签到文字的解析成为一次查找，而不是一个 Rust match。"
+
+msgctxt "https://blackcatinformatics.ca/lang/gmeowFrench|skos:definition"
+msgid "The internal GMEOW French carrier: the controlled variety of French under which every @x-gmeow-french source prose literal is authored — a lang:LanguageVariety of lang:french, a language individual rather than a bare tag. Its internal language tag x-gmeow-french is carried machine-readably through lang:carrierTag; its script is bound through lang:gmeowFrenchOrthography. Resolving the carrier tag to its lang:Script is a data lookup over this model, never a hard-coded mapping."
+msgstr "GMEOW 内部法语载体：受控的法语变体，所有 @x-gmeow-french 源文本字面量均在其下撰写——它是 lang:french 的 lang:LanguageVariety，是一个语言个体，而不是单纯的标签。其内部语言标签 x-gmeow-french 通过 lang:carrierTag 以机器可读的方式携带；其文字通过 lang:gmeowFrenchOrthography 绑定。将载体标签解析为对应的 lang:Script 是基于该模型的数据查找，绝不是硬编码的映射。"
+
+msgctxt "https://blackcatinformatics.ca/lang/gmeowFrenchOrthography|skos:definition"
+msgid "The writing convention binding the internal GMEOW French carrier (lang:gmeowFrench) to the Latin script: a lang:Orthography that serves that variety through lang:orthographyFor and uses lang:latinScript through lang:usesScript. This is the data edge that makes carrier-tag-to-script resolution a lookup rather than a Rust match."
+msgstr "将 GMEOW 内部法语载体（lang:gmeowFrench）与拉丁文字绑定起来的书写约定：一个 lang:Orthography，通过 lang:orthographyFor 服务该变体，并通过 lang:usesScript 使用 lang:latinScript。这条数据边使载体标签到文字的解析成为一次查找，而不是一个 Rust match。"
+
+msgctxt "https://blackcatinformatics.ca/lang/gmeowMandarin|skos:definition"
+msgid "The internal GMEOW Mandarin carrier: the controlled variety of Mandarin Chinese under which every @x-gmeow-mandarin source prose literal is authored — a lang:LanguageVariety of lang:mandarin, a language individual rather than a bare tag. Its internal language tag x-gmeow-mandarin is carried machine-readably through lang:carrierTag; its script is bound through lang:gmeowMandarinOrthography. Resolving the carrier tag to its lang:Script is a data lookup over this model, never a hard-coded mapping."
+msgstr "GMEOW 内部普通话载体：受控的普通话变体，所有 @x-gmeow-mandarin 源文本字面量均在其下撰写——它是 lang:mandarin 的 lang:LanguageVariety，是一个语言个体，而不是单纯的标签。其内部语言标签 x-gmeow-mandarin 通过 lang:carrierTag 以机器可读的方式携带；其文字通过 lang:gmeowMandarinOrthography 绑定。将载体标签解析为对应的 lang:Script 是基于该模型的数据查找，绝不是硬编码的映射。"
+
+msgctxt "https://blackcatinformatics.ca/lang/gmeowMandarinOrthography|skos:definition"
+msgid "The writing convention binding the internal GMEOW Mandarin carrier (lang:gmeowMandarin) to the Han script: a lang:Orthography that serves that variety through lang:orthographyFor and uses lang:hanScript through lang:usesScript. This is the data edge that makes carrier-tag-to-script resolution a lookup rather than a Rust match."
+msgstr "将 GMEOW 内部普通话载体（lang:gmeowMandarin）与汉字绑定起来的书写约定：一个 lang:Orthography，通过 lang:orthographyFor 服务该变体，并通过 lang:usesScript 使用 lang:hanScript。这条数据边使载体标签到文字的解析成为一次查找，而不是一个 Rust match。"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnanalyzedProse|skos:definition"
+msgid "A surface form explicitly recorded as carrying no analyzed structure yet — the honest status of most @x-gmeow-english prose fields. Lawful and expected, but a recorded status rather than an ambient assumption, so 'this string has no structure yet' is a queryable fact. An unanalyzed-prose surface is at lang:rawLevel and does not lang:realize an analyzed form."
+msgstr "明确记录为尚无任何已分析结构的表层形式——这是大多数 @x-gmeow-english 文本字段的真实状态。这种状态合法且在意料之中，但它是被记录下来的状态，而非隐含的假设，因此“该字符串尚无结构”是一个可查询的事实。未分析文本表层处于 lang:rawLevel，且不 lang:realize 任何已分析形式。"
+
+msgctxt "https://blackcatinformatics.ca/lang/Phone|skos:definition"
+msgid "A phone: a segment of sound, the phonetic counterpart of a grapheme, notated in IPA. Below the morph in the stratification; the segment stratum for spoken and phonological analysis."
+msgstr "音素：一个声音片段，是字素在语音上的对应物，用国际音标（IPA）标记。在分层中位于形素之下；是用于口语和音系分析的片段层。"
+
+msgctxt "https://blackcatinformatics.ca/lang/Morpheme|skos:definition"
+msgid "A morpheme: the abstract smallest meaningful unit — the identity-bearing plural morpheme, the past-tense morpheme — as distinct from its concrete realizations. Its realizing morphs name it through lang:morphemeOf. The abstract counterpart of the concrete lang:Morph, the morphological peer of the lang:Lexeme / lang:WordForm split."
+msgstr "语素：抽象的最小意义单位——承载同一性的复数语素、过去时语素——有别于它的具体实现。实现它的形素通过 lang:morphemeOf 指明它。它是具体的 lang:Morph 的抽象对应物，也是 lang:Lexeme / lang:WordForm 区分在形态学上的对应。"
+
+msgctxt "https://blackcatinformatics.ca/lang/Morph|skos:definition"
+msgid "A morph: the concrete realization of a morpheme — /s/, /z/, /ɪz/ realizing the English plural morpheme. Names the morpheme it realizes through lang:morphemeOf and any morph it is an allomorph of through lang:allomorphOf. Carries typed morphological content through lang:morphFeature; morphology is never a free string."
+msgstr "形素：语素的具体实现——/s/、/z/、/ɪz/ 实现英语复数语素。它通过 lang:morphemeOf 指明所实现的语素，并通过 lang:allomorphOf 指明其作为语素变体所对应的形素。它通过 lang:morphFeature 携带带类型的形态内容；形态绝不是自由字符串。"
+
+msgctxt "https://blackcatinformatics.ca/lang/MorphemeBoundary|skos:definition"
+msgid "A morpheme boundary: the segmentation point between two adjacent morphs within a word — the division that Leipzig interlinear glossing marks so a word's morphological structure is legible. Not a morph or a morpheme itself but the boundary between them; the thing the Leipzig morpheme-boundary marker denotes."
+msgstr "语素边界：词内两个相邻形素之间的切分点——莱比锡行间注释（Leipzig interlinear glossing）标出这种划分，使词的形态结构清晰可读。它本身既不是形素也不是语素，而是二者之间的边界；即莱比锡语素边界标记所指称的对象。"
+
+msgctxt "https://blackcatinformatics.ca/lang/Lexeme|skos:definition"
+msgid "A lexeme: the dictionary word — the abstract cat, as opposed to its inflections cat and cats. Declares its part of speech through lang:partOfSpeech. The lexeme, not the spelling, is what senses attach to (in the meaning layer). The OntoLex form / lexical-entry split, held with GMEOW's claim rigor."
+msgstr "词位：词典中的词——抽象的 cat，有别于其屈折形式 cat 和 cats。它通过 lang:partOfSpeech 声明其词类。词义（在意义层中）附着的是词位，而不是拼写。这是 OntoLex 形式／词条的区分，并以 GMEOW 的断言严谨性来持有。"
+
+msgctxt "https://blackcatinformatics.ca/lang/WordForm|skos:definition"
+msgid "A word form: an inflection of a lexeme — cats as an inflection of the lexeme cat. Names its lexeme through lang:lexemeOf (and the inflection relation through lang:inflectionOf), and carries the morphological features distinguishing it through lang:morphFeature (cats carries Number=Plur)."
+msgstr "词形：词位的一个屈折形式——cats 是词位 cat 的屈折形式。它通过 lang:lexemeOf 指明其词位（并通过 lang:inflectionOf 指明屈折关系），并通过 lang:morphFeature 携带区分它的形态特征（cats 携带 Number=Plur）。"
+
+msgctxt "https://blackcatinformatics.ca/lang/OrthographicWord|skos:definition"
+msgid "An orthographic word: a whitespace- or punctuation-delimited token that may correspond to several syntactic words — French du (= de le), English isn't (= is + n't). Names the syntactic words it spans through lang:spansWords. The CoNLL-U multiword-token distinction, held natively: one orthographic token is not always one syntactic word."
+msgstr "正字法词：由空白或标点界定的词元，可对应多个句法词——法语 du（= de le）、英语 isn't（= is + n't）。它通过 lang:spansWords 指明所跨越的句法词。这是 CoNLL-U 的多词词元区分，以原生方式持有：一个正字法词元并不总是一个句法词。"
+
+msgctxt "https://blackcatinformatics.ca/lang/SyntacticWord|skos:definition"
+msgid "A syntactic word: a word form that is a unit of syntactic analysis, participating in the dependency and constituency structure — de and le as the two syntactic words of the orthographic word du. Names the orthographic word it belongs to through lang:tokenOf. A subclass of lang:WordForm."
+msgstr "句法词：作为句法分析单位的词形，参与依存结构和成分结构——de 和 le 是正字法词 du 的两个句法词。它通过 lang:tokenOf 指明所属的正字法词。它是 lang:WordForm 的子类。"
+
+msgctxt "https://blackcatinformatics.ca/lang/FormSlot|skos:definition"
+msgid "A slot in a composed form: carries an integer lang:slotIndex (constituent order), the constituent form (lang:slotForm), optionally a grammatical role (lang:slotRole, a lang:FormRole individual), and — where a dependency analysis is present — a dependency relation (lang:dependencyRelation) and a head reference among sibling slots (lang:dependsOn). Slot indexes are unique per composed form; strict canonical mode requires them zero-based and contiguous. Word order and grammatical function are identity-bearing."
+msgstr "组合形式中的一个槽位：携带整数 lang:slotIndex（成分顺序）、成分形式（lang:slotForm），可选地携带语法角色（lang:slotRole，一个 lang:FormRole 个体），并且在存在依存分析时，携带依存关系（lang:dependencyRelation）以及对同级槽位中中心语的引用（lang:dependsOn）。槽位索引在每个组合形式内唯一；严格规范模式要求其从零开始且连续。词序和语法功能承载同一性。"
+
+msgctxt "https://blackcatinformatics.ca/lang/FormRole|skos:definition"
+msgid "A grammatical role or dependency relation a constituent plays — subject, predicate, object, modifier. Universal-Dependencies-relation-alignable. Its instances are named individuals such as lang:subjectRole, lang:predicateRole, lang:objectRole, and lang:modifierRole; a slot points at one through lang:slotRole or lang:dependencyRelation."
+msgstr "成分所担任的语法角色或依存关系——主语、谓语、宾语、修饰语。可与 Universal Dependencies 的关系对齐。其实例是具名个体，例如 lang:subjectRole、lang:predicateRole、lang:objectRole 和 lang:modifierRole；槽位通过 lang:slotRole 或 lang:dependencyRelation 指向其中之一。"
+
+msgctxt "https://blackcatinformatics.ca/lang/CovertForm|skos:definition"
+msgid "A covert form: a constituent that is structurally present but has no surface material — a zero morpheme (the plural of sheep), a syntactic trace, an elided or pro-dropped element. Keys distinctly from an absent constituent, so morphological and syntactic completeness survives even where there is nothing to spell. A subclass of lang:Form; it names its sign system like any form but has no realizing surface."
+msgstr "隐性形式：结构上存在但没有表层材料的成分——零语素（sheep 的复数）、句法语迹、省略成分或空主语成分。它的键与缺席的成分不同，因此即使无物可拼写，形态和句法的完整性依然保留。它是 lang:Form 的子类；与任何形式一样指明其符号系统，但没有实现它的表层。"
+
+msgctxt "https://blackcatinformatics.ca/lang/Analysis|skos:definition"
+msgid "A grouping of one coherent analysis of a surface — one segmentation and one parse — so that competing analyses of the same surface are co-resident, comparable, and non-collapsing. Slots and dependency edges are scoped to the analysis they belong to through lang:inAnalysis; an edge leaving its analysis is ill-formed. The structural foundation for ambiguity: the meaning layer attaches vantage and confidence to readings over these analyses, but the multiplicity of structure lives here."
+msgstr "对某一表层的一次连贯分析的分组——一种切分和一种句法分析——使同一表层的多种相互竞争的分析得以共存、可比较且互不合并。槽位和依存边通过 lang:inAnalysis 限定在其所属分析之内；离开所属分析的边是不合规范的。这是歧义的结构基础：意义层把立场和置信度附加到基于这些分析的解读上，但结构的多重性存在于此。"
+
+msgctxt "https://blackcatinformatics.ca/lang/PartOfSpeech|skos:definition"
+msgid "A part of speech — noun, verb, adjective. Its instances are named individuals such as lang:noun and lang:verb, Universal-Dependencies-UPOS-alignable. A lexeme points at one through lang:partOfSpeech."
+msgstr "词类——名词、动词、形容词。其实例是具名个体，例如 lang:noun 和 lang:verb，可与 Universal Dependencies 的 UPOS 对齐。词位通过 lang:partOfSpeech 指向其中之一。"
+
+msgctxt "https://blackcatinformatics.ca/lang/CompositionLevel|skos:definition"
+msgid "The level at which a composed form composes — morphological word, phrase, clause, sentence, paragraph, section, or text. Its instances are the named individuals lang:morphWordLevel, lang:phraseLevel, lang:clauseLevel, lang:sentenceLevel, lang:paragraphLevel, lang:sectionLevel, and lang:textLevel. A composed form points at one through lang:compositionLevel, so a sentence and a document are distinguishable and document structure is first-class for the prose lift."
+msgstr "组合形式进行组合所处的层级——形态词、短语、小句、句子、段落、章节或文本。其实例是具名个体 lang:morphWordLevel、lang:phraseLevel、lang:clauseLevel、lang:sentenceLevel、lang:paragraphLevel、lang:sectionLevel 和 lang:textLevel。组合形式通过 lang:compositionLevel 指向其中之一，因此句子与文档可以区分，文档结构对散文提升而言是一等公民。"
+
+msgctxt "https://blackcatinformatics.ca/lang/AnalysisLevel|skos:definition"
+msgid "How far a surface form has been analyzed — raw, segmented, tokenized, morph-analyzed, or parsed. Its instances are the named individuals lang:rawLevel, lang:segmentedLevel, lang:tokenizedLevel, lang:morphAnalyzedLevel, and lang:parsedLevel, ordered by an integer lang:levelRank. A surface points at exactly one through lang:analysisLevel, and its structure must match the declared level. This graded status replaces a binary analyzed/unanalyzed flag and preserves the epistemic shape of partial analysis; denotation is the meaning layer's level, above these."
+msgstr "表层形式已被分析到何种程度——原始、已切分、已分词、已作形态分析或已作句法分析。其实例是具名个体 lang:rawLevel、lang:segmentedLevel、lang:tokenizedLevel、lang:morphAnalyzedLevel 和 lang:parsedLevel，由整数 lang:levelRank 排序。表层通过 lang:analysisLevel 恰好指向其中之一，其结构必须与所声明的层级相符。这种分级状态取代了已分析／未分析的二元标志，并保留了部分分析的认识论形态；指称是意义层的层级，位于这些层级之上。"
+
+msgctxt "https://blackcatinformatics.ca/lang/FeatureInventory|skos:definition"
+msgid "A declared inventory of morphological feature keys and values — the Universal Dependencies universal features and its language-specific extensions. Its member keys and values name it through lang:inFeatureInventory. Typed morphology is drawn from an inventory rather than authored as free strings; the inventory is the alignment anchor for UD and UniMorph."
+msgstr "已声明的形态特征键和值的清单——Universal Dependencies 的通用特征及其特定语言的扩展。其成员键和值通过 lang:inFeatureInventory 指明它。带类型的形态取自清单，而不是以自由字符串撰写；该清单是与 UD 和 UniMorph 对齐的锚点。"
+
+msgctxt "https://blackcatinformatics.ca/lang/FeatureKey|skos:definition"
+msgid "A morphological feature key — Number, Case, Tense, Person. Its instances are named individuals belonging to a lang:FeatureInventory through lang:inFeatureInventory. A lang:MorphFeature names its key through lang:featureKey, an inventory individual rather than a bare string."
+msgstr "形态特征键——Number、Case、Tense、Person。其实例是具名个体，通过 lang:inFeatureInventory 属于某个 lang:FeatureInventory。lang:MorphFeature 通过 lang:featureKey 指明其键，该键是清单中的个体，而不是单纯的字符串。"
+
+msgctxt "https://blackcatinformatics.ca/lang/FeatureValue|skos:definition"
+msgid "A morphological feature value — Plur, Sing, Past, Pres, Nom, Acc. Its instances are named individuals belonging to a lang:FeatureInventory through lang:inFeatureInventory. A lang:MorphFeature names its value (or, for disjunctive underspecification, several) through lang:featureValue, an inventory individual rather than a bare string."
+msgstr "形态特征值——Plur、Sing、Past、Pres、Nom、Acc。其实例是具名个体，通过 lang:inFeatureInventory 属于某个 lang:FeatureInventory。lang:MorphFeature 通过 lang:featureValue 指明其值（对于析取式欠指定，则指明多个值），该值是清单中的个体，而不是单纯的字符串。"
+
+msgctxt "https://blackcatinformatics.ca/lang/OffsetSpace|skos:definition"
+msgid "The unit an anchor's offsets are measured in — byte, Unicode codepoint, or grapheme cluster. Its instances are the named individuals lang:byteOffset, lang:codepointOffset, and lang:graphemeClusterOffset. A lang:SurfaceAnchor names one through lang:offsetSpace so its span is unambiguous."
+msgstr "锚点偏移量所采用的度量单位——字节、Unicode 码点或字素簇。其实例是具名个体 lang:byteOffset、lang:codepointOffset 和 lang:graphemeClusterOffset。lang:SurfaceAnchor 通过 lang:offsetSpace 指向其中之一，使其跨度没有歧义。"
+
+msgctxt "https://blackcatinformatics.ca/lang/subjectRole|skos:definition"
+msgid "The subject role — Universal Dependencies nsubj."
+msgstr "主语角色——Universal Dependencies 的 nsubj。"
+
+msgctxt "https://blackcatinformatics.ca/lang/predicateRole|skos:definition"
+msgid "The predicate role — the head verb of a clause, Universal Dependencies root for the main predicate."
+msgstr "谓语角色——小句的中心动词，对应 Universal Dependencies 中主要谓语的 root。"
+
+msgctxt "https://blackcatinformatics.ca/lang/objectRole|skos:definition"
+msgid "The object role — Universal Dependencies obj."
+msgstr "宾语角色——Universal Dependencies 的 obj。"
+
+msgctxt "https://blackcatinformatics.ca/lang/modifierRole|skos:definition"
+msgid "The modifier role — an adjectival or adverbial modifier, Universal Dependencies amod/advmod."
+msgstr "修饰语角色——形容词性或副词性修饰语，对应 Universal Dependencies 的 amod/advmod。"
+
+msgctxt "https://blackcatinformatics.ca/lang/noun|skos:definition"
+msgid "The noun part of speech — Universal Dependencies UPOS NOUN."
+msgstr "名词词类——Universal Dependencies 的 UPOS NOUN。"
+
+msgctxt "https://blackcatinformatics.ca/lang/verb|skos:definition"
+msgid "The verb part of speech — Universal Dependencies UPOS VERB."
+msgstr "动词词类——Universal Dependencies 的 UPOS VERB。"
+
+msgctxt "https://blackcatinformatics.ca/lang/morphWordLevel|skos:definition"
+msgid "The composition level of a morphologically complex word built from morphs."
+msgstr "由形素构成的形态复杂词的构成层级。"
+
+msgctxt "https://blackcatinformatics.ca/lang/phraseLevel|skos:definition"
+msgid "The composition level of a phrase — a sub-clausal constituent."
+msgstr "短语的构成层级——小句以下的成分。"
+
+msgctxt "https://blackcatinformatics.ca/lang/clauseLevel|skos:definition"
+msgid "The composition level of a clause."
+msgstr "小句的构成层级。"
+
+msgctxt "https://blackcatinformatics.ca/lang/sentenceLevel|skos:definition"
+msgid "The composition level of a sentence."
+msgstr "句子的构成层级。"
+
+msgctxt "https://blackcatinformatics.ca/lang/paragraphLevel|skos:definition"
+msgid "The composition level of a paragraph."
+msgstr "段落的构成层级。"
+
+msgctxt "https://blackcatinformatics.ca/lang/sectionLevel|skos:definition"
+msgid "The composition level of a section of a document."
+msgstr "文档中章节的构成层级。"
+
+msgctxt "https://blackcatinformatics.ca/lang/textLevel|skos:definition"
+msgid "The composition level of a whole text or document."
+msgstr "整个文本或文档的构成层级。"
+
+msgctxt "https://blackcatinformatics.ca/lang/rawLevel|skos:definition"
+msgid "The raw analysis level: a surface held as unanalyzed prose, with no segmentation. The level of a lang:UnanalyzedProse surface."
+msgstr "原始分析层级：作为未分析文本持有、不做任何切分的表层。这是 lang:UnanalyzedProse 表层所处的层级。"
+
+msgctxt "https://blackcatinformatics.ca/lang/segmentedLevel|skos:definition"
+msgid "The segmented analysis level: a surface split into segments (graphemes or phones) but not yet tokenized."
+msgstr "已切分分析层级：被切分为若干片段（字素或音素）但尚未分词的表层。"
+
+msgctxt "https://blackcatinformatics.ca/lang/tokenizedLevel|skos:definition"
+msgid "The tokenized analysis level: a surface split into orthographic and syntactic words but not yet morphologically analyzed."
+msgstr "已分词分析层级：被切分为正字法词和句法词但尚未作形态分析的表层。"
+
+msgctxt "https://blackcatinformatics.ca/lang/morphAnalyzedLevel|skos:definition"
+msgid "The morph-analyzed level: word forms resolved to lexemes with typed morphological features, but not yet parsed into a composed form."
+msgstr "已作形态分析的层级：词形已解析为带有类型化形态特征的词位，但尚未解析为组合形式。"
+
+msgctxt "https://blackcatinformatics.ca/lang/parsedLevel|skos:definition"
+msgid "The parsed level: a surface realizing a lang:ComposedForm with a full constituency and dependency analysis. The highest form-layer level; denotation is above it, in the meaning layer."
+msgstr "已作句法分析的层级：实现某个 lang:ComposedForm 并带有完整成分分析和依存分析的表层。这是形式层的最高层级；指称位于其上，属于意义层。"
+
+msgctxt "https://blackcatinformatics.ca/lang/byteOffset|skos:definition"
+msgid "Offsets measured in bytes of the declared encoding."
+msgstr "以所声明编码的字节为单位度量的偏移量。"
+
+msgctxt "https://blackcatinformatics.ca/lang/codepointOffset|skos:definition"
+msgid "Offsets measured in Unicode codepoints."
+msgstr "以 Unicode 码点为单位度量的偏移量。"
+
+msgctxt "https://blackcatinformatics.ca/lang/graphemeClusterOffset|skos:definition"
+msgid "Offsets measured in extended grapheme clusters (UAX #29)."
+msgstr "以扩展字素簇（UAX #29）为单位度量的偏移量。"
+
+msgctxt "https://blackcatinformatics.ca/lang/udUniversalFeatures|skos:definition"
+msgid "The Universal Dependencies universal-features inventory — the starter feature keys and values GMEOW draws typed morphology from, aligned to the UD guidelines and extensible per language."
+msgstr "Universal Dependencies 的通用特征清单——GMEOW 从中选取带类型形态的初始特征键和值，与 UD 指南对齐，并可按语言扩展。"
+
+msgctxt "https://blackcatinformatics.ca/lang/featNumber|skos:definition"
+msgid "The Number feature key — grammatical number."
+msgstr "Number 特征键——语法数。"
+
+msgctxt "https://blackcatinformatics.ca/lang/featCase|skos:definition"
+msgid "The Case feature key — grammatical case."
+msgstr "Case 特征键——语法格。"
+
+msgctxt "https://blackcatinformatics.ca/lang/featTense|skos:definition"
+msgid "The Tense feature key — grammatical tense."
+msgstr "Tense 特征键——语法时。"
+
+msgctxt "https://blackcatinformatics.ca/lang/featPerson|skos:definition"
+msgid "The Person feature key — grammatical person."
+msgstr "Person 特征键——语法人称。"
+
+msgctxt "https://blackcatinformatics.ca/lang/valPlur|skos:definition"
+msgid "The plural value of the Number feature."
+msgstr "Number 特征的复数值。"
+
+msgctxt "https://blackcatinformatics.ca/lang/valSing|skos:definition"
+msgid "The singular value of the Number feature."
+msgstr "Number 特征的单数值。"
+
+msgctxt "https://blackcatinformatics.ca/lang/valPast|skos:definition"
+msgid "The past value of the Tense feature."
+msgstr "Tense 特征的过去时值。"
+
+msgctxt "https://blackcatinformatics.ca/lang/valPres|skos:definition"
+msgid "The present value of the Tense feature."
+msgstr "Tense 特征的现在时值。"
+
+msgctxt "https://blackcatinformatics.ca/lang/valNom|skos:definition"
+msgid "The nominative value of the Case feature."
+msgstr "Case 特征的主格值。"
+
+msgctxt "https://blackcatinformatics.ca/lang/valAcc|skos:definition"
+msgid "The accusative value of the Case feature."
+msgstr "Case 特征的宾格值。"
+
+msgctxt "https://blackcatinformatics.ca/lang/LangConformanceFailure|skos:definition"
+msgid "The parent of the lang: well-formedness failure vocabulary: a violation is itself a typed, queryable object rather than a log line. Each subclass names one hard rule of the form AST, and the SHACL shape enforcing that rule points at its failure class through gmeow:enforcesFailureClass. Conformance enforces well-formedness, never linguistic truth."
+msgstr "lang: 良构性失败词汇的父类：违规本身是一个带类型、可查询的对象，而不是一行日志。每个子类对应形式 AST 的一条硬性规则，强制执行该规则的 SHACL 形状通过 gmeow:enforcesFailureClass 指向其失败类。一致性检查强制的是良构性，而绝不是语言学意义上的真值。"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnsituatedForm|skos:definition"
+msgid "The failure raised when a lang:Form does not name exactly one lang:SignSystem through lang:inSignSystem. Every form names exactly one sign system; a form with none or with two is ill-formed."
+msgstr "当某个 lang:Form 没有通过 lang:inSignSystem 恰好指明一个 lang:SignSystem 时引发的失败。每个形式都恰好指明一个符号系统；没有或有两个的形式都是不合规范的。"
+
+msgctxt "https://blackcatinformatics.ca/lang/MisdeclaredAnalysis|skos:definition"
+msgid "The failure raised when a lang:SurfaceForm's structure does not match its declared lang:analysisLevel — a parsed surface that does not realize a lang:ComposedForm, a raw surface not typed lang:UnanalyzedProse, or a surface that both realizes an analyzed form and is typed unanalyzed prose. A surface is analyzed or explicitly unanalyzed, never silently either."
+msgstr "当某个 lang:SurfaceForm 的结构与其所声明的 lang:analysisLevel 不符时引发的失败——已作句法分析的表层未实现任何 lang:ComposedForm、原始表层未被标注为 lang:UnanalyzedProse，或者某个表层既实现了已分析形式又被标注为未分析文本。表层要么已分析，要么被明确标为未分析，绝不会悄然两者兼是。"
+
+msgctxt "https://blackcatinformatics.ca/lang/DuplicateSlotIndex|skos:definition"
+msgid "The failure raised when two lang:FormSlot individuals of one lang:ComposedForm share a lang:slotIndex. Slot indexes are unique per composed form so constituent order is unambiguous."
+msgstr "当同一 lang:ComposedForm 的两个 lang:FormSlot 个体共用同一个 lang:slotIndex 时引发的失败。槽位索引在每个组合形式内唯一，使成分顺序没有歧义。"
+
+msgctxt "https://blackcatinformatics.ca/lang/NonContiguousSlots|skos:definition"
+msgid "The failure raised when a lang:ComposedForm's slot indexes are not zero-based and contiguous — a missing index 0, an internal gap, or a maximum index not equal to the slot count minus one. Composed forms have a gap-free zero-based index sequence, enforced unconditionally (there is no lax mode); constituent order is identity-bearing, so a gap or non-zero start is always ill-formed."
+msgstr "当某个 lang:ComposedForm 的槽位索引不是从零开始且连续时引发的失败——缺少索引 0、内部有空缺，或最大索引不等于槽位数减一。组合形式具有无空缺、从零开始的索引序列，并且无条件强制执行（不存在宽松模式）；成分顺序承载同一性，因此空缺或非零起点始终是不合规范的。"
+
+msgctxt "https://blackcatinformatics.ca/lang/DanglingDependency|skos:definition"
+msgid "The failure raised when a lang:dependsOn head reference, or a lang:spansWords edge, points outside the lang:Analysis it belongs to, or when lang:dependsOn forms a cycle. Dependency and token edges are scoped to their analysis and describe a well-founded structure."
+msgstr "当 lang:dependsOn 中心语引用或 lang:spansWords 边指向其所属 lang:Analysis 之外，或者 lang:dependsOn 形成环时引发的失败。依存边和词元边限定在其所属分析之内，并描述一个良基结构。"
+
+msgctxt "https://blackcatinformatics.ca/lang/UntypedMorphology|skos:definition"
+msgid "The failure raised when a lang:MorphFeature does not draw its key and value from a lang:FeatureInventory — a missing or literal lang:featureKey or lang:featureValue rather than a lang:FeatureKey / lang:FeatureValue individual. Morphology is typed, never an unparsed feature string."
+msgstr "当某个 lang:MorphFeature 的键和值并非取自 lang:FeatureInventory 时引发的失败——lang:featureKey 或 lang:featureValue 缺失或为字面量，而不是 lang:FeatureKey / lang:FeatureValue 个体。形态是带类型的，绝不是未解析的特征字符串。"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnhashableSurface|skos:definition"
+msgid "The failure raised when a lang:SurfaceForm does not declare the material identity a stable hash needs — its lang:surfaceText, lang:inScript, lang:unicodeNormalization, or lang:collationLocale. A surface with undeclared normalization is ill-formed for the candidateSourceHash discipline."
+msgstr "当某个 lang:SurfaceForm 没有声明稳定哈希所需的实质同一性——其 lang:surfaceText、lang:inScript、lang:unicodeNormalization 或 lang:collationLocale——时引发的失败。规范化未声明的表层，对于 candidateSourceHash 规程而言是不合规范的。"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnanchoredOffset|skos:definition"
+msgid "The failure raised when a lang:SurfaceAnchor does not declare its lang:anchorSource, lang:anchorStart, lang:anchorEnd, and lang:offsetSpace. An anchor without a source and a span in a declared offset space locates nothing."
+msgstr "当某个 lang:SurfaceAnchor 没有声明其 lang:anchorSource、lang:anchorStart、lang:anchorEnd 和 lang:offsetSpace 时引发的失败。没有来源、也没有在已声明偏移空间中给出跨度的锚点，什么也定位不了。"
+
+msgctxt "https://blackcatinformatics.ca/lang/StringOnlyForm|skos:definition"
+msgid "The failure raised when a structural position that must hold a form — lang:slotForm, lang:realizes, lang:formHead — holds a bare literal instead of a lang:Form resource. A form that carries inferential weight is a structured object, not a string literal."
+msgstr "当必须容纳形式的结构位置——lang:slotForm、lang:realizes、lang:formHead——中放置的是裸字面量而非 lang:Form 资源时引发的失败。承担推理分量的形式是结构化对象，而不是字符串字面量。"
+
+msgctxt "https://blackcatinformatics.ca/lang/UngroundedGrapheme|skos:definition"
+msgid "The failure raised when a lang:Grapheme names a lang:Script through lang:inScript that does not list it in its repertoire through lang:hasGrapheme. A grapheme belongs to the repertoire of the script it declares."
+msgstr "当某个 lang:Grapheme 通过 lang:inScript 指明的 lang:Script 并未通过 lang:hasGrapheme 在其字符库中列出该字素时引发的失败。字素属于其所声明文字的字符库。"
+
+msgctxt "https://blackcatinformatics.ca/lang/OrphanWordForm|skos:definition"
+msgid "The failure raised when a lang:WordForm names no lang:Lexeme through lang:lexemeOf. A word form is an inflected realization of a lexeme, not a free-standing surface string, so the missing lexeme is a closed-world validation failure rather than an open-world identity claim."
+msgstr "当某个 lang:WordForm 没有通过 lang:lexemeOf 指明任何 lang:Lexeme 时引发的失败。词形是词位的屈折实现，而不是独立存在的表层字符串，因此词位缺失是封闭世界的验证失败，而不是开放世界的同一性断言。"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnanchoredGrammar|skos:definition"
+msgid "The failure raised when a lang:Grammar names no licensed lang:SignSystem through lang:grammarFor, or a lang:GrammarRule names no owning grammar through lang:grammarRuleOf. A grammar or rule without that anchor governs no reconstructible sign system; this is not a claim that one grammar is uniquely correct."
+msgstr "当某个 lang:Grammar 没有通过 lang:grammarFor 指明任何其所许可的 lang:SignSystem，或某个 lang:GrammarRule 没有通过 lang:grammarRuleOf 指明所属语法时引发的失败。没有这种锚点的语法或规则不支配任何可重建的符号系统；这并不意味着断言某一语法是唯一正确的。"
+
+msgctxt "https://blackcatinformatics.ca/lang/signSystemKind|skos:definition"
+msgid "Names the kind of a sign system. Domain lang:SignSystem, range lang:SignSystemKind (stated in prose)."
+msgstr "指明符号系统的类型。定义域为 lang:SignSystem，值域为 lang:SignSystemKind（以文字表述）。"
+
+msgctxt "https://blackcatinformatics.ca/lang/modality|skos:definition"
+msgid "Names the channel a sign system operates in. Domain lang:SignSystem, range lang:Modality (stated in prose)."
+msgstr "指明符号系统所运行的通道。定义域为 lang:SignSystem，值域为 lang:Modality（以文字表述）。"
+
+msgctxt "https://blackcatinformatics.ca/lang/varietyOf|skos:definition"
+msgid "Relates a language variety to the sign system it is a variety of. Domain lang:LanguageVariety, range lang:SignSystem (stated in prose)."
+msgstr "将语言变体与其所属的符号系统相关联。定义域为 lang:LanguageVariety，值域为 lang:SignSystem（以文字表述）。"
+
+msgctxt "https://blackcatinformatics.ca/lang/carrierTag|skos:definition"
+msgid "The internal language tag under which a sign system's or variety's source prose literals are authored — the machine-readable identifier the pipeline resolves to a lang:Script through the variety's orthography. Domain lang:SignSystem or lang:LanguageVariety, range a string literal (stated in prose). Unlike an external BCP-47 alignment, this is the pipeline's own load-bearing carrier tag (e.g. x-gmeow-english), so it is carried as data on the language individual rather than named as an alignment."
+msgstr "系统或变体的源文本字面量所采用的内部语言标签——管线通过该变体的正字法将其解析为 lang:Script 的机器可读标识符。定义域为 lang:SignSystem 或 lang:LanguageVariety，值域为字符串字面量（以文字表述）。与外部 BCP-47 对齐不同，这是管线自身承重的载体标签（例如 x-gmeow-english），因此它作为数据携带在语言个体上，而不是作为对齐被指明。"
+
+msgctxt "https://blackcatinformatics.ca/lang/usesScript|skos:definition"
+msgid "Relates an orthography to the script it writes in. Domain lang:Orthography, range lang:Script (stated in prose)."
+msgstr "将正字法与其所书写的文字相关联。定义域为 lang:Orthography，值域为 lang:Script（以文字表述）。"
+
+msgctxt "https://blackcatinformatics.ca/lang/orthographyFor|skos:definition"
+msgid "Relates an orthography to the sign system it serves. Domain lang:Orthography, range lang:SignSystem (stated in prose)."
+msgstr "将正字法与其所服务的符号系统相关联。定义域为 lang:Orthography，值域为 lang:SignSystem（以文字表述）。"
+
+msgctxt "https://blackcatinformatics.ca/lang/hasGrapheme|skos:definition"
+msgid "Relates a script to a grapheme in its repertoire. Domain lang:Script, range lang:Grapheme (stated in prose). A grapheme must be in the repertoire of the script it declares through lang:inScript."
+msgstr "将文字与其字符库中的字素相关联。定义域为 lang:Script，值域为 lang:Grapheme（以文字表述）。字素必须属于其通过 lang:inScript 所声明文字的字符库。"
+
+msgctxt "https://blackcatinformatics.ca/lang/grammarFor|skos:definition"
+msgid "Relates a grammar to the sign system it licenses. Domain lang:Grammar, range lang:SignSystem (stated in prose)."
+msgstr "将语法与其所许可的符号系统相关联。定义域为 lang:Grammar，值域为 lang:SignSystem（以文字表述）。"
+
+msgctxt "https://blackcatinformatics.ca/lang/grammarFormalism|skos:definition"
+msgid "Names the formalism a grammar is expressed in. Domain lang:Grammar, range lang:GrammarFormalism (stated in prose)."
+msgstr "指明语法所采用的形式体系。定义域为 lang:Grammar，值域为 lang:GrammarFormalism（以文字表述）。"
+
+msgctxt "https://blackcatinformatics.ca/lang/grammarRuleOf|skos:definition"
+msgid "Relates a grammar rule to the grammar it belongs to. Domain lang:GrammarRule, range lang:Grammar (stated in prose)."
+msgstr "将语法规则与其所属的语法相关联。定义域为 lang:GrammarRule，值域为 lang:Grammar（以文字表述）。"
