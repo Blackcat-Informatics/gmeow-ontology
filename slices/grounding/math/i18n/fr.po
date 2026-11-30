@@ -23250,3 +23250,1399 @@ msgstr "Utiliser pour rejeter les positions numériques en double au sein d’un
 msgctxt "https://blackcatinformatics.ca/math/TensorAxisExtentChoiceConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
 msgid "Use to reject simultaneous concrete and symbolic claims about the same axis extent."
 msgstr "Utiliser pour rejeter des affirmations simultanément concrètes et symboliques sur la même étendue d’axe."
+
+msgctxt "https://blackcatinformatics.ca/math/normalForm|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not author a bare math:normalForm edge with no accompanying math:NormalizationDeclaration naming the SAME (source, target) pair — an unattributed normal-form claim is ill-formed (math:UndeclaredNormalForm), even at the finest (structural) strength. Do not hang the strength, procedure, or attribution directly on this edge; those belong on the mediating declaration."
+msgstr "Ne pas rédiger une arête math:normalForm nue sans math:NormalizationDeclaration d’accompagnement nommant la MÊME paire (source, cible) — une affirmation de forme normale non attribuée est mal formée (math:UndeclaredNormalForm), même à la force la plus fine (structurelle). Ne pas accrocher la force, la procédure ou l’attribution directement à cette arête ; elles appartiennent à la déclaration médiatrice."
+
+msgctxt "https://blackcatinformatics.ca/math/structuralKey|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Never hand-author a structural key by guessing a hash string: it is a COMPUTED projection recomputed by the math: expression-identity reasoned gate, so an authored value that disagrees with the recomputation is drift (math:StructuralKeyDrift), never an independent second source. Do not assert two or more values, or a non-literal value, on one expression (math:MalformedStructuralKey)."
+msgstr "Ne jamais rédiger à la main une clé structurelle en devinant une chaîne de hachage : c’est une projection CALCULÉE, recalculée par la porte raisonnée d’identité d’expression math:, de sorte qu’une valeur rédigée qui contredit le recalcul est une dérive (math:StructuralKeyDrift), jamais une seconde source indépendante. Ne pas affirmer deux valeurs ou plus, ni une valeur non littérale, sur une même expression (math:MalformedStructuralKey)."
+
+msgctxt "https://blackcatinformatics.ca/math/AlphaEquivalenceClass|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not hand-author a math:AlphaEquivalenceClass individual or its IRI: it is minted ONLY by the math: expression-identity derivation from an expression's own recomputed math:structuralKey digest. Do not use it in place of math:structuralKey itself when only a per-expression digest string is needed (e.g. authoring or checking one expression's own key) — the class individual is for JOINING across expressions, the literal digest is for stating or verifying one."
+msgstr "Ne pas rédiger à la main un individu math:AlphaEquivalenceClass ni son IRI : il est créé UNIQUEMENT par la dérivation d’identité d’expression math: à partir de l’empreinte math:structuralKey recalculée de l’expression elle-même. Ne pas l’employer à la place de math:structuralKey lui-même lorsqu’il ne faut qu’une chaîne d’empreinte par expression (par exemple pour rédiger ou vérifier la clé propre d’une expression) — l’individu de classe sert à faire des JOINTURES entre expressions, l’empreinte littérale sert à en énoncer ou en vérifier une."
+
+msgctxt "https://blackcatinformatics.ca/math/ClosedFormFunction|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it for a case-split (that is math:PiecewiseFunction), and do not conflate the formal argument with the fitted parameters; a closed form missing its body or argument is math:UnboundClosedForm."
+msgstr "Ne pas l’employer pour une disjonction de cas (c’est math:PiecewiseFunction), et ne pas confondre l’argument formel avec les paramètres ajustés ; une forme close à laquelle manque son corps ou son argument est math:UnboundClosedForm."
+
+msgctxt "https://blackcatinformatics.ca/math/NumberLiteral|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use a bare RDF literal where an expression node is expected, and do not use it for a named exact constant such as π (that is a math:MathematicalConstant)."
+msgstr "Ne pas employer un littéral RDF nu là où un nœud d’expression est attendu, et ne pas l’employer pour une constante exacte nommée telle que π (c’est une math:MathematicalConstant)."
+
+msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedInterval|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for an interval whose infinite end is legitimately open — an unbounded end at a pole is correctly math:openEndpoint, not a missing inclusion."
+msgstr "Ne pas le signaler pour un intervalle dont l’extrémité infinie est légitimement ouverte — une extrémité non bornée en un pôle est correctement math:openEndpoint, non une inclusion manquante."
+
+msgctxt "https://blackcatinformatics.ca/math/UnframedOperator|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not confuse it with math:UnframedFunction (a function missing its math:domain/math:codomain); this failure is about the operator symbol's number-system signature, not a function's frame."
+msgstr "Ne pas le confondre avec math:UnframedFunction (une fonction à laquelle manquent son math:domain/math:codomain) ; cet échec concerne la signature en système de nombres du symbole opérateur, non le cadre d’une fonction."
+
+msgctxt "https://blackcatinformatics.ca/math/UnboundClosedForm|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for a closed form that merely has no math:functionParameters — parameters are 0..n and optional; only the body and the formal argument are required."
+msgstr "Ne pas le signaler pour une forme close qui n’a simplement aucun math:functionParameters — les paramètres sont 0..n et facultatifs ; seuls le corps et l’argument formel sont requis."
+
+msgctxt "https://blackcatinformatics.ca/math/definingExpression|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not point it at a display string; the range is a structured expression tree. A closed form without a body is math:UnboundClosedForm."
+msgstr "Ne pas le faire pointer vers une chaîne d’affichage ; la portée est un arbre d’expression structuré. Une forme close sans corps est math:UnboundClosedForm."
+
+msgctxt "https://blackcatinformatics.ca/math/formalArgument|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it for a fitted parameter (that is math:functionParameter); the argument varies while parameters are held fixed. A closed form without it is math:UnboundClosedForm."
+msgstr "Ne pas l’employer pour un paramètre ajusté (c’est math:functionParameter) ; l’argument varie tandis que les paramètres sont maintenus fixes. Une forme close sans lui est math:UnboundClosedForm."
+
+msgctxt "https://blackcatinformatics.ca/math/functionParameter|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it for the abstraction variable (that is math:formalArgument); a parameter is held fixed while the argument varies. It is 0..n, so a curve may have none."
+msgstr "Ne pas l’employer pour la variable d’abstraction (c’est math:formalArgument) ; un paramètre est maintenu fixe tandis que l’argument varie. Il est 0..n, de sorte qu’une courbe peut n’en avoir aucun."
+
+msgctxt "https://blackcatinformatics.ca/math/literalValue|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not point it at a bare RDF literal or an approximate decimal; the range is a well-formed math:Number situated in a number system through math:inNumberSystem."
+msgstr "Ne pas le faire pointer vers un littéral RDF nu ou un décimal approché ; la portée est un math:Number bien formé, situé dans un système de nombres par math:inNumberSystem."
+
+msgctxt "https://blackcatinformatics.ca/math/DuplicateArgumentSlotIndex|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not confuse it with math:MalformedArgumentSlot (a slot missing its index or expression entirely) or math:NonContiguousArgumentSlots (a gap in the index sequence); this failure is specifically the sibling-uniqueness violation."
+msgstr "Ne pas le confondre avec math:MalformedArgumentSlot (un emplacement auquel manquent entièrement son index ou son expression) ni avec math:NonContiguousArgumentSlots (un trou dans la suite d’index) ; cet échec est spécifiquement la violation d’unicité entre emplacements frères."
+
+msgctxt "https://blackcatinformatics.ca/math/NonContiguousArgumentSlots|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for a duplicate index (that is math:DuplicateArgumentSlotIndex) or for a slot missing its index or expression entirely (that is math:MalformedArgumentSlot); this failure is specifically about a gap in an otherwise unique, non-negative index sequence."
+msgstr "Ne pas le signaler pour un index en double (c’est math:DuplicateArgumentSlotIndex) ni pour un emplacement auquel manquent entièrement son index ou son expression (c’est math:MalformedArgumentSlot) ; cet échec concerne spécifiquement un trou dans une suite d’index par ailleurs unique et non négative."
+
+msgctxt "https://blackcatinformatics.ca/math/UnresolvedSymbolReference|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for glyph or external-identifier ambiguity on the resolved math:MathematicalSymbol itself — that ambiguity is represented ON the symbol, never by leaving the AST leaf unresolved."
+msgstr "Ne pas le signaler pour une ambiguïté de glyphe ou d’identifiant externe portant sur le math:MathematicalSymbol résolu lui-même — cette ambiguïté est représentée SUR le symbole, jamais en laissant la feuille de l’AST non résolue."
+
+msgctxt "https://blackcatinformatics.ca/math/UntypedFreeVariable|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for a math:VariableDeclaration introduced by a binder (through math:boundVariable): a bound declaration's scope comes from its binder, not from a declared domain; this failure is specific to the free, standalone case."
+msgstr "Ne pas le signaler pour une math:VariableDeclaration introduite par un lieur (par math:boundVariable) : la portée d’une déclaration liée provient de son lieur, non d’un domaine déclaré ; cet échec est propre au cas libre et autonome."
+
+msgctxt "https://blackcatinformatics.ca/math/CyclicExpressionGraph|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for a merely DEEP but acyclic expression — that is math:ExpressionDepthExceeded, the sibling recursion-bound failure; this failure is specific to a genuine cycle."
+msgstr "Ne pas le signaler pour une expression simplement PROFONDE mais acyclique — c’est math:ExpressionDepthExceeded, l’échec frère de borne de récursion ; cet échec est propre à un véritable cycle."
+
+msgctxt "https://blackcatinformatics.ca/math/ExpressionDepthExceeded|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for a genuine CYCLE — that is math:CyclicExpressionGraph, the sibling cycle-detection failure (and fires first for a tight cycle, before the depth bound would otherwise be reached); this failure is specific to an acyclic but pathologically deep expression."
+msgstr "Ne pas le signaler pour un véritable CYCLE — c’est math:CyclicExpressionGraph, l’échec frère de détection de cycle (qui se déclenche en premier pour un cycle serré, avant que la borne de profondeur ne soit autrement atteinte) ; cet échec est propre à une expression acyclique mais pathologiquement profonde."
+
+msgctxt "https://blackcatinformatics.ca/math/StringOnlyComputableExpression|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for an expression that merely lacks all three triggering edges (math:normalForm, math:compilesToLogicFormula, math:expressionType); an expression not yet checked, normalized, evaluated, or content-projected carries no obligation to be structured."
+msgstr "Ne pas le signaler pour une expression à laquelle manquent simplement les trois arêtes déclenchantes (math:normalForm, math:compilesToLogicFormula, math:expressionType) ; une expression pas encore vérifiée, normalisée, évaluée ou projetée en contenu n’a aucune obligation d’être structurée."
+
+msgctxt "https://blackcatinformatics.ca/math/NormalizationDeclaration|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not mint one that omits math:normalizationStrength (a strength-less declaration is ill-formed — every declaration is held at exactly one of the four ladder rungs) and do not point its math:normalizes/math:normalizesTo at a pair no math:normalForm edge also names; the declaration is the reason FOR an existing edge, never a free-standing claim."
+msgstr "Ne pas en créer une qui omet math:normalizationStrength (une déclaration sans force est mal formée — chaque déclaration est tenue à exactement l’un des quatre échelons de l’échelle) et ne pas faire pointer ses math:normalizes/math:normalizesTo vers une paire qu’aucune arête math:normalForm ne nomme aussi ; la déclaration est la raison D’UNE arête existante, jamais une affirmation autonome."
+
+msgctxt "https://blackcatinformatics.ca/math/normalizes|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not point it at an expression whose corresponding math:normalForm edge names a DIFFERENT target than this declaration's math:normalizesTo — the two must name the identical pair, or the declaration discharges no edge at all."
+msgstr "Ne pas le faire pointer vers une expression dont l’arête math:normalForm correspondante nomme une cible DIFFÉRENTE du math:normalizesTo de cette déclaration — les deux doivent nommer la paire identique, faute de quoi la déclaration ne décharge aucune arête."
+
+msgctxt "https://blackcatinformatics.ca/math/normalizesTo|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not point it at an expression the source's math:normalForm edge does not ALSO name — a declaration naming a different pair than the edge it is meant to attribute discharges nothing (math:UndeclaredNormalForm stays live on the real edge)."
+msgstr "Ne pas le faire pointer vers une expression que l’arête math:normalForm de la source ne nomme pas AUSSI — une déclaration nommant une autre paire que l’arête qu’elle doit attribuer ne décharge rien (math:UndeclaredNormalForm reste actif sur l’arête réelle)."
+
+msgctxt "https://blackcatinformatics.ca/math/normalizationStrength|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not omit it: a strength-less declaration is ill-formed (the unqualified min/max-cardinality-1 pair) — it satisfies neither the structural-key-equality guard nor the coarser-than-structural attribution guard, so a strength-less declaration would otherwise discharge the whole normal-form contract for free. Do not assert two different strengths on one declaration; it is single-valued."
+msgstr "Ne pas l’omettre : une déclaration sans force est mal formée (la paire non qualifiée de cardinalité min/max 1) — elle ne satisfait ni la garde d’égalité de clé structurelle ni la garde d’attribution plus grossière que structurelle, de sorte qu’une déclaration sans force déchargerait autrement gratuitement tout le contrat de forme normale. Ne pas affirmer deux forces différentes sur une même déclaration ; elle est monovaluée."
+
+msgctxt "https://blackcatinformatics.ca/math/NormalizationProcedure|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not mint one for a purely structural (α-equivalence) claim — math:structuralNormalization needs no procedure, since it is decided directly from math:structuralKey equality, never an attributed convention."
+msgstr "Ne pas en créer une pour une affirmation purement structurelle (α-équivalence) — math:structuralNormalization n’a besoin d’aucune procédure, puisqu’elle est décidée directement à partir de l’égalité de math:structuralKey, jamais par une convention attribuée."
+
+msgctxt "https://blackcatinformatics.ca/math/UndeclaredNormalForm|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for a math:NormalizationDeclaration that is merely coarser-than-structural and missing its procedure/attribution/preservation — that is math:UnattributedNormalization; this failure is specifically an undeclared math:normalForm edge with NO declaration naming its pair at all."
+msgstr "Ne pas le signaler pour une math:NormalizationDeclaration simplement plus grossière que structurelle et à laquelle manquent sa procédure, son attribution ou sa préservation — c’est math:UnattributedNormalization ; cet échec est spécifiquement une arête math:normalForm non déclarée, sans AUCUNE déclaration nommant sa paire."
+
+msgctxt "https://blackcatinformatics.ca/math/UndeclaredNormalizationStrength|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for a declaration that DOES name exactly one ladder rung but fails that rung's own guard: a structural claim with mismatched or missing math:structuralKey values is math:FalseStructuralNormalizationClaim, and a coarser claim missing its procedure, attribution, or preservation judgment is math:UnattributedNormalization. This failure is about the rung itself being absent, ambiguous, or off-ladder — the antecedent both those guards need before they can engage."
+msgstr "Ne pas le signaler pour une déclaration qui nomme BIEN exactement un échelon de l’échelle mais échoue à la garde propre de cet échelon : une affirmation structurelle aux valeurs math:structuralKey discordantes ou manquantes est math:FalseStructuralNormalizationClaim, et une affirmation plus grossière à laquelle manquent sa procédure, son attribution ou son jugement de préservation est math:UnattributedNormalization. Cet échec concerne l’échelon lui-même lorsqu’il est absent, ambigu ou hors de l’échelle — l’antécédent dont ces deux gardes ont besoin avant de pouvoir s’engager."
+
+msgctxt "https://blackcatinformatics.ca/math/FalseStructuralNormalizationClaim|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for a declaration held at math:commutativeNormalization, math:algebraicNormalization, or math:semanticNormalization: only a structural-strength claim is checked against structuralKey equality — a coarser claim is checked instead for attribution completeness (math:UnattributedNormalization)."
+msgstr "Ne pas le signaler pour une déclaration tenue à math:commutativeNormalization, math:algebraicNormalization ou math:semanticNormalization : seule une affirmation de force structurelle est vérifiée par rapport à l’égalité de structuralKey — une affirmation plus grossière est vérifiée à la place quant à la complétude de son attribution (math:UnattributedNormalization)."
+
+msgctxt "https://blackcatinformatics.ca/math/UnattributedNormalization|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for a declaration held at math:structuralNormalization: a structural claim is decided directly against math:structuralKey equality (math:FalseStructuralNormalizationClaim) and needs no procedure, observation, or preservation attribution."
+msgstr "Ne pas le signaler pour une déclaration tenue à math:structuralNormalization : une affirmation structurelle est décidée directement par rapport à l’égalité de math:structuralKey (math:FalseStructuralNormalizationClaim) et n’a besoin d’aucune attribution de procédure, d’observation ou de préservation."
+
+msgctxt "https://blackcatinformatics.ca/math/UnrecognizedExpressionType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it when the ARGUMENT SLOT itself is ill-formed — a missing, repeated, non-integer or negative math:slotIndex, or a missing math:slotExpression — that is math:MalformedArgumentSlot. This failure is about the expression a well-formed slot points AT."
+msgstr "Ne pas le signaler lorsque l’EMPLACEMENT D’ARGUMENT lui-même est mal formé — un math:slotIndex manquant, répété, non entier ou négatif, ou un math:slotExpression manquant — c’est math:MalformedArgumentSlot. Cet échec concerne l’expression VERS laquelle pointe un emplacement bien formé."
+
+msgctxt "https://blackcatinformatics.ca/math/NumberLiteralMissingValue|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for a slot-shape fault — a missing or repeated math:slotIndex or math:slotExpression is math:MalformedArgumentSlot; and do not raise it for a value that is present but wrongly typed, which the literal's own datatype constraints decide."
+msgstr "Ne pas le signaler pour un défaut de forme d’emplacement — un math:slotIndex ou un math:slotExpression manquant ou répété est math:MalformedArgumentSlot ; et ne pas le signaler pour une valeur présente mais mal typée, ce que tranchent les contraintes de type de données propres au littéral."
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedStructuralKey|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for a single, well-formed literal value that merely disagrees with the recomputed digest — that is math:StructuralKeyDrift, the sibling drift failure; this failure is specific to a math:structuralKey usage that is not a well-formed singleton literal in the first place."
+msgstr "Ne pas le signaler pour une valeur littérale unique et bien formée qui contredit simplement l’empreinte recalculée — c’est math:StructuralKeyDrift, l’échec frère de dérive ; cet échec est propre à un usage de math:structuralKey qui n’est pas d’emblée un singleton littéral bien formé."
+
+msgctxt "https://blackcatinformatics.ca/math/StructuralKeyDrift|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for an expression whose math: expression lowering rejects its own AST outright — no structural identity is even computable there, so an authored key on a rejected root is math:StructuralKeyOnRejectedExpression, never a drift. Do not raise it for a math:rendersAs predicate reaching a math:NormalizationDeclaration's structural-identity computation — that is the surface-stratum sibling, math:SurfaceLeakInNormalForm. And do not raise it for a math:structuralKey usage that is not a well-formed singleton literal in the first place — that is math:MalformedStructuralKey, excluded from this population before drift is even checked. This failure is specific to a well-formed, ACCEPTED expression whose single authored digest simply disagrees with the recomputed one."
+msgstr "Ne pas le signaler pour une expression dont l’abaissement d’expression math: rejette d’emblée son propre AST — aucune identité structurelle n’y est même calculable, de sorte qu’une clé rédigée sur une racine rejetée est math:StructuralKeyOnRejectedExpression, jamais une dérive. Ne pas le signaler pour un prédicat math:rendersAs atteignant le calcul d’identité structurelle d’une math:NormalizationDeclaration — c’est le frère de strate de surface, math:SurfaceLeakInNormalForm. Et ne pas le signaler pour un usage de math:structuralKey qui n’est pas d’emblée un singleton littéral bien formé — c’est math:MalformedStructuralKey, exclu de cette population avant même que la dérive ne soit vérifiée. Cet échec est propre à une expression bien formée et ACCEPTÉE dont l’unique empreinte rédigée contredit simplement l’empreinte recalculée."
+
+msgctxt "https://blackcatinformatics.ca/math/SurfaceLeakInNormalForm|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for a declared math:structuralKey that merely disagrees with the recomputed digest on an otherwise clean, accepted expression — that is math:StructuralKeyDrift, the digest-mismatch sibling. Do not raise it for a math:structuralKey claimed on an expression the math: expression lowering rejects outright — that is math:StructuralKeyOnRejectedExpression, the grammar-refutation sibling. This failure is specific to a math:NormalizationDeclaration whose structural-identity computation is reached by math:rendersAs — a rendered-surface predicate contaminating an identity that must be computed over structural content alone."
+msgstr "Ne pas le signaler pour un math:structuralKey déclaré qui contredit simplement l’empreinte recalculée sur une expression par ailleurs propre et acceptée — c’est math:StructuralKeyDrift, le frère de discordance d’empreinte. Ne pas le signaler pour un math:structuralKey affirmé sur une expression que l’abaissement d’expression math: rejette d’emblée — c’est math:StructuralKeyOnRejectedExpression, le frère de réfutation par la grammaire. Cet échec est propre à une math:NormalizationDeclaration dont le calcul d’identité structurelle est atteint par math:rendersAs — un prédicat de surface rendue contaminant une identité qui doit être calculée sur le seul contenu structurel."
+
+msgctxt "https://blackcatinformatics.ca/math/StructuralKeyOnRejectedExpression|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for an ACCEPTED expression whose declared math:structuralKey simply disagrees with the recomputed digest — that is math:StructuralKeyDrift, the digest-mismatch sibling, which only ever reads expressions the lowering accepts. Do not raise it for a math:rendersAs predicate reaching a math:NormalizationDeclaration's structural-identity computation — that is math:SurfaceLeakInNormalForm, the surface-stratum sibling; a rejected expression's key is refuted by the grammar itself, not contaminated by a rendered surface. This failure is specific to a math:structuralKey asserted on an expression whose own AST the math: expression lowering refutes."
+msgstr "Ne pas le signaler pour une expression ACCEPTÉE dont le math:structuralKey déclaré contredit simplement l’empreinte recalculée — c’est math:StructuralKeyDrift, le frère de discordance d’empreinte, qui ne lit jamais que des expressions acceptées par l’abaissement. Ne pas le signaler pour un prédicat math:rendersAs atteignant le calcul d’identité structurelle d’une math:NormalizationDeclaration — c’est math:SurfaceLeakInNormalForm, le frère de strate de surface ; la clé d’une expression rejetée est réfutée par la grammaire elle-même, non contaminée par une surface rendue. Cet échec est propre à un math:structuralKey affirmé sur une expression dont l’abaissement d’expression math: réfute le propre AST."
+
+msgctxt "https://blackcatinformatics.ca/math/Compactification|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it to assert a particular construction kind (one-point versus Stone–Čech) by name alone, and do not leave any of the four roles unnamed; a partial one is math:UnderspecifiedCompactification."
+msgstr "Ne pas l’employer pour affirmer un type de construction particulier (à un point ou de Stone–Čech) par le seul nom, et ne laisser aucun des quatre rôles sans nom ; une compactification partielle est math:UnderspecifiedCompactification."
+
+msgctxt "https://blackcatinformatics.ca/math/ConformalCompactification|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it for a non-conformal compactification (use plain math:Compactification), and do not omit math:conformalFactor; a conformal one missing Ω is math:UnderspecifiedCompactification."
+msgstr "Ne pas l’employer pour une compactification non conforme (employer la simple math:Compactification), et ne pas omettre math:conformalFactor ; une compactification conforme à laquelle manque Ω est math:UnderspecifiedCompactification."
+
+msgctxt "https://blackcatinformatics.ca/math/BoundaryAtInfinity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not treat it as an ordinary interior boundary or a finite endpoint; it is the conformal/ideal boundary the original space approaches but never reaches."
+msgstr "Ne pas le traiter comme un bord intérieur ordinaire ou une extrémité finie ; c’est le bord conforme/idéal dont l’espace d’origine s’approche sans jamais l’atteindre."
+
+msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedCompactification|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for a non-conformal compactification that legitimately carries no conformal factor — Ω is required only of the conformal subclass."
+msgstr "Ne pas le signaler pour une compactification non conforme qui ne porte légitimement aucun facteur conforme — Ω n’est requis que de la sous-classe conforme."
+
+msgctxt "https://blackcatinformatics.ca/math/originalSpace|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not point it at the resulting bounded space (that is math:compactifiedSpace); and do not omit it, a compactification without it is math:UnderspecifiedCompactification."
+msgstr "Ne pas le faire pointer vers l’espace borné résultant (c’est math:compactifiedSpace) ; et ne pas l’omettre, une compactification sans lui est math:UnderspecifiedCompactification."
+
+msgctxt "https://blackcatinformatics.ca/math/compactifyingMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not point it at either space (those are math:originalSpace and math:compactifiedSpace); it names the MAP between them, and omitting it yields math:UnderspecifiedCompactification."
+msgstr "Ne pas le faire pointer vers l’un ou l’autre espace (ce sont math:originalSpace et math:compactifiedSpace) ; il nomme l’APPLICATION entre eux, et l’omettre donne math:UnderspecifiedCompactification."
+
+msgctxt "https://blackcatinformatics.ca/math/compactifiedSpace|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not point it at the original unbounded space (that is math:originalSpace); and do not omit it, a compactification without it is math:UnderspecifiedCompactification."
+msgstr "Ne pas le faire pointer vers l’espace d’origine non borné (c’est math:originalSpace) ; et ne pas l’omettre, une compactification sans lui est math:UnderspecifiedCompactification."
+
+msgctxt "https://blackcatinformatics.ca/math/boundaryAtInfinity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not point it at an ordinary interior boundary or a finite endpoint; and do not omit it, a compactification without it is math:UnderspecifiedCompactification."
+msgstr "Ne pas le faire pointer vers un bord intérieur ordinaire ou une extrémité finie ; et ne pas l’omettre, une compactification sans lui est math:UnderspecifiedCompactification."
+
+msgctxt "https://blackcatinformatics.ca/math/conformalFactor|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not put a bare literal here (Ω is a function or quantity individual, hence an OWL ObjectProperty), and do not attach it to a non-conformal compactification; omitting it on a conformal one is math:UnderspecifiedCompactification."
+msgstr "Ne pas mettre ici un littéral nu (Ω est un individu fonction ou grandeur, d’où une OWL ObjectProperty), et ne pas l’attacher à une compactification non conforme ; l’omettre sur une compactification conforme donne math:UnderspecifiedCompactification."
+
+msgctxt "https://blackcatinformatics.ca/math/TensorShape|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not mint one to record that a rank is UNKNOWN — that is the absence of a math:tensorShape edge, not a shape with no axis (which is rank 0, a scalar). Do not use it as a stand-in for a vector space's math:spaceDimension or a quantity's physical math:hasDimension."
+msgstr "Ne pas en créer une pour consigner qu’un rang est INCONNU — c’est l’absence d’arête math:tensorShape, non une forme sans axe (qui est de rang 0, un scalaire). Ne pas l’employer comme substitut du math:spaceDimension d’un espace vectoriel ou du math:hasDimension physique d’une grandeur."
+
+msgctxt "https://blackcatinformatics.ca/math/TensorAxis|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not reuse math:ArgumentSlot for an axis: a slot owes exactly one math:slotExpression, an axis extent is not an expression, and an axis typed as a slot is a math:MalformedArgumentSlot by construction. Do not give one axis both a concrete and a symbolic extent."
+msgstr "Ne pas réutiliser math:ArgumentSlot pour un axe : un emplacement doit exactement un math:slotExpression, une étendue d’axe n’est pas une expression, et un axe typé comme emplacement est par construction un math:MalformedArgumentSlot. Ne pas donner à un même axe à la fois une étendue concrète et une étendue symbolique."
+
+msgctxt "https://blackcatinformatics.ca/math/TensorElementType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it where an RDF datatype for a carried literal is meant — that is math:numericDatatype on a math:ApproximateValue — and do not mint one per mention; one node per format, shared by every tensor of that format."
+msgstr "Ne pas l’employer là où l’on entend un type de données RDF pour un littéral porté — c’est math:numericDatatype sur une math:ApproximateValue — et ne pas en créer un par mention ; un nœud par format, partagé par tous les tenseurs de ce format."
+
+msgctxt "https://blackcatinformatics.ca/math/tensorShape|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not emit it to say a rank is unknown; omit the edge instead. Do not point two tensors of the same shape at two distinct shape nodes — that discards the identity the class exists to carry."
+msgstr "Ne pas l’émettre pour dire qu’un rang est inconnu ; omettre plutôt l’arête. Ne pas faire pointer deux tenseurs de même forme vers deux nœuds de forme distincts — cela rejette l’identité que la classe existe pour porter."
+
+msgctxt "https://blackcatinformatics.ca/math/tensorRank|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it for the rank of a linear map (math:Rank / math:rankValue) nor for a root system's math:rootSystemRank, and never emit a rank that disagrees with the number of math:shapeAxis edges."
+msgstr "Ne pas l’employer pour le rang d’une application linéaire (math:Rank / math:rankValue) ni pour le math:rootSystemRank d’un système de racines, et ne jamais émettre un rang qui contredit le nombre d’arêtes math:shapeAxis."
+
+msgctxt "https://blackcatinformatics.ca/math/shapeAxis|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not order axes by an RDF list or by emission order; the index on each axis is the only ordering, and a shape whose axis indexes have a gap has lost an axis rather than acquired a sparse one."
+msgstr "Ne pas ordonner les axes par une liste RDF ou par l’ordre d’émission ; l’index de chaque axe est le seul ordre, et une forme dont les index d’axe présentent un trou a perdu un axe plutôt qu’acquis un axe épars."
+
+msgctxt "https://blackcatinformatics.ca/math/axisIndex|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it on a math:ArgumentSlot (that is math:slotIndex), and do not start an axis family at 1 — the first axis of a tensor is axis 0."
+msgstr "Ne pas l’employer sur un math:ArgumentSlot (c’est math:slotIndex), et ne pas commencer une famille d’axes à 1 — le premier axe d’un tenseur est l’axe 0."
+
+msgctxt "https://blackcatinformatics.ca/math/axisExtent|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it for a symbolic or unresolved length (that is math:symbolicExtent) and do not mint a placeholder 0 or -1 to mean 'unknown' — an unstated extent is the absence of both extent properties."
+msgstr "Ne pas l’employer pour une longueur symbolique ou non résolue (c’est math:symbolicExtent) et ne pas créer un 0 ou un -1 de remplacement pour signifier « inconnu » — une étendue non énoncée est l’absence des deux propriétés d’étendue."
+
+msgctxt "https://blackcatinformatics.ca/math/symbolicExtent|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it for an axis whose length is simply unstated (leave both extent properties off) and do not pair it with a math:axisExtent on the same axis."
+msgstr "Ne pas l’employer pour un axe dont la longueur n’est simplement pas énoncée (laisser de côté les deux propriétés d’étendue) et ne pas l’apparier à un math:axisExtent sur le même axe."
+
+msgctxt "https://blackcatinformatics.ca/math/tensorElementType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it to name an RDF datatype for a carried literal (math:numericDatatype) and do not use it on a non-tensor expression type."
+msgstr "Ne pas l’employer pour nommer un type de données RDF pour un littéral porté (math:numericDatatype) et ne pas l’employer sur un type d’expression non tensoriel."
+
+msgctxt "https://blackcatinformatics.ca/math/retainedSource|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it on a lifted math: object to stash the prose it came from; that is the amnesic string-placeholder pattern the ingestion rules forbid. It belongs on the witness, once per run."
+msgstr "Ne pas l’employer sur un objet math: relevé pour y ranger la prose dont il provient ; c’est le motif amnésique d’espace réservé textuel que les règles d’ingestion interdisent. Il appartient au témoin, une fois par exécution."
+
+msgctxt "https://blackcatinformatics.ca/math/sourceDigest|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it to shrink a TEXTUAL source that could simply be retained — that would make the witness amnesic to save bytes, which is the trade math:parseSource's definition forbids."
+msgstr "Ne pas l’employer pour réduire une source TEXTUELLE qui pourrait simplement être conservée — cela rendrait le témoin amnésique pour économiser des octets, ce qui est le compromis que la définition de math:parseSource interdit."
+
+msgctxt "https://blackcatinformatics.ca/math/unmappedConstruct|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it as a general diagnostics channel; a malformed source is a typed hard failure, not residue. Residue is what a WELL-FORMED source legitimately loses at this rung."
+msgstr "Ne pas l’employer comme canal général de diagnostics ; une source mal formée est un échec dur typé, non un résidu. Le résidu est ce qu’une source BIEN FORMÉE perd légitimement à cet échelon."
+
+msgctxt "https://blackcatinformatics.ca/math/SourceAnnotation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not stamp one onto a lifted math: object to stash the prose it came from — that is the amnesic string-placeholder pattern the ingestion rules forbid; it belongs on the retained witness. Do not use it for an external identifier (gmeow:Identifier), a name borne by an entity (gmeow:Appellation), or a residue enumeration (math:unmappedConstruct)."
+msgstr "Ne pas en apposer une sur un objet math: relevé pour y ranger la prose dont il provient — c’est le motif amnésique d’espace réservé textuel que les règles d’ingestion interdisent ; elle appartient au témoin conservé. Ne pas l’employer pour un identifiant externe (gmeow:Identifier), un nom porté par une entité (gmeow:Appellation) ou une énumération de résidus (math:unmappedConstruct)."
+
+msgctxt "https://blackcatinformatics.ca/math/sourceAnnotation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it as a general diagnostics channel or as a place to park a construct the lift failed to structure; a construct with a real image in the codomain belongs in the codomain, and one with none belongs in math:unmappedConstruct."
+msgstr "Ne pas l’employer comme canal général de diagnostics ni comme endroit où garer une construction que le relèvement n’a pas réussi à structurer ; une construction ayant une image réelle dans le codomaine appartient au codomaine, et une construction sans image appartient à math:unmappedConstruct."
+
+msgctxt "https://blackcatinformatics.ca/math/annotationKey|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not normalize, lower-case, or namespace the key, and do not fold key and value into one string — the pair is reified precisely so the two stay separable."
+msgstr "Ne pas normaliser la clé, ni la mettre en minuscules, ni lui donner un espace de noms, et ne pas fusionner clé et valeur en une seule chaîne — la paire est réifiée précisément pour que les deux restent séparables."
+
+msgctxt "https://blackcatinformatics.ca/math/annotationValue|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not coerce it to a typed literal by guessing (a version string is not thereby an integer) and do not drop an annotation whose value is empty."
+msgstr "Ne pas la convertir en littéral typé par conjecture (une chaîne de version n’est pas pour autant un entier) et ne pas abandonner une annotation dont la valeur est vide."
+
+msgctxt "https://blackcatinformatics.ca/math/StatisticalPopulation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it for the operational list actually drawn from (that is math:SamplingFrame) nor for the units actually measured (that is math:Sample); collapsing the three erases coverage error."
+msgstr "Ne pas l’employer pour la liste opérationnelle effectivement tirée (c’est math:SamplingFrame) ni pour les unités effectivement mesurées (c’est math:Sample) ; confondre les trois efface l’erreur de couverture."
+
+msgctxt "https://blackcatinformatics.ca/math/SamplingFrame|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not equate it with the population it approximates; the gap between frame and population IS the coverage error, and erasing the frame hides it."
+msgstr "Ne pas l’assimiler à la population qu’elle approxime ; l’écart entre base de sondage et population EST l’erreur de couverture, et effacer la base de sondage la masque."
+
+msgctxt "https://blackcatinformatics.ca/math/Sample|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not report a sample statistic as a population value without a coverage argument; treating who-was-measured as who-we-mean is the error this class exists to prevent."
+msgstr "Ne pas présenter une statistique d’échantillon comme une valeur de la population sans argument de couverture ; prendre ceux qui ont été mesurés pour ceux que l’on vise est l’erreur que cette classe existe pour empêcher."
+
+msgctxt "https://blackcatinformatics.ca/math/ObservationUnit|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not conflate the unit of observation with the unit of analysis when they differ, such as measurements on visits later aggregated to patients; name each grain explicitly."
+msgstr "Ne pas confondre l’unité d’observation avec l’unité d’analyse lorsqu’elles diffèrent, comme des mesures sur des visites ensuite agrégées par patient ; nommer explicitement chaque granularité."
+
+msgctxt "https://blackcatinformatics.ca/math/StatisticalVariable|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not reduce it to its datatype; a variable is not its storage format, and treating a nominal code as a number is exactly the confusion the carried math:MeasurementScale prevents."
+msgstr "Ne pas la réduire à son type de données ; une variable n’est pas son format de stockage, et traiter un code nominal comme un nombre est exactement la confusion qu’empêche la math:MeasurementScale portée."
+
+msgctxt "https://blackcatinformatics.ca/math/VariableRole|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not treat the role as intrinsic to the variable; the same column is an outcome in one model and a predictor in another, so never bake the role into the variable identity."
+msgstr "Ne pas traiter le rôle comme intrinsèque à la variable ; la même colonne est un résultat dans un modèle et un prédicteur dans un autre, aussi ne jamais inscrire le rôle dans l’identité de la variable."
+
+msgctxt "https://blackcatinformatics.ca/math/UnitPolicy|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it to encode ABSENCE; missing values are governed by math:MissingValueCode, and a unit policy speaks only to values that are present."
+msgstr "Ne pas l’employer pour coder l’ABSENCE ; les valeurs manquantes relèvent de math:MissingValueCode, et une politique d’unités ne concerne que les valeurs présentes."
+
+msgctxt "https://blackcatinformatics.ca/math/MissingValueCode|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not leave the sentinel as a magic number a naive analysis would average; an unnamed minus ninety-nine treated as income is the harm this class prevents."
+msgstr "Ne pas laisser la valeur sentinelle comme un nombre magique qu’une analyse naïve moyennerait ; un moins quatre-vingt-dix-neuf non nommé traité comme un revenu est le préjudice que cette classe empêche."
+
+msgctxt "https://blackcatinformatics.ca/math/MissingnessIndicator|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not read the indicator as the cause of absence; it records THAT a value is missing, not WHY, which is the math:MissingnessMechanism."
+msgstr "Ne pas lire l’indicateur comme la cause de l’absence ; il consigne LE FAIT qu’une valeur manque, non la RAISON, qui relève du math:MissingnessMechanism."
+
+msgctxt "https://blackcatinformatics.ca/math/SamplingWeight|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not treat the weight as a property of the measured value it scales; it is a feature of the design and selection, not of the respondent answer."
+msgstr "Ne pas traiter le poids comme une propriété de la valeur mesurée qu’il pondère ; c’est une caractéristique du plan et de la sélection, non de la réponse du répondant."
+
+msgctxt "https://blackcatinformatics.ca/math/Stratum|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not confuse it with a cluster; a unit belongs to exactly one stratum, whereas clusters are groups sampled together at a stage."
+msgstr "Ne pas la confondre avec une grappe ; une unité appartient à exactement une strate, alors que les grappes sont des groupes échantillonnés ensemble à un degré."
+
+msgctxt "https://blackcatinformatics.ca/math/Cluster|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not ignore within-cluster correlation by treating clustered units as independent; that understates variance, which is why the cluster is made explicit."
+msgstr "Ne pas ignorer la corrélation intra-grappe en traitant les unités en grappes comme indépendantes ; cela sous-estime la variance, raison pour laquelle la grappe est rendue explicite."
+
+msgctxt "https://blackcatinformatics.ca/math/SurveyDesign|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not treat a stratified, clustered, weighted sample as a simple random sample; doing so misstates the uncertainty, which is what this object records to prevent."
+msgstr "Ne pas traiter un échantillon stratifié, en grappes et pondéré comme un simple échantillon aléatoire ; ce faisant, on déforme l’incertitude, ce que cet objet consigne pour l’empêcher."
+
+msgctxt "https://blackcatinformatics.ca/math/DataTransformation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not leave a derived column with a stringly-typed note instead of a real expression; an unexplained new field is not a declared derivation."
+msgstr "Ne pas laisser une colonne dérivée avec une note sous forme de chaîne au lieu d’une véritable expression ; un nouveau champ inexpliqué n’est pas une dérivation déclarée."
+
+msgctxt "https://blackcatinformatics.ca/math/DerivedVariable|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not introduce a derived column with no declared transformation; an unexplained field is not a derivation and cannot be traced to its inputs."
+msgstr "Ne pas introduire une colonne dérivée sans transformation déclarée ; un champ inexpliqué n’est pas une dérivation et ne peut pas être rattaché à ses entrées."
+
+msgctxt "https://blackcatinformatics.ca/math/MissingnessMechanism|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not depend on a variable that encodes absence while leaving the mechanism unstated; every missing-data method is valid only conditional on which mechanism holds."
+msgstr "Ne pas dépendre d’une variable qui code l’absence tout en laissant le mécanisme non énoncé ; toute méthode pour données manquantes n’est valide que sous condition du mécanisme qui tient."
+
+msgctxt "https://blackcatinformatics.ca/math/population|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not point it at a sampling frame or a sample; the range is the population itself, not the list drawn from or the units measured."
+msgstr "Ne pas le faire pointer vers une base de sondage ou un échantillon ; la portée est la population elle-même, non la liste de tirage ni les unités mesurées."
+
+msgctxt "https://blackcatinformatics.ca/math/samplingFrame|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it to relate a sample to a frame; that draw relation is math:sampleOf, and this edge is population-to-frame."
+msgstr "Ne pas l’employer pour relier un échantillon à une base de sondage ; cette relation de tirage est math:sampleOf, et cette arête va de la population à la base de sondage."
+
+msgctxt "https://blackcatinformatics.ca/math/sampleOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not relate a sample directly to a population through it; a sample is drawn from a frame, not a population, and skipping the frame assumes coverage away."
+msgstr "Ne pas relier par elle un échantillon directement à une population ; un échantillon est tiré d’une base de sondage, non d’une population, et sauter la base de sondage écarte la couverture par hypothèse."
+
+msgctxt "https://blackcatinformatics.ca/math/observationUnit|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not leave the grain implicit when a study mixes levels; naming the unit is what keeps a person-level and household-level view of one study from being conflated."
+msgstr "Ne pas laisser la granularité implicite lorsqu’une étude mélange des niveaux ; nommer l’unité est ce qui empêche de confondre une vue au niveau de la personne et une vue au niveau du ménage d’une même étude."
+
+msgctxt "https://blackcatinformatics.ca/math/statisticalVariable|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not treat the object of this edge as a bare column name; it is the variable-object that carries the column analytical structure."
+msgstr "Ne pas traiter l’objet de cette arête comme un simple nom de colonne ; c’est l’objet-variable qui porte la structure analytique de la colonne."
+
+msgctxt "https://blackcatinformatics.ca/math/hasMissingnessIndicator|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it to record the mechanism of absence; that is math:missingnessMechanism, and this edge only carries the indicator flag."
+msgstr "Ne pas l’employer pour consigner le mécanisme de l’absence ; c’est math:missingnessMechanism, et cette arête ne porte que l’indicateur."
+
+msgctxt "https://blackcatinformatics.ca/math/missingnessMechanism|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not leave this edge off a variable that carries a math:hasMissingnessIndicator; its absence is exactly the implicit-missingness the gate catches."
+msgstr "Ne pas omettre cette arête sur une variable qui porte un math:hasMissingnessIndicator ; son absence est exactement le caractère manquant implicite que la porte détecte."
+
+msgctxt "https://blackcatinformatics.ca/math/InferenceRun|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not type a run as its own observation or as a result object; a run is the PROCESS, held disjoint from gmeow:Observation and distinct from the math:Estimate it produces."
+msgstr "Ne pas typer une exécution comme sa propre observation ou comme un objet de résultat ; une exécution est le PROCESSUS, tenu disjoint de gmeow:Observation et distinct du math:Estimate qu’il produit."
+
+msgctxt "https://blackcatinformatics.ca/math/dependencyGraphOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it to relate a DAG to a statement or a goal — a dependency graph underlies the derivation, not the claim; that is math:provesStatement's and math:provesGoal's job."
+msgstr "Ne pas l’employer pour relier un DAG à un énoncé ou à un but — un graphe de dépendances sous-tend la dérivation, non l’affirmation ; c’est le rôle de math:provesStatement et de math:provesGoal."
+
+msgctxt "https://blackcatinformatics.ca/math/usesInferenceRule|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it for a proof's overall strategy (direct, by induction, by contradiction) — that is math:usesProofMethod on the math:Proof."
+msgstr "Ne pas l’employer pour la stratégie globale d’une preuve (directe, par récurrence, par l’absurde) — c’est math:usesProofMethod sur la math:Proof."
+
+msgctxt "https://blackcatinformatics.ca/math/UnscopedStatementRole|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not confuse it with math:UngroundedTheoremClaim (specific to the theorem role, also requiring a proof or external warrant); this failure is the general role/theory-scoping gate shared by every math:StatementRole, not the theorem-specific warrant obligation."
+msgstr "Ne pas le confondre avec math:UngroundedTheoremClaim (propre au rôle de théorème, qui exige en outre une preuve ou une garantie externe) ; cet échec est la porte générale de rattachement rôle/théorie partagée par chaque math:StatementRole, non l’obligation de garantie propre aux théorèmes."
+
+msgctxt "https://blackcatinformatics.ca/math/UnreadableIngestSource|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid raising it for a BINARY source (the ONNX lift reads bytes, so a non-UTF-8 stream is its normal input, not a failure), avoid using it for a decodable source the grammar then rejected (that is the per-dialect malformed class), and avoid resolving it by transcoding with replacement characters — that substitutes a different artifact for the one offered."
+msgstr "Éviter de le signaler pour une source BINAIRE (le relèvement ONNX lit des octets, de sorte qu’un flux non UTF-8 est son entrée normale, non un échec), éviter de l’employer pour une source décodable que la grammaire a ensuite rejetée (c’est la classe de malformation propre à chaque dialecte), et éviter de le résoudre par un transcodage avec caractères de remplacement — cela substitue un artefact différent à celui qui a été fourni."
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedRScript|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid raising it for a well-formed script whose constructs simply have no image in math: (that is math:UnliftableRComputation) and avoid resolving it by deleting the offending lines from the retained source — the witness must show what was actually read."
+msgstr "Éviter de le signaler pour un script bien formé dont les constructions n’ont simplement aucune image dans math: (c’est math:UnliftableRComputation) et éviter de le résoudre en supprimant les lignes fautives de la source conservée — le témoin doit montrer ce qui a été effectivement lu."
+
+msgctxt "https://blackcatinformatics.ca/math/UnliftableRComputation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid raising it for a construct that legitimately lowers into logic: with a declared preservation rung, avoid using it for a syntax error (math:MalformedRScript), and avoid resolving it by emitting a math:MathematicalObject whose sole content is the source text."
+msgstr "Éviter de le signaler pour une construction qui s’abaisse légitimement dans logic: avec un échelon de préservation déclaré, éviter de l’employer pour une erreur de syntaxe (math:MalformedRScript), et éviter de le résoudre en émettant un math:MathematicalObject dont le seul contenu est le texte source."
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedONNXWireFormat|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid raising it for a decodable model whose graph the lift could not structure (math:UnliftableTensorGraph), and avoid resolving it by decoding the well-formed prefix — a prefix is a different model, not a partial one."
+msgstr "Éviter de le signaler pour un modèle décodable dont le relèvement n’a pas pu structurer le graphe (math:UnliftableTensorGraph), et éviter de le résoudre en décodant le préfixe bien formé — un préfixe est un modèle différent, non un modèle partiel."
+
+msgctxt "https://blackcatinformatics.ca/math/UnliftableTensorGraph|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid raising it for a byte-level decode failure (math:MalformedONNXWireFormat), avoid using it for an emitted graph that merely lacks a math:computationNode (math:MalformedTensorComputationGraph), and avoid resolving it by synthesising the missing tensor."
+msgstr "Éviter de le signaler pour un échec de décodage au niveau des octets (math:MalformedONNXWireFormat), éviter de l’employer pour un graphe émis auquel manque simplement un math:computationNode (math:MalformedTensorComputationGraph), et éviter de le résoudre en synthétisant le tenseur manquant."
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedTSTPDerivation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid raising it for a well-formed derivation whose parents do not resolve (math:IllFoundedProofDerivation), and avoid resolving it by skipping the annotated formulas that failed to parse — a derivation missing steps is a different derivation."
+msgstr "Éviter de le signaler pour une dérivation bien formée dont les parents ne se résolvent pas (math:IllFoundedProofDerivation), et éviter de le résoudre en sautant les formules annotées dont l’analyse a échoué — une dérivation à laquelle manquent des étapes est une dérivation différente."
+
+msgctxt "https://blackcatinformatics.ca/math/IllFoundedProofDerivation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid raising it for a construct enumerable as residue at a weaker rung, avoid using it for a syntax error (math:MalformedTSTPDerivation), and avoid resolving it by cutting the cycle at an arbitrary edge."
+msgstr "Éviter de le signaler pour une construction énumérable comme résidu à un échelon plus faible, éviter de l’employer pour une erreur de syntaxe (math:MalformedTSTPDerivation), et éviter de le résoudre en coupant le cycle en une arête arbitraire."
+
+msgctxt "https://blackcatinformatics.ca/math/ImplicitMissingness|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not analyze a variable carrying a math:MissingnessIndicator while omitting math:missingnessMechanism; leaving the mechanism implicit is the defect, not a convenience."
+msgstr "Ne pas analyser une variable portant un math:MissingnessIndicator en omettant math:missingnessMechanism ; laisser le mécanisme implicite est le défaut, non une commodité."
+
+msgctxt "https://blackcatinformatics.ca/math/PiecewiseFunction|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it for a single closed form in one argument (that is math:ClosedFormFunction), and do not leave it with zero pieces; a piece-less one is math:UnderspecifiedPiecewiseFunction."
+msgstr "Ne pas l’employer pour une forme close unique en un argument (c’est math:ClosedFormFunction), et ne pas la laisser avec zéro morceau ; une fonction sans morceau est math:UnderspecifiedPiecewiseFunction."
+
+msgctxt "https://blackcatinformatics.ca/math/FunctionPiece|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not give a piece two conflicting expressions, and do not omit its math:pieceDomain; a piece with no sub-domain does not say WHERE it applies and is ill-formed."
+msgstr "Ne pas donner à un morceau deux expressions contradictoires, et ne pas omettre son math:pieceDomain ; un morceau sans sous-domaine ne dit pas OÙ il s’applique et est mal formé."
+
+msgctxt "https://blackcatinformatics.ca/math/hasPiece|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not leave a piecewise function with zero pieces (that is math:UnderspecifiedPiecewiseFunction); at least one is required, and the pieces should cover the declared domain."
+msgstr "Ne pas laisser une fonction définie par morceaux avec zéro morceau (c’est math:UnderspecifiedPiecewiseFunction) ; au moins un est requis, et les morceaux devraient couvrir le domaine déclaré."
+
+msgctxt "https://blackcatinformatics.ca/math/pieceDomain|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not omit it (a piece without it does not say WHERE it applies), and do not give a piece two piece-domains; exactly one per piece."
+msgstr "Ne pas l’omettre (un morceau sans lui ne dit pas OÙ il s’applique), et ne pas donner à un morceau deux domaines de morceau ; exactement un par morceau."
+
+msgctxt "https://blackcatinformatics.ca/math/pieceExpression|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not give a piece two conflicting expressions, and do not require it — a piece may carry qualitative behaviour (math:hasMonotonicity, math:hasBound) instead of a symbolic form."
+msgstr "Ne pas donner à un morceau deux expressions contradictoires, et ne pas l’exiger — un morceau peut porter un comportement qualitatif (math:hasMonotonicity, math:hasBound) au lieu d’une forme symbolique."
+
+msgctxt "https://blackcatinformatics.ca/math/MonotonicityKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it as a bare flag; every kind must resolve through math:definingLaw to a first-order logic:Formula, and a new monotonic sort joins by minting an individual, never by an OWL oneOf enumeration."
+msgstr "Ne pas l’employer comme simple indicateur ; chaque type doit se résoudre par math:definingLaw en une logic:Formula du premier ordre, et une nouvelle sorte monotone s’ajoute en créant un individu, jamais par une énumération OWL oneOf."
+
+msgctxt "https://blackcatinformatics.ca/math/hasMonotonicity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not treat it as a bare flag; the named math:MonotonicityKind carries the first-order math:definingLaw that fixes its meaning, so the claim is always law-backed."
+msgstr "Ne pas le traiter comme un simple indicateur ; le math:MonotonicityKind nommé porte la math:definingLaw du premier ordre qui fixe son sens, de sorte que l’affirmation est toujours adossée à une loi."
+
+msgctxt "https://blackcatinformatics.ca/math/AnalyticProperty|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not mint a property backed by no law and no boundary (that is math:UnbackedAnalyticProperty), and do not fake a genuinely higher-order property as a first-order law — disclose it as a boundary instead."
+msgstr "Ne pas créer une propriété adossée à aucune loi ni aucune frontière (c’est math:UnbackedAnalyticProperty), et ne pas déguiser une propriété véritablement d’ordre supérieur en loi du premier ordre — la déclarer plutôt comme frontière."
+
+msgctxt "https://blackcatinformatics.ca/math/hasAnalyticProperty|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not attach a property backed by no law or boundary (that yields math:UnbackedAnalyticProperty); each named property carries its math:definingLaw or recorded boundary."
+msgstr "Ne pas attacher une propriété adossée à aucune loi ni frontière (cela donne math:UnbackedAnalyticProperty) ; chaque propriété nommée porte sa math:definingLaw ou sa frontière consignée."
+
+msgctxt "https://blackcatinformatics.ca/math/hasBound|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not put a pole here (a magnitude bound is always a finite non-negative number, hence a datatype property), and do not state a bound without its interval — pair it with math:boundOnInterval."
+msgstr "Ne pas mettre ici un pôle (une borne de grandeur est toujours un nombre fini non négatif, d’où une propriété de type de données), et ne pas énoncer une borne sans son intervalle — l’apparier à math:boundOnInterval."
+
+msgctxt "https://blackcatinformatics.ca/math/boundOnInterval|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not state a bound as if it were global by default; the boundedness claim is scoped to a region, and a bound without its interval is incomplete."
+msgstr "Ne pas énoncer une borne comme si elle était globale par défaut ; l’affirmation de caractère borné est rattachée à une région, et une borne sans son intervalle est incomplète."
+
+msgctxt "https://blackcatinformatics.ca/math/CellOrientation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not model it as an OWL oneOf enumeration and do not conflate it with the ±1 math:incidenceSign; a new orientation convention joins by minting a math:NamedIndividual."
+msgstr "Ne pas la modéliser comme une énumération OWL oneOf et ne pas la confondre avec le math:incidenceSign ±1 ; une nouvelle convention d’orientation s’ajoute en créant un math:NamedIndividual."
+
+msgctxt "https://blackcatinformatics.ca/math/ArrowDirection|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not model it as an OWL oneOf enumeration; a new direction convention joins by minting a math:NamedIndividual."
+msgstr "Ne pas le modéliser comme une énumération OWL oneOf ; une nouvelle convention de sens s’ajoute en créant un math:NamedIndividual."
+
+msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedPiecewiseFunction|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not confuse it with math:UnframedFunction (missing math:domain/math:codomain, which a piecewise function also inherits); this is specifically the missing-piece gate."
+msgstr "Ne pas le confondre avec math:UnframedFunction (math:domain/math:codomain manquants, ce dont une fonction définie par morceaux hérite aussi) ; il s’agit spécifiquement de la porte du morceau manquant."
+
+msgctxt "https://blackcatinformatics.ca/math/UnbackedAnalyticProperty|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for math:smoothness, which is legitimately backed by the boundary record math:smoothnessBoundary rather than a first-order law; a recorded boundary counts as backing."
+msgstr "Ne pas le signaler pour math:smoothness, qui est légitimement adossée à l’enregistrement de frontière math:smoothnessBoundary plutôt qu’à une loi du premier ordre ; une frontière consignée compte comme adossement."
+
+msgctxt "https://blackcatinformatics.ca/math/MissingPreservationKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not confuse it with math:ExactPreservationViolated (a preservation claim that is present but false); this failure is about an ABSENT preservation judgment, not a wrong one."
+msgstr "Ne pas le confondre avec math:ExactPreservationViolated (une affirmation de préservation présente mais fausse) ; cet échec concerne un jugement de préservation ABSENT, non erroné."
+
+msgctxt "https://blackcatinformatics.ca/math/UndeclaredUnsupportedConstruct|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for a record declaring logic:ExactPreservation (nothing to enumerate) or for one that already lists at least one dropped construct."
+msgstr "Ne pas le signaler pour un enregistrement déclarant logic:ExactPreservation (rien à énumérer) ni pour un enregistrement qui répertorie déjà au moins une construction abandonnée."
+
+msgctxt "https://blackcatinformatics.ca/math/UnrecordedProjectionLoss|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not raise it for an exact (non-lossy) projection, nor for one whose source is not itself a math:MathematicalExpression (e.g. a bare math:Number or math:Distribution, covered by the sibling projection gates)."
+msgstr "Ne pas le signaler pour une projection exacte (sans perte), ni pour une projection dont la source n’est pas elle-même une math:MathematicalExpression (par exemple un math:Number ou une math:Distribution nus, couverts par les portes de projection sœurs)."
+
+msgctxt "https://blackcatinformatics.ca/math/FrequentistResult|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not place a paradigm-neutral object such as a math:Estimate or math:Residual under it; the axis is partial, only paradigm-exclusive kinds belong."
+msgstr "Ne pas placer sous elle un objet neutre quant au paradigme tel qu’un math:Estimate ou un math:Residual ; l’axe est partiel, seuls les types exclusifs à un paradigme y appartiennent."
+
+msgctxt "https://blackcatinformatics.ca/math/BayesianResult|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not force a paradigm-neutral object such as a math:PredictionInterval or math:EffectSize into it; the axis is partial, only paradigm-exclusive kinds belong."
+msgstr "Ne pas y forcer un objet neutre quant au paradigme tel qu’un math:PredictionInterval ou un math:EffectSize ; l’axe est partiel, seuls les types exclusifs à un paradigme y appartiennent."
+
+msgctxt "https://blackcatinformatics.ca/math/Hypothesis|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not fold the hypothesis into a method name; an untyped claim cannot be named as the null a p-value is conditioned on."
+msgstr "Ne pas fondre l’hypothèse dans un nom de méthode ; une affirmation non typée ne peut pas être nommée comme l’hypothèse nulle sur laquelle une valeur p est conditionnée."
+
+msgctxt "https://blackcatinformatics.ca/math/NullHypothesis|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not treat rejecting the null as proving the alternative true, or a large p-value as evidence FOR the null; the null merely frames the sampling behaviour."
+msgstr "Ne pas traiter le rejet de l’hypothèse nulle comme la preuve que l’alternative est vraie, ni une grande valeur p comme un élément de preuve EN FAVEUR de l’hypothèse nulle ; l’hypothèse nulle ne fait qu’encadrer le comportement d’échantillonnage."
+
+msgctxt "https://blackcatinformatics.ca/math/AlternativeHypothesis|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not leave the alternative direction implicit; whether it is one-sided or two-sided changes the p-value, so carry it on math:alternativeSidedness."
+msgstr "Ne pas laisser implicite la direction de l’alternative ; qu’elle soit unilatérale ou bilatérale change la valeur p, aussi la porter sur math:alternativeSidedness."
+
+msgctxt "https://blackcatinformatics.ca/math/HypothesisTest|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not report a p-value with no test frame; a bare probability with no null, statistic, or tail is exactly the ambiguity this object exists to remove."
+msgstr "Ne pas présenter une valeur p sans cadre de test ; une probabilité nue sans hypothèse nulle, statistique ou queue est exactement l’ambiguïté que cet objet existe pour lever."
+
+msgctxt "https://blackcatinformatics.ca/math/SamplingDistribution|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not confuse the sampling distribution of a statistic with the population distribution of the data; the former is over replications, not over units."
+msgstr "Ne pas confondre la distribution d’échantillonnage d’une statistique avec la distribution des données dans la population ; la première porte sur les réplications, non sur les unités."
+
+msgctxt "https://blackcatinformatics.ca/math/PValue|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not read a p-value as the probability the null is true, and do not report one with a null and statistic but no tail or sidedness; both are misuses this class guards against."
+msgstr "Ne pas lire une valeur p comme la probabilité que l’hypothèse nulle soit vraie, et ne pas en présenter une avec une hypothèse nulle et une statistique mais sans queue ni latéralité ; ce sont deux mésusages contre lesquels cette classe protège."
+
+msgctxt "https://blackcatinformatics.ca/math/StatisticalPower|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not report power without a specified alternative and design; power is defined AGAINST an alternative, so a bare power figure is meaningless."
+msgstr "Ne pas présenter une puissance sans alternative ni plan spécifiés ; la puissance est définie PAR RAPPORT À une alternative, de sorte qu’un chiffre de puissance nu n’a pas de sens."
+
+msgctxt "https://blackcatinformatics.ca/math/TypeIErrorRate|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not confuse alpha with an observed p-value; alpha is a fixed operating characteristic under the null, not the value computed from the data."
+msgstr "Ne pas confondre alpha avec une valeur p observée ; alpha est une caractéristique opérationnelle fixe sous l’hypothèse nulle, non la valeur calculée à partir des données."
+
+msgctxt "https://blackcatinformatics.ca/math/TypeIIErrorRate|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not report beta without the alternative it is defined against; like power, it is meaningless without a specified effect."
+msgstr "Ne pas présenter bêta sans l’alternative par rapport à laquelle il est défini ; comme la puissance, il n’a pas de sens sans un effet spécifié."
+
+msgctxt "https://blackcatinformatics.ca/math/Sidedness|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use a value outside the six lawful individuals; an out-of-enum sidedness marks the p-value ill-framed."
+msgstr "Ne pas employer une valeur hors des six individus licites ; une latéralité hors énumération marque la valeur p comme mal encadrée."
+
+msgctxt "https://blackcatinformatics.ca/math/oneSidedAlternative|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it when a departure in either direction should count against the null; that is math:twoSidedAlternative."
+msgstr "Ne pas l’employer lorsqu’un écart dans l’une ou l’autre direction doit compter contre l’hypothèse nulle ; c’est math:twoSidedAlternative."
+
+msgctxt "https://blackcatinformatics.ca/math/twoSidedAlternative|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it when only one direction is of interest; a one-sided test halves the tail and is math:oneSidedAlternative or its directional variants."
+msgstr "Ne pas l’employer lorsqu’une seule direction présente un intérêt ; un test unilatéral divise la queue par deux et relève de math:oneSidedAlternative ou de ses variantes directionnelles."
+
+msgctxt "https://blackcatinformatics.ca/math/greaterAlternative|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it for the lower-tail case; that is math:lessAlternative."
+msgstr "Ne pas l’employer pour le cas de queue inférieure ; c’est math:lessAlternative."
+
+msgctxt "https://blackcatinformatics.ca/math/lessAlternative|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it for the upper-tail case; that is math:greaterAlternative."
+msgstr "Ne pas l’employer pour le cas de queue supérieure ; c’est math:greaterAlternative."
+
+msgctxt "https://blackcatinformatics.ca/math/exactTail|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it when a mid-p correction is applied; that is math:midPTail, which counts half the observed-value probability."
+msgstr "Ne pas l’employer lorsqu’une correction mi-p est appliquée ; c’est math:midPTail, qui compte la moitié de la probabilité de la valeur observée."
+
+msgctxt "https://blackcatinformatics.ca/math/midPTail|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it when the full exact tail is intended; that is math:exactTail."
+msgstr "Ne pas l’employer lorsque la queue exacte complète est visée ; c’est math:exactTail."
+
+msgctxt "https://blackcatinformatics.ca/math/nullHypothesis|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not point it at the alternative; the range is the null, and a p-value naming no null is ill-framed."
+msgstr "Ne pas le faire pointer vers l’alternative ; la portée est l’hypothèse nulle, et une valeur p ne nommant aucune hypothèse nulle est mal encadrée."
+
+msgctxt "https://blackcatinformatics.ca/math/alternativeHypothesis|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not carry the alternative direction here; whether it is one-sided or two-sided lives on the p-value math:alternativeSidedness, not on this edge."
+msgstr "Ne pas porter ici la direction de l’alternative ; qu’elle soit unilatérale ou bilatérale relève du math:alternativeSidedness de la valeur p, non de cette arête."
+
+msgctxt "https://blackcatinformatics.ca/math/testStatistic|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not omit it on a p-value; the statistic t is what P of T at least t under the null is measured on, and a p-value naming no statistic is ill-framed."
+msgstr "Ne pas l’omettre sur une valeur p ; la statistique t est ce sur quoi P(T ≥ t) sous l’hypothèse nulle est mesurée, et une valeur p ne nommant aucune statistique est mal encadrée."
+
+msgctxt "https://blackcatinformatics.ca/math/nullDistribution|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not point it at the population distribution of the data; the range is the statistic sampling law under the null, typically a math:SamplingDistribution."
+msgstr "Ne pas le faire pointer vers la distribution des données dans la population ; la portée est la loi d’échantillonnage de la statistique sous l’hypothèse nulle, typiquement une math:SamplingDistribution."
+
+msgctxt "https://blackcatinformatics.ca/math/tailDefinition|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not leave both a tail definition and a sidedness off a p-value; declaring neither is ill-framed, because the tail choice changes the value."
+msgstr "Ne pas omettre à la fois une définition de queue et une latéralité sur une valeur p ; n’en déclarer aucune est mal encadré, car le choix de la queue change la valeur."
+
+msgctxt "https://blackcatinformatics.ca/math/alternativeSidedness|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not carry a value outside the six math:Sidedness individuals; an out-of-enum sidedness is not lawful and marks the p-value ill-framed."
+msgstr "Ne pas porter une valeur hors des six individus math:Sidedness ; une latéralité hors énumération n’est pas licite et marque la valeur p comme mal encadrée."
+
+msgctxt "https://blackcatinformatics.ca/math/pValueAdjustment|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not leave a corrected p-value with the correction implicit; whether and how it was adjusted for multiplicity should be an answerable object."
+msgstr "Ne pas laisser une valeur p corrigée avec une correction implicite ; savoir si et comment elle a été ajustée pour la multiplicité devrait être un objet interrogeable."
+
+msgctxt "https://blackcatinformatics.ca/math/multipleComparisonFamily|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not report a correction without its family; an adjustment is meaningful only relative to the comparisons it controls the error rate across."
+msgstr "Ne pas présenter une correction sans sa famille ; un ajustement n’a de sens que relativement aux comparaisons sur lesquelles il contrôle le taux d’erreur."
+
+msgctxt "https://blackcatinformatics.ca/math/pValue|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not carry the magnitude as a bare literal; a p-value magnitude is a framed math:ProbabilityValue naming its frame, never a raw number."
+msgstr "Ne pas porter la grandeur comme un littéral nu ; la grandeur d’une valeur p est une math:ProbabilityValue encadrée nommant son cadre, jamais un nombre brut."
+
+msgctxt "https://blackcatinformatics.ca/math/IllFramedPValue|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not treat a p-value with a null and a statistic but no tail or sidedness as complete; whether the extremity is one-tailed, two-tailed, or mid-p changes the value."
+msgstr "Ne pas traiter comme complète une valeur p ayant une hypothèse nulle et une statistique mais aucune queue ni latéralité ; que l’extrémité soit unilatérale, bilatérale ou mi-p change la valeur."
+
+msgctxt "https://blackcatinformatics.ca/math/ConfidenceInterval|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not read it as the posterior probability that the parameter lies in the interval; that is a credible interval, and reading a confidence interval that way is the core misuse."
+msgstr "Ne pas le lire comme la probabilité a posteriori que le paramètre se trouve dans l’intervalle ; c’est un intervalle de crédibilité, et lire ainsi un intervalle de confiance est le mésusage central."
+
+msgctxt "https://blackcatinformatics.ca/math/ConfidenceRegion|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not read its coverage as a posterior mass; like the interval, the region coverage is a procedure property, not a credible region."
+msgstr "Ne pas lire sa couverture comme une masse a posteriori ; comme pour l’intervalle, la couverture de la région est une propriété de la procédure, non une région de crédibilité."
+
+msgctxt "https://blackcatinformatics.ca/math/CredibleInterval|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not read its mass as a procedure coverage or mint one with no posterior; a credible interval naming no posterior or no mass is ill-formed."
+msgstr "Ne pas lire sa masse comme une couverture de procédure ni en créer un sans loi a posteriori ; un intervalle de crédibilité ne nommant aucune loi a posteriori ni aucune masse est mal formé."
+
+msgctxt "https://blackcatinformatics.ca/math/CredibleRegion|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not read its mass as a procedure coverage; it is a posterior probability over the posterior distribution, not a confidence region."
+msgstr "Ne pas lire sa masse comme une couverture de procédure ; c’est une probabilité a posteriori sur la distribution a posteriori, non une région de confiance."
+
+msgctxt "https://blackcatinformatics.ca/math/BayesFactor|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not read it as a p-value or a tail probability under a null; it is a ratio of evidences, not a significance measure."
+msgstr "Ne pas le lire comme une valeur p ou une probabilité de queue sous une hypothèse nulle ; c’est un rapport d’éléments de preuve, non une mesure de signification."
+
+msgctxt "https://blackcatinformatics.ca/math/PosteriorProbability|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not confuse it with a p-value, which is P of data as extreme given the null; the two are inverses and are never interchanged."
+msgstr "Ne pas la confondre avec une valeur p, qui est la probabilité de données aussi extrêmes sachant l’hypothèse nulle ; les deux sont inverses et ne sont jamais interchangées."
+
+msgctxt "https://blackcatinformatics.ca/math/PredictionInterval|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it for a fixed parameter (a confidence interval) or for a population proportion (a tolerance interval); it bounds a single new data point."
+msgstr "Ne pas l’employer pour un paramètre fixe (un intervalle de confiance) ni pour une proportion de la population (un intervalle de tolérance) ; il borne un seul nouveau point de données."
+
+msgctxt "https://blackcatinformatics.ca/math/ToleranceInterval|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not collapse it to a confidence interval on a parameter or a prediction interval on one future value; it covers a proportion of the population, neither of those."
+msgstr "Ne pas le réduire à un intervalle de confiance sur un paramètre ni à un intervalle de prédiction sur une valeur future ; il couvre une proportion de la population, ni l’un ni l’autre."
+
+msgctxt "https://blackcatinformatics.ca/math/Prediction|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not confuse it with a math:Estimate of a parameter or with the math:PredictionInterval bounding its uncertainty; a prediction is a value of the OUTCOME for a case."
+msgstr "Ne pas la confondre avec un math:Estimate d’un paramètre ni avec le math:PredictionInterval qui borne son incertitude ; une prédiction est une valeur du RÉSULTAT pour un cas."
+
+msgctxt "https://blackcatinformatics.ca/math/hasIntervalBound|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not leave a two-sided interval with fewer than its two bounds; a confidence interval with no bounds is math:IncompleteConfidenceInterval."
+msgstr "Ne pas laisser un intervalle bilatéral avec moins de ses deux bornes ; un intervalle de confiance sans bornes est math:IncompleteConfidenceInterval."
+
+msgctxt "https://blackcatinformatics.ca/math/confidenceLevel|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not carry it as a posterior mass or collapse it onto math:credibleMass; the coverage is a PROCEDURE property, not a posterior probability."
+msgstr "Ne pas le porter comme une masse a posteriori ni le rabattre sur math:credibleMass ; la couverture est une propriété de la PROCÉDURE, non une probabilité a posteriori."
+
+msgctxt "https://blackcatinformatics.ca/math/credibleMass|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not carry it as a procedure coverage or collapse it onto math:confidenceLevel; the mass is a POSTERIOR probability, not a sampling coverage."
+msgstr "Ne pas la porter comme une couverture de procédure ni la rabattre sur math:confidenceLevel ; la masse est une probabilité A POSTERIORI, non une couverture d’échantillonnage."
+
+msgctxt "https://blackcatinformatics.ca/math/predictionTarget|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not leave a prediction targetless; a forecast about nothing is a bare number, and this edge is what makes it about a case."
+msgstr "Ne pas laisser une prédiction sans cible ; une prévision ne portant sur rien est un nombre nu, et c’est cette arête qui la fait porter sur un cas."
+
+msgctxt "https://blackcatinformatics.ca/math/IntervalKindConflation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not type a single node as both interval kinds; they share only the word interval, one a procedure property and the other a posterior probability."
+msgstr "Ne pas typer un même nœud comme les deux types d’intervalle ; ils ne partagent que le mot intervalle, l’un étant une propriété de procédure et l’autre une probabilité a posteriori."
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteConfidenceInterval|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not report a confidence interval as a bare pair of numbers with no confidence level, or a level with no bounds; either omission is this failure."
+msgstr "Ne pas présenter un intervalle de confiance comme une simple paire de nombres sans niveau de confiance, ni un niveau sans bornes ; l’une ou l’autre omission constitue cet échec."
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteCredibleInterval|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not report a credible interval with no posterior or no credible mass; without them it cannot state a posterior probability and is ill-formed."
+msgstr "Ne pas présenter un intervalle de crédibilité sans loi a posteriori ou sans masse de crédibilité ; sans elles, il ne peut énoncer aucune probabilité a posteriori et est mal formé."
+
+msgctxt "https://blackcatinformatics.ca/math/ModelComparison|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not read model selection off a single reported number; an implicit preference is not an auditable comparison."
+msgstr "Ne pas déduire la sélection de modèle d’un seul nombre rapporté ; une préférence implicite n’est pas une comparaison auditable."
+
+msgctxt "https://blackcatinformatics.ca/math/InformationCriterion|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not report a criterion value detached from the fit it penalizes; a bare number invites comparison across incomparable models."
+msgstr "Ne pas présenter une valeur de critère détachée de l’ajustement qu’elle pénalise ; un nombre nu invite à comparer des modèles incomparables."
+
+msgctxt "https://blackcatinformatics.ca/math/CrossValidationResult|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not confuse a held-out score with an in-sample fit statistic; the whole point is generalization, not fit to the training data."
+msgstr "Ne pas confondre un score sur données réservées avec une statistique d’ajustement intra-échantillon ; tout l’enjeu est la généralisation, non l’ajustement aux données d’entraînement."
+
+msgctxt "https://blackcatinformatics.ca/math/CalibrationDiagnostic|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it for the topological calibration of a credence against a stability bound; that is math:StabilityCalibrationRecord, and typing a node both is a sense conflation."
+msgstr "Ne pas l’employer pour la calibration topologique d’une crédence par rapport à une borne de stabilité ; c’est math:StabilityCalibrationRecord, et typer un nœud comme les deux est une confusion de sens."
+
+msgctxt "https://blackcatinformatics.ca/math/ExperimentalDesign|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not leave the design as a phrase in a methods section; an implicit design cannot be checked against the analysis validity conditions."
+msgstr "Ne pas laisser le plan comme une formule dans une section de méthodes ; un plan implicite ne peut pas être confronté aux conditions de validité de l’analyse."
+
+msgctxt "https://blackcatinformatics.ca/math/RandomizationScheme|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not leave the assignment mechanism as an implicit assumption; a design exchangeability and warrant trace to the mechanism that generated the assignment."
+msgstr "Ne pas laisser le mécanisme d’affectation comme une hypothèse implicite ; l’échangeabilité et la garantie d’un plan remontent au mécanisme qui a généré l’affectation."
+
+msgctxt "https://blackcatinformatics.ca/math/AnalysisPlan|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not treat a post-hoc analysis as pre-specified; naming the plan and version is what makes the pre-registration claim auditable rather than asserted."
+msgstr "Ne pas traiter une analyse a posteriori comme préspécifiée ; nommer le plan et sa version est ce qui rend l’affirmation de préenregistrement auditable plutôt que simplement affirmée."
+
+msgctxt "https://blackcatinformatics.ca/math/analysisPlanVersion|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not treat every plan as one version; without the version, pre-registered versus post-hoc is lost context rather than data."
+msgstr "Ne pas traiter tout plan comme une seule version ; sans la version, la distinction entre préenregistré et a posteriori est un contexte perdu plutôt qu’une donnée."
+
+msgctxt "https://blackcatinformatics.ca/math/usedAnalysisPlan|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not assert pre-specification in prose; the traceable edge from run to plan is what makes the claim auditable."
+msgstr "Ne pas affirmer la préspécification en prose ; c’est l’arête traçable de l’exécution au plan qui rend l’affirmation auditable."
+
+msgctxt "https://blackcatinformatics.ca/math/CalibrationSenseConflation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not type a node as both calibration senses; they share only the word calibration, one a model probabilities against frequencies and the other a credence against a stability bound."
+msgstr "Ne pas typer un nœud comme les deux sens de la calibration ; ils ne partagent que le mot calibration, l’un portant sur les probabilités d’un modèle face aux fréquences et l’autre sur une crédence face à une borne de stabilité."
+
+msgctxt "https://blackcatinformatics.ca/math/TensorRankNonNegativeConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use a negative sentinel for unknown rank, position or extent."
+msgstr "Ne pas employer de sentinelle négative pour un rang, une position ou une étendue inconnus."
+
+msgctxt "https://blackcatinformatics.ca/math/TensorAxisIndexNonNegativeConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use a negative sentinel for unknown rank, position or extent."
+msgstr "Ne pas employer de sentinelle négative pour un rang, une position ou une étendue inconnus."
+
+msgctxt "https://blackcatinformatics.ca/math/TensorAxisExtentNonNegativeConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use a negative sentinel for unknown rank, position or extent."
+msgstr "Ne pas employer de sentinelle négative pour un rang, une position ou une étendue inconnus."
+
+msgctxt "https://blackcatinformatics.ca/math/TensorShapeCountConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not count axis labels or require any axis for a scalar rank-zero shape."
+msgstr "Ne pas compter les étiquettes d’axe ni exiger un axe pour une forme scalaire de rang zéro."
+
+msgctxt "https://blackcatinformatics.ca/math/TensorPositiveRankAxisConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not require an axis when rank is zero or infer rank zero from an absent tensorShape."
+msgstr "Ne pas exiger d’axe lorsque le rang est zéro, ni inférer un rang zéro à partir d’un tensorShape absent."
+
+msgctxt "https://blackcatinformatics.ca/math/TensorAxisIndexRangeConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not compare an index against a neighboring shape rank or a tensor extent."
+msgstr "Ne pas comparer un index au rang d’une forme voisine ni à une étendue de tenseur."
+
+msgctxt "https://blackcatinformatics.ca/math/TensorAxisIndexUniquenessConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not impose global axis-index uniqueness across independent shapes or compare only RDF literal identity."
+msgstr "Ne pas imposer une unicité globale des index d’axe à travers des formes indépendantes, ni comparer seulement l’identité des littéraux RDF."
+
+msgctxt "https://blackcatinformatics.ca/math/TensorAxisExtentChoiceConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not require an extent when the source states only the existence of an axis."
+msgstr "Ne pas exiger une étendue lorsque la source énonce seulement l’existence d’un axe."
+
+msgctxt "https://blackcatinformatics.ca/math/normalForm|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point it at the normalized target expression, then mint a math:NormalizationDeclaration naming the SAME source and target through math:normalizes/math:normalizesTo, holding it at a math:NormalizationStrength — structural claims need only equal math:structuralKey values; any coarser claim additionally needs a math:normalizationProcedure, a vantage-carrying gmeow:Observation, and a logic:preservationKind."
+msgstr "Le faire pointer vers l’expression cible normalisée, puis créer une math:NormalizationDeclaration nommant la MÊME source et la MÊME cible via math:normalizes/math:normalizesTo, tenue à une math:NormalizationStrength — les affirmations structurelles n’exigent que des valeurs math:structuralKey égales ; toute affirmation plus grossière exige en outre un math:normalizationProcedure, une gmeow:Observation portant un point de vue et un logic:preservationKind."
+
+msgctxt "https://blackcatinformatics.ca/math/structuralKey|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Let the math: expression-identity reasoned gate compute and (re)assert it from an expression's own structure; read it back to compare two expressions' structural identity by string equality, or to check a math:structuralNormalization claim's math:FalseStructuralNormalizationClaimConstraint witness."
+msgstr "Laisser la porte raisonnée d’identité d’expression math: le calculer et le (ré)affirmer à partir de la structure propre de l’expression ; le relire pour comparer l’identité structurelle de deux expressions par égalité de chaînes, ou pour vérifier le témoin math:FalseStructuralNormalizationClaimConstraint d’une affirmation math:structuralNormalization."
+
+msgctxt "https://blackcatinformatics.ca/math/AlphaEquivalenceClass|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read a math:MathematicalExpression's math:alphaEquivalenceClass edge to reach its class individual; two expressions sharing that same object are, by construction, α-equivalent. Never assert the class individual's IRI directly — it is a computed projection of math:structuralKey, materialized by the math: expression-identity derivation exactly as the digest itself is, and shipped in the reasoned closure so the join needs no reasoner."
+msgstr "Lire l’arête math:alphaEquivalenceClass d’une math:MathematicalExpression pour atteindre son individu de classe ; deux expressions partageant ce même objet sont, par construction, α-équivalentes. Ne jamais affirmer directement l’IRI de l’individu de classe — c’est une projection calculée de math:structuralKey, matérialisée par la dérivation d’identité d’expression math: exactement comme l’empreinte elle-même, et livrée dans la clôture raisonnée afin que la jointure ne nécessite aucun raisonneur."
+
+msgctxt "https://blackcatinformatics.ca/math/ClosedFormFunction|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare its math:domain and math:codomain, name its body through math:definingExpression, its abstraction variable through math:formalArgument, and each fitted parameter through math:functionParameter."
+msgstr "Déclarer son math:domain et son math:codomain, nommer son corps via math:definingExpression, sa variable d’abstraction via math:formalArgument et chaque paramètre ajusté via math:functionParameter."
+
+msgctxt "https://blackcatinformatics.ca/math/NumberLiteral|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point it at the number it denotes through math:literalValue (a math:Number situated in a number system through math:inNumberSystem), then place it as a leaf of a math:MathematicalExpression."
+msgstr "Le faire pointer vers le nombre qu’il dénote via math:literalValue (un math:Number situé dans un système de nombres via math:inNumberSystem), puis le placer comme feuille d’une math:MathematicalExpression."
+
+msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedInterval|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the shapes enforcing the four-role cardinality on math:Interval at it through gmeow:enforcesFailureClass; conformance mints the instance, it is never hand-authored."
+msgstr "Y faire pointer, via gmeow:enforcesFailureClass, les formes imposant la cardinalité à quatre rôles sur math:Interval ; la conformité crée l’instance, qui n’est jamais rédigée à la main."
+
+msgctxt "https://blackcatinformatics.ca/math/UnframedOperator|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the exactly-one restrictions on math:operatorDomain and math:operatorCodomain at it through gmeow:enforcesFailureClass."
+msgstr "Y faire pointer, via gmeow:enforcesFailureClass, les restrictions exactement-un sur math:operatorDomain et math:operatorCodomain."
+
+msgctxt "https://blackcatinformatics.ca/math/UnboundClosedForm|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the shapes enforcing presence of the body and the formal argument on math:ClosedFormFunction at it through gmeow:enforcesFailureClass."
+msgstr "Y faire pointer, via gmeow:enforcesFailureClass, les formes imposant la présence du corps et de l’argument formel sur math:ClosedFormFunction."
+
+msgctxt "https://blackcatinformatics.ca/math/definingExpression|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:ClosedFormFunction to a math:MathematicalExpression whose math:VariableExpression leaves resolve to the function's math:formalArgument and math:functionParameters; exactly one per closed form."
+msgstr "Le renseigner sur une math:ClosedFormFunction avec une math:MathematicalExpression dont les feuilles math:VariableExpression se résolvent vers le math:formalArgument et les math:functionParameters de la fonction ; exactement un par forme close."
+
+msgctxt "https://blackcatinformatics.ca/math/formalArgument|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:ClosedFormFunction to the math:VariableDeclaration (typically a math:FreeVariableDeclaration) that is free in the body; exactly one per closed form."
+msgstr "Le renseigner sur une math:ClosedFormFunction avec la math:VariableDeclaration (typiquement une math:FreeVariableDeclaration) qui est libre dans le corps ; exactement un par forme close."
+
+msgctxt "https://blackcatinformatics.ca/math/functionParameter|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:ClosedFormFunction once per fitted parameter, each a math:VariableDeclaration entering the math:definingExpression as a math:VariableExpression leaf."
+msgstr "Le renseigner sur une math:ClosedFormFunction une fois par paramètre ajusté, chacun étant une math:VariableDeclaration qui entre dans la math:definingExpression comme feuille math:VariableExpression."
+
+msgctxt "https://blackcatinformatics.ca/math/literalValue|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:NumberLiteral to the math:Number it stands for; the leaf then fills a math:slotExpression as a genuine expression node."
+msgstr "Le renseigner sur un math:NumberLiteral avec le math:Number qu’il représente ; la feuille remplit alors un math:slotExpression comme véritable nœud d’expression."
+
+msgctxt "https://blackcatinformatics.ca/math/DuplicateArgumentSlotIndex|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point math:ArgumentSlotIndexUniquenessConstraint (the self-join uniqueness rule over math:argumentSlot's math:slotIndex) at it through gmeow:enforcesFailureClass; conformance mints the instance, it is never hand-authored."
+msgstr "Y faire pointer math:ArgumentSlotIndexUniquenessConstraint (la règle d’unicité par auto-jointure sur le math:slotIndex de math:argumentSlot) via gmeow:enforcesFailureClass ; la conformité crée l’instance, qui n’est jamais rédigée à la main."
+
+msgctxt "https://blackcatinformatics.ca/math/NonContiguousArgumentSlots|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point math:ArgumentSlotContiguityConstraint (the closed-world predecessor-existence rule) at it through gmeow:enforcesFailureClass; conformance mints the instance, it is never hand-authored."
+msgstr "Y faire pointer math:ArgumentSlotContiguityConstraint (la règle d’existence du prédécesseur en monde clos) via gmeow:enforcesFailureClass ; la conformité crée l’instance, qui n’est jamais rédigée à la main."
+
+msgctxt "https://blackcatinformatics.ca/math/UnresolvedSymbolReference|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the exactly-one restriction on math:SymbolReference's math:hasMathematicalSymbol edge at it through gmeow:enforcesFailureClass."
+msgstr "Y faire pointer, via gmeow:enforcesFailureClass, la restriction exactement-un sur l’arête math:hasMathematicalSymbol de math:SymbolReference."
+
+msgctxt "https://blackcatinformatics.ca/math/UntypedFreeVariable|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the exactly-one restriction on math:FreeVariableDeclaration's math:variableDomain at it through gmeow:enforcesFailureClass."
+msgstr "Y faire pointer, via gmeow:enforcesFailureClass, la restriction exactement-un sur le math:variableDomain de math:FreeVariableDeclaration."
+
+msgctxt "https://blackcatinformatics.ca/math/CyclicExpressionGraph|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Decided ONLY by the native math: expression lowering (crates/logic/src/physical/lower.rs); there is no SHACL/Datalog derivation to point at it — cycle detection over an authored graph is a graph-traversal computation, not a flat relational join."
+msgstr "Décidé UNIQUEMENT par l’abaissement natif d’expression math: (crates/logic/src/physical/lower.rs) ; aucune dérivation SHACL/Datalog ne peut y pointer — la détection de cycle sur un graphe rédigé est un calcul de parcours de graphe, non une jointure relationnelle plate."
+
+msgctxt "https://blackcatinformatics.ca/math/ExpressionDepthExceeded|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Decided ONLY by the native math: expression lowering (crates/logic/src/physical/lower.rs); there is no SHACL/Datalog derivation to point at it — an authored-graph recursion-depth bound is a graph-traversal computation, not a flat relational join."
+msgstr "Décidé UNIQUEMENT par l’abaissement natif d’expression math: (crates/logic/src/physical/lower.rs) ; aucune dérivation SHACL/Datalog ne peut y pointer — une borne de profondeur de récursion sur un graphe rédigé est un calcul de parcours de graphe, non une jointure relationnelle plate."
+
+msgctxt "https://blackcatinformatics.ca/math/StringOnlyComputableExpression|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point math:StringOnlyComputableExpressionConstraint (the closed-world conditional-existence rule) at it through gmeow:enforcesFailureClass; conformance mints the instance, it is never hand-authored."
+msgstr "Y faire pointer math:StringOnlyComputableExpressionConstraint (la règle d’existence conditionnelle en monde clos) via gmeow:enforcesFailureClass ; la conformité crée l’instance, qui n’est jamais rédigée à la main."
+
+msgctxt "https://blackcatinformatics.ca/math/NormalizationDeclaration|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the source through math:normalizes and the target through math:normalizesTo (the SAME pair the math:normalForm edge itself names), set math:normalizationStrength to one of the four math:NormalizationStrength individuals, and — for anything coarser than math:structuralNormalization — add math:normalizationProcedure, a gmeow:Observation/gmeow:vantage pair naming it, and a logic:preservationKind."
+msgstr "Nommer la source via math:normalizes et la cible via math:normalizesTo (la MÊME paire que nomme l’arête math:normalForm elle-même), fixer math:normalizationStrength à l’un des quatre individus math:NormalizationStrength et — pour tout ce qui est plus grossier que math:structuralNormalization — ajouter math:normalizationProcedure, une paire gmeow:Observation/gmeow:vantage qui la nomme et un logic:preservationKind."
+
+msgctxt "https://blackcatinformatics.ca/math/normalizes|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:NormalizationDeclaration to the SAME math:MathematicalExpression that carries the math:normalForm edge this declaration is the attributed reason for."
+msgstr "Le renseigner sur une math:NormalizationDeclaration avec la MÊME math:MathematicalExpression qui porte l’arête math:normalForm dont cette déclaration est la raison attribuée."
+
+msgctxt "https://blackcatinformatics.ca/math/normalizesTo|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:NormalizationDeclaration to the SAME math:MathematicalExpression its math:normalizes source's math:normalForm edge already names as the normalized target."
+msgstr "Le renseigner sur une math:NormalizationDeclaration avec la MÊME math:MathematicalExpression que l’arête math:normalForm de sa source math:normalizes nomme déjà comme cible normalisée."
+
+msgctxt "https://blackcatinformatics.ca/math/normalizationStrength|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it to EXACTLY ONE of math:structuralNormalization, math:commutativeNormalization, math:algebraicNormalization, or math:semanticNormalization; anything coarser than structural additionally needs math:normalizationProcedure, a vantage-carrying gmeow:Observation, and a logic:preservationKind."
+msgstr "Le fixer à EXACTEMENT UN parmi math:structuralNormalization, math:commutativeNormalization, math:algebraicNormalization ou math:semanticNormalization ; tout ce qui est plus grossier que structurel exige en outre math:normalizationProcedure, une gmeow:Observation portant un point de vue et un logic:preservationKind."
+
+msgctxt "https://blackcatinformatics.ca/math/NormalizationProcedure|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one math:NormalizationProcedure individual per named convention (e.g. a computer-algebra-system canonical form, a Gröbner basis reduction) and point a coarser-than-structural math:NormalizationDeclaration's math:normalizationProcedure at it."
+msgstr "Créer un individu math:NormalizationProcedure par convention nommée (par exemple une forme canonique de système de calcul formel, une réduction par base de Gröbner) et y faire pointer le math:normalizationProcedure d’une math:NormalizationDeclaration plus grossière que structurelle."
+
+msgctxt "https://blackcatinformatics.ca/math/UndeclaredNormalForm|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point math:UndeclaredNormalFormConstraint (the closed-world conditional-existence rule) at it through gmeow:enforcesFailureClass; conformance mints the instance, it is never hand-authored."
+msgstr "Y faire pointer math:UndeclaredNormalFormConstraint (la règle d’existence conditionnelle en monde clos) via gmeow:enforcesFailureClass ; la conformité crée l’instance, qui n’est jamais rédigée à la main."
+
+msgctxt "https://blackcatinformatics.ca/math/UndeclaredNormalizationStrength|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind it through gmeow:enforcesFailureClass from BOTH halves of the obligation: the unqualified min/max-cardinality-1 restriction pair on math:NormalizationDeclaration's math:normalizationStrength (the COUNT half) and math:NormalizationStrengthValueConstraint (the WHICH-FOUR half). Both are deliberately type-free — the count is unqualified and the value set is tested by IRI membership — because the four rung individuals are typed in this bundle rather than in a consumer's graph, and a type-dependent check would reject correct consumer data."
+msgstr "Le lier via gmeow:enforcesFailureClass depuis LES DEUX moitiés de l’obligation : la paire de restrictions non qualifiées de cardinalité min/max 1 sur le math:normalizationStrength de math:NormalizationDeclaration (la moitié COMPTE) et math:NormalizationStrengthValueConstraint (la moitié LEQUEL-DES-QUATRE). Les deux sont délibérément sans type — le compte est non qualifié et l’ensemble des valeurs est testé par appartenance d’IRI — parce que les quatre individus d’échelon sont typés dans ce paquet plutôt que dans le graphe d’un consommateur, et qu’une vérification dépendante du type rejetterait des données de consommateur correctes."
+
+msgctxt "https://blackcatinformatics.ca/math/FalseStructuralNormalizationClaim|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point math:FalseStructuralNormalizationClaimConstraint (the closed-world digest-equality rule) at it through gmeow:enforcesFailureClass; conformance mints the instance, it is never hand-authored."
+msgstr "Y faire pointer math:FalseStructuralNormalizationClaimConstraint (la règle d’égalité d’empreinte en monde clos) via gmeow:enforcesFailureClass ; la conformité crée l’instance, qui n’est jamais rédigée à la main."
+
+msgctxt "https://blackcatinformatics.ca/math/UnattributedNormalization|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point math:UnattributedNormalizationConstraint (the closed-world conditional-existence rule) at it through gmeow:enforcesFailureClass; conformance mints the instance, it is never hand-authored."
+msgstr "Y faire pointer math:UnattributedNormalizationConstraint (la règle d’existence conditionnelle en monde clos) via gmeow:enforcesFailureClass ; la conformité crée l’instance, qui n’est jamais rédigée à la main."
+
+msgctxt "https://blackcatinformatics.ca/math/UnrecognizedExpressionType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Decided ONLY by the native math: expression lowering (crates/logic/src/physical/lower.rs); recognizing an authored node's type against the expression grammar is a graph-traversal computation, not a flat relational join."
+msgstr "Décidé UNIQUEMENT par l’abaissement natif d’expression math: (crates/logic/src/physical/lower.rs) ; reconnaître le type d’un nœud rédigé par rapport à la grammaire d’expression est un calcul de parcours de graphe, non une jointure relationnelle plate."
+
+msgctxt "https://blackcatinformatics.ca/math/NumberLiteralMissingValue|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Decided ONLY by the native math: expression lowering (crates/logic/src/physical/lower.rs); reading a literal's value out of the authored graph during interning is a graph-traversal computation, not a flat relational join."
+msgstr "Décidé UNIQUEMENT par l’abaissement natif d’expression math: (crates/logic/src/physical/lower.rs) ; lire la valeur d’un littéral dans le graphe rédigé pendant l’internement est un calcul de parcours de graphe, non une jointure relationnelle plate."
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedStructuralKey|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "CLASSIFIED only by the native math: expression-identity reasoned gate (crates/logic/src/math_expression.rs's classify_structural_key_usage / check_malformed_structural_key): reading a predicate's usage shape across every object it carries is a whole-population computation, not a flat relational join, so no SHACL/Datalog derivation decides it. Its flat CONSEQUENCES are nonetheless stated declaratively on math:MathematicalExpression (math:structuralKey allValuesFrom xsd:string; its max-qualified-1 sibling) and derived to math:MathematicalExpression-shape, which carries the class-scoped gmeow:enforcesFailureClass naming this class — so a non-literal key (shacl.DatatypeConstraintComponent) and a plural key (shacl.MaxCountConstraintComponent) resolve here too, and the two arms agree."
+msgstr "CLASSÉ uniquement par la porte raisonnée native d’identité d’expression math: (classify_structural_key_usage / check_malformed_structural_key dans crates/logic/src/math_expression.rs) : lire la forme d’usage d’un prédicat à travers chaque objet qu’il porte est un calcul sur toute la population, non une jointure relationnelle plate, de sorte qu’aucune dérivation SHACL/Datalog ne le décide. Ses CONSÉQUENCES plates sont néanmoins énoncées déclarativement sur math:MathematicalExpression (math:structuralKey allValuesFrom xsd:string ; son frère qualifié au plus 1) et dérivées en math:MathematicalExpression-shape, qui porte le gmeow:enforcesFailureClass rattaché à la classe nommant cette classe — de sorte qu’une clé non littérale (shacl.DatatypeConstraintComponent) et une clé plurielle (shacl.MaxCountConstraintComponent) se résolvent aussi ici, et que les deux branches concordent."
+
+msgctxt "https://blackcatinformatics.ca/math/StructuralKeyDrift|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Decided ONLY by the native math: expression-identity reasoned gate (crates/logic/src/math_expression.rs's check_structural_key_drift); there is no SHACL/Datalog derivation to point at it — comparing an authored digest against a digest recomputed by the math: expression lowering over the expression's own structure is a content-addressed recomputation, not a flat relational join."
+msgstr "Décidé UNIQUEMENT par la porte raisonnée native d’identité d’expression math: (check_structural_key_drift dans crates/logic/src/math_expression.rs) ; aucune dérivation SHACL/Datalog ne peut y pointer — comparer une empreinte rédigée à une empreinte recalculée par l’abaissement d’expression math: sur la structure propre de l’expression est un recalcul adressé par contenu, non une jointure relationnelle plate."
+
+msgctxt "https://blackcatinformatics.ca/math/SurfaceLeakInNormalForm|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Decided ONLY by the native math: expression-identity reasoned gate (crates/logic/src/math_expression.rs's check_surface_leak_in_normal_form); there is no SHACL/Datalog derivation to point at it — tracing whether a rendered-surface predicate reaches a normalization declaration's own identity computation, through the declaration itself or either of its normalizes/normalizesTo endpoints, is a structural traversal, not a flat relational join."
+msgstr "Décidé UNIQUEMENT par la porte raisonnée native d’identité d’expression math: (check_surface_leak_in_normal_form dans crates/logic/src/math_expression.rs) ; aucune dérivation SHACL/Datalog ne peut y pointer — tracer si un prédicat de surface rendue atteint le calcul d’identité propre d’une déclaration de normalisation, par la déclaration elle-même ou par l’une de ses extrémités normalizes/normalizesTo, est un parcours structurel, non une jointure relationnelle plate."
+
+msgctxt "https://blackcatinformatics.ca/math/StructuralKeyOnRejectedExpression|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Decided ONLY by the native math: expression-identity reasoned gate (crates/logic/src/math_expression.rs's check_structural_key_on_rejected_expression); there is no SHACL/Datalog derivation to point at it — deciding whether the math: expression lowering accepts or rejects an expression's own AST is a whole-expression grammar computation, not a flat relational join."
+msgstr "Décidé UNIQUEMENT par la porte raisonnée native d’identité d’expression math: (check_structural_key_on_rejected_expression dans crates/logic/src/math_expression.rs) ; aucune dérivation SHACL/Datalog ne peut y pointer — décider si l’abaissement d’expression math: accepte ou rejette le propre AST d’une expression est un calcul de grammaire sur l’expression entière, non une jointure relationnelle plate."
+
+msgctxt "https://blackcatinformatics.ca/math/Compactification|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name all four roles — math:originalSpace, math:compactifyingMap, math:compactifiedSpace, and math:boundaryAtInfinity; specialize to math:ConformalCompactification when the map is angle-preserving."
+msgstr "Nommer les quatre rôles — math:originalSpace, math:compactifyingMap, math:compactifiedSpace et math:boundaryAtInfinity ; spécialiser en math:ConformalCompactification lorsque l’application préserve les angles."
+
+msgctxt "https://blackcatinformatics.ca/math/ConformalCompactification|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name its four inherited compactification roles and additionally name math:conformalFactor; keep the metric and Ω math-side, leaving any Penrose-diagram reading downstream."
+msgstr "Nommer ses quatre rôles de compactification hérités et nommer en outre math:conformalFactor ; garder la métrique et Ω du côté math, en laissant en aval toute lecture en diagramme de Penrose."
+
+msgctxt "https://blackcatinformatics.ca/math/BoundaryAtInfinity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name it from a math:Compactification through math:boundaryAtInfinity; for a conformal compactification it is where the math:conformalFactor vanishes."
+msgstr "Le nommer depuis une math:Compactification via math:boundaryAtInfinity ; pour une compactification conforme, c’est là que s’annule le math:conformalFactor."
+
+msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedCompactification|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the shapes enforcing the four-role (and conformal-factor) cardinalities at it through gmeow:enforcesFailureClass; it mirrors math:UnderspecifiedManifold and math:UnderspecifiedChart."
+msgstr "Y faire pointer, via gmeow:enforcesFailureClass, les formes imposant les cardinalités à quatre rôles (et du facteur conforme) ; il fait pendant à math:UnderspecifiedManifold et math:UnderspecifiedChart."
+
+msgctxt "https://blackcatinformatics.ca/math/originalSpace|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:Compactification to the math:TopologicalSpace or math:Manifold being embedded; exactly one per compactification."
+msgstr "Le renseigner sur une math:Compactification avec le math:TopologicalSpace ou la math:Manifold plongé ; exactement un par compactification."
+
+msgctxt "https://blackcatinformatics.ca/math/compactifyingMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:Compactification to a math:Function (a math:CoordinateMap when it coordinatizes); exactly one per compactification."
+msgstr "Le renseigner sur une math:Compactification avec une math:Function (une math:CoordinateMap lorsqu’elle coordonnée) ; exactement un par compactification."
+
+msgctxt "https://blackcatinformatics.ca/math/compactifiedSpace|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:Compactification to a math:TopologicalSpace (a math:Interval for a compactified half-line); exactly one per compactification."
+msgstr "Le renseigner sur une math:Compactification avec un math:TopologicalSpace (un math:Interval pour une demi-droite compactifiée) ; exactement un par compactification."
+
+msgctxt "https://blackcatinformatics.ca/math/boundaryAtInfinity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:Compactification to a math:BoundaryAtInfinity; exactly one per compactification, and where the math:conformalFactor vanishes for a conformal one."
+msgstr "Le renseigner sur une math:Compactification avec une math:BoundaryAtInfinity ; exactement un par compactification, et là où s’annule le math:conformalFactor pour une compactification conforme."
+
+msgctxt "https://blackcatinformatics.ca/math/conformalFactor|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:ConformalCompactification to a positive math:Function or math:Quantity; exactly one per conformal compactification."
+msgstr "Le renseigner sur une math:ConformalCompactification avec une math:Function ou une math:Quantity positive ; exactement un par compactification conforme."
+
+msgctxt "https://blackcatinformatics.ca/math/TensorShape|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one per distinct shape, give it its math:tensorRank and one math:shapeAxis per axis, and point every typed slot and weight tensor of that shape at the SAME node."
+msgstr "En créer une par forme distincte, lui donner son math:tensorRank et un math:shapeAxis par axe, et faire pointer chaque emplacement typé et chaque tenseur de poids de cette forme vers le MÊME nœud."
+
+msgctxt "https://blackcatinformatics.ca/math/TensorAxis|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one per axis under its shape, set math:axisIndex to its zero-based position, and set math:axisExtent or math:symbolicExtent when the source states one."
+msgstr "En créer un par axe sous sa forme, fixer math:axisIndex à sa position à partir de zéro, et fixer math:axisExtent ou math:symbolicExtent lorsque la source en énonce une."
+
+msgctxt "https://blackcatinformatics.ca/math/TensorElementType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one per distinct element format, label it with the format's spelling, and name it from each typed tensor slot and weight tensor through math:tensorElementType."
+msgstr "En créer un par format d’élément distinct, l’étiqueter avec la graphie du format, et le nommer depuis chaque emplacement de tenseur typé et chaque tenseur de poids via math:tensorElementType."
+
+msgctxt "https://blackcatinformatics.ca/math/tensorShape|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit at most one per typed tensor slot and per weight tensor; where a slot and the tensor filling it have the same shape, name the SAME math:TensorShape from both."
+msgstr "En émettre au plus un par emplacement de tenseur typé et par tenseur de poids ; lorsqu’un emplacement et le tenseur qui le remplit ont la même forme, nommer la MÊME math:TensorShape depuis les deux."
+
+msgctxt "https://blackcatinformatics.ca/math/tensorRank|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit exactly one per math:TensorShape, equal to the count of its math:shapeAxis edges."
+msgstr "En émettre exactement un par math:TensorShape, égal au nombre de ses arêtes math:shapeAxis."
+
+msgctxt "https://blackcatinformatics.ca/math/shapeAxis|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit one per axis, contiguous from index 0, and keep the count equal to the shape's math:tensorRank."
+msgstr "En émettre un par axe, contigus à partir de l’index 0, et maintenir leur nombre égal au math:tensorRank de la forme."
+
+msgctxt "https://blackcatinformatics.ca/math/axisIndex|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit exactly one per math:TensorAxis, giving the axis's position from the outermost axis inward as the source states it."
+msgstr "En émettre exactement un par math:TensorAxis, donnant la position de l’axe de l’axe le plus externe vers l’intérieur telle que la source l’énonce."
+
+msgctxt "https://blackcatinformatics.ca/math/axisExtent|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit at most one per math:TensorAxis, as the non-negative integer the source states for that axis."
+msgstr "En émettre au plus un par math:TensorAxis, sous la forme de l’entier non négatif que la source énonce pour cet axe."
+
+msgctxt "https://blackcatinformatics.ca/math/symbolicExtent|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one math:FreeVariableDeclaration per distinct symbol name, label it with the name, and point every axis bearing that symbol at it."
+msgstr "Créer une math:FreeVariableDeclaration par nom de symbole distinct, l’étiqueter avec ce nom, et y faire pointer chaque axe portant ce symbole."
+
+msgctxt "https://blackcatinformatics.ca/math/tensorElementType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit exactly one per typed tensor slot and per weight tensor, pointing at the shared node for that format."
+msgstr "En émettre exactement un par emplacement de tenseur typé et par tenseur de poids, pointant vers le nœud partagé de ce format."
+
+msgctxt "https://blackcatinformatics.ca/math/retainedSource|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit exactly one per math:parseSource witness, alongside logic:loadBearing true and any math:unmappedConstruct enumeration."
+msgstr "En émettre exactement un par témoin math:parseSource, aux côtés de logic:loadBearing true et de toute énumération math:unmappedConstruct."
+
+msgctxt "https://blackcatinformatics.ca/math/sourceDigest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair it with a math:unmappedConstruct enumeration naming what the lift could not carry, so a consumer knows both which artifact this was and what did not cross."
+msgstr "L’apparier à une énumération math:unmappedConstruct nommant ce que le relèvement n’a pas pu porter, afin qu’un consommateur sache à la fois de quel artefact il s’agissait et ce qui n’a pas franchi la frontière."
+
+msgctxt "https://blackcatinformatics.ca/math/unmappedConstruct|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit one per distinct unmapped construct on the witness. An exact lift emits none, which is itself the claim that nothing was lost."
+msgstr "En émettre un par construction non mise en correspondance distincte sur le témoin. Un relèvement exact n’en émet aucun, ce qui constitue en soi l’affirmation que rien n’a été perdu."
+
+msgctxt "https://blackcatinformatics.ca/math/SourceAnnotation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one per distinct key/value pair the source declares, set math:annotationKey and math:annotationValue, label it with the pair as the source spells it, and name it from the math:parseSource witness through math:sourceAnnotation."
+msgstr "En créer une par paire clé/valeur distincte que la source déclare, fixer math:annotationKey et math:annotationValue, l’étiqueter avec la paire telle que la source l’écrit, et la nommer depuis le témoin math:parseSource via math:sourceAnnotation."
+
+msgctxt "https://blackcatinformatics.ca/math/sourceAnnotation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit one per annotation the source declares, all on the same witness, alongside math:retainedSource and any math:unmappedConstruct."
+msgstr "En émettre une par annotation que la source déclare, toutes sur le même témoin, aux côtés de math:retainedSource et de tout math:unmappedConstruct."
+
+msgctxt "https://blackcatinformatics.ca/math/annotationKey|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Take the key exactly as the source spells it — an ONNX metadata_props key, a header field name — and do not normalize its case or punctuation; the key is how a consumer finds the entry again in the retained source."
+msgstr "Prendre la clé exactement telle que la source l’écrit — une clé metadata_props ONNX, un nom de champ d’en-tête — et ne pas normaliser sa casse ni sa ponctuation ; la clé est le moyen par lequel un consommateur retrouve l’entrée dans la source conservée."
+
+msgctxt "https://blackcatinformatics.ca/math/annotationValue|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry the value as an opaque literal — it is the source's own payload for that key, so it is never parsed into a number, a date, or an IRI here; a consumer that knows the key's schema interprets it."
+msgstr "Porter la valeur comme un littéral opaque — c’est la charge utile propre de la source pour cette clé, de sorte qu’elle n’est jamais analysée ici en nombre, en date ou en IRI ; un consommateur qui connaît le schéma de la clé l’interprète."
+
+msgctxt "https://blackcatinformatics.ca/math/StatisticalPopulation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point a math:Sample or math:Estimate at it through math:population, and operationalize it with a concrete list through math:samplingFrame to a math:SamplingFrame."
+msgstr "Y faire pointer un math:Sample ou un math:Estimate via math:population, et l’opérationnaliser par une liste concrète via math:samplingFrame vers une math:SamplingFrame."
+
+msgctxt "https://blackcatinformatics.ca/math/SamplingFrame|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach it to its math:StatisticalPopulation through math:samplingFrame and to the math:Sample selected out of it through math:sampleOf."
+msgstr "L’attacher à sa math:StatisticalPopulation via math:samplingFrame et au math:Sample qui y est sélectionné via math:sampleOf."
+
+msgctxt "https://blackcatinformatics.ca/math/Sample|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Draw it from a math:SamplingFrame through math:sampleOf, refer it to a math:StatisticalPopulation through math:population, and record its rows through math:observationUnit and columns through math:statisticalVariable."
+msgstr "Le tirer d’une math:SamplingFrame via math:sampleOf, le rapporter à une math:StatisticalPopulation via math:population, et consigner ses lignes via math:observationUnit et ses colonnes via math:statisticalVariable."
+
+msgctxt "https://blackcatinformatics.ca/math/ObservationUnit|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name it from a math:Sample or math:DatasetMatrix through math:observationUnit."
+msgstr "La nommer depuis un math:Sample ou une math:DatasetMatrix via math:observationUnit."
+
+msgctxt "https://blackcatinformatics.ca/math/StatisticalVariable|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach it to a math:Sample or math:DatasetMatrix through math:statisticalVariable, and hang its missing-value encoding off it through math:hasMissingnessIndicator and math:missingnessMechanism."
+msgstr "L’attacher à un math:Sample ou à une math:DatasetMatrix via math:statisticalVariable, et y suspendre son codage des valeurs manquantes via math:hasMissingnessIndicator et math:missingnessMechanism."
+
+msgctxt "https://blackcatinformatics.ca/math/VariableRole|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry it as the role a math:StatisticalVariable holds within a given model, so the model structure is queryable rather than read off a naming convention."
+msgstr "Le porter comme le rôle qu’une math:StatisticalVariable tient au sein d’un modèle donné, afin que la structure du modèle soit interrogeable plutôt que déduite d’une convention de nommage."
+
+msgctxt "https://blackcatinformatics.ca/math/UnitPolicy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry it on a math:StatisticalVariable to fix the meaning of its recorded present values."
+msgstr "La porter sur une math:StatisticalVariable pour fixer le sens de ses valeurs présentes enregistrées."
+
+msgctxt "https://blackcatinformatics.ca/math/MissingValueCode|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference it from the math:StatisticalVariable whose values it encodes as absent, which obliges that variable to declare its math:MissingnessMechanism."
+msgstr "Le référencer depuis la math:StatisticalVariable dont il code les valeurs comme absentes, ce qui oblige cette variable à déclarer son math:MissingnessMechanism."
+
+msgctxt "https://blackcatinformatics.ca/math/MissingnessIndicator|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach it to the math:StatisticalVariable it flags through math:hasMissingnessIndicator; its presence obliges the analysis to declare a math:MissingnessMechanism."
+msgstr "L’attacher à la math:StatisticalVariable qu’il signale via math:hasMissingnessIndicator ; sa présence oblige l’analyse à déclarer un math:MissingnessMechanism."
+
+msgctxt "https://blackcatinformatics.ca/math/SamplingWeight|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry it on units of a math:Sample drawn under a math:SurveyDesign, so a weighted estimate is analyzable as more than a simple mean."
+msgstr "Le porter sur les unités d’un math:Sample tiré selon un math:SurveyDesign, afin qu’une estimation pondérée soit analysable comme plus qu’une simple moyenne."
+
+msgctxt "https://blackcatinformatics.ca/math/Stratum|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name it as a partition cell of a math:SamplingFrame under a math:SurveyDesign so stratified variance estimation is possible."
+msgstr "La nommer comme cellule de partition d’une math:SamplingFrame selon un math:SurveyDesign afin que l’estimation stratifiée de la variance soit possible."
+
+msgctxt "https://blackcatinformatics.ca/math/Cluster|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name it as a stage-sampled group of a math:Sample under a math:SurveyDesign so the design effect is analyzable."
+msgstr "La nommer comme groupe échantillonné par degré d’un math:Sample selon un math:SurveyDesign afin que l’effet de plan soit analysable."
+
+msgctxt "https://blackcatinformatics.ca/math/SurveyDesign|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the math:Stratum, math:Cluster, and math:SamplingWeight elements under which a math:Sample was drawn, so design-based estimation and variance are queryable."
+msgstr "Lier les éléments math:Stratum, math:Cluster et math:SamplingWeight selon lesquels un math:Sample a été tiré, afin que l’estimation fondée sur le plan et la variance soient interrogeables."
+
+msgctxt "https://blackcatinformatics.ca/math/DataTransformation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry it as a math:MathematicalExpression AST that produces a math:DerivedVariable from named input variables, so provenance is inspectable structure."
+msgstr "La porter comme un AST math:MathematicalExpression qui produit une math:DerivedVariable à partir de variables d’entrée nommées, afin que la provenance soit une structure inspectable."
+
+msgctxt "https://blackcatinformatics.ca/math/DerivedVariable|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type it as a math:StatisticalVariable whose provenance is the math:DataTransformation that produced it, linking back to its input variables."
+msgstr "La typer comme une math:StatisticalVariable dont la provenance est la math:DataTransformation qui l’a produite, en la reliant à ses variables d’entrée."
+
+msgctxt "https://blackcatinformatics.ca/math/MissingnessMechanism|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach it to a math:StatisticalVariable whose values encode absence through math:missingnessMechanism, discharging the obligation raised by a math:MissingnessIndicator."
+msgstr "L’attacher via math:missingnessMechanism à une math:StatisticalVariable dont les valeurs codent l’absence, déchargeant l’obligation soulevée par un math:MissingnessIndicator."
+
+msgctxt "https://blackcatinformatics.ca/math/population|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:Sample or math:Estimate with range math:StatisticalPopulation; an estimate that names no population it refers to is underspecified."
+msgstr "Le renseigner sur un math:Sample ou un math:Estimate avec pour portée math:StatisticalPopulation ; une estimation qui ne nomme aucune population à laquelle elle se rapporte est sous-spécifiée."
+
+msgctxt "https://blackcatinformatics.ca/math/samplingFrame|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:StatisticalPopulation with range math:SamplingFrame; the gap it names is precisely the coverage the layer can evaluate."
+msgstr "Le renseigner sur une math:StatisticalPopulation avec pour portée math:SamplingFrame ; l’écart qu’il nomme est précisément la couverture que la couche peut évaluer."
+
+msgctxt "https://blackcatinformatics.ca/math/sampleOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:Sample with range math:SamplingFrame."
+msgstr "Le renseigner sur un math:Sample avec pour portée math:SamplingFrame."
+
+msgctxt "https://blackcatinformatics.ca/math/observationUnit|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:Sample or math:DatasetMatrix with range math:ObservationUnit."
+msgstr "Le renseigner sur un math:Sample ou une math:DatasetMatrix avec pour portée math:ObservationUnit."
+
+msgctxt "https://blackcatinformatics.ca/math/statisticalVariable|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:Sample or math:DatasetMatrix with range math:StatisticalVariable."
+msgstr "Le renseigner sur un math:Sample ou une math:DatasetMatrix avec pour portée math:StatisticalVariable."
+
+msgctxt "https://blackcatinformatics.ca/math/hasMissingnessIndicator|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:StatisticalVariable with range math:MissingnessIndicator; its presence obliges the variable to declare a math:missingnessMechanism, else math:ImplicitMissingness."
+msgstr "Le renseigner sur une math:StatisticalVariable avec pour portée math:MissingnessIndicator ; sa présence oblige la variable à déclarer un math:missingnessMechanism, sinon math:ImplicitMissingness."
+
+msgctxt "https://blackcatinformatics.ca/math/missingnessMechanism|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:StatisticalVariable with range math:MissingnessMechanism."
+msgstr "Le renseigner sur une math:StatisticalVariable avec pour portée math:MissingnessMechanism."
+
+msgctxt "https://blackcatinformatics.ca/math/dependencyGraphOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit exactly one per lifted dependency graph, alongside the math:proofStep edges that give the proof its steps."
+msgstr "En émettre exactement un par graphe de dépendances relevé, aux côtés des arêtes math:proofStep qui donnent ses étapes à la preuve."
+
+msgctxt "https://blackcatinformatics.ca/math/usesInferenceRule|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Emit one per derived step. An asserted leaf has no inference rule and carries math:dependsOnAxiom instead."
+msgstr "En émettre un par étape dérivée. Une feuille affirmée n’a pas de règle d’inférence et porte à la place math:dependsOnAxiom."
+
+msgctxt "https://blackcatinformatics.ca/math/UnscopedStatementRole|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point math:UnscopedStatementRoleConstraint (the closed-world conditional-existence rule) at it through gmeow:enforcesFailureClass; conformance mints the instance, it is never hand-authored."
+msgstr "Y faire pointer math:UnscopedStatementRoleConstraint (la règle d’existence conditionnelle en monde clos) via gmeow:enforcesFailureClass ; la conformité crée l’instance, qui n’est jamais rédigée à la main."
+
+msgctxt "https://blackcatinformatics.ca/math/UnreadableIngestSource|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Raised by gmeow_math_lift's math.lift.source.not-utf8 diagnostic before any parse is attempted, and by math:IngestSourceHeldConstraint over an emitted graph; resolve it by supplying the artifact in the encoding its front-end declares, never by relaxing the decode."
+msgstr "Signalé par le diagnostic math.lift.source.not-utf8 de gmeow_math_lift avant toute tentative d’analyse, et par math:IngestSourceHeldConstraint sur un graphe émis ; le résoudre en fournissant l’artefact dans l’encodage que déclare son frontal, jamais en assouplissant le décodage."
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedRScript|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Raised by gmeow_math_lift's math.lift.r.parse diagnostic, and by math:RIngestSourceRetainedConstraint over an emitted graph; resolve it by correcting the script, never by widening the parser to accept an unparsed remainder."
+msgstr "Signalé par le diagnostic math.lift.r.parse de gmeow_math_lift, et par math:RIngestSourceRetainedConstraint sur un graphe émis ; le résoudre en corrigeant le script, jamais en élargissant l’analyseur pour accepter un reste non analysé."
+
+msgctxt "https://blackcatinformatics.ca/math/UnliftableRComputation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Raised by gmeow_math_lift's math.lift.r.unliftable diagnostic, and by math:ModelFormulaSlotExpressionConstraint over an emitted graph; resolve it by extending the lift map to the construct, never by widening what counts as a lifted object."
+msgstr "Signalé par le diagnostic math.lift.r.unliftable de gmeow_math_lift, et par math:ModelFormulaSlotExpressionConstraint sur un graphe émis ; le résoudre en étendant la carte de relèvement à la construction, jamais en élargissant ce qui compte comme objet relevé."
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedONNXWireFormat|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Raised by gmeow_math_lift's math.lift.onnx.wire diagnostic, and by math:ONNXIngestSourceIdentifiedConstraint over an emitted graph; resolve it by re-exporting the model, never by tolerating an unknown wire type."
+msgstr "Signalé par le diagnostic math.lift.onnx.wire de gmeow_math_lift, et par math:ONNXIngestSourceIdentifiedConstraint sur un graphe émis ; le résoudre en réexportant le modèle, jamais en tolérant un type filaire inconnu."
+
+msgctxt "https://blackcatinformatics.ca/math/UnliftableTensorGraph|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Raised by gmeow_math_lift's math.lift.onnx.unliftable diagnostic, and by math:TensorGraphArchitectureConstraint over an emitted graph; resolve it by exporting a graph whose every node operand is declared."
+msgstr "Signalé par le diagnostic math.lift.onnx.unliftable de gmeow_math_lift, et par math:TensorGraphArchitectureConstraint sur un graphe émis ; le résoudre en exportant un graphe dont chaque opérande de nœud est déclaré."
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedTSTPDerivation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Raised by gmeow_math_lift's math.lift.proof.parse diagnostic, and by math:ProofIngestSourceRetainedConstraint over an emitted graph; resolve it by supplying a first-order TSTP derivation, never by dropping the records that did not parse."
+msgstr "Signalé par le diagnostic math.lift.proof.parse de gmeow_math_lift, et par math:ProofIngestSourceRetainedConstraint sur un graphe émis ; le résoudre en fournissant une dérivation TSTP du premier ordre, jamais en abandonnant les enregistrements dont l’analyse a échoué."
+
+msgctxt "https://blackcatinformatics.ca/math/IllFoundedProofDerivation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Raised by gmeow_math_lift's math.lift.proof.unliftable diagnostic, and by math:ProofDependencyGraphAnchoredConstraint over an emitted graph; resolve it by supplying a derivation whose every parent is introduced and whose dependency relation is acyclic."
+msgstr "Signalé par le diagnostic math.lift.proof.unliftable de gmeow_math_lift, et par math:ProofDependencyGraphAnchoredConstraint sur un graphe émis ; le résoudre en fournissant une dérivation dont chaque parent est introduit et dont la relation de dépendance est acyclique."
+
+msgctxt "https://blackcatinformatics.ca/math/ImplicitMissingness|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Detected by math:ImplicitMissingnessShape when a variable with a declared indicator names no math:MissingnessMechanism; declare the mechanism to discharge it."
+msgstr "Détecté par math:ImplicitMissingnessShape lorsqu’une variable dotée d’un indicateur déclaré ne nomme aucun math:MissingnessMechanism ; déclarer le mécanisme pour le décharger."
+
+msgctxt "https://blackcatinformatics.ca/math/PiecewiseFunction|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare its math:domain and math:codomain, then name one or more math:FunctionPiece parts through math:hasPiece; each piece carries its own math:pieceDomain."
+msgstr "Déclarer son math:domain et son math:codomain, puis nommer une ou plusieurs parties math:FunctionPiece via math:hasPiece ; chaque morceau porte son propre math:pieceDomain."
+
+msgctxt "https://blackcatinformatics.ca/math/FunctionPiece|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name it from a math:PiecewiseFunction through math:hasPiece; give it exactly one math:pieceDomain (an interval) and either a math:pieceExpression or a qualitative math:hasMonotonicity / math:hasBound."
+msgstr "Le nommer depuis une math:PiecewiseFunction via math:hasPiece ; lui donner exactement un math:pieceDomain (un intervalle) et soit un math:pieceExpression, soit un math:hasMonotonicity / math:hasBound qualitatif."
+
+msgctxt "https://blackcatinformatics.ca/math/hasPiece|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:PiecewiseFunction once per cell, each a math:FunctionPiece with its own math:pieceDomain; cardinality is one-or-more, unbounded."
+msgstr "Le renseigner sur une math:PiecewiseFunction une fois par cellule, chacune étant une math:FunctionPiece avec son propre math:pieceDomain ; la cardinalité est un ou plus, non bornée."
+
+msgctxt "https://blackcatinformatics.ca/math/pieceDomain|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:FunctionPiece to a fully-formed math:Interval (both endpoints and both inclusions), so a half-open cell [0, 1) is distinguished from the closed [0, 1]."
+msgstr "Le renseigner sur une math:FunctionPiece avec un math:Interval complètement formé (les deux extrémités et les deux inclusions), afin qu’une cellule semi-ouverte [0, 1) soit distinguée de la cellule fermée [0, 1]."
+
+msgctxt "https://blackcatinformatics.ca/math/pieceExpression|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it at most once on a math:FunctionPiece to a math:MathematicalExpression; omit it where the piece's behaviour is qualitative rather than symbolic."
+msgstr "Le renseigner au plus une fois sur une math:FunctionPiece avec une math:MathematicalExpression ; l’omettre lorsque le comportement du morceau est qualitatif plutôt que symbolique."
+
+msgctxt "https://blackcatinformatics.ca/math/MonotonicityKind|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one of its members to a function or piece through math:hasMonotonicity; the named kind carries the ordering law that fixes its meaning."
+msgstr "Attacher l’un de ses membres à une fonction ou à un morceau via math:hasMonotonicity ; le type nommé porte la loi d’ordre qui fixe son sens."
+
+msgctxt "https://blackcatinformatics.ca/math/hasMonotonicity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:Function or math:FunctionPiece to a math:MonotonicityKind member such as math:strictlyDecreasing."
+msgstr "Le renseigner sur une math:Function ou une math:FunctionPiece avec un membre de math:MonotonicityKind tel que math:strictlyDecreasing."
+
+msgctxt "https://blackcatinformatics.ca/math/AnalyticProperty|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one of its members to a function or piece through math:hasAnalyticProperty; each resolves through math:definingLaw to a first-order logic:Formula or, for smoothness, to an honest logic:expressivenessBoundary."
+msgstr "Attacher l’un de ses membres à une fonction ou à un morceau via math:hasAnalyticProperty ; chacun se résout par math:definingLaw en une logic:Formula du premier ordre ou, pour la régularité, en une logic:expressivenessBoundary honnête."
+
+msgctxt "https://blackcatinformatics.ca/math/hasAnalyticProperty|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:Function or math:FunctionPiece to a math:AnalyticProperty member; for boundedness pair it with math:hasBound and math:boundOnInterval."
+msgstr "Le renseigner sur une math:Function ou une math:FunctionPiece avec un membre de math:AnalyticProperty ; pour le caractère borné, l’apparier à math:hasBound et math:boundOnInterval."
+
+msgctxt "https://blackcatinformatics.ca/math/hasBound|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:Function or math:FunctionPiece to a finite non-negative numeric literal; a near-zero plateau declares a small ε."
+msgstr "Le renseigner sur une math:Function ou une math:FunctionPiece avec un littéral numérique fini non négatif ; un plateau proche de zéro déclare un petit ε."
+
+msgctxt "https://blackcatinformatics.ca/math/boundOnInterval|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:Function or math:FunctionPiece to the math:Interval over which its math:hasBound holds; together they ground the boundedness law."
+msgstr "Le renseigner sur une math:Function ou une math:FunctionPiece avec le math:Interval sur lequel tient son math:hasBound ; ensemble, ils fondent la loi de caractère borné."
+
+msgctxt "https://blackcatinformatics.ca/math/CellOrientation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one of its members to a math:Cell through math:orientation."
+msgstr "Attacher l’un de ses membres à une math:Cell via math:orientation."
+
+msgctxt "https://blackcatinformatics.ca/math/ArrowDirection|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach one of its members to a math:zigzagArrow through math:arrowDirection."
+msgstr "Attacher l’un de ses membres à un math:zigzagArrow via math:arrowDirection."
+
+msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedPiecewiseFunction|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the min-count-1 restriction on math:hasPiece at it through gmeow:enforcesFailureClass."
+msgstr "Y faire pointer, via gmeow:enforcesFailureClass, la restriction de cardinalité minimale 1 sur math:hasPiece."
+
+msgctxt "https://blackcatinformatics.ca/math/UnbackedAnalyticProperty|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the guarded-existence constraint math:AnalyticPropertyBackedConstraint at it through gmeow:enforcesFailureClass; a bare analytic-property token is unauthorable by construction."
+msgstr "Y faire pointer la contrainte d’existence gardée math:AnalyticPropertyBackedConstraint via gmeow:enforcesFailureClass ; un jeton nu de propriété analytique est impossible à rédiger par construction."
+
+msgctxt "https://blackcatinformatics.ca/math/MissingPreservationKind|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Detected natively when a math:ProjectionRecord declares no logic:preservationKind; declare one (logic:ExactPreservation, logic:SoundUnderApproximation, or logic:CompleteOverApproximation) to discharge it."
+msgstr "Détecté nativement lorsqu’un math:ProjectionRecord ne déclare aucun logic:preservationKind ; en déclarer un (logic:ExactPreservation, logic:SoundUnderApproximation ou logic:CompleteOverApproximation) pour le décharger."
+
+msgctxt "https://blackcatinformatics.ca/math/UndeclaredUnsupportedConstruct|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Detected natively when a lossy math:ProjectionRecord names no logic:unsupportedConstruct; enumerate every construct the lowering drops to discharge it."
+msgstr "Détecté nativement lorsqu’un math:ProjectionRecord avec perte ne nomme aucun logic:unsupportedConstruct ; énumérer chaque construction que l’abaissement abandonne pour le décharger."
+
+msgctxt "https://blackcatinformatics.ca/math/UnrecordedProjectionLoss|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Detected natively when a lossy math:ProjectionRecord's math:MathematicalExpression source's structural flattening is not named among its logic:unsupportedConstruct entries; record the flattened AST as dropped structure to discharge it."
+msgstr "Détecté nativement lorsque l’aplatissement structurel de la source math:MathematicalExpression d’un math:ProjectionRecord avec perte n’est pas nommé parmi ses entrées logic:unsupportedConstruct ; consigner l’AST aplati comme structure abandonnée pour le décharger."
+
+msgctxt "https://blackcatinformatics.ca/math/FrequentistResult|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type paradigm-exclusive frequentist results under it; it is held OWL disjointWith math:BayesianResult so no result is read as both."
+msgstr "Typer sous elle les résultats fréquentistes exclusifs à ce paradigme ; elle est tenue OWL disjointWith math:BayesianResult afin qu’aucun résultat ne soit lu comme les deux."
+
+msgctxt "https://blackcatinformatics.ca/math/BayesianResult|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type paradigm-exclusive Bayesian results under it; it is held OWL disjointWith math:FrequentistResult so no result is read as both."
+msgstr "Typer sous elle les résultats bayésiens exclusifs à ce paradigme ; elle est tenue OWL disjointWith math:FrequentistResult afin qu’aucun résultat ne soit lu comme les deux."
+
+msgctxt "https://blackcatinformatics.ca/math/Hypothesis|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the claim as a math:Hypothesis, using its subclasses math:NullHypothesis and math:AlternativeHypothesis for the two testing roles."
+msgstr "Typer l’affirmation comme math:Hypothesis, en employant ses sous-classes math:NullHypothesis et math:AlternativeHypothesis pour les deux rôles de test."
+
+msgctxt "https://blackcatinformatics.ca/math/NullHypothesis|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name it from a math:HypothesisTest or math:PValue through math:nullHypothesis; a p-value naming no null is ill-framed."
+msgstr "La nommer depuis un math:HypothesisTest ou une math:PValue via math:nullHypothesis ; une valeur p ne nommant aucune hypothèse nulle est mal encadrée."
+
+msgctxt "https://blackcatinformatics.ca/math/AlternativeHypothesis|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name it from a math:HypothesisTest through math:alternativeHypothesis; its directionality is carried on the p-value as sidedness."
+msgstr "La nommer depuis un math:HypothesisTest via math:alternativeHypothesis ; son caractère directionnel est porté par la valeur p comme latéralité."
+
+msgctxt "https://blackcatinformatics.ca/math/HypothesisTest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind math:nullHypothesis, math:alternativeHypothesis, and math:testStatistic, and produce a math:PValue through math:pValue."
+msgstr "Lier math:nullHypothesis, math:alternativeHypothesis et math:testStatistic, et produire une math:PValue via math:pValue."
+
+msgctxt "https://blackcatinformatics.ca/math/SamplingDistribution|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type it as a math:Distribution, naming its math:distributionFamily; it is the natural range of a p-value math:nullDistribution, the statistic distribution under the null."
+msgstr "La typer comme math:Distribution, en nommant sa math:distributionFamily ; c’est la portée naturelle du math:nullDistribution d’une valeur p, la distribution de la statistique sous l’hypothèse nulle."
+
+msgctxt "https://blackcatinformatics.ca/math/PValue|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry its math:testStatistic or math:HypothesisTest, its math:nullHypothesis, its math:nullDistribution, and its math:tailDefinition or math:alternativeSidedness; its magnitude is a framed math:pValue."
+msgstr "Porter son math:testStatistic ou son math:HypothesisTest, son math:nullHypothesis, son math:nullDistribution, et sa math:tailDefinition ou son math:alternativeSidedness ; sa grandeur est un math:pValue encadré."
+
+msgctxt "https://blackcatinformatics.ca/math/StatisticalPower|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type it as a math:FrequentistResult, the complement of the math:TypeIIErrorRate against the same alternative."
+msgstr "La typer comme math:FrequentistResult, le complément du math:TypeIIErrorRate par rapport à la même alternative."
+
+msgctxt "https://blackcatinformatics.ca/math/TypeIErrorRate|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type it as a math:FrequentistResult defined against the sampling behaviour under the null, bounding the p-values it admits as significant."
+msgstr "Le typer comme math:FrequentistResult défini par rapport au comportement d’échantillonnage sous l’hypothèse nulle, bornant les valeurs p qu’il admet comme significatives."
+
+msgctxt "https://blackcatinformatics.ca/math/TypeIIErrorRate|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type it as a math:FrequentistResult defined under the alternative, the complement of math:StatisticalPower, one minus beta."
+msgstr "Le typer comme math:FrequentistResult défini sous l’alternative, le complément de math:StatisticalPower, un moins bêta."
+
+msgctxt "https://blackcatinformatics.ca/math/Sidedness|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry one of the six individuals on a math:PValue through math:alternativeSidedness."
+msgstr "Porter l’un des six individus sur une math:PValue via math:alternativeSidedness."
+
+msgctxt "https://blackcatinformatics.ca/math/oneSidedAlternative|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry it on a math:PValue through math:alternativeSidedness."
+msgstr "Le porter sur une math:PValue via math:alternativeSidedness."
+
+msgctxt "https://blackcatinformatics.ca/math/twoSidedAlternative|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry it on a math:PValue through math:alternativeSidedness."
+msgstr "Le porter sur une math:PValue via math:alternativeSidedness."
+
+msgctxt "https://blackcatinformatics.ca/math/greaterAlternative|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry it on a math:PValue through math:alternativeSidedness."
+msgstr "Le porter sur une math:PValue via math:alternativeSidedness."
+
+msgctxt "https://blackcatinformatics.ca/math/lessAlternative|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry it on a math:PValue through math:alternativeSidedness."
+msgstr "Le porter sur une math:PValue via math:alternativeSidedness."
+
+msgctxt "https://blackcatinformatics.ca/math/exactTail|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry it on a math:PValue through math:alternativeSidedness for an exact discrete test."
+msgstr "Le porter sur une math:PValue via math:alternativeSidedness pour un test discret exact."
+
+msgctxt "https://blackcatinformatics.ca/math/midPTail|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry it on a math:PValue through math:alternativeSidedness."
+msgstr "Le porter sur une math:PValue via math:alternativeSidedness."
+
+msgctxt "https://blackcatinformatics.ca/math/nullHypothesis|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:HypothesisTest or math:PValue with range math:NullHypothesis."
+msgstr "Le renseigner sur un math:HypothesisTest ou une math:PValue avec pour portée math:NullHypothesis."
+
+msgctxt "https://blackcatinformatics.ca/math/alternativeHypothesis|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:HypothesisTest with range math:AlternativeHypothesis."
+msgstr "Le renseigner sur un math:HypothesisTest avec pour portée math:AlternativeHypothesis."
+
+msgctxt "https://blackcatinformatics.ca/math/testStatistic|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:HypothesisTest or math:PValue with range math:Statistic."
+msgstr "Le renseigner sur un math:HypothesisTest ou une math:PValue avec pour portée math:Statistic."
+
+msgctxt "https://blackcatinformatics.ca/math/nullDistribution|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:PValue with range a math:Distribution; a p-value naming no null distribution is ill-framed."
+msgstr "Le renseigner sur une math:PValue avec pour portée une math:Distribution ; une valeur p ne nommant aucune distribution nulle est mal encadrée."
+
+msgctxt "https://blackcatinformatics.ca/math/tailDefinition|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:PValue with range the tail-definition object; together with math:alternativeSidedness it fixes how extremity is counted."
+msgstr "Le renseigner sur une math:PValue avec pour portée l’objet de définition de queue ; avec math:alternativeSidedness, il fixe la manière dont l’extrémité est comptée."
+
+msgctxt "https://blackcatinformatics.ca/math/alternativeSidedness|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:PValue with range math:Sidedness, one of the six closed individuals carried by sh:in."
+msgstr "Le renseigner sur une math:PValue avec pour portée math:Sidedness, l’un des six individus fermés portés par sh:in."
+
+msgctxt "https://blackcatinformatics.ca/math/pValueAdjustment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:PValue with range the adjustment object, scoped by the math:multipleComparisonFamily it is taken over."
+msgstr "Le renseigner sur une math:PValue avec pour portée l’objet d’ajustement, rattaché à la math:multipleComparisonFamily sur laquelle il porte."
+
+msgctxt "https://blackcatinformatics.ca/math/multipleComparisonFamily|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:PValue with range the comparison-family object that scopes its math:pValueAdjustment."
+msgstr "Le renseigner sur une math:PValue avec pour portée l’objet de famille de comparaisons qui délimite son math:pValueAdjustment."
+
+msgctxt "https://blackcatinformatics.ca/math/pValue|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:HypothesisTest to name the p-value it produces, or on a math:PValue to carry its own magnitude, with range math:ProbabilityValue."
+msgstr "Le renseigner sur un math:HypothesisTest pour nommer la valeur p qu’il produit, ou sur une math:PValue pour porter sa propre grandeur, avec pour portée math:ProbabilityValue."
+
+msgctxt "https://blackcatinformatics.ca/math/IllFramedPValue|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Detected when a math:PValue names no test, no null, no null distribution, or neither a math:tailDefinition nor a lawful math:alternativeSidedness; supply the frame to avoid it."
+msgstr "Détecté lorsqu’une math:PValue ne nomme aucun test, aucune hypothèse nulle, aucune distribution nulle, ou ni math:tailDefinition ni math:alternativeSidedness licite ; fournir le cadre pour l’éviter."
+
+msgctxt "https://blackcatinformatics.ca/math/ConfidenceInterval|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name its bounds through math:hasIntervalBound and its coverage through math:confidenceLevel; missing either is math:IncompleteConfidenceInterval."
+msgstr "Nommer ses bornes via math:hasIntervalBound et sa couverture via math:confidenceLevel ; l’absence de l’une ou de l’autre est math:IncompleteConfidenceInterval."
+
+msgctxt "https://blackcatinformatics.ca/math/ConfidenceRegion|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry its coverage through math:confidenceLevel; it is held disjoint from math:CredibleRegion through the paradigm parents."
+msgstr "Porter sa couverture via math:confidenceLevel ; elle est tenue disjointe de math:CredibleRegion par les parents de paradigme."
+
+msgctxt "https://blackcatinformatics.ca/math/CredibleInterval|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name its posterior through math:hasPosterior, its bounds through math:hasIntervalBound, and its mass through math:credibleMass; missing the posterior or mass is math:IncompleteCredibleInterval."
+msgstr "Nommer sa loi a posteriori via math:hasPosterior, ses bornes via math:hasIntervalBound et sa masse via math:credibleMass ; l’absence de la loi a posteriori ou de la masse est math:IncompleteCredibleInterval."
+
+msgctxt "https://blackcatinformatics.ca/math/CredibleRegion|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name its posterior through math:hasPosterior and its mass through math:credibleMass; it is held disjoint from math:ConfidenceRegion through the paradigm parents."
+msgstr "Nommer sa loi a posteriori via math:hasPosterior et sa masse via math:credibleMass ; elle est tenue disjointe de math:ConfidenceRegion par les parents de paradigme."
+
+msgctxt "https://blackcatinformatics.ca/math/BayesFactor|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type it as a math:BayesianResult comparing two models or hypotheses."
+msgstr "Le typer comme math:BayesianResult comparant deux modèles ou deux hypothèses."
+
+msgctxt "https://blackcatinformatics.ca/math/PosteriorProbability|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type it as a math:BayesianResult whose magnitude is a framed math:ProbabilityValue over a posterior."
+msgstr "La typer comme math:BayesianResult dont la grandeur est une math:ProbabilityValue encadrée sur une loi a posteriori."
+
+msgctxt "https://blackcatinformatics.ca/math/PredictionInterval|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name its bounds through math:hasIntervalBound and the target it forecasts through math:predictionTarget; it is left paradigm-neutral because both paradigms construct it."
+msgstr "Nommer ses bornes via math:hasIntervalBound et la cible qu’il prévoit via math:predictionTarget ; il est laissé neutre quant au paradigme parce que les deux paradigmes le construisent."
+
+msgctxt "https://blackcatinformatics.ca/math/ToleranceInterval|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name its bounds through math:hasIntervalBound; it is left paradigm-neutral because both paradigms construct it."
+msgstr "Nommer ses bornes via math:hasIntervalBound ; il est laissé neutre quant au paradigme parce que les deux paradigmes le construisent."
+
+msgctxt "https://blackcatinformatics.ca/math/Prediction|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type it as paradigm-neutral and name what it forecasts through math:predictionTarget."
+msgstr "La typer comme neutre quant au paradigme et nommer ce qu’elle prévoit via math:predictionTarget."
+
+msgctxt "https://blackcatinformatics.ca/math/hasIntervalBound|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:ConfidenceInterval, math:CredibleInterval, math:PredictionInterval, or math:ToleranceInterval, once per endpoint."
+msgstr "Le renseigner sur un math:ConfidenceInterval, un math:CredibleInterval, un math:PredictionInterval ou un math:ToleranceInterval, une fois par extrémité."
+
+msgctxt "https://blackcatinformatics.ca/math/confidenceLevel|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:ConfidenceInterval or math:ConfidenceRegion with range a framed math:ProbabilityValue; missing it is math:IncompleteConfidenceInterval."
+msgstr "Le renseigner sur un math:ConfidenceInterval ou une math:ConfidenceRegion avec pour portée une math:ProbabilityValue encadrée ; son absence est math:IncompleteConfidenceInterval."
+
+msgctxt "https://blackcatinformatics.ca/math/credibleMass|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:CredibleInterval or math:CredibleRegion with range a framed math:ProbabilityValue over the posterior; missing it is math:IncompleteCredibleInterval."
+msgstr "La renseigner sur un math:CredibleInterval ou une math:CredibleRegion avec pour portée une math:ProbabilityValue encadrée sur la loi a posteriori ; son absence est math:IncompleteCredibleInterval."
+
+msgctxt "https://blackcatinformatics.ca/math/predictionTarget|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:Prediction or math:PredictionInterval with range the target object."
+msgstr "Le renseigner sur une math:Prediction ou un math:PredictionInterval avec pour portée l’objet cible."
+
+msgctxt "https://blackcatinformatics.ca/math/IntervalKindConflation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Entailed through the disjoint paradigm parents so the DL gate forces any node typed both to OWL Nothing; math:IntervalKindConflationShape surfaces it as a finding."
+msgstr "Inféré par les parents de paradigme disjoints, de sorte que la porte DL force tout nœud typé comme les deux vers OWL Nothing ; math:IntervalKindConflationShape le fait apparaître comme un constat."
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteConfidenceInterval|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Detected when a math:ConfidenceInterval names no math:hasIntervalBound or no math:confidenceLevel; supply both to avoid it."
+msgstr "Détecté lorsqu’un math:ConfidenceInterval ne nomme aucun math:hasIntervalBound ou aucun math:confidenceLevel ; fournir les deux pour l’éviter."
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteCredibleInterval|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Detected when a math:CredibleInterval names no math:hasPosterior or no math:credibleMass; supply both to avoid it."
+msgstr "Détecté lorsqu’un math:CredibleInterval ne nomme aucun math:hasPosterior ou aucune math:credibleMass ; fournir les deux pour l’éviter."
+
+msgctxt "https://blackcatinformatics.ca/math/ModelComparison|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the math:FittedModel objects it evaluates through math:diagnosticFor, the same anchoring edge a diagnostic uses."
+msgstr "Nommer les objets math:FittedModel qu’elle évalue via math:diagnosticFor, la même arête d’ancrage qu’emploie un diagnostic."
+
+msgctxt "https://blackcatinformatics.ca/math/InformationCriterion|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the math:FittedModel it scores through math:diagnosticFor; it is the per-model score a math:ModelComparison contrasts."
+msgstr "Nommer le math:FittedModel qu’il note via math:diagnosticFor ; c’est le score par modèle que met en contraste une math:ModelComparison."
+
+msgctxt "https://blackcatinformatics.ca/math/CrossValidationResult|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the math:FittedModel it evaluates through math:diagnosticFor; a math:ModelComparison may weigh it against an information criterion."
+msgstr "Nommer le math:FittedModel qu’il évalue via math:diagnosticFor ; une math:ModelComparison peut le mettre en balance avec un critère d’information."
+
+msgctxt "https://blackcatinformatics.ca/math/CalibrationDiagnostic|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "As a math:ModelDiagnostic, name the math:FittedModel whose probabilities it checks through math:diagnosticFor and its method through math:diagnosticMethod, a reliability curve or expected-calibration-error binning."
+msgstr "En tant que math:ModelDiagnostic, nommer le math:FittedModel dont il vérifie les probabilités via math:diagnosticFor et sa méthode via math:diagnosticMethod, une courbe de fiabilité ou un regroupement par erreur de calibration attendue."
+
+msgctxt "https://blackcatinformatics.ca/math/ExperimentalDesign|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type it as a math:MathematicalObject and pair it with the math:RandomizationScheme naming how units were assigned to conditions."
+msgstr "Le typer comme math:MathematicalObject et l’apparier au math:RandomizationScheme nommant comment les unités ont été affectées aux conditions."
+
+msgctxt "https://blackcatinformatics.ca/math/RandomizationScheme|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name it as the assignment mechanism a math:ExperimentalDesign uses."
+msgstr "Le nommer comme le mécanisme d’affectation qu’emploie un math:ExperimentalDesign."
+
+msgctxt "https://blackcatinformatics.ca/math/AnalysisPlan|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry its version through math:analysisPlanVersion and name it from the run through math:usedAnalysisPlan."
+msgstr "Porter sa version via math:analysisPlanVersion et le nommer depuis l’exécution via math:usedAnalysisPlan."
+
+msgctxt "https://blackcatinformatics.ca/math/analysisPlanVersion|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:AnalysisPlan with range either a version literal or a version object; it is an rdf:Property because its range spans both, like math:totalMass."
+msgstr "Le renseigner sur un math:AnalysisPlan avec pour portée soit un littéral de version, soit un objet de version ; c’est une rdf:Property parce que sa portée couvre les deux, comme math:totalMass."
+
+msgctxt "https://blackcatinformatics.ca/math/usedAnalysisPlan|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it on a math:InferenceRun or another analysis gmeow:Activity with range math:AnalysisPlan."
+msgstr "Le renseigner sur une math:InferenceRun ou une autre gmeow:Activity d’analyse avec pour portée math:AnalysisPlan."
+
+msgctxt "https://blackcatinformatics.ca/math/CalibrationSenseConflation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Asserted directly because both descend from math:MathematicalObject, so the DL gate forces a node typed both to OWL Nothing; math:CalibrationSenseConflationShape surfaces it as a finding."
+msgstr "Affirmé directement parce que les deux descendent de math:MathematicalObject, de sorte que la porte DL force un nœud typé comme les deux vers OWL Nothing ; math:CalibrationSenseConflationShape le fait apparaître comme un constat."
+
+msgctxt "https://blackcatinformatics.ca/math/TensorRankNonNegativeConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give math:tensorRank a nonnegative integer value; omit an unknown optional shape or extent."
+msgstr "Donner à math:tensorRank une valeur entière non négative ; omettre une forme ou une étendue facultative inconnue."
+
+msgctxt "https://blackcatinformatics.ca/math/TensorAxisIndexNonNegativeConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give math:axisIndex a nonnegative integer value; omit an unknown optional shape or extent."
+msgstr "Donner à math:axisIndex une valeur entière non négative ; omettre une forme ou une étendue facultative inconnue."
+
+msgctxt "https://blackcatinformatics.ca/math/TensorAxisExtentNonNegativeConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give math:axisExtent a nonnegative integer value; omit an unknown optional shape or extent."
+msgstr "Donner à math:axisExtent une valeur entière non négative ; omettre une forme ou une étendue facultative inconnue."
+
+msgctxt "https://blackcatinformatics.ca/math/TensorShapeCountConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare one tensorRank and one shapeAxis per axis; the positive-rank presence law covers empty aggregate groups."
+msgstr "Déclarer un tensorRank et un shapeAxis par axe ; la loi de présence pour rang positif couvre les groupes d’agrégation vides."
+
+msgctxt "https://blackcatinformatics.ca/math/TensorPositiveRankAxisConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare shapeAxis for positive rank; an explicit rank-zero TensorShape carries no axes."
+msgstr "Déclarer shapeAxis pour un rang positif ; une TensorShape explicite de rang zéro ne porte aucun axe."
+
+msgctxt "https://blackcatinformatics.ca/math/TensorAxisIndexRangeConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Require index less than the parent rank; the index profile supplies integer and nonnegative requirements."
+msgstr "Exiger un index inférieur au rang parent ; le profil d’index fournit les exigences d’entier et de non-négativité."
+
+msgctxt "https://blackcatinformatics.ca/math/TensorAxisIndexUniquenessConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind separate index values and compare them with termEqual under one shared shape guard."
+msgstr "Lier des valeurs d’index distinctes et les comparer avec termEqual sous une même garde de forme partagée."
+
+msgctxt "https://blackcatinformatics.ca/math/TensorAxisExtentChoiceConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Supply axisExtent, symbolicExtent, or neither; a symbolic declaration also satisfies its complete free-variable owner profile."
+msgstr "Fournir axisExtent, symbolicExtent ou aucun des deux ; une déclaration symbolique satisfait aussi son profil complet de propriétaire de variable libre."
