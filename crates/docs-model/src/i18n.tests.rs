@@ -143,6 +143,18 @@ fn translation_integrity_admits_preserved_code_and_notation_literals() {
         "lowered to a SELECT $this ?far … GROUP BY $this ?far HAVING(…)",
         "abaissée en un SELECT $this ?far … GROUP BY $this ?far HAVING(…)"
     ));
+    // A CURIE whose local name is an English word (`skos:broader`) is notation the
+    // translation keeps verbatim; repeating it must not read as copied prose.
+    assert!(translation_has_integrity(
+        "fr",
+        "A refinement of lang:formalLanguageKind (via skos:broader); skos:broader is transitive.",
+        "Un raffinement de lang:formalLanguageKind (via skos:broader) ; skos:broader est transitif."
+    ));
+    assert!(translation_has_integrity(
+        "zh",
+        "A refinement of lang:formalLanguageKind (via skos:broader); skos:broader is transitive.",
+        "lang:formalLanguageKind 的细化（通过 skos:broader）；skos:broader 具有传递性。"
+    ));
     for text in [
         "ex:record gmeow:evidenceCorpusStale false .",
         "ex:record gmeow:evidenceCorpusStale true .",
