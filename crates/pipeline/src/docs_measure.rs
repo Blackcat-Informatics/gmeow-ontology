@@ -29,7 +29,7 @@
 //! Obtaining a REAL without-docs `gmeow.gts` carrier (Design C) and the REAL
 //! per-format upstream artifacts (the compiled axioms, the JSON Schema /
 //! OpenAPI pair, the Pydantic model package, …) requires the full pipeline
-//! DAG's non-docs stages to have actually run.
+//! DAG's non-docs stages to have actually run, because
 //! `crate::stages::carrier::serialize_carrier_snapshot` fails closed on any
 //! missing upstream artifact rather than falling back to a stale disk read
 //! (the "stale-disk-fold" class every stage in this crate explicitly refuses

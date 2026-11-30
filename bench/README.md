@@ -206,10 +206,14 @@ argmin, which it cannot afford to do per build.
 So every dictionary row carries **`corpus_digest`**: the identity of the whole corpus
 resolution the grid was searched over, held-out members included — each resolved
 sample's own `blake3:` digest, in canonical digest order, hashed again. The build
-re-derives it from the same resolution path the trainer consumes. The table grades
-only when the two digests match:
+re-derives it from the same resolution path the trainer consumes. The declared-point
+check runs on every build whether or not the two digests match: a stale table still
+refuses a declared cell that is absent from the committed grid, more than 1% above
+its winner's two-part code, or not below the no-dictionary baseline. The digest
+comparison decides whether the evidence is current:
 
-* **Release build** (`--profile release`, `make release`, `make full-release`): a
+* **Release build** (`--profile release`, selected by `make release`,
+  `make full-release`, `make release-sign-gts` and `make release-publish`): a
   difference **hard-fails** with `pipeline.medium.corpus-drift`
   (`gmeow:MediumCorpusDrift`).
 * **Ordinary build**: the dictionary is trained at its declared point over the

@@ -138,6 +138,29 @@ catalog and authored inputs, and the selected model, language sites and book
 read-only. `make nextest-docs-fixtures` binds the same selector and runs the
 documentation goldens. The full test gate uses its combined selector.
 
+### The build profile
+
+`SYNC_PROFILE` selects the producer's build profile and passes it as
+`gmeow-dev sync --profile <ordinary|release>`. It defaults to `ordinary` and
+reaches nested `make` invocations as a command-line variable. The profile is chosen
+explicitly, never inferred from the scope, the mode or the environment, and it is
+folded into the cache key of every stage it affects.
+
+`make release` and `make full-release` select `SYNC_PROFILE=release`;
+`make release-sign-gts` compiles with `gmeow-dev compile-gts --profile release`; and
+`make release-publish` runs `make verify-release`, whose
+`verify-release-bundle --require-dictionary-evidence` refuses a bundle whose own
+records do not show current dictionary evidence.
+
+The profile changes one gate, the corpus-identity check on the committed dictionary
+sweep evidence in `bench/medium-baseline.json`. The declared-point check runs under
+both profiles: a declared cell absent from the committed grid, more than 1% above its
+winner, or not below the no-dictionary baseline fails every build. When the table's
+recorded corpus digest differs from the corpus the build resolved, an ordinary build
+trains at the declared point, warns, and records the stale evidence on the shipped
+realization; a release build refuses with `pipeline.medium.corpus-drift`. The cure in
+both cases is `make maint-medium-sweep`, never an edited digest.
+
 ### Values derived from the canonical profile
 
 Blank-node labels and canonical documents come from PurRDF's canonicalization

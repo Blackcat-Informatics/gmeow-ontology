@@ -821,10 +821,25 @@ pub fn verify_release_bundle(
                 &bundle_bytes,
                 requirement,
             ) {
+                // Only a corpus-drift verdict means the records show stale or absent
+                // evidence; a bundle that cannot be folded, or whose records are
+                // malformed, is reported as unreadable evidence rather than as staleness.
+                if error
+                    .downcast_ref::<gmeow_pipeline::error::MediumCorpusDrift>()
+                    .is_some()
+                {
+                    return fail(
+                        reporter,
+                        "gmeow-cli.verify-release.stale-evidence",
+                        format!(
+                            "✗ release bundle does not show current dictionary evidence: {error}"
+                        ),
+                    );
+                }
                 return fail(
                     reporter,
-                    "gmeow-cli.verify-release.stale-evidence",
-                    format!("✗ release bundle does not show current dictionary evidence: {error}"),
+                    "gmeow-cli.verify-release.unreadable-evidence",
+                    format!("✗ release bundle's dictionary evidence cannot be read: {error}"),
                 );
             }
             let key_line = report.kid.map(|k| format!(", key {k}")).unwrap_or_default();

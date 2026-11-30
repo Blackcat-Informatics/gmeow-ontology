@@ -578,3 +578,31 @@ fn an_exclusion_that_removes_nothing_from_the_resolved_corpus_hard_fails() {
         "{diag}"
     );
 }
+
+/// An exclusion is true only when the path it names contributes material the corpus
+/// walk admits: an empty file and a symlink are never admitted, so an exclusion naming
+/// either removes nothing and is refused like a mistyped path.
+#[test]
+fn an_exclusion_naming_an_empty_file_or_a_symlink_hard_fails() {
+    let harness = Harness::new();
+    let gts = harness.root.path().join("slices/core/gts");
+    std::fs::write(gts.join("empty.ttl"), b"").expect("write an empty authored file");
+    std::os::unix::fs::symlink(gts.join("module.ttl"), gts.join("linked.ttl"))
+        .expect("link to the authored module");
+    for excluded in ["slices/core/gts/empty.ttl", "slices/core/gts/linked.ttl"] {
+        let registry = registry_of(&format!(
+            "gmeow:corpusHollow a gmeow:DictionaryCorpus ;\n\
+             \x20   gmeow:corpusSelectsBlobRep \"cells-archive\" ;\n\
+             \x20   gmeow:corpusSelectsPathPrefix \"slices/core/\" ;\n\
+             \x20   gmeow:corpusExcludesPath \"{excluded}\" ."
+        ))
+        .expect("the declaration itself is well-formed");
+        let diag = assemble(&registry, &gm("corpusHollow"), &harness.sources())
+            .expect_err("an exclusion that removes no admitted material must be refused");
+        assert!(
+            diag.to_string().contains(excluded)
+                && diag.to_string().contains("nothing at that path"),
+            "{diag}"
+        );
+    }
+}

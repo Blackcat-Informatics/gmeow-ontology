@@ -177,7 +177,9 @@ pub enum Commands {
         public_key: Option<PathBuf>,
         /// Also require the bundle to carry dictionary evidence records (the strict form the
         /// pre-publish check uses). Without it only a positively stale record is refused, so
-        /// an authentic earlier release that predates the records still verifies.
+        /// this command verifies an authentic earlier release that predates the records.
+        /// The `gmeow medium` readers of realization records do not: they require the
+        /// evidence fields and refuse such a bundle.
         #[arg(long = "require-dictionary-evidence")]
         require_dictionary_evidence: bool,
     },
