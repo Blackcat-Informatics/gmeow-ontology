@@ -4323,3 +4323,163 @@ msgstr "所报告的中心语文本"
 msgctxt "https://blackcatinformatics.ca/lang/reportedSentenceIndex|rdfs:label"
 msgid "reported sentence index"
 msgstr "所报告的句子索引"
+
+msgctxt "https://blackcatinformatics.ca/lang/SignSystemKind|skos:definition"
+msgid "The kind of a sign system — natural, formal, notational, gestural, or tactile. Its instances are the named individuals lang:naturalLanguageKind, lang:formalLanguageKind, lang:notationalKind, lang:gesturalKind, and lang:tactileKind. A sign system points at one through lang:signSystemKind; the kind-individual pattern keeps the TBox small and the ABox expressive rather than minting an OWL class per language."
+msgstr "符号系统的类型——自然、形式、记号、手势或触觉。其实例是具名个体 lang:naturalLanguageKind、lang:formalLanguageKind、lang:notationalKind、lang:gesturalKind 和 lang:tactileKind。符号系统通过 lang:signSystemKind 指向其中之一；类型个体模式使 TBox 保持精简、ABox 保持富有表达力，而不必为每种语言创建一个 OWL 类。"
+
+msgctxt "https://blackcatinformatics.ca/lang/LanguageVariety|skos:definition"
+msgid "A variety of a sign system — Quebec French, Middle English, or RFC-2119 requirement prose. A subclass of lang:SignSystem related to its parent system through lang:varietyOf, time-scoped through the temporal slice where the variety is a stage. A variety is a system in its own right, not a qualifier; a BCP-47 tag such as fr-CA is a projection of a variety individual, never its definition."
+msgstr "符号系统的一种变体——例如魁北克法语、中古英语或 RFC-2119 需求文本。它是 lang:SignSystem 的子类，通过 lang:varietyOf 与其上位系统相关联，并在变体表示某一阶段时通过时间切片限定时间范围。变体本身就是一个系统，而不是限定语；诸如 fr-CA 的 BCP-47 标签是变体个体的投影，绝不是其定义。"
+
+msgctxt "https://blackcatinformatics.ca/lang/Script|skos:definition"
+msgid "A script: a character repertoire — Latin, Cyrillic, Han. Distinct from an orthography, which is the convention binding a sign system to a script (Serbian has one language and two orthographies). A script names its member characters through lang:hasGrapheme; a lang:Grapheme declares the script it belongs to through lang:inScript. Aligns to ISO 15924 as a generated identifier."
+msgstr "文字：一种字符库——例如拉丁文、西里尔文、汉字。它有别于正字法，后者是把符号系统与文字绑定起来的约定（塞尔维亚语只有一种语言却有两种正字法）。文字通过 lang:hasGrapheme 指明其成员字符；lang:Grapheme 通过 lang:inScript 声明其所属文字。与作为生成标识符的 ISO 15924 对齐。"
+
+msgctxt "https://blackcatinformatics.ca/lang/Orthography|skos:definition"
+msgid "An orthography: a convention binding a sign system to a script — the writing convention, as distinct from the script's bare character repertoire. Names the sign system it serves through lang:orthographyFor and the script it uses through lang:usesScript. Transliteration between orthographies is a rendering-layer map, not a form-identity change."
+msgstr "正字法：把符号系统与文字绑定起来的约定——即书写约定，有别于文字本身单纯的字符库。它通过 lang:orthographyFor 指明所服务的符号系统，通过 lang:usesScript 指明所使用的文字。正字法之间的转写是呈现层的映射，不改变形式的身份。"
+
+msgctxt "https://blackcatinformatics.ca/lang/Grammar|skos:definition"
+msgid "A grammar: a first-class object naming the sign system it licenses (through lang:grammarFor) and carrying its rules as lang:GrammarRule individuals. Declares its formalism through lang:grammarFormalism (context-free, PEG, regular, ABNF, EBNF). Formal grammars (Turtle's, GTS's) are held natively and projected to EBNF/ABNF — a grammar file is a rendering of the grammar object, not the grammar. A grammar licenses forms; it never owns their identity."
+msgstr "语法：一等对象，它指明自己所许可的符号系统（通过 lang:grammarFor），并以 lang:GrammarRule 个体的形式携带其规则。它通过 lang:grammarFormalism 声明其形式体系（上下文无关、PEG、正则、ABNF、EBNF）。形式语法（Turtle 与 GTS 的语法）以原生方式持有，并投影为 EBNF/ABNF——语法文件是语法对象的呈现，而不是语法本身。语法许可形式，但绝不拥有形式的身份。"
+
+msgctxt "https://blackcatinformatics.ca/lang/GrammarRule|skos:definition"
+msgid "A production rule of a grammar: names the grammar it belongs to through lang:grammarRuleOf. A form may declare the rule that licenses it through lang:licensedBy, but form identity never depends on the grammar — grammars change, forms persist, and the licensing link is versioned like any evolving claim."
+msgstr "语法的产生式规则：通过 lang:grammarRuleOf 指明其所属的语法。形式可以通过 lang:licensedBy 声明许可它的规则，但形式的身份绝不依赖于语法——语法会变，形式长存，而许可关系与任何演化中的断言一样被版本化。"
+
+msgctxt "https://blackcatinformatics.ca/lang/GrammarFormalism|skos:definition"
+msgid "The formalism a grammar is expressed in. Its instances are the named individuals lang:cfgFormalism, lang:pegFormalism, lang:regularFormalism, lang:abnfFormalism, lang:ebnfFormalism, lang:gbnfFormalism, and lang:larkFormalism. A lang:Grammar points at one through lang:grammarFormalism."
+msgstr "表达语法所用的形式体系。其实例是具名个体 lang:cfgFormalism、lang:pegFormalism、lang:regularFormalism、lang:abnfFormalism、lang:ebnfFormalism、lang:gbnfFormalism 和 lang:larkFormalism。lang:Grammar 通过 lang:grammarFormalism 指向其中之一。"
+
+msgctxt "https://blackcatinformatics.ca/lang/Modality|skos:definition"
+msgid "The channel a sign system operates in — written, spoken, signed, or tactile. Its instances are the named individuals lang:writtenModality, lang:spokenModality, lang:signedModality, and lang:tactileModality. A sign system points at one through lang:modality, so signed languages and Braille are first-class rather than special cases of writing."
+msgstr "符号系统所运作的通道——书面、口语、手语或触觉。其实例是具名个体 lang:writtenModality、lang:spokenModality、lang:signedModality 和 lang:tactileModality。符号系统通过 lang:modality 指向其中之一，因此手语和盲文是一等对象，而不是书写的特例。"
+
+msgctxt "https://blackcatinformatics.ca/lang/naturalLanguageKind|skos:definition"
+msgid "The kind of sign system that is a natural human language — English, French, Japanese."
+msgstr "属于自然人类语言的符号系统类型——例如英语、法语、日语。"
+
+msgctxt "https://blackcatinformatics.ca/lang/formalLanguageKind|skos:definition"
+msgid "The kind of sign system that is a formal language with an explicit grammar — Turtle, the GTS grammar, a programming language."
+msgstr "属于具有显式语法的形式语言的符号系统类型——例如 Turtle、GTS 语法、编程语言。"
+
+msgctxt "https://blackcatinformatics.ca/lang/programmingLanguageKind|skos:definition"
+msgid "The kind of sign system that is a programming language — a formal language whose grammar expresses executable computation, such as Python, Rust, or SQL-as-implemented. A refinement of lang:formalLanguageKind (through skos:broader), so the programming-language ⊑ formal-language distinction survives as a kind-individual relation rather than an OWL subclass ladder: a sign system points at this kind through lang:signSystemKind, and its formal-language membership is recovered by the broader edge."
+msgstr "属于编程语言的符号系统类型——编程语言是其语法表达可执行计算的形式语言，例如 Python、Rust 或按实现而言的 SQL。它是 lang:formalLanguageKind 的细化（通过 skos:broader），因此“编程语言 ⊑ 形式语言”的区分以类型个体之间的关系保留下来，而不是 OWL 子类阶梯：符号系统通过 lang:signSystemKind 指向该类型，其形式语言成员资格则由 broader 边恢复。"
+
+msgctxt "https://blackcatinformatics.ca/lang/notationalKind|skos:definition"
+msgid "The kind of sign system that is a notation — IPA, mathematical notation, a controlled symbolic vocabulary."
+msgstr "属于记号系统的符号系统类型——例如 IPA、数学记号、受控符号词汇。"
+
+msgctxt "https://blackcatinformatics.ca/lang/gesturalKind|skos:definition"
+msgid "The kind of sign system that is gestural — a signed language such as ASL."
+msgstr "属于手势的符号系统类型——例如 ASL 这样的手语。"
+
+msgctxt "https://blackcatinformatics.ca/lang/tactileKind|skos:definition"
+msgid "The kind of sign system that is tactile — Braille."
+msgstr "属于触觉的符号系统类型——例如盲文。"
+
+msgctxt "https://blackcatinformatics.ca/lang/writtenModality|skos:definition"
+msgid "The written modality — a sign system realized as text in a script."
+msgstr "书面模态——以某种文字的文本形式实现的符号系统。"
+
+msgctxt "https://blackcatinformatics.ca/lang/spokenModality|skos:definition"
+msgid "The spoken modality — a sign system realized as speech."
+msgstr "口语模态——以言语形式实现的符号系统。"
+
+msgctxt "https://blackcatinformatics.ca/lang/signedModality|skos:definition"
+msgid "The signed modality — a sign system realized in gesture and space, as in a signed language."
+msgstr "手语模态——通过手势和空间实现的符号系统，如手语中那样。"
+
+msgctxt "https://blackcatinformatics.ca/lang/tactileModality|skos:definition"
+msgid "The tactile modality — a sign system realized by touch, as in Braille."
+msgstr "触觉模态——通过触摸实现的符号系统，如盲文。"
+
+msgctxt "https://blackcatinformatics.ca/lang/cfgFormalism|skos:definition"
+msgid "The context-free grammar formalism."
+msgstr "上下文无关语法形式体系。"
+
+msgctxt "https://blackcatinformatics.ca/lang/pegFormalism|skos:definition"
+msgid "The parsing-expression-grammar formalism."
+msgstr "解析表达式语法形式体系。"
+
+msgctxt "https://blackcatinformatics.ca/lang/regularFormalism|skos:definition"
+msgid "The regular-grammar formalism."
+msgstr "正则语法形式体系。"
+
+msgctxt "https://blackcatinformatics.ca/lang/abnfFormalism|skos:definition"
+msgid "The RFC 5234 ABNF grammar-interchange formalism."
+msgstr "RFC 5234 ABNF 语法交换形式体系。"
+
+msgctxt "https://blackcatinformatics.ca/lang/ebnfFormalism|skos:definition"
+msgid "The ISO/IEC 14977 EBNF grammar-interchange formalism."
+msgstr "ISO/IEC 14977 EBNF 语法交换形式体系。"
+
+msgctxt "https://blackcatinformatics.ca/lang/gbnfFormalism|skos:definition"
+msgid "The llama.cpp GBNF constrained-decoding grammar formalism — a pure surface rendering of the shared grammar tree that a local model consumes to constrain generation. It has no set-difference operator and rejects left recursion."
+msgstr "llama.cpp 的 GBNF 约束解码语法形式体系——共享语法树的纯表层呈现，本地模型借此约束生成。它没有集合差运算符，并且拒绝左递归。"
+
+msgctxt "https://blackcatinformatics.ca/lang/larkFormalism|skos:definition"
+msgid "The Lark (Earley/LALR parser) grammar formalism — a pure surface rendering of the shared grammar tree. Its parser core handles left recursion and it expresses character classes as regex terminals, so its unrepresentable-construct set is narrower than GBNF's."
+msgstr "Lark（Earley/LALR 解析器）语法形式体系——共享语法树的纯表层呈现。其解析器核心处理左递归，并以正则表达式终结符表达字符类，因此其不可表示构造的集合比 GBNF 的更窄。"
+
+msgctxt "https://blackcatinformatics.ca/lang/turtleGrammar|skos:definition"
+msgid "The grammar of the W3C Turtle serialization, licensing the lang:turtle sign system the native codec interprets. Its EBNF rendering is grammars/turtle.ebnf; the file is a rendering of this grammar object, never its identity."
+msgstr "W3C Turtle 序列化的语法，许可原生编解码器所解释的 lang:turtle 符号系统。其 EBNF 呈现为 grammars/turtle.ebnf；该文件是此语法对象的呈现，绝不是其身份。"
+
+msgctxt "https://blackcatinformatics.ca/lang/gtsGrammar|skos:definition"
+msgid "The grammar of the GTS textual serialization, licensing the lang:gts sign system the native codec interprets. Its EBNF rendering is grammars/gts.ebnf; the file is a rendering of this grammar object, never its identity."
+msgstr "GTS 文本序列化的语法，许可原生编解码器所解释的 lang:gts 符号系统。其 EBNF 呈现为 grammars/gts.ebnf；该文件是此语法对象的呈现，绝不是其身份。"
+
+msgctxt "https://blackcatinformatics.ca/lang/english|skos:definition"
+msgid "The English natural language as a first-class sign system: a lang:SignSystem of lang:naturalLanguageKind in the written modality. Its ISO 639-1 primary subtag en is carried machine-readably as a skos:notation so a lang:LanguageVariety derives its BCP-47 tag over the model; its ISO 639-3 code eng, Glottolog languoid, and Wikidata QID are generated identifiers recorded as alignments, never its definition."
+msgstr "英语这一自然语言作为一等符号系统：一个属于 lang:naturalLanguageKind 类型、处于书面模态的 lang:SignSystem。其 ISO 639-1 主子标签 en 以机器可读的方式作为 skos:notation 携带，使 lang:LanguageVariety 能在模型之上推导出其 BCP-47 标签；其 ISO 639-3 代码 eng、Glottolog 语言单位和 Wikidata QID 是生成的标识符，作为对齐记录，绝不是其定义。"
+
+msgctxt "https://blackcatinformatics.ca/lang/french|skos:definition"
+msgid "The French natural language as a first-class sign system: a lang:SignSystem of lang:naturalLanguageKind in the written modality. Its ISO 639-1 primary subtag fr is carried machine-readably as a skos:notation so a lang:LanguageVariety derives its BCP-47 tag over the model; its ISO 639-3 code fra, Glottolog languoid, and Wikidata QID are generated identifiers recorded as alignments, never its definition."
+msgstr "法语这一自然语言作为一等符号系统：一个属于 lang:naturalLanguageKind 类型、处于书面模态的 lang:SignSystem。其 ISO 639-1 主子标签 fr 以机器可读的方式作为 skos:notation 携带，使 lang:LanguageVariety 能在模型之上推导出其 BCP-47 标签；其 ISO 639-3 代码 fra、Glottolog 语言单位和 Wikidata QID 是生成的标识符，作为对齐记录，绝不是其定义。"
+
+msgctxt "https://blackcatinformatics.ca/lang/mandarin|skos:definition"
+msgid "The Mandarin Chinese natural language as a first-class sign system: a lang:SignSystem of lang:naturalLanguageKind in the written modality. Its ISO 639-1 primary subtag zh is carried machine-readably as a skos:notation so a lang:LanguageVariety derives its BCP-47 tag over the model; its ISO 639-3 code cmn, Glottolog languoid, and Wikidata QID are generated identifiers recorded as alignments, never its definition."
+msgstr "汉语普通话这一自然语言作为一等符号系统：一个属于 lang:naturalLanguageKind 类型、处于书面模态的 lang:SignSystem。其 ISO 639-1 主子标签 zh 以机器可读的方式作为 skos:notation 携带，使 lang:LanguageVariety 能在模型之上推导出其 BCP-47 标签；其 ISO 639-3 代码 cmn、Glottolog 语言单位和 Wikidata QID 是生成的标识符，作为对齐记录，绝不是其定义。"
+
+msgctxt "https://blackcatinformatics.ca/lang/turtle|skos:definition"
+msgid "The W3C Turtle serialization as a first-class sign system: a lang:SignSystem of lang:formalLanguageKind in the written modality, licensed by a lang:Grammar. One of GMEOW's own serialization sign systems."
+msgstr "W3C Turtle 序列化作为一等符号系统：一个属于 lang:formalLanguageKind 类型、处于书面模态、由 lang:Grammar 许可的 lang:SignSystem。它是 GMEOW 自有的序列化符号系统之一。"
+
+msgctxt "https://blackcatinformatics.ca/lang/gts|skos:definition"
+msgid "The GTS textual serialization as a first-class sign system: a lang:SignSystem of lang:formalLanguageKind in the written modality, licensed by a lang:Grammar. One of GMEOW's own serialization sign systems, the surface the native GTS codec interprets."
+msgstr "GTS 文本序列化作为一等符号系统：一个属于 lang:formalLanguageKind 类型、处于书面模态、由 lang:Grammar 许可的 lang:SignSystem。它是 GMEOW 自有的序列化符号系统之一，即原生 GTS 编解码器所解释的表层。"
+
+msgctxt "https://blackcatinformatics.ca/lang/nquads|skos:definition"
+msgid "The RDF canonical N-Quads serialization as a first-class sign system: a lang:SignSystem of lang:formalLanguageKind in the written modality. One of GMEOW's own serialization sign systems — an encoding of the narrow-waist normal form (the RDFC-1.0-canonically-labeled, content-sorted quad sequence), so an N-Quads document of the bundle is a rendering of the same canonical object that lang:gts encodes, never a second canonical object."
+msgstr "RDF 规范 N-Quads 序列化作为一等符号系统：一个属于 lang:formalLanguageKind 类型、处于书面模态的 lang:SignSystem。它是 GMEOW 自有的序列化符号系统之一——是窄腰范式（经 RDFC-1.0 规范标注、按内容排序的四元组序列）的一种编码，因此该包的 N-Quads 文档是与 lang:gts 所编码的同一规范对象的呈现，绝不是第二个规范对象。"
+
+msgctxt "https://blackcatinformatics.ca/lang/pydantic|skos:definition"
+msgid "The Pydantic v2 Python model package (gmeow_models) as a first-class sign system: a lang:SignSystem of lang:formalLanguageKind in the written modality. A functional-documentation rendering of the GMEOW ontology co-derived from the SHACL shape compilation (the same compiled shape surface the JSON Schema sign system encodes), so reading the models is reading the ontology and validating data with them is using it. A closed-record VALIDATION rendering (lang:renderingPreservation logic:ValidationOnly): it validates instance shape, it does not entail."
+msgstr "Pydantic v2 Python 模型包（gmeow_models）作为一等符号系统：一个属于 lang:formalLanguageKind 类型、处于书面模态的 lang:SignSystem。它是 GMEOW 本体的功能性文档呈现，与 SHACL 形状编译共同派生（JSON Schema 符号系统所编码的正是同一编译后的形状表层），因此阅读这些模型就是阅读本体，用它们校验数据就是使用本体。它是封闭记录的校验呈现（lang:renderingPreservation logic:ValidationOnly）：只校验实例的形状，不做蕴涵。"
+
+msgctxt "https://blackcatinformatics.ca/lang/latinScript|skos:definition"
+msgid "The Latin script as a first-class character repertoire: a lang:Script. Its ISO 15924 code Latn (carried machine-readably as a skos:notation) and Wikidata QID are alignments, never its identity."
+msgstr "拉丁文字作为一等字符库：一个 lang:Script。其 ISO 15924 代码 Latn（以机器可读的方式作为 skos:notation 携带）和 Wikidata QID 是对齐记录，绝不是其身份。"
+
+msgctxt "https://blackcatinformatics.ca/lang/hanScript|skos:definition"
+msgid "The Han (CJK) script as a first-class character repertoire: a lang:Script. Its ISO 15924 code Hani (carried machine-readably as a skos:notation) and Wikidata QID are alignments, never its identity."
+msgstr "汉字（CJK）文字作为一等字符库：一个 lang:Script。其 ISO 15924 代码 Hani（以机器可读的方式作为 skos:notation 携带）和 Wikidata QID 是对齐记录，绝不是其身份。"
+
+msgctxt "https://blackcatinformatics.ca/lang/englishOrthography|skos:definition"
+msgid "The default writing convention binding the English sign system (lang:english) to the Latin script: a lang:Orthography that serves that sign system through lang:orthographyFor and uses lang:latinScript through lang:usesScript. The default-orthography script the BCP-47 derivation suppresses for Latin-script varieties of English."
+msgstr "把英语符号系统（lang:english）与拉丁文字绑定起来的默认书写约定：一个 lang:Orthography，通过 lang:orthographyFor 服务于该符号系统，并通过 lang:usesScript 使用 lang:latinScript。这是 BCP-47 推导对拉丁文字的英语变体所省略的默认正字法文字。"
+
+msgctxt "https://blackcatinformatics.ca/lang/frenchOrthography|skos:definition"
+msgid "The default writing convention binding the French sign system (lang:french) to the Latin script: a lang:Orthography that serves that sign system through lang:orthographyFor and uses lang:latinScript through lang:usesScript. The default-orthography script the BCP-47 derivation suppresses for Latin-script varieties of French."
+msgstr "把法语符号系统（lang:french）与拉丁文字绑定起来的默认书写约定：一个 lang:Orthography，通过 lang:orthographyFor 服务于该符号系统，并通过 lang:usesScript 使用 lang:latinScript。这是 BCP-47 推导对拉丁文字的法语变体所省略的默认正字法文字。"
+
+msgctxt "https://blackcatinformatics.ca/lang/mandarinOrthography|skos:definition"
+msgid "The default writing convention binding the Mandarin Chinese sign system (lang:mandarin) to the Han script: a lang:Orthography that serves that sign system through lang:orthographyFor and uses lang:hanScript through lang:usesScript. The default-orthography script the BCP-47 derivation suppresses for Han-script varieties of Mandarin."
+msgstr "把汉语普通话符号系统（lang:mandarin）与汉字绑定起来的默认书写约定：一个 lang:Orthography，通过 lang:orthographyFor 服务于该符号系统，并通过 lang:usesScript 使用 lang:hanScript。这是 BCP-47 推导对汉字书写的普通话变体所省略的默认正字法文字。"
+
+msgctxt "https://blackcatinformatics.ca/lang/gmeowEnglish|skos:definition"
+msgid "The internal GMEOW English carrier: the controlled variety of English under which every @x-gmeow-english source prose literal is authored — a lang:LanguageVariety of lang:english, a language individual rather than a bare tag. Its internal language tag x-gmeow-english is carried machine-readably through lang:carrierTag; its script is bound through lang:gmeowEnglishOrthography. Resolving the carrier tag to its lang:Script is a data lookup over this model, never a hard-coded mapping."
+msgstr "GMEOW 内部英语载体：一种受控的英语变体，每个 @x-gmeow-english 源文本字面量都在其下撰写——它是 lang:english 的一个 lang:LanguageVariety，是语言个体而不是单纯的标签。其内部语言标签 x-gmeow-english 通过 lang:carrierTag 以机器可读的方式携带；其文字通过 lang:gmeowEnglishOrthography 绑定。将载体标签解析为其 lang:Script 是对该模型的数据查询，绝不是硬编码的映射。"

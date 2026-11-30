@@ -4323,3 +4323,163 @@ msgstr "libellé de tête rapporté"
 msgctxt "https://blackcatinformatics.ca/lang/reportedSentenceIndex|rdfs:label"
 msgid "reported sentence index"
 msgstr "indice de phrase rapporté"
+
+msgctxt "https://blackcatinformatics.ca/lang/SignSystemKind|skos:definition"
+msgid "The kind of a sign system — natural, formal, notational, gestural, or tactile. Its instances are the named individuals lang:naturalLanguageKind, lang:formalLanguageKind, lang:notationalKind, lang:gesturalKind, and lang:tactileKind. A sign system points at one through lang:signSystemKind; the kind-individual pattern keeps the TBox small and the ABox expressive rather than minting an OWL class per language."
+msgstr "Le type d’un système de signes — naturel, formel, notationnel, gestuel ou tactile. Ses instances sont les individus nommés lang:naturalLanguageKind, lang:formalLanguageKind, lang:notationalKind, lang:gesturalKind et lang:tactileKind. Un système de signes en désigne un par lang:signSystemKind ; le motif de l’individu-type garde la TBox compacte et l’ABox expressive, plutôt que de créer une classe OWL par langue."
+
+msgctxt "https://blackcatinformatics.ca/lang/LanguageVariety|skos:definition"
+msgid "A variety of a sign system — Quebec French, Middle English, or RFC-2119 requirement prose. A subclass of lang:SignSystem related to its parent system through lang:varietyOf, time-scoped through the temporal slice where the variety is a stage. A variety is a system in its own right, not a qualifier; a BCP-47 tag such as fr-CA is a projection of a variety individual, never its definition."
+msgstr "Une variété d’un système de signes — le français québécois, le moyen anglais ou la prose d’exigences de la RFC 2119. Sous-classe de lang:SignSystem, reliée à son système parent par lang:varietyOf et délimitée dans le temps par la tranche temporelle lorsque la variété est un état. Une variété est un système à part entière, non un qualificatif ; une étiquette BCP-47 telle que fr-CA est une projection d’un individu variété, jamais sa définition."
+
+msgctxt "https://blackcatinformatics.ca/lang/Script|skos:definition"
+msgid "A script: a character repertoire — Latin, Cyrillic, Han. Distinct from an orthography, which is the convention binding a sign system to a script (Serbian has one language and two orthographies). A script names its member characters through lang:hasGrapheme; a lang:Grapheme declares the script it belongs to through lang:inScript. Aligns to ISO 15924 as a generated identifier."
+msgstr "Une écriture : un répertoire de caractères — latin, cyrillique, han. À distinguer d’une orthographe, qui est la convention liant un système de signes à une écriture (le serbe a une langue et deux orthographes). Une écriture nomme ses caractères membres par lang:hasGrapheme ; un lang:Grapheme déclare l’écriture à laquelle il appartient par lang:inScript. S’aligne sur l’ISO 15924 comme identifiant généré."
+
+msgctxt "https://blackcatinformatics.ca/lang/Orthography|skos:definition"
+msgid "An orthography: a convention binding a sign system to a script — the writing convention, as distinct from the script's bare character repertoire. Names the sign system it serves through lang:orthographyFor and the script it uses through lang:usesScript. Transliteration between orthographies is a rendering-layer map, not a form-identity change."
+msgstr "Une orthographe : une convention liant un système de signes à une écriture — la convention d’écriture, par opposition au simple répertoire de caractères de l’écriture. Nomme le système de signes qu’elle sert par lang:orthographyFor et l’écriture qu’elle emploie par lang:usesScript. La translittération entre orthographes est une correspondance de la couche de rendu, non un changement d’identité de forme."
+
+msgctxt "https://blackcatinformatics.ca/lang/Grammar|skos:definition"
+msgid "A grammar: a first-class object naming the sign system it licenses (through lang:grammarFor) and carrying its rules as lang:GrammarRule individuals. Declares its formalism through lang:grammarFormalism (context-free, PEG, regular, ABNF, EBNF). Formal grammars (Turtle's, GTS's) are held natively and projected to EBNF/ABNF — a grammar file is a rendering of the grammar object, not the grammar. A grammar licenses forms; it never owns their identity."
+msgstr "Une grammaire : un objet de première classe qui nomme le système de signes qu’elle autorise (par lang:grammarFor) et porte ses règles sous forme d’individus lang:GrammarRule. Déclare son formalisme par lang:grammarFormalism (hors contexte, PEG, régulier, ABNF, EBNF). Les grammaires formelles (celles de Turtle et de GTS) sont tenues nativement et projetées en EBNF/ABNF — un fichier de grammaire est un rendu de l’objet grammaire, non la grammaire. Une grammaire autorise des formes ; elle ne détient jamais leur identité."
+
+msgctxt "https://blackcatinformatics.ca/lang/GrammarRule|skos:definition"
+msgid "A production rule of a grammar: names the grammar it belongs to through lang:grammarRuleOf. A form may declare the rule that licenses it through lang:licensedBy, but form identity never depends on the grammar — grammars change, forms persist, and the licensing link is versioned like any evolving claim."
+msgstr "Une règle de production d’une grammaire : nomme la grammaire à laquelle elle appartient par lang:grammarRuleOf. Une forme peut déclarer la règle qui l’autorise par lang:licensedBy, mais l’identité d’une forme ne dépend jamais de la grammaire — les grammaires changent, les formes persistent, et le lien d’autorisation est versionné comme toute assertion évolutive."
+
+msgctxt "https://blackcatinformatics.ca/lang/GrammarFormalism|skos:definition"
+msgid "The formalism a grammar is expressed in. Its instances are the named individuals lang:cfgFormalism, lang:pegFormalism, lang:regularFormalism, lang:abnfFormalism, lang:ebnfFormalism, lang:gbnfFormalism, and lang:larkFormalism. A lang:Grammar points at one through lang:grammarFormalism."
+msgstr "Le formalisme dans lequel une grammaire est exprimée. Ses instances sont les individus nommés lang:cfgFormalism, lang:pegFormalism, lang:regularFormalism, lang:abnfFormalism, lang:ebnfFormalism, lang:gbnfFormalism et lang:larkFormalism. Une lang:Grammar en désigne un par lang:grammarFormalism."
+
+msgctxt "https://blackcatinformatics.ca/lang/Modality|skos:definition"
+msgid "The channel a sign system operates in — written, spoken, signed, or tactile. Its instances are the named individuals lang:writtenModality, lang:spokenModality, lang:signedModality, and lang:tactileModality. A sign system points at one through lang:modality, so signed languages and Braille are first-class rather than special cases of writing."
+msgstr "Le canal dans lequel opère un système de signes — écrit, oral, signé ou tactile. Ses instances sont les individus nommés lang:writtenModality, lang:spokenModality, lang:signedModality et lang:tactileModality. Un système de signes en désigne un par lang:modality, de sorte que les langues des signes et le braille sont des objets de première classe plutôt que des cas particuliers de l’écriture."
+
+msgctxt "https://blackcatinformatics.ca/lang/naturalLanguageKind|skos:definition"
+msgid "The kind of sign system that is a natural human language — English, French, Japanese."
+msgstr "Le type de système de signes qui est une langue humaine naturelle — l’anglais, le français, le japonais."
+
+msgctxt "https://blackcatinformatics.ca/lang/formalLanguageKind|skos:definition"
+msgid "The kind of sign system that is a formal language with an explicit grammar — Turtle, the GTS grammar, a programming language."
+msgstr "Le type de système de signes qui est un langage formel à grammaire explicite — Turtle, la grammaire GTS, un langage de programmation."
+
+msgctxt "https://blackcatinformatics.ca/lang/programmingLanguageKind|skos:definition"
+msgid "The kind of sign system that is a programming language — a formal language whose grammar expresses executable computation, such as Python, Rust, or SQL-as-implemented. A refinement of lang:formalLanguageKind (through skos:broader), so the programming-language ⊑ formal-language distinction survives as a kind-individual relation rather than an OWL subclass ladder: a sign system points at this kind through lang:signSystemKind, and its formal-language membership is recovered by the broader edge."
+msgstr "Le type de système de signes qui est un langage de programmation — un langage formel dont la grammaire exprime un calcul exécutable, tel que Python, Rust ou SQL tel qu’implémenté. Un raffinement de lang:formalLanguageKind (par skos:broader), de sorte que la distinction langage de programmation ⊑ langage formel subsiste comme relation entre individus-types plutôt que comme échelle de sous-classes OWL : un système de signes désigne ce type par lang:signSystemKind, et son appartenance aux langages formels se déduit de l’arc broader."
+
+msgctxt "https://blackcatinformatics.ca/lang/notationalKind|skos:definition"
+msgid "The kind of sign system that is a notation — IPA, mathematical notation, a controlled symbolic vocabulary."
+msgstr "Le type de système de signes qui est une notation — l’API, la notation mathématique, un vocabulaire symbolique contrôlé."
+
+msgctxt "https://blackcatinformatics.ca/lang/gesturalKind|skos:definition"
+msgid "The kind of sign system that is gestural — a signed language such as ASL."
+msgstr "Le type de système de signes qui est gestuel — une langue des signes telle que l’ASL."
+
+msgctxt "https://blackcatinformatics.ca/lang/tactileKind|skos:definition"
+msgid "The kind of sign system that is tactile — Braille."
+msgstr "Le type de système de signes qui est tactile — le braille."
+
+msgctxt "https://blackcatinformatics.ca/lang/writtenModality|skos:definition"
+msgid "The written modality — a sign system realized as text in a script."
+msgstr "La modalité écrite — un système de signes réalisé sous forme de texte dans une écriture."
+
+msgctxt "https://blackcatinformatics.ca/lang/spokenModality|skos:definition"
+msgid "The spoken modality — a sign system realized as speech."
+msgstr "La modalité orale — un système de signes réalisé sous forme de parole."
+
+msgctxt "https://blackcatinformatics.ca/lang/signedModality|skos:definition"
+msgid "The signed modality — a sign system realized in gesture and space, as in a signed language."
+msgstr "La modalité signée — un système de signes réalisé par le geste et l’espace, comme dans une langue des signes."
+
+msgctxt "https://blackcatinformatics.ca/lang/tactileModality|skos:definition"
+msgid "The tactile modality — a sign system realized by touch, as in Braille."
+msgstr "La modalité tactile — un système de signes réalisé par le toucher, comme le braille."
+
+msgctxt "https://blackcatinformatics.ca/lang/cfgFormalism|skos:definition"
+msgid "The context-free grammar formalism."
+msgstr "Le formalisme de la grammaire hors contexte."
+
+msgctxt "https://blackcatinformatics.ca/lang/pegFormalism|skos:definition"
+msgid "The parsing-expression-grammar formalism."
+msgstr "Le formalisme de la grammaire d’expressions d’analyse (PEG)."
+
+msgctxt "https://blackcatinformatics.ca/lang/regularFormalism|skos:definition"
+msgid "The regular-grammar formalism."
+msgstr "Le formalisme de la grammaire régulière."
+
+msgctxt "https://blackcatinformatics.ca/lang/abnfFormalism|skos:definition"
+msgid "The RFC 5234 ABNF grammar-interchange formalism."
+msgstr "Le formalisme d’échange de grammaires ABNF de la RFC 5234."
+
+msgctxt "https://blackcatinformatics.ca/lang/ebnfFormalism|skos:definition"
+msgid "The ISO/IEC 14977 EBNF grammar-interchange formalism."
+msgstr "Le formalisme d’échange de grammaires EBNF de l’ISO/IEC 14977."
+
+msgctxt "https://blackcatinformatics.ca/lang/gbnfFormalism|skos:definition"
+msgid "The llama.cpp GBNF constrained-decoding grammar formalism — a pure surface rendering of the shared grammar tree that a local model consumes to constrain generation. It has no set-difference operator and rejects left recursion."
+msgstr "Le formalisme de grammaire GBNF de llama.cpp pour le décodage contraint — un pur rendu de surface de l’arbre de grammaire partagé, qu’un modèle local consomme pour contraindre la génération. Il n’a pas d’opérateur de différence ensembliste et rejette la récursivité à gauche."
+
+msgctxt "https://blackcatinformatics.ca/lang/larkFormalism|skos:definition"
+msgid "The Lark (Earley/LALR parser) grammar formalism — a pure surface rendering of the shared grammar tree. Its parser core handles left recursion and it expresses character classes as regex terminals, so its unrepresentable-construct set is narrower than GBNF's."
+msgstr "Le formalisme de grammaire Lark (analyseur Earley/LALR) — un pur rendu de surface de l’arbre de grammaire partagé. Son cœur d’analyse gère la récursivité à gauche et il exprime les classes de caractères comme terminaux d’expressions régulières ; son ensemble de constructions non représentables est donc plus étroit que celui de GBNF."
+
+msgctxt "https://blackcatinformatics.ca/lang/turtleGrammar|skos:definition"
+msgid "The grammar of the W3C Turtle serialization, licensing the lang:turtle sign system the native codec interprets. Its EBNF rendering is grammars/turtle.ebnf; the file is a rendering of this grammar object, never its identity."
+msgstr "La grammaire de la sérialisation Turtle du W3C, qui autorise le système de signes lang:turtle interprété par le codec natif. Son rendu EBNF est grammars/turtle.ebnf ; ce fichier est un rendu de cet objet grammaire, jamais son identité."
+
+msgctxt "https://blackcatinformatics.ca/lang/gtsGrammar|skos:definition"
+msgid "The grammar of the GTS textual serialization, licensing the lang:gts sign system the native codec interprets. Its EBNF rendering is grammars/gts.ebnf; the file is a rendering of this grammar object, never its identity."
+msgstr "La grammaire de la sérialisation textuelle GTS, qui autorise le système de signes lang:gts interprété par le codec natif. Son rendu EBNF est grammars/gts.ebnf ; ce fichier est un rendu de cet objet grammaire, jamais son identité."
+
+msgctxt "https://blackcatinformatics.ca/lang/english|skos:definition"
+msgid "The English natural language as a first-class sign system: a lang:SignSystem of lang:naturalLanguageKind in the written modality. Its ISO 639-1 primary subtag en is carried machine-readably as a skos:notation so a lang:LanguageVariety derives its BCP-47 tag over the model; its ISO 639-3 code eng, Glottolog languoid, and Wikidata QID are generated identifiers recorded as alignments, never its definition."
+msgstr "La langue naturelle anglaise comme système de signes de première classe : un lang:SignSystem de type lang:naturalLanguageKind, dans la modalité écrite. Sa sous-étiquette primaire ISO 639-1 en est portée de façon lisible par machine comme skos:notation, afin qu’une lang:LanguageVariety en dérive son étiquette BCP-47 sur le modèle ; son code ISO 639-3 eng, son languoïde Glottolog et son QID Wikidata sont des identifiants générés, consignés comme alignements, jamais comme sa définition."
+
+msgctxt "https://blackcatinformatics.ca/lang/french|skos:definition"
+msgid "The French natural language as a first-class sign system: a lang:SignSystem of lang:naturalLanguageKind in the written modality. Its ISO 639-1 primary subtag fr is carried machine-readably as a skos:notation so a lang:LanguageVariety derives its BCP-47 tag over the model; its ISO 639-3 code fra, Glottolog languoid, and Wikidata QID are generated identifiers recorded as alignments, never its definition."
+msgstr "La langue naturelle française comme système de signes de première classe : un lang:SignSystem de type lang:naturalLanguageKind, dans la modalité écrite. Sa sous-étiquette primaire ISO 639-1 fr est portée de façon lisible par machine comme skos:notation, afin qu’une lang:LanguageVariety en dérive son étiquette BCP-47 sur le modèle ; son code ISO 639-3 fra, son languoïde Glottolog et son QID Wikidata sont des identifiants générés, consignés comme alignements, jamais comme sa définition."
+
+msgctxt "https://blackcatinformatics.ca/lang/mandarin|skos:definition"
+msgid "The Mandarin Chinese natural language as a first-class sign system: a lang:SignSystem of lang:naturalLanguageKind in the written modality. Its ISO 639-1 primary subtag zh is carried machine-readably as a skos:notation so a lang:LanguageVariety derives its BCP-47 tag over the model; its ISO 639-3 code cmn, Glottolog languoid, and Wikidata QID are generated identifiers recorded as alignments, never its definition."
+msgstr "La langue naturelle chinoise mandarine comme système de signes de première classe : un lang:SignSystem de type lang:naturalLanguageKind, dans la modalité écrite. Sa sous-étiquette primaire ISO 639-1 zh est portée de façon lisible par machine comme skos:notation, afin qu’une lang:LanguageVariety en dérive son étiquette BCP-47 sur le modèle ; son code ISO 639-3 cmn, son languoïde Glottolog et son QID Wikidata sont des identifiants générés, consignés comme alignements, jamais comme sa définition."
+
+msgctxt "https://blackcatinformatics.ca/lang/turtle|skos:definition"
+msgid "The W3C Turtle serialization as a first-class sign system: a lang:SignSystem of lang:formalLanguageKind in the written modality, licensed by a lang:Grammar. One of GMEOW's own serialization sign systems."
+msgstr "La sérialisation Turtle du W3C comme système de signes de première classe : un lang:SignSystem de type lang:formalLanguageKind, dans la modalité écrite, autorisé par une lang:Grammar. L’un des systèmes de signes de sérialisation propres à GMEOW."
+
+msgctxt "https://blackcatinformatics.ca/lang/gts|skos:definition"
+msgid "The GTS textual serialization as a first-class sign system: a lang:SignSystem of lang:formalLanguageKind in the written modality, licensed by a lang:Grammar. One of GMEOW's own serialization sign systems, the surface the native GTS codec interprets."
+msgstr "La sérialisation textuelle GTS comme système de signes de première classe : un lang:SignSystem de type lang:formalLanguageKind, dans la modalité écrite, autorisé par une lang:Grammar. L’un des systèmes de signes de sérialisation propres à GMEOW, la surface que le codec GTS natif interprète."
+
+msgctxt "https://blackcatinformatics.ca/lang/nquads|skos:definition"
+msgid "The RDF canonical N-Quads serialization as a first-class sign system: a lang:SignSystem of lang:formalLanguageKind in the written modality. One of GMEOW's own serialization sign systems — an encoding of the narrow-waist normal form (the RDFC-1.0-canonically-labeled, content-sorted quad sequence), so an N-Quads document of the bundle is a rendering of the same canonical object that lang:gts encodes, never a second canonical object."
+msgstr "La sérialisation canonique RDF N-Quads comme système de signes de première classe : un lang:SignSystem de type lang:formalLanguageKind, dans la modalité écrite. L’un des systèmes de signes de sérialisation propres à GMEOW — un encodage de la forme normale à goulot d’étranglement (narrow waist) (la séquence de quads triée par contenu, aux étiquettes canoniques RDFC-1.0), de sorte qu’un document N-Quads du paquet est un rendu du même objet canonique que celui encodé par lang:gts, jamais un second objet canonique."
+
+msgctxt "https://blackcatinformatics.ca/lang/pydantic|skos:definition"
+msgid "The Pydantic v2 Python model package (gmeow_models) as a first-class sign system: a lang:SignSystem of lang:formalLanguageKind in the written modality. A functional-documentation rendering of the GMEOW ontology co-derived from the SHACL shape compilation (the same compiled shape surface the JSON Schema sign system encodes), so reading the models is reading the ontology and validating data with them is using it. A closed-record VALIDATION rendering (lang:renderingPreservation logic:ValidationOnly): it validates instance shape, it does not entail."
+msgstr "Le paquet de modèles Python Pydantic v2 (gmeow_models) comme système de signes de première classe : un lang:SignSystem de type lang:formalLanguageKind, dans la modalité écrite. Un rendu de documentation fonctionnelle de l’ontologie GMEOW, co-dérivé de la compilation des formes SHACL (la même surface de formes compilée qu’encode le système de signes JSON Schema), de sorte que lire les modèles revient à lire l’ontologie et valider des données avec eux revient à l’utiliser. Un rendu de VALIDATION à enregistrements fermés (lang:renderingPreservation logic:ValidationOnly) : il valide la forme des instances, il n’entraîne rien."
+
+msgctxt "https://blackcatinformatics.ca/lang/latinScript|skos:definition"
+msgid "The Latin script as a first-class character repertoire: a lang:Script. Its ISO 15924 code Latn (carried machine-readably as a skos:notation) and Wikidata QID are alignments, never its identity."
+msgstr "L’écriture latine comme répertoire de caractères de première classe : une lang:Script. Son code ISO 15924 Latn (porté de façon lisible par machine comme skos:notation) et son QID Wikidata sont des alignements, jamais son identité."
+
+msgctxt "https://blackcatinformatics.ca/lang/hanScript|skos:definition"
+msgid "The Han (CJK) script as a first-class character repertoire: a lang:Script. Its ISO 15924 code Hani (carried machine-readably as a skos:notation) and Wikidata QID are alignments, never its identity."
+msgstr "L’écriture han (CJK) comme répertoire de caractères de première classe : une lang:Script. Son code ISO 15924 Hani (porté de façon lisible par machine comme skos:notation) et son QID Wikidata sont des alignements, jamais son identité."
+
+msgctxt "https://blackcatinformatics.ca/lang/englishOrthography|skos:definition"
+msgid "The default writing convention binding the English sign system (lang:english) to the Latin script: a lang:Orthography that serves that sign system through lang:orthographyFor and uses lang:latinScript through lang:usesScript. The default-orthography script the BCP-47 derivation suppresses for Latin-script varieties of English."
+msgstr "La convention d’écriture par défaut liant le système de signes anglais (lang:english) à l’écriture latine : une lang:Orthography qui sert ce système de signes par lang:orthographyFor et emploie lang:latinScript par lang:usesScript. L’écriture d’orthographe par défaut que la dérivation BCP-47 supprime pour les variétés de l’anglais en écriture latine."
+
+msgctxt "https://blackcatinformatics.ca/lang/frenchOrthography|skos:definition"
+msgid "The default writing convention binding the French sign system (lang:french) to the Latin script: a lang:Orthography that serves that sign system through lang:orthographyFor and uses lang:latinScript through lang:usesScript. The default-orthography script the BCP-47 derivation suppresses for Latin-script varieties of French."
+msgstr "La convention d’écriture par défaut liant le système de signes français (lang:french) à l’écriture latine : une lang:Orthography qui sert ce système de signes par lang:orthographyFor et emploie lang:latinScript par lang:usesScript. L’écriture d’orthographe par défaut que la dérivation BCP-47 supprime pour les variétés du français en écriture latine."
+
+msgctxt "https://blackcatinformatics.ca/lang/mandarinOrthography|skos:definition"
+msgid "The default writing convention binding the Mandarin Chinese sign system (lang:mandarin) to the Han script: a lang:Orthography that serves that sign system through lang:orthographyFor and uses lang:hanScript through lang:usesScript. The default-orthography script the BCP-47 derivation suppresses for Han-script varieties of Mandarin."
+msgstr "La convention d’écriture par défaut liant le système de signes du chinois mandarin (lang:mandarin) à l’écriture han : une lang:Orthography qui sert ce système de signes par lang:orthographyFor et emploie lang:hanScript par lang:usesScript. L’écriture d’orthographe par défaut que la dérivation BCP-47 supprime pour les variétés du mandarin en écriture han."
+
+msgctxt "https://blackcatinformatics.ca/lang/gmeowEnglish|skos:definition"
+msgid "The internal GMEOW English carrier: the controlled variety of English under which every @x-gmeow-english source prose literal is authored — a lang:LanguageVariety of lang:english, a language individual rather than a bare tag. Its internal language tag x-gmeow-english is carried machine-readably through lang:carrierTag; its script is bound through lang:gmeowEnglishOrthography. Resolving the carrier tag to its lang:Script is a data lookup over this model, never a hard-coded mapping."
+msgstr "Le support anglais interne de GMEOW : la variété contrôlée d’anglais sous laquelle chaque littéral de prose source @x-gmeow-english est rédigé — une lang:LanguageVariety de lang:english, un individu langue plutôt qu’une simple étiquette. Son étiquette de langue interne x-gmeow-english est portée de façon lisible par machine par lang:carrierTag ; son écriture est liée par lang:gmeowEnglishOrthography. Résoudre l’étiquette de support vers sa lang:Script est une consultation de données sur ce modèle, jamais une correspondance codée en dur."
