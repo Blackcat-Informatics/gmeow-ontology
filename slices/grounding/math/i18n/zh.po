@@ -21114,3 +21114,291 @@ msgstr "将 math:BilinearForm 或 math:Matrix 关联到其 math:DefinitenessKind
 msgctxt "https://blackcatinformatics.ca/math/hasComponent|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Relates a math:Vector to one of its indexed math:VectorComponent cells. Domain math:Vector, range math:VectorComponent (stated in prose). Each component carries a math:atIndex position and a math:componentValue; the vector is the family of its components."
 msgstr "将 math:Vector 关联到其某个带索引的 math:VectorComponent 单元。定义域 math:Vector，值域 math:VectorComponent（在文字中说明）。每个分量带有 math:atIndex 位置与 math:componentValue；向量就是其分量之族。"
+
+msgctxt "https://blackcatinformatics.ca/math/componentValue|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:VectorComponent to the exact math:RationalValue at its index. Domain math:VectorComponent, range math:RationalValue (stated in prose). Single-valued (documented in prose, not an OWL characteristic — the math profile is EL-clean) — a component has exactly one value. The value is exact (a numerator/denominator pair), never a decimal literal."
+msgstr "将 math:VectorComponent 关联到其指标处的精确 math:RationalValue。定义域为 math:VectorComponent，值域为 math:RationalValue（以行文陈述）。单值（以行文记载，而非 OWL 特性——math 配置是 EL 纯净的）——一个分量恰有一个值。该值是精确的（分子/分母对），绝不是十进制字面量。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasEntry|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:Matrix to one of its indexed math:MatrixEntry cells. Domain math:Matrix, range math:MatrixEntry (stated in prose). Each entry carries a math:atRow, a math:atColumn, and a math:entryValue; the matrix is the family of its entries, and its symmetry is checkable across transpose entries."
+msgstr "将 math:Matrix 关联到其某个带指标的单元 math:MatrixEntry。定义域为 math:Matrix，值域为 math:MatrixEntry（以行文陈述）。每个元素带有 math:atRow、math:atColumn 和 math:entryValue；矩阵就是其元素族，其对称性可通过转置元素来检验。"
+
+msgctxt "https://blackcatinformatics.ca/math/entryValue|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:MatrixEntry to the exact math:RationalValue at its row/column position. Domain math:MatrixEntry, range math:RationalValue (stated in prose). Single-valued (documented in prose, not an OWL characteristic — the math profile is EL-clean) — an entry has exactly one value. The value is exact (a numerator/denominator pair), never a decimal literal."
+msgstr "将 math:MatrixEntry 关联到其行/列位置处的精确 math:RationalValue。定义域为 math:MatrixEntry，值域为 math:RationalValue（以行文陈述）。单值（以行文记载，而非 OWL 特性——math 配置是 EL 纯净的）——一个元素恰有一个值。该值是精确的（分子/分母对），绝不是十进制字面量。"
+
+msgctxt "https://blackcatinformatics.ca/math/atIndex|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The zero-based position of a math:VectorComponent within its vector. Domain math:VectorComponent, range xsd:nonNegativeInteger (stated in prose). Single-valued (documented in prose, not an OWL characteristic — the math profile is EL-clean) — a component sits at exactly one index."
+msgstr "math:VectorComponent 在其向量中的位置，从零开始计数。定义域为 math:VectorComponent，值域为 xsd:nonNegativeInteger（以行文陈述）。单值（以行文记载，而非 OWL 特性——math 配置是 EL 纯净的）——一个分量恰处于一个指标位置。"
+
+msgctxt "https://blackcatinformatics.ca/math/atRow|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The zero-based row index of a math:MatrixEntry. Domain math:MatrixEntry, range xsd:nonNegativeInteger (stated in prose). Single-valued (documented in prose, not an OWL characteristic — the math profile is EL-clean) — an entry sits in exactly one row. Paired with math:atColumn to place the entry, so a symmetric matrix's transpose entries are identifiable."
+msgstr "math:MatrixEntry 的行指标，从零开始计数。定义域为 math:MatrixEntry，值域为 xsd:nonNegativeInteger（以行文陈述）。单值（以行文记载，而非 OWL 特性——math 配置是 EL 纯净的）——一个元素恰处于一行。与 math:atColumn 配对以确定元素位置，从而使对称矩阵的转置元素可被识别。"
+
+msgctxt "https://blackcatinformatics.ca/math/atColumn|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The zero-based column index of a math:MatrixEntry. Domain math:MatrixEntry, range xsd:nonNegativeInteger (stated in prose). Single-valued (documented in prose, not an OWL characteristic — the math profile is EL-clean) — an entry sits in exactly one column. Paired with math:atRow to place the entry."
+msgstr "math:MatrixEntry 的列指标，从零开始计数。定义域为 math:MatrixEntry，值域为 xsd:nonNegativeInteger（以行文陈述）。单值（以行文记载，而非 OWL 特性——math 配置是 EL 纯净的）——一个元素恰处于一列。与 math:atRow 配对以确定元素位置。"
+
+msgctxt "https://blackcatinformatics.ca/math/PCAAnalysis|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A principal-component analysis: the analysis PROCESS that decomposes a centered, scaled input into orthogonal directions of maximal variance. A subclass of gmeow:Activity (an analysis is a process, distinct from its result objects and from any claim about them). It declares its math:analysisInput, its math:centeringPolicy and math:scalingPolicy, the math:CovarianceOperator it decomposes (math:covarianceOperator), the math:eigensolver used, and its outputs — math:principalComponent, math:loadingVector, math:scoreVector, math:explainedVarianceRatio, and its math:residualSubspace. A PCA missing any of these declared roles is ill-formed (math:IncompletePCAAnalysis)."
+msgstr "主成分分析：将经中心化与标度化的输入分解为方差最大的正交方向的分析过程。是 gmeow:Activity 的子类（分析是一个过程，有别于其结果对象以及任何关于结果的断言）。它声明其 math:analysisInput、math:centeringPolicy 与 math:scalingPolicy、所分解的 math:CovarianceOperator（math:covarianceOperator）、所用的 math:eigensolver，以及其输出——math:principalComponent、math:loadingVector、math:scoreVector、math:explainedVarianceRatio 和 math:residualSubspace。缺少上述任一已声明角色的 PCA 属于不良构造（math:IncompletePCAAnalysis）。"
+
+msgctxt "https://blackcatinformatics.ca/math/ProjectionResidual|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The residual of a projection: what a subspace projection leaves behind — the component of the data orthogonal to the retained subspace. A subclass of math:MathematicalObject; the residual subspace of a PCA is named through math:residualSubspace and is often a math:OrthogonalComplement. Its MEANING — what the residual encodes — is a math:ResidualInterpretationClaim held from a vantage, never a property stamped on the residual."
+msgstr "投影的残差：子空间投影所遗留的部分——数据中与保留子空间正交的分量。是 math:MathematicalObject 的子类；PCA 的残差子空间通过 math:residualSubspace 命名，常为 math:OrthogonalComplement。其含义——残差编码了什么——是由某一视点持有的 math:ResidualInterpretationClaim，绝不是强加于残差之上的属性。"
+
+msgctxt "https://blackcatinformatics.ca/math/ResidualInterpretationClaim|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The claim of what a math:ProjectionResidual, a math:PrincipalComponent, or a latent dimension MEANS — 'this direction encodes X'. A subclass of gmeow:Observation: semantic meaning read off geometry is inference from a standpoint, so it carries a gmeow:vantage (whose frame), a gmeow:observedFeature (which residual/component/dimension), and a gmeow:observationResult (the grounded conclusion, typically a logic:MetaLevelFormula), never an intrinsic property of the vector. A meaning asserted without its vantage is ill-formed (math:ResidualMeaningAsProperty); and no direct meaning property is minted, so a meaning is representable only through this claim."
+msgstr "关于 math:ProjectionResidual、math:PrincipalComponent 或某个潜维度“意味着”什么的断言——“这一方向编码了 X”。是 gmeow:Observation 的子类：从几何中读出的语义含义是出自某一立场的推断，因此它带有 gmeow:vantage（谁的框架）、gmeow:observedFeature（哪个残差、分量或维度）和 gmeow:observationResult（有依据的结论，通常是 logic:MetaLevelFormula），绝不是向量的内在属性。未给出视点而断言的含义属于不良构造（math:ResidualMeaningAsProperty）；也不创建任何直接的含义属性，因此含义只能通过这一断言来表示。"
+
+msgctxt "https://blackcatinformatics.ca/math/CenteringPolicy|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The centering policy of a math:PCAAnalysis: whether the input is mean-centered before decomposition — one of math:meanCentered or math:uncentered. A value vocabulary (individuals, never subclasses); a PCA names exactly one through math:centeringPolicy, because the covariance a PCA decomposes depends on it."
+msgstr "math:PCAAnalysis 的中心化策略：规定分解前输入是否按均值中心化——math:meanCentered 或 math:uncentered 之一。是一个值词表（个体，绝不是子类）；一次 PCA 通过 math:centeringPolicy 恰好命名其中一个，因为它所分解的协方差取决于此。"
+
+msgctxt "https://blackcatinformatics.ca/math/meanCentered|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The mean-centered policy: each feature's mean is subtracted before decomposition, so the covariance operator is about the centroid. The standard PCA policy."
+msgstr "均值中心化策略：分解前减去每个特征的均值，使协方差算子相对于质心而取。是标准的 PCA 策略。"
+
+msgctxt "https://blackcatinformatics.ca/math/uncentered|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The uncentered policy: the decomposition is taken about the origin without subtracting the mean — a distinct analysis (uncentered PCA / second-moment decomposition), so the policy must be declared, not assumed."
+msgstr "非中心化策略：不减去均值，而是围绕原点进行分解——这是一种不同的分析（非中心化 PCA / 二阶矩分解），因此该策略必须声明，而不能假定。"
+
+msgctxt "https://blackcatinformatics.ca/math/ScalingPolicy|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The scaling policy of a math:PCAAnalysis: whether features are standardized to unit variance before decomposition — one of math:unitVariance or math:unscaled. A value vocabulary (individuals, never subclasses); a PCA names exactly one through math:scalingPolicy, because standardizing changes which directions carry the variance."
+msgstr "math:PCAAnalysis 的标度化策略：规定分解前各特征是否标准化为单位方差——math:unitVariance 或 math:unscaled 之一。是一个值词表（个体，绝不是子类）；一次 PCA 通过 math:scalingPolicy 恰好命名其中一个，因为标准化会改变哪些方向承载方差。"
+
+msgctxt "https://blackcatinformatics.ca/math/unitVariance|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The unit-variance policy: each feature is scaled to unit standard deviation (correlation-matrix PCA), so features on different scales contribute comparably."
+msgstr "单位方差策略：将每个特征缩放为单位标准差（相关矩阵 PCA），使不同尺度的特征贡献相当。"
+
+msgctxt "https://blackcatinformatics.ca/math/unscaled|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The unscaled policy: features keep their original units (covariance-matrix PCA), so high-variance features dominate the leading components — a distinct analysis, declared rather than assumed."
+msgstr "不标度化策略：特征保持其原始单位（协方差矩阵 PCA），因此方差大的特征主导前几个主成分——这是一种不同的分析，需声明而非假定。"
+
+msgctxt "https://blackcatinformatics.ca/math/centeringPolicy|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:PCAAnalysis to its math:CenteringPolicy. Domain math:PCAAnalysis, range math:CenteringPolicy (stated in prose). Every PCA declares exactly one; the covariance it decomposes depends on it."
+msgstr "将 math:PCAAnalysis 关联到其 math:CenteringPolicy。定义域为 math:PCAAnalysis，值域为 math:CenteringPolicy（以行文陈述）。每次 PCA 恰好声明一个；它所分解的协方差取决于此。"
+
+msgctxt "https://blackcatinformatics.ca/math/scalingPolicy|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:PCAAnalysis to its math:ScalingPolicy. Domain math:PCAAnalysis, range math:ScalingPolicy (stated in prose). Every PCA declares exactly one; standardizing to unit variance changes which directions carry the variance."
+msgstr "将 math:PCAAnalysis 关联到其 math:ScalingPolicy。定义域为 math:PCAAnalysis，值域为 math:ScalingPolicy（以行文陈述）。每次 PCA 恰好声明一个；标准化为单位方差会改变哪些方向承载方差。"
+
+msgctxt "https://blackcatinformatics.ca/math/eigensolver|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:PCAAnalysis to the solver used to compute the decomposition — for example a full eigendecomposition or a randomized math:SingularValueDecomposition. Domain math:PCAAnalysis, range a math:Eigendecomposition, math:SingularValueDecomposition, or named solver (stated in prose). The declared method; an analysis without it is ill-formed (math:IncompletePCAAnalysis)."
+msgstr "将 math:PCAAnalysis 关联到计算该分解所用的求解器——例如完整的特征分解或随机化的 math:SingularValueDecomposition。定义域为 math:PCAAnalysis，值域为 math:Eigendecomposition、math:SingularValueDecomposition 或具名求解器（以行文陈述）。所声明的方法；缺少它的分析属于不良构造（math:IncompletePCAAnalysis）。"
+
+msgctxt "https://blackcatinformatics.ca/math/residualSubspace|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:PCAAnalysis to its math:ProjectionResidual or the residual subspace left after retaining the leading components — often a math:OrthogonalComplement. Domain math:PCAAnalysis, range a math:ProjectionResidual, math:Subspace, or math:OrthogonalComplement (stated in prose). A declared output; what the residual MEANS is a math:ResidualInterpretationClaim, not a property of the subspace."
+msgstr "将 math:PCAAnalysis 关联到其 math:ProjectionResidual，或保留前几个主成分后所剩的残差子空间——常为 math:OrthogonalComplement。定义域为 math:PCAAnalysis，值域为 math:ProjectionResidual、math:Subspace 或 math:OrthogonalComplement（以行文陈述）。是一项已声明的输出；残差“意味着”什么是一个 math:ResidualInterpretationClaim，而不是子空间的属性。"
+
+msgctxt "https://blackcatinformatics.ca/math/LearnedModel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A learned model: a parameterized map fitted by solving a math:OptimizationProblem — the trained artifact an embedding or a classifier is. A subclass of math:MathematicalObject; a math:Embedding names the model producing it through math:embeddingModel, and a neural model's forward structure is a math:TensorComputationGraph with weights in a math:ParameterSpace."
+msgstr "学习模型：通过求解 math:OptimizationProblem 拟合出的带参数映射——嵌入或分类器即是这种训练所得的制品。是 math:MathematicalObject 的子类；math:Embedding 通过 math:embeddingModel 命名产生它的模型，神经模型的前向结构是一个 math:TensorComputationGraph，其权重位于某个 math:ParameterSpace 中。"
+
+msgctxt "https://blackcatinformatics.ca/math/LossFunction|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A loss (objective) function: the scalar-valued map a math:OptimizationProblem minimizes — the discrepancy between prediction and target. A subclass of math:Function; named by an optimization problem through math:objectiveFunction. Its gradient is the calculus charter's derivative machinery."
+msgstr "损失（目标）函数：math:OptimizationProblem 所极小化的标量值映射——预测与目标之间的差异。是 math:Function 的子类；由优化问题通过 math:objectiveFunction 命名。其梯度属于微积分章程的导数机制。"
+
+msgctxt "https://blackcatinformatics.ca/math/OptimizationProblem|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An optimization problem: the SPECIFICATION training solves — minimize a math:objectiveFunction (a math:LossFunction) subject to declared math:constraint(s). A subclass of math:MathematicalObject (the problem is the spec; the training run that solves it is a gmeow:Activity). GMEOW-original in structure; the objective's gradient is the calculus charter's derivatives."
+msgstr "优化问题：训练所求解的规约——在已声明的 math:constraint 之下极小化某个 math:objectiveFunction（一个 math:LossFunction）。是 math:MathematicalObject 的子类（问题是规约；求解它的训练运行是一个 gmeow:Activity）。其结构为 GMEOW 原创；目标的梯度属于微积分章程的导数。"
+
+msgctxt "https://blackcatinformatics.ca/math/Embedding|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An embedding: a map from a source object into a target latent space that preserves chosen structure. A subclass of math:Function naming its math:embeddingSource, its math:targetSpace, its math:embeddingFunction, and the math:embeddingModel that produced it. An embedding missing any of these is ill-formed (math:UnderspecifiedEmbedding)."
+msgstr "嵌入：从源对象到目标潜空间、并保持所选结构的映射。是 math:Function 的子类，命名其 math:embeddingSource、math:targetSpace、math:embeddingFunction 以及产生它的 math:embeddingModel。缺少其中任一项的嵌入属于不良构造（math:UnderspecifiedEmbedding）。"
+
+msgctxt "https://blackcatinformatics.ca/math/KnowledgeGraphEmbedding|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A knowledge-graph embedding: an embedding that maps the nodes and relations of a graph into a math:LatentSpace so that graph structure becomes latent geometry. A subclass of math:Embedding whose math:embeddingSource is a graph and whose math:targetSpace is a latent (often complex) space — the source of the KG-projection / PCA-of-residuals flagship."
+msgstr "知识图嵌入：将图的节点和关系映射到 math:LatentSpace 中、使图结构成为潜几何的嵌入。是 math:Embedding 的子类，其 math:embeddingSource 为图，其 math:targetSpace 为潜（常为复）空间——是知识图投影 / 残差 PCA 旗舰用例的来源。"
+
+msgctxt "https://blackcatinformatics.ca/math/LatentSpace|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A latent (representation) space: the target vector space an embedding maps into, whose coordinates are learned rather than given. A subclass of math:VectorSpace; its dimensions are math:EmbeddingDimension objects. What a latent dimension MEANS is GMEOW-original territory (no external ontology) and is a math:ResidualInterpretationClaim held from a vantage, not an intrinsic property."
+msgstr "潜（表示）空间：嵌入所映入的目标向量空间，其坐标是学得的而非给定的。是 math:VectorSpace 的子类；其维度是 math:EmbeddingDimension 对象。潜维度“意味着”什么属于 GMEOW 原创领域（没有外部本体），是由某一视点持有的 math:ResidualInterpretationClaim，而不是内在属性。"
+
+msgctxt "https://blackcatinformatics.ca/math/EmbeddingDimension|http://www.w3.org/2004/02/skos/core#definition"
+msgid "One coordinate axis of a math:LatentSpace — a single latent dimension of an embedding. A subclass of math:MathematicalObject related to its space through math:latentDimensionOf. GMEOW-original; its interpretation ('this axis encodes sentiment') is a math:ResidualInterpretationClaim, never a property of the axis."
+msgstr "math:LatentSpace 的一个坐标轴——嵌入的单个潜维度。是 math:MathematicalObject 的子类，通过 math:latentDimensionOf 与其空间相关联。为 GMEOW 原创；其解释（“该轴编码情感”）是一个 math:ResidualInterpretationClaim，绝不是轴的属性。"
+
+msgctxt "https://blackcatinformatics.ca/math/embeddingSource|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:Embedding to the object it embeds — a graph, a corpus, a set of entities. Domain math:Embedding, range a math:MathematicalObject or graph (stated in prose). The declared source; an embedding without it is ill-formed (math:UnderspecifiedEmbedding)."
+msgstr "将 math:Embedding 关联到其所嵌入的对象——图、语料库或实体集合。定义域为 math:Embedding，值域为 math:MathematicalObject 或图（以行文陈述）。所声明的源；缺少它的嵌入属于不良构造（math:UnderspecifiedEmbedding）。"
+
+msgctxt "https://blackcatinformatics.ca/math/targetSpace|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:Embedding to the math:LatentSpace it maps into. Domain math:Embedding, range math:LatentSpace or math:VectorSpace (stated in prose). The declared target; an embedding without it is ill-formed (math:UnderspecifiedEmbedding)."
+msgstr "将 math:Embedding 关联到其所映入的 math:LatentSpace。定义域为 math:Embedding，值域为 math:LatentSpace 或 math:VectorSpace（以行文陈述）。所声明的目标；缺少它的嵌入属于不良构造（math:UnderspecifiedEmbedding）。"
+
+msgctxt "https://blackcatinformatics.ca/math/embeddingFunction|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:Embedding to the math:Function realizing the map from source elements to target vectors. Domain math:Embedding, range math:Function (stated in prose). The declared map; an embedding without it is ill-formed (math:UnderspecifiedEmbedding)."
+msgstr "将 math:Embedding 关联到实现从源元素到目标向量映射的 math:Function。定义域为 math:Embedding，值域为 math:Function（以行文陈述）。所声明的映射；缺少它的嵌入属于不良构造（math:UnderspecifiedEmbedding）。"
+
+msgctxt "https://blackcatinformatics.ca/math/embeddingModel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:Embedding to the math:LearnedModel that produced it. Domain math:Embedding, range math:LearnedModel (stated in prose). The declared model; an embedding without it is ill-formed (math:UnderspecifiedEmbedding)."
+msgstr "将 math:Embedding 关联到产生它的 math:LearnedModel。定义域为 math:Embedding，值域为 math:LearnedModel（以行文陈述）。所声明的模型；缺少它的嵌入属于不良构造（math:UnderspecifiedEmbedding）。"
+
+msgctxt "https://blackcatinformatics.ca/math/objectiveFunction|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:OptimizationProblem to the math:LossFunction it minimizes. Domain math:OptimizationProblem, range math:LossFunction (stated in prose). The declared objective the problem optimizes."
+msgstr "将 math:OptimizationProblem 关联到其所极小化的 math:LossFunction。定义域为 math:OptimizationProblem，值域为 math:LossFunction（以行文陈述）。该问题所优化的已声明目标。"
+
+msgctxt "https://blackcatinformatics.ca/math/constraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:OptimizationProblem to a constraint restricting its feasible set — for example a norm bound or an orthogonality condition, denoting a logic: formula where truth-valued. Domain math:OptimizationProblem, range a constraint object or logic: formula (stated in prose). Constraints scope the optimization; they are declared, not implicit."
+msgstr "将 math:OptimizationProblem 关联到限制其可行集的约束——例如范数界或正交性条件；当约束取真值时，指称一个 logic: 公式。定义域为 math:OptimizationProblem，值域为约束对象或 logic: 公式（以行文陈述）。约束划定优化的范围；它们是声明出来的，而非隐含的。"
+
+msgctxt "https://blackcatinformatics.ca/math/latentDimensionOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:EmbeddingDimension to the math:LatentSpace it is an axis of. Domain math:EmbeddingDimension, range math:LatentSpace (stated in prose). Names which latent space a dimension belongs to; its meaning remains a vantage-held claim."
+msgstr "将 math:EmbeddingDimension 关联到以它为一个坐标轴的 math:LatentSpace。定义域为 math:EmbeddingDimension，值域为 math:LatentSpace（以行文陈述）。命名一个维度所属的潜空间；其含义仍是由某一视点持有的断言。"
+
+msgctxt "https://blackcatinformatics.ca/math/Filtration|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A filtration (Kε): a monotone family of substructures of an ambient object indexed by a real-valued threshold ε, such that a smaller threshold's structure is contained in a larger one's — for thresholds ε₁ ≤ ε₂ the stage at ε₁ satisfies Kε₁ math:subsetOf Kε₂ (the containment is the EXISTING transitive math:subsetOf, not a new order relation). A subclass of math:MathematicalObject. It names the object it filters through math:filtrationAmbient, the index quantity kind through math:filtrationIndexKind (the dimension the threshold ε ranges over — a distance/scale/density), and its stages through math:hasFiltrationStage, each a math:FiltrationStage pairing a threshold with the substructure present at it. The nesting law that ε₁ ≤ ε₂ entails containment is authored as the first-order logic:Formula math:filtrationMonotonicityLaw; the SHACL gate enforces only the structural presence of stages (a filtration naming no stage, or a stage missing its threshold or structure, is ill-formed, math:UnderspecifiedFiltration). The persistence of a feature across a filtration is a math:PersistenceLifetime."
+msgstr "滤过（Kε）：由实值阈值 ε 索引的、环境对象的子结构的单调族，使较小阈值处的结构包含于较大阈值处的结构之中——对阈值 ε₁ ≤ ε₂，ε₁ 处的阶段满足 Kε₁ math:subsetOf Kε₂（包含关系是已有的传递关系 math:subsetOf，而不是新的序关系）。是 math:MathematicalObject 的子类。它通过 math:filtrationAmbient 命名所滤过的对象，通过 math:filtrationIndexKind 命名指标量种类（阈值 ε 所取值的量纲——距离、尺度或密度），并通过 math:hasFiltrationStage 命名其各阶段，每个阶段是一个 math:FiltrationStage，将阈值与该阈值处存在的子结构配对。ε₁ ≤ ε₂ 蕴含包含关系的嵌套定律被写成一阶 logic:Formula math:filtrationMonotonicityLaw；SHACL 门禁只强制检查各阶段在结构上存在（不命名任何阶段的滤过，或缺少阈值或结构的阶段，属于不良构造，math:UnderspecifiedFiltration）。特征在滤过中的持续性是一个 math:PersistenceLifetime。"
+
+msgctxt "https://blackcatinformatics.ca/math/FiltrationStage|http://www.w3.org/2004/02/skos/core#definition"
+msgid "One stage of a math:Filtration: an (index, substructure) cell naming the index it sits at and the substructure present there through math:stageStructure (a math:TopologicalSpace — the sub-space Kε of the ambient object at that index). The index is the real-valued threshold ε through math:filtrationThreshold (a math:Quantity) for a one-parameter math:Filtration, OR a math:multiIndex tuple for a math:MultiparameterFiltration whose stages sit in a parameter poset INSTEAD of on a single real line — a stage carries one XOR the other. A subclass of math:MathematicalObject; a filtration names its stages through math:hasFiltrationStage. Stages are ordered by their thresholds, and the monotonicity law math:filtrationMonotonicityLaw requires the structure at a lower threshold to be a math:subsetOf the structure at a higher one. A stage missing its structure, or naming NEITHER a math:filtrationThreshold nor a math:multiIndex (it sits at no index at all), is ill-formed (math:UnderspecifiedFiltration; the threshold-or-multi-index obligation is math:StageIndexPresenceConstraint)."
+msgstr "math:Filtration 的一个阶段：一个（指标，子结构）单元，命名其所处的指标，并通过 math:stageStructure 命名该指标处存在的子结构（一个 math:TopologicalSpace——环境对象在该指标处的子空间 Kε）。对单参数 math:Filtration，指标是通过 math:filtrationThreshold（一个 math:Quantity）给出的实值阈值 ε；对 math:MultiparameterFiltration，指标是 math:multiIndex 元组，其各阶段位于参数偏序集中，而不是位于单一实直线上——一个阶段二者择一地带有其一。是 math:MathematicalObject 的子类；滤过通过 math:hasFiltrationStage 命名其各阶段。各阶段按其阈值排序，单调性定律 math:filtrationMonotonicityLaw 要求较低阈值处的结构是较高阈值处结构的 math:subsetOf。缺少结构的阶段，或既不命名 math:filtrationThreshold 也不命名 math:multiIndex 的阶段（它不处于任何指标），属于不良构造（math:UnderspecifiedFiltration；阈值或多重指标的义务是 math:StageIndexPresenceConstraint）。"
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceLifetime|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The birth–death interval of a single topological feature across a math:Filtration: the range of thresholds over which one math:HomologyGroup generator (a hole of some dimension) exists. A subclass of math:MathematicalObject. It names the filtration it is read over through math:overFiltration, the feature it tracks through math:persistenceFeature (a math:HomologyGroup generator), the threshold at which the feature appears through math:bornAt (a math:Quantity), and the threshold at which it disappears through math:diesAt. Its persistence value is death − birth; a long-lived feature is signal, a short-lived one is noise. An ESSENTIAL feature never dies within the filtration, so its math:diesAt is the individual math:PositiveInfinity rather than a finite threshold — exactly as math:totalMass ranges over a finite value or math:PositiveInfinity, which is why math:diesAt is a bare rdf:Property. A lifetime missing its birth or death is ill-formed (math:UnderspecifiedPersistenceLifetime)."
+msgstr "单个拓扑特征在 math:Filtration 中的生灭区间：某个 math:HomologyGroup 生成元（某一维数的洞）存在的阈值范围。是 math:MathematicalObject 的子类。它通过 math:overFiltration 命名所依据的滤过，通过 math:persistenceFeature 命名所追踪的特征（一个 math:HomologyGroup 生成元），通过 math:bornAt（一个 math:Quantity）命名特征出现的阈值，并通过 math:diesAt 命名特征消失的阈值。其持续值为死亡 − 诞生；长寿命的特征是信号，短寿命的特征是噪声。本质特征在滤过中永不消亡，所以其 math:diesAt 是个体 math:PositiveInfinity 而不是有限阈值——正如 math:totalMass 取有限值或 math:PositiveInfinity，这也是 math:diesAt 为一个单纯的 rdf:Property 的原因。缺少诞生或死亡的寿命属于不良构造（math:UnderspecifiedPersistenceLifetime）。"
+
+msgctxt "https://blackcatinformatics.ca/math/CredenceDerivationKind|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The kind of evidence a credence on a latent-meaning claim is derived from — the axis that names WHICH signal produced a logic:confidence. A value vocabulary (individuals, never subclasses): its two members are math:similarityDerivedCredence (credence from embedding-space similarity/nearest-neighbour search, the status-quo signal) and math:persistenceDerivedCredence (credence from the topological persistence of the feature the latent direction realizes, warranted by math:bottleneckStabilityTheorem). A math:StabilityCalibrationRecord names exactly one through math:credenceDerivationKind, so which evidence a confidence rests on is queryable rather than implicit. Minting the axis with BOTH siblings — rather than a lone persistence individual — keeps the two credence sources one system, not two parallel ones."
+msgstr "潜含义断言的可信度所源自的证据种类——命名究竟是哪种信号产生了某个 logic:confidence 的轴。是一个值词表（个体，绝不是子类）：其两个成员是 math:similarityDerivedCredence（源自嵌入空间相似度 / 最近邻搜索的可信度，即现状信号）和 math:persistenceDerivedCredence（源自潜方向所实现特征的拓扑持续性的可信度，由 math:bottleneckStabilityTheorem 担保）。一条 math:StabilityCalibrationRecord 通过 math:credenceDerivationKind 恰好命名其中一个，使置信所依据的证据可被查询而非隐含。以两个同级成员——而不是单独一个持续性个体——来创建该轴，使两种可信度来源保持为一个系统，而非两个并行系统。"
+
+msgctxt "https://blackcatinformatics.ca/math/similarityDerivedCredence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The credence-derivation kind naming the status-quo signal: a confidence derived from similarity in the embedding space — nearest-neighbour retrieval, cosine similarity, or clustering density in a math:LatentSpace. It is a geometric proximity signal, calibrated against distances rather than topological survival; the sibling math:persistenceDerivedCredence derives the same kind of confidence from the persistence of a topological feature instead."
+msgstr "命名现状信号的可信度推导种类：由嵌入空间中的相似度导出的置信——最近邻检索、余弦相似度，或 math:LatentSpace 中的聚类密度。它是几何邻近性信号，依据距离而非拓扑存续来校准；其同级成员 math:persistenceDerivedCredence 则改由拓扑特征的持续性导出同一种置信。"
+
+msgctxt "https://blackcatinformatics.ca/math/persistenceDerivedCredence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The credence-derivation kind naming the topological signal: a confidence derived from the math:PersistenceLifetime of a feature across a math:Filtration — how long a math:HomologyGroup generator survives (death − birth) is turned into a logic:confidence on the latent-meaning claim that feature supports. Unlike a bare heuristic, this credence is warranted: the Cohen-Steiner–Edelsbrunner–Harer bottleneck stability theorem (math:bottleneckStabilityTheorem) bounds how far the persistence diagram — and hence the derived credence — can move under a perturbation of the underlying function, which is what a math:StabilityCalibrationRecord records. The topological sibling of math:similarityDerivedCredence over the same math:ResidualInterpretationClaim surface."
+msgstr "命名拓扑信号的可信度推导种类：由特征在 math:Filtration 中的 math:PersistenceLifetime 导出的置信——某个 math:HomologyGroup 生成元的存续时长（死亡 − 诞生）被转换为该特征所支撑的潜含义断言上的 logic:confidence。与单纯的启发式不同，这种可信度是有担保的：Cohen-Steiner–Edelsbrunner–Harer 瓶颈稳定性定理（math:bottleneckStabilityTheorem）界定了在底层函数受扰动时持续图——从而导出的可信度——可能变动的幅度，而这正是 math:StabilityCalibrationRecord 所记录的。是 math:similarityDerivedCredence 在同一 math:ResidualInterpretationClaim 面上的拓扑同级。"
+
+msgctxt "https://blackcatinformatics.ca/math/computationalTopologyTheory|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The named, versioned theory context under which math:bottleneckStabilityTheorem holds its theorem role: the theory of persistent homology and its stability results as developed in computational topology (Edelsbrunner–Harer, Computational Topology: An Introduction, and the stability line originating with Cohen-Steiner–Edelsbrunner–Harer 2007). A theorem's status is theory-relative (math:roleInTheory), so the stability bound is stated as a theorem IN this theory, never as an unconditional global truth bit."
+msgstr "具名且带版本的理论语境，math:bottleneckStabilityTheorem 在其下保有定理角色：计算拓扑中发展出的持续同调及其稳定性结果的理论（Edelsbrunner–Harer，Computational Topology: An Introduction，以及源自 Cohen-Steiner–Edelsbrunner–Harer 2007 的稳定性脉络）。定理的地位相对于理论而言（math:roleInTheory），因此稳定性界被陈述为该理论之中的定理，绝不是无条件的全局真值位。"
+
+msgctxt "https://blackcatinformatics.ca/math/cohenSteinerEdelsbrunnerHarer2007|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The external warrant standing in for an in-graph math:Proof of math:bottleneckStabilityTheorem: Cohen-Steiner, D., Edelsbrunner, H., & Harer, J. (2007). Stability of Persistence Diagrams. Discrete & Computational Geometry, 37(1), 103–120. The published proof that the persistence-diagram map is 1-Lipschitz in the bottleneck distance — the attested basis on which the theorem discharges the theorem-is-not-a-truth-bit gate."
+msgstr "代替 math:bottleneckStabilityTheorem 的图内 math:Proof 的外部担保：Cohen-Steiner, D., Edelsbrunner, H., & Harer, J. (2007). Stability of Persistence Diagrams. Discrete & Computational Geometry, 37(1), 103–120。该已发表的证明表明持续图映射关于瓶颈距离是 1-利普希茨的——该定理据此消解“定理不是真值位”门禁的、经证明的依据。"
+
+msgctxt "https://blackcatinformatics.ca/math/bottleneckStabilityTheorem|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The bottleneck stability theorem for persistence diagrams (Cohen-Steiner–Edelsbrunner–Harer 2007): for tame real-valued functions f, g on a common topological space, the bottleneck distance between their persistence diagrams is bounded by the supremum-norm distance of the functions — d_B(Dgm(f), Dgm(g)) ≤ ‖f − g‖_∞ — i.e. the persistence-diagram map is 1-Lipschitz. A math:Theorem held under math:computationalTopologyTheory (math:roleInTheory) and warranted by the published proof (math:externalWarrant math:cohenSteinerEdelsbrunnerHarer2007), so its theorem-hood is a theory-scoped, warranted role, not a truth bit read off the type. Corollary (kept, and correct by the triangle inequality on the two independently-bounded endpoints): a single feature's persistence value, death − birth, can shift by at most 2‖f − g‖_∞ under such a perturbation, since |Δbirth| ≤ ‖f − g‖_∞ and |Δdeath| ≤ ‖f − g‖_∞ give |Δ(death − birth)| ≤ 2‖f − g‖_∞. This is the guarantee a math:StabilityCalibrationRecord cites through math:stabilityGuarantee to warrant a math:persistenceDerivedCredence. (No Wasserstein-distance bound is asserted here: the Wasserstein stability of persistence diagrams needs extra tameness/finiteness hypotheses that this statement does not verify, so it is deliberately left out.)"
+msgstr "持续图的瓶颈稳定性定理（Cohen-Steiner–Edelsbrunner–Harer 2007）：对同一拓扑空间上的驯顺实值函数 f、g，二者持续图之间的瓶颈距离以函数的上确界范数距离为界——d_B(Dgm(f), Dgm(g)) ≤ ‖f − g‖_∞——即持续图映射是 1-利普希茨的。是在 math:computationalTopologyTheory 之下持有（math:roleInTheory）、并由已发表证明担保（math:externalWarrant math:cohenSteinerEdelsbrunnerHarer2007）的 math:Theorem，因此其定理身份是相对于理论的、有担保的角色，而不是从类型读出的真值位。推论（予以保留，并由对两个独立受界端点的三角不等式保证其正确）：在这样的扰动下，单个特征的持续值（死亡 − 诞生）至多变动 2‖f − g‖_∞，因为 |Δ诞生| ≤ ‖f − g‖_∞ 且 |Δ死亡| ≤ ‖f − g‖_∞ 给出 |Δ(死亡 − 诞生)| ≤ 2‖f − g‖_∞。这是 math:StabilityCalibrationRecord 通过 math:stabilityGuarantee 引用以担保 math:persistenceDerivedCredence 的保证。（此处不断言任何 Wasserstein 距离界：持续图的 Wasserstein 稳定性需要额外的驯顺性/有限性假设，而本陈述并未验证这些假设，故有意略去。）"
+
+msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedFiltration|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure raised when a math:Filtration or one of its stages is not structurally complete: a filtration declaring no math:hasFiltrationStage, a math:FiltrationStage missing its math:stageStructure, or a stage naming NEITHER a math:filtrationThreshold nor a math:multiIndex (it sits at no index at all — the threshold-or-multi-index disjunction is math:StageIndexPresenceConstraint). A filtration is a family of substructures indexed by a threshold or a multi-index; one without stages, or a stage that names neither where it sits nor what is present there, is ill-formed. This gate enforces STRUCTURAL PRESENCE only — the monotonicity of the family (ε₁ ≤ ε₂ ⇒ containment) is carried by the first-order law math:filtrationMonotonicityLaw, not by this SHACL gate."
+msgstr "当 math:Filtration 或其某个阶段在结构上不完整时引发的失败：滤过未声明任何 math:hasFiltrationStage，math:FiltrationStage 缺少其 math:stageStructure，或阶段既不命名 math:filtrationThreshold 也不命名 math:multiIndex（它不处于任何指标——阈值或多重指标的析取是 math:StageIndexPresenceConstraint）。滤过是由阈值或多重指标索引的子结构族；没有阶段的滤过，或既不命名其所处位置也不命名其中存在何物的阶段，属于不良构造。该门禁只强制检查结构上的存在性——族的单调性（ε₁ ≤ ε₂ ⇒ 包含）由一阶定律 math:filtrationMonotonicityLaw 承载，而不是由该 SHACL 门禁承载。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedPersistenceLifetime|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure raised when a math:PersistenceLifetime does not declare both endpoints of its birth–death interval: it is missing its math:bornAt (the threshold the feature appears at) or its math:diesAt (the threshold it disappears at — a finite math:Quantity, or math:PositiveInfinity for an essential feature that never dies within the filtration). A lifetime is the interval death − birth; one missing either endpoint has no persistence value and is ill-formed. Omitting math:diesAt entirely is a violation even for an essential feature — the death must be stated as math:PositiveInfinity, never left absent."
+msgstr "当 math:PersistenceLifetime 未同时声明其生灭区间的两个端点时引发的失败：它缺少 math:bornAt（特征出现的阈值）或 math:diesAt（特征消失的阈值——有限的 math:Quantity，或对在滤过中永不消亡的本质特征取 math:PositiveInfinity）。寿命是区间死亡 − 诞生；缺少任一端点者没有持续值，属于不良构造。即使对本质特征，完全省略 math:diesAt 也是违规——死亡必须表述为 math:PositiveInfinity，绝不能缺失。"
+
+msgctxt "https://blackcatinformatics.ca/math/UngroundedStabilityCalibration|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure raised when a math:StabilityCalibrationRecord does not carry the evidence and warrant a calibrated credence rests on: it is missing its math:calibrationEvidence (the math:PersistenceLifetime whose persistence produced the credence), its math:credenceDerivationKind (which signal the credence derives from), or its math:stabilityGuarantee (the theorem bounding how far the persistence — and hence the credence — can move under perturbation). A persistence-derived credence with no evidence, no declared derivation kind, or no stability guarantee is an unwarranted number rather than a calibrated one, and is ill-formed."
+msgstr "当 math:StabilityCalibrationRecord 不带有校准后的可信度所依赖的证据与担保时引发的失败：它缺少 math:calibrationEvidence（其持续性产生该可信度的 math:PersistenceLifetime）、math:credenceDerivationKind（可信度源自哪种信号）或 math:stabilityGuarantee（界定持续性——从而可信度——在扰动下可能变动幅度的定理）。没有证据、没有声明推导种类或没有稳定性保证的持续性推导可信度，只是无担保的数字而非经校准的数字，属于不良构造。"
+
+msgctxt "https://blackcatinformatics.ca/math/StabilityCalibrationRecord|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The derivation record that warrants a credence: it ties the persistence evidence, the derivation kind, and the stability guarantee to the logic:confidence a latent-meaning claim carries. A subclass of math:MathematicalObject naming its evidence through math:calibrationEvidence (a math:PersistenceLifetime), the kind of credence it produces through math:credenceDerivationKind (typically math:persistenceDerivedCredence), and the theorem underwriting the calibration through math:stabilityGuarantee (math:bottleneckStabilityTheorem — the bottleneck bound that a small perturbation of the underlying function moves the persistence, and hence the credence, by a bounded amount). The credence itself lands on the held claim, a math:ResidualInterpretationClaim carrying logic:confidence (never logic:probability); the claim references the record through gmeow:wasDerivedFrom, so a consumer can trace a confidence back to the filtration, the birth/death thresholds, and the guarantee that calibrated it. A record missing its evidence, derivation kind, or guarantee is ill-formed (math:UngroundedStabilityCalibration)."
+msgstr "为可信度提供担保的推导记录：它将持续性证据、推导种类和稳定性保证与潜含义断言所带的 logic:confidence 联系起来。是 math:MathematicalObject 的子类，通过 math:calibrationEvidence（一个 math:PersistenceLifetime）命名其证据，通过 math:credenceDerivationKind（通常为 math:persistenceDerivedCredence）命名其所产生的可信度种类，并通过 math:stabilityGuarantee（math:bottleneckStabilityTheorem——底层函数的微小扰动使持续性、从而使可信度只发生有界变动的瓶颈界）命名支撑该校准的定理。可信度本身落在所持有的断言上，即带有 logic:confidence（绝不是 logic:probability）的 math:ResidualInterpretationClaim；该断言通过 gmeow:wasDerivedFrom 引用此记录，使消费者能够从某个置信追溯到滤过、诞生/死亡阈值以及校准它的保证。缺少证据、推导种类或保证的记录属于不良构造（math:UngroundedStabilityCalibration）。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasFiltrationStage|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:Filtration to one of its math:FiltrationStage cells — a (threshold, substructure) pair of the indexed family. Domain math:Filtration, range math:FiltrationStage (stated in prose). A filtration is given by its stages; one declaring no stage is ill-formed (math:UnderspecifiedFiltration)."
+msgstr "将 math:Filtration 关联到其某个 math:FiltrationStage 单元——索引族中的一个（阈值，子结构）对。定义域为 math:Filtration，值域为 math:FiltrationStage（以行文陈述）。滤过由其各阶段给定；不声明任何阶段的滤过属于不良构造（math:UnderspecifiedFiltration）。"
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationThreshold|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:FiltrationStage to the real-valued threshold ε it sits at — the index value of a ONE-PARAMETER stage in the filtration. Domain math:FiltrationStage, range math:Quantity (stated in prose). A one-parameter stage names AT MOST one; a math:MultiparameterFiltration's stages carry a math:multiIndex tuple INSTEAD, so the threshold is not unconditionally required — a stage naming neither a threshold nor a math:multiIndex is ill-formed (math:UnderspecifiedFiltration via math:StageIndexPresenceConstraint). The monotonicity law math:filtrationMonotonicityLaw orders one-parameter stages by this threshold."
+msgstr "将 math:FiltrationStage 关联到其所处的实值阈值 ε——滤过中单参数阶段的指标值。定义域为 math:FiltrationStage，值域为 math:Quantity（以行文陈述）。单参数阶段至多命名一个；math:MultiparameterFiltration 的各阶段改为带有 math:multiIndex 元组，因此阈值并非无条件必需——既不命名阈值也不命名 math:multiIndex 的阶段属于不良构造（通过 math:StageIndexPresenceConstraint 触发 math:UnderspecifiedFiltration）。单调性定律 math:filtrationMonotonicityLaw 按此阈值对单参数阶段排序。"
+
+msgctxt "https://blackcatinformatics.ca/math/stageStructure|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:FiltrationStage to the substructure present at its threshold — the sub-space Kε of the filtered object at ε. Domain math:FiltrationStage, range math:TopologicalSpace (stated in prose). Every stage names exactly one; a stage without its structure is ill-formed (math:UnderspecifiedFiltration). The structure at a lower threshold is a math:subsetOf the structure at a higher one (math:filtrationMonotonicityLaw)."
+msgstr "将 math:FiltrationStage 关联到其阈值处存在的子结构——被滤过对象在 ε 处的子空间 Kε。定义域为 math:FiltrationStage，值域为 math:TopologicalSpace（以行文陈述）。每个阶段恰好命名一个；缺少结构的阶段属于不良构造（math:UnderspecifiedFiltration）。较低阈值处的结构是较高阈值处结构的 math:subsetOf（math:filtrationMonotonicityLaw）。"
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationIndexKind|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:Filtration to the quantity kind its threshold ε ranges over — the dimension of the index, such as a distance/scale (a math:Dimension) for a Vietoris–Rips or Čech filtration or a density for a sublevel-set filtration. Domain math:Filtration, range a math:Dimension or quantity kind (stated in prose). Names what the threshold measures, so two filtrations' thresholds are only comparable when their index kinds agree."
+msgstr "将 math:Filtration 关联到其阈值 ε 所取值的量种类——指标的量纲，例如 Vietoris–Rips 或 Čech 滤过的距离/尺度（一个 math:Dimension），或子水平集滤过的密度。定义域为 math:Filtration，值域为 math:Dimension 或量种类（以行文陈述）。命名阈值所度量的对象，使两个滤过的阈值只有在其指标种类一致时才可比较。"
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationAmbient|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:Filtration to the ambient object it filters — the point cloud, embedded image, or space whose substructures the stages are. Domain math:Filtration, range math:MathematicalObject (stated in prose, e.g. the image of a math:Embedding into a math:LatentSpace). The object the family of substructures lives in."
+msgstr "将 math:Filtration 关联到其所滤过的环境对象——各阶段的子结构所属的点云、嵌入图像或空间。定义域为 math:Filtration，值域为 math:MathematicalObject（以行文陈述，例如某个 math:Embedding 在 math:LatentSpace 中的像）。子结构族所处的对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/overFiltration|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:PersistenceLifetime to the math:Filtration it is read over — the indexed family across which the feature is born and dies. Domain math:PersistenceLifetime, range math:Filtration (stated in prose). A lifetime is always relative to a filtration; its birth and death thresholds are index values of that filtration."
+msgstr "将 math:PersistenceLifetime 关联到其所依据的 math:Filtration——特征在其中诞生与消亡的索引族。定义域为 math:PersistenceLifetime，值域为 math:Filtration（以行文陈述）。寿命总是相对于某个滤过而言；其诞生与死亡阈值是该滤过的指标值。"
+
+msgctxt "https://blackcatinformatics.ca/math/persistenceFeature|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:PersistenceLifetime to the topological feature it tracks — a math:HomologyGroup generator (a connected component, loop, or higher-dimensional void) whose birth and death the lifetime records. Domain math:PersistenceLifetime, range math:HomologyGroup (stated in prose). The feature whose survival across the filtration is the persistence signal."
+msgstr "将 math:PersistenceLifetime 关联到其所追踪的拓扑特征——某个 math:HomologyGroup 生成元（连通分支、环或更高维的空腔），寿命记录它的诞生与消亡。定义域为 math:PersistenceLifetime，值域为 math:HomologyGroup（以行文陈述）。其在滤过中的存续即为持续性信号的特征。"
+
+msgctxt "https://blackcatinformatics.ca/math/bornAt|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:PersistenceLifetime to the threshold at which its feature appears in the filtration — the birth ε of the feature. Domain math:PersistenceLifetime, range math:Quantity (stated in prose). Every lifetime names exactly one birth; a lifetime without it is ill-formed (math:UnderspecifiedPersistenceLifetime). Birth is always a finite threshold (a feature is born when it first appears); the death (math:diesAt) may be finite or math:PositiveInfinity."
+msgstr "将 math:PersistenceLifetime 关联到其特征在滤过中出现的阈值——特征的诞生 ε。定义域为 math:PersistenceLifetime，值域为 math:Quantity（以行文陈述）。每个寿命恰好命名一个诞生；缺少诞生的寿命属于不良构造（math:UnderspecifiedPersistenceLifetime）。诞生始终是有限阈值（特征在首次出现时诞生）；死亡（math:diesAt）可以是有限的，也可以是 math:PositiveInfinity。"
+
+msgctxt "https://blackcatinformatics.ca/math/diesAt|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:PersistenceLifetime to the threshold at which its feature disappears — the death ε of the feature, or math:PositiveInfinity for an ESSENTIAL feature that never dies within the filtration. Domain math:PersistenceLifetime, range a math:Quantity (the finite death threshold) or the individual math:PositiveInfinity (stated in prose). It is an rdf:Property, not an OWL ObjectProperty or OWL DatatypeProperty, precisely because its range spans both a finite quantity individual and the extended-real math:PositiveInfinity — the same extended-real modelling math:totalMass uses, so the honest RDF supertype carries both without a DL contradiction. A lifetime missing its death entirely is ill-formed (math:UnderspecifiedPersistenceLifetime): even an essential feature must state math:PositiveInfinity rather than omit the death."
+msgstr "将 math:PersistenceLifetime 关联到其特征消失的阈值——特征的死亡 ε，对在滤过中永不消亡的本质特征则为 math:PositiveInfinity。定义域为 math:PersistenceLifetime，值域为 math:Quantity（有限的死亡阈值）或个体 math:PositiveInfinity（以行文陈述）。它是 rdf:Property，而不是 OWL ObjectProperty 或 OWL DatatypeProperty，恰恰因为其值域既包含有限的量个体，又包含扩展实数 math:PositiveInfinity——与 math:totalMass 采用的扩展实数建模相同，因此诚实的 RDF 上位类型能够同时容纳两者而不导致描述逻辑矛盾。完全缺少死亡的寿命属于不良构造（math:UnderspecifiedPersistenceLifetime）：即使是本质特征，也必须表述 math:PositiveInfinity，而不是省略死亡。"
+
+msgctxt "https://blackcatinformatics.ca/math/credenceDerivationKind|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:StabilityCalibrationRecord to the math:CredenceDerivationKind it produces — math:similarityDerivedCredence or math:persistenceDerivedCredence. Domain math:StabilityCalibrationRecord, range math:CredenceDerivationKind (stated in prose). Every record names exactly one, so which signal a calibrated logic:confidence rests on is queryable; a record without it is ill-formed (math:UngroundedStabilityCalibration)."
+msgstr "将 math:StabilityCalibrationRecord 关联到其所产生的 math:CredenceDerivationKind——math:similarityDerivedCredence 或 math:persistenceDerivedCredence。定义域为 math:StabilityCalibrationRecord，值域为 math:CredenceDerivationKind（以行文陈述）。每条记录恰好命名一个，使经校准的 logic:confidence 所依据的信号可被查询；缺少它的记录属于不良构造（math:UngroundedStabilityCalibration）。"
+
+msgctxt "https://blackcatinformatics.ca/math/calibrationEvidence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:StabilityCalibrationRecord to the math:PersistenceLifetime whose persistence (death − birth) produced the calibrated credence — the evidence the confidence rests on. Domain math:StabilityCalibrationRecord, range math:PersistenceLifetime (stated in prose). Every record names at least one; a record with no evidence is an unwarranted number and is ill-formed (math:UngroundedStabilityCalibration)."
+msgstr "将 math:StabilityCalibrationRecord 关联到其持续性（死亡 − 诞生）产生了经校准可信度的 math:PersistenceLifetime——置信所依赖的证据。定义域为 math:StabilityCalibrationRecord，值域为 math:PersistenceLifetime（以行文陈述）。每条记录至少命名一个；没有证据的记录是无担保的数字，属于不良构造（math:UngroundedStabilityCalibration）。"
+
+msgctxt "https://blackcatinformatics.ca/math/stabilityGuarantee|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:StabilityCalibrationRecord to the math:Theorem underwriting its calibration — the stability result bounding how far the persistence, and hence the derived credence, can move under a perturbation of the underlying function (math:bottleneckStabilityTheorem, the 1-Lipschitz bottleneck bound). Domain math:StabilityCalibrationRecord, range math:Theorem (stated in prose). The warrant that turns a persistence-derived credence from a heuristic into a bounded quantity; a record without it is ill-formed (math:UngroundedStabilityCalibration)."
+msgstr "将 math:StabilityCalibrationRecord 关联到支撑其校准的 math:Theorem——界定在底层函数受扰动时持续性、从而导出的可信度可能变动幅度的稳定性结果（math:bottleneckStabilityTheorem，即 1-利普希茨瓶颈界）。定义域为 math:StabilityCalibrationRecord，值域为 math:Theorem（以行文陈述）。使持续性推导的可信度由启发式变为有界量的担保；缺少它的记录属于不良构造（math:UngroundedStabilityCalibration）。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasFiltrationStageRel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The HiLog reflection of stage membership as a binary relation individual, so the filtration-monotonicity law can predicate 's is a stage of K' inside a logic:Formula atom. Reflects the existing math:hasFiltrationStage declaration (rdfs:seeAlso), minting no second relation."
+msgstr "将阶段隶属关系反射为二元关系个体的 HiLog 反射，使滤过单调性定律能够在 logic:Formula 原子内断言“s 是 K 的一个阶段”。反射已有的 math:hasFiltrationStage 声明（rdfs:seeAlso），不创建第二个关系。"
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationThresholdRel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The HiLog reflection of a stage's threshold as a binary relation individual, so the filtration-monotonicity law can predicate 'stage s sits at threshold e' inside a logic:Formula atom. Reflects the existing math:filtrationThreshold declaration (rdfs:seeAlso)."
+msgstr "将阶段的阈值反射为二元关系个体的 HiLog 反射，使滤过单调性定律能够在 logic:Formula 原子内断言“阶段 s 处于阈值 e”。反射已有的 math:filtrationThreshold 声明（rdfs:seeAlso）。"
+
+msgctxt "https://blackcatinformatics.ca/math/stageStructureRel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The HiLog reflection of a stage's substructure as a binary relation individual, so the filtration-monotonicity law can predicate 'stage s carries substructure A' inside a logic:Formula atom. Reflects the existing math:stageStructure declaration (rdfs:seeAlso)."
+msgstr "将阶段的子结构反射为二元关系个体的 HiLog 反射，使滤过单调性定律能够在 logic:Formula 原子内断言“阶段 s 带有子结构 A”。反射已有的 math:stageStructure 声明（rdfs:seeAlso）。"
+
+msgctxt "https://blackcatinformatics.ca/math/thresholdOrderRel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The threshold-order relation the filtration-monotonicity law quantifies over: leq(e1,e2) holds exactly when ε₁ ≤ ε₂ in the filtration's real-valued index. A binary HiLog relation individual over which the law states 'a smaller threshold's structure is contained in a larger one's'; no first-class asserted property is minted, because the order is the numeric order on the index quantity, a derived comparison rather than authored data."
+msgstr "滤过单调性定律所量化的阈值序关系：当且仅当在滤过的实值指标中 ε₁ ≤ ε₂ 时 leq(e1,e2) 成立。是一个二元 HiLog 关系个体，定律借此陈述“较小阈值处的结构包含于较大阈值处的结构之中”；不创建一等的断言属性，因为该序是指标量上的数值序，是导出的比较，而不是编写出的数据。"
+
+msgctxt "https://blackcatinformatics.ca/math/subsetRel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The HiLog reflection of containment as a binary relation individual in the natural subset order, so the filtration-monotonicity law can state its consequent 'A ⊆ B' inside a logic:Formula atom. Reflects the existing transitive math:subsetOf declaration (rdfs:seeAlso), minting no second relation."
+msgstr "将包含关系反射为自然子集序下的二元关系个体的 HiLog 反射，使滤过单调性定律能够在 logic:Formula 原子内陈述其结论“A ⊆ B”。反射已有的传递声明 math:subsetOf（rdfs:seeAlso），不创建第二个关系。"
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationMonotonicityLaw|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The defining law of a math:Filtration as a universally-quantified first-order logic:Formula over the reified stage/threshold/structure signature: for a filtration K with stages s₁ and s₂ at thresholds ε₁ and ε₂ carrying substructures A and B, if ε₁ ≤ ε₂ then A math:subsetOf B. math: expresses the law; logic: owns reasoning over it. It is the monotonicity a filtration carries — the family of substructures grows with the threshold — and it is the ordering content the structural presence gate (math:UnderspecifiedFiltration) cannot express, so it is authored as a real law rather than left implicit. A sibling of math:continuityLaw and math:connectednessLaw in the same first-order style."
+msgstr "math:Filtration 的定义性定律，写成在具体化的阶段/阈值/结构签名上全称量化的一阶 logic:Formula：对于阶段 s₁ 和 s₂ 分别处于阈值 ε₁ 与 ε₂、带有子结构 A 与 B 的滤过 K，若 ε₁ ≤ ε₂，则 A math:subsetOf B。math: 表达该定律；logic: 掌管围绕它的推理。这是滤过所带的单调性——子结构族随阈值增大而增长——也是结构存在性门禁（math:UnderspecifiedFiltration）无法表达的序内容，因此它被写成一条真正的定律，而不是隐含不言。与 math:continuityLaw 和 math:connectednessLaw 同属一阶风格的同级。"
+
+msgctxt "https://blackcatinformatics.ca/math/TensorComputationGraph|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A neural network's forward pass AS a mathematical object: an expression graph whose nodes are math:ApplicationExpressions over tensor operators (math:matrixProduct, math:tensorContraction, math:AttentionOperation as a bilinear form), whose leaves are math:WeightTensors in a math:ParameterSpace, and whose structure is the architecture. A subclass of math:MathematicalObject naming its math:computationNode(s); it reuses the expression AST wholesale (the nodes are math:ApplicationExpression with indexed math:ArgumentSlot operands), so the application/slot gates apply unchanged. A graph declaring no computation node is ill-formed (math:MalformedTensorComputationGraph). The AI's reflection on this structure is carried at the logic: metalevel, not in math:."
+msgstr "神经网络的前向传播作为数学对象：一个表达式图，其节点是作用于张量算子（math:matrixProduct、math:tensorContraction，以及作为双线性形式的 math:AttentionOperation）上的 math:ApplicationExpression，其叶子是位于 math:ParameterSpace 中的 math:WeightTensor，其结构即为架构。是 math:MathematicalObject 的子类，命名其 math:computationNode；它整体复用表达式 AST（节点是带有带指标的 math:ArgumentSlot 操作数的 math:ApplicationExpression），因此应用与槽位门禁原样适用。不声明任何计算节点的图属于不良构造（math:MalformedTensorComputationGraph）。AI 对该结构的反思承载于 logic: 元层，而不在 math: 中。"
+
+msgctxt "https://blackcatinformatics.ca/math/NeuralLayer|http://www.w3.org/2004/02/skos/core#definition"
+msgid "One layer of a math:TensorComputationGraph — a stage applying a math:WeightTensor (via a linear map) followed by a math:ActivationFunction. A subclass of math:MathematicalObject; a math:WeightTensor names the layer it is the weight of through math:weightOf. Layers compose into the architecture the graph represents (math:architectureOf)."
+msgstr "math:TensorComputationGraph 的一层——先施加 math:WeightTensor（经由线性映射），再施加 math:ActivationFunction 的一个阶段。是 math:MathematicalObject 的子类；math:WeightTensor 通过 math:weightOf 命名其作为权重所属的层。各层复合成图所表示的架构（math:architectureOf）。"
+
+msgctxt "https://blackcatinformatics.ca/math/WeightTensor|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A weight tensor: the learned parameters of a math:NeuralLayer — a leaf of the math:TensorComputationGraph living in a declared math:ParameterSpace. A subclass of math:MathematicalObject naming its layer through math:weightOf and the parameter space it lives in through math:inParameterSpace. A weight tensor without a declared parameter space is ill-formed (math:UnframedWeightTensor)."
+msgstr "权重张量：math:NeuralLayer 的学得参数——math:TensorComputationGraph 的一个叶子，位于已声明的 math:ParameterSpace 中。是 math:MathematicalObject 的子类，通过 math:weightOf 命名其所属层，并通过 math:inParameterSpace 命名其所处的参数空间。没有声明参数空间的权重张量属于不良构造（math:UnframedWeightTensor）。"
+
+msgctxt "https://blackcatinformatics.ca/math/AttentionOperation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The attention operation as a mathematical operator: a bilinear form over query, key, and value tensors producing a context-weighted combination (softmax(QKᵀ/√d)V). A subclass of math:Operation, so it is applied inside a math:ApplicationExpression with indexed math:ArgumentSlot operands (the Q/K/V positions) exactly like any other operator — no parallel machinery. The core operator of transformer architectures."
+msgstr "作为数学算子的注意力运算：对查询、键和值张量的双线性形式，产生按上下文加权的组合（softmax(QKᵀ/√d)V）。是 math:Operation 的子类，因此像其他算子一样在带有带指标的 math:ArgumentSlot 操作数（Q/K/V 位置）的 math:ApplicationExpression 内被应用——没有并行机制。是 Transformer 架构的核心算子。"
+
+msgctxt "https://blackcatinformatics.ca/math/ParameterSpace|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The parameter space of a model — the high-dimensional vector space its math:WeightTensors live in, over which the math:OptimizationProblem searches. A subclass of math:VectorSpace named by a weight tensor through math:inParameterSpace and by a model or graph through math:parameterSpaceOf. Training is a trajectory through this space."
+msgstr "模型的参数空间——其 math:WeightTensor 所在的高维向量空间，math:OptimizationProblem 在其上进行搜索。是 math:VectorSpace 的子类，由权重张量通过 math:inParameterSpace 命名，由模型或图通过 math:parameterSpaceOf 命名。训练是穿过该空间的一条轨迹。"
+
+msgctxt "https://blackcatinformatics.ca/math/matrixProduct|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The matrix-product operator (matmul): the non-commutative multiplication of two matrices/tensors along a shared axis, applied inside a math:ApplicationExpression with two indexed math:ArgumentSlot operands. The workhorse operator of a tensor computation graph."
+msgstr "矩阵乘积算子（matmul）：沿共享轴对两个矩阵/张量作的非交换乘法，在带有两个带指标的 math:ArgumentSlot 操作数的 math:ApplicationExpression 内应用。是张量计算图的主力算子。"
+
+msgctxt "https://blackcatinformatics.ca/math/tensorContraction|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The tensor-contraction operator: summation over paired indices of one or more tensors (the general einsum operation matrix product specializes), applied inside a math:ApplicationExpression over indexed math:ArgumentSlot operands."
+msgstr "张量缩并算子：对一个或多个张量的成对指标求和（矩阵乘积是其特例的一般 einsum 运算），在带有带指标的 math:ArgumentSlot 操作数的 math:ApplicationExpression 内应用。"
+
+msgctxt "https://blackcatinformatics.ca/math/computationNode|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a math:TensorComputationGraph to one of its nodes — a math:ApplicationExpression applying a tensor operator to indexed operands. Domain math:TensorComputationGraph, range math:ApplicationExpression (stated in prose). Reusing the expression AST means the node inherits the application/slot well-formedness gates; a graph with no computation node is ill-formed (math:MalformedTensorComputationGraph)."
+msgstr "将 math:TensorComputationGraph 关联到其某个节点——对带指标的操作数施加张量算子的 math:ApplicationExpression。定义域为 math:TensorComputationGraph，值域为 math:ApplicationExpression（以行文陈述）。复用表达式 AST 意味着该节点继承应用与槽位的良构门禁；没有计算节点的图属于不良构造（math:MalformedTensorComputationGraph）。"
