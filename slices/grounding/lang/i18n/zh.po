@@ -5703,3 +5703,243 @@ msgstr "类范围的封闭世界权威，要求每个 lang:Form 都携带 lang:i
 msgctxt "https://blackcatinformatics.ca/lang/wordFormLexemeClosure|skos:definition"
 msgid "The class-scoped closed-world authority requiring every lang:WordForm to carry lang:lexemeOf; its paired universal restriction fixes the value as a lang:Lexeme without creating an existential witness."
 msgstr "类范围的封闭世界权威，要求每个 lang:WordForm 都携带 lang:lexemeOf；与之配对的全称限制把值确定为 lang:Lexeme，而不产生存在性见证。"
+
+msgctxt "https://blackcatinformatics.ca/lang/grammarSignSystemClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:Grammar to carry lang:grammarFor; its paired universal restriction fixes the value as a lang:SignSystem without creating an existential witness."
+msgstr "以类为作用域的闭世界权威：要求每个 lang:Grammar 都携带 lang:grammarFor；与之配对的全称限制将取值固定为 lang:SignSystem，而不产生存在性见证。"
+
+msgctxt "https://blackcatinformatics.ca/lang/grammarRuleOwnerClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:GrammarRule to carry lang:grammarRuleOf; its paired universal restriction fixes the value as a lang:Grammar without creating an existential witness."
+msgstr "以类为作用域的闭世界权威：要求每个 lang:GrammarRule 都携带 lang:grammarRuleOf；与之配对的全称限制将取值固定为 lang:Grammar，而不产生存在性见证。"
+
+msgctxt "https://blackcatinformatics.ca/lang/surfaceAnalysisLevelClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:SurfaceForm to carry lang:analysisLevel; its paired universal restriction fixes the value type without creating an existential witness."
+msgstr "以类为作用域的闭世界权威：要求每个 lang:SurfaceForm 都携带 lang:analysisLevel；与之配对的全称限制固定了取值类型，而不产生存在性见证。"
+
+msgctxt "https://blackcatinformatics.ca/lang/morphFeatureKeyClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:MorphFeature to carry lang:featureKey; its paired universal restriction fixes the value type without creating an existential witness."
+msgstr "以类为作用域的闭世界权威：要求每个 lang:MorphFeature 都携带 lang:featureKey；与之配对的全称限制固定了取值类型，而不产生存在性见证。"
+
+msgctxt "https://blackcatinformatics.ca/lang/morphFeatureValueClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:MorphFeature to carry lang:featureValue; its paired universal restriction fixes the value type without creating an existential witness."
+msgstr "以类为作用域的闭世界权威：要求每个 lang:MorphFeature 都携带 lang:featureValue；与之配对的全称限制固定了取值类型，而不产生存在性见证。"
+
+msgctxt "https://blackcatinformatics.ca/lang/surfaceScriptClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:SurfaceForm to carry lang:inScript; its paired universal restriction fixes the value type without creating an existential witness."
+msgstr "以类为作用域的闭世界权威：要求每个 lang:SurfaceForm 都携带 lang:inScript；与之配对的全称限制固定了取值类型，而不产生存在性见证。"
+
+msgctxt "https://blackcatinformatics.ca/lang/surfaceNormalizationClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:SurfaceForm to carry lang:unicodeNormalization; the declaration remains a validation requirement rather than an open-world existential."
+msgstr "以类为作用域的闭世界权威：要求每个 lang:SurfaceForm 都携带 lang:unicodeNormalization；该声明仍是一项验证要求，而非开放世界的存在量化。"
+
+msgctxt "https://blackcatinformatics.ca/lang/surfaceCollationClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:SurfaceForm to carry lang:collationLocale; the declaration remains a validation requirement rather than an open-world existential."
+msgstr "以类为作用域的闭世界权威：要求每个 lang:SurfaceForm 都携带 lang:collationLocale；该声明仍是一项验证要求，而非开放世界的存在量化。"
+
+msgctxt "https://blackcatinformatics.ca/lang/anchorSourceClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:SurfaceAnchor to carry lang:anchorSource; the requirement is checked without creating an open-world witness."
+msgstr "以类为作用域的闭世界权威：要求每个 lang:SurfaceAnchor 都携带 lang:anchorSource；该要求的检查不产生开放世界见证。"
+
+msgctxt "https://blackcatinformatics.ca/lang/anchorStartClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:SurfaceAnchor to carry the integer-valued lang:anchorStart path."
+msgstr "以类为作用域的闭世界权威：要求每个 lang:SurfaceAnchor 都携带整数值的 lang:anchorStart 路径。"
+
+msgctxt "https://blackcatinformatics.ca/lang/anchorEndClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:SurfaceAnchor to carry the integer-valued lang:anchorEnd path."
+msgstr "以类为作用域的闭世界权威：要求每个 lang:SurfaceAnchor 都携带整数值的 lang:anchorEnd 路径。"
+
+msgctxt "https://blackcatinformatics.ca/lang/anchorOffsetSpaceClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:SurfaceAnchor to carry lang:offsetSpace; its paired universal restriction fixes the value type."
+msgstr "以类为作用域的闭世界权威：要求每个 lang:SurfaceAnchor 都携带 lang:offsetSpace；与之配对的全称限制固定了取值类型。"
+
+msgctxt "https://blackcatinformatics.ca/lang/graphemeScriptClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:Grapheme to carry lang:inScript; its paired universal restriction fixes the value type without creating an existential witness."
+msgstr "以类为作用域的闭世界权威：要求每个 lang:Grapheme 都携带 lang:inScript；与之配对的全称限制固定了取值类型，而不产生存在性见证。"
+
+msgctxt "https://blackcatinformatics.ca/lang/denotationFormClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:Denotation to carry lang:denotedForm; its paired universal restriction fixes the value type."
+msgstr "以类为作用域的闭世界权威：要求每个 lang:Denotation 都携带 lang:denotedForm；与之配对的全称限制固定了取值类型。"
+
+msgctxt "https://blackcatinformatics.ca/lang/denotationKindClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:Denotation to carry lang:denotationKind; its paired universal restriction fixes the value type."
+msgstr "以类为作用域的闭世界权威：要求每个 lang:Denotation 都携带 lang:denotationKind；与之配对的全称限制固定了取值类型。"
+
+msgctxt "https://blackcatinformatics.ca/lang/denotationTargetClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:Denotation to carry lang:denotationTarget; the requirement is checked without creating an open-world witness."
+msgstr "以类为作用域的闭世界权威：要求每个 lang:Denotation 都携带 lang:denotationTarget；该要求的检查不产生开放世界见证。"
+
+msgctxt "https://blackcatinformatics.ca/lang/denotationContextClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:Denotation to carry lang:denotationContext; the requirement is checked without creating an open-world witness."
+msgstr "以类为作用域的闭世界权威：要求每个 lang:Denotation 都携带 lang:denotationContext；该要求的检查不产生开放世界见证。"
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingContentClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:Rendering to carry lang:renderedContent; the requirement is checked without creating an open-world witness."
+msgstr "以类为作用域的闭世界权威：要求每个 lang:Rendering 都携带 lang:renderedContent；该要求的检查不产生开放世界见证。"
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingConventionClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:Rendering to carry lang:renderingConvention; the requirement is checked without creating an open-world witness."
+msgstr "以类为作用域的闭世界权威：要求每个 lang:Rendering 都携带 lang:renderingConvention；该要求的检查不产生开放世界见证。"
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingPreservationClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:Rendering to carry lang:renderingPreservation; the requirement is checked without creating an open-world witness."
+msgstr "以类为作用域的闭世界权威：要求每个 lang:Rendering 都携带 lang:renderingPreservation；该要求的检查不产生开放世界见证。"
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingKindClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:Rendering to carry lang:renderingKind; its paired universal restriction fixes the value type."
+msgstr "以类为作用域的闭世界权威：要求每个 lang:Rendering 都携带 lang:renderingKind；与之配对的全称限制固定了取值类型。"
+
+msgctxt "https://blackcatinformatics.ca/lang/translationSourceClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:TranslationUnit to carry lang:translationSource; the requirement is checked without creating an open-world witness."
+msgstr "以类为作用域的闭世界权威：要求每个 lang:TranslationUnit 都携带 lang:translationSource；该要求的检查不产生开放世界见证。"
+
+msgctxt "https://blackcatinformatics.ca/lang/translationTargetClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:TranslationUnit to carry lang:translationTarget; the requirement is checked without creating an open-world witness."
+msgstr "以类为作用域的闭世界权威：要求每个 lang:TranslationUnit 都携带 lang:translationTarget；该要求的检查不产生开放世界见证。"
+
+msgctxt "https://blackcatinformatics.ca/lang/translationCorrespondenceClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:TranslationUnit to carry lang:translationCorrespondence; its paired universal restriction fixes the value type."
+msgstr "以类为作用域的闭世界权威：要求每个 lang:TranslationUnit 都携带 lang:translationCorrespondence；与之配对的全称限制固定了取值类型。"
+
+msgctxt "https://blackcatinformatics.ca/lang/translationMethodClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:TranslationUnit to carry lang:translationMethod; its paired universal restriction fixes the value type."
+msgstr "以类为作用域的闭世界权威：要求每个 lang:TranslationUnit 都携带 lang:translationMethod；与之配对的全称限制固定了取值类型。"
+
+msgctxt "https://blackcatinformatics.ca/lang/paraphraseSamenessClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:Paraphrase to carry lang:paraphraseSamenessKind; its paired universal restriction fixes the value type."
+msgstr "以类为作用域的闭世界权威：要求每个 lang:Paraphrase 都携带 lang:paraphraseSamenessKind；与之配对的全称限制固定了取值类型。"
+
+msgctxt "https://blackcatinformatics.ca/lang/gmnSecurityRingRangeClosure|skos:definition"
+msgid "The property-global closed-world authority reading gmeow:gmnSecurityRing's rdfs:range gmeow:GmnSecurityRing as a validation obligation: every ring an envelope names is a declared gmeow:GmnSecurityRing, not merely inferable as one."
+msgstr "以属性为全局作用域的闭世界权威：将 gmeow:gmnSecurityRing 的 rdfs:range gmeow:GmnSecurityRing 解读为一项验证义务：信封所指名的每个环都是已声明的 gmeow:GmnSecurityRing，而不仅仅是可推断为此类。"
+
+msgctxt "https://blackcatinformatics.ca/lang/gmnEnvelopeCorrespondenceRangeClosure|skos:definition"
+msgid "The property-global closed-world authority reading gmeow:gmnEnvelopeCorrespondence's rdfs:range logic:Correspondence as a validation obligation: the losslessness judgment an envelope points at is a declared logic:Correspondence, never an untyped node standing in for one."
+msgstr "以属性为全局作用域的闭世界权威：将 gmeow:gmnEnvelopeCorrespondence 的 rdfs:range logic:Correspondence 解读为一项验证义务：信封所指向的无损性判断是已声明的 logic:Correspondence，绝不是充当它的无类型节点。"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnEnvelopeStandpointRequiredConstraint|skos:definition"
+msgid "A GMN envelope carries its asserting standpoint as required annotation metadata rather than an existential logical role."
+msgstr "GMN 信封将其断言立场作为必备的注解元数据携带，而不是作为存在性逻辑角色。"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnEnvelopeStandpointResourceConstraint|skos:definition"
+msgid "Every asserting standpoint on a GMN envelope is a resource, preserving the resource-valued standpoint contract without restricting its annotation property as an OWL object role."
+msgstr "GMN 信封上的每个断言立场都是资源，从而保持立场取值为资源的契约，而不把其注解属性限制为 OWL 对象角色。"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnExportRingBindingConstraint|skos:definition"
+msgid "A closed-world integrity constraint requiring every gmeow:GmnEnvelope generated by a gmeow:processExport activity to name a gmeow:gmnSecurityRing."
+msgstr "一项闭世界完整性约束，要求由 gmeow:processExport 活动生成的每个 gmeow:GmnEnvelope 都指名一个 gmeow:gmnSecurityRing。"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnEnvelopeRingNodeKindConstraint|skos:definition"
+msgid "A closed-world integrity constraint: a gmeow:GmnEnvelope's gmeow:gmnSecurityRing is an IRI — the admission class is a citable ring individual of the shared lattice, not a blank node minted inside the envelope."
+msgstr "一项闭世界完整性约束：gmeow:GmnEnvelope 的 gmeow:gmnSecurityRing 是 IRI——准入类别是共享格中可引用的环个体，而不是在信封内部生成的空白节点。"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnEnvelopeCorrespondenceNodeKindConstraint|skos:definition"
+msgid "A closed-world integrity constraint: a gmeow:GmnEnvelope's gmeow:gmnEnvelopeCorrespondence is an IRI — the losslessness judgment is a citable logic:Correspondence other claims can point at, not a blank node reachable only through this envelope."
+msgstr "一项闭世界完整性约束：gmeow:GmnEnvelope 的 gmeow:gmnEnvelopeCorrespondence 是 IRI——无损性判断是其他主张可以指向的、可引用的 logic:Correspondence，而不是只能通过该信封到达的空白节点。"
+
+msgctxt "https://blackcatinformatics.ca/lang/SlotContiguityConstraint|skos:definition"
+msgid "A first-order integrity constraint over finite RDF graphs: every slot index of a lang:ComposedForm is zero or has an observed predecessor whose index plus one equals it. Combined with exact-one integer indexes and sibling-index uniqueness, this is exactly zero-based contiguity, not a structural proxy."
+msgstr "一项针对有限 RDF 图的一阶完整性约束：lang:ComposedForm 的每个槽位索引要么为零，要么存在一个已观察到的前驱，其索引加一等于该索引。结合索引恰为一个整数以及同级索引唯一性，这恰好就是从零开始的连续性，而不是结构上的替代。"
+
+msgctxt "https://blackcatinformatics.ca/lang/GraphemeRepertoireConstraint|skos:definition"
+msgid "A closed-world integrity constraint: a lang:Grapheme is in the repertoire of the lang:Script it declares (the script lists it through lang:hasGrapheme)."
+msgstr "一项闭世界完整性约束：lang:Grapheme 属于其所声明的 lang:Script 的字符库（该文字通过 lang:hasGrapheme 列出它）。"
+
+msgctxt "https://blackcatinformatics.ca/lang/ConfidenceModelConstraint|skos:definition"
+msgid "A closed-world integrity constraint: a reading claim (a subject of lang:aboutReading) carrying a logic:probability declares a logic:probabilityModel."
+msgstr "一项闭世界完整性约束：携带 logic:probability 的解读主张（lang:aboutReading 的主语）须声明 logic:probabilityModel。"
+
+msgctxt "https://blackcatinformatics.ca/lang/ProfileAttributionConstraint|skos:definition"
+msgid "A closed-world integrity constraint: every lang:AnalysisOutput names, through lang:analyzedUnderProfile, a lang:CanonicalizationProfile that declares at least one lang:hasStage. An output naming no profile, or naming a profile with an undeclared pipeline, is rejected — the analyzer-stratum mirror of the engine-vantage rule, so a fold key's comparability is never a silent coincidence."
+msgstr "一项闭世界完整性约束：每个 lang:AnalysisOutput 都通过 lang:analyzedUnderProfile 指名一个至少声明了一个 lang:hasStage 的 lang:CanonicalizationProfile。未指名任何配置的输出，或所指名配置的流水线未声明的输出，均被拒绝——这是引擎视角规则在分析器层的镜像，从而使折叠键的可比性绝不会是无声的巧合。"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnConfusableGlyphConstraint|skos:definition"
+msgid "A closed-world integrity constraint: no two distinct graphemes of gmeow:gmnScript are a declared gmeow:gmnConfusableWith pair."
+msgstr "一项闭世界完整性约束：gmeow:gmnScript 的任意两个不同字素都不构成已声明的 gmeow:gmnConfusableWith 配对。"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnGlyphCollisionConstraint|skos:definition"
+msgid "A closed-world integrity constraint: two distinct graphemes of one script sharing a gmeow:gmnCodepoints value must both carry a gmeow:gmnSigilScope."
+msgstr "一项闭世界完整性约束：同一文字中共享某个 gmeow:gmnCodepoints 值的两个不同字素必须都携带 gmeow:gmnSigilScope。"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnCompactionOverclaimConstraint|skos:definition"
+msgid "A closed-world integrity constraint: a gmeow:GmnCompaction that links a logic:Correspondence claiming mnemomorphic recoverability, exact preservation, or soundness under approximation overclaims — compaction is get-leg-only (validation-only)."
+msgstr "一项闭世界完整性约束：若 gmeow:GmnCompaction 所链接的 logic:Correspondence 声称具有助记同态可恢复性、精确保持或近似下的可靠性，则构成过度声明——紧凑化仅限于 get 腿（仅验证）。"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnVersionOverclaimConstraint|skos:definition"
+msgid "A closed-world integrity constraint: a GMN migration whose carried lang:translationCorrespondence claims logic:mnemomorphic true over a stronger-than-additive version bump (a destination gmeow:versionScale other than gmeow:scaleMinor or gmeow:scaleTrivial) overclaims — the version machinery never claims more than its lineage discharges."
+msgstr "一项闭世界完整性约束：若某次 GMN 迁移所携带的 lang:translationCorrespondence 在强于增量式的版本跃升（目标 gmeow:versionScale 不是 gmeow:scaleMinor 或 gmeow:scaleTrivial）上声称 logic:mnemomorphic 为真，则构成过度声明——版本机制所声称的绝不超出其谱系所能履行的范围。"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnmarkedSourceProseConstraint|skos:definition"
+msgid "A closed-world integrity constraint: a lang:TranslationUnit whose lang:translationSource is a lang:SurfaceForm realizing no analyzed form must have that surface typed lang:UnanalyzedProse."
+msgstr "一项闭世界完整性约束：lang:TranslationUnit 的 lang:translationSource 若是未实现任何已分析形式的 lang:SurfaceForm，则该表层必须具有类型 lang:UnanalyzedProse。"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnmarkedSourceOverclaimConstraint|skos:definition"
+msgid "A closed-world integrity constraint: a lang:TranslationUnit whose lang:translationSource is a lang:SurfaceForm realizing no analyzed form must carry a logic:Correspondence whose logic:preservationKind is the weakest judgment (logic:Unsupported or logic:ValidationOnly)."
+msgstr "一项闭世界完整性约束：lang:TranslationUnit 的 lang:translationSource 若是未实现任何已分析形式的 lang:SurfaceForm，则必须携带一个 logic:Correspondence，其 logic:preservationKind 为最弱的判断（logic:Unsupported 或 logic:ValidationOnly）。"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnmarkedTargetProseConstraint|skos:definition"
+msgid "A closed-world integrity constraint: a lang:TranslationUnit whose lang:translationTarget is a lang:SurfaceForm realizing no analyzed form must have that surface typed lang:UnanalyzedProse."
+msgstr "一项闭世界完整性约束：lang:TranslationUnit 的 lang:translationTarget 若是未实现任何已分析形式的 lang:SurfaceForm，则该表层必须具有类型 lang:UnanalyzedProse。"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnmarkedTargetOverclaimConstraint|skos:definition"
+msgid "A closed-world integrity constraint: a lang:TranslationUnit whose lang:translationTarget is a lang:SurfaceForm realizing no analyzed form must carry a logic:Correspondence whose logic:preservationKind is the weakest judgment (logic:Unsupported or logic:ValidationOnly)."
+msgstr "一项闭世界完整性约束：lang:TranslationUnit 的 lang:translationTarget 若是未实现任何已分析形式的 lang:SurfaceForm，则必须携带一个 logic:Correspondence，其 logic:preservationKind 为最弱的判断（logic:Unsupported 或 logic:ValidationOnly）。"
+
+msgctxt "https://blackcatinformatics.ca/lang/SurfaceAnalysisStructureConstraint|skos:definition"
+msgid "A closed-world integrity constraint: a lang:SurfaceForm's structure matches its declared lang:analysisLevel — a parsedLevel surface lang:realizes a lang:ComposedForm, a rawLevel surface is typed lang:UnanalyzedProse, and no surface both realizes an analyzed form and is typed unanalyzed prose."
+msgstr "一项闭世界完整性约束：lang:SurfaceForm 的结构与其所声明的 lang:analysisLevel 相符——parsedLevel 的表层 lang:realizes 一个 lang:ComposedForm，rawLevel 的表层具有类型 lang:UnanalyzedProse，且没有任何表层既实现已分析形式又被标为未分析文本。"
+
+msgctxt "https://blackcatinformatics.ca/lang/DependencyLeavesAnalysisConstraint|skos:definition"
+msgid "A closed-world integrity constraint: a lang:FormSlot's lang:dependsOn head reference stays within the lang:Analysis its slot belongs to — a slot lang:inAnalysis ?a that lang:dependsOn a head ?h names a head that is itself lang:inAnalysis ?a. The dependency-cycle half is the peer lang:FormSlotAcyclicDependencyConstraint."
+msgstr "一项闭世界完整性约束：lang:FormSlot 的 lang:dependsOn 中心语引用保持在其槽位所属的 lang:Analysis 之内——lang:inAnalysis ?a 且 lang:dependsOn 中心语 ?h 的槽位，所指名的中心语本身也 lang:inAnalysis ?a。依存环的那一半由对等约束 lang:FormSlotAcyclicDependencyConstraint 负责。"
+
+msgctxt "https://blackcatinformatics.ca/lang/DenotationNonSurfaceConstraint|skos:definition"
+msgid "A closed-world integrity constraint: a lang:Denotation's lang:denotedForm is not a lang:SurfaceForm — meaning attaches above the byte level."
+msgstr "一项闭世界完整性约束：lang:Denotation 的 lang:denotedForm 不是 lang:SurfaceForm——意义附着于字节层之上。"
+
+msgctxt "https://blackcatinformatics.ca/lang/AmbiguousDenotationRoutingConstraint|skos:definition"
+msgid "A closed-world integrity constraint: a lang:Denotation whose denoted form's head lexeme carries more than one lang:Sense (two distinct senses lang:senseOf the lexeme) routes through one via lang:viaSense."
+msgstr "一项闭世界完整性约束：若 lang:Denotation 所指称形式的中心词位携带多于一个 lang:Sense（两个不同的词义 lang:senseOf 该词位），则它经由 lang:viaSense 通过其中之一。"
+
+msgctxt "https://blackcatinformatics.ca/lang/DenotationKindMatchConstraint|skos:definition"
+msgid "A closed-world integrity constraint: a lang:denotationKind matches its lang:denotationTarget's type — denotesLogicFormula a logic:Formula, denotesLogicType a logic:Type, denotesLogicTerm a logic:Individual, denotesClass an OWL Class, and denotesByDescription a lang:Intension."
+msgstr "一项闭世界完整性约束：lang:denotationKind 与其 lang:denotationTarget 的类型相符——denotesLogicFormula 对应 logic:Formula，denotesLogicType 对应 logic:Type，denotesLogicTerm 对应 logic:Individual，denotesClass 对应 OWL 类，denotesByDescription 对应 lang:Intension。"
+
+msgctxt "https://blackcatinformatics.ca/lang/IndexicalAnchoredConstraint|skos:definition"
+msgid "A closed-world integrity constraint: an indexical lang:Denotation (lang:isIndexical true) whose reading was produced by a lang:InterpretationAct is anchored — the act names a lang:IndexicalAnchor through lang:anchorsIndexical."
+msgstr "一项闭世界完整性约束：指示性的 lang:Denotation（lang:isIndexical 为真），若其解读由某个 lang:InterpretationAct 产出，则必须被锚定——该行为通过 lang:anchorsIndexical 指名一个 lang:IndexicalAnchor。"
+
+msgctxt "https://blackcatinformatics.ca/lang/FregeDisjointSenseConstraint|skos:definition"
+msgid "A closed-world integrity constraint: a lang:Sense node is not also typed lang:Form or lang:Denotation — the sense corner of the Frege triangle is neither a form nor a denotation."
+msgstr "一项闭世界完整性约束：lang:Sense 节点不同时具有类型 lang:Form 或 lang:Denotation——弗雷格三角中的涵义顶点既不是形式也不是指称。"
+
+msgctxt "https://blackcatinformatics.ca/lang/FregeDisjointDenotationConstraint|skos:definition"
+msgid "A closed-world integrity constraint: a lang:Denotation node is not also typed lang:Form — the reference corner of the Frege triangle is not a form."
+msgstr "一项闭世界完整性约束：lang:Denotation 节点不同时具有类型 lang:Form——弗雷格三角中的指称顶点不是形式。"
+
+msgctxt "https://blackcatinformatics.ca/lang/RenderingNotIdentityConstraint|skos:definition"
+msgid "A closed-world integrity constraint: a lang:Rendering is not its own lang:renderedContent — a rendering realizes content as a distinct form, so a self-identical rendering is a crossing that never happened."
+msgstr "一项闭世界完整性约束：lang:Rendering 不是其自身的 lang:renderedContent——呈现将内容实现为一个相异的形式，因此与自身相同的呈现是一次从未发生的跨越。"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnScriptCodepointPresenceConstraint|skos:definition"
+msgid "A closed-world integrity constraint: every lang:Grapheme in the repertoire of gmeow:gmnScript (listed through lang:hasGrapheme) carries a gmeow:gmnCodepoints spelling — the GMN glyph table is codepoint-explicit."
+msgstr "一项闭世界完整性约束：gmeow:gmnScript 字符库中的每个 lang:Grapheme（通过 lang:hasGrapheme 列出）都携带 gmeow:gmnCodepoints 拼写——GMN 字形表显式给出码点。"
+
+msgctxt "https://blackcatinformatics.ca/lang/TokenParseReport|skos:definition"
+msgid "A descriptive result record grouping the supplied dependency label, head wording and sentence index reported for one token within one Analysis."
+msgstr "一种描述性结果记录，汇集针对某个词元在一个 Analysis 内所报告的、所提供的依存标签、中心语措辞与句子索引。"
+
+msgctxt "https://blackcatinformatics.ca/lang/parseInAnalysis|skos:definition"
+msgid "The one actual Analysis context to which this TokenParseReport belongs."
+msgstr "该 TokenParseReport 所属的那个唯一实际的 Analysis 语境。"
+
+msgctxt "https://blackcatinformatics.ca/lang/reportedDependencyLabel|skos:definition"
+msgid "The exact dependency-relation code supplied for the token described by this TokenParseReport."
+msgstr "为该 TokenParseReport 所描述的词元所提供的确切依存关系代码。"
+
+msgctxt "https://blackcatinformatics.ca/lang/reportedHeadText|skos:definition"
+msgid "The head-word text supplied for the token described by this TokenParseReport, retaining its complete string literal."
+msgstr "为该 TokenParseReport 所描述的词元所提供的中心词文本，保留其完整的字符串字面量。"
+
+msgctxt "https://blackcatinformatics.ca/lang/reportedSentenceIndex|skos:definition"
+msgid "The integer supplied as the sentence index of the token described by this TokenParseReport within its analysis input."
+msgstr "为该 TokenParseReport 所描述的词元所提供的整数，作为其在分析输入中的句子索引。"

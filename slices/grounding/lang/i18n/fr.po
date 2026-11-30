@@ -5703,3 +5703,243 @@ msgstr "L’autorité de monde clos à portée de classe exigeant que toute lang
 msgctxt "https://blackcatinformatics.ca/lang/wordFormLexemeClosure|skos:definition"
 msgid "The class-scoped closed-world authority requiring every lang:WordForm to carry lang:lexemeOf; its paired universal restriction fixes the value as a lang:Lexeme without creating an existential witness."
 msgstr "L’autorité de monde clos à portée de classe exigeant que toute lang:WordForm porte lang:lexemeOf ; sa restriction universelle appariée fixe la valeur comme une lang:Lexeme sans créer de témoin existentiel."
+
+msgctxt "https://blackcatinformatics.ca/lang/grammarSignSystemClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:Grammar to carry lang:grammarFor; its paired universal restriction fixes the value as a lang:SignSystem without creating an existential witness."
+msgstr "L’autorité en monde clos, portée par la classe, qui exige que chaque lang:Grammar porte lang:grammarFor ; sa restriction universelle jumelée fixe la valeur comme un lang:SignSystem sans créer de témoin existentiel."
+
+msgctxt "https://blackcatinformatics.ca/lang/grammarRuleOwnerClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:GrammarRule to carry lang:grammarRuleOf; its paired universal restriction fixes the value as a lang:Grammar without creating an existential witness."
+msgstr "L’autorité en monde clos, portée par la classe, qui exige que chaque lang:GrammarRule porte lang:grammarRuleOf ; sa restriction universelle jumelée fixe la valeur comme une lang:Grammar sans créer de témoin existentiel."
+
+msgctxt "https://blackcatinformatics.ca/lang/surfaceAnalysisLevelClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:SurfaceForm to carry lang:analysisLevel; its paired universal restriction fixes the value type without creating an existential witness."
+msgstr "L’autorité en monde clos, portée par la classe, qui exige que chaque lang:SurfaceForm porte lang:analysisLevel ; sa restriction universelle jumelée fixe le type de la valeur sans créer de témoin existentiel."
+
+msgctxt "https://blackcatinformatics.ca/lang/morphFeatureKeyClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:MorphFeature to carry lang:featureKey; its paired universal restriction fixes the value type without creating an existential witness."
+msgstr "L’autorité en monde clos, portée par la classe, qui exige que chaque lang:MorphFeature porte lang:featureKey ; sa restriction universelle jumelée fixe le type de la valeur sans créer de témoin existentiel."
+
+msgctxt "https://blackcatinformatics.ca/lang/morphFeatureValueClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:MorphFeature to carry lang:featureValue; its paired universal restriction fixes the value type without creating an existential witness."
+msgstr "L’autorité en monde clos, portée par la classe, qui exige que chaque lang:MorphFeature porte lang:featureValue ; sa restriction universelle jumelée fixe le type de la valeur sans créer de témoin existentiel."
+
+msgctxt "https://blackcatinformatics.ca/lang/surfaceScriptClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:SurfaceForm to carry lang:inScript; its paired universal restriction fixes the value type without creating an existential witness."
+msgstr "L’autorité en monde clos, portée par la classe, qui exige que chaque lang:SurfaceForm porte lang:inScript ; sa restriction universelle jumelée fixe le type de la valeur sans créer de témoin existentiel."
+
+msgctxt "https://blackcatinformatics.ca/lang/surfaceNormalizationClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:SurfaceForm to carry lang:unicodeNormalization; the declaration remains a validation requirement rather than an open-world existential."
+msgstr "L’autorité en monde clos, portée par la classe, qui exige que chaque lang:SurfaceForm porte lang:unicodeNormalization ; la déclaration reste une exigence de validation plutôt qu’un existentiel en monde ouvert."
+
+msgctxt "https://blackcatinformatics.ca/lang/surfaceCollationClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:SurfaceForm to carry lang:collationLocale; the declaration remains a validation requirement rather than an open-world existential."
+msgstr "L’autorité en monde clos, portée par la classe, qui exige que chaque lang:SurfaceForm porte lang:collationLocale ; la déclaration reste une exigence de validation plutôt qu’un existentiel en monde ouvert."
+
+msgctxt "https://blackcatinformatics.ca/lang/anchorSourceClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:SurfaceAnchor to carry lang:anchorSource; the requirement is checked without creating an open-world witness."
+msgstr "L’autorité en monde clos, portée par la classe, qui exige que chaque lang:SurfaceAnchor porte lang:anchorSource ; l’exigence est vérifiée sans créer de témoin en monde ouvert."
+
+msgctxt "https://blackcatinformatics.ca/lang/anchorStartClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:SurfaceAnchor to carry the integer-valued lang:anchorStart path."
+msgstr "L’autorité en monde clos, portée par la classe, qui exige que chaque lang:SurfaceAnchor porte le chemin lang:anchorStart à valeur entière."
+
+msgctxt "https://blackcatinformatics.ca/lang/anchorEndClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:SurfaceAnchor to carry the integer-valued lang:anchorEnd path."
+msgstr "L’autorité en monde clos, portée par la classe, qui exige que chaque lang:SurfaceAnchor porte le chemin lang:anchorEnd à valeur entière."
+
+msgctxt "https://blackcatinformatics.ca/lang/anchorOffsetSpaceClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:SurfaceAnchor to carry lang:offsetSpace; its paired universal restriction fixes the value type."
+msgstr "L’autorité en monde clos, portée par la classe, qui exige que chaque lang:SurfaceAnchor porte lang:offsetSpace ; sa restriction universelle jumelée fixe le type de la valeur."
+
+msgctxt "https://blackcatinformatics.ca/lang/graphemeScriptClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:Grapheme to carry lang:inScript; its paired universal restriction fixes the value type without creating an existential witness."
+msgstr "L’autorité en monde clos, portée par la classe, qui exige que chaque lang:Grapheme porte lang:inScript ; sa restriction universelle jumelée fixe le type de la valeur sans créer de témoin existentiel."
+
+msgctxt "https://blackcatinformatics.ca/lang/denotationFormClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:Denotation to carry lang:denotedForm; its paired universal restriction fixes the value type."
+msgstr "L’autorité en monde clos, portée par la classe, qui exige que chaque lang:Denotation porte lang:denotedForm ; sa restriction universelle jumelée fixe le type de la valeur."
+
+msgctxt "https://blackcatinformatics.ca/lang/denotationKindClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:Denotation to carry lang:denotationKind; its paired universal restriction fixes the value type."
+msgstr "L’autorité en monde clos, portée par la classe, qui exige que chaque lang:Denotation porte lang:denotationKind ; sa restriction universelle jumelée fixe le type de la valeur."
+
+msgctxt "https://blackcatinformatics.ca/lang/denotationTargetClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:Denotation to carry lang:denotationTarget; the requirement is checked without creating an open-world witness."
+msgstr "L’autorité en monde clos, portée par la classe, qui exige que chaque lang:Denotation porte lang:denotationTarget ; l’exigence est vérifiée sans créer de témoin en monde ouvert."
+
+msgctxt "https://blackcatinformatics.ca/lang/denotationContextClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:Denotation to carry lang:denotationContext; the requirement is checked without creating an open-world witness."
+msgstr "L’autorité en monde clos, portée par la classe, qui exige que chaque lang:Denotation porte lang:denotationContext ; l’exigence est vérifiée sans créer de témoin en monde ouvert."
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingContentClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:Rendering to carry lang:renderedContent; the requirement is checked without creating an open-world witness."
+msgstr "L’autorité en monde clos, portée par la classe, qui exige que chaque lang:Rendering porte lang:renderedContent ; l’exigence est vérifiée sans créer de témoin en monde ouvert."
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingConventionClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:Rendering to carry lang:renderingConvention; the requirement is checked without creating an open-world witness."
+msgstr "L’autorité en monde clos, portée par la classe, qui exige que chaque lang:Rendering porte lang:renderingConvention ; l’exigence est vérifiée sans créer de témoin en monde ouvert."
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingPreservationClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:Rendering to carry lang:renderingPreservation; the requirement is checked without creating an open-world witness."
+msgstr "L’autorité en monde clos, portée par la classe, qui exige que chaque lang:Rendering porte lang:renderingPreservation ; l’exigence est vérifiée sans créer de témoin en monde ouvert."
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingKindClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:Rendering to carry lang:renderingKind; its paired universal restriction fixes the value type."
+msgstr "L’autorité en monde clos, portée par la classe, qui exige que chaque lang:Rendering porte lang:renderingKind ; sa restriction universelle jumelée fixe le type de la valeur."
+
+msgctxt "https://blackcatinformatics.ca/lang/translationSourceClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:TranslationUnit to carry lang:translationSource; the requirement is checked without creating an open-world witness."
+msgstr "L’autorité en monde clos, portée par la classe, qui exige que chaque lang:TranslationUnit porte lang:translationSource ; l’exigence est vérifiée sans créer de témoin en monde ouvert."
+
+msgctxt "https://blackcatinformatics.ca/lang/translationTargetClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:TranslationUnit to carry lang:translationTarget; the requirement is checked without creating an open-world witness."
+msgstr "L’autorité en monde clos, portée par la classe, qui exige que chaque lang:TranslationUnit porte lang:translationTarget ; l’exigence est vérifiée sans créer de témoin en monde ouvert."
+
+msgctxt "https://blackcatinformatics.ca/lang/translationCorrespondenceClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:TranslationUnit to carry lang:translationCorrespondence; its paired universal restriction fixes the value type."
+msgstr "L’autorité en monde clos, portée par la classe, qui exige que chaque lang:TranslationUnit porte lang:translationCorrespondence ; sa restriction universelle jumelée fixe le type de la valeur."
+
+msgctxt "https://blackcatinformatics.ca/lang/translationMethodClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:TranslationUnit to carry lang:translationMethod; its paired universal restriction fixes the value type."
+msgstr "L’autorité en monde clos, portée par la classe, qui exige que chaque lang:TranslationUnit porte lang:translationMethod ; sa restriction universelle jumelée fixe le type de la valeur."
+
+msgctxt "https://blackcatinformatics.ca/lang/paraphraseSamenessClosure|skos:definition"
+msgid "The class-scoped closed-world authority requiring every lang:Paraphrase to carry lang:paraphraseSamenessKind; its paired universal restriction fixes the value type."
+msgstr "L’autorité en monde clos, portée par la classe, qui exige que chaque lang:Paraphrase porte lang:paraphraseSamenessKind ; sa restriction universelle jumelée fixe le type de la valeur."
+
+msgctxt "https://blackcatinformatics.ca/lang/gmnSecurityRingRangeClosure|skos:definition"
+msgid "The property-global closed-world authority reading gmeow:gmnSecurityRing's rdfs:range gmeow:GmnSecurityRing as a validation obligation: every ring an envelope names is a declared gmeow:GmnSecurityRing, not merely inferable as one."
+msgstr "L’autorité en monde clos, portée globalement par la propriété, qui lit le rdfs:range gmeow:GmnSecurityRing de gmeow:gmnSecurityRing comme une obligation de validation : tout anneau qu’une enveloppe nomme est un gmeow:GmnSecurityRing déclaré, et pas seulement déductible comme tel."
+
+msgctxt "https://blackcatinformatics.ca/lang/gmnEnvelopeCorrespondenceRangeClosure|skos:definition"
+msgid "The property-global closed-world authority reading gmeow:gmnEnvelopeCorrespondence's rdfs:range logic:Correspondence as a validation obligation: the losslessness judgment an envelope points at is a declared logic:Correspondence, never an untyped node standing in for one."
+msgstr "L’autorité en monde clos, portée globalement par la propriété, qui lit le rdfs:range logic:Correspondence de gmeow:gmnEnvelopeCorrespondence comme une obligation de validation : le jugement de non-perte vers lequel pointe une enveloppe est une logic:Correspondence déclarée, jamais un nœud non typé qui en tient lieu."
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnEnvelopeStandpointRequiredConstraint|skos:definition"
+msgid "A GMN envelope carries its asserting standpoint as required annotation metadata rather than an existential logical role."
+msgstr "Une enveloppe GMN porte son point de vue assertant comme métadonnée d’annotation obligatoire plutôt que comme rôle logique existentiel."
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnEnvelopeStandpointResourceConstraint|skos:definition"
+msgid "Every asserting standpoint on a GMN envelope is a resource, preserving the resource-valued standpoint contract without restricting its annotation property as an OWL object role."
+msgstr "Tout point de vue assertant d’une enveloppe GMN est une ressource, ce qui préserve le contrat d’un point de vue à valeur de ressource sans restreindre sa propriété d’annotation comme rôle d’objet OWL."
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnExportRingBindingConstraint|skos:definition"
+msgid "A closed-world integrity constraint requiring every gmeow:GmnEnvelope generated by a gmeow:processExport activity to name a gmeow:gmnSecurityRing."
+msgstr "Une contrainte d’intégrité en monde clos exigeant que chaque gmeow:GmnEnvelope généré par une activité gmeow:processExport nomme un gmeow:gmnSecurityRing."
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnEnvelopeRingNodeKindConstraint|skos:definition"
+msgid "A closed-world integrity constraint: a gmeow:GmnEnvelope's gmeow:gmnSecurityRing is an IRI — the admission class is a citable ring individual of the shared lattice, not a blank node minted inside the envelope."
+msgstr "Une contrainte d’intégrité en monde clos : le gmeow:gmnSecurityRing d’un gmeow:GmnEnvelope est une IRI — la classe d’admission est un individu d’anneau citable du treillis partagé, et non un nœud anonyme créé à l’intérieur de l’enveloppe."
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnEnvelopeCorrespondenceNodeKindConstraint|skos:definition"
+msgid "A closed-world integrity constraint: a gmeow:GmnEnvelope's gmeow:gmnEnvelopeCorrespondence is an IRI — the losslessness judgment is a citable logic:Correspondence other claims can point at, not a blank node reachable only through this envelope."
+msgstr "Une contrainte d’intégrité en monde clos : le gmeow:gmnEnvelopeCorrespondence d’un gmeow:GmnEnvelope est une IRI — le jugement de non-perte est une logic:Correspondence citable vers laquelle d’autres affirmations peuvent pointer, et non un nœud anonyme accessible seulement par cette enveloppe."
+
+msgctxt "https://blackcatinformatics.ca/lang/SlotContiguityConstraint|skos:definition"
+msgid "A first-order integrity constraint over finite RDF graphs: every slot index of a lang:ComposedForm is zero or has an observed predecessor whose index plus one equals it. Combined with exact-one integer indexes and sibling-index uniqueness, this is exactly zero-based contiguity, not a structural proxy."
+msgstr "Une contrainte d’intégrité du premier ordre sur les graphes RDF finis : tout indice d’emplacement d’une lang:ComposedForm est nul ou possède un prédécesseur observé dont l’indice augmenté de un lui est égal. Combinée à des indices entiers exactement uniques et à l’unicité des indices entre frères, c’est exactement la contiguïté à base zéro, et non un substitut structurel."
+
+msgctxt "https://blackcatinformatics.ca/lang/GraphemeRepertoireConstraint|skos:definition"
+msgid "A closed-world integrity constraint: a lang:Grapheme is in the repertoire of the lang:Script it declares (the script lists it through lang:hasGrapheme)."
+msgstr "Une contrainte d’intégrité en monde clos : un lang:Grapheme appartient au répertoire du lang:Script qu’il déclare (l’écriture le liste par lang:hasGrapheme)."
+
+msgctxt "https://blackcatinformatics.ca/lang/ConfidenceModelConstraint|skos:definition"
+msgid "A closed-world integrity constraint: a reading claim (a subject of lang:aboutReading) carrying a logic:probability declares a logic:probabilityModel."
+msgstr "Une contrainte d’intégrité en monde clos : une affirmation de lecture (sujet de lang:aboutReading) portant une logic:probability déclare un logic:probabilityModel."
+
+msgctxt "https://blackcatinformatics.ca/lang/ProfileAttributionConstraint|skos:definition"
+msgid "A closed-world integrity constraint: every lang:AnalysisOutput names, through lang:analyzedUnderProfile, a lang:CanonicalizationProfile that declares at least one lang:hasStage. An output naming no profile, or naming a profile with an undeclared pipeline, is rejected — the analyzer-stratum mirror of the engine-vantage rule, so a fold key's comparability is never a silent coincidence."
+msgstr "Une contrainte d’intégrité en monde clos : toute lang:AnalysisOutput nomme, par lang:analyzedUnderProfile, un lang:CanonicalizationProfile qui déclare au moins un lang:hasStage. Une sortie qui ne nomme aucun profil, ou qui nomme un profil dont le pipeline n’est pas déclaré, est rejetée — le miroir, dans la strate de l’analyseur, de la règle du point de vue du moteur, de sorte que la comparabilité d’une clé de repli n’est jamais une coïncidence silencieuse."
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnConfusableGlyphConstraint|skos:definition"
+msgid "A closed-world integrity constraint: no two distinct graphemes of gmeow:gmnScript are a declared gmeow:gmnConfusableWith pair."
+msgstr "Une contrainte d’intégrité en monde clos : deux graphèmes distincts de gmeow:gmnScript ne forment jamais une paire déclarée gmeow:gmnConfusableWith."
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnGlyphCollisionConstraint|skos:definition"
+msgid "A closed-world integrity constraint: two distinct graphemes of one script sharing a gmeow:gmnCodepoints value must both carry a gmeow:gmnSigilScope."
+msgstr "Une contrainte d’intégrité en monde clos : deux graphèmes distincts d’une même écriture partageant une valeur gmeow:gmnCodepoints doivent tous deux porter un gmeow:gmnSigilScope."
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnCompactionOverclaimConstraint|skos:definition"
+msgid "A closed-world integrity constraint: a gmeow:GmnCompaction that links a logic:Correspondence claiming mnemomorphic recoverability, exact preservation, or soundness under approximation overclaims — compaction is get-leg-only (validation-only)."
+msgstr "Une contrainte d’intégrité en monde clos : un gmeow:GmnCompaction qui lie une logic:Correspondence affirmant la récupérabilité mnémomorphique, la préservation exacte ou la solidité sous approximation commet une surdéclaration — la compaction est limitée à la jambe get (validation seule)."
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnVersionOverclaimConstraint|skos:definition"
+msgid "A closed-world integrity constraint: a GMN migration whose carried lang:translationCorrespondence claims logic:mnemomorphic true over a stronger-than-additive version bump (a destination gmeow:versionScale other than gmeow:scaleMinor or gmeow:scaleTrivial) overclaims — the version machinery never claims more than its lineage discharges."
+msgstr "Une contrainte d’intégrité en monde clos : une migration GMN dont la lang:translationCorrespondence portée affirme logic:mnemomorphic vrai sur un saut de version plus fort qu’additif (une gmeow:versionScale de destination autre que gmeow:scaleMinor ou gmeow:scaleTrivial) commet une surdéclaration — la machinerie de versions n’affirme jamais plus que ce que sa filiation décharge."
+
+msgctxt "https://blackcatinformatics.ca/lang/UnmarkedSourceProseConstraint|skos:definition"
+msgid "A closed-world integrity constraint: a lang:TranslationUnit whose lang:translationSource is a lang:SurfaceForm realizing no analyzed form must have that surface typed lang:UnanalyzedProse."
+msgstr "Une contrainte d’intégrité en monde clos : une lang:TranslationUnit dont la lang:translationSource est une lang:SurfaceForm ne réalisant aucune forme analysée doit avoir cette surface typée lang:UnanalyzedProse."
+
+msgctxt "https://blackcatinformatics.ca/lang/UnmarkedSourceOverclaimConstraint|skos:definition"
+msgid "A closed-world integrity constraint: a lang:TranslationUnit whose lang:translationSource is a lang:SurfaceForm realizing no analyzed form must carry a logic:Correspondence whose logic:preservationKind is the weakest judgment (logic:Unsupported or logic:ValidationOnly)."
+msgstr "Une contrainte d’intégrité en monde clos : une lang:TranslationUnit dont la lang:translationSource est une lang:SurfaceForm ne réalisant aucune forme analysée doit porter une logic:Correspondence dont la logic:preservationKind est le jugement le plus faible (logic:Unsupported ou logic:ValidationOnly)."
+
+msgctxt "https://blackcatinformatics.ca/lang/UnmarkedTargetProseConstraint|skos:definition"
+msgid "A closed-world integrity constraint: a lang:TranslationUnit whose lang:translationTarget is a lang:SurfaceForm realizing no analyzed form must have that surface typed lang:UnanalyzedProse."
+msgstr "Une contrainte d’intégrité en monde clos : une lang:TranslationUnit dont la lang:translationTarget est une lang:SurfaceForm ne réalisant aucune forme analysée doit avoir cette surface typée lang:UnanalyzedProse."
+
+msgctxt "https://blackcatinformatics.ca/lang/UnmarkedTargetOverclaimConstraint|skos:definition"
+msgid "A closed-world integrity constraint: a lang:TranslationUnit whose lang:translationTarget is a lang:SurfaceForm realizing no analyzed form must carry a logic:Correspondence whose logic:preservationKind is the weakest judgment (logic:Unsupported or logic:ValidationOnly)."
+msgstr "Une contrainte d’intégrité en monde clos : une lang:TranslationUnit dont la lang:translationTarget est une lang:SurfaceForm ne réalisant aucune forme analysée doit porter une logic:Correspondence dont la logic:preservationKind est le jugement le plus faible (logic:Unsupported ou logic:ValidationOnly)."
+
+msgctxt "https://blackcatinformatics.ca/lang/SurfaceAnalysisStructureConstraint|skos:definition"
+msgid "A closed-world integrity constraint: a lang:SurfaceForm's structure matches its declared lang:analysisLevel — a parsedLevel surface lang:realizes a lang:ComposedForm, a rawLevel surface is typed lang:UnanalyzedProse, and no surface both realizes an analyzed form and is typed unanalyzed prose."
+msgstr "Une contrainte d’intégrité en monde clos : la structure d’une lang:SurfaceForm correspond à son lang:analysisLevel déclaré — une surface de parsedLevel lang:realizes une lang:ComposedForm, une surface de rawLevel est typée lang:UnanalyzedProse, et aucune surface ne réalise à la fois une forme analysée et n’est typée prose non analysée."
+
+msgctxt "https://blackcatinformatics.ca/lang/DependencyLeavesAnalysisConstraint|skos:definition"
+msgid "A closed-world integrity constraint: a lang:FormSlot's lang:dependsOn head reference stays within the lang:Analysis its slot belongs to — a slot lang:inAnalysis ?a that lang:dependsOn a head ?h names a head that is itself lang:inAnalysis ?a. The dependency-cycle half is the peer lang:FormSlotAcyclicDependencyConstraint."
+msgstr "Une contrainte d’intégrité en monde clos : la référence de tête lang:dependsOn d’un lang:FormSlot reste dans la lang:Analysis à laquelle appartient son emplacement — un emplacement lang:inAnalysis ?a qui lang:dependsOn une tête ?h nomme une tête qui est elle-même lang:inAnalysis ?a. La moitié relative aux cycles de dépendance est la contrainte paire lang:FormSlotAcyclicDependencyConstraint."
+
+msgctxt "https://blackcatinformatics.ca/lang/DenotationNonSurfaceConstraint|skos:definition"
+msgid "A closed-world integrity constraint: a lang:Denotation's lang:denotedForm is not a lang:SurfaceForm — meaning attaches above the byte level."
+msgstr "Une contrainte d’intégrité en monde clos : le lang:denotedForm d’une lang:Denotation n’est pas une lang:SurfaceForm — le sens s’attache au-dessus du niveau des octets."
+
+msgctxt "https://blackcatinformatics.ca/lang/AmbiguousDenotationRoutingConstraint|skos:definition"
+msgid "A closed-world integrity constraint: a lang:Denotation whose denoted form's head lexeme carries more than one lang:Sense (two distinct senses lang:senseOf the lexeme) routes through one via lang:viaSense."
+msgstr "Une contrainte d’intégrité en monde clos : une lang:Denotation dont le lexème tête de la forme dénotée porte plus d’un lang:Sense (deux sens distincts lang:senseOf le lexème) passe par l’un d’eux au moyen de lang:viaSense."
+
+msgctxt "https://blackcatinformatics.ca/lang/DenotationKindMatchConstraint|skos:definition"
+msgid "A closed-world integrity constraint: a lang:denotationKind matches its lang:denotationTarget's type — denotesLogicFormula a logic:Formula, denotesLogicType a logic:Type, denotesLogicTerm a logic:Individual, denotesClass an OWL Class, and denotesByDescription a lang:Intension."
+msgstr "Une contrainte d’intégrité en monde clos : un lang:denotationKind correspond au type de son lang:denotationTarget — denotesLogicFormula une logic:Formula, denotesLogicType un logic:Type, denotesLogicTerm un logic:Individual, denotesClass une classe OWL, et denotesByDescription une lang:Intension."
+
+msgctxt "https://blackcatinformatics.ca/lang/IndexicalAnchoredConstraint|skos:definition"
+msgid "A closed-world integrity constraint: an indexical lang:Denotation (lang:isIndexical true) whose reading was produced by a lang:InterpretationAct is anchored — the act names a lang:IndexicalAnchor through lang:anchorsIndexical."
+msgstr "Une contrainte d’intégrité en monde clos : une lang:Denotation indexicale (lang:isIndexical vrai) dont la lecture a été produite par un lang:InterpretationAct est ancrée — l’acte nomme un lang:IndexicalAnchor par lang:anchorsIndexical."
+
+msgctxt "https://blackcatinformatics.ca/lang/FregeDisjointSenseConstraint|skos:definition"
+msgid "A closed-world integrity constraint: a lang:Sense node is not also typed lang:Form or lang:Denotation — the sense corner of the Frege triangle is neither a form nor a denotation."
+msgstr "Une contrainte d’intégrité en monde clos : un nœud lang:Sense n’est pas aussi typé lang:Form ou lang:Denotation — le sommet du sens du triangle de Frege n’est ni une forme ni une dénotation."
+
+msgctxt "https://blackcatinformatics.ca/lang/FregeDisjointDenotationConstraint|skos:definition"
+msgid "A closed-world integrity constraint: a lang:Denotation node is not also typed lang:Form — the reference corner of the Frege triangle is not a form."
+msgstr "Une contrainte d’intégrité en monde clos : un nœud lang:Denotation n’est pas aussi typé lang:Form — le sommet de la référence du triangle de Frege n’est pas une forme."
+
+msgctxt "https://blackcatinformatics.ca/lang/RenderingNotIdentityConstraint|skos:definition"
+msgid "A closed-world integrity constraint: a lang:Rendering is not its own lang:renderedContent — a rendering realizes content as a distinct form, so a self-identical rendering is a crossing that never happened."
+msgstr "Une contrainte d’intégrité en monde clos : une lang:Rendering n’est pas son propre lang:renderedContent — un rendu réalise un contenu comme une forme distincte, de sorte qu’un rendu identique à lui-même est une traversée qui n’a jamais eu lieu."
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnScriptCodepointPresenceConstraint|skos:definition"
+msgid "A closed-world integrity constraint: every lang:Grapheme in the repertoire of gmeow:gmnScript (listed through lang:hasGrapheme) carries a gmeow:gmnCodepoints spelling — the GMN glyph table is codepoint-explicit."
+msgstr "Une contrainte d’intégrité en monde clos : tout lang:Grapheme du répertoire de gmeow:gmnScript (listé par lang:hasGrapheme) porte une graphie gmeow:gmnCodepoints — la table des glyphes GMN est explicite en points de code."
+
+msgctxt "https://blackcatinformatics.ca/lang/TokenParseReport|skos:definition"
+msgid "A descriptive result record grouping the supplied dependency label, head wording and sentence index reported for one token within one Analysis."
+msgstr "Un enregistrement de résultat descriptif regroupant l’étiquette de dépendance, la formulation de tête et l’indice de phrase fournis, rapportés pour un jeton au sein d’une Analysis."
+
+msgctxt "https://blackcatinformatics.ca/lang/parseInAnalysis|skos:definition"
+msgid "The one actual Analysis context to which this TokenParseReport belongs."
+msgstr "Le contexte d’Analysis effectif unique auquel appartient ce TokenParseReport."
+
+msgctxt "https://blackcatinformatics.ca/lang/reportedDependencyLabel|skos:definition"
+msgid "The exact dependency-relation code supplied for the token described by this TokenParseReport."
+msgstr "Le code de relation de dépendance exact fourni pour le jeton décrit par ce TokenParseReport."
+
+msgctxt "https://blackcatinformatics.ca/lang/reportedHeadText|skos:definition"
+msgid "The head-word text supplied for the token described by this TokenParseReport, retaining its complete string literal."
+msgstr "Le texte du mot tête fourni pour le jeton décrit par ce TokenParseReport, conservé comme littéral de chaîne complet."
+
+msgctxt "https://blackcatinformatics.ca/lang/reportedSentenceIndex|skos:definition"
+msgid "The integer supplied as the sentence index of the token described by this TokenParseReport within its analysis input."
+msgstr "L’entier fourni comme indice de phrase du jeton décrit par ce TokenParseReport au sein de son entrée d’analyse."
