@@ -24606,3 +24606,59 @@ msgstr "避免用它表达性能上限：预算是资源策略，而在此声明
 msgctxt "https://blackcatinformatics.ca/logic/fragmentMaxDepth|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Assert one positive integer on the episode, alongside logic:searchFragment logic:FragmentBoundedDepth and logic:refinesStep for the step being refined."
 msgstr "在 episode 上断言一个正整数，并与 logic:searchFragment logic:FragmentBoundedDepth 以及被细化步骤的 logic:refinesStep 一并给出。"
+
+msgctxt "https://blackcatinformatics.ca/logic/AbductiveSchema|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the governed term, select a supported repair strategy, and attach the schema-owned completeness formula; inspect each returned addition and its warrant before applying it."
+msgstr "指定受治理的术语，选择一个受支持的修复策略，并附加由模式拥有的完备性公式；在应用每个返回的新增内容之前，检查它及其依据。"
+
+msgctxt "https://blackcatinformatics.ca/logic/AbductiveRepairStrategy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Choose the existing relatum, chain, sortal, or frame strategy that matches the schema's formula structure; keep domain-specific guards and required relations in the formula."
+msgstr "选择与模式公式结构相符的现有关系项、链、sortal 或框架策略；将领域特定的守卫和所需关系保留在公式中。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StrategyRelatumCompletion|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read the required relations from the completeness conjunction and keep each fresh-witness candidate paired with the warrant for that one conjunct."
+msgstr "从完备性合取式中读取所需关系，并将每个新鲜见证候选与该单一合取项的依据配对保存。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StrategyChainCompletion|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Use the chain schema's guard and consequent to identify the absent link; review the proposed target witness before recording a real relation."
+msgstr "利用链模式的守卫和结论识别缺失的链接；在记录真实关系之前，审查建议的目标见证。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StrategySortalSpecialization|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Compare the subject's supplied types with the offered sortals' disjointness sets, then present the remaining candidates only when at least one offered sortal is refuted."
+msgstr "比较主体提供的类型与所提供 sortal 的不相交集，只有在至少一个所提供的 sortal 被反驳时，才呈现剩余候选。"
+
+msgctxt "https://blackcatinformatics.ca/logic/StrategyFrameDeclaration|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Take the required frame predicate from the schema formula and review the frame's intended interpretation before replacing a proposal with an asserted declaration."
+msgstr "从模式公式中取得所需的框架谓词，并在以声明取代提议之前审查该框架的预期解释。"
+
+msgctxt "https://blackcatinformatics.ca/logic/repairsDiscipline|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Link the schema to the discipline or violation term it repairs and keep the candidate's completeness target on logic:completenessFormula."
+msgstr "将模式与其修复的讨论或违例术语相连，并将候选的完备性目标保留在 logic:completenessFormula 上。"
+
+msgctxt "https://blackcatinformatics.ca/logic/repairStrategy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point to one of the existing strategy individuals and make the formula's guard and consequent express the actual subject and missing structure."
+msgstr "指向一个现有的策略个体，并使公式的守卫和结论表达实际主体与缺失的结构。"
+
+msgctxt "https://blackcatinformatics.ca/logic/completenessFormula|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the subject through the formula's this variable, declare the guard and consequent explicitly, and let the advice producer read the supported conjunctive or disjunctive structure."
+msgstr "通过公式的 this 变量绑定主体，显式声明守卫和结论，并让建议生成器读取所支持的合取或析取结构。"
+
+msgctxt "https://blackcatinformatics.ca/logic/RelatorMediationAbductiveSchema|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Inspect committedAgent, commitmentBeneficiary, and intentionGoal independently; present each missing relation's fresh-witness candidate with its own warrant."
+msgstr "分别检查 committedAgent、commitmentBeneficiary 和 intentionGoal；对每个缺失关系，连同其各自的依据呈现新鲜见证候选。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ReferenceFrameAbductiveSchema|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Match the Expression type guard and inspect gmeow:hasReferenceFrame; review a proposed frame witness against the expression's actual language or notation."
+msgstr "匹配 Expression 类型守卫并检查 gmeow:hasReferenceFrame；对照表达式实际的语言或记号审查提议的框架见证。"
+
+msgctxt "https://blackcatinformatics.ca/logic/MeasurementFrameAbductiveSchema|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Match presence of logic:unit, check the supplied graph for logic:referenceFrame, and review the proposed frame independently of the unit."
+msgstr "匹配 logic:unit 的存在，在所提供的图中检查 logic:referenceFrame，并独立于单位审查提议的框架。"
+
+msgctxt "https://blackcatinformatics.ca/logic/BareEntitySortalAbductiveSchema|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read the offered sortals from besSortalCandidateForall, compare them against the subject's supplied type information, and retain only compatible candidates after a genuine discrimination."
+msgstr "读取 besSortalCandidateForall 提供的 sortal，将其与主体所提供的类型信息比较，并且只在经过真正区分后保留兼容的候选。"
+
+msgctxt "https://blackcatinformatics.ca/logic/WemiChainAbductiveSchema|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Match the Item guard, check gmeow:exemplifies in the supplied graph, and review the suggested manifestation target before asserting the link."
+msgstr "匹配 Item 守卫，检查所提供图中的 gmeow:exemplifies，并在断言该链接之前审查建议的表现目标。"
