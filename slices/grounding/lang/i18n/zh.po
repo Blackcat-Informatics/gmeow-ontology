@@ -4099,3 +4099,227 @@ msgstr "表层分析层级闭包"
 msgctxt "https://blackcatinformatics.ca/lang/morphFeatureKeyClosure|rdfs:label"
 msgid "morph-feature key closure"
 msgstr "形素特征键闭包"
+
+msgctxt "https://blackcatinformatics.ca/lang/morphFeatureValueClosure|rdfs:label"
+msgid "morph-feature value closure"
+msgstr "形素特征值闭包"
+
+msgctxt "https://blackcatinformatics.ca/lang/surfaceScriptClosure|rdfs:label"
+msgid "surface script closure"
+msgstr "表层文字系统闭包"
+
+msgctxt "https://blackcatinformatics.ca/lang/surfaceNormalizationClosure|rdfs:label"
+msgid "surface normalization closure"
+msgstr "表层规范化闭包"
+
+msgctxt "https://blackcatinformatics.ca/lang/surfaceCollationClosure|rdfs:label"
+msgid "surface collation closure"
+msgstr "表层排序规则闭包"
+
+msgctxt "https://blackcatinformatics.ca/lang/anchorSourceClosure|rdfs:label"
+msgid "anchor source closure"
+msgstr "锚点来源闭包"
+
+msgctxt "https://blackcatinformatics.ca/lang/anchorStartClosure|rdfs:label"
+msgid "anchor start closure"
+msgstr "锚点起点闭包"
+
+msgctxt "https://blackcatinformatics.ca/lang/anchorEndClosure|rdfs:label"
+msgid "anchor end closure"
+msgstr "锚点终点闭包"
+
+msgctxt "https://blackcatinformatics.ca/lang/anchorOffsetSpaceClosure|rdfs:label"
+msgid "anchor offset-space closure"
+msgstr "锚点偏移空间闭包"
+
+msgctxt "https://blackcatinformatics.ca/lang/graphemeScriptClosure|rdfs:label"
+msgid "grapheme script closure"
+msgstr "字素文字系统闭包"
+
+msgctxt "https://blackcatinformatics.ca/lang/denotationFormClosure|rdfs:label"
+msgid "denotation form closure"
+msgstr "指称形式闭包"
+
+msgctxt "https://blackcatinformatics.ca/lang/denotationKindClosure|rdfs:label"
+msgid "denotation kind closure"
+msgstr "指称类型闭包"
+
+msgctxt "https://blackcatinformatics.ca/lang/denotationTargetClosure|rdfs:label"
+msgid "denotation target closure"
+msgstr "指称目标闭包"
+
+msgctxt "https://blackcatinformatics.ca/lang/denotationContextClosure|rdfs:label"
+msgid "denotation context closure"
+msgstr "指称语境闭包"
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingContentClosure|rdfs:label"
+msgid "rendering content closure"
+msgstr "渲染内容闭包"
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingConventionClosure|rdfs:label"
+msgid "rendering convention closure"
+msgstr "渲染约定闭包"
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingPreservationClosure|rdfs:label"
+msgid "rendering preservation closure"
+msgstr "渲染保持性闭包"
+
+msgctxt "https://blackcatinformatics.ca/lang/renderingKindClosure|rdfs:label"
+msgid "rendering kind closure"
+msgstr "渲染类型闭包"
+
+msgctxt "https://blackcatinformatics.ca/lang/translationSourceClosure|rdfs:label"
+msgid "translation source closure"
+msgstr "翻译源闭包"
+
+msgctxt "https://blackcatinformatics.ca/lang/translationTargetClosure|rdfs:label"
+msgid "translation target closure"
+msgstr "翻译目标闭包"
+
+msgctxt "https://blackcatinformatics.ca/lang/translationCorrespondenceClosure|rdfs:label"
+msgid "translation correspondence closure"
+msgstr "翻译对应关系闭包"
+
+msgctxt "https://blackcatinformatics.ca/lang/translationMethodClosure|rdfs:label"
+msgid "translation method closure"
+msgstr "翻译方法闭包"
+
+msgctxt "https://blackcatinformatics.ca/lang/paraphraseSamenessClosure|rdfs:label"
+msgid "paraphrase sameness closure"
+msgstr "释义同一性闭包"
+
+msgctxt "https://blackcatinformatics.ca/lang/gmnSecurityRingRangeClosure|rdfs:label"
+msgid "gmn security-ring range closure"
+msgstr "gmn 安全环值域闭包"
+
+msgctxt "https://blackcatinformatics.ca/lang/gmnEnvelopeCorrespondenceRangeClosure|rdfs:label"
+msgid "gmn envelope-correspondence range closure"
+msgstr "gmn 信封对应关系值域闭包"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnEnvelopeStandpointRequiredConstraint|rdfs:label"
+msgid "GMN envelope standpoint requiredness constraint"
+msgstr "GMN 信封立场必备性约束"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnEnvelopeStandpointResourceConstraint|rdfs:label"
+msgid "GMN envelope standpoint resource constraint"
+msgstr "GMN 信封立场资源约束"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnExportRingBindingConstraint|rdfs:label"
+msgid "GMN export-ring binding constraint"
+msgstr "GMN 导出环绑定约束"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnEnvelopeRingNodeKindConstraint|rdfs:label"
+msgid "GMN envelope ring node-kind constraint"
+msgstr "GMN 信封环节点种类约束"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnEnvelopeCorrespondenceNodeKindConstraint|rdfs:label"
+msgid "GMN envelope correspondence node-kind constraint"
+msgstr "GMN 信封对应关系节点种类约束"
+
+msgctxt "https://blackcatinformatics.ca/lang/SlotContiguityConstraint|rdfs:label"
+msgid "zero-based contiguous slot-index constraint"
+msgstr "从零开始的连续槽位索引约束"
+
+msgctxt "https://blackcatinformatics.ca/lang/GraphemeRepertoireConstraint|rdfs:label"
+msgid "Grapheme repertoire constraint"
+msgstr "字素库约束"
+
+msgctxt "https://blackcatinformatics.ca/lang/ConfidenceModelConstraint|rdfs:label"
+msgid "Confidence model constraint"
+msgstr "置信度模型约束"
+
+msgctxt "https://blackcatinformatics.ca/lang/ProfileAttributionConstraint|rdfs:label"
+msgid "Profile attribution constraint"
+msgstr "配置档案归属约束"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnConfusableGlyphConstraint|rdfs:label"
+msgid "GMN confusable glyph constraint"
+msgstr "GMN 易混字形约束"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnGlyphCollisionConstraint|rdfs:label"
+msgid "GMN glyph collision constraint"
+msgstr "GMN 字形冲突约束"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnCompactionOverclaimConstraint|rdfs:label"
+msgid "GMN compaction overclaim constraint"
+msgstr "GMN 紧凑化过度声明约束"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnVersionOverclaimConstraint|rdfs:label"
+msgid "GMN version overclaim constraint"
+msgstr "GMN 版本过度声明约束"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnmarkedSourceProseConstraint|rdfs:label"
+msgid "Unmarked source-surface prose constraint"
+msgstr "未标记源表层文本约束"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnmarkedSourceOverclaimConstraint|rdfs:label"
+msgid "Unmarked source-surface overclaim constraint"
+msgstr "未标记源表层过度声明约束"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnmarkedTargetProseConstraint|rdfs:label"
+msgid "Unmarked target-surface prose constraint"
+msgstr "未标记目标表层文本约束"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnmarkedTargetOverclaimConstraint|rdfs:label"
+msgid "Unmarked target-surface overclaim constraint"
+msgstr "未标记目标表层过度声明约束"
+
+msgctxt "https://blackcatinformatics.ca/lang/SurfaceAnalysisStructureConstraint|rdfs:label"
+msgid "Surface analysis-structure constraint"
+msgstr "表层分析结构约束"
+
+msgctxt "https://blackcatinformatics.ca/lang/DependencyLeavesAnalysisConstraint|rdfs:label"
+msgid "Dependency leaves-analysis constraint"
+msgstr "依存关系脱离分析约束"
+
+msgctxt "https://blackcatinformatics.ca/lang/DenotationNonSurfaceConstraint|rdfs:label"
+msgid "Denotation non-surface constraint"
+msgstr "指称非表层约束"
+
+msgctxt "https://blackcatinformatics.ca/lang/AmbiguousDenotationRoutingConstraint|rdfs:label"
+msgid "Ambiguous-denotation routing constraint"
+msgstr "歧义指称路由约束"
+
+msgctxt "https://blackcatinformatics.ca/lang/DenotationKindMatchConstraint|rdfs:label"
+msgid "Denotation kind-match constraint"
+msgstr "指称类型匹配约束"
+
+msgctxt "https://blackcatinformatics.ca/lang/IndexicalAnchoredConstraint|rdfs:label"
+msgid "Indexical anchored constraint"
+msgstr "指示词锚定约束"
+
+msgctxt "https://blackcatinformatics.ca/lang/FregeDisjointSenseConstraint|rdfs:label"
+msgid "Frege disjointness (sense corner) constraint"
+msgstr "弗雷格不相交（涵义顶点）约束"
+
+msgctxt "https://blackcatinformatics.ca/lang/FregeDisjointDenotationConstraint|rdfs:label"
+msgid "Frege disjointness (denotation corner) constraint"
+msgstr "弗雷格不相交（指称顶点）约束"
+
+msgctxt "https://blackcatinformatics.ca/lang/RenderingNotIdentityConstraint|rdfs:label"
+msgid "Rendering non-identity constraint"
+msgstr "渲染非同一约束"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnScriptCodepointPresenceConstraint|rdfs:label"
+msgid "GMN script codepoint-presence constraint"
+msgstr "GMN 文字系统码点存在约束"
+
+msgctxt "https://blackcatinformatics.ca/lang/TokenParseReport|rdfs:label"
+msgid "Token Parse Report"
+msgstr "词元解析报告"
+
+msgctxt "https://blackcatinformatics.ca/lang/parseInAnalysis|rdfs:label"
+msgid "token parse report in analysis"
+msgstr "分析中的词元解析报告"
+
+msgctxt "https://blackcatinformatics.ca/lang/reportedDependencyLabel|rdfs:label"
+msgid "reported dependency label"
+msgstr "所报告的依存标签"
+
+msgctxt "https://blackcatinformatics.ca/lang/reportedHeadText|rdfs:label"
+msgid "reported head wording"
+msgstr "所报告的中心语文本"
+
+msgctxt "https://blackcatinformatics.ca/lang/reportedSentenceIndex|rdfs:label"
+msgid "reported sentence index"
+msgstr "所报告的句子索引"
