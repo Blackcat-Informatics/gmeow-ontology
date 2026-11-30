@@ -826,6 +826,7 @@ impl Scanner<'_> {
             | "debug"
             | "trace"
             | "error"
+            | "enabled"
             | "bail"
             | "ensure"
             | "quote"
