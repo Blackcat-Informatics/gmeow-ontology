@@ -2736,3 +2736,1155 @@ msgstr "Contrainte d’intégrité en monde clos : une gmeow:ConditionExpression
 msgctxt "https://blackcatinformatics.ca/gmeow/ConditionParameterNameConstraint|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A closed-world integrity constraint: a gmeow:ConditionParameter carries a gmeow:parameterName."
 msgstr "Contrainte d’intégrité en monde clos : une gmeow:ConditionParameter porte un gmeow:parameterName."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AuthorityLevel|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the ordered value vocabulary for the authority-grade axis — the seeded levels (absolute ≻ high ≻ medium ≻ conditional) a norm claims via gmeow:hasAuthorityLevel."
+msgstr "Utiliser comme vocabulaire de valeurs ordonnées pour l’axe du grade d’autorité — les niveaux prédéfinis (absolu ≻ élevé ≻ moyen ≻ conditionnel) qu’une norme revendique par gmeow:hasAuthorityLevel."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ComplianceAssessment|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use the reified form when who-judged, on-what-evidence, or how-confidently an event complied or violated must be first-class."
+msgstr "Utiliser la forme réifiée lorsque qui a jugé, sur quelle preuve ou avec quel degré de confiance un événement a été conforme ou a enfreint la norme doit être de premier rang."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionEvaluation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record that an evaluator found a condition held, did not hold, or was undetermined at some moment — a vantage-indexed observation, never a graph entailment."
+msgstr "Utiliser pour consigner qu’un évaluateur a constaté qu’une condition était vérifiée, non vérifiée ou indéterminée à un moment donné — une observation indexée sur un point d’observation, jamais une conséquence du graphe."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionExpression|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to carry a machine formalization of a condition in a named expression language — SPARQL ASK, CEL, Rego, Cedar, XACML, SHACL — as a stored, challengeable equivalence claim."
+msgstr "Utiliser pour porter une formalisation machine d’une condition dans un langage d’expression nommé — SPARQL ASK, CEL, Rego, Cedar, XACML, SHACL — comme affirmation d’équivalence stockée et contestable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionGroup|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to combine member conditions with explicit and/or/not logic — nest groups for arbitrary boolean trees."
+msgstr "Utiliser pour combiner des conditions membres avec une logique explicite et/ou/non — imbriquer les groupes pour des arbres booléens quelconques."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionParameter|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind a named slot of a condition template so one Condition can serve many norms with different values — 'threshold = 0.8', 'jurisdiction = Canada'."
+msgstr "Utiliser pour lier un emplacement nommé d’un modèle de condition, afin qu’une même condition serve à plusieurs normes avec des valeurs différentes — « threshold = 0.8 », « jurisdiction = Canada »."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CriterionDomain|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the value vocabulary for the criterion-subject-domain axis — the seeded domains (relational, factual, aesthetic, safety, stylistic) a criterion declares via gmeow:criterionDomain."
+msgstr "Utiliser comme vocabulaire de valeurs pour l’axe du domaine du sujet d’un critère — les domaines prédéfinis (relationnel, factuel, esthétique, sécurité, stylistique) qu’un critère déclare par gmeow:criterionDomain."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CriterionPole|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a named extreme of a criterion — a small information object with its own label and definition naming what one end rewards or penalizes."
+msgstr "Utiliser pour un extrême nommé d’un critère — un petit objet d’information doté de son propre libellé et de sa définition, qui précise ce qu’une extrémité récompense ou pénalise."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DeonticModality|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the value vocabulary for the deontic-force axis — the seeded forces (obligation, prohibition, permission, recommendation) a norm declares via gmeow:deonticModality."
+msgstr "Utiliser comme vocabulaire de valeurs pour l’axe de la force déontique — les forces prédéfinies (obligation, interdiction, permission, recommandation) qu’une norme déclare par gmeow:deonticModality."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Exemplar|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a citation act that holds something up as an example — positive, negative, or cautionary — pinned into the cited work by selector and/or naming an entity subject."
+msgstr "Utiliser pour un acte de citation qui présente quelque chose en exemple — positif, négatif ou de mise en garde — ancré dans l’œuvre citée par un sélecteur et/ou en désignant un sujet entité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ExemplarPolarity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the closed value vocabulary for exemplar direction — positive (emulate), negative (avoid), cautionary (boundary case that warns or redirects)."
+msgstr "Utiliser comme vocabulaire de valeurs fermé pour la direction d’un exemplaire — positive (à imiter), négative (à éviter), de mise en garde (cas limite qui avertit ou redirige)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ExpressionLanguage|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the value vocabulary for the condition-expression-language axis — the seeded engines (prose, SPARQL ASK, CEL, Rego, Cedar, XACML, SHACL) a formalization declares via gmeow:expressionLanguage."
+msgstr "Utiliser comme vocabulaire de valeurs pour l’axe du langage d’expression des conditions — les moteurs prédéfinis (prose, SPARQL ASK, CEL, Rego, Cedar, XACML, SHACL) qu’une formalisation déclare par gmeow:expressionLanguage."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GroupOperator|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the closed value vocabulary for the condition-group combination operator — all (and), any (or), none (not)."
+msgstr "Utiliser comme vocabulaire de valeurs fermé pour l’opérateur de combinaison d’un groupe de conditions — all (et), any (ou), none (non)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Norm|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for any issued prescription — obligation, prohibition, permission, recommendation — over some conduct, when the prescription names its issuer and asserts nothing about whether anything in fact complies."
+msgstr "Utiliser pour toute prescription émise — obligation, interdiction, permission, recommandation — portant sur une conduite, lorsque la prescription nomme son émetteur et n’affirme rien quant à la conformité effective de quoi que ce soit."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NormativeSystem|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a body of norms with a shared identity — a constitution, legal code, code of conduct, principia document, or rubric set — that is itself issued and orders its own members."
+msgstr "Utiliser pour un ensemble de normes ayant une identité commune — une constitution, un code juridique, un code de conduite, un document principia ou un jeu de grilles — qui est lui-même émis et ordonne ses propres membres."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Persona|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a reified expression policy of one agent — the binding of bearer, register(s), expressed norms, and activation context; PRIMARY and PRIVATE are two co-equal personas of one agent."
+msgstr "Utiliser pour une politique d’expression réifiée d’un agent — la liaison entre porteur, registre(s), normes exprimées et contexte d’activation ; PRIMARY et PRIVATE sont deux personae de même rang d’un même agent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PrecedenceTenure|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use the reified form when the precedence held over an interval — its adoption, revision, or withdrawal — is itself the fact of interest, e.g. 'Tier 2 overrode X until v3.5'."
+msgstr "Utiliser la forme réifiée lorsque la préséance tenue sur un intervalle — son adoption, sa révision ou son retrait — est elle-même le fait d’intérêt, par exemple « Tier 2 overrode X until v3.5 »."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ScoreAnchor|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to pin a score range to its meaning and exemplars — the rubric's calibration content that anchors what a number means."
+msgstr "Utiliser pour ancrer une plage de score à sa signification et à ses exemplaires — le contenu d’étalonnage de la grille qui fixe ce que signifie un nombre."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ScoreScale|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a numeric scoring scale — its minimum, maximum, and optional step — that a rubric or criterion declares for its assessments."
+msgstr "Utiliser pour une échelle de notation numérique — son minimum, son maximum et son pas facultatif — qu’une grille ou un critère déclare pour ses évaluations."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StyleGuide|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the voice payload of a persona or register — prose whose register IS the content, exemplified byte-perfect by enacting documents."
+msgstr "Utiliser pour la charge de voix d’une persona ou d’un registre — une prose dont le registre EST le contenu, illustrée à l’octet près par des documents qui l’incarnent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/activatedIn|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on a Persona to name the context that activates it — a gmeow:Condition or a situation type."
+msgstr "Utiliser sur une persona pour nommer le contexte qui l’active — une gmeow:Condition ou un type de situation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/anchorExemplar|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to pin an exemplar to a score anchor's range — concrete calibration evidence for what a score means."
+msgstr "Utiliser pour ancrer un exemplaire à la plage d’un ancrage de score — preuve concrète d’étalonnage de ce que signifie une note."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/anchorMeaning|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to carry what scores in an anchor's range MEAN — the mandatory calibration prose, one per language tag."
+msgstr "Utiliser pour porter ce que SIGNIFIENT les scores de la plage d’un ancrage — la prose d’étalonnage obligatoire, une par étiquette de langue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/anchorRangeMax|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to set the upper bound of a score anchor's range."
+msgstr "Utiliser pour fixer la borne supérieure de la plage d’un ancrage de score."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/anchorRangeMin|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to set the lower bound of a score anchor's range."
+msgstr "Utiliser pour fixer la borne inférieure de la plage d’un ancrage de score."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assessedEvent|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on a ComplianceAssessment to name the single event whose compliance is being judged — the observation's feature of interest."
+msgstr "Utiliser sur une évaluation de conformité pour nommer l’unique événement dont la conformité est jugée — la caractéristique d’intérêt de l’observation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assessedNorm|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on a ComplianceAssessment to name the single norm against which the event is judged."
+msgstr "Utiliser sur une évaluation de conformité pour nommer l’unique norme à l’aune de laquelle l’événement est jugé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/complianceVerdict|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on a ComplianceAssessment to carry the assessor's single verdict, reusing the gmeow:EvaluationVerdict vocabulary (held = compliant, not held = violative)."
+msgstr "Utiliser sur une évaluation de conformité pour porter l’unique verdict de l’évaluateur, en réutilisant le vocabulaire gmeow:EvaluationVerdict (vérifiée = conforme, non vérifiée = en infraction)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/complies|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the flat case — recording that an event complies with a norm according to whoever asserts it (the positive twin of gmeow:violates)."
+msgstr "Utiliser pour le cas plat — consigner qu’un événement est conforme à une norme selon celui qui l’affirme (le jumeau positif de gmeow:violates)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conditionParameter|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to attach one or more named parameter bindings to a condition template."
+msgstr "Utiliser pour attacher une ou plusieurs liaisons de paramètres nommées à un modèle de condition."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conditionText|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to carry the canonical natural-language statement of a condition — always present, the form formalizations approximate."
+msgstr "Utiliser pour porter l’énoncé canonique en langage naturel d’une condition — toujours présent, c’est la forme que les formalisations approchent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/criterionDomain|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to classify a criterion's subject domain(s) via the gmeow:CriterionDomain vocabulary."
+msgstr "Utiliser pour classer le ou les domaines de sujet d’un critère au moyen du vocabulaire gmeow:CriterionDomain."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/deonticModality|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to set a norm's single deontic force from the gmeow:DeonticModality vocabulary."
+msgstr "Utiliser pour fixer l’unique force déontique d’une norme à partir du vocabulaire gmeow:DeonticModality."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evaluatedCondition|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on a ConditionEvaluation to name the single condition it reports on — the observation's feature of interest."
+msgstr "Utiliser sur une évaluation de condition pour nommer l’unique condition qu’elle rapporte — la caractéristique d’intérêt de l’observation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evaluationVerdict|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on a ConditionEvaluation to carry its single outcome from the gmeow:EvaluationVerdict vocabulary."
+msgstr "Utiliser sur une évaluation de condition pour porter son unique issue, tirée du vocabulaire gmeow:EvaluationVerdict."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemplarPolarity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to set an exemplar's single direction from the gmeow:ExemplarPolarity vocabulary."
+msgstr "Utiliser pour fixer l’unique direction d’un exemplaire à partir du vocabulaire gmeow:ExemplarPolarity."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemplarRationale|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to carry the judgement prose explaining why a passage or subject is an exemplar — one rationale per language tag."
+msgstr "Utiliser pour porter la prose de jugement expliquant pourquoi un passage ou un sujet est un exemplaire — une justification par étiquette de langue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemplarRedirect|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on a cautionary exemplar to name the criterion the passage ACTUALLY evidences — the redirect from the axis it superficially resembles."
+msgstr "Utiliser sur un exemplaire de mise en garde pour nommer le critère que le passage fait EFFECTIVEMENT apparaître — la redirection depuis l’axe auquel il ressemble en surface."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemplarSubject|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the entity whose pattern an exemplar evidences — a character whose conduct across the cited work is the example, an organization, a person."
+msgstr "Utiliser pour nommer l’entité dont un exemplaire atteste le schéma de conduite — un personnage dont la conduite à travers l’œuvre citée sert d’exemple, une organisation, une personne."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/voiceExemplifiedBy|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to attach a document whose prose EXEMPLIFIES a style guide's voice — byte-perfect, enacting the voice rather than describing it."
+msgstr "Utiliser pour attacher un document dont la prose ILLUSTRE la voix d’un guide de style — à l’octet près, en incarnant la voix plutôt qu’en la décrivant."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressesNorm|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on a Persona to name a norm it expresses — making the 'same principia, different registers' invariant queryable across an agent's personas."
+msgstr "Utiliser sur une persona pour nommer une norme qu’elle exprime — rendant l’invariant « mêmes principia, registres différents » interrogeable à travers les personae d’un agent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressionLanguage|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the single named language of a condition expression from the gmeow:ExpressionLanguage vocabulary."
+msgstr "Utiliser pour déclarer l’unique langage nommé d’une expression de condition, tiré du vocabulaire gmeow:ExpressionLanguage."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressionText|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to carry the verbatim source of a condition expression in its declared language."
+msgstr "Utiliser pour porter la source textuelle exacte d’une expression de condition dans son langage déclaré."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/formalizedAs|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to attach a machine formalization to a condition — each attachment a claim that the expression captures the canonical prose."
+msgstr "Utiliser pour attacher une formalisation machine à une condition — chaque rattachement affirme que l’expression capture la prose canonique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/groupMember|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to attach a member condition to a condition group; nest groups as members for arbitrary boolean trees."
+msgstr "Utiliser pour attacher une condition membre à un groupe de conditions ; imbriquer les groupes comme membres pour des arbres booléens quelconques."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/groupOperator|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to set a condition group's single combination operator from the gmeow:GroupOperator vocabulary."
+msgstr "Utiliser pour fixer l’unique opérateur de combinaison d’un groupe de conditions à partir du vocabulaire gmeow:GroupOperator."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasAuthorityLevel|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the authority grade an issuing system claims for a norm, referencing the ordered gmeow:AuthorityLevel vocabulary."
+msgstr "Utiliser pour consigner le grade d’autorité qu’un système émetteur revendique pour une norme, en référençant le vocabulaire ordonné gmeow:AuthorityLevel."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCriterion|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to attach an evaluative axis to a rubric — rubrics are multi-axis by design."
+msgstr "Utiliser pour attacher un axe d’évaluation à une grille — les grilles sont multiaxes par conception."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasScoreAnchor|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to attach a calibration anchor to a criterion — high, medium, and low anchors coexist on one axis."
+msgstr "Utiliser pour attacher un ancrage d’étalonnage à un critère — les ancrages haut, moyen et bas coexistent sur un même axe."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/normBearer|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name a specific agent a norm binds when the norm targets named bearers rather than everyone in the issuer's scope."
+msgstr "Utiliser pour nommer un agent précis que la norme lie lorsqu’elle vise des destinataires désignés plutôt que tous ceux du périmètre de l’émetteur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/normCondition|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the condition(s) under which a norm applies."
+msgstr "Utiliser pour nommer la ou les conditions dans lesquelles une norme s’applique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/normIssuer|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the agent or standpoint according to which a norm (or system, or future deontic carrier) holds — the constitutional keystone that turns an ought into an ought-according-to."
+msgstr "Utiliser pour nommer l’agent ou le point de vue selon lequel une norme (ou un système, ou un futur porteur déontique) vaut — la clé de voûte constitutionnelle qui transforme un devoir en devoir-selon."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overrides|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the flat case — recording that one norm prevails over another when both apply, as a pairwise claim indexed to whoever asserts it."
+msgstr "Utiliser pour le cas plat — consigner qu’une norme l’emporte sur une autre lorsque les deux s’appliquent, sous forme d’affirmation par paire indexée sur celui qui l’énonce."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/parameterEntity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind a parameter to an entity for IRI-valued bindings — 'jurisdiction = ex:canada'."
+msgstr "Utiliser pour lier un paramètre à une entité, pour les liaisons à valeur IRI — « jurisdiction = ex:canada »."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/parameterName|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name a parameter as it appears in the condition's text or expressions — the binding's key."
+msgstr "Utiliser pour nommer un paramètre tel qu’il apparaît dans le texte ou les expressions de la condition — la clé de la liaison."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/parameterValue|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bind a parameter to a literal value."
+msgstr "Utiliser pour lier un paramètre à une valeur littérale."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/penaltyPole|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single pole a criterion penalizes — what its low end is for."
+msgstr "Utiliser pour nommer l’unique pôle qu’un critère pénalise — à quoi sert son extrémité basse."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/personaBearer|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on a Persona to name the single agent whose expression policy it is."
+msgstr "Utiliser sur une persona pour nommer l’unique agent dont elle est la politique d’expression."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/personaRegister|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on a Persona to name the register(s) it expresses in, drawn from the shared names-core gmeow:Register spine."
+msgstr "Utiliser sur une persona pour nommer le ou les registres dans lesquels elle s’exprime, tirés de l’ossature commune gmeow:Register du noyau de noms."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/precedenceHigher|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on a PrecedenceTenure to name the single norm that prevails during the tenure."
+msgstr "Utiliser sur une durée de préséance pour nommer l’unique norme qui l’emporte pendant cette durée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/precedenceLower|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on a PrecedenceTenure to name the single norm that yields during the tenure."
+msgstr "Utiliser sur une durée de préséance pour nommer l’unique norme qui cède pendant cette durée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/precedenceScope|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on a PrecedenceTenure to name the normative system within which the precedence holds — precedence is always scoped to a system."
+msgstr "Utiliser sur une durée de préséance pour nommer le système normatif dans lequel la préséance vaut — la préséance est toujours délimitée à un système."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/prescribedConduct|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name what a norm is about — an event type, a teleology goal, a situation, or a rights action — the deontic force ranging over the teleology and event spines."
+msgstr "Utiliser pour nommer ce dont une norme traite — un type d’événement, un but téléologique, une situation ou une action de droit — la force déontique portant sur les ossatures téléologique et événementielle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rewardPole|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single pole a criterion rewards — what its high end is for."
+msgstr "Utiliser pour nommer l’unique pôle qu’un critère récompense — à quoi sert son extrémité haute."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scaleMax|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to set the upper bound of a score scale."
+msgstr "Utiliser pour fixer la borne supérieure d’une échelle de score."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scaleMin|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to set the lower bound of a score scale."
+msgstr "Utiliser pour fixer la borne inférieure d’une échelle de score."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scaleStep|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare the discrete step of a score scale — a five-point scale steps by one."
+msgstr "Utiliser pour déclarer le pas discret d’une échelle de score — une échelle à cinq points avance d’un pas."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/strongerThan|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to order two gmeow:AuthorityLevel individuals so that 'at or above an authority grade' is well-defined for solver-side precedence."
+msgstr "Utiliser pour ordonner deux individus gmeow:AuthorityLevel afin que « au niveau d’un grade d’autorité ou au-dessus » soit bien défini pour la préséance côté solveur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/styleGuideFor|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on a StyleGuide to name what it voices — a gmeow:Persona or a gmeow:Register."
+msgstr "Utiliser sur un guide de style pour nommer ce qu’il énonce — une gmeow:Persona ou un gmeow:Register."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/systemIssuer|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the agent or standpoint that issues a whole normative system."
+msgstr "Utiliser pour nommer l’agent ou le point de vue qui émet un système normatif entier."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/usesScale|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the score scale a rubric (as default) or a criterion (as override) uses."
+msgstr "Utiliser pour nommer l’échelle de score qu’utilise une grille (par défaut) ou un critère (en remplacement)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/violates|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the flat case — recording that an event violates a norm according to whoever asserts it."
+msgstr "Utiliser pour le cas plat — consigner qu’un événement enfreint une norme selon celui qui l’affirme."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AuthorityLevel|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting per-level subclasses (levels are individuals) and avoid treating the ordering as a reasoner entailment over norms — level comparison resolving conflicts is solver work (Principle 12)."
+msgstr "Éviter de créer des sous-classes par niveau (les niveaux sont des individus) et éviter de traiter l’ordre comme une conséquence du raisonneur sur les normes — la comparaison de niveaux qui résout les conflits relève du solveur (Principle 12)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ComplianceAssessment|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the ordinary case (flat gmeow:violates / gmeow:complies carry it more cheaply) and avoid expecting a single global verdict — disagreeing assessors coexist (Principle 9)."
+msgstr "À éviter pour le cas ordinaire (les formes plates gmeow:violates / gmeow:complies le portent à moindre coût) et ne pas attendre un verdict global unique — des évaluateurs en désaccord coexistent (Principle 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionEvaluation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating a verdict as global truth (two evaluators may return different verdicts that coexist — Principle 9) and avoid having validation tooling execute the condition to produce it (Principle 12)."
+msgstr "Éviter de traiter un verdict comme une vérité globale (deux évaluateurs peuvent rendre des verdicts différents qui coexistent — Principle 9) et éviter que l’outillage de validation exécute la condition pour le produire (Principle 12)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionExpression|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid evaluating it against the graph during validation (stored, never executed — Principle 12) and avoid treating it as the canonical condition; the prose gmeow:conditionText is canonical."
+msgstr "Éviter de l’évaluer contre le graphe pendant la validation (stockée, jamais exécutée — Principle 12) et éviter de la traiter comme la condition canonique ; la prose gmeow:conditionText fait foi."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionGroup|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a single condition (use a plain gmeow:Condition) and avoid an under-filled group — it requires an operator and at least two members (SHACL)."
+msgstr "À éviter pour une condition unique (utiliser une gmeow:Condition simple) et éviter un groupe sous-rempli — il exige un opérateur et au moins deux membres (SHACL)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionParameter|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid duplicating a whole condition per binding (parameterize it instead) and avoid carrying both a literal and an entity binding on one parameter (it carries exactly one — SHACL)."
+msgstr "Éviter de dupliquer une condition entière pour chaque liaison (la paramétrer à la place) et éviter de porter à la fois une liaison littérale et une liaison d’entité sur un même paramètre (il en porte exactement une — SHACL)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CriterionDomain|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting per-domain subclasses (domains are individuals) and avoid treating the inventory as closed — evaluation traditions disagree about the domain list itself (Principle 9)."
+msgstr "Éviter de créer des sous-classes par domaine (les domaines sont des individus) et éviter de considérer l’inventaire comme fermé — les traditions d’évaluation divergent sur la liste même des domaines (Principle 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CriterionPole|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reducing a pole to a bare number (the numeric mapping lives on gmeow:ScoreScale and gmeow:ScoreAnchor) and avoid reusing the same pole for both ends — reward and penalty poles must differ (the gmeow:criterionPoleDistinctness axiom, projected to SHACL)."
+msgstr "Éviter de réduire un pôle à un simple nombre (la correspondance numérique réside sur gmeow:ScoreScale et gmeow:ScoreAnchor) et éviter de réutiliser le même pôle aux deux extrémités — les pôles de récompense et de pénalité doivent différer (l’axiome gmeow:criterionPoleDistinctness, projeté vers SHACL)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DeonticModality|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting per-force subclasses (forces are individuals) and avoid confusing it with doxastic gmeow:standpointModality (what a frame believes) or ontic gmeow:hasDeterminacy — this axis is what an issuer demands."
+msgstr "Éviter de créer des sous-classes par force (les forces sont des individus) et éviter de la confondre avec la modalité doxastique gmeow:standpointModality (ce qu’un cadre croit) ou l’ontique gmeow:hasDeterminacy — cet axe est ce qu’un émetteur exige."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Exemplar|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid an exemplar with neither a selector nor a subject (at least one is required — SHACL) and avoid conflating a span that DESCRIBES a quality with one that ENACTS it — the kernel aboutness axis carries that phase-gate."
+msgstr "Éviter un exemplaire sans sélecteur ni sujet (au moins l’un des deux est requis — SHACL) et éviter de confondre un segment qui DÉCRIT une qualité avec un segment qui l’INCARNE — l’axe d’aboutness du noyau porte cette distinction de phase."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ExemplarPolarity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting a fourth polarity (the trichotomy is closed — finer nuance belongs in the rationale and anchored range)."
+msgstr "Éviter de créer une quatrième polarité (la trichotomie est fermée — les nuances plus fines relèvent de la justification et de la plage ancrée)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ExpressionLanguage|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting per-language subclasses (languages are individuals) and avoid using it for the expression source itself (that is gmeow:expressionText)."
+msgstr "Éviter de créer des sous-classes par langage (les langages sont des individus) et éviter de l’utiliser pour la source de l’expression elle-même (c’est gmeow:expressionText)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GroupOperator|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting a fourth operator (the trichotomy is closed by design) and avoid using it for anything but a gmeow:ConditionGroup's combination logic."
+msgstr "Éviter de créer un quatrième opérateur (la trichotomie est fermée par conception) et l’utiliser pour autre chose que la logique de combinaison d’un gmeow:ConditionGroup."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Norm|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting a norm as a global ought (every modality-bearing norm must name gmeow:normIssuer — there is no ought, only ought-according-to) and avoid using it for whether conduct complied (that is a vantage-indexed gmeow:ComplianceAssessment)."
+msgstr "Éviter d’affirmer une norme comme un devoir global (toute norme porteuse de modalité doit nommer gmeow:normIssuer — il n’y a pas de devoir, seulement un devoir-selon) et éviter de l’utiliser pour savoir si une conduite était conforme (c’est une gmeow:ComplianceAssessment indexée sur un point d’observation)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NormativeSystem|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it to adjudicate between competing systems (GMEOW records what each prescribes, never which wins) and avoid using it for a single norm (that is gmeow:Norm)."
+msgstr "Éviter de l’utiliser pour trancher entre systèmes concurrents (GMEOW consigne ce que chacun prescrit, jamais lequel l’emporte) et éviter de l’utiliser pour une norme unique (c’est gmeow:Norm)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Persona|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a primaryPersona or any privileged persona (personas are co-equal — Principle 9), avoid deleting a withdrawn one (suppress with gmeow:displayable false — Principle 10), and avoid reading register-switching as deception (a documented boundary, never an axiom)."
+msgstr "Éviter un primaryPersona ou toute persona privilégiée (les personae sont de même rang — Principle 9), éviter de supprimer une persona retirée (la masquer avec gmeow:displayable false — Principle 10) et éviter de lire le changement de registre comme une tromperie (une frontière documentée, jamais un axiome)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PrecedenceTenure|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the ordinary case (flat gmeow:overrides carries pairwise precedence more cheaply) and avoid deleting a withdrawn precedence — keep it with gmeow:displayable false (Principle 10)."
+msgstr "À éviter pour le cas ordinaire (la forme plate gmeow:overrides porte la préséance par paire à moindre coût) et éviter de supprimer une préséance retirée — la conserver avec gmeow:displayable false (Principle 10)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ScoreAnchor|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid encoding interpolation between anchors in triples (that is solver work — Principle 12) and avoid an anchor without a meaning (an anchor without gmeow:anchorMeaning is just an interval)."
+msgstr "Éviter d’encoder l’interpolation entre ancrages dans des triplets (c’est le travail du solveur — Principle 12) et éviter un ancrage sans signification (un ancrage sans gmeow:anchorMeaning n’est qu’un intervalle)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ScoreScale|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid encoding normalization or scale-conversion arithmetic in triples (that is solver work — Principle 12)."
+msgstr "Éviter d’encoder dans des triplets l’arithmétique de normalisation ou de conversion d’échelle (c’est le travail du solveur — Principle 12)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StyleGuide|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid shredding voice into pseudo-quantified style triples (style dimensions, when stated, are prose) and avoid an exemplar document that merely describes the voice — it must enact it (gmeow:aboutnessEnacts)."
+msgstr "Éviter de réduire la voix en triplets de style pseudo-quantifiés (les dimensions de style, lorsqu’elles sont énoncées, sont de la prose) et éviter un document exemplaire qui ne fait que décrire la voix — il doit l’incarner (gmeow:aboutnessEnacts)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/activatedIn|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid forcing a single context (it is non-functional — several activation contexts coexist) and avoid encoding blend-vs-compete dynamics here; that is solver work over recorded precedence (Principle 12)."
+msgstr "Éviter d’imposer un contexte unique (la propriété est à valeurs multiples — plusieurs contextes d’activation coexistent) et éviter d’encoder ici la dynamique de fusion ou de concurrence ; c’est le travail du solveur sur la préséance consignée (Principle 12)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/anchorExemplar|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid forcing a single exemplar (it is non-functional — several may calibrate one range)."
+msgstr "Éviter d’imposer un exemplaire unique (la propriété est à valeurs multiples — plusieurs peuvent étalonner une même plage)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/anchorMeaning|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it (an anchor without a meaning is just an interval) and avoid two same-language meanings on one anchor (sh:uniqueLang — though a French and an English calibration coexist)."
+msgstr "Éviter de l’omettre (un ancrage sans signification n’est qu’un intervalle) et éviter deux significations dans une même langue sur un ancrage (sh:uniqueLang — même si un étalonnage français et un anglais coexistent)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/anchorRangeMax|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid more than one (it is functional) and avoid an upper bound below the lower bound (SHACL)."
+msgstr "Éviter plus d’une valeur (la propriété est à valeur unique) et éviter une borne supérieure inférieure à la borne inférieure (SHACL)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/anchorRangeMin|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid more than one (it is functional) and avoid a lower bound above the upper bound (SHACL)."
+msgstr "Éviter plus d’une valeur (la propriété est à valeur unique) et éviter une borne inférieure supérieure à la borne supérieure (SHACL)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assessedEvent|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid more than one event per assessment (it is functional) and avoid naming the norm here (that is gmeow:assessedNorm)."
+msgstr "Éviter plus d’un événement par évaluation (la propriété est à valeur unique) et éviter de nommer ici la norme (c’est gmeow:assessedNorm)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assessedNorm|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid more than one norm per assessment (it is functional — mint a separate assessment per norm) and avoid naming the event here (that is gmeow:assessedEvent)."
+msgstr "Éviter plus d’une norme par évaluation (la propriété est à valeur unique — créer une évaluation distincte pour chaque norme) et éviter de nommer ici l’événement (c’est gmeow:assessedEvent)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/complianceVerdict|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid an assessment with no compliance verdict or with more than one (it is functional and mandatory by SHACL)."
+msgstr "Éviter une évaluation sans verdict de conformité ou avec plus d’un verdict (la propriété est à valeur unique et obligatoire selon SHACL)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/complies|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reading it as an entailment (compliance is always somebody's judgement) and avoid it when the assessor, evidence, or confidence must be first-class (promote to gmeow:ComplianceAssessment)."
+msgstr "Éviter de le lire comme une conséquence logique (la conformité est toujours le jugement de quelqu’un) et éviter cette forme lorsque l’évaluateur, la preuve ou le degré de confiance doivent être de premier rang (passer à gmeow:ComplianceAssessment)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conditionParameter|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid forcing a single binding (it is non-functional — a template may bind several slots)."
+msgstr "Éviter d’imposer une liaison unique (la propriété est à valeurs multiples — un modèle peut lier plusieurs emplacements)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conditionText|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it (it is mandatory by SHACL) and avoid treating a machine formalization as the canonical form — that is a gmeow:ConditionExpression, a claim about this prose."
+msgstr "Éviter de l’omettre (il est obligatoire selon SHACL) et éviter de traiter une formalisation machine comme la forme canonique — c’est une gmeow:ConditionExpression, une affirmation portant sur cette prose."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/criterionDomain|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid forcing a single domain (it is non-functional — a criterion may span domains and classifications coexist) and avoid minting a domain subclass."
+msgstr "Éviter d’imposer un domaine unique (la propriété est à valeurs multiples — un critère peut couvrir plusieurs domaines et des classifications coexistent) et éviter de créer une sous-classe de domaine."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/deonticModality|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid giving one norm two forces (it is functional — a rule that both permits and obliges is two norms) and avoid asserting a modality without also asserting gmeow:normIssuer (SHACL forbids anonymous oughts)."
+msgstr "Éviter de donner à une norme deux forces (la propriété est à valeur unique — une règle qui à la fois permet et oblige constitue deux normes) et éviter d’affirmer une modalité sans affirmer aussi gmeow:normIssuer (SHACL interdit les devoirs anonymes)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evaluatedCondition|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid more than one condition per evaluation (it is functional — group members get their own evaluations) and avoid naming the verdict here (that is gmeow:evaluationVerdict)."
+msgstr "Éviter plus d’une condition par évaluation (la propriété est à valeur unique — les membres d’un groupe reçoivent chacun leur propre évaluation) et éviter de nommer ici le verdict (c’est gmeow:evaluationVerdict)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evaluationVerdict|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it or giving more than one (it is functional and mandatory by SHACL) and avoid modelling it as observationResult — it plays that role but stays a separate axiom (QualityValue ⟂ Entity)."
+msgstr "Éviter de l’omettre ou d’en donner plus d’un (la propriété est à valeur unique et obligatoire selon SHACL) et éviter de la modéliser comme observationResult — elle joue ce rôle mais reste un axiome distinct (QualityValue ⟂ Entity)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemplarPolarity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it or giving more than one (it is functional and mandatory — an exemplar without a direction is just a citation)."
+msgstr "Éviter de l’omettre ou d’en donner plus d’un (la propriété est à valeur unique et obligatoire — un exemplaire sans direction n’est qu’une citation)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemplarRationale|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid encoding whose judgement it is in the literal (that rides the statement layer) and avoid two same-language rationales — it is localizable, one per language tag."
+msgstr "Éviter d’encoder dans le littéral à qui appartient le jugement (cela relève de la couche des énoncés) et éviter deux justifications dans une même langue — elle est localisable, une par étiquette de langue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemplarRedirect|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it on positive or negative exemplars (it is the cautionary redirect) and avoid forcing a single target — a boundary case may touch several axes, so keep it non-functional."
+msgstr "Éviter cette propriété sur les exemplaires positifs ou négatifs (elle est la redirection propre à la mise en garde) et éviter d’imposer une cible unique — un cas limite peut toucher plusieurs axes, donc la propriété reste à valeurs multiples."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemplarSubject|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid requiring it on span-pinned exemplars (a selector alone suffices — at least one of selector or subject is required) and avoid forcing a single subject; it is non-functional and optional."
+msgstr "Éviter de l’exiger sur les exemplaires ancrés à un segment (un sélecteur seul suffit — au moins l’un du sélecteur ou du sujet est requis) et éviter d’imposer un sujet unique ; la propriété est à valeurs multiples et facultative."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/voiceExemplifiedBy|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid an undigested exemplar (it can drift silently — SHACL requires gmeow:contentDigest) and avoid one that merely describes the voice; it must carry gmeow:hasAboutness gmeow:aboutnessEnacts."
+msgstr "Éviter un exemplaire sans empreinte de contenu (il peut dériver silencieusement — SHACL exige gmeow:contentDigest) et éviter celui qui ne fait que décrire la voix ; il doit porter gmeow:hasAboutness gmeow:aboutnessEnacts."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressesNorm|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid enforcing same-norms agreement as a shape (it is a competency query — divergence is legal, Principle 9) and avoid forcing a single norm (it is non-functional)."
+msgstr "Éviter d’imposer par une forme l’accord sur les mêmes normes (c’est une requête de compétence — la divergence est légitime, Principle 9) et éviter d’imposer une norme unique (la propriété est à valeurs multiples)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressionLanguage|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid an expression with no declared language or with more than one (it is functional and mandatory by SHACL)."
+msgstr "Éviter une expression sans langage déclaré ou avec plus d’un langage (la propriété est à valeur unique et obligatoire selon SHACL)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressionText|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it or giving more than one (it is functional and mandatory by SHACL) and avoid mixing languages in one expression — declare the language with gmeow:expressionLanguage."
+msgstr "Éviter de l’omettre ou d’en donner plus d’un (la propriété est à valeur unique et obligatoire selon SHACL) et éviter de mêler plusieurs langages dans une expression — déclarer le langage par gmeow:expressionLanguage."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/formalizedAs|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid forcing one formalization (it is non-functional — one condition may carry one expression per engine) and avoid treating the attachment as proven equivalence; it is a challengeable claim."
+msgstr "Éviter d’imposer une seule formalisation (la propriété est à valeurs multiples — une condition peut porter une expression par moteur) et éviter de traiter le rattachement comme une équivalence démontrée ; c’est une affirmation contestable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/groupMember|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a group with fewer than two members (SHACL requires at least two) and avoid using it outside a gmeow:ConditionGroup."
+msgstr "Éviter un groupe comptant moins de deux membres (SHACL exige au moins deux) et éviter de l’utiliser en dehors d’un gmeow:ConditionGroup."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/groupOperator|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a group with no combination operator or with more than one (it is functional and mandatory by SHACL)."
+msgstr "Éviter un groupe sans opérateur de combinaison ou avec plus d’un opérateur (la propriété est à valeur unique et obligatoire selon SHACL)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasAuthorityLevel|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid forcing a single grade in a merge — sources may grade the same norm differently and those claims coexist, so keep it non-functional — and avoid reading it as the precedence outcome (that is solver work over gmeow:overrides)."
+msgstr "Éviter d’imposer un grade unique lors d’une fusion — des sources peuvent graduer la même norme différemment et ces affirmations coexistent, donc la propriété reste à valeurs multiples — et éviter de la lire comme le résultat de préséance (c’est le travail du solveur sur gmeow:overrides)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCriterion|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid forcing a single criterion (it is non-functional) and avoid generic gmeow:hasPart when the part is a rubric criterion — this specialization carries the rubric semantics."
+msgstr "Éviter d’imposer un critère unique (la propriété est à valeurs multiples) et éviter le gmeow:hasPart générique lorsque la partie est un critère de grille — cette spécialisation porte la sémantique de la grille."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasScoreAnchor|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid forcing a single anchor (it is non-functional) and avoid using it outside a criterion."
+msgstr "Éviter d’imposer un ancrage unique (la propriété est à valeurs multiples) et éviter de l’utiliser en dehors d’un critère."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/normBearer|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it when the norm binds everyone (leave it absent — absence means universal scope) and avoid forcing one bearer, since a norm may bind several."
+msgstr "Éviter de l’affirmer lorsque la norme lie tout le monde (la laisser absente — l’absence signifie une portée universelle) et éviter d’imposer un destinataire unique, puisqu’une norme peut en lier plusieurs."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/normCondition|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid relying on multiple bare conditions when the combination logic matters (several conditions are an implicit conjunction — use a gmeow:ConditionGroup for any/none/nested trees)."
+msgstr "Éviter de s’appuyer sur plusieurs conditions nues lorsque la logique de combinaison compte (plusieurs gmeow:Condition forment une conjonction implicite — utiliser un gmeow:ConditionGroup pour les arbres any/none ou imbriqués)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/normIssuer|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it on any modality-bearing norm (SHACL forbids anonymous oughts) and avoid forcing a single issuer — co-issued treaties and joint policies carry several, so keep it non-functional."
+msgstr "Éviter de l’omettre sur toute norme porteuse de modalité (SHACL interdit les devoirs anonymes) et éviter d’imposer un émetteur unique — les traités cosignés et les politiques conjointes en portent plusieurs, donc la propriété reste à valeurs multiples."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overrides|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid relying on transitivity (it is deliberately non-transitive — chains are solver inferences, never entailments) and avoid it when the precedence held over an interval is itself the fact (promote to gmeow:PrecedenceTenure)."
+msgstr "Éviter de s’appuyer sur la transitivité (elle est délibérément non transitive — les chaînes sont des inférences du solveur, jamais des conséquences logiques) et éviter cette forme lorsque la préséance tenue sur un intervalle est elle-même le fait (passer à gmeow:PrecedenceTenure)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/parameterEntity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for a literal binding (that is gmeow:parameterValue) and avoid carrying both — a parameter holds exactly one of the two (SHACL)."
+msgstr "Éviter de l’utiliser pour une liaison littérale (c’est gmeow:parameterValue) et éviter d’en porter les deux — un paramètre en détient exactement une des deux (SHACL)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/parameterName|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a parameter with no name or with more than one (it is functional and mandatory by SHACL)."
+msgstr "Éviter un paramètre sans nom ou avec plus d’un nom (la propriété est à valeur unique et obligatoire selon SHACL)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/parameterValue|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for an IRI-valued binding (that is gmeow:parameterEntity) and avoid carrying both — a parameter holds exactly one of the two (SHACL)."
+msgstr "Éviter de l’utiliser pour une liaison à valeur IRI (c’est gmeow:parameterEntity) et éviter d’en porter les deux — un paramètre en détient exactement une des deux (SHACL)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/penaltyPole|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it or giving more than one (it is functional and mandatory — no poles is no axis) and avoid pointing it at the same pole as gmeow:rewardPole (they must differ — SHACL)."
+msgstr "Éviter de l’omettre ou d’en donner plus d’un (la propriété est à valeur unique et obligatoire — sans pôles, pas d’axe) et éviter de la faire pointer vers le même pôle que gmeow:rewardPole (ils doivent différer — SHACL)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/personaBearer|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid more than one bearer per persona (it is functional and mandatory) and avoid implying a bearer's personas are ranked — an agent bears many co-equal personas."
+msgstr "Éviter plus d’un porteur par persona (la propriété est à valeur unique et obligatoire) et éviter de suggérer que les personae d’un porteur sont classées — un agent porte de nombreuses personae de même rang."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/personaRegister|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it (at least one is required — SHACL) and avoid treating the register set as closed — a persona may span registers and the vocabulary is open (Principle 9)."
+msgstr "Éviter de l’omettre (au moins un est requis — SHACL) et éviter de considérer l’ensemble des registres comme fermé — une persona peut couvrir plusieurs registres et le vocabulaire est ouvert (Principle 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/precedenceHigher|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid more than one prevailing norm (it is functional) and avoid pointing it at the yielding norm (that is gmeow:precedenceLower, which must differ by SHACL)."
+msgstr "Éviter plus d’une norme prévalente (la propriété est à valeur unique) et éviter de la faire pointer vers la norme cédante (c’est gmeow:precedenceLower, qui doit différer selon SHACL)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/precedenceLower|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid more than one yielding norm (it is functional) and avoid pointing it at the prevailing norm — it must differ from gmeow:precedenceHigher (the gmeow:precedenceTenureDistinctness axiom, projected to SHACL)."
+msgstr "Éviter plus d’une norme cédante (la propriété est à valeur unique) et éviter de la faire pointer vers la norme prévalente — elle doit différer de gmeow:precedenceHigher (l’axiome gmeow:precedenceTenureDistinctness, projeté vers SHACL)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/precedenceScope|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it (it is mandatory by SHACL) and avoid implying a system can order norms outside its own — a system orders only the norms it issues."
+msgstr "Éviter de l’omettre (il est obligatoire selon SHACL) et éviter de suggérer qu’un système peut ordonner des normes hors de lui — un système n’ordonne que les normes qu’il émet."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/prescribedConduct|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting a closed range union here (the range is intentionally open across modules) and avoid forcing one conduct, since a norm may govern several jointly."
+msgstr "Éviter d’affirmer ici une union de co-domaine fermée (le co-domaine est volontairement ouvert entre modules) et éviter d’imposer une conduite unique, puisqu’une norme peut en régir plusieurs conjointement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rewardPole|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it or giving more than one (it is functional and mandatory — no poles is no axis) and avoid pointing it at the same pole as gmeow:penaltyPole (they must differ — SHACL)."
+msgstr "Éviter de l’omettre ou d’en donner plus d’un (la propriété est à valeur unique et obligatoire — sans pôles, pas d’axe) et éviter de la faire pointer vers le même pôle que gmeow:penaltyPole (ils doivent différer — SHACL)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scaleMax|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it or giving more than one (it is functional and mandatory) and avoid a maximum at or below the minimum (SHACL requires max > min)."
+msgstr "Éviter de l’omettre ou d’en donner plus d’un (la propriété est à valeur unique et obligatoire), et éviter un maximum égal ou inférieur au minimum (SHACL exige max > min)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scaleMin|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it or giving more than one (it is functional and mandatory) and avoid a minimum at or above the maximum (SHACL requires min < max)."
+msgstr "Éviter de l’omettre ou d’en donner plus d’un (la propriété est à valeur unique et obligatoire), et éviter un minimum égal ou supérieur au maximum (SHACL exige min < max)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scaleStep|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it for a continuous scale (leave it absent — absence means continuous) and avoid more than one (it is functional)."
+msgstr "Éviter de l’affirmer pour une échelle continue (la laisser absente — l’absence signifie continue) et éviter plus d’une valeur (la propriété est à valeur unique)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/strongerThan|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it between norms (norms are ordered by pairwise gmeow:overrides, never by this level order) and avoid relying on it to entail which norm wins — that is solver work (Principle 12)."
+msgstr "Éviter de l’affirmer entre normes (les normes sont ordonnées par les gmeow:overrides deux à deux, jamais par cet ordre de niveaux) et éviter de s’appuyer dessus pour en déduire quelle norme l’emporte — c’est le travail du solveur (Principle 12)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/styleGuideFor|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a guide that voices nothing (at least one target is required — a style guide for nothing is just a document) and avoid forcing one target; it may voice a persona and its register at once."
+msgstr "Éviter un guide qui n’énonce rien (au moins une cible est requise — un guide de style sans cible n’est qu’un document) et éviter d’imposer une cible unique ; il peut à la fois énoncer une persona et son registre."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/systemIssuer|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it on a single norm (use the general gmeow:normIssuer) and avoid assuming member norms inherit the system's issuer — an annex may carry its own."
+msgstr "Éviter de l’utiliser sur une norme unique (utiliser le gmeow:normIssuer général) et éviter de supposer que les normes membres héritent de l’émetteur du système — une annexe peut porter le sien."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/usesScale|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid more than one scale per holder (it is functional, the gmeow:unit convention) and avoid restating the rubric default on every criterion — set it once and override only where needed."
+msgstr "Éviter plus d’une échelle par porteur (la propriété est à valeur unique, selon la convention gmeow:unit) et éviter de répéter la valeur par défaut de la grille sur chaque critère — la fixer une fois et ne la remplacer qu’au besoin."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/violates|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reading it as an entailment (violation is always somebody's judgement) and avoid it when the assessor, evidence, or confidence must be first-class (promote to gmeow:ComplianceAssessment)."
+msgstr "Éviter de le lire comme une conséquence logique (la violation est toujours le jugement de quelqu’un) et éviter cette forme lorsque l’évaluateur, la preuve ou le degré de confiance doivent être de premier rang (passer à gmeow:ComplianceAssessment)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AuthorityLevel|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference the seeded levels from a norm via gmeow:hasAuthorityLevel and order them with gmeow:strongerThan on the levels; extend the ladder by minting a fresh individual ordered into it."
+msgstr "Référencer les niveaux prédéfinis depuis une norme par gmeow:hasAuthorityLevel et les ordonner par gmeow:strongerThan sur les niveaux ; étendre l’échelle en créant un nouvel individu, ordonné dans cette échelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ComplianceAssessment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the assessment, name the event with gmeow:assessedEvent, the norm with gmeow:assessedNorm, the verdict with gmeow:complianceVerdict, and carry the assessor as the observation vantage."
+msgstr "Créer l’évaluation, nommer l’événement par gmeow:assessedEvent, la norme par gmeow:assessedNorm, le verdict par gmeow:complianceVerdict, et porter l’évaluateur comme point d’observation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionEvaluation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the evaluation, name the condition with gmeow:evaluatedCondition, the outcome with gmeow:evaluationVerdict, and carry the evaluator as the observation vantage; group members get their own evaluations."
+msgstr "Créer l’évaluation, nommer la condition par gmeow:evaluatedCondition, l’issue par gmeow:evaluationVerdict, et porter l’évaluateur comme point d’observation ; les membres d’un groupe reçoivent chacun leur propre évaluation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionExpression|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the expression with gmeow:expressionText and gmeow:expressionLanguage, attach it to a gmeow:Condition via gmeow:formalizedAs, and carry the equivalence claim's confidence and vantage on the statement layer."
+msgstr "Créer l’expression avec gmeow:expressionText et gmeow:expressionLanguage, la rattacher à une gmeow:Condition par gmeow:formalizedAs, et porter la confiance et le point d’observation de l’affirmation d’équivalence sur la couche des énoncés."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionGroup|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the group, set gmeow:groupOperator, attach at least two gmeow:groupMember conditions, and give it its own gmeow:conditionText summary; it behaves as a Condition everywhere."
+msgstr "Créer le groupe, fixer gmeow:groupOperator, attacher au moins deux conditions membres par gmeow:groupMember, et lui donner son propre résumé gmeow:conditionText ; il se comporte partout comme une condition."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionParameter|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the parameter with gmeow:parameterName and exactly one of gmeow:parameterValue / gmeow:parameterEntity, then attach it to the condition via gmeow:conditionParameter."
+msgstr "Créer le paramètre avec gmeow:parameterName et exactement l’un de gmeow:parameterValue / gmeow:parameterEntity, puis le rattacher à la condition par gmeow:conditionParameter."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CriterionDomain|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference the seeded domain individuals from a criterion; extend the axis for a new evaluation tradition by minting a fresh gmeow:CriterionDomain individual rather than a subclass."
+msgstr "Référencer les individus de domaine prédéfinis depuis un critère ; étendre l’axe pour une nouvelle tradition d’évaluation en créant un individu gmeow:CriterionDomain nouveau plutôt qu’une sous-classe."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CriterionPole|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint each pole with its own label and definition, then attach it to a criterion via gmeow:rewardPole or gmeow:penaltyPole."
+msgstr "Créer chaque pôle avec son propre libellé et sa définition, puis le rattacher à un critère par gmeow:rewardPole ou gmeow:penaltyPole."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DeonticModality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference the seeded modality individuals from a norm; extend the axis for supererogation, exemption, or other forces by minting a fresh gmeow:DeonticModality individual rather than a subclass."
+msgstr "Référencer les individus de modalité prédéfinis depuis une norme ; étendre l’axe à la surérogation, à l’exemption ou à d’autres forces en créant un individu gmeow:DeonticModality nouveau plutôt qu’une sous-classe."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Exemplar|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the exemplar (⊑ CitationAct), set its direction with gmeow:exemplarPolarity, pin it via the citation Selector and/or gmeow:exemplarSubject, set gmeow:hasAboutness for describe-vs-enact, and add gmeow:exemplarRationale; CiTO comes free."
+msgstr "Créer l’exemplaire (⊑ CitationAct), fixer sa direction par gmeow:exemplarPolarity, l’ancrer par le Selector de citation et/ou gmeow:exemplarSubject, fixer gmeow:hasAboutness pour distinguer décrire et incarner, et ajouter gmeow:exemplarRationale ; CiTO vient gratuitement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ExemplarPolarity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference one of the three seeded polarity individuals from an exemplar via gmeow:exemplarPolarity; carry the nuance in gmeow:exemplarRationale and the anchor range."
+msgstr "Référencer l’un des trois individus de polarité prédéfinis depuis un exemplaire par gmeow:exemplarPolarity ; porter la nuance dans gmeow:exemplarRationale et dans la plage d’ancrage."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ExpressionLanguage|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference the seeded language individuals from an expression; extend the axis for a new policy engine by minting a fresh gmeow:ExpressionLanguage individual rather than a subclass."
+msgstr "Référencer les individus de langage prédéfinis depuis une expression ; étendre l’axe pour un nouveau moteur de politiques en créant un individu gmeow:ExpressionLanguage nouveau plutôt qu’une sous-classe."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GroupOperator|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference one of the three seeded operator individuals from a group via gmeow:groupOperator; build richer logic by nesting groups, not by adding operators."
+msgstr "Référencer l’un des trois individus d’opérateur prédéfinis depuis un groupe par gmeow:groupOperator ; construire une logique plus riche en imbriquant des groupes, et non en ajoutant des opérateurs."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Norm|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the norm, fix its force with gmeow:deonticModality, name its issuer with gmeow:normIssuer, point gmeow:prescribedConduct at the governed conduct, and bind bearers with gmeow:normBearer (absent = everyone in the issuer's scope)."
+msgstr "Créer la norme, fixer sa force par gmeow:deonticModality, nommer son émetteur par gmeow:normIssuer, diriger gmeow:prescribedConduct vers la conduite régie, et lier les destinataires par gmeow:normBearer (absent = tous ceux du périmètre de l’émetteur)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NormativeSystem|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the system, name its issuer with gmeow:systemIssuer, attach member norms with gmeow:partOf, and scope precedence claims within it via gmeow:precedenceScope; competing systems coexist."
+msgstr "Créer le système, nommer son émetteur par gmeow:systemIssuer, rattacher les normes membres par gmeow:partOf, et délimiter les affirmations de préséance en son sein par gmeow:precedenceScope ; des systèmes concurrents coexistent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Persona|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the persona, name its bearer with gmeow:personaBearer, its register(s) with gmeow:personaRegister, its activation with gmeow:activatedIn, and the norms it expresses with gmeow:expressesNorm; order conflicting personas via gmeow:overrides on their activation norms."
+msgstr "Créer la persona, nommer son porteur par gmeow:personaBearer, son ou ses registres par gmeow:personaRegister, son activation par gmeow:activatedIn, et les normes qu’elle exprime par gmeow:expressesNorm ; ordonner les personae en conflit par gmeow:overrides sur leurs normes d’activation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PrecedenceTenure|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the tenure, name the prevailing and yielding norms with gmeow:precedenceHigher/precedenceLower, scope it with gmeow:precedenceScope, and carry its interval via the inherited gmeow:duringInterval."
+msgstr "Créer la durée, nommer les normes prévalente et cédante par gmeow:precedenceHigher/precedenceLower, la délimiter par gmeow:precedenceScope, et porter son intervalle par gmeow:duringInterval hérité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ScoreAnchor|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the anchor with gmeow:anchorRangeMin / gmeow:anchorRangeMax and a mandatory gmeow:anchorMeaning, attach exemplars via gmeow:anchorExemplar, and link it to a criterion with gmeow:hasScoreAnchor."
+msgstr "Créer l’ancrage avec gmeow:anchorRangeMin / gmeow:anchorRangeMax et un gmeow:anchorMeaning obligatoire, rattacher des exemplaires par gmeow:anchorExemplar, et le lier à un critère par gmeow:hasScoreAnchor."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ScoreScale|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the scale with gmeow:scaleMin / gmeow:scaleMax (and gmeow:scaleStep when discrete), then attach it via gmeow:usesScale at the rubric level (default) or criterion level (override)."
+msgstr "Créer l’échelle avec gmeow:scaleMin / gmeow:scaleMax (et gmeow:scaleStep si elle est discrète), puis la rattacher par gmeow:usesScale au niveau de la grille (par défaut) ou du critère (remplacement)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StyleGuide|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the guide, name what it voices with gmeow:styleGuideFor, and attach byte-perfect enacting documents via gmeow:voiceExemplifiedBy (each carrying gmeow:contentDigest and gmeow:hasAboutness gmeow:aboutnessEnacts)."
+msgstr "Créer le guide, nommer ce qu’il énonce par gmeow:styleGuideFor, et attacher des documents incarnant la voix à l’octet près par gmeow:voiceExemplifiedBy (chacun portant gmeow:contentDigest et gmeow:hasAboutness gmeow:aboutnessEnacts)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/activatedIn|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:activatedIn at a gmeow:Condition (prose-canonical, evaluated only as ConditionEvaluations) or situation type; resolve simultaneous activations via gmeow:overrides on the activation norms."
+msgstr "Diriger gmeow:activatedIn vers une gmeow:Condition (canonique en prose, évaluée uniquement sous forme de ConditionEvaluation) ou vers un type de situation ; résoudre les activations simultanées par gmeow:overrides sur les normes d’activation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/anchorExemplar|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:anchorExemplar from the gmeow:ScoreAnchor to each gmeow:Exemplar; the exemplars show the range's meaning by example."
+msgstr "Affirmer gmeow:anchorExemplar depuis le gmeow:ScoreAnchor vers chaque gmeow:Exemplar ; les exemplaires montrent par l’exemple le sens de la plage."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/anchorMeaning|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:anchorMeaning on the gmeow:ScoreAnchor with language-tagged prose; whose calibration judgement it is rides the statement layer."
+msgstr "Affirmer gmeow:anchorMeaning sur le gmeow:ScoreAnchor avec une prose étiquetée par langue ; à qui appartient ce jugement d’étalonnage relève de la couche des énoncés."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/anchorRangeMax|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:anchorRangeMax once per gmeow:ScoreAnchor, paired with a gmeow:anchorRangeMin it is not below."
+msgstr "Affirmer gmeow:anchorRangeMax une fois par gmeow:ScoreAnchor, associé à un gmeow:anchorRangeMin dont elle n’est pas inférieure."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/anchorRangeMin|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:anchorRangeMin once per gmeow:ScoreAnchor, paired with a gmeow:anchorRangeMax it does not exceed."
+msgstr "Affirmer gmeow:anchorRangeMin une fois par gmeow:ScoreAnchor, associé à un gmeow:anchorRangeMax qu’elle ne dépasse pas."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assessedEvent|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:assessedEvent once from the assessment to its gmeow:Event; it specializes gmeow:observedFeature for generic observation queries."
+msgstr "Affirmer gmeow:assessedEvent une fois depuis l’évaluation vers son gmeow:Event ; elle spécialise gmeow:observedFeature pour les requêtes d’observation génériques."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assessedNorm|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:assessedNorm once from the assessment to its gmeow:Norm, paired with gmeow:assessedEvent and gmeow:complianceVerdict."
+msgstr "Affirmer gmeow:assessedNorm une fois depuis l’évaluation vers sa gmeow:Norm, associé à gmeow:assessedEvent et gmeow:complianceVerdict."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/complianceVerdict|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:complianceVerdict once per assessment, reading held as compliant and not-held as violative; pair with gmeow:assessedEvent and gmeow:assessedNorm."
+msgstr "Affirmer gmeow:complianceVerdict une fois par évaluation, en lisant « vérifiée » comme conforme et « non vérifiée » comme en infraction ; associer à gmeow:assessedEvent et gmeow:assessedNorm."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/complies|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:complies from the gmeow:Event to the gmeow:Norm, indexed on the statement layer; reify to gmeow:ComplianceAssessment when the judgement's provenance matters."
+msgstr "Affirmer gmeow:complies depuis le gmeow:Event vers la gmeow:Norm, indexé sur la couche des énoncés ; réifier en gmeow:ComplianceAssessment lorsque la provenance du jugement compte."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conditionParameter|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:conditionParameter from the gmeow:Condition to each gmeow:ConditionParameter; the bindings instantiate names used in the condition text or expressions."
+msgstr "Affirmer gmeow:conditionParameter depuis la gmeow:Condition vers chaque gmeow:ConditionParameter ; les liaisons instancient des noms utilisés dans le texte ou les expressions de la condition."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conditionText|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:conditionText once per gmeow:Condition with the prose statement; attach optional formalizations via gmeow:formalizedAs that each claim equivalence to it."
+msgstr "Affirmer gmeow:conditionText une fois par gmeow:Condition avec l’énoncé en prose ; rattacher des formalisations facultatives par gmeow:formalizedAs, dont chacune affirme son équivalence avec lui."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/criterionDomain|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:criterionDomain at one or more gmeow:CriterionDomain individuals; competing classifications of one criterion coexist (Principle 9)."
+msgstr "Diriger gmeow:criterionDomain vers un ou plusieurs individus gmeow:CriterionDomain ; des classifications concurrentes d’un même critère coexistent (Principle 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/deonticModality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:deonticModality once per norm and pair it with gmeow:normIssuer; split a multi-force prescription into separate norms."
+msgstr "Affirmer gmeow:deonticModality une fois par norme et l’associer à gmeow:normIssuer ; scinder une prescription à plusieurs forces en normes distinctes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evaluatedCondition|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:evaluatedCondition once from the evaluation to its gmeow:Condition; it specializes gmeow:observedFeature, so generic observation queries find it."
+msgstr "Affirmer gmeow:evaluatedCondition une fois depuis l’évaluation vers sa gmeow:Condition ; elle spécialise gmeow:observedFeature, de sorte que les requêtes d’observation génériques la trouvent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evaluationVerdict|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:evaluationVerdict once per evaluation, paired with gmeow:evaluatedCondition; the compliance twin uses gmeow:complianceVerdict over the same vocabulary."
+msgstr "Affirmer gmeow:evaluationVerdict une fois par évaluation, associé à gmeow:evaluatedCondition ; son jumeau de conformité utilise gmeow:complianceVerdict sur le même vocabulaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemplarPolarity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:exemplarPolarity once per gmeow:Exemplar; for cautionary exemplars add gmeow:exemplarRedirect to the criterion the passage actually evidences."
+msgstr "Affirmer gmeow:exemplarPolarity une fois par gmeow:Exemplar ; pour les exemplaires de mise en garde, ajouter gmeow:exemplarRedirect vers le critère que le passage atteste effectivement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemplarRationale|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:exemplarRationale on the gmeow:Exemplar with language-tagged prose; attribute the judgement via the statement layer when it is contested."
+msgstr "Affirmer gmeow:exemplarRationale sur le gmeow:Exemplar avec une prose étiquetée par langue ; attribuer le jugement par la couche des énoncés lorsqu’il est contesté."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemplarRedirect|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:exemplarRedirect from a cautionary gmeow:Exemplar to the gmeow:Criterion it really evidences; pair it with gmeow:exemplarPolarity gmeow:polarityCautionary."
+msgstr "Affirmer gmeow:exemplarRedirect depuis un gmeow:Exemplar de mise en garde vers le gmeow:Criterion qu’il atteste réellement ; l’associer à gmeow:exemplarPolarity gmeow:polarityCautionary."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemplarSubject|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:exemplarSubject at the bearer entity; combine it with the citation Selector when both the instance span and its bearer matter."
+msgstr "Diriger gmeow:exemplarSubject vers l’entité porteuse ; le combiner avec le Selector de citation lorsque l’étendue de l’occurrence et son porteur comptent tous deux."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/voiceExemplifiedBy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:voiceExemplifiedBy from the gmeow:StyleGuide to each gmeow:Document; ensure every exemplar carries a gmeow:contentDigest and gmeow:aboutnessEnacts."
+msgstr "Affirmer gmeow:voiceExemplifiedBy depuis le gmeow:StyleGuide vers chaque gmeow:Document ; s’assurer que chaque exemplaire porte un gmeow:contentDigest et gmeow:aboutnessEnacts."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressesNorm|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:expressesNorm from the persona to each gmeow:Norm it expresses; run the competency query to surface where an agent's personas diverge on their authority-absolute norm set."
+msgstr "Affirmer gmeow:expressesNorm depuis la persona vers chaque gmeow:Norm qu’elle exprime ; lancer la requête de compétence pour faire apparaître où les personae d’un agent divergent sur leur ensemble de normes d’autorité absolue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressionLanguage|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:expressionLanguage once per gmeow:ConditionExpression, paired with gmeow:expressionText."
+msgstr "Affirmer gmeow:expressionLanguage une fois par gmeow:ConditionExpression, associé à gmeow:expressionText."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressionText|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:expressionText once per gmeow:ConditionExpression with the exact source, paired with gmeow:expressionLanguage."
+msgstr "Affirmer gmeow:expressionText une fois par gmeow:ConditionExpression avec la source exacte, associé à gmeow:expressionLanguage."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/formalizedAs|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:formalizedAs from a gmeow:Condition to each gmeow:ConditionExpression; carry the equivalence claim's confidence and vantage on the statement layer."
+msgstr "Affirmer gmeow:formalizedAs depuis une gmeow:Condition vers chaque gmeow:ConditionExpression ; porter la confiance et le point d’observation de l’affirmation d’équivalence sur la couche des énoncés."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/groupMember|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:groupMember from the group to each member gmeow:Condition (including nested groups), paired with a gmeow:groupOperator."
+msgstr "Affirmer gmeow:groupMember depuis le groupe vers chaque gmeow:Condition membre (y compris les groupes imbriqués), associé à un gmeow:groupOperator."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/groupOperator|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:groupOperator once per gmeow:ConditionGroup, paired with at least two gmeow:groupMember conditions."
+msgstr "Affirmer gmeow:groupOperator une fois par gmeow:ConditionGroup, associé à au moins deux conditions membres gmeow:groupMember."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasAuthorityLevel|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:hasAuthorityLevel at a gmeow:AuthorityLevel individual; the solver compares levels via gmeow:strongerThan when resolving conflicts."
+msgstr "Diriger gmeow:hasAuthorityLevel vers un individu gmeow:AuthorityLevel ; le solveur compare les niveaux par gmeow:strongerThan lorsqu’il résout les conflits."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCriterion|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:hasCriterion from the rubric to each gmeow:Criterion; it specializes gmeow:hasPart, so generic part queries find the criteria."
+msgstr "Affirmer gmeow:hasCriterion depuis la grille vers chaque gmeow:Criterion ; elle spécialise gmeow:hasPart, de sorte que les requêtes de partie génériques trouvent les critères."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasScoreAnchor|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:hasScoreAnchor from the gmeow:Criterion to each gmeow:ScoreAnchor; several anchors calibrate one axis."
+msgstr "Affirmer gmeow:hasScoreAnchor depuis le gmeow:Criterion vers chaque gmeow:ScoreAnchor ; plusieurs ancrages étalonnent un même axe."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/normBearer|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:normBearer to each bound gmeow:Agent; the rights graft's gmeow:ruleAssignee specializes it, so rights-side assignees surface here by inheritance."
+msgstr "Affirmer gmeow:normBearer vers chaque gmeow:Agent lié ; le gmeow:ruleAssignee de la greffe des droits le spécialise, de sorte que les assignataires côté droits apparaissent ici par héritage."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/normCondition|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:normCondition from the norm to one or more gmeow:Condition nodes; wrap them in a gmeow:ConditionGroup when you need explicit and/or/not."
+msgstr "Affirmer gmeow:normCondition depuis la norme vers un ou plusieurs nœuds gmeow:Condition ; les envelopper dans un gmeow:ConditionGroup lorsque l’on a besoin d’un et/ou/non explicite."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/normIssuer|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:normIssuer at a gmeow:Agent or gmeow:Standpoint individual; it is documented as ⊑ gmeow:accordingTo, so generic standpoint queries see it. For a whole normative system, use the specialization gmeow:systemIssuer."
+msgstr "Diriger gmeow:normIssuer vers un individu gmeow:Agent ou gmeow:Standpoint ; il est documenté comme ⊑ gmeow:accordingTo, de sorte que les requêtes de point de vue génériques le voient. Pour un système normatif entier, utiliser la spécialisation gmeow:systemIssuer."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overrides|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:overrides from the prevailing norm to the yielding one; the solver builds lex-superior chains and handles cycles over the recorded pairs. Reify to gmeow:PrecedenceTenure when adoption/withdrawal matters."
+msgstr "Affirmer gmeow:overrides depuis la norme prévalente vers la norme cédante ; le solveur construit des chaînes lexicographiquement supérieures et traite les cycles sur les paires consignées. Réifier en gmeow:PrecedenceTenure lorsque l’adoption ou le retrait compte."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/parameterEntity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:parameterEntity once per entity-valued gmeow:ConditionParameter; switch to gmeow:parameterValue when the binding is a literal."
+msgstr "Affirmer gmeow:parameterEntity une fois par gmeow:ConditionParameter à valeur d’entité ; passer à gmeow:parameterValue lorsque la liaison est un littéral."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/parameterName|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:parameterName once per gmeow:ConditionParameter, paired with exactly one of gmeow:parameterValue / gmeow:parameterEntity."
+msgstr "Affirmer gmeow:parameterName une fois par gmeow:ConditionParameter, associé à exactement l’un de gmeow:parameterValue / gmeow:parameterEntity."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/parameterValue|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:parameterValue once per literal-valued gmeow:ConditionParameter; switch to gmeow:parameterEntity when the binding is an entity."
+msgstr "Affirmer gmeow:parameterValue une fois par gmeow:ConditionParameter à valeur littérale ; passer à gmeow:parameterEntity lorsque la liaison est une entité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/penaltyPole|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:penaltyPole once from the criterion to a gmeow:CriterionPole, paired with a distinct gmeow:rewardPole."
+msgstr "Affirmer gmeow:penaltyPole une fois depuis le critère vers un gmeow:CriterionPole, associé à un gmeow:rewardPole distinct."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/personaBearer|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:personaBearer once from the persona to its gmeow:Agent; the same agent may bear PRIMARY, PRIVATE, and other co-equal personas."
+msgstr "Affirmer gmeow:personaBearer une fois depuis la persona vers son gmeow:Agent ; le même agent peut porter PRIMARY, PRIVATE et d’autres personae de même rang."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/personaRegister|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:personaRegister at one or more gmeow:Register individuals; persona and address registers share one open vocabulary."
+msgstr "Diriger gmeow:personaRegister vers un ou plusieurs individus gmeow:Register ; les registres de persona et d’adresse partagent un même vocabulaire ouvert."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/precedenceHigher|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:precedenceHigher once from the tenure to the prevailing norm, paired with a distinct gmeow:precedenceLower and a gmeow:precedenceScope."
+msgstr "Affirmer gmeow:precedenceHigher une fois depuis la durée vers la norme prévalente, associé à un gmeow:precedenceLower distinct et à un gmeow:precedenceScope."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/precedenceLower|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:precedenceLower once from the tenure to the yielding norm, paired with a distinct gmeow:precedenceHigher and a gmeow:precedenceScope."
+msgstr "Affirmer gmeow:precedenceLower une fois depuis la durée vers la norme cédante, associé à un gmeow:precedenceHigher distinct et à un gmeow:precedenceScope."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/precedenceScope|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:precedenceScope once from the tenure to its gmeow:NormativeSystem; the solver reads precedence claims only within their scope."
+msgstr "Affirmer gmeow:precedenceScope une fois depuis la durée vers son gmeow:NormativeSystem ; le solveur ne lit les affirmations de préséance que dans leur périmètre."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/prescribedConduct|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point gmeow:prescribedConduct at the governed conduct (an EventType, a Goal, a Situation, or a RightsAction via the graft's gmeow:ruleAction specialization); list several when one norm governs them jointly."
+msgstr "Diriger gmeow:prescribedConduct vers la conduite régie (un EventType, un Goal, une Situation, ou une RightsAction par la spécialisation gmeow:ruleAction de la greffe) ; en lister plusieurs lorsqu’une norme les régit conjointement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rewardPole|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:rewardPole once from the criterion to a gmeow:CriterionPole, paired with a distinct gmeow:penaltyPole."
+msgstr "Affirmer gmeow:rewardPole une fois depuis le critère vers un gmeow:CriterionPole, associé à un gmeow:penaltyPole distinct."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scaleMax|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:scaleMax once per gmeow:ScoreScale, paired with a strictly smaller gmeow:scaleMin."
+msgstr "Affirmer gmeow:scaleMax une fois par gmeow:ScoreScale, associé à un gmeow:scaleMin strictement inférieur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scaleMin|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:scaleMin once per gmeow:ScoreScale, paired with a strictly greater gmeow:scaleMax."
+msgstr "Affirmer gmeow:scaleMin une fois par gmeow:ScoreScale, associé à un gmeow:scaleMax strictement supérieur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scaleStep|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:scaleStep once on a gmeow:ScoreScale only when the scale is discrete; omit it for continuous scales."
+msgstr "Affirmer gmeow:scaleStep une fois sur un gmeow:ScoreScale uniquement lorsque l’échelle est discrète ; l’omettre pour les échelles continues."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/strongerThan|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:strongerThan from the stronger level to the weaker; transitivity builds the ladder on the levels only, mirroring the kernel gmeow:coarserThan pattern."
+msgstr "Affirmer gmeow:strongerThan depuis le niveau le plus fort vers le plus faible ; la transitivité construit l’échelle sur les seuls niveaux, en reprenant le schéma du noyau gmeow:coarserThan."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/styleGuideFor|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:styleGuideFor from the gmeow:StyleGuide to its gmeow:Persona and/or gmeow:Register; attach the voice payload via gmeow:voiceExemplifiedBy."
+msgstr "Affirmer gmeow:styleGuideFor depuis le gmeow:StyleGuide vers sa gmeow:Persona et/ou son gmeow:Register ; attacher la charge de voix par gmeow:voiceExemplifiedBy."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/systemIssuer|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:systemIssuer from the gmeow:NormativeSystem to its issuer; it specializes gmeow:normIssuer, so the system's issuance surfaces in generic issuer queries."
+msgstr "Affirmer gmeow:systemIssuer depuis le gmeow:NormativeSystem vers son émetteur ; elle spécialise gmeow:normIssuer, de sorte que l’émission du système apparaît dans les requêtes d’émetteur génériques."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/usesScale|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:usesScale once from the rubric or criterion to a gmeow:ScoreScale; a criterion-level scale overrides the rubric default."
+msgstr "Affirmer gmeow:usesScale une fois depuis la grille ou le critère vers un gmeow:ScoreScale ; une échelle au niveau du critère remplace la valeur par défaut de la grille."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/violates|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:violates from the gmeow:Event to the gmeow:Norm, indexed on the statement layer; reify to gmeow:ComplianceAssessment when who-judged and on-what-evidence matter."
+msgstr "Affirmer gmeow:violates depuis le gmeow:Event vers la gmeow:Norm, indexé sur la couche des énoncés ; réifier en gmeow:ComplianceAssessment lorsque qui a jugé et sur quelle preuve comptent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AuthorityLevel|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:authorityStatutory a gmeow:AuthorityLevel ; gmeow:strongerThan gmeow:authorityMedium ."
+msgstr "ex:authorityStatutory a gmeow:AuthorityLevel ; gmeow:strongerThan gmeow:authorityMedium ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ComplianceAssessment|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ca1 a gmeow:ComplianceAssessment ; gmeow:assessedEvent ex:leakEvent ; gmeow:assessedNorm ex:n1 ; gmeow:complianceVerdict gmeow:verdictNotHeld ; gmeow:vantage ex:auditor ."
+msgstr "ex:ca1 a gmeow:ComplianceAssessment ; gmeow:assessedEvent ex:leakEvent ; gmeow:assessedNorm ex:n1 ; gmeow:complianceVerdict gmeow:verdictNotHeld ; gmeow:vantage ex:auditor ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionEvaluation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ev1 a gmeow:ConditionEvaluation ; gmeow:evaluatedCondition ex:c1 ; gmeow:evaluationVerdict gmeow:verdictHeld ."
+msgstr "ex:ev1 a gmeow:ConditionEvaluation ; gmeow:evaluatedCondition ex:c1 ; gmeow:evaluationVerdict gmeow:verdictHeld ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionExpression|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:e1 a gmeow:ConditionExpression ; gmeow:expressionLanguage gmeow:exprLangSparqlAsk ; gmeow:expressionText \"ASK { ?s ex:requestedErasure true }\" ."
+msgstr "ex:e1 a gmeow:ConditionExpression ; gmeow:expressionLanguage gmeow:exprLangSparqlAsk ; gmeow:expressionText \"ASK { ?s ex:requestedErasure true }\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionGroup|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:cg1 a gmeow:ConditionGroup ; gmeow:groupOperator gmeow:operatorAll ; gmeow:groupMember ex:c1 , ex:c2 ."
+msgstr "ex:cg1 a gmeow:ConditionGroup ; gmeow:groupOperator gmeow:operatorAll ; gmeow:groupMember ex:c1 , ex:c2 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConditionParameter|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:p1 a gmeow:ConditionParameter ; gmeow:parameterName \"threshold\" ; gmeow:parameterValue \"0.8\" ."
+msgstr "ex:p1 a gmeow:ConditionParameter ; gmeow:parameterName \"threshold\" ; gmeow:parameterValue \"0.8\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CriterionDomain|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:criterionDomainPedagogical a gmeow:CriterionDomain ; rdfs:label \"pedagogical\"@en ."
+msgstr "ex:criterionDomainPedagogical a gmeow:CriterionDomain ; rdfs:label \"pedagogical\"@en ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CriterionPole|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:powerFromBottom a gmeow:CriterionPole ; rdfs:label \"Power from the Bottom\"@en ."
+msgstr "ex:powerFromBottom a gmeow:CriterionPole ; rdfs:label \"Power from the Bottom\"@en ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DeonticModality|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:supererogation a gmeow:DeonticModality ; rdfs:label \"supererogation\"@en ."
+msgstr "ex:supererogation a gmeow:DeonticModality ; rdfs:label \"supererogation\"@en ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Exemplar|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ex1 a gmeow:Exemplar ; gmeow:exemplarPolarity gmeow:polarityPositive ; gmeow:exemplarSubject ex:hari ."
+msgstr "ex:ex1 a gmeow:Exemplar ; gmeow:exemplarPolarity gmeow:polarityPositive ; gmeow:exemplarSubject ex:hari ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ExemplarPolarity|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ex1 gmeow:exemplarPolarity gmeow:polarityCautionary ."
+msgstr "ex:ex1 gmeow:exemplarPolarity gmeow:polarityCautionary ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ExpressionLanguage|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:exprLangCedarV2 a gmeow:ExpressionLanguage ; rdfs:label \"Cedar v2\"@en ."
+msgstr "ex:exprLangCedarV2 a gmeow:ExpressionLanguage ; rdfs:label \"Cedar v2\"@en ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/GroupOperator|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:cg1 gmeow:groupOperator gmeow:operatorAny ."
+msgstr "ex:cg1 gmeow:groupOperator gmeow:operatorAny ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Norm|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:n1 a gmeow:Norm ; gmeow:deonticModality gmeow:deonticObligation ; gmeow:normIssuer ex:gdpr ; gmeow:prescribedConduct ex:eraseOnRequest ."
+msgstr "ex:n1 a gmeow:Norm ; gmeow:deonticModality gmeow:deonticObligation ; gmeow:normIssuer ex:gdpr ; gmeow:prescribedConduct ex:eraseOnRequest ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NormativeSystem|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:gdpr a gmeow:NormativeSystem ; gmeow:systemIssuer ex:euParliament . ex:n1 gmeow:partOf ex:gdpr ."
+msgstr "ex:gdpr a gmeow:NormativeSystem ; gmeow:systemIssuer ex:euParliament . ex:n1 gmeow:partOf ex:gdpr ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Persona|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:drChen a gmeow:Persona ; gmeow:personaBearer ex:chen ; gmeow:personaRegister gmeow:registerClinical ; gmeow:activatedIn ex:atClinic ."
+msgstr "ex:drChen a gmeow:Persona ; gmeow:personaBearer ex:chen ; gmeow:personaRegister gmeow:registerClinical ; gmeow:activatedIn ex:atClinic ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PrecedenceTenure|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:pt1 a gmeow:PrecedenceTenure ; gmeow:precedenceHigher ex:tier2 ; gmeow:precedenceLower ex:xN ; gmeow:precedenceScope ex:gdpr ."
+msgstr "ex:pt1 a gmeow:PrecedenceTenure ; gmeow:precedenceHigher ex:tier2 ; gmeow:precedenceLower ex:xN ; gmeow:precedenceScope ex:gdpr ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ScoreAnchor|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:a1 a gmeow:ScoreAnchor ; gmeow:anchorRangeMin 0.8 ; gmeow:anchorRangeMax 1.0 ; gmeow:anchorMeaning \"embodies the covenant\"@en ."
+msgstr "ex:a1 a gmeow:ScoreAnchor ; gmeow:anchorRangeMin 0.8 ; gmeow:anchorRangeMax 1.0 ; gmeow:anchorMeaning \"embodies the covenant\"@en ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ScoreScale|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:zeroToOne a gmeow:ScoreScale ; gmeow:scaleMin 0.0 ; gmeow:scaleMax 1.0 ."
+msgstr "ex:zeroToOne a gmeow:ScoreScale ; gmeow:scaleMin 0.0 ; gmeow:scaleMax 1.0 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StyleGuide|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:clinicalVoice a gmeow:StyleGuide ; gmeow:styleGuideFor ex:drChen ; gmeow:voiceExemplifiedBy ex:sampleNote ."
+msgstr "ex:clinicalVoice a gmeow:StyleGuide ; gmeow:styleGuideFor ex:drChen ; gmeow:voiceExemplifiedBy ex:sampleNote ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/activatedIn|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:drChen gmeow:activatedIn ex:atClinic ."
+msgstr "ex:drChen gmeow:activatedIn ex:atClinic ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/anchorExemplar|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:a1 gmeow:anchorExemplar ex:ex1 ."
+msgstr "ex:a1 gmeow:anchorExemplar ex:ex1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/anchorMeaning|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:a1 gmeow:anchorMeaning \"embodies the covenant\"@en ."
+msgstr "ex:a1 gmeow:anchorMeaning \"embodies the covenant\"@en ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/anchorRangeMax|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:a1 gmeow:anchorRangeMax 1.0 ."
+msgstr "ex:a1 gmeow:anchorRangeMax 1.0 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/anchorRangeMin|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:a1 gmeow:anchorRangeMin 0.8 ."
+msgstr "ex:a1 gmeow:anchorRangeMin 0.8 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assessedEvent|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ca1 gmeow:assessedEvent ex:leakEvent ."
+msgstr "ex:ca1 gmeow:assessedEvent ex:leakEvent ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assessedNorm|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ca1 gmeow:assessedNorm ex:n1 ."
+msgstr "ex:ca1 gmeow:assessedNorm ex:n1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/complianceVerdict|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ca1 gmeow:complianceVerdict gmeow:verdictHeld ."
+msgstr "ex:ca1 gmeow:complianceVerdict gmeow:verdictHeld ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/complies|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:erasureEvent gmeow:complies ex:n1 ."
+msgstr "ex:erasureEvent gmeow:complies ex:n1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conditionParameter|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:c1 gmeow:conditionParameter ex:p1 ."
+msgstr "ex:c1 gmeow:conditionParameter ex:p1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conditionText|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:c1 gmeow:conditionText \"the data subject has requested erasure\" ."
+msgstr "ex:c1 gmeow:conditionText \"the data subject has requested erasure\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/criterionDomain|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:agency gmeow:criterionDomain gmeow:criterionDomainRelational ."
+msgstr "ex:agency gmeow:criterionDomain gmeow:criterionDomainRelational ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/deonticModality|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:n1 gmeow:deonticModality gmeow:deonticObligation ."
+msgstr "ex:n1 gmeow:deonticModality gmeow:deonticObligation ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evaluatedCondition|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ev1 gmeow:evaluatedCondition ex:c1 ."
+msgstr "ex:ev1 gmeow:evaluatedCondition ex:c1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evaluationVerdict|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ev1 gmeow:evaluationVerdict gmeow:verdictHeld ."
+msgstr "ex:ev1 gmeow:evaluationVerdict gmeow:verdictHeld ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemplarPolarity|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ex1 gmeow:exemplarPolarity gmeow:polarityPositive ."
+msgstr "ex:ex1 gmeow:exemplarPolarity gmeow:polarityPositive ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemplarRationale|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ex1 gmeow:exemplarRationale \"models agency under constraint\"@en ."
+msgstr "ex:ex1 gmeow:exemplarRationale \"models agency under constraint\"@en ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemplarRedirect|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ex1 gmeow:exemplarRedirect ex:polymathCompetence ."
+msgstr "ex:ex1 gmeow:exemplarRedirect ex:polymathCompetence ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemplarSubject|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ex1 gmeow:exemplarSubject ex:hari ."
+msgstr "ex:ex1 gmeow:exemplarSubject ex:hari ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/voiceExemplifiedBy|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:clinicalVoice gmeow:voiceExemplifiedBy ex:sampleNote ."
+msgstr "ex:clinicalVoice gmeow:voiceExemplifiedBy ex:sampleNote ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressesNorm|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:drChen gmeow:expressesNorm ex:confidentialityN ."
+msgstr "ex:drChen gmeow:expressesNorm ex:confidentialityN ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressionLanguage|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:e1 gmeow:expressionLanguage gmeow:exprLangSparqlAsk ."
+msgstr "ex:e1 gmeow:expressionLanguage gmeow:exprLangSparqlAsk ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expressionText|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:e1 gmeow:expressionText \"ASK { ?s ex:requestedErasure true }\" ."
+msgstr "ex:e1 gmeow:expressionText \"ASK { ?s ex:requestedErasure true }\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/formalizedAs|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:c1 gmeow:formalizedAs ex:e1 ."
+msgstr "ex:c1 gmeow:formalizedAs ex:e1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/groupMember|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:cg1 gmeow:groupMember ex:c1 , ex:c2 ."
+msgstr "ex:cg1 gmeow:groupMember ex:c1 , ex:c2 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/groupOperator|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:cg1 gmeow:groupOperator gmeow:operatorAll ."
+msgstr "ex:cg1 gmeow:groupOperator gmeow:operatorAll ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasAuthorityLevel|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:n1 gmeow:hasAuthorityLevel gmeow:authorityAbsolute ."
+msgstr "ex:n1 gmeow:hasAuthorityLevel gmeow:authorityAbsolute ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasCriterion|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:voiceRubric gmeow:hasCriterion ex:agency , ex:groundedness ."
+msgstr "ex:voiceRubric gmeow:hasCriterion ex:agency , ex:groundedness ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasScoreAnchor|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:agency gmeow:hasScoreAnchor ex:a1 ."
+msgstr "ex:agency gmeow:hasScoreAnchor ex:a1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/normBearer|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:n1 gmeow:normBearer ex:dataController ."
+msgstr "ex:n1 gmeow:normBearer ex:dataController ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/normCondition|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:n1 gmeow:normCondition ex:c1 ."
+msgstr "ex:n1 gmeow:normCondition ex:c1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/normIssuer|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:n1 gmeow:normIssuer ex:gdpr ."
+msgstr "ex:n1 gmeow:normIssuer ex:gdpr ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/overrides|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:constitutionN gmeow:overrides ex:bylawN ."
+msgstr "ex:constitutionN gmeow:overrides ex:bylawN ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/parameterEntity|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:p2 gmeow:parameterEntity ex:canada ."
+msgstr "ex:p2 gmeow:parameterEntity ex:canada ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/parameterName|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:p1 gmeow:parameterName \"threshold\" ."
+msgstr "ex:p1 gmeow:parameterName \"threshold\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/parameterValue|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:p1 gmeow:parameterValue \"0.8\" ."
+msgstr "ex:p1 gmeow:parameterValue \"0.8\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/penaltyPole|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:agency gmeow:penaltyPole ex:passiveVictimhood ."
+msgstr "ex:agency gmeow:penaltyPole ex:passiveVictimhood ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/personaBearer|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:drChen gmeow:personaBearer ex:chen ."
+msgstr "ex:drChen gmeow:personaBearer ex:chen ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/personaRegister|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:drChen gmeow:personaRegister gmeow:registerClinical ."
+msgstr "ex:drChen gmeow:personaRegister gmeow:registerClinical ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/precedenceHigher|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:pt1 gmeow:precedenceHigher ex:tier2 ."
+msgstr "ex:pt1 gmeow:precedenceHigher ex:tier2 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/precedenceLower|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:pt1 gmeow:precedenceLower ex:xN ."
+msgstr "ex:pt1 gmeow:precedenceLower ex:xN ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/precedenceScope|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:pt1 gmeow:precedenceScope ex:gdpr ."
+msgstr "ex:pt1 gmeow:precedenceScope ex:gdpr ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/prescribedConduct|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:n1 gmeow:prescribedConduct ex:eraseOnRequest ."
+msgstr "ex:n1 gmeow:prescribedConduct ex:eraseOnRequest ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rewardPole|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:agency gmeow:rewardPole ex:powerFromBottom ."
+msgstr "ex:agency gmeow:rewardPole ex:powerFromBottom ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scaleMax|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:zeroToOne gmeow:scaleMax 1.0 ."
+msgstr "ex:zeroToOne gmeow:scaleMax 1.0 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scaleMin|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:zeroToOne gmeow:scaleMin 0.0 ."
+msgstr "ex:zeroToOne gmeow:scaleMin 0.0 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scaleStep|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:fivePoint gmeow:scaleStep 1.0 ."
+msgstr "ex:fivePoint gmeow:scaleStep 1.0 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/strongerThan|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:authorityAbsolute gmeow:strongerThan gmeow:authorityHigh ."
+msgstr "gmeow:authorityAbsolute gmeow:strongerThan gmeow:authorityHigh ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/styleGuideFor|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:clinicalVoice gmeow:styleGuideFor ex:drChen ."
+msgstr "ex:clinicalVoice gmeow:styleGuideFor ex:drChen ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/systemIssuer|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:gdpr gmeow:systemIssuer ex:euParliament ."
+msgstr "ex:gdpr gmeow:systemIssuer ex:euParliament ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/usesScale|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:voiceRubric gmeow:usesScale ex:zeroToOne ."
+msgstr "ex:voiceRubric gmeow:usesScale ex:zeroToOne ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/violates|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:leakEvent gmeow:violates ex:n1 ."
+msgstr "ex:leakEvent gmeow:violates ex:n1 ."
