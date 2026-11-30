@@ -1528,3 +1528,91 @@ msgstr "过渡规则来源精确定位约束"
 msgctxt "https://blackcatinformatics.ca/gmeow/TransitionSourcePinpointConstraint|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A closed-world integrity constraint: every transition source citation has a selector with a populated pinpoint."
 msgstr "封闭世界完整性约束：每个过渡规则来源引文都有一个带已填写精确定位的选择器。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/InterpretationWithdrawal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Interpretation Withdrawal"
+msgstr "解释撤回"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/InterpretationWithdrawal|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The act of the holder of an authority claim withdrawing that claim: the interpretation of a provision version is no longer put forward. It is not a legal effect event and not a treatment by another authority: it ends no provision version, changes no norm, and is neither repeal nor judicial treatment. Its eventTime is the time of the withdrawal, apart from the time the claim was made and from the publication time of the source that reports the withdrawal. The withdrawn claim stays recorded and queryable with the version it read."
+msgstr "权威主张的持有人撤回该主张的行为：对某一条款版本的解释不再被提出。它既不是法律效力事件，也不是其他权威机构的处理：它不终止任何条款版本，不改变任何规范，既不是废止也不是司法处理。其 eventTime 是撤回的时间，区别于作出该主张的时间和报告该撤回的来源的发布时间。被撤回的主张仍保持记录，并可与其所阅读的版本一并查询。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/InterpretationWithdrawal|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record that the holder of an interpretation withdrew it, with the time of the withdrawal where the source supplies it, so that the withdrawal is not read as a change to the provision."
+msgstr "用于记录解释的持有人撤回了该解释，并在来源提供时记录撤回时间，使撤回不被解读为条款的变更。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/InterpretationWithdrawal|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a dispute or treatment of the claim by another party (use gmeow:PropositionDependency), and for any change to the law (use gmeow:LegalEffectEvent)."
+msgstr "不要用于其他当事方对该主张的争议或处理（使用 gmeow:PropositionDependency），也不要用于法律的任何变更（使用 gmeow:LegalEffectEvent）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/withdrawsClaim|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "withdraws claim"
+msgstr "撤回主张"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/withdrawsClaim|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The authority claim that an interpretation withdrawal withdraws. Functional and mandatory. The claim is neither deleted nor retracted by the withdrawal."
+msgstr "解释撤回所撤回的权威主张。函数性且必填。该主张不因撤回而被删除或撤销。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/withdrawsClaim|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:withdrawal gmeow:withdrawsClaim ex:claim ."
+msgstr "ex:withdrawal gmeow:withdrawsClaim ex:claim ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/withdrawsClaim|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the exact interpretation a holder withdrew."
+msgstr "用于指明持有人撤回的确切解释。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/withdrawalSource|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "withdrawal source"
+msgstr "撤回来源"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/withdrawalSource|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The citation act, with its pinpoint selector, that reports an interpretation withdrawal in its source. The act's assertedAt is the publication or assertion time of that report, which is not the time of the withdrawal. A withdrawal without a source is not recorded. Mandatory."
+msgstr "在其来源中报告解释撤回的引文行为，附带其精确定位选择器。该行为的 assertedAt 是该报告的发布或断言时间，而不是撤回的时间。没有来源的撤回不予记录。必填。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/withdrawalSource|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to point a withdrawal at the pinpoint where its source reports it."
+msgstr "用于将撤回指向其来源报告该撤回的精确位置。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/WithdrawalSourcePinpointConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Withdrawal source pinpoint constraint"
+msgstr "撤回来源精确定位约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/WithdrawalSourcePinpointConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: every withdrawal source citation has a selector with a populated pinpoint."
+msgstr "封闭世界完整性约束：每个撤回来源引文都有一个带已填写精确定位的选择器。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/WithdrawalHolderConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Withdrawal holder constraint"
+msgstr "撤回持有人约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/WithdrawalHolderConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: every interpretation withdrawal is performed by an agent that is also associated with the withdrawn authority claim."
+msgstr "封闭世界完整性约束：每个解释撤回都由同时与被撤回权威主张相关联的代理人作出。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/withdrawsClaimFunctionality|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "withdrawsClaim is functional"
+msgstr "withdrawsClaim 具有函数性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/withdrawsClaimFunctionality|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Asserts on the canonical carrier that gmeow:withdrawsClaim is functional: an interpretation withdrawal withdraws exactly one authority claim, and a second claim would leave the withdrawn interpretation and its time ambiguous. Withdrawing several claims is several withdrawals."
+msgstr "在规范载体上断言 gmeow:withdrawsClaim 是函数性的：一次解释撤回恰好撤回一项权威主张，若存在第二项主张，被撤回的解释及其时间将变得不确定。撤回多项主张即为多次撤回。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/withdrawsClaimFunctionality|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the native coherence gate must enforce that gmeow:withdrawsClaim names exactly one value; this record is the canonical carrier the gate joins, so the obligation is reasoned rather than restated on a shape surface."
+msgstr "当原生一致性门必须强制 gmeow:withdrawsClaim 恰好命名一个值 时使用；该记录是门所连接的规范载体，因此该义务是被推理出来的，而非在形状表面上重述。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/withdrawsClaimFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
+msgstr "当第二个值会使该记录产生歧义时避免使用该记录——应撤回该断言而非削弱它，且绝不将其复刻为手写形状。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/withdrawsClaimFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read together with logic:characteristicSort: the pair (logic:characterizes gmeow:withdrawsClaim, logic:characteristicSort logic:functionalProperty) is the whole obligation, and the OWL grounding view projects the matching characteristic from it."
+msgstr "与 logic:characteristicSort 一并阅读：(logic:characterizes gmeow:withdrawsClaim, logic:characteristicSort logic:functionalProperty) 这一对构成完整义务，OWL 基础视图据此投影出相应特征。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/withdrawsClaimFunctionality|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:withdrawsClaimFunctionality logic:characterizes gmeow:withdrawsClaim ."
+msgstr "gmeow:withdrawsClaimFunctionality logic:characterizes gmeow:withdrawsClaim ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/withdrawsClaimFunctionality|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: this record carries ONE integrity obligation about gmeow:withdrawsClaim and nothing else. It is not a definition of gmeow:withdrawsClaim (that lives on the term itself), not a shape, and not a second place to state the term's meaning — retire the record rather than broaden it."
+msgstr "范围：该记录仅承载关于 gmeow:withdrawsClaim 的一项完整性义务，别无其他。它不是 gmeow:withdrawsClaim 的定义（定义位于术语自身），不是形状，也不是重述该术语含义的第二处位置——应撤回该记录而非扩大其范围。"

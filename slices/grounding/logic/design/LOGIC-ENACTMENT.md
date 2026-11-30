@@ -294,9 +294,24 @@ observed transition of record r from s₁ to s₂ on axis A
 This is explanatory mathematical notation. The concrete formula supplies its own
 authored relations and ordered arguments through the existing `logic:Formula`
 vocabulary. A transition law describes admitted moves; an authored
-`logic:Constraint` is a separate integrity obligation. The tables below describe
-the transition policies without asserting that each has an encoded formula,
-enforcing constraint or executed certificate.
+`logic:Constraint` is a separate integrity obligation.
+
+**Evidence classification.** The tables for axes 1, 2, 3, 4 and 7 are encoded and executed.
+Each of those axes has a `logic:AxisTransitionLaw` in the logic module
+(`logic:EnactmentStateTransitionLaw`, `logic:StepStateTransitionLaw`,
+`logic:ApprovalStateTransitionLaw`, `logic:EffectProtocolPositionTransitionLaw` and
+`logic:RecurrenceStateTransitionLaw`). The formula named by `logic:lawAdmits` is the same node
+as the `logic:integrity` formula of the law's enforcing constraint, so the formula that states the
+admitted moves is the formula the production verification path runs. A move is recorded as a
+`logic:AxisMove` naming `logic:moveFromPosition` and `logic:moveToPosition`. For each origin the
+formula either lists the admitted destinations with `logic:termIn` or, for a quiescent origin,
+forbids any move out of it. The enactment gate lowers each constraint into violation rules and
+condemns every `logic:AxisMove` whose pair of positions is not an admitted edge, including a
+self move, a move out of a quiescent position and a pair that spans two axes, each under the law of
+its origin axis. `logic:AxisMoveNamesBothPositionsConstraint` condemns a move that names only one
+end, which no transition law would judge. Axis 5 is a monotonicity law and axis 6 a
+minting-and-supersession law; neither is encoded as a transition formula. No liveness
+certificate over these relations is computed.
 
 ### Axis 1 — `logic:EnactmentState`
 
@@ -376,8 +391,21 @@ The displayed history predicates are mathematical metavariables. The actual
 `logic:knowledgePrecedes` property names the strict knowledge order; allowing an
 unchanged value supplies its reflexive closure. A genuine committed-then-not-committed
 disagreement can move `InfoSupported → InfoBoth`, preserving both reports for
-attributed adjudication. This design condition does not claim a separately named
-reconciliation constraint has been authored or executed.
+attributed adjudication.
+
+`logic:EffectKnowledgeMonotonicityConstraint` enforces the law on the production
+verification path. A move of the axis is one `logic:ReconciliationProbe` and the
+`logic:ReconciliationResult` it produced: the probe carries the `logic:effectKnowledge`
+standing when it was issued, the result carries the value standing after, and they are
+joined through `logic:resultOfProbe`. The constraint condemns a result whose value is
+neither equal to its probe's value nor reachable from it by `logic:knowledgePrecedes`,
+so a decrease and a swap between the incomparable `InfoSupported` and `InfoOpposed` are
+both findings. The order is read from the nine authored `logic:knowledgePrecedes`
+statements in the logic module, which state the strict order in full; a graph under
+verification that omits them condemns every move that changes the value. The law judges
+the pair of records a probe and its result form. It does not infer a history from a single
+record carrying several `logic:effectKnowledge` values, and it does not read the
+declaration order of `logic:InformationState`.
 
 ### Axis 6 — `logic:GoalEvaluationStatus`: a minting-and-supersession law
 
@@ -495,7 +523,8 @@ The kernel admits five values for `logic:effectKnowledge` — `InfoNotEvaluated`
 antisymmetric, transitive, with bottom `InfoNotEvaluated`, top `InfoBoth`, and all binary joins —
 notably `InfoSupported ⊔ InfoOpposed = InfoBoth`. The strict part is represented by
 `logic:knowledgePrecedes`; equality supplies reflexivity for the non-strict order.
-A declaration of that relation does not itself certify its runtime evaluation.
+The logic module states the strict order in full as authored statements, and the
+monotonicity constraint evaluates them on the verification path.
 
 `InfoNotEvaluated ⊏ₖ InfoUndetermined` is a real strictness, not a tidy-up. `NotEvaluated` means the
 engine *could not look* — no probe was possible, no semantics were available. `Undetermined` means a
@@ -731,7 +760,16 @@ by three admission conditions, all checkable statically over the method set:
 2. **Acyclic method dependency.** The graph whose nodes are abstract task types and whose edges run
    from a task to the task types appearing in an applicable method's expansion is acyclic. No method
    set may reintroduce recursion through a cycle.
-3. **Bounded decomposition depth.** A declared maximum depth, carried on the fragment.
+3. **Bounded decomposition depth.** A declared maximum depth, carried by the refinement episode
+   that selects `logic:FragmentBoundedDepth` as `logic:fragmentMaxDepth` and counted in chained
+   method applications along the longest chain below the refined step that repeats no task. Refinement
+   reads it from the input: a bounded-depth request with no declared maximum, a value that is not
+   an integer of at least one, or two disagreeing values is a malformed request, never a fallback
+   to the step budget. A method set containing a longer chain is out of fragment. A
+   method cycle cannot lengthen a chain that repeats no task, so a cyclic method set within the
+   maximum is admitted. An acyclic method set is measured in time linear in its size. Where a
+   cycle is reachable, the search looks only for a chain one application beyond the declared
+   maximum; its cost is exponential in the worst case in the graph's simple paths within that bound.
 
 The three conditions together bound the decomposition tree, so search terminates and a **closed**
 candidate roster is a claim the engine can certify rather than assert.

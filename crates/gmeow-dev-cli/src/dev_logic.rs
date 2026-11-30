@@ -17,7 +17,7 @@ use std::path::Path;
 use clap::builder::{StringValueParser, TypedValueParser};
 use gmeow_logic::counterfactual;
 use gmeow_logic::dispatch::dispatch_query;
-use gmeow_logic::probabilistic;
+use gmeow_logic::probabilistic::{self, SelectedModel};
 use gmeow_logic::profile_gate;
 use gmeow_logic::query_ir::{Budget, parse_query_program};
 use gmeow_logic::seam::WorldFactSnapshot;
@@ -73,13 +73,16 @@ pub fn query(
         max_answers,
         max_steps,
     ) {
-        Ok((answers, status)) => render_query(&answers, &status, as_json),
+        Ok((answers, status, model)) => render_query(&answers, &status, model.as_ref(), as_json),
         Err(e) => fail(format!("query failed: {e}")),
     }
 }
 
 /// The native resolution path — a faithful Rust twin of the `gmeow_logic.query`
 /// PyO3 surface (probabilistic / counterfactual / plain backward-goal routing).
+///
+/// The third element is the model artifact the query selected, present only on the
+/// probabilistic path and only when the query names one.
 fn resolve_query(
     nquads: &str,
     program_src: &str,
@@ -87,7 +90,7 @@ fn resolve_query(
     world_iri: Option<&str>,
     max_answers: Option<usize>,
     max_steps: Option<u64>,
-) -> gmeow_errors::Result<(Vec<Answer>, String)> {
+) -> gmeow_errors::Result<(Vec<Answer>, String, Option<SelectedModel>)> {
     let store = WorldStore::new()?;
     store.load_nquads(nquads).map_err(error::logic)?;
 
@@ -119,7 +122,11 @@ fn resolve_query(
                 probability: Some(b.probability),
             })
             .collect();
-        return Ok((answers, answer.status_str().to_owned()));
+        return Ok((
+            answers,
+            answer.status_str().to_owned(),
+            answer.selected_model,
+        ));
     }
 
     let budget = Budget {
@@ -155,11 +162,15 @@ fn resolve_query(
             probability: None,
         })
         .collect();
-    Ok((answers, status))
+    Ok((answers, status, None))
 }
 
 /// Complete compact response; the caller supplies its stdout newline.
-fn query_json(answers: &[Answer], status: &str) -> std::io::Result<String> {
+fn query_json(
+    answers: &[Answer],
+    status: &str,
+    model: Option<&SelectedModel>,
+) -> std::io::Result<String> {
     use purrdf_lex::json::{self, Number, Object, Value};
     let bindings = answers
         .iter()
@@ -176,10 +187,19 @@ fn query_json(answers: &[Answer], status: &str) -> std::io::Result<String> {
             Value::Object(row)
         })
         .collect::<Vec<_>>();
-    let mut response: Value = Object::new()
+    let mut response = Object::new()
         .with("bindings", bindings)
-        .with("status", status)
-        .into();
+        .with("status", status);
+    // The selected model is retained in the response only when the query selected one.
+    if let Some(model) = model {
+        let identity: Value = Object::new()
+            .with("artifact", model.artifact.as_str())
+            .with("kind", model.kind.as_str())
+            .with("digest", model.digest.as_str())
+            .into();
+        response = response.with("model", identity);
+    }
+    let mut response: Value = response.into();
     json::record::sorted_last_wins(&mut response);
     let mut resident = purrdf_lex::allocation::Resident;
     let mut memory = purrdf_lex::allocation::Memory::new(&mut resident);
@@ -188,9 +208,14 @@ fn query_json(answers: &[Answer], status: &str) -> std::io::Result<String> {
 }
 
 /// Product results → stdout: a JSON `{bindings,status}` blob, or a per-answer table.
-fn render_query(answers: &[Answer], status: &str, as_json: bool) -> i32 {
+fn render_query(
+    answers: &[Answer],
+    status: &str,
+    model: Option<&SelectedModel>,
+    as_json: bool,
+) -> i32 {
     if as_json {
-        match query_json(answers, status) {
+        match query_json(answers, status, model) {
             Ok(s) => println!("{s}"),
             Err(e) => return fail(format!("cannot serialize JSON: {e}")),
         }
@@ -210,6 +235,15 @@ fn render_query(answers: &[Answer], status: &str, as_json: bool) -> i32 {
                 println!("{}", rendered.join(", "));
             }
         }
+    }
+    if let Some(model) = model {
+        note(
+            "gmeow-dev.logic-query.model",
+            format!(
+                "model={} kind={} digest={}",
+                model.artifact, model.kind, model.digest
+            ),
+        );
     }
     note(
         "gmeow-dev.logic-query.status",

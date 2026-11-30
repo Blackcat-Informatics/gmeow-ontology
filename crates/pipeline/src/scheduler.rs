@@ -136,7 +136,7 @@ pub enum CarrierRetention {
     /// Retain every stage's full carrier for the life of the [`RunResult`].
     ///
     /// Required by the out-of-band whole-run consumers that read an INTERMEDIATE
-    /// product's carrier after the DAG finishes — [`crate::docs_measure`] takes the
+    /// product's carrier after the DAG finishes — `crate::docs_measure` takes the
     /// terminal carrier off `stage-snapshot`'s bundle, which has declared consumers and
     /// would otherwise be released — and by tests that assert on a consumed stage's
     /// dataset.

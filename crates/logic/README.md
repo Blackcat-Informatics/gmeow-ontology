@@ -202,7 +202,8 @@ subject (`w logic:epistemicallyPossible w'` in `w`, or a chain of
 `w' logic:temporallySucceeds wn` records, each asserted in its own subject's graph), in which the
 individual still exists and carries admissible evidence of the loss — an
 explicit `logic:notInstanceOf` assertion or a closed-world closure of its `rdf:type` statements that
-a `logic:ReasoningContract` of that world declares. An absence of a typing is evidence only where
+the one `logic:ReasoningContract` of that world declares (a world that asserts two or more
+contracts is refused, naming them). An absence of a typing is evidence only where
 no asserted type of the individual reaches the type through `logic:subClassOf` triples asserted in
 that world. `Kind`, `SubKind` and `Category` are rigid by
 stereotype; a `logic:rigidlyAppliesTo` record holds one instance of any other type, and is refused
@@ -277,12 +278,30 @@ for the `logic:` terms, as `:- counterfactual(...)` is for `logic:counterfactual
 - `:- probability(pred(S, O), p).` — an independent Bernoulli fact (`logic:probability`).
 - `:- joint(p, atom1, atom2, …).` — one `logic:JointOutcome` of a dependency model (the
   listed atoms true, the rest false; outcomes must sum to one).
+- `:- probability_model_artifact(artifact, atom1, atom2, …).` — selects one `math:`
+  probability model artifact in the queried world and names the facts the query reads
+  from it. It is the sole declaration of the distribution: no inline model, `probability`
+  or `joint` directive accompanies it.
 - `:- confidence(pred(S, O), c).` — `logic:confidence` metadata on an asserted fact.
+
+A selected artifact is validated against the world and lowered to the joint table the
+evaluator enumerates under. The evaluable artifact is a `math:JointProbabilityTable` (or
+`logic:DependencyModel`) naming its facts with `logic:correlates` (reifiers whose
+`rdf:reifies` object is the fact's triple term) and its rows with `logic:jointOutcome`
+(each row one `logic:jointProbability` and its true facts under `logic:outcomeAssignment`).
+A selection that is absent, not a probability model, a model kind this path cannot
+evaluate (full independence, Bayesian network, factor graph, Markov kernel), incomplete,
+malformed, not normalized, or not covering a queried fact is refused with a
+`ModelSelectionFailure` naming the cause; no default model replaces it. The answer
+retains the selected artifact's identity (`ProbAnswer::selected_model`) and the
+evaluation contract commits to it. A model that is merely present in the world is never
+read.
 
 Three structural guards enforce the epistemic-hygiene contract:
 
-- **confidence ≠ probability** — only `:- probability` / `:- joint` enter the marginal; a
-  confidence-annotated fact is deterministic (marginal `1.0`), the value never promoted.
+- **confidence ≠ probability** — only `:- probability` / `:- joint` (or a selected
+  artifact's `logic:jointProbability`) enter the marginal; a confidence-annotated fact is
+  deterministic (marginal `1.0`), the value never promoted.
 - **model required** — probabilistic facts with no declared model return status `unknown`;
   independence is never silently assumed.
 - **cut is rejected** — `!` belongs only to `ProceduralPrologProfile`.

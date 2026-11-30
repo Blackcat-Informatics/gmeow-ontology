@@ -8,12 +8,13 @@
 # The fixture exercises one provision with two versions split by an amendment, a transition rule
 # that keeps the earlier version for a matter begun after the amendment, a second provision whose
 # beginning event carries no material date, interpretations of versions (one live, one superseded
-# with displayable false), and decoy citations whose publication dates must not
-# establish a change.
+# with displayable false), the holder's later withdrawal of each interpretation, and decoy
+# citations whose publication dates must not establish a change.
 #
 # Times are kept apart: a legal effect event's eventTime is the material date; a citation's
 # assertedAt is the source publication or assertion time; an applicability evaluation's eventTime
-# is the evaluation time.
+# is the evaluation time. A withdrawal's eventTime is the time the holder withdrew the
+# interpretation, apart from the assertedAt of the citation that reports it.
 @prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
 @prefix ex:    <https://blackcatinformatics.ca/gmeow/examples/norms/provision/> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
@@ -206,3 +207,34 @@ ex:citeSec7Later a gmeow:CitationAct ;
     gmeow:citingEntity ex:sec7v1 ; gmeow:citedEntity ex:consolidation ;
     gmeow:citationIntent gmeow:intentCitesAsDataSource ; gmeow:viaSelector ex:selSec7Later ;
     gmeow:assertedAt "2026-02-01T00:00:00Z"^^xsd:dateTime .
+
+# --- Withdrawal of the interpretations by their holder ---------------------------------------
+# Each withdrawal is the assessor's own act and is not a legal effect event. The first withdraws
+# the reading of the earlier section 5 version after the amendment that ended that version: the
+# amendment and the withdrawal are two events at two times. The second withdraws the reading of the
+# section 7 version, which no legal effect event ended: the withdrawal changes no provision.
+ex:assessorNotice a gmeow:Document ;
+    rdfs:label "Synthetic assessor notice of withdrawal (placeholder)"@x-gmeow-english .
+ex:selWithdrawalSec5 a gmeow:Selector ;
+    gmeow:selectorLocator "synthetic assessor notice, withdrawal of the section 5 note" .
+ex:selWithdrawalSec7 a gmeow:Selector ;
+    gmeow:selectorLocator "synthetic assessor notice, withdrawal of the section 7 note" .
+ex:citeWithdrawalSec5 a gmeow:CitationAct ;
+    gmeow:citingEntity ex:withdrawalSec5 ; gmeow:citedEntity ex:assessorNotice ;
+    gmeow:citationIntent gmeow:intentCitesAsDataSource ; gmeow:viaSelector ex:selWithdrawalSec5 ;
+    gmeow:assertedAt "2012-02-01T00:00:00Z"^^xsd:dateTime .
+ex:citeWithdrawalSec7 a gmeow:CitationAct ;
+    gmeow:citingEntity ex:withdrawalSec7 ; gmeow:citedEntity ex:assessorNotice ;
+    gmeow:citationIntent gmeow:intentCitesAsDataSource ; gmeow:viaSelector ex:selWithdrawalSec7 ;
+    gmeow:assertedAt "2011-07-01T00:00:00Z"^^xsd:dateTime .
+
+ex:withdrawalSec5 a gmeow:InterpretationWithdrawal ;
+    gmeow:withdrawsClaim ex:claimSec5 ;
+    gmeow:wasAssociatedWith ex:assessor ;
+    gmeow:withdrawalSource ex:citeWithdrawalSec5 ;
+    gmeow:eventTime "2012-01-01"^^xsd:date .
+ex:withdrawalSec7 a gmeow:InterpretationWithdrawal ;
+    gmeow:withdrawsClaim ex:claimSec7Old ;
+    gmeow:wasAssociatedWith ex:assessor ;
+    gmeow:withdrawalSource ex:citeWithdrawalSec7 ;
+    gmeow:eventTime "2011-06-01"^^xsd:date .

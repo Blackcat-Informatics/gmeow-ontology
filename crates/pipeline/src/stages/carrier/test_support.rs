@@ -100,7 +100,7 @@ pub(super) fn build_docs_book_archive(
 /// database from the `stage-export-references` product. The loss appendix reads the shared
 /// per-format capability table. Both `gmeow.pdf` and `gmeow.typ` ride under English's internal
 /// tag (`x-gmeow-english/…`) so the member scheme matches the sibling docs archives.
-#[cfg(test)]
+#[cfg(all(test, feature = "print"))]
 pub(super) fn build_docs_print_blob(
     model: &gmeow_docs::model::DocsModel,
     upstream: &BTreeMap<String, StageProduct>,

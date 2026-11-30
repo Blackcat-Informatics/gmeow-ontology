@@ -22,6 +22,7 @@
 @prefix logic: <https://blackcatinformatics.ca/logic/> .
 @prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix ex:    <https://blackcatinformatics.ca/gmeow/examples/math/> .
 
 # =========================================================================== #
@@ -229,6 +230,18 @@ ex:joRainOn  logic:jointProbability 0.3 .    # rain ∧ sprinkler-on
 ex:joRainOff logic:jointProbability 0.2 .    # rain ∧ sprinkler-off
 ex:joDryOn   logic:jointProbability 0.4 .    # dry  ∧ sprinkler-on
 ex:joDryOff  logic:jointProbability 0.1 .    # dry  ∧ sprinkler-off
+
+# The table's correlated facts and the facts true in each row, so the table is an
+# evaluable joint law: each fact is a reifier of its triple term, and a row names the
+# facts true in it (a correlated fact a row does not name is false in that row).
+ex:rainSprinklerJoint logic:correlates ex:rainFact , ex:sprinklerFact .
+
+ex:rainFact rdf:reifies <<( ex:forecastDay ex:rainState ex:raining )>> .
+ex:sprinklerFact rdf:reifies <<( ex:forecastDay ex:sprinklerState ex:running )>> .
+
+ex:joRainOn  logic:outcomeAssignment ex:rainFact , ex:sprinklerFact .
+ex:joRainOff logic:outcomeAssignment ex:rainFact .
+ex:joDryOn   logic:outcomeAssignment ex:sprinklerFact .
 
 # (c) A Bayesian-network declaration naming a graph described as the sprinkler DAG.
 # The label describes season/rain/sprinkler/wet-grass arrows; this record supplies
