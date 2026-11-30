@@ -83,3 +83,295 @@ msgstr "自我描述"
 msgctxt "https://blackcatinformatics.ca/gmeow/assertionCategorySelfDescription|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The claim is a description of the subject made by the subject itself. It is the claim-level counterpart of gmeow:evidenceSELF on a citation; gmeow:evidenceSelfControlledSite is a narrower case and gmeow:sourceIndependenceSelfOrIssuerOriginated a broader one, which also covers an issuer or affiliated party. These relations hold between the values, not between a claim and its citations: a self-description that cites an official source carries this category while that citation carries gmeow:evidenceOfficialSource, and gmeow:evidenceSELF on a citation does not by itself make a claim a self-description. A statement or identity facet marked gmeow:selfAsserted true is a self-description; that flag also marks the authority of a subject over its own identity facets (Principle 9), which this category does not assert."
 msgstr "该声明是主体对自身所作的描述。它是引用上的 gmeow:evidenceSELF 在声明层面的对应物；gmeow:evidenceSelfControlledSite 是它的较窄情形，gmeow:sourceIndependenceSelfOrIssuerOriginated 是较宽情形，后者还涵盖发行方或关联方。这些关系存在于值与值之间，而不在声明与其引用之间：引用官方来源的自我描述带有本类别，而该引用带有 gmeow:evidenceOfficialSource，引用上的 gmeow:evidenceSELF 本身并不使声明成为自我描述。标有 gmeow:selfAsserted true 的陈述或身份刻面是自我描述；该标志还表明主体对其自身身份刻面的权威（原则 9），本类别并不作此断言。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoverageDepth|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Coverage Depth"
+msgstr "报道深度"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/EvidenceClass|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Evidence Class"
+msgstr "证据类别"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/EvidenceSpan|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Evidence Span"
+msgstr "证据跨度"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SourceIndependence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Source Independence"
+msgstr "来源独立性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SourceTier|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Source Tier"
+msgstr "来源层级"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coverageDepth|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "coverage depth"
+msgstr "报道深度"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coverageDepthPassingMention|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "passing mention"
+msgstr "顺带提及"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coverageDepthRoutineFiling|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "routine filing"
+msgstr "常规备案"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coverageDepthSignificantCoverage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "significant coverage"
+msgstr "实质性报道"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceANECDOTAL|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "anecdotal evidence"
+msgstr "轶事证据"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceFamilyNarrative|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "family narrative evidence"
+msgstr "家族叙述证据"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceGeneratedReport|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "generated report evidence"
+msgstr "生成报告证据"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceIndependentTradePress|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "independent trade press evidence"
+msgstr "独立行业媒体证据"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceLegalFiling|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "legal filing evidence"
+msgstr "法律文件证据"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceNewspaperLead|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "newspaper lead evidence"
+msgstr "新闻线索证据"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceOcrExtract|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "OCR extract evidence"
+msgstr "OCR 提取证据"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceOfficialSource|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "official source evidence"
+msgstr "官方来源证据"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidencePrivateCorrespondence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "private correspondence evidence"
+msgstr "私人往来通信证据"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidencePrivateScan|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "private scan evidence"
+msgstr "私人扫描件证据"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidencePublicRegistry|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "public registry evidence"
+msgstr "公共登记证据"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceRUMOR|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "rumour evidence"
+msgstr "传闻证据"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceRawArchive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "raw archive evidence"
+msgstr "原始档案证据"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceSELF|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "self evidence"
+msgstr "自述证据"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceSelfControlledSite|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "self-controlled site evidence"
+msgstr "自控站点证据"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceSourceCodeArchive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "source code archive evidence"
+msgstr "源代码存档证据"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceVERIFIED|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "verified evidence"
+msgstr "已核实证据"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasEvidenceClass|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has evidence class"
+msgstr "具有证据类别"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceIndependence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "source independence"
+msgstr "来源独立性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceIndependenceIndependent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "independent"
+msgstr "独立"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceIndependenceSelfOrIssuerOriginated|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "self or issuer originated"
+msgstr "自身或发布方来源"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceTier|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "source tier"
+msgstr "来源层级"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceTierPrimary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "primary"
+msgstr "一手"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceTierSecondary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "secondary"
+msgstr "二手"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceTierTertiary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tertiary"
+msgstr "三手"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/supportsNotability|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "supports notability"
+msgstr "支持显著性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/evidence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Evidence Module"
+msgstr "GMEOW 证据模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoverageDepth|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The depth of coverage a source provides about its subject — a value vocabulary (individuals, never subclasses). Distinguishes significant in-depth treatment from passing mention or routine filing. This axis is orthogonal to source tier and independence."
+msgstr "来源对其所涉主题提供的报道深度——一个值词汇表（个体，绝不是子类）。区分实质性的深入论述与一般提及或常规备案。该轴与来源层级和独立性正交。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/EvidenceClass|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The kind and strength of evidence supporting a claim — a value vocabulary (individuals, never subclasses). Distinguishes verified facts from self-assertions, anecdotes, rumours, and refinements such as legal filings, trade press, or archive extracts. Coarse tiers and fine-grained refinements coexist; a claim may carry multiple evidence classes simultaneously (Principle 9)."
+msgstr "支撑某一主张的证据种类与强度——一个值词汇表（个体，绝不是子类）。区分已核实事实与自述、轶事、传闻，以及法律文件、行业媒体或档案摘录等细化类别。粗略层级与细化类别并存；一项主张可同时带有多个证据类别（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/EvidenceSpan|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An anchored target span within a resource — a text quote, character position, fragment identifier, page, or generic locator. Generalized from the citation-selector model to serve both evidentiary claims (GraphRAG provenance design/EvidenceSpan audit machinery) and annotation targets (annotation target span). The selector properties (selectorTextQuote, selectorTextPosition, selectorPage, selectorLocator) are asserted on EvidenceSpan individuals and inherited by Selector instances. No second selector model is minted (Principle 4)."
+msgstr "资源内的锚定目标跨度——文本引文、字符位置、片段标识符、页码或通用定位符。它由引用选择器模型推广而来，既服务于证据性主张（GraphRAG 出处设计、EvidenceSpan 审计机制），也服务于注释目标（注释目标跨度）。选择器属性（selectorTextQuote、selectorTextPosition、selectorPage、selectorLocator）断言于 EvidenceSpan 个体上，并由 Selector 实例继承。不另立第二套选择器模型（原则 4）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SourceIndependence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The independence of a source from the subject it covers — a value vocabulary (individuals, never subclasses). Distinguishes sources that are editorially independent from those originated or controlled by the subject. This axis is about notability eligibility, not factual truth (Principle 1)."
+msgstr "来源相对于其所报道主题的独立性——一个值词汇表（个体，绝不是子类）。区分编辑上独立的来源与由主题本身发起或控制的来源。该轴关乎显著性资格，而非事实真实性（原则 1）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SourceTier|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The bibliographic tier of a source — primary, secondary, or tertiary — a value vocabulary (individuals, never subclasses). This is the standard source-tier axis applied to notability assessment (cf. WP:GNG)."
+msgstr "来源的文献层级——一手、二手或三手——一个值词汇表（个体，绝不是子类）。这是适用于显著性评估的标准来源层级轴（参见 WP:GNG）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coverageDepth|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The depth of coverage the source provides about the subject of a citation — significant coverage, passing mention, or routine filing. Non-functional: competing depth assessments coexist (Principle 9)."
+msgstr "来源对某一引用所涉主题提供的报道深度——实质性报道、顺带提及或常规备案。非函数式：相互竞争的深度评估并存（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coverageDepthPassingMention|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The source mentions the subject only in passing — a name in a list, a brief reference, or an incidental citation — without substantive discussion."
+msgstr "来源仅顺带提及该主题——列表中的一个名字、简短指涉或附带引用——并无实质讨论。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coverageDepthRoutineFiling|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The source is a routine administrative filing, automated entry, or bulk-generated record that mentions the subject only as a matter of standard procedure."
+msgstr "来源是例行行政备案、自动登记或批量生成的记录，仅因标准程序而提及该主题。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coverageDepthSignificantCoverage|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The source provides substantial, in-depth treatment of the subject — multiple paragraphs, a dedicated article, or a detailed profile — rather than a trivial mention."
+msgstr "来源对该主题作出实质性、深入的论述——多个段落、专门文章或详细简介——而非琐碎提及。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceANECDOTAL|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Evidence based on personal accounts, informal narratives, or uncorroborated reports — stronger than rumour but weaker than verified fact."
+msgstr "基于个人叙述、非正式讲述或未经佐证报告的证据——强于传闻，但弱于已核实事实。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceFamilyNarrative|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Evidence from oral history, family tradition, or genealogical narrative passed between relatives."
+msgstr "来自口述历史、家族传统或在亲属间流传的谱系叙述的证据。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceGeneratedReport|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Evidence from a machine-generated report, dashboard output, or automated analytics summary."
+msgstr "来自机器生成报告、仪表板输出或自动分析摘要的证据。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceIndependentTradePress|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Evidence from a trade or industry publication that is editorially independent of the subject."
+msgstr "来自在编辑上独立于该主题的行业或专业出版物的证据。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceLegalFiling|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Evidence from a court filing, patent application, regulatory submission, or other legal document filed with a governmental or judicial body."
+msgstr "来自法庭文件、专利申请、监管申报或其他向政府或司法机构提交的法律文件的证据。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceNewspaperLead|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Evidence from a newspaper article, wire-service dispatch, or journalistic lead — distinct from independent trade press in audience and editorial process."
+msgstr "来自报纸文章、通讯社电讯或新闻线索的证据——在受众与编辑流程上有别于独立行业媒体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceOcrExtract|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Evidence extracted from an image or scan by optical character recognition — the extraction step itself is part of the provenance."
+msgstr "通过光学字符识别从图像或扫描件中提取的证据——提取步骤本身属于出处的一部分。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceOfficialSource|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Evidence from an authoritative governmental, intergovernmental, or standards-body source."
+msgstr "来自具有权威性的政府、政府间或标准制定机构来源的证据。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidencePrivateCorrespondence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Evidence from a letter, email, message, or other direct communication not intended for public distribution."
+msgstr "来自信件、电子邮件、消息或其他非公开直接通信的证据。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidencePrivateScan|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Evidence from a privately held document scan, photograph, or digitisation not publicly accessible or independently verifiable."
+msgstr "来自私人持有文件的扫描件、照片或数字化副本的证据，此类材料不公开可得，也无法独立核实。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidencePublicRegistry|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Evidence drawn from a publicly accessible register, database, or gazette maintained by an authority."
+msgstr "取自由某一主管机构维护、可公开访问的登记册、数据库或公报的证据。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceRUMOR|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Evidence whose provenance is unverified, unverifiable, or explicitly speculative — the weakest warrant tier, recorded for audit completeness but not for factual reliance."
+msgstr "来源未经核实、无法核实或明确属于推测的证据——是最弱的保证层级，为审计完整性而记录，但不用于事实依据。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceRawArchive|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Evidence from an unprocessed archival holding — a box, folder, or collection entry before scholarly curation or transcription."
+msgstr "来自未经处理档案馆藏的证据——在学术整理或转录之前的箱件、卷宗或馆藏条目。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceSELF|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Evidence originating from the subject of the claim itself — a self-assertion, self-published biography, or press release. High authority for the subject's own standpoint (Principle 9), but low warrant for third-party verification."
+msgstr "源自主张所涉主体本人的证据——自述、自行出版的传记或新闻稿。对主体自身立场具有较高权威（原则 9），但对第三方核实的保证较弱。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceSelfControlledSite|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Evidence from a website, social-media account, or platform profile controlled by the subject of the claim."
+msgstr "来自由主张所涉主体控制的网站、社交媒体账号或平台主页的证据。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceSourceCodeArchive|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Evidence from a version-controlled software repository, release tarball, or code snapshot."
+msgstr "来自受版本控制的软件仓库、发布压缩包或代码快照的证据。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceVERIFIED|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Evidence that has been independently checked or corroborated by a trusted authority or process."
+msgstr "已由可信权威或流程独立核查或佐证的证据。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasEvidenceClass|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The evidential warrant of a citation — the kind and strength of evidence it provides for the claim it supports. Non-functional: a single citation may carry multiple evidence classes (e.g. both a legal filing and an independent trade-press article about the same filing), and competing classifications coexist rather than collapse (Principle 9)."
+msgstr "某一引用的证据保证——它为所支持的主张提供的证据种类与强度。非函数式：同一引用可带有多个证据类别（例如同一份法律文件既有法律备案，也有独立行业媒体的报道），相互竞争的分类并存而非合并（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceIndependence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The independence status of the source referenced by a citation — independent or self/issuer originated. Non-functional: competing assessments by different standpoints coexist (Principle 9)."
+msgstr "被引来源的独立性状态——独立，或源自自身或发布方。非函数式：不同立场作出的相互竞争的评估并存（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceIndependenceIndependent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The source is editorially and financially independent of the subject — no employment, ownership, or promotional relationship."
+msgstr "来源在编辑与财务上独立于该主题——不存在雇佣、所有权或宣传关系。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceIndependenceSelfOrIssuerOriginated|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The source originates from the subject itself or from an issuer, promoter, or affiliated party — press releases, self-published sites, corporate filings by the subject's own counsel, etc."
+msgstr "来源出自主题本身，或出自发布方、推广者或关联方——新闻稿、自行发布的网站、由主题自身律师提交的企业备案等。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceTier|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The bibliographic tier of the source referenced by a citation — primary, secondary, or tertiary. Non-functional: competing tier assessments coexist (Principle 9)."
+msgstr "被引来源的文献层级——一手、二手或三手。非函数式：相互竞争的层级评估并存（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceTierPrimary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A primary source — an original document, artifact, or direct record created at the time of the event or by the subject (a birth certificate, a legal filing, a self-published memoir)."
+msgstr "一手来源——在事件发生时或由主题本身创作的原始文件、人工制品或直接记录（出生证明、法律文件、自行出版的回忆录等）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceTierSecondary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A secondary source — an analysis, commentary, review, or synthesis by an independent party that interprets or builds upon primary sources (a biography, a trade-press article, a scholarly review)."
+msgstr "二手来源——由独立方作出的分析、评论、评述或综述，解释或依据一手来源（传记、行业媒体文章、学术书评等）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceTierTertiary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A tertiary source — a compendium, index, encyclopedia, or database that aggregates and summarizes secondary sources without adding original analysis."
+msgstr "三手来源——汇编、索引、百科全书或数据库，汇集并概括二手来源，但不提供原创分析。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/supportsNotability|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Whether this citation is asserted to support notability (encyclopedic significance) as distinct from factual verification. A citation may verify a fact (high evidential warrant) without supporting notability (e.g. a primary legal filing or a routine listing). Non-functional: competing notability assessments from different standpoints coexist (Principle 9)."
+msgstr "表示该引用是否被断言为支持显著性（百科意义上的重要性），而非事实核实。一条引用可以核实事实（证据保证高），但不支持显著性（例如一份原始法律文件或常规登记）。非函数式：不同立场作出的相互竞争的显著性评估并存（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/evidence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Evidence Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "GMEOW 证据模块——GMEOW 超级词汇表的类、属性和个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/supportsNotability|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Notability turns on the WP:GNG triad — an independent source (gmeow:sourceIndependence), a secondary tier (gmeow:sourceTier), and significant coverage depth (gmeow:coverageDepth). gmeow:supportsNotability is the summary judgement those three Axis B facets feed; it never follows from evidential warrant (Axis A) alone, so a high-warrant primary legal filing can still carry supportsNotability false."
+msgstr "显著性取决于 WP:GNG 三要素——独立来源（gmeow:sourceIndependence）、二手层级（gmeow:sourceTier）和实质性报道深度（gmeow:coverageDepth）。gmeow:supportsNotability 是这三个 B 轴侧面所支持的综合判断；它绝不仅由证据保证（A 轴）推出，因此一份高保证的一手法律文件仍可使 supportsNotability 为假。"
