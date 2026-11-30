@@ -1400,3 +1400,571 @@ msgstr "Producteur GTS — la publication de la clôture de raisonnement"
 msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerClosurePublication|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The closure publisher. It serializes the native closure dataset of one reasoning result as a whole-artifact snapshot and checks that every declared world survives ingestion, so one declared medium governs the artifact."
 msgstr "L’éditeur des clôtures. Il sérialise le jeu de données natif de clôture d’un résultat de raisonnement sous forme d’instantané d’artefact entier et vérifie que chaque monde déclaré survit à l’ingestion ; un seul médium déclaré régit donc l’artefact."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OpacityReason|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Opacity Reason"
+msgstr "Raison d’opacité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OpaqueFrame|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Opaque Frame"
+msgstr "Trame opaque"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TransformCodec|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Transform Codec"
+msgstr "Codec de transformation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecBase64|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "base64 codec"
+msgstr "codec base64"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecBase85|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "base85 codec"
+msgstr "codec base85"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecClass|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "codec class"
+msgstr "classe de codec"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecClassCompress|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "compress"
+msgstr "compression"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecClassEncode|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "encode"
+msgstr "encodage"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecClassEncrypt|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "encrypt"
+msgstr "chiffrement"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecCoseEncrypt0|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "COSE Encrypt0 codec"
+msgstr "codec COSE Encrypt0"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecGzip|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "gzip codec"
+msgstr "codec gzip"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecIdentity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "identity codec"
+msgstr "codec identité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecLzma2|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "lzma2 codec"
+msgstr "codec lzma2"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecZstd|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "zstd codec"
+msgstr "codec zstd"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsHeadId|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS head id"
+msgstr "identifiant de tête GTS"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProfile|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS profile"
+msgstr "profil GTS"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProfileAiPackage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ai-package profile"
+msgstr "profil ai-package"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProfileBundle|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "bundle profile"
+msgstr "profil bundle"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProfileDist|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dist profile"
+msgstr "profil dist"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProfileEvidence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "evidence profile"
+msgstr "profil evidence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProfileGeneric|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "generic profile"
+msgstr "profil générique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProfileImage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "image profile"
+msgstr "profil image"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProfileOpaque|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "opaque profile"
+msgstr "profil opaque"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsSegment|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS segment"
+msgstr "segment GTS"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsSegmentIndex|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS segment index"
+msgstr "index de segment GTS"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsSegmentOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS segment of"
+msgstr "segment GTS de"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/opacityDamaged|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "damaged"
+msgstr "endommagé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/opacityMissingKey|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "missing key"
+msgstr "clé manquante"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/opacityReason|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "opacity reason"
+msgstr "raison d’opacité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/opacityUnknownCodec|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "unknown codec"
+msgstr "codec inconnu"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/opaqueFrameIn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "opaque frame in"
+msgstr "trame opaque dans"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sealedRecipient|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sealed recipient"
+msgstr "destinataire scellé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/usesTransformCodec|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "uses transform codec"
+msgstr "utilise le codec de transformation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/gts|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW GTS Transport Module"
+msgstr "module de transport GMEOW GTS"
+
+msgctxt "https://blackcatinformatics.ca/logic/SealedFrameRecipientConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Sealed-frame recipient constraint"
+msgstr "Contrainte de destinataire de trame scellée"
+
+msgctxt "https://blackcatinformatics.ca/logic/EvidenceCompactionConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Evidence-profile compaction constraint"
+msgstr "Contrainte de compaction du profil evidence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecZstdRsyncable|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "zstd-rsyncable codec"
+msgstr "codec zstd-rsyncable"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictStrategyRawContent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "raw content"
+msgstr "contenu brut"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictStrategyTermTable|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "term table"
+msgstr "table de termes"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictStrategyTrained|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "trained"
+msgstr "entraîné"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumSourceHeaderDict|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "header dictionary"
+msgstr "dictionnaire d’en-tête"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumSourcePerRep|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "per rep"
+msgstr "par représentation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumSourceWholeArtifact|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "whole artifact"
+msgstr "artefact entier"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stratumPayloadExcludingMediumEnvelope|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload excluding the medium-envelope subgraph"
+msgstr "charge utile hors sous-graphe d’enveloppe de médium"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stratumWholePayload|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "whole payload"
+msgstr "charge utile entière"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumProfileBaselineL12|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "baseline medium — zstd-rsyncable level 12, no dictionary"
+msgstr "médium de référence — zstd-rsyncable niveau 12, sans dictionnaire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumProfileDistL12|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dist medium — zstd-rsyncable level 12, dictionary-primed"
+msgstr "médium dist — zstd-rsyncable niveau 12, amorcé par dictionnaire"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumProfileStoreL12|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "store medium — zstd-rsyncable level 12, header-pinned dictionary"
+msgstr "médium store — zstd-rsyncable niveau 12, dictionnaire épinglé dans l’en-tête"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumPopulationEmittedBlobFrames|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "population — emitted blob frames"
+msgstr "population — trames blob émises"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumPopulationRuntimeStoreSegments|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "population — runtime store segments"
+msgstr "population — segments de stockage d’exécution"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerDistBundle|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS producer — the distribution bundle"
+msgstr "producteur GTS — le bundle de distribution"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerRuntimeStores|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS producer — the append-only runtime stores"
+msgstr "producteur GTS — les stockages d’exécution en ajout seul"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerRuntimeStoreSegments|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS producer — the runtime store segment boundary"
+msgstr "producteur GTS — la frontière des segments de stockage d’exécution"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerFeedbackBundle|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS producer — the feedback bundle"
+msgstr "producteur GTS — le bundle de rétroaction"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerMathBundle|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS producer — the math bundle"
+msgstr "producteur GTS — le bundle mathématique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerMusicBundle|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS producer — the music bundle"
+msgstr "producteur GTS — le bundle musical"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerConvertExit|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS producer — the convert --to gts exit"
+msgstr "producteur GTS — la sortie de convert --to gts"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerTransformOutput|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS producer — the MAXIMAL(G) transform output"
+msgstr "producteur GTS — la sortie de transformation MAXIMAL(G)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerDocsMeasure|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS producer — the docs byte measurement"
+msgstr "producteur GTS — la mesure d’octets de la documentation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerReleaseBundle|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS producer — the signed release bundle"
+msgstr "producteur GTS — le bundle de publication signé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumCorrBaselineL12|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "baseline-L12 medium losslessness correspondence"
+msgstr "correspondance d’absence de perte du médium de référence L12"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumCorrDistL12|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dist-L12 medium losslessness correspondence"
+msgstr "correspondance d’absence de perte du médium dist L12"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumCorrStoreL12|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "store-L12 medium losslessness correspondence"
+msgstr "correspondance d’absence de perte du médium store L12"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusTrainingSplitV1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "corpus training split v1"
+msgstr "répartition d’entraînement du corpus v1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusGmeowCoreV1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "core corpus v1"
+msgstr "corpus cœur v1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusGmeowLangAstV1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "lang AST corpus v1"
+msgstr "corpus AST de langue v1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusGmeowLogicV1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "logic corpus v1"
+msgstr "corpus de logique v1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusGmeowMemoryCompactV1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "compact memory corpus v1"
+msgstr "corpus de mémoire compacte v1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusGmeowMemoryHotV1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "hot memory corpus v1"
+msgstr "corpus de mémoire chaude v1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusGmeowProoftraceV1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "proof-trace corpus v1"
+msgstr "corpus de traces de preuve v1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictGmeowCoreV1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "gmeow-core-v1 dictionary"
+msgstr "dictionnaire gmeow-core-v1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictGmeowLangAstV1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "gmeow-lang-ast-v1 dictionary"
+msgstr "dictionnaire gmeow-lang-ast-v1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictGmeowLogicV1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "gmeow-logic-v1 dictionary"
+msgstr "dictionnaire gmeow-logic-v1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictGmeowMemoryCompactV1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "gmeow-memory-compact-v1 dictionary"
+msgstr "dictionnaire gmeow-memory-compact-v1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictGmeowMemoryHotV1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "gmeow-memory-hot-v1 dictionary"
+msgstr "dictionnaire gmeow-memory-hot-v1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictGmeowProoftraceV1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "gmeow-prooftrace-v1 dictionary"
+msgstr "dictionnaire gmeow-prooftrace-v1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaAxiomsArchive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — axioms archive"
+msgstr "schéma de charge utile — archive d’axiomes"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaCellsArchive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — cells archive"
+msgstr "archive de cellules"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaDiagnosticsNodes|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — diagnostics nodes"
+msgstr "nœuds de diagnostic"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaDocsBook|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — docs book"
+msgstr "livre de documentation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaDocsPrint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — docs print"
+msgstr "impression de documentation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaGeneratedOpaqueArchive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — generated opaque archive"
+msgstr "archive opaque générée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaLangProjectionsArchive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — lang projections archive"
+msgstr "archive des projections de langue"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaLangSurfaceBlob|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — lang surface blob"
+msgstr "blob de surface de langue"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaMappingsArchive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — mappings archive"
+msgstr "archive des mappings"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaModelsPython|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — python models"
+msgstr "modèles Python"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaOkfExport|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — OKF export"
+msgstr "export OKF"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaOntologyDocs|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — ontology docs"
+msgstr "documentation de l’ontologie"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaQueriesArchive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — queries archive"
+msgstr "archive des requêtes"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaReasoningArchive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — reasoning archive"
+msgstr "archive de raisonnement"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaSchemasArchive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — schemas archive"
+msgstr "archive des schémas"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaShaclFindings|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — SHACL findings"
+msgstr "constats SHACL"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaShaclSarif|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — SHACL SARIF"
+msgstr "SARIF SHACL"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaShapesArchive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — shapes archive"
+msgstr "archive des formes"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaSnapshotWire|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — snapshot wire"
+msgstr "fil de l’instantané"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaSpansSourceTable|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — source span table"
+msgstr "table des empans source"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaStatementsArchive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — statements archive"
+msgstr "archive des énoncés"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaTestsArchive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — tests archive"
+msgstr "archive des tests"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaExamplesArchive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — examples archive"
+msgstr "archive des exemples"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaTransformDenied|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — transform denied"
+msgstr "transformation refusée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaValidationShapesShacl|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — typed SHACL validation sidecar"
+msgstr "fichier auxiliaire de validation SHACL typé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaValidationShapesShex|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — typed ShEx validation sidecar"
+msgstr "fichier auxiliaire de validation ShEx typé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaYamlLdArchive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — YAML-LD archive"
+msgstr "archive YAML-LD"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gdsForall|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS document segmented constraint formula"
+msgstr "formule de contrainte segmentée du document GTS"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gdsImpl|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS document segmented implication"
+msgstr "implication segmentée du document GTS"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gdsGuard|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS document segmented antecedent type guard"
+msgstr "garde de type d’antécédent segmentée du document GTS"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gdsCons|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS document segmented existential consequent"
+msgstr "conséquent existentiel segmenté du document GTS"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gdsAtom|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS document segmented relational atom"
+msgstr "atome relationnel segmenté du document GTS"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gdsAtomForward|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS document segmented atom — document to segment"
+msgstr "atome segmenté du document GTS — du document au segment"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gdsAtomInverse|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS document segmented atom — segment to document"
+msgstr "atome segmenté du document GTS — du segment au document"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gshForall|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS segment headed constraint formula"
+msgstr "formule de contrainte à tête de segment GTS"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gshImpl|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS segment headed implication"
+msgstr "implication à tête de segment GTS"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gshGuard|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS segment headed antecedent type guard"
+msgstr "garde de type d’antécédent à tête de segment GTS"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gshCons|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS segment headed existential consequent"
+msgstr "conséquent existentiel à tête de segment GTS"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gshAtom|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS segment headed relational atom"
+msgstr "atome relationnel à tête de segment GTS"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gspForall|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS segment profiled constraint formula"
+msgstr "formule de contrainte à profil de segment GTS"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gspImpl|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS segment profiled implication"
+msgstr "implication à profil de segment GTS"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gspGuard|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS segment profiled antecedent type guard"
+msgstr "garde de type d’antécédent à profil de segment GTS"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gspCons|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS segment profiled existential consequent"
+msgstr "conséquent existentiel à profil de segment GTS"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gspAtom|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS segment profiled relational atom"
+msgstr "atome relationnel à profil de segment GTS"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/cdiForall|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "compression-dictionary-identified formula"
+msgstr "formule identifiée par dictionnaire de compression"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/cdiImpl|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "compression-dictionary-identified implication"
+msgstr "implication identifiée par dictionnaire de compression"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/cdiGuard|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "compression-dictionary-identified antecedent type guard"
+msgstr "garde de type d’antécédent identifiée par dictionnaire de compression"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/cdiCons|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "compression-dictionary-identified existential consequent"
+msgstr "conséquent existentiel identifié par dictionnaire de compression"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/cdiAtom|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "compression-dictionary-identified relational atom"
+msgstr "atome relationnel identifié par dictionnaire de compression"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumUnpinnedStoreDictionary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Medium Unpinned Store Dictionary"
+msgstr "Dictionnaire de stockage de médium non épinglé"
+
+msgctxt "https://blackcatinformatics.ca/logic/MediumStrataDigestFormConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Medium strata-digest form constraint"
+msgstr "Contrainte de forme du condensat par strates du médium"
+
+msgctxt "https://blackcatinformatics.ca/logic/MediumReaderCapabilityConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Medium reader-capability constraint"
+msgstr "Contrainte de capacité de lecture du médium"
+
+msgctxt "https://blackcatinformatics.ca/logic/MediumMandatedFrameProfileConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Medium mandated frame-profile constraint"
+msgstr "Contrainte de profil de trame imposé du médium"
+
+msgctxt "https://blackcatinformatics.ca/logic/MediumEnvelopeDictionaryConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Medium envelope-dictionary constraint"
+msgstr "Contrainte de dictionnaire d’enveloppe du médium"
+
+msgctxt "https://blackcatinformatics.ca/logic/PayloadSchemaDictionaryConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Payload-schema dictionary constraint"
+msgstr "Contrainte de dictionnaire de schéma de charge utile"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopeDictionaryRangeClosure|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "envelope-dictionary range closure"
+msgstr "fermeture de l’étendue du dictionnaire d’enveloppe"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopeSchemaRangeClosure|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "envelope-schema range closure"
+msgstr "fermeture de l’étendue du schéma d’enveloppe"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumCorrespondenceRangeClosure|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "medium-correspondence range closure"
+msgstr "fermeture de l’étendue de la correspondance du médium"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/trainsOverCorpusRangeClosure|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "trains-over-corpus range closure"
+msgstr "fermeture de l’étendue de l’entraînement sur corpus"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaMediumRangeClosure|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload-schema medium range closure"
+msgstr "fermeture de l’étendue du médium du schéma de charge utile"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaDictionaryRangeClosure|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload-schema dictionary range closure"
+msgstr "fermeture de l’étendue du dictionnaire du schéma de charge utile"
+
+msgctxt "https://blackcatinformatics.ca/logic/DictionaryCorpusSelectorConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Dictionary-corpus selector constraint"
+msgstr "Contrainte de sélecteur de corpus de dictionnaire"
+
+msgctxt "https://blackcatinformatics.ca/logic/MediumDictionaryResolutionConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Medium dictionary-resolution constraint"
+msgstr "Contrainte de résolution de dictionnaire du médium"
+
+msgctxt "https://blackcatinformatics.ca/logic/MediumSchemaMediumFunctionalityConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Payload-schema medium functionality constraint"
+msgstr "Contrainte de fonctionnalité du médium du schéma de charge utile"
+
+msgctxt "https://blackcatinformatics.ca/logic/MediumCorpusIdentityAgreementConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Medium corpus-identity agreement constraint"
+msgstr "Contrainte d’accord d’identité de corpus du médium"
+
+msgctxt "https://blackcatinformatics.ca/logic/MediumDictionaryRetentionConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Medium dictionary-retention constraint"
+msgstr "Contrainte de rétention de dictionnaire du médium"

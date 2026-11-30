@@ -866,3 +866,571 @@ msgstr "GTS 生产者——推理闭包发布"
 msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerClosurePublication|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The closure publisher. It serializes the native closure dataset of one reasoning result as a whole-artifact snapshot and checks that every declared world survives ingestion, so one declared medium governs the artifact."
 msgstr "闭包发布者。它把一个推理结果的原生闭包数据集序列化为整件快照，并检查每个已声明的世界都能经受摄取，因此由单一声明介质管辖该产物。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OpacityReason|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Opacity Reason"
+msgstr "不透明原因"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OpaqueFrame|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Opaque Frame"
+msgstr "不透明帧"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TransformCodec|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Transform Codec"
+msgstr "变换编解码器"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecBase64|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "base64 codec"
+msgstr "base64 编解码器"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecBase85|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "base85 codec"
+msgstr "base85 编解码器"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecClass|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "codec class"
+msgstr "编解码器类别"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecClassCompress|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "compress"
+msgstr "压缩"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecClassEncode|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "encode"
+msgstr "编码"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecClassEncrypt|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "encrypt"
+msgstr "加密"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecCoseEncrypt0|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "COSE Encrypt0 codec"
+msgstr "COSE Encrypt0 编解码器"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecGzip|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "gzip codec"
+msgstr "gzip 编解码器"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecIdentity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "identity codec"
+msgstr "恒等编解码器"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecLzma2|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "lzma2 codec"
+msgstr "lzma2 编解码器"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecZstd|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "zstd codec"
+msgstr "zstd 编解码器"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsHeadId|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS head id"
+msgstr "GTS 头部标识"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProfile|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS profile"
+msgstr "GTS 轮廓"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProfileAiPackage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ai-package profile"
+msgstr "ai-package 轮廓"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProfileBundle|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "bundle profile"
+msgstr "bundle 轮廓"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProfileDist|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dist profile"
+msgstr "dist 轮廓"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProfileEvidence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "evidence profile"
+msgstr "evidence 轮廓"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProfileGeneric|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "generic profile"
+msgstr "通用轮廓"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProfileImage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "image profile"
+msgstr "image 轮廓"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProfileOpaque|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "opaque profile"
+msgstr "opaque 轮廓"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsSegment|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS segment"
+msgstr "GTS 段"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsSegmentIndex|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS segment index"
+msgstr "GTS 段索引"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsSegmentOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS segment of"
+msgstr "所属 GTS 段"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/opacityDamaged|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "damaged"
+msgstr "已损坏"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/opacityMissingKey|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "missing key"
+msgstr "缺少密钥"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/opacityReason|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "opacity reason"
+msgstr "不透明原因"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/opacityUnknownCodec|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "unknown codec"
+msgstr "未知编解码器"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/opaqueFrameIn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "opaque frame in"
+msgstr "其中的不透明帧"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sealedRecipient|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sealed recipient"
+msgstr "封存接收方"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/usesTransformCodec|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "uses transform codec"
+msgstr "使用变换编解码器"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/gts|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW GTS Transport Module"
+msgstr "GMEOW GTS 传输模块"
+
+msgctxt "https://blackcatinformatics.ca/logic/SealedFrameRecipientConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Sealed-frame recipient constraint"
+msgstr "封存帧接收方约束"
+
+msgctxt "https://blackcatinformatics.ca/logic/EvidenceCompactionConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Evidence-profile compaction constraint"
+msgstr "evidence 轮廓压缩约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/codecZstdRsyncable|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "zstd-rsyncable codec"
+msgstr "zstd-rsyncable 编解码器"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictStrategyRawContent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "raw content"
+msgstr "原始内容"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictStrategyTermTable|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "term table"
+msgstr "术语表"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictStrategyTrained|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "trained"
+msgstr "已训练"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumSourceHeaderDict|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "header dictionary"
+msgstr "头部字典"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumSourcePerRep|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "per rep"
+msgstr "逐表示"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumSourceWholeArtifact|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "whole artifact"
+msgstr "整个制品"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stratumPayloadExcludingMediumEnvelope|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload excluding the medium-envelope subgraph"
+msgstr "排除介质信封子图的载荷"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stratumWholePayload|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "whole payload"
+msgstr "完整载荷"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumProfileBaselineL12|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "baseline medium — zstd-rsyncable level 12, no dictionary"
+msgstr "基线介质——zstd-rsyncable 第 12 级，无字典"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumProfileDistL12|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dist medium — zstd-rsyncable level 12, dictionary-primed"
+msgstr "dist 介质——zstd-rsyncable 第 12 级，以字典预置"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumProfileStoreL12|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "store medium — zstd-rsyncable level 12, header-pinned dictionary"
+msgstr "store 介质——zstd-rsyncable 第 12 级，头部固定字典"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumPopulationEmittedBlobFrames|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "population — emitted blob frames"
+msgstr "总体——已发出的 blob 帧"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumPopulationRuntimeStoreSegments|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "population — runtime store segments"
+msgstr "总体——运行时存储段"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerDistBundle|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS producer — the distribution bundle"
+msgstr "GTS 生产者——分发包"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerRuntimeStores|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS producer — the append-only runtime stores"
+msgstr "GTS 生产者——只追加的运行时存储"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerRuntimeStoreSegments|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS producer — the runtime store segment boundary"
+msgstr "GTS 生产者——运行时存储段边界"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerFeedbackBundle|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS producer — the feedback bundle"
+msgstr "GTS 生产者——反馈包"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerMathBundle|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS producer — the math bundle"
+msgstr "GTS 生产者——数学包"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerMusicBundle|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS producer — the music bundle"
+msgstr "GTS 生产者——音乐包"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerConvertExit|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS producer — the convert --to gts exit"
+msgstr "GTS 生产者——convert --to gts 出口"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerTransformOutput|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS producer — the MAXIMAL(G) transform output"
+msgstr "GTS 生产者——MAXIMAL(G) 变换输出"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerDocsMeasure|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS producer — the docs byte measurement"
+msgstr "GTS 生产者——文档字节测量"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gtsProducerReleaseBundle|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS producer — the signed release bundle"
+msgstr "GTS 生产者——已签名发布包"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumCorrBaselineL12|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "baseline-L12 medium losslessness correspondence"
+msgstr "基线 L12 介质无损对应关系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumCorrDistL12|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dist-L12 medium losslessness correspondence"
+msgstr "dist L12 介质无损对应关系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumCorrStoreL12|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "store-L12 medium losslessness correspondence"
+msgstr "store L12 介质无损对应关系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusTrainingSplitV1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "corpus training split v1"
+msgstr "语料训练划分 v1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusGmeowCoreV1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "core corpus v1"
+msgstr "核心语料 v1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusGmeowLangAstV1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "lang AST corpus v1"
+msgstr "语言 AST 语料 v1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusGmeowLogicV1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "logic corpus v1"
+msgstr "逻辑语料 v1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusGmeowMemoryCompactV1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "compact memory corpus v1"
+msgstr "紧凑记忆语料 v1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusGmeowMemoryHotV1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "hot memory corpus v1"
+msgstr "热记忆语料 v1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/corpusGmeowProoftraceV1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "proof-trace corpus v1"
+msgstr "证明轨迹语料 v1"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictGmeowCoreV1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "gmeow-core-v1 dictionary"
+msgstr "gmeow-core-v1 字典"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictGmeowLangAstV1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "gmeow-lang-ast-v1 dictionary"
+msgstr "gmeow-lang-ast-v1 字典"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictGmeowLogicV1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "gmeow-logic-v1 dictionary"
+msgstr "gmeow-logic-v1 字典"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictGmeowMemoryCompactV1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "gmeow-memory-compact-v1 dictionary"
+msgstr "gmeow-memory-compact-v1 字典"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictGmeowMemoryHotV1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "gmeow-memory-hot-v1 dictionary"
+msgstr "gmeow-memory-hot-v1 字典"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dictGmeowProoftraceV1|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "gmeow-prooftrace-v1 dictionary"
+msgstr "gmeow-prooftrace-v1 字典"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaAxiomsArchive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — axioms archive"
+msgstr "载荷模式——公理归档"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaCellsArchive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — cells archive"
+msgstr "单元归档"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaDiagnosticsNodes|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — diagnostics nodes"
+msgstr "诊断节点"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaDocsBook|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — docs book"
+msgstr "文档书籍"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaDocsPrint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — docs print"
+msgstr "文档打印版"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaGeneratedOpaqueArchive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — generated opaque archive"
+msgstr "已生成不透明归档"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaLangProjectionsArchive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — lang projections archive"
+msgstr "语言投影归档"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaLangSurfaceBlob|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — lang surface blob"
+msgstr "语言表面 blob"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaMappingsArchive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — mappings archive"
+msgstr "映射归档"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaModelsPython|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — python models"
+msgstr "Python 模型"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaOkfExport|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — OKF export"
+msgstr "OKF 导出"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaOntologyDocs|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — ontology docs"
+msgstr "本体文档"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaQueriesArchive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — queries archive"
+msgstr "查询归档"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaReasoningArchive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — reasoning archive"
+msgstr "推理归档"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaSchemasArchive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — schemas archive"
+msgstr "模式归档"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaShaclFindings|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — SHACL findings"
+msgstr "SHACL 发现"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaShaclSarif|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — SHACL SARIF"
+msgstr "SHACL SARIF 输出"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaShapesArchive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — shapes archive"
+msgstr "形状归档"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaSnapshotWire|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — snapshot wire"
+msgstr "快照线格式"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaSpansSourceTable|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — source span table"
+msgstr "源跨度表"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaStatementsArchive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — statements archive"
+msgstr "语句归档"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaTestsArchive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — tests archive"
+msgstr "测试归档"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaExamplesArchive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — examples archive"
+msgstr "示例归档"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaTransformDenied|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — transform denied"
+msgstr "变换被拒"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaValidationShapesShacl|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — typed SHACL validation sidecar"
+msgstr "有类型 SHACL 验证附属件"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaValidationShapesShex|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — typed ShEx validation sidecar"
+msgstr "有类型 ShEx 验证附属件"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaYamlLdArchive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload schema — YAML-LD archive"
+msgstr "YAML-LD 归档"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gdsForall|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS document segmented constraint formula"
+msgstr "GTS 文档分段约束公式"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gdsImpl|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS document segmented implication"
+msgstr "GTS 文档分段蕴涵"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gdsGuard|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS document segmented antecedent type guard"
+msgstr "GTS 文档分段前件类型守卫"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gdsCons|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS document segmented existential consequent"
+msgstr "GTS 文档分段存在后件"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gdsAtom|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS document segmented relational atom"
+msgstr "GTS 文档分段关系原子"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gdsAtomForward|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS document segmented atom — document to segment"
+msgstr "GTS 文档分段原子——从文档到段"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gdsAtomInverse|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS document segmented atom — segment to document"
+msgstr "GTS 文档分段原子——从段到文档"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gshForall|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS segment headed constraint formula"
+msgstr "GTS 段头部约束公式"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gshImpl|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS segment headed implication"
+msgstr "GTS 段头部蕴涵"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gshGuard|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS segment headed antecedent type guard"
+msgstr "GTS 段头部前件类型守卫"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gshCons|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS segment headed existential consequent"
+msgstr "GTS 段头部存在后件"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gshAtom|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS segment headed relational atom"
+msgstr "GTS 段头部关系原子"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gspForall|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS segment profiled constraint formula"
+msgstr "GTS 段轮廓约束公式"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gspImpl|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS segment profiled implication"
+msgstr "GTS 段轮廓蕴涵"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gspGuard|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS segment profiled antecedent type guard"
+msgstr "GTS 段轮廓前件类型守卫"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gspCons|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS segment profiled existential consequent"
+msgstr "GTS 段轮廓存在后件"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/gspAtom|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GTS segment profiled relational atom"
+msgstr "GTS 段轮廓关系原子"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/cdiForall|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "compression-dictionary-identified formula"
+msgstr "压缩字典标识公式"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/cdiImpl|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "compression-dictionary-identified implication"
+msgstr "压缩字典标识蕴涵"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/cdiGuard|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "compression-dictionary-identified antecedent type guard"
+msgstr "压缩字典标识前件类型守卫"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/cdiCons|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "compression-dictionary-identified existential consequent"
+msgstr "压缩字典标识存在后件"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/cdiAtom|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "compression-dictionary-identified relational atom"
+msgstr "压缩字典标识关系原子"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/MediumUnpinnedStoreDictionary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Medium Unpinned Store Dictionary"
+msgstr "非固定存储介质字典"
+
+msgctxt "https://blackcatinformatics.ca/logic/MediumStrataDigestFormConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Medium strata-digest form constraint"
+msgstr "介质分层摘要形式约束"
+
+msgctxt "https://blackcatinformatics.ca/logic/MediumReaderCapabilityConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Medium reader-capability constraint"
+msgstr "介质读取能力约束"
+
+msgctxt "https://blackcatinformatics.ca/logic/MediumMandatedFrameProfileConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Medium mandated frame-profile constraint"
+msgstr "介质强制帧轮廓约束"
+
+msgctxt "https://blackcatinformatics.ca/logic/MediumEnvelopeDictionaryConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Medium envelope-dictionary constraint"
+msgstr "介质信封字典约束"
+
+msgctxt "https://blackcatinformatics.ca/logic/PayloadSchemaDictionaryConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Payload-schema dictionary constraint"
+msgstr "载荷模式字典约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopeDictionaryRangeClosure|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "envelope-dictionary range closure"
+msgstr "信封字典值域闭合"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/envelopeSchemaRangeClosure|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "envelope-schema range closure"
+msgstr "信封模式值域闭合"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mediumCorrespondenceRangeClosure|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "medium-correspondence range closure"
+msgstr "介质对应值域闭合"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/trainsOverCorpusRangeClosure|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "trains-over-corpus range closure"
+msgstr "语料训练值域闭合"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaMediumRangeClosure|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload-schema medium range closure"
+msgstr "载荷模式介质值域闭合"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/payloadSchemaDictionaryRangeClosure|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "payload-schema dictionary range closure"
+msgstr "载荷模式字典值域闭合"
+
+msgctxt "https://blackcatinformatics.ca/logic/DictionaryCorpusSelectorConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Dictionary-corpus selector constraint"
+msgstr "字典语料选择器约束"
+
+msgctxt "https://blackcatinformatics.ca/logic/MediumDictionaryResolutionConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Medium dictionary-resolution constraint"
+msgstr "介质字典解析约束"
+
+msgctxt "https://blackcatinformatics.ca/logic/MediumSchemaMediumFunctionalityConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Payload-schema medium functionality constraint"
+msgstr "载荷模式介质函数性约束"
+
+msgctxt "https://blackcatinformatics.ca/logic/MediumCorpusIdentityAgreementConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Medium corpus-identity agreement constraint"
+msgstr "介质语料身份一致性约束"
+
+msgctxt "https://blackcatinformatics.ca/logic/MediumDictionaryRetentionConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Medium dictionary-retention constraint"
+msgstr "介质字典保留约束"
