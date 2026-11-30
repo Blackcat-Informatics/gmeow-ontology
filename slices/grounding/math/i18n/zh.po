@@ -19870,3 +19870,671 @@ msgstr "的闭链"
 msgctxt "https://blackcatinformatics.ca/math/boundaryOf|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "boundary of"
 msgstr "的边界"
+
+msgctxt "https://blackcatinformatics.ca/math/coboundaryOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "coboundary of"
+msgstr "的上边界"
+
+msgctxt "https://blackcatinformatics.ca/math/homologyCycles|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "homology cycles"
+msgstr "同调闭链"
+
+msgctxt "https://blackcatinformatics.ca/math/homologyBoundaries|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "homology boundaries"
+msgstr "同调边界"
+
+msgctxt "https://blackcatinformatics.ca/math/coboundaryAdjoint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "coboundary adjoint"
+msgstr "上边界的伴随"
+
+msgctxt "https://blackcatinformatics.ca/math/adjointIncidence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "adjoint incidence"
+msgstr "伴随关联"
+
+msgctxt "https://blackcatinformatics.ca/math/recoversHomology|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "recovers homology"
+msgstr "恢复同调"
+
+msgctxt "https://blackcatinformatics.ca/math/ConstantSheaf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Constant Sheaf"
+msgstr "常值层"
+
+msgctxt "https://blackcatinformatics.ca/math/chainBoundaryRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "chainBoundary(K,∂) ⟺ ∂ is the boundary operator of chain complex K"
+msgstr "chainBoundary(K,∂) ⟺ ∂ 是链复形 K 的边界算子"
+
+msgctxt "https://blackcatinformatics.ca/math/incidentToRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "incidentTo(c,f) ⟺ f is a codimension-1 face of c"
+msgstr "incidentTo(c,f) ⟺ f 是 c 的余维 1 面"
+
+msgctxt "https://blackcatinformatics.ca/math/cofaceRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "coface(f,c) ⟺ c is a cell whose codimension-1 face is f"
+msgstr "coface(f,c) ⟺ c 是以 f 为余维 1 面的胞腔"
+
+msgctxt "https://blackcatinformatics.ca/math/cancellingPairRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "cancellingPair(b,b′) ⟺ the two intermediate faces of a codim-2 diamond cancel"
+msgstr "cancellingPair(b,b′) ⟺ 余维 2 菱形的两个中间面相互抵消"
+
+msgctxt "https://blackcatinformatics.ca/math/coCancellingPairRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "coCancellingPair(b,b′) ⟺ the two intermediate cofaces of a codim-2 co-diamond cancel"
+msgstr "coCancellingPair(b,b′) ⟺ 余维 2 余菱形的两个中间余面相互抵消"
+
+msgctxt "https://blackcatinformatics.ca/math/oppositeIncidenceProductRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "oppositeProduct(b,b′) ⟺ the sign products [c:b][b:a] and [c:b′][b′:a] are opposite"
+msgstr "oppositeProduct(b,b′) ⟺ 符号乘积 [c:b][b:a] 与 [c:b′][b′:a] 互为相反数"
+
+msgctxt "https://blackcatinformatics.ca/math/adjointIncidenceRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "adjointIncidence(i,j) ⟺ j is the transpose entry of boundary incidence i"
+msgstr "adjointIncidence(i,j) ⟺ j 是边界关联 i 的转置项"
+
+msgctxt "https://blackcatinformatics.ca/math/incidenceSignRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "incidenceSign(i,s) ⟺ the incidence i carries the ±1 sign s"
+msgstr "incidenceSign(i,s) ⟺ 关联 i 带有 ±1 符号 s"
+
+msgctxt "https://blackcatinformatics.ca/math/homologousRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "homologous(z1,z2) ⟺ z1 − z2 is a boundary"
+msgstr "homologous(z1,z2) ⟺ z1 − z2 是边界"
+
+msgctxt "https://blackcatinformatics.ca/math/chainDifferenceRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "difference(z1,z2,d) ⟺ d = z1 − z2 in the chain group"
+msgstr "difference(z1,z2,d) ⟺ d = z1 − z2 在链群中成立"
+
+msgctxt "https://blackcatinformatics.ca/math/isBoundaryRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "isBoundary(d) ⟺ d is a boundary (d ∈ im ∂)"
+msgstr "isBoundary(d) ⟺ d 是边界 (d ∈ im ∂)"
+
+msgctxt "https://blackcatinformatics.ca/math/boundarySquareZeroLaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "boundary square zero: the two intermediate faces of a codim-2 diamond cancel (∂∘∂ = 0)"
+msgstr "边界平方为零：余维 2 菱形的两个中间面相互抵消 (∂∘∂ = 0)"
+
+msgctxt "https://blackcatinformatics.ca/math/cellBoundarySumBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "universal ∂∘∂ = 0 (Σ_b [c:b][b:a] = 0 over ALL complexes): an honest recorded higher-order boundary"
+msgstr "通用 ∂∘∂ = 0 (Σ_b [c:b][b:a] = 0，对所有复形成立)：如实记录的高阶边界"
+
+msgctxt "https://blackcatinformatics.ca/math/coboundarySquareZeroLaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "coboundary square zero: the two intermediate cofaces of a co-diamond cancel (δ∘δ = 0)"
+msgstr "上边界平方为零：余菱形的两个中间余面相互抵消 (δ∘δ = 0)"
+
+msgctxt "https://blackcatinformatics.ca/math/boundaryCoboundaryAdjunctionLaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "adjunction: the coboundary is the transpose of the boundary (δ = ∂*)"
+msgstr "伴随性：上边界是边界的转置 (δ = ∂*)"
+
+msgctxt "https://blackcatinformatics.ca/math/homologyQuotientLaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "homology quotient: two cycles are homologous when their difference is a boundary (H = Z/B)"
+msgstr "同调商：两个闭链之差为边界时二者同调 (H = Z/B)"
+
+msgctxt "https://blackcatinformatics.ca/math/homologyQuotientBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "quotient-group construction of H = Z/B: an honest recorded higher-order boundary"
+msgstr "H = Z/B 的商群构造：如实记录的高阶边界"
+
+msgctxt "https://blackcatinformatics.ca/math/constantSheafRecoversHomologyLaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "constant-sheaf cohomology corresponds to same-degree cellular homology"
+msgstr "常值层的上同调对应于同次数的胞腔同调"
+
+msgctxt "https://blackcatinformatics.ca/math/cellularHomologyOfRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "cellularHomologyOf(H,X) ⟺ H is the cellular homology of complex X"
+msgstr "cellularHomologyOf(H,X) ⟺ H 是复形 X 的胞腔同调"
+
+msgctxt "https://blackcatinformatics.ca/math/GlobalSection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Global Section"
+msgstr "整体截面"
+
+msgctxt "https://blackcatinformatics.ca/math/LocalSection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Local Section"
+msgstr "局部截面"
+
+msgctxt "https://blackcatinformatics.ca/math/GluingObstruction|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Gluing Obstruction"
+msgstr "黏合障碍"
+
+msgctxt "https://blackcatinformatics.ca/math/RestrictionImage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Restriction Image"
+msgstr "限制像"
+
+msgctxt "https://blackcatinformatics.ca/math/MultiparameterFiltration|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Multiparameter Filtration"
+msgstr "多参数滤过"
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceModule|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Persistence Module"
+msgstr "持续性模"
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceMorphism|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Persistence Morphism"
+msgstr "持续性态射"
+
+msgctxt "https://blackcatinformatics.ca/math/ZigzagDiagram|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Zigzag Diagram"
+msgstr "之字形图"
+
+msgctxt "https://blackcatinformatics.ca/math/ArrowDirection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Arrow Direction"
+msgstr "箭头方向"
+
+msgctxt "https://blackcatinformatics.ca/math/forwardArrow|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "forward arrow"
+msgstr "正向箭头"
+
+msgctxt "https://blackcatinformatics.ca/math/backwardArrow|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "backward arrow"
+msgstr "反向箭头"
+
+msgctxt "https://blackcatinformatics.ca/math/CombinatorialLaplacian|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Combinatorial Laplacian"
+msgstr "组合拉普拉斯算子"
+
+msgctxt "https://blackcatinformatics.ca/math/Connection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Connection"
+msgstr "联络"
+
+msgctxt "https://blackcatinformatics.ca/math/ParallelTransport|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Parallel Transport"
+msgstr "平行移动"
+
+msgctxt "https://blackcatinformatics.ca/math/Holonomy|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Holonomy"
+msgstr "和乐"
+
+msgctxt "https://blackcatinformatics.ca/math/FlatConnection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Flat Connection"
+msgstr "平坦联络"
+
+msgctxt "https://blackcatinformatics.ca/math/connectionOn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "connection on"
+msgstr "联络所在对象"
+
+msgctxt "https://blackcatinformatics.ca/math/connectionOfSheaf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "connection of sheaf"
+msgstr "层的联络"
+
+msgctxt "https://blackcatinformatics.ca/math/transportCochain|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "transport cochain"
+msgstr "移动上链"
+
+msgctxt "https://blackcatinformatics.ca/math/transportConnection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "transport connection"
+msgstr "移动联络"
+
+msgctxt "https://blackcatinformatics.ca/math/transportAlong|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "transport along"
+msgstr "沿其移动"
+
+msgctxt "https://blackcatinformatics.ca/math/holonomyLoop|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "holonomy loop"
+msgstr "和乐回路"
+
+msgctxt "https://blackcatinformatics.ca/math/holonomyOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "holonomy of"
+msgstr "的和乐"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteConnection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Incomplete Connection"
+msgstr "不完整联络"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteParallelTransport|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Incomplete Parallel Transport"
+msgstr "不完整平行移动"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteHolonomy|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Incomplete Holonomy"
+msgstr "不完整和乐"
+
+msgctxt "https://blackcatinformatics.ca/math/holonomyCurvatureBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "holonomy curvature: an honest recorded second-order boundary (no first-order formula)"
+msgstr "和乐曲率：如实记录的二阶边界（无一阶公式）"
+
+msgctxt "https://blackcatinformatics.ca/math/logBaseTwo|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "logarithm base 2"
+msgstr "以 2 为底的对数"
+
+msgctxt "https://blackcatinformatics.ca/math/logBaseE|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "logarithm base e"
+msgstr "以 e 为底的对数"
+
+msgctxt "https://blackcatinformatics.ca/math/logBaseTen|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "logarithm base 10"
+msgstr "以 10 为底的对数"
+
+msgctxt "https://blackcatinformatics.ca/math/bit|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "bit (shannon)"
+msgstr "比特（香农）"
+
+msgctxt "https://blackcatinformatics.ca/math/nat|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "nat"
+msgstr "奈特"
+
+msgctxt "https://blackcatinformatics.ca/math/hartley|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "hartley (dit)"
+msgstr "哈特莱（迪特）"
+
+msgctxt "https://blackcatinformatics.ca/math/hasGlobalSection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has global section"
+msgstr "具有整体截面"
+
+msgctxt "https://blackcatinformatics.ca/math/sectionRegion|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "section region"
+msgstr "截面区域"
+
+msgctxt "https://blackcatinformatics.ca/math/obstructionOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "obstruction of"
+msgstr "的障碍"
+
+msgctxt "https://blackcatinformatics.ca/math/stalkValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stalk value"
+msgstr "茎值"
+
+msgctxt "https://blackcatinformatics.ca/math/restrictionImage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "restriction image"
+msgstr "限制像"
+
+msgctxt "https://blackcatinformatics.ca/math/imageSourceValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "image source value"
+msgstr "像的源值"
+
+msgctxt "https://blackcatinformatics.ca/math/imageTargetValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "image target value"
+msgstr "像的目标值"
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationIndexPoset|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "filtration index poset"
+msgstr "滤过指标偏序集"
+
+msgctxt "https://blackcatinformatics.ca/math/multiIndex|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "multi-index"
+msgstr "多重指标"
+
+msgctxt "https://blackcatinformatics.ca/math/moduleIndex|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "module index"
+msgstr "模指标"
+
+msgctxt "https://blackcatinformatics.ca/math/structureMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "structure map"
+msgstr "结构映射"
+
+msgctxt "https://blackcatinformatics.ca/math/morphismSource|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "morphism source"
+msgstr "态射的源"
+
+msgctxt "https://blackcatinformatics.ca/math/morphismTarget|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "morphism target"
+msgstr "态射的目标"
+
+msgctxt "https://blackcatinformatics.ca/math/zigzagArrow|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "zigzag arrow"
+msgstr "之字形箭头"
+
+msgctxt "https://blackcatinformatics.ca/math/arrowDirection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "arrow direction"
+msgstr "箭头方向"
+
+msgctxt "https://blackcatinformatics.ca/math/combinatorialLaplacianComplex|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "combinatorial Laplacian complex"
+msgstr "组合拉普拉斯复形"
+
+msgctxt "https://blackcatinformatics.ca/math/laplacianDegree|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Laplacian degree"
+msgstr "拉普拉斯次数"
+
+msgctxt "https://blackcatinformatics.ca/math/upperBoundaryOperator|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "upper boundary operator"
+msgstr "上边界算子"
+
+msgctxt "https://blackcatinformatics.ca/math/lowerBoundaryOperator|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "lower boundary operator"
+msgstr "下边界算子"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteCell|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Incomplete Cell"
+msgstr "不完整胞腔"
+
+msgctxt "https://blackcatinformatics.ca/math/UnorientedIncidence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unoriented Incidence"
+msgstr "无向关联"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteCombinatorialLaplacian|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Incomplete Combinatorial Laplacian"
+msgstr "不完整组合拉普拉斯算子"
+
+msgctxt "https://blackcatinformatics.ca/math/BrokenBoundarySquareZero|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Broken Boundary Square Zero"
+msgstr "边界平方为零的破坏"
+
+msgctxt "https://blackcatinformatics.ca/math/BrokenCoboundarySquareZero|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Broken Coboundary Square Zero"
+msgstr "上边界平方为零的破坏"
+
+msgctxt "https://blackcatinformatics.ca/math/BrokenBoundaryCoboundaryAdjunction|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Broken Boundary Coboundary Adjunction"
+msgstr "边界与上边界伴随性的破坏"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteCochainComplex|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Incomplete Cochain Complex"
+msgstr "不完整上链复形"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteCoboundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Incomplete Coboundary"
+msgstr "不完整上边界"
+
+msgctxt "https://blackcatinformatics.ca/math/UngroundedChain|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Ungrounded Chain"
+msgstr "无依据的链"
+
+msgctxt "https://blackcatinformatics.ca/math/UngroundedCycle|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Ungrounded Cycle"
+msgstr "无依据的闭链"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteGlobalSection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Incomplete Global Section"
+msgstr "不完整整体截面"
+
+msgctxt "https://blackcatinformatics.ca/math/MisscopedSection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Misscoped Section"
+msgstr "范围错误的截面"
+
+msgctxt "https://blackcatinformatics.ca/math/SectionGluingInconsistency|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Section Gluing Inconsistency"
+msgstr "截面黏合不一致"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteRestrictionImage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Incomplete Restriction Image"
+msgstr "不完整限制像"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteSheafSection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Incomplete Sheaf Section"
+msgstr "不完整层截面"
+
+msgctxt "https://blackcatinformatics.ca/math/UnanchoredGluingObstruction|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unanchored Gluing Obstruction"
+msgstr "未锚定的黏合障碍"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteMultiparameterFiltration|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Incomplete Multiparameter Filtration"
+msgstr "不完整多参数滤过"
+
+msgctxt "https://blackcatinformatics.ca/math/CollapsedMultiparameterFiltration|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Collapsed Multiparameter Filtration"
+msgstr "塌缩的多参数滤过"
+
+msgctxt "https://blackcatinformatics.ca/math/DiagonalDegenerateFiltration|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Diagonal Degenerate Filtration"
+msgstr "对角退化滤过"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompletePersistenceModule|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Incomplete Persistence Module"
+msgstr "不完整持续性模"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompletePersistenceMorphism|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Incomplete Persistence Morphism"
+msgstr "不完整持续性态射"
+
+msgctxt "https://blackcatinformatics.ca/math/DegenerateZigzagDiagram|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Degenerate Zigzag Diagram"
+msgstr "退化之字形图"
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceModuleLifetimeConflation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Persistence-Module–Lifetime Conflation"
+msgstr "持续性模与寿命的混淆"
+
+msgctxt "https://blackcatinformatics.ca/math/multiparameterInvariantBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "multiparameter persistence: no complete discrete invariant (an honest recorded boundary)"
+msgstr "多参数持续性：不存在完备的离散不变量（如实记录的边界）"
+
+msgctxt "https://blackcatinformatics.ca/math/NormalizationStrengthValueConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "normalization strength is one of the four rungs"
+msgstr "范式化强度是四个等级之一"
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureDefinitionExpression|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Measure Definition Expression"
+msgstr "测度定义表达式"
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceModuleLifetimeConflationConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Persistence-module/lifetime conflation constraint"
+msgstr "持续性模与寿命混淆约束"
+
+msgctxt "https://blackcatinformatics.ca/math/ProbabilityOutOfBounds|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Probability Out Of Bounds"
+msgstr "概率越界"
+
+msgctxt "https://blackcatinformatics.ca/math/ProbabilityScaleConflation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Probability Scale Conflation"
+msgstr "概率标度混淆"
+
+msgctxt "https://blackcatinformatics.ca/math/ProbabilityEventOccurrentConflation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Probability-Event Occurrent Conflation"
+msgstr "概率事件与发生体混淆"
+
+msgctxt "https://blackcatinformatics.ca/math/UnframedProbabilityValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unframed Probability Value"
+msgstr "无框架的概率值"
+
+msgctxt "https://blackcatinformatics.ca/math/ConfidenceAsProbability|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Confidence As Probability"
+msgstr "将置信度视为概率"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteProbabilitySpace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Incomplete Probability Space"
+msgstr "不完整概率空间"
+
+msgctxt "https://blackcatinformatics.ca/math/UnscopedRandomVariable|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unscoped Random Variable"
+msgstr "无作用域的随机变量"
+
+msgctxt "https://blackcatinformatics.ca/math/MissingDistributionParameterization|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Missing Distribution Parameterization"
+msgstr "缺失分布参数化"
+
+msgctxt "https://blackcatinformatics.ca/math/DistributionParameterRoleCardinality|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Distribution Parameter Role Cardinality"
+msgstr "分布参数角色基数"
+
+msgctxt "https://blackcatinformatics.ca/math/DistributionParameterConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Distribution Parameter Constraint"
+msgstr "分布参数约束"
+
+msgctxt "https://blackcatinformatics.ca/math/ProjectionConfidenceAsProbability|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Projection Confidence As Probability"
+msgstr "投影中将置信度视为概率"
+
+msgctxt "https://blackcatinformatics.ca/math/ProjectionDroppedParameterization|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Projection Dropped Parameterization"
+msgstr "投影丢弃的参数化"
+
+msgctxt "https://blackcatinformatics.ca/math/MissingPreservationKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Missing Preservation Kind"
+msgstr "缺失保持类型"
+
+msgctxt "https://blackcatinformatics.ca/math/UndeclaredUnsupportedConstruct|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Undeclared Unsupported Construct"
+msgstr "未声明的不支持构造"
+
+msgctxt "https://blackcatinformatics.ca/math/UnrecordedProjectionLoss|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unrecorded Projection Loss"
+msgstr "未记录的投影损失"
+
+msgctxt "https://blackcatinformatics.ca/math/ProjectionRecord|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Projection Record"
+msgstr "投影记录"
+
+msgctxt "https://blackcatinformatics.ca/math/projectionSource|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "projection source"
+msgstr "投影来源"
+
+msgctxt "https://blackcatinformatics.ca/math/projectionTargetName|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "projection target name"
+msgstr "投影目标名称"
+
+msgctxt "https://blackcatinformatics.ca/math/projectsConfidenceAsProbability|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "projects confidence as probability"
+msgstr "将置信度投影为概率"
+
+msgctxt "https://blackcatinformatics.ca/math/declaredConfidenceMapping|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "declared confidence mapping"
+msgstr "已声明的置信度对应"
+
+msgctxt "https://blackcatinformatics.ca/math/GramPositiveDefiniteConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Gram positive-definiteness constraint"
+msgstr "格拉姆正定性约束"
+
+msgctxt "https://blackcatinformatics.ca/math/ArgumentSlotContiguityConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Argument-slot contiguity constraint"
+msgstr "参数槽连续性约束"
+
+msgctxt "https://blackcatinformatics.ca/math/FlagshipScenarioFailureClassConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Flagship scenario failure-range constraint"
+msgstr "旗舰场景失败范围约束"
+
+msgctxt "https://blackcatinformatics.ca/math/BoundarySquareZeroConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Boundary square-zero constraint (regular/simplicial diamond)"
+msgstr "边界平方为零约束（正则/单纯菱形）"
+
+msgctxt "https://blackcatinformatics.ca/math/CoboundarySquareZeroConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Coboundary square-zero constraint (regular/simplicial co-diamond)"
+msgstr "上边界平方为零约束（正则/单纯余菱形）"
+
+msgctxt "https://blackcatinformatics.ca/math/GeneralBoundarySquareZeroConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "General boundary square-zero constraint (finite signed sum over CW cells)"
+msgstr "一般边界平方为零约束（CW 胞腔上的有限带符号和）"
+
+msgctxt "https://blackcatinformatics.ca/math/BoundaryCoboundaryAdjunctionConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Boundary/coboundary adjunction constraint (δ = ∂*)"
+msgstr "边界/上边界伴随性约束 (δ = ∂*)"
+
+msgctxt "https://blackcatinformatics.ca/math/MisscopedSectionConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Misscoped global-section constraint (region = whole base)"
+msgstr "范围错误的整体截面约束（区域 = 整个基空间）"
+
+msgctxt "https://blackcatinformatics.ca/math/SectionGluingConsistencyConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Global-section gluing-consistency constraint (H¹ obstruction, executable)"
+msgstr "整体截面黏合一致性约束（H¹ 障碍，可执行）"
+
+msgctxt "https://blackcatinformatics.ca/math/CollapsedMultiparameterFiltrationConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Collapsed-multiparameter-filtration constraint (a stage must carry a multi-index)"
+msgstr "塌缩多参数滤过约束（阶段必须带有多重指标）"
+
+msgctxt "https://blackcatinformatics.ca/math/StageIndexPresenceConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Stage index-presence constraint (a stage carries a threshold or a multi-index)"
+msgstr "阶段指标存在性约束（阶段带有阈值或多重指标）"
+
+msgctxt "https://blackcatinformatics.ca/math/DiagonalDegenerateFiltrationConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Diagonal-degenerate-filtration constraint (multi-index coordinates must not be functionally dependent)"
+msgstr "对角退化滤过约束（多重指标的坐标不得函数相关）"
+
+msgctxt "https://blackcatinformatics.ca/math/MultiparameterFunctionalDependenceConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Multiparameter functional-dependence constraint (a coordinate-independence witness is required)"
+msgstr "多参数函数相关性约束（须有坐标独立性见证）"
+
+msgctxt "https://blackcatinformatics.ca/math/multiparameterDependenceBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "general multiparameter functional-dependence detection (t₂ = f(t₁) from finite samples): an honest recorded boundary"
+msgstr "一般多参数函数相关性检测（由有限样本判定 t₂ = f(t₁)）：如实记录的边界"
+
+msgctxt "https://blackcatinformatics.ca/math/DegenerateZigzagDiagramConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Degenerate-zigzag-diagram constraint (a backward arrow must exist)"
+msgstr "退化之字形图约束（必须存在反向箭头）"
+
+msgctxt "https://blackcatinformatics.ca/math/TheoremWarrantConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Theorem warrant constraint"
+msgstr "定理保证约束"
+
+msgctxt "https://blackcatinformatics.ca/math/ChartDimensionMatchConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Chart dimension-match constraint"
+msgstr "坐标图维数匹配约束"
+
+msgctxt "https://blackcatinformatics.ca/math/StringOnlyComputableExpressionConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "String-only computable expression constraint"
+msgstr "仅字符串可计算表达式约束"
+
+msgctxt "https://blackcatinformatics.ca/math/UnscopedStatementRoleConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unscoped statement-role constraint"
+msgstr "无作用域的陈述角色约束"
+
+msgctxt "https://blackcatinformatics.ca/math/UndeclaredNormalFormConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Undeclared normal-form constraint"
+msgstr "未声明范式约束"
+
+msgctxt "https://blackcatinformatics.ca/math/FalseStructuralNormalizationClaimConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "False structural-normalization claim constraint"
+msgstr "虚假结构性范式化声明约束"
+
+msgctxt "https://blackcatinformatics.ca/math/UnattributedNormalizationConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unattributed normalization constraint"
+msgstr "未归属的范式化约束"
+
+msgctxt "https://blackcatinformatics.ca/math/LimitResultOutcomeValueConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Limit-result outcome/value agreement constraint"
+msgstr "极限结果的结局与值一致性约束"
+
+msgctxt "https://blackcatinformatics.ca/math/E8WeylOrderConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "E8 Weyl-order constraint"
+msgstr "E8 外尔群阶约束"
+
+msgctxt "https://blackcatinformatics.ca/math/GramMatrixSymmetryConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Gram-matrix symmetry constraint"
+msgstr "格拉姆矩阵对称性约束"
+
+msgctxt "https://blackcatinformatics.ca/math/MetricSignatureDimensionConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Metric-signature dimension consistency constraint"
+msgstr "度量符号差维数一致性约束"
+
+msgctxt "https://blackcatinformatics.ca/math/TangentSpaceDimensionConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Tangent-space dimension-match constraint"
+msgstr "切空间维数匹配约束"
+
+msgctxt "https://blackcatinformatics.ca/math/LorentzianSignatureConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Lorentzian metric-signature timelike-direction constraint"
+msgstr "洛伦兹度量符号差类时方向约束"
+
+msgctxt "https://blackcatinformatics.ca/math/RiemannianSignatureConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Riemannian metric-signature positive-definite constraint"
+msgstr "黎曼度量符号差正定性约束"
+
+msgctxt "https://blackcatinformatics.ca/math/FormalVerificationResultVantageGroundingConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Formal-verification-result vantage-grounding constraint"
+msgstr "形式验证结果立场依据约束"
+
+msgctxt "https://blackcatinformatics.ca/math/ProbabilityValueRangeConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Probability-value range constraint"
+msgstr "概率值范围约束"
+
+msgctxt "https://blackcatinformatics.ca/math/ProbabilityValueFramedConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Probability-value framing constraint"
+msgstr "概率值框架约束"
+
+msgctxt "https://blackcatinformatics.ca/math/ConfidenceAsProbabilityDeclaredConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Confidence-as-probability declared-mapping constraint"
+msgstr "置信度作为概率的已声明对应约束"
+
+msgctxt "https://blackcatinformatics.ca/math/DistributionParameterizationDeclaredConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Distribution parameterization-declared constraint"
+msgstr "分布参数化已声明约束"
+
+msgctxt "https://blackcatinformatics.ca/math/ParameterRoleUnfilledConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Distribution parameter-role unfilled constraint"
+msgstr "分布参数角色未填充约束"
+
+msgctxt "https://blackcatinformatics.ca/math/ParameterRoleOverfilledConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Distribution parameter-role overfilled constraint"
+msgstr "分布参数角色过度填充约束"
+
+msgctxt "https://blackcatinformatics.ca/math/PValueFrameConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "P-value frame constraint"
+msgstr "P 值框架约束"
+
+msgctxt "https://blackcatinformatics.ca/math/MissingnessMechanismDeclaredConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Missingness mechanism-declared constraint"
+msgstr "缺失机制已声明约束"
+
+msgctxt "https://blackcatinformatics.ca/math/IntervalKindConflationConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Interval-kind conflation constraint"
+msgstr "区间类型混淆约束"
+
+msgctxt "https://blackcatinformatics.ca/math/RandomVariableContextConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Random-variable probability-context constraint"
+msgstr "随机变量概率语境约束"
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureTotalMassValueConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Measure total-mass value constraint"
+msgstr "测度总质量值约束"
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceDeathNamedConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Persistence-lifetime named-death constraint"
+msgstr "持续寿命具名死亡约束"
