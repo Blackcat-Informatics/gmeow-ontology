@@ -192,3 +192,447 @@ msgstr "通过 gmeow:paymentMethod 关联到付款；它是开放词汇 gmeow:Pa
 msgctxt "https://blackcatinformatics.ca/gmeow/paymentMethodCrypto|http://www.w3.org/2004/02/skos/core#example"
 msgid "gmeow:paymentMethodCrypto a gmeow:PaymentMethod ."
 msgstr "示例：gmeow:paymentMethodCrypto a gmeow:PaymentMethod ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AccountStatus|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Account Status"
+msgstr "账户状态"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OnlineAccount|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Online Account"
+msgstr "在线账户"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OnlineService|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Online Service"
+msgstr "在线服务"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PaymentMethod|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Payment Method"
+msgstr "支付方式"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ServiceStatus|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Service Status"
+msgstr "服务状态"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountName|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "account name"
+msgstr "账户名称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountService|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "account service"
+msgstr "账户所属服务"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountServiceHomepage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "account service homepage"
+msgstr "账户所属服务的主页"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountStatus|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "account status"
+msgstr "账户状态"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountStatusActive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "active"
+msgstr "活跃"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountStatusDormant|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dormant"
+msgstr "休眠"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountStatusHistorical|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "historical"
+msgstr "历史"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/activityPubActor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ActivityPub actor"
+msgstr "ActivityPub 行动者"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/holdsAccount|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "holds account"
+msgstr "持有账户"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/nip05|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "NIP-05 identifier"
+msgstr "NIP-05 标识符"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/nostrPubkey|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Nostr public key"
+msgstr "Nostr 公钥"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/paymentMethodBankTransfer|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "bank transfer"
+msgstr "银行转账"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/paymentMethodCash|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "cash"
+msgstr "现金"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/paymentMethodCheque|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "cheque"
+msgstr "支票"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/paymentMethodCreditCard|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "credit card"
+msgstr "信用卡"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/paymentMethodCrypto|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "cryptocurrency"
+msgstr "加密货币"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/serviceShutdownDate|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "service shutdown date"
+msgstr "服务关闭日期"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/serviceStatus|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "service status"
+msgstr "服务状态"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/serviceStatusLive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "live"
+msgstr "运行中"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/serviceStatusShutDown|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "shut down"
+msgstr "已关闭"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/accounts|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Accounts Module"
+msgstr "GMEOW 账户模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AccountStatus|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The usage status of an account from its holder's standpoint — a VALUE vocabulary (active, dormant, historical, …); open set."
+msgstr "从账户持有者的立场看账户的使用状态——一个值词汇表（活跃、休眠、历史等）；开放集合。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OnlineAccount|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An account an agent holds with an online service — a social profile, code-forge account, or decentralized identity."
+msgstr "某个主体在在线服务上持有的账户——社交资料页、代码托管平台账户或去中心化身份。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OnlineService|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An online service or platform an account is held with — a social network, code forge, email provider, or federated instance. Carries the service's liveness (gmeow:serviceStatus / gmeow:serviceShutdownDate) so historical services (Yahoo 360, Google+) remain first-class with their shutdown recorded."
+msgstr "账户所属的在线服务或平台——社交网络、代码托管平台、电子邮件提供商或联邦实例。它携带服务的运行状态（gmeow:serviceStatus / gmeow:serviceShutdownDate），使历史服务（Yahoo 360、Google+）仍是一等实体，并记录其关闭情况。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PaymentMethod|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The method or instrument used to make a payment — a VALUE, never a subclass. Open vocabulary."
+msgstr "用于支付的方式或工具——一个值，绝不是子类。开放词汇表。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ServiceStatus|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The liveness status of an online service — a VALUE vocabulary (live, shut-down, …); open set."
+msgstr "在线服务的运行状态——一个值词汇表（运行中、已关闭等）；开放集合。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountName|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The handle or user name identifying the account on its service."
+msgstr "在其服务上标识该账户的用户名或账号标识。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountService|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The online service an account is held with. Functional — an account is on one service."
+msgstr "账户所属的在线服务。函数式——一个账户只属于一个服务。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountServiceHomepage|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The homepage of the service an account is held with — the foaf:accountServiceHomepage of FOAF's OnlineAccount idiom. Range open (an IRI)."
+msgstr "账户所属服务的主页——即 FOAF 的 OnlineAccount 惯用法中的 foaf:accountServiceHomepage。值域开放（一个 IRI）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountStatus|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The holder's usage status of an account — a gmeow:AccountStatus value (active / dormant / historical). A retired account is status 'historical' with validUntil in the past, never deleted (P10)."
+msgstr "账户持有者对账户的使用状态——一个 gmeow:AccountStatus 值（活跃 / 休眠 / 历史）。已停用的账户状态为“历史”，其 validUntil 在过去，绝不删除（P10）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountStatusActive|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An account in current use."
+msgstr "当前正在使用的账户。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountStatusDormant|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An account retained but not actively used."
+msgstr "保留但不再积极使用的账户。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountStatusHistorical|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A retired account, kept for the record (P10): the holder no longer uses it."
+msgstr "已停用并留作记录的账户（P10）：持有者不再使用它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/activityPubActor|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The ActivityPub actor IRI of a federated-social account."
+msgstr "联邦社交账户的 ActivityPub 行动者 IRI。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/holdsAccount|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an agent to an online account it holds."
+msgstr "将主体与其持有的在线账户相关联。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/nip05|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A Nostr NIP-05 identifier (user@domain) verifying a Nostr account against a domain."
+msgstr "Nostr NIP-05 标识符（用户@域名），用于向某个域名验证 Nostr 账户。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/nostrPubkey|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The Nostr public key (npub / hex) identifying a decentralized-identity account."
+msgstr "标识去中心化身份账户的 Nostr 公钥（npub / 十六进制）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/paymentMethodBankTransfer|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Payment made by bank transfer or wire."
+msgstr "通过银行转账或电汇进行的支付。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/paymentMethodCash|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Payment made in physical currency."
+msgstr "以实体货币进行的支付。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/paymentMethodCheque|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Payment made by cheque."
+msgstr "以支票进行的支付。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/paymentMethodCreditCard|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Payment made by credit card."
+msgstr "以信用卡进行的支付。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/paymentMethodCrypto|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Payment made in cryptocurrency."
+msgstr "以加密货币进行的支付。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/serviceShutdownDate|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The date a historical online service shut down (Yahoo 360: 2009-07-13). The flat shortcut for service liveness; projects to schema:dissolutionDate. Promote to a destruction LifeEvent when evidence/standpoint matters."
+msgstr "历史在线服务关闭的日期（Yahoo 360：2009-07-13）。服务运行状态的扁平快捷表示；投影到 schema:dissolutionDate。当证据或立场重要时，应提升为销毁类 LifeEvent。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/serviceStatus|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The liveness status of a service — a gmeow:ServiceStatus value (live / shut-down)."
+msgstr "服务的运行状态——一个 gmeow:ServiceStatus 值（运行中 / 已关闭）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/serviceStatusLive|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The service is currently operating."
+msgstr "该服务目前正在运行。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/serviceStatusShutDown|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The service has ceased operation (its gmeow:serviceShutdownDate records when)."
+msgstr "该服务已停止运营（gmeow:serviceShutdownDate 记录停运时间）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/accounts|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Accounts Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "GMEOW 账户模块——GMEOW 超级词汇表的类、属性和个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountStatus|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Source-variable observation, deliberately NOT functional: competing source- or standpoint-asserted statuses coexist (P9). A functional object property would force the distinct AccountStatus values to be OWL sameAs and could drive a global OWL inconsistency that halts reasoning."
+msgstr "随来源而变的观察，刻意不设为函数式：由不同来源或立场断言的相互竞争的状态并存（P9）。函数式对象属性会迫使不同的 AccountStatus 值成为 OWL sameAs，并可能引发全局 OWL 不一致而使推理中止。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/serviceStatus|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Source-variable observation, deliberately NOT functional: competing source- or standpoint-asserted statuses coexist (P9). A functional object property would force the distinct ServiceStatus values to be OWL sameAs and could drive a global OWL inconsistency that halts reasoning."
+msgstr "随来源而变的观察，刻意不设为函数式：由不同来源或立场断言的相互竞争的状态并存（P9）。函数式对象属性会迫使不同的 ServiceStatus 值成为 OWL sameAs，并可能引发全局 OWL 不一致而使推理中止。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AccountStatus|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the value vocabulary for an account's usage state from the holder's standpoint — the open set (active, dormant, historical, …) an OnlineAccount declares through gmeow:accountStatus."
+msgstr "用作账户使用状态的值词汇表（从持有者的立场）——OnlineAccount 通过 gmeow:accountStatus 声明的开放集合（活跃、休眠、历史等）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OnlineAccount|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for an agent's identity-bearing account on an online service — a social profile, code-forge login, email account, or decentralized identity — modelled as the information object that carries the handle, service link, and account status."
+msgstr "用于主体在在线服务上承载身份的账户——社交资料页、代码托管平台登录、电子邮件账户或去中心化身份——建模为承载账号标识、服务链接和账户状态的信息对象。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OnlineService|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the platform or service an account lives on — a social network, code forge, email provider, or federated instance — modelled as a first-class object that carries its own liveness and shutdown history."
+msgstr "用于账户所在的平台或服务——社交网络、代码托管平台、电子邮件提供商或联邦实例——建模为一等对象，携带其自身的运行与关闭历史。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ServiceStatus|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the value vocabulary for a service's liveness — the open set of statuses (live, shut down, …) an OnlineService declares through gmeow:serviceStatus."
+msgstr "用作服务运行状态的值词汇表——OnlineService 通过 gmeow:serviceStatus 声明的开放状态集合（运行中、已关闭等）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountName|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the human-readable handle or user name an account is known by on its service — the screen name a reader would type or recognize."
+msgstr "用于账户在其服务上为人所知的可读账号标识或用户名——读者会输入或辨认的屏幕名称。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountService|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to link an account to the single service or platform it is held with — the account-to-service edge that places a handle on its network, forge, or federated instance."
+msgstr "用于将账户关联到其所属的唯一服务或平台——把账号标识置于其网络、代码托管平台或联邦实例上的账户到服务的边。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountServiceHomepage|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the homepage of the service an account is held with — the FOAF accountServiceHomepage idiom — when exporting to FOAF or when the service is not modelled as a full gmeow:OnlineService object."
+msgstr "用于记录账户所属服务的主页——FOAF 的 accountServiceHomepage 惯用法——适用于导出到 FOAF，或服务未建模为完整 gmeow:OnlineService 对象时。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountStatus|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record an account's usage state from its holder's standpoint — active, dormant, or historical — so a retired account stays on record (P10) instead of being deleted."
+msgstr "用于记录账户持有者立场下的账户使用状态——活跃、休眠或历史——使已停用的账户保留在记录中（P10），而不是被删除。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/activityPubActor|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the ActivityPub actor IRI that addresses a federated-social account (Mastodon, Lemmy, PeerTube) across the fediverse — the protocol identifier other servers resolve to interact with it."
+msgstr "用于在联邦宇宙中寻址联邦社交账户（Mastodon、Lemmy、PeerTube）的 ActivityPub 行动者 IRI——其他服务器解析以与之交互的协议标识符。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/holdsAccount|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to attach an online account to the agent who holds it — the holder-to-account link that anchors handles, profiles, and decentralized identities to a person, organization, or software agent."
+msgstr "用于将在线账户附加到持有它的主体——把账号标识、资料页和去中心化身份锚定到个人、组织或软件主体的持有者到账户链接。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/nip05|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the NIP-05 identifier (user@domain) that ties a Nostr account to a controlled domain — the human-friendly, domain-verified name backing a Nostr pubkey."
+msgstr "用于将 Nostr 账户绑定到受控域名的 NIP-05 标识符（用户@域名）——支撑 Nostr 公钥、便于人读且经域名验证的名称。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/nostrPubkey|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the Nostr public key (npub or hex form) that cryptographically identifies a decentralized-identity account, independent of any single relay or service."
+msgstr "用于以密码学方式标识去中心化身份账户的 Nostr 公钥（npub 或十六进制形式），与任何单一中继或服务无关。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/serviceShutdownDate|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record when a historical online service ceased operation — the flat shutdown date that keeps a defunct service (Yahoo 360, Google+) first-class with its end recorded rather than deleted (P10)."
+msgstr "用于记录历史在线服务停止运营的时间——扁平的关闭日期，使已消亡的服务（Yahoo 360、Google+）保持一等地位，其终止被记录而非删除（P10）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/serviceStatus|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record whether an online service is currently live or has shut down — the service-liveness observation that keeps defunct platforms first-class."
+msgstr "用于记录在线服务当前是在运行还是已关闭——使已消亡的平台保持一等地位的服务运行状态观察。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AccountStatus|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the underlying service's liveness (use gmeow:ServiceStatus) and avoid per-status subclasses; statuses are individuals on an open value vocabulary."
+msgstr "避免用于底层服务的运行状态（使用 gmeow:ServiceStatus），也避免按状态建子类；状态是开放值词汇表上的个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OnlineAccount|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the agent itself (use gmeow:Agent / Person) and for the service or platform the account lives on (use gmeow:OnlineService); the account is neither the person nor the platform but the held identity-object linking the two."
+msgstr "避免用于主体本身（使用 gmeow:Agent / Person），也避免用于账户所在的服务或平台（使用 gmeow:OnlineService）；账户既不是人也不是平台，而是连接二者的被持有的身份对象。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OnlineService|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for an individual account on the service (use gmeow:OnlineAccount) and for the agent operating the platform; the service is the platform-object, distinct from any one account held with it."
+msgstr "避免用于该服务上的单个账户（使用 gmeow:OnlineAccount），也避免用于运营平台的主体；服务是平台对象，有别于在其上持有的任何单个账户。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ServiceStatus|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for an account's usage state (use gmeow:AccountStatus) and avoid minting per-status subclasses; statuses are individuals on an open value vocabulary."
+msgstr "避免用于账户的使用状态（使用 gmeow:AccountStatus），也避免创建按状态划分的子类；状态是开放值词汇表上的个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountName|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for cryptographic or protocol identifiers (use gmeow:nostrPubkey, gmeow:nip05, or gmeow:activityPubActor) and for the holder's personal name (use the name layer on gmeow:Agent)."
+msgstr "避免用于密码学或协议标识符（使用 gmeow:nostrPubkey、gmeow:nip05 或 gmeow:activityPubActor），也避免用于持有者的个人姓名（使用 gmeow:Agent 上的姓名层）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountService|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the holder of the account (use gmeow:holdsAccount) and for the service's homepage IRI (use gmeow:accountServiceHomepage); since it is functional, never assert two services for one account — model a moved account as a distinct OnlineAccount."
+msgstr "避免用于账户的持有者（使用 gmeow:holdsAccount），也避免用于服务主页 IRI（使用 gmeow:accountServiceHomepage）；由于它是函数式的，切勿为同一账户断言两个服务——将迁移后的账户建模为独立的 OnlineAccount。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountServiceHomepage|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid when the service is already a gmeow:OnlineService (link with gmeow:accountService and carry the homepage there) and for the account's own profile URL; this is the service homepage, not the account page."
+msgstr "避免在服务已是 gmeow:OnlineService 时使用（用 gmeow:accountService 链接并在服务上携带主页），也避免用于账户自身的资料页 URL；这是服务主页，不是账户页面。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountStatus|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the service's liveness (use gmeow:serviceStatus) and avoid forcing one value in a merge — competing source- or standpoint-asserted statuses coexist, so never make it functional."
+msgstr "避免用于服务的运行状态（使用 gmeow:serviceStatus），也避免在合并时强制单一值——由不同来源或立场断言的状态并存，因此切勿将其设为函数式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/activityPubActor|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the display handle (use gmeow:accountName) and for the Nostr identity layer (use gmeow:nostrPubkey / gmeow:nip05); the actor IRI is the ActivityPub-specific endpoint, not a generic homepage."
+msgstr "避免用于显示用的账号标识（使用 gmeow:accountName），也避免用于 Nostr 身份层（使用 gmeow:nostrPubkey / gmeow:nip05）；行动者 IRI 是 ActivityPub 特有的端点，不是通用主页。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/holdsAccount|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the account-to-service link (use gmeow:accountService) and for mere authorship or mention of an account; reserve it for genuine holdership by the controlling agent."
+msgstr "避免用于账户到服务的链接（使用 gmeow:accountService），也避免用于仅仅是创作或提及某账户；仅保留给控制账户的主体的真正持有关系。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/nip05|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the raw cryptographic key (use gmeow:nostrPubkey) and for an email address that is not a NIP-05 verification; the user@domain shape is shared, but the role here is Nostr domain verification."
+msgstr "避免用于原始密码学密钥（使用 gmeow:nostrPubkey），也避免用于并非 NIP-05 验证的电子邮件地址；用户@域名的形式是共用的，但这里的角色是 Nostr 域名验证。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/nostrPubkey|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the human handle (use gmeow:accountName) and for the domain-verification identifier (use gmeow:nip05); the pubkey is the cryptographic identity, not the display name or the verification."
+msgstr "避免用于人类可读的账号标识（使用 gmeow:accountName），也避免用于域名验证标识符（使用 gmeow:nip05）；公钥是密码学身份，不是显示名称，也不是验证。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/serviceShutdownDate|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid when the shutdown carries evidence, dispute, or standpoint that must be first-class — promote to a destruction LifeEvent (lifecycle slice) — and avoid using it for an account's own retirement (use gmeow:accountStatus historical)."
+msgstr "避免用于关闭带有必须作为一等对象的证据、争议或立场的情况——应提升为销毁类 LifeEvent（lifecycle 切片）——也避免用于账户自身的停用（使用 gmeow:accountStatus 的历史值）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/serviceStatus|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for an account's own usage state (use gmeow:accountStatus) and avoid forcing a single value in a merge — competing source statuses coexist, so never make it functional."
+msgstr "避免用于账户自身的使用状态（使用 gmeow:accountStatus），也避免在合并时强制单一值——相互竞争的来源状态并存，因此切勿将其设为函数式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AccountStatus|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference the seeded gmeow:AccountStatus individuals from an account via gmeow:accountStatus; a retired account takes the historical value and is kept on record rather than deleted (P10)."
+msgstr "通过 gmeow:accountStatus 从账户引用预置的 gmeow:AccountStatus 个体；已停用的账户取历史值并保留在记录中，而不是被删除（P10）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OnlineAccount|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the account as OnlineAccount, link the holder with gmeow:holdsAccount, the platform with gmeow:accountService, the handle with gmeow:accountName, and the usage state with gmeow:accountStatus; mark sensitive identifiers with gmeow:hasSensitivity so projections can withhold them."
+msgstr "将账户类型设为 OnlineAccount，用 gmeow:holdsAccount 关联持有者，用 gmeow:accountService 关联平台，用 gmeow:accountName 记录账号标识，用 gmeow:accountStatus 记录使用状态；用 gmeow:hasSensitivity 标记敏感标识符，以便投影可以予以保留不公开。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OnlineService|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the platform as OnlineService, record its liveness with gmeow:serviceStatus and, for a defunct service, gmeow:serviceShutdownDate; link accounts to it with gmeow:accountService so a shut-down service keeps its accounts on record (P10)."
+msgstr "将平台类型设为 OnlineService，用 gmeow:serviceStatus 记录其运行状态，对已消亡的服务再用 gmeow:serviceShutdownDate；用 gmeow:accountService 将账户链接到它，使已关闭的服务仍把其账户保留在记录中（P10）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ServiceStatus|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference the seeded gmeow:ServiceStatus individuals from a service via gmeow:serviceStatus, and pair the shut-down value with gmeow:serviceShutdownDate; extend the set with new individuals rather than subclasses."
+msgstr "通过 gmeow:serviceStatus 从服务引用预置的 gmeow:ServiceStatus 个体，并将已关闭值与 gmeow:serviceShutdownDate 配对；通过新增个体而不是子类来扩展该集合。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountName|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry the handle as a literal on the OnlineAccount; where the handle is itself sensitive (a pseudonymous account linkable to a person), mark the account with gmeow:hasSensitivity so disclosure control can withhold it."
+msgstr "将账号标识作为字面量放在 OnlineAccount 上；当该标识本身敏感（可关联到某人的化名账户）时，用 gmeow:hasSensitivity 标记账户，以便披露控制可以予以保留不公开。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountService|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:accountService from the OnlineAccount to its gmeow:OnlineService; read the service's liveness from that service object rather than duplicating status on every account."
+msgstr "从 OnlineAccount 向其 gmeow:OnlineService 断言 gmeow:accountService；从该服务对象读取服务的运行状态，而不是在每个账户上重复状态。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountServiceHomepage|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the OnlineAccount at the service homepage IRI; prefer gmeow:accountService to a full OnlineService when liveness or shutdown history matters, reserving this flat link for lightweight FOAF round-trips."
+msgstr "让 OnlineAccount 指向服务主页 IRI；当运行状态或关闭历史重要时，优先用 gmeow:accountService 指向完整的 OnlineService，仅把这个扁平链接留给轻量的 FOAF 往返转换。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountStatus|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the OnlineAccount at a gmeow:AccountStatus individual; mark a retired account historical with a past validity period, and carry conflicting observers' statuses on the statement layer rather than collapsing them."
+msgstr "让 OnlineAccount 指向一个 gmeow:AccountStatus 个体；用已过去的有效期将已停用的账户标记为历史，并把相互冲突的观察者的状态放在陈述层，而不是将其合并。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/activityPubActor|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry the actor IRI as an xsd:anyURI on the OnlineAccount; keep the service it belongs to on gmeow:accountService and the human handle on gmeow:accountName so each identifier role stays distinct."
+msgstr "将行动者 IRI 作为 xsd:anyURI 放在 OnlineAccount 上；把所属服务放在 gmeow:accountService 上，把人类可读的账号标识放在 gmeow:accountName 上，使每种标识符角色保持区分。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/holdsAccount|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:holdsAccount from the agent to a gmeow:OnlineAccount; when the holding is time-scoped or contested, carry the period or standpoint on the statement layer rather than on this flat link."
+msgstr "从主体向 gmeow:OnlineAccount 断言 gmeow:holdsAccount；当持有关系有时间范围或存在争议时，把时间段或立场放在陈述层，而不是这个扁平链接上。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/nip05|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry the NIP-05 string on the OnlineAccount alongside its gmeow:nostrPubkey, so a consumer can resolve the domain to confirm the pubkey it claims."
+msgstr "将 NIP-05 字符串与 gmeow:nostrPubkey 一并放在 OnlineAccount 上，使消费方可以解析该域名以确认其所声称的公钥。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/nostrPubkey|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry the pubkey as a literal on the OnlineAccount and pair it with gmeow:nip05 when a domain verifies it; treat a pubkey that links to a real person as sensitive via gmeow:hasSensitivity."
+msgstr "将公钥作为字面量放在 OnlineAccount 上，并在有域名验证它时与 gmeow:nip05 配对；对能关联到真实个人的公钥，通过 gmeow:hasSensitivity 按敏感信息处理。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/serviceShutdownDate|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Carry the date as an xsd:dateTime on the OnlineService and set gmeow:serviceStatus to gmeow:serviceStatusShutDown; the flat date projects to schema:dissolutionDate, and you reify to a LifeEvent only when provenance demands it."
+msgstr "将日期作为 xsd:dateTime 放在 OnlineService 上，并把 gmeow:serviceStatus 设为 gmeow:serviceStatusShutDown；扁平日期投影到 schema:dissolutionDate，仅在来源出处需要时才具体化为 LifeEvent。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/serviceStatus|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the OnlineService at a gmeow:ServiceStatus individual; pair the shut-down value with gmeow:serviceShutdownDate, and carry conflicting source observations on the statement layer rather than collapsing them."
+msgstr "让 OnlineService 指向一个 gmeow:ServiceStatus 个体；将已关闭值与 gmeow:serviceShutdownDate 配对，并把相互冲突的来源观察放在陈述层，而不是将其合并。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/accounts|http://www.w3.org/2000/01/rdf-schema#comment"
+msgid "Online accounts and decentralized identity (the FOAF OnlineAccount + decentralized-identity layer)."
+msgstr "在线账户与去中心化身份（FOAF OnlineAccount 与去中心化身份层）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AccountStatus|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:accountStatusHistorical a gmeow:AccountStatus ."
+msgstr "ex:accountStatusHistorical a gmeow:AccountStatus ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OnlineAccount|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lillithMastodon a gmeow:OnlineAccount ; gmeow:accountService ex:fosstodon ; gmeow:accountName \"lillith\" ."
+msgstr "ex:lillithMastodon a gmeow:OnlineAccount ; gmeow:accountService ex:fosstodon ; gmeow:accountName \"lillith\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OnlineService|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:fosstodon a gmeow:OnlineService ; gmeow:serviceStatus gmeow:serviceStatusLive ."
+msgstr "ex:fosstodon a gmeow:OnlineService ; gmeow:serviceStatus gmeow:serviceStatusLive ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ServiceStatus|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:serviceStatusLive a gmeow:ServiceStatus ."
+msgstr "ex:serviceStatusLive a gmeow:ServiceStatus ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountName|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lillithMastodon gmeow:accountName \"@lillith@fosstodon.org\" ."
+msgstr "ex:lillithMastodon gmeow:accountName \"@lillith@fosstodon.org\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountService|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lillithMastodon gmeow:accountService ex:fosstodon ."
+msgstr "ex:lillithMastodon gmeow:accountService ex:fosstodon ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountServiceHomepage|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lillithMastodon gmeow:accountServiceHomepage <https://fosstodon.org> ."
+msgstr "ex:lillithMastodon gmeow:accountServiceHomepage <https://fosstodon.org> ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountStatus|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lillithMastodon gmeow:accountStatus gmeow:accountStatusActive ."
+msgstr "ex:lillithMastodon gmeow:accountStatus gmeow:accountStatusActive ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/activityPubActor|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lillithMastodon gmeow:activityPubActor \"https://fosstodon.org/users/lillith\"^^xsd:anyURI ."
+msgstr "ex:lillithMastodon gmeow:activityPubActor \"https://fosstodon.org/users/lillith\"^^xsd:anyURI ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/holdsAccount|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lillith gmeow:holdsAccount ex:lillithMastodon ."
+msgstr "ex:lillith gmeow:holdsAccount ex:lillithMastodon ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/nip05|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lillithNostr gmeow:nip05 \"lillith@blackcatinformatics.ca\" ."
+msgstr "ex:lillithNostr gmeow:nip05 \"lillith@blackcatinformatics.ca\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/nostrPubkey|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lillithNostr gmeow:nostrPubkey \"npub1lillith0example...\" ."
+msgstr "ex:lillithNostr gmeow:nostrPubkey \"npub1lillith0example...\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/serviceShutdownDate|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:yahoo360 gmeow:serviceShutdownDate \"2009-07-13T00:00:00\"^^xsd:dateTime ."
+msgstr "ex:yahoo360 gmeow:serviceShutdownDate \"2009-07-13T00:00:00\"^^xsd:dateTime ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/serviceStatus|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:fosstodon gmeow:serviceStatus gmeow:serviceStatusLive ."
+msgstr "ex:fosstodon gmeow:serviceStatus gmeow:serviceStatusLive ."
