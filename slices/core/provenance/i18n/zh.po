@@ -599,7 +599,7 @@ msgstr "ex:summary gmeow:wasGeneratedBy ex:summarizationRun ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/provenance|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "provenance"
-msgstr "出处"
+msgstr "来源说明"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/provenance|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The provenance slice of the GMEOW ontology (core tier): GMEOW Provenance Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
