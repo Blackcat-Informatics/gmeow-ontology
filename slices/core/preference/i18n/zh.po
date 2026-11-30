@@ -3485,3 +3485,119 @@ msgstr "一条封闭世界的禁止模式约束（AC2）：gmeow:CandidateSet“
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/preference|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The preference consumer slice: it records a CONTEXTUAL comparison over a complete candidate set as a gmeow:vantage-indexed, defeasible, proof-carrying gmeow:PreferenceObservation; compiles the vantage-indexed orders into a math:CellComplex carried by a math:CellularSheaf; certifies a global winner IFF the per-vantage orders glue into a math:GlobalSection (H0) over the whole base AND discharge the math:GluingObstruction (H1); wraps every derived ranking as a lossy, disclosed, content-addressed gmeow:ProjectionReceipt; binds content-addressed model/config deltas over the full identity tuple; seams candidates by reference to the Cl(12)/E8/4096-d substrate; and keeps promotion strictly separate from activation authority. Its governing rule: a preference is NEVER automatically a global winner."
 msgstr "偏好消费方切片：它把对完整候选集的“情境化”比较记录为以 gmeow:vantage 索引的、可废止的、携带证明的 gmeow:PreferenceObservation；把按立场索引的序编译为由 math:CellularSheaf 承载的 math:CellComplex；当且仅当各立场的序在整个基底上粘合成 math:GlobalSection（H0）且化解了 math:GluingObstruction（H1）时，才证明全局赢家；把每个派生排名包装为有损、已披露、按内容寻址的 gmeow:ProjectionReceipt；在完整标识元组上绑定按内容寻址的模型/配置差异；通过引用把候选项接缝到 Cl(12)/E8/4096 维底座；并保持晋升与激活权限严格分离。其治理规则：偏好“绝不”会自动成为全局赢家。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CandidateSet|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:cs1 a gmeow:CandidateSet ; gmeow:hasCandidate ex:candA , ex:candB , ex:candC ; gmeow:candidateGeneratedBy ex:inv1 ."
+msgstr "ex:cs1 a gmeow:CandidateSet ; gmeow:hasCandidate ex:candA , ex:candB , ex:candC ; gmeow:candidateGeneratedBy ex:inv1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PreferenceObservation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:obs1 a gmeow:PreferenceObservation ; gmeow:vantage ex:evaluatorAlice ; gmeow:comparisonContext ex:ctx1 ; gmeow:observedFeature ex:pref_A_over_B ; gmeow:strictlyOver ex:candA ; gmeow:confidence ex:high ."
+msgstr "ex:obs1 a gmeow:PreferenceObservation ; gmeow:vantage ex:evaluatorAlice ; gmeow:comparisonContext ex:ctx1 ; gmeow:observedFeature ex:pref_A_over_B ; gmeow:strictlyOver ex:candA ; gmeow:confidence ex:high ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PreferenceClaim|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:claim1 a gmeow:PreferenceClaim ; gmeow:vantage ex:panelStandpoint ; gmeow:assertsGlobalWinner true ; gmeow:extendsToConsensusSection ex:sec1 ; gmeow:dischargesDisagreement ex:obstruction0 ."
+msgstr "ex:claim1 a gmeow:PreferenceClaim ; gmeow:vantage ex:panelStandpoint ; gmeow:assertsGlobalWinner true ; gmeow:extendsToConsensusSection ex:sec1 ; gmeow:dischargesDisagreement ex:obstruction0 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/observationPrefers|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:obsAB a gmeow:PreferenceObservation ; gmeow:vantage ex:eval1 ; gmeow:observationPrefers ex:candA ; gmeow:observationDisprefers ex:candB ."
+msgstr "ex:obsAB a gmeow:PreferenceObservation ; gmeow:vantage ex:eval1 ; gmeow:observationPrefers ex:candA ; gmeow:observationDisprefers ex:candB ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/observationDisprefers|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:obsAB a gmeow:PreferenceObservation ; gmeow:observationPrefers ex:candA ; gmeow:observationDisprefers ex:candB ."
+msgstr "ex:obsAB a gmeow:PreferenceObservation ; gmeow:observationPrefers ex:candA ; gmeow:observationDisprefers ex:candB ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PreferenceEvaluation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:eval1 a gmeow:PreferenceEvaluation ; gmeow:usedModel ex:opus ; gmeow:wasAssociatedWith ex:evaluatorAlice ."
+msgstr "ex:eval1 a gmeow:PreferenceEvaluation ; gmeow:usedModel ex:opus ; gmeow:wasAssociatedWith ex:evaluatorAlice ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PreferenceProjection|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:cell_alice a gmeow:PreferenceProjection ; gmeow:vantage ex:evaluatorAlice ; gmeow:projectionOrder ex:order_alice ."
+msgstr "ex:cell_alice a gmeow:PreferenceProjection ; gmeow:vantage ex:evaluatorAlice ; gmeow:projectionOrder ex:order_alice ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ComparisonCompilation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:comp1 a gmeow:ComparisonCompilation ; gmeow:compilesComparison ex:cs1 ; gmeow:compilesToPreferenceComplex ex:complex1 ; gmeow:carriedBySheaf ex:sheaf1 ; gmeow:recordsCandidateCorrespondence ex:corr1 ; gmeow:recordsProjectionPreservation ex:pres1 ."
+msgstr "ex:comp1 a gmeow:ComparisonCompilation ; gmeow:compilesComparison ex:cs1 ; gmeow:compilesToPreferenceComplex ex:complex1 ; gmeow:carriedBySheaf ex:sheaf1 ; gmeow:recordsCandidateCorrespondence ex:corr1 ; gmeow:recordsProjectionPreservation ex:pres1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CandidateSourceCorrespondence|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:corr1 a gmeow:CandidateSourceCorrespondence ; gmeow:correspondsToCell ex:cell_A ."
+msgstr "ex:corr1 a gmeow:CandidateSourceCorrespondence ; gmeow:correspondsToCell ex:cell_A ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProjectionPreservationRecord|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:pres1 a gmeow:ProjectionPreservationRecord ; logic:preservationKind logic:ExactPreservation ."
+msgstr "ex:pres1 a gmeow:ProjectionPreservationRecord ; logic:preservationKind logic:ExactPreservation ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PreferenceOrder|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:order_alice a gmeow:PreferenceOrder ; gmeow:orderRelation ex:rel_alice ."
+msgstr "ex:order_alice a gmeow:PreferenceOrder ; gmeow:orderRelation ex:rel_alice ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConsensusSection|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:sec1 a gmeow:ConsensusSection ; gmeow:consensusGlobalSection ex:h0lift ; gmeow:sectionContext ex:ctx1 ; gmeow:reconcilesObservation ex:obs1 , ex:obs2 ."
+msgstr "ex:sec1 a gmeow:ConsensusSection ; gmeow:consensusGlobalSection ex:h0lift ; gmeow:sectionContext ex:ctx1 ; gmeow:reconcilesObservation ex:obs1 , ex:obs2 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DisagreementObstruction|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:obstruction0 a gmeow:DisagreementObstruction ; gmeow:obstructionClass ex:h1class ; gmeow:obstructionHolonomy ex:cycleHolonomy ."
+msgstr "ex:obstruction0 a gmeow:DisagreementObstruction ; gmeow:obstructionClass ex:h1class ; gmeow:obstructionHolonomy ex:cycleHolonomy ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/VerifierVerdict|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:vv1 a gmeow:VerifierVerdict ; gmeow:vantage ex:safetyChecker ; gmeow:verifiesCandidate ex:candA ; gmeow:hardConstraintClass gmeow:constraintHardnessHard ; gmeow:verifierContract ex:noPiiContract ; gmeow:verifierOutcome gmeow:verdictNotHeld ."
+msgstr "ex:vv1 a gmeow:VerifierVerdict ; gmeow:vantage ex:safetyChecker ; gmeow:verifiesCandidate ex:candA ; gmeow:hardConstraintClass gmeow:constraintHardnessHard ; gmeow:verifierContract ex:noPiiContract ; gmeow:verifierOutcome gmeow:verdictNotHeld ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConstraintHardness|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:constraintHardnessHard a gmeow:ConstraintHardness ."
+msgstr "gmeow:constraintHardnessHard a gmeow:ConstraintHardness ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PreferenceProof|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:proof1 a gmeow:PreferenceProof ; gmeow:groundedIn ex:span1 ; gmeow:appliedRule ex:concisionRule ."
+msgstr "ex:proof1 a gmeow:PreferenceProof ; gmeow:groundedIn ex:span1 ; gmeow:appliedRule ex:concisionRule ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PreferenceCounterexample|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:cex1 a gmeow:PreferenceCounterexample ; gmeow:counterexampleWitness ex:cycleScene ."
+msgstr "ex:cex1 a gmeow:PreferenceCounterexample ; gmeow:counterexampleWitness ex:cycleScene ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProjectionKind|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:projectionPareto a gmeow:ProjectionKind ."
+msgstr "gmeow:projectionPareto a gmeow:ProjectionKind ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProjectionDeterminism|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:determinismDeterministic a gmeow:ProjectionDeterminism ."
+msgstr "gmeow:determinismDeterministic a gmeow:ProjectionDeterminism ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DisclosedLossEntry|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:loss1 a gmeow:DisclosedLossEntry ; gmeow:droppedRelation ex:incomparablePair ."
+msgstr "ex:loss1 a gmeow:DisclosedLossEntry ; gmeow:droppedRelation ex:incomparablePair ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PreferenceLearningEvent|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:learn1 a gmeow:PreferenceLearningEvent ; gmeow:usedModel ex:opus ; gmeow:wasDerivedFrom ex:dpo1 ."
+msgstr "ex:learn1 a gmeow:PreferenceLearningEvent ; gmeow:usedModel ex:opus ; gmeow:wasDerivedFrom ex:dpo1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LifecycleReceipt|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:receipt1 a gmeow:PromotionReceipt ; gmeow:receiptKind gmeow:receiptKindPromotion ; gmeow:wasDerivedFrom ex:delta1 ; gmeow:groundedIn ex:span1 ."
+msgstr "ex:receipt1 a gmeow:PromotionReceipt ; gmeow:receiptKind gmeow:receiptKindPromotion ; gmeow:wasDerivedFrom ex:delta1 ; gmeow:groundedIn ex:span1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ReceiptKind|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:receiptKindPromotion a gmeow:ReceiptKind ."
+msgstr "gmeow:receiptKindPromotion a gmeow:ReceiptKind ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PromotionReceipt|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:pr1 a gmeow:PromotionReceipt ; gmeow:receiptKind gmeow:receiptKindPromotion ."
+msgstr "ex:pr1 a gmeow:PromotionReceipt ; gmeow:receiptKind gmeow:receiptKindPromotion ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RejectionReceipt|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:rj1 a gmeow:RejectionReceipt ; gmeow:receiptKind gmeow:receiptKindRejection ."
+msgstr "ex:rj1 a gmeow:RejectionReceipt ; gmeow:receiptKind gmeow:receiptKindRejection ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RollbackReceipt|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:rb1 a gmeow:RollbackReceipt ; gmeow:receiptKind gmeow:receiptKindRollback ."
+msgstr "ex:rb1 a gmeow:RollbackReceipt ; gmeow:receiptKind gmeow:receiptKindRollback ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/EvaluationReceipt|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:er1 a gmeow:EvaluationReceipt ; gmeow:receiptKind gmeow:receiptKindEvaluation ."
+msgstr "ex:er1 a gmeow:EvaluationReceipt ; gmeow:receiptKind gmeow:receiptKindEvaluation ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConsumerImprovementGate|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:gate1 a gmeow:ConsumerImprovementGate ; gmeow:vantage ex:consumerTelemetry ; gmeow:gateVerdict gmeow:verdictHeld ."
+msgstr "ex:gate1 a gmeow:ConsumerImprovementGate ; gmeow:vantage ex:consumerTelemetry ; gmeow:gateVerdict gmeow:verdictHeld ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/preference|http://www.w3.org/2000/01/rdf-schema#comment"
+msgid "The slice mints ONLY bridge terms (Principle 19): it COMPOSES the shipped math: sheaf/Clifford/E8/connection objects (math:CellComplex, math:CellularSheaf, math:SheafStalk, math:LocalSection, math:GlobalSection/H0, math:GluingObstruction/H1, math:connectionOfSheaf/math:Holonomy, math:Relation, math:Multivector/math:CliffordAlgebra/math:MetricSignature, math:RootSystem/math:Lattice/math:WeylGroup), the logic: loss ledger and property-characteristic carrier (logic:preservationKind, logic:expressivenessBoundary, logic:PropertyCharacteristicAssertion, the strict-order/symmetry markers), and the core candidate/observation/standpoint/evidence/provenance spine — grounding NOTHING itself and hand-authoring no shapes (the pipeline derives them). Compiled RDF 1.2 preference INSTANCE data lives in the consumer lillith_decodes; this slice is the vocabulary."
+msgstr "本切片“只”新建桥接术语（原则 19）：它“组合”已发布的 math: 层/Clifford/E8/联络对象（math:CellComplex、math:CellularSheaf、math:SheafStalk、math:LocalSection、math:GlobalSection/H0、math:GluingObstruction/H1、math:connectionOfSheaf/math:Holonomy、math:Relation、math:Multivector/math:CliffordAlgebra/math:MetricSignature、math:RootSystem/math:Lattice/math:WeylGroup）、logic: 损失账本与属性特征载体（logic:preservationKind、logic:expressivenessBoundary、logic:PropertyCharacteristicAssertion、严格序/对称性标记），以及核心的候选项/观测/立场/证据/出处主干——自身“不”奠基任何东西，也不手工编写任何形状（由流水线派生）。已编译的 RDF 1.2 偏好“实例”数据位于消费方 lillith_decodes；本切片只是词汇表。"
