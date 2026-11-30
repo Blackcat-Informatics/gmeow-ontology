@@ -3859,3 +3859,243 @@ msgstr "翻译缺口"
 msgctxt "https://blackcatinformatics.ca/lang/paraphraseOf|rdfs:label"
 msgid "paraphrase of"
 msgstr "释义对象"
+
+msgctxt "https://blackcatinformatics.ca/lang/paraphraseSamenessKind|rdfs:label"
+msgid "paraphrase sameness kind"
+msgstr "释义同一性类型"
+
+msgctxt "https://blackcatinformatics.ca/lang/paraphrasePreservation|rdfs:label"
+msgid "paraphrase preservation"
+msgstr "释义保持性"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnderspecifiedRendering|rdfs:label"
+msgid "Underspecified Rendering"
+msgstr "欠规范的渲染"
+
+msgctxt "https://blackcatinformatics.ca/lang/RenderingAsIdentity|rdfs:label"
+msgid "Rendering As Identity"
+msgstr "渲染即同一"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnderspecifiedTranslationUnit|rdfs:label"
+msgid "Underspecified Translation Unit"
+msgstr "欠规范的翻译单元"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnmarkedSurfaceTranslation|rdfs:label"
+msgid "Unmarked Surface Translation"
+msgstr "未标记的表层翻译"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnattributedTranslation|rdfs:label"
+msgid "Unattributed Translation"
+msgstr "未归属的翻译"
+
+msgctxt "https://blackcatinformatics.ca/lang/AssertedRollup|rdfs:label"
+msgid "Asserted Rollup"
+msgstr "断言式汇总"
+
+msgctxt "https://blackcatinformatics.ca/lang/FabricatedEquivalence|rdfs:label"
+msgid "Fabricated Equivalence"
+msgstr "捏造的等价"
+
+msgctxt "https://blackcatinformatics.ca/lang/UndeclaredParaphraseKind|rdfs:label"
+msgid "Undeclared Paraphrase Kind"
+msgstr "未声明的释义类型"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnanchoredTransliteration|rdfs:label"
+msgid "Unanchored Transliteration"
+msgstr "未锚定的转写"
+
+msgctxt "https://blackcatinformatics.ca/lang/SurfaceLeakInContentKey|rdfs:label"
+msgid "Surface Leak In Content Key"
+msgstr "内容键中的表层泄漏"
+
+msgctxt "https://blackcatinformatics.ca/lang/InlineBlobPayload|rdfs:label"
+msgid "Inline Blob Payload"
+msgstr "内联二进制大对象载荷"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnattributedEngineClaim|rdfs:label"
+msgid "Unattributed Engine Claim"
+msgstr "未归属的引擎断言"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnattributedAnalysisProfile|rdfs:label"
+msgid "Unattributed Analysis Profile"
+msgstr "未归属的分析配置"
+
+msgctxt "https://blackcatinformatics.ca/lang/SilentPromotion|rdfs:label"
+msgid "Silent Promotion"
+msgstr "静默提升"
+
+msgctxt "https://blackcatinformatics.ca/lang/SilentIngestDrop|rdfs:label"
+msgid "Silent Ingest Drop"
+msgstr "静默的摄取丢弃"
+
+msgctxt "https://blackcatinformatics.ca/lang/promotedReading|rdfs:label"
+msgid "promoted reading"
+msgstr "被提升的解读"
+
+msgctxt "https://blackcatinformatics.ca/lang/ProjectionEmission|rdfs:label"
+msgid "Projection Emission"
+msgstr "投影发射"
+
+msgctxt "https://blackcatinformatics.ca/lang/projectionTargetName|rdfs:label"
+msgid "projection target name"
+msgstr "投影目标名称"
+
+msgctxt "https://blackcatinformatics.ca/lang/projectsSource|rdfs:label"
+msgid "projects source"
+msgstr "投影来源"
+
+msgctxt "https://blackcatinformatics.ca/lang/unsupportedConstruct|rdfs:label"
+msgid "unsupported construct"
+msgstr "不支持的构造"
+
+msgctxt "https://blackcatinformatics.ca/lang/emittedReadingCount|rdfs:label"
+msgid "emitted reading count"
+msgstr "已发射解读数"
+
+msgctxt "https://blackcatinformatics.ca/lang/roundTripHolds|rdfs:label"
+msgid "round trip holds"
+msgstr "往返成立"
+
+msgctxt "https://blackcatinformatics.ca/lang/MissingPreservationKind|rdfs:label"
+msgid "Missing Preservation Kind"
+msgstr "缺失的保持类型"
+
+msgctxt "https://blackcatinformatics.ca/lang/UndeclaredUnsupportedConstruct|rdfs:label"
+msgid "Undeclared Unsupported Construct"
+msgstr "未声明的不支持构造"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnrecordedEpistemicLoss|rdfs:label"
+msgid "Unrecorded Epistemic Loss"
+msgstr "未记录的认知损失"
+
+msgctxt "https://blackcatinformatics.ca/lang/ProjectionSilentDisambiguation|rdfs:label"
+msgid "Projection Silent Disambiguation"
+msgstr "投影的静默消歧"
+
+msgctxt "https://blackcatinformatics.ca/lang/ExactPreservationViolated|rdfs:label"
+msgid "Exact Preservation Violated"
+msgstr "精确保持被违反"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnNonCanonicalCodepoint|rdfs:label"
+msgid "GMN Non-Canonical Codepoint"
+msgstr "GMN 非规范码点"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnConfusableGlyph|rdfs:label"
+msgid "GMN Confusable Glyph"
+msgstr "GMN 易混淆字形"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnGlyphCollision|rdfs:label"
+msgid "GMN Glyph Collision"
+msgstr "GMN 字形冲突"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnMissingEnvelopeField|rdfs:label"
+msgid "GMN Missing Envelope Field"
+msgstr "GMN 缺失信封字段"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnDictionaryAliasCollision|rdfs:label"
+msgid "GMN Dictionary Alias Collision"
+msgstr "GMN 字典别名冲突"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnRingLatticeMalformed|rdfs:label"
+msgid "GMN Ring Lattice Malformed"
+msgstr "GMN 环格结构畸形"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnVersionOverclaim|rdfs:label"
+msgid "GMN Version Overclaim"
+msgstr "GMN 版本超额声明"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnCompactionWithoutProvenance|rdfs:label"
+msgid "GMN Compaction Without Provenance"
+msgstr "GMN 无出处压缩"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnCompactionOverclaim|rdfs:label"
+msgid "GMN Compaction Overclaim"
+msgstr "GMN 压缩超额声明"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnUncoveredTerm|rdfs:label"
+msgid "GMN Uncovered Term"
+msgstr "GMN 未覆盖术语"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnGraphOutOfDomain|rdfs:label"
+msgid "GMN Graph Out Of Domain"
+msgstr "GMN 图超出定义域"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnNonCanonicalOrder|rdfs:label"
+msgid "GMN Non-Canonical Order"
+msgstr "GMN 非规范顺序"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnMalformedNumber|rdfs:label"
+msgid "GMN Malformed Number"
+msgstr "GMN 畸形数字"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnUndeclaredDialectVersion|rdfs:label"
+msgid "GMN Undeclared Dialect Version"
+msgstr "GMN 未声明方言版本"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnCodebookDigestMismatch|rdfs:label"
+msgid "GMN Codebook Digest Mismatch"
+msgstr "GMN 码本摘要不匹配"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnNonDecodableGrammar|rdfs:label"
+msgid "GMN Non-Decodable Grammar"
+msgstr "GMN 不可解码语法"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnUnbridgedGlyphDrop|rdfs:label"
+msgid "GMN Unbridged Glyph Drop"
+msgstr "GMN 未桥接字形丢弃"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnImportedPlane|rdfs:label"
+msgid "GMN Imported Plane"
+msgstr "GMN 导入平面"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnUndispositionedTerm|rdfs:label"
+msgid "GMN Undispositioned Term"
+msgstr "GMN 未处置术语"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnUnattributedPlane|rdfs:label"
+msgid "GMN Unattributed Plane"
+msgstr "GMN 未归属平面"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnUncostedScriptGlyph|rdfs:label"
+msgid "GMN Uncosted Script Glyph"
+msgstr "GMN 未计成本文字字形"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnUnringedExportCrossing|rdfs:label"
+msgid "GMN Unringed Export Crossing"
+msgstr "GMN 无环的导出跨越"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnRingLeak|rdfs:label"
+msgid "GMN Ring Leak"
+msgstr "GMN 环泄漏"
+
+msgctxt "https://blackcatinformatics.ca/lang/Ungrammaticality|rdfs:label"
+msgid "Ungrammaticality"
+msgstr "不合语法性"
+
+msgctxt "https://blackcatinformatics.ca/lang/valThirdPerson|rdfs:label"
+msgid "3"
+msgstr "3"
+
+msgctxt "https://blackcatinformatics.ca/lang/formInSignSystemClosure|rdfs:label"
+msgid "form sign-system closure"
+msgstr "形式符号系统闭包"
+
+msgctxt "https://blackcatinformatics.ca/lang/wordFormLexemeClosure|rdfs:label"
+msgid "word-form lexeme closure"
+msgstr "词形词位闭包"
+
+msgctxt "https://blackcatinformatics.ca/lang/grammarSignSystemClosure|rdfs:label"
+msgid "grammar sign-system closure"
+msgstr "语法符号系统闭包"
+
+msgctxt "https://blackcatinformatics.ca/lang/grammarRuleOwnerClosure|rdfs:label"
+msgid "grammar-rule owner closure"
+msgstr "语法规则属主闭包"
+
+msgctxt "https://blackcatinformatics.ca/lang/surfaceAnalysisLevelClosure|rdfs:label"
+msgid "surface analysis-level closure"
+msgstr "表层分析层级闭包"
+
+msgctxt "https://blackcatinformatics.ca/lang/morphFeatureKeyClosure|rdfs:label"
+msgid "morph-feature key closure"
+msgstr "形素特征键闭包"

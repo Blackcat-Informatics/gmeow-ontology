@@ -3859,3 +3859,243 @@ msgstr "lacune de traduction"
 msgctxt "https://blackcatinformatics.ca/lang/paraphraseOf|rdfs:label"
 msgid "paraphrase of"
 msgstr "paraphrase de"
+
+msgctxt "https://blackcatinformatics.ca/lang/paraphraseSamenessKind|rdfs:label"
+msgid "paraphrase sameness kind"
+msgstr "type d'identité de paraphrase"
+
+msgctxt "https://blackcatinformatics.ca/lang/paraphrasePreservation|rdfs:label"
+msgid "paraphrase preservation"
+msgstr "préservation de paraphrase"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnderspecifiedRendering|rdfs:label"
+msgid "Underspecified Rendering"
+msgstr "Rendu sous-spécifié"
+
+msgctxt "https://blackcatinformatics.ca/lang/RenderingAsIdentity|rdfs:label"
+msgid "Rendering As Identity"
+msgstr "Rendu comme identité"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnderspecifiedTranslationUnit|rdfs:label"
+msgid "Underspecified Translation Unit"
+msgstr "Unité de traduction sous-spécifiée"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnmarkedSurfaceTranslation|rdfs:label"
+msgid "Unmarked Surface Translation"
+msgstr "Traduction de surface non marquée"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnattributedTranslation|rdfs:label"
+msgid "Unattributed Translation"
+msgstr "Traduction sans attribution"
+
+msgctxt "https://blackcatinformatics.ca/lang/AssertedRollup|rdfs:label"
+msgid "Asserted Rollup"
+msgstr "Agrégation affirmée"
+
+msgctxt "https://blackcatinformatics.ca/lang/FabricatedEquivalence|rdfs:label"
+msgid "Fabricated Equivalence"
+msgstr "Équivalence fabriquée"
+
+msgctxt "https://blackcatinformatics.ca/lang/UndeclaredParaphraseKind|rdfs:label"
+msgid "Undeclared Paraphrase Kind"
+msgstr "Type de paraphrase non déclaré"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnanchoredTransliteration|rdfs:label"
+msgid "Unanchored Transliteration"
+msgstr "Translittération non ancrée"
+
+msgctxt "https://blackcatinformatics.ca/lang/SurfaceLeakInContentKey|rdfs:label"
+msgid "Surface Leak In Content Key"
+msgstr "Fuite de surface dans la clé de contenu"
+
+msgctxt "https://blackcatinformatics.ca/lang/InlineBlobPayload|rdfs:label"
+msgid "Inline Blob Payload"
+msgstr "Charge utile de blob en ligne"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnattributedEngineClaim|rdfs:label"
+msgid "Unattributed Engine Claim"
+msgstr "Assertion de moteur sans attribution"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnattributedAnalysisProfile|rdfs:label"
+msgid "Unattributed Analysis Profile"
+msgstr "Profil d'analyse sans attribution"
+
+msgctxt "https://blackcatinformatics.ca/lang/SilentPromotion|rdfs:label"
+msgid "Silent Promotion"
+msgstr "Promotion silencieuse"
+
+msgctxt "https://blackcatinformatics.ca/lang/SilentIngestDrop|rdfs:label"
+msgid "Silent Ingest Drop"
+msgstr "Abandon silencieux à l'ingestion"
+
+msgctxt "https://blackcatinformatics.ca/lang/promotedReading|rdfs:label"
+msgid "promoted reading"
+msgstr "lecture promue"
+
+msgctxt "https://blackcatinformatics.ca/lang/ProjectionEmission|rdfs:label"
+msgid "Projection Emission"
+msgstr "Émission de projection"
+
+msgctxt "https://blackcatinformatics.ca/lang/projectionTargetName|rdfs:label"
+msgid "projection target name"
+msgstr "nom de la cible de projection"
+
+msgctxt "https://blackcatinformatics.ca/lang/projectsSource|rdfs:label"
+msgid "projects source"
+msgstr "projette la source"
+
+msgctxt "https://blackcatinformatics.ca/lang/unsupportedConstruct|rdfs:label"
+msgid "unsupported construct"
+msgstr "construction non prise en charge"
+
+msgctxt "https://blackcatinformatics.ca/lang/emittedReadingCount|rdfs:label"
+msgid "emitted reading count"
+msgstr "nombre de lectures émises"
+
+msgctxt "https://blackcatinformatics.ca/lang/roundTripHolds|rdfs:label"
+msgid "round trip holds"
+msgstr "l'aller-retour tient"
+
+msgctxt "https://blackcatinformatics.ca/lang/MissingPreservationKind|rdfs:label"
+msgid "Missing Preservation Kind"
+msgstr "Type de préservation manquant"
+
+msgctxt "https://blackcatinformatics.ca/lang/UndeclaredUnsupportedConstruct|rdfs:label"
+msgid "Undeclared Unsupported Construct"
+msgstr "Construction non prise en charge non déclarée"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnrecordedEpistemicLoss|rdfs:label"
+msgid "Unrecorded Epistemic Loss"
+msgstr "Perte épistémique non enregistrée"
+
+msgctxt "https://blackcatinformatics.ca/lang/ProjectionSilentDisambiguation|rdfs:label"
+msgid "Projection Silent Disambiguation"
+msgstr "Désambiguïsation silencieuse de projection"
+
+msgctxt "https://blackcatinformatics.ca/lang/ExactPreservationViolated|rdfs:label"
+msgid "Exact Preservation Violated"
+msgstr "Préservation exacte violée"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnNonCanonicalCodepoint|rdfs:label"
+msgid "GMN Non-Canonical Codepoint"
+msgstr "Point de code non canonique GMN"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnConfusableGlyph|rdfs:label"
+msgid "GMN Confusable Glyph"
+msgstr "Glyphe confondable GMN"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnGlyphCollision|rdfs:label"
+msgid "GMN Glyph Collision"
+msgstr "Collision de glyphes GMN"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnMissingEnvelopeField|rdfs:label"
+msgid "GMN Missing Envelope Field"
+msgstr "Champ d'enveloppe manquant GMN"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnDictionaryAliasCollision|rdfs:label"
+msgid "GMN Dictionary Alias Collision"
+msgstr "Collision d'alias de dictionnaire GMN"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnRingLatticeMalformed|rdfs:label"
+msgid "GMN Ring Lattice Malformed"
+msgstr "Treillis d'anneaux malformé GMN"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnVersionOverclaim|rdfs:label"
+msgid "GMN Version Overclaim"
+msgstr "Surdéclaration de version GMN"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnCompactionWithoutProvenance|rdfs:label"
+msgid "GMN Compaction Without Provenance"
+msgstr "Compactage sans provenance GMN"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnCompactionOverclaim|rdfs:label"
+msgid "GMN Compaction Overclaim"
+msgstr "Surdéclaration de compactage GMN"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnUncoveredTerm|rdfs:label"
+msgid "GMN Uncovered Term"
+msgstr "Terme non couvert GMN"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnGraphOutOfDomain|rdfs:label"
+msgid "GMN Graph Out Of Domain"
+msgstr "Graphe hors domaine GMN"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnNonCanonicalOrder|rdfs:label"
+msgid "GMN Non-Canonical Order"
+msgstr "Ordre non canonique GMN"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnMalformedNumber|rdfs:label"
+msgid "GMN Malformed Number"
+msgstr "Nombre malformé GMN"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnUndeclaredDialectVersion|rdfs:label"
+msgid "GMN Undeclared Dialect Version"
+msgstr "Version de dialecte non déclarée GMN"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnCodebookDigestMismatch|rdfs:label"
+msgid "GMN Codebook Digest Mismatch"
+msgstr "Discordance de condensat de livre de codes GMN"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnNonDecodableGrammar|rdfs:label"
+msgid "GMN Non-Decodable Grammar"
+msgstr "Grammaire non décodable GMN"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnUnbridgedGlyphDrop|rdfs:label"
+msgid "GMN Unbridged Glyph Drop"
+msgstr "Abandon de glyphe non relié GMN"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnImportedPlane|rdfs:label"
+msgid "GMN Imported Plane"
+msgstr "Plan importé GMN"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnUndispositionedTerm|rdfs:label"
+msgid "GMN Undispositioned Term"
+msgstr "Terme sans disposition GMN"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnUnattributedPlane|rdfs:label"
+msgid "GMN Unattributed Plane"
+msgstr "Plan sans attribution GMN"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnUncostedScriptGlyph|rdfs:label"
+msgid "GMN Uncosted Script Glyph"
+msgstr "Glyphe d'écriture sans coût GMN"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnUnringedExportCrossing|rdfs:label"
+msgid "GMN Unringed Export Crossing"
+msgstr "Franchissement d'export sans anneau GMN"
+
+msgctxt "https://blackcatinformatics.ca/lang/GmnRingLeak|rdfs:label"
+msgid "GMN Ring Leak"
+msgstr "Fuite d'anneau GMN"
+
+msgctxt "https://blackcatinformatics.ca/lang/Ungrammaticality|rdfs:label"
+msgid "Ungrammaticality"
+msgstr "Agrammaticalité"
+
+msgctxt "https://blackcatinformatics.ca/lang/valThirdPerson|rdfs:label"
+msgid "3"
+msgstr "3"
+
+msgctxt "https://blackcatinformatics.ca/lang/formInSignSystemClosure|rdfs:label"
+msgid "form sign-system closure"
+msgstr "clôture de forme par système de signes"
+
+msgctxt "https://blackcatinformatics.ca/lang/wordFormLexemeClosure|rdfs:label"
+msgid "word-form lexeme closure"
+msgstr "clôture de forme de mot par lexème"
+
+msgctxt "https://blackcatinformatics.ca/lang/grammarSignSystemClosure|rdfs:label"
+msgid "grammar sign-system closure"
+msgstr "clôture de grammaire par système de signes"
+
+msgctxt "https://blackcatinformatics.ca/lang/grammarRuleOwnerClosure|rdfs:label"
+msgid "grammar-rule owner closure"
+msgstr "clôture de propriétaire de règle de grammaire"
+
+msgctxt "https://blackcatinformatics.ca/lang/surfaceAnalysisLevelClosure|rdfs:label"
+msgid "surface analysis-level closure"
+msgstr "clôture de surface par niveau d'analyse"
+
+msgctxt "https://blackcatinformatics.ca/lang/morphFeatureKeyClosure|rdfs:label"
+msgid "morph-feature key closure"
+msgstr "clôture de clé de trait morphologique"
