@@ -1205,3 +1205,19 @@ msgstr "质量读取器实现所选方案的词法及重建检查。仅作声明
 msgctxt "https://blackcatinformatics.ca/gmeow/qualityRecordFingerprintV1|http://www.w3.org/2004/02/skos/core#example"
 msgid "\"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\"^^gmeow:qualityRecordFingerprintV1 retains the quality-record scheme identity."
 msgstr "\"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\"^^gmeow:qualityRecordFingerprintV1 保留质量记录方案身份。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "slice-quality-rubric"
+msgstr "切片质量评分标准"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Slice-Quality Rubric Module"
+msgstr "GMEOW 切片质量评分标准模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The slice-quality rubric slice of the GMEOW ontology (core tier): the ontology-resident, data-driven rubric the gmeow-dev slice-quality advisor binds to — quality axes, the lattice tier ladder, per-tier thresholds, advice text, read-scope coeffects, and dated exemptions as individuals. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier. This slice is its own self-application capstone: it must score Maximal on the rubric it defines."
+msgstr "GMEOW 本体的 slice-quality-rubric 切片（核心层）：驻留于本体中、由数据驱动的切片质量评分标准，gmeow-dev 切片质量顾问即以之为依据——质量维度、格级阶梯、各级阈值、建议文本、读取范围的共效应，以及以个体表示的带日期豁免。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。本切片是其自身应用的基石：它必须在自己定义的标准上获得最高（Maximal）评分。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Slice-Quality Rubric Module — classes, properties, and individuals of the GMEOW super-vocabulary that make per-slice quality a queryable, reasoned, data-driven rubric."
+msgstr "GMEOW 切片质量评分标准模块——GMEOW 超级词汇表中的类、属性与个体，使每个切片的质量成为可查询、可推理、由数据驱动的评分标准。"

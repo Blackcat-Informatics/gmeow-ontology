@@ -3599,3 +3599,19 @@ msgstr "选择实际 ocrSourceImageDigest 关系，通过正向关系绑定其�
 msgctxt "https://blackcatinformatics.ca/gmeow/OcrSourceImageDigestValueConstraint|https://blackcatinformatics.ca/logic/message"
 msgid "Every supplied ocrSourceImageDigest has the exact algorithm datatype and bare lowercase hexadecimal width: blake3_256Digest or sha256Digest with 64 digits, or md5Digest with 32 digits."
 msgstr "每个来源提供的 ocrSourceImageDigest 均须采用确切的算法数据类型及规定长度的无前缀小写十六进制形式：blake3_256Digest 或 sha256Digest 含 64 个数字，md5Digest 含 32 个数字。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/ai|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ai"
+msgstr "人工智能"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/ai|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW AI Claim Module"
+msgstr "GMEOW 人工智能主张模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/ai|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The ai slice of the GMEOW ontology (core tier): GMEOW AI Claim Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的 ai 切片（核心层）：GMEOW 人工智能主张模块。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/ai|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The AI claim layer (GraphRAG provenance design), built the constitutional way: GMEOW already IS a claim model. The unified observation stance (CONSTITUTION P9) makes gmeow:Observation the universal claim construct — an LLM output is a StandpointClaim whose vantage is the model agent, its epistemics (confidence, accordingTo, the clocks) ride RDF 1.2 statement annotations, its verdicts ride the standpoint modalities (including gmeow:bullshit) and the deception slice's veridicality, and its evaluation is the norms slice's judge-as-vantage Assessment. This module therefore mints what is genuinely absent from the claim layer (the retrieval segment (Chunk) and its evidence seam, the prompt artifact, the model-invocation activity, the model card, the surfaced Contradiction, and the memory role) PLUS the generic vector/embedding/retrieval primitives (Embedding, VectorIndex, DistanceMetric, RetrievalEvent) every embedding consumer needs — core-tier infrastructure, never duplicated per extension. Everything else is doctrine over existing terms — see docs.md, the slice's real deliverable."
+msgstr "GMEOW 本体的 AI 主张层（GraphRAG 出处设计），按宪章方式构建：GMEOW 本身已是主张模型。统一观察立场（宪章原则 9）使 gmeow:Observation 成为通用主张结构：LLM 输出是一个 StandpointClaim，其视角为模型智能体；其认知属性（置信度、accordingTo、时钟）由 RDF 1.2 语句注释承载；其判定由立场模态（包括 gmeow:bullshit）和欺骗切片的真实性承载；其评估是 norms 切片中以评判者为视角的 Assessment。因此，本模块只新增主张层真正缺失的内容——检索片段（Chunk）及其证据接口、提示工件、模型调用活动、模型卡、被揭示的 Contradiction 以及记忆角色——并加上每个嵌入消费者都需要的通用向量、嵌入与检索原语（Embedding、VectorIndex、DistanceMetric、RetrievalEvent），它们属于核心层基础设施，绝不在各扩展中重复。其余内容均为基于现有术语的文档说明，参见 docs.md，它是本切片真正的交付物。"

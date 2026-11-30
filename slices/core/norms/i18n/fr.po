@@ -3888,3 +3888,11 @@ msgstr "ex:voiceRubric gmeow:usesScale ex:zeroToOne ."
 msgctxt "https://blackcatinformatics.ca/gmeow/violates|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:leakEvent gmeow:violates ex:n1 ."
 msgstr "ex:leakEvent gmeow:violates ex:n1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/norms|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "norms"
+msgstr "normes"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/norms|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The norms slice of the GMEOW ontology (core tier): GMEOW Norms Module. Core by breadth of expected use — policy, authority, condition, rubric and criterion are load-bearing for approval, guidance, decision support, compliance and assessment across every prescription/enactment domain, so downstream core slices may take real rdfs:range and rdfs:subClassOf edges into these terms. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "La tranche « norms » de l’ontologie GMEOW (niveau cœur) : Module GMEOW Normes. Elle est au cœur par son large usage attendu : la politique, l’autorité, la condition, la grille et le critère sont déterminants pour l’approbation, les orientations, l’aide à la décision, la conformité et l’évaluation dans tous les domaines de prescription et de promulgation, de sorte que les tranches centrales en aval puissent prendre de véritables arêtes rdfs:range et rdfs:subClassOf vers ces termes. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."

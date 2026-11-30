@@ -576,3 +576,11 @@ msgstr "ex:aliceWeldingProf gmeow:skillProficiencyOf ex:welding ."
 msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyScale|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:aliceWeldingProf gmeow:skillProficiencyScale gmeow:scaleDreyfus ."
 msgstr "ex:aliceWeldingProf gmeow:skillProficiencyScale gmeow:scaleDreyfus ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/expertise|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "expertise"
+msgstr "expertise"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/expertise|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The expertise slice of the GMEOW ontology (core tier): GMEOW Expertise Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "La tranche « expertise » de l’ontologie GMEOW (niveau cœur) : Module GMEOW Expertise. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."

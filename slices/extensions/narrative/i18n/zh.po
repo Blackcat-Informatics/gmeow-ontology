@@ -2384,3 +2384,19 @@ msgstr "避免将缺失的历史字段转换为有证据支持的空源列，也
 msgctxt "https://blackcatinformatics.ca/gmeow/DivisionNarrativeReportedContentConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "For each typed reading, require one actual edge through either roster property. Keep the other role absent when unavailable; retain known current output without reconstructing unavailable earlier text or field history."
 msgstr "对每个已声明类型的解读，要求至少存在一个通过任一列表属性建立的实际关联。另一角色不可获取时保持缺失；保留已知当前输出，不重建不可获取的早期文本或字段历史。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/narrative|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "narrative"
+msgstr "叙事"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/narrative|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Narrative Module"
+msgstr "GMEOW 叙事模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/narrative|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The narrative slice of the GMEOW ontology (extension tier): GMEOW Narrative Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的 narrative 切片（扩展层）：GMEOW 叙事模块。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/narrative|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Narrative Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "GMEOW 叙事模块——GMEOW 超级词汇表中的类、属性与个体。"

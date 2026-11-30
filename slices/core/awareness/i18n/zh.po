@@ -484,3 +484,11 @@ msgstr "ex:lillithSleep gmeow:awarenessSubject ex:lillith ."
 msgctxt "https://blackcatinformatics.ca/gmeow/levelRank|http://www.w3.org/2004/02/skos/core#example"
 msgid "gmeow:levelAlert gmeow:levelRank 4 ."
 msgstr "gmeow:levelAlert gmeow:levelRank 4 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/awareness|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "awareness"
+msgstr "觉知"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/awareness|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The awareness slice of the GMEOW ontology (core tier): GMEOW Awareness Module — the state-of-the-experiencer axis of mind, orthogonal to WHAT is entertained (content) and to the ATTITUDE taken toward it. It is the Principle-5 human↔machine bridge: a single open value vocabulary (gmeow:AwarenessMode) holds the human modes (waking, drowsy, asleep, dreaming, REM, lucid-dreaming, mind-wandering, focused, flow, meditative, sedated, comatose) BESIDE the machine modes (online-inference, offline-replay, training, sampling, dormant) as SIBLINGS, where AI online-inference / offline-replay / training / sampling are the machine analogues of waking / dreaming / focused / drowsy bridged by analogy, NOT by equivalence. A graded arousal ladder (gmeow:AwarenessLevel, high→low) and a continuous gmeow:awarenessScalar sit beside the named modes, and gmeow:AwarenessTenure reifies an agent-in-a-mode over a temporal interval. The dreaming act (mentation gmeow:processDreaming) and the lucidity seam (metacognition gmeow:MetacognitiveState online during dreaming) are consumed BY REFERENCE — no asserted triples into those namespaces. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的 awareness 切片（核心层）：GMEOW 觉知模块——体验者的状态维度，与所想内容（内容）及对其所持态度正交。它是宪章原则 5 中的人机桥梁：统一的开放值词汇（gmeow:AwarenessMode）将人类模式（清醒、昏沉、睡眠、做梦、REM、清醒梦、走神、专注、心流、冥想、镇静、昏迷）与机器模式（在线推理、离线回放、训练、采样、休眠）并列为同级；其中 AI 的在线推理、离线回放、训练、采样分别类比于清醒、做梦、专注和昏沉，是通过类比而非等价相连。分级觉醒阶梯（gmeow:AwarenessLevel，由高到低）和连续的 gmeow:awarenessScalar 与命名模式并列，gmeow:AwarenessTenure 将某智能体在某模式中的时段具体化为时间区间。做梦行为（mentation 切片的 gmeow:processDreaming）和清醒点（metacognition 切片的 gmeow:MetacognitiveState，在做梦期间在线）均通过引用消费，不向这些命名空间断言三元组。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"

@@ -492,3 +492,19 @@ msgstr "避免根据相同标签或固定数值偏移推断时区、编造缺失
 msgctxt "https://blackcatinformatics.ca/gmeow/positionTimeZone|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Link the actual ReferencePosition to the actual TimeZone and retain exactly one supplied timeZoneIanaId as xsd:string or xsd:token under the existing Calendar constraints. Preserve the literal; registry lookup, daylight-saving expansion and civil-time conversion require their own actual inputs and computation."
 msgstr "将实际 ReferencePosition 关联到实际 TimeZone，并按现有 Calendar 约束恰好保留一个来源提供的 timeZoneIanaId，类型为 xsd:string 或 xsd:token。保留原始字面量；注册表查询、夏令时规则展开和民用时间转换需要各自的实际输入及计算。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/calendar|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "calendar"
+msgstr "日历"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/calendar|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Calendar and Scheduling Module"
+msgstr "GMEOW 日历与日程模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/calendar|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The calendar slice of the GMEOW ontology (core tier): GMEOW Calendar and Scheduling Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的 calendar 切片（核心层）：GMEOW 日历与日程模块。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/calendar|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Calendar and Scheduling Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "GMEOW 日历与日程模块——GMEOW 超级词汇表中的类、属性与个体。"

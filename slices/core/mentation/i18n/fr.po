@@ -364,3 +364,11 @@ msgstr "ex:morningPerception gmeow:realizesMentalMoment ex:perceivedMorningLight
 msgctxt "https://blackcatinformatics.ca/gmeow/updatesMentalTenure|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:revisionEpisode gmeow:updatesMentalTenure ex:beliefTenureQEDholds ."
 msgstr "ex:revisionEpisode gmeow:updatesMentalTenure ex:beliefTenureQEDholds ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/mentation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mentation"
+msgstr "mentation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/mentation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The mentation slice of the GMEOW ontology (core tier): GMEOW Mentation Module — the occurrent/experiential half of mind (gmeow:MentalProcess / gmeow:Experience as perdurants under gmeow:Event), the kernel-level sibling of the endurant gmeow:MentalMoment umbrella. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "La tranche « mentation » de l’ontologie GMEOW (niveau cœur) : Module GMEOW Mentation — la moitié occurrente et expérientielle de l’esprit (gmeow:MentalProcess et gmeow:Experience comme perdurants sous gmeow:Event), frère au niveau noyau de l’ombrelle endurante gmeow:MentalMoment. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."

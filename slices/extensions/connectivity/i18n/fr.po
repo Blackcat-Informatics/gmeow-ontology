@@ -152,3 +152,19 @@ msgstr "Portée : cet enregistrement porte UNE seule obligation d'intégrité au
 msgctxt "https://blackcatinformatics.ca/gmeow/routeStartFunctionality|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Scope: this record carries ONE integrity obligation about gmeow:routeStart and nothing else. It is not a definition of gmeow:routeStart (that lives on the term itself), not a shape, and not a second place to state the term's meaning — retire the record rather than broaden it."
 msgstr "Portée : cet enregistrement porte UNE seule obligation d'intégrité au sujet de gmeow:routeStart, et rien d'autre. Ce n'est pas une définition de gmeow:routeStart (celle-ci figure sur le terme lui-même), ni une forme, ni un second endroit où énoncer le sens du terme — retirez l'enregistrement plutôt que de l'élargir."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/connectivity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "connectivity"
+msgstr "connectivité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/connectivity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Connectivity Module"
+msgstr "Module GMEOW Connectivité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/connectivity|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The connectivity slice of the GMEOW ontology (extension tier): GMEOW Connectivity Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "La tranche « connectivity » de l’ontologie GMEOW (niveau extension) : Module GMEOW Connectivité. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/connectivity|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Connectivity Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "Module GMEOW Connectivité — classes, propriétés et individus du super-vocabulaire GMEOW."

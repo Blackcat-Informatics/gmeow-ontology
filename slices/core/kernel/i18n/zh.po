@@ -404,3 +404,19 @@ msgstr "将其理解为 slotBearer 至多一个值的义务；槽位所属类别
 msgctxt "https://blackcatinformatics.ca/gmeow/slotBearerFunctionality|http://www.w3.org/2004/02/skos/core#example"
 msgid "gmeow:slotBearerFunctionality logic:characterizes gmeow:slotBearer ."
 msgstr "gmeow:slotBearerFunctionality logic:characterizes gmeow:slotBearer ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/kernel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "kernel"
+msgstr "内核"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/kernel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Core Module"
+msgstr "GMEOW 核心模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/kernel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The kernel slice of the GMEOW ontology (core tier): GMEOW Core Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的 kernel 切片（核心层）：GMEOW 核心模块。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/kernel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Core Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "GMEOW 核心模块——GMEOW 超级词汇表中的类、属性与个体。"

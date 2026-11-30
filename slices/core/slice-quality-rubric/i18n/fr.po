@@ -2363,3 +2363,19 @@ msgstr "Le lecteur de qualité implémente les vérifications lexicales et de re
 msgctxt "https://blackcatinformatics.ca/gmeow/qualityRecordFingerprintV1|http://www.w3.org/2004/02/skos/core#example"
 msgid "\"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\"^^gmeow:qualityRecordFingerprintV1 retains the quality-record scheme identity."
 msgstr "\"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\"^^gmeow:qualityRecordFingerprintV1 conserve l’identité du schéma d’enregistrement de qualité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "slice-quality-rubric"
+msgstr "grille de qualité des tranches"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Slice-Quality Rubric Module"
+msgstr "Module GMEOW Grille de qualité des tranches"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The slice-quality rubric slice of the GMEOW ontology (core tier): the ontology-resident, data-driven rubric the gmeow-dev slice-quality advisor binds to — quality axes, the lattice tier ladder, per-tier thresholds, advice text, read-scope coeffects, and dated exemptions as individuals. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier. This slice is its own self-application capstone: it must score Maximal on the rubric it defines."
+msgstr "La tranche « slice-quality-rubric » de l’ontologie GMEOW (niveau cœur) : la grille de qualité des tranches, résidente dans l’ontologie et pilotée par les données, à laquelle se lie le conseiller gmeow-dev de qualité des tranches — axes de qualité, échelle de niveaux du treillis, seuils par niveau, textes de conseil, portées de coeffets de lecture et exemptions datées, sous forme d’individus. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche. Cette tranche est sa propre pierre d’angle : elle doit obtenir la note Maximal sur la grille qu’elle définit."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Slice-Quality Rubric Module — classes, properties, and individuals of the GMEOW super-vocabulary that make per-slice quality a queryable, reasoned, data-driven rubric."
+msgstr "Module GMEOW Grille de qualité des tranches — classes, propriétés et individus du super-vocabulaire GMEOW qui font de la qualité de chaque tranche une grille interrogeable, raisonnée et pilotée par les données."

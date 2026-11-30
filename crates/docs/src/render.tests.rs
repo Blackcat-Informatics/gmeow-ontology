@@ -591,12 +591,15 @@ fn align_tag_handles_trailing_separators() {
 /// A minimal two-term model with one French translation, used to assert the
 /// language-parametrized renderer picks the translation and falls back to
 /// English elsewhere.
+const FOO_LABEL_EN: &str = "Foo";
+const FOO_DEFINITION_EN: &str = "A foo.";
+
 fn tiny_model() -> DocsModel {
     let foo = DocTerm {
         iri: format!("{GMEOW_NS}Foo"),
         curie: "gmeow:Foo".to_string(),
-        label: Some("Foo".to_string()),
-        definition: Some("A foo.".to_string()),
+        label: Some(FOO_LABEL_EN.to_string()),
+        definition: Some(FOO_DEFINITION_EN.to_string()),
         category: DocTermCategory::Class,
         owner_slice: format!("{GMEOW_NS}slices/demo"),
         parents: Vec::new(),
@@ -637,6 +640,7 @@ fn tiny_model() -> DocsModel {
                 (
                     format!("{GMEOW_NS}Foo"),
                     RDFS_LABEL.to_string(),
+                    FOO_LABEL_EN.to_string(),
                     "fr".to_string(),
                 ),
                 "Fou".to_string(),
@@ -645,6 +649,7 @@ fn tiny_model() -> DocsModel {
                 (
                     format!("{GMEOW_NS}Foo"),
                     SKOS_DEFINITION.to_string(),
+                    FOO_DEFINITION_EN.to_string(),
                     "fr".to_string(),
                 ),
                 "Un fou.".to_string(),

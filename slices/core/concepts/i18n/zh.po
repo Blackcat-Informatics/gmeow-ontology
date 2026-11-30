@@ -244,3 +244,11 @@ msgstr "ex:animal gmeow:subsumes ex:mammal ."
 msgctxt "https://blackcatinformatics.ca/gmeow/typicality|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:whaleCategorization gmeow:typicality \"0.95\"^^xsd:decimal ."
 msgstr "ex:whaleCategorization gmeow:typicality \"0.95\"^^xsd:decimal ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/concepts|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "concepts"
+msgstr "概念集"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/concepts|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The concepts slice of the GMEOW ontology (core tier): GMEOW Concepts Module — categories, schemas, and abstractions held by agents; vantage-indexed categorization; graded membership; concept structure; conceptual change."
+msgstr "GMEOW 本体的 concepts 切片（核心层）：GMEOW 概念模块——智能体所持有的类别、图式与抽象；按视角索引的分类；分级隶属；概念结构；概念变化。"

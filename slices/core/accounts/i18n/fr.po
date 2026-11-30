@@ -636,3 +636,11 @@ msgstr "ex:yahoo360 gmeow:serviceShutdownDate \"2009-07-13T00:00:00\"^^xsd:dateT
 msgctxt "https://blackcatinformatics.ca/gmeow/serviceStatus|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:fosstodon gmeow:serviceStatus gmeow:serviceStatusLive ."
 msgstr "ex:fosstodon gmeow:serviceStatus gmeow:serviceStatusLive ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/accounts|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "accounts"
+msgstr "comptes"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/accounts|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The accounts slice of the GMEOW ontology (core tier): GMEOW Accounts Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "La tranche « comptes » de l’ontologie GMEOW (niveau cœur) : Module GMEOW Comptes. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."

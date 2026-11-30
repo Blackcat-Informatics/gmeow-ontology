@@ -1520,3 +1520,19 @@ msgstr "不要用作删除操作。"
 msgctxt "https://blackcatinformatics.ca/gmeow/ForgetRequestRequestUnderRightKind|gmeow:howToUse"
 msgid "Validate the selected request graph through the derived constraint."
 msgstr "通过派生约束验证选定请求图。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/rights|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "rights"
+msgstr "权利"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/rights|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Rights & IP Module"
+msgstr "GMEOW 权利与知识产权模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/rights|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The rights slice of the GMEOW ontology (core tier): the cross-cutting, instance-level rights / IP / trademark / licensing facility — the machine-readable rights superset layer (ODRL, CC REL, dcterms, schema.org, RightsStatements.org, WIPO, SPDX, PREMIS). A licence IS a gmeow:Agreement (reusing gmeow:hasParty via gmeow:licensor / gmeow:licensee) and rights holders ARE agents (reusing gmeow:wasAttributedTo via gmeow:copyrightHolder / gmeow:trademarkHolder), never parallel party or holder models. Flat-first (gmeow:hasLicense / gmeow:hasCopyright) with reify-on-demand to the gmeow:RightsStatement relator bearing the ODRL-superset deontic trio (gmeow:Permission / gmeow:Prohibition / gmeow:Duty over open gmeow:RightsAction values), the constraint algebra, and conflict-resolution strategy. Licence families, action kinds, trademark and copyright statuses are OPEN value vocabularies with no primary right (Principle 9); licences and statuses are aligned to SPDX / RightsStatements.org IRIs by reference, never imported (Principle 5); expired / lapsed rights are suppressed, never deleted (Principle 10). Includes the privacy / consent / redaction facility, which reuses the deontic trio rather than minting a parallel consent relator. Distinct from the ontology-alignment license policy in config.py, which governs whether external AXIOMS may be copied into GMEOW. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的 rights 切片（核心层）：横向、实例级的权利、知识产权、商标与许可设施——机器可读的权利超集层（ODRL、CC REL、dcterms、schema.org、RightsStatements.org、WIPO、SPDX、PREMIS）。许可本身即 gmeow:Agreement（通过 gmeow:licensor 与 gmeow:licensee 复用 gmeow:hasParty），权利持有人即智能体（通过 gmeow:copyrightHolder 与 gmeow:trademarkHolder 复用 gmeow:wasAttributedTo），绝不另立平行的当事方或持有人模型。先采用扁平形式（gmeow:hasLicense、gmeow:hasCopyright），需要时可具体化为 gmeow:RightsStatement 关系体，携带 ODRL 超集的义务三元组（gmeow:Permission、gmeow:Prohibition、gmeow:Duty，作用于开放的 gmeow:RightsAction 值）、约束代数以及冲突解决策略。许可族、行为类型、商标与著作权状态都是开放词汇，没有主要权利（原则 9）；许可与状态以 SPDX 和 RightsStatements.org 的 IRI 通过引用对齐，而不导入（原则 5）；失效或过期的权利采用抑制而非删除（原则 10）。它包含隐私、同意与编辑设施，并复用义务三元组，而不另建平行的同意关系体。它不同于 config.py 中的本体对齐许可策略，后者决定外部公理能否复制进 GMEOW。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/rights|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Rights & IP Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "GMEOW 权利与知识产权模块——GMEOW 超级词汇表中的类、属性与个体。"

@@ -854,3 +854,11 @@ msgstr "不要用这些措辞替代已确立的动机，也不要用于选定某
 msgctxt "https://blackcatinformatics.ca/gmeow/purposeAsWritten|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Keep the original text and supplied language and direction; assert an established purpose or motivation separately when justified."
 msgstr "保留原始文本以及所提供的语言和书写方向；在有充分理由时，另行断言已确立的用途或动机。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/notes|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "notes"
+msgstr "笔记集"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/notes|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Notes & Annotation Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "GMEOW 笔记与注释模块——GMEOW 超级词汇表中的类、属性与个体。"

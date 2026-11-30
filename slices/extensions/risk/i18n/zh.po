@@ -348,3 +348,19 @@ msgstr "导入的数学所有者验证完整的样本空间、σ代数及测度�
 msgctxt "https://blackcatinformatics.ca/gmeow/RiskProbabilityEventContextConstraint|skos:example"
 msgid "ex:event a math:ProbabilityEvent ; math:eventInSpace ex:space ."
 msgstr "ex:event a math:ProbabilityEvent ; math:eventInSpace ex:space ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/risk|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "risk"
+msgstr "风险"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/risk|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Risk Module"
+msgstr "GMEOW 风险模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/risk|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The risk slice of the GMEOW ontology (extension tier): GMEOW Risk Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的 risk 切片（扩展层）：GMEOW 风险模块。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/risk|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Risk Module — hazards, type-level causation, cascades, and mitigations."
+msgstr "GMEOW 风险模块——危害、类型层面的因果关系、连锁反应与缓解措施。"

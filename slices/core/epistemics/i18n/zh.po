@@ -620,3 +620,19 @@ msgstr "为需要被评估的那一个断言行为给陈述提供它自己的具
 msgctxt "https://blackcatinformatics.ca/gmeow/putForwardByClaimFunctionality|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Asserts on the canonical carrier that gmeow:putForwardByClaim is functional: one statement reifier is linked to at most one gmeow:ClaimToken, so the assertion act behind a reified statement is never ambiguous. The bound presupposes a reifier that names one attributed occurrence of a statement; a reifier shared by several sources is not linked to a token at all. The inverse direction is deliberately not constrained: one assertion act may put forward several statements, so several reifiers may share one token, and an evaluation of that token judges the whole act and every statement linked to it, not one statement. This record is not a definition of that term and never a shape: the obligation is reasoned from the record, not restated elsewhere."
 msgstr "在规范载体上断言 gmeow:putForwardByClaim 是函数性的：一个陈述具体化者至多关联到一个 gmeow:ClaimToken，因此具体化陈述背后的断言行为绝不含糊。该上限以具体化者命名陈述的一次有归属的出现为前提；由多个来源共用的具体化者根本不关联到任何令牌。反方向有意不加约束：一次断言行为可以提出多条陈述，因此多个具体化者可以共用一个令牌，而对该令牌的评估所评判的是整个行为以及关联到它的每一条陈述，而不是单独一条陈述。该记录不是该术语的定义，也绝不是形状：该义务是由该记录推理得出的，而非在别处重述。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/epistemics|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "epistemics"
+msgstr "认识论"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/epistemics|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Epistemics Module"
+msgstr "GMEOW 认识论模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/epistemics|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The epistemics slice of the GMEOW ontology (core tier): GMEOW Epistemics Module — propositional epistemic relations (belief, doubt, suspension, pragmatic acceptance, non-factive knowledge-that, and locally-factive knowledge-in-a-world), plus the factored five-way justification split (available-evidence, basing, support-under-a-standard, adequacy, defeat) over DoxasticStates and StandpointClaims. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的 epistemics 切片（核心层）：GMEOW 认识论模块——命题性认识关系（信念、怀疑、悬置、实用性接受、非事实性的知道-that，以及局部事实性的世界中的知道），以及在 DoxasticState 与 StandpointClaim 上的五分式辩护拆分（可用证据、依据、依标准的支持、充分性、反驳）。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/epistemics|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Epistemics Module — propositional epistemic relations: an agent's attitudes toward propositions/claims (belief, doubt, suspension, pragmatic acceptance, non-factive knowledge-that, and locally-factive knowledge-in-a-world), with factored justification and non-factive knowledge-attribution."
+msgstr "GMEOW 认识论模块——命题性认识关系：智能体对命题或主张的态度（信念、怀疑、悬置、实用性接受、非事实性的知道-that，以及局部事实性的世界中的知道），附带拆分式辩护和非事实性的知识归属。"

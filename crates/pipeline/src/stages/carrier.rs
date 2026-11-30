@@ -4031,11 +4031,11 @@ fn merge_translations(root: &Path, quads: &mut Vec<RdfQuad>) -> Result<(), gmeow
         let RdfTerm::Iri(subject) = &quad.subject else {
             continue;
         };
-        if !matches!(&quad.object, RdfTerm::Literal(_)) {
+        let RdfTerm::Literal(english) = &quad.object else {
             continue;
-        }
+        };
         for lang in &langs {
-            if let Some(msgstr) = translations.lookup(subject, pred, lang) {
+            if let Some(msgstr) = translations.lookup(subject, pred, &english.lexical_form, lang) {
                 let tag = translations.internal_tag(lang);
                 additions.push(RdfQuad::new(
                     RdfTerm::iri(subject.clone()),

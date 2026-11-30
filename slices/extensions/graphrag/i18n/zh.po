@@ -188,3 +188,19 @@ msgstr "恰好关联一个 gmeow:Community；该属性是函数性的。"
 msgctxt "https://blackcatinformatics.ca/gmeow/summarizesCommunity|http://www.w3.org/2004/02/skos/core#example"
 msgid "gmeow:summary1 gmeow:summarizesCommunity gmeow:community1 ."
 msgstr "gmeow:summary1 gmeow:summarizesCommunity gmeow:community1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/graphrag|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "graphrag"
+msgstr "graphrag"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/graphrag|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW GraphRAG Module"
+msgstr "GMEOW GraphRAG 模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/graphrag|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The graphrag slice of the GMEOW ontology (extension tier): GMEOW GraphRAG Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的 graphrag 切片（扩展层）：GMEOW GraphRAG 模块。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/graphrag|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Pipeline observability for retrieval-augmented and GraphRAG systems (GraphRAG provenance design facets A/B/F): the corpus and derived entity-graph artifacts (extracted entities/relationships, communities, community summaries), plus the graphrag-specific corpus/index/retrieval wiring (gmeow:Corpus, gmeow:indexAlgorithm/gmeow:indexParameters/gmeow:indexesCorpus, gmeow:retrievedChunk/gmeow:retrievalScore/gmeow:forQuery) — every artifact content-addressed, every step an attributed activity, so the derived graph is AUDITABLE and revisable rather than a black box (GraphRAG, arXiv:2404.16130). The generic vector/embedding primitives (gmeow:Embedding, gmeow:VectorIndex, gmeow:DistanceMetric, gmeow:RetrievalEvent, and their properties) are CORE-tier infrastructure owned by the ai slice (any embedding consumer needs them, not only GraphRAG) and reused here via the EXISTING gmeow:sliceDependsOn ai edge. Claims extracted by the pipeline are the CORE ai slice's business (a StandpointClaim with model vantage); this extension carries the graphrag-specific machinery around them. Vector payloads stay outside the graph by reference (P12)."
+msgstr "GMEOW 本体的 graphrag 切片（扩展层）：面向检索增强与 GraphRAG 系统的流水线可观测性（GraphRAG 出处设计的 A、B、F 面）：语料与派生的实体图工件（抽取的实体与关系、社区、社区摘要），以及 graphrag 特有的语料、索引与检索连接（gmeow:Corpus、gmeow:indexAlgorithm、gmeow:indexParameters、gmeow:indexesCorpus、gmeow:retrievedChunk、gmeow:retrievalScore、gmeow:forQuery）——每个工件按内容寻址，每个步骤都是有归属的活动，使派生图可审计、可修订，而非黑箱（GraphRAG，arXiv:2404.16130）。通用的向量与嵌入原语（gmeow:Embedding、gmeow:VectorIndex、gmeow:DistanceMetric、gmeow:RetrievalEvent 及其属性）属于核心层基础设施，由 ai 切片拥有（任何嵌入消费者都需要它们，而不仅是 GraphRAG），并在此经由现有的 gmeow:sliceDependsOn 对 ai 的边复用。由流水线抽取的主张属于核心 ai 切片的职责（以模型为视角的 StandpointClaim）；本扩展只承载围绕它们的 graphrag 专有机制。向量载荷通过引用留在图之外（P12）。"

@@ -364,15 +364,18 @@ struct FixtureTranslation {
 }
 
 /// All translated ontology literals, indexed by `(term_iri, predicate_full_iri,
-/// bcp47_lang)`. Built from every slice's [`ArtifactRole::TranslationCatalog`]
+/// english_source, bcp47_lang)`. The English source is the catalog entry's
+/// `msgid`: a subject can carry more than one English value for one predicate
+/// (a slice IRI has a manifest label and a module label), and each value has its
+/// own translation. Built from every slice's [`ArtifactRole::TranslationCatalog`]
 /// artifact. Also carries the BCP-47 → internal-tag map (e.g. `fr` →
 /// `x-gmeow-french`) so consumers can compute the archive prefix `create_docs`
 /// expects.
 #[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
 #[serde(into = "TranslationsDto", from = "TranslationsDto")]
 pub struct Translations {
-    /// `(term_iri, predicate_full_iri, lang) -> translated_value` (with review state).
-    by_key: BTreeMap<(String, String, String), TranslatedValue>,
+    /// `(term_iri, predicate_full_iri, english, lang) -> translated_value` (with review state).
+    by_key: BTreeMap<(String, String, String, String), TranslatedValue>,
     /// Reviewed fixture translations by source cell IRI, with their exact source text.
     fixtures: BTreeMap<String, Vec<FixtureTranslation>>,
     /// Sorted set of BCP-47 language codes seen across all catalogs.
@@ -382,8 +385,8 @@ pub struct Translations {
 }
 
 /// JSON-friendly wire shape for [`Translations`]. The in-memory `by_key` index is
-/// keyed by a `(iri, predicate, lang)` tuple, which `serde_json` cannot encode as
-/// a map key — so it is flattened to a `Vec` of flat records. `languages` and
+/// keyed by a `(iri, predicate, english, lang)` tuple, which `serde_json` cannot
+/// encode as a map key — so it is flattened to a `Vec` of flat records. `languages` and
 /// `internal_tag` are carried **verbatim** (not re-derived from `by_key`): a
 /// language can appear in `internal_tag` with no translated entries, so
 /// re-deriving would break round-trip identity.
@@ -395,11 +398,12 @@ struct TranslationsDto {
     internal_tag: BTreeMap<String, String>,
 }
 
-/// One `(iri, predicate, lang) -> value` translation, flattened for serde.
+/// One `(iri, predicate, english, lang) -> value` translation, flattened for serde.
 #[derive(Serialize, Deserialize)]
 struct TranslationEntryDto {
     iri: String,
     predicate: String,
+    english: String,
     lang: String,
     value: String,
     fuzzy: bool,
@@ -411,13 +415,16 @@ impl From<Translations> for TranslationsDto {
             by_key: t
                 .by_key
                 .into_iter()
-                .map(|((iri, predicate, lang), tv)| TranslationEntryDto {
-                    iri,
-                    predicate,
-                    lang,
-                    value: tv.value,
-                    fuzzy: tv.fuzzy,
-                })
+                .map(
+                    |((iri, predicate, english, lang), tv)| TranslationEntryDto {
+                        iri,
+                        predicate,
+                        english,
+                        lang,
+                        value: tv.value,
+                        fuzzy: tv.fuzzy,
+                    },
+                )
                 .collect(),
             fixtures: t.fixtures,
             languages: t.languages,
@@ -434,7 +441,7 @@ impl From<TranslationsDto> for Translations {
                 .into_iter()
                 .map(|e| {
                     (
-                        (e.iri, e.predicate, e.lang),
+                        (e.iri, e.predicate, e.english, e.lang),
                         TranslatedValue {
                             value: e.value,
                             fuzzy: e.fuzzy,
@@ -481,7 +488,8 @@ impl Translations {
         use crate::i18n_compile::{at_source, expand_predicate, language_from_po, parse_po};
         use crate::model::conformance::RATIONALE;
 
-        let mut by_key: BTreeMap<(String, String, String), TranslatedValue> = BTreeMap::new();
+        let mut by_key: BTreeMap<(String, String, String, String), TranslatedValue> =
+            BTreeMap::new();
         let mut fixtures = BTreeMap::<String, Vec<FixtureTranslation>>::new();
         let mut langs: std::collections::BTreeSet<String> = std::collections::BTreeSet::new();
 
@@ -546,8 +554,25 @@ impl Translations {
                     }
                     continue;
                 }
+                let key = (
+                    term_iri.to_string(),
+                    predicate,
+                    entry.msgid.clone(),
+                    language.clone(),
+                );
+                if by_key.contains_key(&key) {
+                    return Err(at_source(
+                        gmeow_errors::Diag::of_kind(CatalogInconsistent {
+                            detail: format!(
+                                "duplicate {language} translation of {msgid:?} for <{term_iri}> in ontology {owner}",
+                                msgid = entry.msgid,
+                            ),
+                        }),
+                        &source.path,
+                    ));
+                }
                 by_key.insert(
-                    (term_iri.to_string(), predicate, language.clone()),
+                    key,
                     TranslatedValue {
                         value: entry.msgstr.clone(),
                         fuzzy: entry.fuzzy,
@@ -566,18 +591,18 @@ impl Translations {
         })
     }
 
-    /// Construct a `Translations` index directly from `(iri, predicate, lang) ->
-    /// value` triples and a set of languages. For tests / programmatic builders.
-    /// Every constructed value is treated as reviewed (non-fuzzy).
+    /// Construct a `Translations` index directly from `(iri, predicate, english,
+    /// lang) -> value` entries and a set of languages. For tests / programmatic
+    /// builders. Every constructed value is treated as reviewed (non-fuzzy).
     pub fn from_entries(
-        entries: impl IntoIterator<Item = ((String, String, String), String)>,
+        entries: impl IntoIterator<Item = ((String, String, String, String), String)>,
         languages: impl IntoIterator<Item = String>,
     ) -> Self {
-        let by_key: BTreeMap<(String, String, String), TranslatedValue> = entries
+        let by_key: BTreeMap<(String, String, String, String), TranslatedValue> = entries
             .into_iter()
-            .map(|((iri, predicate, lang), value)| {
+            .map(|((iri, predicate, english, lang), value)| {
                 (
-                    (iri, predicate, lang.to_ascii_lowercase()),
+                    (iri, predicate, english, lang.to_ascii_lowercase()),
                     TranslatedValue {
                         value,
                         fuzzy: false,
@@ -599,11 +624,13 @@ impl Translations {
         }
     }
 
-    /// The translated value for `(iri, predicate, lang)`, or `None` when absent
-    /// (the caller falls back to the English carrier value). The English carrier
-    /// key always returns `None` so the model's own value is used, and a stored
-    /// fuzzy (unreviewed) value also returns `None` — it is not yet live.
-    pub fn lookup(&self, iri: &str, predicate: &str, lang: &str) -> Option<&str> {
+    /// The translated value for `(iri, predicate, english, lang)`, or `None` when
+    /// absent (the caller falls back to the English carrier value). `english` is
+    /// the English value the caller is rendering: the translation is the one
+    /// whose catalog `msgid` equals it. The English carrier key always returns
+    /// `None` so the model's own value is used, and a stored fuzzy (unreviewed)
+    /// value also returns `None` — it is not yet live.
+    pub fn lookup(&self, iri: &str, predicate: &str, english: &str, lang: &str) -> Option<&str> {
         if lang.eq_ignore_ascii_case(ENGLISH) {
             return None;
         }
@@ -611,6 +638,7 @@ impl Translations {
             .get(&(
                 iri.to_string(),
                 predicate.to_string(),
+                english.to_string(),
                 lang.to_ascii_lowercase(),
             ))
             .filter(|v| !v.fuzzy)

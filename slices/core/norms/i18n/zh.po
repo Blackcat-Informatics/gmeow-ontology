@@ -3888,3 +3888,11 @@ msgstr "ex:voiceRubric gmeow:usesScale ex:zeroToOne ."
 msgctxt "https://blackcatinformatics.ca/gmeow/violates|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:leakEvent gmeow:violates ex:n1 ."
 msgstr "ex:leakEvent gmeow:violates ex:n1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/norms|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "norms"
+msgstr "规范集"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/norms|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The norms slice of the GMEOW ontology (core tier): GMEOW Norms Module. Core by breadth of expected use — policy, authority, condition, rubric and criterion are load-bearing for approval, guidance, decision support, compliance and assessment across every prescription/enactment domain, so downstream core slices may take real rdfs:range and rdfs:subClassOf edges into these terms. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的 norms 切片（核心层）：GMEOW 规范模块。其属于核心层，因其预期用途广泛：政策、权威、条件、评分标准与准则对于各类规定与颁布领域中的批准、指导、决策支持、合规与评估都至关重要，因此下游核心切片可以对这些术语建立真正的 rdfs:range 与 rdfs:subClassOf 关系。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"

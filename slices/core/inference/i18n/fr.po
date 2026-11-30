@@ -656,3 +656,19 @@ msgstr "Portée : cet enregistrement porte UNE seule obligation d'intégrité au
 msgctxt "https://blackcatinformatics.ca/gmeow/attackComponentSelfExclusion|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Scope: this record carries ONE integrity obligation about gmeow:Attack and nothing else. It is not a definition of gmeow:Attack (that lives on the term itself), not a shape, and not a second place to state the term's meaning — retire the record rather than broaden it."
 msgstr "Portée : cet enregistrement porte UNE seule obligation d'intégrité au sujet de gmeow:Attack, et rien d'autre. Ce n'est pas une définition de gmeow:Attack (celle-ci figure sur le terme lui-même), ni une forme, ni un second endroit où énoncer le sens du terme — retirez l'enregistrement plutôt que de l'élargir."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/inference|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "inference"
+msgstr "inférence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/inference|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Inference Module"
+msgstr "Module GMEOW Inférence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/inference|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The inference slice of the GMEOW ontology (core tier): GMEOW Inference Module — Peirce's tetrad (deduction / induction / abduction + analogy) as the epistemic face of a logic: derivation. The conclusion of every inference is an ordinary gmeow:StandpointClaim; the four modes differ by a gmeow:InferenceMode value plus a warrant, never by subsumption (the deception discipline). Strength rides the existing logic: axes (BY REFERENCE — no asserted triples into logic:); modality reuses the existing gmeow:StandpointModality; the doxastic seam (gmeow:believes / gmeow:Proposition, epistemics) and the suppression idiom (gmeow:displayable, names) are likewise consumed by reference. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "La tranche « inference » de l’ontologie GMEOW (niveau cœur) : Module GMEOW Inférence — la tétrade de Peirce (déduction, induction, abduction et analogie) comme face épistémique d’une dérivation logique. La conclusion de chaque inférence est une StandpointClaim ordinaire ; les quatre modes diffèrent par une valeur gmeow:InferenceMode et une garantie, jamais par subsomption (discipline anti-tromperie). La force repose sur la logique existante : les axes sont consommés PAR RÉFÉRENCE, sans triplets affirmés dans logic: ; la modalité réutilise gmeow:StandpointModality ; le point d’accès doxastique (gmeow:believes, gmeow:Proposition, épistémique) et l’idiome de suppression (gmeow:displayable, names) sont de même consommés par référence. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/inference|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Inference Module — Peirce's tetrad (deduction, induction, abduction, analogy) as the epistemic face of a logic: derivation: what an agent believes when it accepts a reasoning step's conclusion."
+msgstr "Module GMEOW Inférence — la tétrade de Peirce (déduction, induction, abduction, analogie) comme face épistémique d’une logique de dérivation : ce qu’un agent croit lorsqu’il accepte la conclusion d’une étape de raisonnement."

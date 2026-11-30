@@ -478,3 +478,19 @@ msgstr "Contrainte de raison unique de l'enregistrement d'absence"
 msgctxt "https://blackcatinformatics.ca/gmeow/AbsenceRecordReasonUniqueConstraint|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A closed-world integrity constraint: a direct gmeow:AbsenceRecord gives at most one gmeow:absenceReason, never two distinct values. Competing reasons for the same question are separate records from separate vantages."
 msgstr "Une contrainte d'intégrité en monde clos : un gmeow:AbsenceRecord direct donne au plus un gmeow:absenceReason, jamais deux valeurs distinctes. Des raisons concurrentes pour la même question sont des enregistrements distincts issus de points de vue distincts."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/inquiry|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "inquiry"
+msgstr "enquête"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/inquiry|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Inquiry Module"
+msgstr "Module GMEOW Enquête"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/inquiry|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The inquiry slice of the GMEOW ontology (core tier): GMEOW Inquiry Module — erotetic content, introducing gmeow:Question as the third content sibling of gmeow:Proposition (assertoric) and gmeow:Goal (optative), individuated by its answerhood condition rather than a truth- or satisfaction-condition. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "La tranche « inquiry » de l’ontologie GMEOW (niveau cœur) : Module GMEOW Enquête — contenu érotétique, introduisant gmeow:Question comme troisième frère de contenu après gmeow:Proposition (assertorique) et gmeow:Goal (optatif), individualisé par sa condition de réponse plutôt que par une condition de vérité ou de satisfaction. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/inquiry|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Inquiry Module — erotetic content: gmeow:Question as the third content sibling of gmeow:Proposition (assertoric) and gmeow:Goal (optative), individuated by its answerhood condition, together with the question-type value vocabulary, the presupposition / answer relations, and the flat inquiry-attitude spine."
+msgstr "Module GMEOW Enquête — contenu érotétique : gmeow:Question comme troisième frère de contenu après gmeow:Proposition (assertorique) et gmeow:Goal (optatif), individualisé par sa condition de réponse, avec le vocabulaire ouvert des types de questions, les relations de présupposition et de réponse, et le squelette plat des attitudes d’enquête."

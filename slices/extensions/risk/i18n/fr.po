@@ -348,3 +348,19 @@ msgstr "Le propriétaire mathématique importé valide la complétude de l’esp
 msgctxt "https://blackcatinformatics.ca/gmeow/RiskProbabilityEventContextConstraint|skos:example"
 msgid "ex:event a math:ProbabilityEvent ; math:eventInSpace ex:space ."
 msgstr "ex:event a math:ProbabilityEvent ; math:eventInSpace ex:space ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/risk|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "risk"
+msgstr "risque"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/risk|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Risk Module"
+msgstr "Module GMEOW Risque"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/risk|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The risk slice of the GMEOW ontology (extension tier): GMEOW Risk Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "La tranche « risk » de l’ontologie GMEOW (niveau extension) : Module GMEOW Risque. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/risk|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Risk Module — hazards, type-level causation, cascades, and mitigations."
+msgstr "Module GMEOW Risque — dangers, causalité au niveau des types, cascades et mesures d’atténuation."

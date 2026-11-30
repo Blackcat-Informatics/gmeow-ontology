@@ -8716,3 +8716,11 @@ msgstr "Contrainte d’intégrité en monde clos : un gmeow:ProximityMeasurement
 msgctxt "https://blackcatinformatics.ca/gmeow/ProximityResultPresentConstraint|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A closed-world integrity constraint: a gmeow:ProximityMeasurement yields a gmeow:observationResult."
 msgstr "Contrainte d’intégrité en monde clos : un gmeow:ProximityMeasurement produit un gmeow:observationResult."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/places|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "places"
+msgstr "lieux"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/places|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The places slice of the GMEOW ontology (core tier): GMEOW Locations Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "La tranche « places » de l’ontologie GMEOW (niveau cœur) : Module GMEOW Lieux. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."

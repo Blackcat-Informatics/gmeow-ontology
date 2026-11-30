@@ -1750,3 +1750,19 @@ msgstr "Éviter de fabriquer un condensat d’octets bruts à partir d’un iden
 msgctxt "https://blackcatinformatics.ca/gmeow/AnnotatedTagSourceIdentityConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Retain the exact scheme identifier on versionFingerprint, or the admitted typed byte digest on contentDigest; keep both if the source supplies both."
 msgstr "Conserver l’identifiant exact de schéma sur versionFingerprint, ou le condensat d’octets typé admis sur contentDigest ; garder les deux lorsque la source fournit les deux."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/software|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "software"
+msgstr "logiciel"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/software|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Software Module"
+msgstr "Module GMEOW Logiciel"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/software|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The software slice of the GMEOW ontology (extension tier): GMEOW Software Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "La tranche « software » de l’ontologie GMEOW (niveau extension) : Module GMEOW Logiciel. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/software|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Software Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "Module GMEOW Logiciel — classes, propriétés et individus du super-vocabulaire GMEOW."

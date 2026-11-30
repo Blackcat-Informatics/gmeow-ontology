@@ -107,3 +107,19 @@ msgstr "frontière de fidélité syntaxique de documentation"
 msgctxt "https://blackcatinformatics.ca/gmeow/DocumentationSyntaxFidelityBoundary|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The operational boundary requiring the selected syntax provider to render each worked example it is given faithfully."
 msgstr "La frontière opérationnelle exigeant que le fournisseur de syntaxe sélectionné rende fidèlement chaque exemple travaillé qu’il reçoit."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/documentation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "documentation"
+msgstr "documentation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/documentation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Documentation Module"
+msgstr "Module GMEOW Documentation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/documentation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The documentation slice of the GMEOW ontology (core tier): GMEOW Documentation Module. It owns — as TBox — the gmeow:doc* projection vocabulary that the self-hosting documentation projection (crates/docs) emits into the gmeow:graph/documentation named graph: the documentation-entry record classes (gmeow:DocumentedTerm / gmeow:DocumentedSlice / gmeow:DocumentedConcern / gmeow:DocumentedMappingSet), the uniform gmeow:DocEvidence justification node and its gmeow:DocEvidenceKind value vocabulary, and the doc-projection predicates. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "La tranche « documentation » de l’ontologie GMEOW (niveau cœur) : Module GMEOW Documentation. Elle possède, en tant que TBox, le vocabulaire de projection gmeow:doc* que la projection documentaire auto-hébergée (crates/docs) émet dans le graphe nommé gmeow:graph/documentation : les classes d’enregistrements d’entrées documentaires (gmeow:DocumentedTerm, gmeow:DocumentedSlice, gmeow:DocumentedConcern, gmeow:DocumentedMappingSet), le nœud de justification uniforme gmeow:DocEvidence et son vocabulaire de valeurs gmeow:DocEvidenceKind, ainsi que les prédicats de projection documentaire. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/documentation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Documentation Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "Module GMEOW Documentation — classes, propriétés et individus du super-vocabulaire GMEOW."

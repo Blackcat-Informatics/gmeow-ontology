@@ -252,3 +252,11 @@ msgstr "ex:posAcc gmeow:assessedEntity ex:roadLayer ."
 msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimension|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:posAcc gmeow:qualityDimension gmeow:qualityDimensionCompleteness ."
 msgstr "ex:posAcc gmeow:qualityDimension gmeow:qualityDimensionCompleteness ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/quality|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "quality"
+msgstr "qualité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/quality|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The quality slice of the GMEOW ontology (core tier): GMEOW Data Quality Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "La tranche « quality » de l’ontologie GMEOW (niveau cœur) : Module GMEOW Qualité des données. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."

@@ -1397,3 +1397,19 @@ msgstr "emplacement de l’opérande dénominateur du rendement sur la période 
 msgctxt "urn:gmeow:finance:return:recipe:1|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The index-one operand slot of the canonical holding-period-return division, referencing the same opening-amount leaf used by the subtraction."
 msgstr "L’emplacement d’opérande d’indice un de la division canonique du rendement sur la période de détention, référençant la même feuille de montant initial que la soustraction."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/finance|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "finance"
+msgstr "finance"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/finance|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Finance Module"
+msgstr "Module GMEOW Finance"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/finance|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The finance slice of the GMEOW ontology (extension tier): GMEOW Finance Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "La tranche « finance » de l’ontologie GMEOW (niveau extension) : Module GMEOW Finance. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/finance|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Finance Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "Module GMEOW Finance — classes, propriétés et individus du super-vocabulaire GMEOW."

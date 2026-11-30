@@ -89,3 +89,19 @@ msgstr "示例：gmeow:release1 gmeow:versionLabel \"v2.1.0-beta\" ."
 msgctxt "https://blackcatinformatics.ca/gmeow/versionFingerprint|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A content fingerprint of the versioned entity — a hash, SWHID, content digest, or semantic identifier. Broader than gmeow:contentDigest (which identifies an exact byte preimage and is domain-free): versionFingerprint covers semantic fingerprints where exact bytes are not the identity criterion (e.g. a normalized form, a canonicalized serialization). Non-functional: a single entity may carry several fingerprints under different algorithms or schemes."
 msgstr "版本化实体的内容指纹：哈希、SWHID、内容摘要或语义标识符。其范围比标识精确字节原像且无定义域的 gmeow:contentDigest 更广；versionFingerprint 涵盖不以精确字节作为身份准则的语义指纹，如规范化形式或规范序列化。此属性非函数性；单个实体可以具有不同算法或方案的多个指纹。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/versions|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "versions"
+msgstr "版本"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/versions|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Versions Module"
+msgstr "GMEOW 版本模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/versions|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The versions slice of the GMEOW ontology (core tier): GMEOW Versions Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的 versions 切片（核心层）：GMEOW 版本模块。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/versions|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Versions Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "GMEOW 版本模块——GMEOW 超级词汇表中的类、属性与个体。"
