@@ -18510,3 +18510,683 @@ msgstr "对照样例声明了一个标记为 math:isExact true 的 math:Rational
 msgctxt "https://blackcatinformatics.ca/gmeow/examples/math/tests/ecNumberMissingSystem|https://blackcatinformatics.ca/gmeow/conformanceRationale"
 msgid "The counter-example declares exactness but omits math:inNumberSystem. Class isolation requires at least one math:UnsituatedNumber finding and rejects findings outside that class in the selected channels."
 msgstr "反例声明了精确性，却省略了 math:inNumberSystem。类隔离检查要求至少有一项 math:UnsituatedNumber 发现，并拒绝所选渠道中归入其他类的发现。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExpressionRendering|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Expression Rendering"
+msgstr "表达式渲染"
+
+msgctxt "https://blackcatinformatics.ca/math/rendersAs|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "renders as"
+msgstr "渲染为"
+
+msgctxt "https://blackcatinformatics.ca/math/normalForm|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "normal form"
+msgstr "范式"
+
+msgctxt "https://blackcatinformatics.ca/math/structuralKey|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "structural key"
+msgstr "结构键"
+
+msgctxt "https://blackcatinformatics.ca/math/alphaEquivalenceClass|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "alpha-equivalence class"
+msgstr "α 等价类"
+
+msgctxt "https://blackcatinformatics.ca/math/xsdByteValueSpace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "xsd:byte value space"
+msgstr "xsd:byte 值空间"
+
+msgctxt "https://blackcatinformatics.ca/math/StringOnlyMemberCondition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "String-Only Member Condition"
+msgstr "仅限字符串的成员条件"
+
+msgctxt "https://blackcatinformatics.ca/math/UnqualifiedComplement|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unqualified Complement"
+msgstr "未限定的补集"
+
+msgctxt "https://blackcatinformatics.ca/math/AmbiguousSetExtent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Ambiguous Set Extent"
+msgstr "集合外延歧义"
+
+msgctxt "https://blackcatinformatics.ca/math/UnframedFunction|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unframed Function"
+msgstr "未设定框架的函数"
+
+msgctxt "https://blackcatinformatics.ca/math/formalizes|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "formalizes"
+msgstr "形式化"
+
+msgctxt "https://blackcatinformatics.ca/math/definingLaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "defining law"
+msgstr "定义定律"
+
+msgctxt "https://blackcatinformatics.ca/math/rootCount|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "root count"
+msgstr "根的个数"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteLieStructure|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Incomplete Lie Structure"
+msgstr "不完整李结构"
+
+msgctxt "https://blackcatinformatics.ca/math/WrongE8WeylOrder|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Wrong E8 Weyl Order"
+msgstr "E8 外尔群阶错误"
+
+msgctxt "https://blackcatinformatics.ca/math/EncryptionScheme|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Encryption Scheme"
+msgstr "加密方案"
+
+msgctxt "https://blackcatinformatics.ca/math/HomomorphicEncryptionScheme|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Homomorphic Encryption Scheme"
+msgstr "同态加密方案"
+
+msgctxt "https://blackcatinformatics.ca/math/LatticeHardnessAssumption|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Lattice Hardness Assumption"
+msgstr "格困难性假设"
+
+msgctxt "https://blackcatinformatics.ca/math/learningWithErrors|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Learning With Errors (LWE)"
+msgstr "带误差学习（LWE）"
+
+msgctxt "https://blackcatinformatics.ca/math/ringLearningWithErrors|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Ring Learning With Errors (RLWE)"
+msgstr "环上带误差学习（RLWE）"
+
+msgctxt "https://blackcatinformatics.ca/math/homomorphicOver|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "homomorphic over"
+msgstr "同态于"
+
+msgctxt "https://blackcatinformatics.ca/math/securityAssumption|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "security assumption"
+msgstr "安全性假设"
+
+msgctxt "https://blackcatinformatics.ca/math/noiseModel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "noise model"
+msgstr "噪声模型"
+
+msgctxt "https://blackcatinformatics.ca/math/encryptOperation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "encrypt operation"
+msgstr "加密运算"
+
+msgctxt "https://blackcatinformatics.ca/math/evaluateOperation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "evaluate operation"
+msgstr "求值运算"
+
+msgctxt "https://blackcatinformatics.ca/math/decryptOperation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "decrypt operation"
+msgstr "解密运算"
+
+msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedEncryptionScheme|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Underspecified Encryption Scheme"
+msgstr "规格不足的加密方案"
+
+msgctxt "https://blackcatinformatics.ca/math/forceDimension|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "force dimension (M¹L¹T⁻²)"
+msgstr "力的量纲（M¹L¹T⁻²）"
+
+msgctxt "https://blackcatinformatics.ca/math/forceMassExponent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "force: mass exponent 1 (M¹)"
+msgstr "力：质量指数 1（M¹）"
+
+msgctxt "https://blackcatinformatics.ca/math/forceLengthExponent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "force: length exponent 1 (L¹)"
+msgstr "力：长度指数 1（L¹）"
+
+msgctxt "https://blackcatinformatics.ca/math/forceTimeExponent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "force: time exponent −2 (T⁻²)"
+msgstr "力：时间指数 −2（T⁻²）"
+
+msgctxt "https://blackcatinformatics.ca/math/homogeneousOperandRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "homogeneousOperand(E,o) ⟺ o is a homogeneous operand of expression E"
+msgstr "homogeneousOperand(E,o) ⟺ o 是表达式 E 的同量纲操作数"
+
+msgctxt "https://blackcatinformatics.ca/math/hasDimensionRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "hasDimension(x,d) ⟺ dimensioned object x carries dimension d"
+msgstr "hasDimension(x,d) ⟺ 带量纲对象 x 具有量纲 d"
+
+msgctxt "https://blackcatinformatics.ca/math/integrandRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "integrand(I,f) ⟺ f is the integrand of integral I"
+msgstr "integrand(I,f) ⟺ f 是积分 I 的被积函数"
+
+msgctxt "https://blackcatinformatics.ca/math/withRespectToRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "withRespectTo(I,μ) ⟺ μ is the measure integral I integrates against"
+msgstr "withRespectTo(I,μ) ⟺ μ 是积分 I 所对应的积分测度"
+
+msgctxt "https://blackcatinformatics.ca/math/dimensionEqualityRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dimEqual(d1,d2) ⟺ dimensions d1 and d2 have equal ℚ⁷ exponent vectors"
+msgstr "dimEqual(d1,d2) ⟺ 量纲 d1 与 d2 在 ℚ⁷ 中的指数向量相等"
+
+msgctxt "https://blackcatinformatics.ca/math/dimensionProductRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dimProduct(dA,dB,dC) ⟺ dC's exponent vector is dA's ⊕ dB's"
+msgstr "dimProduct(dA,dB,dC) ⟺ dC 的指数向量等于 dA 的指数向量 ⊕ dB 的指数向量"
+
+msgctxt "https://blackcatinformatics.ca/math/dimensionalHomogeneityLaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dimensional homogeneity: an expression's operands share one dimension"
+msgstr "量纲齐次性：表达式的各操作数具有同一量纲"
+
+msgctxt "https://blackcatinformatics.ca/math/integralDimensionCompositionLaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "integral composition: dim(result) = dim(integrand) ⊕ dim(measure)"
+msgstr "积分的量纲合成：dim(结果) = dim(被积函数) ⊕ dim(测度)"
+
+msgctxt "https://blackcatinformatics.ca/math/dimensionalHomogeneityLowering|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "native reasoned-graph gate: exact lowering of the dimensional-homogeneity laws"
+msgstr "原生推理图门禁：量纲齐次性定律的精确降级"
+
+msgctxt "https://blackcatinformatics.ca/math/DimensionalHomogeneityConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Dimensional-homogeneity constraint"
+msgstr "量纲齐次性约束"
+
+msgctxt "https://blackcatinformatics.ca/math/IntegralDimensionCompositionConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Integral dimensional-composition constraint"
+msgstr "积分量纲合成约束"
+
+msgctxt "https://blackcatinformatics.ca/math/HomogeneousOperandDimensionedConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Homogeneous operand carries a dimension"
+msgstr "同量纲操作数带有量纲"
+
+msgctxt "https://blackcatinformatics.ca/math/homogeneousOperandDimensionedLaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "a homogeneous operand carries a dimension"
+msgstr "同量纲操作数带有量纲"
+
+msgctxt "https://blackcatinformatics.ca/math/IntegrandDimensionedConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Dimensional integral's integrand carries a dimension"
+msgstr "量纲积分的被积函数带有量纲"
+
+msgctxt "https://blackcatinformatics.ca/math/integrandDimensionedLaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "a dimensional integral's integrand carries a dimension"
+msgstr "量纲积分的被积函数带有量纲"
+
+msgctxt "https://blackcatinformatics.ca/math/WithRespectToDimensionedConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Dimensional integral's measure carries a dimension"
+msgstr "量纲积分的测度带有量纲"
+
+msgctxt "https://blackcatinformatics.ca/math/withRespectToDimensionedLaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "a dimensional integral's measure carries a dimension"
+msgstr "量纲积分的测度带有量纲"
+
+msgctxt "https://blackcatinformatics.ca/math/DenotationKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Denotation Kind"
+msgstr "指称类别"
+
+msgctxt "https://blackcatinformatics.ca/math/denotesObject|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "denotes object / value"
+msgstr "指称对象或值"
+
+msgctxt "https://blackcatinformatics.ca/math/denotesProposition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "denotes proposition / formula"
+msgstr "指称命题或公式"
+
+msgctxt "https://blackcatinformatics.ca/math/denotesType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "denotes type / sort"
+msgstr "指称类型或排序"
+
+msgctxt "https://blackcatinformatics.ca/math/denotesOperator|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "denotes operator / function / relation"
+msgstr "指称算子、函数或关系"
+
+msgctxt "https://blackcatinformatics.ca/math/denotesProof|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "denotes proof / proof-term"
+msgstr "指称证明或证明项"
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedArgumentSlot|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Malformed Argument Slot"
+msgstr "格式错误的参数槽"
+
+msgctxt "https://blackcatinformatics.ca/math/DuplicateArgumentSlotIndex|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Duplicate Argument Slot Index"
+msgstr "重复的参数槽索引"
+
+msgctxt "https://blackcatinformatics.ca/math/NonContiguousArgumentSlots|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Non-Contiguous Argument Slots"
+msgstr "不连续的参数槽"
+
+msgctxt "https://blackcatinformatics.ca/math/UnresolvedSymbolReference|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unresolved Symbol Reference"
+msgstr "未解析的符号引用"
+
+msgctxt "https://blackcatinformatics.ca/math/UnscopedVariableOccurrence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unscoped Variable Occurrence"
+msgstr "无作用域的变量出现"
+
+msgctxt "https://blackcatinformatics.ca/math/UntypedFreeVariable|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Untyped Free Variable"
+msgstr "无类型的自由变量"
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedBindingExpression|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Malformed Binding Expression"
+msgstr "格式错误的绑定表达式"
+
+msgctxt "https://blackcatinformatics.ca/math/CyclicExpressionGraph|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Cyclic Expression Graph"
+msgstr "循环的表达式图"
+
+msgctxt "https://blackcatinformatics.ca/math/ExpressionDepthExceeded|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Expression Depth Exceeded"
+msgstr "表达式深度超限"
+
+msgctxt "https://blackcatinformatics.ca/math/UndeclaredLogicLowering|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Undeclared Logic Lowering"
+msgstr "未声明的 logic: 降级"
+
+msgctxt "https://blackcatinformatics.ca/math/StringOnlyComputableExpression|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "String-Only Computable Expression"
+msgstr "仅限字符串的可计算表达式"
+
+msgctxt "https://blackcatinformatics.ca/math/NormalizationDeclaration|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Normalization Declaration"
+msgstr "规范化声明"
+
+msgctxt "https://blackcatinformatics.ca/math/normalizes|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "normalizes"
+msgstr "规范化"
+
+msgctxt "https://blackcatinformatics.ca/math/normalizesTo|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "normalizes to"
+msgstr "规范化为"
+
+msgctxt "https://blackcatinformatics.ca/math/normalizationStrength|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "normalization strength"
+msgstr "规范化强度"
+
+msgctxt "https://blackcatinformatics.ca/math/normalizationProcedure|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "normalization procedure"
+msgstr "规范化过程"
+
+msgctxt "https://blackcatinformatics.ca/math/NormalizationProcedure|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Normalization Procedure"
+msgstr "规范化过程"
+
+msgctxt "https://blackcatinformatics.ca/math/NormalizationStrength|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Normalization Strength"
+msgstr "规范化强度"
+
+msgctxt "https://blackcatinformatics.ca/math/structuralNormalization|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "structural normalization"
+msgstr "结构规范化"
+
+msgctxt "https://blackcatinformatics.ca/math/commutativeNormalization|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "commutative normalization"
+msgstr "交换规范化"
+
+msgctxt "https://blackcatinformatics.ca/math/algebraicNormalization|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "algebraic normalization"
+msgstr "代数规范化"
+
+msgctxt "https://blackcatinformatics.ca/math/semanticNormalization|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "semantic normalization"
+msgstr "语义规范化"
+
+msgctxt "https://blackcatinformatics.ca/math/coarserNormalizationThan|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "coarser normalization than"
+msgstr "规范化粗于"
+
+msgctxt "https://blackcatinformatics.ca/math/UndeclaredNormalForm|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Undeclared Normal Form"
+msgstr "未声明的范式"
+
+msgctxt "https://blackcatinformatics.ca/math/UndeclaredNormalizationStrength|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Undeclared Normalization Strength"
+msgstr "未声明的规范化强度"
+
+msgctxt "https://blackcatinformatics.ca/math/FalseStructuralNormalizationClaim|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "False Structural-Normalization Claim"
+msgstr "错误的结构规范化声明"
+
+msgctxt "https://blackcatinformatics.ca/math/UnattributedNormalization|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unattributed Normalization"
+msgstr "未标明来源的规范化"
+
+msgctxt "https://blackcatinformatics.ca/math/UnrecognizedExpressionType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unrecognized Expression Type"
+msgstr "无法识别的表达式类型"
+
+msgctxt "https://blackcatinformatics.ca/math/NumberLiteralMissingValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Number Literal Missing Value"
+msgstr "缺少值的数字字面量"
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedStructuralKey|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Malformed Structural Key"
+msgstr "格式错误的结构键"
+
+msgctxt "https://blackcatinformatics.ca/math/StructuralKeyDrift|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Structural Key Drift"
+msgstr "结构键漂移"
+
+msgctxt "https://blackcatinformatics.ca/math/SurfaceLeakInNormalForm|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Surface Leak In Normal Form"
+msgstr "范式中的表层泄漏"
+
+msgctxt "https://blackcatinformatics.ca/math/StructuralKeyOnRejectedExpression|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Structural Key On Rejected Expression"
+msgstr "被拒表达式上的结构键"
+
+msgctxt "https://blackcatinformatics.ca/math/denotationKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "denotation kind"
+msgstr "指称类别"
+
+msgctxt "https://blackcatinformatics.ca/math/compilesToLogicTerm|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "compiles to logic: term"
+msgstr "编译为 logic: 项"
+
+msgctxt "https://blackcatinformatics.ca/math/compilesToLogicFormula|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "compiles to logic: formula"
+msgstr "编译为 logic: 公式"
+
+msgctxt "https://blackcatinformatics.ca/math/compilesToLogicType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "compiles to logic: type"
+msgstr "编译为 logic: 类型"
+
+msgctxt "https://blackcatinformatics.ca/math/logicLoweringPreservation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "logic lowering preservation"
+msgstr "logic: 降级保持性"
+
+msgctxt "https://blackcatinformatics.ca/math/separationAxiom|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "separation axiom"
+msgstr "分离公理"
+
+msgctxt "https://blackcatinformatics.ca/math/SeparationAxiom|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Separation Axiom"
+msgstr "分离公理"
+
+msgctxt "https://blackcatinformatics.ca/math/hausdorffSeparation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Hausdorff (T2)"
+msgstr "豪斯多夫（T2）"
+
+msgctxt "https://blackcatinformatics.ca/math/t0Separation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "T0 (Kolmogorov)"
+msgstr "T0（柯尔莫戈罗夫）"
+
+msgctxt "https://blackcatinformatics.ca/math/t1Separation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "T1 (Fréchet)"
+msgstr "T1（弗雷歇）"
+
+msgctxt "https://blackcatinformatics.ca/math/t3Separation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "T3 (regular)"
+msgstr "T3（正则）"
+
+msgctxt "https://blackcatinformatics.ca/math/t4Separation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "T4 (normal)"
+msgstr "T4（正规）"
+
+msgctxt "https://blackcatinformatics.ca/math/isContinuousRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "continuous(f) ⟺ map f is continuous"
+msgstr "continuous(f) ⟺ 映射 f 连续"
+
+msgctxt "https://blackcatinformatics.ca/math/openSetRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "openSet(V) ⟺ V is an open set of its space"
+msgstr "openSet(V) ⟺ V 是其所在空间的开集"
+
+msgctxt "https://blackcatinformatics.ca/math/preimageRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "preimage(U,f,V) ⟺ U is the f-preimage f⁻¹(V) of V"
+msgstr "preimage(U,f,V) ⟺ U 是 V 在 f 下的原像 f⁻¹(V)"
+
+msgctxt "https://blackcatinformatics.ca/math/isConnectedRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "connected(X) ⟺ space X is connected"
+msgstr "connected(X) ⟺ 空间 X 连通"
+
+msgctxt "https://blackcatinformatics.ca/math/disjointRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "disjoint(U,V) ⟺ U and V share no element"
+msgstr "disjoint(U,V) ⟺ U 与 V 没有公共元素"
+
+msgctxt "https://blackcatinformatics.ca/math/nonEmptyRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "nonEmpty(U) ⟺ U has an element"
+msgstr "nonEmpty(U) ⟺ U 含有元素"
+
+msgctxt "https://blackcatinformatics.ca/math/coversSpaceRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "coversSpace(U,V,X) ⟺ U ∪ V = X"
+msgstr "coversSpace(U,V,X) ⟺ U ∪ V = X"
+
+msgctxt "https://blackcatinformatics.ca/math/continuityLaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "continuity: the preimage of an open set is open"
+msgstr "连续性：开集的原像是开集"
+
+msgctxt "https://blackcatinformatics.ca/math/connectednessLaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "connectedness: a connected space is not two disjoint non-empty open sets covering it"
+msgstr "连通性：连通空间不能表示为两个不相交非空开集之并"
+
+msgctxt "https://blackcatinformatics.ca/math/compactnessBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "compactness: an honest recorded second-order boundary (no first-order formula)"
+msgstr "紧致性：如实记录的二阶边界（无一阶公式）"
+
+msgctxt "https://blackcatinformatics.ca/math/membershipRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "member(x,U) ⟺ x ∈ U"
+msgstr "member(x,U) ⟺ x ∈ U"
+
+msgctxt "https://blackcatinformatics.ca/math/pointOfRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "pointOf(x,X) ⟺ x is a point of space X"
+msgstr "pointOf(x,X) ⟺ x 是空间 X 的点"
+
+msgctxt "https://blackcatinformatics.ca/math/distinctPointsRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "distinct(x,y) ⟺ x ≠ y"
+msgstr "distinct(x,y) ⟺ x ≠ y"
+
+msgctxt "https://blackcatinformatics.ca/math/closedSetRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "closedSet(C) ⟺ C is a math:ClosedSet"
+msgstr "closedSet(C) ⟺ C 是 math:ClosedSet"
+
+msgctxt "https://blackcatinformatics.ca/math/supersetRel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "superset(V,C) ⟺ C ⊆ V"
+msgstr "superset(V,C) ⟺ C ⊆ V"
+
+msgctxt "https://blackcatinformatics.ca/math/t0SeparationLaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "T0 (Kolmogorov): distinct points are topologically distinguishable"
+msgstr "T0（柯尔莫戈罗夫）：相异两点在拓扑上可区分"
+
+msgctxt "https://blackcatinformatics.ca/math/t1SeparationLaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "T1 (Fréchet): a distinct point has an open neighbourhood excluding the other"
+msgstr "T1（弗雷歇）：相异两点中每一点都有不含另一点的开邻域"
+
+msgctxt "https://blackcatinformatics.ca/math/hausdorffLaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "T2 (Hausdorff): distinct points have disjoint open neighbourhoods"
+msgstr "T2（豪斯多夫）：相异两点具有不相交的开邻域"
+
+msgctxt "https://blackcatinformatics.ca/math/regularitySeparationLaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "T3 (regularity): a point and a disjoint closed set have disjoint open neighbourhoods"
+msgstr "T3（正则性）：一点与不含该点的闭集具有不相交的开邻域"
+
+msgctxt "https://blackcatinformatics.ca/math/normalitySeparationLaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "T4 (normality): disjoint closed sets have disjoint open neighbourhoods"
+msgstr "T4（正规性）：两个不相交的闭集具有不相交的开邻域"
+
+msgctxt "https://blackcatinformatics.ca/math/Chart|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Chart"
+msgstr "坐标卡"
+
+msgctxt "https://blackcatinformatics.ca/math/Atlas|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Atlas"
+msgstr "图册"
+
+msgctxt "https://blackcatinformatics.ca/math/CoordinateMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Coordinate Map"
+msgstr "坐标映射"
+
+msgctxt "https://blackcatinformatics.ca/math/DimensionMismatch|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Dimension Mismatch"
+msgstr "维数不匹配"
+
+msgctxt "https://blackcatinformatics.ca/math/manifoldDimension|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "manifold dimension"
+msgstr "流形维数"
+
+msgctxt "https://blackcatinformatics.ca/math/hasChart|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has chart"
+msgstr "具有坐标卡"
+
+msgctxt "https://blackcatinformatics.ca/math/chartDomain|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "chart domain"
+msgstr "坐标卡定义域"
+
+msgctxt "https://blackcatinformatics.ca/math/coordinateMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "coordinate map"
+msgstr "坐标映射"
+
+msgctxt "https://blackcatinformatics.ca/math/targetCoordinateSpace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "target coordinate space"
+msgstr "目标坐标空间"
+
+msgctxt "https://blackcatinformatics.ca/math/transitionMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "transition map"
+msgstr "转移映射"
+
+msgctxt "https://blackcatinformatics.ca/math/DefinitenessKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Definiteness Kind"
+msgstr "定性类别"
+
+msgctxt "https://blackcatinformatics.ca/math/VectorComponent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Vector Component"
+msgstr "向量分量"
+
+msgctxt "https://blackcatinformatics.ca/math/MatrixEntry|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Matrix Entry"
+msgstr "矩阵元素"
+
+msgctxt "https://blackcatinformatics.ca/math/ZeroDivisor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Zero Divisor"
+msgstr "零因子"
+
+msgctxt "https://blackcatinformatics.ca/math/Overflow|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Overflow"
+msgstr "溢出"
+
+msgctxt "https://blackcatinformatics.ca/math/NonPositiveDefiniteNorm|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Non-Positive-Definite Norm"
+msgstr "非正定范数"
+
+msgctxt "https://blackcatinformatics.ca/math/AsymmetricGramMatrix|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Asymmetric Gram Matrix"
+msgstr "非对称格拉姆矩阵"
+
+msgctxt "https://blackcatinformatics.ca/math/positiveDefinite|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "positive-definite"
+msgstr "正定"
+
+msgctxt "https://blackcatinformatics.ca/math/positiveSemidefinite|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "positive-semidefinite"
+msgstr "半正定"
+
+msgctxt "https://blackcatinformatics.ca/math/indefinite|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "indefinite"
+msgstr "不定"
+
+msgctxt "https://blackcatinformatics.ca/math/negativeDefinite|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "negative-definite"
+msgstr "负定"
+
+msgctxt "https://blackcatinformatics.ca/math/inducedByForm|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "induced by form"
+msgstr "由形式诱导"
+
+msgctxt "https://blackcatinformatics.ca/math/inducedByNorm|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "induced by norm"
+msgstr "由范数诱导"
+
+msgctxt "https://blackcatinformatics.ca/math/representsForm|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "represents form"
+msgstr "表示形式"
+
+msgctxt "https://blackcatinformatics.ca/math/definiteness|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "definiteness"
+msgstr "定性"
+
+msgctxt "https://blackcatinformatics.ca/math/hasComponent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has component"
+msgstr "具有分量"
+
+msgctxt "https://blackcatinformatics.ca/math/componentValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "component value"
+msgstr "分量值"
+
+msgctxt "https://blackcatinformatics.ca/math/hasEntry|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has entry"
+msgstr "具有元素"
+
+msgctxt "https://blackcatinformatics.ca/math/entryValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "entry value"
+msgstr "元素值"
+
+msgctxt "https://blackcatinformatics.ca/math/atIndex|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "at index"
+msgstr "位于索引"
+
+msgctxt "https://blackcatinformatics.ca/math/atRow|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "at row"
+msgstr "位于行"
+
+msgctxt "https://blackcatinformatics.ca/math/atColumn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "at column"
+msgstr "位于列"
+
+msgctxt "https://blackcatinformatics.ca/math/PCAAnalysis|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "PCA Analysis"
+msgstr "PCA 分析"
+
+msgctxt "https://blackcatinformatics.ca/math/ProjectionResidual|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Projection Residual"
+msgstr "投影残差"
+
+msgctxt "https://blackcatinformatics.ca/math/ResidualInterpretationClaim|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Residual Interpretation Claim"
+msgstr "残差解释声明"
+
+msgctxt "https://blackcatinformatics.ca/math/CenteringPolicy|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Centering Policy"
+msgstr "中心化策略"
+
+msgctxt "https://blackcatinformatics.ca/math/meanCentered|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mean centered"
+msgstr "均值中心化"
+
+msgctxt "https://blackcatinformatics.ca/math/uncentered|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "uncentered"
+msgstr "未中心化"
+
+msgctxt "https://blackcatinformatics.ca/math/ScalingPolicy|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Scaling Policy"
+msgstr "缩放策略"
+
+msgctxt "https://blackcatinformatics.ca/math/unitVariance|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "unit variance"
+msgstr "单位方差"
+
+msgctxt "https://blackcatinformatics.ca/math/unscaled|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "unscaled"
+msgstr "未缩放"
+
+msgctxt "https://blackcatinformatics.ca/math/centeringPolicy|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "centering policy"
+msgstr "中心化策略"
+
+msgctxt "https://blackcatinformatics.ca/math/scalingPolicy|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "scaling policy"
+msgstr "缩放策略"
+
+msgctxt "https://blackcatinformatics.ca/math/eigensolver|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "eigensolver"
+msgstr "特征求解器"
+
+msgctxt "https://blackcatinformatics.ca/math/residualSubspace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "residual subspace"
+msgstr "残差子空间"
+
+msgctxt "https://blackcatinformatics.ca/math/LearnedModel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Learned Model"
+msgstr "学习模型"
+
+msgctxt "https://blackcatinformatics.ca/math/LossFunction|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Loss Function"
+msgstr "损失函数"
+
+msgctxt "https://blackcatinformatics.ca/math/OptimizationProblem|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Optimization Problem"
+msgstr "优化问题"
+
+msgctxt "https://blackcatinformatics.ca/math/Embedding|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Embedding"
+msgstr "嵌入"
+
+msgctxt "https://blackcatinformatics.ca/math/KnowledgeGraphEmbedding|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Knowledge Graph Embedding"
+msgstr "知识图嵌入"
+
+msgctxt "https://blackcatinformatics.ca/math/LatentSpace|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Latent Space"
+msgstr "潜空间"
