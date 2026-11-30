@@ -1182,3 +1182,103 @@ msgstr "要求每个选定驱力历史子句都是具有关系的实际 Formula 
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/agentic|http://www.w3.org/2000/01/rdf-schema#comment"
 msgid "Agentic tool-call provenance — the ModelInvocation idiom one level down.\n\nDOCTRINE.\n  * THE MODELINVOCATION IDIOM, EXACTLY: ToolCall is a gufo:EventType under gmeow:Activity with one functional agent link (usedTool, mirroring usedModel) and verbatim call parameters as datatype properties (mirroring the sampling trio). 'Which tool, called by which invocation, with what arguments, at what time?' is answerable after the fact.\n  * NO FORWARD OUTPUT ENTITY PROPERTY (Principle 5): an entity the call produced — a stored claim, a written file, a minted node — links BACK via gmeow:wasGeneratedBy, exactly as claims link back to their ModelInvocation. gmeow:toolResult records the verbatim PAYLOAD of the event itself, never an entity link.\n  * PAYLOAD REPRESENTATIONS: toolArguments/toolResult retain opaque literals or locators defined by an explicit recording profile. A prefixed locator string is not the generic contentDigest contract. toolArgumentsStructured/toolResultStructured instead link role-bound StructuredValue occurrences; opaque media metadata belongs on the individual payload occurrence. Coexisting representations do not imply equivalence or conversion.\n  * TOOLS ARE SOFTWARE AGENTS — deliberately no Tool subclass: tool-ness is the role the agent plays in this call event, not an identity (roles classify, never reify — the Persona lesson, register/persona design). An MCP tool, a search service, and a code runner are SoftwareAgents that happen to be called.\n  * calledByInvocation IS OPTIONAL: a recording harness may not expose the requesting model invocation; a ToolCall without one is still auditable provenance. The result feeds a LATER invocation — that ordering is temporal (atTime), not a TBox link.\n  * THIN MEANS THIN (Principle 15): the named consumer is the agentic runtime's tool-call mode; the gmeow memory MCP triad is the first live producer (its store/revise calls record themselves). Growth requires a concrete consumer; structured payload companions serve callers that admit native RDF instead of opaque JSON objects. The T6 read-only trajectory audit is the verification consumer that finally exercises a recorded ToolCall SEQUENCE — but it mints NO aggregate term here: a recorded sequence is audited by treating each call as a logic:ActionSchema instance (logic:instantiatesSchema) anchored on the existing logic: mereology, run through the Transaction-Logic engine. The aggregate's structure lives in the logic: core, not as new agentic vocabulary; the aggregate remains in the grounding kernel (worked example: examples/trajectory-audit.ttl).\n  * ALIGNMENTS: ToolCall is prov:Activity by inheritance (the provenance set). OpenAI function-calling, Anthropic tool_use, and MCP tool schemas are JSON specs with no stable RDF namespace — bridging is a projection concern (the Workflow Run Crate worked example and the OpenLineage precedent), recorded in the mapping trailer."
 msgstr "智能体工具调用溯源——ModelInvocation 模式的下一层。\n\n原则。\n  * 严格遵循 MODELINVOCATION 模式：ToolCall 是 gmeow:Activity 之下的 gufo:EventType，具有一个函数性的智能体关联（usedTool，对应 usedModel），并以数据类型属性保留逐字调用参数（对应采样三元组）。事后能够回答“哪个工具，由哪次模型调用发起，使用哪些参数，在什么时间？”\n  * 不设置指向输出实体的正向属性（原则 5）：调用产生的实体——存储的断言、写入的文件、创建的节点——通过 gmeow:wasGeneratedBy 反向关联，正如断言反向关联到其 ModelInvocation。gmeow:toolResult 记录事件本身的逐字载荷，绝不是实体关联。\n  * 载荷表示：toolArguments/toolResult 保留不透明字面量，或由明确记录配置定义的定位符。带前缀的定位符字符串不是通用 contentDigest 契约。toolArgumentsStructured/toolResultStructured 则关联绑定到各自角色的 StructuredValue 实例；不透明媒体的元数据属于各个载荷实例。并存表示不蕴含等价或转换。\n  * 工具是软件智能体——特意不设 Tool 子类：作为工具是智能体在此次调用事件中扮演的角色，而非其身份（角色用于分类，绝不具体化——Persona 的经验，参见 register/persona 设计）。MCP 工具、搜索服务和代码执行器都是被调用的 SoftwareAgent。\n  * calledByInvocation 可选：记录框架可能不公开发起请求的模型调用；缺少该信息的 ToolCall 仍可作为可审计的溯源。结果供后续调用使用——该顺序是时间关系（atTime），不是 TBox 关联。\n  * 精简就是精简（原则 15）：指定使用方是智能体运行时的工具调用模式；gmeow 记忆 MCP 三元组是首个实际生产方（其 store/revise 调用自行记录）。扩展需要具体使用方；结构化载荷关联服务于允许原生 RDF 而非不透明 JSON 对象的调用方。T6 只读轨迹审计是最终实际检验已记录 ToolCall 序列的验证使用方，但此处不创建任何聚合术语：审计已记录序列时，将每次调用视为 logic:ActionSchema 实例（logic:instantiatesSchema），以现有 logic: 部分整体关系为基础，通过 Transaction-Logic 引擎执行。聚合结构位于 logic: 核心，而非新的智能体词汇中；聚合仍属于形式化基础内核（完整示例：examples/trajectory-audit.ttl）。\n  * 对齐：ToolCall 通过继承属于 prov:Activity（溯源集合）。OpenAI 函数调用、Anthropic tool_use 和 MCP 工具模式都是缺少稳定 RDF 命名空间的 JSON 规范——它们之间的衔接属于投影范畴（Workflow Run Crate 完整示例和 OpenLineage 先例），以 REFUSED 单元记录在映射尾部。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ActionPolicy|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Action Policy"
+msgstr "行动策略"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ToolCall|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Tool Call"
+msgstr "工具调用"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/calledByInvocation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "called by invocation"
+msgstr "由调用请求"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/usedTool|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "used tool"
+msgstr "所用工具"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/agentic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Agentic Module"
+msgstr "GMEOW 智能体模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ActionPolicy|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The action theory governing an agent's whole tool surface: one action schema per advertised tool, each carrying the preconditions that must obtain before the tool may run, the effects that obtain after it does, and — for a write — the compensation that undoes it. It is what makes a tool surface REASONED-ABOUT rather than merely listed: a caller can decide whether an action is admissible without invoking it, and an executed turn can be audited against the theory it claimed to follow."
+msgstr "治理智能体整个工具表面的行动理论：每个已公布的工具对应一个行动模式，每个模式带有工具运行前必须成立的前置条件、运行后成立的效果，以及——对写入而言——撤销它的补偿。正是它使工具表面成为可被推理的对象，而不只是被列出：调用方无需调用即可判断某个行动是否可被接受，已执行的回合也可对照其声称遵循的理论接受审计。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ToolCall|http://www.w3.org/2004/02/skos/core#definition"
+msgid "One invocation of a tool by an agent: the tool agent (gmeow:usedTool), the requesting model invocation when known (gmeow:calledByInvocation), and the verbatim arguments/result payloads. The agent's actions join the same provenance graph as its claims — an entity the call produced links back via gmeow:wasGeneratedBy (no forward output property, Principle 5), so 'which tool, called by which invocation, with what arguments?' is answerable after the fact. The ModelInvocation idiom one level down."
+msgstr "智能体对工具的一次调用：工具智能体（gmeow:usedTool）、已知时的请求模型调用（gmeow:calledByInvocation），以及原样的参数和结果载荷。智能体的行动与其主张汇入同一个来源图——该调用所产生的实体通过 gmeow:wasGeneratedBy 链接回它（没有正向的输出属性，原则 5），因此“哪个工具、由哪次调用、带着什么参数？”在事后仍可回答。是低一层的 ModelInvocation 惯用法。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/calledByInvocation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The model invocation that requested this tool call. Functional: one requesting invocation per call. Optional: a recording harness may not expose the invocation — a ToolCall without one is still auditable provenance."
+msgstr "请求此工具调用的模型调用。函数性：每个调用一个请求调用。可选：记录工具链可能不暴露该调用——没有它的 ToolCall 仍是可审计的来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/usedTool|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The tool that was called — a SoftwareAgent (an MCP tool, a search service, a code runner). Deliberately no Tool subclass: tool-ness is the role the agent plays in this call event, not an identity. Functional: one tool per call; a multi-tool turn is several ToolCalls."
+msgstr "被调用的工具——一个 SoftwareAgent（MCP 工具、搜索服务、代码运行器）。有意不设 Tool 子类：工具性是该智能体在此调用事件中所扮演的角色，而不是一种身份。函数性：每个调用一个工具；多工具回合对应多个 ToolCall。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/agentic|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Agentic Module — tool-call provenance: an agent's ACTIONS join the same provenance graph as its claims. DELIBERATELY THIN."
+msgstr "GMEOW 智能体模块——工具调用来源：智能体的行动与其主张汇入同一个来源图。有意保持精简。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ActionPolicy|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Scope: the THEORY of a tool surface, not a record of what was run. A performed call is a gmeow:ToolCall; the schema that call instantiates belongs here."
+msgstr "范围：工具表面的理论，而不是所执行内容的记录。已执行的调用是 gmeow:ToolCall；该调用所实例化的模式属于这里。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ActionPolicy|http://www.w3.org/2004/02/skos/core#example"
+msgid "The engine's own policy, published as the gmeow://ontology/action-policy resource and the action_policy tool: one schema per advertised tool, tied to it by logic:mcpToolName."
+msgstr "引擎自身的策略，作为资源 gmeow://ontology/action-policy 和工具 action_policy 发布：每个已公布的工具一个模式，通过 logic:mcpToolName 与之关联。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ToolCall|http://www.w3.org/2004/02/skos/core#example"
+msgid "An assistant's MCP store_claim call: the ToolCall records the tool agent, the verbatim JSON arguments, and the stored claim's id as the result payload; the claim itself links back with gmeow:wasGeneratedBy."
+msgstr "助手的一次 MCP store_claim 调用：ToolCall 记录工具智能体、原样的 JSON 参数，以及作为结果载荷的所存储主张的标识；该主张本身通过 gmeow:wasGeneratedBy 链接回它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ActionPolicy|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when an agent surface must be reasoned about before it is invoked: checking a precondition, planning a compensation, or auditing an executed turn against the theory it declared."
+msgstr "当智能体表面必须在被调用之前就能被推理时使用：检查前置条件、规划补偿，或对照已声明的理论审计已执行的回合。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/derivedBy|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when an assertion an agent emits must remain traceable to the specific tool call that yielded it, so a later reader can audit the answer rather than trusting it."
+msgstr "当智能体发出的断言必须保持可追溯到产生它的具体工具调用时使用，使日后的读者可以审计答案，而不是只能信任它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sessionStoreSegment|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to locate a tool call's audit record inside an append-only session store, when the store is written as a run of segments rather than as one rewritten file."
+msgstr "用于在仅追加的会话存储中定位工具调用的审计记录，此时存储是作为一系列段而不是一个被重写的文件来写入的。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sessionStoreSegmentFunctionality|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the native coherence gate must enforce that gmeow:sessionStoreSegment names exactly one value; this record is the canonical carrier the gate joins, so the obligation is reasoned rather than restated on a shape surface."
+msgstr "当原生一致性门必须强制 gmeow:sessionStoreSegment 恰好命名一个值时使用；该记录是门所连接的规范载体，因此该义务是被推理出来的，而非在形状表面上重述。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ActionPolicy|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for a single tool's schema — that is one member of the policy, not the policy — and avoid it for an access-control rule, which decides who may call rather than what calling means."
+msgstr "避免用于单个工具的模式——那是策略的一个成员，而不是策略本身——也避免用于访问控制规则，后者决定谁可以调用，而不是调用意味着什么。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/derivedBy|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it where the subject is an entity the call produced rather than an assertion about one — that is gmeow:wasGeneratedBy — and avoid it for a computation with no call event, which is gmeow:derivedByFunction."
+msgstr "避免用于主体是调用所产生的实体而不是关于它的断言的情形——那是 gmeow:wasGeneratedBy——也避免用于没有调用事件的计算，那属于 gmeow:derivedByFunction。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sessionStoreSegment|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it to carry the audit payload itself (that is gmeow:toolResult) and avoid re-pointing an existing call at a different segment, which would falsify an append-only record."
+msgstr "避免用它携带审计载荷本身（那是 gmeow:toolResult），也避免把已有的调用重新指向另一个段，那会伪造仅追加的记录。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sessionStoreSegmentFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
+msgstr "当第二个值会使该记录产生歧义时避免使用该记录——应撤回该断言而非削弱它，且绝不将其复刻为手写形状。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ActionPolicy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Publish one policy per agent surface and tie each schema to its tool by logic:mcpToolName, so the advertised surface and the reasoned-about surface cannot drift apart."
+msgstr "为每个智能体表面发布一个策略，并通过 logic:mcpToolName 把每个模式与其工具关联，使所公布的表面与被推理的表面不会分道扬镳。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/derivedBy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Annotate the result statement with the gmeow:ToolCall it came out of, and let the call itself carry the tool, the arguments, and the verbatim payload; a reader recovers the whole provenance chain by following this one edge back."
+msgstr "用产生该结果的 gmeow:ToolCall 来注解结果语句，并让调用本身携带工具、参数和原样载荷；读者沿这一条边回溯，即可恢复整条来源链。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sessionStoreSegment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record the segment identifier at the moment the audit bytes are appended, so the identifier and the bytes are committed together and the trajectory can be replayed in append order."
+msgstr "在追加审计字节的那一刻记录段标识，使标识与字节一并提交，并使轨迹可以按追加顺序重放。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sessionStoreSegmentFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read together with logic:characteristicSort: the pair (logic:characterizes gmeow:sessionStoreSegment, logic:characteristicSort logic:functionalProperty) is the whole obligation, and the OWL grounding view projects the matching characteristic from it."
+msgstr "与 logic:characteristicSort 一并阅读：(logic:characterizes gmeow:sessionStoreSegment, logic:characteristicSort logic:functionalProperty) 这一对构成完整义务，OWL 基础视图据此投影出相应特征。"
