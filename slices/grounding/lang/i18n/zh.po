@@ -2739,3 +2739,163 @@ msgstr "GBNF"
 msgctxt "https://blackcatinformatics.ca/lang/larkFormalism|rdfs:label"
 msgid "Lark"
 msgstr "Lark"
+
+msgctxt "https://blackcatinformatics.ca/lang/SignSystemKind|rdfs:label"
+msgid "Sign System Kind"
+msgstr "符号系统类型"
+
+msgctxt "https://blackcatinformatics.ca/lang/LanguageVariety|rdfs:label"
+msgid "Language Variety"
+msgstr "语言变体"
+
+msgctxt "https://blackcatinformatics.ca/lang/Script|rdfs:label"
+msgid "Script"
+msgstr "文字"
+
+msgctxt "https://blackcatinformatics.ca/lang/Orthography|rdfs:label"
+msgid "Orthography"
+msgstr "正字法"
+
+msgctxt "https://blackcatinformatics.ca/lang/Grammar|rdfs:label"
+msgid "Grammar"
+msgstr "语法"
+
+msgctxt "https://blackcatinformatics.ca/lang/GrammarRule|rdfs:label"
+msgid "Grammar Rule"
+msgstr "语法规则"
+
+msgctxt "https://blackcatinformatics.ca/lang/Modality|rdfs:label"
+msgid "Modality"
+msgstr "模态"
+
+msgctxt "https://blackcatinformatics.ca/lang/naturalLanguageKind|rdfs:label"
+msgid "natural language"
+msgstr "自然语言"
+
+msgctxt "https://blackcatinformatics.ca/lang/formalLanguageKind|rdfs:label"
+msgid "formal language"
+msgstr "形式语言"
+
+msgctxt "https://blackcatinformatics.ca/lang/programmingLanguageKind|rdfs:label"
+msgid "programming language"
+msgstr "编程语言"
+
+msgctxt "https://blackcatinformatics.ca/lang/notationalKind|rdfs:label"
+msgid "notation"
+msgstr "记号系统"
+
+msgctxt "https://blackcatinformatics.ca/lang/gesturalKind|rdfs:label"
+msgid "gestural"
+msgstr "手势"
+
+msgctxt "https://blackcatinformatics.ca/lang/tactileKind|rdfs:label"
+msgid "tactile"
+msgstr "触觉"
+
+msgctxt "https://blackcatinformatics.ca/lang/writtenModality|rdfs:label"
+msgid "written"
+msgstr "书面"
+
+msgctxt "https://blackcatinformatics.ca/lang/spokenModality|rdfs:label"
+msgid "spoken"
+msgstr "口语"
+
+msgctxt "https://blackcatinformatics.ca/lang/signedModality|rdfs:label"
+msgid "signed"
+msgstr "手语"
+
+msgctxt "https://blackcatinformatics.ca/lang/tactileModality|rdfs:label"
+msgid "tactile"
+msgstr "触觉"
+
+msgctxt "https://blackcatinformatics.ca/lang/turtleGrammar|rdfs:label"
+msgid "Turtle grammar"
+msgstr "Turtle 语法"
+
+msgctxt "https://blackcatinformatics.ca/lang/gtsGrammar|rdfs:label"
+msgid "GTS grammar"
+msgstr "GTS 语法"
+
+msgctxt "https://blackcatinformatics.ca/lang/english|rdfs:label"
+msgid "English"
+msgstr "英语"
+
+msgctxt "https://blackcatinformatics.ca/lang/french|rdfs:label"
+msgid "French"
+msgstr "法语"
+
+msgctxt "https://blackcatinformatics.ca/lang/mandarin|rdfs:label"
+msgid "Mandarin Chinese"
+msgstr "普通话"
+
+msgctxt "https://blackcatinformatics.ca/lang/turtle|rdfs:label"
+msgid "Turtle"
+msgstr "Turtle"
+
+msgctxt "https://blackcatinformatics.ca/lang/gts|rdfs:label"
+msgid "GTS"
+msgstr "GTS"
+
+msgctxt "https://blackcatinformatics.ca/lang/nquads|rdfs:label"
+msgid "N-Quads"
+msgstr "N-Quads"
+
+msgctxt "https://blackcatinformatics.ca/lang/pydantic|rdfs:label"
+msgid "Pydantic v2"
+msgstr "Pydantic v2"
+
+msgctxt "https://blackcatinformatics.ca/lang/latinScript|rdfs:label"
+msgid "Latin script"
+msgstr "拉丁文字"
+
+msgctxt "https://blackcatinformatics.ca/lang/hanScript|rdfs:label"
+msgid "Han script"
+msgstr "汉字"
+
+msgctxt "https://blackcatinformatics.ca/lang/englishOrthography|rdfs:label"
+msgid "English orthography"
+msgstr "英语正字法"
+
+msgctxt "https://blackcatinformatics.ca/lang/frenchOrthography|rdfs:label"
+msgid "French orthography"
+msgstr "法语正字法"
+
+msgctxt "https://blackcatinformatics.ca/lang/mandarinOrthography|rdfs:label"
+msgid "Mandarin orthography"
+msgstr "普通话正字法"
+
+msgctxt "https://blackcatinformatics.ca/lang/gmeowEnglish|rdfs:label"
+msgid "GMEOW English carrier"
+msgstr "GMEOW 英语载体"
+
+msgctxt "https://blackcatinformatics.ca/lang/gmeowEnglishOrthography|rdfs:label"
+msgid "GMEOW English orthography"
+msgstr "GMEOW 英语正字法"
+
+msgctxt "https://blackcatinformatics.ca/lang/gmeowFrench|rdfs:label"
+msgid "GMEOW French carrier"
+msgstr "GMEOW 法语载体"
+
+msgctxt "https://blackcatinformatics.ca/lang/gmeowFrenchOrthography|rdfs:label"
+msgid "GMEOW French orthography"
+msgstr "GMEOW 法语正字法"
+
+msgctxt "https://blackcatinformatics.ca/lang/gmeowMandarin|rdfs:label"
+msgid "GMEOW Mandarin carrier"
+msgstr "GMEOW 普通话载体"
+
+msgctxt "https://blackcatinformatics.ca/lang/gmeowMandarinOrthography|rdfs:label"
+msgid "GMEOW Mandarin orthography"
+msgstr "GMEOW 普通话正字法"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnanalyzedProse|rdfs:label"
+msgid "Unanalyzed Prose"
+msgstr "未分析文本"
+
+msgctxt "https://blackcatinformatics.ca/lang/Phone|rdfs:label"
+msgid "Phone"
+msgstr "音素"
+
+msgctxt "https://blackcatinformatics.ca/lang/Morpheme|rdfs:label"
+msgid "Morpheme"
+msgstr "语素"

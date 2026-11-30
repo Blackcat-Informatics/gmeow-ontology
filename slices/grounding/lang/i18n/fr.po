@@ -2739,3 +2739,163 @@ msgstr "GBNF"
 msgctxt "https://blackcatinformatics.ca/lang/larkFormalism|rdfs:label"
 msgid "Lark"
 msgstr "Lark"
+
+msgctxt "https://blackcatinformatics.ca/lang/SignSystemKind|rdfs:label"
+msgid "Sign System Kind"
+msgstr "Type de système de signes"
+
+msgctxt "https://blackcatinformatics.ca/lang/LanguageVariety|rdfs:label"
+msgid "Language Variety"
+msgstr "Variété de langue"
+
+msgctxt "https://blackcatinformatics.ca/lang/Script|rdfs:label"
+msgid "Script"
+msgstr "Écriture"
+
+msgctxt "https://blackcatinformatics.ca/lang/Orthography|rdfs:label"
+msgid "Orthography"
+msgstr "Orthographe"
+
+msgctxt "https://blackcatinformatics.ca/lang/Grammar|rdfs:label"
+msgid "Grammar"
+msgstr "Grammaire"
+
+msgctxt "https://blackcatinformatics.ca/lang/GrammarRule|rdfs:label"
+msgid "Grammar Rule"
+msgstr "Règle de grammaire"
+
+msgctxt "https://blackcatinformatics.ca/lang/Modality|rdfs:label"
+msgid "Modality"
+msgstr "Modalité"
+
+msgctxt "https://blackcatinformatics.ca/lang/naturalLanguageKind|rdfs:label"
+msgid "natural language"
+msgstr "langue naturelle"
+
+msgctxt "https://blackcatinformatics.ca/lang/formalLanguageKind|rdfs:label"
+msgid "formal language"
+msgstr "langage formel"
+
+msgctxt "https://blackcatinformatics.ca/lang/programmingLanguageKind|rdfs:label"
+msgid "programming language"
+msgstr "langage de programmation"
+
+msgctxt "https://blackcatinformatics.ca/lang/notationalKind|rdfs:label"
+msgid "notation"
+msgstr "notation"
+
+msgctxt "https://blackcatinformatics.ca/lang/gesturalKind|rdfs:label"
+msgid "gestural"
+msgstr "gestuel"
+
+msgctxt "https://blackcatinformatics.ca/lang/tactileKind|rdfs:label"
+msgid "tactile"
+msgstr "tactile"
+
+msgctxt "https://blackcatinformatics.ca/lang/writtenModality|rdfs:label"
+msgid "written"
+msgstr "écrit"
+
+msgctxt "https://blackcatinformatics.ca/lang/spokenModality|rdfs:label"
+msgid "spoken"
+msgstr "oral"
+
+msgctxt "https://blackcatinformatics.ca/lang/signedModality|rdfs:label"
+msgid "signed"
+msgstr "signé"
+
+msgctxt "https://blackcatinformatics.ca/lang/tactileModality|rdfs:label"
+msgid "tactile"
+msgstr "tactile"
+
+msgctxt "https://blackcatinformatics.ca/lang/turtleGrammar|rdfs:label"
+msgid "Turtle grammar"
+msgstr "grammaire Turtle"
+
+msgctxt "https://blackcatinformatics.ca/lang/gtsGrammar|rdfs:label"
+msgid "GTS grammar"
+msgstr "grammaire GTS"
+
+msgctxt "https://blackcatinformatics.ca/lang/english|rdfs:label"
+msgid "English"
+msgstr "anglais"
+
+msgctxt "https://blackcatinformatics.ca/lang/french|rdfs:label"
+msgid "French"
+msgstr "français"
+
+msgctxt "https://blackcatinformatics.ca/lang/mandarin|rdfs:label"
+msgid "Mandarin Chinese"
+msgstr "chinois mandarin"
+
+msgctxt "https://blackcatinformatics.ca/lang/turtle|rdfs:label"
+msgid "Turtle"
+msgstr "Turtle"
+
+msgctxt "https://blackcatinformatics.ca/lang/gts|rdfs:label"
+msgid "GTS"
+msgstr "GTS"
+
+msgctxt "https://blackcatinformatics.ca/lang/nquads|rdfs:label"
+msgid "N-Quads"
+msgstr "N-Quads"
+
+msgctxt "https://blackcatinformatics.ca/lang/pydantic|rdfs:label"
+msgid "Pydantic v2"
+msgstr "Pydantic v2"
+
+msgctxt "https://blackcatinformatics.ca/lang/latinScript|rdfs:label"
+msgid "Latin script"
+msgstr "écriture latine"
+
+msgctxt "https://blackcatinformatics.ca/lang/hanScript|rdfs:label"
+msgid "Han script"
+msgstr "écriture han"
+
+msgctxt "https://blackcatinformatics.ca/lang/englishOrthography|rdfs:label"
+msgid "English orthography"
+msgstr "orthographe anglaise"
+
+msgctxt "https://blackcatinformatics.ca/lang/frenchOrthography|rdfs:label"
+msgid "French orthography"
+msgstr "orthographe française"
+
+msgctxt "https://blackcatinformatics.ca/lang/mandarinOrthography|rdfs:label"
+msgid "Mandarin orthography"
+msgstr "orthographe du mandarin"
+
+msgctxt "https://blackcatinformatics.ca/lang/gmeowEnglish|rdfs:label"
+msgid "GMEOW English carrier"
+msgstr "support anglais GMEOW"
+
+msgctxt "https://blackcatinformatics.ca/lang/gmeowEnglishOrthography|rdfs:label"
+msgid "GMEOW English orthography"
+msgstr "orthographe anglaise GMEOW"
+
+msgctxt "https://blackcatinformatics.ca/lang/gmeowFrench|rdfs:label"
+msgid "GMEOW French carrier"
+msgstr "support français GMEOW"
+
+msgctxt "https://blackcatinformatics.ca/lang/gmeowFrenchOrthography|rdfs:label"
+msgid "GMEOW French orthography"
+msgstr "orthographe française GMEOW"
+
+msgctxt "https://blackcatinformatics.ca/lang/gmeowMandarin|rdfs:label"
+msgid "GMEOW Mandarin carrier"
+msgstr "support mandarin GMEOW"
+
+msgctxt "https://blackcatinformatics.ca/lang/gmeowMandarinOrthography|rdfs:label"
+msgid "GMEOW Mandarin orthography"
+msgstr "orthographe du mandarin GMEOW"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnanalyzedProse|rdfs:label"
+msgid "Unanalyzed Prose"
+msgstr "Prose non analysée"
+
+msgctxt "https://blackcatinformatics.ca/lang/Phone|rdfs:label"
+msgid "Phone"
+msgstr "Phone"
+
+msgctxt "https://blackcatinformatics.ca/lang/Morpheme|rdfs:label"
+msgid "Morpheme"
+msgstr "Morphème"
