@@ -3379,3 +3379,243 @@ msgstr "valeur du trait"
 msgctxt "https://blackcatinformatics.ca/lang/featureLayer|rdfs:label"
 msgid "feature layer"
 msgstr "couche du trait"
+
+msgctxt "https://blackcatinformatics.ca/lang/compositionLevel|rdfs:label"
+msgid "composition level"
+msgstr "niveau de composition"
+
+msgctxt "https://blackcatinformatics.ca/lang/formSlot|rdfs:label"
+msgid "form slot"
+msgstr "emplacement de forme"
+
+msgctxt "https://blackcatinformatics.ca/lang/slotIndex|rdfs:label"
+msgid "slot index"
+msgstr "indice d'emplacement"
+
+msgctxt "https://blackcatinformatics.ca/lang/slotForm|rdfs:label"
+msgid "slot form"
+msgstr "forme d'emplacement"
+
+msgctxt "https://blackcatinformatics.ca/lang/slotRole|rdfs:label"
+msgid "slot role"
+msgstr "rôle d'emplacement"
+
+msgctxt "https://blackcatinformatics.ca/lang/dependencyRelation|rdfs:label"
+msgid "dependency relation"
+msgstr "relation de dépendance"
+
+msgctxt "https://blackcatinformatics.ca/lang/dependsOn|rdfs:label"
+msgid "depends on"
+msgstr "dépend de"
+
+msgctxt "https://blackcatinformatics.ca/lang/inAnalysis|rdfs:label"
+msgid "in analysis"
+msgstr "dans l'analyse"
+
+msgctxt "https://blackcatinformatics.ca/lang/formHead|rdfs:label"
+msgid "form head"
+msgstr "tête de forme"
+
+msgctxt "https://blackcatinformatics.ca/lang/licensedBy|rdfs:label"
+msgid "licensed by"
+msgstr "licencié par"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnwiredFlagshipScenario|rdfs:label"
+msgid "Unwired Flagship Scenario"
+msgstr "Scénario phare non câblé"
+
+msgctxt "https://blackcatinformatics.ca/lang/Sense|rdfs:label"
+msgid "Sense"
+msgstr "Sens"
+
+msgctxt "https://blackcatinformatics.ca/lang/LexicalConcept|rdfs:label"
+msgid "Lexical Concept"
+msgstr "Concept lexical"
+
+msgctxt "https://blackcatinformatics.ca/lang/DenotationKind|rdfs:label"
+msgid "Denotation Kind"
+msgstr "Type de dénotation"
+
+msgctxt "https://blackcatinformatics.ca/lang/Intension|rdfs:label"
+msgid "Intension"
+msgstr "Intension"
+
+msgctxt "https://blackcatinformatics.ca/lang/IndexicalAnchor|rdfs:label"
+msgid "Indexical Anchor"
+msgstr "Ancrage indexical"
+
+msgctxt "https://blackcatinformatics.ca/lang/IndexicalAnchorKind|rdfs:label"
+msgid "Indexical Anchor Kind"
+msgstr "Type d'ancrage indexical"
+
+msgctxt "https://blackcatinformatics.ca/lang/DiscourseReferent|rdfs:label"
+msgid "Discourse Referent"
+msgstr "Référent de discours"
+
+msgctxt "https://blackcatinformatics.ca/lang/CommunicativeAct|rdfs:label"
+msgid "Communicative Act"
+msgstr "Acte communicatif"
+
+msgctxt "https://blackcatinformatics.ca/lang/CommunicativeForce|rdfs:label"
+msgid "Communicative Force"
+msgstr "Force communicative"
+
+msgctxt "https://blackcatinformatics.ca/lang/SenseRelation|rdfs:label"
+msgid "Sense Relation"
+msgstr "Relation de sens"
+
+msgctxt "https://blackcatinformatics.ca/lang/SenseRelationKind|rdfs:label"
+msgid "Sense Relation Kind"
+msgstr "Type de relation de sens"
+
+msgctxt "https://blackcatinformatics.ca/lang/CompositionRule|rdfs:label"
+msgid "Composition Rule"
+msgstr "Règle de composition"
+
+msgctxt "https://blackcatinformatics.ca/lang/FregeDisjointnessAxiom|rdfs:label"
+msgid "Frege-triangle disjointness axiom"
+msgstr "axiome de disjonction du triangle de Frege"
+
+msgctxt "https://blackcatinformatics.ca/lang/ActObservationDisjointnessAxiom|rdfs:label"
+msgid "interpretation-act and observation disjointness axiom"
+msgstr "axiome de disjonction entre acte d'interprétation et observation"
+
+msgctxt "https://blackcatinformatics.ca/lang/denotesEntity|rdfs:label"
+msgid "denotes entity"
+msgstr "dénote l'entité"
+
+msgctxt "https://blackcatinformatics.ca/lang/denotesClass|rdfs:label"
+msgid "denotes class"
+msgstr "dénote la classe"
+
+msgctxt "https://blackcatinformatics.ca/lang/denotesLogicFormula|rdfs:label"
+msgid "denotes logic formula"
+msgstr "dénote la formule logique"
+
+msgctxt "https://blackcatinformatics.ca/lang/denotesLogicTerm|rdfs:label"
+msgid "denotes logic term"
+msgstr "dénote le terme logique"
+
+msgctxt "https://blackcatinformatics.ca/lang/denotesLogicType|rdfs:label"
+msgid "denotes logic type"
+msgstr "dénote le type logique"
+
+msgctxt "https://blackcatinformatics.ca/lang/denotesByDescription|rdfs:label"
+msgid "denotes by description"
+msgstr "dénote par description"
+
+msgctxt "https://blackcatinformatics.ca/lang/denotesQuery|rdfs:label"
+msgid "denotes query"
+msgstr "dénote la requête"
+
+msgctxt "https://blackcatinformatics.ca/lang/hypernymy|rdfs:label"
+msgid "hypernymy"
+msgstr "hyperonymie"
+
+msgctxt "https://blackcatinformatics.ca/lang/hyponymy|rdfs:label"
+msgid "hyponymy"
+msgstr "hyponymie"
+
+msgctxt "https://blackcatinformatics.ca/lang/personDeixis|rdfs:label"
+msgid "person deixis"
+msgstr "déixis de personne"
+
+msgctxt "https://blackcatinformatics.ca/lang/timeDeixis|rdfs:label"
+msgid "time deixis"
+msgstr "déixis temporelle"
+
+msgctxt "https://blackcatinformatics.ca/lang/placeDeixis|rdfs:label"
+msgid "place deixis"
+msgstr "déixis spatiale"
+
+msgctxt "https://blackcatinformatics.ca/lang/discourseDeixis|rdfs:label"
+msgid "discourse deixis"
+msgstr "déixis discursive"
+
+msgctxt "https://blackcatinformatics.ca/lang/socialDeixis|rdfs:label"
+msgid "social deixis"
+msgstr "déixis sociale"
+
+msgctxt "https://blackcatinformatics.ca/lang/assertForce|rdfs:label"
+msgid "assert"
+msgstr "affirmer"
+
+msgctxt "https://blackcatinformatics.ca/lang/askForce|rdfs:label"
+msgid "ask"
+msgstr "demander"
+
+msgctxt "https://blackcatinformatics.ca/lang/orderForce|rdfs:label"
+msgid "order"
+msgstr "ordonner"
+
+msgctxt "https://blackcatinformatics.ca/lang/promiseForce|rdfs:label"
+msgid "promise"
+msgstr "promettre"
+
+msgctxt "https://blackcatinformatics.ca/lang/defineForce|rdfs:label"
+msgid "define"
+msgstr "définir"
+
+msgctxt "https://blackcatinformatics.ca/lang/FregeConflation|rdfs:label"
+msgid "Frege Conflation"
+msgstr "Confusion fregéenne"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnderspecifiedDenotation|rdfs:label"
+msgid "Underspecified Denotation"
+msgstr "Dénotation sous-spécifiée"
+
+msgctxt "https://blackcatinformatics.ca/lang/SurfaceLevelDenotation|rdfs:label"
+msgid "Surface-Level Denotation"
+msgstr "Dénotation de surface"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnroutedAmbiguousDenotation|rdfs:label"
+msgid "Unrouted Ambiguous Denotation"
+msgstr "Dénotation ambiguë non acheminée"
+
+msgctxt "https://blackcatinformatics.ca/lang/DenotationKindMismatch|rdfs:label"
+msgid "Denotation Kind Mismatch"
+msgstr "Incompatibilité de type de dénotation"
+
+msgctxt "https://blackcatinformatics.ca/lang/ActObservationConflation|rdfs:label"
+msgid "Act–Observation Conflation"
+msgstr "Confusion entre acte et observation"
+
+msgctxt "https://blackcatinformatics.ca/lang/UngroundedReadingClaim|rdfs:label"
+msgid "Ungrounded Reading Claim"
+msgstr "Affirmation de lecture non fondée"
+
+msgctxt "https://blackcatinformatics.ca/lang/SilentDisambiguation|rdfs:label"
+msgid "Silent Disambiguation"
+msgstr "Désambiguïsation silencieuse"
+
+msgctxt "https://blackcatinformatics.ca/lang/UnanchoredIndexical|rdfs:label"
+msgid "Unanchored Indexical"
+msgstr "Indexical non ancré"
+
+msgctxt "https://blackcatinformatics.ca/lang/ConfidenceAsProbability|rdfs:label"
+msgid "Confidence As Probability"
+msgstr "Confiance assimilée à une probabilité"
+
+msgctxt "https://blackcatinformatics.ca/lang/UndeclaredLoweringStage|rdfs:label"
+msgid "Undeclared Lowering Stage"
+msgstr "Étape de réduction non déclarée"
+
+msgctxt "https://blackcatinformatics.ca/lang/senseOf|rdfs:label"
+msgid "sense of"
+msgstr "sens de"
+
+msgctxt "https://blackcatinformatics.ca/lang/evokes|rdfs:label"
+msgid "evokes"
+msgstr "évoque"
+
+msgctxt "https://blackcatinformatics.ca/lang/relatesSense|rdfs:label"
+msgid "relates sense"
+msgstr "relie le sens"
+
+msgctxt "https://blackcatinformatics.ca/lang/senseRelationKind|rdfs:label"
+msgid "sense relation kind"
+msgstr "type de relation de sens"
+
+msgctxt "https://blackcatinformatics.ca/lang/denotedForm|rdfs:label"
+msgid "denoted form"
+msgstr "forme dénotée"
