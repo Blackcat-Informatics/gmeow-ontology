@@ -279,6 +279,14 @@ impl HeadSupport {
     }
 }
 
+/// One member's publication, computed and not yet installed. `conditions` is
+/// `None` when the member's join was empty, which removes it from the head.
+#[derive(Debug)]
+struct PreparedHeadSupport {
+    value: usize,
+    conditions: Option<Vec<PreparedCondition>>,
+}
+
 /// Reusable storage for one member's transposed support, one buffer per
 /// representation so a sparse support never touches a universe-width bitset.
 struct TransposeScratch {
@@ -304,9 +312,16 @@ type Row = std::sync::Arc<AdaptiveDomain>;
 /// mutated in place once shared: growth interns the grown content.
 /// Replacement retires unshared displaced content eagerly; the count-based sweep
 /// collects other stale entries, including those whose snapshot owners later end.
+///
+/// Rows are bucketed by a fold of their content (`AdaptiveDomain::content_fold`).
+/// A bucket holds at most one resident row per content, so lookup, insertion and
+/// removal agree with a set keyed by content. Bucket order is never observed: the
+/// table is scanned only to total a footprint and to sweep rows by owner count,
+/// and neither result depends on the order of the scan.
 #[derive(Debug, Clone, Default)]
 struct RowTable {
-    rows: std::collections::HashSet<InternedRow>,
+    rows: HashMap<u64, Vec<Row>>,
+    resident: usize,
     live_at_sweep: usize,
 }
 
@@ -319,30 +334,27 @@ struct RowTableFootprint {
     stale_payload_bytes: usize,
 }
 
-/// A table entry keyed by the content its row denotes.
-#[derive(Debug, Clone)]
-struct InternedRow(Row);
-
-impl PartialEq for InternedRow {
-    fn eq(&self, other: &Self) -> bool {
-        SupportContent(&self.0) == SupportContent(&other.0)
-    }
-}
-
-impl Eq for InternedRow {}
-
-impl std::hash::Hash for InternedRow {
-    fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
-        SupportContent(&self.0).hash(state);
-    }
-}
-
 impl RowTable {
     /// Retire a replaced content only when the table and this displaced owner
     /// are its sole owners. Other keyed rows and cloned summaries keep it live.
     fn retire(&mut self, displaced: Row) {
-        if Row::strong_count(&displaced) == 2 {
-            self.rows.remove(&InternedRow(displaced));
+        if Row::strong_count(&displaced) != 2 {
+            return;
+        }
+        let fold = displaced.content_fold();
+        let Some(bucket) = self.rows.get_mut(&fold) else {
+            return;
+        };
+        let Some(index) = bucket
+            .iter()
+            .position(|resident| resident.same_content(&displaced))
+        else {
+            return;
+        };
+        bucket.swap_remove(index);
+        self.resident -= 1;
+        if bucket.is_empty() {
+            self.rows.remove(&fold);
         }
     }
 
@@ -350,11 +362,11 @@ impl RowTable {
     /// strong owner; references in another summary's table also keep a row live.
     fn footprint(&self) -> RowTableFootprint {
         let mut result = RowTableFootprint::default();
-        for row in &self.rows {
-            let bytes = row.0.payload_bytes();
+        for row in self.rows.values().flatten() {
+            let bytes = row.payload_bytes();
             result.rows += 1;
             result.payload_bytes += bytes;
-            if Row::strong_count(&row.0) == 1 {
+            if Row::strong_count(row) == 1 {
                 result.stale_rows += 1;
                 result.stale_payload_bytes += bytes;
             }
@@ -364,17 +376,31 @@ impl RowTable {
 
     /// The resident row for this content, adopting `row` when it is new.
     fn intern(&mut self, row: AdaptiveDomain) -> Row {
-        let entry = InternedRow(Row::new(row));
-        if let Some(existing) = self.rows.get(&entry) {
-            return Row::clone(&existing.0);
+        let fold = row.content_fold();
+        self.intern_folded(fold, row)
+    }
+
+    /// `intern` for a caller that already holds the row's `content_fold`.
+    fn intern_folded(&mut self, fold: u64, row: AdaptiveDomain) -> Row {
+        if let Some(existing) = self
+            .rows
+            .get(&fold)
+            .and_then(|bucket| bucket.iter().find(|resident| resident.same_content(&row)))
+        {
+            return Row::clone(existing);
         }
-        let shared = Row::clone(&entry.0);
-        self.rows.insert(entry);
+        let shared = Row::new(row);
+        self.rows.entry(fold).or_default().push(Row::clone(&shared));
+        self.resident += 1;
         // Replacements retire their unshared old contents directly. A sweep
         // collects other stale entries once the table doubles past its last live size.
-        if self.rows.len() > 2 * self.live_at_sweep.max(1 << 12) {
-            self.rows.retain(|row| Row::strong_count(&row.0) > 1);
-            self.live_at_sweep = self.rows.len();
+        if self.resident > 2 * self.live_at_sweep.max(1 << 12) {
+            self.rows.retain(|_, bucket| {
+                bucket.retain(|row| Row::strong_count(row) > 1);
+                !bucket.is_empty()
+            });
+            self.resident = self.rows.values().map(Vec::len).sum();
+            self.live_at_sweep = self.resident;
         }
         shared
     }
@@ -386,10 +412,7 @@ struct SupportContent<'a>(&'a AdaptiveDomain);
 
 impl PartialEq for SupportContent<'_> {
     fn eq(&self, other: &Self) -> bool {
-        match (self.0, other.0) {
-            (AdaptiveDomain::Dense(left), AdaptiveDomain::Dense(right)) => left == right,
-            (left, right) => left.nonzero_words().eq(right.nonzero_words()),
-        }
+        self.0.same_content(other.0)
     }
 }
 
@@ -397,11 +420,16 @@ impl Eq for SupportContent<'_> {}
 
 impl std::hash::Hash for SupportContent<'_> {
     fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
-        for (index, word) in self.0.nonzero_words() {
-            state.write_usize(index);
-            state.write_u64(word);
-        }
+        state.write_u64(self.0.content_fold());
     }
+}
+
+/// One step of `AdaptiveDomain::content_fold`: absorb a nonzero bitset word and
+/// its position.
+#[inline]
+fn fold_step(fold: u64, index: usize, word: u64) -> u64 {
+    (fold.rotate_left(5) ^ (index as u64).wrapping_mul(0x9e37_79b9_7f4a_7c15) ^ word)
+        .wrapping_mul(0x517c_c1b7_2722_0a95)
 }
 
 /// Exact partition refinement over candidate positions. Each split separates,
@@ -1073,6 +1101,51 @@ impl AdaptiveDomain {
         }
     }
 
+    /// A fold of the member set that depends only on its members: the nonzero
+    /// bitset words in index order, whichever representation stores them. Equal
+    /// sets fold equally; the fold is not an identity, so a caller confirms equal
+    /// folds with `same_content`.
+    fn content_fold(&self) -> u64 {
+        let mut fold = 0xcbf2_9ce4_8422_2325;
+        match self {
+            Self::Dense(domain) => {
+                for (index, &word) in domain.0.iter().enumerate() {
+                    if word != 0 {
+                        fold = fold_step(fold, index, word);
+                    }
+                }
+            }
+            Self::Sparse { values, .. } => {
+                let mut rest = values.as_slice();
+                while let Some(&first) = rest.first() {
+                    let index = first / 64;
+                    let group = rest.partition_point(|value| value / 64 == index);
+                    let word = rest[..group]
+                        .iter()
+                        .fold(0u64, |word, value| word | 1 << (value % 64));
+                    fold = fold_step(fold, index, word);
+                    rest = &rest[group..];
+                }
+            }
+        }
+        fold
+    }
+
+    /// Whether both denote the same member set, whichever representation each
+    /// uses. Sparse indices are sorted and distinct.
+    fn same_content(&self, other: &Self) -> bool {
+        match (self, other) {
+            (Self::Dense(left), Self::Dense(right)) => left == right,
+            (Self::Sparse { values: left, .. }, Self::Sparse { values: right, .. }) => {
+                left == right
+            }
+            (Self::Dense(dense), Self::Sparse { values, .. })
+            | (Self::Sparse { values, .. }, Self::Dense(dense)) => {
+                dense.len() == values.len() && values.iter().all(|&value| dense.contains(value))
+            }
+        }
+    }
+
     /// Materialize only the values admitted by the current join column.
     fn intersected(&self, filter: &Domain) -> Domain {
         match self {
@@ -1464,7 +1537,7 @@ impl FlowSummary {
             keyed_rows = keyed,
             resident_dense_rows = dense,
             distinct_rows = self.distinct_support_rows(),
-            interned_rows = self.rows.rows.len(),
+            interned_rows = self.rows.resident,
             logical_support_mb = logical >> 20,
             resident_support_mb = resident >> 20,
             "value-flow closure footprint",
@@ -1682,43 +1755,99 @@ impl FlowSummary {
         opposite: Members<'_>,
         size: usize,
     ) -> bool {
+        let prepared = self.prepare_condition(predicate, side, value, opposite, size);
+        self.apply_condition(prepared, value, size)
+    }
+
+    /// Everything `publish_condition` computes from the current state without
+    /// changing it: the grown row for the key, or nothing when a rectangle already
+    /// covers the support or the row already holds it. Reads only the key's own
+    /// row and the relation's rectangles, so the result is the same whenever the
+    /// state differs from this one only in other keys' rows.
+    fn prepare_condition(
+        &self,
+        predicate: usize,
+        side: usize,
+        value: usize,
+        opposite: Members<'_>,
+        size: usize,
+    ) -> PreparedCondition {
+        let relation = self.relations.get(&predicate);
+        let covered =
+            relation.is_some_and(|relation| relation.rectangle_covers(side, value, opposite));
+        let existing = relation.and_then(|relation| {
+            if side == 0 {
+                relation.by_subject.get(&value)
+            } else {
+                relation.by_object.get(&value)
+            }
+        });
+        let grown = if covered || existing.is_some_and(|row| row.contains_all(opposite)) {
+            None
+        } else {
+            let mut row = existing.map_or_else(
+                || AdaptiveDomain::empty(size),
+                |row| AdaptiveDomain::clone(row),
+            );
+            let changed = row.union_members(opposite);
+            Some(GrownRow {
+                fold: row.content_fold(),
+                row,
+                changed,
+            })
+        };
+        PreparedCondition {
+            predicate,
+            side,
+            grown,
+        }
+    }
+
+    /// Install a prepared condition for `value`; true when the support grew.
+    fn apply_condition(&mut self, prepared: PreparedCondition, value: usize, size: usize) -> bool {
+        let PreparedCondition {
+            predicate,
+            side,
+            grown,
+        } = prepared;
         let relation = self
             .relations
             .entry(predicate)
             .or_insert_with(|| RelationSummary::empty(size));
-        if relation.rectangle_covers(side, value, opposite) {
+        let Some(grown) = grown else {
             return false;
-        }
+        };
         let supports = if side == 0 {
             &mut relation.by_subject
         } else {
             &mut relation.by_object
         };
-        let row = supports.entry(value);
-        if let std::collections::btree_map::Entry::Occupied(row) = &row
-            && row.get().contains_all(opposite)
-        {
-            return false;
+        let shared = self.rows.intern_folded(grown.fold, grown.row);
+        if let Some(displaced) = supports.insert(value, shared) {
+            self.rows.retire(displaced);
         }
-        let mut grown = match &row {
-            std::collections::btree_map::Entry::Occupied(row) => AdaptiveDomain::clone(row.get()),
-            std::collections::btree_map::Entry::Vacant(_) => AdaptiveDomain::empty(size),
-        };
-        let changed = grown.union_members(opposite);
-        let shared = self.rows.intern(grown);
-        match row {
-            std::collections::btree_map::Entry::Occupied(mut row) => {
-                self.rows.retire(row.insert(shared));
-            }
-            std::collections::btree_map::Entry::Vacant(row) => {
-                row.insert(shared);
-            }
-        }
-        if changed {
+        if grown.changed {
             self.index_condition(predicate, side, value, size);
         }
-        changed
+        grown.changed
     }
+}
+
+/// A row grown by one published support, with its content fold.
+#[derive(Debug)]
+struct GrownRow {
+    row: AdaptiveDomain,
+    fold: u64,
+    changed: bool,
+}
+
+/// One support condition of one value, ready to install. `grown` is `None` when
+/// publishing it changes nothing.
+#[derive(Debug)]
+struct PreparedCondition {
+    predicate: usize,
+    side: usize,
+    grown: Option<GrownRow>,
 }
 
 /// Immutable variable layouts and native value cells, shared across input shapes.
@@ -2631,12 +2760,76 @@ impl ValueFlow {
         symmetric_value_sides: bool,
         changed_predicates: &mut BTreeSet<usize>,
     ) {
-        let Some(support) = support else {
+        let prepared = self.prepare_head_support(
+            state,
+            slot,
+            value,
+            support,
+            exchange,
+            scratch,
+            symmetric_value_sides,
+        );
+        self.apply_head_support(
+            state,
+            slot,
+            prepared,
+            domains,
+            symmetric_value_sides,
+            changed_predicates,
+        );
+    }
+
+    /// Install a prepared member publication: the serial half of publishing.
+    fn apply_head_support(
+        &self,
+        state: &mut FlowSummary,
+        slot: usize,
+        prepared: PreparedHeadSupport,
+        domains: &mut [Domain; 3],
+        symmetric_value_sides: bool,
+        changed_predicates: &mut BTreeSet<usize>,
+    ) {
+        let PreparedHeadSupport { value, conditions } = prepared;
+        let Some(conditions) = conditions else {
             domains[slot].remove(value);
             if slot == 0 && symmetric_value_sides {
                 domains[2].remove(value);
             }
             return;
+        };
+        for condition in conditions {
+            let predicate = condition.predicate;
+            if state.apply_condition(condition, value, self.universe.size()) {
+                changed_predicates.insert(predicate);
+            }
+        }
+    }
+
+    /// Compute, without changing `state`, every condition publishing one member's
+    /// support would install: the support with the exchanged pair transposed,
+    /// grown into each head predicate's row for the member.
+    ///
+    /// A publication reads and later writes only rows keyed by its own `value`
+    /// (and the relations' rectangles, which publication never changes), and no
+    /// two members of one head share a value, so the conditions prepared for the
+    /// members of a head are the same whether prepared before or between each
+    /// other's installation.
+    #[allow(clippy::too_many_arguments)]
+    fn prepare_head_support(
+        &self,
+        state: &FlowSummary,
+        slot: usize,
+        value: usize,
+        support: Option<&HeadSupport>,
+        exchange: usize,
+        scratch: &mut TransposeScratch,
+        symmetric_value_sides: bool,
+    ) -> PreparedHeadSupport {
+        let Some(support) = support else {
+            return PreparedHeadSupport {
+                value,
+                conditions: None,
+            };
         };
         let transpose = |index: usize| {
             if index == exchange {
@@ -2691,16 +2884,17 @@ impl ValueFlow {
                 }
             }
         };
+        let size = self.universe.size();
+        let mut conditions = Vec::with_capacity(support.predicates.len());
         for predicate in support.predicates.iter().map(|&index| transpose(index)) {
-            if state.publish_condition(predicate, slot / 2, value, opposite, self.universe.size()) {
-                changed_predicates.insert(predicate);
+            conditions.push(state.prepare_condition(predicate, slot / 2, value, opposite, size));
+            if slot == 0 && symmetric_value_sides {
+                conditions.push(state.prepare_condition(predicate, 1, value, opposite, size));
             }
-            if slot == 0
-                && symmetric_value_sides
-                && state.publish_condition(predicate, 1, value, opposite, self.universe.size())
-            {
-                changed_predicates.insert(predicate);
-            }
+        }
+        PreparedHeadSupport {
+            value,
+            conditions: Some(conditions),
         }
     }
 
@@ -3092,26 +3286,48 @@ impl ValueFlow {
                     .flat_map(|(class, members)| members.iter().map(move |&value| (value, class)))
                     .collect();
                 publications.sort_unstable();
-                for (value, class) in publications {
-                    if value != classes[class][0]
-                        && let Some(HeadSupport {
-                            predicates,
-                            opposite: AdaptiveDomain::Dense(domain),
-                        }) = &supports[class]
-                    {
-                        transposed_dense_bytes += domain.0.len() * 8 * predicates.len();
+                // Each batch is prepared in parallel against the state as the
+                // previous batch left it, then installed serially in candidate
+                // order. Preparation changes nothing, and installation is the
+                // same sequence of steps, in the same order, as publishing each
+                // member in turn: see `prepare_head_support`.
+                for batch in publications.chunks(PARALLEL_HEAD_REFINEMENT_CHUNK_SIZE) {
+                    let snapshot: &FlowSummary = state;
+                    let prepared: Vec<PreparedHeadSupport> = batch
+                        .par_iter()
+                        .map_init(
+                            || TransposeScratch::new(self.universe.size()),
+                            |scratch, &(value, class)| {
+                                self.prepare_head_support(
+                                    snapshot,
+                                    slot,
+                                    value,
+                                    supports[class].as_ref(),
+                                    classes[class][0],
+                                    scratch,
+                                    symmetric_value_sides,
+                                )
+                            },
+                        )
+                        .collect();
+                    for (prepared, &(value, class)) in prepared.into_iter().zip(batch) {
+                        if value != classes[class][0]
+                            && let Some(HeadSupport {
+                                predicates,
+                                opposite: AdaptiveDomain::Dense(domain),
+                            }) = &supports[class]
+                        {
+                            transposed_dense_bytes += domain.0.len() * 8 * predicates.len();
+                        }
+                        self.apply_head_support(
+                            state,
+                            slot,
+                            prepared,
+                            &mut domains,
+                            symmetric_value_sides,
+                            changed_predicates,
+                        );
                     }
-                    self.publish_head_support(
-                        state,
-                        slot,
-                        value,
-                        supports[class].as_ref(),
-                        classes[class][0],
-                        &mut scratch,
-                        &mut domains,
-                        symmetric_value_sides,
-                        changed_predicates,
-                    );
                 }
                 timings[2] = published.elapsed().as_millis();
                 if trace_large {

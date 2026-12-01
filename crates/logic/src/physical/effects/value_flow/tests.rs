@@ -393,6 +393,45 @@ fn sparse_operands_denote_the_same_support_as_bitset_operands() {
     }
 }
 
+/// INVARIANT: a row table holds each distinct support content exactly once, and
+/// finds it whichever representation presents it, so equal supports always share
+/// one resident row and a retired content leaves the table.
+#[test]
+fn row_table_keeps_one_resident_row_per_content_across_representations() {
+    let size = 640;
+    let members = [3, 70, 639];
+    let sparse = AdaptiveDomain::Sparse {
+        size,
+        values: members.to_vec(),
+    };
+    let mut bits = Domain::empty(size);
+    for member in members {
+        bits.insert(member);
+    }
+    let dense = AdaptiveDomain::Dense(bits);
+    assert_eq!(sparse.content_fold(), dense.content_fold());
+
+    let mut table = RowTable::default();
+    let first = table.intern(sparse);
+    let second = table.intern(dense);
+    assert!(Row::ptr_eq(&first, &second));
+    let other = table.intern(AdaptiveDomain::Sparse {
+        size,
+        values: vec![3, 70],
+    });
+    assert!(!Row::ptr_eq(&first, &other));
+    assert_eq!(table.resident, 2);
+    assert_eq!(table.footprint().rows, 2);
+
+    // Held by the table, `first` and `second` only: not retirable while shared.
+    table.retire(Row::clone(&first));
+    assert_eq!(table.resident, 2);
+    drop(second);
+    drop(other);
+    table.retire(first);
+    assert_eq!(table.resident, 1);
+}
+
 #[test]
 fn dense_domain_word_initialization_masks_the_unused_tail() {
     for size in [0, 1, 63, 64, 65, 127, 128, 129] {
