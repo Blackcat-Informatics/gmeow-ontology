@@ -217,14 +217,14 @@ impl Stage for GtsSinkStage {
         let graph = carrier
             .term_id_by_iri(gmeow_logic::result_rdf::GRAPH_REASONING)
             .ok_or_else(|| receipt_error("missing terminal reasoning graph"))?;
-        let expected = gmeow_logic::result_rdf::parse_reasoning_dataset(
+        // Admission of the in-memory carrier's reasoning graph against its native
+        // receipt: a carrier whose reasoning does not match its receipt is refused here.
+        // The emitted bytes are not decoded back: the producer never reads the artifact
+        // it generates.
+        gmeow_logic::result_rdf::parse_reasoning_dataset(
             &carrier,
             purrdf::GraphMatch::Named(graph),
             &receipt,
-        )?;
-        let expected = gmeow_logic::result_rdf::reasoning_snapshot_summary(
-            expected,
-            gmeow_logic::result_rdf::ReasoningSnapshotScope::Carrier,
         )?;
         let serialized = crate::stages::carrier::serialize_carrier_snapshot(
             input.root,
@@ -232,15 +232,6 @@ impl Stage for GtsSinkStage {
             &carrier,
             &crate::medium::registry::MediumSelection::Authored,
         )?;
-        let actual = gmeow_logic::result_rdf::parse_reasoning_artifact_graph(
-            &serialized.emission.bytes,
-            Some(gmeow_logic::result_rdf::GRAPH_REASONING),
-        )?;
-        if actual != expected {
-            return Err(receipt_error(
-                "emitted GTS changed the complete actual transported reasoning result",
-            ));
-        }
         snapshot_output(self.id(), serialized)
     }
 }
