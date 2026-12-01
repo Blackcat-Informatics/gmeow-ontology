@@ -4149,7 +4149,7 @@ msgstr "ex:env a gmeow:MediumUnknownSchema ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/gts|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "gts"
-msgstr "gts"
+msgstr "GTS 传输"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/gts|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The gts slice of the GMEOW ontology (core tier): GMEOW GTS Transport Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."

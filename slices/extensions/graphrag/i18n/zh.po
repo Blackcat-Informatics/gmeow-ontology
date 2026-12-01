@@ -191,7 +191,7 @@ msgstr "gmeow:summary1 gmeow:summarizesCommunity gmeow:community1 ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/graphrag|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "graphrag"
-msgstr "graphrag"
+msgstr "GraphRAG 检索"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/graphrag|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "GMEOW GraphRAG Module"
