@@ -279,6 +279,22 @@ impl HeadSupport {
     }
 }
 
+/// Reusable storage for one member's transposed support, one buffer per
+/// representation so a sparse support never touches a universe-width bitset.
+struct TransposeScratch {
+    dense: Domain,
+    sparse: Vec<usize>,
+}
+
+impl TransposeScratch {
+    fn new(size: usize) -> Self {
+        Self {
+            dense: Domain::empty(size),
+            sparse: Vec::new(),
+        }
+    }
+}
+
 /// One support row, shared by every key whose row holds the same content.
 type Row = std::sync::Arc<AdaptiveDomain>;
 
@@ -905,6 +921,31 @@ struct RelationSummary {
     rectangles: Vec<[Domain; 2]>,
 }
 
+/// A borrowed value set in the representation its holder already has: a bitset
+/// or a sorted, duplicate-free index list. Every operation on it denotes the same
+/// set either way; a sparse operand is read in time proportional to its members.
+#[derive(Debug, Clone, Copy)]
+enum Members<'a> {
+    Dense(&'a Domain),
+    Sparse(&'a [usize]),
+}
+
+impl Members<'_> {
+    fn len(self) -> usize {
+        match self {
+            Self::Dense(domain) => domain.len(),
+            Self::Sparse(values) => values.len(),
+        }
+    }
+
+    fn is_subset_of(self, other: &Domain) -> bool {
+        match self {
+            Self::Dense(domain) => domain.is_subset_of(other),
+            Self::Sparse(values) => values.iter().all(|&value| other.contains(value)),
+        }
+    }
+}
+
 /// An input column normally contains only a small fraction of the selected value
 /// universe. Keep that case sparse; promote to the fixed-width domain once the
 /// sorted indices would occupy at least as much memory as its bitset. Both
@@ -932,8 +973,27 @@ impl AdaptiveDomain {
     }
 
     fn union(&mut self, other: &Domain) -> bool {
+        self.union_members(Members::Dense(other))
+    }
+
+    /// Union in a borrowed value set. A sparse operand costs in proportion to its
+    /// members, not to the universe width; the resulting set and the choice of
+    /// representation depend only on the operand's member count and the receiver.
+    fn union_members(&mut self, other: Members<'_>) -> bool {
         match self {
-            Self::Dense(domain) => domain.union(other),
+            Self::Dense(domain) => match other {
+                Members::Dense(other) => domain.union(other),
+                Members::Sparse(values) => {
+                    let mut changed = false;
+                    for &value in values {
+                        if !domain.contains(value) {
+                            domain.insert(value);
+                            changed = true;
+                        }
+                    }
+                    changed
+                }
+            },
             Self::Sparse { size, values } => {
                 let dense_words = size.div_ceil(64);
                 let incoming = other.len();
@@ -942,16 +1002,32 @@ impl AdaptiveDomain {
                     for &value in values.iter() {
                         domain.insert(value);
                     }
-                    let changed = domain.union(other);
+                    let changed = match other {
+                        Members::Dense(other) => domain.union(other),
+                        Members::Sparse(added) => {
+                            let mut changed = false;
+                            for &value in added {
+                                if !domain.contains(value) {
+                                    domain.insert(value);
+                                    changed = true;
+                                }
+                            }
+                            changed
+                        }
+                    };
                     *self = Self::Dense(domain);
                     return changed;
                 }
                 let mut changed = false;
-                for value in other.indices() {
+                let mut insert = |value: usize| {
                     if let Err(index) = values.binary_search(&value) {
                         values.insert(index, value);
                         changed = true;
                     }
+                };
+                match other {
+                    Members::Dense(other) => other.indices().for_each(&mut insert),
+                    Members::Sparse(added) => added.iter().copied().for_each(&mut insert),
                 }
                 changed
             }
@@ -1082,14 +1158,22 @@ impl AdaptiveDomain {
     }
 
     /// Whether `other` adds nothing to this set, without building the union.
-    fn contains_all(&self, other: &Domain) -> bool {
-        match self {
-            Self::Dense(domain) => other.is_subset_of(domain),
-            Self::Sparse { values, .. } => {
+    fn contains_all(&self, other: Members<'_>) -> bool {
+        match (self, other) {
+            (Self::Dense(domain), Members::Dense(other)) => other.is_subset_of(domain),
+            (Self::Dense(domain), Members::Sparse(other)) => {
+                other.iter().all(|&value| domain.contains(value))
+            }
+            (Self::Sparse { values, .. }, other) => {
                 other.len() <= values.len()
-                    && other
-                        .indices()
-                        .all(|value| values.binary_search(&value).is_ok())
+                    && match other {
+                        Members::Dense(other) => other
+                            .indices()
+                            .all(|value| values.binary_search(&value).is_ok()),
+                        Members::Sparse(other) => other
+                            .iter()
+                            .all(|value| values.binary_search(value).is_ok()),
+                    }
             }
         }
     }
@@ -1145,7 +1229,7 @@ impl RelationSummary {
             .any(|rectangle| rectangle[0].contains(subject) && rectangle[1].contains(object))
     }
 
-    fn rectangle_covers(&self, side: usize, value: usize, opposite: &Domain) -> bool {
+    fn rectangle_covers(&self, side: usize, value: usize, opposite: Members<'_>) -> bool {
         self.rectangles.iter().any(|rectangle| {
             rectangle[side].contains(value) && opposite.is_subset_of(&rectangle[1 - side])
         })
@@ -1595,7 +1679,7 @@ impl FlowSummary {
         predicate: usize,
         side: usize,
         value: usize,
-        opposite: &Domain,
+        opposite: Members<'_>,
         size: usize,
     ) -> bool {
         let relation = self
@@ -1620,7 +1704,7 @@ impl FlowSummary {
             std::collections::btree_map::Entry::Occupied(row) => AdaptiveDomain::clone(row.get()),
             std::collections::btree_map::Entry::Vacant(_) => AdaptiveDomain::empty(size),
         };
-        let changed = grown.union(opposite);
+        let changed = grown.union_members(opposite);
         let shared = self.rows.intern(grown);
         match row {
             std::collections::btree_map::Entry::Occupied(mut row) => {
@@ -2542,7 +2626,7 @@ impl ValueFlow {
         value: usize,
         support: Option<&HeadSupport>,
         exchange: usize,
-        scratch: &mut Domain,
+        scratch: &mut TransposeScratch,
         domains: &mut [Domain; 3],
         symmetric_value_sides: bool,
         changed_predicates: &mut BTreeSet<usize>,
@@ -2563,32 +2647,48 @@ impl ValueFlow {
                 index
             }
         };
-        // A dense column is transposed in place of a per-member walk: it holds
-        // both or neither of the pair (the set is unchanged) or exactly one
-        // (that one bit moves to the other value).
-        let opposite: &Domain = match &support.opposite {
+        // A column is transposed without a per-member walk: it holds both or
+        // neither of the pair (the set is unchanged) or exactly one (that one
+        // member moves to the other value). A sparse column stays sparse, so the
+        // transposition and every publication that reads it cost in proportion to
+        // its members rather than the universe width.
+        let opposite = match &support.opposite {
             AdaptiveDomain::Dense(domain)
                 if domain.contains(exchange) == domain.contains(value) =>
             {
-                domain
+                Members::Dense(domain)
             }
             AdaptiveDomain::Dense(domain) => {
-                scratch.0.copy_from_slice(&domain.0);
+                scratch.dense.0.copy_from_slice(&domain.0);
                 let (present, absent) = if domain.contains(exchange) {
                     (exchange, value)
                 } else {
                     (value, exchange)
                 };
-                scratch.remove(present);
-                scratch.insert(absent);
-                scratch
+                scratch.dense.remove(present);
+                scratch.dense.insert(absent);
+                Members::Dense(&scratch.dense)
             }
             AdaptiveDomain::Sparse { values, .. } => {
-                scratch.0.fill(0);
-                for &index in values {
-                    scratch.insert(transpose(index));
+                let has_exchange = values.binary_search(&exchange).is_ok();
+                if has_exchange == values.binary_search(&value).is_ok() {
+                    Members::Sparse(values)
+                } else {
+                    let (present, absent) = if has_exchange {
+                        (exchange, value)
+                    } else {
+                        (value, exchange)
+                    };
+                    scratch.sparse.clear();
+                    scratch.sparse.extend_from_slice(values);
+                    if let Ok(index) = scratch.sparse.binary_search(&present) {
+                        scratch.sparse.remove(index);
+                    }
+                    if let Err(index) = scratch.sparse.binary_search(&absent) {
+                        scratch.sparse.insert(index, absent);
+                    }
+                    Members::Sparse(&scratch.sparse)
                 }
-                scratch
             }
         };
         for predicate in support.predicates.iter().map(|&index| transpose(index)) {
@@ -2853,7 +2953,7 @@ impl ValueFlow {
                     "large native value-flow refinement",
                 );
             }
-            let mut scratch = Domain::empty(self.universe.size());
+            let mut scratch = TransposeScratch::new(self.universe.size());
             let mut classes_evaluated = candidates.len();
             let mut timings = [0u128; 3];
             let mut transposed_dense_bytes = 0usize;
