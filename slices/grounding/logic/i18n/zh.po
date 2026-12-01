@@ -3278,6 +3278,38 @@ msgctxt "https://blackcatinformatics.ca/logic/memberOf|http://www.w3.org/2000/01
 msgid "member of"
 msgstr "成员属于"
 
+msgctxt "https://blackcatinformatics.ca/logic/aspectProperPartOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "aspect proper part of"
+msgstr "方面真部分属于"
+
+msgctxt "https://blackcatinformatics.ca/logic/eventProperPartOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "event proper part of"
+msgstr "事件真部分属于"
+
+msgctxt "https://blackcatinformatics.ca/logic/objectProperPartOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "object proper part of"
+msgstr "对象真部分属于"
+
+msgctxt "https://blackcatinformatics.ca/logic/situationProperPartOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "situation proper part of"
+msgstr "情形真部分属于"
+
+msgctxt "https://blackcatinformatics.ca/logic/subCollectionOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sub-collection of"
+msgstr "子汇集属于"
+
+msgctxt "https://blackcatinformatics.ca/logic/subQuantityOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sub-quantity of"
+msgstr "子数量属于"
+
+msgctxt "https://blackcatinformatics.ca/logic/componentOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "component of"
+msgstr "组件属于"
+
+msgctxt "https://blackcatinformatics.ca/logic/constitutes|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "constitutes"
+msgstr "构成"
+
 msgctxt "https://blackcatinformatics.ca/logic/MereologicalFramework|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Mereological Framework"
 msgstr "分体论框架"
@@ -8226,13 +8258,45 @@ msgctxt "https://blackcatinformatics.ca/logic/mediatedRequirementVia|http://www.
 msgid "Relates a logic:MediatedPropertyRequirementAssertion to the mediating property whose values must carry the required property. Domain logic:MediatedPropertyRequirementAssertion; single-valued. This record is not a definition of that term and never a shape: the obligation is reasoned from the record, not restated elsewhere."
 msgstr "将 logic:MediatedPropertyRequirementAssertion 关联到其值必须携带必需属性的中介属性。定义域 logic:MediatedPropertyRequirementAssertion；单值。该记录不是该术语的定义，也绝不是形状：义务由该记录推理得出，而非在别处重述。"
 
+msgctxt "https://blackcatinformatics.ca/logic/aspectProperPartOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Strict parthood among aspects: relates an aspect to an aspect it is a proper part of, as a composite quality or mode is composed of finer ones. The aspect specialization of logic:properPartOf, so it inherits that strict partial order, and it is itself transitive: a proper part of an aspect that is a proper part of a further aspect is a proper part of that further aspect. Domain and range logic:Aspect."
+msgstr "方面之间的严格部分关系：将一个方面关联到以它为真部分的方面，如同复合性质或复合模式由更细的成分构成。它是 logic:properPartOf 在方面上的特化，因而继承该严格偏序，并且自身具有传递性：某方面的真部分若又是另一方面的真部分，则它也是那个另一方面的真部分。定义域与值域均为 logic:Aspect。"
+
+msgctxt "https://blackcatinformatics.ca/logic/eventProperPartOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Strict parthood among events: relates an event to an event it is a proper part of, as a penalty kick is a proper part of a match and the match a proper part of a tournament. The event specialization of logic:properPartOf, so it inherits that strict partial order, and it is itself transitive. Domain and range logic:Event. Distinct from logic:temporalPartOf and logic:causalPartOf, which relate occurrents by temporal nesting and causal contribution."
+msgstr "事件之间的严格部分关系：将一个事件关联到以它为真部分的事件，如同一次点球是一场比赛的真部分，而该比赛又是一项锦标赛的真部分。它是 logic:properPartOf 在事件上的特化，因而继承该严格偏序，并且自身具有传递性。定义域与值域均为 logic:Event。区别于 logic:temporalPartOf 和 logic:causalPartOf，后两者按时间嵌套与因果贡献关联发生项。"
+
+msgctxt "https://blackcatinformatics.ca/logic/objectProperPartOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Strict parthood among objects: relates an object to an object it is a proper part of. The object specialization of logic:properPartOf, so it inherits that strict partial order, and it is itself transitive. The parthood relations of functional complexes, collections and quantities (logic:componentOf, logic:subCollectionOf, logic:subQuantityOf) specialize it. Collection membership (logic:memberOf) is not one of its specializations. Domain and range logic:Object."
+msgstr "对象之间的严格部分关系：将一个对象关联到以它为真部分的对象。它是 logic:properPartOf 在对象上的特化，因而继承该严格偏序，并且自身具有传递性。功能复合体、汇集与数量的部分关系（logic:componentOf、logic:subCollectionOf、logic:subQuantityOf）都是它的特化。汇集成员资格（logic:memberOf）不是它的特化。定义域与值域均为 logic:Object。"
+
+msgctxt "https://blackcatinformatics.ca/logic/situationProperPartOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Strict parthood among situations: relates a situation to a situation it is a proper part of. The situation specialization of logic:properPartOf, so it inherits that strict partial order. It carries no transitive characteristic of its own: transitivity holds through logic:properPartOf, so a chain of situation parts entails the proper-part relation of the whole but not this narrower one. Domain and range logic:Situation."
+msgstr "情形之间的严格部分关系：将一个情形关联到以它为真部分的情形。它是 logic:properPartOf 在情形上的特化，因而继承该严格偏序。它自身不带传递性特征：传递性经由 logic:properPartOf 成立，因此一串情形部分蕴涵整体的真部分关系，但不蕴涵这一更窄的关系。定义域与值域均为 logic:Situation。"
+
+msgctxt "https://blackcatinformatics.ca/logic/subCollectionOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Parthood among collections: relates a collection to a collection it is a sub-collection of, whose members include every member of the sub-collection. A specialization of logic:objectProperPartOf, so it inherits the strict partial order, and it is itself transitive. Kept apart from logic:memberOf, which relates a member to a collection and is not parthood. The carry-over of members to the super-collection is a reading of the relation and is not stated as a further axiom. Domain and range logic:Collection."
+msgstr "汇集之间的部分关系：将一个汇集关联到以它为子汇集的汇集，后者的成员包含前者的每个成员。它是 logic:objectProperPartOf 的特化，因而继承严格偏序，并且自身具有传递性。区别于 logic:memberOf，后者将成员关联到汇集，不是部分关系。成员向上位汇集的延续是对该关系的一种解读，并未作为进一步的公理陈述。定义域与值域均为 logic:Collection。"
+
+msgctxt "https://blackcatinformatics.ca/logic/subQuantityOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Parthood among quantities: relates a quantity to a quantity it is a part of, as a cup of wine is a sub-quantity of the bottle it was poured from. A specialization of logic:objectProperPartOf, so it inherits the strict partial order, and it is itself transitive. Domain and range logic:Quantity."
+msgstr "数量之间的部分关系：将一个数量关联到以它为部分的数量，如同一杯酒是其所倒出的那瓶酒的子数量。它是 logic:objectProperPartOf 的特化，因而继承严格偏序，并且自身具有传递性。定义域与值域均为 logic:Quantity。"
+
+msgctxt "https://blackcatinformatics.ca/logic/componentOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Functional parthood: relates an object to the logic:FunctionalComplex it is a component of, as the engine is a component of the car. A specialization of logic:objectProperPartOf. Not transitive in the general case: a component of a component is not thereby a component of the whole, so the property carries no transitive characteristic, and a narrower property may add transitivity where its domain warrants it. Domain logic:Object, range logic:FunctionalComplex."
+msgstr "功能部分关系：将一个对象关联到以它为组件的 logic:FunctionalComplex，如同发动机是汽车的组件。它是 logic:objectProperPartOf 的特化。在一般情形下不具传递性：组件的组件并不因此成为整体的组件，因此该属性不带传递特征，更窄的属性可在其定义域允许时加入传递性。定义域为 logic:Object，值域为 logic:FunctionalComplex。"
+
+msgctxt "https://blackcatinformatics.ca/logic/constitutes|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Constitution between concrete individuals: relates a constituent individual to the individual it constitutes, as the clay constitutes the statue or the body constitutes the person. Constitution is not parthood: the relation carries no parthood subsumption, so a constituent is not thereby a proper part of what it constitutes, and it is neither transitive, asymmetric nor irreflexive of its own accord. Domain and range logic:ConcreteIndividual. The occurrent-level constitution of an event by a process is logic:occurrentConstituent."
+msgstr "具体个体之间的构成关系：将构成个体关联到它所构成的个体，如同黏土构成雕像、身体构成人。构成不是部分关系：该关系不带部分关系的包含，因此构成者并不因此成为其所构成者的真部分，其自身也不具传递性、反对称性或反自反性。定义域与值域均为 logic:ConcreteIndividual。事件由过程在发生项层面的构成是 logic:occurrentConstituent。"
+
 msgctxt "https://blackcatinformatics.ca/logic/mediates|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Relates a Relator to a mediation role — the relationship between an objectified relation and each of its relata, on which the Relator existentially depends. A Relator must mediate at least two distinct entities (the relator-mediation discipline, RelComp), reached either through two distinct roles or through a single non-functional role; the material relation the Relator grounds holds in virtue of these mediation links."
-msgstr "将 Relator 关联到一个中介角色——即被对象化的关系与其每个相关项之间的关系，Relator 在存在上依赖于它。一个 Relator 必须中介至少两个不同的实体（relator 中介纪律，RelComp），这些实体或通过两个不同角色、或通过单个非功能性角色到达；Relator 所接地的物质关系凭借这些中介链接而成立。"
+msgid "Relates a Relator to a mediation role — the relationship between an objectified relation and each of its relata, on which the Relator existentially depends. A Relator must mediate at least two distinct entities (the relator-mediation discipline, RelComp), reached either through two distinct roles or through a single non-functional role; the material relation the Relator grounds holds in virtue of these mediation links. Asymmetric and irreflexive: a relator mediates a relatum and the relatum never mediates the relator back, and nothing mediates itself."
+msgstr "将 Relator 关联到一个中介角色——即被对象化的关系与其每个相关项之间的关系，Relator 在存在上依赖于它。一个 Relator 必须中介至少两个不同的实体（relator 中介纪律，RelComp），或经由两个不同的角色，或经由单个非函数角色；Relator 所奠基的实质关系凭借这些中介链接而成立。反对称且反自反：relator 中介一个相关项，而相关项绝不反过来中介该 relator，也没有任何事物中介自身。"
 
 msgctxt "https://blackcatinformatics.ca/logic/memberOf|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The member-collection relation: relates a member to a logic:Collection it belongs to, where the members are the relevant units of the whole. Distinct from logic:partOf and logic:properPartOf: collection membership is not mereological parthood — a team member is a member of, not a proper part of, the team, and membership does not inherit parthood's transitivity through the collection."
-msgstr "成员-集合关系：将成员关联到它所属的 logic:Collection，其中成员是整体的相关单元。区别于 logic:partOf 和 logic:properPartOf：集合成员资格不是部分学意义上的部分关系——一名队员是球队的成员，而非球队的真部分，且成员资格不会通过集合继承部分关系的传递性。"
+msgid "The member-collection relation: relates a member to a logic:Collection it belongs to, where the members are the relevant units of the whole. Distinct from logic:partOf and logic:properPartOf: collection membership is not mereological parthood — a team member is a member of, not a proper part of, the team, and membership does not inherit parthood's transitivity through the collection. It is therefore not a logic:subPropertyOf of logic:properPartOf or of logic:objectProperPartOf, and it carries no characteristic of the parthood order: a member of a member of a collection is not thereby a member of that collection. The parthood relation among collections is logic:subCollectionOf, kept apart from membership."
+msgstr "成员-集合关系：将成员关联到它所属的 logic:Collection，其中成员是整体的相关单元。区别于 logic:partOf 和 logic:properPartOf：集合成员资格不是部分学意义上的部分关系——团队成员是团队的成员，而不是团队的真部分，并且成员资格不会通过集合继承部分关系的传递性。因此它不是 logic:properPartOf 或 logic:objectProperPartOf 的 logic:subPropertyOf，也不带部分关系序的任何特征：集合成员的成员并不因此成为该集合的成员。汇集之间的部分关系是 logic:subCollectionOf，与成员资格分开。"
 
 msgctxt "https://blackcatinformatics.ca/logic/MereologicalFramework|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The part-whole framework: strict parthood (logic:properPartOf, a transitive, asymmetric, irreflexive order), overlap and disjointness, and weak supplementation scoped to a declared logic:MereologyProfile rather than imposed universally. Parthood is profiled, not universal — supplementation is true of functional complexes and quantities but false of singleton collectives and in-progress assemblies (design/LOGIC-FOUNDATION.md, the typed-and-contextual-mereology-and-holons section)."

@@ -234,20 +234,6 @@ const UNCOVERED_FAMILIES: &[(&str, &[&str])] = &[
         ],
     ),
     (
-        "parthood and constitution specializations",
-        &[
-            "constitutes",
-            "isAspectProperPartOf",
-            "isCollectionMemberOf",
-            "isComponentOf",
-            "isEventProperPartOf",
-            "isObjectProperPartOf",
-            "isSituationProperPartOf",
-            "isSubCollectionOf",
-            "isSubQuantityOf",
-        ],
-    ),
-    (
         "temporal boundaries",
         &[
             "hasBeginPoint",
@@ -280,7 +266,6 @@ const UNCOVERED_FAMILIES: &[(&str, &[&str])] = &[
     ),
     ("type categorization", &["categorizes", "partitions"]),
     ("derivation", &["isDerivedFrom"]),
-    ("mediation characteristics", &["mediates"]),
     ("inherence breadth", &["inheresIn"]),
     ("external dependence", &["externallyDependsOn"]),
 ];
@@ -339,9 +324,9 @@ fn coverage_by_kind_is_pinned(report: &Report) {
         BTreeMap::from([
             ((Kind::Class, EarnedCounterpart), 42),
             ((Kind::Class, NativeReplacement), 7),
-            ((Kind::ObjectProperty, EarnedCounterpart), 2),
-            ((Kind::ObjectProperty, ValidationOnlyMatch), 3),
-            ((Kind::ObjectProperty, Uncovered), 35),
+            ((Kind::ObjectProperty, EarnedCounterpart), 12),
+            ((Kind::ObjectProperty, ValidationOnlyMatch), 2),
+            ((Kind::ObjectProperty, Uncovered), 26),
             ((Kind::DataProperty, Uncovered), 7),
         ])
     );
@@ -434,6 +419,72 @@ fn dependence_judgments_are_measured(report: &Report) {
         Judgment::ValidationOnlyMatch
     );
     assert_eq!(judgment("inheresIn"), Judgment::ValidationOnlyMatch);
+}
+
+/// The parthood, collection-membership, constitution and mediation judgments are earned by
+/// native sources that carry every characteristic gUFO states, and no cell for them falls short.
+///
+/// Protects the sort-by-sort parthood floor: a sort-specific parthood term that loses its
+/// native source, or a characteristic gUFO states (transitivity for the aspect, event, object,
+/// sub-collection and sub-quantity relations; asymmetry and irreflexivity for mediation) that
+/// the native source stops carrying, moves a judgment and fails here.
+fn parthood_constitution_and_mediation_judgments_are_earned(report: &Report) {
+    use gufo_floor::Characteristic::{Asymmetric, Irreflexive, Transitive};
+    const TRANSITIVE: &[&str] = &[
+        "isAspectProperPartOf",
+        "isEventProperPartOf",
+        "isObjectProperPartOf",
+        "isSubCollectionOf",
+        "isSubQuantityOf",
+    ];
+    // (gUFO term, the native source its earned cell names)
+    const EARNED: &[(&str, &str)] = &[
+        ("isAspectProperPartOf", "aspectProperPartOf"),
+        ("isEventProperPartOf", "eventProperPartOf"),
+        ("isObjectProperPartOf", "objectProperPartOf"),
+        ("isSituationProperPartOf", "situationProperPartOf"),
+        ("isSubCollectionOf", "subCollectionOf"),
+        ("isSubQuantityOf", "subQuantityOf"),
+        ("isComponentOf", "componentOf"),
+        ("isCollectionMemberOf", "memberOf"),
+        ("constitutes", "constitutes"),
+        ("mediates", "mediates"),
+    ];
+    for (gufo, native) in EARNED {
+        let outcome = report
+            .outcomes
+            .iter()
+            .find(|outcome| outcome.term.iri == gufo_iri(gufo))
+            .unwrap_or_else(|| panic!("the denominator holds gufo:{gufo}"));
+        assert_eq!(
+            outcome.judgment(),
+            Judgment::EarnedCounterpart,
+            "gufo:{gufo} is an earned counterpart"
+        );
+        let cell = outcome
+            .cells
+            .iter()
+            .find(|cell| cell.correspondence.source == logic_iri(native))
+            .unwrap_or_else(|| panic!("gufo:{gufo} has a cell from logic:{native}"));
+        assert_eq!(cell.judgment, Judgment::EarnedCounterpart);
+        assert!(
+            cell.shortfalls.is_empty(),
+            "logic:{native} falls short for gufo:{gufo}: {:?}",
+            cell.shortfalls
+        );
+        assert_eq!(cell.target, TargetClaim::ValidationOnly);
+        let expected = if TRANSITIVE.contains(gufo) {
+            BTreeSet::from([Transitive])
+        } else if *gufo == "mediates" {
+            BTreeSet::from([Asymmetric, Irreflexive])
+        } else {
+            BTreeSet::new()
+        };
+        assert_eq!(
+            outcome.term.characteristics, expected,
+            "the characteristics gUFO states for gufo:{gufo} drifted"
+        );
+    }
 }
 
 /// The gaps are exactly the declared families, and the universal claim holds only
@@ -650,6 +701,7 @@ fn authored_gufo_superset_contracts() {
     every_class_is_covered_and_the_replacements_are_pinned(&report);
     many_to_one_sources_and_independent_claims_are_retained(&report);
     dependence_judgments_are_measured(&report);
+    parthood_constitution_and_mediation_judgments_are_earned(&report);
     gaps_are_exactly_the_declared_families(&report);
     criticism_example_parses();
     criticism_example_has_native_edge_property();

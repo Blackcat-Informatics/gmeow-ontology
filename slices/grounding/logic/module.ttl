@@ -2781,6 +2781,17 @@ logic:argumentation
     rdfs:label "argumentation"@x-gmeow-english ;
     skos:definition "Relates a logic:ReasoningContract to the logic:ArgumentationSemantics it selects — how conflicts among defeasible arguments are resolved. Single-valued on the contract. Domain logic:ReasoningContract, range logic:ArgumentationSemantics (stated in prose, matching the module's domain/range convention)."@x-gmeow-english .
 
+logic:aspectProperPartOf
+    a logic:ObjectProperty ,
+        logic:transitiveProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "aspect proper part of"@x-gmeow-english ;
+    logic:domain logic:Aspect ;
+    logic:range logic:Aspect ;
+    logic:subPropertyOf logic:properPartOf ;
+    skos:definition "Strict parthood among aspects: relates an aspect to an aspect it is a proper part of, as a composite quality or mode is composed of finer ones. The aspect specialization of logic:properPartOf, so it inherits that strict partial order, and it is itself transitive: a proper part of an aspect that is a proper part of a further aspect is a proper part of that further aspect. Domain and range logic:Aspect."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
 logic:assessmentProperty
     a logic:ObjectProperty ;
     rdfs:domain logic:EmergenceAssessment ;
@@ -2914,12 +2925,31 @@ logic:complexityClass
     rdfs:label "complexity class"@x-gmeow-english ;
     skos:definition "The complexity / decidability class a projection or profile certifies — EL → PTIME, DL → decidable/N2EXPTIME, Datalog → terminating/PTIME-data — recorded alongside the preservation polarity in the loss ledger. Decidability is a projection guarantee bought by projecting down, not a canonical-layer promise: the canonical layer is maximally expressive and only semi-decidable."@x-gmeow-english .
 
+logic:componentOf
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "component of"@x-gmeow-english ;
+    logic:domain logic:Object ;
+    logic:range logic:FunctionalComplex ;
+    logic:subPropertyOf logic:objectProperPartOf ;
+    skos:definition "Functional parthood: relates an object to the logic:FunctionalComplex it is a component of, as the engine is a component of the car. A specialization of logic:objectProperPartOf. Not transitive in the general case: a component of a component is not thereby a component of the whole, so the property carries no transitive characteristic, and a narrower property may add transitivity where its domain warrants it. Domain logic:Object, range logic:FunctionalComplex."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
 logic:confidence
     a logic:DatatypeProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
     rdfs:label "confidence"@x-gmeow-english ;
     logic:formalizes gmeow:confidence ;
     skos:definition "Epistemic confidence assigned to a statement by a source or process — how sure the asserter is. Normatively distinct from logic:probability: a confidence score is NOT a probability and MUST NOT be interpreted as one unless an explicit mapping to logic:probability is declared. Also distinct from logic:weight (a solver ranking) and logic:evidenceStrength (evidential warrant)."@x-gmeow-english .
+
+logic:constitutes
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "constitutes"@x-gmeow-english ;
+    logic:domain logic:ConcreteIndividual ;
+    logic:range logic:ConcreteIndividual ;
+    skos:definition "Constitution between concrete individuals: relates a constituent individual to the individual it constitutes, as the clay constitutes the statue or the body constitutes the person. Constitution is not parthood: the relation carries no parthood subsumption, so a constituent is not thereby a proper part of what it constitutes, and it is neither transitive, asymmetric nor irreflexive of its own accord. Domain and range logic:ConcreteIndividual. The occurrent-level constitution of an event by a process is logic:occurrentConstituent."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
 
 logic:constraintOverride
     a logic:ObjectProperty ;
@@ -3056,6 +3086,17 @@ logic:equalityPolicy
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
     rdfs:label "equality policy"@x-gmeow-english ;
     skos:definition "Relates a logic:ReasoningContract to the logic:EqualityPolicy it selects — when two terms denote one entity. Single-valued on the contract. Domain logic:ReasoningContract, range logic:EqualityPolicy (stated in prose, matching the module's convention)."@x-gmeow-english .
+
+logic:eventProperPartOf
+    a logic:ObjectProperty ,
+        logic:transitiveProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "event proper part of"@x-gmeow-english ;
+    logic:domain logic:Event ;
+    logic:range logic:Event ;
+    logic:subPropertyOf logic:properPartOf ;
+    skos:definition "Strict parthood among events: relates an event to an event it is a proper part of, as a penalty kick is a proper part of a match and the match a proper part of a tournament. The event specialization of logic:properPartOf, so it inherits that strict partial order, and it is itself transitive. Domain and range logic:Event. Distinct from logic:temporalPartOf and logic:causalPartOf, which relate occurrents by temporal nesting and causal contribution."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
 
 logic:evidenceStrength
     a logic:DatatypeProperty ;
@@ -3254,16 +3295,19 @@ logic:measuredValue
     gmeow:graphBoxRole gmeow:boxRBox .
 
 logic:mediates
-    a logic:ObjectProperty ;
+    a logic:ObjectProperty ,
+        logic:asymmetricProperty ,
+        logic:irreflexiveProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
     rdfs:label "mediates"@x-gmeow-english ;
-    skos:definition "Relates a Relator to a mediation role — the relationship between an objectified relation and each of its relata, on which the Relator existentially depends. A Relator must mediate at least two distinct entities (the relator-mediation discipline, RelComp), reached either through two distinct roles or through a single non-functional role; the material relation the Relator grounds holds in virtue of these mediation links."@x-gmeow-english .
+    skos:definition "Relates a Relator to a mediation role — the relationship between an objectified relation and each of its relata, on which the Relator existentially depends. A Relator must mediate at least two distinct entities (the relator-mediation discipline, RelComp), reached either through two distinct roles or through a single non-functional role; the material relation the Relator grounds holds in virtue of these mediation links. Asymmetric and irreflexive: a relator mediates a relatum and the relatum never mediates the relator back, and nothing mediates itself."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
 
 logic:memberOf
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
     rdfs:label "member of"@x-gmeow-english ;
-    skos:definition "The member-collection relation: relates a member to a logic:Collection it belongs to, where the members are the relevant units of the whole. Distinct from logic:partOf and logic:properPartOf: collection membership is not mereological parthood — a team member is a member of, not a proper part of, the team, and membership does not inherit parthood's transitivity through the collection."@x-gmeow-english ;
+    skos:definition "The member-collection relation: relates a member to a logic:Collection it belongs to, where the members are the relevant units of the whole. Distinct from logic:partOf and logic:properPartOf: collection membership is not mereological parthood — a team member is a member of, not a proper part of, the team, and membership does not inherit parthood's transitivity through the collection. It is therefore not a logic:subPropertyOf of logic:properPartOf or of logic:objectProperPartOf, and it carries no characteristic of the parthood order: a member of a member of a collection is not thereby a member of that collection. The parthood relation among collections is logic:subCollectionOf, kept apart from membership."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 logic:modelSemantics
@@ -3291,6 +3335,17 @@ logic:negationOperator
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
     rdfs:label "negation operator"@x-gmeow-english ;
     skos:definition "Relates a logic:ReasoningContract to a logic:NegationOperator its programs may use. Set-valued on the contract: a program may legitimately use explicit (strong) negation and negation-as-failure together, so this records the permitted operator set, not a single chosen operator. Domain logic:ReasoningContract, range logic:NegationOperator (stated in prose, matching the module's convention)."@x-gmeow-english .
+
+logic:objectProperPartOf
+    a logic:ObjectProperty ,
+        logic:transitiveProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "object proper part of"@x-gmeow-english ;
+    logic:domain logic:Object ;
+    logic:range logic:Object ;
+    logic:subPropertyOf logic:properPartOf ;
+    skos:definition "Strict parthood among objects: relates an object to an object it is a proper part of. The object specialization of logic:properPartOf, so it inherits that strict partial order, and it is itself transitive. The parthood relations of functional complexes, collections and quantities (logic:componentOf, logic:subCollectionOf, logic:subQuantityOf) specialize it. Collection membership (logic:memberOf) is not one of its specializations. Domain and range logic:Object."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
 
 logic:occurrentBoundary
     a logic:ObjectProperty ;
@@ -3533,6 +3588,38 @@ logic:selfAssertiveBasis
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
     rdfs:label "self-assertive basis"@x-gmeow-english ;
     skos:definition "Relates a logic:HolonicAgencyProfile to a property-value that evidences the self-assertive (autonomy) tendency: the profile holds that a holon bearing this value (logic:bearsProperty) asserts itself as a whole — Koestler's self-assertive face. The carrier that makes autonomy profile-relative, the co-equal twin of logic:integrativeBasis (neither privileged, Principle 9). Without a borne self-assertive value a holon's autonomy face is not evidenced, contributing — together with the integrative face — to the logic:AgencyVerdict (logic:AutonomyDeficient or logic:HolonIntegral). The autonomy analogue of logic:reductionBasis and logic:activationBasis (design/LOGIC-FOUNDATION.md, the typed-and-contextual-mereology-and-holons section)."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:situationProperPartOf
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "situation proper part of"@x-gmeow-english ;
+    logic:domain logic:Situation ;
+    logic:range logic:Situation ;
+    logic:subPropertyOf logic:properPartOf ;
+    skos:definition "Strict parthood among situations: relates a situation to a situation it is a proper part of. The situation specialization of logic:properPartOf, so it inherits that strict partial order. It carries no transitive characteristic of its own: transitivity holds through logic:properPartOf, so a chain of situation parts entails the proper-part relation of the whole but not this narrower one. Domain and range logic:Situation."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:subCollectionOf
+    a logic:ObjectProperty ,
+        logic:transitiveProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "sub-collection of"@x-gmeow-english ;
+    logic:domain logic:Collection ;
+    logic:range logic:Collection ;
+    logic:subPropertyOf logic:objectProperPartOf ;
+    skos:definition "Parthood among collections: relates a collection to a collection it is a sub-collection of, whose members include every member of the sub-collection. A specialization of logic:objectProperPartOf, so it inherits the strict partial order, and it is itself transitive. Kept apart from logic:memberOf, which relates a member to a collection and is not parthood. The carry-over of members to the super-collection is a reading of the relation and is not stated as a further axiom. Domain and range logic:Collection."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:subQuantityOf
+    a logic:ObjectProperty ,
+        logic:transitiveProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "sub-quantity of"@x-gmeow-english ;
+    logic:domain logic:Quantity ;
+    logic:range logic:Quantity ;
+    logic:subPropertyOf logic:objectProperPartOf ;
+    skos:definition "Parthood among quantities: relates a quantity to a quantity it is a part of, as a cup of wine is a sub-quantity of the bottle it was poured from. A specialization of logic:objectProperPartOf, so it inherits the strict partial order, and it is itself transitive. Domain and range logic:Quantity."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 logic:suppliesIdentity

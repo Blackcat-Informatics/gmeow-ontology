@@ -28,7 +28,7 @@ gmeow:mapsetLogicGufo a gmeow:MappingSet ;
     gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
     gmeow:setId "https://blackcatinformatics.ca/gmeow/mappings/logic-gufo" ;
     gmeow:license "https://creativecommons.org/licenses/by/4.0/" ;
-    gmeow:setComment "Complete gUFO-class coverage from canonical logic: terms plus the audited strict-parthood, mediation and dependence relation seams. The five temporary-situation reifiers are explicitly related to the logic:Fluent replacement pattern and marked Unsupported; no target class disappears silently." ;
+    gmeow:setComment "Complete gUFO-class coverage from canonical logic: terms plus the audited parthood (strict and by sort), collection-membership, constitution, mediation and dependence relation seams. The five temporary-situation reifiers are explicitly related to the logic:Fluent replacement pattern and marked Unsupported; no target class disappears silently." ;
     gmeow:setTrailer "# gUFO is a generated ValidationOnly projection. These links document its complete class surface and warranted relation seams; the vendored transition snapshot does not outrank logic: as canon." .
 
 gmeow:mapsetLogicBfo a gmeow:MappingSet ;
@@ -713,9 +713,145 @@ logic:mediates skos:closeMatch gufo:mediates {|
     gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
     gmeow:justification semapv:ManualMappingCuration ;
     gmeow:confidence 0.9 ;
-    gmeow:comment "Both predicates connect a relator to the relata it existentially depends on; the validation-only rung preserves logic:'s stronger relator-mediation discipline outside the gUFO view." ;
+    gmeow:comment "Both predicates connect a relator to the relata it existentially depends on, and both are asymmetric and irreflexive: logic:mediates asserts the two characteristics gUFO states for the target, so the native claim is earned. The validation-only rung keeps the gUFO view from emitting them as entailments." ;
     logic:sourceEndpoint logic:mediates ;
     logic:targetEndpoint gufo:mediates ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    gmeow:lossyDrop "logic:'s relator-mediation discipline, under which a relator mediates at least two distinct entities, has no gUFO counterpart and stays native; gUFO's range of every endurant is not compared with the mediation roles logic:mediates relates" ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+# ── gUFO: parthood, collection membership and constitution by sort ───────────
+# Each sort-specific parthood property is a native logic:subPropertyOf of
+# logic:properPartOf with its own domain and range. gUFO states transitivity for the
+# aspect, event, object, sub-collection and sub-quantity relations, and the native
+# properties assert it. The gUFO view states no asymmetry or irreflexivity for its
+# parthood relations, so each cell records that the native relation keeps the strict
+# order inherited from logic:properPartOf.
+
+logic:aspectProperPartOf skos:closeMatch gufo:isAspectProperPartOf {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.95 ;
+    gmeow:comment "Both relate an aspect to an aspect it is a proper part of, and both are transitive specializations of the proper-part relation." ;
+    logic:sourceEndpoint logic:aspectProperPartOf ;
+    logic:targetEndpoint gufo:isAspectProperPartOf ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    gmeow:lossyDrop "the asymmetric and irreflexive characteristics that logic:aspectProperPartOf inherits from logic:properPartOf are not emitted in the gUFO view" ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:eventProperPartOf skos:closeMatch gufo:isEventProperPartOf {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.95 ;
+    gmeow:comment "Both relate an event to an event it is a proper part of, and both are transitive specializations of the proper-part relation." ;
+    logic:sourceEndpoint logic:eventProperPartOf ;
+    logic:targetEndpoint gufo:isEventProperPartOf ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    gmeow:lossyDrop "the asymmetric and irreflexive characteristics that logic:eventProperPartOf inherits from logic:properPartOf are not emitted in the gUFO view" ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:objectProperPartOf skos:closeMatch gufo:isObjectProperPartOf {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.95 ;
+    gmeow:comment "Both relate an object to an object it is a proper part of, and both are transitive specializations of the proper-part relation." ;
+    logic:sourceEndpoint logic:objectProperPartOf ;
+    logic:targetEndpoint gufo:isObjectProperPartOf ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    gmeow:lossyDrop "the asymmetric and irreflexive characteristics that logic:objectProperPartOf inherits from logic:properPartOf are not emitted in the gUFO view; gUFO places collection membership under this relation and logic: does not" ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:situationProperPartOf skos:closeMatch gufo:isSituationProperPartOf {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.95 ;
+    gmeow:comment "Both relate a situation to a situation it is a proper part of. gUFO states no transitivity for the relation, and the native property asserts none of its own." ;
+    logic:sourceEndpoint logic:situationProperPartOf ;
+    logic:targetEndpoint gufo:isSituationProperPartOf ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    gmeow:lossyDrop "the asymmetric and irreflexive characteristics that logic:situationProperPartOf inherits from logic:properPartOf are not emitted in the gUFO view" ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:subCollectionOf skos:closeMatch gufo:isSubCollectionOf {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.95 ;
+    gmeow:comment "Both relate a collection to a collection it is a sub-collection of, and both are transitive specializations of object proper parthood." ;
+    logic:sourceEndpoint logic:subCollectionOf ;
+    logic:targetEndpoint gufo:isSubCollectionOf ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    gmeow:lossyDrop "the asymmetric and irreflexive characteristics that logic:subCollectionOf inherits from logic:properPartOf are not emitted in the gUFO view; the carry-over of the sub-collection's members to the super-collection that gUFO states is not an axiom of logic:subCollectionOf" ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:subQuantityOf skos:closeMatch gufo:isSubQuantityOf {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.95 ;
+    gmeow:comment "Both relate a quantity to a quantity it is a part of, and both are transitive specializations of object proper parthood." ;
+    logic:sourceEndpoint logic:subQuantityOf ;
+    logic:targetEndpoint gufo:isSubQuantityOf ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    gmeow:lossyDrop "the asymmetric and irreflexive characteristics that logic:subQuantityOf inherits from logic:properPartOf are not emitted in the gUFO view" ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:componentOf skos:closeMatch gufo:isComponentOf {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.95 ;
+    gmeow:comment "Both relate an object to the functional complex it is a component of, and neither is transitive in the general case: gUFO states no transitivity and the native property carries none." ;
+    logic:sourceEndpoint logic:componentOf ;
+    logic:targetEndpoint gufo:isComponentOf ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    gmeow:lossyDrop "the asymmetric and irreflexive characteristics that logic:componentOf inherits from logic:properPartOf are not emitted in the gUFO view; the absence of transitivity is the absence of a characteristic and is not an axiom in either vocabulary" ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+# Collection membership is not parthood in logic:, so the membership cell is a narrow
+# match: the native relation includes the gUFO one.
+logic:memberOf skos:narrowMatch gufo:isCollectionMemberOf {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.85 ;
+    gmeow:comment "logic:memberOf relates a member to a collection without domain restriction, and gUFO restricts the member to an object; the native relation includes the gUFO one." ;
+    logic:sourceEndpoint logic:memberOf ;
+    logic:targetEndpoint gufo:isCollectionMemberOf ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    gmeow:lossyDrop "gUFO places collection membership under object proper parthood, and logic:memberOf is not a subproperty of logic:properPartOf or logic:objectProperPartOf; the gUFO view does not receive that subsumption from the native relation. The intransitivity gUFO states for membership is recorded in the definition of logic:memberOf and is not a native axiom" ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:constitutes skos:closeMatch gufo:constitutes {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Both relate a constituent concrete individual to the concrete individual it constitutes, and gUFO states no characteristic for the relation." ;
+    logic:sourceEndpoint logic:constitutes ;
+    logic:targetEndpoint gufo:constitutes ;
     logic:morphismClass logic:AffineCorrespondence ;
     logic:morphismKind logic:InstitutionMorphism ;
     logic:preservationKind logic:ValidationOnly
