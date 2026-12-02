@@ -842,7 +842,8 @@ realizes it* is deliberate rather than implied.
   evidence for the properties. The temporary-situation role properties (`logic:concerns*`) and the
   qualified standing relations (`logic:standsIn` and its five sub-properties) are earned counterparts:
   the situation classes they connect are replaced by `logic:Fluent`, and the six properties gUFO states
-  as functional carry `logic:functionalProperty`.
+  as functional carry `logic:functionalProperty`. Type categorization (`logic:categorizes`, with `logic:partitions` beneath it)
+  and the derivation of comparative and material relationship types (`logic:isDerivedFrom`) are earned counterparts as well.
 
 **Realized in the engine and the rest of the set:**
 

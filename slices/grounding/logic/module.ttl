@@ -3206,6 +3206,34 @@ logic:instanceOf
     skos:definition "HiLog deep instantiation: relates an individual or a type to a (possibly higher-order) type it instantiates, across any number of meta-levels. The first-class multi-level primitive that replaces OWL punning (criticism 5): types are reified as first-order individuals so 'an instance of a type that is itself an instance of a metatype' is ordinary first-order quantification rather than a punning trick. The general relation of which logic:suppliesIdentity is the identity-supplying specialization."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
+logic:categorizes
+    a logic:ObjectProperty ;
+    logic:domain logic:Type ;
+    logic:range logic:Type ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "categorizes"@x-gmeow-english ;
+    skos:definition "Relates a higher-order logic:Type to a logic:Type whose instances it may classify: an instance of the categorizing type classifies some instances of the categorized type through logic:instanceOf, and an instance of the categorized type may be classified by none, one or several of them. The general form of type categorization, and the counterpart of gufo:categorizes. The native domain is logic:Type; gUFO also excludes the types of individuals from the domain, a restriction the native property does not assert."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:partitions
+    a logic:ObjectProperty ;
+    logic:domain logic:Type ;
+    logic:range logic:Type ;
+    logic:subPropertyOf logic:categorizes ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "partitions"@x-gmeow-english ;
+    skos:definition "Relates a higher-order logic:Type to a logic:Type whose instances it partitions: the specific form of logic:categorizes in which each instance of the partitioned type is classified by exactly one instance of the partitioning type. The counterpart of gufo:partitions. The classification itself is logic:instanceOf; the property asserts the subsumption under logic:categorizes and the signature, and the exactly-one reading is the intended use that logic:instanceOf statements make true or false, as it is in gUFO, which asserts no cardinality axiom for it."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:isDerivedFrom
+    a logic:ObjectProperty ;
+    logic:domain [ a logic:Class ; logic:unionOf ( logic:ComparativeRelationshipType logic:MaterialRelationshipType ) ] ;
+    logic:range logic:EndurantType ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "is derived from"@x-gmeow-english ;
+    skos:definition "Relates a comparative or material relationship type to the logic:EndurantType from which its relation can be derived: marriedWith from Marriage, or heavierThan from Weight. The derivation source of a material relationship type is an extrinsic aspect and that of a comparative relationship type is an intrinsic aspect, a refinement the native property does not assert. The counterpart of gufo:isDerivedFrom."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
 logic:notInstanceOf
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;

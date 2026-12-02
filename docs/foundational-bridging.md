@@ -144,7 +144,7 @@ gUFO downprojection is unsupported.
 | gUFO kind | Terms | Earned counterpart | Native replacement | Validation-only match | Uncovered |
 |---|---:|---:|---:|---:|---:|
 | Class | 49 | 42 | 7 | 0 | 0 |
-| Object property | 40 | 25 | 0 | 2 | 13 |
+| Object property | 40 | 28 | 0 | 2 | 10 |
 | Data property | 7 | 1 | 0 | 0 | 6 |
 | Annotation property, individual, datatype | 0 | 0 | 0 | 0 | 0 |
 
@@ -204,18 +204,26 @@ individuals that carries no parthood subsumption and for which gUFO states no ch
 irreflexivity gUFO states for it and carries a `gmeow:graphBoxRole`. The cell keeps the
 validation-only target claim and states that the relator-mediation discipline stays native.
 
+`gufo:categorizes` is an earned counterpart of `logic:categorizes`, a relation from a higher-order `logic:Type` to the
+`logic:Type` whose instances it may classify, and `gufo:partitions` is an earned counterpart of `logic:partitions`, its
+`logic:subPropertyOf`. gUFO states no characteristic for either. The classification itself is `logic:instanceOf`; the
+exactly-one reading of partitioning is a documented use in gUFO and an axiom in neither vocabulary. The gUFO domain
+also excludes the types of individuals, which the native signature does not assert, and each cell states that loss.
+`gufo:isDerivedFrom` is an earned counterpart of `logic:isDerivedFrom`, whose domain is the union of
+`logic:ComparativeRelationshipType` and `logic:MaterialRelationshipType` and whose range is `logic:EndurantType`. The gUFO
+guidance that a material relationship type derives from an extrinsic aspect and a comparative one from an intrinsic aspect is
+prose in gUFO and is not asserted natively.
+
 The universal claim, that every gUFO term has a native counterpart or a stated
 replacement, does not hold. Its exceptions are the two decided terms `gufo:inheresIn` and
 `gufo:externallyDependsOn`, which the foundation charter excepts by decision; they are listed below the
-table and are not in it. The other 19 gap terms preclude the claim and fall into these families:
+table and are not in it. The other 16 gap terms preclude the claim and fall into these families:
 
 | Family | Terms |
 |---|---|
 | Temporal boundaries | `hasBeginPoint`, `hasEndPoint` and their four data-property forms |
 | Event and participation relations | `broughtAbout`, `contributedToTrigger`, `manifestedIn`, `participatedIn`, `wasCreatedIn`, `wasTerminatedIn` |
 | Quality values | `hasAssociatedQualityValueType`, `hasQualityValue`, `hasReifiedQualityValue`, `hasValueComponent` |
-| Type categorization | `categorizes`, `partitions` |
-| Derivation | `isDerivedFrom` |
 
 The coverage test holds a family list that includes the two decided exceptions, and the check
 requires that list to equal the measured gaps exactly: covering a term removes it from its family,

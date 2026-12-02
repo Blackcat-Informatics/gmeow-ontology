@@ -998,6 +998,10 @@ msgctxt "https://blackcatinformatics.ca/logic/CategoryTypicality|http://www.w3.o
 msgid "Typicality"
 msgstr "Typicité"
 
+msgctxt "https://blackcatinformatics.ca/logic/categorizes|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "categorizes"
+msgstr "catégorise"
+
 msgctxt "https://blackcatinformatics.ca/logic/causalPartOf|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "causal part of"
 msgstr "partie causale de"
@@ -2193,6 +2197,14 @@ msgstr "raison de frontière du fragment"
 msgctxt "https://blackcatinformatics.ca/logic/counting-pigeonhole|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Counting Pigeonhole"
 msgstr "Tiroir de comptage"
+
+msgctxt "https://blackcatinformatics.ca/logic/isDerivedFrom|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "is derived from"
+msgstr "est dérivé de"
+
+msgctxt "https://blackcatinformatics.ca/logic/partitions|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "partitions"
+msgstr "partitionne"
 
 msgctxt "https://blackcatinformatics.ca/logic/value-space-cardinality|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Value-Space Cardinality"
@@ -5798,6 +5810,10 @@ msgctxt "https://blackcatinformatics.ca/logic/CategoryTypicality|http://www.w3.o
 msgid "The logic:FormalizationCategory for generic, what-normally-holds content — kept distinct from logic:CategoryDefeasibleDefault, whose force is override rather than genericity. Wire value `typicality`."
 msgstr "La logic:FormalizationCategory pour un contenu générique, ce-qui-tient-normalement — maintenu distinct de logic:CategoryDefeasibleDefault, dont la force est la substitution plutôt que la généricité. Valeur de fil `typicality`."
 
+msgctxt "https://blackcatinformatics.ca/logic/categorizes|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a higher-order logic:Type to a logic:Type whose instances it may classify: an instance of the categorizing type classifies some instances of the categorized type through logic:instanceOf, and an instance of the categorized type may be classified by none, one or several of them. The general form of type categorization, and the counterpart of gufo:categorizes. The native domain is logic:Type; gUFO also excludes the types of individuals from the domain, a restriction the native property does not assert."
+msgstr "Relie un logic:Type d’ordre supérieur à un logic:Type dont il peut classer les instances : une instance du type qui catégorise classe certaines instances du type catégorisé par logic:instanceOf, et une instance du type catégorisé peut n’être classée par aucune, une seule ou plusieurs d’entre elles. La forme générale de la catégorisation de types, et le pendant de gufo:categorizes. Le domaine natif est logic:Type ; gUFO exclut aussi du domaine les types d’individus, restriction que la propriété native n’affirme pas."
+
 msgctxt "https://blackcatinformatics.ca/logic/causalPartOf|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Causal parthood among perdurants: relates a sub-occurrent that causally contributes to a larger occurrent — the ignition is a causal part of the launch, the infection a causal part of the illness. A specialization of logic:temporalPartOf (stated in prose, not as an rdfs:subPropertyOf edge, matching how the foundation parthood relations are authored): every causal part is also a temporal part of the same whole, but NOT conversely — a merely temporally-nested sub-occurrent need carry no causal contribution (causal subset-of temporal, the YAMATO/Galton occurrent-mereology refinement). Transitive (a causal part of a causal part causally contributes to the whole) but deliberately NOT asymmetric or irreflexive, since causal feedback loops are legal among occurrents — contrast logic:properPartOf, the strict-order endurant parthood. Distinct from the temporal-only nesting carried at the domain level by gmeow:subEventOf."
 msgstr "Parthood causale parmi les perdurants : relie un sous-occurrent qui contribue causalement à un occurrent plus large — l'allumage est une partie causale du lancement, l'infection une partie causale de la maladie. Une spécialisation de logic:temporalPartOf (exprimée en prose, non comme une arête rdfs:subPropertyOf, conformément à la manière dont les relations de parthood de la fondation sont rédigées) : chaque partie causale est aussi une partie temporelle du même tout, mais PAS l'inverse — un sous-occurrent simplement imbriqué temporellement peut ne porter aucune contribution causale (le causal est un sous-ensemble du temporel, l'affinement de méréologie des occurrents de YAMATO/Galton). Transitive (une partie causale d'une partie causale contribue causalement au tout) mais délibérément NI asymétrique NI irréflexive, puisque les boucles de rétroaction causale sont licites parmi les occurrents — à opposer à logic:properPartOf, la parthood endurante d'ordre strict. Distincte de l'imbrication purement temporelle portée au niveau du domaine par gmeow:subEventOf."
@@ -7073,6 +7089,14 @@ msgstr "La raison technique pour laquelle un enregistrement d'abstention conserv
 msgctxt "https://blackcatinformatics.ca/logic/counting-pigeonhole|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A finite pigeonhole count of distinct fillers or edges against a numeric bound: the count exceeds (or collapses) the bound, so no model can satisfy it."
 msgstr "Un dénombrement fini de type tiroirs portant sur des remplisseurs ou des arêtes distincts au regard d'une borne numérique : le compte dépasse (ou effondre) la borne, si bien qu'aucun modèle ne peut la satisfaire."
+
+msgctxt "https://blackcatinformatics.ca/logic/isDerivedFrom|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a comparative or material relationship type to the logic:EndurantType from which its relation can be derived: marriedWith from Marriage, or heavierThan from Weight. The derivation source of a material relationship type is an extrinsic aspect and that of a comparative relationship type is an intrinsic aspect, a refinement the native property does not assert. The counterpart of gufo:isDerivedFrom."
+msgstr "Relie un type de relation comparative ou matérielle au logic:EndurantType dont sa relation peut être dérivée : marriedWith à partir de Marriage, ou heavierThan à partir de Weight. La source de dérivation d’un type de relation matérielle est un aspect extrinsèque et celle d’un type de relation comparative est un aspect intrinsèque, un raffinement que la propriété native n’affirme pas. Le pendant de gufo:isDerivedFrom."
+
+msgctxt "https://blackcatinformatics.ca/logic/partitions|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a higher-order logic:Type to a logic:Type whose instances it partitions: the specific form of logic:categorizes in which each instance of the partitioned type is classified by exactly one instance of the partitioning type. The counterpart of gufo:partitions. The classification itself is logic:instanceOf; the property asserts the subsumption under logic:categorizes and the signature, and the exactly-one reading is the intended use that logic:instanceOf statements make true or false, as it is in gUFO, which asserts no cardinality axiom for it."
+msgstr "Relie un logic:Type d’ordre supérieur à un logic:Type dont il partitionne les instances : la forme spécifique de logic:categorizes dans laquelle chaque instance du type partitionné est classée par exactement une instance du type partitionnant. Le pendant de gufo:partitions. La classification elle-même est logic:instanceOf ; la propriété affirme la subsomption sous logic:categorizes et la signature, et la lecture « exactement un » est l’usage visé que rendent vrai ou faux les énoncés logic:instanceOf, comme dans gUFO, qui n’affirme aucun axiome de cardinalité pour elle."
 
 msgctxt "https://blackcatinformatics.ca/logic/value-space-cardinality|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A finite datatype value-space cardinality bounding the distinct-literal count a cardinality restriction can force onto a datatype property."
