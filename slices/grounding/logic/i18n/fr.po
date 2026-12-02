@@ -26781,7 +26781,7 @@ msgstr "Ne pas utiliser un libellé en prose ou la propriété elle-même comme 
 
 msgctxt "https://blackcatinformatics.ca/logic/overAccessibilityFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
-msgstr "Ne pas utiliser cet enregistrement lorsqu’une seconde valeur le rendrait ambigu — retirer l’assertion plutôt que de l’affaiblir, et ne jamais la reproduire sous forme de forme rédigée à la main."
+msgstr "À éviter lorsque une seconde valeur rendrait l'enregistrement ambigu — retirez l'assertion plutôt que de l'affaiblir, et ne la reproduisez jamais sous forme de forme écrite à la main."
 
 msgctxt "https://blackcatinformatics.ca/logic/candidateExtractionProvenance|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid treating a provenance description as proof of successful extraction, reviewer approval or a uniquely identified event."

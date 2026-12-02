@@ -26781,7 +26781,7 @@ msgstr "不要把散文标签或属性本身用作特征种类的取值，也不
 
 msgctxt "https://blackcatinformatics.ca/logic/overAccessibilityFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
-msgstr "当第二个取值会使该记录含糊时，不要使用此记录——应撤销该断言而不是削弱它，并且绝不要把它复制为手工撰写的形状。"
+msgstr "当第二个值会使该记录产生歧义时避免使用该记录——应撤回该断言而非削弱它，且绝不将其复刻为手写形状。"
 
 msgctxt "https://blackcatinformatics.ca/logic/candidateExtractionProvenance|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid treating a provenance description as proof of successful extraction, reviewer approval or a uniquely identified event."
