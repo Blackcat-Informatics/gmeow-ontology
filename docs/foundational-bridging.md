@@ -57,7 +57,7 @@ equivalence claim.
 
 | Target | Rows | Morphism policy | Preservation policy | Coverage contract |
 |---|---:|---|---|---|
-| **gUFO** | 55 | `AffineCorrespondence` + `InstitutionMorphism` | `ValidationOnly`; seven explicit `Unsupported` rows | Every class in the vendored gUFO surface has a row, and five relation rows join the audited relations; the floor is measured per term kind below |
+| **gUFO** | 69 | `AffineCorrespondence` + `InstitutionMorphism` | `ValidationOnly`; seven explicit `Unsupported` rows | Every class in the vendored gUFO surface has a row, and nineteen relation rows join the audited relations; the floor is measured per term kind below |
 | **BFO 2020** | 13 | `BridgeView` + `CommitmentShiftingBridge` | `ValidationOnly` | The category spine from entity/continuant/occurrent through material entity, disposition, quality, role, and process boundary |
 | **OBO / RO** | 6 | `BridgeView` + `CommitmentShiftingBridge` | `ValidationOnly` | BFO `part of`/`precedes` and RO overlap, causal, disjointness, and membership relations |
 | **SUMO** | 24 | `BridgeView` + `CommitmentShiftingBridge` | `ValidationOnly` | Foundational categories and structural relations used by the logic foundation |
@@ -91,8 +91,8 @@ permanent `http://sw.opencyc.org/concept/` identifiers published by the
 
 ### gUFO is a projection floor, not the canon
 
-The gUFO catalog holds 55 rows: 50 class-side rows covering the complete vendored class
-surface from `logic:`, and 5 relation rows. 48 rows are validation-only affine
+The gUFO catalog holds 69 rows: 50 class-side rows covering the complete vendored class
+surface from `logic:`, and 19 relation rows. 62 rows are validation-only affine
 correspondences. Seven rows are explicitly unsupported rather than silently flattened:
 
 - `logic:Disposition` against gUFO's coarser `gufo:IntrinsicMode`;
@@ -144,8 +144,8 @@ gUFO downprojection is unsupported.
 | gUFO kind | Terms | Earned counterpart | Native replacement | Validation-only match | Uncovered |
 |---|---:|---:|---:|---:|---:|
 | Class | 49 | 42 | 7 | 0 | 0 |
-| Object property | 40 | 2 | 0 | 3 | 35 |
-| Data property | 7 | 0 | 0 | 0 | 7 |
+| Object property | 40 | 38 | 0 | 2 | 0 |
+| Data property | 7 | 7 | 0 | 0 | 0 |
 | Annotation property, individual, datatype | 0 | 0 | 0 | 0 | 0 |
 
 The three dependence judgments are measured with their own evidence.
@@ -161,39 +161,82 @@ The floor reads the grounding correspondences only. The core alignment module
 (`slices/core/kernel/mappings/equivalences.ttl`) also names `gufo:isComponentOf`,
 `gufo:isCollectionMemberOf` and `gufo:isSubCollectionOf` under `gmeow:partOf`. Those alignments
 are outside the grounding catalog and carry no `logic:preservationKind`, so the floor does not
-measure them, and the three properties count as uncovered.
+measure them. The grounding catalog covers the three properties from `logic:` sources of their own.
 
 `logic:Disposition` is a broad match to `gufo:IntrinsicMode`, because gUFO's mode is the coarser
 class. `logic:Mode` is the earned counterpart of that term. `logic:Event` and `logic:Situation` are
 related matches to `gufo:EventType` and `gufo:SituationType`: their sorts are the type-level targets
 of the projection and make no identity claim, so they are native replacements.
 
-Of the other two relation rows, `gufo:isProperPartOf` is an earned counterpart of
-`logic:properPartOf`. `gufo:mediates` is a validation-only match: `logic:mediates` carries
-neither the asymmetry nor the irreflexivity gUFO states for it, and no `gmeow:graphBoxRole`.
+The temporary-situation role properties and the qualified standing relations are earned counterparts of
+native `logic:` properties of the same names. `logic:standsIn` has the range `logic:Situation` and no domain, and
+its five qualified sub-properties relate a `logic:Endurant` to the `logic:Fluent` that replaces the
+temporary-situation class. Each `logic:concerns*` property has the domain `logic:Fluent`; the range is the
+native counterpart of the gUFO range (`logic:Endurant`, `logic:NonRigidType`, `logic:EndurantType`,
+`logic:QualityValue` or `logic:RelationshipType`), and `logic:concernsQualityValue` is a datatype property. The
+six properties gUFO states as functional (`concernsNonRigidType`, `concernsQualityType`,
+`concernsReifiedQualityValue`, `concernsRelatedEndurant`, `concernsRelationshipType` and
+`concernsTemporaryWhole`) are typed `logic:functionalProperty` in the owning module. The cells are close
+matches with a validation-only preservation kind: the generated gUFO view cannot restore the specific
+temporary-situation domain or range class, which `logic:Fluent` replaces. A fluent that a qualified standing
+relation reaches is also a `logic:Situation`, because the sub-property inherits the range of `logic:standsIn`.
 
-The universal claim, that every gUFO term has a native counterpart or a stated
-replacement, does not hold. Its exceptions are the two decided terms `gufo:inheresIn` and
-`gufo:externallyDependsOn`, which the foundation charter excepts by decision; they are listed below the
-table and are not in it. The other 43 gap terms preclude the claim and fall into these families:
+`gufo:isProperPartOf` is an earned counterpart of `logic:properPartOf`. gUFO specializes parthood
+by sort, and each specialization has a native `logic:subPropertyOf` of `logic:properPartOf` with
+its own domain and range: `logic:aspectProperPartOf`, `logic:eventProperPartOf`,
+`logic:objectProperPartOf`, `logic:situationProperPartOf`, `logic:componentOf` and, under object
+parthood, `logic:subCollectionOf` and `logic:subQuantityOf`. The aspect, event, object,
+sub-collection and sub-quantity properties assert the transitivity gUFO states for them. The
+component and situation properties assert none, matching gUFO, which states no transitivity for
+either; component parthood is not transitive in the general case. Each native property inherits
+the asymmetry and irreflexivity of `logic:properPartOf`, which the gUFO view does not emit, and
+each cell states that loss. The floor does not compare subsumption, domain or range.
 
-| Family | Terms |
-|---|---|
-| Temporary-situation role properties | `concernsConstitutedEndurant`, `concernsNonRigidType`, `concernsQualityType`, `concernsQualityValue`, `concernsReifiedQualityValue`, `concernsRelatedEndurant`, `concernsRelationshipType`, `concernsTemporaryWhole` |
-| Qualified standing | `standsIn` and its five qualified specializations |
-| Parthood and constitution specializations | `constitutes`, `isAspectProperPartOf`, `isCollectionMemberOf`, `isComponentOf`, `isEventProperPartOf`, `isObjectProperPartOf`, `isSituationProperPartOf`, `isSubCollectionOf`, `isSubQuantityOf` |
-| Temporal boundaries | `hasBeginPoint`, `hasEndPoint` and their four data-property forms |
-| Event and participation relations | `broughtAbout`, `contributedToTrigger`, `manifestedIn`, `participatedIn`, `wasCreatedIn`, `wasTerminatedIn` |
-| Quality values | `hasAssociatedQualityValueType`, `hasQualityValue`, `hasReifiedQualityValue`, `hasValueComponent` |
-| Type categorization | `categorizes`, `partitions` |
-| Derivation | `isDerivedFrom` |
-| Mediation characteristics | `mediates` |
+`gufo:isCollectionMemberOf` is an earned counterpart of `logic:memberOf` by a narrow match.
+`logic:memberOf` is not parthood: it is no subproperty of `logic:properPartOf`, and the
+parthood relation among collections is `logic:subCollectionOf`. gUFO places membership under
+object proper parthood, and the cell states that the native relation does not carry the
+subsumption or the intransitivity gUFO states for membership, which has no native axiom.
+`gufo:constitutes` is an earned counterpart of `logic:constitutes`, a relation between concrete
+individuals that carries no parthood subsumption and for which gUFO states no characteristic.
 
-The coverage test holds a family list that includes the two decided exceptions, and the check
-requires that list to equal the measured gaps exactly: covering a term removes it from its family,
-and a gap can never be absent from the list. Full semantic coverage requires qualifying evidence for
-every promised counterpart; the universal claim holds only when every family other than the two
-decided exceptions is empty.
+`gufo:mediates` is an earned counterpart of `logic:mediates`, which asserts the asymmetry and
+irreflexivity gUFO states for it and carries a `gmeow:graphBoxRole`. The cell keeps the
+validation-only target claim and states that the relator-mediation discipline stays native.
+
+`gufo:categorizes` is an earned counterpart of `logic:categorizes`, a relation from a higher-order `logic:Type` to the
+`logic:Type` whose instances it may classify, and `gufo:partitions` is an earned counterpart of `logic:partitions`, its
+`logic:subPropertyOf`. gUFO states no characteristic for either. The classification itself is `logic:instanceOf`; the
+exactly-one reading of partitioning is a documented use in gUFO and an axiom in neither vocabulary. The gUFO domain
+also excludes the types of individuals, which the native signature does not assert, and each cell states that loss.
+`gufo:isDerivedFrom` is an earned counterpart of `logic:isDerivedFrom`, whose domain is the union of
+`logic:ComparativeRelationshipType` and `logic:MaterialRelationshipType` and whose range is `logic:EndurantType`. The gUFO
+guidance that a material relationship type derives from an extrinsic aspect and a comparative one from an intrinsic aspect is
+prose in gUFO and is not asserted natively.
+
+The quality-value links are earned counterparts of native properties of the same names: `logic:hasQualityValue` relates a
+`logic:ConcreteIndividual` to a literal value and `logic:hasReifiedQualityValue` relates it to a `logic:QualityValue`,
+`logic:hasAssociatedQualityValueType` relates a `logic:EndurantType` to the `logic:AbstractIndividualType` of its values, and
+`logic:hasValueComponent` relates a `logic:QualityValue` to a component literal. gUFO states no characteristic for any of them,
+and no existing `logic:` value predicate stands in for these links: `logic:hasValue` is a restriction value, not a quality value.
+
+The temporal boundaries are earned counterparts of native properties of the same names. `logic:hasBeginPoint` and
+`logic:hasEndPoint` relate a `logic:ConcreteIndividual` to a reified instant, with the range `logic:AbstractIndividual` that an
+instant class specializes; the gUFO range is the OWL-Time instant, a narrowing the native signature does not assert, and the cells state
+it. The four literal forms (`hasBeginPointInXSDDate`, `hasBeginPointInXSDDateTimeStamp`, `hasEndPointInXSDDate` and
+`hasEndPointInXSDDateTimeStamp`) are datatype properties typed `logic:functionalProperty`, the characteristic gUFO states for them. The
+event and participation relations (`broughtAbout`, `contributedToTrigger`, `manifestedIn`, `participatedIn`, `wasCreatedIn` and
+`wasTerminatedIn`) are earned counterparts whose domains and ranges are the native `logic:Event`, `logic:Situation`,
+`logic:Aspect`, `logic:Object` and `logic:Endurant`; gUFO states no characteristic for them.
+
+The universal claim, that every gUFO term has a native counterpart or a stated replacement, holds for every term except the two decided
+terms `gufo:inheresIn` and `gufo:externallyDependsOn`, which the foundation charter excepts by decision. Those two keep their measured
+validation-only judgments and stay listed as gaps; every other gUFO term is an earned counterpart or a native replacement.
+
+The coverage test holds a family list that contains exactly the two decided exceptions, and the check requires that list to equal
+the measured gaps: covering a term removes it from its family, and a gap can never be absent from the list. The test asserts the
+universal claim, so a gUFO term that loses its counterpart fails it. Full semantic coverage requires qualifying evidence for every
+promised counterpart.
 Characteristic parity is measured; domain and range parity are not machine-compared.
 
 ### BFO, OBO, and SUMO are bridge views

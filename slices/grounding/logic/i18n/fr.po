@@ -726,6 +726,10 @@ msgctxt "https://blackcatinformatics.ca/logic/BudgetExhausted|http://www.w3.org/
 msgid "Budget Exhausted"
 msgstr "Budget épuisé"
 
+msgctxt "https://blackcatinformatics.ca/logic/broughtAbout|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "brought about"
+msgstr "a provoqué"
+
 msgctxt "https://blackcatinformatics.ca/logic/builtinArithmetic|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "arithmetic builtin"
 msgstr "primitive arithmétique"
@@ -997,6 +1001,10 @@ msgstr "Condition suffisante"
 msgctxt "https://blackcatinformatics.ca/logic/CategoryTypicality|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Typicality"
 msgstr "Typicité"
+
+msgctxt "https://blackcatinformatics.ca/logic/categorizes|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "categorizes"
+msgstr "catégorise"
 
 msgctxt "https://blackcatinformatics.ca/logic/causalPartOf|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "causal part of"
@@ -1429,6 +1437,10 @@ msgstr "but contradictoire"
 msgctxt "https://blackcatinformatics.ca/logic/contraryGoal|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "contrary goal"
 msgstr "but contraire"
+
+msgctxt "https://blackcatinformatics.ca/logic/contributedToTrigger|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "contributed to trigger"
+msgstr "a contribué au déclenchement de"
 
 msgctxt "https://blackcatinformatics.ca/logic/contributesTo|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "contributes to"
@@ -2194,6 +2206,62 @@ msgctxt "https://blackcatinformatics.ca/logic/counting-pigeonhole|http://www.w3.
 msgid "Counting Pigeonhole"
 msgstr "Tiroir de comptage"
 
+msgctxt "https://blackcatinformatics.ca/logic/hasAssociatedQualityValueType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has associated quality value type"
+msgstr "a pour type de valeur de qualité associé"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasBeginPoint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has begin point"
+msgstr "a pour point de début"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasBeginPointInXSDDate|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has begin point in XSD date"
+msgstr "a pour point de début en date XSD"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasBeginPointInXSDDateTimeStamp|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has begin point in XSD date-time stamp"
+msgstr "a pour point de début en horodatage XSD"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasEndPoint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has end point"
+msgstr "a pour point de fin"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasEndPointInXSDDate|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has end point in XSD date"
+msgstr "a pour point de fin en date XSD"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasEndPointInXSDDateTimeStamp|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has end point in XSD date-time stamp"
+msgstr "a pour point de fin en horodatage XSD"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasQualityValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has quality value"
+msgstr "a pour valeur de qualité"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasReifiedQualityValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has reified quality value"
+msgstr "a pour valeur de qualité réifiée"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasValueComponent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has value component"
+msgstr "a pour composante de valeur"
+
+msgctxt "https://blackcatinformatics.ca/logic/isDerivedFrom|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "is derived from"
+msgstr "est dérivé de"
+
+msgctxt "https://blackcatinformatics.ca/logic/manifestedIn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "manifested in"
+msgstr "s’est manifesté dans"
+
+msgctxt "https://blackcatinformatics.ca/logic/participatedIn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "participated in"
+msgstr "a participé à"
+
+msgctxt "https://blackcatinformatics.ca/logic/partitions|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "partitions"
+msgstr "partitionne"
+
 msgctxt "https://blackcatinformatics.ca/logic/value-space-cardinality|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Value-Space Cardinality"
 msgstr "Cardinalité de l'espace de valeurs"
@@ -2241,6 +2309,14 @@ msgstr "Effondrement d'identité inverse-fonctionnelle"
 msgctxt "https://blackcatinformatics.ca/logic/has-self-membership|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "hasSelf Membership"
 msgstr "Appartenance hasSelf"
+
+msgctxt "https://blackcatinformatics.ca/logic/wasCreatedIn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "was created in"
+msgstr "a été créé dans"
+
+msgctxt "https://blackcatinformatics.ca/logic/wasTerminatedIn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "was terminated in"
+msgstr "a pris fin dans"
 
 msgctxt "https://blackcatinformatics.ca/logic/xsd-pattern-facet|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "xsd:pattern Facet Boundary"
@@ -3277,6 +3353,38 @@ msgstr "médiatise"
 msgctxt "https://blackcatinformatics.ca/logic/memberOf|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "member of"
 msgstr "membre de"
+
+msgctxt "https://blackcatinformatics.ca/logic/aspectProperPartOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "aspect proper part of"
+msgstr "partie propre d’aspect de"
+
+msgctxt "https://blackcatinformatics.ca/logic/eventProperPartOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "event proper part of"
+msgstr "partie propre d’événement de"
+
+msgctxt "https://blackcatinformatics.ca/logic/objectProperPartOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "object proper part of"
+msgstr "partie propre d’objet de"
+
+msgctxt "https://blackcatinformatics.ca/logic/situationProperPartOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "situation proper part of"
+msgstr "partie propre de situation de"
+
+msgctxt "https://blackcatinformatics.ca/logic/subCollectionOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sub-collection of"
+msgstr "sous-collection de"
+
+msgctxt "https://blackcatinformatics.ca/logic/subQuantityOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sub-quantity of"
+msgstr "sous-quantité de"
+
+msgctxt "https://blackcatinformatics.ca/logic/componentOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "component of"
+msgstr "composant de"
+
+msgctxt "https://blackcatinformatics.ca/logic/constitutes|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "constitutes"
+msgstr "constitue"
 
 msgctxt "https://blackcatinformatics.ca/logic/MereologicalFramework|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Mereological Framework"
@@ -5486,6 +5594,10 @@ msgctxt "https://blackcatinformatics.ca/logic/BudgetExhausted|http://www.w3.org/
 msgid "The logic:EvaluationStatus value for a run that hit a declared resource budget or bound before finishing. Wire value `budget-exhausted`. The specific budget that tripped (answers/inference/depth) is carried alongside as consumed-budget detail so the historical answer-status strings remain a lossless projection."
 msgstr "La valeur logic:EvaluationStatus d'une exécution ayant atteint un budget ou une borne de ressource explicités avant de terminer. Valeur de transport `budget-exhausted`. Le budget précis qui a été déclenché (réponses/inférence/profondeur) est porté à côté comme détail de budget consommé, afin que les chaînes historiques de statut de réponse demeurent une projection sans perte."
 
+msgctxt "https://blackcatinformatics.ca/logic/broughtAbout|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Event to a logic:Situation it brings about: the situation that holds as a consequence of the event occurring. The counterpart of gufo:broughtAbout; the situation-to-event direction is logic:contributedToTrigger."
+msgstr "Relie un logic:Event à un logic:Situation qu’il provoque : la situation qui tient par suite de la survenue de l’événement. Le pendant de gufo:broughtAbout ; le sens de la situation vers l’événement est logic:contributedToTrigger."
+
 msgctxt "https://blackcatinformatics.ca/logic/builtinArithmetic|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The native basic-math builtin: derives a value by the arithmetic operations (add, subtract, multiply, divide, compare) over numeric arguments. A derivational builtin (Principle 12, in-logic): the lightweight math a foundation needs, NOT heavy numerical domain computation (n-dimensional vector operations, SLAM, trajectory updates), which stays external by reference. Gated to logic:ProceduralPrologProfile; the closed operator set is evaluated by the native physical reasoning core as binding-pattern-keyed filters and generators. Residual modes (an unbound operand, division by zero, integer overflow) are typed hard failures, never wrong answers or silent approximations."
 msgstr "La primitive native de mathématiques de base : dérive une valeur par les opérations arithmétiques (addition, soustraction, multiplication, division, comparaison) sur des arguments numériques. Une primitive dérivationnelle (Principe 12, intra-logique) : les mathématiques légères dont une fondation a besoin, PAS un calcul de domaine numérique lourd (opérations vectorielles à n dimensions, SLAM, mises à jour de trajectoire), qui reste externe par référence. Restreinte à logic:ProceduralPrologProfile ; l'ensemble d'opérateurs fermé est évalué par le cœur natif de raisonnement physique comme des filtres et générateurs indexés par motif de liaison. Les modes résiduels (un opérande non lié, une division par zéro, un dépassement d'entier) sont des échecs durs typés, jamais des réponses erronées ni des approximations silencieuses."
@@ -5765,6 +5877,10 @@ msgstr "La logic:FormalizationCategory pour une prose énonçant une condition s
 msgctxt "https://blackcatinformatics.ca/logic/CategoryTypicality|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The logic:FormalizationCategory for generic, what-normally-holds content — kept distinct from logic:CategoryDefeasibleDefault, whose force is override rather than genericity. Wire value `typicality`."
 msgstr "La logic:FormalizationCategory pour un contenu générique, ce-qui-tient-normalement — maintenu distinct de logic:CategoryDefeasibleDefault, dont la force est la substitution plutôt que la généricité. Valeur de fil `typicality`."
+
+msgctxt "https://blackcatinformatics.ca/logic/categorizes|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a higher-order logic:Type to a logic:Type whose instances it may classify: an instance of the categorizing type classifies some instances of the categorized type through logic:instanceOf, and an instance of the categorized type may be classified by none, one or several of them. The general form of type categorization, and the counterpart of gufo:categorizes. The native domain is logic:Type; gUFO also excludes the types of individuals from the domain, a restriction the native property does not assert."
+msgstr "Relie un logic:Type d’ordre supérieur à un logic:Type dont il peut classer les instances : une instance du type qui catégorise classe certaines instances du type catégorisé par logic:instanceOf, et une instance du type catégorisé peut n’être classée par aucune, une seule ou plusieurs d’entre elles. La forme générale de la catégorisation de types, et le pendant de gufo:categorizes. Le domaine natif est logic:Type ; gUFO exclut aussi du domaine les types d’individus, restriction que la propriété native n’affirme pas."
 
 msgctxt "https://blackcatinformatics.ca/logic/causalPartOf|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Causal parthood among perdurants: relates a sub-occurrent that causally contributes to a larger occurrent — the ignition is a causal part of the launch, the infection a causal part of the illness. A specialization of logic:temporalPartOf (stated in prose, not as an rdfs:subPropertyOf edge, matching how the foundation parthood relations are authored): every causal part is also a temporal part of the same whole, but NOT conversely — a merely temporally-nested sub-occurrent need carry no causal contribution (causal subset-of temporal, the YAMATO/Galton occurrent-mereology refinement). Transitive (a causal part of a causal part causally contributes to the whole) but deliberately NOT asymmetric or irreflexive, since causal feedback loops are legal among occurrents — contrast logic:properPartOf, the strict-order endurant parthood. Distinct from the temporal-only nesting carried at the domain level by gmeow:subEventOf."
@@ -6205,6 +6321,10 @@ msgstr "Relie deux gmeow:Goal en conflit contradictoire : satisfaire l'un entra�
 msgctxt "https://blackcatinformatics.ca/logic/contraryGoal|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Relates two gmeow:Goals in contrary conflict: the two cannot both be satisfied, though both may fail. Domain gmeow:Goal, range gmeow:Goal (stated in prose). One of seven conflict relations between independently-meaningful goals, weaker than gmeow:counterGoal (constitutive opposition) and than logic:contradictoryGoal (which also forces one to be violated when the other is satisfied)."
 msgstr "Relie deux gmeow:Goal en conflit contraire : les deux ne peuvent être satisfaits à la fois, bien que les deux puissent échouer. Domaine gmeow:Goal, image gmeow:Goal (énoncé en prose). L'une des sept relations de conflit entre buts indépendamment signifiants, plus faible que gmeow:counterGoal (opposition constitutive) et que logic:contradictoryGoal (qui force aussi l'un à être violé lorsque l'autre est satisfait)."
+
+msgctxt "https://blackcatinformatics.ca/logic/contributedToTrigger|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Situation to a logic:Event it helped trigger: the situation is among the circumstances that gave rise to the event. The counterpart of gufo:contributedToTrigger; the event-to-situation direction is logic:broughtAbout."
+msgstr "Relie un logic:Situation à un logic:Event qu’elle a contribué à déclencher : la situation fait partie des circonstances qui ont donné lieu à l’événement. Le pendant de gufo:contributedToTrigger ; le sens de l’événement vers la situation est logic:broughtAbout."
 
 msgctxt "https://blackcatinformatics.ca/logic/contributesTo|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Relates a sub-gmeow:Goal whose satisfaction advances a gmeow:Goal without settling it. Domain gmeow:Goal, range gmeow:Goal (stated in prose). One of the four decomposition relations carrying satisfaction dependency; weaker than logic:necessaryFor (required) and logic:sufficientFor (settles on its own), and distinct from gmeow:properPartOf, which carries only structural part-hood."
@@ -7042,6 +7162,62 @@ msgctxt "https://blackcatinformatics.ca/logic/counting-pigeonhole|http://www.w3.
 msgid "A finite pigeonhole count of distinct fillers or edges against a numeric bound: the count exceeds (or collapses) the bound, so no model can satisfy it."
 msgstr "Un dénombrement fini de type tiroirs portant sur des remplisseurs ou des arêtes distincts au regard d'une borne numérique : le compte dépasse (ou effondre) la borne, si bien qu'aucun modèle ne peut la satisfaire."
 
+msgctxt "https://blackcatinformatics.ca/logic/hasAssociatedQualityValueType|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:EndurantType, typically a quality type, to the logic:AbstractIndividualType of the quality values associated with it: a Color quality type to a ColorValueInRGB value type. The counterpart of gufo:hasAssociatedQualityValueType."
+msgstr "Relie un logic:EndurantType, typiquement un type de qualité, au logic:AbstractIndividualType des valeurs de qualité qui lui sont associées : un type de qualité Color à un type de valeur ColorValueInRGB. Le pendant de gufo:hasAssociatedQualityValueType."
+
+msgctxt "https://blackcatinformatics.ca/logic/hasBeginPoint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:ConcreteIndividual to the instant at which it begins: the time point at which an endurant comes into existence or an event starts, as a reified instant. The counterpart of gufo:hasBeginPoint. The native range is logic:AbstractIndividual, which an instant class specializes; the gUFO range is the OWL-Time instant, a narrowing the native signature does not assert."
+msgstr "Relie un logic:ConcreteIndividual à l’instant où il commence : le point du temps où un endurant vient à l’existence ou où un événement débute, comme instant réifié. Le pendant de gufo:hasBeginPoint. Le codomaine natif est logic:AbstractIndividual, que spécialise une classe d’instants ; le codomaine de gUFO est l’instant d’OWL-Time, un rétrécissement que la signature native n’affirme pas."
+
+msgctxt "https://blackcatinformatics.ca/logic/hasBeginPointInXSDDate|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:ConcreteIndividual to the date on which it begins, as an xsd:date literal: the literal form of logic:hasBeginPoint, used when the begin point is not reified. Functional: an individual has at most one begin date. The counterpart of gufo:hasBeginPointInXSDDate."
+msgstr "Relie un logic:ConcreteIndividual à la date à laquelle il commence, comme littéral xsd:date : la forme littérale de logic:hasBeginPoint, employée lorsque le point de début n’est pas réifié. Fonctionnelle : un individu a au plus une date de début. Le pendant de gufo:hasBeginPointInXSDDate."
+
+msgctxt "https://blackcatinformatics.ca/logic/hasBeginPointInXSDDateTimeStamp|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:ConcreteIndividual to the date and time at which it begins, as an xsd:dateTimeStamp literal: the literal form of logic:hasBeginPoint with a time zone, used when the begin point is not reified. Functional: an individual has at most one begin timestamp. The counterpart of gufo:hasBeginPointInXSDDateTimeStamp."
+msgstr "Relie un logic:ConcreteIndividual à la date et à l’heure auxquelles il commence, comme littéral xsd:dateTimeStamp : la forme littérale de logic:hasBeginPoint avec fuseau horaire, employée lorsque le point de début n’est pas réifié. Fonctionnelle : un individu a au plus un horodatage de début. Le pendant de gufo:hasBeginPointInXSDDateTimeStamp."
+
+msgctxt "https://blackcatinformatics.ca/logic/hasEndPoint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:ConcreteIndividual to the instant at which it ends: the time point at which an endurant ceases to exist or an event stops, as a reified instant. The counterpart of gufo:hasEndPoint. The native range is logic:AbstractIndividual, which an instant class specializes; the gUFO range is the OWL-Time instant, a narrowing the native signature does not assert."
+msgstr "Relie un logic:ConcreteIndividual à l’instant où il se termine : le point du temps où un endurant cesse d’exister ou où un événement s’arrête, comme instant réifié. Le pendant de gufo:hasEndPoint. Le codomaine natif est logic:AbstractIndividual, que spécialise une classe d’instants ; le codomaine de gUFO est l’instant d’OWL-Time, un rétrécissement que la signature native n’affirme pas."
+
+msgctxt "https://blackcatinformatics.ca/logic/hasEndPointInXSDDate|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:ConcreteIndividual to the date on which it ends, as an xsd:date literal: the literal form of logic:hasEndPoint, used when the end point is not reified. Functional: an individual has at most one end date. The counterpart of gufo:hasEndPointInXSDDate."
+msgstr "Relie un logic:ConcreteIndividual à la date à laquelle il se termine, comme littéral xsd:date : la forme littérale de logic:hasEndPoint, employée lorsque le point de fin n’est pas réifié. Fonctionnelle : un individu a au plus une date de fin. Le pendant de gufo:hasEndPointInXSDDate."
+
+msgctxt "https://blackcatinformatics.ca/logic/hasEndPointInXSDDateTimeStamp|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:ConcreteIndividual to the date and time at which it ends, as an xsd:dateTimeStamp literal: the literal form of logic:hasEndPoint with a time zone, used when the end point is not reified. Functional: an individual has at most one end timestamp. The counterpart of gufo:hasEndPointInXSDDateTimeStamp."
+msgstr "Relie un logic:ConcreteIndividual à la date et à l’heure auxquelles il se termine, comme littéral xsd:dateTimeStamp : la forme littérale de logic:hasEndPoint avec fuseau horaire, employée lorsque le point de fin n’est pas réifié. Fonctionnelle : un individu a au plus un horodatage de fin. Le pendant de gufo:hasEndPointInXSDDateTimeStamp."
+
+msgctxt "https://blackcatinformatics.ca/logic/hasQualityValue|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:ConcreteIndividual to a literal that determines a value of its quality: the datatype-valued form of quality value association, used when the value is not reified. The counterpart of gufo:hasQualityValue; the reified form is logic:hasReifiedQualityValue."
+msgstr "Relie un logic:ConcreteIndividual à un littéral qui détermine une valeur de l’une de ses qualités : la forme à valeur de type de données de l’association de valeur de qualité, employée lorsque la valeur n’est pas réifiée. Le pendant de gufo:hasQualityValue ; la forme réifiée est logic:hasReifiedQualityValue."
+
+msgctxt "https://blackcatinformatics.ca/logic/hasReifiedQualityValue|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:ConcreteIndividual to the logic:QualityValue that reflects the perception or conception of one of its qualities in a certain value space: the reified form of quality value association, used when the value is itself an individual in the A-box. The counterpart of gufo:hasReifiedQualityValue; the literal form is logic:hasQualityValue."
+msgstr "Relie un logic:ConcreteIndividual au logic:QualityValue qui reflète la perception ou la conception de l’une de ses qualités dans un certain espace de valeurs : la forme réifiée de l’association de valeur de qualité, employée lorsque la valeur est elle-même un individu de l’A-box. Le pendant de gufo:hasReifiedQualityValue ; la forme littérale est logic:hasQualityValue."
+
+msgctxt "https://blackcatinformatics.ca/logic/hasValueComponent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:QualityValue defined in a multidimensional quality structure to a literal that is one of its components: the hue, saturation or brightness of a color. Sub-properties name the particular dimensions. The counterpart of gufo:hasValueComponent."
+msgstr "Relie un logic:QualityValue défini dans une structure de qualité multidimensionnelle à un littéral qui en est l’une des composantes : la teinte, la saturation ou la luminosité d’une couleur. Les sous-propriétés nomment les dimensions particulières. Le pendant de gufo:hasValueComponent."
+
+msgctxt "https://blackcatinformatics.ca/logic/isDerivedFrom|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a comparative or material relationship type to the logic:EndurantType from which its relation can be derived: marriedWith from Marriage, or heavierThan from Weight. The derivation source of a material relationship type is an extrinsic aspect and that of a comparative relationship type is an intrinsic aspect, a refinement the native property does not assert. The counterpart of gufo:isDerivedFrom."
+msgstr "Relie un type de relation comparative ou matérielle au logic:EndurantType dont sa relation peut être dérivée : marriedWith à partir de Marriage, ou heavierThan à partir de Weight. La source de dérivation d’un type de relation matérielle est un aspect extrinsèque et celle d’un type de relation comparative est un aspect intrinsèque, un raffinement que la propriété native n’affirme pas. Le pendant de gufo:isDerivedFrom."
+
+msgctxt "https://blackcatinformatics.ca/logic/manifestedIn|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Aspect to the logic:Event in which it manifests: a disposition manifests in the event that realizes it. The counterpart of gufo:manifestedIn."
+msgstr "Relie un logic:Aspect au logic:Event dans lequel il se manifeste : une disposition se manifeste dans l’événement qui la réalise. Le pendant de gufo:manifestedIn."
+
+msgctxt "https://blackcatinformatics.ca/logic/participatedIn|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Object to a logic:Event it takes part in. The counterpart of gufo:participatedIn; the reified involvement is a logic:Participation."
+msgstr "Relie un logic:Object à un logic:Event auquel il prend part. Le pendant de gufo:participatedIn ; l’implication réifiée est un logic:Participation."
+
+msgctxt "https://blackcatinformatics.ca/logic/partitions|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a higher-order logic:Type to a logic:Type whose instances it partitions: the specific form of logic:categorizes in which each instance of the partitioned type is classified by exactly one instance of the partitioning type. The counterpart of gufo:partitions. The classification itself is logic:instanceOf; the property asserts the subsumption under logic:categorizes and the signature, and the exactly-one reading is the intended use that logic:instanceOf statements make true or false, as it is in gUFO, which asserts no cardinality axiom for it."
+msgstr "Relie un logic:Type d’ordre supérieur à un logic:Type dont il partitionne les instances : la forme spécifique de logic:categorizes dans laquelle chaque instance du type partitionné est classée par exactement une instance du type partitionnant. Le pendant de gufo:partitions. La classification elle-même est logic:instanceOf ; la propriété affirme la subsomption sous logic:categorizes et la signature, et la lecture « exactement un » est l’usage visé que rendent vrai ou faux les énoncés logic:instanceOf, comme dans gUFO, qui n’affirme aucun axiome de cardinalité pour elle."
+
 msgctxt "https://blackcatinformatics.ca/logic/value-space-cardinality|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A finite datatype value-space cardinality bounding the distinct-literal count a cardinality restriction can force onto a datatype property."
 msgstr "Une cardinalité finie de l'espace de valeurs d'un type de données, bornant le nombre de littéraux distincts qu'une restriction de cardinalité peut imposer sur une propriété de type de données."
@@ -7089,6 +7265,14 @@ msgstr "La famille certifiée-complète d'effondrement d'identité (inverse-)fon
 msgctxt "https://blackcatinformatics.ca/logic/has-self-membership|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The certified-complete OWL hasSelf membership-refutation family: a self-restriction in a disjointness position clashed by a self-edge, decided under the counting pigeonhole pattern."
 msgstr "La famille certifiée-complète de réfutation d'appartenance OWL hasSelf : une restriction réflexive en position de disjonction mise en conflit par une auto-arête, décidée sous le motif du tiroir de comptage."
+
+msgctxt "https://blackcatinformatics.ca/logic/wasCreatedIn|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Endurant to the logic:Event in which it came into existence. The counterpart of gufo:wasCreatedIn."
+msgstr "Relie un logic:Endurant au logic:Event dans lequel il est venu à l’existence. Le pendant de gufo:wasCreatedIn."
+
+msgctxt "https://blackcatinformatics.ca/logic/wasTerminatedIn|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Endurant to the logic:Event in which it ceased to exist. The counterpart of gufo:wasTerminatedIn."
+msgstr "Relie un logic:Endurant au logic:Event dans lequel il a cessé d’exister. Le pendant de gufo:wasTerminatedIn."
 
 msgctxt "https://blackcatinformatics.ca/logic/xsd-pattern-facet|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The retained-withhold record for xsd:pattern facets: a datatype value-space emptiness the kernel does not decide because it needs the XML-Schema regular-expression dialect rather than a host regex engine."
@@ -8226,13 +8410,45 @@ msgctxt "https://blackcatinformatics.ca/logic/mediatedRequirementVia|http://www.
 msgid "Relates a logic:MediatedPropertyRequirementAssertion to the mediating property whose values must carry the required property. Domain logic:MediatedPropertyRequirementAssertion; single-valued. This record is not a definition of that term and never a shape: the obligation is reasoned from the record, not restated elsewhere."
 msgstr "Relie une logic:MediatedPropertyRequirementAssertion à la propriété médiatrice dont les valeurs doivent porter la propriété requise. Domaine logic:MediatedPropertyRequirementAssertion ; à valeur unique. Cet enregistrement n'est pas une définition de ce terme et jamais une forme : l'obligation est raisonnée à partir de l'enregistrement, non redite ailleurs."
 
+msgctxt "https://blackcatinformatics.ca/logic/aspectProperPartOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Strict parthood among aspects: relates an aspect to an aspect it is a proper part of, as a composite quality or mode is composed of finer ones. The aspect specialization of logic:properPartOf, so it inherits that strict partial order, and it is itself transitive: a proper part of an aspect that is a proper part of a further aspect is a proper part of that further aspect. Domain and range logic:Aspect."
+msgstr "Parthood stricte entre aspects : relie un aspect à un aspect dont il est une partie propre, comme une qualité ou un mode composite est composé d’éléments plus fins. La spécialisation de logic:properPartOf pour les aspects : elle hérite de cet ordre partiel strict et elle est elle-même transitive : une partie propre d’un aspect qui est une partie propre d’un autre aspect est une partie propre de cet autre aspect. Domaine et codomaine logic:Aspect."
+
+msgctxt "https://blackcatinformatics.ca/logic/eventProperPartOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Strict parthood among events: relates an event to an event it is a proper part of, as a penalty kick is a proper part of a match and the match a proper part of a tournament. The event specialization of logic:properPartOf, so it inherits that strict partial order, and it is itself transitive. Domain and range logic:Event. Distinct from logic:temporalPartOf and logic:causalPartOf, which relate occurrents by temporal nesting and causal contribution."
+msgstr "Parthood stricte entre événements : relie un événement à un événement dont il est une partie propre, comme un penalty est une partie propre d’un match et le match une partie propre d’un tournoi. La spécialisation de logic:properPartOf pour les événements : elle hérite de cet ordre partiel strict et elle est elle-même transitive. Domaine et codomaine logic:Event. Distincte de logic:temporalPartOf et de logic:causalPartOf, qui relient des occurrents par imbrication temporelle et par contribution causale."
+
+msgctxt "https://blackcatinformatics.ca/logic/objectProperPartOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Strict parthood among objects: relates an object to an object it is a proper part of. The object specialization of logic:properPartOf, so it inherits that strict partial order, and it is itself transitive. The parthood relations of functional complexes, collections and quantities (logic:componentOf, logic:subCollectionOf, logic:subQuantityOf) specialize it. Collection membership (logic:memberOf) is not one of its specializations. Domain and range logic:Object."
+msgstr "Parthood stricte entre objets : relie un objet à un objet dont il est une partie propre. La spécialisation de logic:properPartOf pour les objets : elle hérite de cet ordre partiel strict et elle est elle-même transitive. Les relations de parthood des complexes fonctionnels, des collections et des quantités (logic:componentOf, logic:subCollectionOf, logic:subQuantityOf) la spécialisent. L’appartenance à une collection (logic:memberOf) n’en est pas une spécialisation. Domaine et codomaine logic:Object."
+
+msgctxt "https://blackcatinformatics.ca/logic/situationProperPartOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Strict parthood among situations: relates a situation to a situation it is a proper part of. The situation specialization of logic:properPartOf, so it inherits that strict partial order. It carries no transitive characteristic of its own: transitivity holds through logic:properPartOf, so a chain of situation parts entails the proper-part relation of the whole but not this narrower one. Domain and range logic:Situation."
+msgstr "Parthood stricte entre situations : relie une situation à une situation dont elle est une partie propre. La spécialisation de logic:properPartOf pour les situations : elle hérite de cet ordre partiel strict. Elle ne porte aucune caractéristique de transitivité propre : la transitivité passe par logic:properPartOf, de sorte qu’une chaîne de parties de situation entraîne la relation de partie propre du tout, mais non cette relation plus étroite. Domaine et codomaine logic:Situation."
+
+msgctxt "https://blackcatinformatics.ca/logic/subCollectionOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Parthood among collections: relates a collection to a collection it is a sub-collection of, whose members include every member of the sub-collection. A specialization of logic:objectProperPartOf, so it inherits the strict partial order, and it is itself transitive. Kept apart from logic:memberOf, which relates a member to a collection and is not parthood. The carry-over of members to the super-collection is a reading of the relation and is not stated as a further axiom. Domain and range logic:Collection."
+msgstr "Parthood entre collections : relie une collection à une collection dont elle est une sous-collection, et dont les membres incluent chaque membre de la sous-collection. Une spécialisation de logic:objectProperPartOf : elle hérite de l’ordre partiel strict et elle est elle-même transitive. Distincte de logic:memberOf, qui relie un membre à une collection et n’est pas une parthood. Le report des membres vers la super-collection est une lecture de la relation et n’est pas énoncé comme un axiome supplémentaire. Domaine et codomaine logic:Collection."
+
+msgctxt "https://blackcatinformatics.ca/logic/subQuantityOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Parthood among quantities: relates a quantity to a quantity it is a part of, as a cup of wine is a sub-quantity of the bottle it was poured from. A specialization of logic:objectProperPartOf, so it inherits the strict partial order, and it is itself transitive. Domain and range logic:Quantity."
+msgstr "Parthood entre quantités : relie une quantité à une quantité dont elle est une partie, comme un verre de vin est une sous-quantité de la bouteille dont il a été servi. Une spécialisation de logic:objectProperPartOf : elle hérite de l’ordre partiel strict et elle est elle-même transitive. Domaine et codomaine logic:Quantity."
+
+msgctxt "https://blackcatinformatics.ca/logic/componentOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Functional parthood: relates an object to the logic:FunctionalComplex it is a component of, as the engine is a component of the car. A specialization of logic:objectProperPartOf. Not transitive in the general case: a component of a component is not thereby a component of the whole, so the property carries no transitive characteristic, and a narrower property may add transitivity where its domain warrants it. Domain logic:Object, range logic:FunctionalComplex."
+msgstr "Parthood fonctionnelle : relie un objet au logic:FunctionalComplex dont il est un composant, comme le moteur est un composant de la voiture. Une spécialisation de logic:objectProperPartOf. Non transitive dans le cas général : un composant d’un composant n’est pas pour autant un composant du tout, de sorte que la propriété ne porte aucune caractéristique transitive, et une propriété plus étroite peut ajouter la transitivité là où son domaine le justifie. Domaine logic:Object, codomaine logic:FunctionalComplex."
+
+msgctxt "https://blackcatinformatics.ca/logic/constitutes|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Constitution between concrete individuals: relates a constituent individual to the individual it constitutes, as the clay constitutes the statue or the body constitutes the person. Constitution is not parthood: the relation carries no parthood subsumption, so a constituent is not thereby a proper part of what it constitutes, and it is neither transitive, asymmetric nor irreflexive of its own accord. Domain and range logic:ConcreteIndividual. The occurrent-level constitution of an event by a process is logic:occurrentConstituent."
+msgstr "Constitution entre individus concrets : relie un individu constituant à l’individu qu’il constitue, comme l’argile constitue la statue ou le corps constitue la personne. La constitution n’est pas une parthood : la relation ne porte aucune subsomption de parthood, de sorte qu’un constituant n’est pas pour autant une partie propre de ce qu’il constitue, et elle n’est de son propre chef ni transitive, ni asymétrique, ni irréflexive. Domaine et codomaine logic:ConcreteIndividual. La constitution d’un événement par un processus, au niveau des occurrents, est logic:occurrentConstituent."
+
 msgctxt "https://blackcatinformatics.ca/logic/mediates|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Relates a Relator to a mediation role — the relationship between an objectified relation and each of its relata, on which the Relator existentially depends. A Relator must mediate at least two distinct entities (the relator-mediation discipline, RelComp), reached either through two distinct roles or through a single non-functional role; the material relation the Relator grounds holds in virtue of these mediation links."
-msgstr "Relie un Relator à un rôle de médiation — la relation entre une relation objectivée et chacun de ses relata, dont le Relator dépend existentiellement. Un Relator doit médiatiser au moins deux entités distinctes (la discipline de médiation-relator, RelComp), atteintes soit par deux rôles distincts, soit par un unique rôle non fonctionnel ; la relation matérielle que le Relator ancre tient en vertu de ces liens de médiation."
+msgid "Relates a Relator to a mediation role — the relationship between an objectified relation and each of its relata, on which the Relator existentially depends. A Relator must mediate at least two distinct entities (the relator-mediation discipline, RelComp), reached either through two distinct roles or through a single non-functional role; the material relation the Relator grounds holds in virtue of these mediation links. Asymmetric and irreflexive: a relator mediates a relatum and the relatum never mediates the relator back, and nothing mediates itself."
+msgstr "Relie un Relator à un rôle de médiation — la relation entre une relation objectivée et chacun de ses relata, dont le Relator dépend existentiellement. Un Relator doit médiatiser au moins deux entités distinctes (la discipline de médiation des relators, RelComp), atteintes soit par deux rôles distincts, soit par un unique rôle non fonctionnel ; la relation matérielle que le Relator fonde tient en vertu de ces liens de médiation. Asymétrique et irréflexive : un relator médiatise un relatum et le relatum ne médiatise jamais le relator en retour, et rien ne se médiatise soi-même."
 
 msgctxt "https://blackcatinformatics.ca/logic/memberOf|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The member-collection relation: relates a member to a logic:Collection it belongs to, where the members are the relevant units of the whole. Distinct from logic:partOf and logic:properPartOf: collection membership is not mereological parthood — a team member is a member of, not a proper part of, the team, and membership does not inherit parthood's transitivity through the collection."
-msgstr "La relation membre-collection : relie un membre à une logic:Collection à laquelle il appartient, où les membres sont les unités pertinentes du tout. Distincte de logic:partOf et logic:properPartOf : l'appartenance à une collection n'est pas une partité méréologique — un membre d'équipe est membre de l'équipe, non une partie propre de celle-ci, et l'appartenance n'hérite pas de la transitivité de la partité à travers la collection."
+msgid "The member-collection relation: relates a member to a logic:Collection it belongs to, where the members are the relevant units of the whole. Distinct from logic:partOf and logic:properPartOf: collection membership is not mereological parthood — a team member is a member of, not a proper part of, the team, and membership does not inherit parthood's transitivity through the collection. It is therefore not a logic:subPropertyOf of logic:properPartOf or of logic:objectProperPartOf, and it carries no characteristic of the parthood order: a member of a member of a collection is not thereby a member of that collection. The parthood relation among collections is logic:subCollectionOf, kept apart from membership."
+msgstr "La relation membre-collection : relie un membre à une logic:Collection à laquelle il appartient, où les membres sont les unités pertinentes du tout. Distincte de logic:partOf et de logic:properPartOf : l’appartenance à une collection n’est pas une parthood mérologique — un membre d’équipe est membre de l’équipe, non une partie propre de celle-ci, et l’appartenance n’hérite pas de la transitivité de la parthood à travers la collection. Elle n’est donc pas un logic:subPropertyOf de logic:properPartOf ni de logic:objectProperPartOf, et elle ne porte aucune caractéristique de l’ordre de parthood : un membre d’un membre d’une collection n’est pas pour autant membre de cette collection. La relation de parthood entre collections est logic:subCollectionOf, tenue à part de l’appartenance."
 
 msgctxt "https://blackcatinformatics.ca/logic/MereologicalFramework|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The part-whole framework: strict parthood (logic:properPartOf, a transitive, asymmetric, irreflexive order), overlap and disjointness, and weak supplementation scoped to a declared logic:MereologyProfile rather than imposed universally. Parthood is profiled, not universal — supplementation is true of functional complexes and quantities but false of singleton collectives and in-progress assemblies (design/LOGIC-FOUNDATION.md, the typed-and-contextual-mereology-and-holons section)."
@@ -14500,7 +14716,7 @@ msgstr "Exemple : ex:prop logic:proposalVerificationMethod \"CER below 2% on the
 
 msgctxt "https://blackcatinformatics.ca/logic/rdf12-nested-triple-term|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:nestedAttribution rdf:reifies <<( ex:a ex:p <<( ex:c ex:q ex:d )>> )>> ; logic:expressivenessBoundary logic:FirstOrder ."
-msgstr "Exemple : ex:nestedAttribution rdf:reifies <<( ex:a ex:p <<( ex:c ex:q ex:d )>> )>> ; logic:expressivenessBoundary logic:FirstOrder ."
+msgstr "ex:nestedAttribution rdf:reifies <<( ex:a ex:p <<( ex:c ex:q ex:d )>> )>> ; logic:expressivenessBoundary logic:FirstOrder ."
 
 msgctxt "https://blackcatinformatics.ca/logic/receiptEvidence|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:chargeReceipt logic:receiptEvidence ex:providerResponse ."
@@ -17876,7 +18092,7 @@ msgstr "Sans elle, une lacune peut être comblée par ce qui se contente de reve
 
 msgctxt "https://blackcatinformatics.ca/logic/rdf12-nested-triple-term|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Two withholds, not one, and they fail for different reasons: a nested triple term has no non-term component to decompose into, while the statement's term identity is absent from every lowering however flat the statement is. Reporting either as the other would misdescribe what a rule may quantify over."
-msgstr "Deux abstentions et non une seule, qui échouent pour des raisons distinctes : un terme de triplet imbriqué n'a aucune composante non-terme en quoi se décomposer, tandis que l'identité de l'énoncé en tant que terme est absente de tout abaissement, si plat que soit l'énoncé. Rapporter l'une pour l'autre décrirait mal ce sur quoi une règle peut quantifier."
+msgstr "Deux rétentions, et non une, qui échouent pour des raisons différentes : un triplet imbriqué n’a aucune composante non terme en laquelle se décomposer, tandis que l’identité de terme de l’énoncé est absente de tout abaissement, aussi plat que soit l’énoncé. Rapporter l’une comme l’autre décrirait mal ce sur quoi une règle peut quantifier."
 
 msgctxt "https://blackcatinformatics.ca/logic/receiptEvidence|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Multi-valued, since a report may rest on a provider response, a signed acknowledgement and an observed state change at once. The receipt states what happened and this states why anyone should believe it."
@@ -26781,7 +26997,7 @@ msgstr "Ne pas utiliser un libellé en prose ou la propriété elle-même comme 
 
 msgctxt "https://blackcatinformatics.ca/logic/overAccessibilityFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
-msgstr "Ne pas utiliser cet enregistrement lorsqu’une seconde valeur le rendrait ambigu — retirer l’assertion plutôt que de l’affaiblir, et ne jamais la reproduire sous forme de forme rédigée à la main."
+msgstr "À éviter lorsque une seconde valeur rendrait l'enregistrement ambigu — retirez l'assertion plutôt que de l'affaiblir, et ne la reproduisez jamais sous forme de forme écrite à la main."
 
 msgctxt "https://blackcatinformatics.ca/logic/candidateExtractionProvenance|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid treating a provenance description as proof of successful extraction, reviewer approval or a uniquely identified event."
@@ -31422,3 +31638,115 @@ msgstr "logique"
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/logic|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The logic slice (core tier): the home of GMEOW Logic — the maximally expressive, RDF 1.2-native reasoning layer (`logic:`). OWL/RDFS, Datalog, SHACL, Prolog, N3, and gUFO are typed lossy target views; BFO, OBO, and SUMO are commitment-shifting bridge views that never claim equivalence (Principle 17). The normative design is the document set in `design/` (see LOGIC.md § The document set); the foundation vocabulary (UFO+ sorts, foundation relations, semantic profiles, world/modal terms, quantitative axes, and preservation-polarity terms) is minted as bare standalone declarations. The native physical engine is the production reasoning runtime, and the generators emit every projection surface. The manifest is the sole source of slice identity and tier."
 msgstr "La tranche « logic » (niveau cœur) : le siège de GMEOW Logique — la couche de raisonnement `logic:`, maximalement expressive et native RDF 1.2. OWL/RDFS, Datalog, SHACL, Prolog, N3 et gUFO sont des vues cibles typées et avec perte ; BFO, OBO et SUMO sont des vues de pont à changement d’engagement qui ne revendiquent jamais l’équivalence (principe 17). La conception normative est l’ensemble de documents de `design/` (voir LOGIC.md, « L’ensemble des documents ») ; le vocabulaire de fondement (sortes UFO+, relations de fondement, profils sémantiques, termes de monde et de modalité, axes quantitatifs et termes de polarité de préservation) est déclaré sous forme de simples déclarations autonomes. Le moteur physique natif est le runtime de raisonnement de production, et les générateurs émettent toutes les surfaces de projection. Le manifeste est la seule source de l’identité et du niveau de la tranche."
+
+msgctxt "https://blackcatinformatics.ca/logic/standsIn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stands in"
+msgstr "se tient dans"
+
+msgctxt "https://blackcatinformatics.ca/logic/standsIn|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an individual to a logic:Situation in which it stands: the situation records a state of affairs the individual takes part in at a time. The counterpart of gufo:standsIn and the root of the qualified standing relations, each of which narrows the situation to a logic:Fluent that carries one kind of temporary state of affairs. It states no domain, so any individual may stand in a situation; a logic:Fluent reached through a qualified standing relation is thereby also a logic:Situation."
+msgstr "Relie un individu à une logic:Situation dans laquelle il se tient : la situation consigne un état de choses auquel l’individu prend part à un instant donné. Le pendant de gufo:standsIn et la racine des relations de situation qualifiées, dont chacune restreint la situation à un logic:Fluent portant un seul type d’état de choses temporaire. Elle n’énonce aucun domaine, de sorte que tout individu peut se tenir dans une situation ; un logic:Fluent atteint par une relation de situation qualifiée est de ce fait aussi une logic:Situation."
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedAttribution|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stands in qualified attribution"
+msgstr "se tient dans (une valeur de qualité attribuée)"
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedAttribution|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Endurant to the logic:Fluent that records its attributed quality value and in which it stands: a sub-property of logic:standsIn that narrows the situation to one kind of temporary state of affairs, so that a quality value may differ from situation to situation. The counterpart of gufo:standsInQualifiedAttribution; the temporary-situation class gUFO uses (gufo:QualityValueAttributionSituation) is replaced by logic:Fluent, which is read together with logic:concernsQualityType and logic:concernsReifiedQualityValue or logic:concernsQualityValue."
+msgstr "Relie un logic:Endurant au logic:Fluent qui consigne une valeur de qualité attribuée et dans lequel il se tient : une sous-propriété de logic:standsIn qui restreint la situation à un seul type d’état de choses temporaire, de sorte que une valeur de qualité peut différer d’une situation à l’autre. Le pendant de gufo:standsInQualifiedAttribution ; la classe de situation temporaire qu’emploie gUFO (gufo:QualityValueAttributionSituation) est remplacée par logic:Fluent, lu avec logic:concernsQualityType et logic:concernsReifiedQualityValue ou logic:concernsQualityValue."
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedConstitution|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stands in qualified constitution"
+msgstr "se tient dans (une constitution temporaire)"
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedConstitution|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Endurant to the logic:Fluent that records its temporary constitution and in which it stands: a sub-property of logic:standsIn that narrows the situation to one kind of temporary state of affairs, so that what an endurant constitutes may differ from situation to situation. The counterpart of gufo:standsInQualifiedConstitution; the temporary-situation class gUFO uses (gufo:TemporaryConstitutionSituation) is replaced by logic:Fluent, which is read together with logic:concernsConstitutedEndurant."
+msgstr "Relie un logic:Endurant au logic:Fluent qui consigne une constitution temporaire et dans lequel il se tient : une sous-propriété de logic:standsIn qui restreint la situation à un seul type d’état de choses temporaire, de sorte que ce qu’un endurant constitue peut différer d’une situation à l’autre. Le pendant de gufo:standsInQualifiedConstitution ; la classe de situation temporaire qu’emploie gUFO (gufo:TemporaryConstitutionSituation) est remplacée par logic:Fluent, lu avec logic:concernsConstitutedEndurant."
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedInstantiation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stands in qualified instantiation"
+msgstr "se tient dans (une instanciation temporaire d’un type non rigide)"
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedInstantiation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Endurant to the logic:Fluent that records its temporary instantiation of a non-rigid type and in which it stands: a sub-property of logic:standsIn that narrows the situation to one kind of temporary state of affairs, so that the non-rigid type an endurant instantiates may differ from situation to situation. The counterpart of gufo:standsInQualifiedInstantiation; the temporary-situation class gUFO uses (gufo:TemporaryInstantiationSituation) is replaced by logic:Fluent, which is read together with logic:concernsNonRigidType."
+msgstr "Relie un logic:Endurant au logic:Fluent qui consigne une instanciation temporaire d’un type non rigide et dans lequel il se tient : une sous-propriété de logic:standsIn qui restreint la situation à un seul type d’état de choses temporaire, de sorte que le type non rigide qu’un endurant instancie peut différer d’une situation à l’autre. Le pendant de gufo:standsInQualifiedInstantiation ; la classe de situation temporaire qu’emploie gUFO (gufo:TemporaryInstantiationSituation) est remplacée par logic:Fluent, lu avec logic:concernsNonRigidType."
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedParthood|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stands in qualified parthood"
+msgstr "se tient dans (une relation de partie à tout temporaire)"
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedParthood|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Endurant to the logic:Fluent that records its temporary parthood and in which it stands: a sub-property of logic:standsIn that narrows the situation to one kind of temporary state of affairs, so that the whole of which an endurant is a part may differ from situation to situation. The counterpart of gufo:standsInQualifiedParthood; the temporary-situation class gUFO uses (gufo:TemporaryParthoodSituation) is replaced by logic:Fluent, which is read together with logic:concernsTemporaryWhole."
+msgstr "Relie un logic:Endurant au logic:Fluent qui consigne une relation de partie à tout temporaire et dans lequel il se tient : une sous-propriété de logic:standsIn qui restreint la situation à un seul type d’état de choses temporaire, de sorte que le tout dont un endurant est une partie peut différer d’une situation à l’autre. Le pendant de gufo:standsInQualifiedParthood ; la classe de situation temporaire qu’emploie gUFO (gufo:TemporaryParthoodSituation) est remplacée par logic:Fluent, lu avec logic:concernsTemporaryWhole."
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedRelationship|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stands in qualified relationship"
+msgstr "se tient dans (une relation temporaire)"
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedRelationship|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Endurant to the logic:Fluent that records its temporary relationship and in which it stands: a sub-property of logic:standsIn that narrows the situation to one kind of temporary state of affairs, so that the related endurant and the type of relationship may differ from situation to situation. The counterpart of gufo:standsInQualifiedRelationship; the temporary-situation class gUFO uses (gufo:TemporaryRelationshipSituation) is replaced by logic:Fluent, which is read together with logic:concernsRelatedEndurant and logic:concernsRelationshipType."
+msgstr "Relie un logic:Endurant au logic:Fluent qui consigne une relation temporaire et dans lequel il se tient : une sous-propriété de logic:standsIn qui restreint la situation à un seul type d’état de choses temporaire, de sorte que l’endurant en relation et le type de relation peut différer d’une situation à l’autre. Le pendant de gufo:standsInQualifiedRelationship ; la classe de situation temporaire qu’emploie gUFO (gufo:TemporaryRelationshipSituation) est remplacée par logic:Fluent, lu avec logic:concernsRelatedEndurant et logic:concernsRelationshipType."
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsConstitutedEndurant|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "concerns constituted endurant"
+msgstr "concerne l’endurant constitué"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsConstitutedEndurant|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Fluent that records a temporary state of affairs to the constituted logic:Endurant. The counterpart of gufo:concernsConstitutedEndurant; the temporary-situation class gUFO uses as its domain (gufo:TemporaryConstitutionSituation) is replaced by logic:Fluent."
+msgstr "Relie un logic:Fluent qui consigne un état de choses temporaire à le logic:Endurant constitué. Le pendant de gufo:concernsConstitutedEndurant ; la classe de situation temporaire qu’emploie gUFO comme domaine (gufo:TemporaryConstitutionSituation) est remplacée par logic:Fluent."
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsNonRigidType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "concerns non-rigid type"
+msgstr "concerne le type non rigide"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsNonRigidType|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Fluent that records a temporary state of affairs to the logic:NonRigidType that the endurant standing in the fluent instantiates. The counterpart of gufo:concernsNonRigidType; the temporary-situation class gUFO uses as its domain (gufo:TemporaryInstantiationSituation) is replaced by logic:Fluent. It is functional: a fluent of this kind names at most one such value."
+msgstr "Relie un logic:Fluent qui consigne un état de choses temporaire à le logic:NonRigidType qu’instancie l’endurant qui se tient dans le fluent. Le pendant de gufo:concernsNonRigidType ; la classe de situation temporaire qu’emploie gUFO comme domaine (gufo:TemporaryInstantiationSituation) est remplacée par logic:Fluent. Elle est fonctionnelle : un fluent de ce type en désigne au plus un."
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsQualityType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "concerns quality type"
+msgstr "concerne le type de qualité"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsQualityType|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Fluent that records a temporary state of affairs to the quality type (a logic:EndurantType whose instances are qualities) whose value is attributed. The counterpart of gufo:concernsQualityType; the temporary-situation class gUFO uses as its domain (gufo:QualityValueAttributionSituation) is replaced by logic:Fluent. It is functional: a fluent of this kind names at most one such value."
+msgstr "Relie un logic:Fluent qui consigne un état de choses temporaire à le type de qualité (un logic:EndurantType dont les instances sont des qualités) dont la valeur est attribuée. Le pendant de gufo:concernsQualityType ; la classe de situation temporaire qu’emploie gUFO comme domaine (gufo:QualityValueAttributionSituation) est remplacée par logic:Fluent. Elle est fonctionnelle : un fluent de ce type en désigne au plus un."
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsQualityValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "concerns quality value"
+msgstr "concerne la valeur de qualité"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsQualityValue|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Fluent that records a temporary state of affairs to a literal quality value attributed to the individual standing in the fluent. The counterpart of gufo:concernsQualityValue; the temporary-situation class gUFO uses as its domain (gufo:QualityValueAttributionSituation) is replaced by logic:Fluent. Use logic:concernsReifiedQualityValue instead when quality values are reified."
+msgstr "Relie un logic:Fluent qui consigne un état de choses temporaire à une valeur de qualité littérale attribuée à l’individu qui se tient dans le fluent. Le pendant de gufo:concernsQualityValue ; la classe de situation temporaire qu’emploie gUFO comme domaine (gufo:QualityValueAttributionSituation) est remplacée par logic:Fluent. Employer logic:concernsReifiedQualityValue à la place lorsque les valeurs de qualité sont réifiées."
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsReifiedQualityValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "concerns reified quality value"
+msgstr "concerne la valeur de qualité réifiée"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsReifiedQualityValue|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Fluent that records a temporary state of affairs to the logic:QualityValue, the reified quality value, associated with the endurant standing in the fluent. The counterpart of gufo:concernsReifiedQualityValue; the temporary-situation class gUFO uses as its domain (gufo:QualityValueAttributionSituation) is replaced by logic:Fluent. It is functional: a fluent of this kind names at most one such value."
+msgstr "Relie un logic:Fluent qui consigne un état de choses temporaire à le logic:QualityValue, la valeur de qualité réifiée, associé à l’endurant qui se tient dans le fluent. Le pendant de gufo:concernsReifiedQualityValue ; la classe de situation temporaire qu’emploie gUFO comme domaine (gufo:QualityValueAttributionSituation) est remplacée par logic:Fluent. Elle est fonctionnelle : un fluent de ce type en désigne au plus un."
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsRelatedEndurant|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "concerns related endurant"
+msgstr "concerne l’endurant en relation"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsRelatedEndurant|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Fluent that records a temporary state of affairs to the related logic:Endurant. The counterpart of gufo:concernsRelatedEndurant; the temporary-situation class gUFO uses as its domain (gufo:TemporaryRelationshipSituation) is replaced by logic:Fluent. It is functional: a fluent of this kind names at most one such value."
+msgstr "Relie un logic:Fluent qui consigne un état de choses temporaire à le logic:Endurant en relation. Le pendant de gufo:concernsRelatedEndurant ; la classe de situation temporaire qu’emploie gUFO comme domaine (gufo:TemporaryRelationshipSituation) est remplacée par logic:Fluent. Elle est fonctionnelle : un fluent de ce type en désigne au plus un."
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsRelationshipType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "concerns relationship type"
+msgstr "concerne le type de relation"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsRelationshipType|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Fluent that records a temporary state of affairs to the logic:RelationshipType that applies in the fluent. The counterpart of gufo:concernsRelationshipType; the temporary-situation class gUFO uses as its domain (gufo:TemporaryRelationshipSituation) is replaced by logic:Fluent. It is functional: a fluent of this kind names at most one such value."
+msgstr "Relie un logic:Fluent qui consigne un état de choses temporaire à le logic:RelationshipType qui s’applique dans le fluent. Le pendant de gufo:concernsRelationshipType ; la classe de situation temporaire qu’emploie gUFO comme domaine (gufo:TemporaryRelationshipSituation) est remplacée par logic:Fluent. Elle est fonctionnelle : un fluent de ce type en désigne au plus un."
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsTemporaryWhole|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "concerns temporary whole"
+msgstr "concerne le tout temporaire"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsTemporaryWhole|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Fluent that records a temporary state of affairs to the whole, a logic:Endurant, of which the endurant standing in the fluent is a part. The counterpart of gufo:concernsTemporaryWhole; the temporary-situation class gUFO uses as its domain (gufo:TemporaryParthoodSituation) is replaced by logic:Fluent. It is functional: a fluent of this kind names at most one such value."
+msgstr "Relie un logic:Fluent qui consigne un état de choses temporaire à le tout, un logic:Endurant, dont l’endurant qui se tient dans le fluent est une partie. Le pendant de gufo:concernsTemporaryWhole ; la classe de situation temporaire qu’emploie gUFO comme domaine (gufo:TemporaryParthoodSituation) est remplacée par logic:Fluent. Elle est fonctionnelle : un fluent de ce type en désigne au plus un."

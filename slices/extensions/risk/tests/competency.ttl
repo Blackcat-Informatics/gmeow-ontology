@@ -22,3 +22,24 @@ ex:resultShape a l:ResultShape ; l:shapeCardinality l:RowsExact ;
 ex:row a g:ExpectedRow ; g:rowCell
     [ a g:ExpectedCell ; g:cellVar "weight" ; g:cellValueLiteral 2.5 ],
     [ a g:ExpectedCell ; g:cellVar "probability" ; g:cellValueLiteral 0.2 ] .
+ex:bayesianRisk a g:CompetencyQuestion ;
+    g:cqDataFile "examples/bayesian-risk.ttl" ;
+    g:cqQuery """PREFIX g: <https://blackcatinformatics.ca/gmeow/>
+PREFIX m: <https://blackcatinformatics.ca/math/>
+PREFIX l: <https://blackcatinformatics.ca/logic/>
+SELECT ?numerator ?denominator WHERE {
+  ?assessment a g:RiskLikelihoodAssessment ; g:observationResult ?p .
+  ?p m:numerator ?numerator ; m:denominator ?denominator ; l:probabilityModel ?model ;
+     g:wasDerivedFrom ?posterior .
+  ?model a l:ProbabilityModel .
+  ?posterior a m:PosteriorDistribution ; m:hasPrior ?prior ; m:hasLikelihood ?likelihood .
+  ?prior a m:PriorDistribution . ?likelihood a m:LikelihoodFunction .
+}""" ;
+    g:cqRationale "A Bayesian risk probability is an exact model-bound rational whose posterior names its typed prior and likelihood, never a bare score." ;
+    g:cqResultShape ex:bayesianShape ; g:cqExpectRow ex:bayesianRow .
+ex:bayesianShape a l:ResultShape ; l:shapeCardinality l:RowsExact ;
+    l:declaresColumn [ l:columnVariable "numerator" ; l:columnTermKind l:TermKindLiteral ; l:columnBinding l:BindingRequired ],
+                    [ l:columnVariable "denominator" ; l:columnTermKind l:TermKindLiteral ; l:columnBinding l:BindingRequired ] .
+ex:bayesianRow a g:ExpectedRow ; g:rowCell
+    [ a g:ExpectedCell ; g:cellVar "numerator" ; g:cellValueLiteral 1 ],
+    [ a g:ExpectedCell ; g:cellVar "denominator" ; g:cellValueLiteral 3 ] .
