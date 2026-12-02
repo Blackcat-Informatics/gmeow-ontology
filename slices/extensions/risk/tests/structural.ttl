@@ -251,3 +251,18 @@ ASK { { VALUES ?datatypeKind { l:DatatypeProperty <http://www.w3.org/2002/07/owl
       { ?r l:onProperty g:linkStrength ; l:onDataRange xsd:decimal } UNION
       { ?r l:onProperty g:linkStrength ; l:allValuesFrom xsd:decimal } }""" ;
     gmeow:saRationale "The retired scalar path must not coexist with the canonical object-valued weight contract." .
+ex:saBayesianProvenanceIsReasoned a gmeow:StructuralAssertion ;
+    gmeow:saPolarity gmeow:must ; gmeow:saScope gmeow:scopeModule ;
+    gmeow:saPattern """PREFIX g: <https://blackcatinformatics.ca/gmeow/>
+PREFIX l: <https://blackcatinformatics.ca/logic/>
+ASK { g:BayesianRiskResultProvenanceConstraint a l:Constraint ;
+        l:formalizes g:RiskLikelihoodAssessment ; l:integrity ?formula . }""" ;
+    gmeow:saRationale "A posterior-derived risk probability is reasoned to carry a typed prior and likelihood, so a Bayesian claim is never a bare number." .
+ex:saNoBareNumericRiskProperty a gmeow:StructuralAssertion ;
+    gmeow:saPolarity gmeow:mustNot ; gmeow:saScope gmeow:scopeModule ;
+    gmeow:saPattern """PREFIX l: <https://blackcatinformatics.ca/logic/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ASK { VALUES ?numeric { xsd:decimal xsd:double xsd:float xsd:integer }
+      { ?p (l:range|rdfs:range) ?numeric } UNION { ?r l:onProperty ?p ; l:onDataRange ?numeric } }""" ;
+    gmeow:saRationale "Risk quantities are math: quantities and probability values; no risk property carries a bare numeric datatype." .

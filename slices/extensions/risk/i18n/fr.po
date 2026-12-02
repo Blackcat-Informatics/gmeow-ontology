@@ -349,6 +349,34 @@ msgctxt "https://blackcatinformatics.ca/gmeow/RiskProbabilityEventContextConstra
 msgid "ex:event a math:ProbabilityEvent ; math:eventInSpace ex:space ."
 msgstr "ex:event a math:ProbabilityEvent ; math:eventInSpace ex:space ."
 
+msgctxt "https://blackcatinformatics.ca/gmeow/BayesianRiskResultProvenanceConstraint|rdfs:label"
+msgid "Bayesian risk result provenance constraint"
+msgstr "Contrainte de provenance bayésienne des résultats de risque"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/BayesianRiskResultProvenanceConstraint|skos:definition"
+msgid "Every reported risk probability derived from a posterior distribution names, on that posterior, a typed prior distribution and a typed likelihood function."
+msgstr "Chaque probabilité de risque rapportée et dérivée d’une loi a posteriori nomme, sur cette loi a posteriori, une loi a priori typée et une fonction de vraisemblance typée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/BayesianRiskResultProvenanceConstraint|gmeow:useWhen"
+msgid "Validate a risk probability that is presented as the result of a Bayesian update."
+msgstr "Valider une probabilité de risque présentée comme le résultat d’une mise à jour bayésienne."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/BayesianRiskResultProvenanceConstraint|gmeow:avoidWhen"
+msgid "Do not require a prior or likelihood of a risk probability that has no posterior derivation; other probability models do not become Bayesian by default."
+msgstr "Ne pas exiger de loi a priori ni de vraisemblance pour une probabilité de risque sans dérivation a posteriori ; les autres modèles probabilistes ne deviennent pas bayésiens par défaut."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/BayesianRiskResultProvenanceConstraint|gmeow:howToUse"
+msgid "Link the probability result to its posterior through gmeow:wasDerivedFrom and link the posterior to its math:PriorDistribution through math:hasPrior and to its math:LikelihoodFunction through math:hasLikelihood."
+msgstr "Relier le résultat probabiliste à sa loi a posteriori par gmeow:wasDerivedFrom, puis relier cette loi a posteriori à sa math:PriorDistribution par math:hasPrior et à sa math:LikelihoodFunction par math:hasLikelihood."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/BayesianRiskResultProvenanceConstraint|skos:scopeNote"
+msgid "The constraint checks recorded provenance only. It computes no update and does not turn a prior or posterior into a probability value, a confidence or a bare score."
+msgstr "La contrainte ne vérifie que la provenance enregistrée. Elle ne calcule aucune mise à jour et ne transforme ni une loi a priori ni une loi a posteriori en valeur de probabilité, en confiance ou en simple score."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/BayesianRiskResultProvenanceConstraint|skos:example"
+msgid "ex:p gmeow:wasDerivedFrom ex:posterior . ex:posterior a math:PosteriorDistribution ; math:hasPrior ex:prior ; math:hasLikelihood ex:likelihood ."
+msgstr "ex:p gmeow:wasDerivedFrom ex:posterior . ex:posterior a math:PosteriorDistribution ; math:hasPrior ex:prior ; math:hasLikelihood ex:likelihood ."
+
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/risk|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "risk"
 msgstr "risque"
