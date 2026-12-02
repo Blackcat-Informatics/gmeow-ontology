@@ -210,30 +210,6 @@ fn has_object(store: &SourceObservation, subject: &str, predicate: &str, object:
 // --------------------------------------------------------------------------- //
 const UNCOVERED_FAMILIES: &[(&str, &[&str])] = &[
     (
-        "temporary-situation role properties",
-        &[
-            "concernsConstitutedEndurant",
-            "concernsNonRigidType",
-            "concernsQualityType",
-            "concernsQualityValue",
-            "concernsReifiedQualityValue",
-            "concernsRelatedEndurant",
-            "concernsRelationshipType",
-            "concernsTemporaryWhole",
-        ],
-    ),
-    (
-        "qualified standing",
-        &[
-            "standsIn",
-            "standsInQualifiedAttribution",
-            "standsInQualifiedConstitution",
-            "standsInQualifiedInstantiation",
-            "standsInQualifiedParthood",
-            "standsInQualifiedRelationship",
-        ],
-    ),
-    (
         "parthood and constitution specializations",
         &[
             "constitutes",
@@ -339,10 +315,11 @@ fn coverage_by_kind_is_pinned(report: &Report) {
         BTreeMap::from([
             ((Kind::Class, EarnedCounterpart), 42),
             ((Kind::Class, NativeReplacement), 7),
-            ((Kind::ObjectProperty, EarnedCounterpart), 2),
+            ((Kind::ObjectProperty, EarnedCounterpart), 15),
             ((Kind::ObjectProperty, ValidationOnlyMatch), 3),
-            ((Kind::ObjectProperty, Uncovered), 35),
-            ((Kind::DataProperty, Uncovered), 7),
+            ((Kind::ObjectProperty, Uncovered), 22),
+            ((Kind::DataProperty, EarnedCounterpart), 1),
+            ((Kind::DataProperty, Uncovered), 6),
         ])
     );
 }
@@ -434,6 +411,39 @@ fn dependence_judgments_are_measured(report: &Report) {
         Judgment::ValidationOnlyMatch
     );
     assert_eq!(judgment("inheresIn"), Judgment::ValidationOnlyMatch);
+}
+
+/// The temporary-situation role properties and the qualified standing relations each earn a
+/// native counterpart, and the functional ones carry the characteristic gUFO states for them.
+fn situation_standing_judgments_are_earned(report: &Report) {
+    const EARNED: [&str; 14] = [
+        "concernsConstitutedEndurant",
+        "concernsNonRigidType",
+        "concernsQualityType",
+        "concernsQualityValue",
+        "concernsReifiedQualityValue",
+        "concernsRelatedEndurant",
+        "concernsRelationshipType",
+        "concernsTemporaryWhole",
+        "standsIn",
+        "standsInQualifiedAttribution",
+        "standsInQualifiedConstitution",
+        "standsInQualifiedInstantiation",
+        "standsInQualifiedParthood",
+        "standsInQualifiedRelationship",
+    ];
+    for local in EARNED {
+        let outcome = report
+            .outcomes
+            .iter()
+            .find(|outcome| outcome.term.iri == gufo_iri(local))
+            .unwrap_or_else(|| panic!("the denominator holds gufo:{local}"));
+        assert_eq!(
+            outcome.judgment(),
+            Judgment::EarnedCounterpart,
+            "gufo:{local} must be an earned counterpart"
+        );
+    }
 }
 
 /// The gaps are exactly the declared families, and the universal claim holds only
@@ -650,6 +660,7 @@ fn authored_gufo_superset_contracts() {
     every_class_is_covered_and_the_replacements_are_pinned(&report);
     many_to_one_sources_and_independent_claims_are_retained(&report);
     dependence_judgments_are_measured(&report);
+    situation_standing_judgments_are_earned(&report);
     gaps_are_exactly_the_declared_families(&report);
     criticism_example_parses();
     criticism_example_has_native_edge_property();

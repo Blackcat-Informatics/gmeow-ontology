@@ -57,7 +57,7 @@ equivalence claim.
 
 | Target | Rows | Morphism policy | Preservation policy | Coverage contract |
 |---|---:|---|---|---|
-| **gUFO** | 55 | `AffineCorrespondence` + `InstitutionMorphism` | `ValidationOnly`; seven explicit `Unsupported` rows | Every class in the vendored gUFO surface has a row, and five relation rows join the audited relations; the floor is measured per term kind below |
+| **gUFO** | 69 | `AffineCorrespondence` + `InstitutionMorphism` | `ValidationOnly`; seven explicit `Unsupported` rows | Every class in the vendored gUFO surface has a row, and nineteen relation rows join the audited relations; the floor is measured per term kind below |
 | **BFO 2020** | 13 | `BridgeView` + `CommitmentShiftingBridge` | `ValidationOnly` | The category spine from entity/continuant/occurrent through material entity, disposition, quality, role, and process boundary |
 | **OBO / RO** | 6 | `BridgeView` + `CommitmentShiftingBridge` | `ValidationOnly` | BFO `part of`/`precedes` and RO overlap, causal, disjointness, and membership relations |
 | **SUMO** | 24 | `BridgeView` + `CommitmentShiftingBridge` | `ValidationOnly` | Foundational categories and structural relations used by the logic foundation |
@@ -91,8 +91,8 @@ permanent `http://sw.opencyc.org/concept/` identifiers published by the
 
 ### gUFO is a projection floor, not the canon
 
-The gUFO catalog holds 55 rows: 50 class-side rows covering the complete vendored class
-surface from `logic:`, and 5 relation rows. 48 rows are validation-only affine
+The gUFO catalog holds 69 rows: 50 class-side rows covering the complete vendored class
+surface from `logic:`, and 19 relation rows. 62 rows are validation-only affine
 correspondences. Seven rows are explicitly unsupported rather than silently flattened:
 
 - `logic:Disposition` against gUFO's coarser `gufo:IntrinsicMode`;
@@ -144,8 +144,8 @@ gUFO downprojection is unsupported.
 | gUFO kind | Terms | Earned counterpart | Native replacement | Validation-only match | Uncovered |
 |---|---:|---:|---:|---:|---:|
 | Class | 49 | 42 | 7 | 0 | 0 |
-| Object property | 40 | 2 | 0 | 3 | 35 |
-| Data property | 7 | 0 | 0 | 0 | 7 |
+| Object property | 40 | 15 | 0 | 3 | 22 |
+| Data property | 7 | 1 | 0 | 0 | 6 |
 | Annotation property, individual, datatype | 0 | 0 | 0 | 0 | 0 |
 
 The three dependence judgments are measured with their own evidence.
@@ -168,6 +168,19 @@ class. `logic:Mode` is the earned counterpart of that term. `logic:Event` and `l
 related matches to `gufo:EventType` and `gufo:SituationType`: their sorts are the type-level targets
 of the projection and make no identity claim, so they are native replacements.
 
+The temporary-situation role properties and the qualified standing relations are earned counterparts of
+native `logic:` properties of the same names. `logic:standsIn` has the range `logic:Situation` and no domain, and
+its five qualified sub-properties relate a `logic:Endurant` to the `logic:Fluent` that replaces the
+temporary-situation class. Each `logic:concerns*` property has the domain `logic:Fluent`; the range is the
+native counterpart of the gUFO range (`logic:Endurant`, `logic:NonRigidType`, `logic:EndurantType`,
+`logic:QualityValue` or `logic:RelationshipType`), and `logic:concernsQualityValue` is a datatype property. The
+six properties gUFO states as functional (`concernsNonRigidType`, `concernsQualityType`,
+`concernsReifiedQualityValue`, `concernsRelatedEndurant`, `concernsRelationshipType` and
+`concernsTemporaryWhole`) are typed `logic:functionalProperty` in the owning module. The cells are close
+matches with a validation-only preservation kind: the generated gUFO view cannot restore the specific
+temporary-situation domain or range class, which `logic:Fluent` replaces. A fluent that a qualified standing
+relation reaches is also a `logic:Situation`, because the sub-property inherits the range of `logic:standsIn`.
+
 Of the other two relation rows, `gufo:isProperPartOf` is an earned counterpart of
 `logic:properPartOf`. `gufo:mediates` is a validation-only match: `logic:mediates` carries
 neither the asymmetry nor the irreflexivity gUFO states for it, and no `gmeow:graphBoxRole`.
@@ -175,12 +188,10 @@ neither the asymmetry nor the irreflexivity gUFO states for it, and no `gmeow:gr
 The universal claim, that every gUFO term has a native counterpart or a stated
 replacement, does not hold. Its exceptions are the two decided terms `gufo:inheresIn` and
 `gufo:externallyDependsOn`, which the foundation charter excepts by decision; they are listed below the
-table and are not in it. The other 43 gap terms preclude the claim and fall into these families:
+table and are not in it. The other 29 gap terms preclude the claim and fall into these families:
 
 | Family | Terms |
 |---|---|
-| Temporary-situation role properties | `concernsConstitutedEndurant`, `concernsNonRigidType`, `concernsQualityType`, `concernsQualityValue`, `concernsReifiedQualityValue`, `concernsRelatedEndurant`, `concernsRelationshipType`, `concernsTemporaryWhole` |
-| Qualified standing | `standsIn` and its five qualified specializations |
 | Parthood and constitution specializations | `constitutes`, `isAspectProperPartOf`, `isCollectionMemberOf`, `isComponentOf`, `isEventProperPartOf`, `isObjectProperPartOf`, `isSituationProperPartOf`, `isSubCollectionOf`, `isSubQuantityOf` |
 | Temporal boundaries | `hasBeginPoint`, `hasEndPoint` and their four data-property forms |
 | Event and participation relations | `broughtAbout`, `contributedToTrigger`, `manifestedIn`, `participatedIn`, `wasCreatedIn`, `wasTerminatedIn` |

@@ -14500,7 +14500,7 @@ msgstr "示例：ex:prop logic:proposalVerificationMethod \"CER below 2% on the 
 
 msgctxt "https://blackcatinformatics.ca/logic/rdf12-nested-triple-term|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:nestedAttribution rdf:reifies <<( ex:a ex:p <<( ex:c ex:q ex:d )>> )>> ; logic:expressivenessBoundary logic:FirstOrder ."
-msgstr "示例：ex:nestedAttribution rdf:reifies <<( ex:a ex:p <<( ex:c ex:q ex:d )>> )>> ; logic:expressivenessBoundary logic:FirstOrder ."
+msgstr "ex:nestedAttribution rdf:reifies <<( ex:a ex:p <<( ex:c ex:q ex:d )>> )>> ; logic:expressivenessBoundary logic:FirstOrder ."
 
 msgctxt "https://blackcatinformatics.ca/logic/receiptEvidence|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:chargeReceipt logic:receiptEvidence ex:providerResponse ."
@@ -17876,7 +17876,7 @@ msgstr "若无此项，缺口便可能被一个仅仅声称具备该能力之物
 
 msgctxt "https://blackcatinformatics.ca/logic/rdf12-nested-triple-term|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Two withholds, not one, and they fail for different reasons: a nested triple term has no non-term component to decompose into, while the statement's term identity is absent from every lowering however flat the statement is. Reporting either as the other would misdescribe what a rule may quantify over."
-msgstr "是两样弃判而非一样，二者失效的缘由也各不相同：嵌套的三元组词项没有任何非词项的分量可供分解；而陈述作为词项的同一性，则无论陈述多么扁平，都不见于任何一次下降变换。把其中一者报告为另一者，会错误地描述规则所能量化的对象。"
+msgstr "有两处搁置而不是一处，并且失败的原因各不相同：嵌套的三元组没有可供分解的非项成分，而无论语句多么扁平，该语句的项标识都不会出现在任何降级之中。把其中一种报告为另一种，会错误描述规则可以对什么进行量化。"
 
 msgctxt "https://blackcatinformatics.ca/logic/receiptEvidence|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Multi-valued, since a report may rest on a provider response, a signed acknowledgement and an observed state change at once. The receipt states what happened and this states why anyone should believe it."
@@ -26781,7 +26781,7 @@ msgstr "不要把散文标签或属性本身用作特征种类的取值，也不
 
 msgctxt "https://blackcatinformatics.ca/logic/overAccessibilityFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
-msgstr "当第二个取值会使该记录含糊时，不要使用此记录——应撤销该断言而不是削弱它，并且绝不要把它复制为手工撰写的形状。"
+msgstr "当第二个值会使该记录产生歧义时避免使用该记录——应撤回该断言而非削弱它，且绝不将其复刻为手写形状。"
 
 msgctxt "https://blackcatinformatics.ca/logic/candidateExtractionProvenance|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid treating a provenance description as proof of successful extraction, reviewer approval or a uniquely identified event."
@@ -31422,3 +31422,115 @@ msgstr "逻辑"
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/logic|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The logic slice (core tier): the home of GMEOW Logic — the maximally expressive, RDF 1.2-native reasoning layer (`logic:`). OWL/RDFS, Datalog, SHACL, Prolog, N3, and gUFO are typed lossy target views; BFO, OBO, and SUMO are commitment-shifting bridge views that never claim equivalence (Principle 17). The normative design is the document set in `design/` (see LOGIC.md § The document set); the foundation vocabulary (UFO+ sorts, foundation relations, semantic profiles, world/modal terms, quantitative axes, and preservation-polarity terms) is minted as bare standalone declarations. The native physical engine is the production reasoning runtime, and the generators emit every projection surface. The manifest is the sole source of slice identity and tier."
 msgstr "GMEOW 本体的 logic 切片（核心层）：GMEOW 逻辑的归属——最大表达力、原生 RDF 1.2 的推理层（`logic:`）。OWL/RDFS、Datalog、SHACL、Prolog、N3 与 gUFO 是有损的类型化目标视图；BFO、OBO 与 SUMO 是改变承诺的桥接视图，从不主张等价（原则 17）。规范设计是 `design/` 中的文档集（参见 LOGIC.md 的“文档集”一节）；基础词汇（UFO+ 的类别、基础关系、语义配置、世界与模态术语、定量轴以及保留极性术语）以独立的裸声明形式给出。原生物理引擎是生产环境的推理运行时，生成器输出全部投影界面。本清单是切片身份与层级的唯一来源。"
+
+msgctxt "https://blackcatinformatics.ca/logic/standsIn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stands in"
+msgstr "处于"
+
+msgctxt "https://blackcatinformatics.ca/logic/standsIn|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an individual to a logic:Situation in which it stands: the situation records a state of affairs the individual takes part in at a time. The counterpart of gufo:standsIn and the root of the qualified standing relations, each of which narrows the situation to a logic:Fluent that carries one kind of temporary state of affairs. It states no domain, so any individual may stand in a situation; a logic:Fluent reached through a qualified standing relation is thereby also a logic:Situation."
+msgstr "把一个个体与它所处的 logic:Situation 关联起来：情境记录该个体在某一时刻参与的事态。它是 gufo:standsIn 的对应项，也是各限定处境关系的根；每个限定关系都把情境限定为承载某一种临时事态的 logic:Fluent。它不声明定义域，因此任何个体都可以处于某个情境；经由限定处境关系到达的 logic:Fluent 因此也是一个 logic:Situation。"
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedAttribution|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stands in qualified attribution"
+msgstr "处于（被归属的质量值）"
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedAttribution|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Endurant to the logic:Fluent that records its attributed quality value and in which it stands: a sub-property of logic:standsIn that narrows the situation to one kind of temporary state of affairs, so that a quality value may differ from situation to situation. The counterpart of gufo:standsInQualifiedAttribution; the temporary-situation class gUFO uses (gufo:QualityValueAttributionSituation) is replaced by logic:Fluent, which is read together with logic:concernsQualityType and logic:concernsReifiedQualityValue or logic:concernsQualityValue."
+msgstr "把一个 logic:Endurant 与记录其被归属的质量值并且它处于其中的 logic:Fluent 关联起来：它是 logic:standsIn 的子属性，把情境限定为某一种临时事态，使得质量值可以随情境而不同。它是 gufo:standsInQualifiedAttribution 的对应项；gUFO 使用的临时情境类（gufo:QualityValueAttributionSituation）由 logic:Fluent 取代，并与logic:concernsQualityType 以及 logic:concernsReifiedQualityValue 或 logic:concernsQualityValue一并解读。"
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedConstitution|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stands in qualified constitution"
+msgstr "处于（临时构成）"
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedConstitution|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Endurant to the logic:Fluent that records its temporary constitution and in which it stands: a sub-property of logic:standsIn that narrows the situation to one kind of temporary state of affairs, so that what an endurant constitutes may differ from situation to situation. The counterpart of gufo:standsInQualifiedConstitution; the temporary-situation class gUFO uses (gufo:TemporaryConstitutionSituation) is replaced by logic:Fluent, which is read together with logic:concernsConstitutedEndurant."
+msgstr "把一个 logic:Endurant 与记录其临时构成并且它处于其中的 logic:Fluent 关联起来：它是 logic:standsIn 的子属性，把情境限定为某一种临时事态，使得一个持续体所构成的对象可以随情境而不同。它是 gufo:standsInQualifiedConstitution 的对应项；gUFO 使用的临时情境类（gufo:TemporaryConstitutionSituation）由 logic:Fluent 取代，并与logic:concernsConstitutedEndurant一并解读。"
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedInstantiation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stands in qualified instantiation"
+msgstr "处于（对非刚性类型的临时实例化）"
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedInstantiation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Endurant to the logic:Fluent that records its temporary instantiation of a non-rigid type and in which it stands: a sub-property of logic:standsIn that narrows the situation to one kind of temporary state of affairs, so that the non-rigid type an endurant instantiates may differ from situation to situation. The counterpart of gufo:standsInQualifiedInstantiation; the temporary-situation class gUFO uses (gufo:TemporaryInstantiationSituation) is replaced by logic:Fluent, which is read together with logic:concernsNonRigidType."
+msgstr "把一个 logic:Endurant 与记录其对非刚性类型的临时实例化并且它处于其中的 logic:Fluent 关联起来：它是 logic:standsIn 的子属性，把情境限定为某一种临时事态，使得一个持续体所实例化的非刚性类型可以随情境而不同。它是 gufo:standsInQualifiedInstantiation 的对应项；gUFO 使用的临时情境类（gufo:TemporaryInstantiationSituation）由 logic:Fluent 取代，并与logic:concernsNonRigidType一并解读。"
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedParthood|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stands in qualified parthood"
+msgstr "处于（临时部分关系）"
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedParthood|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Endurant to the logic:Fluent that records its temporary parthood and in which it stands: a sub-property of logic:standsIn that narrows the situation to one kind of temporary state of affairs, so that the whole of which an endurant is a part may differ from situation to situation. The counterpart of gufo:standsInQualifiedParthood; the temporary-situation class gUFO uses (gufo:TemporaryParthoodSituation) is replaced by logic:Fluent, which is read together with logic:concernsTemporaryWhole."
+msgstr "把一个 logic:Endurant 与记录其临时部分关系并且它处于其中的 logic:Fluent 关联起来：它是 logic:standsIn 的子属性，把情境限定为某一种临时事态，使得一个持续体作为部分所属的整体可以随情境而不同。它是 gufo:standsInQualifiedParthood 的对应项；gUFO 使用的临时情境类（gufo:TemporaryParthoodSituation）由 logic:Fluent 取代，并与logic:concernsTemporaryWhole一并解读。"
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedRelationship|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stands in qualified relationship"
+msgstr "处于（临时关系）"
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedRelationship|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Endurant to the logic:Fluent that records its temporary relationship and in which it stands: a sub-property of logic:standsIn that narrows the situation to one kind of temporary state of affairs, so that the related endurant and the type of relationship may differ from situation to situation. The counterpart of gufo:standsInQualifiedRelationship; the temporary-situation class gUFO uses (gufo:TemporaryRelationshipSituation) is replaced by logic:Fluent, which is read together with logic:concernsRelatedEndurant and logic:concernsRelationshipType."
+msgstr "把一个 logic:Endurant 与记录其临时关系并且它处于其中的 logic:Fluent 关联起来：它是 logic:standsIn 的子属性，把情境限定为某一种临时事态，使得相关的持续体及关系类型可以随情境而不同。它是 gufo:standsInQualifiedRelationship 的对应项；gUFO 使用的临时情境类（gufo:TemporaryRelationshipSituation）由 logic:Fluent 取代，并与logic:concernsRelatedEndurant 与 logic:concernsRelationshipType一并解读。"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsConstitutedEndurant|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "concerns constituted endurant"
+msgstr "涉及被构成的持续体"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsConstitutedEndurant|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Fluent that records a temporary state of affairs to the constituted logic:Endurant. The counterpart of gufo:concernsConstitutedEndurant; the temporary-situation class gUFO uses as its domain (gufo:TemporaryConstitutionSituation) is replaced by logic:Fluent."
+msgstr "把记录某一临时事态的 logic:Fluent 与被构成的 logic:Endurant关联起来。它是 gufo:concernsConstitutedEndurant 的对应项；gUFO 用作定义域的临时情境类（gufo:TemporaryConstitutionSituation）由 logic:Fluent 取代。"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsNonRigidType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "concerns non-rigid type"
+msgstr "涉及非刚性类型"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsNonRigidType|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Fluent that records a temporary state of affairs to the logic:NonRigidType that the endurant standing in the fluent instantiates. The counterpart of gufo:concernsNonRigidType; the temporary-situation class gUFO uses as its domain (gufo:TemporaryInstantiationSituation) is replaced by logic:Fluent. It is functional: a fluent of this kind names at most one such value."
+msgstr "把记录某一临时事态的 logic:Fluent 与处于该流变量中的持续体所实例化的 logic:NonRigidType关联起来。它是 gufo:concernsNonRigidType 的对应项；gUFO 用作定义域的临时情境类（gufo:TemporaryInstantiationSituation）由 logic:Fluent 取代。它是函数性的：这类流变量至多指定一个这样的值。"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsQualityType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "concerns quality type"
+msgstr "涉及质量类型"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsQualityType|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Fluent that records a temporary state of affairs to the quality type (a logic:EndurantType whose instances are qualities) whose value is attributed. The counterpart of gufo:concernsQualityType; the temporary-situation class gUFO uses as its domain (gufo:QualityValueAttributionSituation) is replaced by logic:Fluent. It is functional: a fluent of this kind names at most one such value."
+msgstr "把记录某一临时事态的 logic:Fluent 与其值被归属的质量类型（实例为质量的 logic:EndurantType）关联起来。它是 gufo:concernsQualityType 的对应项；gUFO 用作定义域的临时情境类（gufo:QualityValueAttributionSituation）由 logic:Fluent 取代。它是函数性的：这类流变量至多指定一个这样的值。"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsQualityValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "concerns quality value"
+msgstr "涉及质量值"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsQualityValue|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Fluent that records a temporary state of affairs to a literal quality value attributed to the individual standing in the fluent. The counterpart of gufo:concernsQualityValue; the temporary-situation class gUFO uses as its domain (gufo:QualityValueAttributionSituation) is replaced by logic:Fluent. Use logic:concernsReifiedQualityValue instead when quality values are reified."
+msgstr "把记录某一临时事态的 logic:Fluent 与归属于处于该流变量中的个体的字面质量值关联起来。它是 gufo:concernsQualityValue 的对应项；gUFO 用作定义域的临时情境类（gufo:QualityValueAttributionSituation）由 logic:Fluent 取代。当质量值被具体化时，应改用 logic:concernsReifiedQualityValue。"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsReifiedQualityValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "concerns reified quality value"
+msgstr "涉及具体化的质量值"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsReifiedQualityValue|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Fluent that records a temporary state of affairs to the logic:QualityValue, the reified quality value, associated with the endurant standing in the fluent. The counterpart of gufo:concernsReifiedQualityValue; the temporary-situation class gUFO uses as its domain (gufo:QualityValueAttributionSituation) is replaced by logic:Fluent. It is functional: a fluent of this kind names at most one such value."
+msgstr "把记录某一临时事态的 logic:Fluent 与与处于该流变量中的持续体相关联的 logic:QualityValue，即具体化的质量值关联起来。它是 gufo:concernsReifiedQualityValue 的对应项；gUFO 用作定义域的临时情境类（gufo:QualityValueAttributionSituation）由 logic:Fluent 取代。它是函数性的：这类流变量至多指定一个这样的值。"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsRelatedEndurant|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "concerns related endurant"
+msgstr "涉及相关的持续体"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsRelatedEndurant|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Fluent that records a temporary state of affairs to the related logic:Endurant. The counterpart of gufo:concernsRelatedEndurant; the temporary-situation class gUFO uses as its domain (gufo:TemporaryRelationshipSituation) is replaced by logic:Fluent. It is functional: a fluent of this kind names at most one such value."
+msgstr "把记录某一临时事态的 logic:Fluent 与相关的 logic:Endurant关联起来。它是 gufo:concernsRelatedEndurant 的对应项；gUFO 用作定义域的临时情境类（gufo:TemporaryRelationshipSituation）由 logic:Fluent 取代。它是函数性的：这类流变量至多指定一个这样的值。"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsRelationshipType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "concerns relationship type"
+msgstr "涉及关系类型"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsRelationshipType|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Fluent that records a temporary state of affairs to the logic:RelationshipType that applies in the fluent. The counterpart of gufo:concernsRelationshipType; the temporary-situation class gUFO uses as its domain (gufo:TemporaryRelationshipSituation) is replaced by logic:Fluent. It is functional: a fluent of this kind names at most one such value."
+msgstr "把记录某一临时事态的 logic:Fluent 与在该流变量中适用的 logic:RelationshipType关联起来。它是 gufo:concernsRelationshipType 的对应项；gUFO 用作定义域的临时情境类（gufo:TemporaryRelationshipSituation）由 logic:Fluent 取代。它是函数性的：这类流变量至多指定一个这样的值。"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsTemporaryWhole|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "concerns temporary whole"
+msgstr "涉及临时整体"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsTemporaryWhole|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Fluent that records a temporary state of affairs to the whole, a logic:Endurant, of which the endurant standing in the fluent is a part. The counterpart of gufo:concernsTemporaryWhole; the temporary-situation class gUFO uses as its domain (gufo:TemporaryParthoodSituation) is replaced by logic:Fluent. It is functional: a fluent of this kind names at most one such value."
+msgstr "把记录某一临时事态的 logic:Fluent 与处于该流变量中的持续体作为部分所属的整体，即一个 logic:Endurant关联起来。它是 gufo:concernsTemporaryWhole 的对应项；gUFO 用作定义域的临时情境类（gufo:TemporaryParthoodSituation）由 logic:Fluent 取代。它是函数性的：这类流变量至多指定一个这样的值。"
