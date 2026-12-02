@@ -843,7 +843,8 @@ realizes it* is deliberate rather than implied.
   qualified standing relations (`logic:standsIn` and its five sub-properties) are earned counterparts:
   the situation classes they connect are replaced by `logic:Fluent`, and the six properties gUFO states
   as functional carry `logic:functionalProperty`. Type categorization (`logic:categorizes`, with `logic:partitions` beneath it)
-  and the derivation of comparative and material relationship types (`logic:isDerivedFrom`) are earned counterparts as well.
+  and the derivation of comparative and material relationship types (`logic:isDerivedFrom`) are earned counterparts as well, as are the four quality-value links
+  (`logic:hasQualityValue`, `logic:hasReifiedQualityValue`, `logic:hasAssociatedQualityValueType` and `logic:hasValueComponent`).
 
 **Realized in the engine and the rest of the set:**
 

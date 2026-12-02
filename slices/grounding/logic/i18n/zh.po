@@ -2198,6 +2198,22 @@ msgctxt "https://blackcatinformatics.ca/logic/counting-pigeonhole|http://www.w3.
 msgid "Counting Pigeonhole"
 msgstr "计数鸽笼"
 
+msgctxt "https://blackcatinformatics.ca/logic/hasAssociatedQualityValueType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has associated quality value type"
+msgstr "具有关联质量值类型"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasQualityValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has quality value"
+msgstr "具有质量值"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasReifiedQualityValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has reified quality value"
+msgstr "具有具体化质量值"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasValueComponent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has value component"
+msgstr "具有值分量"
+
 msgctxt "https://blackcatinformatics.ca/logic/isDerivedFrom|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "is derived from"
 msgstr "派生自"
@@ -7089,6 +7105,22 @@ msgstr "一条保留的弃判记录之所以落在已认证完备的反驳片段
 msgctxt "https://blackcatinformatics.ca/logic/counting-pigeonhole|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A finite pigeonhole count of distinct fillers or edges against a numeric bound: the count exceeds (or collapses) the bound, so no model can satisfy it."
 msgstr "针对一个数值界对不同的填充值或边进行的有限鸽笼计数：该计数超过（或压垮）该界，因而没有任何模型能够满足它。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasAssociatedQualityValueType|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:EndurantType, typically a quality type, to the logic:AbstractIndividualType of the quality values associated with it: a Color quality type to a ColorValueInRGB value type. The counterpart of gufo:hasAssociatedQualityValueType."
+msgstr "将 logic:EndurantType（通常是质量类型）关联到与之相关联的质量值的 logic:AbstractIndividualType：例如颜色质量类型关联到 ColorValueInRGB 值类型。对应 gufo:hasAssociatedQualityValueType。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasQualityValue|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:ConcreteIndividual to a literal that determines a value of its quality: the datatype-valued form of quality value association, used when the value is not reified. The counterpart of gufo:hasQualityValue; the reified form is logic:hasReifiedQualityValue."
+msgstr "将 logic:ConcreteIndividual 关联到确定其某一质量取值的字面量：质量值关联的数据类型值形式，用于质量值未被具体化的情形。对应 gufo:hasQualityValue；具体化形式为 logic:hasReifiedQualityValue。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasReifiedQualityValue|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:ConcreteIndividual to the logic:QualityValue that reflects the perception or conception of one of its qualities in a certain value space: the reified form of quality value association, used when the value is itself an individual in the A-box. The counterpart of gufo:hasReifiedQualityValue; the literal form is logic:hasQualityValue."
+msgstr "将 logic:ConcreteIndividual 关联到反映其某一质量在特定取值空间中被感知或被构想的 logic:QualityValue：质量值关联的具体化形式，用于取值本身是 A-box 中个体的情形。对应 gufo:hasReifiedQualityValue；字面量形式为 logic:hasQualityValue。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasValueComponent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:QualityValue defined in a multidimensional quality structure to a literal that is one of its components: the hue, saturation or brightness of a color. Sub-properties name the particular dimensions. The counterpart of gufo:hasValueComponent."
+msgstr "将在多维质量结构中定义的 logic:QualityValue 关联到作为其分量之一的字面量：颜色的色相、饱和度或亮度。子属性命名各个具体维度。对应 gufo:hasValueComponent。"
 
 msgctxt "https://blackcatinformatics.ca/logic/isDerivedFrom|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Relates a comparative or material relationship type to the logic:EndurantType from which its relation can be derived: marriedWith from Marriage, or heavierThan from Weight. The derivation source of a material relationship type is an extrinsic aspect and that of a comparative relationship type is an intrinsic aspect, a refinement the native property does not assert. The counterpart of gufo:isDerivedFrom."

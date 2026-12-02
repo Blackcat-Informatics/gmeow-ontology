@@ -144,8 +144,8 @@ gUFO downprojection is unsupported.
 | gUFO kind | Terms | Earned counterpart | Native replacement | Validation-only match | Uncovered |
 |---|---:|---:|---:|---:|---:|
 | Class | 49 | 42 | 7 | 0 | 0 |
-| Object property | 40 | 28 | 0 | 2 | 10 |
-| Data property | 7 | 1 | 0 | 0 | 6 |
+| Object property | 40 | 30 | 0 | 2 | 8 |
+| Data property | 7 | 3 | 0 | 0 | 4 |
 | Annotation property, individual, datatype | 0 | 0 | 0 | 0 | 0 |
 
 The three dependence judgments are measured with their own evidence.
@@ -214,16 +214,21 @@ also excludes the types of individuals, which the native signature does not asse
 guidance that a material relationship type derives from an extrinsic aspect and a comparative one from an intrinsic aspect is
 prose in gUFO and is not asserted natively.
 
+The quality-value links are earned counterparts of native properties of the same names: `logic:hasQualityValue` relates a
+`logic:ConcreteIndividual` to a literal value and `logic:hasReifiedQualityValue` relates it to a `logic:QualityValue`,
+`logic:hasAssociatedQualityValueType` relates a `logic:EndurantType` to the `logic:AbstractIndividualType` of its values, and
+`logic:hasValueComponent` relates a `logic:QualityValue` to a component literal. gUFO states no characteristic for any of them,
+and no existing `logic:` value predicate stands in for these links: `logic:hasValue` is a restriction value, not a quality value.
+
 The universal claim, that every gUFO term has a native counterpart or a stated
 replacement, does not hold. Its exceptions are the two decided terms `gufo:inheresIn` and
 `gufo:externallyDependsOn`, which the foundation charter excepts by decision; they are listed below the
-table and are not in it. The other 16 gap terms preclude the claim and fall into these families:
+table and are not in it. The other 12 gap terms preclude the claim and fall into these families:
 
 | Family | Terms |
 |---|---|
 | Temporal boundaries | `hasBeginPoint`, `hasEndPoint` and their four data-property forms |
 | Event and participation relations | `broughtAbout`, `contributedToTrigger`, `manifestedIn`, `participatedIn`, `wasCreatedIn`, `wasTerminatedIn` |
-| Quality values | `hasAssociatedQualityValueType`, `hasQualityValue`, `hasReifiedQualityValue`, `hasValueComponent` |
 
 The coverage test holds a family list that includes the two decided exceptions, and the check
 requires that list to equal the measured gaps exactly: covering a term removes it from its family,
