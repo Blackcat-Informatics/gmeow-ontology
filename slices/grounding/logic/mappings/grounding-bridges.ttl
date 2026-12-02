@@ -28,7 +28,7 @@ gmeow:mapsetLogicGufo a gmeow:MappingSet ;
     gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
     gmeow:setId "https://blackcatinformatics.ca/gmeow/mappings/logic-gufo" ;
     gmeow:license "https://creativecommons.org/licenses/by/4.0/" ;
-    gmeow:setComment "Complete gUFO-class coverage from canonical logic: terms plus the audited strict-parthood, mediation and dependence relation seams. The five temporary-situation reifiers are explicitly related to the logic:Fluent replacement pattern and marked Unsupported; no target class disappears silently." ;
+    gmeow:setComment "Complete gUFO-class coverage from canonical logic: terms plus the audited parthood (strict and by sort), collection-membership, constitution, mediation, type-categorization, derivation, quality-value, temporal-boundary, event-participation and dependence relation seams. The five temporary-situation reifiers are explicitly related to the logic:Fluent replacement pattern and marked Unsupported; no target class disappears silently." ;
     gmeow:setTrailer "# gUFO is a generated ValidationOnly projection. These links document its complete class surface and warranted relation seams; the vendored transition snapshot does not outrank logic: as canon." .
 
 gmeow:mapsetLogicBfo a gmeow:MappingSet ;
@@ -708,16 +708,586 @@ logic:properPartOf skos:closeMatch gufo:isProperPartOf {|
     logic:preservationKind logic:ValidationOnly
 |} .
 
+logic:standsIn skos:closeMatch gufo:standsIn {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Both relate an individual to the situation it stands in; gUFO leaves the domain open, as does the native property, and the range is the native logic:Situation. The close-match surface keeps the generated gUFO view validation-only: the view cannot restore the specific temporary-situation class, which logic:Fluent replaces." ;
+    logic:sourceEndpoint logic:standsIn ;
+    logic:targetEndpoint gufo:standsIn ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:standsInQualifiedAttribution skos:closeMatch gufo:standsInQualifiedAttribution {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Both relate an endurant to the situation in which it stands temporarily; the native range is the logic:Fluent that replaces gufo:QualityValueAttributionSituation, and the gUFO domain gufo:Endurant is the native logic:Endurant. The close-match surface keeps the generated gUFO view validation-only: the view cannot restore the specific temporary-situation class, which logic:Fluent replaces." ;
+    logic:sourceEndpoint logic:standsInQualifiedAttribution ;
+    logic:targetEndpoint gufo:standsInQualifiedAttribution ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:standsInQualifiedConstitution skos:closeMatch gufo:standsInQualifiedConstitution {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Both relate an endurant to the situation in which it stands temporarily; the native range is the logic:Fluent that replaces gufo:TemporaryConstitutionSituation, and the gUFO domain gufo:Endurant is the native logic:Endurant. The close-match surface keeps the generated gUFO view validation-only: the view cannot restore the specific temporary-situation class, which logic:Fluent replaces." ;
+    logic:sourceEndpoint logic:standsInQualifiedConstitution ;
+    logic:targetEndpoint gufo:standsInQualifiedConstitution ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:standsInQualifiedInstantiation skos:closeMatch gufo:standsInQualifiedInstantiation {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Both relate an endurant to the situation in which it stands temporarily; the native range is the logic:Fluent that replaces gufo:TemporaryInstantiationSituation, and the gUFO domain gufo:Endurant is the native logic:Endurant. The close-match surface keeps the generated gUFO view validation-only: the view cannot restore the specific temporary-situation class, which logic:Fluent replaces." ;
+    logic:sourceEndpoint logic:standsInQualifiedInstantiation ;
+    logic:targetEndpoint gufo:standsInQualifiedInstantiation ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:standsInQualifiedParthood skos:closeMatch gufo:standsInQualifiedParthood {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Both relate an endurant to the situation in which it stands temporarily; the native range is the logic:Fluent that replaces gufo:TemporaryParthoodSituation, and the gUFO domain gufo:Endurant is the native logic:Endurant. The close-match surface keeps the generated gUFO view validation-only: the view cannot restore the specific temporary-situation class, which logic:Fluent replaces." ;
+    logic:sourceEndpoint logic:standsInQualifiedParthood ;
+    logic:targetEndpoint gufo:standsInQualifiedParthood ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:standsInQualifiedRelationship skos:closeMatch gufo:standsInQualifiedRelationship {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Both relate an endurant to the situation in which it stands temporarily; the native range is the logic:Fluent that replaces gufo:TemporaryRelationshipSituation, and the gUFO domain gufo:Endurant is the native logic:Endurant. The close-match surface keeps the generated gUFO view validation-only: the view cannot restore the specific temporary-situation class, which logic:Fluent replaces." ;
+    logic:sourceEndpoint logic:standsInQualifiedRelationship ;
+    logic:targetEndpoint gufo:standsInQualifiedRelationship ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:concernsConstitutedEndurant skos:closeMatch gufo:concernsConstitutedEndurant {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Both name the constituted logic:Endurant of a temporary state of affairs; the native domain is the logic:Fluent that replaces gufo:TemporaryConstitutionSituation. The close-match surface keeps the generated gUFO view validation-only: the view cannot restore the specific temporary-situation class, which logic:Fluent replaces." ;
+    logic:sourceEndpoint logic:concernsConstitutedEndurant ;
+    logic:targetEndpoint gufo:concernsConstitutedEndurant ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:concernsNonRigidType skos:closeMatch gufo:concernsNonRigidType {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Both name the logic:NonRigidType that the endurant standing in the fluent instantiates of a temporary state of affairs; the native domain is the logic:Fluent that replaces gufo:TemporaryInstantiationSituation, and both are functional. The close-match surface keeps the generated gUFO view validation-only: the view cannot restore the specific temporary-situation class, which logic:Fluent replaces." ;
+    logic:sourceEndpoint logic:concernsNonRigidType ;
+    logic:targetEndpoint gufo:concernsNonRigidType ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:concernsQualityType skos:closeMatch gufo:concernsQualityType {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Both name the quality type (a logic:EndurantType whose instances are qualities) whose value is attributed of a temporary state of affairs; the native domain is the logic:Fluent that replaces gufo:QualityValueAttributionSituation, and both are functional. The close-match surface keeps the generated gUFO view validation-only: the view cannot restore the specific temporary-situation class, which logic:Fluent replaces." ;
+    logic:sourceEndpoint logic:concernsQualityType ;
+    logic:targetEndpoint gufo:concernsQualityType ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:concernsQualityValue skos:closeMatch gufo:concernsQualityValue {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Both name a literal quality value attributed to the individual standing in the fluent of a temporary state of affairs; the native domain is the logic:Fluent that replaces gufo:QualityValueAttributionSituation. The close-match surface keeps the generated gUFO view validation-only: the view cannot restore the specific temporary-situation class, which logic:Fluent replaces." ;
+    logic:sourceEndpoint logic:concernsQualityValue ;
+    logic:targetEndpoint gufo:concernsQualityValue ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:concernsReifiedQualityValue skos:closeMatch gufo:concernsReifiedQualityValue {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Both name the logic:QualityValue, the reified quality value, associated with the endurant standing in the fluent of a temporary state of affairs; the native domain is the logic:Fluent that replaces gufo:QualityValueAttributionSituation, and both are functional. The close-match surface keeps the generated gUFO view validation-only: the view cannot restore the specific temporary-situation class, which logic:Fluent replaces." ;
+    logic:sourceEndpoint logic:concernsReifiedQualityValue ;
+    logic:targetEndpoint gufo:concernsReifiedQualityValue ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:concernsRelatedEndurant skos:closeMatch gufo:concernsRelatedEndurant {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Both name the related logic:Endurant of a temporary state of affairs; the native domain is the logic:Fluent that replaces gufo:TemporaryRelationshipSituation, and both are functional. The close-match surface keeps the generated gUFO view validation-only: the view cannot restore the specific temporary-situation class, which logic:Fluent replaces." ;
+    logic:sourceEndpoint logic:concernsRelatedEndurant ;
+    logic:targetEndpoint gufo:concernsRelatedEndurant ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:concernsRelationshipType skos:closeMatch gufo:concernsRelationshipType {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Both name the logic:RelationshipType that applies in the fluent of a temporary state of affairs; the native domain is the logic:Fluent that replaces gufo:TemporaryRelationshipSituation, and both are functional. The close-match surface keeps the generated gUFO view validation-only: the view cannot restore the specific temporary-situation class, which logic:Fluent replaces." ;
+    logic:sourceEndpoint logic:concernsRelationshipType ;
+    logic:targetEndpoint gufo:concernsRelationshipType ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:concernsTemporaryWhole skos:closeMatch gufo:concernsTemporaryWhole {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Both name the whole, a logic:Endurant, of which the endurant standing in the fluent is a part of a temporary state of affairs; the native domain is the logic:Fluent that replaces gufo:TemporaryParthoodSituation, and both are functional. The close-match surface keeps the generated gUFO view validation-only: the view cannot restore the specific temporary-situation class, which logic:Fluent replaces." ;
+    logic:sourceEndpoint logic:concernsTemporaryWhole ;
+    logic:targetEndpoint gufo:concernsTemporaryWhole ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
 logic:mediates skos:closeMatch gufo:mediates {|
     a logic:GroundingCorrespondence ;
     gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
     gmeow:justification semapv:ManualMappingCuration ;
     gmeow:confidence 0.9 ;
-    gmeow:comment "Both predicates connect a relator to the relata it existentially depends on; the validation-only rung preserves logic:'s stronger relator-mediation discipline outside the gUFO view." ;
+    gmeow:comment "Both predicates connect a relator to the relata it existentially depends on, and both are asymmetric and irreflexive: logic:mediates asserts the two characteristics gUFO states for the target, so the native claim is earned. The validation-only rung keeps the gUFO view from emitting them as entailments." ;
     logic:sourceEndpoint logic:mediates ;
     logic:targetEndpoint gufo:mediates ;
     logic:morphismClass logic:AffineCorrespondence ;
     logic:morphismKind logic:InstitutionMorphism ;
+    gmeow:lossyDrop "logic:'s relator-mediation discipline, under which a relator mediates at least two distinct entities, has no gUFO counterpart and stays native; gUFO's range of every endurant is not compared with the mediation roles logic:mediates relates" ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+# ── gUFO: parthood, collection membership and constitution by sort ───────────
+# Each sort-specific parthood property is a native logic:subPropertyOf of
+# logic:properPartOf with its own domain and range. gUFO states transitivity for the
+# aspect, event, object, sub-collection and sub-quantity relations, and the native
+# properties assert it. The gUFO view states no asymmetry or irreflexivity for its
+# parthood relations, so each cell records that the native relation keeps the strict
+# order inherited from logic:properPartOf.
+
+logic:aspectProperPartOf skos:closeMatch gufo:isAspectProperPartOf {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.95 ;
+    gmeow:comment "Both relate an aspect to an aspect it is a proper part of, and both are transitive specializations of the proper-part relation." ;
+    logic:sourceEndpoint logic:aspectProperPartOf ;
+    logic:targetEndpoint gufo:isAspectProperPartOf ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    gmeow:lossyDrop "the asymmetric and irreflexive characteristics that logic:aspectProperPartOf inherits from logic:properPartOf are not emitted in the gUFO view" ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:eventProperPartOf skos:closeMatch gufo:isEventProperPartOf {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.95 ;
+    gmeow:comment "Both relate an event to an event it is a proper part of, and both are transitive specializations of the proper-part relation." ;
+    logic:sourceEndpoint logic:eventProperPartOf ;
+    logic:targetEndpoint gufo:isEventProperPartOf ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    gmeow:lossyDrop "the asymmetric and irreflexive characteristics that logic:eventProperPartOf inherits from logic:properPartOf are not emitted in the gUFO view" ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:objectProperPartOf skos:closeMatch gufo:isObjectProperPartOf {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.95 ;
+    gmeow:comment "Both relate an object to an object it is a proper part of, and both are transitive specializations of the proper-part relation." ;
+    logic:sourceEndpoint logic:objectProperPartOf ;
+    logic:targetEndpoint gufo:isObjectProperPartOf ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    gmeow:lossyDrop "the asymmetric and irreflexive characteristics that logic:objectProperPartOf inherits from logic:properPartOf are not emitted in the gUFO view; gUFO places collection membership under this relation and logic: does not" ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:situationProperPartOf skos:closeMatch gufo:isSituationProperPartOf {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.95 ;
+    gmeow:comment "Both relate a situation to a situation it is a proper part of. gUFO states no transitivity for the relation, and the native property asserts none of its own." ;
+    logic:sourceEndpoint logic:situationProperPartOf ;
+    logic:targetEndpoint gufo:isSituationProperPartOf ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    gmeow:lossyDrop "the asymmetric and irreflexive characteristics that logic:situationProperPartOf inherits from logic:properPartOf are not emitted in the gUFO view" ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:subCollectionOf skos:closeMatch gufo:isSubCollectionOf {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.95 ;
+    gmeow:comment "Both relate a collection to a collection it is a sub-collection of, and both are transitive specializations of object proper parthood." ;
+    logic:sourceEndpoint logic:subCollectionOf ;
+    logic:targetEndpoint gufo:isSubCollectionOf ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    gmeow:lossyDrop "the asymmetric and irreflexive characteristics that logic:subCollectionOf inherits from logic:properPartOf are not emitted in the gUFO view; the carry-over of the sub-collection's members to the super-collection that gUFO states is not an axiom of logic:subCollectionOf" ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:subQuantityOf skos:closeMatch gufo:isSubQuantityOf {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.95 ;
+    gmeow:comment "Both relate a quantity to a quantity it is a part of, and both are transitive specializations of object proper parthood." ;
+    logic:sourceEndpoint logic:subQuantityOf ;
+    logic:targetEndpoint gufo:isSubQuantityOf ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    gmeow:lossyDrop "the asymmetric and irreflexive characteristics that logic:subQuantityOf inherits from logic:properPartOf are not emitted in the gUFO view" ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:componentOf skos:closeMatch gufo:isComponentOf {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.95 ;
+    gmeow:comment "Both relate an object to the functional complex it is a component of, and neither is transitive in the general case: gUFO states no transitivity and the native property carries none." ;
+    logic:sourceEndpoint logic:componentOf ;
+    logic:targetEndpoint gufo:isComponentOf ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    gmeow:lossyDrop "the asymmetric and irreflexive characteristics that logic:componentOf inherits from logic:properPartOf are not emitted in the gUFO view; the absence of transitivity is the absence of a characteristic and is not an axiom in either vocabulary" ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+# Collection membership is not parthood in logic:, so the membership cell is a narrow
+# match: the native relation includes the gUFO one.
+logic:memberOf skos:narrowMatch gufo:isCollectionMemberOf {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.85 ;
+    gmeow:comment "logic:memberOf relates a member to a collection without domain restriction, and gUFO restricts the member to an object; the native relation includes the gUFO one." ;
+    logic:sourceEndpoint logic:memberOf ;
+    logic:targetEndpoint gufo:isCollectionMemberOf ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    gmeow:lossyDrop "gUFO places collection membership under object proper parthood, and logic:memberOf is not a subproperty of logic:properPartOf or logic:objectProperPartOf; the gUFO view does not receive that subsumption from the native relation. The intransitivity gUFO states for membership is recorded in the definition of logic:memberOf and is not a native axiom" ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:constitutes skos:closeMatch gufo:constitutes {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Both relate a constituent concrete individual to the concrete individual it constitutes, and gUFO states no characteristic for the relation." ;
+    logic:sourceEndpoint logic:constitutes ;
+    logic:targetEndpoint gufo:constitutes ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:hasBeginPoint skos:closeMatch gufo:hasBeginPoint {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Relates a logic:ConcreteIndividual to the instant at which it begins: the time point at which an endurant comes into existence or an event starts, as a reified instant. gUFO states no characteristic for the property, and the native domain matches." ;
+    logic:sourceEndpoint logic:hasBeginPoint ;
+    logic:targetEndpoint gufo:hasBeginPoint ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    gmeow:lossyDrop "the narrowing of the range to the OWL-Time instant, which the native range logic:AbstractIndividual does not assert" ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:hasEndPoint skos:closeMatch gufo:hasEndPoint {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Relates a logic:ConcreteIndividual to the instant at which it ends: the time point at which an endurant ceases to exist or an event stops, as a reified instant. gUFO states no characteristic for the property, and the native domain matches." ;
+    logic:sourceEndpoint logic:hasEndPoint ;
+    logic:targetEndpoint gufo:hasEndPoint ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    gmeow:lossyDrop "the narrowing of the range to the OWL-Time instant, which the native range logic:AbstractIndividual does not assert" ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:hasBeginPointInXSDDate skos:closeMatch gufo:hasBeginPointInXSDDate {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Relates a logic:ConcreteIndividual to the date on which it begins, as an xsd:date literal: the literal form of logic:hasBeginPoint, used when the begin point is not reified. Functional: an individual has at most one begin date. gUFO states the functional characteristic and the native property carries it, with the same domain and range." ;
+    logic:sourceEndpoint logic:hasBeginPointInXSDDate ;
+    logic:targetEndpoint gufo:hasBeginPointInXSDDate ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:hasBeginPointInXSDDateTimeStamp skos:closeMatch gufo:hasBeginPointInXSDDateTimeStamp {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Relates a logic:ConcreteIndividual to the date and time at which it begins, as an xsd:dateTimeStamp literal: the literal form of logic:hasBeginPoint with a time zone, used when the begin point is not reified. Functional: an individual has at most one begin timestamp. gUFO states the functional characteristic and the native property carries it, with the same domain and range." ;
+    logic:sourceEndpoint logic:hasBeginPointInXSDDateTimeStamp ;
+    logic:targetEndpoint gufo:hasBeginPointInXSDDateTimeStamp ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:hasEndPointInXSDDate skos:closeMatch gufo:hasEndPointInXSDDate {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Relates a logic:ConcreteIndividual to the date on which it ends, as an xsd:date literal: the literal form of logic:hasEndPoint, used when the end point is not reified. Functional: an individual has at most one end date. gUFO states the functional characteristic and the native property carries it, with the same domain and range." ;
+    logic:sourceEndpoint logic:hasEndPointInXSDDate ;
+    logic:targetEndpoint gufo:hasEndPointInXSDDate ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:hasEndPointInXSDDateTimeStamp skos:closeMatch gufo:hasEndPointInXSDDateTimeStamp {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Relates a logic:ConcreteIndividual to the date and time at which it ends, as an xsd:dateTimeStamp literal: the literal form of logic:hasEndPoint with a time zone, used when the end point is not reified. Functional: an individual has at most one end timestamp. gUFO states the functional characteristic and the native property carries it, with the same domain and range." ;
+    logic:sourceEndpoint logic:hasEndPointInXSDDateTimeStamp ;
+    logic:targetEndpoint gufo:hasEndPointInXSDDateTimeStamp ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:broughtAbout skos:closeMatch gufo:broughtAbout {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Relates a logic:Event to a logic:Situation it brings about: the situation that holds as a consequence of the event occurring. gUFO states no characteristic for the property, and the native signature carries the same domain and range." ;
+    logic:sourceEndpoint logic:broughtAbout ;
+    logic:targetEndpoint gufo:broughtAbout ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:contributedToTrigger skos:closeMatch gufo:contributedToTrigger {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Relates a logic:Situation to a logic:Event it helped trigger: the situation is among the circumstances that gave rise to the event. gUFO states no characteristic for the property, and the native signature carries the same domain and range." ;
+    logic:sourceEndpoint logic:contributedToTrigger ;
+    logic:targetEndpoint gufo:contributedToTrigger ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:manifestedIn skos:closeMatch gufo:manifestedIn {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Relates a logic:Aspect to the logic:Event in which it manifests: a disposition manifests in the event that realizes it. gUFO states no characteristic for the property, and the native signature carries the same domain and range." ;
+    logic:sourceEndpoint logic:manifestedIn ;
+    logic:targetEndpoint gufo:manifestedIn ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:participatedIn skos:closeMatch gufo:participatedIn {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Relates a logic:Object to a logic:Event it takes part in. gUFO states no characteristic for the property, and the native signature carries the same domain and range." ;
+    logic:sourceEndpoint logic:participatedIn ;
+    logic:targetEndpoint gufo:participatedIn ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:wasCreatedIn skos:closeMatch gufo:wasCreatedIn {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Relates a logic:Endurant to the logic:Event in which it came into existence. gUFO states no characteristic for the property, and the native signature carries the same domain and range." ;
+    logic:sourceEndpoint logic:wasCreatedIn ;
+    logic:targetEndpoint gufo:wasCreatedIn ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:wasTerminatedIn skos:closeMatch gufo:wasTerminatedIn {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Relates a logic:Endurant to the logic:Event in which it ceased to exist. gUFO states no characteristic for the property, and the native signature carries the same domain and range." ;
+    logic:sourceEndpoint logic:wasTerminatedIn ;
+    logic:targetEndpoint gufo:wasTerminatedIn ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:hasQualityValue skos:closeMatch gufo:hasQualityValue {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Relates a logic:ConcreteIndividual to a literal that determines a value of its quality: the datatype-valued form of quality value association, used when the value is not reified. gUFO states no characteristic for the property, and the native signature carries the same domain." ;
+    logic:sourceEndpoint logic:hasQualityValue ;
+    logic:targetEndpoint gufo:hasQualityValue ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:hasReifiedQualityValue skos:closeMatch gufo:hasReifiedQualityValue {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Relates a logic:ConcreteIndividual to the logic:QualityValue that reflects the perception or conception of one of its qualities in a certain value space: the reified form of quality value association, used when the value is itself an individual in the A-box. gUFO states no characteristic for the property, and the native signature carries the same domain and range." ;
+    logic:sourceEndpoint logic:hasReifiedQualityValue ;
+    logic:targetEndpoint gufo:hasReifiedQualityValue ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:hasAssociatedQualityValueType skos:closeMatch gufo:hasAssociatedQualityValueType {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Relates a logic:EndurantType, typically a quality type, to the logic:AbstractIndividualType of the quality values associated with it: a Color quality type to a ColorValueInRGB value type. gUFO states no characteristic for the property, and the native signature carries the same domain and range." ;
+    logic:sourceEndpoint logic:hasAssociatedQualityValueType ;
+    logic:targetEndpoint gufo:hasAssociatedQualityValueType ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:hasValueComponent skos:closeMatch gufo:hasValueComponent {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Relates a logic:QualityValue defined in a multidimensional quality structure to a literal that is one of its components: the hue, saturation or brightness of a color. Sub-properties name the particular dimensions. gUFO states no characteristic for the property, and the native signature carries the same domain." ;
+    logic:sourceEndpoint logic:hasValueComponent ;
+    logic:targetEndpoint gufo:hasValueComponent ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:categorizes skos:closeMatch gufo:categorizes {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Both relate a higher-order type to a type whose instances it may classify, and gUFO states no characteristic for the relation. The native domain and range are logic:Type; the gUFO domain additionally excludes the types of individuals, which the native property does not assert." ;
+    logic:sourceEndpoint logic:categorizes ;
+    logic:targetEndpoint gufo:categorizes ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    gmeow:lossyDrop "the exclusion of the types of individuals from the domain, which gUFO states and the native signature does not carry" ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:partitions skos:closeMatch gufo:partitions {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Both are the specific form of categorization, a subproperty of the general relation, and gUFO states no characteristic for the relation. The exactly-one classification is carried by logic:instanceOf statements, as in gUFO, which asserts no cardinality axiom for the property." ;
+    logic:sourceEndpoint logic:partitions ;
+    logic:targetEndpoint gufo:partitions ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    gmeow:lossyDrop "the exclusion of the types of individuals from the domain, which gUFO states and the native signature does not carry; the exactly-one classification is a documented reading in both vocabularies and an axiom in neither" ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:isDerivedFrom skos:closeMatch gufo:isDerivedFrom {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Both relate a comparative or material relationship type to the endurant type from which its relation can be derived, and gUFO states no characteristic for the relation. The native domain is the union of logic:ComparativeRelationshipType and logic:MaterialRelationshipType and the range is logic:EndurantType." ;
+    logic:sourceEndpoint logic:isDerivedFrom ;
+    logic:targetEndpoint gufo:isDerivedFrom ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    gmeow:lossyDrop "the guidance that a material relationship type derives from an extrinsic aspect and a comparative one from an intrinsic aspect, which gUFO gives in prose and neither vocabulary asserts as an axiom" ;
     logic:preservationKind logic:ValidationOnly
 |} .
 

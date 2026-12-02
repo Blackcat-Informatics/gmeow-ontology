@@ -726,6 +726,10 @@ msgctxt "https://blackcatinformatics.ca/logic/BudgetExhausted|http://www.w3.org/
 msgid "Budget Exhausted"
 msgstr "预算耗尽"
 
+msgctxt "https://blackcatinformatics.ca/logic/broughtAbout|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "brought about"
+msgstr "导致"
+
 msgctxt "https://blackcatinformatics.ca/logic/builtinArithmetic|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "arithmetic builtin"
 msgstr "算术内置函数"
@@ -997,6 +1001,10 @@ msgstr "充分条件"
 msgctxt "https://blackcatinformatics.ca/logic/CategoryTypicality|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Typicality"
 msgstr "典型性"
+
+msgctxt "https://blackcatinformatics.ca/logic/categorizes|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "categorizes"
+msgstr "归类"
 
 msgctxt "https://blackcatinformatics.ca/logic/causalPartOf|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "causal part of"
@@ -1429,6 +1437,10 @@ msgstr "矛盾目标"
 msgctxt "https://blackcatinformatics.ca/logic/contraryGoal|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "contrary goal"
 msgstr "相反目标"
+
+msgctxt "https://blackcatinformatics.ca/logic/contributedToTrigger|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "contributed to trigger"
+msgstr "促成触发"
 
 msgctxt "https://blackcatinformatics.ca/logic/contributesTo|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "contributes to"
@@ -2194,6 +2206,62 @@ msgctxt "https://blackcatinformatics.ca/logic/counting-pigeonhole|http://www.w3.
 msgid "Counting Pigeonhole"
 msgstr "计数鸽笼"
 
+msgctxt "https://blackcatinformatics.ca/logic/hasAssociatedQualityValueType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has associated quality value type"
+msgstr "具有关联质量值类型"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasBeginPoint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has begin point"
+msgstr "具有起点"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasBeginPointInXSDDate|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has begin point in XSD date"
+msgstr "具有 XSD 日期起点"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasBeginPointInXSDDateTimeStamp|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has begin point in XSD date-time stamp"
+msgstr "具有 XSD 时间戳起点"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasEndPoint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has end point"
+msgstr "具有终点"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasEndPointInXSDDate|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has end point in XSD date"
+msgstr "具有 XSD 日期终点"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasEndPointInXSDDateTimeStamp|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has end point in XSD date-time stamp"
+msgstr "具有 XSD 时间戳终点"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasQualityValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has quality value"
+msgstr "具有质量值"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasReifiedQualityValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has reified quality value"
+msgstr "具有具体化质量值"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasValueComponent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has value component"
+msgstr "具有值分量"
+
+msgctxt "https://blackcatinformatics.ca/logic/isDerivedFrom|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "is derived from"
+msgstr "派生自"
+
+msgctxt "https://blackcatinformatics.ca/logic/manifestedIn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "manifested in"
+msgstr "显现于"
+
+msgctxt "https://blackcatinformatics.ca/logic/participatedIn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "participated in"
+msgstr "参与了"
+
+msgctxt "https://blackcatinformatics.ca/logic/partitions|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "partitions"
+msgstr "划分"
+
 msgctxt "https://blackcatinformatics.ca/logic/value-space-cardinality|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Value-Space Cardinality"
 msgstr "值空间基数"
@@ -2241,6 +2309,14 @@ msgstr "逆函数同一性坍缩"
 msgctxt "https://blackcatinformatics.ca/logic/has-self-membership|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "hasSelf Membership"
 msgstr "hasSelf 归属"
+
+msgctxt "https://blackcatinformatics.ca/logic/wasCreatedIn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "was created in"
+msgstr "创建于"
+
+msgctxt "https://blackcatinformatics.ca/logic/wasTerminatedIn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "was terminated in"
+msgstr "终止于"
 
 msgctxt "https://blackcatinformatics.ca/logic/xsd-pattern-facet|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "xsd:pattern Facet Boundary"
@@ -3277,6 +3353,38 @@ msgstr "中介"
 msgctxt "https://blackcatinformatics.ca/logic/memberOf|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "member of"
 msgstr "成员属于"
+
+msgctxt "https://blackcatinformatics.ca/logic/aspectProperPartOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "aspect proper part of"
+msgstr "方面真部分属于"
+
+msgctxt "https://blackcatinformatics.ca/logic/eventProperPartOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "event proper part of"
+msgstr "事件真部分属于"
+
+msgctxt "https://blackcatinformatics.ca/logic/objectProperPartOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "object proper part of"
+msgstr "对象真部分属于"
+
+msgctxt "https://blackcatinformatics.ca/logic/situationProperPartOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "situation proper part of"
+msgstr "情形真部分属于"
+
+msgctxt "https://blackcatinformatics.ca/logic/subCollectionOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sub-collection of"
+msgstr "子汇集属于"
+
+msgctxt "https://blackcatinformatics.ca/logic/subQuantityOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sub-quantity of"
+msgstr "子数量属于"
+
+msgctxt "https://blackcatinformatics.ca/logic/componentOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "component of"
+msgstr "组件属于"
+
+msgctxt "https://blackcatinformatics.ca/logic/constitutes|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "constitutes"
+msgstr "构成"
 
 msgctxt "https://blackcatinformatics.ca/logic/MereologicalFramework|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Mereological Framework"
@@ -5486,6 +5594,10 @@ msgctxt "https://blackcatinformatics.ca/logic/BudgetExhausted|http://www.w3.org/
 msgid "The logic:EvaluationStatus value for a run that hit a declared resource budget or bound before finishing. Wire value `budget-exhausted`. The specific budget that tripped (answers/inference/depth) is carried alongside as consumed-budget detail so the historical answer-status strings remain a lossless projection."
 msgstr "用于在完成前触及已声明资源预算或界限的一次运行的 logic:EvaluationStatus 值。线值 `budget-exhausted`。被触发的具体预算（答案/推理/深度）作为已消耗预算细节一并携带，从而使历史性的答案状态字符串仍为一份无损投影。"
 
+msgctxt "https://blackcatinformatics.ca/logic/broughtAbout|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Event to a logic:Situation it brings about: the situation that holds as a consequence of the event occurring. The counterpart of gufo:broughtAbout; the situation-to-event direction is logic:contributedToTrigger."
+msgstr "将 logic:Event 关联到其导致的 logic:Situation：因事件发生而成立的情境。对应 gufo:broughtAbout；从情境到事件的方向是 logic:contributedToTrigger。"
+
 msgctxt "https://blackcatinformatics.ca/logic/builtinArithmetic|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The native basic-math builtin: derives a value by the arithmetic operations (add, subtract, multiply, divide, compare) over numeric arguments. A derivational builtin (Principle 12, in-logic): the lightweight math a foundation needs, NOT heavy numerical domain computation (n-dimensional vector operations, SLAM, trajectory updates), which stays external by reference. Gated to logic:ProceduralPrologProfile; the closed operator set is evaluated by the native physical reasoning core as binding-pattern-keyed filters and generators. Residual modes (an unbound operand, division by zero, integer overflow) are typed hard failures, never wrong answers or silent approximations."
 msgstr "原生基础数学内建：通过对数值参数的算术运算（加、减、乘、除、比较）派生一个值。一个派生型内建（原则 12，逻辑内）：一个基础所需的轻量数学，而非繁重的数值领域计算（n 维向量运算、SLAM、轨迹更新），后者按引用留在外部。受限于 logic:ProceduralPrologProfile；封闭的运算符集由原生物理推理核心作为按绑定模式键控的过滤器与生成器来求值。残余模式（未绑定的操作数、除以零、整数溢出）是带类型的硬失败，绝非错误答案或静默近似。"
@@ -5765,6 +5877,10 @@ msgstr "用于陈述单向充分条件(该条件蕴涵词项)的散文的 logic:
 msgctxt "https://blackcatinformatics.ca/logic/CategoryTypicality|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The logic:FormalizationCategory for generic, what-normally-holds content — kept distinct from logic:CategoryDefeasibleDefault, whose force is override rather than genericity. Wire value `typicality`."
 msgstr "用于泛指的、通常成立之内容的 logic:FormalizationCategory——与 logic:CategoryDefeasibleDefault 保持区分,后者的效力在于推翻而非泛指。线值 `typicality`。"
+
+msgctxt "https://blackcatinformatics.ca/logic/categorizes|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a higher-order logic:Type to a logic:Type whose instances it may classify: an instance of the categorizing type classifies some instances of the categorized type through logic:instanceOf, and an instance of the categorized type may be classified by none, one or several of them. The general form of type categorization, and the counterpart of gufo:categorizes. The native domain is logic:Type; gUFO also excludes the types of individuals from the domain, a restriction the native property does not assert."
+msgstr "将高阶 logic:Type 关联到其实例可被其归类的 logic:Type：归类类型的实例通过 logic:instanceOf 对被归类类型的部分实例进行分类，而被归类类型的实例可以不被、被一个或被多个这样的实例分类。这是类型归类的一般形式，对应 gufo:categorizes。原生定义域为 logic:Type；gUFO 还把个体类型排除在定义域之外，原生属性不断言这一限制。"
 
 msgctxt "https://blackcatinformatics.ca/logic/causalPartOf|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Causal parthood among perdurants: relates a sub-occurrent that causally contributes to a larger occurrent — the ignition is a causal part of the launch, the infection a causal part of the illness. A specialization of logic:temporalPartOf (stated in prose, not as an rdfs:subPropertyOf edge, matching how the foundation parthood relations are authored): every causal part is also a temporal part of the same whole, but NOT conversely — a merely temporally-nested sub-occurrent need carry no causal contribution (causal subset-of temporal, the YAMATO/Galton occurrent-mereology refinement). Transitive (a causal part of a causal part causally contributes to the whole) but deliberately NOT asymmetric or irreflexive, since causal feedback loops are legal among occurrents — contrast logic:properPartOf, the strict-order endurant parthood. Distinct from the temporal-only nesting carried at the domain level by gmeow:subEventOf."
@@ -6205,6 +6321,10 @@ msgstr "将两个处于矛盾冲突中的 gmeow:Goal 关联起来：满足其一
 msgctxt "https://blackcatinformatics.ca/logic/contraryGoal|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Relates two gmeow:Goals in contrary conflict: the two cannot both be satisfied, though both may fail. Domain gmeow:Goal, range gmeow:Goal (stated in prose). One of seven conflict relations between independently-meaningful goals, weaker than gmeow:counterGoal (constitutive opposition) and than logic:contradictoryGoal (which also forces one to be violated when the other is satisfied)."
 msgstr "将两个处于反对冲突中的 gmeow:Goal 关联起来：二者不能同时被满足，但可以同时落空。定义域 gmeow:Goal，值域 gmeow:Goal（以散文陈述）。它是独立有意义的目标之间七种冲突关系之一，弱于 gmeow:counterGoal（构成性对立）以及 logic:contradictoryGoal（后者还会在一者被满足时迫使另一者被违反）。"
+
+msgctxt "https://blackcatinformatics.ca/logic/contributedToTrigger|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Situation to a logic:Event it helped trigger: the situation is among the circumstances that gave rise to the event. The counterpart of gufo:contributedToTrigger; the event-to-situation direction is logic:broughtAbout."
+msgstr "将 logic:Situation 关联到其促成触发的 logic:Event：该情境属于引发该事件的情形之一。对应 gufo:contributedToTrigger；从事件到情境的方向是 logic:broughtAbout。"
 
 msgctxt "https://blackcatinformatics.ca/logic/contributesTo|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Relates a sub-gmeow:Goal whose satisfaction advances a gmeow:Goal without settling it. Domain gmeow:Goal, range gmeow:Goal (stated in prose). One of the four decomposition relations carrying satisfaction dependency; weaker than logic:necessaryFor (required) and logic:sufficientFor (settles on its own), and distinct from gmeow:properPartOf, which carries only structural part-hood."
@@ -7042,6 +7162,62 @@ msgctxt "https://blackcatinformatics.ca/logic/counting-pigeonhole|http://www.w3.
 msgid "A finite pigeonhole count of distinct fillers or edges against a numeric bound: the count exceeds (or collapses) the bound, so no model can satisfy it."
 msgstr "针对一个数值界对不同的填充值或边进行的有限鸽笼计数：该计数超过（或压垮）该界，因而没有任何模型能够满足它。"
 
+msgctxt "https://blackcatinformatics.ca/logic/hasAssociatedQualityValueType|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:EndurantType, typically a quality type, to the logic:AbstractIndividualType of the quality values associated with it: a Color quality type to a ColorValueInRGB value type. The counterpart of gufo:hasAssociatedQualityValueType."
+msgstr "将 logic:EndurantType（通常是质量类型）关联到与之相关联的质量值的 logic:AbstractIndividualType：例如颜色质量类型关联到 ColorValueInRGB 值类型。对应 gufo:hasAssociatedQualityValueType。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasBeginPoint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:ConcreteIndividual to the instant at which it begins: the time point at which an endurant comes into existence or an event starts, as a reified instant. The counterpart of gufo:hasBeginPoint. The native range is logic:AbstractIndividual, which an instant class specializes; the gUFO range is the OWL-Time instant, a narrowing the native signature does not assert."
+msgstr "将 logic:ConcreteIndividual 关联到其开始的时刻：持续体开始存在或事件开始发生的时间点，以具体化的时刻表示。对应 gufo:hasBeginPoint。原生值域为 logic:AbstractIndividual，时刻类是它的特化；gUFO 的值域是 OWL-Time 的时刻，原生签名不断言这一收窄。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasBeginPointInXSDDate|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:ConcreteIndividual to the date on which it begins, as an xsd:date literal: the literal form of logic:hasBeginPoint, used when the begin point is not reified. Functional: an individual has at most one begin date. The counterpart of gufo:hasBeginPointInXSDDate."
+msgstr "将 logic:ConcreteIndividual 关联到其开始的日期，以 xsd:date 字面量表示：logic:hasBeginPoint 的字面量形式，用于起点未被具体化的情形。函数性：一个个体至多有一个起始日期。对应 gufo:hasBeginPointInXSDDate。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasBeginPointInXSDDateTimeStamp|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:ConcreteIndividual to the date and time at which it begins, as an xsd:dateTimeStamp literal: the literal form of logic:hasBeginPoint with a time zone, used when the begin point is not reified. Functional: an individual has at most one begin timestamp. The counterpart of gufo:hasBeginPointInXSDDateTimeStamp."
+msgstr "将 logic:ConcreteIndividual 关联到其开始的日期和时间，以 xsd:dateTimeStamp 字面量表示：带时区的 logic:hasBeginPoint 字面量形式，用于起点未被具体化的情形。函数性：一个个体至多有一个起始时间戳。对应 gufo:hasBeginPointInXSDDateTimeStamp。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasEndPoint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:ConcreteIndividual to the instant at which it ends: the time point at which an endurant ceases to exist or an event stops, as a reified instant. The counterpart of gufo:hasEndPoint. The native range is logic:AbstractIndividual, which an instant class specializes; the gUFO range is the OWL-Time instant, a narrowing the native signature does not assert."
+msgstr "将 logic:ConcreteIndividual 关联到其结束的时刻：持续体不再存在或事件停止的时间点，以具体化的时刻表示。对应 gufo:hasEndPoint。原生值域为 logic:AbstractIndividual，时刻类是它的特化；gUFO 的值域是 OWL-Time 的时刻，原生签名不断言这一收窄。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasEndPointInXSDDate|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:ConcreteIndividual to the date on which it ends, as an xsd:date literal: the literal form of logic:hasEndPoint, used when the end point is not reified. Functional: an individual has at most one end date. The counterpart of gufo:hasEndPointInXSDDate."
+msgstr "将 logic:ConcreteIndividual 关联到其结束的日期，以 xsd:date 字面量表示：logic:hasEndPoint 的字面量形式，用于终点未被具体化的情形。函数性：一个个体至多有一个结束日期。对应 gufo:hasEndPointInXSDDate。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasEndPointInXSDDateTimeStamp|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:ConcreteIndividual to the date and time at which it ends, as an xsd:dateTimeStamp literal: the literal form of logic:hasEndPoint with a time zone, used when the end point is not reified. Functional: an individual has at most one end timestamp. The counterpart of gufo:hasEndPointInXSDDateTimeStamp."
+msgstr "将 logic:ConcreteIndividual 关联到其结束的日期和时间，以 xsd:dateTimeStamp 字面量表示：带时区的 logic:hasEndPoint 字面量形式，用于终点未被具体化的情形。函数性：一个个体至多有一个结束时间戳。对应 gufo:hasEndPointInXSDDateTimeStamp。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasQualityValue|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:ConcreteIndividual to a literal that determines a value of its quality: the datatype-valued form of quality value association, used when the value is not reified. The counterpart of gufo:hasQualityValue; the reified form is logic:hasReifiedQualityValue."
+msgstr "将 logic:ConcreteIndividual 关联到确定其某一质量取值的字面量：质量值关联的数据类型值形式，用于质量值未被具体化的情形。对应 gufo:hasQualityValue；具体化形式为 logic:hasReifiedQualityValue。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasReifiedQualityValue|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:ConcreteIndividual to the logic:QualityValue that reflects the perception or conception of one of its qualities in a certain value space: the reified form of quality value association, used when the value is itself an individual in the A-box. The counterpart of gufo:hasReifiedQualityValue; the literal form is logic:hasQualityValue."
+msgstr "将 logic:ConcreteIndividual 关联到反映其某一质量在特定取值空间中被感知或被构想的 logic:QualityValue：质量值关联的具体化形式，用于取值本身是 A-box 中个体的情形。对应 gufo:hasReifiedQualityValue；字面量形式为 logic:hasQualityValue。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasValueComponent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:QualityValue defined in a multidimensional quality structure to a literal that is one of its components: the hue, saturation or brightness of a color. Sub-properties name the particular dimensions. The counterpart of gufo:hasValueComponent."
+msgstr "将在多维质量结构中定义的 logic:QualityValue 关联到作为其分量之一的字面量：颜色的色相、饱和度或亮度。子属性命名各个具体维度。对应 gufo:hasValueComponent。"
+
+msgctxt "https://blackcatinformatics.ca/logic/isDerivedFrom|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a comparative or material relationship type to the logic:EndurantType from which its relation can be derived: marriedWith from Marriage, or heavierThan from Weight. The derivation source of a material relationship type is an extrinsic aspect and that of a comparative relationship type is an intrinsic aspect, a refinement the native property does not assert. The counterpart of gufo:isDerivedFrom."
+msgstr "将比较关系类型或实质关系类型关联到可据以推导其关系的 logic:EndurantType：例如 marriedWith 由 Marriage 推导，heavierThan 由 Weight 推导。实质关系类型的推导来源是外在属性，比较关系类型的推导来源是内在属性，原生属性不断言这一细化。对应 gufo:isDerivedFrom。"
+
+msgctxt "https://blackcatinformatics.ca/logic/manifestedIn|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Aspect to the logic:Event in which it manifests: a disposition manifests in the event that realizes it. The counterpart of gufo:manifestedIn."
+msgstr "将 logic:Aspect 关联到其显现于其中的 logic:Event：倾向显现于实现它的事件。对应 gufo:manifestedIn。"
+
+msgctxt "https://blackcatinformatics.ca/logic/participatedIn|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Object to a logic:Event it takes part in. The counterpart of gufo:participatedIn; the reified involvement is a logic:Participation."
+msgstr "将 logic:Object 关联到其参与的 logic:Event。对应 gufo:participatedIn；具体化的参与是 logic:Participation。"
+
+msgctxt "https://blackcatinformatics.ca/logic/partitions|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a higher-order logic:Type to a logic:Type whose instances it partitions: the specific form of logic:categorizes in which each instance of the partitioned type is classified by exactly one instance of the partitioning type. The counterpart of gufo:partitions. The classification itself is logic:instanceOf; the property asserts the subsumption under logic:categorizes and the signature, and the exactly-one reading is the intended use that logic:instanceOf statements make true or false, as it is in gUFO, which asserts no cardinality axiom for it."
+msgstr "将高阶 logic:Type 关联到其实例被其划分的 logic:Type：这是 logic:categorizes 的特定形式，被划分类型的每个实例恰好被划分类型的一个实例分类。对应 gufo:partitions。分类本身是 logic:instanceOf；该属性断言其在 logic:categorizes 之下的包含关系与签名，“恰好一个”的读法是 logic:instanceOf 语句使之为真或为假的预期用法，与 gUFO 一样，gUFO 并未为其断言基数公理。"
+
 msgctxt "https://blackcatinformatics.ca/logic/value-space-cardinality|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A finite datatype value-space cardinality bounding the distinct-literal count a cardinality restriction can force onto a datatype property."
 msgstr "一种数据类型有限值空间的基数，用以限定一个基数限制能够施加于某数据类型属性之上的不同字面量数目。"
@@ -7089,6 +7265,14 @@ msgstr "已认证完备的（逆）函数同一性坍缩族：一个（逆）函
 msgctxt "https://blackcatinformatics.ca/logic/has-self-membership|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The certified-complete OWL hasSelf membership-refutation family: a self-restriction in a disjointness position clashed by a self-edge, decided under the counting pigeonhole pattern."
 msgstr "已认证完备的 OWL hasSelf 归属反驳族：一个处于互斥位置的自反限制被一条自环边冲突，属于计数鸽笼模式。"
+
+msgctxt "https://blackcatinformatics.ca/logic/wasCreatedIn|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Endurant to the logic:Event in which it came into existence. The counterpart of gufo:wasCreatedIn."
+msgstr "将 logic:Endurant 关联到其开始存在于其中的 logic:Event。对应 gufo:wasCreatedIn。"
+
+msgctxt "https://blackcatinformatics.ca/logic/wasTerminatedIn|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Endurant to the logic:Event in which it ceased to exist. The counterpart of gufo:wasTerminatedIn."
+msgstr "将 logic:Endurant 关联到其不再存在于其中的 logic:Event。对应 gufo:wasTerminatedIn。"
 
 msgctxt "https://blackcatinformatics.ca/logic/xsd-pattern-facet|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The retained-withhold record for xsd:pattern facets: a datatype value-space emptiness the kernel does not decide because it needs the XML-Schema regular-expression dialect rather than a host regex engine."
@@ -8226,13 +8410,45 @@ msgctxt "https://blackcatinformatics.ca/logic/mediatedRequirementVia|http://www.
 msgid "Relates a logic:MediatedPropertyRequirementAssertion to the mediating property whose values must carry the required property. Domain logic:MediatedPropertyRequirementAssertion; single-valued. This record is not a definition of that term and never a shape: the obligation is reasoned from the record, not restated elsewhere."
 msgstr "将 logic:MediatedPropertyRequirementAssertion 关联到其值必须携带必需属性的中介属性。定义域 logic:MediatedPropertyRequirementAssertion；单值。该记录不是该术语的定义，也绝不是形状：义务由该记录推理得出，而非在别处重述。"
 
+msgctxt "https://blackcatinformatics.ca/logic/aspectProperPartOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Strict parthood among aspects: relates an aspect to an aspect it is a proper part of, as a composite quality or mode is composed of finer ones. The aspect specialization of logic:properPartOf, so it inherits that strict partial order, and it is itself transitive: a proper part of an aspect that is a proper part of a further aspect is a proper part of that further aspect. Domain and range logic:Aspect."
+msgstr "方面之间的严格部分关系：将一个方面关联到以它为真部分的方面，如同复合性质或复合模式由更细的成分构成。它是 logic:properPartOf 在方面上的特化，因而继承该严格偏序，并且自身具有传递性：某方面的真部分若又是另一方面的真部分，则它也是那个另一方面的真部分。定义域与值域均为 logic:Aspect。"
+
+msgctxt "https://blackcatinformatics.ca/logic/eventProperPartOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Strict parthood among events: relates an event to an event it is a proper part of, as a penalty kick is a proper part of a match and the match a proper part of a tournament. The event specialization of logic:properPartOf, so it inherits that strict partial order, and it is itself transitive. Domain and range logic:Event. Distinct from logic:temporalPartOf and logic:causalPartOf, which relate occurrents by temporal nesting and causal contribution."
+msgstr "事件之间的严格部分关系：将一个事件关联到以它为真部分的事件，如同一次点球是一场比赛的真部分，而该比赛又是一项锦标赛的真部分。它是 logic:properPartOf 在事件上的特化，因而继承该严格偏序，并且自身具有传递性。定义域与值域均为 logic:Event。区别于 logic:temporalPartOf 和 logic:causalPartOf，后两者按时间嵌套与因果贡献关联发生项。"
+
+msgctxt "https://blackcatinformatics.ca/logic/objectProperPartOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Strict parthood among objects: relates an object to an object it is a proper part of. The object specialization of logic:properPartOf, so it inherits that strict partial order, and it is itself transitive. The parthood relations of functional complexes, collections and quantities (logic:componentOf, logic:subCollectionOf, logic:subQuantityOf) specialize it. Collection membership (logic:memberOf) is not one of its specializations. Domain and range logic:Object."
+msgstr "对象之间的严格部分关系：将一个对象关联到以它为真部分的对象。它是 logic:properPartOf 在对象上的特化，因而继承该严格偏序，并且自身具有传递性。功能复合体、汇集与数量的部分关系（logic:componentOf、logic:subCollectionOf、logic:subQuantityOf）都是它的特化。汇集成员资格（logic:memberOf）不是它的特化。定义域与值域均为 logic:Object。"
+
+msgctxt "https://blackcatinformatics.ca/logic/situationProperPartOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Strict parthood among situations: relates a situation to a situation it is a proper part of. The situation specialization of logic:properPartOf, so it inherits that strict partial order. It carries no transitive characteristic of its own: transitivity holds through logic:properPartOf, so a chain of situation parts entails the proper-part relation of the whole but not this narrower one. Domain and range logic:Situation."
+msgstr "情形之间的严格部分关系：将一个情形关联到以它为真部分的情形。它是 logic:properPartOf 在情形上的特化，因而继承该严格偏序。它自身不带传递性特征：传递性经由 logic:properPartOf 成立，因此一串情形部分蕴涵整体的真部分关系，但不蕴涵这一更窄的关系。定义域与值域均为 logic:Situation。"
+
+msgctxt "https://blackcatinformatics.ca/logic/subCollectionOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Parthood among collections: relates a collection to a collection it is a sub-collection of, whose members include every member of the sub-collection. A specialization of logic:objectProperPartOf, so it inherits the strict partial order, and it is itself transitive. Kept apart from logic:memberOf, which relates a member to a collection and is not parthood. The carry-over of members to the super-collection is a reading of the relation and is not stated as a further axiom. Domain and range logic:Collection."
+msgstr "汇集之间的部分关系：将一个汇集关联到以它为子汇集的汇集，后者的成员包含前者的每个成员。它是 logic:objectProperPartOf 的特化，因而继承严格偏序，并且自身具有传递性。区别于 logic:memberOf，后者将成员关联到汇集，不是部分关系。成员向上位汇集的延续是对该关系的一种解读，并未作为进一步的公理陈述。定义域与值域均为 logic:Collection。"
+
+msgctxt "https://blackcatinformatics.ca/logic/subQuantityOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Parthood among quantities: relates a quantity to a quantity it is a part of, as a cup of wine is a sub-quantity of the bottle it was poured from. A specialization of logic:objectProperPartOf, so it inherits the strict partial order, and it is itself transitive. Domain and range logic:Quantity."
+msgstr "数量之间的部分关系：将一个数量关联到以它为部分的数量，如同一杯酒是其所倒出的那瓶酒的子数量。它是 logic:objectProperPartOf 的特化，因而继承严格偏序，并且自身具有传递性。定义域与值域均为 logic:Quantity。"
+
+msgctxt "https://blackcatinformatics.ca/logic/componentOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Functional parthood: relates an object to the logic:FunctionalComplex it is a component of, as the engine is a component of the car. A specialization of logic:objectProperPartOf. Not transitive in the general case: a component of a component is not thereby a component of the whole, so the property carries no transitive characteristic, and a narrower property may add transitivity where its domain warrants it. Domain logic:Object, range logic:FunctionalComplex."
+msgstr "功能部分关系：将一个对象关联到以它为组件的 logic:FunctionalComplex，如同发动机是汽车的组件。它是 logic:objectProperPartOf 的特化。在一般情形下不具传递性：组件的组件并不因此成为整体的组件，因此该属性不带传递特征，更窄的属性可在其定义域允许时加入传递性。定义域为 logic:Object，值域为 logic:FunctionalComplex。"
+
+msgctxt "https://blackcatinformatics.ca/logic/constitutes|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Constitution between concrete individuals: relates a constituent individual to the individual it constitutes, as the clay constitutes the statue or the body constitutes the person. Constitution is not parthood: the relation carries no parthood subsumption, so a constituent is not thereby a proper part of what it constitutes, and it is neither transitive, asymmetric nor irreflexive of its own accord. Domain and range logic:ConcreteIndividual. The occurrent-level constitution of an event by a process is logic:occurrentConstituent."
+msgstr "具体个体之间的构成关系：将构成个体关联到它所构成的个体，如同黏土构成雕像、身体构成人。构成不是部分关系：该关系不带部分关系的包含，因此构成者并不因此成为其所构成者的真部分，其自身也不具传递性、反对称性或反自反性。定义域与值域均为 logic:ConcreteIndividual。事件由过程在发生项层面的构成是 logic:occurrentConstituent。"
+
 msgctxt "https://blackcatinformatics.ca/logic/mediates|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Relates a Relator to a mediation role — the relationship between an objectified relation and each of its relata, on which the Relator existentially depends. A Relator must mediate at least two distinct entities (the relator-mediation discipline, RelComp), reached either through two distinct roles or through a single non-functional role; the material relation the Relator grounds holds in virtue of these mediation links."
-msgstr "将 Relator 关联到一个中介角色——即被对象化的关系与其每个相关项之间的关系，Relator 在存在上依赖于它。一个 Relator 必须中介至少两个不同的实体（relator 中介纪律，RelComp），这些实体或通过两个不同角色、或通过单个非功能性角色到达；Relator 所接地的物质关系凭借这些中介链接而成立。"
+msgid "Relates a Relator to a mediation role — the relationship between an objectified relation and each of its relata, on which the Relator existentially depends. A Relator must mediate at least two distinct entities (the relator-mediation discipline, RelComp), reached either through two distinct roles or through a single non-functional role; the material relation the Relator grounds holds in virtue of these mediation links. Asymmetric and irreflexive: a relator mediates a relatum and the relatum never mediates the relator back, and nothing mediates itself."
+msgstr "将 Relator 关联到一个中介角色——即被对象化的关系与其每个相关项之间的关系，Relator 在存在上依赖于它。一个 Relator 必须中介至少两个不同的实体（relator 中介纪律，RelComp），或经由两个不同的角色，或经由单个非函数角色；Relator 所奠基的实质关系凭借这些中介链接而成立。反对称且反自反：relator 中介一个相关项，而相关项绝不反过来中介该 relator，也没有任何事物中介自身。"
 
 msgctxt "https://blackcatinformatics.ca/logic/memberOf|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The member-collection relation: relates a member to a logic:Collection it belongs to, where the members are the relevant units of the whole. Distinct from logic:partOf and logic:properPartOf: collection membership is not mereological parthood — a team member is a member of, not a proper part of, the team, and membership does not inherit parthood's transitivity through the collection."
-msgstr "成员-集合关系：将成员关联到它所属的 logic:Collection，其中成员是整体的相关单元。区别于 logic:partOf 和 logic:properPartOf：集合成员资格不是部分学意义上的部分关系——一名队员是球队的成员，而非球队的真部分，且成员资格不会通过集合继承部分关系的传递性。"
+msgid "The member-collection relation: relates a member to a logic:Collection it belongs to, where the members are the relevant units of the whole. Distinct from logic:partOf and logic:properPartOf: collection membership is not mereological parthood — a team member is a member of, not a proper part of, the team, and membership does not inherit parthood's transitivity through the collection. It is therefore not a logic:subPropertyOf of logic:properPartOf or of logic:objectProperPartOf, and it carries no characteristic of the parthood order: a member of a member of a collection is not thereby a member of that collection. The parthood relation among collections is logic:subCollectionOf, kept apart from membership."
+msgstr "成员-集合关系：将成员关联到它所属的 logic:Collection，其中成员是整体的相关单元。区别于 logic:partOf 和 logic:properPartOf：集合成员资格不是部分学意义上的部分关系——团队成员是团队的成员，而不是团队的真部分，并且成员资格不会通过集合继承部分关系的传递性。因此它不是 logic:properPartOf 或 logic:objectProperPartOf 的 logic:subPropertyOf，也不带部分关系序的任何特征：集合成员的成员并不因此成为该集合的成员。汇集之间的部分关系是 logic:subCollectionOf，与成员资格分开。"
 
 msgctxt "https://blackcatinformatics.ca/logic/MereologicalFramework|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The part-whole framework: strict parthood (logic:properPartOf, a transitive, asymmetric, irreflexive order), overlap and disjointness, and weak supplementation scoped to a declared logic:MereologyProfile rather than imposed universally. Parthood is profiled, not universal — supplementation is true of functional complexes and quantities but false of singleton collectives and in-progress assemblies (design/LOGIC-FOUNDATION.md, the typed-and-contextual-mereology-and-holons section)."
@@ -14500,7 +14716,7 @@ msgstr "示例：ex:prop logic:proposalVerificationMethod \"CER below 2% on the 
 
 msgctxt "https://blackcatinformatics.ca/logic/rdf12-nested-triple-term|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:nestedAttribution rdf:reifies <<( ex:a ex:p <<( ex:c ex:q ex:d )>> )>> ; logic:expressivenessBoundary logic:FirstOrder ."
-msgstr "示例：ex:nestedAttribution rdf:reifies <<( ex:a ex:p <<( ex:c ex:q ex:d )>> )>> ; logic:expressivenessBoundary logic:FirstOrder ."
+msgstr "ex:nestedAttribution rdf:reifies <<( ex:a ex:p <<( ex:c ex:q ex:d )>> )>> ; logic:expressivenessBoundary logic:FirstOrder ."
 
 msgctxt "https://blackcatinformatics.ca/logic/receiptEvidence|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:chargeReceipt logic:receiptEvidence ex:providerResponse ."
@@ -17876,7 +18092,7 @@ msgstr "若无此项，缺口便可能被一个仅仅声称具备该能力之物
 
 msgctxt "https://blackcatinformatics.ca/logic/rdf12-nested-triple-term|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Two withholds, not one, and they fail for different reasons: a nested triple term has no non-term component to decompose into, while the statement's term identity is absent from every lowering however flat the statement is. Reporting either as the other would misdescribe what a rule may quantify over."
-msgstr "是两样弃判而非一样，二者失效的缘由也各不相同：嵌套的三元组词项没有任何非词项的分量可供分解；而陈述作为词项的同一性，则无论陈述多么扁平，都不见于任何一次下降变换。把其中一者报告为另一者，会错误地描述规则所能量化的对象。"
+msgstr "有两处搁置而不是一处，并且失败的原因各不相同：嵌套的三元组没有可供分解的非项成分，而无论语句多么扁平，该语句的项标识都不会出现在任何降级之中。把其中一种报告为另一种，会错误描述规则可以对什么进行量化。"
 
 msgctxt "https://blackcatinformatics.ca/logic/receiptEvidence|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Multi-valued, since a report may rest on a provider response, a signed acknowledgement and an observed state change at once. The receipt states what happened and this states why anyone should believe it."
@@ -26781,7 +26997,7 @@ msgstr "不要把散文标签或属性本身用作特征种类的取值，也不
 
 msgctxt "https://blackcatinformatics.ca/logic/overAccessibilityFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
-msgstr "当第二个取值会使该记录含糊时，不要使用此记录——应撤销该断言而不是削弱它，并且绝不要把它复制为手工撰写的形状。"
+msgstr "当第二个值会使该记录产生歧义时避免使用该记录——应撤回该断言而非削弱它，且绝不将其复刻为手写形状。"
 
 msgctxt "https://blackcatinformatics.ca/logic/candidateExtractionProvenance|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid treating a provenance description as proof of successful extraction, reviewer approval or a uniquely identified event."
@@ -31422,3 +31638,115 @@ msgstr "逻辑"
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/logic|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The logic slice (core tier): the home of GMEOW Logic — the maximally expressive, RDF 1.2-native reasoning layer (`logic:`). OWL/RDFS, Datalog, SHACL, Prolog, N3, and gUFO are typed lossy target views; BFO, OBO, and SUMO are commitment-shifting bridge views that never claim equivalence (Principle 17). The normative design is the document set in `design/` (see LOGIC.md § The document set); the foundation vocabulary (UFO+ sorts, foundation relations, semantic profiles, world/modal terms, quantitative axes, and preservation-polarity terms) is minted as bare standalone declarations. The native physical engine is the production reasoning runtime, and the generators emit every projection surface. The manifest is the sole source of slice identity and tier."
 msgstr "GMEOW 本体的 logic 切片（核心层）：GMEOW 逻辑的归属——最大表达力、原生 RDF 1.2 的推理层（`logic:`）。OWL/RDFS、Datalog、SHACL、Prolog、N3 与 gUFO 是有损的类型化目标视图；BFO、OBO 与 SUMO 是改变承诺的桥接视图，从不主张等价（原则 17）。规范设计是 `design/` 中的文档集（参见 LOGIC.md 的“文档集”一节）；基础词汇（UFO+ 的类别、基础关系、语义配置、世界与模态术语、定量轴以及保留极性术语）以独立的裸声明形式给出。原生物理引擎是生产环境的推理运行时，生成器输出全部投影界面。本清单是切片身份与层级的唯一来源。"
+
+msgctxt "https://blackcatinformatics.ca/logic/standsIn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stands in"
+msgstr "处于"
+
+msgctxt "https://blackcatinformatics.ca/logic/standsIn|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an individual to a logic:Situation in which it stands: the situation records a state of affairs the individual takes part in at a time. The counterpart of gufo:standsIn and the root of the qualified standing relations, each of which narrows the situation to a logic:Fluent that carries one kind of temporary state of affairs. It states no domain, so any individual may stand in a situation; a logic:Fluent reached through a qualified standing relation is thereby also a logic:Situation."
+msgstr "把一个个体与它所处的 logic:Situation 关联起来：情境记录该个体在某一时刻参与的事态。它是 gufo:standsIn 的对应项，也是各限定处境关系的根；每个限定关系都把情境限定为承载某一种临时事态的 logic:Fluent。它不声明定义域，因此任何个体都可以处于某个情境；经由限定处境关系到达的 logic:Fluent 因此也是一个 logic:Situation。"
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedAttribution|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stands in qualified attribution"
+msgstr "处于（被归属的质量值）"
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedAttribution|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Endurant to the logic:Fluent that records its attributed quality value and in which it stands: a sub-property of logic:standsIn that narrows the situation to one kind of temporary state of affairs, so that a quality value may differ from situation to situation. The counterpart of gufo:standsInQualifiedAttribution; the temporary-situation class gUFO uses (gufo:QualityValueAttributionSituation) is replaced by logic:Fluent, which is read together with logic:concernsQualityType and logic:concernsReifiedQualityValue or logic:concernsQualityValue."
+msgstr "把一个 logic:Endurant 与记录其被归属的质量值并且它处于其中的 logic:Fluent 关联起来：它是 logic:standsIn 的子属性，把情境限定为某一种临时事态，使得质量值可以随情境而不同。它是 gufo:standsInQualifiedAttribution 的对应项；gUFO 使用的临时情境类（gufo:QualityValueAttributionSituation）由 logic:Fluent 取代，并与logic:concernsQualityType 以及 logic:concernsReifiedQualityValue 或 logic:concernsQualityValue一并解读。"
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedConstitution|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stands in qualified constitution"
+msgstr "处于（临时构成）"
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedConstitution|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Endurant to the logic:Fluent that records its temporary constitution and in which it stands: a sub-property of logic:standsIn that narrows the situation to one kind of temporary state of affairs, so that what an endurant constitutes may differ from situation to situation. The counterpart of gufo:standsInQualifiedConstitution; the temporary-situation class gUFO uses (gufo:TemporaryConstitutionSituation) is replaced by logic:Fluent, which is read together with logic:concernsConstitutedEndurant."
+msgstr "把一个 logic:Endurant 与记录其临时构成并且它处于其中的 logic:Fluent 关联起来：它是 logic:standsIn 的子属性，把情境限定为某一种临时事态，使得一个持续体所构成的对象可以随情境而不同。它是 gufo:standsInQualifiedConstitution 的对应项；gUFO 使用的临时情境类（gufo:TemporaryConstitutionSituation）由 logic:Fluent 取代，并与logic:concernsConstitutedEndurant一并解读。"
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedInstantiation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stands in qualified instantiation"
+msgstr "处于（对非刚性类型的临时实例化）"
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedInstantiation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Endurant to the logic:Fluent that records its temporary instantiation of a non-rigid type and in which it stands: a sub-property of logic:standsIn that narrows the situation to one kind of temporary state of affairs, so that the non-rigid type an endurant instantiates may differ from situation to situation. The counterpart of gufo:standsInQualifiedInstantiation; the temporary-situation class gUFO uses (gufo:TemporaryInstantiationSituation) is replaced by logic:Fluent, which is read together with logic:concernsNonRigidType."
+msgstr "把一个 logic:Endurant 与记录其对非刚性类型的临时实例化并且它处于其中的 logic:Fluent 关联起来：它是 logic:standsIn 的子属性，把情境限定为某一种临时事态，使得一个持续体所实例化的非刚性类型可以随情境而不同。它是 gufo:standsInQualifiedInstantiation 的对应项；gUFO 使用的临时情境类（gufo:TemporaryInstantiationSituation）由 logic:Fluent 取代，并与logic:concernsNonRigidType一并解读。"
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedParthood|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stands in qualified parthood"
+msgstr "处于（临时部分关系）"
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedParthood|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Endurant to the logic:Fluent that records its temporary parthood and in which it stands: a sub-property of logic:standsIn that narrows the situation to one kind of temporary state of affairs, so that the whole of which an endurant is a part may differ from situation to situation. The counterpart of gufo:standsInQualifiedParthood; the temporary-situation class gUFO uses (gufo:TemporaryParthoodSituation) is replaced by logic:Fluent, which is read together with logic:concernsTemporaryWhole."
+msgstr "把一个 logic:Endurant 与记录其临时部分关系并且它处于其中的 logic:Fluent 关联起来：它是 logic:standsIn 的子属性，把情境限定为某一种临时事态，使得一个持续体作为部分所属的整体可以随情境而不同。它是 gufo:standsInQualifiedParthood 的对应项；gUFO 使用的临时情境类（gufo:TemporaryParthoodSituation）由 logic:Fluent 取代，并与logic:concernsTemporaryWhole一并解读。"
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedRelationship|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stands in qualified relationship"
+msgstr "处于（临时关系）"
+
+msgctxt "https://blackcatinformatics.ca/logic/standsInQualifiedRelationship|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Endurant to the logic:Fluent that records its temporary relationship and in which it stands: a sub-property of logic:standsIn that narrows the situation to one kind of temporary state of affairs, so that the related endurant and the type of relationship may differ from situation to situation. The counterpart of gufo:standsInQualifiedRelationship; the temporary-situation class gUFO uses (gufo:TemporaryRelationshipSituation) is replaced by logic:Fluent, which is read together with logic:concernsRelatedEndurant and logic:concernsRelationshipType."
+msgstr "把一个 logic:Endurant 与记录其临时关系并且它处于其中的 logic:Fluent 关联起来：它是 logic:standsIn 的子属性，把情境限定为某一种临时事态，使得相关的持续体及关系类型可以随情境而不同。它是 gufo:standsInQualifiedRelationship 的对应项；gUFO 使用的临时情境类（gufo:TemporaryRelationshipSituation）由 logic:Fluent 取代，并与logic:concernsRelatedEndurant 与 logic:concernsRelationshipType一并解读。"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsConstitutedEndurant|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "concerns constituted endurant"
+msgstr "涉及被构成的持续体"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsConstitutedEndurant|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Fluent that records a temporary state of affairs to the constituted logic:Endurant. The counterpart of gufo:concernsConstitutedEndurant; the temporary-situation class gUFO uses as its domain (gufo:TemporaryConstitutionSituation) is replaced by logic:Fluent."
+msgstr "把记录某一临时事态的 logic:Fluent 与被构成的 logic:Endurant关联起来。它是 gufo:concernsConstitutedEndurant 的对应项；gUFO 用作定义域的临时情境类（gufo:TemporaryConstitutionSituation）由 logic:Fluent 取代。"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsNonRigidType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "concerns non-rigid type"
+msgstr "涉及非刚性类型"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsNonRigidType|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Fluent that records a temporary state of affairs to the logic:NonRigidType that the endurant standing in the fluent instantiates. The counterpart of gufo:concernsNonRigidType; the temporary-situation class gUFO uses as its domain (gufo:TemporaryInstantiationSituation) is replaced by logic:Fluent. It is functional: a fluent of this kind names at most one such value."
+msgstr "把记录某一临时事态的 logic:Fluent 与处于该流变量中的持续体所实例化的 logic:NonRigidType关联起来。它是 gufo:concernsNonRigidType 的对应项；gUFO 用作定义域的临时情境类（gufo:TemporaryInstantiationSituation）由 logic:Fluent 取代。它是函数性的：这类流变量至多指定一个这样的值。"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsQualityType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "concerns quality type"
+msgstr "涉及质量类型"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsQualityType|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Fluent that records a temporary state of affairs to the quality type (a logic:EndurantType whose instances are qualities) whose value is attributed. The counterpart of gufo:concernsQualityType; the temporary-situation class gUFO uses as its domain (gufo:QualityValueAttributionSituation) is replaced by logic:Fluent. It is functional: a fluent of this kind names at most one such value."
+msgstr "把记录某一临时事态的 logic:Fluent 与其值被归属的质量类型（实例为质量的 logic:EndurantType）关联起来。它是 gufo:concernsQualityType 的对应项；gUFO 用作定义域的临时情境类（gufo:QualityValueAttributionSituation）由 logic:Fluent 取代。它是函数性的：这类流变量至多指定一个这样的值。"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsQualityValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "concerns quality value"
+msgstr "涉及质量值"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsQualityValue|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Fluent that records a temporary state of affairs to a literal quality value attributed to the individual standing in the fluent. The counterpart of gufo:concernsQualityValue; the temporary-situation class gUFO uses as its domain (gufo:QualityValueAttributionSituation) is replaced by logic:Fluent. Use logic:concernsReifiedQualityValue instead when quality values are reified."
+msgstr "把记录某一临时事态的 logic:Fluent 与归属于处于该流变量中的个体的字面质量值关联起来。它是 gufo:concernsQualityValue 的对应项；gUFO 用作定义域的临时情境类（gufo:QualityValueAttributionSituation）由 logic:Fluent 取代。当质量值被具体化时，应改用 logic:concernsReifiedQualityValue。"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsReifiedQualityValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "concerns reified quality value"
+msgstr "涉及具体化的质量值"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsReifiedQualityValue|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Fluent that records a temporary state of affairs to the logic:QualityValue, the reified quality value, associated with the endurant standing in the fluent. The counterpart of gufo:concernsReifiedQualityValue; the temporary-situation class gUFO uses as its domain (gufo:QualityValueAttributionSituation) is replaced by logic:Fluent. It is functional: a fluent of this kind names at most one such value."
+msgstr "把记录某一临时事态的 logic:Fluent 与与处于该流变量中的持续体相关联的 logic:QualityValue，即具体化的质量值关联起来。它是 gufo:concernsReifiedQualityValue 的对应项；gUFO 用作定义域的临时情境类（gufo:QualityValueAttributionSituation）由 logic:Fluent 取代。它是函数性的：这类流变量至多指定一个这样的值。"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsRelatedEndurant|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "concerns related endurant"
+msgstr "涉及相关的持续体"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsRelatedEndurant|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Fluent that records a temporary state of affairs to the related logic:Endurant. The counterpart of gufo:concernsRelatedEndurant; the temporary-situation class gUFO uses as its domain (gufo:TemporaryRelationshipSituation) is replaced by logic:Fluent. It is functional: a fluent of this kind names at most one such value."
+msgstr "把记录某一临时事态的 logic:Fluent 与相关的 logic:Endurant关联起来。它是 gufo:concernsRelatedEndurant 的对应项；gUFO 用作定义域的临时情境类（gufo:TemporaryRelationshipSituation）由 logic:Fluent 取代。它是函数性的：这类流变量至多指定一个这样的值。"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsRelationshipType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "concerns relationship type"
+msgstr "涉及关系类型"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsRelationshipType|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Fluent that records a temporary state of affairs to the logic:RelationshipType that applies in the fluent. The counterpart of gufo:concernsRelationshipType; the temporary-situation class gUFO uses as its domain (gufo:TemporaryRelationshipSituation) is replaced by logic:Fluent. It is functional: a fluent of this kind names at most one such value."
+msgstr "把记录某一临时事态的 logic:Fluent 与在该流变量中适用的 logic:RelationshipType关联起来。它是 gufo:concernsRelationshipType 的对应项；gUFO 用作定义域的临时情境类（gufo:TemporaryRelationshipSituation）由 logic:Fluent 取代。它是函数性的：这类流变量至多指定一个这样的值。"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsTemporaryWhole|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "concerns temporary whole"
+msgstr "涉及临时整体"
+
+msgctxt "https://blackcatinformatics.ca/logic/concernsTemporaryWhole|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Fluent that records a temporary state of affairs to the whole, a logic:Endurant, of which the endurant standing in the fluent is a part. The counterpart of gufo:concernsTemporaryWhole; the temporary-situation class gUFO uses as its domain (gufo:TemporaryParthoodSituation) is replaced by logic:Fluent. It is functional: a fluent of this kind names at most one such value."
+msgstr "把记录某一临时事态的 logic:Fluent 与处于该流变量中的持续体作为部分所属的整体，即一个 logic:Endurant关联起来。它是 gufo:concernsTemporaryWhole 的对应项；gUFO 用作定义域的临时情境类（gufo:TemporaryParthoodSituation）由 logic:Fluent 取代。它是函数性的：这类流变量至多指定一个这样的值。"
