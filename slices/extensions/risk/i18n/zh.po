@@ -349,6 +349,34 @@ msgctxt "https://blackcatinformatics.ca/gmeow/RiskProbabilityEventContextConstra
 msgid "ex:event a math:ProbabilityEvent ; math:eventInSpace ex:space ."
 msgstr "ex:event a math:ProbabilityEvent ; math:eventInSpace ex:space ."
 
+msgctxt "https://blackcatinformatics.ca/gmeow/BayesianRiskResultProvenanceConstraint|rdfs:label"
+msgid "Bayesian risk result provenance constraint"
+msgstr "贝叶斯风险结果溯源约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/BayesianRiskResultProvenanceConstraint|skos:definition"
+msgid "Every reported risk probability derived from a posterior distribution names, on that posterior, a typed prior distribution and a typed likelihood function."
+msgstr "每个由后验分布导出的已报告风险概率，均在该后验分布上指明已定型的先验分布与已定型的似然函数。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/BayesianRiskResultProvenanceConstraint|gmeow:useWhen"
+msgid "Validate a risk probability that is presented as the result of a Bayesian update."
+msgstr "用于验证作为贝叶斯更新结果呈现的风险概率。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/BayesianRiskResultProvenanceConstraint|gmeow:avoidWhen"
+msgid "Do not require a prior or likelihood of a risk probability that has no posterior derivation; other probability models do not become Bayesian by default."
+msgstr "对于没有后验导出关系的风险概率，不要求先验或似然；其他概率模型默认不会成为贝叶斯模型。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/BayesianRiskResultProvenanceConstraint|gmeow:howToUse"
+msgid "Link the probability result to its posterior through gmeow:wasDerivedFrom and link the posterior to its math:PriorDistribution through math:hasPrior and to its math:LikelihoodFunction through math:hasLikelihood."
+msgstr "通过 gmeow:wasDerivedFrom 将概率结果链接到其后验分布，再通过 math:hasPrior 将后验分布链接到其 math:PriorDistribution，并通过 math:hasLikelihood 链接到其 math:LikelihoodFunction。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/BayesianRiskResultProvenanceConstraint|skos:scopeNote"
+msgid "The constraint checks recorded provenance only. It computes no update and does not turn a prior or posterior into a probability value, a confidence or a bare score."
+msgstr "该约束仅检查已记录的溯源，不计算任何更新，也不会把先验或后验变成概率值、置信度或裸分数。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/BayesianRiskResultProvenanceConstraint|skos:example"
+msgid "ex:p gmeow:wasDerivedFrom ex:posterior . ex:posterior a math:PosteriorDistribution ; math:hasPrior ex:prior ; math:hasLikelihood ex:likelihood ."
+msgstr "ex:p gmeow:wasDerivedFrom ex:posterior . ex:posterior a math:PosteriorDistribution ; math:hasPrior ex:prior ; math:hasLikelihood ex:likelihood ."
+
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/risk|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "risk"
 msgstr "风险"

@@ -457,7 +457,13 @@ and the wider superset spine
 `FunctionalComplex`/`FixedCollection`/`VariableCollection`/`Individual`/`ConcreteIndividual`).
 
 **Foundation relations.** `rigidlyAppliesTo`/`suppliesIdentity`/`mediates`/`instanceOf`/`orderedType`
-and the mereology properties (`partOf`/`properPartOf`/`memberOf`/`temporalPartOf`).
+and the mereology properties (`partOf`/`properPartOf`/`memberOf`/`temporalPartOf`). Parthood
+specializes by sort as `logic:subPropertyOf` of `properPartOf` (`aspectProperPartOf`,
+`eventProperPartOf`, `objectProperPartOf`, `situationProperPartOf`, and under object parthood
+`componentOf`, `subCollectionOf` and `subQuantityOf`); `memberOf` is not parthood, and
+`constitutes` relates concrete individuals without parthood subsumption. Type
+categorization is `logic:categorizes`, with `logic:partitions` beneath it, and `logic:isDerivedFrom` relates
+a comparative or material relationship type to the endurant type its relation derives from.
 
 **Reasoning contract and presets.** A `ReasoningContract` is an independent selection across the
 orthogonal reasoning facets (formula fragment, model semantics, negation, truth algebra, closure,

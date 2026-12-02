@@ -35,7 +35,7 @@
 //!    subsequence (and hence `source_quad_ids` order) is deterministic.
 //! 4. **First-wins dedup** — a quad whose `(s, p, o)` key already exists is dropped,
 //!    keeping the first derivation's provenance; ties on the quality-ordered
-//!    `(max_src_depth, sum_src_depth, sorted_sources, rule_iri)` tiebreak are
+//!    `(max_src_depth, sum_src_depth, rule_iri, premise content, sorted_sources)` tiebreak are
 //!    order-independent.
 //!
 //! The provenance recipe itself is reused verbatim from [`crate::provenance`]
@@ -2032,11 +2032,9 @@ pub(crate) fn writer_inventory() -> &'static crate::physical::WriterInventory {
 // The physical stratifier is authoritative: it re-derives the strata from the
 // predicate dependency graph, so the flat table order (not the 5-way grouping) is
 // what the engine consumes.  Every foundation derivation is stamped with the single
-// [`ANON_RULE_IRI`], so the engine's `(max_src_depth, sum_src_depth, sorted_sources,
-// rule_iri)` first-wins tiebreak reduces to foundation's original
-// `(max_src_depth, sum_src_depth, sorted_sources)` — the fourth key is constant
-// across every foundation firing — and the content-addressed `derivation_id`s are
-// byte-identical.
+// [`ANON_RULE_IRI`], so the engine's `(proof_height, sum_src_depth, rule_iri, premise
+// content, ...)` first-wins tiebreak has a constant rule component across every
+// foundation firing and selects among equal-height derivations by premise content.
 
 /// Lower a foundation [`TermPat`] into the shared [`crate::rule_ir::EvalTerm`].
 /// Variable names carry their leading `?` verbatim (the surface the shared join
