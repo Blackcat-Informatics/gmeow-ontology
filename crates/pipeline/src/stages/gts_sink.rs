@@ -219,8 +219,9 @@ impl Stage for GtsSinkStage {
             .ok_or_else(|| receipt_error("missing terminal reasoning graph"))?;
         // Admission of the in-memory carrier's reasoning graph against its native
         // receipt: a carrier whose reasoning does not match its receipt is refused here.
-        // The emitted bytes are not decoded back: the producer never reads the artifact
-        // it generates.
+        // The sink does not decode its own emitted bytes back: the shipped
+        // `graph/reasoning` is read by the bundle's consumers (`reason-verify` and the
+        // shipped-result readers), which admit it against the reasoning contract.
         gmeow_logic::result_rdf::parse_reasoning_dataset(
             &carrier,
             purrdf::GraphMatch::Named(graph),
