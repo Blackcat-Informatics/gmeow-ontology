@@ -3278,6 +3278,38 @@ msgctxt "https://blackcatinformatics.ca/logic/memberOf|http://www.w3.org/2000/01
 msgid "member of"
 msgstr "membre de"
 
+msgctxt "https://blackcatinformatics.ca/logic/aspectProperPartOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "aspect proper part of"
+msgstr "partie propre d’aspect de"
+
+msgctxt "https://blackcatinformatics.ca/logic/eventProperPartOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "event proper part of"
+msgstr "partie propre d’événement de"
+
+msgctxt "https://blackcatinformatics.ca/logic/objectProperPartOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "object proper part of"
+msgstr "partie propre d’objet de"
+
+msgctxt "https://blackcatinformatics.ca/logic/situationProperPartOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "situation proper part of"
+msgstr "partie propre de situation de"
+
+msgctxt "https://blackcatinformatics.ca/logic/subCollectionOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sub-collection of"
+msgstr "sous-collection de"
+
+msgctxt "https://blackcatinformatics.ca/logic/subQuantityOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sub-quantity of"
+msgstr "sous-quantité de"
+
+msgctxt "https://blackcatinformatics.ca/logic/componentOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "component of"
+msgstr "composant de"
+
+msgctxt "https://blackcatinformatics.ca/logic/constitutes|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "constitutes"
+msgstr "constitue"
+
 msgctxt "https://blackcatinformatics.ca/logic/MereologicalFramework|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Mereological Framework"
 msgstr "Cadre méréologique"
@@ -8226,13 +8258,45 @@ msgctxt "https://blackcatinformatics.ca/logic/mediatedRequirementVia|http://www.
 msgid "Relates a logic:MediatedPropertyRequirementAssertion to the mediating property whose values must carry the required property. Domain logic:MediatedPropertyRequirementAssertion; single-valued. This record is not a definition of that term and never a shape: the obligation is reasoned from the record, not restated elsewhere."
 msgstr "Relie une logic:MediatedPropertyRequirementAssertion à la propriété médiatrice dont les valeurs doivent porter la propriété requise. Domaine logic:MediatedPropertyRequirementAssertion ; à valeur unique. Cet enregistrement n'est pas une définition de ce terme et jamais une forme : l'obligation est raisonnée à partir de l'enregistrement, non redite ailleurs."
 
+msgctxt "https://blackcatinformatics.ca/logic/aspectProperPartOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Strict parthood among aspects: relates an aspect to an aspect it is a proper part of, as a composite quality or mode is composed of finer ones. The aspect specialization of logic:properPartOf, so it inherits that strict partial order, and it is itself transitive: a proper part of an aspect that is a proper part of a further aspect is a proper part of that further aspect. Domain and range logic:Aspect."
+msgstr "Parthood stricte entre aspects : relie un aspect à un aspect dont il est une partie propre, comme une qualité ou un mode composite est composé d’éléments plus fins. La spécialisation de logic:properPartOf pour les aspects : elle hérite de cet ordre partiel strict et elle est elle-même transitive : une partie propre d’un aspect qui est une partie propre d’un autre aspect est une partie propre de cet autre aspect. Domaine et codomaine logic:Aspect."
+
+msgctxt "https://blackcatinformatics.ca/logic/eventProperPartOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Strict parthood among events: relates an event to an event it is a proper part of, as a penalty kick is a proper part of a match and the match a proper part of a tournament. The event specialization of logic:properPartOf, so it inherits that strict partial order, and it is itself transitive. Domain and range logic:Event. Distinct from logic:temporalPartOf and logic:causalPartOf, which relate occurrents by temporal nesting and causal contribution."
+msgstr "Parthood stricte entre événements : relie un événement à un événement dont il est une partie propre, comme un penalty est une partie propre d’un match et le match une partie propre d’un tournoi. La spécialisation de logic:properPartOf pour les événements : elle hérite de cet ordre partiel strict et elle est elle-même transitive. Domaine et codomaine logic:Event. Distincte de logic:temporalPartOf et de logic:causalPartOf, qui relient des occurrents par imbrication temporelle et par contribution causale."
+
+msgctxt "https://blackcatinformatics.ca/logic/objectProperPartOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Strict parthood among objects: relates an object to an object it is a proper part of. The object specialization of logic:properPartOf, so it inherits that strict partial order, and it is itself transitive. The parthood relations of functional complexes, collections and quantities (logic:componentOf, logic:subCollectionOf, logic:subQuantityOf) specialize it. Collection membership (logic:memberOf) is not one of its specializations. Domain and range logic:Object."
+msgstr "Parthood stricte entre objets : relie un objet à un objet dont il est une partie propre. La spécialisation de logic:properPartOf pour les objets : elle hérite de cet ordre partiel strict et elle est elle-même transitive. Les relations de parthood des complexes fonctionnels, des collections et des quantités (logic:componentOf, logic:subCollectionOf, logic:subQuantityOf) la spécialisent. L’appartenance à une collection (logic:memberOf) n’en est pas une spécialisation. Domaine et codomaine logic:Object."
+
+msgctxt "https://blackcatinformatics.ca/logic/situationProperPartOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Strict parthood among situations: relates a situation to a situation it is a proper part of. The situation specialization of logic:properPartOf, so it inherits that strict partial order. It carries no transitive characteristic of its own: transitivity holds through logic:properPartOf, so a chain of situation parts entails the proper-part relation of the whole but not this narrower one. Domain and range logic:Situation."
+msgstr "Parthood stricte entre situations : relie une situation à une situation dont elle est une partie propre. La spécialisation de logic:properPartOf pour les situations : elle hérite de cet ordre partiel strict. Elle ne porte aucune caractéristique de transitivité propre : la transitivité passe par logic:properPartOf, de sorte qu’une chaîne de parties de situation entraîne la relation de partie propre du tout, mais non cette relation plus étroite. Domaine et codomaine logic:Situation."
+
+msgctxt "https://blackcatinformatics.ca/logic/subCollectionOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Parthood among collections: relates a collection to a collection it is a sub-collection of, whose members include every member of the sub-collection. A specialization of logic:objectProperPartOf, so it inherits the strict partial order, and it is itself transitive. Kept apart from logic:memberOf, which relates a member to a collection and is not parthood. The carry-over of members to the super-collection is a reading of the relation and is not stated as a further axiom. Domain and range logic:Collection."
+msgstr "Parthood entre collections : relie une collection à une collection dont elle est une sous-collection, et dont les membres incluent chaque membre de la sous-collection. Une spécialisation de logic:objectProperPartOf : elle hérite de l’ordre partiel strict et elle est elle-même transitive. Distincte de logic:memberOf, qui relie un membre à une collection et n’est pas une parthood. Le report des membres vers la super-collection est une lecture de la relation et n’est pas énoncé comme un axiome supplémentaire. Domaine et codomaine logic:Collection."
+
+msgctxt "https://blackcatinformatics.ca/logic/subQuantityOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Parthood among quantities: relates a quantity to a quantity it is a part of, as a cup of wine is a sub-quantity of the bottle it was poured from. A specialization of logic:objectProperPartOf, so it inherits the strict partial order, and it is itself transitive. Domain and range logic:Quantity."
+msgstr "Parthood entre quantités : relie une quantité à une quantité dont elle est une partie, comme un verre de vin est une sous-quantité de la bouteille dont il a été servi. Une spécialisation de logic:objectProperPartOf : elle hérite de l’ordre partiel strict et elle est elle-même transitive. Domaine et codomaine logic:Quantity."
+
+msgctxt "https://blackcatinformatics.ca/logic/componentOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Functional parthood: relates an object to the logic:FunctionalComplex it is a component of, as the engine is a component of the car. A specialization of logic:objectProperPartOf. Not transitive in the general case: a component of a component is not thereby a component of the whole, so the property carries no transitive characteristic, and a narrower property may add transitivity where its domain warrants it. Domain logic:Object, range logic:FunctionalComplex."
+msgstr "Parthood fonctionnelle : relie un objet au logic:FunctionalComplex dont il est un composant, comme le moteur est un composant de la voiture. Une spécialisation de logic:objectProperPartOf. Non transitive dans le cas général : un composant d’un composant n’est pas pour autant un composant du tout, de sorte que la propriété ne porte aucune caractéristique transitive, et une propriété plus étroite peut ajouter la transitivité là où son domaine le justifie. Domaine logic:Object, codomaine logic:FunctionalComplex."
+
+msgctxt "https://blackcatinformatics.ca/logic/constitutes|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Constitution between concrete individuals: relates a constituent individual to the individual it constitutes, as the clay constitutes the statue or the body constitutes the person. Constitution is not parthood: the relation carries no parthood subsumption, so a constituent is not thereby a proper part of what it constitutes, and it is neither transitive, asymmetric nor irreflexive of its own accord. Domain and range logic:ConcreteIndividual. The occurrent-level constitution of an event by a process is logic:occurrentConstituent."
+msgstr "Constitution entre individus concrets : relie un individu constituant à l’individu qu’il constitue, comme l’argile constitue la statue ou le corps constitue la personne. La constitution n’est pas une parthood : la relation ne porte aucune subsomption de parthood, de sorte qu’un constituant n’est pas pour autant une partie propre de ce qu’il constitue, et elle n’est de son propre chef ni transitive, ni asymétrique, ni irréflexive. Domaine et codomaine logic:ConcreteIndividual. La constitution d’un événement par un processus, au niveau des occurrents, est logic:occurrentConstituent."
+
 msgctxt "https://blackcatinformatics.ca/logic/mediates|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Relates a Relator to a mediation role — the relationship between an objectified relation and each of its relata, on which the Relator existentially depends. A Relator must mediate at least two distinct entities (the relator-mediation discipline, RelComp), reached either through two distinct roles or through a single non-functional role; the material relation the Relator grounds holds in virtue of these mediation links."
-msgstr "Relie un Relator à un rôle de médiation — la relation entre une relation objectivée et chacun de ses relata, dont le Relator dépend existentiellement. Un Relator doit médiatiser au moins deux entités distinctes (la discipline de médiation-relator, RelComp), atteintes soit par deux rôles distincts, soit par un unique rôle non fonctionnel ; la relation matérielle que le Relator ancre tient en vertu de ces liens de médiation."
+msgid "Relates a Relator to a mediation role — the relationship between an objectified relation and each of its relata, on which the Relator existentially depends. A Relator must mediate at least two distinct entities (the relator-mediation discipline, RelComp), reached either through two distinct roles or through a single non-functional role; the material relation the Relator grounds holds in virtue of these mediation links. Asymmetric and irreflexive: a relator mediates a relatum and the relatum never mediates the relator back, and nothing mediates itself."
+msgstr "Relie un Relator à un rôle de médiation — la relation entre une relation objectivée et chacun de ses relata, dont le Relator dépend existentiellement. Un Relator doit médiatiser au moins deux entités distinctes (la discipline de médiation des relators, RelComp), atteintes soit par deux rôles distincts, soit par un unique rôle non fonctionnel ; la relation matérielle que le Relator fonde tient en vertu de ces liens de médiation. Asymétrique et irréflexive : un relator médiatise un relatum et le relatum ne médiatise jamais le relator en retour, et rien ne se médiatise soi-même."
 
 msgctxt "https://blackcatinformatics.ca/logic/memberOf|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The member-collection relation: relates a member to a logic:Collection it belongs to, where the members are the relevant units of the whole. Distinct from logic:partOf and logic:properPartOf: collection membership is not mereological parthood — a team member is a member of, not a proper part of, the team, and membership does not inherit parthood's transitivity through the collection."
-msgstr "La relation membre-collection : relie un membre à une logic:Collection à laquelle il appartient, où les membres sont les unités pertinentes du tout. Distincte de logic:partOf et logic:properPartOf : l'appartenance à une collection n'est pas une partité méréologique — un membre d'équipe est membre de l'équipe, non une partie propre de celle-ci, et l'appartenance n'hérite pas de la transitivité de la partité à travers la collection."
+msgid "The member-collection relation: relates a member to a logic:Collection it belongs to, where the members are the relevant units of the whole. Distinct from logic:partOf and logic:properPartOf: collection membership is not mereological parthood — a team member is a member of, not a proper part of, the team, and membership does not inherit parthood's transitivity through the collection. It is therefore not a logic:subPropertyOf of logic:properPartOf or of logic:objectProperPartOf, and it carries no characteristic of the parthood order: a member of a member of a collection is not thereby a member of that collection. The parthood relation among collections is logic:subCollectionOf, kept apart from membership."
+msgstr "La relation membre-collection : relie un membre à une logic:Collection à laquelle il appartient, où les membres sont les unités pertinentes du tout. Distincte de logic:partOf et de logic:properPartOf : l’appartenance à une collection n’est pas une parthood mérologique — un membre d’équipe est membre de l’équipe, non une partie propre de celle-ci, et l’appartenance n’hérite pas de la transitivité de la parthood à travers la collection. Elle n’est donc pas un logic:subPropertyOf de logic:properPartOf ni de logic:objectProperPartOf, et elle ne porte aucune caractéristique de l’ordre de parthood : un membre d’un membre d’une collection n’est pas pour autant membre de cette collection. La relation de parthood entre collections est logic:subCollectionOf, tenue à part de l’appartenance."
 
 msgctxt "https://blackcatinformatics.ca/logic/MereologicalFramework|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The part-whole framework: strict parthood (logic:properPartOf, a transitive, asymmetric, irreflexive order), overlap and disjointness, and weak supplementation scoped to a declared logic:MereologyProfile rather than imposed universally. Parthood is profiled, not universal — supplementation is true of functional complexes and quantities but false of singleton collectives and in-progress assemblies (design/LOGIC-FOUNDATION.md, the typed-and-contextual-mereology-and-holons section)."
