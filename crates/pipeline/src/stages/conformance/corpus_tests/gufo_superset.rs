@@ -240,8 +240,6 @@ const UNCOVERED_FAMILIES: &[(&str, &[&str])] = &[
             "hasValueComponent",
         ],
     ),
-    ("type categorization", &["categorizes", "partitions"]),
-    ("derivation", &["isDerivedFrom"]),
     ("inherence breadth", &["inheresIn"]),
     ("external dependence", &["externallyDependsOn"]),
 ];
@@ -300,9 +298,9 @@ fn coverage_by_kind_is_pinned(report: &Report) {
         BTreeMap::from([
             ((Kind::Class, EarnedCounterpart), 42),
             ((Kind::Class, NativeReplacement), 7),
-            ((Kind::ObjectProperty, EarnedCounterpart), 25),
+            ((Kind::ObjectProperty, EarnedCounterpart), 28),
             ((Kind::ObjectProperty, ValidationOnlyMatch), 2),
-            ((Kind::ObjectProperty, Uncovered), 13),
+            ((Kind::ObjectProperty, Uncovered), 10),
             ((Kind::DataProperty, EarnedCounterpart), 1),
             ((Kind::DataProperty, Uncovered), 6),
         ])
@@ -493,6 +491,48 @@ fn situation_standing_judgments_are_earned(report: &Report) {
             outcome.judgment(),
             Judgment::EarnedCounterpart,
             "gufo:{local} must be an earned counterpart"
+        );
+    }
+}
+
+/// Type categorization, its partitioning form and the derivation of comparative and material
+/// relationship types each earn a native counterpart.
+///
+/// Protects the type-level relation floor: `categorizes`, `partitions` and `isDerivedFrom` lose
+/// their native source, or the native source stops being the term the earned cell names, and the
+/// judgment moves and fails here.
+fn type_categorization_and_derivation_judgments_are_earned(report: &Report) {
+    // (gUFO term, the native source its earned cell names)
+    const EARNED: [(&str, &str); 3] = [
+        ("categorizes", "categorizes"),
+        ("partitions", "partitions"),
+        ("isDerivedFrom", "isDerivedFrom"),
+    ];
+    for (gufo, native) in EARNED {
+        let outcome = report
+            .outcomes
+            .iter()
+            .find(|outcome| outcome.term.iri == gufo_iri(gufo))
+            .unwrap_or_else(|| panic!("the denominator holds gufo:{gufo}"));
+        assert_eq!(
+            outcome.judgment(),
+            Judgment::EarnedCounterpart,
+            "gufo:{gufo} is an earned counterpart"
+        );
+        let cell = outcome
+            .cells
+            .iter()
+            .find(|cell| cell.correspondence.source == logic_iri(native))
+            .unwrap_or_else(|| panic!("gufo:{gufo} has a cell from logic:{native}"));
+        assert!(
+            cell.shortfalls.is_empty(),
+            "logic:{native} falls short for gufo:{gufo}: {:?}",
+            cell.shortfalls
+        );
+        assert_eq!(
+            outcome.term.characteristics,
+            BTreeSet::new(),
+            "gUFO states no characteristic for gufo:{gufo}"
         );
     }
 }
@@ -712,6 +752,7 @@ fn authored_gufo_superset_contracts() {
     many_to_one_sources_and_independent_claims_are_retained(&report);
     dependence_judgments_are_measured(&report);
     parthood_constitution_and_mediation_judgments_are_earned(&report);
+    type_categorization_and_derivation_judgments_are_earned(&report);
     situation_standing_judgments_are_earned(&report);
     gaps_are_exactly_the_declared_families(&report);
     criticism_example_parses();

@@ -998,6 +998,10 @@ msgctxt "https://blackcatinformatics.ca/logic/CategoryTypicality|http://www.w3.o
 msgid "Typicality"
 msgstr "典型性"
 
+msgctxt "https://blackcatinformatics.ca/logic/categorizes|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "categorizes"
+msgstr "归类"
+
 msgctxt "https://blackcatinformatics.ca/logic/causalPartOf|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "causal part of"
 msgstr "因果部分属于"
@@ -2193,6 +2197,14 @@ msgstr "片段边界原因"
 msgctxt "https://blackcatinformatics.ca/logic/counting-pigeonhole|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Counting Pigeonhole"
 msgstr "计数鸽笼"
+
+msgctxt "https://blackcatinformatics.ca/logic/isDerivedFrom|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "is derived from"
+msgstr "派生自"
+
+msgctxt "https://blackcatinformatics.ca/logic/partitions|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "partitions"
+msgstr "划分"
 
 msgctxt "https://blackcatinformatics.ca/logic/value-space-cardinality|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Value-Space Cardinality"
@@ -5798,6 +5810,10 @@ msgctxt "https://blackcatinformatics.ca/logic/CategoryTypicality|http://www.w3.o
 msgid "The logic:FormalizationCategory for generic, what-normally-holds content — kept distinct from logic:CategoryDefeasibleDefault, whose force is override rather than genericity. Wire value `typicality`."
 msgstr "用于泛指的、通常成立之内容的 logic:FormalizationCategory——与 logic:CategoryDefeasibleDefault 保持区分,后者的效力在于推翻而非泛指。线值 `typicality`。"
 
+msgctxt "https://blackcatinformatics.ca/logic/categorizes|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a higher-order logic:Type to a logic:Type whose instances it may classify: an instance of the categorizing type classifies some instances of the categorized type through logic:instanceOf, and an instance of the categorized type may be classified by none, one or several of them. The general form of type categorization, and the counterpart of gufo:categorizes. The native domain is logic:Type; gUFO also excludes the types of individuals from the domain, a restriction the native property does not assert."
+msgstr "将高阶 logic:Type 关联到其实例可被其归类的 logic:Type：归类类型的实例通过 logic:instanceOf 对被归类类型的部分实例进行分类，而被归类类型的实例可以不被、被一个或被多个这样的实例分类。这是类型归类的一般形式，对应 gufo:categorizes。原生定义域为 logic:Type；gUFO 还把个体类型排除在定义域之外，原生属性不断言这一限制。"
+
 msgctxt "https://blackcatinformatics.ca/logic/causalPartOf|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Causal parthood among perdurants: relates a sub-occurrent that causally contributes to a larger occurrent — the ignition is a causal part of the launch, the infection a causal part of the illness. A specialization of logic:temporalPartOf (stated in prose, not as an rdfs:subPropertyOf edge, matching how the foundation parthood relations are authored): every causal part is also a temporal part of the same whole, but NOT conversely — a merely temporally-nested sub-occurrent need carry no causal contribution (causal subset-of temporal, the YAMATO/Galton occurrent-mereology refinement). Transitive (a causal part of a causal part causally contributes to the whole) but deliberately NOT asymmetric or irreflexive, since causal feedback loops are legal among occurrents — contrast logic:properPartOf, the strict-order endurant parthood. Distinct from the temporal-only nesting carried at the domain level by gmeow:subEventOf."
 msgstr "发生者之间的因果部分关系:关联一个对更大发生者作出因果贡献的子发生者——点火是发射的一个因果部分,感染是疾病的一个因果部分。它是 logic:temporalPartOf 的一种特化(以散文表述,而非作为一条 rdfs:subPropertyOf 边,与基础中各部分关系的撰写方式一致):每个因果部分也是同一整体的一个时间部分,但反之不然——一个仅在时间上嵌套的子发生者可以不承载任何因果贡献(因果是时间的子集,即 YAMATO/Galton 的发生者部分论精化)。可传递(因果部分的因果部分对整体作出因果贡献),但被有意设为既不反对称也不非自反,因为因果反馈回路在发生者之间是合法的——与 logic:properPartOf 即严格序的延续者部分关系相对照。它有别于由 gmeow:subEventOf 在领域层面承载的纯时间嵌套。"
@@ -7073,6 +7089,14 @@ msgstr "一条保留的弃判记录之所以落在已认证完备的反驳片段
 msgctxt "https://blackcatinformatics.ca/logic/counting-pigeonhole|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A finite pigeonhole count of distinct fillers or edges against a numeric bound: the count exceeds (or collapses) the bound, so no model can satisfy it."
 msgstr "针对一个数值界对不同的填充值或边进行的有限鸽笼计数：该计数超过（或压垮）该界，因而没有任何模型能够满足它。"
+
+msgctxt "https://blackcatinformatics.ca/logic/isDerivedFrom|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a comparative or material relationship type to the logic:EndurantType from which its relation can be derived: marriedWith from Marriage, or heavierThan from Weight. The derivation source of a material relationship type is an extrinsic aspect and that of a comparative relationship type is an intrinsic aspect, a refinement the native property does not assert. The counterpart of gufo:isDerivedFrom."
+msgstr "将比较关系类型或实质关系类型关联到可据以推导其关系的 logic:EndurantType：例如 marriedWith 由 Marriage 推导，heavierThan 由 Weight 推导。实质关系类型的推导来源是外在属性，比较关系类型的推导来源是内在属性，原生属性不断言这一细化。对应 gufo:isDerivedFrom。"
+
+msgctxt "https://blackcatinformatics.ca/logic/partitions|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a higher-order logic:Type to a logic:Type whose instances it partitions: the specific form of logic:categorizes in which each instance of the partitioned type is classified by exactly one instance of the partitioning type. The counterpart of gufo:partitions. The classification itself is logic:instanceOf; the property asserts the subsumption under logic:categorizes and the signature, and the exactly-one reading is the intended use that logic:instanceOf statements make true or false, as it is in gUFO, which asserts no cardinality axiom for it."
+msgstr "将高阶 logic:Type 关联到其实例被其划分的 logic:Type：这是 logic:categorizes 的特定形式，被划分类型的每个实例恰好被划分类型的一个实例分类。对应 gufo:partitions。分类本身是 logic:instanceOf；该属性断言其在 logic:categorizes 之下的包含关系与签名，“恰好一个”的读法是 logic:instanceOf 语句使之为真或为假的预期用法，与 gUFO 一样，gUFO 并未为其断言基数公理。"
 
 msgctxt "https://blackcatinformatics.ca/logic/value-space-cardinality|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A finite datatype value-space cardinality bounding the distinct-literal count a cardinality restriction can force onto a datatype property."
