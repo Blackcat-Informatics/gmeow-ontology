@@ -726,6 +726,10 @@ msgctxt "https://blackcatinformatics.ca/logic/BudgetExhausted|http://www.w3.org/
 msgid "Budget Exhausted"
 msgstr "预算耗尽"
 
+msgctxt "https://blackcatinformatics.ca/logic/broughtAbout|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "brought about"
+msgstr "导致"
+
 msgctxt "https://blackcatinformatics.ca/logic/builtinArithmetic|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "arithmetic builtin"
 msgstr "算术内置函数"
@@ -1433,6 +1437,10 @@ msgstr "矛盾目标"
 msgctxt "https://blackcatinformatics.ca/logic/contraryGoal|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "contrary goal"
 msgstr "相反目标"
+
+msgctxt "https://blackcatinformatics.ca/logic/contributedToTrigger|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "contributed to trigger"
+msgstr "促成触发"
 
 msgctxt "https://blackcatinformatics.ca/logic/contributesTo|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "contributes to"
@@ -2202,6 +2210,30 @@ msgctxt "https://blackcatinformatics.ca/logic/hasAssociatedQualityValueType|http
 msgid "has associated quality value type"
 msgstr "具有关联质量值类型"
 
+msgctxt "https://blackcatinformatics.ca/logic/hasBeginPoint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has begin point"
+msgstr "具有起点"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasBeginPointInXSDDate|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has begin point in XSD date"
+msgstr "具有 XSD 日期起点"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasBeginPointInXSDDateTimeStamp|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has begin point in XSD date-time stamp"
+msgstr "具有 XSD 时间戳起点"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasEndPoint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has end point"
+msgstr "具有终点"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasEndPointInXSDDate|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has end point in XSD date"
+msgstr "具有 XSD 日期终点"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasEndPointInXSDDateTimeStamp|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has end point in XSD date-time stamp"
+msgstr "具有 XSD 时间戳终点"
+
 msgctxt "https://blackcatinformatics.ca/logic/hasQualityValue|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "has quality value"
 msgstr "具有质量值"
@@ -2217,6 +2249,14 @@ msgstr "具有值分量"
 msgctxt "https://blackcatinformatics.ca/logic/isDerivedFrom|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "is derived from"
 msgstr "派生自"
+
+msgctxt "https://blackcatinformatics.ca/logic/manifestedIn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "manifested in"
+msgstr "显现于"
+
+msgctxt "https://blackcatinformatics.ca/logic/participatedIn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "participated in"
+msgstr "参与了"
 
 msgctxt "https://blackcatinformatics.ca/logic/partitions|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "partitions"
@@ -2269,6 +2309,14 @@ msgstr "逆函数同一性坍缩"
 msgctxt "https://blackcatinformatics.ca/logic/has-self-membership|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "hasSelf Membership"
 msgstr "hasSelf 归属"
+
+msgctxt "https://blackcatinformatics.ca/logic/wasCreatedIn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "was created in"
+msgstr "创建于"
+
+msgctxt "https://blackcatinformatics.ca/logic/wasTerminatedIn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "was terminated in"
+msgstr "终止于"
 
 msgctxt "https://blackcatinformatics.ca/logic/xsd-pattern-facet|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "xsd:pattern Facet Boundary"
@@ -5546,6 +5594,10 @@ msgctxt "https://blackcatinformatics.ca/logic/BudgetExhausted|http://www.w3.org/
 msgid "The logic:EvaluationStatus value for a run that hit a declared resource budget or bound before finishing. Wire value `budget-exhausted`. The specific budget that tripped (answers/inference/depth) is carried alongside as consumed-budget detail so the historical answer-status strings remain a lossless projection."
 msgstr "用于在完成前触及已声明资源预算或界限的一次运行的 logic:EvaluationStatus 值。线值 `budget-exhausted`。被触发的具体预算（答案/推理/深度）作为已消耗预算细节一并携带，从而使历史性的答案状态字符串仍为一份无损投影。"
 
+msgctxt "https://blackcatinformatics.ca/logic/broughtAbout|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Event to a logic:Situation it brings about: the situation that holds as a consequence of the event occurring. The counterpart of gufo:broughtAbout; the situation-to-event direction is logic:contributedToTrigger."
+msgstr "将 logic:Event 关联到其导致的 logic:Situation：因事件发生而成立的情境。对应 gufo:broughtAbout；从情境到事件的方向是 logic:contributedToTrigger。"
+
 msgctxt "https://blackcatinformatics.ca/logic/builtinArithmetic|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The native basic-math builtin: derives a value by the arithmetic operations (add, subtract, multiply, divide, compare) over numeric arguments. A derivational builtin (Principle 12, in-logic): the lightweight math a foundation needs, NOT heavy numerical domain computation (n-dimensional vector operations, SLAM, trajectory updates), which stays external by reference. Gated to logic:ProceduralPrologProfile; the closed operator set is evaluated by the native physical reasoning core as binding-pattern-keyed filters and generators. Residual modes (an unbound operand, division by zero, integer overflow) are typed hard failures, never wrong answers or silent approximations."
 msgstr "原生基础数学内建：通过对数值参数的算术运算（加、减、乘、除、比较）派生一个值。一个派生型内建（原则 12，逻辑内）：一个基础所需的轻量数学，而非繁重的数值领域计算（n 维向量运算、SLAM、轨迹更新），后者按引用留在外部。受限于 logic:ProceduralPrologProfile；封闭的运算符集由原生物理推理核心作为按绑定模式键控的过滤器与生成器来求值。残余模式（未绑定的操作数、除以零、整数溢出）是带类型的硬失败，绝非错误答案或静默近似。"
@@ -6269,6 +6321,10 @@ msgstr "将两个处于矛盾冲突中的 gmeow:Goal 关联起来：满足其一
 msgctxt "https://blackcatinformatics.ca/logic/contraryGoal|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Relates two gmeow:Goals in contrary conflict: the two cannot both be satisfied, though both may fail. Domain gmeow:Goal, range gmeow:Goal (stated in prose). One of seven conflict relations between independently-meaningful goals, weaker than gmeow:counterGoal (constitutive opposition) and than logic:contradictoryGoal (which also forces one to be violated when the other is satisfied)."
 msgstr "将两个处于反对冲突中的 gmeow:Goal 关联起来：二者不能同时被满足，但可以同时落空。定义域 gmeow:Goal，值域 gmeow:Goal（以散文陈述）。它是独立有意义的目标之间七种冲突关系之一，弱于 gmeow:counterGoal（构成性对立）以及 logic:contradictoryGoal（后者还会在一者被满足时迫使另一者被违反）。"
+
+msgctxt "https://blackcatinformatics.ca/logic/contributedToTrigger|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Situation to a logic:Event it helped trigger: the situation is among the circumstances that gave rise to the event. The counterpart of gufo:contributedToTrigger; the event-to-situation direction is logic:broughtAbout."
+msgstr "将 logic:Situation 关联到其促成触发的 logic:Event：该情境属于引发该事件的情形之一。对应 gufo:contributedToTrigger；从事件到情境的方向是 logic:broughtAbout。"
 
 msgctxt "https://blackcatinformatics.ca/logic/contributesTo|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Relates a sub-gmeow:Goal whose satisfaction advances a gmeow:Goal without settling it. Domain gmeow:Goal, range gmeow:Goal (stated in prose). One of the four decomposition relations carrying satisfaction dependency; weaker than logic:necessaryFor (required) and logic:sufficientFor (settles on its own), and distinct from gmeow:properPartOf, which carries only structural part-hood."
@@ -7110,6 +7166,30 @@ msgctxt "https://blackcatinformatics.ca/logic/hasAssociatedQualityValueType|http
 msgid "Relates a logic:EndurantType, typically a quality type, to the logic:AbstractIndividualType of the quality values associated with it: a Color quality type to a ColorValueInRGB value type. The counterpart of gufo:hasAssociatedQualityValueType."
 msgstr "将 logic:EndurantType（通常是质量类型）关联到与之相关联的质量值的 logic:AbstractIndividualType：例如颜色质量类型关联到 ColorValueInRGB 值类型。对应 gufo:hasAssociatedQualityValueType。"
 
+msgctxt "https://blackcatinformatics.ca/logic/hasBeginPoint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:ConcreteIndividual to the instant at which it begins: the time point at which an endurant comes into existence or an event starts, as a reified instant. The counterpart of gufo:hasBeginPoint. The native range is logic:AbstractIndividual, which an instant class specializes; the gUFO range is the OWL-Time instant, a narrowing the native signature does not assert."
+msgstr "将 logic:ConcreteIndividual 关联到其开始的时刻：持续体开始存在或事件开始发生的时间点，以具体化的时刻表示。对应 gufo:hasBeginPoint。原生值域为 logic:AbstractIndividual，时刻类是它的特化；gUFO 的值域是 OWL-Time 的时刻，原生签名不断言这一收窄。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasBeginPointInXSDDate|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:ConcreteIndividual to the date on which it begins, as an xsd:date literal: the literal form of logic:hasBeginPoint, used when the begin point is not reified. Functional: an individual has at most one begin date. The counterpart of gufo:hasBeginPointInXSDDate."
+msgstr "将 logic:ConcreteIndividual 关联到其开始的日期，以 xsd:date 字面量表示：logic:hasBeginPoint 的字面量形式，用于起点未被具体化的情形。函数性：一个个体至多有一个起始日期。对应 gufo:hasBeginPointInXSDDate。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasBeginPointInXSDDateTimeStamp|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:ConcreteIndividual to the date and time at which it begins, as an xsd:dateTimeStamp literal: the literal form of logic:hasBeginPoint with a time zone, used when the begin point is not reified. Functional: an individual has at most one begin timestamp. The counterpart of gufo:hasBeginPointInXSDDateTimeStamp."
+msgstr "将 logic:ConcreteIndividual 关联到其开始的日期和时间，以 xsd:dateTimeStamp 字面量表示：带时区的 logic:hasBeginPoint 字面量形式，用于起点未被具体化的情形。函数性：一个个体至多有一个起始时间戳。对应 gufo:hasBeginPointInXSDDateTimeStamp。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasEndPoint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:ConcreteIndividual to the instant at which it ends: the time point at which an endurant ceases to exist or an event stops, as a reified instant. The counterpart of gufo:hasEndPoint. The native range is logic:AbstractIndividual, which an instant class specializes; the gUFO range is the OWL-Time instant, a narrowing the native signature does not assert."
+msgstr "将 logic:ConcreteIndividual 关联到其结束的时刻：持续体不再存在或事件停止的时间点，以具体化的时刻表示。对应 gufo:hasEndPoint。原生值域为 logic:AbstractIndividual，时刻类是它的特化；gUFO 的值域是 OWL-Time 的时刻，原生签名不断言这一收窄。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasEndPointInXSDDate|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:ConcreteIndividual to the date on which it ends, as an xsd:date literal: the literal form of logic:hasEndPoint, used when the end point is not reified. Functional: an individual has at most one end date. The counterpart of gufo:hasEndPointInXSDDate."
+msgstr "将 logic:ConcreteIndividual 关联到其结束的日期，以 xsd:date 字面量表示：logic:hasEndPoint 的字面量形式，用于终点未被具体化的情形。函数性：一个个体至多有一个结束日期。对应 gufo:hasEndPointInXSDDate。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasEndPointInXSDDateTimeStamp|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:ConcreteIndividual to the date and time at which it ends, as an xsd:dateTimeStamp literal: the literal form of logic:hasEndPoint with a time zone, used when the end point is not reified. Functional: an individual has at most one end timestamp. The counterpart of gufo:hasEndPointInXSDDateTimeStamp."
+msgstr "将 logic:ConcreteIndividual 关联到其结束的日期和时间，以 xsd:dateTimeStamp 字面量表示：带时区的 logic:hasEndPoint 字面量形式，用于终点未被具体化的情形。函数性：一个个体至多有一个结束时间戳。对应 gufo:hasEndPointInXSDDateTimeStamp。"
+
 msgctxt "https://blackcatinformatics.ca/logic/hasQualityValue|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Relates a logic:ConcreteIndividual to a literal that determines a value of its quality: the datatype-valued form of quality value association, used when the value is not reified. The counterpart of gufo:hasQualityValue; the reified form is logic:hasReifiedQualityValue."
 msgstr "将 logic:ConcreteIndividual 关联到确定其某一质量取值的字面量：质量值关联的数据类型值形式，用于质量值未被具体化的情形。对应 gufo:hasQualityValue；具体化形式为 logic:hasReifiedQualityValue。"
@@ -7125,6 +7205,14 @@ msgstr "将在多维质量结构中定义的 logic:QualityValue 关联到作为�
 msgctxt "https://blackcatinformatics.ca/logic/isDerivedFrom|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Relates a comparative or material relationship type to the logic:EndurantType from which its relation can be derived: marriedWith from Marriage, or heavierThan from Weight. The derivation source of a material relationship type is an extrinsic aspect and that of a comparative relationship type is an intrinsic aspect, a refinement the native property does not assert. The counterpart of gufo:isDerivedFrom."
 msgstr "将比较关系类型或实质关系类型关联到可据以推导其关系的 logic:EndurantType：例如 marriedWith 由 Marriage 推导，heavierThan 由 Weight 推导。实质关系类型的推导来源是外在属性，比较关系类型的推导来源是内在属性，原生属性不断言这一细化。对应 gufo:isDerivedFrom。"
+
+msgctxt "https://blackcatinformatics.ca/logic/manifestedIn|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Aspect to the logic:Event in which it manifests: a disposition manifests in the event that realizes it. The counterpart of gufo:manifestedIn."
+msgstr "将 logic:Aspect 关联到其显现于其中的 logic:Event：倾向显现于实现它的事件。对应 gufo:manifestedIn。"
+
+msgctxt "https://blackcatinformatics.ca/logic/participatedIn|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Object to a logic:Event it takes part in. The counterpart of gufo:participatedIn; the reified involvement is a logic:Participation."
+msgstr "将 logic:Object 关联到其参与的 logic:Event。对应 gufo:participatedIn；具体化的参与是 logic:Participation。"
 
 msgctxt "https://blackcatinformatics.ca/logic/partitions|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Relates a higher-order logic:Type to a logic:Type whose instances it partitions: the specific form of logic:categorizes in which each instance of the partitioned type is classified by exactly one instance of the partitioning type. The counterpart of gufo:partitions. The classification itself is logic:instanceOf; the property asserts the subsumption under logic:categorizes and the signature, and the exactly-one reading is the intended use that logic:instanceOf statements make true or false, as it is in gUFO, which asserts no cardinality axiom for it."
@@ -7177,6 +7265,14 @@ msgstr "已认证完备的（逆）函数同一性坍缩族：一个（逆）函
 msgctxt "https://blackcatinformatics.ca/logic/has-self-membership|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The certified-complete OWL hasSelf membership-refutation family: a self-restriction in a disjointness position clashed by a self-edge, decided under the counting pigeonhole pattern."
 msgstr "已认证完备的 OWL hasSelf 归属反驳族：一个处于互斥位置的自反限制被一条自环边冲突，属于计数鸽笼模式。"
+
+msgctxt "https://blackcatinformatics.ca/logic/wasCreatedIn|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Endurant to the logic:Event in which it came into existence. The counterpart of gufo:wasCreatedIn."
+msgstr "将 logic:Endurant 关联到其开始存在于其中的 logic:Event。对应 gufo:wasCreatedIn。"
+
+msgctxt "https://blackcatinformatics.ca/logic/wasTerminatedIn|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Endurant to the logic:Event in which it ceased to exist. The counterpart of gufo:wasTerminatedIn."
+msgstr "将 logic:Endurant 关联到其不再存在于其中的 logic:Event。对应 gufo:wasTerminatedIn。"
 
 msgctxt "https://blackcatinformatics.ca/logic/xsd-pattern-facet|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The retained-withhold record for xsd:pattern facets: a datatype value-space emptiness the kernel does not decide because it needs the XML-Schema regular-expression dialect rather than a host regex engine."

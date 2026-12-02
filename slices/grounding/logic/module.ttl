@@ -3268,6 +3268,118 @@ logic:hasValueComponent
     skos:definition "Relates a logic:QualityValue defined in a multidimensional quality structure to a literal that is one of its components: the hue, saturation or brightness of a color. Sub-properties name the particular dimensions. The counterpart of gufo:hasValueComponent."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
+logic:hasBeginPoint
+    a logic:ObjectProperty ;
+    logic:domain logic:ConcreteIndividual ;
+    logic:range logic:AbstractIndividual ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "has begin point"@x-gmeow-english ;
+    skos:definition "Relates a logic:ConcreteIndividual to the instant at which it begins: the time point at which an endurant comes into existence or an event starts, as a reified instant. The counterpart of gufo:hasBeginPoint. The native range is logic:AbstractIndividual, which an instant class specializes; the gUFO range is the OWL-Time instant, a narrowing the native signature does not assert."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:hasEndPoint
+    a logic:ObjectProperty ;
+    logic:domain logic:ConcreteIndividual ;
+    logic:range logic:AbstractIndividual ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "has end point"@x-gmeow-english ;
+    skos:definition "Relates a logic:ConcreteIndividual to the instant at which it ends: the time point at which an endurant ceases to exist or an event stops, as a reified instant. The counterpart of gufo:hasEndPoint. The native range is logic:AbstractIndividual, which an instant class specializes; the gUFO range is the OWL-Time instant, a narrowing the native signature does not assert."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:hasBeginPointInXSDDate
+    a logic:DatatypeProperty ,
+        logic:functionalProperty ;
+    logic:domain logic:ConcreteIndividual ;
+    logic:range xsd:date ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "has begin point in XSD date"@x-gmeow-english ;
+    skos:definition "Relates a logic:ConcreteIndividual to the date on which it begins, as an xsd:date literal: the literal form of logic:hasBeginPoint, used when the begin point is not reified. Functional: an individual has at most one begin date. The counterpart of gufo:hasBeginPointInXSDDate."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:hasBeginPointInXSDDateTimeStamp
+    a logic:DatatypeProperty ,
+        logic:functionalProperty ;
+    logic:domain logic:ConcreteIndividual ;
+    logic:range xsd:dateTimeStamp ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "has begin point in XSD date-time stamp"@x-gmeow-english ;
+    skos:definition "Relates a logic:ConcreteIndividual to the date and time at which it begins, as an xsd:dateTimeStamp literal: the literal form of logic:hasBeginPoint with a time zone, used when the begin point is not reified. Functional: an individual has at most one begin timestamp. The counterpart of gufo:hasBeginPointInXSDDateTimeStamp."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:hasEndPointInXSDDate
+    a logic:DatatypeProperty ,
+        logic:functionalProperty ;
+    logic:domain logic:ConcreteIndividual ;
+    logic:range xsd:date ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "has end point in XSD date"@x-gmeow-english ;
+    skos:definition "Relates a logic:ConcreteIndividual to the date on which it ends, as an xsd:date literal: the literal form of logic:hasEndPoint, used when the end point is not reified. Functional: an individual has at most one end date. The counterpart of gufo:hasEndPointInXSDDate."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:hasEndPointInXSDDateTimeStamp
+    a logic:DatatypeProperty ,
+        logic:functionalProperty ;
+    logic:domain logic:ConcreteIndividual ;
+    logic:range xsd:dateTimeStamp ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "has end point in XSD date-time stamp"@x-gmeow-english ;
+    skos:definition "Relates a logic:ConcreteIndividual to the date and time at which it ends, as an xsd:dateTimeStamp literal: the literal form of logic:hasEndPoint with a time zone, used when the end point is not reified. Functional: an individual has at most one end timestamp. The counterpart of gufo:hasEndPointInXSDDateTimeStamp."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:broughtAbout
+    a logic:ObjectProperty ;
+    logic:domain logic:Event ;
+    logic:range logic:Situation ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "brought about"@x-gmeow-english ;
+    skos:definition "Relates a logic:Event to a logic:Situation it brings about: the situation that holds as a consequence of the event occurring. The counterpart of gufo:broughtAbout; the situation-to-event direction is logic:contributedToTrigger."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:contributedToTrigger
+    a logic:ObjectProperty ;
+    logic:domain logic:Situation ;
+    logic:range logic:Event ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "contributed to trigger"@x-gmeow-english ;
+    skos:definition "Relates a logic:Situation to a logic:Event it helped trigger: the situation is among the circumstances that gave rise to the event. The counterpart of gufo:contributedToTrigger; the event-to-situation direction is logic:broughtAbout."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:manifestedIn
+    a logic:ObjectProperty ;
+    logic:domain logic:Aspect ;
+    logic:range logic:Event ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "manifested in"@x-gmeow-english ;
+    skos:definition "Relates a logic:Aspect to the logic:Event in which it manifests: a disposition manifests in the event that realizes it. The counterpart of gufo:manifestedIn."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:participatedIn
+    a logic:ObjectProperty ;
+    logic:domain logic:Object ;
+    logic:range logic:Event ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "participated in"@x-gmeow-english ;
+    skos:definition "Relates a logic:Object to a logic:Event it takes part in. The counterpart of gufo:participatedIn; the reified involvement is a logic:Participation."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:wasCreatedIn
+    a logic:ObjectProperty ;
+    logic:domain logic:Endurant ;
+    logic:range logic:Event ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "was created in"@x-gmeow-english ;
+    skos:definition "Relates a logic:Endurant to the logic:Event in which it came into existence. The counterpart of gufo:wasCreatedIn."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:wasTerminatedIn
+    a logic:ObjectProperty ;
+    logic:domain logic:Endurant ;
+    logic:range logic:Event ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "was terminated in"@x-gmeow-english ;
+    skos:definition "Relates a logic:Endurant to the logic:Event in which it ceased to exist. The counterpart of gufo:wasTerminatedIn."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
 logic:notInstanceOf
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;

@@ -206,31 +206,9 @@ fn has_object(store: &SourceObservation, subject: &str, predicate: &str, object:
 // native replacement. The table is the complete set of gaps: the check below requires it
 // to equal the measured gaps exactly, so covering a term forces its removal here and an
 // uncovered term can never be left out of it. The universal claim excludes only the
-// decided exceptions in the floor module; every other row must be covered before it holds.
+// decided exceptions in the floor module; every other row is covered.
 // --------------------------------------------------------------------------- //
 const UNCOVERED_FAMILIES: &[(&str, &[&str])] = &[
-    (
-        "temporal boundaries",
-        &[
-            "hasBeginPoint",
-            "hasBeginPointInXSDDate",
-            "hasBeginPointInXSDDateTimeStamp",
-            "hasEndPoint",
-            "hasEndPointInXSDDate",
-            "hasEndPointInXSDDateTimeStamp",
-        ],
-    ),
-    (
-        "event and participation relations",
-        &[
-            "broughtAbout",
-            "contributedToTrigger",
-            "manifestedIn",
-            "participatedIn",
-            "wasCreatedIn",
-            "wasTerminatedIn",
-        ],
-    ),
     ("inherence breadth", &["inheresIn"]),
     ("external dependence", &["externallyDependsOn"]),
 ];
@@ -283,17 +261,15 @@ fn denominator_is_the_complete_vendored_inventory(report: &Report) {
 /// Coverage by term kind and judgment is pinned, so a change in any property's evidence
 /// moves a count even when every class stays covered.
 fn coverage_by_kind_is_pinned(report: &Report) {
-    use Judgment::{EarnedCounterpart, NativeReplacement, Uncovered, ValidationOnlyMatch};
+    use Judgment::{EarnedCounterpart, NativeReplacement, ValidationOnlyMatch};
     assert_eq!(
         report.counts(),
         BTreeMap::from([
             ((Kind::Class, EarnedCounterpart), 42),
             ((Kind::Class, NativeReplacement), 7),
-            ((Kind::ObjectProperty, EarnedCounterpart), 30),
+            ((Kind::ObjectProperty, EarnedCounterpart), 38),
             ((Kind::ObjectProperty, ValidationOnlyMatch), 2),
-            ((Kind::ObjectProperty, Uncovered), 8),
-            ((Kind::DataProperty, EarnedCounterpart), 3),
-            ((Kind::DataProperty, Uncovered), 4),
+            ((Kind::DataProperty, EarnedCounterpart), 7),
         ])
     );
 }
@@ -569,8 +545,69 @@ fn quality_value_link_judgments_are_earned(report: &Report) {
     }
 }
 
-/// The gaps are exactly the declared families, and the universal claim holds only
-/// when no family remains.
+/// The temporal boundaries and the event and participation relations each earn a native
+/// counterpart, and the four literal boundary forms carry the functional characteristic.
+///
+/// Protects the last gUFO relation families: a boundary or event term that loses its native
+/// source, or a literal boundary form that stops carrying the functional characteristic gUFO states,
+/// moves a judgment and fails here.
+fn temporal_boundary_and_event_judgments_are_earned(report: &Report) {
+    use gufo_floor::Characteristic::Functional;
+    const FUNCTIONAL: [&str; 4] = [
+        "hasBeginPointInXSDDate",
+        "hasBeginPointInXSDDateTimeStamp",
+        "hasEndPointInXSDDate",
+        "hasEndPointInXSDDateTimeStamp",
+    ];
+    const EARNED: [&str; 12] = [
+        "hasBeginPoint",
+        "hasBeginPointInXSDDate",
+        "hasBeginPointInXSDDateTimeStamp",
+        "hasEndPoint",
+        "hasEndPointInXSDDate",
+        "hasEndPointInXSDDateTimeStamp",
+        "broughtAbout",
+        "contributedToTrigger",
+        "manifestedIn",
+        "participatedIn",
+        "wasCreatedIn",
+        "wasTerminatedIn",
+    ];
+    for name in EARNED {
+        let outcome = report
+            .outcomes
+            .iter()
+            .find(|outcome| outcome.term.iri == gufo_iri(name))
+            .unwrap_or_else(|| panic!("the denominator holds gufo:{name}"));
+        assert_eq!(
+            outcome.judgment(),
+            Judgment::EarnedCounterpart,
+            "gufo:{name} is an earned counterpart"
+        );
+        let cell = outcome
+            .cells
+            .iter()
+            .find(|cell| cell.correspondence.source == logic_iri(name))
+            .unwrap_or_else(|| panic!("gufo:{name} has a cell from logic:{name}"));
+        assert!(
+            cell.shortfalls.is_empty(),
+            "logic:{name} falls short for gufo:{name}: {:?}",
+            cell.shortfalls
+        );
+        let expected = if FUNCTIONAL.contains(&name) {
+            BTreeSet::from([Functional])
+        } else {
+            BTreeSet::new()
+        };
+        assert_eq!(
+            outcome.term.characteristics, expected,
+            "the characteristics gUFO states for gufo:{name} drifted"
+        );
+    }
+}
+
+/// The gaps are exactly the declared families, and the universal claim holds exactly when every
+/// family is a decided exception.
 fn gaps_are_exactly_the_declared_families(report: &Report) {
     let mut declared: BTreeMap<String, &str> = BTreeMap::new();
     for (family, members) in UNCOVERED_FAMILIES {
@@ -605,8 +642,8 @@ fn gaps_are_exactly_the_declared_families(report: &Report) {
         .cloned()
         .collect();
     assert!(
-        !report.every_term_is_covered_or_decided(),
-        "the universal claim must not hold while {undecided:?} remain uncovered"
+        report.every_term_is_covered_or_decided(),
+        "the universal claim holds only when no term outside the decided exceptions is uncovered: {undecided:?}"
     );
 }
 
@@ -786,6 +823,7 @@ fn authored_gufo_superset_contracts() {
     parthood_constitution_and_mediation_judgments_are_earned(&report);
     type_categorization_and_derivation_judgments_are_earned(&report);
     quality_value_link_judgments_are_earned(&report);
+    temporal_boundary_and_event_judgments_are_earned(&report);
     situation_standing_judgments_are_earned(&report);
     gaps_are_exactly_the_declared_families(&report);
     criticism_example_parses();

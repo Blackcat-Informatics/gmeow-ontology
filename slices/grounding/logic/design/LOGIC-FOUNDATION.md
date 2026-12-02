@@ -844,7 +844,8 @@ realizes it* is deliberate rather than implied.
   the situation classes they connect are replaced by `logic:Fluent`, and the six properties gUFO states
   as functional carry `logic:functionalProperty`. Type categorization (`logic:categorizes`, with `logic:partitions` beneath it)
   and the derivation of comparative and material relationship types (`logic:isDerivedFrom`) are earned counterparts as well, as are the four quality-value links
-  (`logic:hasQualityValue`, `logic:hasReifiedQualityValue`, `logic:hasAssociatedQualityValueType` and `logic:hasValueComponent`).
+  (`logic:hasQualityValue`, `logic:hasReifiedQualityValue`, `logic:hasAssociatedQualityValueType` and `logic:hasValueComponent`), the temporal boundaries and the event and participation
+  relations. Every gUFO term except the two decided exceptions is covered.
 
 **Realized in the engine and the rest of the set:**
 
