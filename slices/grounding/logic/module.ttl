@@ -3542,6 +3542,141 @@ logic:qualityRole
     skos:definition "Relates a logic:Quality to the anti-rigid logic:Role its generic quality plays in a bearer-context — height being length playing a role in a human-body context, systolic pressure being pressure playing a role in the arterial-blood-pressure context. The frame-relative leg of the generic-quality/quality-role ladder (Principle 11 stated in role terms), paired with logic:genericQuality: the role contextualizes the frame-independent generic quality, and reuses the existing anti-rigid logic:Role machinery rather than minting a parallel one. A quality bearing a logic:qualityRole with no logic:genericQuality is the logic:QualityRoleWithoutGeneric violation. Domain logic:Quality, range logic:Role (stated in prose, matching the module's convention)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
+logic:standsIn
+    a logic:ObjectProperty ;
+    logic:range logic:Situation ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "stands in"@x-gmeow-english ;
+    skos:definition "Relates an individual to a logic:Situation in which it stands: the situation records a state of affairs the individual takes part in at a time. The counterpart of gufo:standsIn and the root of the qualified standing relations, each of which narrows the situation to a logic:Fluent that carries one kind of temporary state of affairs. It states no domain, so any individual may stand in a situation; a logic:Fluent reached through a qualified standing relation is thereby also a logic:Situation."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:standsInQualifiedAttribution
+    a logic:ObjectProperty ;
+    logic:domain logic:Endurant ;
+    logic:range logic:Fluent ;
+    logic:subPropertyOf logic:standsIn ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "stands in qualified attribution"@x-gmeow-english ;
+    skos:definition "Relates a logic:Endurant to the logic:Fluent that records its attributed quality value and in which it stands: a sub-property of logic:standsIn that narrows the situation to one kind of temporary state of affairs, so that a quality value may differ from situation to situation. The counterpart of gufo:standsInQualifiedAttribution; the temporary-situation class gUFO uses (gufo:QualityValueAttributionSituation) is replaced by logic:Fluent, which is read together with logic:concernsQualityType and logic:concernsReifiedQualityValue or logic:concernsQualityValue."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:standsInQualifiedConstitution
+    a logic:ObjectProperty ;
+    logic:domain logic:Endurant ;
+    logic:range logic:Fluent ;
+    logic:subPropertyOf logic:standsIn ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "stands in qualified constitution"@x-gmeow-english ;
+    skos:definition "Relates a logic:Endurant to the logic:Fluent that records its temporary constitution and in which it stands: a sub-property of logic:standsIn that narrows the situation to one kind of temporary state of affairs, so that what an endurant constitutes may differ from situation to situation. The counterpart of gufo:standsInQualifiedConstitution; the temporary-situation class gUFO uses (gufo:TemporaryConstitutionSituation) is replaced by logic:Fluent, which is read together with logic:concernsConstitutedEndurant."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:standsInQualifiedInstantiation
+    a logic:ObjectProperty ;
+    logic:domain logic:Endurant ;
+    logic:range logic:Fluent ;
+    logic:subPropertyOf logic:standsIn ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "stands in qualified instantiation"@x-gmeow-english ;
+    skos:definition "Relates a logic:Endurant to the logic:Fluent that records its temporary instantiation of a non-rigid type and in which it stands: a sub-property of logic:standsIn that narrows the situation to one kind of temporary state of affairs, so that the non-rigid type an endurant instantiates may differ from situation to situation. The counterpart of gufo:standsInQualifiedInstantiation; the temporary-situation class gUFO uses (gufo:TemporaryInstantiationSituation) is replaced by logic:Fluent, which is read together with logic:concernsNonRigidType."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:standsInQualifiedParthood
+    a logic:ObjectProperty ;
+    logic:domain logic:Endurant ;
+    logic:range logic:Fluent ;
+    logic:subPropertyOf logic:standsIn ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "stands in qualified parthood"@x-gmeow-english ;
+    skos:definition "Relates a logic:Endurant to the logic:Fluent that records its temporary parthood and in which it stands: a sub-property of logic:standsIn that narrows the situation to one kind of temporary state of affairs, so that the whole of which an endurant is a part may differ from situation to situation. The counterpart of gufo:standsInQualifiedParthood; the temporary-situation class gUFO uses (gufo:TemporaryParthoodSituation) is replaced by logic:Fluent, which is read together with logic:concernsTemporaryWhole."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:standsInQualifiedRelationship
+    a logic:ObjectProperty ;
+    logic:domain logic:Endurant ;
+    logic:range logic:Fluent ;
+    logic:subPropertyOf logic:standsIn ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "stands in qualified relationship"@x-gmeow-english ;
+    skos:definition "Relates a logic:Endurant to the logic:Fluent that records its temporary relationship and in which it stands: a sub-property of logic:standsIn that narrows the situation to one kind of temporary state of affairs, so that the related endurant and the type of relationship may differ from situation to situation. The counterpart of gufo:standsInQualifiedRelationship; the temporary-situation class gUFO uses (gufo:TemporaryRelationshipSituation) is replaced by logic:Fluent, which is read together with logic:concernsRelatedEndurant and logic:concernsRelationshipType."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:concernsConstitutedEndurant
+    a logic:ObjectProperty ;
+    logic:domain logic:Fluent ;
+    logic:range logic:Endurant ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "concerns constituted endurant"@x-gmeow-english ;
+    skos:definition "Relates a logic:Fluent that records a temporary state of affairs to the constituted logic:Endurant. The counterpart of gufo:concernsConstitutedEndurant; the temporary-situation class gUFO uses as its domain (gufo:TemporaryConstitutionSituation) is replaced by logic:Fluent."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:concernsNonRigidType
+    a logic:ObjectProperty ,
+        logic:functionalProperty ;
+    logic:domain logic:Fluent ;
+    logic:range logic:NonRigidType ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "concerns non-rigid type"@x-gmeow-english ;
+    skos:definition "Relates a logic:Fluent that records a temporary state of affairs to the logic:NonRigidType that the endurant standing in the fluent instantiates. The counterpart of gufo:concernsNonRigidType; the temporary-situation class gUFO uses as its domain (gufo:TemporaryInstantiationSituation) is replaced by logic:Fluent. It is functional: a fluent of this kind names at most one such value."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:concernsQualityType
+    a logic:ObjectProperty ,
+        logic:functionalProperty ;
+    logic:domain logic:Fluent ;
+    logic:range logic:EndurantType ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "concerns quality type"@x-gmeow-english ;
+    skos:definition "Relates a logic:Fluent that records a temporary state of affairs to the quality type (a logic:EndurantType whose instances are qualities) whose value is attributed. The counterpart of gufo:concernsQualityType; the temporary-situation class gUFO uses as its domain (gufo:QualityValueAttributionSituation) is replaced by logic:Fluent. It is functional: a fluent of this kind names at most one such value."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:concernsQualityValue
+    a logic:DatatypeProperty ;
+    logic:domain logic:Fluent ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "concerns quality value"@x-gmeow-english ;
+    skos:definition "Relates a logic:Fluent that records a temporary state of affairs to a literal quality value attributed to the individual standing in the fluent. The counterpart of gufo:concernsQualityValue; the temporary-situation class gUFO uses as its domain (gufo:QualityValueAttributionSituation) is replaced by logic:Fluent. Use logic:concernsReifiedQualityValue instead when quality values are reified."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:concernsReifiedQualityValue
+    a logic:ObjectProperty ,
+        logic:functionalProperty ;
+    logic:domain logic:Fluent ;
+    logic:range logic:QualityValue ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "concerns reified quality value"@x-gmeow-english ;
+    skos:definition "Relates a logic:Fluent that records a temporary state of affairs to the logic:QualityValue, the reified quality value, associated with the endurant standing in the fluent. The counterpart of gufo:concernsReifiedQualityValue; the temporary-situation class gUFO uses as its domain (gufo:QualityValueAttributionSituation) is replaced by logic:Fluent. It is functional: a fluent of this kind names at most one such value."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:concernsRelatedEndurant
+    a logic:ObjectProperty ,
+        logic:functionalProperty ;
+    logic:domain logic:Fluent ;
+    logic:range logic:Endurant ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "concerns related endurant"@x-gmeow-english ;
+    skos:definition "Relates a logic:Fluent that records a temporary state of affairs to the related logic:Endurant. The counterpart of gufo:concernsRelatedEndurant; the temporary-situation class gUFO uses as its domain (gufo:TemporaryRelationshipSituation) is replaced by logic:Fluent. It is functional: a fluent of this kind names at most one such value."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:concernsRelationshipType
+    a logic:ObjectProperty ,
+        logic:functionalProperty ;
+    logic:domain logic:Fluent ;
+    logic:range logic:RelationshipType ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "concerns relationship type"@x-gmeow-english ;
+    skos:definition "Relates a logic:Fluent that records a temporary state of affairs to the logic:RelationshipType that applies in the fluent. The counterpart of gufo:concernsRelationshipType; the temporary-situation class gUFO uses as its domain (gufo:TemporaryRelationshipSituation) is replaced by logic:Fluent. It is functional: a fluent of this kind names at most one such value."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:concernsTemporaryWhole
+    a logic:ObjectProperty ,
+        logic:functionalProperty ;
+    logic:domain logic:Fluent ;
+    logic:range logic:Endurant ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "concerns temporary whole"@x-gmeow-english ;
+    skos:definition "Relates a logic:Fluent that records a temporary state of affairs to the whole, a logic:Endurant, of which the endurant standing in the fluent is a part. The counterpart of gufo:concernsTemporaryWhole; the temporary-situation class gUFO uses as its domain (gufo:TemporaryParthoodSituation) is replaced by logic:Fluent. It is functional: a fluent of this kind names at most one such value."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
 logic:reductionBasis
     a logic:ObjectProperty ;
     rdfs:domain logic:ReductionTheory ;

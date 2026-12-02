@@ -708,6 +708,188 @@ logic:properPartOf skos:closeMatch gufo:isProperPartOf {|
     logic:preservationKind logic:ValidationOnly
 |} .
 
+logic:standsIn skos:closeMatch gufo:standsIn {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Both relate an individual to the situation it stands in; gUFO leaves the domain open, as does the native property, and the range is the native logic:Situation. The close-match surface keeps the generated gUFO view validation-only: the view cannot restore the specific temporary-situation class, which logic:Fluent replaces." ;
+    logic:sourceEndpoint logic:standsIn ;
+    logic:targetEndpoint gufo:standsIn ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:standsInQualifiedAttribution skos:closeMatch gufo:standsInQualifiedAttribution {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Both relate an endurant to the situation in which it stands temporarily; the native range is the logic:Fluent that replaces gufo:QualityValueAttributionSituation, and the gUFO domain gufo:Endurant is the native logic:Endurant. The close-match surface keeps the generated gUFO view validation-only: the view cannot restore the specific temporary-situation class, which logic:Fluent replaces." ;
+    logic:sourceEndpoint logic:standsInQualifiedAttribution ;
+    logic:targetEndpoint gufo:standsInQualifiedAttribution ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:standsInQualifiedConstitution skos:closeMatch gufo:standsInQualifiedConstitution {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Both relate an endurant to the situation in which it stands temporarily; the native range is the logic:Fluent that replaces gufo:TemporaryConstitutionSituation, and the gUFO domain gufo:Endurant is the native logic:Endurant. The close-match surface keeps the generated gUFO view validation-only: the view cannot restore the specific temporary-situation class, which logic:Fluent replaces." ;
+    logic:sourceEndpoint logic:standsInQualifiedConstitution ;
+    logic:targetEndpoint gufo:standsInQualifiedConstitution ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:standsInQualifiedInstantiation skos:closeMatch gufo:standsInQualifiedInstantiation {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Both relate an endurant to the situation in which it stands temporarily; the native range is the logic:Fluent that replaces gufo:TemporaryInstantiationSituation, and the gUFO domain gufo:Endurant is the native logic:Endurant. The close-match surface keeps the generated gUFO view validation-only: the view cannot restore the specific temporary-situation class, which logic:Fluent replaces." ;
+    logic:sourceEndpoint logic:standsInQualifiedInstantiation ;
+    logic:targetEndpoint gufo:standsInQualifiedInstantiation ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:standsInQualifiedParthood skos:closeMatch gufo:standsInQualifiedParthood {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Both relate an endurant to the situation in which it stands temporarily; the native range is the logic:Fluent that replaces gufo:TemporaryParthoodSituation, and the gUFO domain gufo:Endurant is the native logic:Endurant. The close-match surface keeps the generated gUFO view validation-only: the view cannot restore the specific temporary-situation class, which logic:Fluent replaces." ;
+    logic:sourceEndpoint logic:standsInQualifiedParthood ;
+    logic:targetEndpoint gufo:standsInQualifiedParthood ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:standsInQualifiedRelationship skos:closeMatch gufo:standsInQualifiedRelationship {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Both relate an endurant to the situation in which it stands temporarily; the native range is the logic:Fluent that replaces gufo:TemporaryRelationshipSituation, and the gUFO domain gufo:Endurant is the native logic:Endurant. The close-match surface keeps the generated gUFO view validation-only: the view cannot restore the specific temporary-situation class, which logic:Fluent replaces." ;
+    logic:sourceEndpoint logic:standsInQualifiedRelationship ;
+    logic:targetEndpoint gufo:standsInQualifiedRelationship ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:concernsConstitutedEndurant skos:closeMatch gufo:concernsConstitutedEndurant {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Both name the constituted logic:Endurant of a temporary state of affairs; the native domain is the logic:Fluent that replaces gufo:TemporaryConstitutionSituation. The close-match surface keeps the generated gUFO view validation-only: the view cannot restore the specific temporary-situation class, which logic:Fluent replaces." ;
+    logic:sourceEndpoint logic:concernsConstitutedEndurant ;
+    logic:targetEndpoint gufo:concernsConstitutedEndurant ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:concernsNonRigidType skos:closeMatch gufo:concernsNonRigidType {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Both name the logic:NonRigidType that the endurant standing in the fluent instantiates of a temporary state of affairs; the native domain is the logic:Fluent that replaces gufo:TemporaryInstantiationSituation, and both are functional. The close-match surface keeps the generated gUFO view validation-only: the view cannot restore the specific temporary-situation class, which logic:Fluent replaces." ;
+    logic:sourceEndpoint logic:concernsNonRigidType ;
+    logic:targetEndpoint gufo:concernsNonRigidType ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:concernsQualityType skos:closeMatch gufo:concernsQualityType {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Both name the quality type (a logic:EndurantType whose instances are qualities) whose value is attributed of a temporary state of affairs; the native domain is the logic:Fluent that replaces gufo:QualityValueAttributionSituation, and both are functional. The close-match surface keeps the generated gUFO view validation-only: the view cannot restore the specific temporary-situation class, which logic:Fluent replaces." ;
+    logic:sourceEndpoint logic:concernsQualityType ;
+    logic:targetEndpoint gufo:concernsQualityType ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:concernsQualityValue skos:closeMatch gufo:concernsQualityValue {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Both name a literal quality value attributed to the individual standing in the fluent of a temporary state of affairs; the native domain is the logic:Fluent that replaces gufo:QualityValueAttributionSituation. The close-match surface keeps the generated gUFO view validation-only: the view cannot restore the specific temporary-situation class, which logic:Fluent replaces." ;
+    logic:sourceEndpoint logic:concernsQualityValue ;
+    logic:targetEndpoint gufo:concernsQualityValue ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:concernsReifiedQualityValue skos:closeMatch gufo:concernsReifiedQualityValue {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Both name the logic:QualityValue, the reified quality value, associated with the endurant standing in the fluent of a temporary state of affairs; the native domain is the logic:Fluent that replaces gufo:QualityValueAttributionSituation, and both are functional. The close-match surface keeps the generated gUFO view validation-only: the view cannot restore the specific temporary-situation class, which logic:Fluent replaces." ;
+    logic:sourceEndpoint logic:concernsReifiedQualityValue ;
+    logic:targetEndpoint gufo:concernsReifiedQualityValue ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:concernsRelatedEndurant skos:closeMatch gufo:concernsRelatedEndurant {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Both name the related logic:Endurant of a temporary state of affairs; the native domain is the logic:Fluent that replaces gufo:TemporaryRelationshipSituation, and both are functional. The close-match surface keeps the generated gUFO view validation-only: the view cannot restore the specific temporary-situation class, which logic:Fluent replaces." ;
+    logic:sourceEndpoint logic:concernsRelatedEndurant ;
+    logic:targetEndpoint gufo:concernsRelatedEndurant ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:concernsRelationshipType skos:closeMatch gufo:concernsRelationshipType {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Both name the logic:RelationshipType that applies in the fluent of a temporary state of affairs; the native domain is the logic:Fluent that replaces gufo:TemporaryRelationshipSituation, and both are functional. The close-match surface keeps the generated gUFO view validation-only: the view cannot restore the specific temporary-situation class, which logic:Fluent replaces." ;
+    logic:sourceEndpoint logic:concernsRelationshipType ;
+    logic:targetEndpoint gufo:concernsRelationshipType ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:concernsTemporaryWhole skos:closeMatch gufo:concernsTemporaryWhole {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Both name the whole, a logic:Endurant, of which the endurant standing in the fluent is a part of a temporary state of affairs; the native domain is the logic:Fluent that replaces gufo:TemporaryParthoodSituation, and both are functional. The close-match surface keeps the generated gUFO view validation-only: the view cannot restore the specific temporary-situation class, which logic:Fluent replaces." ;
+    logic:sourceEndpoint logic:concernsTemporaryWhole ;
+    logic:targetEndpoint gufo:concernsTemporaryWhole ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
 logic:mediates skos:closeMatch gufo:mediates {|
     a logic:GroundingCorrespondence ;
     gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
