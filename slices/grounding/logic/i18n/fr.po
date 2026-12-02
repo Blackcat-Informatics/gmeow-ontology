@@ -726,6 +726,10 @@ msgctxt "https://blackcatinformatics.ca/logic/BudgetExhausted|http://www.w3.org/
 msgid "Budget Exhausted"
 msgstr "Budget épuisé"
 
+msgctxt "https://blackcatinformatics.ca/logic/broughtAbout|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "brought about"
+msgstr "a provoqué"
+
 msgctxt "https://blackcatinformatics.ca/logic/builtinArithmetic|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "arithmetic builtin"
 msgstr "primitive arithmétique"
@@ -1433,6 +1437,10 @@ msgstr "but contradictoire"
 msgctxt "https://blackcatinformatics.ca/logic/contraryGoal|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "contrary goal"
 msgstr "but contraire"
+
+msgctxt "https://blackcatinformatics.ca/logic/contributedToTrigger|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "contributed to trigger"
+msgstr "a contribué au déclenchement de"
 
 msgctxt "https://blackcatinformatics.ca/logic/contributesTo|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "contributes to"
@@ -2202,6 +2210,30 @@ msgctxt "https://blackcatinformatics.ca/logic/hasAssociatedQualityValueType|http
 msgid "has associated quality value type"
 msgstr "a pour type de valeur de qualité associé"
 
+msgctxt "https://blackcatinformatics.ca/logic/hasBeginPoint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has begin point"
+msgstr "a pour point de début"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasBeginPointInXSDDate|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has begin point in XSD date"
+msgstr "a pour point de début en date XSD"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasBeginPointInXSDDateTimeStamp|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has begin point in XSD date-time stamp"
+msgstr "a pour point de début en horodatage XSD"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasEndPoint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has end point"
+msgstr "a pour point de fin"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasEndPointInXSDDate|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has end point in XSD date"
+msgstr "a pour point de fin en date XSD"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasEndPointInXSDDateTimeStamp|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has end point in XSD date-time stamp"
+msgstr "a pour point de fin en horodatage XSD"
+
 msgctxt "https://blackcatinformatics.ca/logic/hasQualityValue|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "has quality value"
 msgstr "a pour valeur de qualité"
@@ -2217,6 +2249,14 @@ msgstr "a pour composante de valeur"
 msgctxt "https://blackcatinformatics.ca/logic/isDerivedFrom|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "is derived from"
 msgstr "est dérivé de"
+
+msgctxt "https://blackcatinformatics.ca/logic/manifestedIn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "manifested in"
+msgstr "s’est manifesté dans"
+
+msgctxt "https://blackcatinformatics.ca/logic/participatedIn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "participated in"
+msgstr "a participé à"
 
 msgctxt "https://blackcatinformatics.ca/logic/partitions|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "partitions"
@@ -2269,6 +2309,14 @@ msgstr "Effondrement d'identité inverse-fonctionnelle"
 msgctxt "https://blackcatinformatics.ca/logic/has-self-membership|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "hasSelf Membership"
 msgstr "Appartenance hasSelf"
+
+msgctxt "https://blackcatinformatics.ca/logic/wasCreatedIn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "was created in"
+msgstr "a été créé dans"
+
+msgctxt "https://blackcatinformatics.ca/logic/wasTerminatedIn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "was terminated in"
+msgstr "a pris fin dans"
 
 msgctxt "https://blackcatinformatics.ca/logic/xsd-pattern-facet|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "xsd:pattern Facet Boundary"
@@ -5546,6 +5594,10 @@ msgctxt "https://blackcatinformatics.ca/logic/BudgetExhausted|http://www.w3.org/
 msgid "The logic:EvaluationStatus value for a run that hit a declared resource budget or bound before finishing. Wire value `budget-exhausted`. The specific budget that tripped (answers/inference/depth) is carried alongside as consumed-budget detail so the historical answer-status strings remain a lossless projection."
 msgstr "La valeur logic:EvaluationStatus d'une exécution ayant atteint un budget ou une borne de ressource explicités avant de terminer. Valeur de transport `budget-exhausted`. Le budget précis qui a été déclenché (réponses/inférence/profondeur) est porté à côté comme détail de budget consommé, afin que les chaînes historiques de statut de réponse demeurent une projection sans perte."
 
+msgctxt "https://blackcatinformatics.ca/logic/broughtAbout|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Event to a logic:Situation it brings about: the situation that holds as a consequence of the event occurring. The counterpart of gufo:broughtAbout; the situation-to-event direction is logic:contributedToTrigger."
+msgstr "Relie un logic:Event à un logic:Situation qu’il provoque : la situation qui tient par suite de la survenue de l’événement. Le pendant de gufo:broughtAbout ; le sens de la situation vers l’événement est logic:contributedToTrigger."
+
 msgctxt "https://blackcatinformatics.ca/logic/builtinArithmetic|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The native basic-math builtin: derives a value by the arithmetic operations (add, subtract, multiply, divide, compare) over numeric arguments. A derivational builtin (Principle 12, in-logic): the lightweight math a foundation needs, NOT heavy numerical domain computation (n-dimensional vector operations, SLAM, trajectory updates), which stays external by reference. Gated to logic:ProceduralPrologProfile; the closed operator set is evaluated by the native physical reasoning core as binding-pattern-keyed filters and generators. Residual modes (an unbound operand, division by zero, integer overflow) are typed hard failures, never wrong answers or silent approximations."
 msgstr "La primitive native de mathématiques de base : dérive une valeur par les opérations arithmétiques (addition, soustraction, multiplication, division, comparaison) sur des arguments numériques. Une primitive dérivationnelle (Principe 12, intra-logique) : les mathématiques légères dont une fondation a besoin, PAS un calcul de domaine numérique lourd (opérations vectorielles à n dimensions, SLAM, mises à jour de trajectoire), qui reste externe par référence. Restreinte à logic:ProceduralPrologProfile ; l'ensemble d'opérateurs fermé est évalué par le cœur natif de raisonnement physique comme des filtres et générateurs indexés par motif de liaison. Les modes résiduels (un opérande non lié, une division par zéro, un dépassement d'entier) sont des échecs durs typés, jamais des réponses erronées ni des approximations silencieuses."
@@ -6269,6 +6321,10 @@ msgstr "Relie deux gmeow:Goal en conflit contradictoire : satisfaire l'un entra�
 msgctxt "https://blackcatinformatics.ca/logic/contraryGoal|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Relates two gmeow:Goals in contrary conflict: the two cannot both be satisfied, though both may fail. Domain gmeow:Goal, range gmeow:Goal (stated in prose). One of seven conflict relations between independently-meaningful goals, weaker than gmeow:counterGoal (constitutive opposition) and than logic:contradictoryGoal (which also forces one to be violated when the other is satisfied)."
 msgstr "Relie deux gmeow:Goal en conflit contraire : les deux ne peuvent être satisfaits à la fois, bien que les deux puissent échouer. Domaine gmeow:Goal, image gmeow:Goal (énoncé en prose). L'une des sept relations de conflit entre buts indépendamment signifiants, plus faible que gmeow:counterGoal (opposition constitutive) et que logic:contradictoryGoal (qui force aussi l'un à être violé lorsque l'autre est satisfait)."
+
+msgctxt "https://blackcatinformatics.ca/logic/contributedToTrigger|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Situation to a logic:Event it helped trigger: the situation is among the circumstances that gave rise to the event. The counterpart of gufo:contributedToTrigger; the event-to-situation direction is logic:broughtAbout."
+msgstr "Relie un logic:Situation à un logic:Event qu’elle a contribué à déclencher : la situation fait partie des circonstances qui ont donné lieu à l’événement. Le pendant de gufo:contributedToTrigger ; le sens de l’événement vers la situation est logic:broughtAbout."
 
 msgctxt "https://blackcatinformatics.ca/logic/contributesTo|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Relates a sub-gmeow:Goal whose satisfaction advances a gmeow:Goal without settling it. Domain gmeow:Goal, range gmeow:Goal (stated in prose). One of the four decomposition relations carrying satisfaction dependency; weaker than logic:necessaryFor (required) and logic:sufficientFor (settles on its own), and distinct from gmeow:properPartOf, which carries only structural part-hood."
@@ -7110,6 +7166,30 @@ msgctxt "https://blackcatinformatics.ca/logic/hasAssociatedQualityValueType|http
 msgid "Relates a logic:EndurantType, typically a quality type, to the logic:AbstractIndividualType of the quality values associated with it: a Color quality type to a ColorValueInRGB value type. The counterpart of gufo:hasAssociatedQualityValueType."
 msgstr "Relie un logic:EndurantType, typiquement un type de qualité, au logic:AbstractIndividualType des valeurs de qualité qui lui sont associées : un type de qualité Color à un type de valeur ColorValueInRGB. Le pendant de gufo:hasAssociatedQualityValueType."
 
+msgctxt "https://blackcatinformatics.ca/logic/hasBeginPoint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:ConcreteIndividual to the instant at which it begins: the time point at which an endurant comes into existence or an event starts, as a reified instant. The counterpart of gufo:hasBeginPoint. The native range is logic:AbstractIndividual, which an instant class specializes; the gUFO range is the OWL-Time instant, a narrowing the native signature does not assert."
+msgstr "Relie un logic:ConcreteIndividual à l’instant où il commence : le point du temps où un endurant vient à l’existence ou où un événement débute, comme instant réifié. Le pendant de gufo:hasBeginPoint. Le codomaine natif est logic:AbstractIndividual, que spécialise une classe d’instants ; le codomaine de gUFO est l’instant d’OWL-Time, un rétrécissement que la signature native n’affirme pas."
+
+msgctxt "https://blackcatinformatics.ca/logic/hasBeginPointInXSDDate|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:ConcreteIndividual to the date on which it begins, as an xsd:date literal: the literal form of logic:hasBeginPoint, used when the begin point is not reified. Functional: an individual has at most one begin date. The counterpart of gufo:hasBeginPointInXSDDate."
+msgstr "Relie un logic:ConcreteIndividual à la date à laquelle il commence, comme littéral xsd:date : la forme littérale de logic:hasBeginPoint, employée lorsque le point de début n’est pas réifié. Fonctionnelle : un individu a au plus une date de début. Le pendant de gufo:hasBeginPointInXSDDate."
+
+msgctxt "https://blackcatinformatics.ca/logic/hasBeginPointInXSDDateTimeStamp|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:ConcreteIndividual to the date and time at which it begins, as an xsd:dateTimeStamp literal: the literal form of logic:hasBeginPoint with a time zone, used when the begin point is not reified. Functional: an individual has at most one begin timestamp. The counterpart of gufo:hasBeginPointInXSDDateTimeStamp."
+msgstr "Relie un logic:ConcreteIndividual à la date et à l’heure auxquelles il commence, comme littéral xsd:dateTimeStamp : la forme littérale de logic:hasBeginPoint avec fuseau horaire, employée lorsque le point de début n’est pas réifié. Fonctionnelle : un individu a au plus un horodatage de début. Le pendant de gufo:hasBeginPointInXSDDateTimeStamp."
+
+msgctxt "https://blackcatinformatics.ca/logic/hasEndPoint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:ConcreteIndividual to the instant at which it ends: the time point at which an endurant ceases to exist or an event stops, as a reified instant. The counterpart of gufo:hasEndPoint. The native range is logic:AbstractIndividual, which an instant class specializes; the gUFO range is the OWL-Time instant, a narrowing the native signature does not assert."
+msgstr "Relie un logic:ConcreteIndividual à l’instant où il se termine : le point du temps où un endurant cesse d’exister ou où un événement s’arrête, comme instant réifié. Le pendant de gufo:hasEndPoint. Le codomaine natif est logic:AbstractIndividual, que spécialise une classe d’instants ; le codomaine de gUFO est l’instant d’OWL-Time, un rétrécissement que la signature native n’affirme pas."
+
+msgctxt "https://blackcatinformatics.ca/logic/hasEndPointInXSDDate|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:ConcreteIndividual to the date on which it ends, as an xsd:date literal: the literal form of logic:hasEndPoint, used when the end point is not reified. Functional: an individual has at most one end date. The counterpart of gufo:hasEndPointInXSDDate."
+msgstr "Relie un logic:ConcreteIndividual à la date à laquelle il se termine, comme littéral xsd:date : la forme littérale de logic:hasEndPoint, employée lorsque le point de fin n’est pas réifié. Fonctionnelle : un individu a au plus une date de fin. Le pendant de gufo:hasEndPointInXSDDate."
+
+msgctxt "https://blackcatinformatics.ca/logic/hasEndPointInXSDDateTimeStamp|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:ConcreteIndividual to the date and time at which it ends, as an xsd:dateTimeStamp literal: the literal form of logic:hasEndPoint with a time zone, used when the end point is not reified. Functional: an individual has at most one end timestamp. The counterpart of gufo:hasEndPointInXSDDateTimeStamp."
+msgstr "Relie un logic:ConcreteIndividual à la date et à l’heure auxquelles il se termine, comme littéral xsd:dateTimeStamp : la forme littérale de logic:hasEndPoint avec fuseau horaire, employée lorsque le point de fin n’est pas réifié. Fonctionnelle : un individu a au plus un horodatage de fin. Le pendant de gufo:hasEndPointInXSDDateTimeStamp."
+
 msgctxt "https://blackcatinformatics.ca/logic/hasQualityValue|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Relates a logic:ConcreteIndividual to a literal that determines a value of its quality: the datatype-valued form of quality value association, used when the value is not reified. The counterpart of gufo:hasQualityValue; the reified form is logic:hasReifiedQualityValue."
 msgstr "Relie un logic:ConcreteIndividual à un littéral qui détermine une valeur de l’une de ses qualités : la forme à valeur de type de données de l’association de valeur de qualité, employée lorsque la valeur n’est pas réifiée. Le pendant de gufo:hasQualityValue ; la forme réifiée est logic:hasReifiedQualityValue."
@@ -7125,6 +7205,14 @@ msgstr "Relie un logic:QualityValue défini dans une structure de qualité multi
 msgctxt "https://blackcatinformatics.ca/logic/isDerivedFrom|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Relates a comparative or material relationship type to the logic:EndurantType from which its relation can be derived: marriedWith from Marriage, or heavierThan from Weight. The derivation source of a material relationship type is an extrinsic aspect and that of a comparative relationship type is an intrinsic aspect, a refinement the native property does not assert. The counterpart of gufo:isDerivedFrom."
 msgstr "Relie un type de relation comparative ou matérielle au logic:EndurantType dont sa relation peut être dérivée : marriedWith à partir de Marriage, ou heavierThan à partir de Weight. La source de dérivation d’un type de relation matérielle est un aspect extrinsèque et celle d’un type de relation comparative est un aspect intrinsèque, un raffinement que la propriété native n’affirme pas. Le pendant de gufo:isDerivedFrom."
+
+msgctxt "https://blackcatinformatics.ca/logic/manifestedIn|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Aspect to the logic:Event in which it manifests: a disposition manifests in the event that realizes it. The counterpart of gufo:manifestedIn."
+msgstr "Relie un logic:Aspect au logic:Event dans lequel il se manifeste : une disposition se manifeste dans l’événement qui la réalise. Le pendant de gufo:manifestedIn."
+
+msgctxt "https://blackcatinformatics.ca/logic/participatedIn|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Object to a logic:Event it takes part in. The counterpart of gufo:participatedIn; the reified involvement is a logic:Participation."
+msgstr "Relie un logic:Object à un logic:Event auquel il prend part. Le pendant de gufo:participatedIn ; l’implication réifiée est un logic:Participation."
 
 msgctxt "https://blackcatinformatics.ca/logic/partitions|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Relates a higher-order logic:Type to a logic:Type whose instances it partitions: the specific form of logic:categorizes in which each instance of the partitioned type is classified by exactly one instance of the partitioning type. The counterpart of gufo:partitions. The classification itself is logic:instanceOf; the property asserts the subsumption under logic:categorizes and the signature, and the exactly-one reading is the intended use that logic:instanceOf statements make true or false, as it is in gUFO, which asserts no cardinality axiom for it."
@@ -7177,6 +7265,14 @@ msgstr "La famille certifiée-complète d'effondrement d'identité (inverse-)fon
 msgctxt "https://blackcatinformatics.ca/logic/has-self-membership|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The certified-complete OWL hasSelf membership-refutation family: a self-restriction in a disjointness position clashed by a self-edge, decided under the counting pigeonhole pattern."
 msgstr "La famille certifiée-complète de réfutation d'appartenance OWL hasSelf : une restriction réflexive en position de disjonction mise en conflit par une auto-arête, décidée sous le motif du tiroir de comptage."
+
+msgctxt "https://blackcatinformatics.ca/logic/wasCreatedIn|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Endurant to the logic:Event in which it came into existence. The counterpart of gufo:wasCreatedIn."
+msgstr "Relie un logic:Endurant au logic:Event dans lequel il est venu à l’existence. Le pendant de gufo:wasCreatedIn."
+
+msgctxt "https://blackcatinformatics.ca/logic/wasTerminatedIn|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Endurant to the logic:Event in which it ceased to exist. The counterpart of gufo:wasTerminatedIn."
+msgstr "Relie un logic:Endurant au logic:Event dans lequel il a cessé d’exister. Le pendant de gufo:wasTerminatedIn."
 
 msgctxt "https://blackcatinformatics.ca/logic/xsd-pattern-facet|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The retained-withhold record for xsd:pattern facets: a datatype value-space emptiness the kernel does not decide because it needs the XML-Schema regular-expression dialect rather than a host regex engine."

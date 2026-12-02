@@ -144,8 +144,8 @@ gUFO downprojection is unsupported.
 | gUFO kind | Terms | Earned counterpart | Native replacement | Validation-only match | Uncovered |
 |---|---:|---:|---:|---:|---:|
 | Class | 49 | 42 | 7 | 0 | 0 |
-| Object property | 40 | 30 | 0 | 2 | 8 |
-| Data property | 7 | 3 | 0 | 0 | 4 |
+| Object property | 40 | 38 | 0 | 2 | 0 |
+| Data property | 7 | 7 | 0 | 0 | 0 |
 | Annotation property, individual, datatype | 0 | 0 | 0 | 0 | 0 |
 
 The three dependence judgments are measured with their own evidence.
@@ -220,21 +220,23 @@ The quality-value links are earned counterparts of native properties of the same
 `logic:hasValueComponent` relates a `logic:QualityValue` to a component literal. gUFO states no characteristic for any of them,
 and no existing `logic:` value predicate stands in for these links: `logic:hasValue` is a restriction value, not a quality value.
 
-The universal claim, that every gUFO term has a native counterpart or a stated
-replacement, does not hold. Its exceptions are the two decided terms `gufo:inheresIn` and
-`gufo:externallyDependsOn`, which the foundation charter excepts by decision; they are listed below the
-table and are not in it. The other 12 gap terms preclude the claim and fall into these families:
+The temporal boundaries are earned counterparts of native properties of the same names. `logic:hasBeginPoint` and
+`logic:hasEndPoint` relate a `logic:ConcreteIndividual` to a reified instant, with the range `logic:AbstractIndividual` that an
+instant class specializes; the gUFO range is the OWL-Time instant, a narrowing the native signature does not assert, and the cells state
+it. The four literal forms (`hasBeginPointInXSDDate`, `hasBeginPointInXSDDateTimeStamp`, `hasEndPointInXSDDate` and
+`hasEndPointInXSDDateTimeStamp`) are datatype properties typed `logic:functionalProperty`, the characteristic gUFO states for them. The
+event and participation relations (`broughtAbout`, `contributedToTrigger`, `manifestedIn`, `participatedIn`, `wasCreatedIn` and
+`wasTerminatedIn`) are earned counterparts whose domains and ranges are the native `logic:Event`, `logic:Situation`,
+`logic:Aspect`, `logic:Object` and `logic:Endurant`; gUFO states no characteristic for them.
 
-| Family | Terms |
-|---|---|
-| Temporal boundaries | `hasBeginPoint`, `hasEndPoint` and their four data-property forms |
-| Event and participation relations | `broughtAbout`, `contributedToTrigger`, `manifestedIn`, `participatedIn`, `wasCreatedIn`, `wasTerminatedIn` |
+The universal claim, that every gUFO term has a native counterpart or a stated replacement, holds for every term except the two decided
+terms `gufo:inheresIn` and `gufo:externallyDependsOn`, which the foundation charter excepts by decision. Those two keep their measured
+validation-only judgments and stay listed as gaps; every other gUFO term is an earned counterpart or a native replacement.
 
-The coverage test holds a family list that includes the two decided exceptions, and the check
-requires that list to equal the measured gaps exactly: covering a term removes it from its family,
-and a gap can never be absent from the list. Full semantic coverage requires qualifying evidence for
-every promised counterpart; the universal claim holds only when every family other than the two
-decided exceptions is empty.
+The coverage test holds a family list that contains exactly the two decided exceptions, and the check requires that list to equal
+the measured gaps: covering a term removes it from its family, and a gap can never be absent from the list. The test asserts the
+universal claim, so a gUFO term that loses its counterpart fails it. Full semantic coverage requires qualifying evidence for every
+promised counterpart.
 Characteristic parity is measured; domain and range parity are not machine-compared.
 
 ### BFO, OBO, and SUMO are bridge views
