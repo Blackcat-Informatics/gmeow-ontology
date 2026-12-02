@@ -28,7 +28,7 @@ gmeow:mapsetLogicGufo a gmeow:MappingSet ;
     gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
     gmeow:setId "https://blackcatinformatics.ca/gmeow/mappings/logic-gufo" ;
     gmeow:license "https://creativecommons.org/licenses/by/4.0/" ;
-    gmeow:setComment "Complete gUFO-class coverage from canonical logic: terms plus the audited parthood (strict and by sort), collection-membership, constitution, mediation, type-categorization, derivation and dependence relation seams. The five temporary-situation reifiers are explicitly related to the logic:Fluent replacement pattern and marked Unsupported; no target class disappears silently." ;
+    gmeow:setComment "Complete gUFO-class coverage from canonical logic: terms plus the audited parthood (strict and by sort), collection-membership, constitution, mediation, type-categorization, derivation, quality-value and dependence relation seams. The five temporary-situation reifiers are explicitly related to the logic:Fluent replacement pattern and marked Unsupported; no target class disappears silently." ;
     gmeow:setTrailer "# gUFO is a generated ValidationOnly projection. These links document its complete class surface and warranted relation seams; the vendored transition snapshot does not outrank logic: as canon." .
 
 gmeow:mapsetLogicBfo a gmeow:MappingSet ;
@@ -1034,6 +1034,58 @@ logic:constitutes skos:closeMatch gufo:constitutes {|
     gmeow:comment "Both relate a constituent concrete individual to the concrete individual it constitutes, and gUFO states no characteristic for the relation." ;
     logic:sourceEndpoint logic:constitutes ;
     logic:targetEndpoint gufo:constitutes ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:hasQualityValue skos:closeMatch gufo:hasQualityValue {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Relates a logic:ConcreteIndividual to a literal that determines a value of its quality: the datatype-valued form of quality value association, used when the value is not reified. gUFO states no characteristic for the property, and the native signature carries the same domain." ;
+    logic:sourceEndpoint logic:hasQualityValue ;
+    logic:targetEndpoint gufo:hasQualityValue ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:hasReifiedQualityValue skos:closeMatch gufo:hasReifiedQualityValue {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Relates a logic:ConcreteIndividual to the logic:QualityValue that reflects the perception or conception of one of its qualities in a certain value space: the reified form of quality value association, used when the value is itself an individual in the A-box. gUFO states no characteristic for the property, and the native signature carries the same domain and range." ;
+    logic:sourceEndpoint logic:hasReifiedQualityValue ;
+    logic:targetEndpoint gufo:hasReifiedQualityValue ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:hasAssociatedQualityValueType skos:closeMatch gufo:hasAssociatedQualityValueType {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Relates a logic:EndurantType, typically a quality type, to the logic:AbstractIndividualType of the quality values associated with it: a Color quality type to a ColorValueInRGB value type. gUFO states no characteristic for the property, and the native signature carries the same domain and range." ;
+    logic:sourceEndpoint logic:hasAssociatedQualityValueType ;
+    logic:targetEndpoint gufo:hasAssociatedQualityValueType ;
+    logic:morphismClass logic:AffineCorrespondence ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:hasValueComponent skos:closeMatch gufo:hasValueComponent {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Relates a logic:QualityValue defined in a multidimensional quality structure to a literal that is one of its components: the hue, saturation or brightness of a color. Sub-properties name the particular dimensions. gUFO states no characteristic for the property, and the native signature carries the same domain." ;
+    logic:sourceEndpoint logic:hasValueComponent ;
+    logic:targetEndpoint gufo:hasValueComponent ;
     logic:morphismClass logic:AffineCorrespondence ;
     logic:morphismKind logic:InstitutionMorphism ;
     logic:preservationKind logic:ValidationOnly

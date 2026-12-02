@@ -231,15 +231,6 @@ const UNCOVERED_FAMILIES: &[(&str, &[&str])] = &[
             "wasTerminatedIn",
         ],
     ),
-    (
-        "quality values",
-        &[
-            "hasAssociatedQualityValueType",
-            "hasQualityValue",
-            "hasReifiedQualityValue",
-            "hasValueComponent",
-        ],
-    ),
     ("inherence breadth", &["inheresIn"]),
     ("external dependence", &["externallyDependsOn"]),
 ];
@@ -298,11 +289,11 @@ fn coverage_by_kind_is_pinned(report: &Report) {
         BTreeMap::from([
             ((Kind::Class, EarnedCounterpart), 42),
             ((Kind::Class, NativeReplacement), 7),
-            ((Kind::ObjectProperty, EarnedCounterpart), 28),
+            ((Kind::ObjectProperty, EarnedCounterpart), 30),
             ((Kind::ObjectProperty, ValidationOnlyMatch), 2),
-            ((Kind::ObjectProperty, Uncovered), 10),
-            ((Kind::DataProperty, EarnedCounterpart), 1),
-            ((Kind::DataProperty, Uncovered), 6),
+            ((Kind::ObjectProperty, Uncovered), 8),
+            ((Kind::DataProperty, EarnedCounterpart), 3),
+            ((Kind::DataProperty, Uncovered), 4),
         ])
     );
 }
@@ -537,6 +528,47 @@ fn type_categorization_and_derivation_judgments_are_earned(report: &Report) {
     }
 }
 
+/// The quality-value links each earn a native counterpart.
+///
+/// Protects the quality-value floor: `hasQualityValue`, `hasReifiedQualityValue`,
+/// `hasAssociatedQualityValueType` and `hasValueComponent` lose their native source, or the native
+/// source stops being the term the earned cell names, and the judgment moves and fails here.
+fn quality_value_link_judgments_are_earned(report: &Report) {
+    const EARNED: [&str; 4] = [
+        "hasQualityValue",
+        "hasReifiedQualityValue",
+        "hasAssociatedQualityValueType",
+        "hasValueComponent",
+    ];
+    for name in EARNED {
+        let outcome = report
+            .outcomes
+            .iter()
+            .find(|outcome| outcome.term.iri == gufo_iri(name))
+            .unwrap_or_else(|| panic!("the denominator holds gufo:{name}"));
+        assert_eq!(
+            outcome.judgment(),
+            Judgment::EarnedCounterpart,
+            "gufo:{name} is an earned counterpart"
+        );
+        let cell = outcome
+            .cells
+            .iter()
+            .find(|cell| cell.correspondence.source == logic_iri(name))
+            .unwrap_or_else(|| panic!("gufo:{name} has a cell from logic:{name}"));
+        assert!(
+            cell.shortfalls.is_empty(),
+            "logic:{name} falls short for gufo:{name}: {:?}",
+            cell.shortfalls
+        );
+        assert_eq!(
+            outcome.term.characteristics,
+            BTreeSet::new(),
+            "gUFO states no characteristic for gufo:{name}"
+        );
+    }
+}
+
 /// The gaps are exactly the declared families, and the universal claim holds only
 /// when no family remains.
 fn gaps_are_exactly_the_declared_families(report: &Report) {
@@ -753,6 +785,7 @@ fn authored_gufo_superset_contracts() {
     dependence_judgments_are_measured(&report);
     parthood_constitution_and_mediation_judgments_are_earned(&report);
     type_categorization_and_derivation_judgments_are_earned(&report);
+    quality_value_link_judgments_are_earned(&report);
     situation_standing_judgments_are_earned(&report);
     gaps_are_exactly_the_declared_families(&report);
     criticism_example_parses();

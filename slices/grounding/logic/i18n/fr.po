@@ -2198,6 +2198,22 @@ msgctxt "https://blackcatinformatics.ca/logic/counting-pigeonhole|http://www.w3.
 msgid "Counting Pigeonhole"
 msgstr "Tiroir de comptage"
 
+msgctxt "https://blackcatinformatics.ca/logic/hasAssociatedQualityValueType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has associated quality value type"
+msgstr "a pour type de valeur de qualité associé"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasQualityValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has quality value"
+msgstr "a pour valeur de qualité"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasReifiedQualityValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has reified quality value"
+msgstr "a pour valeur de qualité réifiée"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasValueComponent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has value component"
+msgstr "a pour composante de valeur"
+
 msgctxt "https://blackcatinformatics.ca/logic/isDerivedFrom|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "is derived from"
 msgstr "est dérivé de"
@@ -7089,6 +7105,22 @@ msgstr "La raison technique pour laquelle un enregistrement d'abstention conserv
 msgctxt "https://blackcatinformatics.ca/logic/counting-pigeonhole|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A finite pigeonhole count of distinct fillers or edges against a numeric bound: the count exceeds (or collapses) the bound, so no model can satisfy it."
 msgstr "Un dénombrement fini de type tiroirs portant sur des remplisseurs ou des arêtes distincts au regard d'une borne numérique : le compte dépasse (ou effondre) la borne, si bien qu'aucun modèle ne peut la satisfaire."
+
+msgctxt "https://blackcatinformatics.ca/logic/hasAssociatedQualityValueType|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:EndurantType, typically a quality type, to the logic:AbstractIndividualType of the quality values associated with it: a Color quality type to a ColorValueInRGB value type. The counterpart of gufo:hasAssociatedQualityValueType."
+msgstr "Relie un logic:EndurantType, typiquement un type de qualité, au logic:AbstractIndividualType des valeurs de qualité qui lui sont associées : un type de qualité Color à un type de valeur ColorValueInRGB. Le pendant de gufo:hasAssociatedQualityValueType."
+
+msgctxt "https://blackcatinformatics.ca/logic/hasQualityValue|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:ConcreteIndividual to a literal that determines a value of its quality: the datatype-valued form of quality value association, used when the value is not reified. The counterpart of gufo:hasQualityValue; the reified form is logic:hasReifiedQualityValue."
+msgstr "Relie un logic:ConcreteIndividual à un littéral qui détermine une valeur de l’une de ses qualités : la forme à valeur de type de données de l’association de valeur de qualité, employée lorsque la valeur n’est pas réifiée. Le pendant de gufo:hasQualityValue ; la forme réifiée est logic:hasReifiedQualityValue."
+
+msgctxt "https://blackcatinformatics.ca/logic/hasReifiedQualityValue|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:ConcreteIndividual to the logic:QualityValue that reflects the perception or conception of one of its qualities in a certain value space: the reified form of quality value association, used when the value is itself an individual in the A-box. The counterpart of gufo:hasReifiedQualityValue; the literal form is logic:hasQualityValue."
+msgstr "Relie un logic:ConcreteIndividual au logic:QualityValue qui reflète la perception ou la conception de l’une de ses qualités dans un certain espace de valeurs : la forme réifiée de l’association de valeur de qualité, employée lorsque la valeur est elle-même un individu de l’A-box. Le pendant de gufo:hasReifiedQualityValue ; la forme littérale est logic:hasQualityValue."
+
+msgctxt "https://blackcatinformatics.ca/logic/hasValueComponent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:QualityValue defined in a multidimensional quality structure to a literal that is one of its components: the hue, saturation or brightness of a color. Sub-properties name the particular dimensions. The counterpart of gufo:hasValueComponent."
+msgstr "Relie un logic:QualityValue défini dans une structure de qualité multidimensionnelle à un littéral qui en est l’une des composantes : la teinte, la saturation ou la luminosité d’une couleur. Les sous-propriétés nomment les dimensions particulières. Le pendant de gufo:hasValueComponent."
 
 msgctxt "https://blackcatinformatics.ca/logic/isDerivedFrom|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Relates a comparative or material relationship type to the logic:EndurantType from which its relation can be derived: marriedWith from Marriage, or heavierThan from Weight. The derivation source of a material relationship type is an extrinsic aspect and that of a comparative relationship type is an intrinsic aspect, a refinement the native property does not assert. The counterpart of gufo:isDerivedFrom."
