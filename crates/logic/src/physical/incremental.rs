@@ -120,13 +120,16 @@ pub(crate) struct IncrementalDerivation {
 /// The deterministic total-order key that selects the canonical proof witness for one
 /// derived fact, mirroring `crate::rule_ir::RuleRoundCandidate::tiebreak_key` — smaller
 /// wins. `proof_height` is the leading component, so the winner is always a
-/// minimal-height derivation.
+/// minimal-height derivation. The rule and the premise terms decide next, so the
+/// witness is a function of derivation content and never of a content-addressed
+/// identifier; the reifier components only close the order.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
 struct WitnessTiebreak {
     proof_height: ProofHeight,
     source_height_sum: u64,
-    sorted_reifiers: Vec<String>,
     rule_iri: String,
+    source_content: Vec<FactKey>,
+    sorted_reifiers: Vec<String>,
     source_reifiers: Vec<String>,
 }
 
@@ -642,8 +645,8 @@ impl IncrementalSession {
     ///
     /// Witness selection mirrors the full reasoner's total-order tiebreak
     /// (`crate::rule_ir::RuleRoundCandidate::tiebreak_key`):
-    /// `(proof_height, sum_src_depth, sorted_source_reifiers, rule_iri, source_reifiers)`,
-    /// smaller wins. Because `proof_height` is the leading key, the selected witness is
+    /// `(proof_height, sum_src_depth, rule_iri, source content, sorted_source_reifiers,
+    /// source_reifiers)`, smaller wins. Because `proof_height` is the leading key, the selected witness is
     /// always a minimal-height derivation, so its stamped height equals the fact's
     /// [`Self::settled_heights`] value — identical, field-for-field, to the from-scratch
     /// oracle's choice.
@@ -703,8 +706,9 @@ impl IncrementalSession {
                 let tiebreak = WitnessTiebreak {
                     proof_height,
                     source_height_sum,
-                    sorted_reifiers,
                     rule_iri: rule.rule_iri.clone(),
+                    source_content: sources.iter().map(Fact::key).collect(),
+                    sorted_reifiers,
                     source_reifiers,
                 };
                 let candidate = IncrementalDerivation {
