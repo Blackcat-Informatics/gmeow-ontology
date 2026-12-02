@@ -669,13 +669,15 @@ fn join_body(
 /// for `source_quad_ids`; the sorted copy never appears in output.
 ///
 /// Winner selection uses a **quality-ordered total-order** over same-head candidates:
-/// `(proof_height, sum_src_depth, sorted_sources, rule_iri, sources)` — smaller wins.
-/// This prefers the most-direct (shallowest) derivation, tiebreaks toward
-/// asserted-rooted proofs (lower depth sum), uses lex-min sorted reifiers as a
-/// content-addressed tiebreaker, uses `rule_iri` as a backstop (since rule IRIs vary
-/// per rule, unlike `foundation.rs` where a single anonymous IRI is used), and finally
-/// the body-order `sources` as the **total-order closer** so selection is independent
-/// of candidate enumeration order (the columnar store enumerates rows in value order).
+/// `(proof_height, sum_src_depth, rule_iri, source content, sorted_sources, sources,
+/// deriv)` — smaller wins. This prefers the most-direct (shallowest) derivation, tiebreaks
+/// toward asserted-rooted proofs (lower depth sum), then picks by a fixed rule priority
+/// (`rule_iri`) and by the matched premises' own terms. Every component up to there is a
+/// function of the derivation's content, so the recorded witness never moves when
+/// content-addressed identifiers change. The hash-derived reifiers and derivation
+/// identity only close the order for candidates whose content is identical (modal and
+/// contextual firings carry no premise facts), so selection is independent of candidate
+/// enumeration order (the columnar store enumerates rows in value order).
 /// The per-derived-tuple provenance of a candidate: the rule that fired and the
 /// premise (source) reifiers, plus the derivation-depth scalars used for winner
 /// selection.  Recording this is the memory the closure-only lane must NOT pay, so it
@@ -717,15 +719,44 @@ pub(crate) struct RuleRoundCandidate {
     pub(crate) prov: Option<Provenance>,
 }
 
+/// The matched premises of a derivation ordered by their own terms, in body order.
+///
+/// Compares each premise by `(subject, predicate, object)` value, never by the reifier a
+/// hash recipe mints from it, so the order is a function of derivation content alone.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(crate) struct PremiseContent<'a>(&'a [Fact]);
+
+impl PremiseContent<'_> {
+    fn terms(&self) -> impl Iterator<Item = (&TermValue, &str, &TermValue)> {
+        self.0
+            .iter()
+            .map(|f| (&f.subject, f.predicate.as_str(), &f.object))
+    }
+}
+
+impl Ord for PremiseContent<'_> {
+    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
+        self.terms().cmp(other.terms())
+    }
+}
+
+impl PartialOrd for PremiseContent<'_> {
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
 /// The quality-ordered **total-order** tiebreak key produced by
 /// [`RuleRoundCandidate::tiebreak_key`]:
-/// `(proof_height, sum_src_depth, sorted_sources, rule_iri, sources)`, smaller wins.
-/// The trailing body-order `sources` is the total-order closer (see `tiebreak_key`).
+/// `(proof_height, sum_src_depth, rule_iri, source content, sorted_sources, sources,
+/// deriv)`, smaller wins. The leading four components depend only on derivation content;
+/// the trailing hash-derived identifiers are the total-order closers (see `tiebreak_key`).
 type TiebreakKey<'a> = (
     ProofHeight,
     u64,
-    &'a [String],
     &'a str,
+    PremiseContent<'a>,
+    &'a [String],
     &'a [String],
     &'a str,
 );
@@ -747,9 +778,16 @@ impl RuleRoundCandidate {
     }
 
     /// The quality-ordered **total-order** tiebreak key —
-    /// `(proof_height, sum_src_depth, sorted_sources, rule_iri, sources)`, smaller wins.
+    /// `(proof_height, sum_src_depth, rule_iri, source content, sorted_sources, sources,
+    /// deriv)`, smaller wins.
     /// `None` (the facts-only lane, which never tiebreaks — it only `or_insert`s a
     /// first-seen winner) sorts below any `Some` and never participates in a compare.
+    ///
+    /// The leading components are content-only: the rule is chosen by a fixed priority
+    /// (`rule_iri`) and the premises by their own terms, so a conclusion with two valid
+    /// derivations records the same witness whatever its content-addressed identifiers
+    /// are. The reifier-based components after them never decide between derivations
+    /// whose content differs.
     ///
     /// The final `sources` (body-order reifiers) component makes the key **total over
     /// observable provenance**: two same-head candidates whose earlier components tie
@@ -766,8 +804,9 @@ impl RuleRoundCandidate {
             (
                 p.proof_height,
                 p.sum_src_depth,
-                p.sorted_sources.as_slice(),
                 p.rule_iri.as_str(),
+                PremiseContent(p.source_facts.as_slice()),
+                p.sorted_sources.as_slice(),
                 p.sources.as_slice(),
                 p.deriv.as_str(),
             )
@@ -787,10 +826,11 @@ impl RuleRoundCandidate {
 /// 1. **Minimal proof height** (`proof_height`) — prefer the candidate whose
 ///    `1 + max(source heights)` annotation is lowest.
 /// 2. **Asserted-rooted preference** (`sum_src_depth`) — tiebreak on sum of source depths.
-/// 3. **Lex-min sorted source reifiers** (`sorted_sources`) — content-addressed tiebreaker.
-/// 4. **Rule IRI** (`rule_iri`) — total-order backstop (rule IRIs vary per rule here,
-///    unlike the single anonymous IRI in `foundation.rs`).
-/// 5. **Body-order sources** (`sources`) — total-order closer over observable
+/// 3. **Rule IRI** (`rule_iri`) — a fixed rule priority, independent of any hash.
+/// 4. **Premise content** — the matched premises compared by their own terms.
+/// 5. **Lex-min sorted source reifiers** (`sorted_sources`) — closes the order for
+///    candidates that carry no premise facts (modal and contextual firings).
+/// 6. **Body-order sources** (`sources`) — total-order closer over observable
 ///    provenance: a symmetric body (`co(?z) :- rel(?x,?z), rel(?y,?z)`) yields equal
 ///    `sorted_sources` from different body orders, so the body-order reifiers (which
 ///    drive `source_quad_ids` and the derivation id) are the decisive final key.
@@ -887,12 +927,9 @@ pub(crate) fn least_model_of_reduct(
                 let mut sorted_sources = sources.clone();
                 sorted_sources.sort();
 
-                // Quality-ordered total-order tiebreak:
-                //   (proof_height, sum_src_depth, sorted_sources, rule_iri) — smaller wins.
-                // Level 1: fewest derivation steps (most direct).
-                // Level 2: asserted-rooted preference (lower depth sum).
-                // Level 3: lex-min sorted reifiers (content-addressed tiebreaker).
-                // Level 4: rule_iri — total-order backstop (IRIs vary per rule).
+                // Quality-ordered total-order tiebreak, decided in
+                // `RuleRoundCandidate::tiebreak_key`: height, depth sum, rule priority,
+                // premise content, then the reifier-based closers.
                 let candidate = RuleRoundCandidate {
                     head,
                     prov: Some(Provenance {
