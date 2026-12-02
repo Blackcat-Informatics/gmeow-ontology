@@ -6,6 +6,20 @@
 use super::*;
 use crate::rule_ir::{EvalAtom, EvalRule, FactStore, least_model_of_reduct};
 
+/// Prepare and apply one condition in a single step, as support publication
+/// does for each member.
+fn publish_condition(
+    state: &mut FlowSummary,
+    predicate: usize,
+    side: usize,
+    value: usize,
+    opposite: Members<'_>,
+    size: usize,
+) -> bool {
+    let prepared = state.prepare_condition(predicate, side, value, opposite, size);
+    state.apply_condition(prepared, value, size)
+}
+
 fn term(value: &str) -> EvalTerm {
     if value.starts_with('?') {
         EvalTerm::var(value)
@@ -1768,9 +1782,24 @@ fn value_classes_separate_values_named_only_by_a_one_sided_published_support() {
         ],
         &analysis.universe,
     );
-    assert!(state.publish_condition(left, 0, value(0), Members::Dense(&two), size));
-    assert!(state.publish_condition(left, 0, value(6), Members::Dense(&two), size));
-    assert!(state.publish_condition(
+    assert!(publish_condition(
+        &mut state,
+        left,
+        0,
+        value(0),
+        Members::Dense(&two),
+        size
+    ));
+    assert!(publish_condition(
+        &mut state,
+        left,
+        0,
+        value(6),
+        Members::Dense(&two),
+        size
+    ));
+    assert!(publish_condition(
+        &mut state,
         left,
         1,
         value(2),
@@ -2207,14 +2236,35 @@ fn interned_support_rows_share_equal_content_and_grow_without_aliasing() {
 
     let mut opposite = Domain::empty(size);
     opposite.insert(node(3));
-    assert!(state.publish_condition(left, 0, node(2), Members::Dense(&opposite), size));
-    assert!(state.publish_condition(left, 0, node(4), Members::Dense(&opposite), size));
+    assert!(publish_condition(
+        &mut state,
+        left,
+        0,
+        node(2),
+        Members::Dense(&opposite),
+        size
+    ));
+    assert!(publish_condition(
+        &mut state,
+        left,
+        0,
+        node(4),
+        Members::Dense(&opposite),
+        size
+    ));
     assert!(
         Row::ptr_eq(&row(&state, 2), &row(&state, 4)),
         "published rows intern"
     );
     assert!(
-        !state.publish_condition(left, 0, node(2), Members::Dense(&opposite), size),
+        !publish_condition(
+            &mut state,
+            left,
+            0,
+            node(2),
+            Members::Dense(&opposite),
+            size
+        ),
         "a contained support is no change",
     );
 
@@ -2223,7 +2273,14 @@ fn interned_support_rows_share_equal_content_and_grow_without_aliasing() {
         |state: &FlowSummary, index: usize| row(state, index).indices().collect::<Vec<_>>();
     assert_eq!(indices(&state, 1), vec![node(5)], "sharers start equal");
     assert_eq!(indices(&state, 0), vec![node(5)]);
-    assert!(state.publish_condition(left, 0, node(0), Members::Dense(&opposite), size));
+    assert!(publish_condition(
+        &mut state,
+        left,
+        0,
+        node(0),
+        Members::Dense(&opposite),
+        size
+    ));
     assert_eq!(indices(&state, 0), {
         let mut expected = vec![node(3), node(5)];
         expected.sort_unstable();
@@ -2239,11 +2296,25 @@ fn interned_support_rows_share_equal_content_and_grow_without_aliasing() {
 
     // A snapshot keeps displaced content alive without observing later growth.
     opposite.insert(node(0));
-    assert!(state.publish_condition(left, 0, node(2), Members::Dense(&opposite), size));
+    assert!(publish_condition(
+        &mut state,
+        left,
+        0,
+        node(2),
+        Members::Dense(&opposite),
+        size
+    ));
     let snapshot = state.clone();
     let snapshot_row = Row::downgrade(&row(&state, 2));
     opposite.insert(node(1));
-    assert!(state.publish_condition(left, 0, node(2), Members::Dense(&opposite), size));
+    assert!(publish_condition(
+        &mut state,
+        left,
+        0,
+        node(2),
+        Members::Dense(&opposite),
+        size
+    ));
     assert!(
         snapshot_row.upgrade().is_some(),
         "the snapshot retains its row"
@@ -2260,7 +2331,14 @@ fn interned_support_rows_share_equal_content_and_grow_without_aliasing() {
     for value in [node(5), node(2), node(4)] {
         let displaced = Row::downgrade(&row(&state, 2));
         opposite.insert(value);
-        assert!(state.publish_condition(left, 0, node(2), Members::Dense(&opposite), size));
+        assert!(publish_condition(
+            &mut state,
+            left,
+            0,
+            node(2),
+            Members::Dense(&opposite),
+            size
+        ));
         assert!(
             displaced.upgrade().is_none(),
             "unshared replaced row is retired"

@@ -425,11 +425,12 @@ impl std::hash::Hash for SupportContent<'_> {
 }
 
 /// One step of `AdaptiveDomain::content_fold`: absorb a nonzero bitset word and
-/// its position.
+/// its position through the SplitMix64 finaliser.
 #[inline]
 fn fold_step(fold: u64, index: usize, word: u64) -> u64 {
-    (fold.rotate_left(5) ^ (index as u64).wrapping_mul(0x9e37_79b9_7f4a_7c15) ^ word)
-        .wrapping_mul(0x517c_c1b7_2722_0a95)
+    purrdf_hash::mix::splitmix64_finalize(
+        fold.rotate_left(5) ^ (index as u64).wrapping_add(purrdf_hash::mix::GOLDEN_GAMMA) ^ word,
+    )
 }
 
 /// Exact partition refinement over candidate positions. Each split separates,
@@ -1106,7 +1107,7 @@ impl AdaptiveDomain {
     /// sets fold equally; the fold is not an identity, so a caller confirms equal
     /// folds with `same_content`.
     fn content_fold(&self) -> u64 {
-        let mut fold = 0xcbf2_9ce4_8422_2325;
+        let mut fold = purrdf_hash::mix::GOLDEN_GAMMA;
         match self {
             Self::Dense(domain) => {
                 for (index, &word) in domain.0.iter().enumerate() {
@@ -1747,19 +1748,7 @@ impl FlowSummary {
         }
     }
 
-    fn publish_condition(
-        &mut self,
-        predicate: usize,
-        side: usize,
-        value: usize,
-        opposite: Members<'_>,
-        size: usize,
-    ) -> bool {
-        let prepared = self.prepare_condition(predicate, side, value, opposite, size);
-        self.apply_condition(prepared, value, size)
-    }
-
-    /// Everything `publish_condition` computes from the current state without
+    /// Everything one condition publication computes from the current state without
     /// changing it: the grown row for the key, or nothing when a rectangle already
     /// covers the support or the row already holds it. Reads only the key's own
     /// row and the relation's rectangles, so the result is the same whenever the
