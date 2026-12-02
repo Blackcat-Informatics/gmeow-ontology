@@ -144,7 +144,7 @@ gUFO downprojection is unsupported.
 | gUFO kind | Terms | Earned counterpart | Native replacement | Validation-only match | Uncovered |
 |---|---:|---:|---:|---:|---:|
 | Class | 49 | 42 | 7 | 0 | 0 |
-| Object property | 40 | 15 | 0 | 3 | 22 |
+| Object property | 40 | 25 | 0 | 2 | 13 |
 | Data property | 7 | 1 | 0 | 0 | 6 |
 | Annotation property, individual, datatype | 0 | 0 | 0 | 0 | 0 |
 
@@ -161,7 +161,7 @@ The floor reads the grounding correspondences only. The core alignment module
 (`slices/core/kernel/mappings/equivalences.ttl`) also names `gufo:isComponentOf`,
 `gufo:isCollectionMemberOf` and `gufo:isSubCollectionOf` under `gmeow:partOf`. Those alignments
 are outside the grounding catalog and carry no `logic:preservationKind`, so the floor does not
-measure them, and the three properties count as uncovered.
+measure them. The grounding catalog covers the three properties from `logic:` sources of their own.
 
 `logic:Disposition` is a broad match to `gufo:IntrinsicMode`, because gUFO's mode is the coarser
 class. `logic:Mode` is the earned counterpart of that term. `logic:Event` and `logic:Situation` are
@@ -181,24 +181,41 @@ matches with a validation-only preservation kind: the generated gUFO view cannot
 temporary-situation domain or range class, which `logic:Fluent` replaces. A fluent that a qualified standing
 relation reaches is also a `logic:Situation`, because the sub-property inherits the range of `logic:standsIn`.
 
-Of the other two relation rows, `gufo:isProperPartOf` is an earned counterpart of
-`logic:properPartOf`. `gufo:mediates` is a validation-only match: `logic:mediates` carries
-neither the asymmetry nor the irreflexivity gUFO states for it, and no `gmeow:graphBoxRole`.
+`gufo:isProperPartOf` is an earned counterpart of `logic:properPartOf`. gUFO specializes parthood
+by sort, and each specialization has a native `logic:subPropertyOf` of `logic:properPartOf` with
+its own domain and range: `logic:aspectProperPartOf`, `logic:eventProperPartOf`,
+`logic:objectProperPartOf`, `logic:situationProperPartOf`, `logic:componentOf` and, under object
+parthood, `logic:subCollectionOf` and `logic:subQuantityOf`. The aspect, event, object,
+sub-collection and sub-quantity properties assert the transitivity gUFO states for them. The
+component and situation properties assert none, matching gUFO, which states no transitivity for
+either; component parthood is not transitive in the general case. Each native property inherits
+the asymmetry and irreflexivity of `logic:properPartOf`, which the gUFO view does not emit, and
+each cell states that loss. The floor does not compare subsumption, domain or range.
+
+`gufo:isCollectionMemberOf` is an earned counterpart of `logic:memberOf` by a narrow match.
+`logic:memberOf` is not parthood: it is no subproperty of `logic:properPartOf`, and the
+parthood relation among collections is `logic:subCollectionOf`. gUFO places membership under
+object proper parthood, and the cell states that the native relation does not carry the
+subsumption or the intransitivity gUFO states for membership, which has no native axiom.
+`gufo:constitutes` is an earned counterpart of `logic:constitutes`, a relation between concrete
+individuals that carries no parthood subsumption and for which gUFO states no characteristic.
+
+`gufo:mediates` is an earned counterpart of `logic:mediates`, which asserts the asymmetry and
+irreflexivity gUFO states for it and carries a `gmeow:graphBoxRole`. The cell keeps the
+validation-only target claim and states that the relator-mediation discipline stays native.
 
 The universal claim, that every gUFO term has a native counterpart or a stated
 replacement, does not hold. Its exceptions are the two decided terms `gufo:inheresIn` and
 `gufo:externallyDependsOn`, which the foundation charter excepts by decision; they are listed below the
-table and are not in it. The other 29 gap terms preclude the claim and fall into these families:
+table and are not in it. The other 19 gap terms preclude the claim and fall into these families:
 
 | Family | Terms |
 |---|---|
-| Parthood and constitution specializations | `constitutes`, `isAspectProperPartOf`, `isCollectionMemberOf`, `isComponentOf`, `isEventProperPartOf`, `isObjectProperPartOf`, `isSituationProperPartOf`, `isSubCollectionOf`, `isSubQuantityOf` |
 | Temporal boundaries | `hasBeginPoint`, `hasEndPoint` and their four data-property forms |
 | Event and participation relations | `broughtAbout`, `contributedToTrigger`, `manifestedIn`, `participatedIn`, `wasCreatedIn`, `wasTerminatedIn` |
 | Quality values | `hasAssociatedQualityValueType`, `hasQualityValue`, `hasReifiedQualityValue`, `hasValueComponent` |
 | Type categorization | `categorizes`, `partitions` |
 | Derivation | `isDerivedFrom` |
-| Mediation characteristics | `mediates` |
 
 The coverage test holds a family list that includes the two decided exceptions, and the check
 requires that list to equal the measured gaps exactly: covering a term removes it from its family,
