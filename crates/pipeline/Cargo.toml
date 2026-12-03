@@ -165,11 +165,6 @@ serde_json.workspace = true
 # The tracked term-changelog authority is bound to an ordered ontology release
 # identity; arbitrary same-release boundary rewrites are rejected.
 semver.workspace = true
-# Reclaim glibc arena slack at each stage completion and at the reasoning stage's
-# handoffs, read the allocator totals of each memory record, and support selected
-# all-arena observations. Non-glibc targets retain ordinary drop behavior for
-# reclamation and report no totals; selecting unsupported observations fails.
-libc.workspace = true
 # The release-as-evidence fold and the medium audit read GTS frames and the snapshot's
 # blob `pub` metadata maps as the substrate's CBOR `Value` the gts_compose author wrote.
 purrdf-lex.workspace = true
@@ -227,3 +222,12 @@ insta = { workspace = true, features = ["json"] }
 # Determinism tests for the YAML-LD-star / JSON-LD-star emitter vary hash-map
 # seeds to prove that output order is independent of input collection order.
 ahash.workspace = true
+
+# The producer allocator's totals (every memory record), its purge of free pages at each
+# stage completion and at the reasoning stage's handoffs, and its selected statistics
+# observations. The allocator is installed by the producer binary; a binary that does not
+# install it reports no totals and purges nothing. Other targets, the WASM consumers
+# included, have no such allocator.
+[target.'cfg(all(target_os = "linux", target_env = "gnu"))'.dependencies]
+tikv-jemallocator.workspace = true
+tikv-jemalloc-ctl.workspace = true

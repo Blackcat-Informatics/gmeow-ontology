@@ -3268,6 +3268,88 @@ gmeow:WithdrawalHolderConstraint
                     [ a logic:Formula ; logic:relation gmeow:wasAssociatedWith ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ], [ logic:termIndex 1 ; logic:termVariable "holder" ] ],
                     [ a logic:Formula ; logic:relation gmeow:wasAssociatedWith ; logic:argument [ logic:termIndex 0 ; logic:termVariable "claim" ], [ logic:termIndex 1 ; logic:termVariable "holder" ] ] ] ] ] ] .
 
+# A provision version begins only by enactment, commencement or amendment and ends only by
+# amendment or repeal. An enactment or commencement cannot end a version, and a repeal cannot begin one.
+gmeow:VersionBeganByKindConstraint
+    a logic:Constraint ;
+    rdfs:label "Version began by kind constraint"@x-gmeow-english ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/norms> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    skos:definition "A closed-world integrity constraint: the legal effect event that began a provision version is an enactment, a commencement or an amendment."@x-gmeow-english ;
+    logic:formalizes gmeow:versionBeganBy ;
+    logic:message "A provision version must begin by an enactment, a commencement or an amendment." ;
+    logic:integrity [
+        a logic:Formula ;
+        logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ], [ logic:termIndex 1 ; logic:termVariable "event" ] ;
+        logic:forall [ a logic:Formula ;
+            logic:antecedent [ a logic:Formula ; logic:and [ a logic:Formula ; logic:relation rdf:type ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ], [ logic:termIndex 1 ; logic:termIri gmeow:ProvisionVersion ] ],
+                [ a logic:Formula ; logic:relation gmeow:versionBeganBy ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ], [ logic:termIndex 1 ; logic:termVariable "event" ] ] ] ;
+            logic:consequent [ a logic:Formula ; logic:or
+                [ a logic:Formula ; logic:relation gmeow:effectKind ; logic:argument [ logic:termIndex 0 ; logic:termVariable "event" ], [ logic:termIndex 1 ; logic:termIri gmeow:effectEnactment ] ],
+                [ a logic:Formula ; logic:relation gmeow:effectKind ; logic:argument [ logic:termIndex 0 ; logic:termVariable "event" ], [ logic:termIndex 1 ; logic:termIri gmeow:effectCommencement ] ],
+                [ a logic:Formula ; logic:relation gmeow:effectKind ; logic:argument [ logic:termIndex 0 ; logic:termVariable "event" ], [ logic:termIndex 1 ; logic:termIri gmeow:effectAmendment ] ] ] ] ] .
+
+gmeow:VersionEndedByKindConstraint
+    a logic:Constraint ;
+    rdfs:label "Version ended by kind constraint"@x-gmeow-english ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/norms> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    skos:definition "A closed-world integrity constraint: the legal effect event that ended a provision version is an amendment or a repeal."@x-gmeow-english ;
+    logic:formalizes gmeow:versionEndedBy ;
+    logic:message "A provision version must end by an amendment or a repeal." ;
+    logic:integrity [
+        a logic:Formula ;
+        logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ], [ logic:termIndex 1 ; logic:termVariable "event" ] ;
+        logic:forall [ a logic:Formula ;
+            logic:antecedent [ a logic:Formula ; logic:and [ a logic:Formula ; logic:relation rdf:type ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ], [ logic:termIndex 1 ; logic:termIri gmeow:ProvisionVersion ] ],
+                [ a logic:Formula ; logic:relation gmeow:versionEndedBy ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ], [ logic:termIndex 1 ; logic:termVariable "event" ] ] ] ;
+            logic:consequent [ a logic:Formula ; logic:or
+                [ a logic:Formula ; logic:relation gmeow:effectKind ; logic:argument [ logic:termIndex 0 ; logic:termVariable "event" ], [ logic:termIndex 1 ; logic:termIri gmeow:effectAmendment ] ],
+                [ a logic:Formula ; logic:relation gmeow:effectKind ; logic:argument [ logic:termIndex 0 ; logic:termVariable "event" ], [ logic:termIndex 1 ; logic:termIri gmeow:effectRepeal ] ] ] ] ] .
+
+# The status an external rule map declares for a provision version is a record of that map, not a
+# legal effect event. It is disjoint from gmeow:LegalEffectEvent, so no status value, even one
+# that reads as expired or replaced, begins or ends a version.
+gmeow:RulemapStatusRecord
+    a logic:SubKind ,
+        logic:Class ;
+    logic:disjointWith gmeow:LegalEffectEvent ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/norms> ;
+    rdfs:label "Rulemap Status Record"@x-gmeow-english ;
+    logic:subClassOf gmeow:Entity ;
+    skos:definition "The status that an external rule map declares in its metadata for a provision version, such as expired or replaced. It is a statement of the rule map, not a legal effect event: it ends no provision version and changes no norm, and a version ends only through gmeow:versionEndedBy."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    gmeow:avoidWhen "Avoid it for the enactment, commencement, amendment or repeal itself (use gmeow:LegalEffectEvent), and for a holder's own withdrawal of an interpretation (use gmeow:InterpretationWithdrawal)."@x-gmeow-english ;
+    gmeow:useWhen "Use to keep the status that a rule map declares for a provision version queryable beside the version, so that the status is never read as the change that would explain it."@x-gmeow-english .
+
+gmeow:statusOfVersion
+    a logic:ObjectProperty ;
+    logic:domain gmeow:RulemapStatusRecord ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/norms> ;
+    rdfs:label "status of version"@x-gmeow-english ;
+    logic:range gmeow:ProvisionVersion ;
+    skos:definition "The provision version whose status a rulemap status record declares. Functional and mandatory."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    gmeow:useWhen "Use to name the provision version that a rule map's status describes."@x-gmeow-english .
+
+gmeow:rulemapStatus
+    a logic:DatatypeProperty ;
+    logic:domain gmeow:RulemapStatusRecord ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/norms> ;
+    rdfs:label "rulemap status"@x-gmeow-english ;
+    logic:range xsd:string ;
+    skos:definition "The status token that the external rule map declares, carried verbatim from its own vocabulary: draft, review, approved, in force, suspended, expired or replaced. Functional and mandatory. The token is evidence of what the map says and never establishes a change to the law."@x-gmeow-english ;
+    skos:example "ex:statusRecord gmeow:rulemapStatus \"expired\" ."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    gmeow:useWhen "Use to carry the status token of a rule map's metadata for the version named by gmeow:statusOfVersion."@x-gmeow-english .
+
+gmeow:RulemapStatusRecord logic:subClassOf
+    [ a logic:Restriction ; logic:onProperty gmeow:statusOfVersion ; logic:allValuesFrom gmeow:ProvisionVersion ] ,
+    [ a logic:Restriction ; logic:onProperty gmeow:statusOfVersion ; logic:maxQualifiedCardinality 1 ; logic:onClass logic:Thing ] ,
+    [ a logic:Restriction ; logic:onProperty gmeow:rulemapStatus ; logic:maxQualifiedCardinality 1 ; logic:onClass logic:Thing ] .
+[ a logic:ClosureEntry ; logic:onClass gmeow:RulemapStatusRecord ; logic:closureKey "https://blackcatinformatics.ca/gmeow/statusOfVersion" ; logic:closureValue logic:ClosedWorldClosure ] .
+[ a logic:ClosureEntry ; logic:onClass gmeow:RulemapStatusRecord ; logic:closureKey "https://blackcatinformatics.ca/gmeow/rulemapStatus" ; logic:closureValue logic:ClosedWorldClosure ] .
+
 gmeow:withdrawsClaimFunctionality
     a logic:NamedIndividual ,
         logic:PropertyCharacteristicAssertion ;

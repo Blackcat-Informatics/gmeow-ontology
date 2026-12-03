@@ -67,17 +67,17 @@ static RECLAIM_IN_PROGRESS: Mutex<()> = Mutex::new(());
 
 /// Return wholly free allocator pages to the system and record what that gave back.
 ///
-/// Dropping a stage's owners makes their allocations unreachable, but glibc may
-/// retain their pages in process arenas. The scheduler calls this once after each
-/// stage's publication. The reasoning and snapshot stages also call it at handoffs
-/// inside their bodies, naming the phase that just ended. The GNU hint scans all
-/// arenas for whole free pages. Fragmented free bytes may remain resident.
-/// `malloc_trim` is MT-Safe, including when sibling stages still allocate. It holds
-/// each arena's lock while it scans that arena, so it can delay an allocation there. It
-/// cannot change a product, cache key, or stage order. On other targets, ordinary
-/// drop behavior applies and the helper still attempts both resident samples.
+/// Dropping a stage's owners makes their allocations unreachable, but the allocator may
+/// retain their pages. The scheduler calls this once after each stage's publication. The
+/// reasoning and snapshot stages also call it at handoffs inside their bodies, naming the
+/// phase that just ended. The producer allocator's purge returns the free pages of every
+/// arena to the system at once, ahead of its background decay, and is MT-Safe while
+/// sibling stages still allocate. It can delay an allocation in the arena it is purging.
+/// It cannot change a product, cache key, or stage order. In a process the producer
+/// allocator does not serve, ordinary drop behavior applies and the helper still
+/// attempts both resident samples.
 ///
-/// The return is process-wide, so two at once would walk the same arenas for the same
+/// The return is process-wide, so two at once would purge the same arenas for the same
 /// pages. Callers therefore take turns, which keeps one return's two resident readings
 /// clear of another return. Callers are the coordinator for each pipeline run and
 /// the in-flight reasoning and snapshot stage bodies that reach their reclaim boundaries.
@@ -93,22 +93,9 @@ pub(crate) fn reclaim_allocator_slack(stage_id: &str, phase: Option<&str>) -> Me
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rss_before_kib = ProcessMemory::sample().rss_kib;
     let started = std::time::Instant::now();
-    return_free_allocator_pages();
+    crate::allocator_observation::purge_free_pages();
     crate::memory_record::reclaimed(stage_id, phase, rss_before_kib, started.elapsed())
 }
-
-#[cfg(all(target_os = "linux", target_env = "gnu"))]
-fn return_free_allocator_pages() {
-    // SAFETY: glibc documents `malloc_trim` as MT-Safe. The argument merely requests
-    // release of whole free pages in all arenas; no live Rust allocation is exposed
-    // or accessed. Returning zero is a valid result when no pages can be returned.
-    unsafe {
-        libc::malloc_trim(0);
-    }
-}
-
-#[cfg(not(all(target_os = "linux", target_env = "gnu")))]
-fn return_free_allocator_pages() {}
 
 /// What the scheduler does with a stage's carrier once its LAST declared carrier
 /// consumer has run and no artifact-lane view of it is in flight.

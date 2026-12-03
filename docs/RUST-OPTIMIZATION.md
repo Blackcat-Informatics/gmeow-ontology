@@ -112,27 +112,26 @@ time it took. In the log these are `reclaim_rss_before_kib`, `rss_kib` and
 and `reclaim.elapsed_us`. Returns never overlap, but other threads go on allocating and
 freeing between the two readings, so their difference is what the return gave back net
 of that activity, and it can be small or negative beside a busy stage. A return
-frees whole pages only, so fragmented free bytes stay resident. The allocator totals
-are glibc's `mallinfo2`: live bytes are what it reports as in use, and free bytes are
-the free chunks the allocator keeps, including pages a return already handed back. The
+is jemalloc's purge of every arena. The producer installs jemalloc with background
+purging, so freed pages also decay to the system between returns. The allocator totals
+are jemalloc's statistics: live bytes are the bytes of allocations not yet freed, and
+free bytes are the resident bytes beyond them, which a return can recover. The
 resident size and the live bytes measure different scopes: the resident size also
 counts code, thread stacks and resident file and shared mappings, which the allocator
 totals do not. The resident size less the live bytes is therefore an indication of the
 resident memory the allocator holds unused, and is neither a bound on it nor a measure
 of what a return can recover. It reads high by the resident memory the allocator does
-not own. It reads low because glibc counts chunks freed into its per-thread caches as
-still in use, so they are inside the live bytes, and because live pages that are swapped
-out or never touched are not resident; the two readings are also not taken at one
-moment. Each record
-costs one read of `/proc/self/status` and one `mallinfo2` call, which walks each
-arena's free lists under that arena's lock; a `reclaim` record reads the status file
+not own. It reads low because live pages that are swapped out or never touched are not
+resident; the two readings are also not taken at one moment. Each record
+costs one read of `/proc/self/status` and one statistics epoch advance with two counter
+reads; a `reclaim` record reads the status file
 twice. The records of a run make at most five such reads per executed stage plus two
 per measured phase execution, plus two for each return inside the reasoning stage. The
 scheduler's records, and the phase records crossed on a thread that
 is running a stage body, are made whether or not the target is selected, and a completed
 `--timings-json` run carries those, resident sizes included, as
 `observations.stage_memory`; on a host without Linux procfs the resident figures are
-null, and on a target without glibc the allocator totals are null and a return of freed
+null, and in a process that does not install the producer allocator the totals are null and a return of freed
 pages does nothing. A measured phase crossed on a pool thread that is running no stage body makes no
 kept record: with the target selected it is logged, and with the target off it is
 dropped. Selecting the target writes each record to the log as it is made, and

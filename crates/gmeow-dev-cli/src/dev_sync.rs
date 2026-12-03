@@ -768,7 +768,7 @@ pub fn sync(
 
 /// One memory record as it is written to `observations.stage_memory` of the timings
 /// JSON. A figure the host could not supply is `null`: the resident sizes without Linux
-/// procfs, and the allocator totals without glibc.
+/// procfs, and the allocator totals without the producer allocator.
 fn stage_memory_observation(
     made: &gmeow_pipeline::memory_record::MemoryRecord,
 ) -> purrdf_lex::json::Value {

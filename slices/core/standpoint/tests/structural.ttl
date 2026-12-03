@@ -497,6 +497,23 @@ PREFIX logic: <https://blackcatinformatics.ca/logic/>
 ASK { gmeow:succeedsClaim rdfs:subPropertyOf gmeow:supersedes ; logic:domain logic:Thing ; logic:range logic:Thing . gmeow:correctsClaim logic:domain logic:Thing ; logic:range logic:Thing . gmeow:retractsClaim logic:domain gmeow:Activity ; logic:range logic:Thing . }""" ;
     gmeow:saRationale "Succession specializes supersession; universal claim-carrier bounds preserve the distinct sorts of assertion-act tokens, records and reifiers. Only the subject of withdrawal is necessarily an activity." .
 
+<https://example.org/lifecycle/tests/lifecycle-relations-do-not-type-claims-as-entities> a gmeow:StructuralAssertion ;
+    gmeow:saPolarity gmeow:mustNot ;
+    gmeow:saScope gmeow:scopeModuleAndExamples ;
+    gmeow:saPattern """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX logic: <https://blackcatinformatics.ca/logic/>
+PREFIX ex: <https://example.org/lifecycle/>
+ASK {
+ { VALUES ?relation { gmeow:succeedsClaim gmeow:correctsClaim gmeow:retractsClaim }
+   VALUES ?bound { logic:domain logic:range rdfs:domain rdfs:range }
+   ?relation ?bound gmeow:Entity . }
+ UNION
+ { VALUES ?token { ex:bobUsage ex:janetUsage ex:mistakenUsage ex:correctUsage ex:claim }
+   ?token a gmeow:Entity . }
+}""" ;
+    gmeow:saRationale "No lifecycle relation (gmeow:succeedsClaim, gmeow:correctsClaim, gmeow:retractsClaim) may declare gmeow:Entity as a domain or range, in either spelling, and no claim token of the worked example may be typed gmeow:Entity. Claim tokens are assertion acts (gmeow:Activity); an Entity bound would infer an enduring entity from every token a correction, succession or withdrawal relates." .
+
 <https://example.org/lifecycle/tests/correction-is-not-supersession> a gmeow:StructuralAssertion ;
     gmeow:saPolarity gmeow:mustNot ;
     gmeow:saScope gmeow:scopeModule ;
