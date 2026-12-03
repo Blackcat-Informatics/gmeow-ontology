@@ -488,12 +488,12 @@ The ceiling controls admission. It does not stop a running stage at its
 reservation or attribute process-wide RSS to one stage. Resident carriers
 and allocator slack also contribute to whole-process RSS.
 
-On glibc Linux, the scheduler also requests allocator reclamation once after each
+In the producer, which installs jemalloc as its allocator, the scheduler also requests a purge of free allocator pages once after each
 stage's publication and the carrier releases that completion caused, before the next
 stage is dispatched, and the reasoning stage requests it after preparing its input and
 after `reason-all`. That returns pages already freed by a completed stage instead of
-carrying arena slack beside the stages still running; on other allocators it is
-a no-op, and on every platform it changes only residency, never the live value graph or
+carrying arena slack beside the stages still running; in a process that does not
+install that allocator it is a no-op, and on every platform it changes only residency, never the live value graph or
 output.
 
 ### 3.1 The grounding-generator contract

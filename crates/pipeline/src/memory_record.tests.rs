@@ -81,7 +81,7 @@ fn phase_records_reach_the_enclosing_collection_and_only_it() {
 
 /// A hosted run is diagnosed from how much of the resident size is live data and how
 /// much the allocator kept after a free, so every record carries the allocator's own
-/// totals where glibc supplies them and they follow a real allocation. On a target
+/// totals where the producer allocator supplies them and they follow a real allocation. On a target
 /// without them the totals are absent, never zero.
 #[test]
 fn record_carries_allocator_totals_only_where_the_allocator_reports_them() {
@@ -95,8 +95,12 @@ fn record_carries_allocator_totals_only_where_the_allocator_reports_them() {
     #[cfg(all(target_os = "linux", target_env = "gnu"))]
     {
         let (before, after) = (
-            before.allocator.expect("glibc reports its totals"),
-            after.allocator.expect("glibc reports its totals"),
+            before
+                .allocator
+                .expect("the producer allocator reports its totals"),
+            after
+                .allocator
+                .expect("the producer allocator reports its totals"),
         );
         assert!(
             after.live_bytes - before.live_bytes >= 8 << 20,
