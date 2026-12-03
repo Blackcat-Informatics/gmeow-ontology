@@ -527,7 +527,7 @@ msgstr "ex:rnLicense a gmeow:Credential ; gmeow:credentialIssuer ex:nursingBoard
 
 msgctxt "https://blackcatinformatics.ca/gmeow/Skill|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:welding a gmeow:Skill ; rdfs:label \"arc welding\"@en ."
-msgstr "ex:welding a gmeow:Skill ; rdfs:label \"arc welding\"@en ."
+msgstr "ex:welding a gmeow:Skill ; rdfs:label \"电弧焊\"@zh ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/SkillProficiency|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:aliceWeldingProf a gmeow:SkillProficiency ; gmeow:skillProficiencyAgent ex:alice ; gmeow:skillProficiencyOf ex:welding ; gmeow:skillProficiencyLevel gmeow:dreyfusExpert ."

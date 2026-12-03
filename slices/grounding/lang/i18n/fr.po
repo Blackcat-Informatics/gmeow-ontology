@@ -1008,7 +1008,7 @@ msgstr "À utiliser lorsque le portail de cohérence natif doit garantir que gme
 
 msgctxt "https://blackcatinformatics.ca/gmeow/glossaryConceptFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
-msgstr "À éviter lorsque une seconde valeur rendrait l'enregistrement ambigu — retirez l'assertion plutôt que de l'affaiblir, et ne la reproduisez jamais sous forme de forme écrite à la main."
+msgstr "Éviter cet enregistrement lorsqu’une seconde valeur rendrait l’enregistrement ambigu — retirer l’assertion plutôt que de l’affaiblir, et ne jamais la reproduire comme forme rédigée à la main."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/glossaryConceptFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Read together with logic:characteristicSort: the pair (logic:characterizes gmeow:glossaryConcept, logic:characteristicSort logic:functionalProperty) is the whole obligation, and the OWL grounding view projects the matching characteristic from it."
@@ -1024,7 +1024,7 @@ msgstr "À utiliser lorsque le portail de cohérence natif doit garantir que gme
 
 msgctxt "https://blackcatinformatics.ca/gmeow/glossaryLanguageFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
-msgstr "À éviter lorsque une seconde valeur rendrait l'enregistrement ambigu — retirez l'assertion plutôt que de l'affaiblir, et ne la reproduisez jamais sous forme de forme écrite à la main."
+msgstr "Éviter cet enregistrement lorsqu’une seconde valeur rendrait l’enregistrement ambigu — retirer l’assertion plutôt que de l’affaiblir, et ne jamais la reproduire comme forme rédigée à la main."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/glossaryLanguageFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Read together with logic:characteristicSort: the pair (logic:characterizes gmeow:glossaryLanguage, logic:characteristicSort logic:functionalProperty) is the whole obligation, and the OWL grounding view projects the matching characteristic from it."
@@ -1040,7 +1040,7 @@ msgstr "À utiliser lorsque le portail de cohérence natif doit garantir que gme
 
 msgctxt "https://blackcatinformatics.ca/gmeow/glossaryPredicateFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
-msgstr "À éviter lorsque une seconde valeur rendrait l'enregistrement ambigu — retirez l'assertion plutôt que de l'affaiblir, et ne la reproduisez jamais sous forme de forme écrite à la main."
+msgstr "Éviter cet enregistrement lorsqu’une seconde valeur rendrait l’enregistrement ambigu — retirer l’assertion plutôt que de l’affaiblir, et ne jamais la reproduire comme forme rédigée à la main."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/glossaryPredicateFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Read together with logic:characteristicSort: the pair (logic:characterizes gmeow:glossaryPredicate, logic:characteristicSort logic:functionalProperty) is the whole obligation, and the OWL grounding view projects the matching characteristic from it."
@@ -1056,7 +1056,7 @@ msgstr "À utiliser lorsque le portail de cohérence natif doit garantir que gme
 
 msgctxt "https://blackcatinformatics.ca/gmeow/glossarySenseFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
-msgstr "À éviter lorsque une seconde valeur rendrait l'enregistrement ambigu — retirez l'assertion plutôt que de l'affaiblir, et ne la reproduisez jamais sous forme de forme écrite à la main."
+msgstr "Éviter cet enregistrement lorsqu’une seconde valeur rendrait l’enregistrement ambigu — retirer l’assertion plutôt que de l’affaiblir, et ne jamais la reproduire comme forme rédigée à la main."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/glossarySenseFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Read together with logic:characteristicSort: the pair (logic:characterizes gmeow:glossarySense, logic:characteristicSort logic:functionalProperty) is the whole obligation, and the OWL grounding view projects the matching characteristic from it."
@@ -1072,7 +1072,7 @@ msgstr "À utiliser lorsque le portail de cohérence natif doit garantir que gme
 
 msgctxt "https://blackcatinformatics.ca/gmeow/glossarySliceFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
-msgstr "À éviter lorsque une seconde valeur rendrait l'enregistrement ambigu — retirez l'assertion plutôt que de l'affaiblir, et ne la reproduisez jamais sous forme de forme écrite à la main."
+msgstr "Éviter cet enregistrement lorsqu’une seconde valeur rendrait l’enregistrement ambigu — retirer l’assertion plutôt que de l’affaiblir, et ne jamais la reproduire comme forme rédigée à la main."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/glossarySliceFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Read together with logic:characteristicSort: the pair (logic:characterizes gmeow:glossarySlice, logic:characteristicSort logic:functionalProperty) is the whole obligation, and the OWL grounding view projects the matching characteristic from it."
@@ -1088,7 +1088,7 @@ msgstr "À utiliser lorsque le portail de cohérence natif doit garantir que gme
 
 msgctxt "https://blackcatinformatics.ca/gmeow/glossarySourceFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
-msgstr "À éviter lorsque une seconde valeur rendrait l'enregistrement ambigu — retirez l'assertion plutôt que de l'affaiblir, et ne la reproduisez jamais sous forme de forme écrite à la main."
+msgstr "Éviter cet enregistrement lorsqu’une seconde valeur rendrait l’enregistrement ambigu — retirer l’assertion plutôt que de l’affaiblir, et ne jamais la reproduire comme forme rédigée à la main."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/glossarySourceFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Read together with logic:characteristicSort: the pair (logic:characterizes gmeow:glossarySource, logic:characteristicSort logic:functionalProperty) is the whole obligation, and the OWL grounding view projects the matching characteristic from it."
@@ -1104,7 +1104,7 @@ msgstr "À utiliser lorsque le portail de cohérence natif doit garantir que gme
 
 msgctxt "https://blackcatinformatics.ca/gmeow/glossaryTermFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
-msgstr "À éviter lorsque une seconde valeur rendrait l'enregistrement ambigu — retirez l'assertion plutôt que de l'affaiblir, et ne la reproduisez jamais sous forme de forme écrite à la main."
+msgstr "Éviter cet enregistrement lorsqu’une seconde valeur rendrait l’enregistrement ambigu — retirer l’assertion plutôt que de l’affaiblir, et ne jamais la reproduire comme forme rédigée à la main."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/glossaryTermFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Read together with logic:characteristicSort: the pair (logic:characterizes gmeow:glossaryTerm, logic:characteristicSort logic:functionalProperty) is the whole obligation, and the OWL grounding view projects the matching characteristic from it."
@@ -1120,7 +1120,7 @@ msgstr "À utiliser lorsque le portail de cohérence natif doit garantir que gme
 
 msgctxt "https://blackcatinformatics.ca/gmeow/glossaryTranslationFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
-msgstr "À éviter lorsque une seconde valeur rendrait l'enregistrement ambigu — retirez l'assertion plutôt que de l'affaiblir, et ne la reproduisez jamais sous forme de forme écrite à la main."
+msgstr "Éviter cet enregistrement lorsqu’une seconde valeur rendrait l’enregistrement ambigu — retirer l’assertion plutôt que de l’affaiblir, et ne jamais la reproduire comme forme rédigée à la main."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/glossaryTranslationFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Read together with logic:characteristicSort: the pair (logic:characterizes gmeow:glossaryTranslation, logic:characteristicSort logic:functionalProperty) is the whole obligation, and the OWL grounding view projects the matching characteristic from it."
@@ -1136,7 +1136,7 @@ msgstr "À utiliser lorsque le portail de cohérence natif doit garantir que gme
 
 msgctxt "https://blackcatinformatics.ca/gmeow/glossaryUnitFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
-msgstr "À éviter lorsque une seconde valeur rendrait l'enregistrement ambigu — retirez l'assertion plutôt que de l'affaiblir, et ne la reproduisez jamais sous forme de forme écrite à la main."
+msgstr "Éviter cet enregistrement lorsqu’une seconde valeur rendrait l’enregistrement ambigu — retirer l’assertion plutôt que de l’affaiblir, et ne jamais la reproduire comme forme rédigée à la main."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/glossaryUnitFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Read together with logic:characteristicSort: the pair (logic:characterizes gmeow:glossaryUnit, logic:characteristicSort logic:functionalProperty) is the whole obligation, and the OWL grounding view projects the matching characteristic from it."
@@ -1152,7 +1152,7 @@ msgstr "À utiliser lorsque le portail de cohérence natif doit garantir que gme
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnArityFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
-msgstr "À éviter lorsque une seconde valeur rendrait l'enregistrement ambigu — retirez l'assertion plutôt que de l'affaiblir, et ne la reproduisez jamais sous forme de forme écrite à la main."
+msgstr "Éviter cet enregistrement lorsqu’une seconde valeur rendrait l’enregistrement ambigu — retirer l’assertion plutôt que de l’affaiblir, et ne jamais la reproduire comme forme rédigée à la main."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnArityFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Read together with logic:characteristicSort: the pair (logic:characterizes gmeow:gmnArity, logic:characteristicSort logic:functionalProperty) is the whole obligation, and the OWL grounding view projects the matching characteristic from it."
@@ -1168,7 +1168,7 @@ msgstr "À utiliser lorsque le portail de cohérence natif doit garantir que gme
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnAsciiFallbackFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
-msgstr "À éviter lorsque une seconde valeur rendrait l'enregistrement ambigu — retirez l'assertion plutôt que de l'affaiblir, et ne la reproduisez jamais sous forme de forme écrite à la main."
+msgstr "Éviter cet enregistrement lorsqu’une seconde valeur rendrait l’enregistrement ambigu — retirer l’assertion plutôt que de l’affaiblir, et ne jamais la reproduire comme forme rédigée à la main."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnAsciiFallbackFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Read together with logic:characteristicSort: the pair (logic:characterizes gmeow:gmnAsciiFallback, logic:characteristicSort logic:functionalProperty) is the whole obligation, and the OWL grounding view projects the matching characteristic from it."
@@ -1184,7 +1184,7 @@ msgstr "À utiliser lorsque le portail de cohérence natif doit garantir que gme
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateDenotationFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
-msgstr "À éviter lorsque une seconde valeur rendrait l'enregistrement ambigu — retirez l'assertion plutôt que de l'affaiblir, et ne la reproduisez jamais sous forme de forme écrite à la main."
+msgstr "Éviter cet enregistrement lorsqu’une seconde valeur rendrait l’enregistrement ambigu — retirer l’assertion plutôt que de l’affaiblir, et ne jamais la reproduire comme forme rédigée à la main."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateDenotationFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Read together with logic:characteristicSort: the pair (logic:characterizes gmeow:gmnCandidateDenotation, logic:characteristicSort logic:functionalProperty) is the whole obligation, and the OWL grounding view projects the matching characteristic from it."
@@ -1200,7 +1200,7 @@ msgstr "À utiliser lorsque le portail de cohérence natif doit garantir que gme
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateGlyphFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
-msgstr "À éviter lorsque une seconde valeur rendrait l'enregistrement ambigu — retirez l'assertion plutôt que de l'affaiblir, et ne la reproduisez jamais sous forme de forme écrite à la main."
+msgstr "Éviter cet enregistrement lorsqu’une seconde valeur rendrait l’enregistrement ambigu — retirer l’assertion plutôt que de l’affaiblir, et ne jamais la reproduire comme forme rédigée à la main."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateGlyphFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Read together with logic:characteristicSort: the pair (logic:characterizes gmeow:gmnCandidateGlyph, logic:characteristicSort logic:functionalProperty) is the whole obligation, and the OWL grounding view projects the matching characteristic from it."
@@ -1216,7 +1216,7 @@ msgstr "À utiliser lorsque le portail de cohérence natif doit garantir que gme
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateTargetFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
-msgstr "À éviter lorsque une seconde valeur rendrait l'enregistrement ambigu — retirez l'assertion plutôt que de l'affaiblir, et ne la reproduisez jamais sous forme de forme écrite à la main."
+msgstr "Éviter cet enregistrement lorsqu’une seconde valeur rendrait l’enregistrement ambigu — retirer l’assertion plutôt que de l’affaiblir, et ne jamais la reproduire comme forme rédigée à la main."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnCandidateTargetFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Read together with logic:characteristicSort: the pair (logic:characterizes gmeow:gmnCandidateTarget, logic:characteristicSort logic:functionalProperty) is the whole obligation, and the OWL grounding view projects the matching characteristic from it."
@@ -1232,7 +1232,7 @@ msgstr "À utiliser lorsque le portail de cohérence natif doit garantir que gme
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenotationGraphemeFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
-msgstr "À éviter lorsque une seconde valeur rendrait l'enregistrement ambigu — retirez l'assertion plutôt que de l'affaiblir, et ne la reproduisez jamais sous forme de forme écrite à la main."
+msgstr "Éviter cet enregistrement lorsqu’une seconde valeur rendrait l’enregistrement ambigu — retirer l’assertion plutôt que de l’affaiblir, et ne jamais la reproduire comme forme rédigée à la main."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDenotationGraphemeFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Read together with logic:characteristicSort: the pair (logic:characterizes gmeow:gmnDenotationGrapheme, logic:characteristicSort logic:functionalProperty) is the whole obligation, and the OWL grounding view projects the matching characteristic from it."
@@ -1248,7 +1248,7 @@ msgstr "À utiliser lorsque le portail de cohérence natif doit garantir que gme
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryEntryAliasFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
-msgstr "À éviter lorsque une seconde valeur rendrait l'enregistrement ambigu — retirez l'assertion plutôt que de l'affaiblir, et ne la reproduisez jamais sous forme de forme écrite à la main."
+msgstr "Éviter cet enregistrement lorsqu’une seconde valeur rendrait l’enregistrement ambigu — retirer l’assertion plutôt que de l’affaiblir, et ne jamais la reproduire comme forme rédigée à la main."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryEntryAliasFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Read together with logic:characteristicSort: the pair (logic:characterizes gmeow:gmnDictionaryEntryAlias, logic:characteristicSort logic:functionalProperty) is the whole obligation, and the OWL grounding view projects the matching characteristic from it."
@@ -1264,7 +1264,7 @@ msgstr "À utiliser lorsque le portail de cohérence natif doit garantir que gme
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryEntryTermFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
-msgstr "À éviter lorsque une seconde valeur rendrait l'enregistrement ambigu — retirez l'assertion plutôt que de l'affaiblir, et ne la reproduisez jamais sous forme de forme écrite à la main."
+msgstr "Éviter cet enregistrement lorsqu’une seconde valeur rendrait l’enregistrement ambigu — retirer l’assertion plutôt que de l’affaiblir, et ne jamais la reproduire comme forme rédigée à la main."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDictionaryEntryTermFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Read together with logic:characteristicSort: the pair (logic:characterizes gmeow:gmnDictionaryEntryTerm, logic:characteristicSort logic:functionalProperty) is the whole obligation, and the OWL grounding view projects the matching characteristic from it."
@@ -1280,7 +1280,7 @@ msgstr "À utiliser lorsque le portail de cohérence natif doit garantir que gme
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionBasisFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
-msgstr "À éviter lorsque une seconde valeur rendrait l'enregistrement ambigu — retirez l'assertion plutôt que de l'affaiblir, et ne la reproduisez jamais sous forme de forme écrite à la main."
+msgstr "Éviter cet enregistrement lorsqu’une seconde valeur rendrait l’enregistrement ambigu — retirer l’assertion plutôt que de l’affaiblir, et ne jamais la reproduire comme forme rédigée à la main."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionBasisFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Read together with logic:characteristicSort: the pair (logic:characterizes gmeow:gmnDispositionBasis, logic:characteristicSort logic:functionalProperty) is the whole obligation, and the OWL grounding view projects the matching characteristic from it."
@@ -1296,7 +1296,7 @@ msgstr "À utiliser lorsque le portail de cohérence natif doit garantir que gme
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionRationaleFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
-msgstr "À éviter lorsque une seconde valeur rendrait l'enregistrement ambigu — retirez l'assertion plutôt que de l'affaiblir, et ne la reproduisez jamais sous forme de forme écrite à la main."
+msgstr "Éviter cet enregistrement lorsqu’une seconde valeur rendrait l’enregistrement ambigu — retirer l’assertion plutôt que de l’affaiblir, et ne jamais la reproduire comme forme rédigée à la main."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnDispositionRationaleFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Read together with logic:characteristicSort: the pair (logic:characterizes gmeow:gmnDispositionRationale, logic:characteristicSort logic:functionalProperty) is the whole obligation, and the OWL grounding view projects the matching characteristic from it."
@@ -1312,7 +1312,7 @@ msgstr "À utiliser lorsque le portail de cohérence natif doit garantir que gme
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingLevelFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
-msgstr "À éviter lorsque une seconde valeur rendrait l'enregistrement ambigu — retirez l'assertion plutôt que de l'affaiblir, et ne la reproduisez jamais sous forme de forme écrite à la main."
+msgstr "Éviter cet enregistrement lorsqu’une seconde valeur rendrait l’enregistrement ambigu — retirer l’assertion plutôt que de l’affaiblir, et ne jamais la reproduire comme forme rédigée à la main."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnRingLevelFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Read together with logic:characteristicSort: the pair (logic:characterizes gmeow:gmnRingLevel, logic:characteristicSort logic:functionalProperty) is the whole obligation, and the OWL grounding view projects the matching characteristic from it."
@@ -1328,7 +1328,7 @@ msgstr "À utiliser lorsque le portail de cohérence natif doit garantir que gme
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnSpokenLabelFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
-msgstr "À éviter lorsque une seconde valeur rendrait l'enregistrement ambigu — retirez l'assertion plutôt que de l'affaiblir, et ne la reproduisez jamais sous forme de forme écrite à la main."
+msgstr "Éviter cet enregistrement lorsqu’une seconde valeur rendrait l’enregistrement ambigu — retirer l’assertion plutôt que de l’affaiblir, et ne jamais la reproduire comme forme rédigée à la main."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnSpokenLabelFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Read together with logic:characteristicSort: the pair (logic:characterizes gmeow:gmnSpokenLabel, logic:characteristicSort logic:functionalProperty) is the whole obligation, and the OWL grounding view projects the matching characteristic from it."
@@ -1344,7 +1344,7 @@ msgstr "À utiliser lorsque le portail de cohérence natif doit garantir que gme
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnSymbolDispositionFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
-msgstr "À éviter lorsque une seconde valeur rendrait l'enregistrement ambigu — retirez l'assertion plutôt que de l'affaiblir, et ne la reproduisez jamais sous forme de forme écrite à la main."
+msgstr "Éviter cet enregistrement lorsqu’une seconde valeur rendrait l’enregistrement ambigu — retirer l’assertion plutôt que de l’affaiblir, et ne jamais la reproduire comme forme rédigée à la main."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnSymbolDispositionFunctionality|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Read together with logic:characteristicSort: the pair (logic:characterizes gmeow:gmnSymbolDisposition, logic:characteristicSort logic:functionalProperty) is the whole obligation, and the OWL grounding view projects the matching characteristic from it."
@@ -2834,11 +2834,11 @@ msgstr "GTS"
 
 msgctxt "https://blackcatinformatics.ca/lang/nquads|rdfs:label"
 msgid "N-Quads"
-msgstr "N-Quads"
+msgstr "sérialisation N-Quads"
 
 msgctxt "https://blackcatinformatics.ca/lang/pydantic|rdfs:label"
 msgid "Pydantic v2"
-msgstr "Pydantic v2"
+msgstr "Pydantic v2 (modèles Python)"
 
 msgctxt "https://blackcatinformatics.ca/lang/latinScript|rdfs:label"
 msgid "Latin script"
@@ -3366,11 +3366,11 @@ msgstr "trait morphologique"
 
 msgctxt "https://blackcatinformatics.ca/lang/featureKey|rdfs:label"
 msgid "feature key"
-msgstr "clé du trait"
+msgstr "clé de trait"
 
 msgctxt "https://blackcatinformatics.ca/lang/featureValue|rdfs:label"
 msgid "feature value"
-msgstr "valeur du trait"
+msgstr "valeur de trait"
 
 msgctxt "https://blackcatinformatics.ca/lang/featureLayer|rdfs:label"
 msgid "feature layer"
@@ -10090,7 +10090,7 @@ msgstr "Ne pas ajuster à la main la valeur loin du coût mesuré — la primiti
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnSecurityRingFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
-msgstr "Ne pas utiliser cet enregistrement lorsqu’une seconde valeur rendrait l’enregistrement ambigu — retirer l’assertion plutôt que l’affaiblir, et ne jamais la répliquer comme forme rédigée à la main."
+msgstr "Éviter cet enregistrement lorsqu’une seconde valeur rendrait l’enregistrement ambigu — retirer l’assertion plutôt que de l’affaiblir, et ne jamais la reproduire comme forme rédigée à la main."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/linearRegex|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid equating this datatype with SPARQL REGEX, SHACL pattern syntax or a guarantee that enumeration of all matches is linear."

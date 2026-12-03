@@ -338,7 +338,7 @@ msgstr "具名的 GTS 规格（规范 §13）——段所声明的一组目的�
 
 msgctxt "https://blackcatinformatics.ca/gmeow/GTSProfile|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:musicPackage a gmeow:GTSProfile ; rdfs:label \"music-package profile\"@en ."
-msgstr "ex:musicPackage a gmeow:GTSProfile ; rdfs:label \"music-package profile\"@en ."
+msgstr "ex:musicPackage a gmeow:GTSProfile ; rdfs:label \"音乐包规格\"@zh ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/GTSSegment|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "GTS Segment"
@@ -929,7 +929,7 @@ msgstr "GTS 头部标识"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gtsProfile|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "GTS profile"
-msgstr "GTS 轮廓"
+msgstr "GTS 规格"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gtsProfileAiPackage|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "ai-package profile"

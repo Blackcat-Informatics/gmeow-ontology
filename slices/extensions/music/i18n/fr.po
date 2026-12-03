@@ -2879,7 +2879,7 @@ msgstr "Valeur de dynamique"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/FormFunction|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Form Function"
-msgstr "Fonction de forme"
+msgstr "Fonction formelle"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/GenerativeProcess|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Generative Process"

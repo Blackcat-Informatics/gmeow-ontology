@@ -874,7 +874,7 @@ msgstr "Un profil GTS nommé (spéc. §13) — un ensemble d'objectif et d'exige
 
 msgctxt "https://blackcatinformatics.ca/gmeow/GTSProfile|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:musicPackage a gmeow:GTSProfile ; rdfs:label \"music-package profile\"@en ."
-msgstr "ex:musicPackage a gmeow:GTSProfile ; rdfs:label \"music-package profile\"@en ."
+msgstr "ex:musicPackage a gmeow:GTSProfile ; rdfs:label \"profil de paquet musical\"@fr ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/GTSSegment|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "GTS Segment"
