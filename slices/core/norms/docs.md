@@ -393,19 +393,28 @@ matter it names (`gmeow:savedMatter`), whatever the operating periods would othe
 boundary (`gmeow:transitionEvent`) and its source (`gmeow:transitionSource`) are mandatory. The rule
 fixes which version governs a saved matter; it does not record the outcome of that matter.
 
+**Kinds that begin and end a version.** `gmeow:VersionBeganByKindConstraint` requires the event named by
+`gmeow:versionBeganBy` to be an enactment, a commencement or an amendment. `gmeow:VersionEndedByKindConstraint`
+requires the event named by `gmeow:versionEndedBy` to be an amendment or a repeal. An enactment or
+commencement never ends a version and a repeal never begins one.
+
 **Change.** A change to a cited provision is a legal effect event of kind amendment or repeal that
 begins or ends one of its versions. A publication time, an authority claim, a rulemap status or the
 suppression of a claim is not a legal effect event, and no axiom derives a change from any of them.
+
+**Rulemap status.** A `gmeow:RulemapStatusRecord` carries the status token that an external rule map declares
+(`gmeow:rulemapStatus`) for one provision version (`gmeow:statusOfVersion`). It is disjoint from
+`gmeow:LegalEffectEvent`: a status such as expired or replaced ends no version, and a version ends only
+through `gmeow:versionEndedBy`. The record stays queryable beside the version it describes.
 
 **Historic and current account.** The version that governed at a date and the version with no
 recorded end are both queries over the same records. The historic basis for a past dispute is read
 from the governing version at the dispute's material date, and the current account is read from the
 version without an end.
 
-**Boundaries of the vocabulary.** The beginning kinds (enactment, commencement, amendment) and the
-ending kinds (amendment, repeal) are a usage contract that no axiom enforces. Savings are stated per
+**Boundaries of the vocabulary.** Savings are stated per
 matter event: a source that saves a class of matters by condition is recorded by naming each matter
-it saves. The rulemap status of an external rule map is not modelled. A legal interpretation that a
+it saves. A legal interpretation that a
 holder withdraws is a `gmeow:InterpretationWithdrawal`, not a legal effect event.
 
 **Withdrawal of an interpretation.** A `gmeow:InterpretationWithdrawal` is the act of the holder of an

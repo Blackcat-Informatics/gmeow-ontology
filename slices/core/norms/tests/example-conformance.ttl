@@ -17,3 +17,17 @@ ex:ecDissentingAuthoritySubclass a gmeow:ExampleConformance ;
     gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
     gmeow:expectedSourceShape gmeow:DissentNotBindingConstraintProceduralConstraintShape ;
     gmeow:conformanceRationale "Dissenting reasons cannot assert binding force even when the claim is typed only as an authority claim subclass." .
+
+ex:ecVersionBegunByRepeal a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/version-began-by-repeal.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape gmeow:VersionBeganByKindConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "A repeal only ends a provision version, so a version begun by a repeal is refused; the amendment that ends it is a permitted ending." .
+
+ex:ecVersionEndedByEnactment a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/version-ended-by-enactment.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape gmeow:VersionEndedByKindConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "An enactment only begins a provision version, so a version ended by an enactment is refused; the enactment that begins it is a permitted beginning." .
