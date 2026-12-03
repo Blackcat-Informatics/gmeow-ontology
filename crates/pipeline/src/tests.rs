@@ -6,6 +6,13 @@
 //! Turtle round-trip. P2: the self-verifying cache, provenance stamping, and
 //! scheduler determinism.
 
+/// The unit tests run on the producer allocator so the memory records and the purge they
+/// exercise read the allocator that serves them.
+#[cfg(all(target_os = "linux", target_env = "gnu"))]
+#[global_allocator]
+static TEST_ALLOCATOR: crate::allocator_observation::ProducerAllocator =
+    crate::allocator_observation::ProducerAllocator;
+
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;

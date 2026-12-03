@@ -38,13 +38,6 @@
 
 pub mod allocator_observation;
 
-/// The unit tests run on the producer allocator so the memory records and the purge they
-/// exercise read the allocator that serves them.
-#[cfg(all(test, target_os = "linux", target_env = "gnu"))]
-#[global_allocator]
-static TEST_ALLOCATOR: allocator_observation::ProducerAllocator =
-    allocator_observation::ProducerAllocator;
-
 pub mod branch_base;
 pub mod bundle;
 // The bundle READ side lives in the leaf crate `gmeow-bundle-view` so a consumer
