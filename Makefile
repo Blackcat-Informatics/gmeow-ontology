@@ -1006,18 +1006,24 @@ maint-refresh-wasm-assets: ## Prepare all browser assets, produce and gate once,
 	done
 	@echo "OK: all six browser assets passed the full gate and Node parity."
 
+# Every PurRDF package the workspace manifest declares; all of them lock to one release.
+PURRDF_PACKAGES := $(shell sed -n 's/^\(purrdf[a-z0-9-]*\) = .*/\1/p' Cargo.toml)
+
 .PHONY: maint-pin-purrdf
 maint-pin-purrdf: ## Resolve the authored PurRDF dependency requirements in all three committed workspace locks; qualification is separate.
-	cargo update -p purrdf
+	cargo update $(addprefix -p ,$(PURRDF_PACKAGES))
 	cargo update --manifest-path fuzz/Cargo.toml -p purrdf
 	cargo update --manifest-path validations/common-logic-fol/clif2tptp/Cargo.toml -p purrdf
 
-maint-bump-purrdf: ## Select VERSION within the declared PurRDF requirements, update both locks, and gate every wasm engine.
+maint-bump-purrdf: ## Select VERSION within the declared PurRDF requirements, update all three locks, and gate every wasm engine.
 	@test -n "$(VERSION)" || { echo "ERROR: VERSION is required, e.g. make maint-bump-purrdf VERSION=3.0.0"; exit 1; }
-	@# Requirements stay authored in the manifests. Both committed lockfiles select
+	@# Requirements stay authored in the manifests. The committed lockfiles select
 	@# exact releases; every statically linked browser engine must be rebuilt too.
-	cargo update -p purrdf --precise $(VERSION)
+	@# The native substrate refuses mixed PurRDF versions, so every package the
+	@# workspace declares is selected, including those outside the facade's graph.
+	@set -e; for package in $(PURRDF_PACKAGES); do cargo update -p "$$package" --precise $(VERSION); done
 	cargo update --manifest-path fuzz/Cargo.toml -p purrdf --precise $(VERSION)
+	cargo update --manifest-path validations/common-logic-fol/clif2tptp/Cargo.toml -p purrdf --precise $(VERSION)
 	$(MAKE) maint-refresh-wasm-assets
 	@# Every engine must stamp the selected substrate AND carry current digests.
 	@# Each explicit refresh updates only its own files. The MCP digest inventories
