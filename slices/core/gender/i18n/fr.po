@@ -515,7 +515,7 @@ msgstr "Faire pointer la personne vers une valeur gmeow:SexAssignedAtBirth ; la 
 
 msgctxt "https://blackcatinformatics.ca/gmeow/Gender|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:genderXochihua a gmeow:Gender ; rdfs:label \"xochihua\"@en ."
-msgstr "ex:genderXochihua a gmeow:Gender ; rdfs:label \"xochihua\"@en ."
+msgstr "ex:genderXochihua a gmeow:Gender ; rdfs:label \"xochihua\"@fr ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/GenderExpression|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:ge a gmeow:GenderExpression ; gmeow:expressionValue gmeow:expressionAndrogynous ; gmeow:selfAsserted true ."
@@ -523,7 +523,7 @@ msgstr "ex:ge a gmeow:GenderExpression ; gmeow:expressionValue gmeow:expressionA
 
 msgctxt "https://blackcatinformatics.ca/gmeow/GenderExpressionStyle|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:expressionButch a gmeow:GenderExpressionStyle ; rdfs:label \"butch\"@en ."
-msgstr "ex:expressionButch a gmeow:GenderExpressionStyle ; rdfs:label \"butch\"@en ."
+msgstr "ex:expressionButch a gmeow:GenderExpressionStyle ; rdfs:label \"butch\"@fr ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/GenderIdentity|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:gi a gmeow:GenderIdentity ; gmeow:genderValue gmeow:genderNonBinary ; gmeow:selfAsserted true ; gmeow:hasDeterminacy gmeow:determinacyFuzzy ."
@@ -555,7 +555,7 @@ msgstr "ex:lillith gmeow:hasGenderIdentity ex:gi ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/intersexVariation|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:lillith gmeow:intersexVariation \"variation noted on record\"@en ."
-msgstr "ex:lillith gmeow:intersexVariation \"variation noted on record\"@en ."
+msgstr "ex:lillith gmeow:intersexVariation \"variation consignée au dossier\"@fr ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sexAssignedAtBirth|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:lillith gmeow:sexAssignedAtBirth gmeow:saabFemale ; gmeow:hasSensitivity gmeow:sensitivitySensitivePersonal ."

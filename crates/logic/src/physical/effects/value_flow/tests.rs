@@ -6,6 +6,20 @@
 use super::*;
 use crate::rule_ir::{EvalAtom, EvalRule, FactStore, least_model_of_reduct};
 
+/// Prepare and apply one condition in a single step, as support publication
+/// does for each member.
+fn publish_condition(
+    state: &mut FlowSummary,
+    predicate: usize,
+    side: usize,
+    value: usize,
+    opposite: Members<'_>,
+    size: usize,
+) -> bool {
+    let prepared = state.prepare_condition(predicate, side, value, opposite, size);
+    state.apply_condition(prepared, value, size)
+}
+
 fn term(value: &str) -> EvalTerm {
     if value.starts_with('?') {
         EvalTerm::var(value)
@@ -322,6 +336,114 @@ fn conditional_supports_preserve_dense_identity_without_dense_storage() {
         *hash.finalize().as_bytes()
     };
     assert_eq!(digest(&support), digest(&AdaptiveDomain::Dense(values)));
+}
+
+/// INVARIANT: publishing a support from a sparse member list is the same
+/// operation as publishing it from a bitset. Union, containment and rectangle
+/// coverage return the same answer, and the receiver switches to the bitset
+/// representation under the same condition, for every sparse and dense receiver.
+#[test]
+fn sparse_operands_denote_the_same_support_as_bitset_operands() {
+    let size = 640;
+    let bitset = |members: &[usize]| {
+        let mut domain = Domain::empty(size);
+        for &member in members {
+            domain.insert(member);
+        }
+        domain
+    };
+    let wide: Vec<usize> = (0..45).map(|member| member * 14 + 1).collect();
+    let sets: [&[usize]; 7] = [
+        &[],
+        &[3],
+        &[3, 70],
+        &[3, 70, 639],
+        &[0, 1, 2, 3, 4, 5, 6, 7, 8],
+        &[0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+        &wide,
+    ];
+    for receiver in sets {
+        let mut base = AdaptiveDomain::empty(size);
+        base.union(&bitset(receiver));
+        for operand in sets {
+            let dense = bitset(operand);
+            let expected_subset = operand.iter().all(|member| receiver.contains(member));
+            assert_eq!(
+                base.contains_all(Members::Dense(&dense)),
+                expected_subset,
+                "receiver {receiver:?} operand {operand:?}"
+            );
+            assert_eq!(
+                base.contains_all(Members::Sparse(operand)),
+                expected_subset,
+                "receiver {receiver:?} operand {operand:?}"
+            );
+
+            let (mut from_dense, mut from_sparse) = (base.clone(), base.clone());
+            assert_eq!(
+                from_dense.union_members(Members::Dense(&dense)),
+                from_sparse.union_members(Members::Sparse(operand)),
+                "receiver {receiver:?} operand {operand:?}"
+            );
+            assert_eq!(from_dense.to_domain(), from_sparse.to_domain());
+            assert_eq!(
+                matches!(from_dense, AdaptiveDomain::Dense(_)),
+                matches!(from_sparse, AdaptiveDomain::Dense(_)),
+                "receiver {receiver:?} operand {operand:?}"
+            );
+
+            let mut relation = RelationSummary::empty(size);
+            relation.publish_rectangle([bitset(receiver), bitset(receiver)]);
+            for side in 0..2 {
+                for value in receiver.iter().copied().chain([5]) {
+                    assert_eq!(
+                        relation.rectangle_covers(side, value, Members::Dense(&dense)),
+                        relation.rectangle_covers(side, value, Members::Sparse(operand)),
+                        "side {side} value {value} operand {operand:?}"
+                    );
+                }
+            }
+        }
+    }
+}
+
+/// INVARIANT: a row table holds each distinct support content exactly once, and
+/// finds it whichever representation presents it, so equal supports always share
+/// one resident row and a retired content leaves the table.
+#[test]
+fn row_table_keeps_one_resident_row_per_content_across_representations() {
+    let size = 640;
+    let members = [3, 70, 639];
+    let sparse = AdaptiveDomain::Sparse {
+        size,
+        values: members.to_vec(),
+    };
+    let mut bits = Domain::empty(size);
+    for member in members {
+        bits.insert(member);
+    }
+    let dense = AdaptiveDomain::Dense(bits);
+    assert_eq!(sparse.content_fold(), dense.content_fold());
+
+    let mut table = RowTable::default();
+    let first = table.intern(sparse);
+    let second = table.intern(dense);
+    assert!(Row::ptr_eq(&first, &second));
+    let other = table.intern(AdaptiveDomain::Sparse {
+        size,
+        values: vec![3, 70],
+    });
+    assert!(!Row::ptr_eq(&first, &other));
+    assert_eq!(table.resident, 2);
+    assert_eq!(table.footprint().rows, 2);
+
+    // Held by the table, `first` and `second` only: not retirable while shared.
+    table.retire(Row::clone(&first));
+    assert_eq!(table.resident, 2);
+    drop(second);
+    drop(other);
+    table.retire(first);
+    assert_eq!(table.resident, 1);
 }
 
 #[test]
@@ -1660,9 +1782,30 @@ fn value_classes_separate_values_named_only_by_a_one_sided_published_support() {
         ],
         &analysis.universe,
     );
-    assert!(state.publish_condition(left, 0, value(0), &two, size));
-    assert!(state.publish_condition(left, 0, value(6), &two, size));
-    assert!(state.publish_condition(left, 1, value(2), &Domain::one(size, value(0)), size));
+    assert!(publish_condition(
+        &mut state,
+        left,
+        0,
+        value(0),
+        Members::Dense(&two),
+        size
+    ));
+    assert!(publish_condition(
+        &mut state,
+        left,
+        0,
+        value(6),
+        Members::Dense(&two),
+        size
+    ));
+    assert!(publish_condition(
+        &mut state,
+        left,
+        1,
+        value(2),
+        Members::Dense(&Domain::one(size, value(0))),
+        size
+    ));
     let lowered = &analysis.rules[0];
     let upper = analysis.bindings(lowered, &state).unwrap();
     let head = &lowered.heads[0];
@@ -1853,7 +1996,7 @@ fn published_member_support_is_the_representative_support_transposed() {
                 opposite: stored,
             };
             let mut state = analysis.summarize(std::iter::empty());
-            let mut scratch = Domain::empty(size);
+            let mut scratch = TransposeScratch::new(size);
             let mut domains = std::array::from_fn(|_| Domain::all(size));
             analysis.publish_head_support(
                 &mut state,
@@ -2093,14 +2236,35 @@ fn interned_support_rows_share_equal_content_and_grow_without_aliasing() {
 
     let mut opposite = Domain::empty(size);
     opposite.insert(node(3));
-    assert!(state.publish_condition(left, 0, node(2), &opposite, size));
-    assert!(state.publish_condition(left, 0, node(4), &opposite, size));
+    assert!(publish_condition(
+        &mut state,
+        left,
+        0,
+        node(2),
+        Members::Dense(&opposite),
+        size
+    ));
+    assert!(publish_condition(
+        &mut state,
+        left,
+        0,
+        node(4),
+        Members::Dense(&opposite),
+        size
+    ));
     assert!(
         Row::ptr_eq(&row(&state, 2), &row(&state, 4)),
         "published rows intern"
     );
     assert!(
-        !state.publish_condition(left, 0, node(2), &opposite, size),
+        !publish_condition(
+            &mut state,
+            left,
+            0,
+            node(2),
+            Members::Dense(&opposite),
+            size
+        ),
         "a contained support is no change",
     );
 
@@ -2109,7 +2273,14 @@ fn interned_support_rows_share_equal_content_and_grow_without_aliasing() {
         |state: &FlowSummary, index: usize| row(state, index).indices().collect::<Vec<_>>();
     assert_eq!(indices(&state, 1), vec![node(5)], "sharers start equal");
     assert_eq!(indices(&state, 0), vec![node(5)]);
-    assert!(state.publish_condition(left, 0, node(0), &opposite, size));
+    assert!(publish_condition(
+        &mut state,
+        left,
+        0,
+        node(0),
+        Members::Dense(&opposite),
+        size
+    ));
     assert_eq!(indices(&state, 0), {
         let mut expected = vec![node(3), node(5)];
         expected.sort_unstable();
@@ -2125,11 +2296,25 @@ fn interned_support_rows_share_equal_content_and_grow_without_aliasing() {
 
     // A snapshot keeps displaced content alive without observing later growth.
     opposite.insert(node(0));
-    assert!(state.publish_condition(left, 0, node(2), &opposite, size));
+    assert!(publish_condition(
+        &mut state,
+        left,
+        0,
+        node(2),
+        Members::Dense(&opposite),
+        size
+    ));
     let snapshot = state.clone();
     let snapshot_row = Row::downgrade(&row(&state, 2));
     opposite.insert(node(1));
-    assert!(state.publish_condition(left, 0, node(2), &opposite, size));
+    assert!(publish_condition(
+        &mut state,
+        left,
+        0,
+        node(2),
+        Members::Dense(&opposite),
+        size
+    ));
     assert!(
         snapshot_row.upgrade().is_some(),
         "the snapshot retains its row"
@@ -2146,7 +2331,14 @@ fn interned_support_rows_share_equal_content_and_grow_without_aliasing() {
     for value in [node(5), node(2), node(4)] {
         let displaced = Row::downgrade(&row(&state, 2));
         opposite.insert(value);
-        assert!(state.publish_condition(left, 0, node(2), &opposite, size));
+        assert!(publish_condition(
+            &mut state,
+            left,
+            0,
+            node(2),
+            Members::Dense(&opposite),
+            size
+        ));
         assert!(
             displaced.upgrade().is_none(),
             "unshared replaced row is retired"

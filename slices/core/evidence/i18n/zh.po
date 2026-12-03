@@ -498,11 +498,11 @@ msgstr "在 gmeow:CitationAct 上设定 xsd:boolean，并同时设置 gmeow:sour
 
 msgctxt "https://blackcatinformatics.ca/gmeow/CoverageDepth|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:inDepth a gmeow:CoverageDepth ; rdfs:label \"significant coverage\"@en ."
-msgstr "ex:inDepth a gmeow:CoverageDepth ; rdfs:label \"significant coverage\"@en ."
+msgstr "ex:inDepth a gmeow:CoverageDepth ; rdfs:label \"实质性报道\"@zh ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/EvidenceClass|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:filingClass a gmeow:EvidenceClass ; rdfs:label \"court filing\"@en ."
-msgstr "ex:filingClass a gmeow:EvidenceClass ; rdfs:label \"court filing\"@en ."
+msgstr "ex:filingClass a gmeow:EvidenceClass ; rdfs:label \"法院备案文件\"@zh ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/EvidenceSpan|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:span a gmeow:EvidenceSpan ; gmeow:selectorTextQuote \"founded in 1998\" ; gmeow:selectorPage 12 ."
@@ -510,11 +510,11 @@ msgstr "ex:span a gmeow:EvidenceSpan ; gmeow:selectorTextQuote \"founded in 1998
 
 msgctxt "https://blackcatinformatics.ca/gmeow/SourceIndependence|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:independent a gmeow:SourceIndependence ; rdfs:label \"independent\"@en ."
-msgstr "ex:independent a gmeow:SourceIndependence ; rdfs:label \"independent\"@en ."
+msgstr "ex:independent a gmeow:SourceIndependence ; rdfs:label \"独立\"@zh ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/SourceTier|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:secondary a gmeow:SourceTier ; rdfs:label \"secondary\"@en ."
-msgstr "ex:secondary a gmeow:SourceTier ; rdfs:label \"secondary\"@en ."
+msgstr "ex:secondary a gmeow:SourceTier ; rdfs:label \"二手\"@zh ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/coverageDepth|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:citation gmeow:coverageDepth gmeow:coverageDepthSignificantCoverage ."

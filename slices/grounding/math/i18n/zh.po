@@ -18636,7 +18636,7 @@ msgstr "nonEmpty(U) ⟺ U 含有元素"
 
 msgctxt "https://blackcatinformatics.ca/math/coversSpaceRel|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "coversSpace(U,V,X) ⟺ U ∪ V = X"
-msgstr "coversSpace(U,V,X) ⟺ U ∪ V = X"
+msgstr "coversSpace(U,V,X) ⟺ U ∪ V = X（覆盖空间）"
 
 msgctxt "https://blackcatinformatics.ca/math/continuityLaw|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "continuity: the preimage of an open set is open"
@@ -18652,7 +18652,7 @@ msgstr "紧致性：如实记录的二阶边界（无一阶公式）"
 
 msgctxt "https://blackcatinformatics.ca/math/membershipRel|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "member(x,U) ⟺ x ∈ U"
-msgstr "member(x,U) ⟺ x ∈ U"
+msgstr "member(x,U) ⟺ x ∈ U（属于）"
 
 msgctxt "https://blackcatinformatics.ca/math/pointOfRel|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "pointOf(x,X) ⟺ x is a point of space X"
@@ -18660,7 +18660,7 @@ msgstr "pointOf(x,X) ⟺ x 是空间 X 的点"
 
 msgctxt "https://blackcatinformatics.ca/math/distinctPointsRel|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "distinct(x,y) ⟺ x ≠ y"
-msgstr "distinct(x,y) ⟺ x ≠ y"
+msgstr "distinct(x,y) ⟺ x ≠ y（相异）"
 
 msgctxt "https://blackcatinformatics.ca/math/closedSetRel|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "closedSet(C) ⟺ C is a math:ClosedSet"
@@ -18668,7 +18668,7 @@ msgstr "closedSet(C) ⟺ C 是 math:ClosedSet"
 
 msgctxt "https://blackcatinformatics.ca/math/supersetRel|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "superset(V,C) ⟺ C ⊆ V"
-msgstr "superset(V,C) ⟺ C ⊆ V"
+msgstr "superset(V,C) ⟺ C ⊆ V（超集）"
 
 msgctxt "https://blackcatinformatics.ca/math/t0SeparationLaw|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "T0 (Kolmogorov): distinct points are topologically distinguishable"
@@ -18956,7 +18956,7 @@ msgstr "计算拓扑（持续性理论）"
 
 msgctxt "https://blackcatinformatics.ca/math/cohenSteinerEdelsbrunnerHarer2007|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Cohen-Steiner, Edelsbrunner & Harer (2007), Stability of Persistence Diagrams"
-msgstr "Cohen-Steiner, Edelsbrunner & Harer (2007), Stability of Persistence Diagrams"
+msgstr "Cohen-Steiner、Edelsbrunner 与 Harer（2007），《持久图的稳定性》"
 
 msgctxt "https://blackcatinformatics.ca/math/bottleneckStabilityTheorem|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "bottleneck stability of persistence diagrams"
@@ -19044,7 +19044,7 @@ msgstr "leq(e1,e2) ⟺ 在指标上 ε₁ ≤ ε₂"
 
 msgctxt "https://blackcatinformatics.ca/math/subsetRel|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "subset(A,B) ⟺ A ⊆ B"
-msgstr "subset(A,B) ⟺ A ⊆ B"
+msgstr "subset(A,B) ⟺ A ⊆ B（子集）"
 
 msgctxt "https://blackcatinformatics.ca/math/filtrationMonotonicityLaw|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "filtration monotonicity: a smaller threshold's structure is contained in a larger one's"
@@ -19428,31 +19428,31 @@ msgstr "hasAnalyticProperty(f, p) ⟺ 函数 f 被声明具有解析性质 p"
 
 msgctxt "https://blackcatinformatics.ca/math/functionValueRel|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "functionValue(f, x, v) ⟺ f(x) = v"
-msgstr "functionValue(f, x, v) ⟺ f(x) = v"
+msgstr "functionValue(f, x, v) ⟺ f(x) = v（函数值）"
 
 msgctxt "https://blackcatinformatics.ca/math/lessThanRel|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "lessThan(x, y) ⟺ x < y"
-msgstr "lessThan(x, y) ⟺ x < y"
+msgstr "lessThan(x, y) ⟺ x < y（小于）"
 
 msgctxt "https://blackcatinformatics.ca/math/greaterThanRel|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "greaterThan(x, y) ⟺ x > y"
-msgstr "greaterThan(x, y) ⟺ x > y"
+msgstr "greaterThan(x, y) ⟺ x > y（大于）"
 
 msgctxt "https://blackcatinformatics.ca/math/lessOrEqualRel|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "lessOrEqual(x, y) ⟺ x ≤ y"
-msgstr "lessOrEqual(x, y) ⟺ x ≤ y"
+msgstr "lessOrEqual(x, y) ⟺ x ≤ y（小于或等于）"
 
 msgctxt "https://blackcatinformatics.ca/math/greaterOrEqualRel|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "greaterOrEqual(x, y) ⟺ x ≥ y"
-msgstr "greaterOrEqual(x, y) ⟺ x ≥ y"
+msgstr "greaterOrEqual(x, y) ⟺ x ≥ y（大于或等于）"
 
 msgctxt "https://blackcatinformatics.ca/math/realEqualRel|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "realEqual(x, y) ⟺ x = y"
-msgstr "realEqual(x, y) ⟺ x = y"
+msgstr "realEqual(x, y) ⟺ x = y（实数相等）"
 
 msgctxt "https://blackcatinformatics.ca/math/midpointRel|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "midpoint(m, a, b) ⟺ m = (a + b) / 2"
-msgstr "midpoint(m, a, b) ⟺ m = (a + b) / 2"
+msgstr "midpoint(m, a, b) ⟺ m = (a + b) / 2（中点）"
 
 msgctxt "https://blackcatinformatics.ca/math/affineCombinationRel|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "affineCombination(z, x, y) ⟺ z lies strictly between x and y on the line"
@@ -19476,7 +19476,7 @@ msgstr "boundOnInterval(f, I) ⟺ 函数 f 的界在区间 I 上成立"
 
 msgctxt "https://blackcatinformatics.ca/math/absBoundRel|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "absBound(v, ε) ⟺ |v| ≤ ε"
-msgstr "absBound(v, ε) ⟺ |v| ≤ ε"
+msgstr "absBound(v, ε) ⟺ |v| ≤ ε（绝对值界）"
 
 msgctxt "https://blackcatinformatics.ca/math/Cell|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Cell"
@@ -24456,7 +24456,7 @@ msgstr "exf:decl a math:NormalizationDeclaration ; math:normalizes exf:e ; math:
 
 msgctxt "https://blackcatinformatics.ca/math/FalseStructuralNormalizationClaim|http://www.w3.org/2004/02/skos/core#example"
 msgid "exf:decl a math:NormalizationDeclaration ; math:normalizes exf:e ; math:normalizesTo exf:nf ; math:normalizationStrength math:structuralNormalization . exf:e math:structuralKey \"k1\" . exf:nf math:structuralKey \"k2\" . # k1 != k2 -> math:FalseStructuralNormalizationClaim"
-msgstr "exf:decl a math:NormalizationDeclaration ; math:normalizes exf:e ; math:normalizesTo exf:nf ; math:normalizationStrength math:structuralNormalization . exf:e math:structuralKey \"k1\" . exf:nf math:structuralKey \"k2\" . # k1 != k2 -> math:FalseStructuralNormalizationClaim"
+msgstr "exf:decl a math:NormalizationDeclaration ; math:normalizes exf:e ; math:normalizesTo exf:nf ; math:normalizationStrength math:structuralNormalization . exf:e math:structuralKey \"k1\" . exf:nf math:structuralKey \"k2\" . # k1 != k2 -> math:FalseStructuralNormalizationClaim（错误的结构规范化主张）"
 
 msgctxt "https://blackcatinformatics.ca/math/UnattributedNormalization|http://www.w3.org/2004/02/skos/core#example"
 msgid "exf:decl a math:NormalizationDeclaration ; math:normalizes exf:e ; math:normalizesTo exf:nf ; math:normalizationStrength math:algebraicNormalization . # no math:normalizationProcedure, no holding gmeow:Observation, no logic:preservationKind -> math:UnattributedNormalization"

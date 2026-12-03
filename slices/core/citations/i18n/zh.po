@@ -567,7 +567,7 @@ msgstr "ex:citeAct a gmeow:CitationAct ; gmeow:citingEntity ex:birthClaim ; gmeo
 
 msgctxt "https://blackcatinformatics.ca/gmeow/CitationIntent|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:intent a gmeow:CitationIntent ; rdfs:label \"refutes\"@en ."
-msgstr "ex:intent a gmeow:CitationIntent ; rdfs:label \"refutes\"@en ."
+msgstr "ex:intent a gmeow:CitationIntent ; rdfs:label \"反驳\"@zh ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ContributionDegree|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:credit gmeow:contributionDegree gmeow:degreeLead ."
@@ -611,7 +611,7 @@ msgstr "ex:span gmeow:selectorTextPosition \"start=1024;end=1097\" ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/selectorTextQuote|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:span gmeow:selectorTextQuote \"born the third day of March\"@en ."
-msgstr "ex:span gmeow:selectorTextQuote \"born the third day of March\"@en ."
+msgstr "ex:span gmeow:selectorTextQuote \"三月三日出生\"@zh ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/viaSelector|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:citeAct gmeow:viaSelector ex:page42 ."

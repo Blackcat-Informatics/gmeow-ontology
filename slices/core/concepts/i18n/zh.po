@@ -215,7 +215,7 @@ msgstr "给 gmeow:ConceptCategorization 附加一个或多个取值于 [0,1] 的
 
 msgctxt "https://blackcatinformatics.ca/gmeow/Concept|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:mammal a gmeow:Concept ; rdfs:label \"mammal\"@en ."
-msgstr "ex:mammal a gmeow:Concept ; rdfs:label \"mammal\"@en ."
+msgstr "ex:mammal a gmeow:Concept ; rdfs:label \"哺乳动物\"@zh ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ConceptCategorization|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:whaleCategorization a gmeow:ConceptCategorization ; gmeow:vantage ex:marineBiologist ; gmeow:observedFeature ex:whale ; gmeow:observationResult ex:mammal ; gmeow:typicality \"0.95\"^^xsd:decimal ."
