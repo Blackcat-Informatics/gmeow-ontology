@@ -1051,12 +1051,16 @@ fn import_validation_bundle(
         ));
     }
     let limit = gmeow_gts_profile::archive::MAX_SELECTED_ARCHIVE_BYTES;
-    purrdf::import_gts_events_with_blobs(bytes, &selected, purrdf::GtsBlobLimits::new(limit, limit))
-        .map_err(|error| {
-            gmeow_errors::Diag::of_kind(crate::error::Dataset {
-                detail: format!("import selected validation bundle: {error}"),
-            })
+    gmeow_gts_profile::replay_import::import_selected(
+        bytes,
+        &selected,
+        purrdf::GtsBlobLimits::new(limit, limit),
+    )
+    .map_err(|error| {
+        gmeow_errors::Diag::of_kind(crate::error::Dataset {
+            detail: format!("import selected validation bundle: {error}"),
         })
+    })
 }
 
 /// Assemble the data-graph shape union from an already authenticated archive.
