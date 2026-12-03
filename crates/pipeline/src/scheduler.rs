@@ -698,10 +698,7 @@ pub fn run_without(
         }
     }
     let declared_level_frontier = last_consumer_levels(graph, &by_id);
-    let mut active_work = ctx
-        .ready_order
-        .active_work_admission(executed.iter().map(|id| by_id[id.as_str()].as_ref()))?;
-    let depth = if matches!(ctx.ready_order, ReadyOrder::Memory(_)) {
+    let depth = if matches!(ctx.ready_order, ReadyOrder::Memory) {
         ready_order::critical_depth(graph, &dependents)
     } else {
         BTreeMap::new()
@@ -826,13 +823,6 @@ pub fn run_without(
             }));
         }
     }
-    if let Some(admission) = &active_work {
-        tracing::info!(
-            target: crate::memory_record::TARGET,
-            active_work_ceiling_bytes = admission.remaining,
-            "scheduler active-work ceiling"
-        );
-    }
 
     let scheduling_result = pool.in_place_scope_fifo(|scope| -> Result<(), gmeow_errors::Diag> {
         let (tx, rx) = mpsc::channel::<(
@@ -858,13 +848,10 @@ pub fn run_without(
                         .resources()
                         .iter()
                         .all(|resource| !active_resources.contains(resource))
-                        && active_work.as_ref().is_none_or(|admission| {
-                            admission.charges[stage_id.as_str()] <= admission.remaining
-                        })
                 });
                 let next = match ready_order {
                     ReadyOrder::StageId | ReadyOrder::Calibrate => eligible.next(),
-                    ReadyOrder::Memory(schedule) => {
+                    ReadyOrder::Memory => {
                         let live = ready_order::LiveReads {
                             products: &products,
                             dataset_bytes: &dataset_bytes,
@@ -883,14 +870,7 @@ pub fn run_without(
                                         )
                                     })
                             });
-                            live.priority(
-                                by_id[id.as_str()].as_ref(),
-                                schedule
-                                    .as_ref()
-                                    .and_then(|schedule| schedule.estimates.get(*id)),
-                                terminal_only,
-                                depth[*id],
-                            )
+                            live.priority(by_id[id.as_str()].as_ref(), terminal_only, depth[*id])
                         })
                     }
                 }
@@ -961,9 +941,6 @@ pub fn run_without(
                 ));
                 let tx = tx.clone();
                 let progress = progress.clone();
-                if let Some(admission) = &mut active_work {
-                    admission.remaining -= admission.charges[stage_id.as_str()];
-                }
                 active += 1;
                 // The worker reports its edges whether the stage returns, fails or
                 // panics: the reads recorded before a failure still say what the stage
@@ -1163,17 +1140,14 @@ pub fn run_without(
                                 phase_records,
                             ));
                         });
-                        // Keep the stage slot, active-work charge and reader counts
-                        // until the digest worker sends its final result.
+                        // Keep the stage slot and reader counts until the digest worker
+                        // sends its final result.
                         continue;
                     }
                 }
                 Err(error) => Err(error),
             };
             active -= 1;
-            if let Some(admission) = &mut active_work {
-                admission.remaining += admission.charges[stage_id.as_str()];
-            }
             for resource in resources {
                 active_resources.remove(&resource);
             }
@@ -1320,7 +1294,17 @@ pub fn run_without(
                         .insert((selected_stage.clone(), path.clone()), bytes.to_vec());
                 }
                 let footprint = run.product.footprint();
-                if matches!(ready_order, ReadyOrder::Memory(_)) {
+                if let Some(overrun) =
+                    ready_order::memory_overrun(&run.id, stage.memory_budget_bytes(), &footprint)
+                {
+                    tracing::warn!(
+                        target: crate::memory_record::TARGET,
+                        stage = run.id.as_str(),
+                        "{overrun}"
+                    );
+                    run_ledger.attach(overrun, gmeow_errors::StageId::new(run.id.as_str()));
+                }
+                if matches!(ready_order, ReadyOrder::Memory) {
                     dataset_bytes.insert(run.id.clone(), footprint.dataset_payload_bytes);
                 }
                 memory.push(crate::memory_record::record(

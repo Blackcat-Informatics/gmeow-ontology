@@ -5,202 +5,42 @@
 
 use std::cmp::Reverse;
 use std::collections::{BTreeMap, BTreeSet};
-use std::io::Read;
-use std::num::NonZeroU64;
-use std::path::Path;
 use std::sync::Arc;
-
-use gmeow_errors::json::read_unsigned;
-use purrdf_lex::json::record::{DecodeError, FromJson, Record};
-use purrdf_lex::json::{Limits, Value, read_slice};
 
 use crate::bundle::PipelineHandle;
 use crate::graph::StageGraph;
+use crate::memory_record::ProductFootprint;
 use crate::node::{Stage, StageProduct};
 
 use super::PayloadReaders;
-
-const ACTIVE_WORK_BYTES_ENV: &str = "GMEOW_PIPELINE_ACTIVE_WORK_BYTES";
-const MAX_ESTIMATE_PROFILE_BYTES: u64 = 1024 * 1024;
 
 #[derive(Default)]
 pub(crate) enum ReadyOrder {
     #[default]
     StageId,
     Calibrate,
-    Memory(Option<MemorySchedule>),
-}
-
-pub(crate) struct MemorySchedule {
-    pub(super) estimates: BTreeMap<String, StageEstimate>,
-    ceiling: Option<NonZeroU64>,
-}
-
-pub(crate) struct ActiveWorkAdmission {
-    pub(super) remaining: u64,
-    pub(super) charges: BTreeMap<String, u64>,
-}
-
-pub(super) struct StageEstimate {
-    transient_bytes: u64,
-    published_bytes: u64,
-}
-
-impl FromJson for StageEstimate {
-    fn from_json(value: &Value) -> Result<Self, DecodeError> {
-        let mut fields = Record::new(value, "stage memory estimate")?;
-        let estimate = Self {
-            transient_bytes: fields
-                .required_with("transient_bytes", |value| read_unsigned(value, "u64"))?,
-            published_bytes: fields
-                .required_with("published_bytes", |value| read_unsigned(value, "u64"))?,
-        };
-        fields.deny_unknown()?;
-        Ok(estimate)
-    }
-}
-
-impl StageEstimate {
-    pub(super) fn active_work_bytes(&self) -> u64 {
-        self.transient_bytes.max(self.published_bytes)
-    }
+    Memory,
 }
 
 impl ReadyOrder {
-    pub(crate) fn active_work_is_requested() -> bool {
-        std::env::var_os(ACTIVE_WORK_BYTES_ENV).is_some()
-    }
-
+    /// Select the order named by `GMEOW_PIPELINE_READY_ORDER`: `memory` (the default),
+    /// `stage-id` or `calibrate`.
     pub(crate) fn from_environment() -> gmeow_errors::Result<Self> {
-        let profile = std::env::var_os("GMEOW_PIPELINE_MEMORY_ESTIMATES");
-        let active_work_ceiling = std::env::var_os(ACTIVE_WORK_BYTES_ENV)
-            .map(|value| {
-                value
-                    .to_str()
-                    .and_then(|text| text.parse::<NonZeroU64>().ok())
-                    .ok_or_else(|| {
-                        invalid_order(
-                            "GMEOW_PIPELINE_ACTIVE_WORK_BYTES must be a positive byte count",
-                        )
-                    })
-            })
-            .transpose()?;
         match std::env::var_os("GMEOW_PIPELINE_READY_ORDER").as_deref() {
-            None => {}
-            Some(mode) if mode == "memory" => {}
-            Some(mode)
-                if mode == "stage-id" && profile.is_none() && active_work_ceiling.is_none() =>
-            {
-                return Ok(Self::StageId);
-            }
-            Some(mode)
-                if mode == "calibrate" && profile.is_none() && active_work_ceiling.is_none() =>
-            {
-                return Ok(Self::Calibrate);
-            }
-            Some(mode) if mode == "stage-id" || mode == "calibrate" => {
-                return Err(invalid_order(format!(
-                    "{mode:?} order cannot use memory estimates or an active-work ceiling"
-                )));
-            }
-            Some(mode) => {
-                return Err(invalid_order(format!("unknown ready order {mode:?}")));
-            }
+            None => Ok(Self::Memory),
+            Some(mode) if mode == "memory" => Ok(Self::Memory),
+            Some(mode) if mode == "stage-id" => Ok(Self::StageId),
+            Some(mode) if mode == "calibrate" => Ok(Self::Calibrate),
+            Some(mode) => Err(invalid_order(format!("unknown ready order {mode:?}"))),
         }
-        let Some(path) = profile.as_deref().map(Path::new) else {
-            if active_work_ceiling.is_some() {
-                return Err(invalid_order(
-                    "GMEOW_PIPELINE_ACTIVE_WORK_BYTES requires GMEOW_PIPELINE_MEMORY_ESTIMATES",
-                ));
-            }
-            return Ok(Self::Memory(None));
-        };
-        let mut bytes = Vec::new();
-        std::fs::File::open(path)
-            .and_then(|file| {
-                file.take(MAX_ESTIMATE_PROFILE_BYTES + 1)
-                    .read_to_end(&mut bytes)
-            })
-            .map_err(|error| {
-                invalid_order(format!("read memory estimates {}: {error}", path.display()))
-            })?;
-        if bytes.len() as u64 > MAX_ESTIMATE_PROFILE_BYTES {
-            return Err(invalid_order(format!(
-                "memory estimates {} exceed the {MAX_ESTIMATE_PROFILE_BYTES}-byte profile limit",
-                path.display()
-            )));
-        }
-        Self::from_estimate_json(&bytes, active_work_ceiling).map_err(|error| {
-            invalid_order(format!(
-                "decode memory estimates {}: {error}",
-                path.display()
-            ))
-        })
-    }
-
-    pub(crate) fn from_estimate_json(
-        bytes: &[u8],
-        ceiling: Option<NonZeroU64>,
-    ) -> Result<Self, DecodeError> {
-        let value = read_slice(bytes, Limits::DEFAULT)?;
-        if let Some(duplicate) = value
-            .as_object()
-            .and_then(|object| object.first_duplicate())
-        {
-            return Err(DecodeError::duplicate_field(duplicate));
-        }
-        let estimates = BTreeMap::from_json(&value)?;
-        Ok(Self::Memory(Some(MemorySchedule { estimates, ceiling })))
     }
 
     /// Calibration isolates one stage without reducing its Rayon pool.
     pub(crate) const fn stage_limit(&self, jobs: usize) -> usize {
         match self {
             Self::Calibrate => 1,
-            Self::StageId | Self::Memory(_) => jobs,
+            Self::StageId | Self::Memory => jobs,
         }
-    }
-
-    /// Bind the estimate roster to the selected stages before any dispatch.
-    /// For a capped run, the bound budget is a floor on each reservation.
-    pub(crate) fn active_work_admission<'a>(
-        &self,
-        stages: impl Iterator<Item = &'a dyn Stage>,
-    ) -> gmeow_errors::Result<Option<ActiveWorkAdmission>> {
-        let Self::Memory(Some(schedule)) = self else {
-            return Ok(None);
-        };
-        let budgets: BTreeMap<_, _> = stages
-            .map(|stage| (stage.id(), stage.memory_budget_bytes()))
-            .collect();
-        let selected: BTreeSet<_> = budgets.keys().copied().collect();
-        let estimated: BTreeSet<_> = schedule.estimates.keys().map(String::as_str).collect();
-        if estimated != selected {
-            return Err(invalid_order(format!(
-                "memory estimates must cover the selected DAG. Missing: {:?}. Unexpected: {:?}",
-                selected.difference(&estimated).collect::<Vec<_>>(),
-                estimated.difference(&selected).collect::<Vec<_>>()
-            )));
-        }
-        let Some(ceiling) = schedule.ceiling else {
-            return Ok(None);
-        };
-        let mut charges = BTreeMap::new();
-        for (stage, estimate) in &schedule.estimates {
-            let measured = estimate.active_work_bytes();
-            let authored = budgets[stage.as_str()];
-            let charge = authored.map_or(measured, |budget| measured.max(budget));
-            if charge > ceiling.get() {
-                return Err(invalid_order(format!(
-                    "{stage} requires {charge} reserved active-work bytes (estimate {measured}, authored budget {authored:?}), above the ceiling of {ceiling} bytes"
-                )));
-            }
-            charges.insert(stage.clone(), charge);
-        }
-        Ok(Some(ActiveWorkAdmission {
-            remaining: ceiling.get(),
-            charges,
-        }))
     }
 }
 
@@ -303,20 +143,43 @@ impl LiveReads<'_> {
     pub(super) fn priority(
         &self,
         stage: &dyn Stage,
-        estimate: Option<&StageEstimate>,
         terminal_only: bool,
         depth: usize,
-    ) -> (u64, i128, bool, Reverse<usize>) {
-        let published = estimate.map_or(0, |estimate| estimate.published_bytes);
+    ) -> (i128, bool, Reverse<usize>) {
         // Inputs coexist with the stage work and its publication. Credit a
         // release only when comparing the frontier after completion.
-        let frontier_growth =
-            i128::from(published) - i128::from(self.released_payload_bytes(stage));
         (
-            estimate.map_or(0, StageEstimate::active_work_bytes),
-            frontier_growth,
+            -i128::from(self.released_payload_bytes(stage)),
             terminal_only,
             Reverse(depth),
         )
     }
+}
+
+/// Report a completed stage whose product holds more than its authored bound.
+///
+/// The observed figure is the stage's retained product ([`ProductFootprint::retained_bytes`]),
+/// the only memory figure attributable to one stage while others run: process RSS and the
+/// allocator totals cover every concurrent stage. A stage without an authored bound reports
+/// nothing. The margin is the bytes above the bound. The diagnostic is advisory and does
+/// not stop the run.
+#[must_use]
+pub(super) fn memory_overrun(
+    stage: &str,
+    budget: Option<u64>,
+    footprint: &ProductFootprint,
+) -> Option<gmeow_errors::Diag> {
+    let declared_bytes = budget?;
+    let observed_bytes = footprint.retained_bytes();
+    let margin_bytes = observed_bytes
+        .checked_sub(declared_bytes)
+        .filter(|m| *m > 0)?;
+    Some(gmeow_errors::Diag::of_kind(
+        crate::error::StageMemoryOverrun {
+            stage: stage.to_owned(),
+            observed_bytes,
+            declared_bytes,
+            margin_bytes,
+        },
+    ))
 }
