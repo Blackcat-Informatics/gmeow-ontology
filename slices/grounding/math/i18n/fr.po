@@ -2854,7 +2854,7 @@ msgstr "Un ensemble muni d'opérations satisfaisant des axiomes énoncés : un m
 
 msgctxt "https://blackcatinformatics.ca/math/AlphaEquivalenceClass|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Alpha-Equivalence Class"
-msgstr "Classe d'α-équivalence"
+msgstr "Classe d’α-équivalence"
 
 msgctxt "https://blackcatinformatics.ca/math/AlphaEquivalenceClass|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The equivalence class of every math:MathematicalExpression identical up to bound-variable renaming — the SAME class of expressions math:structuralKey digests identify, promoted from a literal to a first-class, content-addressed individual. Two expressions related to the SAME math:AlphaEquivalenceClass individual (through math:alphaEquivalenceClass) are, by construction, structurally (α-)identical: the individual's IRI is minted directly from the expression's own math:structuralKey digest, so equal digests mint the IDENTICAL individual and unequal digests mint distinct ones. This is the joinable-node counterpart of the plain-literal math:structuralKey, not a competing identity: an math:AlphaEquivalenceClass individual carries no state of its own beyond being the shared target every α-equivalent expression's math:alphaEquivalenceClass edge resolves to."
@@ -18592,15 +18592,15 @@ msgstr "Axiome de séparation"
 
 msgctxt "https://blackcatinformatics.ca/math/hausdorffSeparation|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Hausdorff (T2)"
-msgstr "Hausdorff (T2)"
+msgstr "espace de Hausdorff (T2)"
 
 msgctxt "https://blackcatinformatics.ca/math/t0Separation|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "T0 (Kolmogorov)"
-msgstr "T0 (Kolmogorov)"
+msgstr "espace T0 (Kolmogorov)"
 
 msgctxt "https://blackcatinformatics.ca/math/t1Separation|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "T1 (Fréchet)"
-msgstr "T1 (Fréchet)"
+msgstr "espace T1 (Fréchet)"
 
 msgctxt "https://blackcatinformatics.ca/math/t3Separation|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "T3 (regular)"
@@ -18608,7 +18608,7 @@ msgstr "T3 (régulier)"
 
 msgctxt "https://blackcatinformatics.ca/math/t4Separation|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "T4 (normal)"
-msgstr "T4 (normal)"
+msgstr "espace T4 (normal)"
 
 msgctxt "https://blackcatinformatics.ca/math/isContinuousRel|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "continuous(f) ⟺ map f is continuous"
@@ -18636,7 +18636,7 @@ msgstr "nonEmpty(U) ⟺ U possède un élément"
 
 msgctxt "https://blackcatinformatics.ca/math/coversSpaceRel|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "coversSpace(U,V,X) ⟺ U ∪ V = X"
-msgstr "coversSpace(U,V,X) ⟺ U ∪ V = X"
+msgstr "coversSpace(U,V,X) ⟺ U ∪ V = X (recouvrement de l’espace)"
 
 msgctxt "https://blackcatinformatics.ca/math/continuityLaw|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "continuity: the preimage of an open set is open"
@@ -18652,7 +18652,7 @@ msgstr "compacité : frontière du second ordre explicitement consignée (aucune
 
 msgctxt "https://blackcatinformatics.ca/math/membershipRel|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "member(x,U) ⟺ x ∈ U"
-msgstr "member(x,U) ⟺ x ∈ U"
+msgstr "member(x,U) ⟺ x ∈ U (appartenance)"
 
 msgctxt "https://blackcatinformatics.ca/math/pointOfRel|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "pointOf(x,X) ⟺ x is a point of space X"
@@ -18660,7 +18660,7 @@ msgstr "pointOf(x,X) ⟺ x est un point de l’espace X"
 
 msgctxt "https://blackcatinformatics.ca/math/distinctPointsRel|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "distinct(x,y) ⟺ x ≠ y"
-msgstr "distinct(x,y) ⟺ x ≠ y"
+msgstr "distinct(x,y) ⟺ x ≠ y (distinction)"
 
 msgctxt "https://blackcatinformatics.ca/math/closedSetRel|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "closedSet(C) ⟺ C is a math:ClosedSet"
@@ -18668,7 +18668,7 @@ msgstr "closedSet(C) ⟺ C est un math:ClosedSet"
 
 msgctxt "https://blackcatinformatics.ca/math/supersetRel|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "superset(V,C) ⟺ C ⊆ V"
-msgstr "superset(V,C) ⟺ C ⊆ V"
+msgstr "superset(V,C) ⟺ C ⊆ V (sur-ensemble)"
 
 msgctxt "https://blackcatinformatics.ca/math/t0SeparationLaw|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "T0 (Kolmogorov): distinct points are topologically distinguishable"
@@ -18956,7 +18956,7 @@ msgstr "topologie computationnelle (théorie de la persistance)"
 
 msgctxt "https://blackcatinformatics.ca/math/cohenSteinerEdelsbrunnerHarer2007|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Cohen-Steiner, Edelsbrunner & Harer (2007), Stability of Persistence Diagrams"
-msgstr "Cohen-Steiner, Edelsbrunner & Harer (2007), Stability of Persistence Diagrams"
+msgstr "Cohen-Steiner, Edelsbrunner et Harer (2007), Stabilité des diagrammes de persistance"
 
 msgctxt "https://blackcatinformatics.ca/math/bottleneckStabilityTheorem|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "bottleneck stability of persistence diagrams"
@@ -19044,7 +19044,7 @@ msgstr "leq(e1,e2) ⟺ ε₁ ≤ ε₂ sur l’indice"
 
 msgctxt "https://blackcatinformatics.ca/math/subsetRel|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "subset(A,B) ⟺ A ⊆ B"
-msgstr "subset(A,B) ⟺ A ⊆ B"
+msgstr "subset(A,B) ⟺ A ⊆ B (sous-ensemble)"
 
 msgctxt "https://blackcatinformatics.ca/math/filtrationMonotonicityLaw|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "filtration monotonicity: a smaller threshold's structure is contained in a larger one's"
@@ -19428,31 +19428,31 @@ msgstr "hasAnalyticProperty(f, p) ⟺ la fonction f est déclarée porter la pro
 
 msgctxt "https://blackcatinformatics.ca/math/functionValueRel|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "functionValue(f, x, v) ⟺ f(x) = v"
-msgstr "functionValue(f, x, v) ⟺ f(x) = v"
+msgstr "functionValue(f, x, v) ⟺ f(x) = v (valeur de fonction)"
 
 msgctxt "https://blackcatinformatics.ca/math/lessThanRel|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "lessThan(x, y) ⟺ x < y"
-msgstr "lessThan(x, y) ⟺ x < y"
+msgstr "lessThan(x, y) ⟺ x < y (strictement inférieur)"
 
 msgctxt "https://blackcatinformatics.ca/math/greaterThanRel|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "greaterThan(x, y) ⟺ x > y"
-msgstr "greaterThan(x, y) ⟺ x > y"
+msgstr "greaterThan(x, y) ⟺ x > y (strictement supérieur)"
 
 msgctxt "https://blackcatinformatics.ca/math/lessOrEqualRel|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "lessOrEqual(x, y) ⟺ x ≤ y"
-msgstr "lessOrEqual(x, y) ⟺ x ≤ y"
+msgstr "lessOrEqual(x, y) ⟺ x ≤ y (inférieur ou égal)"
 
 msgctxt "https://blackcatinformatics.ca/math/greaterOrEqualRel|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "greaterOrEqual(x, y) ⟺ x ≥ y"
-msgstr "greaterOrEqual(x, y) ⟺ x ≥ y"
+msgstr "greaterOrEqual(x, y) ⟺ x ≥ y (supérieur ou égal)"
 
 msgctxt "https://blackcatinformatics.ca/math/realEqualRel|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "realEqual(x, y) ⟺ x = y"
-msgstr "realEqual(x, y) ⟺ x = y"
+msgstr "realEqual(x, y) ⟺ x = y (égalité réelle)"
 
 msgctxt "https://blackcatinformatics.ca/math/midpointRel|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "midpoint(m, a, b) ⟺ m = (a + b) / 2"
-msgstr "midpoint(m, a, b) ⟺ m = (a + b) / 2"
+msgstr "midpoint(m, a, b) ⟺ m = (a + b) / 2 (milieu)"
 
 msgctxt "https://blackcatinformatics.ca/math/affineCombinationRel|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "affineCombination(z, x, y) ⟺ z lies strictly between x and y on the line"
@@ -19476,7 +19476,7 @@ msgstr "boundOnInterval(f, I) ⟺ la borne de la fonction f vaut sur l’interva
 
 msgctxt "https://blackcatinformatics.ca/math/absBoundRel|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "absBound(v, ε) ⟺ |v| ≤ ε"
-msgstr "absBound(v, ε) ⟺ |v| ≤ ε"
+msgstr "absBound(v, ε) ⟺ |v| ≤ ε (borne absolue)"
 
 msgctxt "https://blackcatinformatics.ca/math/Cell|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Cell"
@@ -19800,7 +19800,7 @@ msgstr "logarithme de base 10"
 
 msgctxt "https://blackcatinformatics.ca/math/bit|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "bit (shannon)"
-msgstr "bit (shannon)"
+msgstr "bit (shannon, unité d’information)"
 
 msgctxt "https://blackcatinformatics.ca/math/nat|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "nat"
@@ -19808,7 +19808,7 @@ msgstr "nat"
 
 msgctxt "https://blackcatinformatics.ca/math/hartley|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "hartley (dit)"
-msgstr "hartley (dit)"
+msgstr "hartley (dit, unité d’information)"
 
 msgctxt "https://blackcatinformatics.ca/math/hasGlobalSection|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "has global section"
@@ -19868,7 +19868,7 @@ msgstr "flèche du zigzag"
 
 msgctxt "https://blackcatinformatics.ca/math/arrowDirection|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "arrow direction"
-msgstr "sens de la flèche"
+msgstr "sens de flèche"
 
 msgctxt "https://blackcatinformatics.ca/math/combinatorialLaplacianComplex|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "combinatorial Laplacian complex"
@@ -24456,7 +24456,7 @@ msgstr "exf:decl a math:NormalizationDeclaration ; math:normalizes exf:e ; math:
 
 msgctxt "https://blackcatinformatics.ca/math/FalseStructuralNormalizationClaim|http://www.w3.org/2004/02/skos/core#example"
 msgid "exf:decl a math:NormalizationDeclaration ; math:normalizes exf:e ; math:normalizesTo exf:nf ; math:normalizationStrength math:structuralNormalization . exf:e math:structuralKey \"k1\" . exf:nf math:structuralKey \"k2\" . # k1 != k2 -> math:FalseStructuralNormalizationClaim"
-msgstr "exf:decl a math:NormalizationDeclaration ; math:normalizes exf:e ; math:normalizesTo exf:nf ; math:normalizationStrength math:structuralNormalization . exf:e math:structuralKey \"k1\" . exf:nf math:structuralKey \"k2\" . # k1 != k2 -> math:FalseStructuralNormalizationClaim"
+msgstr "exf:decl a math:NormalizationDeclaration ; math:normalizes exf:e ; math:normalizesTo exf:nf ; math:normalizationStrength math:structuralNormalization . exf:e math:structuralKey \"k1\" . exf:nf math:structuralKey \"k2\" . # k1 != k2 -> math:FalseStructuralNormalizationClaim (revendication de normalisation structurelle fausse)"
 
 msgctxt "https://blackcatinformatics.ca/math/UnattributedNormalization|http://www.w3.org/2004/02/skos/core#example"
 msgid "exf:decl a math:NormalizationDeclaration ; math:normalizes exf:e ; math:normalizesTo exf:nf ; math:normalizationStrength math:algebraicNormalization . # no math:normalizationProcedure, no holding gmeow:Observation, no logic:preservationKind -> math:UnattributedNormalization"

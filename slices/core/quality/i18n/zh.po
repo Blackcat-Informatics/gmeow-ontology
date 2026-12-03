@@ -243,7 +243,7 @@ msgstr "ex:posAcc a gmeow:QualityAssessment ; gmeow:assessedEntity ex:roadLayer 
 
 msgctxt "https://blackcatinformatics.ca/gmeow/QualityDimension|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:usability a gmeow:QualityDimension ; rdfs:label \"usability\"@en ."
-msgstr "ex:usability a gmeow:QualityDimension ; rdfs:label \"usability\"@en ."
+msgstr "ex:usability a gmeow:QualityDimension ; rdfs:label \"可用性\"@zh ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/assessedEntity|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:posAcc gmeow:assessedEntity ex:roadLayer ."

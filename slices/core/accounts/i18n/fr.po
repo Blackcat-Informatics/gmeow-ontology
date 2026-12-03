@@ -227,7 +227,7 @@ msgstr "page d’accueil du service du compte"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/accountStatus|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "account status"
-msgstr "statut du compte"
+msgstr "statut de compte"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/accountStatusActive|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "active"
@@ -283,7 +283,7 @@ msgstr "date de fermeture du service"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/serviceStatus|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "service status"
-msgstr "statut du service"
+msgstr "statut de service"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/serviceStatusLive|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "live"

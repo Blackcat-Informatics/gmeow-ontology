@@ -4099,7 +4099,7 @@ msgstr "ex:room101 gmeow:adjacentTo ex:room102 ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/asGeoJSON|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:shape gmeow:asGeoJSON \"{\\\"type\\\":\\\"Polygon\\\",...}\" ."
-msgstr "ex:shape gmeow:asGeoJSON \"{\\\"type\\\":\\\"Polygon\\\",...}\" ."
+msgstr "ex:shape gmeow:asGeoJSON \"{\\\"type\\\":\\\"Polygon\\\",...}\" . # polygone GeoJSON"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/asWKT|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:shape gmeow:asWKT \"POLYGON((-3.2 55.9,...))\" ."
@@ -5907,7 +5907,7 @@ msgstr "espace aérien réglementé"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeSanctions|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "sanctions / embargo"
-msgstr "sanctions / embargo"
+msgstr "sanctions et embargos"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/overlayTypeTaxDistrict|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "tax district"
@@ -6011,7 +6011,7 @@ msgstr "pièce"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/placeTypeSite|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "site / campus"
-msgstr "site / campus"
+msgstr "site ou campus"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/placeTypeThoroughfare|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "thoroughfare / street"

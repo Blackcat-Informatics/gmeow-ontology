@@ -1675,11 +1675,11 @@ msgstr "不要用它代替 gmeow:receiptOfStage（后者把回执锚定到常驻
 
 msgctxt "https://blackcatinformatics.ca/gmeow/executesStageFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
-msgstr "当第二个值会使记录含混时，避免使用该记录——应撤回该断言而不是削弱它，并且绝不把它作为手写形状镜像出来。"
+msgstr "当第二个值会使该记录产生歧义时避免使用该记录——应撤回该断言而非削弱它，且绝不将其复刻为手写形状。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/receiptOfExecutionFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
-msgstr "当第二个值会使记录含混时，避免使用该记录——应撤回该断言而不是削弱它，并且绝不把它作为手写形状镜像出来。"
+msgstr "当第二个值会使该记录产生歧义时避免使用该记录——应撤回该断言而非削弱它，且绝不将其复刻为手写形状。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/attachesGraph|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Assert one gmeow:attachesGraph per named-graph IRI the stage's run adds beyond its inputs, matching the Rust impl's attaches_graphs(). Capture the set empirically from a full run's attach delta; a mismatch HARD-fails at load (AttachDeclMismatch) or at run time (AttachDrift)."
