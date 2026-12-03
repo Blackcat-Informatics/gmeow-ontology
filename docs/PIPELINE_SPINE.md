@@ -451,7 +451,7 @@ hashes the snapshot. The action key, product digest, and receipt still bind the
 same inputs and outputs.
 
 The ordinary build ranks only dependency-ready stages whose resources are
-available. It compares transient memory estimates, then the change in retained
+available. It compares the change in retained
 bytes after the candidate completes. Last-reader credit counts a shared
 dataset once. The final declared reader of an exclusively owned source
 catalog gets credit for its aggregate RDF payload even if a later reader
@@ -466,27 +466,20 @@ the identifier order with the same retention policy. The default is `memory`.
 Set `GMEOW_PIPELINE_READY_ORDER=calibrate` to dispatch one stage at a time
 in identifier order. Use the same `--jobs` for calibration and both comparison
 arms so each stage can use the ordinary Rayon pool.
-Set `GMEOW_PIPELINE_MEMORY_ESTIMATES` to a JSON file keyed by selected stage
-identifier to supply `transient_bytes` and `published_bytes` for each stage.
-The transient value is the observed resident growth above the dispatch
-sample. The published value measures committed artifact bytes at publication.
-Without a calibration file, the memory order uses the measured live payload
-sizes and declared graph. These controls change execution order while leaving
-action keys and published identities intact.
+The memory order uses the measured live payload sizes and the declared graph.
+This control changes execution order while leaving action keys and published
+identities intact.
 
-Set `GMEOW_PIPELINE_ACTIVE_WORK_BYTES` to a positive byte count to limit the
-sum of memory reservations for stages in flight. This setting requires memory order and
-a calibration file covering exactly the selected DAG. A stage's charge is
-the largest of its transient estimate, published estimate, and authored
-memory budget when declared. The loader checks the RDF budget against the
-Rust stage. A calibration file cannot lower an authored reservation. The
-scheduler rejects a profile containing a stage that cannot fit on its own, and keeps
-each admitted charge through stage publication, including snapshot hashing.
-Sync validates an explicit ceiling even when it reuses a current manifest.
-An estimate profile can be at most 1 MiB.
-The ceiling controls admission. It does not stop a running stage at its
-reservation or attribute process-wide RSS to one stage. Resident carriers
-and allocator slack also contribute to whole-process RSS.
+A stage may declare `gmeow:budgetMaxMemoryBytes` on its `gmeow:StageBudget`;
+the loader checks it against the Rust stage. When a stage completes, the
+scheduler compares the bytes its own product retains (dataset payload and both
+artifact lanes) with that bound. An excess is reported as the advisory
+diagnostic `pipeline.stage.memory-overrun`, naming the stage, the observed
+bytes, the declared bound and the margin, in the run ledger and as a warning on
+the memory trace target. The run continues. The retained product is a lower
+bound on what the stage held, because process RSS and allocator totals cover
+every concurrent stage and cannot be attributed to one. The scheduler never
+delays or refuses a stage for memory.
 
 In the producer, which installs jemalloc as its allocator, the scheduler also requests a purge of free allocator pages once after each
 stage's publication and the carrier releases that completion caused, before the next

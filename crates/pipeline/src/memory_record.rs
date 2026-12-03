@@ -196,6 +196,18 @@ impl ProductFootprint {
         }
     }
 
+    /// The bytes this stage's own product holds: dataset payload plus both artifact
+    /// lanes. It is attributable to one stage. It is a lower bound on what the stage
+    /// held, because it leaves out dataset indexes, handle payloads, allocator overhead
+    /// and everything the stage held transiently, so a figure above a declared bound
+    /// proves a breach and a figure below it proves nothing.
+    #[must_use]
+    pub fn retained_bytes(&self) -> u64 {
+        self.dataset_payload_bytes
+            .saturating_add(self.committed_lane_bytes)
+            .saturating_add(self.internal_lane_bytes)
+    }
+
     /// What a release removed: this footprint, taken before, less `after`.
     #[must_use]
     pub fn released_to(&self, after: &Self) -> ReleasedFootprint {

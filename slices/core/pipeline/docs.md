@@ -144,11 +144,15 @@ commitment, not this repo's.
    turns**, the precondition a prefix-cache ordering relies on to place stable stages first and reuse
    their result; `stabilityPerTurnVariance` marks output that varies per turn and cannot be prefix-cached.
 
-4. **Budgets.** `gmeow:StageBudget` reifies a stage's per-run ceilings, linked by `gmeow:hasStageBudget`:
-   `gmeow:budgetDeadline` (an **`xsd:duration`** — a *relative*, turn-invariant, replayable budget, chosen
-   over an absolute `xsd:dateTime` that would bake one run's clock into the canon; a breach yields a
-   `dispositionTimedOut`) and `gmeow:budgetMaxSteps` / `budgetMaxAnswers` / `budgetMaxInputBytes` /
-   `budgetMaxMemoryBytes` (all `xsd:nonNegativeInteger`; unset means unbounded on that axis).
+4. **Budgets.** `gmeow:StageBudget` reifies a stage's declared resource bounds, linked by
+   `gmeow:hasStageBudget`: `gmeow:budgetDeadline` (an **`xsd:duration`** — a *relative*, turn-invariant,
+   replayable bound, chosen over an absolute `xsd:dateTime` that would bake one run's clock into the
+   canon) and `gmeow:budgetMaxSteps` / `budgetMaxAnswers` / `budgetMaxInputBytes` /
+   `budgetMaxMemoryBytes` (all `xsd:nonNegativeInteger`; unset declares no bound on that axis). A bound
+   is a declaration, never a cap. Only `budgetMaxMemoryBytes` is compared with an observation: the
+   scheduler checks it against the stage's retained product bytes at completion and reports
+   `pipeline.stage.memory-overrun`, without stopping or throttling the stage. No other bound is
+   enforced or reported.
 
 5. **Receipts.** `gmeow:StageReceipt` is a content-addressed record of one stage's contribution —
    `gmeow:receiptDigest` (the content address) and `gmeow:receiptOfStage` — gathered onto a

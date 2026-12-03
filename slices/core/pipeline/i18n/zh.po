@@ -1430,24 +1430,24 @@ msgid "Mappings stage memory budget"
 msgstr "映射阶段的内存预算"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/budget-pipeline-mappings|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The declared memory budget used to reserve work for the mappings stage under an active work ceiling."
-msgstr "在设置活动工作上限时，用于为映射阶段预留资源的已声明内存预算。"
+msgid "The declared memory budget against which the retained product of the mappings stage is checked when the stage completes."
+msgstr "已声明的内存预算；映射阶段完成时，据此检查其保留的产物。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/budget-pipeline-reason|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Reasoning stage memory budget"
 msgstr "推理阶段的内存预算"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/budget-pipeline-reason|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The declared memory budget used to reserve work for the reasoning stage under an active work ceiling."
-msgstr "在设置活动工作上限时，用于为推理阶段预留资源的已声明内存预算。"
+msgid "The declared memory budget against which the retained product of the reasoning stage is checked when the stage completes."
+msgstr "已声明的内存预算；推理阶段完成时，据此检查其保留的产物。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/budgetMaxMemoryBytes|http://www.w3.org/2004/02/skos/core#example"
 msgid "gmeow:budget-enrich gmeow:budgetMaxMemoryBytes \"2147483648\"^^xsd:nonNegativeInteger ."
 msgstr "声明示例。`gmeow:budget-enrich gmeow:budgetMaxMemoryBytes \"2147483648\"^^xsd:nonNegativeInteger .`"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/budgetMaxMemoryBytes|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The declared upper bound in bytes on the resident memory of one stage execution. Use it to reserve memory at admission. Detect a runtime breach only with memory observations attributable to that stage. An unset value declares no stage-specific bound. Unlike gmeow:budgetMaxInputBytes, this bound describes runtime residency rather than accepted input size."
-msgstr "一次阶段执行的常驻内存所声明的字节上限。准入时按此值预留内存。只有内存观测可归因于该阶段时，才判定运行时超限。未设置该值表示没有声明阶段专属上限。与 gmeow:budgetMaxInputBytes 不同，此上限描述运行时常驻内存，而非可接受的输入大小。"
+msgid "The declared upper bound in bytes on the resident memory of one stage execution. The scheduler compares it with the stage's retained product bytes when the stage completes and reports a breach as pipeline.stage.memory-overrun, never stopping the stage. An unset value declares no stage-specific bound. Unlike gmeow:budgetMaxInputBytes, this bound describes runtime residency rather than accepted input size."
+msgstr "一次阶段执行的常驻内存所声明的字节上限。阶段完成时，调度器将其与该阶段保留的产物字节数比较，超出时以 pipeline.stage.memory-overrun 报告，绝不停止该阶段。未设置该值表示没有声明阶段专属上限。与 gmeow:budgetMaxInputBytes 不同，此上限描述运行时常驻内存，而非可接受的输入大小。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/PipelineCarrierDigestUnavailable|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "pipeline carrier digest unavailable"
@@ -1496,6 +1496,22 @@ msgstr "流水线 N-Quads 写入边界"
 msgctxt "https://blackcatinformatics.ca/gmeow/PipelineNQuadsWriteBoundary|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The operational boundary requiring every N-Quads write and flush to reach its output destination, with any refusal retained."
 msgstr "要求每次 N-Quads 写入和刷新都到达其输出目标、并保留任何拒绝的操作性边界。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PipelineStageMemoryOverrun|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "pipeline stage memory overrun"
+msgstr "流水线阶段内存超限"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PipelineStageMemoryOverrun|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The advisory observation of a stage whose memory attributable to that stage, measured when it completes, exceeds the bound authored with gmeow:budgetMaxMemoryBytes. The run continues."
+msgstr "阶段完成时测得的、可归因于该阶段的内存超过以 gmeow:budgetMaxMemoryBytes 声明的上限时的咨询性观测。运行继续。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PipelineStageMemoryBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "pipeline stage memory boundary"
+msgstr "流水线阶段内存边界"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PipelineStageMemoryBoundary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational boundary reporting every stage that completes above its authored gmeow:budgetMaxMemoryBytes, with the stage, the observed bytes and the declared bound."
+msgstr "报告每个完成时超过其所声明 gmeow:budgetMaxMemoryBytes 的阶段、并给出阶段、观测字节数和声明上限的操作性边界。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/attachesGraph|https://blackcatinformatics.ca/gmeow/useWhen"
 msgid "Declare a named graph a build stage contributes to the carrier, so the dependency order is derivable and the superset gate can map every output to its producer — and so the scheduler can verify at run time that the stage attaches exactly what it declares (no undeclared or unfulfilled attachment)."
@@ -1562,8 +1578,8 @@ msgid "Declare whether an unchanged stage product is an independently bounded re
 msgstr "声明未变化的阶段产物是独立有界的可复用贡献，还是从活动 DAG 前沿重建成本更低的聚合。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/hasStageBudget|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Attach a budget to a stage whose resource consumption must be bounded — a deadline, a step/answer count, an input size, or a memory peak."
-msgstr "给资源消耗必须受限的阶段附加预算——期限、步数/答案数、输入大小或内存峰值。"
+msgid "Attach a budget to a stage whose resource bounds are to be declared — a deadline, a step/answer count, an input size, or a memory peak."
+msgstr "为需要声明资源上限的阶段附加预算：期限、步骤/答案数量、输入大小或内存峰值。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/hasStageReceipt|https://blackcatinformatics.ca/gmeow/useWhen"
 msgid "Attach every stage's content-addressed receipt to the run so the run is a replayable, byte-comparable record."
@@ -1746,8 +1762,8 @@ msgid "Assert exactly one value on every pipeline stage and keep the executable 
 msgstr "在每个流水线阶段上断言恰好一个值，并保持可执行阶段孪生一致；DAG 加载器会在执行之前拒绝缺失、未知、多重或不一致的声明。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/hasStageBudget|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Mint one gmeow:StageBudget per budgeted stage, set the ceilings that apply, and link it with gmeow:hasStageBudget; an unset ceiling means unbounded on that axis."
-msgstr "为每个有预算的阶段创建一个 gmeow:StageBudget，设置适用的上限，并用 gmeow:hasStageBudget 链接它；未设置的上限表示在该轴上无界。"
+msgid "Mint one gmeow:StageBudget per budgeted stage, set the bounds that apply, and link it with gmeow:hasStageBudget; an unset bound declares none on that axis."
+msgstr "为每个有预算的阶段创建一个 gmeow:StageBudget，设置适用的上限，并用 gmeow:hasStageBudget 链接它；未设置的上限表示在该轴上不声明上限。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/hasStageReceipt|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Mint one gmeow:StageReceipt per stage execution with its gmeow:receiptDigest and gmeow:receiptOfStage, and gather them on the gmeow:PipelineRun with gmeow:hasStageReceipt; serialize them in topological order of gmeow:receiptOfStage."
@@ -3026,28 +3042,28 @@ msgid "Rebuild this stage's large aggregate from its already-live upstream produ
 msgstr "在每次被准入的 DAG 运行中，都从已在内存中的上游产物重建该阶段的大型聚合，因为持久化并再水合其规范表示会复制载体，且成本至少与原生组装相当。该阶段仍然发出不可变回执，并保持完全验证。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/StageBudget|http://www.w3.org/2004/02/skos/core#definition"
-msgid "A reified per-stage RESOURCE BUDGET: the declared ceilings one gmeow:PipelineStage is permitted to consume in a run, gathered through gmeow:hasStageBudget. Grouped as a class (like gmeow:BuildDataFlow and gmeow:FanoutExtraction) rather than scattered as bare stage properties so a whole budget is one addressable record the planner reads and a run can echo. Carries the typed-literal ceilings gmeow:budgetDeadline, gmeow:budgetMaxSteps, gmeow:budgetMaxAnswers, gmeow:budgetMaxInputBytes and gmeow:budgetMaxMemoryBytes. A budget is a permit for a real cost, not a repair; exceeding gmeow:budgetDeadline yields a gmeow:dispositionTimedOut execution."
-msgstr "按阶段的资源预算（已具体化）：一个 gmeow:PipelineStage 在一次运行中被允许消耗的已声明上限，经 gmeow:hasStageBudget 汇集。它以类（如 gmeow:BuildDataFlow 和 gmeow:FanoutExtraction）的形式归组，而不是散落为阶段上的裸属性，使整个预算成为规划器可读取、运行可回显的可寻址记录。承载有类型字面量上限 gmeow:budgetDeadline、gmeow:budgetMaxSteps、gmeow:budgetMaxAnswers、gmeow:budgetMaxInputBytes 和 gmeow:budgetMaxMemoryBytes。预算是对真实成本的许可，而不是修复；超过 gmeow:budgetDeadline 会产生 gmeow:dispositionTimedOut 执行。"
+msgid "A reified per-stage RESOURCE BUDGET: the bounds declared for one gmeow:PipelineStage, gathered through gmeow:hasStageBudget. Grouped as a class (like gmeow:BuildDataFlow and gmeow:FanoutExtraction) rather than scattered as bare stage properties so a whole budget is one addressable record the planner reads and a run can echo. Carries the typed-literal bounds gmeow:budgetDeadline, gmeow:budgetMaxSteps, gmeow:budgetMaxAnswers, gmeow:budgetMaxInputBytes and gmeow:budgetMaxMemoryBytes. A bound is a declaration, not a cap: only gmeow:budgetMaxMemoryBytes is compared with an observation, and a breach is reported, never enforced."
+msgstr "按阶段具体化的资源预算：为一个 gmeow:PipelineStage 声明的各项上限，通过 gmeow:hasStageBudget 汇集。它被建模为类（如同 gmeow:BuildDataFlow 与 gmeow:FanoutExtraction），而不是散落为阶段上的裸属性，使整个预算成为规划器读取、运行可回显的一条可寻址记录。携带带类型字面量的上限 gmeow:budgetDeadline、gmeow:budgetMaxSteps、gmeow:budgetMaxAnswers、gmeow:budgetMaxInputBytes 和 gmeow:budgetMaxMemoryBytes。上限是声明，而非强制封顶：只有 gmeow:budgetMaxMemoryBytes 会与观测值比较，超限只被报告，绝不强制执行。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/hasStageBudget|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Relates a gmeow:PipelineStage to the gmeow:StageBudget declaring its per-run resource ceilings. The planner reads it to admit or throttle the stage and to detect a budget breach (which yields a gmeow:dispositionTimedOut for the deadline, or a candidate-fatal outcome for a hard resource ceiling). It relates a stage to its standing pre-run permit, distinct from gmeow:hasStageReceipt, which gathers a run's after-the-fact records rather than a budget."
-msgstr "把 gmeow:PipelineStage 关联到声明其每次运行资源上限的 gmeow:StageBudget。规划器读取它以准入或节流该阶段，并检测预算突破（期限突破产生 gmeow:dispositionTimedOut，硬性资源上限突破产生使候选致命的结果）。它把阶段关联到其常驻的运行前许可，不同于 gmeow:hasStageReceipt——后者汇集运行的事后记录，而不是预算。"
+msgid "Relates a gmeow:PipelineStage to the gmeow:StageBudget declaring its per-run resource bounds. The scheduler compares gmeow:budgetMaxMemoryBytes with the stage's retained product bytes when the stage completes and reports pipeline.stage.memory-overrun when it is exceeded, without stopping or throttling anything. It relates a stage to its standing declared bounds, distinct from gmeow:hasStageReceipt, which gathers a run's after-the-fact records rather than a budget."
+msgstr "把 gmeow:PipelineStage 关联到声明其每次运行资源上限的 gmeow:StageBudget。阶段完成时，调度器将 gmeow:budgetMaxMemoryBytes 与该阶段保留的产物字节数比较，超出时报告 pipeline.stage.memory-overrun，不会停止或节流任何内容。它把阶段关联到其常驻的已声明上限，不同于 gmeow:hasStageReceipt——后者汇集运行的事后记录，而不是预算。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/budgetDeadline|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The wall-clock time budget a stage is permitted to run before it is stopped — an xsd:duration RELATIVE to the stage's start, deliberately chosen over an absolute xsd:dateTime: a relative budget is turn-invariant and replayable (the same declared budget yields the same admission decision on every run and in a replayed interleaved trace), whereas an absolute deadline would bake a specific run's clock into the canon and defeat deterministic replay. Exceeding it yields a gmeow:dispositionTimedOut execution. A ceiling on elapsed time, distinct from gmeow:budgetMaxSteps, which bounds internal iterations rather than wall-clock duration."
-msgstr "阶段在被停止前允许运行的挂钟时间预算——相对于阶段开始时刻的 xsd:duration，而非绝对的 xsd:dateTime，这是有意的选择：相对预算对轮次不变且可重放（同一已声明预算在每次运行以及重放的交错轨迹中都得到相同的准入决定），而绝对期限会把某次运行的时钟固化进规范，破坏确定性重放。超出它会产生 gmeow:dispositionTimedOut 执行。这是对已用时间的上限，区别于 gmeow:budgetMaxSteps（它限制内部迭代而非挂钟时长）。"
+msgid "The declared wall-clock time bound for a stage — an xsd:duration RELATIVE to the stage's start, deliberately chosen over an absolute xsd:dateTime: a relative bound is turn-invariant and replayable (the same declared budget reads the same on every run and in a replayed interleaved trace), whereas an absolute deadline would bake a specific run's clock into the canon and defeat deterministic replay. Nothing enforces or reports it. A bound on elapsed time, distinct from gmeow:budgetMaxSteps, which bounds internal iterations rather than wall-clock duration."
+msgstr "为阶段声明的挂钟时间上限：一个相对于阶段起点的 xsd:duration，刻意不用绝对的 xsd:dateTime：相对上限不随轮次变化且可重放（同一个已声明预算在每次运行及重放的交错轨迹中读取结果相同），而绝对期限会把某次运行的时钟写入规范，破坏确定性重放。没有任何机制强制或报告它。它是对已用时间的上限，不同于 gmeow:budgetMaxSteps——后者约束内部迭代而非挂钟时长。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/budgetMaxSteps|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The maximum number of internal steps (iterations, reasoning rounds, sub-calls) a stage may take before it is stopped — an xsd:nonNegativeInteger ceiling. Zero means the stage may take no steps (a pure pass-through); an unset value means unbounded on this axis. It bounds internal iterations, distinct from gmeow:budgetMaxAnswers, which bounds emitted results rather than steps taken."
-msgstr "阶段在被停止前可执行的内部步骤（迭代、推理轮次、子调用）的最大数量——一个 xsd:nonNegativeInteger 上限。零表示该阶段不得执行任何步骤（纯直通）；未设置的值表示该轴上无界。它限制内部迭代，不同于限制已发出结果而非已执行步骤的 gmeow:budgetMaxAnswers。"
+msgid "The declared maximum number of internal steps (iterations, reasoning rounds, sub-calls) of a stage — an xsd:nonNegativeInteger bound. Zero declares no steps (a pure pass-through); an unset value declares no bound on this axis. Nothing enforces or reports it. It bounds internal iterations, distinct from gmeow:budgetMaxAnswers, which bounds emitted results rather than steps taken."
+msgstr "一个阶段所声明的内部步骤（迭代、推理轮次、子调用）最大数量：一个 xsd:nonNegativeInteger 上限。零表示不声明任何步骤（纯直通）；未设置表示该轴不声明上限。没有任何机制强制或报告它。它约束内部迭代，不同于 gmeow:budgetMaxAnswers——后者约束输出的结果而非所执行的步骤。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/budgetMaxAnswers|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The maximum number of answers (result rows, enrichment candidates, emitted records) a stage may produce before it stops — an xsd:nonNegativeInteger ceiling bounding output cardinality. An unset value means unbounded. It caps emitted results, distinct from gmeow:budgetMaxSteps, which caps internal work rather than answers produced."
-msgstr "阶段在停止前可产生的答案（结果行、充实候选、已发出记录）的最大数量——一个限定输出基数的 xsd:nonNegativeInteger 上限。未设置的值表示无界。它限制已发出的结果，不同于限制内部工作而非已产生答案的 gmeow:budgetMaxSteps。"
+msgid "The declared maximum number of answers (result rows, enrichment candidates, emitted records) of a stage — an xsd:nonNegativeInteger bound on output cardinality. An unset value declares no bound. Nothing enforces or reports it. It bounds emitted results, distinct from gmeow:budgetMaxSteps, which bounds internal work rather than answers produced."
+msgstr "一个阶段所声明的答案（结果行、增强候选、输出记录）最大数量：对输出基数的 xsd:nonNegativeInteger 上限。未设置表示不声明上限。没有任何机制强制或报告它。它约束输出的结果，不同于 gmeow:budgetMaxSteps——后者约束内部工作而非产生的答案。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/budgetMaxInputBytes|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The maximum size, in bytes, of the input a stage will accept before it rejects the candidate — an xsd:nonNegativeInteger ceiling guarding against oversized inputs. An unset value means unbounded. It caps accepted input size, distinct from gmeow:budgetMaxMemoryBytes, which caps resident memory rather than input volume."
-msgstr "阶段在拒绝候选之前将接受的输入的最大字节数——一个用于防范超大输入的 xsd:nonNegativeInteger 上限。未设置的值表示无界。它限制可接受的输入大小，不同于限制驻留内存而非输入量的 gmeow:budgetMaxMemoryBytes。"
+msgid "The declared maximum size, in bytes, of the input of a stage — an xsd:nonNegativeInteger bound on input volume. An unset value declares no bound. Nothing enforces or reports it. It bounds input size, distinct from gmeow:budgetMaxMemoryBytes, which bounds resident memory rather than input volume."
+msgstr "一个阶段所声明的输入最大字节数：对输入量的 xsd:nonNegativeInteger 上限。未设置表示不声明上限。没有任何机制强制或报告它。它约束输入大小，不同于 gmeow:budgetMaxMemoryBytes——后者约束常驻内存而非输入量。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/PipelineRun|http://www.w3.org/2004/02/skos/core#definition"
 msgid "ONE execution of a whole gmeow:Pipeline DAG — a perdurant occurrence (logic:Event) gathering the gmeow:StageExecution occurrences of its stages and, through gmeow:hasStageReceipt, the content-addressed gmeow:StageReceipt of each. The run individual is the replayable record of what happened: its receipts serialize in deterministic TOPOLOGICAL order even when stages ran concurrently, so an interleaved trace replays identically. Distinct from gmeow:Pipeline (the standing plan): a run is a single enactment of that plan."

@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 use std::collections::BTreeMap;
-use std::num::NonZeroU64;
 use std::path::Path;
 use std::sync::Arc;
 
@@ -156,92 +155,10 @@ fn calibration_serializes_dispatch_with_the_full_worker_pool() {
     );
 }
 
-/// An authored reservation prevents an understated estimate from admitting
-/// both heavy stages. Delaying dispatch preserves products and receipts.
-#[test]
-fn active_work_ceiling_queues_heavy_work_while_a_lighter_stage_runs() {
-    let directory = tempfile::tempdir().expect("synthetic admission root");
-    let mut authored = spec("a-heavy", &[]);
-    authored.memory_budget_bytes = Some(6);
-    let pipeline = PipelineSpec {
-        id: "admission-fixture".into(),
-        stages: vec![
-            authored,
-            spec("b-heavy", &[]),
-            spec("c-light", &[]),
-            spec("sink", &["a-heavy", "b-heavy", "c-light"]),
-        ],
-    };
-    let order = |ceiling| {
-        ReadyOrder::from_estimate_json(
-            br#"{
-                "a-heavy":{"transient_bytes":2,"published_bytes":0},
-                "b-heavy":{"transient_bytes":1,"published_bytes":4},
-                "c-light":{"transient_bytes":3,"published_bytes":0},
-                "sink":{"transient_bytes":0,"published_bytes":0}
-            }"#,
-            NonZeroU64::new(ceiling),
-        )
-        .expect("fixed admission estimates")
-    };
-    let refusal = run_frontier(&pipeline, directory.path(), order(5), 3)
-        .expect_err("an oversized stage is refused");
-    assert!(
-        refusal.message().contains(
-            "a-heavy requires 6 reserved active-work bytes (estimate 2, authored budget Some(6)), above the ceiling of 5 bytes"
-        )
-    );
-
-    let baseline = run_frontier(&pipeline, directory.path(), ReadyOrder::StageId, 3)
-        .expect("run unbounded frontier");
-    let limited =
-        run_frontier(&pipeline, directory.path(), order(9), 3).expect("run limited frontier");
-    let boundaries: Vec<_> = limited
-        .memory
-        .iter()
-        .filter(|record| matches!(record.event, MemoryEvent::Dispatch | MemoryEvent::Complete))
-        .map(|record| (record.stage_id.as_str(), record.event))
-        .collect();
-    assert_eq!(
-        boundaries[0..2],
-        [
-            ("a-heavy", MemoryEvent::Dispatch),
-            ("c-light", MemoryEvent::Dispatch),
-        ]
-    );
-    let completed = boundaries
-        .iter()
-        .position(|boundary| *boundary == ("a-heavy", MemoryEvent::Complete));
-    let next = boundaries
-        .iter()
-        .position(|boundary| *boundary == ("b-heavy", MemoryEvent::Dispatch));
-    assert!(matches!((completed, next), (Some(left), Some(right)) if left < right));
-    assert_eq!(limited.combined_digest, baseline.combined_digest);
-    assert_eq!(limited.receipt_root, baseline.receipt_root);
-}
-
-/// A repeated stage must fail before a smaller charge can overwrite its estimate.
-#[test]
-fn active_work_profile_refuses_repeated_stage_names() {
-    let Err(refusal) = ReadyOrder::from_estimate_json(
-        br#"{
-            "a-heavy":{"transient_bytes":12,"published_bytes":0},
-            "sink":{"transient_bytes":0,"published_bytes":0},
-            "a-heavy":{"transient_bytes":1,"published_bytes":0}
-        }"#,
-        NonZeroU64::new(10),
-    ) else {
-        panic!("duplicate stage was admitted");
-    };
-    let message = refusal.to_string();
-    assert!(message.contains("duplicate") && message.contains("a-heavy"));
-}
-
 /// Independent ready stages can run in either order. The default memory
 /// preference frees the live dataset before publishing the unrelated product.
-/// A calibrated scratch requirement can instead favor the unrelated stage.
 #[test]
-fn memory_ready_order_uses_last_reader_credit_and_fixed_transient_cost() {
+fn memory_ready_order_uses_last_reader_credit() {
     let directory = tempfile::tempdir().expect("synthetic frontier root");
     let mut reader = spec("z-reader", &["producer"]);
     reader
@@ -258,26 +175,11 @@ fn memory_ready_order_uses_last_reader_credit_and_fixed_transient_cost() {
     };
     let execute = |order| execute_frontier(&pipeline, directory.path(), order);
     let (stage_id_order, digest, receipts) = execute(ReadyOrder::StageId);
-    let (memory_order, memory_digest, memory_receipts) = execute(ReadyOrder::Memory(None));
+    let (memory_order, memory_digest, memory_receipts) = execute(ReadyOrder::Memory);
     assert_eq!(stage_id_order, ["producer", "a-peer", "z-reader", "sink"]);
     assert_eq!(memory_order, ["producer", "z-reader", "a-peer", "sink"]);
     assert_eq!(memory_digest, digest);
     assert_eq!(memory_receipts, receipts);
-
-    let profile = ReadyOrder::from_estimate_json(
-        br#"{
-            "producer":{"transient_bytes":0,"published_bytes":0},
-            "z-reader":{"transient_bytes":100,"published_bytes":0},
-            "a-peer":{"transient_bytes":10,"published_bytes":0},
-            "sink":{"transient_bytes":0,"published_bytes":0}
-        }"#,
-        None,
-    )
-    .expect("fixed transient estimates");
-    let (profile_order, profile_digest, profile_receipts) = execute(profile);
-    assert_eq!(profile_order, stage_id_order);
-    assert_eq!(profile_digest, digest);
-    assert_eq!(profile_receipts, receipts);
 }
 
 /// The last keyed reader frees the native aggregate before a competing dataset
@@ -318,7 +220,7 @@ fn memory_ready_order_credits_the_exclusive_source_catalog_payload() {
 
     let execute = |order| execute_frontier(&pipeline, directory.path(), order);
     let (_, digest, receipts) = execute(ReadyOrder::StageId);
-    let (dispatch, memory_digest, memory_receipts) = execute(ReadyOrder::Memory(None));
+    let (dispatch, memory_digest, memory_receipts) = execute(ReadyOrder::Memory);
     assert_eq!(
         dispatch,
         [
@@ -332,4 +234,50 @@ fn memory_ready_order_credits_the_exclusive_source_catalog_payload() {
     );
     assert_eq!(memory_digest, digest);
     assert_eq!(memory_receipts, receipts);
+}
+
+/// A stage whose product holds more than its authored bound is reported as an
+/// advisory diagnostic naming the stage, the observed bytes, the declared bound and
+/// the excess, and the run still completes. A bound the product fits reports nothing.
+#[test]
+fn stage_exceeding_its_authored_memory_budget_is_reported_by_name() {
+    let directory = tempfile::tempdir().expect("synthetic budget root");
+    let pipeline = |budget| {
+        let mut producer = spec("producer", &[]);
+        producer.memory_budget_bytes = Some(budget);
+        PipelineSpec {
+            id: "overrun-fixture".into(),
+            stages: vec![producer, spec("sink", &["producer"])],
+        }
+    };
+    let overruns = |result: &crate::scheduler::RunResult| {
+        result
+            .ledger
+            .iter_findings("gmeow-pipeline")
+            .filter(|finding| finding.code == "pipeline.stage.memory-overrun")
+            .collect::<Vec<_>>()
+    };
+    let within = run_frontier(
+        &pipeline(u64::MAX),
+        directory.path(),
+        ReadyOrder::default(),
+        1,
+    )
+    .expect("a product within its bound completes");
+    assert!(overruns(&within).is_empty());
+
+    let exceeded = run_frontier(&pipeline(1), directory.path(), ReadyOrder::default(), 1)
+        .expect("an overrun is advisory and the run completes");
+    let [finding] = overruns(&exceeded)
+        .try_into()
+        .expect("one overrun diagnostic");
+    assert_eq!(finding.severity, gmeow_errors::Severity::Warning);
+    assert!(
+        finding.message.starts_with("stage producer held ")
+            && finding
+                .message
+                .contains(" bytes, exceeding its declared memory budget of 1 bytes by "),
+        "unexpected overrun diagnostic: {}",
+        finding.message
+    );
 }
