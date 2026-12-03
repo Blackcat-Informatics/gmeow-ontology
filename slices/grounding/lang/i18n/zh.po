@@ -2734,7 +2734,7 @@ msgstr "GBNF"
 
 msgctxt "https://blackcatinformatics.ca/lang/larkFormalism|rdfs:label"
 msgid "Lark"
-msgstr "Lark"
+msgstr "Lark 文法形式"
 
 msgctxt "https://blackcatinformatics.ca/lang/SignSystemKind|rdfs:label"
 msgid "Sign System Kind"
@@ -2778,7 +2778,7 @@ msgstr "编程语言"
 
 msgctxt "https://blackcatinformatics.ca/lang/notationalKind|rdfs:label"
 msgid "notation"
-msgstr "记号系统"
+msgstr "记法"
 
 msgctxt "https://blackcatinformatics.ca/lang/gesturalKind|rdfs:label"
 msgid "gestural"
@@ -2826,7 +2826,7 @@ msgstr "普通话"
 
 msgctxt "https://blackcatinformatics.ca/lang/turtle|rdfs:label"
 msgid "Turtle"
-msgstr "Turtle"
+msgstr "Turtle 序列化格式"
 
 msgctxt "https://blackcatinformatics.ca/lang/gts|rdfs:label"
 msgid "GTS"
@@ -2834,11 +2834,11 @@ msgstr "GTS"
 
 msgctxt "https://blackcatinformatics.ca/lang/nquads|rdfs:label"
 msgid "N-Quads"
-msgstr "N-Quads"
+msgstr "N-Quads 序列化"
 
 msgctxt "https://blackcatinformatics.ca/lang/pydantic|rdfs:label"
 msgid "Pydantic v2"
-msgstr "Pydantic v2"
+msgstr "Pydantic v2（Python 模型包）"
 
 msgctxt "https://blackcatinformatics.ca/lang/latinScript|rdfs:label"
 msgid "Latin script"
@@ -3378,7 +3378,7 @@ msgstr "特征层"
 
 msgctxt "https://blackcatinformatics.ca/lang/compositionLevel|rdfs:label"
 msgid "composition level"
-msgstr "组合层级"
+msgstr "构成层级"
 
 msgctxt "https://blackcatinformatics.ca/lang/formSlot|rdfs:label"
 msgid "form slot"
@@ -6850,7 +6850,7 @@ msgstr "清软腭塞音 [k]"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphIpaK|rdfs:label"
 msgid "IPA k"
-msgstr "IPA k"
+msgstr "国际音标 k"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormIpaK|rdfs:label"
 msgid "the IPA [k] symbol form"
@@ -6882,7 +6882,7 @@ msgstr "清齿龈塞音 [t]"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnGlyphIpaT|rdfs:label"
 msgid "IPA t"
-msgstr "IPA t"
+msgstr "国际音标 t"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnFormIpaT|rdfs:label"
 msgid "the IPA [t] symbol form"
@@ -10090,7 +10090,7 @@ msgstr "不要手工把该值调离实测成本——crate 侧原语具有权威
 
 msgctxt "https://blackcatinformatics.ca/gmeow/gmnSecurityRingFunctionality|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid this record when a second value would make the record ambiguous — retire the assertion instead of weakening it, and never mirror it as a hand-authored shape."
-msgstr "当第二个取值会使该记录含糊时，不要使用此记录——应撤销该断言而不是削弱它，并且绝不要把它复制为手工撰写的形状。"
+msgstr "当第二个值会使该记录产生歧义时避免使用该记录——应撤回该断言而非削弱它，且绝不将其复刻为手写形状。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/linearRegex|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid equating this datatype with SPARQL REGEX, SHACL pattern syntax or a guarantee that enumeration of all matches is linear."

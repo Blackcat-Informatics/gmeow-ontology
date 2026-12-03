@@ -4037,7 +4037,7 @@ msgstr "ex:room101 gmeow:adjacentTo ex:room102 ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/asGeoJSON|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:shape gmeow:asGeoJSON \"{\\\"type\\\":\\\"Polygon\\\",...}\" ."
-msgstr "ex:shape gmeow:asGeoJSON \"{\\\"type\\\":\\\"Polygon\\\",...}\" ."
+msgstr "ex:shape gmeow:asGeoJSON \"{\\\"type\\\":\\\"Polygon\\\",...}\" . # GeoJSON 多边形"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/asWKT|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:shape gmeow:asWKT \"POLYGON((-3.2 55.9,...))\" ."

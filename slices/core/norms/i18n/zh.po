@@ -3627,15 +3627,15 @@ msgstr "ex:p1 a gmeow:ConditionParameter ; gmeow:parameterName \"threshold\" ; g
 
 msgctxt "https://blackcatinformatics.ca/gmeow/CriterionDomain|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:criterionDomainPedagogical a gmeow:CriterionDomain ; rdfs:label \"pedagogical\"@en ."
-msgstr "ex:criterionDomainPedagogical a gmeow:CriterionDomain ; rdfs:label \"pedagogical\"@en ."
+msgstr "ex:criterionDomainPedagogical a gmeow:CriterionDomain ; rdfs:label \"教育性\"@zh ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/CriterionPole|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:powerFromBottom a gmeow:CriterionPole ; rdfs:label \"Power from the Bottom\"@en ."
-msgstr "ex:powerFromBottom a gmeow:CriterionPole ; rdfs:label \"Power from the Bottom\"@en ."
+msgstr "ex:powerFromBottom a gmeow:CriterionPole ; rdfs:label \"自下而上的权力\"@zh ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/DeonticModality|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:supererogation a gmeow:DeonticModality ; rdfs:label \"supererogation\"@en ."
-msgstr "ex:supererogation a gmeow:DeonticModality ; rdfs:label \"supererogation\"@en ."
+msgstr "ex:supererogation a gmeow:DeonticModality ; rdfs:label \"超义务\"@zh ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/Exemplar|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:ex1 a gmeow:Exemplar ; gmeow:exemplarPolarity gmeow:polarityPositive ; gmeow:exemplarSubject ex:hari ."
@@ -3647,7 +3647,7 @@ msgstr "ex:ex1 gmeow:exemplarPolarity gmeow:polarityCautionary ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ExpressionLanguage|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:exprLangCedarV2 a gmeow:ExpressionLanguage ; rdfs:label \"Cedar v2\"@en ."
-msgstr "ex:exprLangCedarV2 a gmeow:ExpressionLanguage ; rdfs:label \"Cedar v2\"@en ."
+msgstr "ex:exprLangCedarV2 a gmeow:ExpressionLanguage ; rdfs:label \"Cedar v2 表达式语言\"@zh ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/GroupOperator|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:cg1 gmeow:groupOperator gmeow:operatorAny ."
@@ -3671,7 +3671,7 @@ msgstr "ex:pt1 a gmeow:PrecedenceTenure ; gmeow:precedenceHigher ex:tier2 ; gmeo
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ScoreAnchor|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:a1 a gmeow:ScoreAnchor ; gmeow:anchorRangeMin 0.8 ; gmeow:anchorRangeMax 1.0 ; gmeow:anchorMeaning \"embodies the covenant\"@en ."
-msgstr "ex:a1 a gmeow:ScoreAnchor ; gmeow:anchorRangeMin 0.8 ; gmeow:anchorRangeMax 1.0 ; gmeow:anchorMeaning \"embodies the covenant\"@en ."
+msgstr "ex:a1 a gmeow:ScoreAnchor ; gmeow:anchorRangeMin 0.8 ; gmeow:anchorRangeMax 1.0 ; gmeow:anchorMeaning \"体现盟约\"@zh ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ScoreScale|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:zeroToOne a gmeow:ScoreScale ; gmeow:scaleMin 0.0 ; gmeow:scaleMax 1.0 ."
@@ -3691,7 +3691,7 @@ msgstr "ex:a1 gmeow:anchorExemplar ex:ex1 ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/anchorMeaning|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:a1 gmeow:anchorMeaning \"embodies the covenant\"@en ."
-msgstr "ex:a1 gmeow:anchorMeaning \"embodies the covenant\"@en ."
+msgstr "ex:a1 gmeow:anchorMeaning \"体现盟约\"@zh ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/anchorRangeMax|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:a1 gmeow:anchorRangeMax 1.0 ."
@@ -3747,7 +3747,7 @@ msgstr "ex:ex1 gmeow:exemplarPolarity gmeow:polarityPositive ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/exemplarRationale|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:ex1 gmeow:exemplarRationale \"models agency under constraint\"@en ."
-msgstr "ex:ex1 gmeow:exemplarRationale \"models agency under constraint\"@en ."
+msgstr "ex:ex1 gmeow:exemplarRationale \"在约束之下体现能动性\"@zh ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/exemplarRedirect|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:ex1 gmeow:exemplarRedirect ex:polymathCompetence ."

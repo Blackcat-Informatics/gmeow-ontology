@@ -4047,7 +4047,7 @@ msgstr "小提琴"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/instrumentTypeVoice|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "voice"
-msgstr "人声"
+msgstr "声部"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/interpolationExponential|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "exponential"
