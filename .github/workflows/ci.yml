@@ -208,7 +208,7 @@ jobs:
       - name: Measure the complete medium sweep
         id: sweep
         env:
-          GMEOW_ALLOCATOR_OBSERVATIONS: glibc
+          GMEOW_ALLOCATOR_OBSERVATIONS: jemalloc
           GMEOW_LOG: warn,pipeline_phase=info,pipeline_reasoning_detail=info,pipeline_memory=info
         run: |
           set -euo pipefail
