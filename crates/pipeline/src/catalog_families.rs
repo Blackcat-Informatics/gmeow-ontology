@@ -37,6 +37,7 @@ use std::path::Path;
 
 mod json;
 pub(crate) mod native_kernel;
+pub mod pinned_source;
 
 pub use native_kernel::NativeKernelEvidence;
 

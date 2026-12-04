@@ -351,6 +351,37 @@ pinned files and refuses any whose digest differs. Derivation reads bytes and
 never writes the pinned source. The upstream release is CC BY 4.0, credited to
 Semantic Partners in `NOTICE`.
 
+## The LOZE catalog family
+
+LOZE is a registered catalog family under the native kernel guard, owned by the
+`logic:` grounding slice (`gmeow:catalogFamily-loze` in
+[`catalog-families.ttl`](../dsl/mappings/catalog-families.ttl)). The family names a
+`gmeow:CatalogSource` pin that binds the upstream revision, each module's ontology IRI,
+import graph, SHA-256 and named-construct count, the rule file's SHA-256, the derived
+inventory path, the CC BY 4.0 licence and credit line, and the citation in
+[`references.ttl`](../metadata/references.ttl). The pin reuses the sources contract
+(`gmeow:contentDigest`, `gmeow:sourceLocation`), the versions contract
+(`gmeow:versionFingerprint`) and the rights contract (`gmeow:attributionText`).
+
+The mappings stage admits every LOZE grounding target against the vendored bytes and
+refuses:
+
+- a module whose bytes, ontology header or imports differ from the pin, or an inventory row
+  attributed to another module digest (wrong module identity);
+- an IRI declared twice, or a module below or above its pinned count, so removing one IRI
+  and duplicating another cannot hide behind an unchanged total;
+- an IRI declared by two modules, a pinned family with several owners, or a source bound
+  by two families (ambiguous owner);
+- a target that is not a named construct of a registered module (unregistered IRI);
+- a row with no native evidence from a physical home of the owning slice (grounding
+  authored outside the owning slice);
+- a source no citation act cites.
+
+`loze-bridges.ttl` in the `logic:` mappings carries the scoped row `logic:Event` to
+`loze:Eventuality`, a commitment-shifting, validation-only view from narrower to broader.
+A cited source is followed to its module, target and native owner by
+`pinned_source::follow_cited_source` over the admitted rows.
+
 ## Explicit non-foundation dispositions
 
 The OBO Sequence Ontology (`SO_`) and Emotion Ontology (`MFOEM_`) remain cited
