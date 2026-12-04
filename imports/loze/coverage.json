@@ -1,0 +1,2006 @@
+{
+  "schema": "gmeow.loze-coverage/1",
+  "source_commit": "8c4910104c778be55eed565c290eed85baf1f089",
+  "counts": {
+    "targets": 110,
+    "families": 25,
+    "verified_targets": 0,
+    "proposed_targets": 110
+  },
+  "rows": [
+    {
+      "id": "particular-categories",
+      "name": "LOZE particular categories",
+      "status": "proposed",
+      "targets": [
+        {
+          "iri": "https://loze-ontology.org/Entity",
+          "form": "class",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/Particular",
+          "form": "class",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/ConcreteParticular",
+          "form": "class",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/SchematicParticular",
+          "form": "class",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/Thing",
+          "form": "class",
+          "module": "foundation"
+        }
+      ],
+      "native_owner": {
+        "kind": "term",
+        "iri": "https://blackcatinformatics.ca/logic/Individual",
+        "slice": "https://blackcatinformatics.ca/gmeow/slices/logic"
+      },
+      "consuming_slices": [
+        "https://blackcatinformatics.ca/gmeow/slices/accessibility",
+        "https://blackcatinformatics.ca/gmeow/slices/accounts",
+        "https://blackcatinformatics.ca/gmeow/slices/affect",
+        "https://blackcatinformatics.ca/gmeow/slices/agency-records",
+        "https://blackcatinformatics.ca/gmeow/slices/agentic",
+        "https://blackcatinformatics.ca/gmeow/slices/aggregation",
+        "https://blackcatinformatics.ca/gmeow/slices/agreements",
+        "https://blackcatinformatics.ca/gmeow/slices/ai",
+        "https://blackcatinformatics.ca/gmeow/slices/archaeological-evidence",
+        "https://blackcatinformatics.ca/gmeow/slices/attestation",
+        "https://blackcatinformatics.ca/gmeow/slices/awareness",
+        "https://blackcatinformatics.ca/gmeow/slices/calendar",
+        "https://blackcatinformatics.ca/gmeow/slices/chat",
+        "https://blackcatinformatics.ca/gmeow/slices/citations",
+        "https://blackcatinformatics.ca/gmeow/slices/civil-dating",
+        "https://blackcatinformatics.ca/gmeow/slices/cognition",
+        "https://blackcatinformatics.ca/gmeow/slices/concepts",
+        "https://blackcatinformatics.ca/gmeow/slices/connectivity",
+        "https://blackcatinformatics.ca/gmeow/slices/contacts",
+        "https://blackcatinformatics.ca/gmeow/slices/coreference",
+        "https://blackcatinformatics.ca/gmeow/slices/creative-works",
+        "https://blackcatinformatics.ca/gmeow/slices/deception",
+        "https://blackcatinformatics.ca/gmeow/slices/diagnostics",
+        "https://blackcatinformatics.ca/gmeow/slices/documentation",
+        "https://blackcatinformatics.ca/gmeow/slices/documents",
+        "https://blackcatinformatics.ca/gmeow/slices/dreaming",
+        "https://blackcatinformatics.ca/gmeow/slices/email",
+        "https://blackcatinformatics.ca/gmeow/slices/embedding-projection",
+        "https://blackcatinformatics.ca/gmeow/slices/employment",
+        "https://blackcatinformatics.ca/gmeow/slices/entities",
+        "https://blackcatinformatics.ca/gmeow/slices/environment-records",
+        "https://blackcatinformatics.ca/gmeow/slices/epistemics",
+        "https://blackcatinformatics.ca/gmeow/slices/events",
+        "https://blackcatinformatics.ca/gmeow/slices/evidence",
+        "https://blackcatinformatics.ca/gmeow/slices/expertise",
+        "https://blackcatinformatics.ca/gmeow/slices/finance",
+        "https://blackcatinformatics.ca/gmeow/slices/gender",
+        "https://blackcatinformatics.ca/gmeow/slices/genealogy",
+        "https://blackcatinformatics.ca/gmeow/slices/generation-settings",
+        "https://blackcatinformatics.ca/gmeow/slices/graphrag",
+        "https://blackcatinformatics.ca/gmeow/slices/gts",
+        "https://blackcatinformatics.ca/gmeow/slices/guides",
+        "https://blackcatinformatics.ca/gmeow/slices/images",
+        "https://blackcatinformatics.ca/gmeow/slices/imagination",
+        "https://blackcatinformatics.ca/gmeow/slices/inference",
+        "https://blackcatinformatics.ca/gmeow/slices/inhabitation",
+        "https://blackcatinformatics.ca/gmeow/slices/inquiry",
+        "https://blackcatinformatics.ca/gmeow/slices/kernel",
+        "https://blackcatinformatics.ca/gmeow/slices/lang",
+        "https://blackcatinformatics.ca/gmeow/slices/language",
+        "https://blackcatinformatics.ca/gmeow/slices/languages",
+        "https://blackcatinformatics.ca/gmeow/slices/learning",
+        "https://blackcatinformatics.ca/gmeow/slices/lexicon",
+        "https://blackcatinformatics.ca/gmeow/slices/lifecycle",
+        "https://blackcatinformatics.ca/gmeow/slices/math",
+        "https://blackcatinformatics.ca/gmeow/slices/memory-records",
+        "https://blackcatinformatics.ca/gmeow/slices/mentation",
+        "https://blackcatinformatics.ca/gmeow/slices/messaging",
+        "https://blackcatinformatics.ca/gmeow/slices/metacognition",
+        "https://blackcatinformatics.ca/gmeow/slices/model-serving",
+        "https://blackcatinformatics.ca/gmeow/slices/music",
+        "https://blackcatinformatics.ca/gmeow/slices/names",
+        "https://blackcatinformatics.ca/gmeow/slices/narrative",
+        "https://blackcatinformatics.ca/gmeow/slices/norms",
+        "https://blackcatinformatics.ca/gmeow/slices/notation",
+        "https://blackcatinformatics.ca/gmeow/slices/notes",
+        "https://blackcatinformatics.ca/gmeow/slices/observations",
+        "https://blackcatinformatics.ca/gmeow/slices/operational-conditions",
+        "https://blackcatinformatics.ca/gmeow/slices/organization",
+        "https://blackcatinformatics.ca/gmeow/slices/persona-context",
+        "https://blackcatinformatics.ca/gmeow/slices/pipeline",
+        "https://blackcatinformatics.ca/gmeow/slices/places",
+        "https://blackcatinformatics.ca/gmeow/slices/preference",
+        "https://blackcatinformatics.ca/gmeow/slices/profiles",
+        "https://blackcatinformatics.ca/gmeow/slices/provenance",
+        "https://blackcatinformatics.ca/gmeow/slices/quality",
+        "https://blackcatinformatics.ca/gmeow/slices/query-context",
+        "https://blackcatinformatics.ca/gmeow/slices/query-program",
+        "https://blackcatinformatics.ca/gmeow/slices/recall-context",
+        "https://blackcatinformatics.ca/gmeow/slices/record-metadata",
+        "https://blackcatinformatics.ca/gmeow/slices/reference-apparatus",
+        "https://blackcatinformatics.ca/gmeow/slices/reference-navigation",
+        "https://blackcatinformatics.ca/gmeow/slices/refinement-cues",
+        "https://blackcatinformatics.ca/gmeow/slices/refinement-readings",
+        "https://blackcatinformatics.ca/gmeow/slices/rights",
+        "https://blackcatinformatics.ca/gmeow/slices/risk",
+        "https://blackcatinformatics.ca/gmeow/slices/semantic-topology",
+        "https://blackcatinformatics.ca/gmeow/slices/sensory",
+        "https://blackcatinformatics.ca/gmeow/slices/sensory-environment",
+        "https://blackcatinformatics.ca/gmeow/slices/sexuality",
+        "https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric",
+        "https://blackcatinformatics.ca/gmeow/slices/software",
+        "https://blackcatinformatics.ca/gmeow/slices/sources",
+        "https://blackcatinformatics.ca/gmeow/slices/standpoint",
+        "https://blackcatinformatics.ca/gmeow/slices/state-records",
+        "https://blackcatinformatics.ca/gmeow/slices/tags",
+        "https://blackcatinformatics.ca/gmeow/slices/teleology",
+        "https://blackcatinformatics.ca/gmeow/slices/temporal",
+        "https://blackcatinformatics.ca/gmeow/slices/trust",
+        "https://blackcatinformatics.ca/gmeow/slices/versions",
+        "https://blackcatinformatics.ca/gmeow/slices/work-orchestration"
+      ],
+      "query": null,
+      "intended_law": "Subsumption chain Entity, Particular, ConcreteParticular and SchematicParticular, with Thing as the disjoint union of Object, Aggregate, Place and PeriodOfTime.",
+      "scoped_boundary": "Commitment-shifting view: logic:Individual carries no particular/universal split of the LOZE kind, and the Thing partition is not authored natively.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/logic"
+    },
+    {
+      "id": "eventuality",
+      "name": "LOZE eventuality",
+      "status": "proposed",
+      "targets": [
+        {
+          "iri": "https://loze-ontology.org/Eventuality",
+          "form": "class",
+          "module": "foundation"
+        }
+      ],
+      "native_owner": {
+        "kind": "term",
+        "iri": "https://blackcatinformatics.ca/logic/Event",
+        "slice": "https://blackcatinformatics.ca/gmeow/slices/logic"
+      },
+      "consuming_slices": [
+        "https://blackcatinformatics.ca/gmeow/slices/accessibility",
+        "https://blackcatinformatics.ca/gmeow/slices/accounts",
+        "https://blackcatinformatics.ca/gmeow/slices/affect",
+        "https://blackcatinformatics.ca/gmeow/slices/agency-records",
+        "https://blackcatinformatics.ca/gmeow/slices/agentic",
+        "https://blackcatinformatics.ca/gmeow/slices/aggregation",
+        "https://blackcatinformatics.ca/gmeow/slices/agreements",
+        "https://blackcatinformatics.ca/gmeow/slices/ai",
+        "https://blackcatinformatics.ca/gmeow/slices/archaeological-evidence",
+        "https://blackcatinformatics.ca/gmeow/slices/attestation",
+        "https://blackcatinformatics.ca/gmeow/slices/awareness",
+        "https://blackcatinformatics.ca/gmeow/slices/calendar",
+        "https://blackcatinformatics.ca/gmeow/slices/chat",
+        "https://blackcatinformatics.ca/gmeow/slices/citations",
+        "https://blackcatinformatics.ca/gmeow/slices/civil-dating",
+        "https://blackcatinformatics.ca/gmeow/slices/cognition",
+        "https://blackcatinformatics.ca/gmeow/slices/concepts",
+        "https://blackcatinformatics.ca/gmeow/slices/connectivity",
+        "https://blackcatinformatics.ca/gmeow/slices/contacts",
+        "https://blackcatinformatics.ca/gmeow/slices/coreference",
+        "https://blackcatinformatics.ca/gmeow/slices/creative-works",
+        "https://blackcatinformatics.ca/gmeow/slices/deception",
+        "https://blackcatinformatics.ca/gmeow/slices/diagnostics",
+        "https://blackcatinformatics.ca/gmeow/slices/documentation",
+        "https://blackcatinformatics.ca/gmeow/slices/documents",
+        "https://blackcatinformatics.ca/gmeow/slices/dreaming",
+        "https://blackcatinformatics.ca/gmeow/slices/email",
+        "https://blackcatinformatics.ca/gmeow/slices/embedding-projection",
+        "https://blackcatinformatics.ca/gmeow/slices/employment",
+        "https://blackcatinformatics.ca/gmeow/slices/entities",
+        "https://blackcatinformatics.ca/gmeow/slices/environment-records",
+        "https://blackcatinformatics.ca/gmeow/slices/epistemics",
+        "https://blackcatinformatics.ca/gmeow/slices/events",
+        "https://blackcatinformatics.ca/gmeow/slices/evidence",
+        "https://blackcatinformatics.ca/gmeow/slices/expertise",
+        "https://blackcatinformatics.ca/gmeow/slices/finance",
+        "https://blackcatinformatics.ca/gmeow/slices/gender",
+        "https://blackcatinformatics.ca/gmeow/slices/genealogy",
+        "https://blackcatinformatics.ca/gmeow/slices/generation-settings",
+        "https://blackcatinformatics.ca/gmeow/slices/graphrag",
+        "https://blackcatinformatics.ca/gmeow/slices/gts",
+        "https://blackcatinformatics.ca/gmeow/slices/guides",
+        "https://blackcatinformatics.ca/gmeow/slices/images",
+        "https://blackcatinformatics.ca/gmeow/slices/imagination",
+        "https://blackcatinformatics.ca/gmeow/slices/inference",
+        "https://blackcatinformatics.ca/gmeow/slices/inhabitation",
+        "https://blackcatinformatics.ca/gmeow/slices/inquiry",
+        "https://blackcatinformatics.ca/gmeow/slices/kernel",
+        "https://blackcatinformatics.ca/gmeow/slices/lang",
+        "https://blackcatinformatics.ca/gmeow/slices/language",
+        "https://blackcatinformatics.ca/gmeow/slices/languages",
+        "https://blackcatinformatics.ca/gmeow/slices/learning",
+        "https://blackcatinformatics.ca/gmeow/slices/lexicon",
+        "https://blackcatinformatics.ca/gmeow/slices/lifecycle",
+        "https://blackcatinformatics.ca/gmeow/slices/math",
+        "https://blackcatinformatics.ca/gmeow/slices/memory-records",
+        "https://blackcatinformatics.ca/gmeow/slices/mentation",
+        "https://blackcatinformatics.ca/gmeow/slices/messaging",
+        "https://blackcatinformatics.ca/gmeow/slices/metacognition",
+        "https://blackcatinformatics.ca/gmeow/slices/model-serving",
+        "https://blackcatinformatics.ca/gmeow/slices/music",
+        "https://blackcatinformatics.ca/gmeow/slices/names",
+        "https://blackcatinformatics.ca/gmeow/slices/narrative",
+        "https://blackcatinformatics.ca/gmeow/slices/norms",
+        "https://blackcatinformatics.ca/gmeow/slices/notation",
+        "https://blackcatinformatics.ca/gmeow/slices/notes",
+        "https://blackcatinformatics.ca/gmeow/slices/observations",
+        "https://blackcatinformatics.ca/gmeow/slices/operational-conditions",
+        "https://blackcatinformatics.ca/gmeow/slices/organization",
+        "https://blackcatinformatics.ca/gmeow/slices/persona-context",
+        "https://blackcatinformatics.ca/gmeow/slices/pipeline",
+        "https://blackcatinformatics.ca/gmeow/slices/places",
+        "https://blackcatinformatics.ca/gmeow/slices/preference",
+        "https://blackcatinformatics.ca/gmeow/slices/profiles",
+        "https://blackcatinformatics.ca/gmeow/slices/provenance",
+        "https://blackcatinformatics.ca/gmeow/slices/quality",
+        "https://blackcatinformatics.ca/gmeow/slices/query-context",
+        "https://blackcatinformatics.ca/gmeow/slices/query-program",
+        "https://blackcatinformatics.ca/gmeow/slices/recall-context",
+        "https://blackcatinformatics.ca/gmeow/slices/record-metadata",
+        "https://blackcatinformatics.ca/gmeow/slices/reference-apparatus",
+        "https://blackcatinformatics.ca/gmeow/slices/reference-navigation",
+        "https://blackcatinformatics.ca/gmeow/slices/refinement-cues",
+        "https://blackcatinformatics.ca/gmeow/slices/refinement-readings",
+        "https://blackcatinformatics.ca/gmeow/slices/rights",
+        "https://blackcatinformatics.ca/gmeow/slices/risk",
+        "https://blackcatinformatics.ca/gmeow/slices/semantic-topology",
+        "https://blackcatinformatics.ca/gmeow/slices/sensory",
+        "https://blackcatinformatics.ca/gmeow/slices/sensory-environment",
+        "https://blackcatinformatics.ca/gmeow/slices/sexuality",
+        "https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric",
+        "https://blackcatinformatics.ca/gmeow/slices/software",
+        "https://blackcatinformatics.ca/gmeow/slices/sources",
+        "https://blackcatinformatics.ca/gmeow/slices/standpoint",
+        "https://blackcatinformatics.ca/gmeow/slices/state-records",
+        "https://blackcatinformatics.ca/gmeow/slices/tags",
+        "https://blackcatinformatics.ca/gmeow/slices/teleology",
+        "https://blackcatinformatics.ca/gmeow/slices/temporal",
+        "https://blackcatinformatics.ca/gmeow/slices/trust",
+        "https://blackcatinformatics.ca/gmeow/slices/versions",
+        "https://blackcatinformatics.ca/gmeow/slices/work-orchestration"
+      ],
+      "query": null,
+      "intended_law": "Every logic:Event is an eventuality; the converse does not hold.",
+      "scoped_boundary": "Scoped broadMatch row only: Eventuality also covers qualities, relations and facts and is individuated by the entities it modifies.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/logic"
+    },
+    {
+      "id": "object",
+      "name": "LOZE object",
+      "status": "proposed",
+      "targets": [
+        {
+          "iri": "https://loze-ontology.org/Object",
+          "form": "class",
+          "module": "foundation"
+        }
+      ],
+      "native_owner": {
+        "kind": "term",
+        "iri": "https://blackcatinformatics.ca/logic/Object",
+        "slice": "https://blackcatinformatics.ca/gmeow/slices/logic"
+      },
+      "consuming_slices": [
+        "https://blackcatinformatics.ca/gmeow/slices/accessibility",
+        "https://blackcatinformatics.ca/gmeow/slices/accounts",
+        "https://blackcatinformatics.ca/gmeow/slices/affect",
+        "https://blackcatinformatics.ca/gmeow/slices/agency-records",
+        "https://blackcatinformatics.ca/gmeow/slices/agentic",
+        "https://blackcatinformatics.ca/gmeow/slices/aggregation",
+        "https://blackcatinformatics.ca/gmeow/slices/agreements",
+        "https://blackcatinformatics.ca/gmeow/slices/ai",
+        "https://blackcatinformatics.ca/gmeow/slices/archaeological-evidence",
+        "https://blackcatinformatics.ca/gmeow/slices/attestation",
+        "https://blackcatinformatics.ca/gmeow/slices/awareness",
+        "https://blackcatinformatics.ca/gmeow/slices/calendar",
+        "https://blackcatinformatics.ca/gmeow/slices/chat",
+        "https://blackcatinformatics.ca/gmeow/slices/citations",
+        "https://blackcatinformatics.ca/gmeow/slices/civil-dating",
+        "https://blackcatinformatics.ca/gmeow/slices/cognition",
+        "https://blackcatinformatics.ca/gmeow/slices/concepts",
+        "https://blackcatinformatics.ca/gmeow/slices/connectivity",
+        "https://blackcatinformatics.ca/gmeow/slices/contacts",
+        "https://blackcatinformatics.ca/gmeow/slices/coreference",
+        "https://blackcatinformatics.ca/gmeow/slices/creative-works",
+        "https://blackcatinformatics.ca/gmeow/slices/deception",
+        "https://blackcatinformatics.ca/gmeow/slices/diagnostics",
+        "https://blackcatinformatics.ca/gmeow/slices/documentation",
+        "https://blackcatinformatics.ca/gmeow/slices/documents",
+        "https://blackcatinformatics.ca/gmeow/slices/dreaming",
+        "https://blackcatinformatics.ca/gmeow/slices/email",
+        "https://blackcatinformatics.ca/gmeow/slices/embedding-projection",
+        "https://blackcatinformatics.ca/gmeow/slices/employment",
+        "https://blackcatinformatics.ca/gmeow/slices/entities",
+        "https://blackcatinformatics.ca/gmeow/slices/environment-records",
+        "https://blackcatinformatics.ca/gmeow/slices/epistemics",
+        "https://blackcatinformatics.ca/gmeow/slices/events",
+        "https://blackcatinformatics.ca/gmeow/slices/evidence",
+        "https://blackcatinformatics.ca/gmeow/slices/expertise",
+        "https://blackcatinformatics.ca/gmeow/slices/finance",
+        "https://blackcatinformatics.ca/gmeow/slices/gender",
+        "https://blackcatinformatics.ca/gmeow/slices/genealogy",
+        "https://blackcatinformatics.ca/gmeow/slices/generation-settings",
+        "https://blackcatinformatics.ca/gmeow/slices/graphrag",
+        "https://blackcatinformatics.ca/gmeow/slices/gts",
+        "https://blackcatinformatics.ca/gmeow/slices/guides",
+        "https://blackcatinformatics.ca/gmeow/slices/images",
+        "https://blackcatinformatics.ca/gmeow/slices/imagination",
+        "https://blackcatinformatics.ca/gmeow/slices/inference",
+        "https://blackcatinformatics.ca/gmeow/slices/inhabitation",
+        "https://blackcatinformatics.ca/gmeow/slices/inquiry",
+        "https://blackcatinformatics.ca/gmeow/slices/kernel",
+        "https://blackcatinformatics.ca/gmeow/slices/lang",
+        "https://blackcatinformatics.ca/gmeow/slices/language",
+        "https://blackcatinformatics.ca/gmeow/slices/languages",
+        "https://blackcatinformatics.ca/gmeow/slices/learning",
+        "https://blackcatinformatics.ca/gmeow/slices/lexicon",
+        "https://blackcatinformatics.ca/gmeow/slices/lifecycle",
+        "https://blackcatinformatics.ca/gmeow/slices/math",
+        "https://blackcatinformatics.ca/gmeow/slices/memory-records",
+        "https://blackcatinformatics.ca/gmeow/slices/mentation",
+        "https://blackcatinformatics.ca/gmeow/slices/messaging",
+        "https://blackcatinformatics.ca/gmeow/slices/metacognition",
+        "https://blackcatinformatics.ca/gmeow/slices/model-serving",
+        "https://blackcatinformatics.ca/gmeow/slices/music",
+        "https://blackcatinformatics.ca/gmeow/slices/names",
+        "https://blackcatinformatics.ca/gmeow/slices/narrative",
+        "https://blackcatinformatics.ca/gmeow/slices/norms",
+        "https://blackcatinformatics.ca/gmeow/slices/notation",
+        "https://blackcatinformatics.ca/gmeow/slices/notes",
+        "https://blackcatinformatics.ca/gmeow/slices/observations",
+        "https://blackcatinformatics.ca/gmeow/slices/operational-conditions",
+        "https://blackcatinformatics.ca/gmeow/slices/organization",
+        "https://blackcatinformatics.ca/gmeow/slices/persona-context",
+        "https://blackcatinformatics.ca/gmeow/slices/pipeline",
+        "https://blackcatinformatics.ca/gmeow/slices/places",
+        "https://blackcatinformatics.ca/gmeow/slices/preference",
+        "https://blackcatinformatics.ca/gmeow/slices/profiles",
+        "https://blackcatinformatics.ca/gmeow/slices/provenance",
+        "https://blackcatinformatics.ca/gmeow/slices/quality",
+        "https://blackcatinformatics.ca/gmeow/slices/query-context",
+        "https://blackcatinformatics.ca/gmeow/slices/query-program",
+        "https://blackcatinformatics.ca/gmeow/slices/recall-context",
+        "https://blackcatinformatics.ca/gmeow/slices/record-metadata",
+        "https://blackcatinformatics.ca/gmeow/slices/reference-apparatus",
+        "https://blackcatinformatics.ca/gmeow/slices/reference-navigation",
+        "https://blackcatinformatics.ca/gmeow/slices/refinement-cues",
+        "https://blackcatinformatics.ca/gmeow/slices/refinement-readings",
+        "https://blackcatinformatics.ca/gmeow/slices/rights",
+        "https://blackcatinformatics.ca/gmeow/slices/risk",
+        "https://blackcatinformatics.ca/gmeow/slices/semantic-topology",
+        "https://blackcatinformatics.ca/gmeow/slices/sensory",
+        "https://blackcatinformatics.ca/gmeow/slices/sensory-environment",
+        "https://blackcatinformatics.ca/gmeow/slices/sexuality",
+        "https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric",
+        "https://blackcatinformatics.ca/gmeow/slices/software",
+        "https://blackcatinformatics.ca/gmeow/slices/sources",
+        "https://blackcatinformatics.ca/gmeow/slices/standpoint",
+        "https://blackcatinformatics.ca/gmeow/slices/state-records",
+        "https://blackcatinformatics.ca/gmeow/slices/tags",
+        "https://blackcatinformatics.ca/gmeow/slices/teleology",
+        "https://blackcatinformatics.ca/gmeow/slices/temporal",
+        "https://blackcatinformatics.ca/gmeow/slices/trust",
+        "https://blackcatinformatics.ca/gmeow/slices/versions",
+        "https://blackcatinformatics.ca/gmeow/slices/work-orchestration"
+      ],
+      "query": null,
+      "intended_law": "Object is a Thing individuated by internal organisation, function or form and persists through part replacement.",
+      "scoped_boundary": "Native identity criteria for persistence through part change are not stated as a law.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/logic"
+    },
+    {
+      "id": "aggregate",
+      "name": "LOZE aggregate",
+      "status": "proposed",
+      "targets": [
+        {
+          "iri": "https://loze-ontology.org/Aggregate",
+          "form": "class",
+          "module": "foundation"
+        }
+      ],
+      "native_owner": {
+        "kind": "none"
+      },
+      "consuming_slices": [
+        "https://blackcatinformatics.ca/gmeow/slices/entities",
+        "https://blackcatinformatics.ca/gmeow/slices/organization"
+      ],
+      "query": null,
+      "intended_law": "Aggregate is a Thing disjoint from Object, Place and PeriodOfTime, identified by its members.",
+      "scoped_boundary": "No native class exists: logic:Aggregate is an emergence verdict, not a class of things.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/logic"
+    },
+    {
+      "id": "place",
+      "name": "LOZE place",
+      "status": "proposed",
+      "targets": [
+        {
+          "iri": "https://loze-ontology.org/Place",
+          "form": "class",
+          "module": "foundation"
+        }
+      ],
+      "native_owner": {
+        "kind": "term",
+        "iri": "https://blackcatinformatics.ca/gmeow/Place",
+        "slice": "https://blackcatinformatics.ca/gmeow/slices/places"
+      },
+      "consuming_slices": [
+        "https://blackcatinformatics.ca/gmeow/slices/accessibility",
+        "https://blackcatinformatics.ca/gmeow/slices/agency-records",
+        "https://blackcatinformatics.ca/gmeow/slices/aggregation",
+        "https://blackcatinformatics.ca/gmeow/slices/ai",
+        "https://blackcatinformatics.ca/gmeow/slices/archaeological-evidence",
+        "https://blackcatinformatics.ca/gmeow/slices/civil-dating",
+        "https://blackcatinformatics.ca/gmeow/slices/connectivity",
+        "https://blackcatinformatics.ca/gmeow/slices/contacts",
+        "https://blackcatinformatics.ca/gmeow/slices/creative-works",
+        "https://blackcatinformatics.ca/gmeow/slices/documents",
+        "https://blackcatinformatics.ca/gmeow/slices/entities",
+        "https://blackcatinformatics.ca/gmeow/slices/environment-records",
+        "https://blackcatinformatics.ca/gmeow/slices/events",
+        "https://blackcatinformatics.ca/gmeow/slices/finance",
+        "https://blackcatinformatics.ca/gmeow/slices/genealogy",
+        "https://blackcatinformatics.ca/gmeow/slices/guides",
+        "https://blackcatinformatics.ca/gmeow/slices/languages",
+        "https://blackcatinformatics.ca/gmeow/slices/logic",
+        "https://blackcatinformatics.ca/gmeow/slices/math",
+        "https://blackcatinformatics.ca/gmeow/slices/memory-records",
+        "https://blackcatinformatics.ca/gmeow/slices/model-serving",
+        "https://blackcatinformatics.ca/gmeow/slices/music",
+        "https://blackcatinformatics.ca/gmeow/slices/names",
+        "https://blackcatinformatics.ca/gmeow/slices/narrative",
+        "https://blackcatinformatics.ca/gmeow/slices/norms",
+        "https://blackcatinformatics.ca/gmeow/slices/observations",
+        "https://blackcatinformatics.ca/gmeow/slices/organization",
+        "https://blackcatinformatics.ca/gmeow/slices/profiles",
+        "https://blackcatinformatics.ca/gmeow/slices/query-program",
+        "https://blackcatinformatics.ca/gmeow/slices/refinement-cues",
+        "https://blackcatinformatics.ca/gmeow/slices/refinement-readings",
+        "https://blackcatinformatics.ca/gmeow/slices/risk",
+        "https://blackcatinformatics.ca/gmeow/slices/sensory",
+        "https://blackcatinformatics.ca/gmeow/slices/sensory-environment",
+        "https://blackcatinformatics.ca/gmeow/slices/temporal",
+        "https://blackcatinformatics.ca/gmeow/slices/trust"
+      ],
+      "query": null,
+      "intended_law": "Place is a Thing individuated by spatial coordinates.",
+      "scoped_boundary": "Native places are not constrained to be disjoint from Object, Aggregate and PeriodOfTime.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/places"
+    },
+    {
+      "id": "period-of-time",
+      "name": "LOZE period of time",
+      "status": "proposed",
+      "targets": [
+        {
+          "iri": "https://loze-ontology.org/PeriodOfTime",
+          "form": "class",
+          "module": "foundation"
+        }
+      ],
+      "native_owner": {
+        "kind": "term",
+        "iri": "https://blackcatinformatics.ca/gmeow/TimeInterval",
+        "slice": "https://blackcatinformatics.ca/gmeow/slices/temporal"
+      },
+      "consuming_slices": [
+        "https://blackcatinformatics.ca/gmeow/slices/accessibility",
+        "https://blackcatinformatics.ca/gmeow/slices/agency-records",
+        "https://blackcatinformatics.ca/gmeow/slices/agentic",
+        "https://blackcatinformatics.ca/gmeow/slices/ai",
+        "https://blackcatinformatics.ca/gmeow/slices/archaeological-evidence",
+        "https://blackcatinformatics.ca/gmeow/slices/awareness",
+        "https://blackcatinformatics.ca/gmeow/slices/calendar",
+        "https://blackcatinformatics.ca/gmeow/slices/civil-dating",
+        "https://blackcatinformatics.ca/gmeow/slices/cognition",
+        "https://blackcatinformatics.ca/gmeow/slices/concepts",
+        "https://blackcatinformatics.ca/gmeow/slices/contacts",
+        "https://blackcatinformatics.ca/gmeow/slices/email",
+        "https://blackcatinformatics.ca/gmeow/slices/employment",
+        "https://blackcatinformatics.ca/gmeow/slices/environment-records",
+        "https://blackcatinformatics.ca/gmeow/slices/epistemics",
+        "https://blackcatinformatics.ca/gmeow/slices/events",
+        "https://blackcatinformatics.ca/gmeow/slices/expertise",
+        "https://blackcatinformatics.ca/gmeow/slices/finance",
+        "https://blackcatinformatics.ca/gmeow/slices/gender",
+        "https://blackcatinformatics.ca/gmeow/slices/guides",
+        "https://blackcatinformatics.ca/gmeow/slices/images",
+        "https://blackcatinformatics.ca/gmeow/slices/inference",
+        "https://blackcatinformatics.ca/gmeow/slices/inhabitation",
+        "https://blackcatinformatics.ca/gmeow/slices/inquiry",
+        "https://blackcatinformatics.ca/gmeow/slices/languages",
+        "https://blackcatinformatics.ca/gmeow/slices/lexicon",
+        "https://blackcatinformatics.ca/gmeow/slices/lifecycle",
+        "https://blackcatinformatics.ca/gmeow/slices/memory-records",
+        "https://blackcatinformatics.ca/gmeow/slices/mentation",
+        "https://blackcatinformatics.ca/gmeow/slices/music",
+        "https://blackcatinformatics.ca/gmeow/slices/names",
+        "https://blackcatinformatics.ca/gmeow/slices/narrative",
+        "https://blackcatinformatics.ca/gmeow/slices/norms",
+        "https://blackcatinformatics.ca/gmeow/slices/notation",
+        "https://blackcatinformatics.ca/gmeow/slices/observations",
+        "https://blackcatinformatics.ca/gmeow/slices/organization",
+        "https://blackcatinformatics.ca/gmeow/slices/places",
+        "https://blackcatinformatics.ca/gmeow/slices/preference",
+        "https://blackcatinformatics.ca/gmeow/slices/profiles",
+        "https://blackcatinformatics.ca/gmeow/slices/provenance",
+        "https://blackcatinformatics.ca/gmeow/slices/record-metadata",
+        "https://blackcatinformatics.ca/gmeow/slices/refinement-cues",
+        "https://blackcatinformatics.ca/gmeow/slices/refinement-readings",
+        "https://blackcatinformatics.ca/gmeow/slices/semantic-topology",
+        "https://blackcatinformatics.ca/gmeow/slices/sensory-environment",
+        "https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric",
+        "https://blackcatinformatics.ca/gmeow/slices/standpoint",
+        "https://blackcatinformatics.ca/gmeow/slices/tags",
+        "https://blackcatinformatics.ca/gmeow/slices/teleology",
+        "https://blackcatinformatics.ca/gmeow/slices/versions",
+        "https://blackcatinformatics.ca/gmeow/slices/work-orchestration"
+      ],
+      "query": null,
+      "intended_law": "PeriodOfTime is a Thing individuated by its temporal coordinates; equal durations do not make equal periods.",
+      "scoped_boundary": "Native intervals may be open-ended and are not constrained to be disjoint from Object, Aggregate and Place.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/temporal"
+    },
+    {
+      "id": "composition-kinds",
+      "name": "LOZE composition kinds",
+      "status": "proposed",
+      "targets": [
+        {
+          "iri": "https://loze-ontology.org/Composition",
+          "form": "class",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/Constitution",
+          "form": "class",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/Containment",
+          "form": "class",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/PlaceOccupation",
+          "form": "class",
+          "module": "foundation"
+        }
+      ],
+      "native_owner": {
+        "kind": "none"
+      },
+      "consuming_slices": [
+        "https://blackcatinformatics.ca/gmeow/slices/kernel",
+        "https://blackcatinformatics.ca/gmeow/slices/places"
+      ],
+      "query": null,
+      "intended_law": "Composition, Constitution, Containment and PlaceOccupation are Eventualities that each relate a Thing to others.",
+      "scoped_boundary": "No native reified relation class exists; only unreified parthood is native.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/logic"
+    },
+    {
+      "id": "parthood",
+      "name": "LOZE parthood and component relations",
+      "status": "proposed",
+      "targets": [
+        {
+          "iri": "https://loze-ontology.org/hasComponent",
+          "form": "object-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/isComponentIn",
+          "form": "object-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/hasComposite",
+          "form": "object-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/isCompositeIn",
+          "form": "object-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/Parthood",
+          "form": "class",
+          "module": "foundation"
+        }
+      ],
+      "native_owner": {
+        "kind": "term",
+        "iri": "https://blackcatinformatics.ca/logic/partOf",
+        "slice": "https://blackcatinformatics.ca/gmeow/slices/logic"
+      },
+      "consuming_slices": [
+        "https://blackcatinformatics.ca/gmeow/slices/accessibility",
+        "https://blackcatinformatics.ca/gmeow/slices/accounts",
+        "https://blackcatinformatics.ca/gmeow/slices/affect",
+        "https://blackcatinformatics.ca/gmeow/slices/agency-records",
+        "https://blackcatinformatics.ca/gmeow/slices/agentic",
+        "https://blackcatinformatics.ca/gmeow/slices/aggregation",
+        "https://blackcatinformatics.ca/gmeow/slices/agreements",
+        "https://blackcatinformatics.ca/gmeow/slices/ai",
+        "https://blackcatinformatics.ca/gmeow/slices/archaeological-evidence",
+        "https://blackcatinformatics.ca/gmeow/slices/attestation",
+        "https://blackcatinformatics.ca/gmeow/slices/awareness",
+        "https://blackcatinformatics.ca/gmeow/slices/calendar",
+        "https://blackcatinformatics.ca/gmeow/slices/chat",
+        "https://blackcatinformatics.ca/gmeow/slices/citations",
+        "https://blackcatinformatics.ca/gmeow/slices/civil-dating",
+        "https://blackcatinformatics.ca/gmeow/slices/cognition",
+        "https://blackcatinformatics.ca/gmeow/slices/concepts",
+        "https://blackcatinformatics.ca/gmeow/slices/connectivity",
+        "https://blackcatinformatics.ca/gmeow/slices/contacts",
+        "https://blackcatinformatics.ca/gmeow/slices/coreference",
+        "https://blackcatinformatics.ca/gmeow/slices/creative-works",
+        "https://blackcatinformatics.ca/gmeow/slices/deception",
+        "https://blackcatinformatics.ca/gmeow/slices/diagnostics",
+        "https://blackcatinformatics.ca/gmeow/slices/documentation",
+        "https://blackcatinformatics.ca/gmeow/slices/documents",
+        "https://blackcatinformatics.ca/gmeow/slices/dreaming",
+        "https://blackcatinformatics.ca/gmeow/slices/email",
+        "https://blackcatinformatics.ca/gmeow/slices/embedding-projection",
+        "https://blackcatinformatics.ca/gmeow/slices/employment",
+        "https://blackcatinformatics.ca/gmeow/slices/entities",
+        "https://blackcatinformatics.ca/gmeow/slices/environment-records",
+        "https://blackcatinformatics.ca/gmeow/slices/epistemics",
+        "https://blackcatinformatics.ca/gmeow/slices/events",
+        "https://blackcatinformatics.ca/gmeow/slices/evidence",
+        "https://blackcatinformatics.ca/gmeow/slices/expertise",
+        "https://blackcatinformatics.ca/gmeow/slices/finance",
+        "https://blackcatinformatics.ca/gmeow/slices/gender",
+        "https://blackcatinformatics.ca/gmeow/slices/genealogy",
+        "https://blackcatinformatics.ca/gmeow/slices/generation-settings",
+        "https://blackcatinformatics.ca/gmeow/slices/graphrag",
+        "https://blackcatinformatics.ca/gmeow/slices/gts",
+        "https://blackcatinformatics.ca/gmeow/slices/guides",
+        "https://blackcatinformatics.ca/gmeow/slices/images",
+        "https://blackcatinformatics.ca/gmeow/slices/imagination",
+        "https://blackcatinformatics.ca/gmeow/slices/inference",
+        "https://blackcatinformatics.ca/gmeow/slices/inhabitation",
+        "https://blackcatinformatics.ca/gmeow/slices/inquiry",
+        "https://blackcatinformatics.ca/gmeow/slices/kernel",
+        "https://blackcatinformatics.ca/gmeow/slices/lang",
+        "https://blackcatinformatics.ca/gmeow/slices/language",
+        "https://blackcatinformatics.ca/gmeow/slices/languages",
+        "https://blackcatinformatics.ca/gmeow/slices/learning",
+        "https://blackcatinformatics.ca/gmeow/slices/lexicon",
+        "https://blackcatinformatics.ca/gmeow/slices/lifecycle",
+        "https://blackcatinformatics.ca/gmeow/slices/math",
+        "https://blackcatinformatics.ca/gmeow/slices/memory-records",
+        "https://blackcatinformatics.ca/gmeow/slices/mentation",
+        "https://blackcatinformatics.ca/gmeow/slices/messaging",
+        "https://blackcatinformatics.ca/gmeow/slices/metacognition",
+        "https://blackcatinformatics.ca/gmeow/slices/model-serving",
+        "https://blackcatinformatics.ca/gmeow/slices/music",
+        "https://blackcatinformatics.ca/gmeow/slices/names",
+        "https://blackcatinformatics.ca/gmeow/slices/narrative",
+        "https://blackcatinformatics.ca/gmeow/slices/norms",
+        "https://blackcatinformatics.ca/gmeow/slices/notation",
+        "https://blackcatinformatics.ca/gmeow/slices/notes",
+        "https://blackcatinformatics.ca/gmeow/slices/observations",
+        "https://blackcatinformatics.ca/gmeow/slices/operational-conditions",
+        "https://blackcatinformatics.ca/gmeow/slices/organization",
+        "https://blackcatinformatics.ca/gmeow/slices/persona-context",
+        "https://blackcatinformatics.ca/gmeow/slices/pipeline",
+        "https://blackcatinformatics.ca/gmeow/slices/places",
+        "https://blackcatinformatics.ca/gmeow/slices/preference",
+        "https://blackcatinformatics.ca/gmeow/slices/profiles",
+        "https://blackcatinformatics.ca/gmeow/slices/provenance",
+        "https://blackcatinformatics.ca/gmeow/slices/quality",
+        "https://blackcatinformatics.ca/gmeow/slices/query-context",
+        "https://blackcatinformatics.ca/gmeow/slices/query-program",
+        "https://blackcatinformatics.ca/gmeow/slices/recall-context",
+        "https://blackcatinformatics.ca/gmeow/slices/record-metadata",
+        "https://blackcatinformatics.ca/gmeow/slices/reference-apparatus",
+        "https://blackcatinformatics.ca/gmeow/slices/reference-navigation",
+        "https://blackcatinformatics.ca/gmeow/slices/refinement-cues",
+        "https://blackcatinformatics.ca/gmeow/slices/refinement-readings",
+        "https://blackcatinformatics.ca/gmeow/slices/rights",
+        "https://blackcatinformatics.ca/gmeow/slices/risk",
+        "https://blackcatinformatics.ca/gmeow/slices/semantic-topology",
+        "https://blackcatinformatics.ca/gmeow/slices/sensory",
+        "https://blackcatinformatics.ca/gmeow/slices/sensory-environment",
+        "https://blackcatinformatics.ca/gmeow/slices/sexuality",
+        "https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric",
+        "https://blackcatinformatics.ca/gmeow/slices/software",
+        "https://blackcatinformatics.ca/gmeow/slices/sources",
+        "https://blackcatinformatics.ca/gmeow/slices/standpoint",
+        "https://blackcatinformatics.ca/gmeow/slices/state-records",
+        "https://blackcatinformatics.ca/gmeow/slices/tags",
+        "https://blackcatinformatics.ca/gmeow/slices/teleology",
+        "https://blackcatinformatics.ca/gmeow/slices/temporal",
+        "https://blackcatinformatics.ca/gmeow/slices/trust",
+        "https://blackcatinformatics.ca/gmeow/slices/versions",
+        "https://blackcatinformatics.ca/gmeow/slices/work-orchestration"
+      ],
+      "query": null,
+      "intended_law": "Component and composite relations are inverse pairs over Parthood.",
+      "scoped_boundary": "Native partOf is unreified, so the Parthood eventuality is not carried.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/logic"
+    },
+    {
+      "id": "participation-roles",
+      "name": "LOZE participation roles",
+      "status": "proposed",
+      "targets": [
+        {
+          "iri": "https://loze-ontology.org/hasParticipant",
+          "form": "object-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/isParticipantIn",
+          "form": "object-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/hasAgent",
+          "form": "object-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/isAgentIn",
+          "form": "object-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/hasAffected",
+          "form": "object-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/isAffectedIn",
+          "form": "object-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/hasTheme",
+          "form": "object-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/isThemeIn",
+          "form": "object-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/hasCause",
+          "form": "object-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/isCauseOf",
+          "form": "object-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/hasProduct",
+          "form": "object-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/isProductIn",
+          "form": "object-property",
+          "module": "foundation"
+        }
+      ],
+      "native_owner": {
+        "kind": "term",
+        "iri": "https://blackcatinformatics.ca/gmeow/hasParticipant",
+        "slice": "https://blackcatinformatics.ca/gmeow/slices/events"
+      },
+      "consuming_slices": [
+        "https://blackcatinformatics.ca/gmeow/slices/agency-records",
+        "https://blackcatinformatics.ca/gmeow/slices/agent-runtime",
+        "https://blackcatinformatics.ca/gmeow/slices/agentic",
+        "https://blackcatinformatics.ca/gmeow/slices/archaeological-evidence",
+        "https://blackcatinformatics.ca/gmeow/slices/attestation",
+        "https://blackcatinformatics.ca/gmeow/slices/calendar",
+        "https://blackcatinformatics.ca/gmeow/slices/chat",
+        "https://blackcatinformatics.ca/gmeow/slices/civil-dating",
+        "https://blackcatinformatics.ca/gmeow/slices/creative-works",
+        "https://blackcatinformatics.ca/gmeow/slices/deception",
+        "https://blackcatinformatics.ca/gmeow/slices/dreaming",
+        "https://blackcatinformatics.ca/gmeow/slices/email",
+        "https://blackcatinformatics.ca/gmeow/slices/environment-records",
+        "https://blackcatinformatics.ca/gmeow/slices/epistemics",
+        "https://blackcatinformatics.ca/gmeow/slices/finance",
+        "https://blackcatinformatics.ca/gmeow/slices/genealogy",
+        "https://blackcatinformatics.ca/gmeow/slices/guides",
+        "https://blackcatinformatics.ca/gmeow/slices/images",
+        "https://blackcatinformatics.ca/gmeow/slices/inhabitation",
+        "https://blackcatinformatics.ca/gmeow/slices/lifecycle",
+        "https://blackcatinformatics.ca/gmeow/slices/logic",
+        "https://blackcatinformatics.ca/gmeow/slices/memory-records",
+        "https://blackcatinformatics.ca/gmeow/slices/mentation",
+        "https://blackcatinformatics.ca/gmeow/slices/metacognition",
+        "https://blackcatinformatics.ca/gmeow/slices/model-serving",
+        "https://blackcatinformatics.ca/gmeow/slices/music",
+        "https://blackcatinformatics.ca/gmeow/slices/names",
+        "https://blackcatinformatics.ca/gmeow/slices/narrative",
+        "https://blackcatinformatics.ca/gmeow/slices/norms",
+        "https://blackcatinformatics.ca/gmeow/slices/observations",
+        "https://blackcatinformatics.ca/gmeow/slices/organization",
+        "https://blackcatinformatics.ca/gmeow/slices/provenance",
+        "https://blackcatinformatics.ca/gmeow/slices/recall-context",
+        "https://blackcatinformatics.ca/gmeow/slices/refinement-cues",
+        "https://blackcatinformatics.ca/gmeow/slices/refinement-readings",
+        "https://blackcatinformatics.ca/gmeow/slices/risk",
+        "https://blackcatinformatics.ca/gmeow/slices/software",
+        "https://blackcatinformatics.ca/gmeow/slices/standpoint",
+        "https://blackcatinformatics.ca/gmeow/slices/teleology",
+        "https://blackcatinformatics.ca/gmeow/slices/temporal",
+        "https://blackcatinformatics.ca/gmeow/slices/work-orchestration"
+      ],
+      "query": null,
+      "intended_law": "Each role relation is a sub-relation of hasParticipant and is inverse to its is-in partner.",
+      "scoped_boundary": "Native hasParticipant is the agent-only shortcut and carries no role refinement.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/events"
+    },
+    {
+      "id": "beneficiary-recipient-instrument",
+      "name": "LOZE beneficiary, recipient and instrument roles",
+      "status": "proposed",
+      "targets": [
+        {
+          "iri": "https://loze-ontology.org/hasBeneficiary",
+          "form": "object-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/isBeneficiaryIn",
+          "form": "object-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/hasRecipient",
+          "form": "object-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/isRecipientIn",
+          "form": "object-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/hasInstrument",
+          "form": "object-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/isInstrumentIn",
+          "form": "object-property",
+          "module": "foundation"
+        }
+      ],
+      "native_owner": {
+        "kind": "none"
+      },
+      "consuming_slices": [
+        "https://blackcatinformatics.ca/gmeow/slices/agency-records",
+        "https://blackcatinformatics.ca/gmeow/slices/work-orchestration"
+      ],
+      "query": null,
+      "intended_law": "Each role relation is a sub-relation of hasParticipant and is inverse to its is-in partner.",
+      "scoped_boundary": "No native role relation exists for these three.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/logic"
+    },
+    {
+      "id": "spatial-roles",
+      "name": "LOZE spatial roles",
+      "status": "proposed",
+      "targets": [
+        {
+          "iri": "https://loze-ontology.org/hasDestination",
+          "form": "object-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/isDestinationIn",
+          "form": "object-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/hasOrigin",
+          "form": "object-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/isOriginIn",
+          "form": "object-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/hasWaypoint",
+          "form": "object-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/isWaypointIn",
+          "form": "object-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/hasReferencePoint",
+          "form": "object-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/isReferencePointIn",
+          "form": "object-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/hasSetting",
+          "form": "object-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/isSettingIn",
+          "form": "object-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/hasHost",
+          "form": "object-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/isHostIn",
+          "form": "object-property",
+          "module": "foundation"
+        }
+      ],
+      "native_owner": {
+        "kind": "none"
+      },
+      "consuming_slices": [
+        "https://blackcatinformatics.ca/gmeow/slices/events",
+        "https://blackcatinformatics.ca/gmeow/slices/places"
+      ],
+      "query": null,
+      "intended_law": "Spatial role relations tie an Eventuality to a Place or Thing and are inverse to their is-in partners.",
+      "scoped_boundary": "No native spatial role relations exist.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/logic"
+    },
+    {
+      "id": "holding-and-content",
+      "name": "LOZE holding, content and topic relations",
+      "status": "proposed",
+      "targets": [
+        {
+          "iri": "https://loze-ontology.org/hasHeld",
+          "form": "object-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/isHeldIn",
+          "form": "object-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/hasHolder",
+          "form": "object-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/isHolderIn",
+          "form": "object-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/hasContent",
+          "form": "object-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/isContentIn",
+          "form": "object-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/hasTopic",
+          "form": "object-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/isTopicIn",
+          "form": "object-property",
+          "module": "foundation"
+        }
+      ],
+      "native_owner": {
+        "kind": "none"
+      },
+      "consuming_slices": [
+        "https://blackcatinformatics.ca/gmeow/slices/creative-works",
+        "https://blackcatinformatics.ca/gmeow/slices/documents"
+      ],
+      "query": null,
+      "intended_law": "Holder, held, content and topic relations are inverse pairs over eventualities.",
+      "scoped_boundary": "No native counterparts; information content and topic are owned by the information slices.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/logic"
+    },
+    {
+      "id": "concretization",
+      "name": "LOZE concretization",
+      "status": "proposed",
+      "targets": [
+        {
+          "iri": "https://loze-ontology.org/hasConcretization",
+          "form": "object-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/isConcretizationOf",
+          "form": "object-property",
+          "module": "foundation"
+        }
+      ],
+      "native_owner": {
+        "kind": "none"
+      },
+      "consuming_slices": [
+        "https://blackcatinformatics.ca/gmeow/slices/inhabitation",
+        "https://blackcatinformatics.ca/gmeow/slices/work-orchestration"
+      ],
+      "query": null,
+      "intended_law": "Concretization is inverse-paired and drives the upstream inheritance rule.",
+      "scoped_boundary": "No native concretization relation exists; refinement and realization are native work of the refinement lane.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/logic"
+    },
+    {
+      "id": "determination-and-stage",
+      "name": "LOZE determination and stage",
+      "status": "proposed",
+      "targets": [
+        {
+          "iri": "https://loze-ontology.org/hasDetermination",
+          "form": "transitive-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/isDeterminationOf",
+          "form": "transitive-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/hasStage",
+          "form": "transitive-property",
+          "module": "foundation"
+        },
+        {
+          "iri": "https://loze-ontology.org/isStageOf",
+          "form": "transitive-property",
+          "module": "foundation"
+        }
+      ],
+      "native_owner": {
+        "kind": "none"
+      },
+      "consuming_slices": [
+        "https://blackcatinformatics.ca/gmeow/slices/events",
+        "https://blackcatinformatics.ca/gmeow/slices/provenance"
+      ],
+      "query": null,
+      "intended_law": "Determination and stage are transitive relations with transitive inverse partners.",
+      "scoped_boundary": "No native transitive determination or stage relation exists.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/logic"
+    },
+    {
+      "id": "concretization-rule",
+      "name": "LOZE concretization inheritance rule",
+      "status": "proposed",
+      "targets": [
+        {
+          "iri": "rule",
+          "form": "sparql-construct",
+          "module": "concretization-rule"
+        }
+      ],
+      "native_owner": {
+        "kind": "none"
+      },
+      "consuming_slices": [
+        "https://blackcatinformatics.ca/gmeow/slices/inhabitation"
+      ],
+      "query": null,
+      "intended_law": "The upstream SPARQL CONSTRUCT inherits properties across concretization and determination.",
+      "scoped_boundary": "The rule is a separate target; native execution needs its own correspondence-law and test.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/logic"
+    },
+    {
+      "id": "substance-and-ingredients",
+      "name": "LOZE substance and ingredients",
+      "status": "proposed",
+      "targets": [
+        {
+          "iri": "https://loze-ontology.org/Substance",
+          "form": "class",
+          "module": "materials-and-composition"
+        },
+        {
+          "iri": "https://loze-ontology.org/hasIngredient",
+          "form": "object-property",
+          "module": "materials-and-composition"
+        },
+        {
+          "iri": "https://loze-ontology.org/isIngredientIn",
+          "form": "object-property",
+          "module": "materials-and-composition"
+        }
+      ],
+      "native_owner": {
+        "kind": "none"
+      },
+      "consuming_slices": [
+        "https://blackcatinformatics.ca/gmeow/slices/observations",
+        "https://blackcatinformatics.ca/gmeow/slices/work-orchestration"
+      ],
+      "query": null,
+      "intended_law": "Substance is a Thing-level material; ingredient relations are inverse and relate a composite to a Substance.",
+      "scoped_boundary": "No native material-quantity class or ingredient relation exists.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/logic"
+    },
+    {
+      "id": "repetition",
+      "name": "LOZE repetition and occurrence counts",
+      "status": "proposed",
+      "targets": [
+        {
+          "iri": "https://loze-ontology.org/hasNumberOfOccurrences",
+          "form": "datatype-property",
+          "module": "materials-and-composition"
+        },
+        {
+          "iri": "https://loze-ontology.org/hasRepeatedComponent",
+          "form": "object-property",
+          "module": "materials-and-composition"
+        },
+        {
+          "iri": "https://loze-ontology.org/isRepeatedComponentIn",
+          "form": "object-property",
+          "module": "materials-and-composition"
+        },
+        {
+          "iri": "https://loze-ontology.org/hasRepeatedContent",
+          "form": "object-property",
+          "module": "materials-and-composition"
+        },
+        {
+          "iri": "https://loze-ontology.org/isRepeatedContentIn",
+          "form": "object-property",
+          "module": "materials-and-composition"
+        }
+      ],
+      "native_owner": {
+        "kind": "none"
+      },
+      "consuming_slices": [
+        "https://blackcatinformatics.ca/gmeow/slices/observations"
+      ],
+      "query": null,
+      "intended_law": "Repeated component and content relations are inverse pairs; the occurrence count is a non-negative integer.",
+      "scoped_boundary": "Native counts live in math:; the structural repetition relation is not native.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/logic"
+    },
+    {
+      "id": "temporal-coordinates",
+      "name": "LOZE temporal coordinates",
+      "status": "proposed",
+      "targets": [
+        {
+          "iri": "https://loze-ontology.org/afterTime",
+          "form": "object-property",
+          "module": "temporal-relations"
+        },
+        {
+          "iri": "https://loze-ontology.org/atTime",
+          "form": "object-property",
+          "module": "temporal-relations"
+        },
+        {
+          "iri": "https://loze-ontology.org/beforeTime",
+          "form": "object-property",
+          "module": "temporal-relations"
+        },
+        {
+          "iri": "https://loze-ontology.org/fromTime",
+          "form": "object-property",
+          "module": "temporal-relations"
+        },
+        {
+          "iri": "https://loze-ontology.org/untilTime",
+          "form": "object-property",
+          "module": "temporal-relations"
+        },
+        {
+          "iri": "https://loze-ontology.org/throughoutTime",
+          "form": "object-property",
+          "module": "temporal-relations"
+        },
+        {
+          "iri": "https://loze-ontology.org/withinTime",
+          "form": "object-property",
+          "module": "temporal-relations"
+        },
+        {
+          "iri": "https://loze-ontology.org/hasTemporalCoordinate",
+          "form": "datatype-property",
+          "module": "temporal-relations"
+        }
+      ],
+      "native_owner": {
+        "kind": "term",
+        "iri": "https://blackcatinformatics.ca/gmeow/TimeInterval",
+        "slice": "https://blackcatinformatics.ca/gmeow/slices/temporal"
+      },
+      "consuming_slices": [
+        "https://blackcatinformatics.ca/gmeow/slices/accessibility",
+        "https://blackcatinformatics.ca/gmeow/slices/agency-records",
+        "https://blackcatinformatics.ca/gmeow/slices/agentic",
+        "https://blackcatinformatics.ca/gmeow/slices/ai",
+        "https://blackcatinformatics.ca/gmeow/slices/archaeological-evidence",
+        "https://blackcatinformatics.ca/gmeow/slices/awareness",
+        "https://blackcatinformatics.ca/gmeow/slices/calendar",
+        "https://blackcatinformatics.ca/gmeow/slices/civil-dating",
+        "https://blackcatinformatics.ca/gmeow/slices/cognition",
+        "https://blackcatinformatics.ca/gmeow/slices/concepts",
+        "https://blackcatinformatics.ca/gmeow/slices/contacts",
+        "https://blackcatinformatics.ca/gmeow/slices/email",
+        "https://blackcatinformatics.ca/gmeow/slices/employment",
+        "https://blackcatinformatics.ca/gmeow/slices/environment-records",
+        "https://blackcatinformatics.ca/gmeow/slices/epistemics",
+        "https://blackcatinformatics.ca/gmeow/slices/events",
+        "https://blackcatinformatics.ca/gmeow/slices/expertise",
+        "https://blackcatinformatics.ca/gmeow/slices/finance",
+        "https://blackcatinformatics.ca/gmeow/slices/gender",
+        "https://blackcatinformatics.ca/gmeow/slices/guides",
+        "https://blackcatinformatics.ca/gmeow/slices/images",
+        "https://blackcatinformatics.ca/gmeow/slices/inference",
+        "https://blackcatinformatics.ca/gmeow/slices/inhabitation",
+        "https://blackcatinformatics.ca/gmeow/slices/inquiry",
+        "https://blackcatinformatics.ca/gmeow/slices/languages",
+        "https://blackcatinformatics.ca/gmeow/slices/lexicon",
+        "https://blackcatinformatics.ca/gmeow/slices/lifecycle",
+        "https://blackcatinformatics.ca/gmeow/slices/memory-records",
+        "https://blackcatinformatics.ca/gmeow/slices/mentation",
+        "https://blackcatinformatics.ca/gmeow/slices/music",
+        "https://blackcatinformatics.ca/gmeow/slices/names",
+        "https://blackcatinformatics.ca/gmeow/slices/narrative",
+        "https://blackcatinformatics.ca/gmeow/slices/norms",
+        "https://blackcatinformatics.ca/gmeow/slices/notation",
+        "https://blackcatinformatics.ca/gmeow/slices/observations",
+        "https://blackcatinformatics.ca/gmeow/slices/organization",
+        "https://blackcatinformatics.ca/gmeow/slices/places",
+        "https://blackcatinformatics.ca/gmeow/slices/preference",
+        "https://blackcatinformatics.ca/gmeow/slices/profiles",
+        "https://blackcatinformatics.ca/gmeow/slices/provenance",
+        "https://blackcatinformatics.ca/gmeow/slices/record-metadata",
+        "https://blackcatinformatics.ca/gmeow/slices/refinement-cues",
+        "https://blackcatinformatics.ca/gmeow/slices/refinement-readings",
+        "https://blackcatinformatics.ca/gmeow/slices/semantic-topology",
+        "https://blackcatinformatics.ca/gmeow/slices/sensory-environment",
+        "https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric",
+        "https://blackcatinformatics.ca/gmeow/slices/standpoint",
+        "https://blackcatinformatics.ca/gmeow/slices/tags",
+        "https://blackcatinformatics.ca/gmeow/slices/teleology",
+        "https://blackcatinformatics.ca/gmeow/slices/versions",
+        "https://blackcatinformatics.ca/gmeow/slices/work-orchestration"
+      ],
+      "query": null,
+      "intended_law": "Each relation places an Eventuality against a coordinate or period.",
+      "scoped_boundary": "Native intervals use validFrom and validUntil clocks; LOZE coordinate relations are not authored.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/temporal"
+    },
+    {
+      "id": "period-ordering",
+      "name": "LOZE period ordering",
+      "status": "proposed",
+      "targets": [
+        {
+          "iri": "https://loze-ontology.org/hasSubperiod",
+          "form": "transitive-property",
+          "module": "temporal-relations"
+        },
+        {
+          "iri": "https://loze-ontology.org/isSubperiodOf",
+          "form": "transitive-property",
+          "module": "temporal-relations"
+        },
+        {
+          "iri": "https://loze-ontology.org/hasSubsequentPeriod",
+          "form": "object-property",
+          "module": "temporal-relations"
+        },
+        {
+          "iri": "https://loze-ontology.org/isSubsequentPeriodTo",
+          "form": "object-property",
+          "module": "temporal-relations"
+        },
+        {
+          "iri": "https://loze-ontology.org/isEarlierThanPeriod",
+          "form": "transitive-property",
+          "module": "temporal-relations"
+        },
+        {
+          "iri": "https://loze-ontology.org/isLaterThanPeriod",
+          "form": "transitive-property",
+          "module": "temporal-relations"
+        }
+      ],
+      "native_owner": {
+        "kind": "term",
+        "iri": "https://blackcatinformatics.ca/gmeow/before",
+        "slice": "https://blackcatinformatics.ca/gmeow/slices/events"
+      },
+      "consuming_slices": [
+        "https://blackcatinformatics.ca/gmeow/slices/agency-records",
+        "https://blackcatinformatics.ca/gmeow/slices/agent-runtime",
+        "https://blackcatinformatics.ca/gmeow/slices/agentic",
+        "https://blackcatinformatics.ca/gmeow/slices/archaeological-evidence",
+        "https://blackcatinformatics.ca/gmeow/slices/attestation",
+        "https://blackcatinformatics.ca/gmeow/slices/calendar",
+        "https://blackcatinformatics.ca/gmeow/slices/chat",
+        "https://blackcatinformatics.ca/gmeow/slices/civil-dating",
+        "https://blackcatinformatics.ca/gmeow/slices/creative-works",
+        "https://blackcatinformatics.ca/gmeow/slices/deception",
+        "https://blackcatinformatics.ca/gmeow/slices/dreaming",
+        "https://blackcatinformatics.ca/gmeow/slices/email",
+        "https://blackcatinformatics.ca/gmeow/slices/environment-records",
+        "https://blackcatinformatics.ca/gmeow/slices/epistemics",
+        "https://blackcatinformatics.ca/gmeow/slices/finance",
+        "https://blackcatinformatics.ca/gmeow/slices/genealogy",
+        "https://blackcatinformatics.ca/gmeow/slices/guides",
+        "https://blackcatinformatics.ca/gmeow/slices/images",
+        "https://blackcatinformatics.ca/gmeow/slices/inhabitation",
+        "https://blackcatinformatics.ca/gmeow/slices/lifecycle",
+        "https://blackcatinformatics.ca/gmeow/slices/logic",
+        "https://blackcatinformatics.ca/gmeow/slices/memory-records",
+        "https://blackcatinformatics.ca/gmeow/slices/mentation",
+        "https://blackcatinformatics.ca/gmeow/slices/metacognition",
+        "https://blackcatinformatics.ca/gmeow/slices/model-serving",
+        "https://blackcatinformatics.ca/gmeow/slices/music",
+        "https://blackcatinformatics.ca/gmeow/slices/names",
+        "https://blackcatinformatics.ca/gmeow/slices/narrative",
+        "https://blackcatinformatics.ca/gmeow/slices/norms",
+        "https://blackcatinformatics.ca/gmeow/slices/observations",
+        "https://blackcatinformatics.ca/gmeow/slices/organization",
+        "https://blackcatinformatics.ca/gmeow/slices/provenance",
+        "https://blackcatinformatics.ca/gmeow/slices/recall-context",
+        "https://blackcatinformatics.ca/gmeow/slices/refinement-cues",
+        "https://blackcatinformatics.ca/gmeow/slices/refinement-readings",
+        "https://blackcatinformatics.ca/gmeow/slices/risk",
+        "https://blackcatinformatics.ca/gmeow/slices/software",
+        "https://blackcatinformatics.ca/gmeow/slices/standpoint",
+        "https://blackcatinformatics.ca/gmeow/slices/teleology",
+        "https://blackcatinformatics.ca/gmeow/slices/temporal",
+        "https://blackcatinformatics.ca/gmeow/slices/work-orchestration"
+      ],
+      "query": null,
+      "intended_law": "Subperiod and earlier-than relations are transitive; subsequent-period is the immediate successor.",
+      "scoped_boundary": "Native before and after are event-level, and immediate succession is not stated.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/temporal"
+    },
+    {
+      "id": "duration",
+      "name": "LOZE duration",
+      "status": "proposed",
+      "targets": [
+        {
+          "iri": "https://loze-ontology.org/hasDuration",
+          "form": "datatype-property",
+          "module": "temporal-relations"
+        }
+      ],
+      "native_owner": {
+        "kind": "term",
+        "iri": "https://blackcatinformatics.ca/gmeow/hasDuration",
+        "slice": "https://blackcatinformatics.ca/gmeow/slices/events"
+      },
+      "consuming_slices": [
+        "https://blackcatinformatics.ca/gmeow/slices/agency-records",
+        "https://blackcatinformatics.ca/gmeow/slices/agent-runtime",
+        "https://blackcatinformatics.ca/gmeow/slices/agentic",
+        "https://blackcatinformatics.ca/gmeow/slices/archaeological-evidence",
+        "https://blackcatinformatics.ca/gmeow/slices/attestation",
+        "https://blackcatinformatics.ca/gmeow/slices/calendar",
+        "https://blackcatinformatics.ca/gmeow/slices/chat",
+        "https://blackcatinformatics.ca/gmeow/slices/civil-dating",
+        "https://blackcatinformatics.ca/gmeow/slices/creative-works",
+        "https://blackcatinformatics.ca/gmeow/slices/deception",
+        "https://blackcatinformatics.ca/gmeow/slices/dreaming",
+        "https://blackcatinformatics.ca/gmeow/slices/email",
+        "https://blackcatinformatics.ca/gmeow/slices/environment-records",
+        "https://blackcatinformatics.ca/gmeow/slices/epistemics",
+        "https://blackcatinformatics.ca/gmeow/slices/finance",
+        "https://blackcatinformatics.ca/gmeow/slices/genealogy",
+        "https://blackcatinformatics.ca/gmeow/slices/guides",
+        "https://blackcatinformatics.ca/gmeow/slices/images",
+        "https://blackcatinformatics.ca/gmeow/slices/inhabitation",
+        "https://blackcatinformatics.ca/gmeow/slices/lifecycle",
+        "https://blackcatinformatics.ca/gmeow/slices/logic",
+        "https://blackcatinformatics.ca/gmeow/slices/memory-records",
+        "https://blackcatinformatics.ca/gmeow/slices/mentation",
+        "https://blackcatinformatics.ca/gmeow/slices/metacognition",
+        "https://blackcatinformatics.ca/gmeow/slices/model-serving",
+        "https://blackcatinformatics.ca/gmeow/slices/music",
+        "https://blackcatinformatics.ca/gmeow/slices/names",
+        "https://blackcatinformatics.ca/gmeow/slices/narrative",
+        "https://blackcatinformatics.ca/gmeow/slices/norms",
+        "https://blackcatinformatics.ca/gmeow/slices/observations",
+        "https://blackcatinformatics.ca/gmeow/slices/organization",
+        "https://blackcatinformatics.ca/gmeow/slices/provenance",
+        "https://blackcatinformatics.ca/gmeow/slices/recall-context",
+        "https://blackcatinformatics.ca/gmeow/slices/refinement-cues",
+        "https://blackcatinformatics.ca/gmeow/slices/refinement-readings",
+        "https://blackcatinformatics.ca/gmeow/slices/risk",
+        "https://blackcatinformatics.ca/gmeow/slices/software",
+        "https://blackcatinformatics.ca/gmeow/slices/standpoint",
+        "https://blackcatinformatics.ca/gmeow/slices/teleology",
+        "https://blackcatinformatics.ca/gmeow/slices/temporal",
+        "https://blackcatinformatics.ca/gmeow/slices/work-orchestration"
+      ],
+      "query": null,
+      "intended_law": "A period has a duration as a datatype value.",
+      "scoped_boundary": "Native duration is a length object, not a datatype value.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/events"
+    },
+    {
+      "id": "information-artefacts",
+      "name": "LOZE artefacts and information artefacts",
+      "status": "proposed",
+      "targets": [
+        {
+          "iri": "https://loze-ontology.org/Artefact",
+          "form": "class",
+          "module": "artefacts-information-and-instructions"
+        },
+        {
+          "iri": "https://loze-ontology.org/InformationArtefact",
+          "form": "class",
+          "module": "artefacts-information-and-instructions"
+        },
+        {
+          "iri": "https://loze-ontology.org/Text",
+          "form": "class",
+          "module": "artefacts-information-and-instructions"
+        }
+      ],
+      "native_owner": {
+        "kind": "term",
+        "iri": "https://blackcatinformatics.ca/gmeow/InformationObject",
+        "slice": "https://blackcatinformatics.ca/gmeow/slices/kernel"
+      },
+      "consuming_slices": [
+        "https://blackcatinformatics.ca/gmeow/slices/accessibility",
+        "https://blackcatinformatics.ca/gmeow/slices/accounts",
+        "https://blackcatinformatics.ca/gmeow/slices/affect",
+        "https://blackcatinformatics.ca/gmeow/slices/agency-records",
+        "https://blackcatinformatics.ca/gmeow/slices/agentic",
+        "https://blackcatinformatics.ca/gmeow/slices/aggregation",
+        "https://blackcatinformatics.ca/gmeow/slices/agreements",
+        "https://blackcatinformatics.ca/gmeow/slices/ai",
+        "https://blackcatinformatics.ca/gmeow/slices/archaeological-evidence",
+        "https://blackcatinformatics.ca/gmeow/slices/attestation",
+        "https://blackcatinformatics.ca/gmeow/slices/awareness",
+        "https://blackcatinformatics.ca/gmeow/slices/calendar",
+        "https://blackcatinformatics.ca/gmeow/slices/chat",
+        "https://blackcatinformatics.ca/gmeow/slices/citations",
+        "https://blackcatinformatics.ca/gmeow/slices/civil-dating",
+        "https://blackcatinformatics.ca/gmeow/slices/cognition",
+        "https://blackcatinformatics.ca/gmeow/slices/concepts",
+        "https://blackcatinformatics.ca/gmeow/slices/connectivity",
+        "https://blackcatinformatics.ca/gmeow/slices/contacts",
+        "https://blackcatinformatics.ca/gmeow/slices/coreference",
+        "https://blackcatinformatics.ca/gmeow/slices/creative-works",
+        "https://blackcatinformatics.ca/gmeow/slices/deception",
+        "https://blackcatinformatics.ca/gmeow/slices/diagnostics",
+        "https://blackcatinformatics.ca/gmeow/slices/documentation",
+        "https://blackcatinformatics.ca/gmeow/slices/documents",
+        "https://blackcatinformatics.ca/gmeow/slices/dreaming",
+        "https://blackcatinformatics.ca/gmeow/slices/email",
+        "https://blackcatinformatics.ca/gmeow/slices/embedding-projection",
+        "https://blackcatinformatics.ca/gmeow/slices/employment",
+        "https://blackcatinformatics.ca/gmeow/slices/entities",
+        "https://blackcatinformatics.ca/gmeow/slices/environment-records",
+        "https://blackcatinformatics.ca/gmeow/slices/epistemics",
+        "https://blackcatinformatics.ca/gmeow/slices/events",
+        "https://blackcatinformatics.ca/gmeow/slices/evidence",
+        "https://blackcatinformatics.ca/gmeow/slices/expertise",
+        "https://blackcatinformatics.ca/gmeow/slices/finance",
+        "https://blackcatinformatics.ca/gmeow/slices/gender",
+        "https://blackcatinformatics.ca/gmeow/slices/genealogy",
+        "https://blackcatinformatics.ca/gmeow/slices/graphrag",
+        "https://blackcatinformatics.ca/gmeow/slices/gts",
+        "https://blackcatinformatics.ca/gmeow/slices/guides",
+        "https://blackcatinformatics.ca/gmeow/slices/images",
+        "https://blackcatinformatics.ca/gmeow/slices/imagination",
+        "https://blackcatinformatics.ca/gmeow/slices/inference",
+        "https://blackcatinformatics.ca/gmeow/slices/inhabitation",
+        "https://blackcatinformatics.ca/gmeow/slices/inquiry",
+        "https://blackcatinformatics.ca/gmeow/slices/lang",
+        "https://blackcatinformatics.ca/gmeow/slices/language",
+        "https://blackcatinformatics.ca/gmeow/slices/languages",
+        "https://blackcatinformatics.ca/gmeow/slices/learning",
+        "https://blackcatinformatics.ca/gmeow/slices/lexicon",
+        "https://blackcatinformatics.ca/gmeow/slices/lifecycle",
+        "https://blackcatinformatics.ca/gmeow/slices/logic",
+        "https://blackcatinformatics.ca/gmeow/slices/math",
+        "https://blackcatinformatics.ca/gmeow/slices/memory-records",
+        "https://blackcatinformatics.ca/gmeow/slices/mentation",
+        "https://blackcatinformatics.ca/gmeow/slices/messaging",
+        "https://blackcatinformatics.ca/gmeow/slices/metacognition",
+        "https://blackcatinformatics.ca/gmeow/slices/model-serving",
+        "https://blackcatinformatics.ca/gmeow/slices/music",
+        "https://blackcatinformatics.ca/gmeow/slices/names",
+        "https://blackcatinformatics.ca/gmeow/slices/narrative",
+        "https://blackcatinformatics.ca/gmeow/slices/norms",
+        "https://blackcatinformatics.ca/gmeow/slices/notation",
+        "https://blackcatinformatics.ca/gmeow/slices/notes",
+        "https://blackcatinformatics.ca/gmeow/slices/observations",
+        "https://blackcatinformatics.ca/gmeow/slices/operational-conditions",
+        "https://blackcatinformatics.ca/gmeow/slices/organization",
+        "https://blackcatinformatics.ca/gmeow/slices/persona-context",
+        "https://blackcatinformatics.ca/gmeow/slices/pipeline",
+        "https://blackcatinformatics.ca/gmeow/slices/places",
+        "https://blackcatinformatics.ca/gmeow/slices/preference",
+        "https://blackcatinformatics.ca/gmeow/slices/profiles",
+        "https://blackcatinformatics.ca/gmeow/slices/provenance",
+        "https://blackcatinformatics.ca/gmeow/slices/quality",
+        "https://blackcatinformatics.ca/gmeow/slices/query-context",
+        "https://blackcatinformatics.ca/gmeow/slices/query-program",
+        "https://blackcatinformatics.ca/gmeow/slices/recall-context",
+        "https://blackcatinformatics.ca/gmeow/slices/record-metadata",
+        "https://blackcatinformatics.ca/gmeow/slices/reference-apparatus",
+        "https://blackcatinformatics.ca/gmeow/slices/reference-navigation",
+        "https://blackcatinformatics.ca/gmeow/slices/refinement-cues",
+        "https://blackcatinformatics.ca/gmeow/slices/refinement-readings",
+        "https://blackcatinformatics.ca/gmeow/slices/rights",
+        "https://blackcatinformatics.ca/gmeow/slices/risk",
+        "https://blackcatinformatics.ca/gmeow/slices/semantic-topology",
+        "https://blackcatinformatics.ca/gmeow/slices/sensory",
+        "https://blackcatinformatics.ca/gmeow/slices/sensory-environment",
+        "https://blackcatinformatics.ca/gmeow/slices/sexuality",
+        "https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric",
+        "https://blackcatinformatics.ca/gmeow/slices/software",
+        "https://blackcatinformatics.ca/gmeow/slices/sources",
+        "https://blackcatinformatics.ca/gmeow/slices/standpoint",
+        "https://blackcatinformatics.ca/gmeow/slices/state-records",
+        "https://blackcatinformatics.ca/gmeow/slices/tags",
+        "https://blackcatinformatics.ca/gmeow/slices/teleology",
+        "https://blackcatinformatics.ca/gmeow/slices/temporal",
+        "https://blackcatinformatics.ca/gmeow/slices/trust",
+        "https://blackcatinformatics.ca/gmeow/slices/versions",
+        "https://blackcatinformatics.ca/gmeow/slices/work-orchestration"
+      ],
+      "query": null,
+      "intended_law": "Text is an InformationArtefact and InformationArtefact is an Artefact.",
+      "scoped_boundary": "No native physical artefact class; InformationObject covers only the information side.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/kernel"
+    },
+    {
+      "id": "instructions",
+      "name": "LOZE instructions, recipes and standards",
+      "status": "proposed",
+      "targets": [
+        {
+          "iri": "https://loze-ontology.org/hasInstruction",
+          "form": "object-property",
+          "module": "artefacts-information-and-instructions"
+        },
+        {
+          "iri": "https://loze-ontology.org/isInstructionIn",
+          "form": "object-property",
+          "module": "artefacts-information-and-instructions"
+        },
+        {
+          "iri": "https://loze-ontology.org/hasRecipe",
+          "form": "object-property",
+          "module": "artefacts-information-and-instructions"
+        },
+        {
+          "iri": "https://loze-ontology.org/isRecipeIn",
+          "form": "object-property",
+          "module": "artefacts-information-and-instructions"
+        },
+        {
+          "iri": "https://loze-ontology.org/hasStandard",
+          "form": "object-property",
+          "module": "artefacts-information-and-instructions"
+        },
+        {
+          "iri": "https://loze-ontology.org/isStandardIn",
+          "form": "object-property",
+          "module": "artefacts-information-and-instructions"
+        }
+      ],
+      "native_owner": {
+        "kind": "term",
+        "iri": "https://blackcatinformatics.ca/logic/Plan",
+        "slice": "https://blackcatinformatics.ca/gmeow/slices/logic"
+      },
+      "consuming_slices": [
+        "https://blackcatinformatics.ca/gmeow/slices/accessibility",
+        "https://blackcatinformatics.ca/gmeow/slices/accounts",
+        "https://blackcatinformatics.ca/gmeow/slices/affect",
+        "https://blackcatinformatics.ca/gmeow/slices/agency-records",
+        "https://blackcatinformatics.ca/gmeow/slices/agentic",
+        "https://blackcatinformatics.ca/gmeow/slices/aggregation",
+        "https://blackcatinformatics.ca/gmeow/slices/agreements",
+        "https://blackcatinformatics.ca/gmeow/slices/ai",
+        "https://blackcatinformatics.ca/gmeow/slices/archaeological-evidence",
+        "https://blackcatinformatics.ca/gmeow/slices/attestation",
+        "https://blackcatinformatics.ca/gmeow/slices/awareness",
+        "https://blackcatinformatics.ca/gmeow/slices/calendar",
+        "https://blackcatinformatics.ca/gmeow/slices/chat",
+        "https://blackcatinformatics.ca/gmeow/slices/citations",
+        "https://blackcatinformatics.ca/gmeow/slices/civil-dating",
+        "https://blackcatinformatics.ca/gmeow/slices/cognition",
+        "https://blackcatinformatics.ca/gmeow/slices/concepts",
+        "https://blackcatinformatics.ca/gmeow/slices/connectivity",
+        "https://blackcatinformatics.ca/gmeow/slices/contacts",
+        "https://blackcatinformatics.ca/gmeow/slices/coreference",
+        "https://blackcatinformatics.ca/gmeow/slices/creative-works",
+        "https://blackcatinformatics.ca/gmeow/slices/deception",
+        "https://blackcatinformatics.ca/gmeow/slices/diagnostics",
+        "https://blackcatinformatics.ca/gmeow/slices/documentation",
+        "https://blackcatinformatics.ca/gmeow/slices/documents",
+        "https://blackcatinformatics.ca/gmeow/slices/dreaming",
+        "https://blackcatinformatics.ca/gmeow/slices/email",
+        "https://blackcatinformatics.ca/gmeow/slices/embedding-projection",
+        "https://blackcatinformatics.ca/gmeow/slices/employment",
+        "https://blackcatinformatics.ca/gmeow/slices/entities",
+        "https://blackcatinformatics.ca/gmeow/slices/environment-records",
+        "https://blackcatinformatics.ca/gmeow/slices/epistemics",
+        "https://blackcatinformatics.ca/gmeow/slices/events",
+        "https://blackcatinformatics.ca/gmeow/slices/evidence",
+        "https://blackcatinformatics.ca/gmeow/slices/expertise",
+        "https://blackcatinformatics.ca/gmeow/slices/finance",
+        "https://blackcatinformatics.ca/gmeow/slices/gender",
+        "https://blackcatinformatics.ca/gmeow/slices/genealogy",
+        "https://blackcatinformatics.ca/gmeow/slices/generation-settings",
+        "https://blackcatinformatics.ca/gmeow/slices/graphrag",
+        "https://blackcatinformatics.ca/gmeow/slices/gts",
+        "https://blackcatinformatics.ca/gmeow/slices/guides",
+        "https://blackcatinformatics.ca/gmeow/slices/images",
+        "https://blackcatinformatics.ca/gmeow/slices/imagination",
+        "https://blackcatinformatics.ca/gmeow/slices/inference",
+        "https://blackcatinformatics.ca/gmeow/slices/inhabitation",
+        "https://blackcatinformatics.ca/gmeow/slices/inquiry",
+        "https://blackcatinformatics.ca/gmeow/slices/kernel",
+        "https://blackcatinformatics.ca/gmeow/slices/lang",
+        "https://blackcatinformatics.ca/gmeow/slices/language",
+        "https://blackcatinformatics.ca/gmeow/slices/languages",
+        "https://blackcatinformatics.ca/gmeow/slices/learning",
+        "https://blackcatinformatics.ca/gmeow/slices/lexicon",
+        "https://blackcatinformatics.ca/gmeow/slices/lifecycle",
+        "https://blackcatinformatics.ca/gmeow/slices/math",
+        "https://blackcatinformatics.ca/gmeow/slices/memory-records",
+        "https://blackcatinformatics.ca/gmeow/slices/mentation",
+        "https://blackcatinformatics.ca/gmeow/slices/messaging",
+        "https://blackcatinformatics.ca/gmeow/slices/metacognition",
+        "https://blackcatinformatics.ca/gmeow/slices/model-serving",
+        "https://blackcatinformatics.ca/gmeow/slices/music",
+        "https://blackcatinformatics.ca/gmeow/slices/names",
+        "https://blackcatinformatics.ca/gmeow/slices/narrative",
+        "https://blackcatinformatics.ca/gmeow/slices/norms",
+        "https://blackcatinformatics.ca/gmeow/slices/notation",
+        "https://blackcatinformatics.ca/gmeow/slices/notes",
+        "https://blackcatinformatics.ca/gmeow/slices/observations",
+        "https://blackcatinformatics.ca/gmeow/slices/operational-conditions",
+        "https://blackcatinformatics.ca/gmeow/slices/organization",
+        "https://blackcatinformatics.ca/gmeow/slices/persona-context",
+        "https://blackcatinformatics.ca/gmeow/slices/pipeline",
+        "https://blackcatinformatics.ca/gmeow/slices/places",
+        "https://blackcatinformatics.ca/gmeow/slices/preference",
+        "https://blackcatinformatics.ca/gmeow/slices/profiles",
+        "https://blackcatinformatics.ca/gmeow/slices/provenance",
+        "https://blackcatinformatics.ca/gmeow/slices/quality",
+        "https://blackcatinformatics.ca/gmeow/slices/query-context",
+        "https://blackcatinformatics.ca/gmeow/slices/query-program",
+        "https://blackcatinformatics.ca/gmeow/slices/recall-context",
+        "https://blackcatinformatics.ca/gmeow/slices/record-metadata",
+        "https://blackcatinformatics.ca/gmeow/slices/reference-apparatus",
+        "https://blackcatinformatics.ca/gmeow/slices/reference-navigation",
+        "https://blackcatinformatics.ca/gmeow/slices/refinement-cues",
+        "https://blackcatinformatics.ca/gmeow/slices/refinement-readings",
+        "https://blackcatinformatics.ca/gmeow/slices/rights",
+        "https://blackcatinformatics.ca/gmeow/slices/risk",
+        "https://blackcatinformatics.ca/gmeow/slices/semantic-topology",
+        "https://blackcatinformatics.ca/gmeow/slices/sensory",
+        "https://blackcatinformatics.ca/gmeow/slices/sensory-environment",
+        "https://blackcatinformatics.ca/gmeow/slices/sexuality",
+        "https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric",
+        "https://blackcatinformatics.ca/gmeow/slices/software",
+        "https://blackcatinformatics.ca/gmeow/slices/sources",
+        "https://blackcatinformatics.ca/gmeow/slices/standpoint",
+        "https://blackcatinformatics.ca/gmeow/slices/state-records",
+        "https://blackcatinformatics.ca/gmeow/slices/tags",
+        "https://blackcatinformatics.ca/gmeow/slices/teleology",
+        "https://blackcatinformatics.ca/gmeow/slices/temporal",
+        "https://blackcatinformatics.ca/gmeow/slices/trust",
+        "https://blackcatinformatics.ca/gmeow/slices/versions",
+        "https://blackcatinformatics.ca/gmeow/slices/work-orchestration"
+      ],
+      "query": null,
+      "intended_law": "Each relation ties an InformationArtefact to an eventuality it prescribes and is inverse to its is-in partner.",
+      "scoped_boundary": "Plan is a prescription; standards and recipes are not distinguished natively.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/logic"
+    },
+    {
+      "id": "actors",
+      "name": "LOZE actors",
+      "status": "proposed",
+      "targets": [
+        {
+          "iri": "https://loze-ontology.org/Actor",
+          "form": "class",
+          "module": "suggested-social-extension"
+        },
+        {
+          "iri": "https://loze-ontology.org/Person",
+          "form": "class",
+          "module": "suggested-social-extension"
+        },
+        {
+          "iri": "https://loze-ontology.org/Organisation",
+          "form": "class",
+          "module": "suggested-social-extension"
+        },
+        {
+          "iri": "https://loze-ontology.org/OrganisationSubdivision",
+          "form": "class",
+          "module": "suggested-social-extension"
+        }
+      ],
+      "native_owner": {
+        "kind": "term",
+        "iri": "https://blackcatinformatics.ca/gmeow/Agent",
+        "slice": "https://blackcatinformatics.ca/gmeow/slices/kernel"
+      },
+      "consuming_slices": [
+        "https://blackcatinformatics.ca/gmeow/slices/accessibility",
+        "https://blackcatinformatics.ca/gmeow/slices/accounts",
+        "https://blackcatinformatics.ca/gmeow/slices/affect",
+        "https://blackcatinformatics.ca/gmeow/slices/agency-records",
+        "https://blackcatinformatics.ca/gmeow/slices/agentic",
+        "https://blackcatinformatics.ca/gmeow/slices/aggregation",
+        "https://blackcatinformatics.ca/gmeow/slices/agreements",
+        "https://blackcatinformatics.ca/gmeow/slices/ai",
+        "https://blackcatinformatics.ca/gmeow/slices/archaeological-evidence",
+        "https://blackcatinformatics.ca/gmeow/slices/attestation",
+        "https://blackcatinformatics.ca/gmeow/slices/awareness",
+        "https://blackcatinformatics.ca/gmeow/slices/calendar",
+        "https://blackcatinformatics.ca/gmeow/slices/chat",
+        "https://blackcatinformatics.ca/gmeow/slices/citations",
+        "https://blackcatinformatics.ca/gmeow/slices/civil-dating",
+        "https://blackcatinformatics.ca/gmeow/slices/cognition",
+        "https://blackcatinformatics.ca/gmeow/slices/concepts",
+        "https://blackcatinformatics.ca/gmeow/slices/connectivity",
+        "https://blackcatinformatics.ca/gmeow/slices/contacts",
+        "https://blackcatinformatics.ca/gmeow/slices/coreference",
+        "https://blackcatinformatics.ca/gmeow/slices/creative-works",
+        "https://blackcatinformatics.ca/gmeow/slices/deception",
+        "https://blackcatinformatics.ca/gmeow/slices/diagnostics",
+        "https://blackcatinformatics.ca/gmeow/slices/documentation",
+        "https://blackcatinformatics.ca/gmeow/slices/documents",
+        "https://blackcatinformatics.ca/gmeow/slices/dreaming",
+        "https://blackcatinformatics.ca/gmeow/slices/email",
+        "https://blackcatinformatics.ca/gmeow/slices/embedding-projection",
+        "https://blackcatinformatics.ca/gmeow/slices/employment",
+        "https://blackcatinformatics.ca/gmeow/slices/entities",
+        "https://blackcatinformatics.ca/gmeow/slices/environment-records",
+        "https://blackcatinformatics.ca/gmeow/slices/epistemics",
+        "https://blackcatinformatics.ca/gmeow/slices/events",
+        "https://blackcatinformatics.ca/gmeow/slices/evidence",
+        "https://blackcatinformatics.ca/gmeow/slices/expertise",
+        "https://blackcatinformatics.ca/gmeow/slices/finance",
+        "https://blackcatinformatics.ca/gmeow/slices/gender",
+        "https://blackcatinformatics.ca/gmeow/slices/genealogy",
+        "https://blackcatinformatics.ca/gmeow/slices/graphrag",
+        "https://blackcatinformatics.ca/gmeow/slices/gts",
+        "https://blackcatinformatics.ca/gmeow/slices/guides",
+        "https://blackcatinformatics.ca/gmeow/slices/images",
+        "https://blackcatinformatics.ca/gmeow/slices/imagination",
+        "https://blackcatinformatics.ca/gmeow/slices/inference",
+        "https://blackcatinformatics.ca/gmeow/slices/inhabitation",
+        "https://blackcatinformatics.ca/gmeow/slices/inquiry",
+        "https://blackcatinformatics.ca/gmeow/slices/lang",
+        "https://blackcatinformatics.ca/gmeow/slices/language",
+        "https://blackcatinformatics.ca/gmeow/slices/languages",
+        "https://blackcatinformatics.ca/gmeow/slices/learning",
+        "https://blackcatinformatics.ca/gmeow/slices/lexicon",
+        "https://blackcatinformatics.ca/gmeow/slices/lifecycle",
+        "https://blackcatinformatics.ca/gmeow/slices/logic",
+        "https://blackcatinformatics.ca/gmeow/slices/math",
+        "https://blackcatinformatics.ca/gmeow/slices/memory-records",
+        "https://blackcatinformatics.ca/gmeow/slices/mentation",
+        "https://blackcatinformatics.ca/gmeow/slices/messaging",
+        "https://blackcatinformatics.ca/gmeow/slices/metacognition",
+        "https://blackcatinformatics.ca/gmeow/slices/model-serving",
+        "https://blackcatinformatics.ca/gmeow/slices/music",
+        "https://blackcatinformatics.ca/gmeow/slices/names",
+        "https://blackcatinformatics.ca/gmeow/slices/narrative",
+        "https://blackcatinformatics.ca/gmeow/slices/norms",
+        "https://blackcatinformatics.ca/gmeow/slices/notation",
+        "https://blackcatinformatics.ca/gmeow/slices/notes",
+        "https://blackcatinformatics.ca/gmeow/slices/observations",
+        "https://blackcatinformatics.ca/gmeow/slices/operational-conditions",
+        "https://blackcatinformatics.ca/gmeow/slices/organization",
+        "https://blackcatinformatics.ca/gmeow/slices/persona-context",
+        "https://blackcatinformatics.ca/gmeow/slices/pipeline",
+        "https://blackcatinformatics.ca/gmeow/slices/places",
+        "https://blackcatinformatics.ca/gmeow/slices/preference",
+        "https://blackcatinformatics.ca/gmeow/slices/profiles",
+        "https://blackcatinformatics.ca/gmeow/slices/provenance",
+        "https://blackcatinformatics.ca/gmeow/slices/quality",
+        "https://blackcatinformatics.ca/gmeow/slices/query-context",
+        "https://blackcatinformatics.ca/gmeow/slices/query-program",
+        "https://blackcatinformatics.ca/gmeow/slices/recall-context",
+        "https://blackcatinformatics.ca/gmeow/slices/record-metadata",
+        "https://blackcatinformatics.ca/gmeow/slices/reference-apparatus",
+        "https://blackcatinformatics.ca/gmeow/slices/reference-navigation",
+        "https://blackcatinformatics.ca/gmeow/slices/refinement-cues",
+        "https://blackcatinformatics.ca/gmeow/slices/refinement-readings",
+        "https://blackcatinformatics.ca/gmeow/slices/rights",
+        "https://blackcatinformatics.ca/gmeow/slices/risk",
+        "https://blackcatinformatics.ca/gmeow/slices/semantic-topology",
+        "https://blackcatinformatics.ca/gmeow/slices/sensory",
+        "https://blackcatinformatics.ca/gmeow/slices/sensory-environment",
+        "https://blackcatinformatics.ca/gmeow/slices/sexuality",
+        "https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric",
+        "https://blackcatinformatics.ca/gmeow/slices/software",
+        "https://blackcatinformatics.ca/gmeow/slices/sources",
+        "https://blackcatinformatics.ca/gmeow/slices/standpoint",
+        "https://blackcatinformatics.ca/gmeow/slices/state-records",
+        "https://blackcatinformatics.ca/gmeow/slices/tags",
+        "https://blackcatinformatics.ca/gmeow/slices/teleology",
+        "https://blackcatinformatics.ca/gmeow/slices/temporal",
+        "https://blackcatinformatics.ca/gmeow/slices/trust",
+        "https://blackcatinformatics.ca/gmeow/slices/versions",
+        "https://blackcatinformatics.ca/gmeow/slices/work-orchestration"
+      ],
+      "query": null,
+      "intended_law": "Person and Organisation are Actors; OrganisationSubdivision is part of an Organisation.",
+      "scoped_boundary": "Native Agent does not distinguish Actor from Person or Organisation subdivisions.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/entities"
+    },
+    {
+      "id": "groups-and-membership",
+      "name": "LOZE groups and membership",
+      "status": "proposed",
+      "targets": [
+        {
+          "iri": "https://loze-ontology.org/Group",
+          "form": "class",
+          "module": "suggested-social-extension"
+        },
+        {
+          "iri": "https://loze-ontology.org/Membership",
+          "form": "class",
+          "module": "suggested-social-extension"
+        },
+        {
+          "iri": "https://loze-ontology.org/hasMember",
+          "form": "object-property",
+          "module": "suggested-social-extension"
+        },
+        {
+          "iri": "https://loze-ontology.org/isMemberIn",
+          "form": "object-property",
+          "module": "suggested-social-extension"
+        },
+        {
+          "iri": "https://loze-ontology.org/hasCompositeGroup",
+          "form": "object-property",
+          "module": "suggested-social-extension"
+        },
+        {
+          "iri": "https://loze-ontology.org/isCompositeGroupIn",
+          "form": "object-property",
+          "module": "suggested-social-extension"
+        }
+      ],
+      "native_owner": {
+        "kind": "term",
+        "iri": "https://blackcatinformatics.ca/gmeow/Membership",
+        "slice": "https://blackcatinformatics.ca/gmeow/slices/organization"
+      },
+      "consuming_slices": [
+        "https://blackcatinformatics.ca/gmeow/slices/employment",
+        "https://blackcatinformatics.ca/gmeow/slices/entities",
+        "https://blackcatinformatics.ca/gmeow/slices/environment-records",
+        "https://blackcatinformatics.ca/gmeow/slices/expertise",
+        "https://blackcatinformatics.ca/gmeow/slices/logic"
+      ],
+      "query": null,
+      "intended_law": "Membership relates a Group to a member over a period; member and composite-group relations are inverse pairs.",
+      "scoped_boundary": "Raw upstream membership assertions and the operational interpretation stay separately attributed.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/organization"
+    },
+    {
+      "id": "living-beings",
+      "name": "LOZE living beings",
+      "status": "proposed",
+      "targets": [
+        {
+          "iri": "https://loze-ontology.org/LivingBeing",
+          "form": "class",
+          "module": "suggested-social-extension"
+        },
+        {
+          "iri": "https://loze-ontology.org/Animal",
+          "form": "class",
+          "module": "suggested-social-extension"
+        },
+        {
+          "iri": "https://loze-ontology.org/NonHumanAnimal",
+          "form": "class",
+          "module": "suggested-social-extension"
+        },
+        {
+          "iri": "https://loze-ontology.org/Plant",
+          "form": "class",
+          "module": "suggested-social-extension"
+        }
+      ],
+      "native_owner": {
+        "kind": "none"
+      },
+      "consuming_slices": [
+        "https://blackcatinformatics.ca/gmeow/slices/entities"
+      ],
+      "query": null,
+      "intended_law": "Animal and Plant are LivingBeings; NonHumanAnimal is an Animal that is not a Person.",
+      "scoped_boundary": "No native taxonomy of living beings exists.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/entities"
+    }
+  ],
+  "false_friends": [
+    {
+      "loze": "https://loze-ontology.org/Aggregate",
+      "candidate": "https://blackcatinformatics.ca/logic/Aggregate",
+      "candidate_slice": "https://blackcatinformatics.ca/gmeow/slices/logic",
+      "reason": "logic:Aggregate is an emergence-verdict individual for a part-reducible property, not a class of things composed of members."
+    },
+    {
+      "loze": "https://loze-ontology.org/hasParticipant",
+      "candidate": "https://blackcatinformatics.ca/gmeow/hasParticipant",
+      "candidate_slice": "https://blackcatinformatics.ca/gmeow/slices/events",
+      "reason": "gmeow:hasParticipant is the agent-only shortcut for an agent that took part, while the LOZE participant is any entity involved in an eventuality."
+    },
+    {
+      "loze": "https://loze-ontology.org/PeriodOfTime",
+      "candidate": "https://blackcatinformatics.ca/gmeow/Duration",
+      "candidate_slice": "https://blackcatinformatics.ca/gmeow/slices/events",
+      "reason": "gmeow:Duration is a length independent of when it occurs, while a LOZE period is individuated by its temporal coordinates and equal durations still give distinct periods."
+    },
+    {
+      "loze": "https://loze-ontology.org/Eventuality",
+      "candidate": "https://blackcatinformatics.ca/logic/Situation",
+      "candidate_slice": "https://blackcatinformatics.ca/gmeow/slices/logic",
+      "reason": "logic:Situation is declared disjoint with logic:Event, so it cannot be the image of a category that includes events."
+    }
+  ]
+}
