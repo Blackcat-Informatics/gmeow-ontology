@@ -51,7 +51,19 @@ fn verdict_selecting(body: &str, request: &TheorySelection) -> Verdict {
     let dataset =
         purrdf::parse_dataset(format!("{PREFIXES}{body}").as_bytes(), "text/turtle", None)
             .expect("the owned source is valid Turtle");
-    let theory = PreparedLogicSource::new(&dataset)
+    verdict_over(&dataset, request)
+}
+
+fn verdict_over(dataset: &purrdf::RdfDataset, request: &TheorySelection) -> Verdict {
+    reason_over(dataset, request).0
+}
+
+/// The verdict and the n-ary atoms the native closure holds, as `(relation, arguments)`.
+fn reason_over(
+    dataset: &purrdf::RdfDataset,
+    request: &TheorySelection,
+) -> (Verdict, std::collections::BTreeSet<(String, Vec<String>)>) {
+    let theory = PreparedLogicSource::new(dataset)
         .expect("the owned source prepares")
         .into_compiled(None)
         .expect("the owned source compiles");
@@ -89,11 +101,12 @@ fn verdict_selecting(body: &str, request: &TheorySelection) -> Verdict {
                 .downcast_ref::<crate::error::NativeRefusal>()
                 .is_some() =>
         {
-            return Verdict::NotDecided;
+            return (Verdict::NotDecided, Default::default());
         }
         Err(error) => panic!("the native engine failed to execute: {error}"),
     };
-    if !result.native_verdict().expect("native verdict").consistent {
+    let derived = nary_atoms(result.inferred());
+    let verdict = if !result.native_verdict().expect("native verdict").consistent {
         Verdict::Inconsistent
     } else if admission
         .complete_for(&result)
@@ -103,7 +116,40 @@ fn verdict_selecting(body: &str, request: &TheorySelection) -> Verdict {
         Verdict::Consistent
     } else {
         Verdict::NotDecided
+    };
+    (verdict, derived)
+}
+
+/// The n-ary atoms of a closure: each reifier node is one atom, its relation and its ordered
+/// arguments read from `logic:instanceOf` and `logic:naryArg<N>`.
+fn nary_atoms(
+    inferred: &[crate::reason::InferredAxiom],
+) -> std::collections::BTreeSet<(String, Vec<String>)> {
+    let mut nodes: std::collections::BTreeMap<
+        &str,
+        (Option<String>, std::collections::BTreeMap<usize, String>),
+    > = std::collections::BTreeMap::new();
+    for axiom in inferred {
+        let purrdf::TermValue::Iri(object) = &axiom.object else {
+            continue;
+        };
+        let entry = nodes.entry(&axiom.subject).or_default();
+        if axiom.predicate.ends_with("/logic/instanceOf") {
+            entry.0 = Some(object.to_string());
+        } else if let Some(index) = axiom.predicate.rsplit_once("/logic/naryArg") {
+            entry.1.insert(
+                index.1.parse().expect("an argument index"),
+                object.to_string(),
+            );
+        }
     }
+    nodes
+        .into_values()
+        .filter_map(|(relation, args)| {
+            let name = |iri: String| iri.rsplit('/').next().unwrap_or_default().to_owned();
+            Some((name(relation?), args.into_values().map(name).collect()))
+        })
+        .collect()
 }
 
 fn local(iri: &str) -> &str {
@@ -370,5 +416,68 @@ fn a_property_chain_outside_the_accounted_relations_is_not_decided() {
         verdict("ex:q logic:propertyChainAxiom ( ex:p ex:r ) . ex:a ex:p ex:b ."),
         Verdict::Consistent,
         "a chain of plain relations is accounted"
+    );
+}
+
+const EXTERNAL_NAMESPACE: &str = "https://example.org/external-clif/";
+const EXTERNAL_MODULE: &str = "https://example.org/external-clif/theory.cl";
+
+/// The native closure of external CLIF text as the consumer reads it: compiled from the
+/// sentences alone, carried as a `logic:Module` source, then prepared and reasoned over.
+fn external_closure(
+    sentences: &str,
+) -> (Verdict, std::collections::BTreeSet<(String, Vec<String>)>) {
+    let clif = format!("(cl:ttl \"{EXTERNAL_MODULE}\" {sentences})");
+    let theory =
+        gmeow_logic_compile::clif::external::read_external_clif("test", &clif, EXTERNAL_NAMESPACE)
+            .expect("the external text compiles");
+    let dataset = theory
+        .to_module_dataset()
+        .expect("the module source builds");
+    reason_over(
+        &dataset,
+        &TheorySelection::composed_modules([EXTERNAL_MODULE.to_owned()])
+            .expect("an absolute module root"),
+    )
+}
+
+fn has(
+    derived: &std::collections::BTreeSet<(String, Vec<String>)>,
+    relation: &str,
+    args: &[&str],
+) -> bool {
+    derived.contains(&(
+        relation.to_owned(),
+        args.iter().map(|a| (*a).to_owned()).collect(),
+    ))
+}
+
+/// PROTECTS: an admitted external formula reaches the native reasoner with its argument order,
+/// time argument and equivalence intact. The inverse law derives `has-part y x t0` from
+/// `part-of x y t0`; the same law written without the swap derives `has-part x y t0` instead.
+#[test]
+fn external_timed_parthood_reaches_the_native_reasoner() {
+    let (verdict, derived) = external_closure(
+        "(forall (a b t) (iff (part-of a b t) (has-part b a t))) (part-of x y t0)",
+    );
+    assert_eq!(verdict, Verdict::Consistent);
+    assert!(has(&derived, "has-part", &["y", "x", "t0"]), "{derived:?}");
+    assert!(!has(&derived, "has-part", &["x", "y", "t0"]));
+    assert!(!has(&derived, "has-part", &["y", "x", "t1"]));
+
+    let (_, unswapped) = external_closure(
+        "(forall (a b t) (iff (part-of a b t) (has-part a b t))) (part-of x y t0)",
+    );
+    assert!(
+        has(&unswapped, "has-part", &["x", "y", "t0"]),
+        "{unswapped:?}"
+    );
+    assert!(!has(&unswapped, "has-part", &["y", "x", "t0"]));
+
+    let (_, converse) =
+        external_closure("(forall (a b t) (if (has-part b a t) (part-of a b t))) (part-of x y t0)");
+    assert!(
+        !converse.iter().any(|(relation, _)| relation == "has-part"),
+        "an implication does not run backwards: {converse:?}"
     );
 }
