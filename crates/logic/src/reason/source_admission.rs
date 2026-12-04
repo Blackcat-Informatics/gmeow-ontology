@@ -792,7 +792,9 @@ fn classify_selected(
         });
     }
     if let Some(ordinal) = selection.selected_module_formula(unit)? {
-        if formula_axiom(inventory, ordinal).is_some() {
+        if let Some(index) = formula_axiom(inventory, ordinal)
+            && !asserts_distinctness(inventory.theory(), index)
+        {
             return Ok(unread_atomic_formula());
         }
         return Ok(
@@ -927,6 +929,18 @@ fn account_formula_evidence(
     Ok(())
 }
 
+/// Whether the axiom is the asserted non-identity of two named terms. A top-level ground
+/// `logic:termDistinct` formula lowers to it, and the native engine reads it as a denial that
+/// the two terms are the same, so its formula is a read statement rather than an inert atom.
+fn asserts_distinctness(
+    theory: &gmeow_logic_compile::frontend::CompiledTheory,
+    index: usize,
+) -> bool {
+    theory.program().axioms.get(index).is_some_and(|axiom| {
+        axiom.predicate == "https://blackcatinformatics.ca/logic/differentFrom"
+    })
+}
+
 fn unread_atomic_formula() -> Disposition {
     Disposition::blocked(
         "FORMULA_AXIOM_NOT_READ",
@@ -973,6 +987,7 @@ fn classify_axiom(
     if sources
         .iter()
         .any(|source| matches!(source, AxiomSource::Formula(_)))
+        && !asserts_distinctness(theory, index)
         && !sources.iter().any(|source| {
             matches!(
                 source,

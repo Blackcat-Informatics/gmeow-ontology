@@ -17265,7 +17265,12 @@ logic:termDistinct
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
     rdfs:label "term distinct"@x-gmeow-english ;
-    skos:definition "A comparison relation the procedural-constraint SPARQL fragment lowers to a FILTER ( ?a != ?b ) over two already-bound terms (rather than a triple pattern). The inequality peer of logic:termEqual; it binds nothing, only tests inequality."@x-gmeow-english ;
+    skos:definition "A comparison relation with two uses. Inside a rule body or constraint, the procedural-constraint SPARQL fragment lowers it to a FILTER ( ?a != ?b ) over two already-bound terms (rather than a triple pattern); it binds nothing, only tests inequality, and is the inequality peer of logic:termEqual. As a standalone top-level formula over two logic:termIri constants it asserts that those two named terms are not the same term, and the native engine reads it as logic:differentFrom."@x-gmeow-english ;
+    skos:example "ex:notTheSameClass a logic:Formula ; logic:relation logic:termDistinct ; logic:argument ex:Employee , ex:Contractor ."@x-gmeow-english ;
+    skos:scopeNote "Two class terms that are not the same class may still share instances: a top-level non-identity of class terms is a statement about the classes as individuals and is not disjointness. A top-level atom with a variable argument asserts nothing and is rejected."@x-gmeow-english ;
+    gmeow:useWhen "Use as a standalone ground formula to assert that two named terms, including two class terms, are not the same term, or as an inequality test inside a rule body or constraint."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not use it with a variable argument at top level, and do not use it to claim that two classes share no instance; use logic:disjointWith for that."@x-gmeow-english ;
+    gmeow:howToUse "Assert it as a standalone formula over two logic:termIri constants, or place it in a rule body or constraint over bound terms."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 logic:termIn
@@ -21932,7 +21937,7 @@ logic:differentFrom
     skos:example "ex:markTwain logic:differentFrom ex:charlesDickens ."@x-gmeow-english ;
     skos:scopeNote "The assertion blocks an identity inference that would otherwise unify the two individuals."@x-gmeow-english ;
     gmeow:useWhen "Use when two individuals must be kept distinct under the unique-name-defeating open world."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not use for classes; use logic:disjointWith there."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not use for classes; assert their non-identity with a top-level ground logic:termDistinct over the two class terms, or use logic:disjointWith when they share no instance."@x-gmeow-english ;
     gmeow:howToUse "Relate the two individuals to forbid their identification."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 

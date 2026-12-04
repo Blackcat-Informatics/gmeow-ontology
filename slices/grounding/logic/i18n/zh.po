@@ -9975,8 +9975,28 @@ msgid "Carries a compound function-term value on an argument term-carrier: the a
 msgstr "在一个参数词项载体上承载一个复合函数项值：该参数是本属性所指向的 logic:FunctionTerm（一个应用于有序子词项的函数符号），而非单个原子值。这是五个互斥的词项值属性中的第五个；每个载体上恰好存在一个。由于一个 logic:FunctionTerm 自身的 logic:argument 载体可再度承载 logic:termApplication，嵌套的复合词项得以递归往返。它不是 IRI 常量、变量、文字或序列标记——那些是单节点值，而它指向一棵子树。"
 
 msgctxt "https://blackcatinformatics.ca/logic/termDistinct|http://www.w3.org/2004/02/skos/core#definition"
-msgid "A comparison relation the procedural-constraint SPARQL fragment lowers to a FILTER ( ?a != ?b ) over two already-bound terms (rather than a triple pattern). The inequality peer of logic:termEqual; it binds nothing, only tests inequality."
-msgstr "一种比较关系，过程式约束的 SPARQL 片段将其下降为作用于两个已绑定词项之上的 FILTER ( ?a != ?b )（而非一个三元组模式）。它是 logic:termEqual 的不等式对应物；它不绑定任何东西，只测试不等。"
+msgid "A comparison relation with two uses. Inside a rule body or constraint, the procedural-constraint SPARQL fragment lowers it to a FILTER ( ?a != ?b ) over two already-bound terms (rather than a triple pattern); it binds nothing, only tests inequality, and is the inequality peer of logic:termEqual. As a standalone top-level formula over two logic:termIri constants it asserts that those two named terms are not the same term, and the native engine reads it as logic:differentFrom."
+msgstr "一种有两种用法的比较关系。在规则体或约束内，过程约束 SPARQL 片段将其降为对两个已绑定术语的 FILTER ( ?a != ?b )（而非三元组模式）；它不绑定任何内容，只检验不等，是 logic:termEqual 的不等对应物。作为对两个 logic:termIri 常量的独立顶层公式，它断言这两个命名术语不是同一个术语，原生引擎将其读作 logic:differentFrom。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termDistinct|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:notTheSameClass a logic:Formula ; logic:relation logic:termDistinct ; logic:argument ex:Employee , ex:Contractor ."
+msgstr "示例：ex:notTheSameClass a logic:Formula ; logic:relation logic:termDistinct ; logic:argument ex:Employee , ex:Contractor ."
+
+msgctxt "https://blackcatinformatics.ca/logic/termDistinct|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Two class terms that are not the same class may still share instances: a top-level non-identity of class terms is a statement about the classes as individuals and is not disjointness. A top-level atom with a variable argument asserts nothing and is rejected."
+msgstr "两个不是同一个类的类术语仍可能共享实例：对类术语的顶层非同一性是把这些类当作个体的陈述，并不是不相交。带变量参数的顶层原子不断言任何内容，会被拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termDistinct|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as a standalone ground formula to assert that two named terms, including two class terms, are not the same term, or as an inequality test inside a rule body or constraint."
+msgstr "用作独立的闭公式，断言两个命名术语（包括两个类术语）不是同一个术语；也可用作规则体或约束内的不等检验。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termDistinct|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it with a variable argument at top level, and do not use it to claim that two classes share no instance; use logic:disjointWith for that."
+msgstr "不要在顶层使用带变量参数的形式，也不要用它声称两个类没有共同实例；那种情况应使用 logic:disjointWith。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termDistinct|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert it as a standalone formula over two logic:termIri constants, or place it in a rule body or constraint over bound terms."
+msgstr "将其作为对两个 logic:termIri 常量的独立公式来断言，或将其放在规则体或约束中，作用于已绑定的术语。"
 
 msgctxt "https://blackcatinformatics.ca/logic/termEqual|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A comparison relation the procedural-constraint SPARQL fragment lowers to a FILTER ( ?a = ?b ) over two already-bound terms (rather than a triple pattern). Used by the cross-node inequality expansion; it binds nothing, only tests equality."
@@ -28848,8 +28868,8 @@ msgid "Do not use for two merely similar or closely related individuals."
 msgstr "不要用于仅仅相似或关系密切的两个个体。"
 
 msgctxt "https://blackcatinformatics.ca/logic/differentFrom|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not use for classes; use logic:disjointWith there."
-msgstr "不要用于类；在那里应使用 logic:disjointWith。"
+msgid "Do not use for classes; assert their non-identity with a top-level ground logic:termDistinct over the two class terms, or use logic:disjointWith when they share no instance."
+msgstr "不要用于类；对两个类术语断言其非同一性时，使用对这两个类术语的顶层闭 logic:termDistinct，当它们没有共同实例时使用 logic:disjointWith。"
 
 msgctxt "https://blackcatinformatics.ca/logic/propertyChainAxiom|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Do not use where a plain logic:subPropertyOf edge suffices."

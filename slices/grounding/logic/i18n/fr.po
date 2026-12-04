@@ -9975,8 +9975,28 @@ msgid "Carries a compound function-term value on an argument term-carrier: the a
 msgstr "Porte une valeur de terme-fonction composé sur un porteur de terme-argument : l'argument est le logic:FunctionTerm que cette propriété désigne (un symbole de fonction appliqué à des sous-termes ordonnés), plutôt qu'une valeur atomique unique. La cinquième des cinq propriétés de valeur-de-terme mutuellement exclusives ; exactement une est présente sur chaque porteur. Parce que les propres porteurs logic:argument d'un logic:FunctionTerm peuvent de nouveau porter logic:termApplication, un terme composé imbriqué effectue un aller-retour récursif. Ce n'est pas une constante IRI, une variable, un littéral ni un marqueur de séquence — ceux-ci sont des valeurs à un seul nœud, tandis que celle-ci désigne un sous-arbre."
 
 msgctxt "https://blackcatinformatics.ca/logic/termDistinct|http://www.w3.org/2004/02/skos/core#definition"
-msgid "A comparison relation the procedural-constraint SPARQL fragment lowers to a FILTER ( ?a != ?b ) over two already-bound terms (rather than a triple pattern). The inequality peer of logic:termEqual; it binds nothing, only tests inequality."
-msgstr "Une relation de comparaison que le fragment SPARQL de contrainte procédurale abaisse en un FILTER ( ?a != ?b ) sur deux termes déjà liés (plutôt qu'un motif de triplet). Le pendant d'inégalité de logic:termEqual ; elle ne lie rien, elle teste seulement l'inégalité."
+msgid "A comparison relation with two uses. Inside a rule body or constraint, the procedural-constraint SPARQL fragment lowers it to a FILTER ( ?a != ?b ) over two already-bound terms (rather than a triple pattern); it binds nothing, only tests inequality, and is the inequality peer of logic:termEqual. As a standalone top-level formula over two logic:termIri constants it asserts that those two named terms are not the same term, and the native engine reads it as logic:differentFrom."
+msgstr "Une relation de comparaison à deux usages. Dans un corps de règle ou une contrainte, le fragment SPARQL de contrainte procédurale l'abaisse en un FILTER ( ?a != ?b ) sur deux termes déjà liés (plutôt qu'un motif de triplet) ; elle ne lie rien, elle teste seulement l'inégalité, et c'est le pendant d'inégalité de logic:termEqual. Comme formule autonome de premier niveau sur deux constantes logic:termIri, elle affirme que ces deux termes nommés ne sont pas le même terme, et le moteur natif la lit comme logic:differentFrom."
+
+msgctxt "https://blackcatinformatics.ca/logic/termDistinct|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:notTheSameClass a logic:Formula ; logic:relation logic:termDistinct ; logic:argument ex:Employee , ex:Contractor ."
+msgstr "Exemple : ex:notTheSameClass a logic:Formula ; logic:relation logic:termDistinct ; logic:argument ex:Employee , ex:Contractor ."
+
+msgctxt "https://blackcatinformatics.ca/logic/termDistinct|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Two class terms that are not the same class may still share instances: a top-level non-identity of class terms is a statement about the classes as individuals and is not disjointness. A top-level atom with a variable argument asserts nothing and is rejected."
+msgstr "Deux termes de classe qui ne sont pas la même classe peuvent tout de même partager des instances : la non-identité de premier niveau de termes de classe porte sur les classes en tant qu'individus et n'est pas une disjonction. Un atome de premier niveau avec un argument variable n'affirme rien et est rejeté."
+
+msgctxt "https://blackcatinformatics.ca/logic/termDistinct|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as a standalone ground formula to assert that two named terms, including two class terms, are not the same term, or as an inequality test inside a rule body or constraint."
+msgstr "À utiliser comme formule close autonome pour affirmer que deux termes nommés, y compris deux termes de classe, ne sont pas le même terme, ou comme test d'inégalité dans un corps de règle ou une contrainte."
+
+msgctxt "https://blackcatinformatics.ca/logic/termDistinct|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it with a variable argument at top level, and do not use it to claim that two classes share no instance; use logic:disjointWith for that."
+msgstr "Ne pas l'utiliser avec un argument variable au premier niveau, ni pour prétendre que deux classes n'ont aucune instance commune ; utiliser logic:disjointWith pour cela."
+
+msgctxt "https://blackcatinformatics.ca/logic/termDistinct|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert it as a standalone formula over two logic:termIri constants, or place it in a rule body or constraint over bound terms."
+msgstr "L'affirmer comme formule autonome sur deux constantes logic:termIri, ou la placer dans un corps de règle ou une contrainte sur des termes liés."
 
 msgctxt "https://blackcatinformatics.ca/logic/termEqual|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A comparison relation the procedural-constraint SPARQL fragment lowers to a FILTER ( ?a = ?b ) over two already-bound terms (rather than a triple pattern). Used by the cross-node inequality expansion; it binds nothing, only tests equality."
@@ -28848,8 +28868,8 @@ msgid "Do not use for two merely similar or closely related individuals."
 msgstr "Ne pas l’utiliser pour deux individus simplement semblables ou étroitement liés."
 
 msgctxt "https://blackcatinformatics.ca/logic/differentFrom|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not use for classes; use logic:disjointWith there."
-msgstr "Ne pas l’utiliser pour des classes ; y utiliser logic:disjointWith."
+msgid "Do not use for classes; assert their non-identity with a top-level ground logic:termDistinct over the two class terms, or use logic:disjointWith when they share no instance."
+msgstr "Ne pas l’utiliser pour des classes ; affirmer leur non-identité par un logic:termDistinct clos de premier niveau sur les deux termes de classe, ou utiliser logic:disjointWith lorsqu'elles n'ont aucune instance commune."
 
 msgctxt "https://blackcatinformatics.ca/logic/propertyChainAxiom|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Do not use where a plain logic:subPropertyOf edge suffices."
