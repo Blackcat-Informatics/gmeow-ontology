@@ -27,6 +27,7 @@ mod dev_i18n;
 mod dev_logic;
 mod dev_loze_coverage;
 mod dev_loze_inventory;
+mod dev_loze_trace;
 mod dev_medium_sweep;
 mod dev_native_receipt_vectors;
 mod dev_pipeline_reads;
@@ -513,6 +514,15 @@ pub struct LozeCoverageArgs {
     write: bool,
 }
 
+/// Arguments for [`Commands::LozeTrace`].
+#[derive(Debug, clap::Args)]
+#[group(id = "LozeTrace")]
+pub struct LozeTraceArgs {
+    /// Publish the derived trace to `imports/loze/composition-trace.json`.
+    #[arg(long = "write")]
+    write: bool,
+}
+
 /// Arguments for [`Commands::LozeInventory`].
 #[derive(Debug, clap::Args)]
 #[group(id = "LozeInventory")]
@@ -943,6 +953,9 @@ pub enum Commands {
     /// Derive and check the LOZE coverage inventory from the target inventory and slice manifests.
     #[command(name = "loze-coverage")]
     LozeCoverage(LozeCoverageArgs),
+    /// Compose LOZE grounding through the GMEOW identity into the gUFO, BFO, DUL and process-model bridge rows.
+    #[command(name = "loze-trace")]
+    LozeTrace(LozeTraceArgs),
     /// Build alignment axioms + VoID linksets from SSSOM.
     Mappings,
     /// Validate the Wikidata QIDs/PIDs used in the mappings.
@@ -1455,6 +1468,11 @@ pub fn run() -> i32 {
             dev_loze_coverage::Mode::Write
         } else {
             dev_loze_coverage::Mode::Check
+        }),
+        Commands::LozeTrace(LozeTraceArgs { write }) => dev_loze_trace::run(if write {
+            dev_loze_trace::Mode::Write
+        } else {
+            dev_loze_trace::Mode::Check
         }),
         Commands::Mappings => dev_build::mappings(),
         Commands::Wikidata(WikidataArgs {

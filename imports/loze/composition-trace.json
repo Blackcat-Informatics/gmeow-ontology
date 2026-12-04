@@ -1,0 +1,149 @@
+{
+  "schema": "gmeow.loze-composition-trace/1",
+  "composed": [
+    {
+      "intermediate": "https://blackcatinformatics.ca/logic/Event",
+      "loze_target": "https://loze-ontology.org/Eventuality",
+      "external_target": "http://purl.obolibrary.org/obo/BFO_0000003",
+      "external_family": "BFO",
+      "relation": "relatedMatch",
+      "exact": false,
+      "guard": "both targets subsume <https://blackcatinformatics.ca/logic/Event>, so they overlap only while <https://blackcatinformatics.ca/logic/Event> is inhabited; no subsumption between them is entailed, under ValidationOnly on the LOZE leg and ValidationOnly on the external leg",
+      "loss": [
+        "LOZE leg: LOZE individuates an eventuality by the entities it modifies, and logic:Event does not; logic:Event's unitary temporal-part and closed-event change-asymmetry commitments are not emitted in the LOZE view.",
+        "LOZE leg: CommitmentShiftingBridge is not an identity-strength link",
+        "external leg: CommitmentShiftingBridge is not an identity-strength link"
+      ],
+      "loze_leg": {
+        "source": "https://blackcatinformatics.ca/logic/Event",
+        "relation": "broadMatch",
+        "target": "https://loze-ontology.org/Eventuality",
+        "preservation": "ValidationOnly",
+        "morphism_kind": "CommitmentShiftingBridge",
+        "loss": "LOZE individuates an eventuality by the entities it modifies, and logic:Event does not; logic:Event's unitary temporal-part and closed-event change-asymmetry commitments are not emitted in the LOZE view."
+      },
+      "external_leg": {
+        "source": "https://blackcatinformatics.ca/logic/Event",
+        "relation": "broadMatch",
+        "target": "http://purl.obolibrary.org/obo/BFO_0000003",
+        "preservation": "ValidationOnly",
+        "morphism_kind": "CommitmentShiftingBridge",
+        "loss": null
+      }
+    },
+    {
+      "intermediate": "https://blackcatinformatics.ca/logic/Event",
+      "loze_target": "https://loze-ontology.org/Eventuality",
+      "external_target": "http://purl.org/nemo/gufo#Event",
+      "external_family": "gUFO",
+      "relation": "relatedMatch",
+      "exact": false,
+      "guard": "the legs share <https://blackcatinformatics.ca/logic/Event> but at least one leg is near rather than ordered, so no subsumption or equivalence between the targets is entailed, under ValidationOnly on the LOZE leg and ValidationOnly on the external leg",
+      "loss": [
+        "LOZE leg: LOZE individuates an eventuality by the entities it modifies, and logic:Event does not; logic:Event's unitary temporal-part and closed-event change-asymmetry commitments are not emitted in the LOZE view.",
+        "LOZE leg: CommitmentShiftingBridge is not an identity-strength link",
+        "external leg: InstitutionMorphism is not an identity-strength link"
+      ],
+      "loze_leg": {
+        "source": "https://blackcatinformatics.ca/logic/Event",
+        "relation": "broadMatch",
+        "target": "https://loze-ontology.org/Eventuality",
+        "preservation": "ValidationOnly",
+        "morphism_kind": "CommitmentShiftingBridge",
+        "loss": "LOZE individuates an eventuality by the entities it modifies, and logic:Event does not; logic:Event's unitary temporal-part and closed-event change-asymmetry commitments are not emitted in the LOZE view."
+      },
+      "external_leg": {
+        "source": "https://blackcatinformatics.ca/logic/Event",
+        "relation": "closeMatch",
+        "target": "http://purl.org/nemo/gufo#Event",
+        "preservation": "ValidationOnly",
+        "morphism_kind": "InstitutionMorphism",
+        "loss": null
+      }
+    },
+    {
+      "intermediate": "https://blackcatinformatics.ca/logic/Event",
+      "loze_target": "https://loze-ontology.org/Eventuality",
+      "external_target": "http://purl.org/nemo/gufo#EventType",
+      "external_family": "gUFO",
+      "relation": "relatedMatch",
+      "exact": false,
+      "guard": "the legs share <https://blackcatinformatics.ca/logic/Event> but at least one leg is near rather than ordered, so no subsumption or equivalence between the targets is entailed, under ValidationOnly on the LOZE leg and ValidationOnly on the external leg",
+      "loss": [
+        "LOZE leg: LOZE individuates an eventuality by the entities it modifies, and logic:Event does not; logic:Event's unitary temporal-part and closed-event change-asymmetry commitments are not emitted in the LOZE view.",
+        "LOZE leg: CommitmentShiftingBridge is not an identity-strength link",
+        "external leg: gufo:EventType classifies event types; logic:Event is the native sort of event individuals and the projection keeps the sort without emitting the EventType classification structure.",
+        "external leg: InstitutionMorphism is not an identity-strength link"
+      ],
+      "loze_leg": {
+        "source": "https://blackcatinformatics.ca/logic/Event",
+        "relation": "broadMatch",
+        "target": "https://loze-ontology.org/Eventuality",
+        "preservation": "ValidationOnly",
+        "morphism_kind": "CommitmentShiftingBridge",
+        "loss": "LOZE individuates an eventuality by the entities it modifies, and logic:Event does not; logic:Event's unitary temporal-part and closed-event change-asymmetry commitments are not emitted in the LOZE view."
+      },
+      "external_leg": {
+        "source": "https://blackcatinformatics.ca/logic/Event",
+        "relation": "relatedMatch",
+        "target": "http://purl.org/nemo/gufo#EventType",
+        "preservation": "ValidationOnly",
+        "morphism_kind": "InstitutionMorphism",
+        "loss": "gufo:EventType classifies event types; logic:Event is the native sort of event individuals and the projection keeps the sort without emitting the EventType classification structure."
+      }
+    },
+    {
+      "intermediate": "https://blackcatinformatics.ca/logic/Event",
+      "loze_target": "https://loze-ontology.org/Eventuality",
+      "external_target": "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Event",
+      "external_family": "DUL",
+      "relation": "relatedMatch",
+      "exact": false,
+      "guard": "the legs share <https://blackcatinformatics.ca/logic/Event> but at least one leg is near rather than ordered, so no subsumption or equivalence between the targets is entailed, under ValidationOnly on the LOZE leg and ValidationOnly on the external leg",
+      "loss": [
+        "LOZE leg: LOZE individuates an eventuality by the entities it modifies, and logic:Event does not; logic:Event's unitary temporal-part and closed-event change-asymmetry commitments are not emitted in the LOZE view.",
+        "LOZE leg: CommitmentShiftingBridge is not an identity-strength link",
+        "external leg: CommitmentShiftingBridge is not an identity-strength link"
+      ],
+      "loze_leg": {
+        "source": "https://blackcatinformatics.ca/logic/Event",
+        "relation": "broadMatch",
+        "target": "https://loze-ontology.org/Eventuality",
+        "preservation": "ValidationOnly",
+        "morphism_kind": "CommitmentShiftingBridge",
+        "loss": "LOZE individuates an eventuality by the entities it modifies, and logic:Event does not; logic:Event's unitary temporal-part and closed-event change-asymmetry commitments are not emitted in the LOZE view."
+      },
+      "external_leg": {
+        "source": "https://blackcatinformatics.ca/logic/Event",
+        "relation": "closeMatch",
+        "target": "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Event",
+        "preservation": "ValidationOnly",
+        "morphism_kind": "CommitmentShiftingBridge",
+        "loss": null
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "intermediate": "https://blackcatinformatics.ca/logic/Event",
+      "external_target": "http://sw.opencyc.org/concept/Mx4rvViADZwpEbGdrcN5Y29ycA",
+      "external_family": "OpenCyc",
+      "preservation": "ValidationOnly",
+      "reason": "OpenCyc is not among the traced bridge families (gUFO, BFO, DUL and the process-model catalogs)"
+    },
+    {
+      "intermediate": "https://blackcatinformatics.ca/logic/Event",
+      "external_target": "http://www.hozo.jp/owl/YAMATO20210808.miz.owl#event",
+      "external_family": "YAMATO",
+      "preservation": "ValidationOnly",
+      "reason": "YAMATO is not among the traced bridge families (gUFO, BFO, DUL and the process-model catalogs)"
+    },
+    {
+      "intermediate": "https://blackcatinformatics.ca/logic/Event",
+      "external_target": "https://www.ontologyportal.org/SUMO.owl#Process",
+      "external_family": "SUMO",
+      "preservation": "ValidationOnly",
+      "reason": "SUMO is not among the traced bridge families (gUFO, BFO, DUL and the process-model catalogs)"
+    }
+  ]
+}
