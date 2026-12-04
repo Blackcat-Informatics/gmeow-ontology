@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix logic: <https://blackcatinformatics.ca/logic/> .
+@prefix loze:  <https://loze-ontology.org/> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix semapv: <https://w3id.org/semapv/vocab/> .
+
+# Commitment-shifting bridge views onto the pinned LOZE release. The release, its module
+# digests and its named constructs are bound by the LOZE catalog family in
+# dsl/mappings/catalog-families.ttl; this slice is the one authoring home of every LOZE
+# correspondence, and a target must be a named construct of a registered module.
+
+gmeow:mapsetLogicLoze a gmeow:MappingSet ;
+    gmeow:sssomFile "gmeow-logic-loze.sssom.tsv" ;
+    gmeow:setId "https://blackcatinformatics.ca/gmeow/mappings/logic-loze" ;
+    gmeow:license "https://creativecommons.org/licenses/by/4.0/" ;
+    gmeow:setComment "Bridge views from the logic foundation onto the pinned LOZE foundation module. LOZE is linked by reference and its axioms are never imported as GMEOW's semantic authority; every row is a commitment-shifting, validation-only view and no row claims equivalence." ;
+    gmeow:setTrailer "# LOZE is linked by reference. BridgeView + CommitmentShiftingBridge forbids any identity-strength axiom." .
+
+# LOZE's Eventuality is a way of being or a modification of other entities, individuated by
+# them, and it deliberately covers qualities, relations, events, processes and facts. A
+# logic:Event is one occurrence that unfolds in time, so it falls under Eventuality and
+# the bridge runs narrow to broad. The distinct LOZE commitment that an eventuality is
+# individuated by the entities it modifies has no counterpart in logic:Event.
+logic:Event skos:broadMatch loze:Eventuality {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-loze.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.8 ;
+    gmeow:comment "LOZE Eventuality also covers qualities, relations and facts, so it is broader than logic:Event; the row states only that every event is an eventuality." ;
+    logic:sourceEndpoint logic:Event ;
+    logic:targetEndpoint loze:Eventuality ;
+    logic:morphismClass logic:BridgeView ;
+    logic:morphismKind logic:CommitmentShiftingBridge ;
+    gmeow:lossyDrop "LOZE individuates an eventuality by the entities it modifies, and logic:Event does not; logic:Event's unitary temporal-part and closed-event change-asymmetry commitments are not emitted in the LOZE view." ;
+    logic:preservationKind logic:ValidationOnly
+|} .

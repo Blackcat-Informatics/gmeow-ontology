@@ -247,6 +247,72 @@ gmeow:exemptRowCeiling a logic:DatatypeProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/mapping-dsl> .
 
 # --------------------------------------------------------------------------- #
+# Pinned upstream sources — what a catalog family's identity is bound to.
+# --------------------------------------------------------------------------- #
+#
+# A catalog family that reads an upstream release as authority (rather than a
+# live namespace) binds that release here: the revision, each module's identity
+# and import graph, and the separate rule file. The bytes are identified through
+# the sources contract (gmeow:contentDigest, gmeow:sourceLocation), the revision
+# through the versions contract (gmeow:versionFingerprint), and the credit line
+# through the rights contract (gmeow:attributionText, gmeow:attributionUrl).
+# Only the binding terms below are new.
+
+gmeow:CatalogSource a logic:Class ;
+    rdfs:label "catalog source pin"@x-gmeow-english ;
+    skos:definition "The pinned upstream release a catalog family reads as authority: one revision of a published ontology release, with the modules it ships and the separate rule file it carries. It is also a gmeow:CreativeWork, so a gmeow:CitationAct can cite it, its revision is a gmeow:versionFingerprint, its licence is dcterms:license and its credit line is gmeow:attributionText. It is NOT the gmeow:CatalogFamily (that classifies target IRIs) and NOT a snapshot of a fetch (it records no retrieval): admission recomputes every bound digest from the vendored bytes."@x-gmeow-english ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/mapping-dsl> ;
+    gmeow:graphBoxRole gmeow:boxConfigBox, gmeow:boxTBox .
+
+gmeow:CatalogSourceModule a logic:Class ;
+    rdfs:label "catalog source module"@x-gmeow-english ;
+    skos:definition "One module of a pinned upstream release: the ontology it declares, the ontologies it imports, the SHA-256 identity of its vendored file and the number of named constructs it declares. It is also a gmeow:CreativeWork carrying gmeow:contentDigest and gmeow:sourceLocation. A module whose recomputed digest, ontology header or construct count differs from this record is a wrong module identity and fails admission."@x-gmeow-english ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/mapping-dsl> ;
+    gmeow:graphBoxRole gmeow:boxConfigBox, gmeow:boxTBox .
+
+gmeow:catalogSource a logic:ObjectProperty ;
+    rdfs:label "catalog source"@x-gmeow-english ;
+    skos:definition "Binds a gmeow:CatalogFamily to the gmeow:CatalogSource pin its target IRIs are admitted against. At most one per family; a family with a pin must name exactly one gmeow:catalogOwner, so every target has one unambiguous owner."@x-gmeow-english ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/mapping-dsl> ;
+    gmeow:graphBoxRole gmeow:boxConfigBox, gmeow:boxRBox .
+
+gmeow:sourceModule a logic:ObjectProperty ;
+    rdfs:label "source module"@x-gmeow-english ;
+    skos:definition "Relates a gmeow:CatalogSource to one of the gmeow:CatalogSourceModule records of its release. Every module of the release is listed; a module absent here is unregistered and none of its constructs is admitted."@x-gmeow-english ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/mapping-dsl> ;
+    gmeow:graphBoxRole gmeow:boxConfigBox, gmeow:boxRBox .
+
+gmeow:sourceRule a logic:ObjectProperty ;
+    rdfs:label "source rule"@x-gmeow-english ;
+    skos:definition "Relates a gmeow:CatalogSource to the separate rule file its release ships beside its modules. The rule is a gmeow:CreativeWork bound by gmeow:contentDigest and gmeow:sourceLocation; it is not a module and declares no named construct."@x-gmeow-english ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/mapping-dsl> ;
+    gmeow:graphBoxRole gmeow:boxConfigBox, gmeow:boxRBox .
+
+gmeow:sourceInventory a logic:DatatypeProperty ;
+    rdfs:label "source inventory path"@x-gmeow-english ;
+    skos:definition "The repository-relative path of the construct inventory derived from the vendored modules of a gmeow:CatalogSource. Exactly one per pin. Admission reads it, and holds its recorded revision, module identities, rule digest, named constructs and per-module counts to the pin."@x-gmeow-english ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/mapping-dsl> ;
+    gmeow:graphBoxRole gmeow:boxConfigBox, gmeow:boxRBox .
+
+gmeow:moduleOntology a logic:ObjectProperty ;
+    rdfs:label "module ontology"@x-gmeow-english ;
+    skos:definition "The IRI of the ontology a gmeow:CatalogSourceModule declares in its own header. Exactly one per module and unique across the release: a module whose header names another IRI, repeats it or omits it is a wrong module identity."@x-gmeow-english ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/mapping-dsl> ;
+    gmeow:graphBoxRole gmeow:boxConfigBox, gmeow:boxRBox .
+
+gmeow:moduleImports a logic:ObjectProperty ;
+    rdfs:label "module imports"@x-gmeow-english ;
+    skos:definition "The IRI of an ontology a gmeow:CatalogSourceModule imports through owl:imports in its own header. Together the values across a release are its import graph, which admission compares with the imports the vendored header declares."@x-gmeow-english ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/mapping-dsl> ;
+    gmeow:graphBoxRole gmeow:boxConfigBox, gmeow:boxRBox .
+
+gmeow:moduleNamedCount a logic:DatatypeProperty ;
+    rdfs:label "module named-construct count"@x-gmeow-english ;
+    skos:definition "The number of distinct named classes and properties a gmeow:CatalogSourceModule declares. Exactly one per module. It is the per-module baseline: the totals across a release may be unchanged by one removal and one duplication, the per-module counts and the uniqueness of every IRI are not."@x-gmeow-english ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/mapping-dsl> ;
+    gmeow:graphBoxRole gmeow:boxConfigBox, gmeow:boxRBox .
+
+# --------------------------------------------------------------------------- #
 # Projection profile inventory — the declared consumer down-projection surfaces.
 # --------------------------------------------------------------------------- #
 #

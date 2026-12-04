@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 
+@prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
@@ -143,6 +144,14 @@ gmeow:catalogFamily-owl-test-ontology a gmeow:CatalogFamily, gmeow:NativeKernelC
     gmeow:catalogNamespace "http://www.w3.org/2007/OWL/testOntology#"^^xsd:anyURI ;
     gmeow:catalogOwner <https://blackcatinformatics.ca/gmeow/slices/logic> ;
     gmeow:catalogTargetMinimum 2 .
+
+gmeow:catalogFamily-loze a gmeow:CatalogFamily, gmeow:NativeKernelCatalogGuard ;
+    rdfs:label "catalog family — LOZE"@x-gmeow-english ;
+    gmeow:catalogFamilyName "LOZE" ;
+    gmeow:catalogNamespace "https://loze-ontology.org/"^^xsd:anyURI ;
+    gmeow:catalogOwner <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    gmeow:catalogSource <https://github.com/Semantic-partners/loze/tree/8c4910104c778be55eed565c290eed85baf1f089> ;
+    gmeow:catalogTargetMinimum 1 .
 
 # ── logic: — the process-model catalogs of the prescription / enactment spine ─
 
@@ -419,6 +428,80 @@ gmeow:catalogFamily-wikidata a gmeow:CatalogFamily, gmeow:NativeKernelCatalogGua
         <https://blackcatinformatics.ca/gmeow/slices/math> ,
         <https://blackcatinformatics.ca/gmeow/slices/lang> ;
     gmeow:catalogTargetMinimum 146 .
+
+# ── pinned upstream sources ─────────────────────────────────────────────────
+#
+# A family that reads an upstream release as authority binds the release here.
+# Admission recomputes every digest from the vendored bytes under imports/ and
+# compares the module ontology headers, import graph and per-module construct
+# counts with the vendored files (crates/pipeline, catalog_families/pinned_source).
+
+<https://github.com/Semantic-partners/loze/tree/8c4910104c778be55eed565c290eed85baf1f089>
+    a gmeow:CatalogSource, gmeow:CreativeWork ;
+    rdfs:label "LOZE ontology release at the pinned revision"@x-gmeow-english ;
+    gmeow:sourceLocation "https://github.com/Semantic-partners/loze" ;
+    gmeow:versionFingerprint "swh:1:rev:8c4910104c778be55eed565c290eed85baf1f089" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    gmeow:attributionText "LOZE by Semantic Partners, licensed under CC BY 4.0, vendored unmodified at the pinned revision."@en ;
+    gmeow:attributionUrl "https://github.com/Semantic-partners/loze"^^xsd:anyURI ;
+    gmeow:sourceInventory "imports/loze/inventory.json" ;
+    gmeow:sourceModule
+        gmeow:catalogSourceModule-loze-foundation ,
+        gmeow:catalogSourceModule-loze-materials-and-composition ,
+        gmeow:catalogSourceModule-loze-temporal-relations ,
+        gmeow:catalogSourceModule-loze-artefacts-information-and-instructions ,
+        gmeow:catalogSourceModule-loze-suggested-social-extension ;
+    gmeow:sourceRule gmeow:catalogSourceRule-loze-concretization .
+
+gmeow:catalogSourceModule-loze-foundation a gmeow:CatalogSourceModule, gmeow:CreativeWork ;
+    rdfs:label "LOZE module — foundation"@x-gmeow-english ;
+    gmeow:moduleOntology <https://loze-ontology.org/> ;
+    gmeow:moduleNamedCount 63 ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    gmeow:sourceLocation "imports/loze/loze-foundation.ttl" ;
+    gmeow:contentDigest "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842"^^gmeow:sha256Digest .
+
+gmeow:catalogSourceModule-loze-materials-and-composition a gmeow:CatalogSourceModule, gmeow:CreativeWork ;
+    rdfs:label "LOZE module — materials-and-composition"@x-gmeow-english ;
+    gmeow:moduleOntology <https://loze-ontology.org/materials-and-composition> ;
+    gmeow:moduleImports <https://loze-ontology.org/> ;
+    gmeow:moduleNamedCount 8 ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    gmeow:sourceLocation "imports/loze/materials-and-composition.ttl" ;
+    gmeow:contentDigest "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4"^^gmeow:sha256Digest .
+
+gmeow:catalogSourceModule-loze-temporal-relations a gmeow:CatalogSourceModule, gmeow:CreativeWork ;
+    rdfs:label "LOZE module — temporal-relations"@x-gmeow-english ;
+    gmeow:moduleOntology <https://loze-ontology.org/temporal-relations> ;
+    gmeow:moduleImports <https://loze-ontology.org/> ;
+    gmeow:moduleNamedCount 15 ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    gmeow:sourceLocation "imports/loze/temporal-relations.ttl" ;
+    gmeow:contentDigest "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d"^^gmeow:sha256Digest .
+
+gmeow:catalogSourceModule-loze-artefacts-information-and-instructions a gmeow:CatalogSourceModule, gmeow:CreativeWork ;
+    rdfs:label "LOZE module — artefacts-information-and-instructions"@x-gmeow-english ;
+    gmeow:moduleOntology <https://loze-ontology.org/artefacts-information-and-instructions> ;
+    gmeow:moduleImports <https://loze-ontology.org/> ;
+    gmeow:moduleNamedCount 9 ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    gmeow:sourceLocation "imports/loze/artefacts-information-and-instructions.ttl" ;
+    gmeow:contentDigest "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af"^^gmeow:sha256Digest .
+
+gmeow:catalogSourceModule-loze-suggested-social-extension a gmeow:CatalogSourceModule, gmeow:CreativeWork ;
+    rdfs:label "LOZE module — suggested-social-extension"@x-gmeow-english ;
+    gmeow:moduleOntology <https://loze-ontology.org/suggested-social-extension> ;
+    gmeow:moduleImports <https://loze-ontology.org/> ;
+    gmeow:moduleNamedCount 14 ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    gmeow:sourceLocation "imports/loze/suggested-social-extension.ttl" ;
+    gmeow:contentDigest "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f"^^gmeow:sha256Digest .
+
+gmeow:catalogSourceRule-loze-concretization a gmeow:CreativeWork ;
+    rdfs:label "LOZE concretization rule"@x-gmeow-english ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    gmeow:sourceLocation "imports/loze/inference-rules/concretization-inheritance.rq" ;
+    gmeow:contentDigest "50856223101250abd583ab49c2a616f5bbfea386a3c77d0658149ac8a302de06"^^gmeow:sha256Digest .
 
 # ── residue-ratchet carve-out (gmeow:ResidueRatchetExemption) ─────────────────
 #
