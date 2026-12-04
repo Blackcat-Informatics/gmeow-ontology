@@ -16,6 +16,7 @@
 // Successful producer inputs are shared without flattening failed initialization.
 #![feature(once_cell_try)]
 
+mod dev_bfo_inventory;
 mod dev_build;
 mod dev_common;
 mod dev_conformance;
@@ -535,6 +536,18 @@ pub struct LozeInventoryArgs {
     vendor: bool,
 }
 
+/// Arguments for [`Commands::BfoInventory`].
+#[derive(Debug, clap::Args)]
+#[group(id = "BfoInventory")]
+pub struct BfoInventoryArgs {
+    /// Publish the derived inventory to `imports/bfo-2020/inventory.json`.
+    #[arg(long = "write", conflicts_with = "vendor")]
+    write: bool,
+    /// Fetch the pinned files at the pinned revision, verified against the pinned digests (network).
+    #[arg(long = "vendor")]
+    vendor: bool,
+}
+
 /// Arguments for [`Commands::Wikidata`].
 #[derive(Debug, clap::Args)]
 #[group(id = "Wikidata")]
@@ -947,6 +960,9 @@ pub enum Commands {
     /// Re-vendor minimal target-axiom snapshots (network).
     #[command(name = "refresh-target-axioms")]
     RefreshTargetAxioms(RefreshTargetAxiomsArgs),
+    /// Derive and check the BFO 2020 Common Logic inventory from the pinned upstream files.
+    #[command(name = "bfo-inventory")]
+    BfoInventory(BfoInventoryArgs),
     /// Derive and check the LOZE grounding-target inventory from the pinned RDF.
     #[command(name = "loze-inventory")]
     LozeInventory(LozeInventoryArgs),
@@ -1456,6 +1472,13 @@ pub fn run() -> i32 {
         Commands::FuzzSubstrateCheck => dev_gates::fuzz_substrate_check(),
         Commands::RefreshTargetAxioms(RefreshTargetAxiomsArgs { target }) => {
             dev_project::refresh_target_axioms(&target)
+        }
+        Commands::BfoInventory(BfoInventoryArgs { write, vendor }) => {
+            dev_bfo_inventory::run(match (write, vendor) {
+                (_, true) => dev_bfo_inventory::Mode::Vendor,
+                (true, _) => dev_bfo_inventory::Mode::Write,
+                _ => dev_bfo_inventory::Mode::Check,
+            })
         }
         Commands::LozeInventory(LozeInventoryArgs { write, vendor }) => {
             dev_loze_inventory::run(match (write, vendor) {

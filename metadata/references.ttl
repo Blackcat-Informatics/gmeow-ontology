@@ -14585,3 +14585,30 @@ repo:README.md a gmeow:CreativeWork ;
 <https://blackcatinformatics.ca/gmeow/repo/dsl/mappings/catalog-families.ttl> a gmeow:CreativeWork ;
     rdfs:label "dsl/mappings/catalog-families.ttl"@en ;
     gmeow:sourceLocation "dsl/mappings/catalog-families.ttl" .
+
+<https://github.com/BFO-ontology/BFO-2020/tree/bd1fb61c5fa4e358fc9690f0d214b1ac63fae594/21838-2> a gmeow:CreativeWork ;
+    rdfs:label "BFO 2020 Common Logic release at the pinned revision"@en ;
+    skos:definition "The thirteen core Common Logic modules of Basic Formal Ontology 2020, the separately published temporalized-relations definitions, a contributed extension, the OWL rendering and the supplied satisfying model, at one Git revision, published under CC BY 4.0 by the BFO authors."@en ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/citations> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    gmeow:sourceLocation "https://github.com/BFO-ontology/BFO-2020/tree/bd1fb61c5fa4e358fc9690f0d214b1ac63fae594/21838-2" .
+
+<https://blackcatinformatics.ca/gmeow/references/selector/bfo-2020-pinned-inventory> a gmeow:Selector ;
+    rdfs:label "BFO 2020 pinned inventory"@en ;
+    skos:definition "The derived inventory that binds each BFO 2020 input file to its digest, each core sentence to its module and upstream axiom identifier, and the supplied model to its own identity."@en ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/citations> ;
+    gmeow:selectorLocator "imports/bfo-2020/inventory.json: inputs and occurrences" ;
+    gmeow:sourceLocation "imports/bfo-2020/inventory.json" .
+
+<https://blackcatinformatics.ca/gmeow/references/citation/bfo-2020-pinned-inventory> a gmeow:CitationAct ;
+    rdfs:label "imports/bfo-2020/inventory.json: BFO 2020 pinned inventory"@en ;
+    skos:definition "The derived BFO 2020 inventory cites the pinned upstream release as the authority its module identities, sentence occurrences and model witness are checked against."@en ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/citations> ;
+    gmeow:citationIntent gmeow:intentBridgedByReference ;
+    gmeow:citingEntity <https://blackcatinformatics.ca/gmeow/repo/imports/bfo-2020/inventory.json> ;
+    gmeow:citedEntity <https://github.com/BFO-ontology/BFO-2020/tree/bd1fb61c5fa4e358fc9690f0d214b1ac63fae594/21838-2> ;
+    gmeow:viaSelector <https://blackcatinformatics.ca/gmeow/references/selector/bfo-2020-pinned-inventory> .
+
+<https://blackcatinformatics.ca/gmeow/repo/imports/bfo-2020/inventory.json> a gmeow:CreativeWork ;
+    rdfs:label "imports/bfo-2020/inventory.json"@en ;
+    gmeow:sourceLocation "imports/bfo-2020/inventory.json" .

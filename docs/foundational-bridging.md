@@ -351,6 +351,44 @@ pinned files and refuses any whose digest differs. Derivation reads bytes and
 never writes the pinned source. The upstream release is CC BY 4.0, credited to
 Semantic Partners in `NOTICE`.
 
+## The BFO 2020 Common Logic input
+
+The October 2026 revision of BFO 2020 (`bd1fb61c5fa4e358fc9690f0d214b1ac63fae594`) is
+vendored verbatim under `imports/bfo-2020/`, mirroring the upstream `21838-2` layout.
+`imports/bfo-2020/inventory.json` is derived from those bytes by `gmeow-dev bfo-inventory`
+with a native Common Logic reader; it is never hand-written. Each file has one role:
+
+- **core module**: the thirteen theory modules, the top-level `common-logic/*.cl` files other
+  than the temporalized-relations profile;
+- **temporalized relations**: the separately published definitions, which upstream
+  publishes twice with identical bytes, so both paths are pinned;
+- **contribution**: the Allen interval definitions, which are not part of the distribution;
+- **model**: `model/model.cl`, the supplied satisfying interpretation, never a theory axiom;
+- **OWL rendering**: `owl/bfo-core.ofn`, kept as a comparison;
+- **scope**: the `common-logic` README that names the modules.
+
+An occurrence is one sentence of a core module, keyed by its module and the upstream axiom
+identifier in its comment, with a digest of the sentence's canonical form. Fourteen
+identifiers appear in two modules because the body is shared; each is two occurrences. The
+inventory also records each module's identity, sentence count and occurrence-list digest, the
+signature of every relation (arity, declaring modules, applications), and the identity of
+the model, separate from the theory.
+
+The pinned revision reproduces 342 core occurrences, 258 containing a ternary application
+and 547 ternary `instance-of` applications, with 40 OWL core object properties as a
+comparison. The December 2025 revision (`b06e26a3422ba68b314122f8ee4f9bfb05d3347c`) is
+recorded as provenance with 343, 259, 550 and 40.
+
+`gmeow-dev bfo-inventory` fails on a file whose bytes differ from the pin, a module that
+names another identity (a model supplied in place of theory axioms), a theory form that
+is not a sentence, a sentence without exactly one identifier, a repeated occurrence, a
+module whose sentence count or occurrence-list digest differs (so removing one sentence and
+duplicating another cannot hide behind an unchanged count), a relation applied with two
+arities or without a declaration, any figure other than the baseline, and a published
+inventory that is not the derivation of the pinned source. `--write` publishes the
+inventory; `--vendor` re-fetches the pinned files and refuses any whose digest differs. The
+upstream release is CC BY 4.0, credited in `NOTICE`.
+
 ## The LOZE catalog family
 
 LOZE is a registered catalog family under the native kernel guard, owned by the
