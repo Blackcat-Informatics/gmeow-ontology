@@ -31,7 +31,10 @@ use super::{ClaimIngress, PreparedReasoningInput, SelectedProgram, reason_err};
 use crate::physical::{LogicalGraph, SelectedDomains};
 use crate::query_ir::Budget;
 use crate::result::{EvaluationStatus, InformationState, ReasoningResult};
-use accounting::{AtomPolarity, UnitTerm, account_axiom, account_formula, account_predication};
+use accounting::{
+    AtomPolarity, UnitTerm, account_axiom, account_formula, account_predication,
+    account_property_chain,
+};
 pub use governance::{
     NonEntailmentSourceBoundary, SelectedNonEntailment, SelectedNonEntailmentDisposition,
     SelectedNonEntailmentObligation,
@@ -457,6 +460,14 @@ fn classify(
                     route: "validated correspondence catalogue record; no object premise or law execution",
                 };
             }
+            if let Some(chain) = unit.property_chain() {
+                return match account_property_chain(chain) {
+                    None => Disposition::accounted(
+                        "property chain statement or list cell; closed by dl:property-chain",
+                    ),
+                    Some(reason) => Disposition::blocked("PROPERTY_CHAIN_NOT_ACCOUNTED", reason),
+                };
+            }
             if unit.requires_class_law() {
                 return Disposition::blocked(
                     "CLASS_DEFINITION_NOT_ACCOUNTED",
@@ -644,7 +655,7 @@ fn classify(
             axiom_sources,
         ),
         SourceObligationOrigin::Axiom(index) => {
-            classify_axiom(theory, index, ingress, axiom_sources)
+            classify_axiom(inventory, index, ingress, axiom_sources)
         }
         SourceObligationOrigin::Import(index) => {
             let edge = &theory.source().source_graph().edges()[index];
@@ -754,7 +765,9 @@ fn classify_formula(
             "MALFORMED_SELECTED_FORMULA",
             format!("compiler rejected formula at diagnostic {diagnostic}"),
         ),
-        FormulaDisposition::Axiom(index) => classify_axiom(theory, index, ingress, axiom_sources),
+        FormulaDisposition::Axiom(index) => {
+            classify_axiom(inventory, index, ingress, axiom_sources)
+        }
         FormulaDisposition::Formula(index) => {
             let Some(formula) = theory.program().formulas.get(index) else {
                 return Disposition::malformed(
@@ -948,12 +961,31 @@ fn unread_atomic_formula() -> Disposition {
     )
 }
 
+/// Whether every source of a lowered axiom is the collection of a property chain the
+/// accounting admits, so the axiom is part of the chain law `dl:property-chain` closes.
+fn only_accounted_chain_collections(
+    inventory: &SourceInventory<'_>,
+    sources: &[AxiomSource],
+) -> bool {
+    !sources.is_empty()
+        && sources.iter().all(|source| match source {
+            AxiomSource::Collection { source, .. } => inventory
+                .property_chain(source.constructor)
+                .is_some_and(|chain| account_property_chain(chain).is_none()),
+            _ => false,
+        })
+}
+
 fn classify_axiom(
-    theory: &gmeow_logic_compile::frontend::CompiledTheory,
+    inventory: &SourceInventory<'_>,
     index: usize,
     ingress: Option<&ClaimIngress>,
     sources: &[AxiomSource],
 ) -> Disposition {
+    let theory = inventory.theory();
+    if only_accounted_chain_collections(inventory, sources) {
+        return Disposition::accounted("property chain lowering; closed by dl:property-chain");
+    }
     let Some(axiom) = theory.program().axioms.get(index) else {
         return Disposition::malformed(
             "MISSING_AXIOM_IR",

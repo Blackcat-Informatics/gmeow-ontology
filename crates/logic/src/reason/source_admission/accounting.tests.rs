@@ -306,3 +306,69 @@ fn class_non_identity_does_not_claim_disjointness() {
         Verdict::Consistent
     );
 }
+
+fn schematic_theory(facts: &str) -> String {
+    format!(
+        "logic:isDeterminationOf a logic:transitiveProperty .
+         logic:isConcretizationOf logic:propertyChainAxiom ( logic:isConcretizationOf logic:isDeterminationOf ) ;
+             logic:range ex:Realized .
+         ex:Realized logic:disjointWith ex:Unrealized .
+         {facts}"
+    )
+}
+
+/// PROTECTS: a concretization of a determination, through any number of determinations, also
+/// concretizes the ancestor, so an ancestor typed as disjoint from every concretized individual
+/// is a clash. Without a determination link, or against its direction, nothing is entailed and
+/// the theory is consistent: the property chain is accounted, so a clash-free closure is
+/// decided rather than left undecided.
+#[test]
+fn concretization_is_inherited_through_determination_and_only_through_it() {
+    let chain =
+        "ex:unit logic:isConcretizationOf ex:revB . ex:revB logic:isDeterminationOf ex:model .
+                 ex:model a ex:Unrealized .";
+    assert_eq!(verdict(&schematic_theory(chain)), Verdict::Inconsistent);
+
+    let deep = "ex:unit logic:isConcretizationOf ex:variant .
+                ex:variant logic:isDeterminationOf ex:revB . ex:revB logic:isDeterminationOf ex:model .
+                ex:model a ex:Unrealized .";
+    assert_eq!(verdict(&schematic_theory(deep)), Verdict::Inconsistent);
+
+    let unrelated_revision =
+        "ex:unit logic:isConcretizationOf ex:revB . ex:model a ex:Unrealized .";
+    assert_eq!(
+        verdict(&schematic_theory(unrelated_revision)),
+        Verdict::Consistent
+    );
+
+    let downward =
+        "ex:unit logic:isConcretizationOf ex:model . ex:revB logic:isDeterminationOf ex:model .
+                    ex:revB a ex:Unrealized .";
+    assert_eq!(
+        verdict(&schematic_theory(downward)),
+        Verdict::Consistent,
+        "concretizing the determined individual does not concretize its determinations"
+    );
+}
+
+/// PROTECTS: the property-chain account is bounded. A chain through a relation that carries an
+/// engine law of its own, or a chain of one property, has no account, so a clash-free closure
+/// stays undecided instead of consistent.
+#[test]
+fn a_property_chain_outside_the_accounted_relations_is_not_decided() {
+    for chain in [
+        "ex:q logic:propertyChainAxiom ( ex:p logic:sameAs ) .",
+        "ex:q logic:propertyChainAxiom ( ex:p ) .",
+    ] {
+        assert_eq!(
+            verdict(&format!("{chain} ex:a ex:p ex:b .")),
+            Verdict::NotDecided,
+            "{chain}"
+        );
+    }
+    assert_eq!(
+        verdict("ex:q logic:propertyChainAxiom ( ex:p ex:r ) . ex:a ex:p ex:b ."),
+        Verdict::Consistent,
+        "a chain of plain relations is accounted"
+    );
+}

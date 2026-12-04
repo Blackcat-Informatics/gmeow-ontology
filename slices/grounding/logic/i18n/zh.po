@@ -13,6 +13,234 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgctxt "https://blackcatinformatics.ca/logic/SchematicIndividual|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Schematic Individual"
+msgstr "图式个体"
+
+msgctxt "https://blackcatinformatics.ca/logic/SchematicIndividual|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A repeatable individual whose identity is independent of any description of it and of any copy of it: a product model, a procedure, a standing specification. It is an individual, not a class, so it can be named, versioned, determined further and concretized; classification of a particular under a class stays a separate act (logic:instanceOf)."
+msgstr "一种可重复的个体，其同一性独立于对它的任何描述和任何副本：产品型号、规程、长期有效的规格说明。它是个体而非类，因此可以被命名、版本化、进一步确定和具体化；把某个特定对象归入某个类仍是另一个独立的行为（logic:instanceOf）。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SchematicIndividual|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:modelA is a logic:SchematicThing; ex:modelARevB logic:isDeterminationOf ex:modelA; ex:unit17 logic:isConcretizationOf ex:modelARevB ."
+msgstr "示例：ex:modelA is a logic:SchematicThing; ex:modelARevB logic:isDeterminationOf ex:modelA; ex:unit17 logic:isConcretizationOf ex:modelARevB ."
+
+msgctxt "https://blackcatinformatics.ca/logic/SchematicIndividual|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Covers schematic things (SchematicThing) and schematic eventualities (SchematicEventuality). Exhaustiveness and single-location commitments belong to the selected LOZE theory, not to this class."
+msgstr "涵盖图式事物（SchematicThing）和图式事态（SchematicEventuality）。穷尽性与单一位置承诺属于所选的 LOZE 理论，而不属于此类。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SchematicIndividual|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a model, specification or procedure that several particulars realize and that can be refined by further specification while keeping its identity."
+msgstr "用于由多个特定对象实现、且可在保持同一性的前提下被进一步细化的型号、规格说明或规程。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SchematicIndividual|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a class whose members are the point (use logic:Class), for a document that merely describes the individual, and for a particular copy (use logic:ConcreteParticular)."
+msgstr "不要用于以成员为重点的类（请用 logic:Class）、仅描述该个体的文档，或某个特定副本（请用 logic:ConcreteParticular）。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SchematicIndividual|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the repeatable individual with the thing or eventuality subclass, link more specific versions with logic:isDeterminationOf and attach each copy or run with logic:isConcretizationOf."
+msgstr "用事物或事态子类标注可重复个体，用 logic:isDeterminationOf 连接更具体的版本，并用 logic:isConcretizationOf 关联每个副本或每次运行。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SchematicThing|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Schematic Thing"
+msgstr "图式事物"
+
+msgctxt "https://blackcatinformatics.ca/logic/SchematicThing|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A logic:SchematicIndividual whose concretizations are enduring things: a product model, a component design, a standing physical specification."
+msgstr "一种 logic:SchematicIndividual，其具体化是持存的事物：产品型号、部件设计、长期有效的物理规格说明。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SchematicThing|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:modelA a logic:SchematicThing ."
+msgstr "示例：ex:modelA a logic:SchematicThing ."
+
+msgctxt "https://blackcatinformatics.ca/logic/SchematicThing|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the repeatable specification of a physical or enduring kind of thing."
+msgstr "用于物理或持存类事物的可重复规格说明。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SchematicThing|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a procedure or any specification whose realizations unfold in time (use logic:SchematicEventuality)."
+msgstr "不要用于规程或其实现在时间中展开的任何规格说明（请用 logic:SchematicEventuality）。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SchematicThing|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the model with it and attach each built unit with logic:isConcretizationOf."
+msgstr "用它标注型号，并用 logic:isConcretizationOf 关联每个制造出的单元。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SchematicEventuality|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Schematic Eventuality"
+msgstr "图式事态"
+
+msgctxt "https://blackcatinformatics.ca/logic/SchematicEventuality|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A logic:SchematicIndividual whose concretizations are occurrences: a procedure, a protocol, a plan version whose runs are the particulars that realize it."
+msgstr "一种 logic:SchematicIndividual，其具体化是发生的事件：规程、协议，或其运行即为其实现对象的计划版本。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SchematicEventuality|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:procedureV2 a logic:SchematicEventuality ; ex:run9 logic:isConcretizationOf ex:procedureV2 ."
+msgstr "示例：ex:procedureV2 a logic:SchematicEventuality ; ex:run9 logic:isConcretizationOf ex:procedureV2 ."
+
+msgctxt "https://blackcatinformatics.ca/logic/SchematicEventuality|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the repeatable specification of something that happens."
+msgstr "用于对发生之事的可重复规格说明。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SchematicEventuality|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for an enduring physical specification (use logic:SchematicThing)."
+msgstr "不要用于持存的物理规格说明（请用 logic:SchematicThing）。"
+
+msgctxt "https://blackcatinformatics.ca/logic/SchematicEventuality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the procedure with it and attach each run with logic:isConcretizationOf; keep domain links such as logic:instantiatesPlan at their own domain."
+msgstr "用它标注规程，并用 logic:isConcretizationOf 关联每次运行；诸如 logic:instantiatesPlan 之类的领域专属链接保留在各自的领域中。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ConcreteParticular|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Concrete Particular"
+msgstr "具体特定对象"
+
+msgctxt "https://blackcatinformatics.ca/logic/ConcreteParticular|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A particular that realizes a logic:SchematicIndividual: an identified unit built to a model or a run executed under a procedure. It is not itself repeatable and is disjoint from every logic:SchematicIndividual."
+msgstr "实现某个 logic:SchematicIndividual 的特定对象：按型号制造的已识别单元，或按规程执行的一次运行。它本身不可重复，并与所有 logic:SchematicIndividual 不相交。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ConcreteParticular|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:unit17 a logic:ConcreteParticular ; logic:isConcretizationOf ex:modelARevB ."
+msgstr "示例：ex:unit17 a logic:ConcreteParticular ; logic:isConcretizationOf ex:modelARevB ."
+
+msgctxt "https://blackcatinformatics.ca/logic/ConcreteParticular|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for an identified copy or occurrence whose specification you want to query."
+msgstr "用于需要查询其规格说明的已识别副本或事件。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ConcreteParticular|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a class of particulars or for a repeatable specification."
+msgstr "不要用于特定对象的类或可重复的规格说明。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ConcreteParticular|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the identified unit or run with it and relate it to its specification with logic:isConcretizationOf."
+msgstr "用它标注已识别的单元或运行，并用 logic:isConcretizationOf 将其与其规格说明相关联。"
+
+msgctxt "https://blackcatinformatics.ca/logic/isDeterminationOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "is determination of"
+msgstr "是……的确定"
+
+msgctxt "https://blackcatinformatics.ca/logic/isDeterminationOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a more specific schematic individual to the less specific one it determines further: it keeps every essential commitment of the determined individual and may add more. Transitive: a determination of a determination is a determination."
+msgstr "把更具体的图式个体关联到它进一步确定的较不具体的图式个体：它保留被确定个体的全部本质承诺，并可增加更多承诺。可传递：确定的确定仍是确定。"
+
+msgctxt "https://blackcatinformatics.ca/logic/isDeterminationOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:modelARevB logic:isDeterminationOf ex:modelA ."
+msgstr "示例：ex:modelARevB logic:isDeterminationOf ex:modelA ."
+
+msgctxt "https://blackcatinformatics.ca/logic/isDeterminationOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to say one specification refines another while keeping what the earlier one committed to."
+msgstr "用于表示一个规格说明细化另一个规格说明，同时保留前者所作的承诺。"
+
+msgctxt "https://blackcatinformatics.ca/logic/isDeterminationOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a revision that drops an essential commitment of the earlier individual, and for a class subsumption; neither is determination."
+msgstr "不要用于丢弃先前个体某项本质承诺的修订，也不要用于类的包含关系；二者都不是确定。"
+
+msgctxt "https://blackcatinformatics.ca/logic/isDeterminationOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert it from the more specific individual to the less specific one; the transitive closure and the inverse are derived."
+msgstr "从较具体的个体断言到较不具体的个体；传递闭包和逆关系由推导得出。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasDetermination|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has determination"
+msgstr "有确定"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasDetermination|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The inverse of logic:isDeterminationOf: relates a schematic individual to a more specific individual that determines it further."
+msgstr "logic:isDeterminationOf 的逆关系：把一个图式个体关联到进一步确定它的更具体个体。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasDetermination|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:modelA logic:hasDetermination ex:modelARevB ."
+msgstr "示例：ex:modelA logic:hasDetermination ex:modelARevB ."
+
+msgctxt "https://blackcatinformatics.ca/logic/hasDetermination|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to enumerate the specifications that refine a given one."
+msgstr "用于枚举细化某个给定规格说明的各个规格说明。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasDetermination|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it alongside its inverse; assert one direction and read the other."
+msgstr "不要与其逆关系同时断言；断言一个方向，读取另一个方向。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasDetermination|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read it as the inverse view of logic:isDeterminationOf when walking from a general specification to its refinements."
+msgstr "在从一般规格说明走向其细化时，把它当作 logic:isDeterminationOf 的逆视图来读取。"
+
+msgctxt "https://blackcatinformatics.ca/logic/isConcretizationOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "is concretization of"
+msgstr "是……的具体化"
+
+msgctxt "https://blackcatinformatics.ca/logic/isConcretizationOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a particular to a schematic individual it realizes. A concretization of a determination also concretizes the determined ancestor (isConcretizationOf composed with isDeterminationOf entails isConcretizationOf), so the specifications a particular realizes are read off one query. It entails neither a class hierarchy, a passing assessment nor an advertised value as an observation."
+msgstr "把一个特定对象关联到它所实现的图式个体。某个确定的具体化也会具体化被确定的祖先（isConcretizationOf 与 isDeterminationOf 的复合蕴涵 isConcretizationOf），因此一个特定对象所实现的规格说明可通过一次查询读出。它既不蕴涵类层级，也不蕴涵评估通过，更不蕴涵将宣称的值当作观测。"
+
+msgctxt "https://blackcatinformatics.ca/logic/isConcretizationOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:unit17 logic:isConcretizationOf ex:modelARevB ."
+msgstr "示例：ex:unit17 logic:isConcretizationOf ex:modelARevB ."
+
+msgctxt "https://blackcatinformatics.ca/logic/isConcretizationOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to relate an identified unit or run to the model or procedure it realizes."
+msgstr "用于把已识别的单元或运行与其所实现的型号或规程关联起来。"
+
+msgctxt "https://blackcatinformatics.ca/logic/isConcretizationOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it to claim that the particular conforms to the specification, that its measured values equal the advertised ones, or that a class is a subclass of another."
+msgstr "不要用于断言该特定对象符合规格说明、其测量值等于宣称值，或某个类是另一个类的子类。"
+
+msgctxt "https://blackcatinformatics.ca/logic/isConcretizationOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert it from the most specific specification the particular was built or run to; ancestors are derived by the property chain."
+msgstr "从该特定对象所依据制造或运行的最具体规格说明出发断言；祖先由属性链推导。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasConcretization|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has concretization"
+msgstr "有具体化"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasConcretization|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The inverse of logic:isConcretizationOf: relates a schematic individual to a particular that realizes it, directly or through a determination."
+msgstr "logic:isConcretizationOf 的逆关系：把图式个体关联到直接或经由确定而实现它的特定对象。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasConcretization|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:modelA logic:hasConcretization ex:unit17 ."
+msgstr "示例：ex:modelA logic:hasConcretization ex:unit17 ."
+
+msgctxt "https://blackcatinformatics.ca/logic/hasConcretization|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to enumerate the particulars that realize a specification."
+msgstr "用于枚举实现某个规格说明的各特定对象。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasConcretization|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it alongside its inverse; assert one direction and read the other."
+msgstr "不要与其逆关系同时断言；断言一个方向，读取另一个方向。"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasConcretization|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Query it to list the distinct units that share a model."
+msgstr "查询它以列出共享同一型号的不同单元。"
+
+msgctxt "https://blackcatinformatics.ca/logic/essentialCommitment|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "essential commitment"
+msgstr "本质承诺"
+
+msgctxt "https://blackcatinformatics.ca/logic/essentialCommitment|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a schematic individual to a feature it is essentially committed to. A determination must retain every essential commitment of the individual it determines (logic:DeterminationRetainsEssentialCommitmentConstraint) and may add others."
+msgstr "把图式个体关联到它在本质上所承诺的某项特征。确定必须保留其所确定个体的全部本质承诺（logic:DeterminationRetainsEssentialCommitmentConstraint），并可增加其他承诺。"
+
+msgctxt "https://blackcatinformatics.ca/logic/essentialCommitment|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:modelA logic:essentialCommitment ex:ratedLoad ."
+msgstr "示例：ex:modelA logic:essentialCommitment ex:ratedLoad ."
+
+msgctxt "https://blackcatinformatics.ca/logic/essentialCommitment|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record what a specification may never lose when it is determined further."
+msgstr "用于记录规格说明在被进一步确定时绝不可丢失的内容。"
+
+msgctxt "https://blackcatinformatics.ca/logic/essentialCommitment|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for incidental features that a revision may drop."
+msgstr "不要用于修订可以舍弃的偶然特征。"
+
+msgctxt "https://blackcatinformatics.ca/logic/essentialCommitment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the feature as a resource and assert it on the individual that is committed to it."
+msgstr "把该特征命名为资源，并在作出承诺的个体上断言它。"
+
+msgctxt "https://blackcatinformatics.ca/logic/DeterminationRetainsEssentialCommitmentConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "a determination retains the essential commitments it determines"
+msgstr "确定保留其所确定的本质承诺"
+
+msgctxt "https://blackcatinformatics.ca/logic/DeterminationRetainsEssentialCommitmentConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The logic:Constraint rejecting a schematic individual that is a logic:isDeterminationOf another but lacks one of that individual's logic:essentialCommitment values. A revision that drops an essential feature is therefore not a determination."
+msgstr "拒绝这样一种图式个体的 logic:Constraint：它是另一个个体的 logic:isDeterminationOf，却缺少该个体的某个 logic:essentialCommitment 值。因此丢弃本质特征的修订不是确定。"
+
 msgctxt "https://blackcatinformatics.ca/logic/termIsFiniteNumeric|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "term is finite numeric"
 msgstr "项是有限数值"

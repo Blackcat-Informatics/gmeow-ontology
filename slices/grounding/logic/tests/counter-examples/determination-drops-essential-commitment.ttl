@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# A revision that drops an essential commitment of the individual it claims to determine.
+# MUST trip logic:DeterminationRetainsEssentialCommitmentConstraint.
+
+@prefix logic: <https://blackcatinformatics.ca/logic/> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ex:    <https://blackcatinformatics.ca/gmeow/examples/logic/tests/> .
+
+ex:ratedFlowCommitment a logic:Class ;
+    rdfs:label "rated flow"@en .
+
+ex:pumpBase a logic:SchematicThing ;
+    rdfs:label "a pump model"@en ;
+    logic:essentialCommitment ex:ratedFlowCommitment .
+
+ex:pumpRevisionWithoutRatedFlow a logic:SchematicThing ;
+    rdfs:label "a revision that no longer commits to the rated flow"@en ;
+    logic:isDeterminationOf ex:pumpBase .
