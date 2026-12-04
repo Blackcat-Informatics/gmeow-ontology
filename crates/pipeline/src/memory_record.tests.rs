@@ -111,3 +111,18 @@ fn record_carries_allocator_totals_only_where_the_allocator_reports_them() {
     assert_eq!((before.allocator, after.allocator), (None, None));
     drop(held);
 }
+
+/// Every stage boundary returns freed pages through the allocator's purge, so the purge
+/// must succeed on the allocator that serves the process and leave the record's
+/// allocator totals readable; a rejected purge would abort the producer at its first
+/// stage completion.
+#[test]
+fn reclaim_purges_the_serving_allocator_and_reports_a_record() {
+    let held = vec![1_u8; 16 << 20];
+    drop(held);
+    let made = crate::scheduler::reclaim_allocator_slack("probe", None);
+    assert!(
+        made.reclaim.is_some(),
+        "a reclaim record carries its timing"
+    );
+}

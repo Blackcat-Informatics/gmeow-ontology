@@ -269,16 +269,27 @@ pub(crate) fn allocator_totals() -> Option<crate::memory_record::AllocatorMemory
 /// allocator is not the version this workspace builds.
 #[cfg(all(target_os = "linux", target_env = "gnu"))]
 pub(crate) fn purge_free_pages() {
-    /// `MALLCTL_ARENAS_ALL`: the control addresses every arena.
-    const PURGE_ALL_ARENAS: &[u8] = b"arena.4096.purge\0";
+    /// `arena.<MALLCTL_ARENAS_ALL>.purge`: purge every arena.
+    const PURGE_ALL_ARENAS: &std::ffi::CStr = c"arena.4096.purge";
     if !producer_allocator_installed() {
         return;
     }
-    // SAFETY: `arena.<MALLCTL_ARENAS_ALL>.purge` is a jemalloc control that takes no
-    // value and writes none; the unit value passes a zero-sized argument, and the name is
-    // NUL-terminated. Purging is MT-safe and exposes no live allocation.
-    unsafe { tikv_jemalloc_ctl::raw::write(PURGE_ALL_ARENAS, ()) }
-        .expect("INVARIANT: the installed jemalloc accepts a purge of all arenas");
+    // SAFETY: the name is NUL-terminated. The control is a void control, so jemalloc
+    // requires null input and output pointers and zero lengths, which are passed. Purging
+    // is MT-safe and exposes no live allocation.
+    let status = unsafe {
+        tikv_jemalloc_sys::mallctl(
+            PURGE_ALL_ARENAS.as_ptr(),
+            std::ptr::null_mut(),
+            std::ptr::null_mut(),
+            std::ptr::null_mut(),
+            0,
+        )
+    };
+    assert_eq!(
+        status, 0,
+        "INVARIANT: the installed jemalloc accepts a purge of all arenas"
+    );
 }
 
 #[cfg(not(all(target_os = "linux", target_env = "gnu")))]
