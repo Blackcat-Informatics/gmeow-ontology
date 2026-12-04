@@ -217,13 +217,12 @@ fn capture_jemalloc() -> io::Result<Vec<u8>> {
 fn producer_allocator_installed() -> bool {
     static INSTALLED: OnceLock<bool> = OnceLock::new();
     *INSTALLED.get_or_init(|| {
-        let Ok(before) = tikv_jemalloc_ctl::thread::allocated::read() else {
+        let Ok(counter) = tikv_jemalloc_ctl::thread::allocatedp::read() else {
             return false;
         };
+        let before = counter.get();
         let probe = std::hint::black_box(Box::new([0_u8; 4096]));
-        let Ok(after) = tikv_jemalloc_ctl::thread::allocated::read() else {
-            return false;
-        };
+        let after = counter.get();
         drop(probe);
         after > before
     })

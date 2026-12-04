@@ -86,7 +86,7 @@ fn phase_records_reach_the_enclosing_collection_and_only_it() {
 #[test]
 fn record_carries_allocator_totals_only_where_the_allocator_reports_them() {
     let before = record("probe", MemoryEvent::Dispatch, None, None, None);
-    let held = vec![1_u8; 8 << 20];
+    let held = vec![1_u8; 64 << 20];
     let after = record("probe", MemoryEvent::Complete, None, None, None);
     assert!(
         after.reclaim.is_none(),
@@ -103,7 +103,7 @@ fn record_carries_allocator_totals_only_where_the_allocator_reports_them() {
                 .expect("the producer allocator reports its totals"),
         );
         assert!(
-            after.live_bytes - before.live_bytes >= 8 << 20,
+            after.live_bytes - before.live_bytes >= 32 << 20,
             "live bytes follow an allocation that is still held: {before:?} -> {after:?}"
         );
     }
