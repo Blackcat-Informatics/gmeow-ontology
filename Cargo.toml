@@ -266,6 +266,8 @@ libc = "0.2"
 # `stats` compiles the counters the memory records and observations read.
 tikv-jemallocator = { version = "0.7", features = ["stats"] }
 tikv-jemalloc-ctl = { version = "0.7", features = ["stats", "use_std"] }
+# The raw `mallctl` entry point, for controls that take neither input nor output.
+tikv-jemalloc-sys = "0.7"
 # Pure-Rust template engine for the static site: no build scripts, deterministic
 # rendering.
 minijinja = "2"
