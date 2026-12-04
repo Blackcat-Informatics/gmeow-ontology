@@ -389,6 +389,30 @@ inventory that is not the derivation of the pinned source. `--write` publishes t
 inventory; `--vendor` re-fetches the pinned files and refuses any whose digest differs. The
 upstream release is CC BY 4.0, credited in `NOTICE`.
 
+### Compiling external Common Logic
+
+`read_external_clif` in the `clif` module of `gmeow-logic-compile` reads unmodified external
+Common Logic into the canonical formula IR. It is the only reader for a document without a GMEOW
+payload, and `clif_authority` decides which reader a text belongs to: a document with the
+`;; @@gmeow-rdf-meta@@` line is a GMEOW export read from that payload alone, and any other
+document is external source read from its sentences alone. The native reader refuses a document
+with sentences but no payload, and names the external reader in the refusal.
+
+The external reader keeps the `cl:ttl` module wrappers and their nesting, the `cl:outdiscourse`
+declarations, the bracketed source identifier of each `cl:comment`, and each sentence's line
+and column. A bare symbol bound by an enclosing quantifier is a variable, the innermost binder
+of a name wins, and every other symbol is a constant. Every symbol maps to one IRI under a
+caller-supplied namespace, so a symbol has one identity across modules. `(= a b)` is the
+relation `owl:sameAs`; `if` is ordered, `iff` is an equivalence, and applications keep their
+argument order. A relation or function symbol has one arity per document.
+
+Unrecognized structure, an unclosed or unbalanced parenthesis, an arity conflict, an unbound
+`?variable`, a relation applied outside its module's `cl:outdiscourse`, and a document with no
+sentence are errors that name the document, module, sentence identifier, line and column. No
+partial theory is returned. `ExternalClifTheory::to_module_dataset` carries each module as a
+`logic:Module` with its sentences as `logic:hasFormula` trees, the form the native reasoner
+selects by module.
+
 ## The LOZE catalog family
 
 LOZE is a registered catalog family under the native kernel guard, owned by the
