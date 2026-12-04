@@ -168,13 +168,6 @@ impl Sources {
             rule: load(&pin.rule_path)?,
         })
     }
-
-    /// Build sources from in-memory bytes, parallel to [`Pin::modules`].
-    #[cfg(test)]
-    #[must_use]
-    pub(crate) fn from_bytes(modules: Vec<Vec<u8>>, rule: Vec<u8>) -> Self {
-        Self { modules, rule }
-    }
 }
 
 fn sha256_hex(bytes: &[u8]) -> String {

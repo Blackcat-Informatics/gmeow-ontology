@@ -38,7 +38,10 @@ fn edited(sources: &Sources, module: usize, from: &str, to: &str) -> Sources {
         "fixture edit target `{from}` is present"
     );
     modules[module] = text.replacen(from, to, 1).into_bytes();
-    Sources::from_bytes(modules, sources.rule.clone())
+    Sources {
+        modules,
+        rule: sources.rule.clone(),
+    }
 }
 
 /// The pinned release derives the baseline: 63, 8, 15, 9 and 14 named constructs, 109 in
@@ -181,7 +184,10 @@ fn unowned_unclassified_and_unresolved_statements_are_findings() {
         "CONSTRUCT {{ ?x <{ns}A> ?y . }} WHERE {{ ?x <{ns}Missing> ?y }}",
         ns = NAMESPACE
     );
-    let sources = Sources::from_bytes(vec![module.into_bytes()], rule.into_bytes());
+    let sources = Sources {
+        modules: vec![module.into_bytes()],
+        rule: rule.into_bytes(),
+    };
     let inventory = derive(&rebased(&pin, &sources), &sources).expect("the fixture parses");
     assert_eq!(
         kinds(&inventory),
