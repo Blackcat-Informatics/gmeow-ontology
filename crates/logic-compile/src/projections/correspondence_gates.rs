@@ -511,6 +511,88 @@ fn composition_gate(
 
 /// Validate an authored declaration against the complete selected program. This
 /// checks explicit endpoint references, not theory equivalence or a rewrite theorem.
+/// Why an authored composition's members do not commute, if they do not: missing endpoints,
+/// middle endpoints that differ, a result that does not start at the first member's source and
+/// end at the second member's target, or members of differing standpoints.
+fn commutation_refusal(
+    first: &Correspondence,
+    second: &Correspondence,
+    result: &Correspondence,
+) -> Option<&'static str> {
+    let (
+        Some(source),
+        Some(middle),
+        Some(next_source),
+        Some(target),
+        Some(result_source),
+        Some(result_target),
+    ) = (
+        &first.source_endpoint,
+        &first.target_endpoint,
+        &second.source_endpoint,
+        &second.target_endpoint,
+        &result.source_endpoint,
+        &result.target_endpoint,
+    )
+    else {
+        return Some(
+            "authored composition requires explicit source and target endpoints on both members and its result",
+        );
+    };
+    if middle != next_source || source != result_source || target != result_target {
+        Some("authored composition endpoint references do not commute in acquisition order")
+    } else if first.according_to != second.according_to || first.according_to != result.according_to
+    {
+        Some(
+            "authored composition standpoint references differ; an unspecified standpoint is not universal and no context transport is declared",
+        )
+    } else if result.morphism_class < first.morphism_class.max(second.morphism_class) {
+        Some("authored composition result rung is stronger than the lattice join of its members")
+    } else {
+        None
+    }
+}
+
+/// Refusals of the authored compositions of `program` that need no executed lens-law verdicts:
+/// an unresolved or ambiguous member, endpoints that do not commute, differing standpoints, or a
+/// result rung stronger than its members'. Returns `(declaration, reason)` pairs in program
+/// order. The full five-gate report additionally needs every correspondence discharged.
+#[must_use]
+pub fn composition_refusals(program: &CorrespondenceProgram) -> Vec<(String, String)> {
+    let mut by_iri: BTreeMap<&str, Option<&Correspondence>> = BTreeMap::new();
+    for correspondence in &program.correspondences {
+        by_iri
+            .entry(correspondence.iri.as_str())
+            .and_modify(|entry| *entry = None)
+            .or_insert(Some(correspondence));
+    }
+    let mut identities = std::collections::BTreeSet::new();
+    let mut out = Vec::new();
+    for declaration in &program.compositions {
+        let reason = if !identities.insert(declaration.iri.as_str()) {
+            Some(
+                "duplicate authored composition identity; every declaration must have one definition",
+            )
+        } else {
+            let member = |iri: &str| by_iri.get(iri).copied().flatten();
+            match (
+                member(&declaration.first),
+                member(&declaration.second),
+                member(&declaration.composite),
+            ) {
+                (Some(first), Some(second), Some(result)) => {
+                    commutation_refusal(first, second, result)
+                }
+                _ => Some("a member is absent from the program or has an ambiguous identity"),
+            }
+        };
+        if let Some(reason) = reason {
+            out.push((declaration.iri.clone(), reason.to_owned()));
+        }
+    }
+    out
+}
+
 fn authored_composition_gate(
     by_iri: &BTreeMap<&str, Option<&Correspondence>>,
     verdicts: &CorrespondenceVerdicts,
@@ -543,36 +625,8 @@ fn authored_composition_gate(
             .copied()
             .flatten(),
     ) {
-        if let (
-            Some(source),
-            Some(middle),
-            Some(next_source),
-            Some(target),
-            Some(result_source),
-            Some(result_target),
-        ) = (
-            &first.source_endpoint,
-            &first.target_endpoint,
-            &second.source_endpoint,
-            &second.target_endpoint,
-            &result.source_endpoint,
-            &result.target_endpoint,
-        ) {
-            if middle != next_source || source != result_source || target != result_target {
-                refuse(
-                    "authored composition endpoint references do not commute in acquisition order",
-                );
-            } else if first.according_to != second.according_to
-                || first.according_to != result.according_to
-            {
-                refuse(
-                    "authored composition standpoint references differ; an unspecified standpoint is not universal and no context transport is declared",
-                );
-            }
-        } else {
-            refuse(
-                "authored composition requires explicit source and target endpoints on both members and its result",
-            );
+        if let Some(reason) = commutation_refusal(first, second, result) {
+            refuse(reason);
         }
     }
     report

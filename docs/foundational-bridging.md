@@ -429,16 +429,25 @@ identity, and the trace composes each such pair of legs into a LOZE-to-external 
   `Unsupported`. Every other sibling is listed as excluded with its reason, so each sibling is
   either composed or excluded.
 
-The composed rows are an inventory, not authored correspondences. The correspondence-laws
-graph of `gmeow.gts` admits only sources owned by the `logic:`, `math:`, `lang:` and shared
-`gmeow:` namespaces, and `logic:CorrespondenceComposition` composes a chain (the middle
-endpoints match), whereas the LOZE leg and its siblings share their source and form a span.
-The trace is therefore not shipped in that graph.
+Each composed row ships in the correspondence-laws graph of `gmeow.gts` as an authored
+`logic:CorrespondenceComposition` in `loze-bridges.ttl`. Its first leg is the converse of the
+LOZE row (`loze:Eventuality skos:narrowMatch logic:Event`), its second leg is the existing
+grounding row from the intermediate identity to the external target, and its result is the
+composite (`loze:Eventuality skos:relatedMatch <target>`). The composite carries the guard in
+its stated loss. The converse and the composites are alignment cells, not
+`logic:GroundingCorrespondence` rows: `logic:` stays the single source of every grounding, so
+the grounding-source ownership check never sees a `loze:` source.
+
+A composition names its members by the alias (named reifier) of an alignment cell. The mappings
+stage resolves each alias to the cell's correspondence identity, refuses a reference that names no
+cell, and refuses a composition whose middle endpoints differ, whose result does not start at the
+first leg's source and end at the second leg's target, whose members differ in standpoint, or
+whose result rung is stronger than its parts.
 
 `gmeow-dev loze-trace` fails on an exact row without two exact legs, a row without a guard or
 on an undeclared intermediate, a LOZE leg whose target is not a named construct of the
-inventory, a sibling leg that is neither composed nor excluded, and a published trace that is
-not the derivation of the catalogs.
+inventory, a sibling leg that is neither composed nor excluded, a composed row with no authored
+composite, and a published trace that is not the derivation of the catalogs.
 
 ## Explicit non-foundation dispositions
 

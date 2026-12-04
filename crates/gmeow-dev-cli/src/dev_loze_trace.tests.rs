@@ -118,14 +118,19 @@ fn the_check_rejects_unwarranted_exactness_and_unaccounted_siblings() {
     let mut survey = Survey::default();
     survey.declared.insert(M.to_owned(), "slice".to_owned());
     let named = BTreeSet::from([LOZE.to_owned()]);
-    let kinds: BTreeSet<_> = findings(&traced, &legs, &named, &survey)
+    let shipped = BTreeSet::new();
+    let kinds: BTreeSet<_> = findings(&traced, &legs, &named, &survey, &shipped)
         .into_iter()
         .map(|f| f.kind)
         .collect();
     assert!(kinds.contains(&FindingKind::UnwarrantedExact));
+    assert!(
+        kinds.contains(&FindingKind::Unshipped),
+        "a composed row without an authored composite is not in the graph"
+    );
 
     traced.composed.clear();
-    let kinds: BTreeSet<_> = findings(&traced, &legs, &named, &survey)
+    let kinds: BTreeSet<_> = findings(&traced, &legs, &named, &survey, &shipped)
         .into_iter()
         .map(|f| f.kind)
         .collect();

@@ -745,6 +745,17 @@ fn discharge_correspondence_laws(
         .with_native_sources(aligned.correspondences.native_sources.clone())?
         .with_projection_bindings(aligned.correspondences.projection_bindings.clone())?
         .with_projection_profiles(aligned.correspondences.projection_profiles.clone())?;
+    // Every authored composition must commute: matching middle endpoints, the outer endpoints
+    // on the result, one standpoint, and a result no stronger than its parts.
+    if let Some((declaration, reason)) =
+        gmeow_logic_compile::projections::correspondence_gates::composition_refusals(&program)
+            .into_iter()
+            .next()
+    {
+        return Err(stage_err(format!(
+            "authored composition <{declaration}> is refused: {reason}"
+        )));
+    }
     Ok(program)
 }
 

@@ -290,7 +290,13 @@ pub(crate) enum FindingKind {
     UnknownLozeTarget,
     /// A sibling leg is neither composed nor excluded.
     Unaccounted,
+    /// A composed row has no authored composite correspondence in the mapping sources, so the
+    /// correspondence-laws graph does not carry it.
+    Unshipped,
 }
+
+/// An authored LOZE-sourced composite: `(LOZE target, external target, relation)`.
+pub(crate) type Composite = (String, String, String);
 
 /// One failed trace check.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -305,9 +311,27 @@ pub(crate) fn findings(
     legs: &[Leg],
     named: &BTreeSet<String>,
     survey: &Survey,
+    shipped: &BTreeSet<Composite>,
 ) -> Vec<Finding> {
     let mut out = Vec::new();
     for row in &trace.composed {
+        let key = (
+            row.loze_target.clone(),
+            row.external_target.clone(),
+            format!("{:?}", row.relation),
+        );
+        let authored = shipped
+            .iter()
+            .any(|(l, e, r)| *l == key.0 && *e == key.1 && r.eq_ignore_ascii_case(&key.2));
+        if !authored {
+            out.push(Finding {
+                kind: FindingKind::Unshipped,
+                detail: format!(
+                    "<{}> to <{}> ({}) has no authored composite in the mapping sources",
+                    row.loze_target, row.external_target, key.2
+                ),
+            });
+        }
         if row.exact && !(row.loze_leg.exact() && row.external_leg.exact()) {
             out.push(Finding {
                 kind: FindingKind::UnwarrantedExact,
@@ -369,8 +393,9 @@ fn local(iri: &str) -> String {
     iri.rsplit(['#', '/']).next().unwrap_or(iri).to_owned()
 }
 
-/// Read every grounding row of the `logic:` mapping catalogs under `root`.
-pub(crate) fn read_legs(root: &Path) -> Result<Vec<Leg>, Diag> {
+/// Read every grounding row of the `logic:` mapping catalogs under `root`, and the authored
+/// composites: the alignment cells that are not groundings and start at a LOZE target.
+pub(crate) fn read_legs(root: &Path) -> Result<(Vec<Leg>, BTreeSet<Composite>), Diag> {
     let dir = root.join(MAPPINGS_DIR);
     let mut files: Vec<_> = std::fs::read_dir(&dir)
         .map_err(|e| error::source(format!("{}: {e}", dir.display())))?
@@ -379,6 +404,7 @@ pub(crate) fn read_legs(root: &Path) -> Result<Vec<Leg>, Diag> {
         .map_err(|e| error::source(format!("{}: {e}", dir.display())))?;
     files.sort();
     let mut legs = Vec::new();
+    let mut composites = BTreeSet::new();
     for path in files
         .iter()
         .filter(|p| p.extension().is_some_and(|e| e == "ttl"))
@@ -389,6 +415,9 @@ pub(crate) fn read_legs(root: &Path) -> Result<Vec<Leg>, Diag> {
             .map_err(|e| error::source(format!("{}: {e}", path.display())))?;
         for cell in sssom::equivalence_cells(&DslView::new(&dataset)).map_err(error::rdf)? {
             if !cell.grounding {
+                if cell.subject.starts_with(LOZE_NAMESPACE) {
+                    composites.insert((cell.subject, cell.obj, local(&cell.predicate)));
+                }
                 continue;
             }
             legs.push(Leg {
@@ -407,7 +436,7 @@ pub(crate) fn read_legs(root: &Path) -> Result<Vec<Leg>, Diag> {
             });
         }
     }
-    Ok(legs)
+    Ok((legs, composites))
 }
 
 fn family_name(families: &[CatalogFamily], target: &str) -> Option<String> {
@@ -461,7 +490,7 @@ fn named_constructs(root: &Path) -> Result<BTreeSet<String>, Diag> {
 }
 
 fn execute(root: &Path, mode: Mode) -> Result<String, Diag> {
-    let legs = read_legs(root)?;
+    let (legs, shipped) = read_legs(root)?;
     let registry = load_catalog_registry(root)?;
     let trace = trace(&legs, |target| family_name(&registry.families, target));
     let problems = findings(
@@ -469,6 +498,7 @@ fn execute(root: &Path, mode: Mode) -> Result<String, Diag> {
         &legs,
         &named_constructs(root)?,
         &Survey::read(root)?,
+        &shipped,
     );
     if !problems.is_empty() {
         let lines: Vec<String> = problems
