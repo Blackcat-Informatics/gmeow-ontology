@@ -1103,6 +1103,34 @@ A consumer reads four distinct non-positive outcomes for one named query under o
 Only the last licenses "not entailed under this contract and fragment"; silence and an unfinished search
 establish nothing, and explicit negation is evidence for the negation, not the absence of evidence.
 
+## Schematic individuals, determination and concretization
+
+A `logic:SchematicIndividual` is a repeatable individual whose identity does not depend on any description
+or copy of it: a model, a procedure, a standing specification. `logic:SchematicThing` covers enduring
+things and `logic:SchematicEventuality` covers occurrences. A `logic:ConcreteParticular` is an identified
+unit or run, and it is disjoint from every schematic individual.
+
+- `logic:isDeterminationOf` (inverse `logic:hasDetermination`) is transitive and relates a more specific
+  schematic individual to the less specific one it determines further. A determination retains every
+  `logic:essentialCommitment` of the individual it determines and may add more;
+  `logic:DeterminationRetainsEssentialCommitmentConstraint` rejects a revision that drops one, so a
+  revision is never entailed to be a determination.
+- `logic:isConcretizationOf` (inverse `logic:hasConcretization`) relates a concrete particular to a
+  schematic individual. Its `logic:propertyChainAxiom` with `logic:isDeterminationOf` makes a
+  concretization of a determination also concretize the determined ancestor, and the native reasoner
+  executes that chain to its closure. Concretization of the determined individual does not concretize its
+  determinations.
+- Concretization alone entails no class hierarchy, no passing assessment and no advertised value as an
+  observation. Exhaustiveness and single-location commitments stay in the selected LOZE theory.
+- Domain links stay at their domains: `logic:instantiatesPlan`, `logic:instantiatesSchema` and
+  `logic:enactsPrescriptionVersion` are not replaced. `logic:RefinementEpisode` (plan decomposition) and
+  `gmeow:Refinement` (a reading of evidence) are unrelated to determination.
+
+The worked example is `examples/schematic-individuals.ttl`: a model, a revision and a variant, two
+identified units, and a procedure with a run. The competency queries list the specifications each unit
+realizes and the distinct units sharing the model through the path
+`logic:isConcretizationOf/logic:isDeterminationOf*`.
+
 ---
 
 *Works cited here — AGM revision, Lewis/Stalnaker counterfactuals, Church/Turing, HiLog, F-logic,

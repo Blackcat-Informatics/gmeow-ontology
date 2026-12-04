@@ -117,3 +117,90 @@ gmeow:composition-loze-Eventuality-dul-Event a logic:CorrespondenceComposition ;
     logic:compositionFirst gmeow:bridge-loze-Eventuality-logic-Event ;
     logic:compositionSecond gmeow:bridge-logic-Event-dul-Event ;
     logic:compositionResult gmeow:bridge-loze-Eventuality-dul-Event .
+
+# Concretization and determination. logic: is the grounding source; the LOZE terms are the targets.
+# Each row is a validation-only, commitment-shifting close match, never an identity.
+
+logic:SchematicIndividual skos:closeMatch loze:SchematicParticular ~ gmeow:bridge-logic-SchematicIndividual-loze-SchematicParticular {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-loze.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.8 ;
+    gmeow:comment "A schematic particular is the LOZE counterpart of a schematic individual; the row states correspondence of the repeatable-identity notion only." ;
+    logic:sourceEndpoint logic:SchematicIndividual ;
+    logic:targetEndpoint loze:SchematicParticular ;
+    logic:morphismClass logic:BridgeView ;
+    logic:morphismKind logic:CommitmentShiftingBridge ;
+    gmeow:lossyDrop "LOZE's SchematicParticular is one half of a disjoint union with ConcreteParticular inside the Particular hierarchy, and the pinned theory fixes its exhaustiveness. logic:SchematicIndividual carries the repeatable-identity commitment alone and does not assert that union." ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:ConcreteParticular skos:closeMatch loze:ConcreteParticular ~ gmeow:bridge-logic-ConcreteParticular-loze-ConcreteParticular {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-loze.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.8 ;
+    gmeow:comment "A concrete particular is the LOZE counterpart of a particular that realizes a schematic individual." ;
+    logic:sourceEndpoint logic:ConcreteParticular ;
+    logic:targetEndpoint loze:ConcreteParticular ;
+    logic:morphismClass logic:BridgeView ;
+    logic:morphismKind logic:CommitmentShiftingBridge ;
+    gmeow:lossyDrop "LOZE's ConcreteParticular sits in the exhaustive Particular union. logic:ConcreteParticular is disjoint from logic:SchematicIndividual but is not asserted to exhaust any union." ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:isConcretizationOf skos:closeMatch loze:isConcretizationOf ~ gmeow:bridge-logic-isConcretizationOf-loze-isConcretizationOf {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-loze.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.8 ;
+    gmeow:comment "Concretization relates a particular to the schematic individual it realizes in both vocabularies." ;
+    logic:sourceEndpoint logic:isConcretizationOf ;
+    logic:targetEndpoint loze:isConcretizationOf ;
+    logic:morphismClass logic:BridgeView ;
+    logic:morphismKind logic:CommitmentShiftingBridge ;
+    gmeow:lossyDrop "LOZE states the inheritance rule as an external query rule; logic: executes it as a property chain axiom. LOZE exhaustiveness and single-location commitments are not carried." ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:hasConcretization skos:closeMatch loze:hasConcretization ~ gmeow:bridge-logic-hasConcretization-loze-hasConcretization {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-loze.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.8 ;
+    gmeow:comment "Inverse concretization in both vocabularies." ;
+    logic:sourceEndpoint logic:hasConcretization ;
+    logic:targetEndpoint loze:hasConcretization ;
+    logic:morphismClass logic:BridgeView ;
+    logic:morphismKind logic:CommitmentShiftingBridge ;
+    gmeow:lossyDrop "The inverse partner of the concretization row; the same LOZE commitments are not carried." ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:isDeterminationOf skos:closeMatch loze:isDeterminationOf ~ gmeow:bridge-logic-isDeterminationOf-loze-isDeterminationOf {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-loze.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.8 ;
+    gmeow:comment "Transitive determination between schematic individuals in both vocabularies." ;
+    logic:sourceEndpoint logic:isDeterminationOf ;
+    logic:targetEndpoint loze:isDeterminationOf ;
+    logic:morphismClass logic:BridgeView ;
+    logic:morphismKind logic:CommitmentShiftingBridge ;
+    gmeow:lossyDrop "LOZE leaves essential-commitment retention to its theory; logic: states it as logic:DeterminationRetainsEssentialCommitmentConstraint." ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:hasDetermination skos:closeMatch loze:hasDetermination ~ gmeow:bridge-logic-hasDetermination-loze-hasDetermination {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-loze.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.8 ;
+    gmeow:comment "Inverse determination in both vocabularies." ;
+    logic:sourceEndpoint logic:hasDetermination ;
+    logic:targetEndpoint loze:hasDetermination ;
+    logic:morphismClass logic:BridgeView ;
+    logic:morphismKind logic:CommitmentShiftingBridge ;
+    gmeow:lossyDrop "The inverse partner of the determination row; the same commitment is stated by the constraint on the forward row." ;
+    logic:preservationKind logic:ValidationOnly
+|} .

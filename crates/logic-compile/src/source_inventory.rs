@@ -54,6 +54,77 @@ pub(crate) fn source_statements(
         )
 }
 
+/// A property chain read from the default graph: the property the chain implies and the
+/// ordered properties it composes.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PropertyChain {
+    /// The property implied by composing `members`.
+    pub property: String,
+    /// The composed properties, in chain order; always at least two.
+    pub members: Vec<String>,
+}
+
+/// Read one `propertyChainAxiom` constructor and the exact cell statements of its list.
+/// `None` unless the constructor is a default-graph statement whose subject and every
+/// member are IRIs and whose list is finite, nil-terminated, unbranched and has at least
+/// two members, so a branched or partial list is never accounted as a chain.
+fn read_property_chain(
+    dataset: &RdfDataset,
+    constructor: SourceStatementBinding,
+) -> Option<(PropertyChain, Vec<SourceStatementBinding>)> {
+    const OWL_CHAIN: &str = "http://www.w3.org/2002/07/owl#propertyChainAxiom";
+    const LOGIC_CHAIN: &str = "https://blackcatinformatics.ca/logic/propertyChainAxiom";
+    let quad = constructor.canonical;
+    if constructor.carrier != SourceCarrier::Statement || quad.g.is_some() {
+        return None;
+    }
+    let (TermRef::Iri(property), TermRef::Iri(predicate)) =
+        (dataset.resolve(quad.s), dataset.resolve(quad.p))
+    else {
+        return None;
+    };
+    if !matches!(predicate, OWL_CHAIN | LOGIC_CHAIN) {
+        return None;
+    }
+    let first = dataset.term_id_by_iri(crate::lists::RDF_FIRST)?;
+    let rest = dataset.term_id_by_iri(crate::lists::RDF_REST)?;
+    let nil = dataset.term_id_by_iri(crate::lists::RDF_NIL)?;
+    let sole = |cell: TermId, predicate: TermId| {
+        let mut quads =
+            crate::graphutil::default_graph_pattern(dataset, Some(cell), Some(predicate), None);
+        let only = quads.next()?;
+        quads.next().is_none().then_some(only)
+    };
+    let (mut members, mut cells, mut seen) = (Vec::new(), Vec::new(), BTreeSet::new());
+    let mut cell = quad.o;
+    while cell != nil {
+        if !seen.insert(cell) {
+            return None;
+        }
+        let (head, tail) = (sole(cell, first)?, sole(cell, rest)?);
+        let TermRef::Iri(member) = dataset.resolve(head.o) else {
+            return None;
+        };
+        members.push(member.to_owned());
+        for statement in [head, tail] {
+            cells.push(SourceStatementBinding {
+                canonical: statement,
+                carrier: SourceCarrier::Statement,
+            });
+        }
+        cell = tail.o;
+    }
+    (members.len() >= 2).then(|| {
+        (
+            PropertyChain {
+                property: property.to_owned(),
+                members,
+            },
+            cells,
+        )
+    })
+}
+
 /// Invocation-local ownership of one immutable compiler source. A portable digest
 /// describes content; this opaque token identifies the actual prepared input.
 #[derive(Debug, Clone)]
@@ -179,6 +250,8 @@ pub struct SourceInventory<'source> {
     correspondence_records: BTreeMap<SourceStatementBinding, BTreeSet<usize>>,
     forbidden_pattern_records: BTreeMap<SourceStatementBinding, usize>,
     collection_constructors: BTreeMap<SourceStatementBinding, BTreeSet<CollectionRole>>,
+    property_chains: BTreeMap<SourceStatementBinding, PropertyChain>,
+    property_chain_cells: BTreeMap<SourceStatementBinding, SourceStatementBinding>,
     untranslated_formula_contexts: BTreeSet<SourceNode>,
 }
 
@@ -205,6 +278,8 @@ impl<'source> SourceInventory<'source> {
             correspondence_records: BTreeMap::new(),
             forbidden_pattern_records: BTreeMap::new(),
             collection_constructors: BTreeMap::new(),
+            property_chains: BTreeMap::new(),
+            property_chain_cells: BTreeMap::new(),
             untranslated_formula_contexts: contexts::untranslated_formulas(theory.source()),
         };
         let dataset = theory.source().dataset();
@@ -238,6 +313,14 @@ impl<'source> SourceInventory<'source> {
                     .entry(source.constructor)
                     .or_default()
                     .insert(source.role);
+                if let Some((chain, cells)) = read_property_chain(dataset, source.constructor) {
+                    for cell in cells {
+                        inventory
+                            .property_chain_cells
+                            .insert(cell, source.constructor);
+                    }
+                    inventory.property_chains.insert(source.constructor, chain);
+                }
             }
         }
         for (quad, carrier) in source_statements(dataset) {
@@ -419,6 +502,11 @@ impl<'source> SourceInventory<'source> {
             .get(&binding)
             .into_iter()
             .flat_map(|roles| roles.iter().copied())
+    }
+    /// The well-formed property chain authored by this constructor statement, if it is one.
+    #[must_use]
+    pub fn property_chain(&self, constructor: SourceStatementBinding) -> Option<&PropertyChain> {
+        self.property_chains.get(&constructor)
     }
     #[must_use]
     pub fn source_digest(&self) -> &str {
@@ -786,6 +874,21 @@ impl SourceObligation<'_> {
             _ => None,
         };
         roles.into_iter().flat_map(|roles| roles.iter().copied())
+    }
+
+    /// The well-formed property chain this row is part of: either the constructor statement
+    /// itself or one of the `rdf:first` / `rdf:rest` cell statements of its list.
+    #[must_use]
+    pub fn property_chain(&self) -> Option<&PropertyChain> {
+        let SourceObligationOrigin::Statement(binding) = self.origin else {
+            return None;
+        };
+        let constructor = if self.inventory.property_chains.contains_key(&binding) {
+            binding
+        } else {
+            *self.inventory.property_chain_cells.get(&binding)?
+        };
+        self.inventory.property_chains.get(&constructor)
     }
 
     /// Whether this row authors class-constructor syntax, including annotation rows.

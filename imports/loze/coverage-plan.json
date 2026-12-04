@@ -271,32 +271,52 @@
         "isConcretizationOf"
       ],
       "native_owner": {
-        "kind": "none"
+        "kind": "term",
+        "iri": "https://blackcatinformatics.ca/logic/isConcretizationOf"
       },
-      "intended_law": "Concretization is inverse-paired and drives the upstream inheritance rule.",
-      "scoped_boundary": "No native concretization relation exists; refinement and realization are native work of the refinement lane.",
+      "intended_law": "Concretization is inverse-paired, and a concretization of a determination also concretizes the determined ancestor through a property chain axiom executed natively.",
+      "scoped_boundary": "Concretization entails neither a class hierarchy, a passing assessment nor an advertised value as an observation; LOZE exhaustiveness and single-location commitments stay in the selected LOZE theory.",
       "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/logic",
       "intended_consumers": [
         "https://blackcatinformatics.ca/gmeow/slices/inhabitation",
         "https://blackcatinformatics.ca/gmeow/slices/work-orchestration"
       ],
-      "query": null,
-      "status": "proposed"
+      "query": "schematic-realized-specifications",
+      "status": "verified"
     },
     {
-      "id": "determination-and-stage",
-      "name": "LOZE determination and stage",
+      "id": "determination",
+      "name": "LOZE determination",
       "targets": [
         "hasDetermination",
-        "isDeterminationOf",
+        "isDeterminationOf"
+      ],
+      "native_owner": {
+        "kind": "term",
+        "iri": "https://blackcatinformatics.ca/logic/isDeterminationOf"
+      },
+      "intended_law": "Determination is transitive with a transitive inverse partner, and a determination retains the essential commitments of the individual it determines.",
+      "scoped_boundary": "A revision that drops an essential commitment is not a determination; determination does not assert a class hierarchy.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/logic",
+      "intended_consumers": [
+        "https://blackcatinformatics.ca/gmeow/slices/events",
+        "https://blackcatinformatics.ca/gmeow/slices/provenance"
+      ],
+      "query": "schematic-units-sharing-a-model",
+      "status": "verified"
+    },
+    {
+      "id": "stage",
+      "name": "LOZE stage",
+      "targets": [
         "hasStage",
         "isStageOf"
       ],
       "native_owner": {
         "kind": "none"
       },
-      "intended_law": "Determination and stage are transitive relations with transitive inverse partners.",
-      "scoped_boundary": "No native transitive determination or stage relation exists.",
+      "intended_law": "Stage is a transitive relation with a transitive inverse partner.",
+      "scoped_boundary": "No native transitive stage relation exists.",
       "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/logic",
       "intended_consumers": [
         "https://blackcatinformatics.ca/gmeow/slices/events",
