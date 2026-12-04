@@ -25,6 +25,7 @@ mod dev_feedback;
 mod dev_gates;
 mod dev_i18n;
 mod dev_logic;
+mod dev_loze_coverage;
 mod dev_loze_inventory;
 mod dev_medium_sweep;
 mod dev_native_receipt_vectors;
@@ -503,6 +504,15 @@ pub struct RefreshTargetAxiomsArgs {
     target: String,
 }
 
+/// Arguments for [`Commands::LozeCoverage`].
+#[derive(Debug, clap::Args)]
+#[group(id = "LozeCoverage")]
+pub struct LozeCoverageArgs {
+    /// Publish the derived coverage inventory to `imports/loze/coverage.json`.
+    #[arg(long = "write")]
+    write: bool,
+}
+
 /// Arguments for [`Commands::LozeInventory`].
 #[derive(Debug, clap::Args)]
 #[group(id = "LozeInventory")]
@@ -930,6 +940,9 @@ pub enum Commands {
     /// Derive and check the LOZE grounding-target inventory from the pinned RDF.
     #[command(name = "loze-inventory")]
     LozeInventory(LozeInventoryArgs),
+    /// Derive and check the LOZE coverage inventory from the target inventory and slice manifests.
+    #[command(name = "loze-coverage")]
+    LozeCoverage(LozeCoverageArgs),
     /// Build alignment axioms + VoID linksets from SSSOM.
     Mappings,
     /// Validate the Wikidata QIDs/PIDs used in the mappings.
@@ -1438,6 +1451,11 @@ pub fn run() -> i32 {
                 _ => dev_loze_inventory::Mode::Check,
             })
         }
+        Commands::LozeCoverage(LozeCoverageArgs { write }) => dev_loze_coverage::run(if write {
+            dev_loze_coverage::Mode::Write
+        } else {
+            dev_loze_coverage::Mode::Check
+        }),
         Commands::Mappings => dev_build::mappings(),
         Commands::Wikidata(WikidataArgs {
             existence,
