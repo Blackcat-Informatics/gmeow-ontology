@@ -80,7 +80,7 @@ logic:Endurant skos:closeMatch dul:Object {|
     logic:preservationKind logic:ValidationOnly
 |} .
 
-logic:Event skos:closeMatch dul:Event {|
+logic:Event skos:closeMatch dul:Event ~ gmeow:bridge-logic-Event-dul-Event {|
     a logic:GroundingCorrespondence ;
     gmeow:sssomFile "gmeow-logic-dul.sssom.tsv" ;
     gmeow:justification semapv:ManualMappingCuration ;

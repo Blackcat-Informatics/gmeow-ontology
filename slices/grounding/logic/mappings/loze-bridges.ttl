@@ -6,6 +6,9 @@
 @prefix loze:  <https://loze-ontology.org/> .
 @prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
 @prefix semapv: <https://w3id.org/semapv/vocab/> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix bfo: <http://purl.obolibrary.org/obo/> .
+@prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
 
 # Commitment-shifting bridge views onto the pinned LOZE release. The release, its module
 # digests and its named constructs are bound by the LOZE catalog family in
@@ -24,7 +27,7 @@ gmeow:mapsetLogicLoze a gmeow:MappingSet ;
 # logic:Event is one occurrence that unfolds in time, so it falls under Eventuality and
 # the bridge runs narrow to broad. The distinct LOZE commitment that an eventuality is
 # individuated by the entities it modifies has no counterpart in logic:Event.
-logic:Event skos:broadMatch loze:Eventuality {|
+logic:Event skos:broadMatch loze:Eventuality ~ gmeow:bridge-logic-Event-loze-Eventuality {|
     a logic:GroundingCorrespondence ;
     gmeow:sssomFile "gmeow-logic-loze.sssom.tsv" ;
     gmeow:justification semapv:ManualMappingCuration ;
@@ -37,3 +40,80 @@ logic:Event skos:broadMatch loze:Eventuality {|
     gmeow:lossyDrop "LOZE individuates an eventuality by the entities it modifies, and logic:Event does not; logic:Event's unitary temporal-part and closed-event change-asymmetry commitments are not emitted in the LOZE view." ;
     logic:preservationKind logic:ValidationOnly
 |} .
+
+# Composition of the LOZE bridge through logic:Event into the other event bridges. The first
+# leg is the converse of the LOZE row (loze:Eventuality is broader than logic:Event, so the
+# converse narrows). Each composite is a relatedMatch: the LOZE row is validation-only and
+# commitment-shifting, so it supports no equivalence or subsumption between the two targets, and
+# the shared intermediate holds only while logic:Event is inhabited. The converse and the
+# composites are not groundings: logic: remains the single source of every grounding.
+
+loze:Eventuality skos:narrowMatch logic:Event ~ gmeow:bridge-loze-Eventuality-logic-Event {|
+    gmeow:sssomFile "gmeow-logic-loze.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.8 ;
+    logic:morphismClass logic:BridgeView ;
+    logic:morphismKind logic:CommitmentShiftingBridge ;
+    logic:preservationKind logic:ValidationOnly ;
+    gmeow:lossyDrop "The converse of the LOZE row inherits its loss: LOZE individuates an eventuality by the entities it modifies, and logic:Event does not."
+|} .
+
+loze:Eventuality skos:relatedMatch bfo:BFO_0000003 ~ gmeow:bridge-loze-Eventuality-bfo-occurrent {|
+    gmeow:sssomFile "gmeow-logic-loze.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.6 ;
+    logic:morphismClass logic:BridgeView ;
+    logic:morphismKind logic:CommitmentShiftingBridge ;
+    logic:preservationKind logic:ValidationOnly ;
+    gmeow:lossyDrop "Composed through logic:Event: both BFO occurrent and loze:Eventuality are reached from that one identity, so they overlap only while logic:Event is inhabited; no subsumption or equivalence between them is entailed, and each leg's own loss applies."
+|} .
+
+gmeow:composition-loze-Eventuality-bfo-occurrent a logic:CorrespondenceComposition ;
+    logic:compositionFirst gmeow:bridge-loze-Eventuality-logic-Event ;
+    logic:compositionSecond gmeow:bridge-logic-Event-bfo-occurrent ;
+    logic:compositionResult gmeow:bridge-loze-Eventuality-bfo-occurrent .
+
+loze:Eventuality skos:relatedMatch gufo:Event ~ gmeow:bridge-loze-Eventuality-gufo-Event {|
+    gmeow:sssomFile "gmeow-logic-loze.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.6 ;
+    logic:morphismClass logic:BridgeView ;
+    logic:morphismKind logic:CommitmentShiftingBridge ;
+    logic:preservationKind logic:ValidationOnly ;
+    gmeow:lossyDrop "Composed through logic:Event: both gUFO Event and loze:Eventuality are reached from that one identity, so they overlap only while logic:Event is inhabited; no subsumption or equivalence between them is entailed, and each leg's own loss applies."
+|} .
+
+gmeow:composition-loze-Eventuality-gufo-Event a logic:CorrespondenceComposition ;
+    logic:compositionFirst gmeow:bridge-loze-Eventuality-logic-Event ;
+    logic:compositionSecond gmeow:bridge-logic-Event-gufo-Event ;
+    logic:compositionResult gmeow:bridge-loze-Eventuality-gufo-Event .
+
+loze:Eventuality skos:relatedMatch gufo:EventType ~ gmeow:bridge-loze-Eventuality-gufo-EventType {|
+    gmeow:sssomFile "gmeow-logic-loze.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.6 ;
+    logic:morphismClass logic:BridgeView ;
+    logic:morphismKind logic:CommitmentShiftingBridge ;
+    logic:preservationKind logic:ValidationOnly ;
+    gmeow:lossyDrop "Composed through logic:Event: both gUFO EventType and loze:Eventuality are reached from that one identity, so they overlap only while logic:Event is inhabited; no subsumption or equivalence between them is entailed, and each leg's own loss applies."
+|} .
+
+gmeow:composition-loze-Eventuality-gufo-EventType a logic:CorrespondenceComposition ;
+    logic:compositionFirst gmeow:bridge-loze-Eventuality-logic-Event ;
+    logic:compositionSecond gmeow:bridge-logic-Event-gufo-EventType ;
+    logic:compositionResult gmeow:bridge-loze-Eventuality-gufo-EventType .
+
+loze:Eventuality skos:relatedMatch dul:Event ~ gmeow:bridge-loze-Eventuality-dul-Event {|
+    gmeow:sssomFile "gmeow-logic-loze.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.6 ;
+    logic:morphismClass logic:BridgeView ;
+    logic:morphismKind logic:CommitmentShiftingBridge ;
+    logic:preservationKind logic:ValidationOnly ;
+    gmeow:lossyDrop "Composed through logic:Event: both DUL Event and loze:Eventuality are reached from that one identity, so they overlap only while logic:Event is inhabited; no subsumption or equivalence between them is entailed, and each leg's own loss applies."
+|} .
+
+gmeow:composition-loze-Eventuality-dul-Event a logic:CorrespondenceComposition ;
+    logic:compositionFirst gmeow:bridge-loze-Eventuality-logic-Event ;
+    logic:compositionSecond gmeow:bridge-logic-Event-dul-Event ;
+    logic:compositionResult gmeow:bridge-loze-Eventuality-dul-Event .

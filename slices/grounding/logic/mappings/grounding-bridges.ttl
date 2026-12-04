@@ -116,7 +116,7 @@ logic:Endurant skos:closeMatch gufo:Endurant {|
     logic:preservationKind logic:ValidationOnly
 |} .
 
-logic:Event skos:closeMatch gufo:Event {|
+logic:Event skos:closeMatch gufo:Event ~ gmeow:bridge-logic-Event-gufo-Event {|
     a logic:GroundingCorrespondence ;
     gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
     gmeow:justification semapv:ManualMappingCuration ;
@@ -406,7 +406,7 @@ logic:ConcreteIndividualType skos:closeMatch gufo:ConcreteIndividualType {|
     logic:preservationKind logic:ValidationOnly
 |} .
 
-logic:Event skos:relatedMatch gufo:EventType {|
+logic:Event skos:relatedMatch gufo:EventType ~ gmeow:bridge-logic-Event-gufo-EventType {|
     a logic:GroundingCorrespondence ;
     gmeow:sssomFile "gmeow-logic-gufo.sssom.tsv" ;
     gmeow:justification semapv:ManualMappingCuration ;
@@ -1365,7 +1365,7 @@ logic:Endurant skos:closeMatch bfo:BFO_0000002 {|
     logic:preservationKind logic:ValidationOnly
 |} .
 
-logic:Event skos:broadMatch bfo:BFO_0000003 {|
+logic:Event skos:broadMatch bfo:BFO_0000003 ~ gmeow:bridge-logic-Event-bfo-occurrent {|
     a logic:GroundingCorrespondence ;
     gmeow:sssomFile "gmeow-logic-bfo.sssom.tsv" ;
     gmeow:justification semapv:ManualMappingCuration ;

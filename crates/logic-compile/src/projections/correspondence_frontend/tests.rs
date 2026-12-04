@@ -830,3 +830,72 @@ fn mapping_confidence_retains_exact_coordinate_and_rejects_ambiguous_input() {
         );
     }
 }
+
+fn composition_source(result_target: &str, second_alias: &str) -> String {
+    format!(
+        r#"@prefix gm: <{GMEOW}> . @prefix logic: <{LOGIC}> . @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+gm:Eventuality skos:narrowMatch gm:Event ~ gm:converse {{| gm:sssomFile "set.sssom.tsv" ; logic:morphismClass logic:BridgeView ; logic:morphismKind logic:CommitmentShiftingBridge ; logic:preservationKind logic:ValidationOnly |}} .
+gm:Event skos:closeMatch gm:Occurrent ~ gm:second {{| gm:sssomFile "set.sssom.tsv" ; logic:morphismClass logic:BridgeView ; logic:morphismKind logic:CommitmentShiftingBridge ; logic:preservationKind logic:ValidationOnly |}} .
+gm:Eventuality skos:relatedMatch {result_target} ~ gm:result {{| gm:sssomFile "set.sssom.tsv" ; logic:morphismClass logic:BridgeView ; logic:morphismKind logic:CommitmentShiftingBridge ; logic:preservationKind logic:ValidationOnly |}} .
+gm:comp a logic:CorrespondenceComposition ; logic:compositionFirst gm:converse ; logic:compositionSecond {second_alias} ; logic:compositionResult gm:result ."#
+    )
+}
+
+/// An authored composition names its members by the alias of an alignment cell and enters the
+/// correspondence program resolved to those cells' identities, so the shipped graph carries it;
+/// a member that names no cell of the program is refused rather than dropped.
+#[test]
+fn authored_composition_resolves_native_aliases_into_the_program() {
+    let dataset = purrdf::parse_dataset(
+        composition_source("gm:Occurrent", "gm:second").as_bytes(),
+        "text/turtle",
+        None,
+    )
+    .unwrap();
+    let program = transpile_correspondences(&DslView::new(&dataset)).unwrap();
+    assert_eq!(program.compositions.len(), 1);
+    let composition = &program.compositions[0];
+    let iris: std::collections::BTreeSet<&str> = program
+        .correspondences
+        .iter()
+        .map(|c| c.iri.as_str())
+        .collect();
+    for member in [
+        &composition.first,
+        &composition.second,
+        &composition.composite,
+    ] {
+        assert!(iris.contains(member.as_str()), "{member} is a program cell");
+    }
+    let graph = project_correspondence(&program).unwrap();
+    assert!(graph.contains("CorrespondenceComposition"));
+
+    let unresolved = purrdf::parse_dataset(
+        composition_source("gm:Occurrent", "gm:missing").as_bytes(),
+        "text/turtle",
+        None,
+    )
+    .unwrap();
+    assert!(transpile_correspondences(&DslView::new(&unresolved)).is_err());
+}
+
+/// The composition check refuses a result whose outer endpoint differs from the chain's:
+/// the composed row must start at the first leg's source and end at the second leg's target.
+#[test]
+fn authored_composition_with_a_result_off_the_chain_is_refused() {
+    use crate::projections::correspondence_gates::composition_refusals;
+    for (target, refused) in [("gm:Occurrent", false), ("gm:Elsewhere", true)] {
+        let dataset = purrdf::parse_dataset(
+            composition_source(target, "gm:second").as_bytes(),
+            "text/turtle",
+            None,
+        )
+        .unwrap();
+        let program = transpile_correspondences(&DslView::new(&dataset)).unwrap();
+        assert_eq!(
+            !composition_refusals(&program).is_empty(),
+            refused,
+            "{target}"
+        );
+    }
+}
