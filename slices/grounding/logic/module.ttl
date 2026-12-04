@@ -25827,15 +25827,15 @@ logic:DeterminationRetainsEssentialCommitmentConstraint
     logic:formalizes logic:isDeterminationOf ;
     logic:severity "Violation" ;
     logic:message "A logic:isDeterminationOf individual must carry every logic:essentialCommitment of the individual it determines; a revision that drops one is not a determination." ;
-    logic:integrity logic:drcForall .
-logic:drcForall a logic:Formula ;
+    logic:integrity logic:determinationRetainsCommitmentForall .
+logic:determinationRetainsCommitmentForall a logic:Formula ;
     logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "base" ] , [ logic:termIndex 2 ; logic:termVariable "commitment" ] ;
-    logic:forall logic:drcImpl .
-logic:drcImpl a logic:Formula ; logic:antecedent logic:drcGuard ; logic:consequent logic:drcCons .
-logic:drcGuard a logic:Formula ; logic:and logic:drcDetermines , logic:drcBaseCommits .
-logic:drcDetermines a logic:Formula ; logic:relation logic:isDeterminationOf ;
+    logic:forall logic:determinationRetainsCommitmentImpl .
+logic:determinationRetainsCommitmentImpl a logic:Formula ; logic:antecedent logic:determinationRetainsCommitmentGuard ; logic:consequent logic:determinationRetainsCommitmentCons .
+logic:determinationRetainsCommitmentGuard a logic:Formula ; logic:and logic:determinationRetainsCommitmentDetermines , logic:determinationRetainsCommitmentBaseCommits .
+logic:determinationRetainsCommitmentDetermines a logic:Formula ; logic:relation logic:isDeterminationOf ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "base" ] .
-logic:drcBaseCommits a logic:Formula ; logic:relation logic:essentialCommitment ;
+logic:determinationRetainsCommitmentBaseCommits a logic:Formula ; logic:relation logic:essentialCommitment ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "base" ] , [ logic:termIndex 1 ; logic:termVariable "commitment" ] .
-logic:drcCons a logic:Formula ; logic:relation logic:essentialCommitment ;
+logic:determinationRetainsCommitmentCons a logic:Formula ; logic:relation logic:essentialCommitment ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "commitment" ] .
