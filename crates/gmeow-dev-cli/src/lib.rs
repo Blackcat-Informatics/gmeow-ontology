@@ -25,6 +25,7 @@ mod dev_feedback;
 mod dev_gates;
 mod dev_i18n;
 mod dev_logic;
+mod dev_loze_inventory;
 mod dev_medium_sweep;
 mod dev_native_receipt_vectors;
 mod dev_pipeline_reads;
@@ -502,6 +503,18 @@ pub struct RefreshTargetAxiomsArgs {
     target: String,
 }
 
+/// Arguments for [`Commands::LozeInventory`].
+#[derive(Debug, clap::Args)]
+#[group(id = "LozeInventory")]
+pub struct LozeInventoryArgs {
+    /// Publish the derived inventory to `imports/loze/inventory.json`.
+    #[arg(long = "write", conflicts_with = "vendor")]
+    write: bool,
+    /// Fetch the pinned files at the pinned revision, verified against the pinned digests (network).
+    #[arg(long = "vendor")]
+    vendor: bool,
+}
+
 /// Arguments for [`Commands::Wikidata`].
 #[derive(Debug, clap::Args)]
 #[group(id = "Wikidata")]
@@ -914,6 +927,9 @@ pub enum Commands {
     /// Re-vendor minimal target-axiom snapshots (network).
     #[command(name = "refresh-target-axioms")]
     RefreshTargetAxioms(RefreshTargetAxiomsArgs),
+    /// Derive and check the LOZE grounding-target inventory from the pinned RDF.
+    #[command(name = "loze-inventory")]
+    LozeInventory(LozeInventoryArgs),
     /// Build alignment axioms + VoID linksets from SSSOM.
     Mappings,
     /// Validate the Wikidata QIDs/PIDs used in the mappings.
@@ -1414,6 +1430,13 @@ pub fn run() -> i32 {
         Commands::FuzzSubstrateCheck => dev_gates::fuzz_substrate_check(),
         Commands::RefreshTargetAxioms(RefreshTargetAxiomsArgs { target }) => {
             dev_project::refresh_target_axioms(&target)
+        }
+        Commands::LozeInventory(LozeInventoryArgs { write, vendor }) => {
+            dev_loze_inventory::run(match (write, vendor) {
+                (_, true) => dev_loze_inventory::Mode::Vendor,
+                (true, _) => dev_loze_inventory::Mode::Write,
+                _ => dev_loze_inventory::Mode::Check,
+            })
         }
         Commands::Mappings => dev_build::mappings(),
         Commands::Wikidata(WikidataArgs {

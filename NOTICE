@@ -23,6 +23,9 @@ Third-party components
   - gUFO (imports/gufo.ttl) — Copyright the gUFO authors (NEMO / Federal
     University of Espírito Santo), MIT License. The original copyright and
     permission notice are preserved within that file.
+  - LOZE (imports/loze/) — Copyright Semantic Partners, CC BY 4.0, vendored verbatim from
+    https://github.com/Semantic-partners/loze at commit
+    8c4910104c778be55eed565c290eed85baf1f089. Each module declares its license.
 External correctness corpora (conformance/logic/cases/external/)
   These are reasoning correctness test corpora — NOT part of the published CC BY 4.0
   GMEOW vocabulary. Each corpus carries a corpus.json declaring its SPDX license; only

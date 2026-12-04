@@ -99,6 +99,7 @@ pub(crate) fn requires_admission(command: &Commands) -> bool {
         | Commands::CrateCheck
         | Commands::FuzzSubstrateCheck
         | Commands::RefreshTargetAxioms(_)
+        | Commands::LozeInventory(_)
         | Commands::Wikidata(_)
         | Commands::WikidataCoverage(_)
         | Commands::DcCoverage(_)

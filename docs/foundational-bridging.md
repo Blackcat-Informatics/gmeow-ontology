@@ -318,6 +318,39 @@ GMEOW_CONFORMANCE_FILTER=conformance_foundational_bridging \
 cargo nextest run -p gmeow-pipeline --test correspondence_laws_bundle
 ```
 
+## The LOZE target inventory
+
+The pinned LOZE release is vendored verbatim under `imports/loze/`: five Turtle
+modules and the separate concretization rule. `imports/loze/inventory.json` is
+the grounding-target inventory derived from those bytes with the native RDF
+codec by `gmeow-dev loze-inventory`; it is never hand-written.
+
+- A `named` row is one named class or property: 109 in total, 63 in the
+  foundation, 8 in materials and composition, 15 in temporal relations, 9 in
+  artefacts, information and instructions, and 14 in the suggested social
+  extension.
+- An `axiom` row is a formal commitment owned by the named construct that
+  authors it: every anonymous class or datatype expression, every inverse and
+  transitive law, every partition, and the plain subsumption, signature,
+  equivalence and disjointness axioms. An owner with several partitions marks
+  each one with its ordinal and the group size, so independent partitions
+  stay distinct.
+- A `definition` row is a commitment stated in a `skos:definition`; it is
+  labelled `definition-only`. Formal rows are labelled `formal-axiom`.
+- The `rule` row is the concretization rule as a target of its own, with the
+  SHA-256 of the rule file and the constructs it refers to.
+- Every row names its module, that module's SHA-256 digest and its owner.
+
+`gmeow-dev loze-inventory` fails on a module whose digest differs from the pin,
+a per-module count or total other than the baseline, an IRI declared more than
+once (so removing one IRI and duplicating another cannot hide behind an
+unchanged total), an anonymous node no named construct owns, a statement it
+cannot classify, and a published inventory that is not the derivation of the
+pinned source. `--write` publishes the inventory; `--vendor` re-fetches the
+pinned files and refuses any whose digest differs. Derivation reads bytes and
+never writes the pinned source. The upstream release is CC BY 4.0, credited to
+Semantic Partners in `NOTICE`.
+
 ## Explicit non-foundation dispositions
 
 The OBO Sequence Ontology (`SO_`) and Emotion Ontology (`MFOEM_`) remain cited
