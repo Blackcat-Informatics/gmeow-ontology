@@ -35,6 +35,19 @@ enum Verdict {
 /// completed clash-free closure whose every unit is accounted is consistent, and
 /// anything else, including an engine refusal, is not decided.
 fn verdict(body: &str) -> Verdict {
+    verdict_selecting(body, &TheorySelection::top_level_only())
+}
+
+/// The verdict of the theory formed by composing the named module of the source.
+fn verdict_in_module(body: &str) -> Verdict {
+    verdict_selecting(
+        body,
+        &TheorySelection::composed_modules(["https://example.org/accounting/Theory".to_owned()])
+            .expect("an absolute module root"),
+    )
+}
+
+fn verdict_selecting(body: &str, request: &TheorySelection) -> Verdict {
     let dataset =
         purrdf::parse_dataset(format!("{PREFIXES}{body}").as_bytes(), "text/turtle", None)
             .expect("the owned source is valid Turtle");
@@ -44,8 +57,8 @@ fn verdict(body: &str) -> Verdict {
         .expect("the owned source compiles");
     let inventory = SourceInventory::new(&theory, SourceSelection::all_classical_roots(&theory));
     let selection = inventory
-        .resolve_theory_selection(&TheorySelection::top_level_only())
-        .expect("top-level source resolution");
+        .resolve_theory_selection(request)
+        .expect("selected source resolution");
     let (input, ingress) =
         prepare_selected_theory_input(&inventory, &LogicalGraph::Default, &selection)
             .expect("claim ingress");
@@ -247,4 +260,49 @@ fn a_conflicting_neighbour_is_never_consistent_for_any_accounting_entry() {
             "{entry}: a conflicting neighbour must not end consistent\n{conflicted}"
         );
     }
+}
+
+fn distinct_formula(left: &str, right: &str) -> String {
+    format!(
+        "ex:Theory a logic:Module ; logic:hasFormula ex:f .
+         ex:f a logic:Formula ; logic:relation logic:termDistinct ; logic:argument ex:t0, ex:t1 .
+         ex:t0 logic:termIndex 0 ; logic:termIri {left} .
+         ex:t1 logic:termIndex 1 ; logic:termIri {right} ."
+    )
+}
+
+/// PROTECTS: a standalone top-level ground `logic:termDistinct` formula is an asserted
+/// non-identity of its two terms. Alone it is consistent and leaves no unread formula; beside a
+/// derived sameness of the same two terms, or over one term twice, it is inconsistent.
+#[test]
+fn a_ground_term_distinct_formula_is_read_as_an_asserted_non_identity() {
+    assert_eq!(
+        verdict_in_module(&distinct_formula("ex:a", "ex:b")),
+        Verdict::Consistent
+    );
+    assert_eq!(
+        verdict_in_module(&format!(
+            "{} ex:a logic:sameAs ex:c . ex:c logic:sameAs ex:b .",
+            distinct_formula("ex:a", "ex:b")
+        )),
+        Verdict::Inconsistent
+    );
+    assert_eq!(
+        verdict_in_module(&distinct_formula("ex:a", "ex:a")),
+        Verdict::Inconsistent
+    );
+}
+
+/// PROTECTS: two class terms that are not the same class stay satisfiable together: the
+/// non-identity is about the reified class individuals, so it is not disjointness and shared
+/// instances remain consistent.
+#[test]
+fn class_non_identity_does_not_claim_disjointness() {
+    assert_eq!(
+        verdict_in_module(&format!(
+            "{} ex:i logic:instanceOf ex:A , ex:B .",
+            distinct_formula("ex:A", "ex:B")
+        )),
+        Verdict::Consistent
+    );
 }

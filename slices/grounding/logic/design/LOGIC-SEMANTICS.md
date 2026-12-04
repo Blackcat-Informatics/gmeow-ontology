@@ -204,6 +204,29 @@ An absent premise does not derive negative data. A shared or anonymous
 formula root, an unbound variable, or a formula outside this lowering retains
 the general formula route and its coverage diagnostics.
 
+### Asserted non-identity at top level
+
+A standalone, top-level ground `logic:termDistinct` formula over two `logic:termIri`
+constants, listed by `logic:hasFormula`, asserts that the two named terms are not the
+same term. It lowers to the individual-distinctness axiom `logic:differentFrom`, which the
+native engine reads and checks against sameness, so it is inconsistent exactly when the two
+terms are the same term or are derived the same, and alone it is consistent and leaves no
+unread formula. The logic has no unique-name assumption, so neither form is given for free.
+
+Types are reified as first-order individuals. Non-identity of two class terms is therefore
+the same statement about two individuals; it says the two terms are not one class and says
+nothing about their extensions, so two such classes may still share instances. It is not
+`logic:disjointWith`, which claims no common instance, and it is the one declared form for
+"not the same class" short of disjointness. `logic:differentFrom` relates individuals and
+`logic:termDistinct` carries the same assertion over class terms.
+
+`logic:termDistinct` keeps its role as the inequality test inside a rule body or constraint,
+where it binds nothing. A top-level atom with a variable argument asserts nothing, and any
+other procedural relation (`logic:termEqual`, `logic:termSameComponent`, `logic:termIn`,
+`logic:termRegex`, `logic:directType`) used as a top-level atom has no asserted reading. The
+compiler rejects each with `PROCEDURAL_ATOM_AT_TOP_LEVEL`, which names the canonical form,
+rather than leaving it as an inert triple.
+
 ### Explicit module composition
 
 `gmeow prove --module IRI` selects a declared module root; repeating the option
