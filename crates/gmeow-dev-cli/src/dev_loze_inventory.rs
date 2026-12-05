@@ -874,9 +874,9 @@ fn derive_rule(
 }
 
 /// The IRIs a SPARQL text refers to outside its prologue, sorted and distinct.
-fn rule_references(text: &str) -> Result<BTreeSet<String>, String> {
+fn rule_references(text: &str) -> Result<BTreeSet<String>, Diag> {
     use purrdf::sparql::lexer::{Token, tokenize};
-    let tokens = tokenize(text).map_err(|e| e.to_string())?;
+    let tokens = tokenize(text).map_err(|e| error::source(e.to_string()))?;
     let mut prefixes = BTreeMap::new();
     let mut references = BTreeSet::new();
     let mut index = 0;
@@ -889,7 +889,7 @@ fn rule_references(text: &str) -> Result<BTreeSet<String>, String> {
                 if word.eq_ignore_ascii_case("PREFIX") && local.is_empty() =>
             {
                 let Some(Token::Iri(namespace)) = tokens.get(index + 2).map(|t| &t.token) else {
-                    return Err("PREFIX declaration without a namespace IRI".to_owned());
+                    return Err(error::source("PREFIX declaration without a namespace IRI"));
                 };
                 prefixes.insert((*prefix).to_owned(), namespace.to_string());
                 index += 3;
@@ -904,7 +904,7 @@ fn rule_references(text: &str) -> Result<BTreeSet<String>, String> {
             (Token::PrefixedName(prefix, local), _) => {
                 let namespace = prefixes
                     .get(*prefix)
-                    .ok_or_else(|| format!("undeclared prefix `{prefix}:`"))?;
+                    .ok_or_else(|| error::source(format!("undeclared prefix `{prefix}:`")))?;
                 references.insert(format!("{namespace}{local}"));
                 index += 1;
             }
