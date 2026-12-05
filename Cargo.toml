@@ -87,6 +87,8 @@ members = [
     # native DL engine. Reasoner-free and wasm-clean; gmeow-logic and
     # gmeow-logic-compile depend on it.
     "crates/term-arena",
+    # Owned TOML value tree over the PurRDF TOML parser, for manifests and policy files.
+    "crates/toml-value",
     # The executable math: ingestion front-ends: R scripts, ONNX graphs, and TSTP proof
     # derivations parsed into math: structures. It sits BESIDE crates/math rather than
     # inside it because the in-bundle producers are pinned pure and no-disk-read, so a
@@ -230,6 +232,8 @@ purrdf-jsonschema = { version = "=5" }
 purrdf-ed25519 = { version = "=5" }
 # The substrate's one BLAKE3/hex home.
 purrdf-hash = { version = "=5" }
+# The substrate TOML 1.1 parser behind the workspace's one owned TOML value tree.
+purrdf-toml = { version = "=5" }
 # Native compression bounds for the selected GTS opaque-transport profiles.
 purrdf-zstd = { version = "=5" }
 
@@ -249,7 +253,6 @@ gmeow-cost-measure = { path = "crates/cost-measure" }
 # are read and written with it, so every reader and writer must share one codec.
 ciborium = "0.2"
 # Developer command configuration, network maintenance and CLI contract harnesses.
-toml = "0.8"
 ureq = "3"
 assert_cmd = "2"
 trycmd = "0.15"

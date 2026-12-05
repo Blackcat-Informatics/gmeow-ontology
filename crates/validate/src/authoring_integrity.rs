@@ -1222,21 +1222,104 @@ fn docs_gmeow_terms_from_documents(docs: &[(PathBuf, String)]) -> BTreeSet<Strin
         .collect()
 }
 
-#[derive(Debug, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
+#[derive(Debug)]
 struct DocsAuthorityFile {
     version: u32,
     document: Vec<DocsAuthorityEntry>,
 }
 
-#[derive(Debug, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
+#[derive(Debug)]
 struct DocsAuthorityEntry {
     path: String,
     imports: Vec<String>,
     declares: Vec<String>,
-    #[serde(default)]
     resolves: BTreeMap<String, String>,
+}
+
+impl DocsAuthorityFile {
+    /// Decode the authority file, refusing unknown, missing or mistyped fields.
+    fn decode(manifest_path: &Path, text: &str) -> Result<Self> {
+        let fail = |message: String| parse_err(manifest_path, &message);
+        let root = gmeow_toml_value::Value::parse(text).map_err(|e| fail(e.to_string()))?;
+        let table = root
+            .as_table()
+            .ok_or_else(|| fail("the authority file is not a table".to_owned()))?;
+        if let Some(unknown) = table
+            .keys()
+            .find(|k| !matches!(k.as_str(), "version" | "document"))
+        {
+            return Err(fail(format!("unknown field `{unknown}`")));
+        }
+        let version = table
+            .get("version")
+            .and_then(gmeow_toml_value::Value::as_integer)
+            .and_then(|v| u32::try_from(v).ok())
+            .ok_or_else(|| fail("`version` must be a non-negative integer".to_owned()))?;
+        let documents = table
+            .get("document")
+            .and_then(gmeow_toml_value::Value::as_array)
+            .ok_or_else(|| fail("`document` must be an array of tables".to_owned()))?;
+        let document = documents
+            .iter()
+            .map(|entry| DocsAuthorityEntry::decode(manifest_path, entry))
+            .collect::<Result<Vec<_>>>()?;
+        Ok(Self { version, document })
+    }
+}
+
+impl DocsAuthorityEntry {
+    fn decode(manifest_path: &Path, value: &gmeow_toml_value::Value) -> Result<Self> {
+        let fail = |message: &str| parse_err(manifest_path, message);
+        let table = value
+            .as_table()
+            .ok_or_else(|| fail("a `document` entry is not a table"))?;
+        if let Some(unknown) = table
+            .keys()
+            .find(|k| !matches!(k.as_str(), "path" | "imports" | "declares" | "resolves"))
+        {
+            return Err(fail(&format!(
+                "unknown field `{unknown}` in a `document` entry"
+            )));
+        }
+        let strings = |field: &str| -> Result<Vec<String>> {
+            let bad = || fail(&format!("`{field}` must be an array of strings"));
+            table
+                .get(field)
+                .and_then(gmeow_toml_value::Value::as_array)
+                .ok_or_else(bad)?
+                .iter()
+                .map(|item| item.as_str().map(str::to_owned).ok_or_else(bad))
+                .collect()
+        };
+        let path = table
+            .get("path")
+            .and_then(gmeow_toml_value::Value::as_str)
+            .ok_or_else(|| fail("`path` must be a string"))?
+            .to_owned();
+        let resolves = match table.get("resolves") {
+            None => BTreeMap::new(),
+            Some(value) => {
+                let bad = || fail("`resolves` must be a table of strings");
+                value
+                    .as_table()
+                    .ok_or_else(bad)?
+                    .iter()
+                    .map(|(key, value)| {
+                        value
+                            .as_str()
+                            .map(|text| (key.clone(), text.to_owned()))
+                            .ok_or_else(bad)
+                    })
+                    .collect::<Result<_>>()?
+            }
+        };
+        Ok(Self {
+            path,
+            imports: strings("imports")?,
+            declares: strings("declares")?,
+            resolves,
+        })
+    }
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -1369,8 +1452,7 @@ fn parse_docs_authority_text(
     repo_root: &Path,
     ownership: &DocsTermOwnership,
 ) -> Result<BTreeMap<String, DocsDocumentAuthority>> {
-    let parsed: DocsAuthorityFile =
-        toml::from_str(text).map_err(|e| parse_err(manifest_path, &e.to_string()))?;
+    let parsed = DocsAuthorityFile::decode(manifest_path, text)?;
     if parsed.version != 1 {
         return Err(parse_err(
             manifest_path,

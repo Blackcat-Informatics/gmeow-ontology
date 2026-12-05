@@ -199,7 +199,7 @@ fn semantic_inventory(
             .ok_or_else(|| fail("kernel root has no manifest owner"))?;
         let declarations = std::fs::read_to_string(&manifest)
             .map_err(fail)?
-            .parse::<toml::Value>()
+            .parse::<gmeow_toml_value::Value>()
             .map_err(fail)?;
         let dependencies = crate::cargo::declared_dependencies(&declarations);
         let unit = UnitSelection {
@@ -288,7 +288,7 @@ fn scan_unit(
         .ok_or_else(|| fail("local source has no manifest"))?;
     let declarations = std::fs::read_to_string(checked_path(workspace, Path::new(manifest))?)
         .map_err(fail)?
-        .parse::<toml::Value>()
+        .parse::<gmeow_toml_value::Value>()
         .map_err(fail)?;
     let dependencies = crate::cargo::declared_dependencies(&declarations);
     let modern = matches!(unit.edition.as_str(), "2018" | "2021" | "2024");

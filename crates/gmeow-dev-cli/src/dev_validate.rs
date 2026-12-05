@@ -504,12 +504,13 @@ fn build_signature_config(
                 policy_path.display()
             ))
         })?;
-        let policy: toml::Value = toml::from_str(&text).map_err(|e| {
-            fail(format!(
-                "invalid TOML in --trust-policy {}: {e}",
-                policy_path.display()
-            ))
-        })?;
+        let policy: gmeow_toml_value::Value =
+            gmeow_toml_value::Value::parse(&text).map_err(|e| {
+                fail(format!(
+                    "invalid TOML in --trust-policy {}: {e}",
+                    policy_path.display()
+                ))
+            })?;
         if let Some(signers) = policy.get("trusted_signers").and_then(|v| v.as_array()) {
             config.trusted_signers = signers
                 .iter()
@@ -518,7 +519,7 @@ fn build_signature_config(
         }
         config.require_trusted_signer = policy
             .get("require_trusted_signer")
-            .and_then(toml::Value::as_bool)
+            .and_then(gmeow_toml_value::Value::as_bool)
             .unwrap_or(false);
         if let Some(key) = policy.get("trusted_key").and_then(|v| v.as_str()) {
             let mut key_path = std::path::PathBuf::from(key);
