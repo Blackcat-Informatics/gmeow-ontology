@@ -125,7 +125,7 @@ pub(crate) fn collect(workspace: &Path, inventory: &mut InputInventory) -> Resul
         .iter()
         .filter(|manifest| manifest.as_str() != "Cargo.toml")
     {
-        let value: toml::Value =
+        let value: gmeow_toml_value::Value =
             std::fs::read_to_string(checked_path(workspace, Path::new(manifest))?)
                 .map_err(fail)?
                 .parse()
@@ -141,7 +141,7 @@ pub(crate) fn collect(workspace: &Path, inventory: &mut InputInventory) -> Resul
     }
     for manifest in manifests {
         let path = checked_path(workspace, Path::new(&manifest))?;
-        let mut value: toml::Value = std::fs::read_to_string(path)
+        let mut value: gmeow_toml_value::Value = std::fs::read_to_string(path)
             .map_err(fail)?
             .parse()
             .map_err(fail)?;
@@ -171,14 +171,14 @@ pub(crate) fn collect(workspace: &Path, inventory: &mut InputInventory) -> Resul
         let identity = digest(&bytes);
         inventory.manifests.insert(manifest, identity);
     }
-    let lock: toml::Value =
+    let lock: gmeow_toml_value::Value =
         std::fs::read_to_string(checked_path(workspace, Path::new("Cargo.lock"))?)
             .map_err(fail)?
             .parse()
             .map_err(fail)?;
     let records = lock
         .get("package")
-        .and_then(toml::Value::as_array)
+        .and_then(gmeow_toml_value::Value::as_array)
         .ok_or_else(|| fail("Cargo.lock has no package records"))?;
     for unit in &inventory.selection.units {
         if unit.manifest.is_some() {
@@ -188,11 +188,14 @@ pub(crate) fn collect(workspace: &Path, inventory: &mut InputInventory) -> Resul
         let matching: Vec<_> = records
             .iter()
             .filter(|record| {
-                record.get("name").and_then(toml::Value::as_str) == Some(name)
-                    && record.get("version").and_then(toml::Value::as_str) == Some(version)
+                record.get("name").and_then(gmeow_toml_value::Value::as_str) == Some(name)
+                    && record
+                        .get("version")
+                        .and_then(gmeow_toml_value::Value::as_str)
+                        == Some(version)
                     && record
                         .get("source")
-                        .and_then(toml::Value::as_str)
+                        .and_then(gmeow_toml_value::Value::as_str)
                         .is_some_and(|record_source| {
                             record_source == source
                                 || (source.starts_with("git+")
@@ -218,7 +221,7 @@ pub(crate) fn collect(workspace: &Path, inventory: &mut InputInventory) -> Resul
         if source.starts_with("registry+") && !selected.contains_key("checksum") {
             return Err(fail("selected registry package has no checksum"));
         }
-        let selected = toml::Value::Table(
+        let selected = gmeow_toml_value::Value::Table(
             selected
                 .into_iter()
                 .map(|(key, value)| (key.to_owned(), value.clone()))
@@ -235,7 +238,7 @@ pub(crate) fn collect(workspace: &Path, inventory: &mut InputInventory) -> Resul
 /// Cargo manifests are data, not Rust source: project away only development
 /// declarations while retaining production dependency/configuration fields.
 fn production_manifest(
-    value: &mut toml::Value,
+    value: &mut gmeow_toml_value::Value,
     inherited: &BTreeSet<String>,
     features: &BTreeSet<String>,
     profile_names: &BTreeSet<String>,
@@ -247,35 +250,41 @@ fn production_manifest(
     for key in ["dev-dependencies", "test", "bench", "example"] {
         table.remove(key);
     }
-    if let Some(targets) = table.get_mut("target").and_then(toml::Value::as_table_mut) {
+    if let Some(targets) = table
+        .get_mut("target")
+        .and_then(gmeow_toml_value::Value::as_table_mut)
+    {
         for (_, target) in targets.iter_mut() {
             if let Some(target) = target.as_table_mut() {
                 target.remove("dev-dependencies");
             }
         }
     }
-    if let Some(profiles) = table.get_mut("profile").and_then(toml::Value::as_table_mut) {
+    if let Some(profiles) = table
+        .get_mut("profile")
+        .and_then(gmeow_toml_value::Value::as_table_mut)
+    {
         select_profiles(profiles, profile_names, controller);
     }
     // The resolved selected graph is the authority for workspace membership;
     // unrelated members cannot become compilation inputs through this projection.
     if let Some(workspace) = table
         .get_mut("workspace")
-        .and_then(toml::Value::as_table_mut)
+        .and_then(gmeow_toml_value::Value::as_table_mut)
     {
         for key in ["members", "default-members", "exclude"] {
             workspace.remove(key);
         }
         if let Some(dependencies) = workspace
             .get_mut("dependencies")
-            .and_then(toml::Value::as_table_mut)
+            .and_then(gmeow_toml_value::Value::as_table_mut)
         {
             dependencies.retain(|name, _| inherited.contains(name));
         }
     }
     if let Some(selected) = table
         .get_mut("features")
-        .and_then(toml::Value::as_table_mut)
+        .and_then(gmeow_toml_value::Value::as_table_mut)
     {
         selected.retain(|name, _| name == "default" || features.contains(name));
     }
@@ -286,7 +295,7 @@ fn production_manifest(
 // different Rust cfg branches belong to its source contract; optimization/debug
 // information choices for that separate tool never rebuild the corpus producer.
 fn select_profiles(
-    profiles: &mut toml::map::Map<String, toml::Value>,
+    profiles: &mut gmeow_toml_value::Table,
     selected: &BTreeSet<String>,
     controller: bool,
 ) {
@@ -298,7 +307,7 @@ fn select_profiles(
         retain_controller_cfg(dev);
     }
 }
-fn retain_controller_cfg(value: &mut toml::Value) {
+fn retain_controller_cfg(value: &mut gmeow_toml_value::Value) {
     if let Some(table) = value.as_table_mut() {
         for (_, child) in table.iter_mut() {
             if child.is_table() {
@@ -306,13 +315,15 @@ fn retain_controller_cfg(value: &mut toml::Value) {
             }
         }
         table.retain(|name, child| {
-            matches!(name, "debug-assertions" | "overflow-checks" | "panic")
-                || child.as_table().is_some_and(|table| !table.is_empty())
+            matches!(
+                name.as_str(),
+                "debug-assertions" | "overflow-checks" | "panic"
+            ) || child.as_table().is_some_and(|table| !table.is_empty())
         });
     }
 }
 
-fn prune_empty_tables(value: &mut toml::Value) {
+fn prune_empty_tables(value: &mut gmeow_toml_value::Value) {
     if let Some(table) = value.as_table_mut() {
         for (_, value) in table.iter_mut() {
             prune_empty_tables(value);
@@ -331,22 +342,28 @@ pub(crate) fn package_parts(id: &str) -> Result<(&str, &str, &str)> {
 }
 
 fn selected_inherited(
-    value: &toml::Value,
+    value: &gmeow_toml_value::Value,
     names: &BTreeSet<String>,
     inherited: &mut BTreeSet<String>,
 ) {
     for key in ["dependencies", "build-dependencies"] {
-        if let Some(dependencies) = value.get(key).and_then(toml::Value::as_table) {
+        if let Some(dependencies) = value.get(key).and_then(gmeow_toml_value::Value::as_table) {
             for (name, value) in dependencies {
                 if names.contains(&name.replace('-', "_"))
-                    && value.get("workspace").and_then(toml::Value::as_bool) == Some(true)
+                    && value
+                        .get("workspace")
+                        .and_then(gmeow_toml_value::Value::as_bool)
+                        == Some(true)
                 {
                     inherited.insert(name.clone());
                 }
             }
         }
     }
-    if let Some(targets) = value.get("target").and_then(toml::Value::as_table) {
+    if let Some(targets) = value
+        .get("target")
+        .and_then(gmeow_toml_value::Value::as_table)
+    {
         for value in targets.values() {
             selected_inherited(value, names, inherited);
         }
@@ -355,16 +372,21 @@ fn selected_inherited(
 
 /// Retain every declaration for portable policy, including conflicting target
 /// branches. Manifest keys alone do not establish a macro's package or source.
-pub(crate) fn declared_dependencies(value: &toml::Value) -> BTreeMap<String, Vec<&toml::Value>> {
-    let mut declared: BTreeMap<String, Vec<&toml::Value>> = BTreeMap::new();
+pub(crate) fn declared_dependencies(
+    value: &gmeow_toml_value::Value,
+) -> BTreeMap<String, Vec<&gmeow_toml_value::Value>> {
+    let mut declared: BTreeMap<String, Vec<&gmeow_toml_value::Value>> = BTreeMap::new();
     for key in ["dependencies", "build-dependencies"] {
-        if let Some(dependencies) = value.get(key).and_then(toml::Value::as_table) {
+        if let Some(dependencies) = value.get(key).and_then(gmeow_toml_value::Value::as_table) {
             for (name, dependency) in dependencies {
                 declared.entry(name.clone()).or_default().push(dependency);
             }
         }
     }
-    if let Some(targets) = value.get("target").and_then(toml::Value::as_table) {
+    if let Some(targets) = value
+        .get("target")
+        .and_then(gmeow_toml_value::Value::as_table)
+    {
         for target in targets.values() {
             for (name, declarations) in declared_dependencies(target) {
                 declared.entry(name).or_default().extend(declarations);
@@ -374,18 +396,25 @@ pub(crate) fn declared_dependencies(value: &toml::Value) -> BTreeMap<String, Vec
     declared
 }
 
-fn dependency_package<'a>(name: &'a str, dependency: &'a toml::Value) -> Option<&'a str> {
+fn dependency_package<'a>(
+    name: &'a str,
+    dependency: &'a gmeow_toml_value::Value,
+) -> Option<&'a str> {
     match dependency.get("package") {
         Some(package) => package.as_str(),
         None => Some(name),
     }
 }
 
-fn registry_tracing(name: &str, dependency: &toml::Value) -> bool {
+fn registry_tracing(name: &str, dependency: &gmeow_toml_value::Value) -> bool {
     dependency_package(name, dependency) == Some("tracing")
         && dependency
             .as_str()
-            .or_else(|| dependency.get("version").and_then(toml::Value::as_str))
+            .or_else(|| {
+                dependency
+                    .get("version")
+                    .and_then(gmeow_toml_value::Value::as_str)
+            })
             .is_some_and(|version| !version.trim().is_empty())
         && [
             "path",
@@ -404,32 +433,32 @@ fn registry_tracing(name: &str, dependency: &toml::Value) -> bool {
         }
 }
 
-fn overrides_tracing(value: &toml::Value) -> bool {
+fn overrides_tracing(value: &gmeow_toml_value::Value) -> bool {
     // Portable policy has no selected package IDs for deprecated replacements.
     value
         .get("replace")
-        .and_then(toml::Value::as_table)
+        .and_then(gmeow_toml_value::Value::as_table)
         .is_some_and(|replacements| !replacements.is_empty())
         || value
             .get("patch")
-            .and_then(toml::Value::as_table)
+            .and_then(gmeow_toml_value::Value::as_table)
             .into_iter()
             .flat_map(|sources| sources.values())
-            .filter_map(toml::Value::as_table)
+            .filter_map(gmeow_toml_value::Value::as_table)
             .flat_map(|packages| packages.iter())
             .any(|(name, dependency)| dependency_package(name, dependency) == Some("tracing"))
 }
 
 pub(crate) fn portable_tracing_names(
     workspace: &Path,
-    owner: &toml::Value,
-    declared: &BTreeMap<String, Vec<&toml::Value>>,
+    owner: &gmeow_toml_value::Value,
+    declared: &BTreeMap<String, Vec<&gmeow_toml_value::Value>>,
 ) -> Result<BTreeSet<String>> {
     if declared.is_empty() {
         return Ok(BTreeSet::new());
     }
     let root_path = workspace.join("Cargo.toml");
-    let root: Option<toml::Value> = if root_path.is_file() {
+    let root: Option<gmeow_toml_value::Value> = if root_path.is_file() {
         Some(
             std::fs::read_to_string(checked_path(workspace, Path::new("Cargo.toml"))?)
                 .map_err(fail)?
@@ -443,27 +472,30 @@ pub(crate) fn portable_tracing_names(
     for (name, declarations) in declared {
         let mut admitted = true;
         for declaration in declarations {
-            let dependency =
-                if declaration.get("workspace").and_then(toml::Value::as_bool) == Some(true) {
-                    if declaration.as_table().is_none_or(|fields| {
-                        fields.keys().any(|key| {
-                            !matches!(
-                                key.as_str(),
-                                "workspace" | "optional" | "features" | "default-features"
-                            )
-                        })
-                    }) {
-                        admitted = false;
-                        break;
-                    }
-                    root.as_ref()
-                        .and_then(|value| value.get("workspace"))
-                        .and_then(|value| value.get("dependencies"))
-                        .and_then(|value| value.get(name))
-                        .ok_or_else(|| fail(format!("missing workspace dependency {name}")))?
-                } else {
-                    declaration
-                };
+            let dependency = if declaration
+                .get("workspace")
+                .and_then(gmeow_toml_value::Value::as_bool)
+                == Some(true)
+            {
+                if declaration.as_table().is_none_or(|fields| {
+                    fields.keys().any(|key| {
+                        !matches!(
+                            key.as_str(),
+                            "workspace" | "optional" | "features" | "default-features"
+                        )
+                    })
+                }) {
+                    admitted = false;
+                    break;
+                }
+                root.as_ref()
+                    .and_then(|value| value.get("workspace"))
+                    .and_then(|value| value.get("dependencies"))
+                    .and_then(|value| value.get(name))
+                    .ok_or_else(|| fail(format!("missing workspace dependency {name}")))?
+            } else {
+                declaration
+            };
             admitted &= registry_tracing(name, dependency);
         }
         allowed
@@ -482,7 +514,7 @@ pub(crate) fn portable_tracing_names(
         if !workspace.join(config).is_file() {
             continue;
         }
-        let value: toml::Value =
+        let value: gmeow_toml_value::Value =
             std::fs::read_to_string(checked_path(workspace, Path::new(config))?)
                 .map_err(fail)?
                 .parse()
@@ -513,7 +545,7 @@ pub fn declared_path_dependency_manifests(
     workspace: &Path,
     root: &str,
 ) -> Result<BTreeSet<String>> {
-    let workspace_manifest: toml::Value =
+    let workspace_manifest: gmeow_toml_value::Value =
         std::fs::read_to_string(checked_path(workspace, Path::new("Cargo.toml"))?)
             .map_err(fail)?
             .parse()
@@ -525,36 +557,44 @@ pub fn declared_path_dependency_manifests(
             continue;
         }
         let path = checked_path(workspace, Path::new(&manifest))?;
-        let value: toml::Value = std::fs::read_to_string(&path)
+        let value: gmeow_toml_value::Value = std::fs::read_to_string(&path)
             .map_err(fail)?
             .parse()
             .map_err(fail)?;
         let mut tables = vec![&value];
-        if let Some(targets) = value.get("target").and_then(toml::Value::as_table) {
+        if let Some(targets) = value
+            .get("target")
+            .and_then(gmeow_toml_value::Value::as_table)
+        {
             tables.extend(targets.values());
         }
         for table in tables {
             for key in ["dependencies", "build-dependencies"] {
-                if let Some(dependencies) = table.get(key).and_then(toml::Value::as_table) {
+                if let Some(dependencies) =
+                    table.get(key).and_then(gmeow_toml_value::Value::as_table)
+                {
                     for (name, dependency) in dependencies {
-                        let (dependency, base) =
-                            if dependency.get("workspace").and_then(toml::Value::as_bool)
-                                == Some(true)
-                            {
-                                (
-                                    workspace_manifest
-                                        .get("workspace")
-                                        .and_then(|value| value.get("dependencies"))
-                                        .and_then(|value| value.get(name))
-                                        .ok_or_else(|| {
-                                            fail(format!("missing workspace dependency {name}"))
-                                        })?,
-                                    workspace,
-                                )
-                            } else {
-                                (dependency, path.parent().unwrap())
-                            };
-                        if let Some(relative) = dependency.get("path").and_then(toml::Value::as_str)
+                        let (dependency, base) = if dependency
+                            .get("workspace")
+                            .and_then(gmeow_toml_value::Value::as_bool)
+                            == Some(true)
+                        {
+                            (
+                                workspace_manifest
+                                    .get("workspace")
+                                    .and_then(|value| value.get("dependencies"))
+                                    .and_then(|value| value.get(name))
+                                    .ok_or_else(|| {
+                                        fail(format!("missing workspace dependency {name}"))
+                                    })?,
+                                workspace,
+                            )
+                        } else {
+                            (dependency, path.parent().unwrap())
+                        };
+                        if let Some(relative) = dependency
+                            .get("path")
+                            .and_then(gmeow_toml_value::Value::as_str)
                         {
                             let target = base.join(relative).join("Cargo.toml");
                             let target = checked_path(
@@ -578,16 +618,20 @@ pub(crate) fn configuration(
     path: &str,
     inventory: &mut InputInventory,
 ) -> Result<()> {
-    let mut value: toml::Value = std::fs::read_to_string(checked_path(workspace, Path::new(path))?)
-        .map_err(fail)?
-        .parse()
-        .map_err(fail)?;
+    let mut value: gmeow_toml_value::Value =
+        std::fs::read_to_string(checked_path(workspace, Path::new(path))?)
+            .map_err(fail)?
+            .parse()
+            .map_err(fail)?;
     let table = value
         .as_table_mut()
         .ok_or_else(|| fail("Cargo config is not a table"))?;
     table.remove("alias");
     let selected_profiles = production_profiles(workspace)?;
-    if let Some(profiles) = table.get_mut("profile").and_then(toml::Value::as_table_mut) {
+    if let Some(profiles) = table
+        .get_mut("profile")
+        .and_then(gmeow_toml_value::Value::as_table_mut)
+    {
         select_profiles(
             profiles,
             &selected_profiles,
@@ -610,13 +654,20 @@ fn production_profiles(workspace: &Path) -> Result<BTreeSet<String>> {
         if !workspace.join(path).try_exists().map_err(fail)? {
             continue;
         }
-        let value: toml::Value = std::fs::read_to_string(checked_path(workspace, Path::new(path))?)
-            .map_err(fail)?
-            .parse()
-            .map_err(fail)?;
-        if let Some(profiles) = value.get("profile").and_then(toml::Value::as_table) {
+        let value: gmeow_toml_value::Value =
+            std::fs::read_to_string(checked_path(workspace, Path::new(path))?)
+                .map_err(fail)?
+                .parse()
+                .map_err(fail)?;
+        if let Some(profiles) = value
+            .get("profile")
+            .and_then(gmeow_toml_value::Value::as_table)
+        {
             for (name, value) in profiles {
-                if let Some(parent) = value.get("inherits").and_then(toml::Value::as_str) {
+                if let Some(parent) = value
+                    .get("inherits")
+                    .and_then(gmeow_toml_value::Value::as_str)
+                {
                     inherits.insert(name.clone(), parent.to_owned());
                 }
             }
@@ -664,30 +715,31 @@ pub fn source_edition(workspace: &Path, source: &str) -> Result<String> {
     loop {
         let manifest = directory.join("Cargo.toml");
         if manifest.try_exists().map_err(fail)? {
-            let package: toml::Value = std::fs::read_to_string(&manifest)
+            let package: gmeow_toml_value::Value = std::fs::read_to_string(&manifest)
                 .map_err(fail)?
                 .parse()
                 .map_err(fail)?;
             let edition = package
                 .get("package")
                 .and_then(|package| package.get("edition"));
-            if let Some(edition) = edition.and_then(toml::Value::as_str) {
+            if let Some(edition) = edition.and_then(gmeow_toml_value::Value::as_str) {
                 return Ok(edition.to_owned());
             }
             if edition
                 .and_then(|edition| edition.get("workspace"))
-                .and_then(toml::Value::as_bool)
+                .and_then(gmeow_toml_value::Value::as_bool)
                 == Some(true)
             {
-                let root: toml::Value = std::fs::read_to_string(workspace.join("Cargo.toml"))
-                    .map_err(fail)?
-                    .parse()
-                    .map_err(fail)?;
+                let root: gmeow_toml_value::Value =
+                    std::fs::read_to_string(workspace.join("Cargo.toml"))
+                        .map_err(fail)?
+                        .parse()
+                        .map_err(fail)?;
                 return root
                     .get("workspace")
                     .and_then(|workspace| workspace.get("package"))
                     .and_then(|package| package.get("edition"))
-                    .and_then(toml::Value::as_str)
+                    .and_then(gmeow_toml_value::Value::as_str)
                     .map(str::to_owned)
                     .ok_or_else(|| fail("missing workspace Rust edition"));
             }

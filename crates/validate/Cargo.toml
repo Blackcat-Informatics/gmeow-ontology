@@ -67,7 +67,7 @@ gmeow-build-inputs = { path = "../build-inputs" }
 # (version pin kept in lockstep with shacl).
 regex.workspace = true
 # Cargo manifest parsing for the native crate-layering DAG gate.
-toml = "0.8"
+gmeow-toml-value = { path = "../toml-value" }
 # Match manifest requirements to the exact committed substrate resolution.
 semver.workspace = true
 # Native JSON Schema engine with embedded, offline draft-2020-12 meta-schemas.
