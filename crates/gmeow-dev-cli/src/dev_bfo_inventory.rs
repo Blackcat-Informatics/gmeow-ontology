@@ -402,7 +402,7 @@ impl Sexp {
 }
 
 /// Parse the Common Logic forms of one file.
-fn parse(source: &str) -> Result<Vec<Sexp>, String> {
+fn parse(source: &str) -> Result<Vec<Sexp>, Diag> {
     let chars: Vec<char> = source.chars().collect();
     let mut stack: Vec<Vec<Sexp>> = vec![Vec::new()];
     let mut index = 0;
@@ -414,8 +414,10 @@ fn parse(source: &str) -> Result<Vec<Sexp>, String> {
                 index += 1;
             }
             ')' => {
-                let closed = stack.pop().ok_or("unbalanced `)`")?;
-                let parent = stack.last_mut().ok_or("unbalanced `)`")?;
+                let closed = stack.pop().ok_or_else(|| error::source("unbalanced `)`"))?;
+                let parent = stack
+                    .last_mut()
+                    .ok_or_else(|| error::source("unbalanced `)`"))?;
                 parent.push(Sexp::List(closed));
                 index += 1;
             }
@@ -424,13 +426,13 @@ fn parse(source: &str) -> Result<Vec<Sexp>, String> {
                 index += 1;
                 loop {
                     match chars.get(index) {
-                        None => return Err(format!("unterminated {quote} string")),
+                        None => return Err(error::source(format!("unterminated {quote} string"))),
                         Some('\\') if quote == '\'' => match chars.get(index + 1) {
                             Some(&escaped) => {
                                 text.push(escaped);
                                 index += 2;
                             }
-                            None => return Err("dangling escape".to_owned()),
+                            None => return Err(error::source("dangling escape")),
                         },
                         Some(&c) if c == quote => {
                             index += 1;
@@ -447,7 +449,10 @@ fn parse(source: &str) -> Result<Vec<Sexp>, String> {
                 } else {
                     Sexp::Name(text)
                 };
-                stack.last_mut().ok_or("unbalanced input")?.push(value);
+                stack
+                    .last_mut()
+                    .ok_or_else(|| error::source("unbalanced input"))?
+                    .push(value);
             }
             _ => {
                 let start = index;
@@ -460,15 +465,15 @@ fn parse(source: &str) -> Result<Vec<Sexp>, String> {
                 let atom: String = chars[start..index].iter().collect();
                 stack
                     .last_mut()
-                    .ok_or("unbalanced input")?
+                    .ok_or_else(|| error::source("unbalanced input"))?
                     .push(Sexp::Atom(atom));
             }
         }
     }
     if stack.len() != 1 {
-        return Err("unbalanced `(`".to_owned());
+        return Err(error::source("unbalanced `(`"));
     }
-    stack.pop().ok_or_else(|| "empty parse".to_owned())
+    stack.pop().ok_or_else(|| error::source("empty parse"))
 }
 
 /// A file's module: its identity and the forms of its `cl:text`.
@@ -489,20 +494,20 @@ fn find_form<'a>(form: &'a Sexp, head: &str) -> Option<&'a Sexp> {
 }
 
 /// Read the `cl:comment` / `cl:ttl` / `cl:text` envelope every upstream CLIF file shares.
-fn read_module(source: &str) -> Result<Module, String> {
+fn read_module(source: &str) -> Result<Module, Diag> {
     let forms = parse(source)?;
     let [outer] = forms.as_slice() else {
-        return Err(format!(
+        return Err(error::source(format!(
             "expected one top-level form, found {}",
             forms.len()
-        ));
+        )));
     };
-    let ttl = find_form(outer, "cl:ttl").ok_or("no cl:ttl module form")?;
+    let ttl = find_form(outer, "cl:ttl").ok_or_else(|| error::source("no cl:ttl module form"))?;
     let iri = match ttl.items().get(1) {
         Some(Sexp::Name(iri) | Sexp::Atom(iri)) => iri.clone(),
-        _ => return Err("cl:ttl names no module".to_owned()),
+        _ => return Err(error::source("cl:ttl names no module")),
     };
-    let text = find_form(outer, "cl:text").ok_or("no cl:text body")?;
+    let text = find_form(outer, "cl:text").ok_or_else(|| error::source("no cl:text body"))?;
     let body = if find_form(text, "cl:ttl").is_some() {
         ttl.items()
     } else {
