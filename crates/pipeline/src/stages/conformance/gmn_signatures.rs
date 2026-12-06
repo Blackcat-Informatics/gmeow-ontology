@@ -13,8 +13,9 @@ use std::sync::{Arc, OnceLock};
 use gmeow_action_cache::{
     ActionInput, ActionStore, FileKind, STORE_FORMAT_VERSION, StoreLimits, bytes_digest,
 };
-use purrdf::sparql::{NativeSparqlEngine, PreparedQuery, QueryOptions};
-use purrdf::{DatasetMut, MutableDataset, RdfDataset, SparqlResult, parse_dataset};
+use gmeow_logic::select_rows::{SelectFoldError, count_select_rows};
+use purrdf::sparql::{NativeSparqlEngine, PreparedQuery};
+use purrdf::{DatasetMut, MutableDataset, RdfDataset, parse_dataset};
 
 use crate::stages::parse_sources::SourceCatalog;
 
@@ -99,7 +100,7 @@ fn observe(
     prepared: &PreparedQuery,
     injection: Option<&str>,
 ) -> Result<usize, gmeow_errors::Diag> {
-    let result = match injection {
+    let counted = match injection {
         Some(text) => {
             // A control adds only its tiny delta. The frozen authored base and
             // its indexes remain shared; no complete clone, freeze or reparse.
@@ -110,17 +111,14 @@ fn observe(
                 overlay.insert(quad).map_err(gmeow_errors::Diag::from)?;
             }
             let view = overlay.snapshot_view().map_err(gmeow_errors::Diag::from)?;
-            engine.query_prepared_view(&view, prepared, &[], &QueryOptions::EMPTY)
+            count_select_rows(engine, &view, prepared)
         }
-        None => engine.query_prepared(base, prepared, &[], &QueryOptions::EMPTY),
-    }
-    .map_err(gmeow_errors::Diag::from)?;
-    match result {
-        SparqlResult::Solutions { rows, .. } => Ok(rows.len()),
-        other => Err(super::stage_err(&format!(
-            "a GMN verify query must be a SELECT, got {other:?}"
-        ))),
-    }
+        None => count_select_rows(engine, base.as_ref(), prepared),
+    };
+    counted.map_err(|error| match error {
+        SelectFoldError::Open(diagnostic) => gmeow_errors::Diag::from(diagnostic),
+        other => super::stage_err(&format!("a GMN verify query could not be counted: {other}")),
+    })
 }
 
 pub(super) fn record(

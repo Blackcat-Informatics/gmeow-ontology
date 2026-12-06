@@ -18,10 +18,8 @@
 use std::sync::Arc;
 
 use gmeow_errors::{Finding, Location, Report, Severity};
-use purrdf::sparql::{NativeSparqlEngine, PreparedQuery, QueryOptions};
-use purrdf::{
-    DatasetMut, MutableDataset, QuadValues, RdfDataset, RdfQuad, RdfTerm, SparqlResult, TermValue,
-};
+use purrdf::sparql::{NativeSparqlEngine, PreparedQuery};
+use purrdf::{DatasetMut, MutableDataset, QuadValues, RdfDataset, RdfQuad, RdfTerm, TermValue};
 
 use crate::math_expression::{MATH_ALPHA_EQUIVALENCE_CLASS, MATH_ALPHA_EQUIVALENCE_CLASS_TYPE};
 use crate::reason::dl::gaps_from_unsupported;
@@ -622,55 +620,44 @@ fn verify_prepared(
     let mut violations = 0usize;
     for (name, query) in &prepared.queries {
         let stem = query_stem(name);
-        let result = prepared
-            .engine
-            .query_prepared(&reasoned, query, &[], &QueryOptions::EMPTY)
-            .map_err(|e| {
-                gmeow_errors::Diag::of_kind(crate::error::Verify {
-                    detail: format!("verify query {name} evaluation error: {e}"),
-                })
-            })?;
-
-        let (variables, result_rows) = match result {
-            SparqlResult::Solutions {
-                variables, rows, ..
-            } => (variables, rows),
-            SparqlResult::Boolean(_) | SparqlResult::Graph(_) => {
-                return Err(gmeow_errors::Diag::of_kind(crate::error::Verify {
-                    detail: format!(
-                        "verify query {name} must be a SPARQL SELECT (got ASK or \
-                         CONSTRUCT/DESCRIBE)"
-                    ),
-                }));
-            }
-        };
-
-        let mut rows: Vec<String> = Vec::new();
-        // The structured evidence-term citation surface: ONLY genuine
-        // `TermValue::Iri` bindings, never a literal's lexical form — so an
-        // agent-controlled overlay literal like `"see <urn:fake>"` can never be
-        // mistaken for a citation (unlike a text-scrape over the rendered
-        // `detail` string below, which cannot distinguish a bare IRI term from
-        // angle-bracket text inside a quoted literal).
-        let mut cited_iris: std::collections::BTreeSet<String> = std::collections::BTreeSet::new();
-        for sol in &result_rows {
-            let mut binding: Vec<String> = Vec::new();
-            for (var, cell) in variables.iter().zip(sol.iter()) {
-                // Unbound variables are omitted, mirroring the prior oxigraph
-                // `QuerySolution::iter()` which only yields bound (var, term) pairs.
-                if let Some(term) = cell {
-                    binding.push(format!("{}={}", var, term_display(term)));
-                    if let purrdf::TermValue::Iri(iri) = term {
-                        cited_iris.insert(iri.clone());
+        // Fold each row into the two things retained: its sorted binding string and the cited
+        // IRIs. The structured evidence-term citation surface is ONLY genuine `TermValue::Iri`
+        // bindings, never a literal's lexical form, so an agent-controlled overlay literal like
+        // `"see <urn:fake>"` can never be mistaken for a citation.
+        let (mut rows, cited_iris) = crate::select_rows::fold_select_rows(
+            &prepared.engine,
+            reasoned.as_ref(),
+            query,
+            &[],
+            (
+                Vec::<String>::new(),
+                std::collections::BTreeSet::<String>::new(),
+            ),
+            |(rows, cited_iris), columns, cells| -> Result<(), std::convert::Infallible> {
+                let mut binding: Vec<String> = Vec::new();
+                for (var, cell) in columns.names().iter().zip(cells.iter()) {
+                    // Unbound variables are omitted, mirroring the prior oxigraph
+                    // `QuerySolution::iter()` which only yields bound (var, term) pairs.
+                    if let Some(term) = cell {
+                        binding.push(format!("{}={}", var, term_display(term)));
+                        if let purrdf::TermValue::Iri(iri) = term {
+                            cited_iris.insert(iri.clone());
+                        }
                     }
                 }
-            }
-            // Sort the per-row bindings so the joined detail is independent of the
-            // query engine's variable-projection / iteration order — keeping the
-            // report content hash and the GTS feedback bundle byte-deterministic.
-            binding.sort();
-            rows.push(binding.join(", "));
-        }
+                // Sort the per-row bindings so the joined detail is independent of the
+                // query engine's variable-projection / iteration order, keeping the
+                // report content hash and the GTS feedback bundle byte-deterministic.
+                binding.sort();
+                rows.push(binding.join(", "));
+                Ok(())
+            },
+        )
+        .map_err(|e| {
+            gmeow_errors::Diag::of_kind(crate::error::Verify {
+                detail: format!("verify query {name} evaluation error: {e}"),
+            })
+        })?;
 
         if rows.is_empty() {
             continue;
