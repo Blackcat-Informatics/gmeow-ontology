@@ -98,16 +98,16 @@ fn native_generators_and_bound_targets_share_the_exact_value_algebra() {
     let half = Rational::new(1, 2).unwrap();
     let length = DimVector::unit(0).unwrap();
     let cases = [
-        (Value::Int(6), Value::Int(4), ArithOp::Div, Value::Int(1)),
+        (Value::int(6), Value::int(4), ArithOp::Div, Value::int(1)),
         (
-            Value::Int(6),
-            Value::Int(4),
+            Value::int(6),
+            Value::int(4),
             ArithOp::ExactDiv,
             Value::Rat(Rational::new(3, 2).unwrap()),
         ),
         (
             Value::Rat(half),
-            Value::Int(3),
+            Value::int(3),
             ArithOp::Mul,
             Value::Rat(Rational::new(3, 2).unwrap()),
         ),
@@ -119,7 +119,7 @@ fn native_generators_and_bound_targets_share_the_exact_value_algebra() {
         ),
         (
             Value::Quantity(half, Box::new(length)),
-            Value::Int(4),
+            Value::int(4),
             ArithOp::Mul,
             Value::Quantity(Rational::new(2, 1).unwrap(), Box::new(length)),
         ),
@@ -154,9 +154,9 @@ fn native_generators_and_bound_targets_share_the_exact_value_algebra() {
         );
     }
     let cross_type = [
-        ("left", emit_term(&Value::Int(6))),
-        ("right", emit_term(&Value::Int(2))),
-        ("result", emit_term(&Value::Int(3))),
+        ("left", emit_term(&Value::int(6))),
+        ("right", emit_term(&Value::int(2))),
+        ("result", emit_term(&Value::int(3))),
     ];
     assert_eq!(
         evaluate(&operation(ArithOp::ExactDiv), &cross_type),
@@ -169,21 +169,15 @@ fn native_binding_failure_modes_preserve_error_and_filter_distinctions() {
     let builtin = operation(ArithOp::Div);
     assert_eq!(evaluate(&builtin, &[]), BuiltinOutcome::Unbound);
     let mut bindings = vec![
-        ("left", emit_term(&Value::Int(6))),
-        ("right", emit_term(&Value::Int(0))),
+        ("left", emit_term(&Value::int(6))),
+        ("right", emit_term(&Value::int(0))),
     ];
     assert_eq!(
         evaluate(&builtin, &bindings),
         BuiltinOutcome::Error(BuiltinError::ZeroDivisor)
     );
-    bindings[0].1 = emit_term(&Value::Int(i64::MIN));
-    bindings[1].1 = emit_term(&Value::Int(-1));
-    assert_eq!(
-        evaluate(&builtin, &bindings),
-        BuiltinOutcome::Error(BuiltinError::Overflow)
-    );
-    bindings[0].1 = emit_term(&Value::Int(6));
-    bindings[1].1 = emit_term(&Value::Int(2));
+    bindings[0].1 = emit_term(&Value::int(6));
+    bindings[1].1 = emit_term(&Value::int(2));
     bindings.push(("result", TermValue::simple_literal("3")));
     assert_eq!(evaluate(&builtin, &bindings), BuiltinOutcome::Filter(false));
     bindings[0].1 = TermValue::iri("urn:6");
@@ -192,7 +186,7 @@ fn native_binding_failure_modes_preserve_error_and_filter_distinctions() {
 
 #[test]
 fn native_type_components_govern_numeric_admission() {
-    let numeric = emit_term(&Value::Int(3));
+    let numeric = emit_term(&Value::int(3));
     let mut language = numeric.clone();
     let TermValue::Literal { language: tag, .. } = &mut language else {
         unreachable!()

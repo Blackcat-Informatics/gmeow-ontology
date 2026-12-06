@@ -13,11 +13,11 @@ fn variable(name: &str) -> QTerm {
 
 fn solution(value: i64) -> Solution {
     Solution {
-        bindings: vec![("value".into(), emit_term(&Value::Int(value)))],
+        bindings: vec![("value".into(), emit_term(&Value::int(value)))],
         source_facts: vec![Fact {
             subject: purrdf::TermValue::iri("urn:source"),
             predicate: "urn:value".into(),
-            object: emit_term(&Value::Int(value)),
+            object: emit_term(&Value::int(value)),
         }],
     }
 }
@@ -50,7 +50,7 @@ fn native_post_join_generators_feed_later_filters_and_retain_lineage() {
         "post-join filtering retains the existing allocation"
     );
     for (row, (source, result)) in output.iter().zip([(2, 6), (3, 4)]) {
-        assert_eq!(row.get("result"), Some(&emit_term(&Value::Int(result))));
+        assert_eq!(row.get("result"), Some(&emit_term(&Value::int(result))));
         assert_eq!(row.source_facts, solution(source).source_facts);
     }
 }
@@ -78,7 +78,7 @@ fn a_later_ordinary_builtin_gap_discards_all_prior_candidates() {
         gaps[0].bindings,
         [(
             "value".into(),
-            crate::provenance::term_display(&emit_term(&Value::Int(0)))
+            crate::provenance::term_display(&emit_term(&Value::int(0)))
         )]
     );
 }
