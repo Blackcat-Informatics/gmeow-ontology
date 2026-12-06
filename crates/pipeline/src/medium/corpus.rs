@@ -589,10 +589,7 @@ pub fn assemble_with_cache(
                             .project_graph(Some(&purrdf::RdfTerm::iri(graph)))?;
                         let ntriples = purrdf::canonical_flat_nquads(
                             &projected,
-                            &mut purrdf::CanonicalizationControl::new(
-                                purrdf::CANON_CORPUS_POLICY,
-                                None,
-                            ),
+                            &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
                         )
                         .map_err(|err| {
                             invalid_declaration(format!(
