@@ -476,10 +476,7 @@ impl StageReceipt {
                     digest: bundle
                         .graph_digest(
                             &graph,
-                            &mut purrdf::CanonicalizationControl::new(
-                                purrdf::CANON_CORPUS_POLICY,
-                                None,
-                            ),
+                            &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
                         )?
                         .to_hex(),
                     structural_count: u64::try_from(count).map_err(|_| {
@@ -953,7 +950,7 @@ fn validate_handle_projection(
             purrdf::datasets_isomorphic(
                 graph,
                 &expected,
-                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+                &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
             )
             .map_err(|e| error(e.to_string()))?
         }
@@ -1452,7 +1449,7 @@ impl CachedBundle {
         // value and its query indexes without serializing through RDF text.
         let dataset_pack = PackBuilder::build_bytes(
             bundle.dataset(),
-            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+            &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
         )
         .map_err(|e| {
             gmeow_errors::Diag::of_kind(crate::error::Decode::new(format!(
@@ -1627,7 +1624,7 @@ impl<Bytes: AsRef<[u8]> + Into<Vec<u8>>> CachedBundle<Bytes> {
             let pinned = bundle
                 .graph_digest(
                     &h.graph,
-                    &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+                    &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
                 )
                 .map_err(|e| {
                     gmeow_errors::Diag::of_kind(crate::error::Decode::new(format!(
@@ -1662,7 +1659,7 @@ impl<Bytes: AsRef<[u8]> + Into<Vec<u8>>> CachedBundle<Bytes> {
                     h.graph.clone(),
                     payload,
                     pinned,
-                    &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+                    &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
                 )
                 .map_err(|e| {
                     gmeow_errors::Diag::of_kind(crate::error::Decode::new(format!(
@@ -1680,7 +1677,7 @@ impl<Bytes: AsRef<[u8]> + Into<Vec<u8>>> CachedBundle<Bytes> {
                 crate::bundle::bundle_from_artifacts(BTreeMap::new(), DatasetProvenance::new());
             let carrier_digest = |bundle: &PipelineBundleAlias| {
                 bundle
-                    .digest(&mut purrdf::CanonicalizationControl::new(
+                    .digest(&mut crate::canon_control::admitted(
                         purrdf::CANON_CORPUS_POLICY,
                         None,
                     ))

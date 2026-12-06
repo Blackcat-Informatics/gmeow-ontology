@@ -220,7 +220,7 @@ fn definition_digest(
     let canon = purrdf::canonical_flat_nquads_with(
         sub.inner(),
         purrdf::rdfc12::CanonHash::Sha256,
-        &mut purrdf::CanonicalizationControl::new(purrdf::rdfc12::RDFC_V2_CORPUS_POLICY, None),
+        &mut crate::canon_control::admitted(purrdf::rdfc12::RDFC_V2_CORPUS_POLICY, None),
     )
     .map_err(|e| {
         gmeow_errors::Diag::of_kind(crate::error::Parse {

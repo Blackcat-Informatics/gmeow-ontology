@@ -118,7 +118,7 @@ pub(super) fn record(
     let reasoning_projection_digest = purrdf::rdfc12::try_flat_digest_view(
         reasoning_context.as_ref(),
         CanonHash::Sha256,
-        &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+        &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
     )
     .map_err(fail)?
     .to_hex();
