@@ -77,7 +77,7 @@ pub(super) fn resolve_operand<'a>(
     lookup: &impl Fn(&str) -> Option<Binding<'a>>,
 ) -> Operand {
     let value = match term {
-        QTerm::Num(n) => return Operand::Bound(Value::Int(*n)),
+        QTerm::Num(n) => return Operand::Bound(Value::int(*n)),
         QTerm::Var(name) => match lookup(name) {
             Some(binding) => binding.numeric(),
             None => return Operand::Unbound,
