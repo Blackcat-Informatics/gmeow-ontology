@@ -1,0 +1,14 @@
+# Competency: which specifications does each identified realization realize? A particular
+# realizes the individual it concretizes and every individual that one determines, so the
+# ancestors of a realization are the isConcretizationOf step followed by any number of
+# isDeterminationOf steps.
+PREFIX logic: <https://blackcatinformatics.ca/logic/>
+
+SELECT ?unit ?specification WHERE {
+    ?unit a logic:ConcreteParticular ;
+          logic:isConcretizationOf/logic:isDeterminationOf* ?specification .
+    FILTER(?unit IN (
+        <https://blackcatinformatics.ca/gmeow/examples/logic/schematic/unit17>,
+        <https://blackcatinformatics.ca/gmeow/examples/logic/schematic/unit18>))
+}
+ORDER BY ?unit ?specification

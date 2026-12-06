@@ -27,4 +27,5 @@ skip = Cargo.lock,fuzz/Cargo.lock,*.svg,*.png,*.po,imports,imports/*,tests/fixtu
 # class and mentionIn is its mention counterpart's containing-block property. Their
 # declared spellings are intentional; ordinary prose uses cross-reference and mention in.
 # SHS is the official Secure Hash Standard abbreviation in NIST FIPS 180-4.
-ignore-words-list = lod,derails,gmeow,nmo,gufo,nd,opne,ned,intoto,crate,ser,fpr,beng,fo,te,intensional,intensionally,intension,hendler,pease,vor,ans,notin,fof,ehr,sme,ore,lits,ot,covert,pres,falso,atmost,atleast,deriver,exemple,crossreference,mentionin,plantext,shs
+# allocatedp (the jemalloc control `thread.allocatedp`, a pointer to the thread allocation counter).
+ignore-words-list = lod,derails,gmeow,nmo,gufo,nd,opne,ned,intoto,crate,ser,fpr,beng,fo,te,intensional,intensionally,intension,hendler,pease,vor,ans,notin,fof,ehr,sme,ore,lits,ot,covert,pres,falso,atmost,atleast,deriver,exemple,crossreference,mentionin,plantext,shs,allocatedp

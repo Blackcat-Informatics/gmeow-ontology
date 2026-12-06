@@ -28,12 +28,16 @@
 
 use gmeow_errors::Diag;
 
+pub mod external;
 pub mod reader;
 pub mod writer;
 
 pub use reader::parse_clif_str;
 pub use writer::project_clif;
 
+#[cfg(test)]
+#[path = "external.tests.rs"]
+mod external_tests;
 #[cfg(test)]
 mod tests;
 
@@ -120,8 +124,9 @@ enum Token {
     Atom(Atom),
 }
 
-/// Tokenize CLIF source, stripping `;`-to-EOL comments. Returns the token stream.
-fn lex(src: &str) -> gmeow_errors::Result<Vec<Token>> {
+/// Tokenize CLIF source, stripping `;`-to-EOL comments. Returns each token with the character
+/// offset where it starts; a lexical error carries the offset it was found at.
+fn lex_spanned(src: &str) -> Result<Vec<(Token, usize)>, (usize, Diag)> {
     let mut tokens = Vec::new();
     let chars: Vec<char> = src.chars().collect();
     let mut i = 0;
@@ -138,56 +143,71 @@ fn lex(src: &str) -> gmeow_errors::Result<Vec<Token>> {
                 }
             }
             '(' => {
-                tokens.push(Token::Open);
+                tokens.push((Token::Open, i));
                 i += 1;
             }
             ')' => {
-                tokens.push(Token::Close);
+                tokens.push((Token::Close, i));
                 i += 1;
             }
             // A `'…'`-quoted CL name.
             '\'' => {
-                let (val, next) = lex_quoted(&chars, i + 1, '\'')?;
-                tokens.push(Token::Atom(Atom::Name(val)));
+                let (val, next) = lex_quoted(&chars, i + 1, '\'').map_err(|e| (i, e))?;
+                tokens.push((Token::Atom(Atom::Name(val)), i));
                 i = next;
             }
             // A `"…"`-quoted string.
             '"' => {
-                let (val, next) = lex_quoted(&chars, i + 1, '"')?;
-                tokens.push(Token::Atom(Atom::Str(val)));
+                let (val, next) = lex_quoted(&chars, i + 1, '"').map_err(|e| (i, e))?;
+                tokens.push((Token::Atom(Atom::Str(val)), i));
                 i = next;
             }
             // A `?var`.
             '?' => {
                 let (val, next) = lex_bare(&chars, i + 1);
                 if val.is_empty() {
-                    return Err(Diag::of_kind(crate::error::Clif {
-                        detail: "empty variable name after '?'".to_owned(),
-                    }));
+                    return Err((
+                        i,
+                        Diag::of_kind(crate::error::Clif {
+                            detail: "empty variable name after '?'".to_owned(),
+                        }),
+                    ));
                 }
-                tokens.push(Token::Atom(Atom::Var(val)));
+                tokens.push((Token::Atom(Atom::Var(val)), i));
                 i = next;
             }
             // A `@lang`.
             '@' => {
                 let (val, next) = lex_bare(&chars, i + 1);
                 if val.is_empty() {
-                    return Err(Diag::of_kind(crate::error::Clif {
-                        detail: "empty language tag after '@'".to_owned(),
-                    }));
+                    return Err((
+                        i,
+                        Diag::of_kind(crate::error::Clif {
+                            detail: "empty language tag after '@'".to_owned(),
+                        }),
+                    ));
                 }
-                tokens.push(Token::Atom(Atom::Lang(val)));
+                tokens.push((Token::Atom(Atom::Lang(val)), i));
                 i = next;
             }
             // A bare symbol.
             _ => {
                 let (val, next) = lex_bare(&chars, i);
-                tokens.push(Token::Atom(Atom::Symbol(val)));
+                tokens.push((Token::Atom(Atom::Symbol(val)), i));
                 i = next;
             }
         }
     }
     Ok(tokens)
+}
+
+/// Tokenize CLIF source, stripping `;`-to-EOL comments.
+fn lex(src: &str) -> gmeow_errors::Result<Vec<Token>> {
+    Ok(lex_spanned(src)
+        .map_err(|(_, diag)| diag)?
+        .into_iter()
+        .map(|(token, _)| token)
+        .collect())
 }
 
 /// Read a `'…'` / `"…"`-quoted token body (starting AFTER the opening quote), honoring

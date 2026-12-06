@@ -16,6 +16,7 @@
 // Successful producer inputs are shared without flattening failed initialization.
 #![feature(once_cell_try)]
 
+mod dev_bfo_inventory;
 mod dev_build;
 mod dev_common;
 mod dev_conformance;
@@ -25,6 +26,9 @@ mod dev_feedback;
 mod dev_gates;
 mod dev_i18n;
 mod dev_logic;
+mod dev_loze_coverage;
+mod dev_loze_inventory;
+mod dev_loze_trace;
 mod dev_medium_sweep;
 mod dev_native_receipt_vectors;
 mod dev_pipeline_reads;
@@ -502,6 +506,48 @@ pub struct RefreshTargetAxiomsArgs {
     target: String,
 }
 
+/// Arguments for [`Commands::LozeCoverage`].
+#[derive(Debug, clap::Args)]
+#[group(id = "LozeCoverage")]
+pub struct LozeCoverageArgs {
+    /// Publish the derived coverage inventory to `imports/loze/coverage.json`.
+    #[arg(long = "write")]
+    write: bool,
+}
+
+/// Arguments for [`Commands::LozeTrace`].
+#[derive(Debug, clap::Args)]
+#[group(id = "LozeTrace")]
+pub struct LozeTraceArgs {
+    /// Publish the derived trace to `imports/loze/composition-trace.json`.
+    #[arg(long = "write")]
+    write: bool,
+}
+
+/// Arguments for [`Commands::LozeInventory`].
+#[derive(Debug, clap::Args)]
+#[group(id = "LozeInventory")]
+pub struct LozeInventoryArgs {
+    /// Publish the derived inventory to `imports/loze/inventory.json`.
+    #[arg(long = "write", conflicts_with = "vendor")]
+    write: bool,
+    /// Fetch the pinned files at the pinned revision, verified against the pinned digests (network).
+    #[arg(long = "vendor")]
+    vendor: bool,
+}
+
+/// Arguments for [`Commands::BfoInventory`].
+#[derive(Debug, clap::Args)]
+#[group(id = "BfoInventory")]
+pub struct BfoInventoryArgs {
+    /// Publish the derived inventory to `imports/bfo-2020/inventory.json`.
+    #[arg(long = "write", conflicts_with = "vendor")]
+    write: bool,
+    /// Fetch the pinned files at the pinned revision, verified against the pinned digests (network).
+    #[arg(long = "vendor")]
+    vendor: bool,
+}
+
 /// Arguments for [`Commands::Wikidata`].
 #[derive(Debug, clap::Args)]
 #[group(id = "Wikidata")]
@@ -914,6 +960,18 @@ pub enum Commands {
     /// Re-vendor minimal target-axiom snapshots (network).
     #[command(name = "refresh-target-axioms")]
     RefreshTargetAxioms(RefreshTargetAxiomsArgs),
+    /// Derive and check the BFO 2020 Common Logic inventory from the pinned upstream files.
+    #[command(name = "bfo-inventory")]
+    BfoInventory(BfoInventoryArgs),
+    /// Derive and check the LOZE grounding-target inventory from the pinned RDF.
+    #[command(name = "loze-inventory")]
+    LozeInventory(LozeInventoryArgs),
+    /// Derive and check the LOZE coverage inventory from the target inventory and slice manifests.
+    #[command(name = "loze-coverage")]
+    LozeCoverage(LozeCoverageArgs),
+    /// Compose LOZE grounding through the GMEOW identity into the gUFO, BFO, DUL and process-model bridge rows.
+    #[command(name = "loze-trace")]
+    LozeTrace(LozeTraceArgs),
     /// Build alignment axioms + VoID linksets from SSSOM.
     Mappings,
     /// Validate the Wikidata QIDs/PIDs used in the mappings.
@@ -1415,6 +1473,30 @@ pub fn run() -> i32 {
         Commands::RefreshTargetAxioms(RefreshTargetAxiomsArgs { target }) => {
             dev_project::refresh_target_axioms(&target)
         }
+        Commands::BfoInventory(BfoInventoryArgs { write, vendor }) => {
+            dev_bfo_inventory::run(match (write, vendor) {
+                (_, true) => dev_bfo_inventory::Mode::Vendor,
+                (true, _) => dev_bfo_inventory::Mode::Write,
+                _ => dev_bfo_inventory::Mode::Check,
+            })
+        }
+        Commands::LozeInventory(LozeInventoryArgs { write, vendor }) => {
+            dev_loze_inventory::run(match (write, vendor) {
+                (_, true) => dev_loze_inventory::Mode::Vendor,
+                (true, _) => dev_loze_inventory::Mode::Write,
+                _ => dev_loze_inventory::Mode::Check,
+            })
+        }
+        Commands::LozeCoverage(LozeCoverageArgs { write }) => dev_loze_coverage::run(if write {
+            dev_loze_coverage::Mode::Write
+        } else {
+            dev_loze_coverage::Mode::Check
+        }),
+        Commands::LozeTrace(LozeTraceArgs { write }) => dev_loze_trace::run(if write {
+            dev_loze_trace::Mode::Write
+        } else {
+            dev_loze_trace::Mode::Check
+        }),
         Commands::Mappings => dev_build::mappings(),
         Commands::Wikidata(WikidataArgs {
             existence,

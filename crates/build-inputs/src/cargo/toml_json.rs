@@ -11,24 +11,24 @@ use purrdf_lex::json::{
 
 /// Retain the pinned TOML scalar, datetime and table byte profile.
 /// JSON semantic commitments require finite floating-point values.
-pub(super) fn encode(value: &toml::Value) -> Result<Vec<u8>> {
+pub(super) fn encode(value: &gmeow_toml_value::Value) -> Result<Vec<u8>> {
     Ok(record::to_vec(&project(value)?))
 }
 
 /// Project supported TOML values while retaining nested refusal locations.
-fn project(value: &toml::Value) -> Result<Value> {
+fn project(value: &gmeow_toml_value::Value) -> Result<Value> {
     match value {
-        toml::Value::String(value) => Ok(value.to_json()),
-        toml::Value::Integer(value) => Ok(value.to_json()),
-        toml::Value::Float(value) if value.is_finite() => Ok(value.to_json()),
-        toml::Value::Float(value) => Err(fail(format!(
+        gmeow_toml_value::Value::String(value) => Ok(value.to_json()),
+        gmeow_toml_value::Value::Integer(value) => Ok(value.to_json()),
+        gmeow_toml_value::Value::Float(value) if value.is_finite() => Ok(value.to_json()),
+        gmeow_toml_value::Value::Float(value) => Err(fail(format!(
             "non-finite TOML float {value} cannot enter a JSON semantic commitment"
         ))),
-        toml::Value::Boolean(value) => Ok(value.to_json()),
-        toml::Value::Datetime(value) => Ok(Object::new()
+        gmeow_toml_value::Value::Boolean(value) => Ok(value.to_json()),
+        gmeow_toml_value::Value::Datetime(value) => Ok(Object::new()
             .with("$__toml_private_datetime", value.to_string().to_json())
             .into()),
-        toml::Value::Array(values) => values
+        gmeow_toml_value::Value::Array(values) => values
             .iter()
             .enumerate()
             .map(|(index, value)| {
@@ -36,7 +36,7 @@ fn project(value: &toml::Value) -> Result<Value> {
             })
             .collect::<Result<Vec<_>>>()
             .map(Value::Array),
-        toml::Value::Table(fields) => {
+        gmeow_toml_value::Value::Table(fields) => {
             let mut result = Object::new();
             for (name, value) in fields {
                 result.insert(

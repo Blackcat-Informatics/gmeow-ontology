@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Fail-witness for ex:saNoRetiredMonetaryScalar. An amount is stated through the
+# retired gmeow: scalar value property instead of math:quantityValue. Unioned with
+# the module, it makes the ban's ASK hold. The real module never carries it.
+
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ce:    <https://example.org/finance/counter-examples/> .
+
+ce:amount gmeow:monetaryValue "100.00"^^xsd:decimal .

@@ -73,7 +73,7 @@ sha2.workspace = true
 # The dependency-free license-token policy classifier the `extract` guard uses.
 gmeow-license = { path = "../license" }
 # The trust-policy TOML the signed-bundle `validate` pre-gate reads.
-toml.workspace = true
+gmeow-toml-value = { path = "../toml-value" }
 # The repo HTTP client for the `refresh-target-axioms` re-vendor lane.
 ureq.workspace = true
 # The substrate CBOR value a GTS blob's public metadata is read as (feedback-bundle reader).

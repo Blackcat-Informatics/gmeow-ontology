@@ -66,7 +66,8 @@ pub fn parse_clif_str(
         return Err(Diag::of_kind(crate::error::Clif {
             detail:
                 "CLIF has idiomatic FOL sentences but no `;; @@gmeow-rdf-meta@@` carrier block; \
-             reconstruction from the FOL view alone is lossy and unsupported."
+             reconstruction from the FOL view alone is lossy and unsupported; read external CLIF \
+             with `read_external_clif`."
                     .to_owned(),
         }));
     }

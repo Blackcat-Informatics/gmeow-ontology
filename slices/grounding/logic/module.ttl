@@ -17265,7 +17265,12 @@ logic:termDistinct
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
     rdfs:label "term distinct"@x-gmeow-english ;
-    skos:definition "A comparison relation the procedural-constraint SPARQL fragment lowers to a FILTER ( ?a != ?b ) over two already-bound terms (rather than a triple pattern). The inequality peer of logic:termEqual; it binds nothing, only tests inequality."@x-gmeow-english ;
+    skos:definition "A comparison relation with two uses. Inside a rule body or constraint, the procedural-constraint SPARQL fragment lowers it to a FILTER ( ?a != ?b ) over two already-bound terms (rather than a triple pattern); it binds nothing, only tests inequality, and is the inequality peer of logic:termEqual. As a standalone top-level formula over two logic:termIri constants it asserts that those two named terms are not the same term, and the native engine reads it as logic:differentFrom."@x-gmeow-english ;
+    skos:example "ex:notTheSameClass a logic:Formula ; logic:relation logic:termDistinct ; logic:argument ex:Employee , ex:Contractor ."@x-gmeow-english ;
+    skos:scopeNote "Two class terms that are not the same class may still share instances: a top-level non-identity of class terms is a statement about the classes as individuals and is not disjointness. A top-level atom with a variable argument asserts nothing and is rejected."@x-gmeow-english ;
+    gmeow:useWhen "Use as a standalone ground formula to assert that two named terms, including two class terms, are not the same term, or as an inequality test inside a rule body or constraint."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not use it with a variable argument at top level, and do not use it to claim that two classes share no instance; use logic:disjointWith for that."@x-gmeow-english ;
+    gmeow:howToUse "Assert it as a standalone formula over two logic:termIri constants, or place it in a rule body or constraint over bound terms."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 logic:termIn
@@ -21932,7 +21937,7 @@ logic:differentFrom
     skos:example "ex:markTwain logic:differentFrom ex:charlesDickens ."@x-gmeow-english ;
     skos:scopeNote "The assertion blocks an identity inference that would otherwise unify the two individuals."@x-gmeow-english ;
     gmeow:useWhen "Use when two individuals must be kept distinct under the unique-name-defeating open world."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not use for classes; use logic:disjointWith there."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not use for classes; assert their non-identity with a top-level ground logic:termDistinct over the two class terms, or use logic:disjointWith when they share no instance."@x-gmeow-english ;
     gmeow:howToUse "Relate the two individuals to forbid their identification."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
@@ -25691,3 +25696,146 @@ logic:termGreater
     gmeow:useWhen "Use in an integrity Formula to compare bound finite numeric values without lexical ordering, RDF term-identity comparison or value creation."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid asserting this predicate as data, binding an operand with it, coercing invalid literals, treating it as ordinary-rule rdfNumericGreater or claiming identical projected semantics for every RDF datatype."@x-gmeow-english ;
     gmeow:howToUse "Supply exactly two ordered operands and bind every variable through positive stored relations. Native evaluation compares shared finite numeric values; procedural projection emits greater-than or its less-than-or-equal negation. Retain explicit numeric admission for equivalence within a finite numeric profile."@x-gmeow-english .
+
+# --- Schematic individuals: determination and concretization ---------------------
+
+logic:SchematicIndividual
+    a logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "Schematic Individual"@x-gmeow-english ;
+    logic:disjointWith logic:ConcreteParticular ;
+    skos:definition "A repeatable individual whose identity is independent of any description of it and of any copy of it: a product model, a procedure, a standing specification. It is an individual, not a class, so it can be named, versioned, determined further and concretized; classification of a particular under a class stays a separate act (logic:instanceOf)."@x-gmeow-english ;
+    skos:example "ex:modelA is a logic:SchematicThing; ex:modelARevB logic:isDeterminationOf ex:modelA; ex:unit17 logic:isConcretizationOf ex:modelARevB ."@x-gmeow-english ;
+    skos:scopeNote "Covers schematic things (SchematicThing) and schematic eventualities (SchematicEventuality). Exhaustiveness and single-location commitments belong to the selected LOZE theory, not to this class."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a class whose members are the point (use logic:Class), for a document that merely describes the individual, and for a particular copy (use logic:ConcreteParticular)."@x-gmeow-english ;
+    gmeow:howToUse "Type the repeatable individual with the thing or eventuality subclass, link more specific versions with logic:isDeterminationOf and attach each copy or run with logic:isConcretizationOf."@x-gmeow-english ;
+    gmeow:useWhen "Use for a model, specification or procedure that several particulars realize and that can be refined by further specification while keeping its identity."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+logic:SchematicThing
+    a logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "Schematic Thing"@x-gmeow-english ;
+    logic:subClassOf logic:SchematicIndividual ;
+    skos:definition "A logic:SchematicIndividual whose concretizations are enduring things: a product model, a component design, a standing physical specification."@x-gmeow-english ;
+    skos:example "ex:modelA a logic:SchematicThing ."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a procedure or any specification whose realizations unfold in time (use logic:SchematicEventuality)."@x-gmeow-english ;
+    gmeow:howToUse "Type the model with it and attach each built unit with logic:isConcretizationOf."@x-gmeow-english ;
+    gmeow:useWhen "Use for the repeatable specification of a physical or enduring kind of thing."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+logic:SchematicEventuality
+    a logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "Schematic Eventuality"@x-gmeow-english ;
+    logic:subClassOf logic:SchematicIndividual ;
+    skos:definition "A logic:SchematicIndividual whose concretizations are occurrences: a procedure, a protocol, a plan version whose runs are the particulars that realize it."@x-gmeow-english ;
+    skos:example "ex:procedureV2 a logic:SchematicEventuality ; ex:run9 logic:isConcretizationOf ex:procedureV2 ."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for an enduring physical specification (use logic:SchematicThing)."@x-gmeow-english ;
+    gmeow:howToUse "Type the procedure with it and attach each run with logic:isConcretizationOf; keep domain links such as logic:instantiatesPlan at their own domain."@x-gmeow-english ;
+    gmeow:useWhen "Use for the repeatable specification of something that happens."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+logic:ConcreteParticular
+    a logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "Concrete Particular"@x-gmeow-english ;
+    skos:definition "A particular that realizes a logic:SchematicIndividual: an identified unit built to a model or a run executed under a procedure. It is not itself repeatable and is disjoint from every logic:SchematicIndividual."@x-gmeow-english ;
+    skos:example "ex:unit17 a logic:ConcreteParticular ; logic:isConcretizationOf ex:modelARevB ."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a class of particulars or for a repeatable specification."@x-gmeow-english ;
+    gmeow:howToUse "Type the identified unit or run with it and relate it to its specification with logic:isConcretizationOf."@x-gmeow-english ;
+    gmeow:useWhen "Use for an identified copy or occurrence whose specification you want to query."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+logic:isDeterminationOf
+    a logic:ObjectProperty ,
+        logic:transitiveProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "is determination of"@x-gmeow-english ;
+    logic:domain logic:SchematicIndividual ;
+    logic:inverseOf logic:hasDetermination ;
+    logic:range logic:SchematicIndividual ;
+    skos:definition "Relates a more specific schematic individual to the less specific one it determines further: it keeps every essential commitment of the determined individual and may add more. Transitive: a determination of a determination is a determination."@x-gmeow-english ;
+    skos:example "ex:modelARevB logic:isDeterminationOf ex:modelA ."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a revision that drops an essential commitment of the earlier individual, and for a class subsumption; neither is determination."@x-gmeow-english ;
+    gmeow:howToUse "Assert it from the more specific individual to the less specific one; the transitive closure and the inverse are derived."@x-gmeow-english ;
+    gmeow:useWhen "Use to say one specification refines another while keeping what the earlier one committed to."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:hasDetermination
+    a logic:ObjectProperty ,
+        logic:transitiveProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "has determination"@x-gmeow-english ;
+    logic:domain logic:SchematicIndividual ;
+    logic:inverseOf logic:isDeterminationOf ;
+    logic:range logic:SchematicIndividual ;
+    skos:definition "The inverse of logic:isDeterminationOf: relates a schematic individual to a more specific individual that determines it further."@x-gmeow-english ;
+    skos:example "ex:modelA logic:hasDetermination ex:modelARevB ."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid asserting it alongside its inverse; assert one direction and read the other."@x-gmeow-english ;
+    gmeow:howToUse "Read it as the inverse view of logic:isDeterminationOf when walking from a general specification to its refinements."@x-gmeow-english ;
+    gmeow:useWhen "Use to enumerate the specifications that refine a given one."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:isConcretizationOf
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "is concretization of"@x-gmeow-english ;
+    logic:domain logic:ConcreteParticular ;
+    logic:inverseOf logic:hasConcretization ;
+    logic:propertyChainAxiom ( logic:isConcretizationOf logic:isDeterminationOf ) ;
+    logic:range logic:SchematicIndividual ;
+    skos:definition "Relates a particular to a schematic individual it realizes. A concretization of a determination also concretizes the determined ancestor (isConcretizationOf composed with isDeterminationOf entails isConcretizationOf), so the specifications a particular realizes are read off one query. It entails neither a class hierarchy, a passing assessment nor an advertised value as an observation."@x-gmeow-english ;
+    skos:example "ex:unit17 logic:isConcretizationOf ex:modelARevB ."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it to claim that the particular conforms to the specification, that its measured values equal the advertised ones, or that a class is a subclass of another."@x-gmeow-english ;
+    gmeow:howToUse "Assert it from the most specific specification the particular was built or run to; ancestors are derived by the property chain."@x-gmeow-english ;
+    gmeow:useWhen "Use to relate an identified unit or run to the model or procedure it realizes."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:hasConcretization
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "has concretization"@x-gmeow-english ;
+    logic:domain logic:SchematicIndividual ;
+    logic:inverseOf logic:isConcretizationOf ;
+    logic:range logic:ConcreteParticular ;
+    skos:definition "The inverse of logic:isConcretizationOf: relates a schematic individual to a particular that realizes it, directly or through a determination."@x-gmeow-english ;
+    skos:example "ex:modelA logic:hasConcretization ex:unit17 ."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid asserting it alongside its inverse; assert one direction and read the other."@x-gmeow-english ;
+    gmeow:howToUse "Query it to list the distinct units that share a model."@x-gmeow-english ;
+    gmeow:useWhen "Use to enumerate the particulars that realize a specification."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:essentialCommitment
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "essential commitment"@x-gmeow-english ;
+    logic:domain logic:SchematicIndividual ;
+    skos:definition "Relates a schematic individual to a feature it is essentially committed to. A determination must retain every essential commitment of the individual it determines (logic:DeterminationRetainsEssentialCommitmentConstraint) and may add others."@x-gmeow-english ;
+    skos:example "ex:modelA logic:essentialCommitment ex:ratedLoad ."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for incidental features that a revision may drop."@x-gmeow-english ;
+    gmeow:howToUse "Name the feature as a resource and assert it on the individual that is committed to it."@x-gmeow-english ;
+    gmeow:useWhen "Use to record what a specification may never lose when it is determined further."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:DeterminationRetainsEssentialCommitmentConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "a determination retains the essential commitments it determines"@x-gmeow-english ;
+    skos:definition "The logic:Constraint rejecting a schematic individual that is a logic:isDeterminationOf another but lacks one of that individual's logic:essentialCommitment values. A revision that drops an essential feature is therefore not a determination."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    logic:formalizes logic:isDeterminationOf ;
+    logic:severity "Violation" ;
+    logic:message "A logic:isDeterminationOf individual must carry every logic:essentialCommitment of the individual it determines; a revision that drops one is not a determination." ;
+    logic:integrity logic:determinationRetainsCommitmentForall .
+logic:determinationRetainsCommitmentForall a logic:Formula ;
+    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "base" ] , [ logic:termIndex 2 ; logic:termVariable "commitment" ] ;
+    logic:forall logic:determinationRetainsCommitmentImpl .
+logic:determinationRetainsCommitmentImpl a logic:Formula ; logic:antecedent logic:determinationRetainsCommitmentGuard ; logic:consequent logic:determinationRetainsCommitmentCons .
+logic:determinationRetainsCommitmentGuard a logic:Formula ; logic:and logic:determinationRetainsCommitmentDetermines , logic:determinationRetainsCommitmentBaseCommits .
+logic:determinationRetainsCommitmentDetermines a logic:Formula ; logic:relation logic:isDeterminationOf ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "base" ] .
+logic:determinationRetainsCommitmentBaseCommits a logic:Formula ; logic:relation logic:essentialCommitment ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "base" ] , [ logic:termIndex 1 ; logic:termVariable "commitment" ] .
+logic:determinationRetainsCommitmentCons a logic:Formula ; logic:relation logic:essentialCommitment ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "commitment" ] .

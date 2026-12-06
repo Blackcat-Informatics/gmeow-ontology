@@ -296,7 +296,7 @@ fn compile_mappings_with_sources(
             .collect();
         let measured = crate::catalog_families::check_target_catalogs(
             families,
-            targets,
+            targets.clone(),
             "lowered grounding correspondences",
         )?;
 
@@ -334,6 +334,26 @@ fn compile_mappings_with_sources(
             &measured,
             "lowered grounding correspondences",
         )?;
+        // Pinned-source admission: every target of a family bound to an upstream release is
+        // held to that release's vendored bytes, module identities and named constructs.
+        let pins = crate::catalog_families::pinned_source::load_pinned_sources(root, families)?;
+        let traces = crate::catalog_families::pinned_source::admit(
+            root,
+            &registry,
+            &pins,
+            targets,
+            &aligned.native_kernel_evidence,
+        )?;
+        for pin in &pins {
+            tracing::info!(
+                target: "pipeline_phase",
+                source = pin.iri.as_str(),
+                admitted_rows =
+                    crate::catalog_families::pinned_source::follow_cited_source(&traces, &pin.iri)
+                        .count(),
+                "pinned catalog source admitted"
+            );
+        }
         let observations = crate::catalog_families::RegistryObservations {
             registry,
             guarded_namespaces,
@@ -725,6 +745,17 @@ fn discharge_correspondence_laws(
         .with_native_sources(aligned.correspondences.native_sources.clone())?
         .with_projection_bindings(aligned.correspondences.projection_bindings.clone())?
         .with_projection_profiles(aligned.correspondences.projection_profiles.clone())?;
+    // Every authored composition must commute: matching middle endpoints, the outer endpoints
+    // on the result, one standpoint, and a result no stronger than its parts.
+    if let Some((declaration, reason)) =
+        gmeow_logic_compile::projections::correspondence_gates::composition_refusals(&program)
+            .into_iter()
+            .next()
+    {
+        return Err(stage_err(format!(
+            "authored composition <{declaration}> is refused: {reason}"
+        )));
+    }
     Ok(program)
 }
 
@@ -1300,7 +1331,7 @@ impl Stage for MappingsStage {
         crate::stages::attach::blob_reps(self.id())
     }
     fn impl_version(&self) -> &str {
-        "mappings.v27-admitted-grounding-publication"
+        "mappings.v28-pinned-source-admission"
     }
     fn input_files(&self, root: &Path) -> Result<Vec<std::path::PathBuf>, gmeow_errors::Diag> {
         // Raw source read: the alignment artifacts compile from the `dsl/mappings/`
@@ -1315,6 +1346,10 @@ impl Stage for MappingsStage {
         // selecting grounding-owner mappings; the typed publication binds that closure.
         files.extend(gmeow_validate::grounding_catalog::input_files(root)?);
         collect_files_recursive(&root.join("dsl").join("mappings"), &mut files)?;
+        // Pinned catalog sources: the vendored release, its derived inventory and the
+        // citation ledger are read by admission.
+        collect_files_recursive(&root.join("imports").join("loze"), &mut files)?;
+        files.push(root.join("metadata").join("references.ttl"));
         // Translation and glossary products consume every registered DSL owner,
         // including owners outside the mapping DSL source tree.
         files.extend(gmeow_docs::ontology_catalogs::dsl_input_files(root)?);

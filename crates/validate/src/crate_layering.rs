@@ -24,7 +24,7 @@ use gmeow_errors::{
     Diag, DiagLedger, FindingCategory, GateVerdict, Grade, Location, Report, Severity, StageId,
     Standpoint, register_code,
 };
-use toml::Value;
+use gmeow_toml_value::Value;
 
 /// The generic RDF 1.2 kernel. Slice/domain/adapter semantics layer above it.
 pub const KERNEL_CRATE: &str = "gmeow-rdf-core";
@@ -121,7 +121,7 @@ fn crate_name(manifest: &Value) -> Option<&str> {
         .and_then(Value::as_str)
 }
 
-fn dependency_tables(manifest: &Value) -> Vec<&toml::map::Map<String, Value>> {
+fn dependency_tables(manifest: &Value) -> Vec<&gmeow_toml_value::Table> {
     let mut tables = Vec::new();
     for key in DEP_TABLE_KEYS {
         if let Some(table) = manifest.get(*key).and_then(Value::as_table) {

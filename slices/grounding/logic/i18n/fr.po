@@ -13,6 +13,234 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgctxt "https://blackcatinformatics.ca/logic/SchematicIndividual|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Schematic Individual"
+msgstr "Individu schématique"
+
+msgctxt "https://blackcatinformatics.ca/logic/SchematicIndividual|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A repeatable individual whose identity is independent of any description of it and of any copy of it: a product model, a procedure, a standing specification. It is an individual, not a class, so it can be named, versioned, determined further and concretized; classification of a particular under a class stays a separate act (logic:instanceOf)."
+msgstr "Un individu répétable dont l’identité est indépendante de toute description et de toute copie : un modèle de produit, une procédure, une spécification permanente. C’est un individu et non une classe : on peut donc le nommer, le versionner, le déterminer davantage et le concrétiser ; le classement d’un particulier sous une classe reste un acte distinct (logic:instanceOf)."
+
+msgctxt "https://blackcatinformatics.ca/logic/SchematicIndividual|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:modelA is a logic:SchematicThing; ex:modelARevB logic:isDeterminationOf ex:modelA; ex:unit17 logic:isConcretizationOf ex:modelARevB ."
+msgstr "Exemple : ex:modelA is a logic:SchematicThing; ex:modelARevB logic:isDeterminationOf ex:modelA; ex:unit17 logic:isConcretizationOf ex:modelARevB ."
+
+msgctxt "https://blackcatinformatics.ca/logic/SchematicIndividual|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Covers schematic things (SchematicThing) and schematic eventualities (SchematicEventuality). Exhaustiveness and single-location commitments belong to the selected LOZE theory, not to this class."
+msgstr "Couvre les choses schématiques (SchematicThing) et les éventualités schématiques (SchematicEventuality). Les engagements d’exhaustivité et de localisation unique relèvent de la théorie LOZE sélectionnée, non de cette classe."
+
+msgctxt "https://blackcatinformatics.ca/logic/SchematicIndividual|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a model, specification or procedure that several particulars realize and that can be refined by further specification while keeping its identity."
+msgstr "À utiliser pour un modèle, une spécification ou une procédure que plusieurs particuliers réalisent et qui peut être affinée par une spécification plus poussée tout en gardant son identité."
+
+msgctxt "https://blackcatinformatics.ca/logic/SchematicIndividual|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a class whose members are the point (use logic:Class), for a document that merely describes the individual, and for a particular copy (use logic:ConcreteParticular)."
+msgstr "À éviter pour une classe dont les membres sont l’objet (utiliser logic:Class), pour un document qui ne fait que décrire l’individu et pour une copie particulière (utiliser logic:ConcreteParticular)."
+
+msgctxt "https://blackcatinformatics.ca/logic/SchematicIndividual|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the repeatable individual with the thing or eventuality subclass, link more specific versions with logic:isDeterminationOf and attach each copy or run with logic:isConcretizationOf."
+msgstr "Typer l’individu répétable avec la sous-classe chose ou éventualité, relier les versions plus spécifiques avec logic:isDeterminationOf et rattacher chaque copie ou exécution avec logic:isConcretizationOf."
+
+msgctxt "https://blackcatinformatics.ca/logic/SchematicThing|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Schematic Thing"
+msgstr "Chose schématique"
+
+msgctxt "https://blackcatinformatics.ca/logic/SchematicThing|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A logic:SchematicIndividual whose concretizations are enduring things: a product model, a component design, a standing physical specification."
+msgstr "Un logic:SchematicIndividual dont les concrétisations sont des choses durables : un modèle de produit, une conception de composant, une spécification physique permanente."
+
+msgctxt "https://blackcatinformatics.ca/logic/SchematicThing|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:modelA a logic:SchematicThing ."
+msgstr "Exemple : ex:modelA a logic:SchematicThing ."
+
+msgctxt "https://blackcatinformatics.ca/logic/SchematicThing|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the repeatable specification of a physical or enduring kind of thing."
+msgstr "À utiliser pour la spécification répétable d’une sorte de chose physique ou durable."
+
+msgctxt "https://blackcatinformatics.ca/logic/SchematicThing|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a procedure or any specification whose realizations unfold in time (use logic:SchematicEventuality)."
+msgstr "À éviter pour une procédure ou toute spécification dont les réalisations se déroulent dans le temps (utiliser logic:SchematicEventuality)."
+
+msgctxt "https://blackcatinformatics.ca/logic/SchematicThing|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the model with it and attach each built unit with logic:isConcretizationOf."
+msgstr "Typer le modèle avec elle et rattacher chaque unité construite avec logic:isConcretizationOf."
+
+msgctxt "https://blackcatinformatics.ca/logic/SchematicEventuality|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Schematic Eventuality"
+msgstr "Éventualité schématique"
+
+msgctxt "https://blackcatinformatics.ca/logic/SchematicEventuality|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A logic:SchematicIndividual whose concretizations are occurrences: a procedure, a protocol, a plan version whose runs are the particulars that realize it."
+msgstr "Un logic:SchematicIndividual dont les concrétisations sont des occurrences : une procédure, un protocole, une version de plan dont les exécutions sont les particuliers qui la réalisent."
+
+msgctxt "https://blackcatinformatics.ca/logic/SchematicEventuality|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:procedureV2 a logic:SchematicEventuality ; ex:run9 logic:isConcretizationOf ex:procedureV2 ."
+msgstr "Exemple : ex:procedureV2 a logic:SchematicEventuality ; ex:run9 logic:isConcretizationOf ex:procedureV2 ."
+
+msgctxt "https://blackcatinformatics.ca/logic/SchematicEventuality|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the repeatable specification of something that happens."
+msgstr "À utiliser pour la spécification répétable de quelque chose qui se produit."
+
+msgctxt "https://blackcatinformatics.ca/logic/SchematicEventuality|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for an enduring physical specification (use logic:SchematicThing)."
+msgstr "À éviter pour une spécification physique durable (utiliser logic:SchematicThing)."
+
+msgctxt "https://blackcatinformatics.ca/logic/SchematicEventuality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the procedure with it and attach each run with logic:isConcretizationOf; keep domain links such as logic:instantiatesPlan at their own domain."
+msgstr "Typer la procédure avec elle et rattacher chaque exécution avec logic:isConcretizationOf ; garder les liens propres à un domaine, comme logic:instantiatesPlan, dans leur domaine."
+
+msgctxt "https://blackcatinformatics.ca/logic/ConcreteParticular|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Concrete Particular"
+msgstr "Particulier concret"
+
+msgctxt "https://blackcatinformatics.ca/logic/ConcreteParticular|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A particular that realizes a logic:SchematicIndividual: an identified unit built to a model or a run executed under a procedure. It is not itself repeatable and is disjoint from every logic:SchematicIndividual."
+msgstr "Un particulier qui réalise un logic:SchematicIndividual : une unité identifiée construite selon un modèle ou une exécution effectuée selon une procédure. Il n’est pas lui-même répétable et est disjoint de tout logic:SchematicIndividual."
+
+msgctxt "https://blackcatinformatics.ca/logic/ConcreteParticular|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:unit17 a logic:ConcreteParticular ; logic:isConcretizationOf ex:modelARevB ."
+msgstr "Exemple : ex:unit17 a logic:ConcreteParticular ; logic:isConcretizationOf ex:modelARevB ."
+
+msgctxt "https://blackcatinformatics.ca/logic/ConcreteParticular|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for an identified copy or occurrence whose specification you want to query."
+msgstr "À utiliser pour une copie ou une occurrence identifiée dont on veut interroger la spécification."
+
+msgctxt "https://blackcatinformatics.ca/logic/ConcreteParticular|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a class of particulars or for a repeatable specification."
+msgstr "À éviter pour une classe de particuliers ou pour une spécification répétable."
+
+msgctxt "https://blackcatinformatics.ca/logic/ConcreteParticular|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the identified unit or run with it and relate it to its specification with logic:isConcretizationOf."
+msgstr "Typer l’unité ou l’exécution identifiée avec lui et la relier à sa spécification avec logic:isConcretizationOf."
+
+msgctxt "https://blackcatinformatics.ca/logic/isDeterminationOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "is determination of"
+msgstr "est détermination de"
+
+msgctxt "https://blackcatinformatics.ca/logic/isDeterminationOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a more specific schematic individual to the less specific one it determines further: it keeps every essential commitment of the determined individual and may add more. Transitive: a determination of a determination is a determination."
+msgstr "Relie un individu schématique plus spécifique à celui, moins spécifique, qu’il détermine davantage : il conserve tous les engagements essentiels de l’individu déterminé et peut en ajouter. Transitive : une détermination d’une détermination est une détermination."
+
+msgctxt "https://blackcatinformatics.ca/logic/isDeterminationOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:modelARevB logic:isDeterminationOf ex:modelA ."
+msgstr "Exemple : ex:modelARevB logic:isDeterminationOf ex:modelA ."
+
+msgctxt "https://blackcatinformatics.ca/logic/isDeterminationOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to say one specification refines another while keeping what the earlier one committed to."
+msgstr "À utiliser pour dire qu’une spécification en affine une autre en gardant ce à quoi la première s’engageait."
+
+msgctxt "https://blackcatinformatics.ca/logic/isDeterminationOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a revision that drops an essential commitment of the earlier individual, and for a class subsumption; neither is determination."
+msgstr "À éviter pour une révision qui abandonne un engagement essentiel de l’individu antérieur et pour une subsomption de classes ; ni l’une ni l’autre n’est une détermination."
+
+msgctxt "https://blackcatinformatics.ca/logic/isDeterminationOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert it from the more specific individual to the less specific one; the transitive closure and the inverse are derived."
+msgstr "L’affirmer de l’individu le plus spécifique vers le moins spécifique ; la fermeture transitive et l’inverse sont dérivés."
+
+msgctxt "https://blackcatinformatics.ca/logic/hasDetermination|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has determination"
+msgstr "a pour détermination"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasDetermination|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The inverse of logic:isDeterminationOf: relates a schematic individual to a more specific individual that determines it further."
+msgstr "L’inverse de logic:isDeterminationOf : relie un individu schématique à un individu plus spécifique qui le détermine davantage."
+
+msgctxt "https://blackcatinformatics.ca/logic/hasDetermination|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:modelA logic:hasDetermination ex:modelARevB ."
+msgstr "Exemple : ex:modelA logic:hasDetermination ex:modelARevB ."
+
+msgctxt "https://blackcatinformatics.ca/logic/hasDetermination|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to enumerate the specifications that refine a given one."
+msgstr "À utiliser pour énumérer les spécifications qui en affinent une donnée."
+
+msgctxt "https://blackcatinformatics.ca/logic/hasDetermination|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it alongside its inverse; assert one direction and read the other."
+msgstr "À éviter de l’affirmer en plus de son inverse ; affirmer un sens et lire l’autre."
+
+msgctxt "https://blackcatinformatics.ca/logic/hasDetermination|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read it as the inverse view of logic:isDeterminationOf when walking from a general specification to its refinements."
+msgstr "La lire comme la vue inverse de logic:isDeterminationOf pour aller d’une spécification générale vers ses affinements."
+
+msgctxt "https://blackcatinformatics.ca/logic/isConcretizationOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "is concretization of"
+msgstr "est concrétisation de"
+
+msgctxt "https://blackcatinformatics.ca/logic/isConcretizationOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a particular to a schematic individual it realizes. A concretization of a determination also concretizes the determined ancestor (isConcretizationOf composed with isDeterminationOf entails isConcretizationOf), so the specifications a particular realizes are read off one query. It entails neither a class hierarchy, a passing assessment nor an advertised value as an observation."
+msgstr "Relie un particulier à un individu schématique qu’il réalise. Une concrétisation d’une détermination concrétise aussi l’ancêtre déterminé (isConcretizationOf composée avec isDeterminationOf entraîne isConcretizationOf), si bien que les spécifications qu’un particulier réalise se lisent en une seule requête. Elle n’entraîne ni hiérarchie de classes, ni évaluation réussie, ni valeur annoncée comme observation."
+
+msgctxt "https://blackcatinformatics.ca/logic/isConcretizationOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:unit17 logic:isConcretizationOf ex:modelARevB ."
+msgstr "Exemple : ex:unit17 logic:isConcretizationOf ex:modelARevB ."
+
+msgctxt "https://blackcatinformatics.ca/logic/isConcretizationOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to relate an identified unit or run to the model or procedure it realizes."
+msgstr "À utiliser pour relier une unité ou une exécution identifiée au modèle ou à la procédure qu’elle réalise."
+
+msgctxt "https://blackcatinformatics.ca/logic/isConcretizationOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it to claim that the particular conforms to the specification, that its measured values equal the advertised ones, or that a class is a subclass of another."
+msgstr "À éviter pour affirmer que le particulier est conforme à la spécification, que ses valeurs mesurées égalent les valeurs annoncées ou qu’une classe est sous-classe d’une autre."
+
+msgctxt "https://blackcatinformatics.ca/logic/isConcretizationOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert it from the most specific specification the particular was built or run to; ancestors are derived by the property chain."
+msgstr "L’affirmer depuis la spécification la plus spécifique selon laquelle le particulier a été construit ou exécuté ; les ancêtres sont dérivés par la chaîne de propriétés."
+
+msgctxt "https://blackcatinformatics.ca/logic/hasConcretization|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has concretization"
+msgstr "a pour concrétisation"
+
+msgctxt "https://blackcatinformatics.ca/logic/hasConcretization|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The inverse of logic:isConcretizationOf: relates a schematic individual to a particular that realizes it, directly or through a determination."
+msgstr "L’inverse de logic:isConcretizationOf : relie un individu schématique à un particulier qui le réalise, directement ou par une détermination."
+
+msgctxt "https://blackcatinformatics.ca/logic/hasConcretization|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:modelA logic:hasConcretization ex:unit17 ."
+msgstr "Exemple : ex:modelA logic:hasConcretization ex:unit17 ."
+
+msgctxt "https://blackcatinformatics.ca/logic/hasConcretization|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to enumerate the particulars that realize a specification."
+msgstr "À utiliser pour énumérer les particuliers qui réalisent une spécification."
+
+msgctxt "https://blackcatinformatics.ca/logic/hasConcretization|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it alongside its inverse; assert one direction and read the other."
+msgstr "À éviter de l’affirmer en plus de son inverse ; affirmer un sens et lire l’autre."
+
+msgctxt "https://blackcatinformatics.ca/logic/hasConcretization|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Query it to list the distinct units that share a model."
+msgstr "L’interroger pour lister les unités distinctes qui partagent un modèle."
+
+msgctxt "https://blackcatinformatics.ca/logic/essentialCommitment|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "essential commitment"
+msgstr "engagement essentiel"
+
+msgctxt "https://blackcatinformatics.ca/logic/essentialCommitment|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a schematic individual to a feature it is essentially committed to. A determination must retain every essential commitment of the individual it determines (logic:DeterminationRetainsEssentialCommitmentConstraint) and may add others."
+msgstr "Relie un individu schématique à une caractéristique à laquelle il s’engage essentiellement. Une détermination doit conserver tout engagement essentiel de l’individu qu’elle détermine (logic:DeterminationRetainsEssentialCommitmentConstraint) et peut en ajouter d’autres."
+
+msgctxt "https://blackcatinformatics.ca/logic/essentialCommitment|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:modelA logic:essentialCommitment ex:ratedLoad ."
+msgstr "Exemple : ex:modelA logic:essentialCommitment ex:ratedLoad ."
+
+msgctxt "https://blackcatinformatics.ca/logic/essentialCommitment|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record what a specification may never lose when it is determined further."
+msgstr "À utiliser pour consigner ce qu’une spécification ne doit jamais perdre lorsqu’elle est déterminée davantage."
+
+msgctxt "https://blackcatinformatics.ca/logic/essentialCommitment|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for incidental features that a revision may drop."
+msgstr "À éviter pour des caractéristiques accessoires qu’une révision peut abandonner."
+
+msgctxt "https://blackcatinformatics.ca/logic/essentialCommitment|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the feature as a resource and assert it on the individual that is committed to it."
+msgstr "Nommer la caractéristique comme une ressource et l’affirmer sur l’individu qui s’y engage."
+
+msgctxt "https://blackcatinformatics.ca/logic/DeterminationRetainsEssentialCommitmentConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "a determination retains the essential commitments it determines"
+msgstr "une détermination conserve les engagements essentiels qu’elle détermine"
+
+msgctxt "https://blackcatinformatics.ca/logic/DeterminationRetainsEssentialCommitmentConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The logic:Constraint rejecting a schematic individual that is a logic:isDeterminationOf another but lacks one of that individual's logic:essentialCommitment values. A revision that drops an essential feature is therefore not a determination."
+msgstr "Le logic:Constraint qui rejette un individu schématique qui est un logic:isDeterminationOf d’un autre mais manque l’une des valeurs logic:essentialCommitment de cet individu. Une révision qui abandonne une caractéristique essentielle n’est donc pas une détermination."
+
 msgctxt "https://blackcatinformatics.ca/logic/termIsFiniteNumeric|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "term is finite numeric"
 msgstr "terme numérique fini"
@@ -9975,8 +10203,28 @@ msgid "Carries a compound function-term value on an argument term-carrier: the a
 msgstr "Porte une valeur de terme-fonction composé sur un porteur de terme-argument : l'argument est le logic:FunctionTerm que cette propriété désigne (un symbole de fonction appliqué à des sous-termes ordonnés), plutôt qu'une valeur atomique unique. La cinquième des cinq propriétés de valeur-de-terme mutuellement exclusives ; exactement une est présente sur chaque porteur. Parce que les propres porteurs logic:argument d'un logic:FunctionTerm peuvent de nouveau porter logic:termApplication, un terme composé imbriqué effectue un aller-retour récursif. Ce n'est pas une constante IRI, une variable, un littéral ni un marqueur de séquence — ceux-ci sont des valeurs à un seul nœud, tandis que celle-ci désigne un sous-arbre."
 
 msgctxt "https://blackcatinformatics.ca/logic/termDistinct|http://www.w3.org/2004/02/skos/core#definition"
-msgid "A comparison relation the procedural-constraint SPARQL fragment lowers to a FILTER ( ?a != ?b ) over two already-bound terms (rather than a triple pattern). The inequality peer of logic:termEqual; it binds nothing, only tests inequality."
-msgstr "Une relation de comparaison que le fragment SPARQL de contrainte procédurale abaisse en un FILTER ( ?a != ?b ) sur deux termes déjà liés (plutôt qu'un motif de triplet). Le pendant d'inégalité de logic:termEqual ; elle ne lie rien, elle teste seulement l'inégalité."
+msgid "A comparison relation with two uses. Inside a rule body or constraint, the procedural-constraint SPARQL fragment lowers it to a FILTER ( ?a != ?b ) over two already-bound terms (rather than a triple pattern); it binds nothing, only tests inequality, and is the inequality peer of logic:termEqual. As a standalone top-level formula over two logic:termIri constants it asserts that those two named terms are not the same term, and the native engine reads it as logic:differentFrom."
+msgstr "Une relation de comparaison à deux usages. Dans un corps de règle ou une contrainte, le fragment SPARQL de contrainte procédurale l'abaisse en un FILTER ( ?a != ?b ) sur deux termes déjà liés (plutôt qu'un motif de triplet) ; elle ne lie rien, elle teste seulement l'inégalité, et c'est le pendant d'inégalité de logic:termEqual. Comme formule autonome de premier niveau sur deux constantes logic:termIri, elle affirme que ces deux termes nommés ne sont pas le même terme, et le moteur natif la lit comme logic:differentFrom."
+
+msgctxt "https://blackcatinformatics.ca/logic/termDistinct|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:notTheSameClass a logic:Formula ; logic:relation logic:termDistinct ; logic:argument ex:Employee , ex:Contractor ."
+msgstr "Exemple : ex:notTheSameClass a logic:Formula ; logic:relation logic:termDistinct ; logic:argument ex:Employee , ex:Contractor ."
+
+msgctxt "https://blackcatinformatics.ca/logic/termDistinct|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Two class terms that are not the same class may still share instances: a top-level non-identity of class terms is a statement about the classes as individuals and is not disjointness. A top-level atom with a variable argument asserts nothing and is rejected."
+msgstr "Deux termes de classe qui ne sont pas la même classe peuvent tout de même partager des instances : la non-identité de premier niveau de termes de classe porte sur les classes en tant qu'individus et n'est pas une disjonction. Un atome de premier niveau avec un argument variable n'affirme rien et est rejeté."
+
+msgctxt "https://blackcatinformatics.ca/logic/termDistinct|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as a standalone ground formula to assert that two named terms, including two class terms, are not the same term, or as an inequality test inside a rule body or constraint."
+msgstr "À utiliser comme formule close autonome pour affirmer que deux termes nommés, y compris deux termes de classe, ne sont pas le même terme, ou comme test d'inégalité dans un corps de règle ou une contrainte."
+
+msgctxt "https://blackcatinformatics.ca/logic/termDistinct|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it with a variable argument at top level, and do not use it to claim that two classes share no instance; use logic:disjointWith for that."
+msgstr "Ne pas l'utiliser avec un argument variable au premier niveau, ni pour prétendre que deux classes n'ont aucune instance commune ; utiliser logic:disjointWith pour cela."
+
+msgctxt "https://blackcatinformatics.ca/logic/termDistinct|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert it as a standalone formula over two logic:termIri constants, or place it in a rule body or constraint over bound terms."
+msgstr "L'affirmer comme formule autonome sur deux constantes logic:termIri, ou la placer dans un corps de règle ou une contrainte sur des termes liés."
 
 msgctxt "https://blackcatinformatics.ca/logic/termEqual|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A comparison relation the procedural-constraint SPARQL fragment lowers to a FILTER ( ?a = ?b ) over two already-bound terms (rather than a triple pattern). Used by the cross-node inequality expansion; it binds nothing, only tests equality."
@@ -28848,8 +29096,8 @@ msgid "Do not use for two merely similar or closely related individuals."
 msgstr "Ne pas l’utiliser pour deux individus simplement semblables ou étroitement liés."
 
 msgctxt "https://blackcatinformatics.ca/logic/differentFrom|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not use for classes; use logic:disjointWith there."
-msgstr "Ne pas l’utiliser pour des classes ; y utiliser logic:disjointWith."
+msgid "Do not use for classes; assert their non-identity with a top-level ground logic:termDistinct over the two class terms, or use logic:disjointWith when they share no instance."
+msgstr "Ne pas l’utiliser pour des classes ; affirmer leur non-identité par un logic:termDistinct clos de premier niveau sur les deux termes de classe, ou utiliser logic:disjointWith lorsqu'elles n'ont aucune instance commune."
 
 msgctxt "https://blackcatinformatics.ca/logic/propertyChainAxiom|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Do not use where a plain logic:subPropertyOf edge suffices."

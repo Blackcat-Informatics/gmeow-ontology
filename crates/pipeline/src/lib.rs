@@ -37,6 +37,7 @@
 #![feature(once_cell_try)]
 
 pub mod allocator_observation;
+
 pub mod branch_base;
 pub mod bundle;
 // The bundle READ side lives in the leaf crate `gmeow-bundle-view` so a consumer

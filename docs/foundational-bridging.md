@@ -318,6 +318,199 @@ GMEOW_CONFORMANCE_FILTER=conformance_foundational_bridging \
 cargo nextest run -p gmeow-pipeline --test correspondence_laws_bundle
 ```
 
+## The LOZE target inventory
+
+The pinned LOZE release is vendored verbatim under `imports/loze/`: five Turtle
+modules and the separate concretization rule. `imports/loze/inventory.json` is
+the grounding-target inventory derived from those bytes with the native RDF
+codec by `gmeow-dev loze-inventory`; it is never hand-written.
+
+- A `named` row is one named class or property: 109 in total, 63 in the
+  foundation, 8 in materials and composition, 15 in temporal relations, 9 in
+  artefacts, information and instructions, and 14 in the suggested social
+  extension.
+- An `axiom` row is a formal commitment owned by the named construct that
+  authors it: every anonymous class or datatype expression, every inverse and
+  transitive law, every partition, and the plain subsumption, signature,
+  equivalence and disjointness axioms. An owner with several partitions marks
+  each one with its ordinal and the group size, so independent partitions
+  stay distinct.
+- A `definition` row is a commitment stated in a `skos:definition`; it is
+  labelled `definition-only`. Formal rows are labelled `formal-axiom`.
+- The `rule` row is the concretization rule as a target of its own, with the
+  SHA-256 of the rule file and the constructs it refers to.
+- Every row names its module, that module's SHA-256 digest and its owner.
+
+`gmeow-dev loze-inventory` fails on a module whose digest differs from the pin,
+a per-module count or total other than the baseline, an IRI declared more than
+once (so removing one IRI and duplicating another cannot hide behind an
+unchanged total), an anonymous node no named construct owns, a statement it
+cannot classify, and a published inventory that is not the derivation of the
+pinned source. `--write` publishes the inventory; `--vendor` re-fetches the
+pinned files and refuses any whose digest differs. Derivation reads bytes and
+never writes the pinned source. The upstream release is CC BY 4.0, credited to
+Semantic Partners in `NOTICE`.
+
+## The BFO 2020 Common Logic input
+
+The October 2026 revision of BFO 2020 (`bd1fb61c5fa4e358fc9690f0d214b1ac63fae594`) is
+vendored verbatim under `imports/bfo-2020/`, mirroring the upstream `21838-2` layout.
+`imports/bfo-2020/inventory.json` is derived from those bytes by `gmeow-dev bfo-inventory`
+with a native Common Logic reader; it is never hand-written. Each file has one role:
+
+- **core module**: the thirteen theory modules, the top-level `common-logic/*.cl` files other
+  than the temporalized-relations profile;
+- **temporalized relations**: the separately published definitions, which upstream
+  publishes twice with identical bytes, so both paths are pinned;
+- **contribution**: the Allen interval definitions, which are not part of the distribution;
+- **model**: `model/model.cl`, the supplied satisfying interpretation, never a theory axiom;
+- **OWL rendering**: `owl/bfo-core.ofn`, kept as a comparison;
+- **scope**: the `common-logic` README that names the modules.
+
+An occurrence is one sentence of a core module, keyed by its module and the upstream axiom
+identifier in its comment, with a digest of the sentence's canonical form. Fourteen
+identifiers appear in two modules because the body is shared; each is two occurrences. The
+inventory also records each module's identity, sentence count and occurrence-list digest, the
+signature of every relation (arity, declaring modules, applications), and the identity of
+the model, separate from the theory.
+
+The pinned revision reproduces 342 core occurrences, 258 containing a ternary application
+and 547 ternary `instance-of` applications, with 40 OWL core object properties as a
+comparison. The December 2025 revision (`b06e26a3422ba68b314122f8ee4f9bfb05d3347c`) is
+recorded as provenance with 343, 259, 550 and 40.
+
+`gmeow-dev bfo-inventory` fails on a file whose bytes differ from the pin, a module that
+names another identity (a model supplied in place of theory axioms), a theory form that
+is not a sentence, a sentence without exactly one identifier, a repeated occurrence, a
+module whose sentence count or occurrence-list digest differs (so removing one sentence and
+duplicating another cannot hide behind an unchanged count), a relation applied with two
+arities or without a declaration, any figure other than the baseline, and a published
+inventory that is not the derivation of the pinned source. `--write` publishes the
+inventory; `--vendor` re-fetches the pinned files and refuses any whose digest differs. The
+upstream release is CC BY 4.0, credited in `NOTICE`.
+
+### Compiling external Common Logic
+
+`read_external_clif` in the `clif` module of `gmeow-logic-compile` reads unmodified external
+Common Logic into the canonical formula IR. It is the only reader for a document without a GMEOW
+payload, and `clif_authority` decides which reader a text belongs to: a document with the
+`;; @@gmeow-rdf-meta@@` line is a GMEOW export read from that payload alone, and any other
+document is external source read from its sentences alone. The native reader refuses a document
+with sentences but no payload, and names the external reader in the refusal.
+
+The external reader keeps the `cl:ttl` module wrappers and their nesting, the `cl:outdiscourse`
+declarations, the bracketed source identifier of each `cl:comment`, and each sentence's line
+and column. A bare symbol bound by an enclosing quantifier is a variable, the innermost binder
+of a name wins, and every other symbol is a constant. Every symbol maps to one IRI under a
+caller-supplied namespace, so a symbol has one identity across modules. `(= a b)` is the
+relation `owl:sameAs`; `if` is ordered, `iff` is an equivalence, and applications keep their
+argument order. A relation or function symbol has one arity per document.
+
+Unrecognized structure, an unclosed or unbalanced parenthesis, an arity conflict, an unbound
+`?variable`, a relation applied outside its module's `cl:outdiscourse`, and a document with no
+sentence are errors that name the document, module, sentence identifier, line and column. No
+partial theory is returned. `ExternalClifTheory::to_module_dataset` carries each module as a
+`logic:Module` with its sentences as `logic:hasFormula` trees, the form the native reasoner
+selects by module.
+
+## The LOZE catalog family
+
+LOZE is a registered catalog family under the native kernel guard, owned by the
+`logic:` grounding slice (`gmeow:catalogFamily-loze` in
+[`catalog-families.ttl`](../dsl/mappings/catalog-families.ttl)). The family names a
+`gmeow:CatalogSource` pin that binds the upstream revision, each module's ontology IRI,
+import graph, SHA-256 and named-construct count, the rule file's SHA-256, the derived
+inventory path, the CC BY 4.0 licence and credit line, and the citation in
+[`references.ttl`](../metadata/references.ttl). The pin reuses the sources contract
+(`gmeow:contentDigest`, `gmeow:sourceLocation`), the versions contract
+(`gmeow:versionFingerprint`) and the rights contract (`gmeow:attributionText`).
+
+The mappings stage admits every LOZE grounding target against the vendored bytes and
+refuses:
+
+- a module whose bytes, ontology header or imports differ from the pin, or an inventory row
+  attributed to another module digest (wrong module identity);
+- an IRI declared twice, or a module below or above its pinned count, so removing one IRI
+  and duplicating another cannot hide behind an unchanged total;
+- an IRI declared by two modules, a pinned family with several owners, or a source bound
+  by two families (ambiguous owner);
+- a target that is not a named construct of a registered module (unregistered IRI);
+- a row with no native evidence from a physical home of the owning slice (grounding
+  authored outside the owning slice);
+- a source no citation act cites.
+
+`loze-bridges.ttl` in the `logic:` mappings carries the scoped row `logic:Event` to
+`loze:Eventuality`, a commitment-shifting, validation-only view from narrower to broader.
+A cited source is followed to its module, target and native owner by
+`pinned_source::follow_cited_source` over the admitted rows.
+
+## The LOZE coverage inventory
+
+`imports/loze/coverage.json` is the coverage inventory, generated by
+`gmeow-dev loze-coverage --write` from the target inventory, every slice manifest and the
+authored plan `imports/loze/coverage-plan.json`. The plan groups the 109 named constructs and
+the concretization rule into families, so every target has exactly one row and every row
+maps to targets. For each row the plan records the native owner term (or none), the intended
+law, the scoped boundary, the implementation owner, the intended consumers of a family with
+no native owner, the named query and the status. The generator adds each target's module and
+form, the slice that declares the native owner, the consuming slices (the slices whose
+manifests depend on the owner's slice) and whether the named query exists under a slice's
+`queries/competency` or `queries/verify`.
+
+A row is `proposed` or `verified`; only verified targets count as coverage, and a row is
+verified only when it names a query that exists. Plausible false friends carry a recorded
+failure reason: `logic:Aggregate` is an emergence verdict rather than a class of things,
+`gmeow:hasParticipant` is the agent-only shortcut, `gmeow:Duration` is a length rather than
+an individuated period, and `logic:Situation` is disjoint with `logic:Event`.
+
+`gmeow-dev loze-coverage` fails on a target in no family or in two, a family naming an
+unknown target, a native owner or false-friend candidate no slice module declares, an
+implementation owner or consumer without a slice manifest, a family with neither a native
+owner nor intended consumers, a false friend without a reason, a verified row without an
+existing query, and a published inventory that is not the derivation of its inputs.
+
+## The LOZE composition trace
+
+`imports/loze/composition-trace.json` traces each LOZE bridge row through its GMEOW identity
+into the other bridge rows, generated by `gmeow-dev loze-trace --write` from the `logic:`
+mapping catalogs. A LOZE row grounds a `logic:` term `M` in a LOZE target. Every other
+grounding row with source `M` reaches an external target through the same intermediate
+identity, and the trace composes each such pair of legs into a LOZE-to-external row.
+
+- A shared external target proves nothing. Only legs that share their GMEOW source compose,
+  so two LOZE targets bridged onto one external target from different identities yield no row.
+- The composed relation is computed from the two legs' relations to `M`. It is `exactMatch`
+  only when both legs are `exactMatch` rows with `ExactPreservation`. A leg that is
+  commitment-shifting or validation-only yields at most a subsumption, and two legs that both
+  sit above or both below `M` yield `relatedMatch`.
+- Each composed row names the intermediate identity, the guard under which it holds and the
+  union of the legs' stated losses and commitment shifts.
+- A sibling leg is composed only when its target belongs to a traced catalog family (gUFO,
+  BFO, DUL, P-Plan, PROV-O, schema.org HowTo, OPMW, BPMN, RO-Crate, Apache Airflow, CWL, WDL,
+  Temporal, Nextflow, openEHR Task Planning) and its preservation judgment is not
+  `Unsupported`. Every other sibling is listed as excluded with its reason, so each sibling is
+  either composed or excluded.
+
+Each composed row ships in the correspondence-laws graph of `gmeow.gts` as an authored
+`logic:CorrespondenceComposition` in `loze-bridges.ttl`. Its first leg is the converse of the
+LOZE row (`loze:Eventuality skos:narrowMatch logic:Event`), its second leg is the existing
+grounding row from the intermediate identity to the external target, and its result is the
+composite (`loze:Eventuality skos:relatedMatch <target>`). The composite carries the guard in
+its stated loss. The converse and the composites are alignment cells, not
+`logic:GroundingCorrespondence` rows: `logic:` stays the single source of every grounding, so
+the grounding-source ownership check never sees a `loze:` source.
+
+A composition names its members by the alias (named reifier) of an alignment cell. The mappings
+stage resolves each alias to the cell's correspondence identity, refuses a reference that names no
+cell, and refuses a composition whose middle endpoints differ, whose result does not start at the
+first leg's source and end at the second leg's target, whose members differ in standpoint, or
+whose result rung is stronger than its parts.
+
+`gmeow-dev loze-trace` fails on an exact row without two exact legs, a row without a guard or
+on an undeclared intermediate, a LOZE leg whose target is not a named construct of the
+inventory, a sibling leg that is neither composed nor excluded, a composed row with no authored
+composite, and a published trace that is not the derivation of the catalogs.
+
 ## Explicit non-foundation dispositions
 
 The OBO Sequence Ontology (`SO_`) and Emotion Ontology (`MFOEM_`) remain cited

@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Counter-example: the unit-price total requests a euro output while the price numerator frame is the dollar.
+
+@prefix g:    <https://blackcatinformatics.ca/gmeow/> .
+@prefix m:    <https://blackcatinformatics.ca/math/> .
+@prefix ex:   <https://blackcatinformatics.ca/gmeow/examples/finance/tests/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+m:dimensionless a m:Dimension .
+
+# Required cross-slice identities for this standalone finance validation scope.
+g:methodUnitPriceTotal a g:ObservationMethod .
+g:referenceFrameUSD a g:ReferenceFrame ;
+    g:frameKind g:frameKindScalar ; g:frameRealm g:frameRealmCurrency ;
+    g:dimensionCount 1 ; g:hasAxis g:axisScalar ;
+    g:determinacyModel g:determinacyCrisp ; g:requiresHost false .
+g:referenceFrameEUR a g:ReferenceFrame ;
+    g:frameKind g:frameKindScalar ; g:frameRealm g:frameRealmCurrency ;
+    g:dimensionCount 1 ; g:hasAxis g:axisScalar ;
+    g:determinacyModel g:determinacyCrisp ; g:requiresHost false .
+<urn:finance:alice> a g:Entity .
+
+<urn:finance:unit-price-total> a g:UnitPriceTotalCalculation ;
+    g:vantage <urn:finance:alice> ; g:observedFeature <urn:finance:priced-asset> ;
+    g:observationMethod g:methodUnitPriceTotal ;
+    g:calculationExpression <urn:gmeow:finance:unit-price:recipe> ;
+    g:hasReferenceFrame g:referenceFrameEUR ;
+    g:unitPrice <urn:finance:unit-price> ; g:pricedQuantity <urn:finance:priced-shares> .
+<urn:finance:priced-asset> a g:Asset .
+<urn:finance:unit-price> a g:UnitPrice ;
+    m:quantityValue 12.50 ; m:hasDimension m:dimensionless ;
+    g:pricedAsset <urn:finance:priced-asset> ; g:hasReferenceFrame <urn:finance:unit-price-frame> .
+<urn:finance:priced-shares> a g:HoldingAssetQuantity ;
+    m:quantityValue 4.0 ; m:hasDimension m:dimensionless ;
+    g:countedAsset <urn:finance:priced-asset> ; g:hasReferenceFrame <urn:finance:asset-count-frame> .
+<urn:finance:unit-price-frame> a m:QuotientReferenceFrame , g:ReferenceFrame ;
+    m:numeratorFrame g:referenceFrameUSD ; m:denominatorFrame <urn:finance:asset-count-frame> ;
+    g:frameKind g:frameKindScalar ; g:frameRealm g:frameRealmMathematical ;
+    g:dimensionCount 1 ; g:hasAxis g:axisScalar ;
+    g:determinacyModel g:determinacyCrisp ; g:requiresHost false .
+<urn:finance:asset-count-frame> a g:ReferenceFrame ;
+    g:frameKind g:frameKindScalar ; g:frameRealm g:frameRealmMathematical ;
+    g:dimensionCount 1 ; g:hasAxis g:axisScalar ;
+    g:determinacyModel g:determinacyCrisp ; g:requiresHost false .
+<urn:finance:other-asset-count-frame> a g:ReferenceFrame ;
+    g:frameKind g:frameKindScalar ; g:frameRealm g:frameRealmMathematical ;
+    g:dimensionCount 1 ; g:hasAxis g:axisScalar ;
+    g:determinacyModel g:determinacyCrisp ; g:requiresHost false .

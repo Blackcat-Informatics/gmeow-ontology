@@ -3,7 +3,7 @@
 
 //! Package proof for the two syntax-only JSON macros in the pinned substrate.
 //! The source-input capability requires a verified package owner. The registry
-//! path admits the reviewed `purrdf-lex` 5.1.0 macro protocol.
+//! path admits the reviewed `purrdf-lex` 5.1.1 macro protocol.
 
 use crate::{Result, UnitSelection, checked_path, fail};
 use std::collections::{BTreeMap, BTreeSet};
@@ -13,7 +13,7 @@ const REPOSITORY: &str = "https://github.com/Blackcat-Informatics/purrdf";
 const PACKAGE: &str = "purrdf-lex";
 
 /// Read a checked workspace document without admitting an external path.
-fn document(workspace: &Path, relative: &str) -> Result<toml::Value> {
+fn document(workspace: &Path, relative: &str) -> Result<gmeow_toml_value::Value> {
     std::fs::read_to_string(checked_path(workspace, Path::new(relative))?)
         .map_err(fail)?
         .parse()
@@ -21,7 +21,7 @@ fn document(workspace: &Path, relative: &str) -> Result<toml::Value> {
 }
 
 pub(crate) const REGISTRY: &str = "registry+https://github.com/rust-lang/crates.io-index";
-const REVIEWED_REGISTRY_VERSION: &str = "5.1.0";
+const REVIEWED_REGISTRY_VERSION: &str = "5.1.1";
 
 /// Exact resolved package owner; the lock checksum identifies registry bytes.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -48,7 +48,7 @@ pub(crate) fn valid_checksum(value: &str) -> bool {
 }
 
 /// Admit only the official lexical package's supported source declarations.
-fn source(name: &str, value: &toml::Value) -> Option<Declaration> {
+fn source(name: &str, value: &gmeow_toml_value::Value) -> Option<Declaration> {
     if let Some(requirement) = value.as_str() {
         semver::VersionReq::parse(requirement).ok()?;
         return (name == PACKAGE).then(|| Declaration::Registry {
@@ -80,7 +80,7 @@ fn source(name: &str, value: &toml::Value) -> Option<Declaration> {
         }
     };
     if value.get("git").is_some() || value.get("rev").is_some() {
-        if value.get("git").and_then(toml::Value::as_str) != Some(REPOSITORY) {
+        if value.get("git").and_then(gmeow_toml_value::Value::as_str) != Some(REPOSITORY) {
             return None;
         }
         let revision = value.get("rev")?.as_str()?;
@@ -103,10 +103,10 @@ fn source(name: &str, value: &toml::Value) -> Option<Declaration> {
 }
 
 /// Bind a declaration to one exact lock owner and its reviewed macro protocol.
-fn resolved_owner(declaration: &Declaration, records: &[toml::Value]) -> Option<Owner> {
-    let mut matches = records
-        .iter()
-        .filter(|record| record.get("name").and_then(toml::Value::as_str) == Some(PACKAGE));
+fn resolved_owner(declaration: &Declaration, records: &[gmeow_toml_value::Value]) -> Option<Owner> {
+    let mut matches = records.iter().filter(|record| {
+        record.get("name").and_then(gmeow_toml_value::Value::as_str) == Some(PACKAGE)
+    });
     let record = matches.next()?;
     if matches.next().is_some() {
         return None;
@@ -158,7 +158,7 @@ fn resolved_owner(declaration: &Declaration, records: &[toml::Value]) -> Option<
 }
 
 /// Detect overrides that could replace or obscure the lexical macro provider.
-fn overrides(value: &toml::Value) -> bool {
+fn overrides(value: &gmeow_toml_value::Value) -> bool {
     value
         .get("replace")
         .is_some_and(|rows| rows.as_table().is_none_or(|rows| !rows.is_empty()))
@@ -169,10 +169,10 @@ fn overrides(value: &toml::Value) -> bool {
         })
         || value
             .get("patch")
-            .and_then(toml::Value::as_table)
+            .and_then(gmeow_toml_value::Value::as_table)
             .into_iter()
             .flat_map(|sources| sources.values())
-            .filter_map(toml::Value::as_table)
+            .filter_map(gmeow_toml_value::Value::as_table)
             .flat_map(|packages| packages.iter())
             .any(|(name, dependency)| {
                 if !dependency.is_str() && !dependency.is_table() {
@@ -187,11 +187,15 @@ fn overrides(value: &toml::Value) -> bool {
 
 /// Resolve workspace inheritance without accepting local source overrides.
 fn inherited<'a>(
-    root: &'a toml::Value,
+    root: &'a gmeow_toml_value::Value,
     name: &str,
-    declaration: &'a toml::Value,
-) -> Result<Option<&'a toml::Value>> {
-    if declaration.get("workspace").and_then(toml::Value::as_bool) != Some(true) {
+    declaration: &'a gmeow_toml_value::Value,
+) -> Result<Option<&'a gmeow_toml_value::Value>> {
+    if declaration
+        .get("workspace")
+        .and_then(gmeow_toml_value::Value::as_bool)
+        != Some(true)
+    {
         return Ok(Some(declaration));
     }
     if declaration.as_table().is_none_or(|fields| {
@@ -213,8 +217,8 @@ fn inherited<'a>(
 
 /// Retain aliases whose declarations all name one unambiguous supported source.
 fn declared_owners(
-    root: &toml::Value,
-    declared: &BTreeMap<String, Vec<&toml::Value>>,
+    root: &gmeow_toml_value::Value,
+    declared: &BTreeMap<String, Vec<&gmeow_toml_value::Value>>,
 ) -> Result<BTreeMap<String, Declaration>> {
     let mut candidates = BTreeMap::new();
     for (name, declarations) in declared {
@@ -258,8 +262,8 @@ fn declared_owners(
 /// Prove macro ownership from declarations, configuration and an exact lock entry.
 pub(crate) fn portable(
     workspace: &Path,
-    owner: &toml::Value,
-    declared: &BTreeMap<String, Vec<&toml::Value>>,
+    owner: &gmeow_toml_value::Value,
+    declared: &BTreeMap<String, Vec<&gmeow_toml_value::Value>>,
 ) -> Result<BTreeMap<String, Owner>> {
     let root = document(workspace, "Cargo.toml")?;
     if overrides(&root) || overrides(owner) {
@@ -287,7 +291,7 @@ pub(crate) fn portable(
     let lock = document(workspace, "Cargo.lock")?;
     let records = lock
         .get("package")
-        .and_then(toml::Value::as_array)
+        .and_then(gmeow_toml_value::Value::as_array)
         .ok_or_else(|| fail("Cargo.lock has no package records"))?;
     Ok(allowed
         .into_iter()

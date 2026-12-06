@@ -1589,6 +1589,66 @@ msgctxt "https://blackcatinformatics.ca/gmeow/WithdrawalHolderConstraint|http://
 msgid "A closed-world integrity constraint: every interpretation withdrawal is performed by an agent that is also associated with the withdrawn authority claim."
 msgstr "封闭世界完整性约束：每个解释撤回都由同时与被撤回权威主张相关联的代理人作出。"
 
+msgctxt "https://blackcatinformatics.ca/gmeow/VersionBeganByKindConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Version began by kind constraint"
+msgstr "版本起始类别约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/VersionBeganByKindConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: the legal effect event that began a provision version is an enactment, a commencement or an amendment."
+msgstr "封闭世界完整性约束：开启某条款版本的法律效力事件是颁布、生效或修订。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/VersionEndedByKindConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Version ended by kind constraint"
+msgstr "版本终止类别约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/VersionEndedByKindConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: the legal effect event that ended a provision version is an amendment or a repeal."
+msgstr "封闭世界完整性约束：终止某条款版本的法律效力事件是修订或废止。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RulemapStatusRecord|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Rulemap Status Record"
+msgstr "规则图状态记录"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RulemapStatusRecord|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The status that an external rule map declares in its metadata for a provision version, such as expired or replaced. It is a statement of the rule map, not a legal effect event: it ends no provision version and changes no norm, and a version ends only through gmeow:versionEndedBy."
+msgstr "外部规则图在其元数据中为某条款版本声明的状态，例如 expired 或 replaced。它是规则图的陈述，而非法律效力事件：它不终止任何条款版本，也不改变任何规范，版本只能通过 gmeow:versionEndedBy 终止。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RulemapStatusRecord|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the enactment, commencement, amendment or repeal itself (use gmeow:LegalEffectEvent), and for a holder's own withdrawal of an interpretation (use gmeow:InterpretationWithdrawal)."
+msgstr "不要用于颁布、生效、修订或废止本身（请用 gmeow:LegalEffectEvent），也不要用于持有人自行撤回解释（请用 gmeow:InterpretationWithdrawal）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RulemapStatusRecord|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to keep the status that a rule map declares for a provision version queryable beside the version, so that the status is never read as the change that would explain it."
+msgstr "用于将规则图为某条款版本声明的状态与该版本并列保留以供查询，使该状态不会被误读为可解释它的变更。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/statusOfVersion|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "status of version"
+msgstr "版本的状态"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/statusOfVersion|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The provision version whose status a rulemap status record declares. Functional and mandatory."
+msgstr "规则图状态记录为其声明状态的条款版本。函数性且必填。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/statusOfVersion|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the provision version that a rule map's status describes."
+msgstr "用于指明规则图状态所描述的条款版本。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rulemapStatus|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "rulemap status"
+msgstr "规则图状态"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rulemapStatus|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The status token that the external rule map declares, carried verbatim from its own vocabulary: draft, review, approved, in force, suspended, expired or replaced. Functional and mandatory. The token is evidence of what the map says and never establishes a change to the law."
+msgstr "外部规则图所声明的状态标记，逐字取自其自身词汇：draft、review、approved、in force、suspended、expired 或 replaced。函数性且必填。该标记只是规则图所述内容的证据，绝不确立法律的变更。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rulemapStatus|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:statusRecord gmeow:rulemapStatus \"expired\" ."
+msgstr "ex:statusRecord gmeow:rulemapStatus \"expired\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rulemapStatus|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to carry the status token of a rule map's metadata for the version named by gmeow:statusOfVersion."
+msgstr "用于承载规则图元数据中针对 gmeow:statusOfVersion 所指版本的状态标记。"
+
 msgctxt "https://blackcatinformatics.ca/gmeow/withdrawsClaimFunctionality|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "withdrawsClaim is functional"
 msgstr "withdrawsClaim 具有函数性"

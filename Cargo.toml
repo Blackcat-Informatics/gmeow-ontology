@@ -87,6 +87,8 @@ members = [
     # native DL engine. Reasoner-free and wasm-clean; gmeow-logic and
     # gmeow-logic-compile depend on it.
     "crates/term-arena",
+    # Owned TOML value tree over the PurRDF TOML parser, for manifests and policy files.
+    "crates/toml-value",
     # The executable math: ingestion front-ends: R scripts, ONNX graphs, and TSTP proof
     # derivations parsed into math: structures. It sits BESIDE crates/math rather than
     # inside it because the in-bundle producers are pinned pure and no-disk-read, so a
@@ -219,19 +221,21 @@ clap = "4"
 # major bump edits every requirement here and in fuzz/Cargo.toml first. Every
 # declared `purrdf*` requirement must agree and admit nothing below major 3
 # (`gmeow_validate::substrate::PURRDF_MAJOR_FLOOR`).
-purrdf = { git = "https://github.com/Blackcat-Informatics/purrdf", rev = "ce3f0410ccdb511a917d90bee67ebb1c1d9064f4" }
+purrdf = { version = "=5" }
 # Diagnostics and gate orchestration use the RDF kernel without parser/query/shape engines.
-purrdf-core = { git = "https://github.com/Blackcat-Informatics/purrdf", rev = "ce3f0410ccdb511a917d90bee67ebb1c1d9064f4" }
+purrdf-core = { version = "=5" }
 # The substrate's one JSON/YAML/CBOR/XML home; the facade does not re-export it.
-purrdf-lex = { git = "https://github.com/Blackcat-Informatics/purrdf", rev = "ce3f0410ccdb511a917d90bee67ebb1c1d9064f4" }
+purrdf-lex = { version = "=5" }
 # The substrate JSON Schema engine; meta-schemas are embedded by the validator.
-purrdf-jsonschema = { git = "https://github.com/Blackcat-Informatics/purrdf", rev = "ce3f0410ccdb511a917d90bee67ebb1c1d9064f4" }
+purrdf-jsonschema = { version = "=5" }
 # The substrate's one Ed25519 implementation (GTS signing and verification keys).
-purrdf-ed25519 = { git = "https://github.com/Blackcat-Informatics/purrdf", rev = "ce3f0410ccdb511a917d90bee67ebb1c1d9064f4" }
+purrdf-ed25519 = { version = "=5" }
 # The substrate's one BLAKE3/hex home.
-purrdf-hash = { git = "https://github.com/Blackcat-Informatics/purrdf", rev = "ce3f0410ccdb511a917d90bee67ebb1c1d9064f4" }
+purrdf-hash = { version = "=5" }
+# The substrate TOML 1.1 parser behind the workspace's one owned TOML value tree.
+purrdf-toml = { version = "=5" }
 # Native compression bounds for the selected GTS opaque-transport profiles.
-purrdf-zstd = { git = "https://github.com/Blackcat-Informatics/purrdf", rev = "ce3f0410ccdb511a917d90bee67ebb1c1d9064f4" }
+purrdf-zstd = { version = "=5" }
 
 # Harness-scoped allocation accounting. Keeping the path here makes the workspace
 # the single dependency authority while individual crates retain dev-only scope.
@@ -249,7 +253,6 @@ gmeow-cost-measure = { path = "crates/cost-measure" }
 # are read and written with it, so every reader and writer must share one codec.
 ciborium = "0.2"
 # Developer command configuration, network maintenance and CLI contract harnesses.
-toml = "0.8"
 ureq = "3"
 assert_cmd = "2"
 trycmd = "0.15"
@@ -257,10 +260,17 @@ predicates = "3"
 # Snapshot goldens. The version is fixed here; a crate that asserts JSON snapshots
 # adds `features = ["json"]` at its own site, since not every consumer needs it.
 insta = { version = "1.48" }
-# Native Unix resource accounting and GNU allocator operations. Performance sampling
-# reads child resource usage; the pipeline reclaims unused pages at explicit phase
-# handoffs and supports selected all-arena allocator observations.
+# Native Unix resource accounting. Performance sampling reads child resource usage.
 libc = "0.2"
+# The producer's fragmentation-resistant allocator and its introspection API. The
+# producer binary installs `Jemalloc` as its global allocator; the pipeline reads its
+# live and resident totals and purges its free pages at explicit phase handoffs.
+# The binary enables run-time background purging through its malloc configuration, and
+# `stats` compiles the counters the memory records and observations read.
+tikv-jemallocator = { version = "0.7", features = ["stats"] }
+tikv-jemalloc-ctl = { version = "0.7", features = ["stats", "use_std"] }
+# The raw `mallctl` entry point, for controls that take neither input nor output.
+tikv-jemalloc-sys = "0.7"
 # Pure-Rust template engine for the static site: no build scripts, deterministic
 # rendering.
 minijinja = "2"

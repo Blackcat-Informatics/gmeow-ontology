@@ -1666,6 +1666,27 @@ pub fn project_canonical_rdf12(program: &LogicProgram) -> gmeow_errors::Result<P
     project_canonical_rdf12_dataset(program).and_then(RdfProjectionResult::into_text)
 }
 
+/// Project named formula sets as native `logic:Module` sources: each module IRI is typed
+/// `logic:Module` and owns its formulas through `logic:hasFormula`, so the native reasoner can
+/// select a module and read its sentences as a theory. Each formula is emitted in full.
+///
+/// # Errors
+/// Returns the storage failure of the underlying dataset builder.
+pub fn project_formula_modules(
+    modules: &[(&str, Vec<&Formula>)],
+) -> gmeow_errors::Result<std::sync::Arc<purrdf::RdfDataset>> {
+    let mut g = TripleSink::default();
+    for (iri, formulas) in modules {
+        g.add_iri(iri, RDF_TYPE, &logic("Module"))?;
+        for (index, formula) in formulas.iter().enumerate() {
+            let node = format!("{iri}/formula/_{:06}", index + 1);
+            g.add_iri(iri, &logic("hasFormula"), &node)?;
+            emit_formula(&mut g, &node, formula)?;
+        }
+    }
+    Ok(g.builder.freeze()?)
+}
+
 /// Produce the native canonical RDF 1.2 projection without rendering Turtle.
 ///
 /// # Errors

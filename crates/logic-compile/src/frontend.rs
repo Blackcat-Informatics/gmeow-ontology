@@ -129,6 +129,56 @@ pub use crate::clif::parse_clif_str;
 /// `gmeow_logic_compile::xcl::parse_xcl_str`).
 pub use crate::xcl::parse_xcl_str;
 
+/// How a top-level atom over a procedural relation is read.
+enum TopLevelProcedural {
+    /// A ground `logic:termDistinct` over two named terms: the asserted non-identity of those
+    /// terms, lowered to the individual-distinctness axiom the native engine reads.
+    AssertedDistinct(LogicAxiom),
+    /// Any other procedural atom has no asserted reading; the reason names the canonical form.
+    Refused(String),
+}
+
+/// Classify a trivially-Horn top-level atom whose relation is a procedural `logic:` relation.
+///
+/// Returns `None` for an ordinary relation. A procedural relation tests or binds terms inside a
+/// rule body or constraint; at top level only a ground `logic:termDistinct` over two named terms
+/// has an asserted reading, and every other procedural atom is refused rather than left inert.
+fn top_level_procedural_atom(formula: &Formula) -> Option<TopLevelProcedural> {
+    let Formula::Atom {
+        relation: Term::Iri(relation),
+        args,
+    } = formula
+    else {
+        return None;
+    };
+    if !source_admission::is_known_procedural(relation) {
+        return None;
+    }
+    let local = relation.strip_prefix(LOGIC_NAMESPACE).unwrap_or(relation);
+    if local == "termDistinct"
+        && let [Term::Iri(left), Term::Iri(right)] = args.as_slice()
+        && let Ok(axiom) = LogicAxiom::ground(
+            left.clone(),
+            logic_iri("differentFrom"),
+            crate::ir::AtomicTerm::Iri(right.clone()),
+        )
+    {
+        return Some(TopLevelProcedural::AssertedDistinct(axiom));
+    }
+    Some(TopLevelProcedural::Refused(if local == "termDistinct" {
+        "a top-level logic:termDistinct asserts the non-identity of two named terms and needs two \
+         logic:termIri constants; state a variable-bearing inequality as a test in a rule body or \
+         constraint, or assert two individuals distinct with logic:differentFrom"
+            .to_owned()
+    } else {
+        format!(
+            "logic:{local} is a procedural relation that binds or tests terms inside a rule body or \
+             constraint; a top-level atom over it has no asserted reading, so place it in a rule body \
+             or constraint, or assert the statement with its denotational relation"
+        )
+    }))
+}
+
 fn logic_iri(local: &str) -> String {
     format!("{LOGIC_NAMESPACE}{local}")
 }
@@ -4714,7 +4764,26 @@ fn compile_source_graph(
     let mut horn_axioms: Vec<AxiomEmission> = Vec::new();
     for SourceFormula { source, formula: f } in extracted_formulas {
         if f.is_trivially_horn() {
-            match f.as_horn_axiom() {
+            let routed = match top_level_procedural_atom(&f) {
+                Some(TopLevelProcedural::AssertedDistinct(axiom)) => Ok(Some(axiom)),
+                Some(TopLevelProcedural::Refused(reason)) => Err(reason),
+                None => Ok(f.as_horn_axiom()),
+            };
+            if let Err(reason) = routed {
+                formula_lowerings.push(FormulaLowering {
+                    source,
+                    disposition: FormulaDisposition::Malformed {
+                        diagnostic: diagnostics.len(),
+                    },
+                });
+                diagnostics.push(Diagnostic::error(
+                    "PROCEDURAL_ATOM_AT_TOP_LEVEL",
+                    reason,
+                    Some(source_graph::focus(store, source.term)),
+                ));
+                continue;
+            }
+            match routed.unwrap_or(None) {
                 Some(ax) => horn_axioms.push(AxiomEmission::new(ax, AxiomSource::Formula(source))),
                 None => {
                     formula_lowerings.push(FormulaLowering {

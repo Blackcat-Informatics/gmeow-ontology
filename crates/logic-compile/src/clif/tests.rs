@@ -23,7 +23,7 @@ fn iri(local: &str) -> String {
 
 /// Build a small program with one rule + a few formulas (quantifier, disjunction, strong
 /// negation, sequence marker) + one axiom — the emit-shape fixture.
-fn shape_program() -> LogicProgram {
+pub(super) fn shape_program() -> LogicProgram {
     let axiom = LogicAxiom::ground(
         iri("a"),
         iri("knows"),

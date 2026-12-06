@@ -37,11 +37,10 @@
 //! released makes three scheduler records. On a host without Linux procfs the read
 //! fails and the two process figures are absent.
 //!
-//! The allocator totals come from glibc's `mallinfo2`, which takes each arena's lock in
-//! turn and walks that arena's free lists, so its cost grows with the number of free
-//! chunks and it can delay a thread allocating in the arena being read. It is one call
-//! with no allocation, file or text of its own. On a target without glibc the totals
-//! are absent.
+//! The allocator totals come from the producer allocator's statistics: one epoch advance
+//! that merges every arena's counters, then two counter reads, with no allocation, file or
+//! text of its own. In a process the producer allocator does not serve, the totals are
+//! absent.
 //!
 //! That bound covers the reads made for records only. The scheduler also reads the same
 //! file once per stage, and a second time on a cache hit, for the cache-hydration
@@ -117,26 +116,25 @@ pub(crate) fn handle_release(stage: &str, handle: &str) {
 
 /// What the process allocator held, in bytes, as its own totals report it.
 ///
-/// The totals are those of every arena and are not an atomic snapshot: threads go on
-/// allocating while the arenas are read one after another. Free bytes are the free
-/// chunks the allocator keeps for reuse; they include pages a return of freed pages has
-/// already handed back to the system, so they are not a resident figure.
+/// The totals merge every arena and are not an atomic snapshot: threads go on
+/// allocating while the counters are merged. Free bytes are the resident bytes beyond the
+/// live bytes: freed memory the allocator still holds in dirty pages and fragmented
+/// extents, plus its own metadata. Pages a return of freed pages has handed back to the
+/// system are not in them.
 ///
 /// These totals and the resident size measure different scopes: the resident size also
 /// counts code, thread stacks and resident file and shared mappings, which the
 /// allocator does not own. The resident size less [`Self::live_bytes`] is therefore an
 /// indication of the resident memory the allocator holds unused, and is neither a bound
 /// on it nor a measure of what a return of freed pages can recover. It reads high by the
-/// resident memory the allocator does not own. It reads low because glibc counts chunks
-/// freed into its per-thread caches as still in use, so they are inside the live bytes,
-/// and because live pages that are swapped out or never touched are not resident; the
-/// two readings are also not taken at one moment.
+/// resident memory the allocator does not own. It reads low because live pages that are
+/// swapped out or never touched are not resident; the two readings are also not taken at
+/// one moment.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct AllocatorMemory {
-    /// Bytes the allocator reports as in use, arena and mapped together: allocations that
-    /// have not been freed, and chunks freed into a per-thread cache.
+    /// Bytes of allocations that have not been freed.
     pub live_bytes: u64,
-    /// Bytes in free chunks the allocator keeps.
+    /// Resident bytes the allocator holds beyond the live bytes.
     pub free_bytes: u64,
 }
 
@@ -196,6 +194,18 @@ impl ProductFootprint {
             internal_lane_bytes,
             carrier_released,
         }
+    }
+
+    /// The bytes this stage's own product holds: dataset payload plus both artifact
+    /// lanes. It is attributable to one stage. It is a lower bound on what the stage
+    /// held, because it leaves out dataset indexes, handle payloads, allocator overhead
+    /// and everything the stage held transiently, so a figure above a declared bound
+    /// proves a breach and a figure below it proves nothing.
+    #[must_use]
+    pub fn retained_bytes(&self) -> u64 {
+        self.dataset_payload_bytes
+            .saturating_add(self.committed_lane_bytes)
+            .saturating_add(self.internal_lane_bytes)
     }
 
     /// What a release removed: this footprint, taken before, less `after`.

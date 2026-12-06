@@ -4136,7 +4136,7 @@ gmeow:StageBudget
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
     rdfs:label "Stage Budget"@x-gmeow-english ;
     rdfs:subClassOf gmeow:SocialObject ;
-    skos:definition "A reified per-stage RESOURCE BUDGET: the declared ceilings one gmeow:PipelineStage is permitted to consume in a run, gathered through gmeow:hasStageBudget. Grouped as a class (like gmeow:BuildDataFlow and gmeow:FanoutExtraction) rather than scattered as bare stage properties so a whole budget is one addressable record the planner reads and a run can echo. Carries the typed-literal ceilings gmeow:budgetDeadline, gmeow:budgetMaxSteps, gmeow:budgetMaxAnswers, gmeow:budgetMaxInputBytes and gmeow:budgetMaxMemoryBytes. A budget is a permit for a real cost, not a repair; exceeding gmeow:budgetDeadline yields a gmeow:dispositionTimedOut execution."@x-gmeow-english ;
+    skos:definition "A reified per-stage RESOURCE BUDGET: the bounds declared for one gmeow:PipelineStage, gathered through gmeow:hasStageBudget. Grouped as a class (like gmeow:BuildDataFlow and gmeow:FanoutExtraction) rather than scattered as bare stage properties so a whole budget is one addressable record the planner reads and a run can echo. Carries the typed-literal bounds gmeow:budgetDeadline, gmeow:budgetMaxSteps, gmeow:budgetMaxAnswers, gmeow:budgetMaxInputBytes and gmeow:budgetMaxMemoryBytes. A bound is a declaration, not a cap: only gmeow:budgetMaxMemoryBytes is compared with an observation, and a breach is reported, never enforced."@x-gmeow-english ;
     skos:example "gmeow:budget-enrich a gmeow:StageBudget ; gmeow:budgetDeadline \"PT30S\"^^xsd:duration ; gmeow:budgetMaxSteps 1000 ."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
@@ -4146,11 +4146,11 @@ gmeow:hasStageBudget
     rdfs:label "has stage budget"@x-gmeow-english ;
     rdfs:domain gmeow:PipelineStage ;
     rdfs:range gmeow:StageBudget ;
-    skos:definition "Relates a gmeow:PipelineStage to the gmeow:StageBudget declaring its per-run resource ceilings. The planner reads it to admit or throttle the stage and to detect a budget breach (which yields a gmeow:dispositionTimedOut for the deadline, or a candidate-fatal outcome for a hard resource ceiling). It relates a stage to its standing pre-run permit, distinct from gmeow:hasStageReceipt, which gathers a run's after-the-fact records rather than a budget."@x-gmeow-english ;
+    skos:definition "Relates a gmeow:PipelineStage to the gmeow:StageBudget declaring its per-run resource bounds. The scheduler compares gmeow:budgetMaxMemoryBytes with the stage's retained product bytes when the stage completes and reports pipeline.stage.memory-overrun when it is exceeded, without stopping or throttling anything. It relates a stage to its standing declared bounds, distinct from gmeow:hasStageReceipt, which gathers a run's after-the-fact records rather than a budget."@x-gmeow-english ;
     skos:example "gmeow:stage-enrich gmeow:hasStageBudget gmeow:budget-enrich ."@x-gmeow-english ;
-    gmeow:useWhen "Attach a budget to a stage whose resource consumption must be bounded — a deadline, a step/answer count, an input size, or a memory peak."@x-gmeow-english ;
+    gmeow:useWhen "Attach a budget to a stage whose resource bounds are to be declared — a deadline, a step/answer count, an input size, or a memory peak."@x-gmeow-english ;
     gmeow:avoidWhen "Do NOT scatter the individual budget literals directly on the stage — group them in one gmeow:StageBudget record so the whole budget is addressable — and do NOT use it to model the exclusive-resource conflict lane (that is gmeow:requiresResource)."@x-gmeow-english ;
-    gmeow:howToUse "Mint one gmeow:StageBudget per budgeted stage, set the ceilings that apply, and link it with gmeow:hasStageBudget; an unset ceiling means unbounded on that axis."@x-gmeow-english ;
+    gmeow:howToUse "Mint one gmeow:StageBudget per budgeted stage, set the bounds that apply, and link it with gmeow:hasStageBudget; an unset bound declares none on that axis."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 gmeow:budgetDeadline
@@ -4159,7 +4159,7 @@ gmeow:budgetDeadline
     rdfs:label "budget deadline"@x-gmeow-english ;
     rdfs:domain gmeow:StageBudget ;
     rdfs:range xsd:duration ;
-    skos:definition "The wall-clock time budget a stage is permitted to run before it is stopped — an xsd:duration RELATIVE to the stage's start, deliberately chosen over an absolute xsd:dateTime: a relative budget is turn-invariant and replayable (the same declared budget yields the same admission decision on every run and in a replayed interleaved trace), whereas an absolute deadline would bake a specific run's clock into the canon and defeat deterministic replay. Exceeding it yields a gmeow:dispositionTimedOut execution. A ceiling on elapsed time, distinct from gmeow:budgetMaxSteps, which bounds internal iterations rather than wall-clock duration."@x-gmeow-english ;
+    skos:definition "The declared wall-clock time bound for a stage — an xsd:duration RELATIVE to the stage's start, deliberately chosen over an absolute xsd:dateTime: a relative bound is turn-invariant and replayable (the same declared budget reads the same on every run and in a replayed interleaved trace), whereas an absolute deadline would bake a specific run's clock into the canon and defeat deterministic replay. Nothing enforces or reports it. A bound on elapsed time, distinct from gmeow:budgetMaxSteps, which bounds internal iterations rather than wall-clock duration."@x-gmeow-english ;
     skos:example "gmeow:budget-enrich gmeow:budgetDeadline \"PT30S\"^^xsd:duration ."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
@@ -4169,7 +4169,7 @@ gmeow:budgetMaxSteps
     rdfs:label "budget max steps"@x-gmeow-english ;
     rdfs:domain gmeow:StageBudget ;
     rdfs:range xsd:nonNegativeInteger ;
-    skos:definition "The maximum number of internal steps (iterations, reasoning rounds, sub-calls) a stage may take before it is stopped — an xsd:nonNegativeInteger ceiling. Zero means the stage may take no steps (a pure pass-through); an unset value means unbounded on this axis. It bounds internal iterations, distinct from gmeow:budgetMaxAnswers, which bounds emitted results rather than steps taken."@x-gmeow-english ;
+    skos:definition "The declared maximum number of internal steps (iterations, reasoning rounds, sub-calls) of a stage — an xsd:nonNegativeInteger bound. Zero declares no steps (a pure pass-through); an unset value declares no bound on this axis. Nothing enforces or reports it. It bounds internal iterations, distinct from gmeow:budgetMaxAnswers, which bounds emitted results rather than steps taken."@x-gmeow-english ;
     skos:example "gmeow:budget-enrich gmeow:budgetMaxSteps 1000 ."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
@@ -4179,7 +4179,7 @@ gmeow:budgetMaxAnswers
     rdfs:label "budget max answers"@x-gmeow-english ;
     rdfs:domain gmeow:StageBudget ;
     rdfs:range xsd:nonNegativeInteger ;
-    skos:definition "The maximum number of answers (result rows, enrichment candidates, emitted records) a stage may produce before it stops — an xsd:nonNegativeInteger ceiling bounding output cardinality. An unset value means unbounded. It caps emitted results, distinct from gmeow:budgetMaxSteps, which caps internal work rather than answers produced."@x-gmeow-english ;
+    skos:definition "The declared maximum number of answers (result rows, enrichment candidates, emitted records) of a stage — an xsd:nonNegativeInteger bound on output cardinality. An unset value declares no bound. Nothing enforces or reports it. It bounds emitted results, distinct from gmeow:budgetMaxSteps, which bounds internal work rather than answers produced."@x-gmeow-english ;
     skos:example "gmeow:budget-enrich gmeow:budgetMaxAnswers 50 ."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
@@ -4189,7 +4189,7 @@ gmeow:budgetMaxInputBytes
     rdfs:label "budget max input bytes"@x-gmeow-english ;
     rdfs:domain gmeow:StageBudget ;
     rdfs:range xsd:nonNegativeInteger ;
-    skos:definition "The maximum size, in bytes, of the input a stage will accept before it rejects the candidate — an xsd:nonNegativeInteger ceiling guarding against oversized inputs. An unset value means unbounded. It caps accepted input size, distinct from gmeow:budgetMaxMemoryBytes, which caps resident memory rather than input volume."@x-gmeow-english ;
+    skos:definition "The declared maximum size, in bytes, of the input of a stage — an xsd:nonNegativeInteger bound on input volume. An unset value declares no bound. Nothing enforces or reports it. It bounds input size, distinct from gmeow:budgetMaxMemoryBytes, which bounds resident memory rather than input volume."@x-gmeow-english ;
     skos:example "gmeow:budget-enrich gmeow:budgetMaxInputBytes 1048576 ."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
@@ -4199,7 +4199,7 @@ gmeow:budgetMaxMemoryBytes
     rdfs:label "budget max memory bytes"@x-gmeow-english ;
     rdfs:domain gmeow:StageBudget ;
     rdfs:range xsd:nonNegativeInteger ;
-    skos:definition "The declared upper bound in bytes on the resident memory of one stage execution. Use it to reserve memory at admission. Detect a runtime breach only with memory observations attributable to that stage. An unset value declares no stage-specific bound. Unlike gmeow:budgetMaxInputBytes, this bound describes runtime residency rather than accepted input size."@x-gmeow-english ;
+    skos:definition "The declared upper bound in bytes on the resident memory of one stage execution. The scheduler compares it with the stage's retained product bytes when the stage completes and reports a breach as pipeline.stage.memory-overrun, never stopping the stage. An unset value declares no stage-specific bound. Unlike gmeow:budgetMaxInputBytes, this bound describes runtime residency rather than accepted input size."@x-gmeow-english ;
     skos:example "gmeow:budget-enrich gmeow:budgetMaxMemoryBytes \"2147483648\"^^xsd:nonNegativeInteger ."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
@@ -4210,7 +4210,7 @@ gmeow:budget-pipeline-mappings
     a gmeow:StageBudget ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
     rdfs:label "Mappings stage memory budget"@x-gmeow-english ;
-    skos:definition "The declared memory budget used to reserve work for the mappings stage under an active work ceiling."@x-gmeow-english ;
+    skos:definition "The declared memory budget against which the retained product of the mappings stage is checked when the stage completes."@x-gmeow-english ;
     gmeow:budgetMaxMemoryBytes "8365936640"^^xsd:nonNegativeInteger ;
     gmeow:graphBoxRole gmeow:boxABox .
 
@@ -4218,7 +4218,7 @@ gmeow:budget-pipeline-reason
     a gmeow:StageBudget ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
     rdfs:label "Reasoning stage memory budget"@x-gmeow-english ;
-    skos:definition "The declared memory budget used to reserve work for the reasoning stage under an active work ceiling."@x-gmeow-english ;
+    skos:definition "The declared memory budget against which the retained product of the reasoning stage is checked when the stage completes."@x-gmeow-english ;
     gmeow:budgetMaxMemoryBytes "10126553088"^^xsd:nonNegativeInteger ;
     gmeow:graphBoxRole gmeow:boxABox .
 
@@ -4757,3 +4757,17 @@ gmeow:PipelineNQuadsWriteBoundary
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
     rdfs:label "pipeline N-Quads write boundary"@x-gmeow-english ;
     skos:definition "The operational boundary requiring every N-Quads write and flush to reach its output destination, with any refusal retained."@x-gmeow-english .
+
+gmeow:PipelineStageMemoryOverrun
+    a logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "pipeline stage memory overrun"@x-gmeow-english ;
+    skos:definition "The advisory observation of a stage whose memory attributable to that stage, measured when it completes, exceeds the bound authored with gmeow:budgetMaxMemoryBytes. The run continues."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+gmeow:PipelineStageMemoryBoundary
+    a logic:NamedIndividual ;
+    gmeow:enforcesFailureClass gmeow:PipelineStageMemoryOverrun ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "pipeline stage memory boundary"@x-gmeow-english ;
+    skos:definition "The operational boundary reporting every stage that completes above its authored gmeow:budgetMaxMemoryBytes, with the stage, the observed bytes and the declared bound."@x-gmeow-english .

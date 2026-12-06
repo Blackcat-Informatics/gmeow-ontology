@@ -67,17 +67,17 @@ static RECLAIM_IN_PROGRESS: Mutex<()> = Mutex::new(());
 
 /// Return wholly free allocator pages to the system and record what that gave back.
 ///
-/// Dropping a stage's owners makes their allocations unreachable, but glibc may
-/// retain their pages in process arenas. The scheduler calls this once after each
-/// stage's publication. The reasoning and snapshot stages also call it at handoffs
-/// inside their bodies, naming the phase that just ended. The GNU hint scans all
-/// arenas for whole free pages. Fragmented free bytes may remain resident.
-/// `malloc_trim` is MT-Safe, including when sibling stages still allocate. It holds
-/// each arena's lock while it scans that arena, so it can delay an allocation there. It
-/// cannot change a product, cache key, or stage order. On other targets, ordinary
-/// drop behavior applies and the helper still attempts both resident samples.
+/// Dropping a stage's owners makes their allocations unreachable, but the allocator may
+/// retain their pages. The scheduler calls this once after each stage's publication. The
+/// reasoning and snapshot stages also call it at handoffs inside their bodies, naming the
+/// phase that just ended. The producer allocator's purge returns the free pages of every
+/// arena to the system at once, ahead of its background decay, and is MT-Safe while
+/// sibling stages still allocate. It can delay an allocation in the arena it is purging.
+/// It cannot change a product, cache key, or stage order. In a process the producer
+/// allocator does not serve, ordinary drop behavior applies and the helper still
+/// attempts both resident samples.
 ///
-/// The return is process-wide, so two at once would walk the same arenas for the same
+/// The return is process-wide, so two at once would purge the same arenas for the same
 /// pages. Callers therefore take turns, which keeps one return's two resident readings
 /// clear of another return. Callers are the coordinator for each pipeline run and
 /// the in-flight reasoning and snapshot stage bodies that reach their reclaim boundaries.
@@ -93,22 +93,9 @@ pub(crate) fn reclaim_allocator_slack(stage_id: &str, phase: Option<&str>) -> Me
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rss_before_kib = ProcessMemory::sample().rss_kib;
     let started = std::time::Instant::now();
-    return_free_allocator_pages();
+    crate::allocator_observation::purge_free_pages();
     crate::memory_record::reclaimed(stage_id, phase, rss_before_kib, started.elapsed())
 }
-
-#[cfg(all(target_os = "linux", target_env = "gnu"))]
-fn return_free_allocator_pages() {
-    // SAFETY: glibc documents `malloc_trim` as MT-Safe. The argument merely requests
-    // release of whole free pages in all arenas; no live Rust allocation is exposed
-    // or accessed. Returning zero is a valid result when no pages can be returned.
-    unsafe {
-        libc::malloc_trim(0);
-    }
-}
-
-#[cfg(not(all(target_os = "linux", target_env = "gnu")))]
-fn return_free_allocator_pages() {}
 
 /// What the scheduler does with a stage's carrier once its LAST declared carrier
 /// consumer has run and no artifact-lane view of it is in flight.
@@ -698,10 +685,7 @@ pub fn run_without(
         }
     }
     let declared_level_frontier = last_consumer_levels(graph, &by_id);
-    let mut active_work = ctx
-        .ready_order
-        .active_work_admission(executed.iter().map(|id| by_id[id.as_str()].as_ref()))?;
-    let depth = if matches!(ctx.ready_order, ReadyOrder::Memory(_)) {
+    let depth = if matches!(ctx.ready_order, ReadyOrder::Memory) {
         ready_order::critical_depth(graph, &dependents)
     } else {
         BTreeMap::new()
@@ -826,13 +810,6 @@ pub fn run_without(
             }));
         }
     }
-    if let Some(admission) = &active_work {
-        tracing::info!(
-            target: crate::memory_record::TARGET,
-            active_work_ceiling_bytes = admission.remaining,
-            "scheduler active-work ceiling"
-        );
-    }
 
     let scheduling_result = pool.in_place_scope_fifo(|scope| -> Result<(), gmeow_errors::Diag> {
         let (tx, rx) = mpsc::channel::<(
@@ -858,13 +835,10 @@ pub fn run_without(
                         .resources()
                         .iter()
                         .all(|resource| !active_resources.contains(resource))
-                        && active_work.as_ref().is_none_or(|admission| {
-                            admission.charges[stage_id.as_str()] <= admission.remaining
-                        })
                 });
                 let next = match ready_order {
                     ReadyOrder::StageId | ReadyOrder::Calibrate => eligible.next(),
-                    ReadyOrder::Memory(schedule) => {
+                    ReadyOrder::Memory => {
                         let live = ready_order::LiveReads {
                             products: &products,
                             dataset_bytes: &dataset_bytes,
@@ -883,14 +857,7 @@ pub fn run_without(
                                         )
                                     })
                             });
-                            live.priority(
-                                by_id[id.as_str()].as_ref(),
-                                schedule
-                                    .as_ref()
-                                    .and_then(|schedule| schedule.estimates.get(*id)),
-                                terminal_only,
-                                depth[*id],
-                            )
+                            live.priority(by_id[id.as_str()].as_ref(), terminal_only, depth[*id])
                         })
                     }
                 }
@@ -961,9 +928,6 @@ pub fn run_without(
                 ));
                 let tx = tx.clone();
                 let progress = progress.clone();
-                if let Some(admission) = &mut active_work {
-                    admission.remaining -= admission.charges[stage_id.as_str()];
-                }
                 active += 1;
                 // The worker reports its edges whether the stage returns, fails or
                 // panics: the reads recorded before a failure still say what the stage
@@ -1163,17 +1127,14 @@ pub fn run_without(
                                 phase_records,
                             ));
                         });
-                        // Keep the stage slot, active-work charge and reader counts
-                        // until the digest worker sends its final result.
+                        // Keep the stage slot and reader counts until the digest worker
+                        // sends its final result.
                         continue;
                     }
                 }
                 Err(error) => Err(error),
             };
             active -= 1;
-            if let Some(admission) = &mut active_work {
-                admission.remaining += admission.charges[stage_id.as_str()];
-            }
             for resource in resources {
                 active_resources.remove(&resource);
             }
@@ -1320,7 +1281,17 @@ pub fn run_without(
                         .insert((selected_stage.clone(), path.clone()), bytes.to_vec());
                 }
                 let footprint = run.product.footprint();
-                if matches!(ready_order, ReadyOrder::Memory(_)) {
+                if let Some(overrun) =
+                    ready_order::memory_overrun(&run.id, stage.memory_budget_bytes(), &footprint)
+                {
+                    tracing::warn!(
+                        target: crate::memory_record::TARGET,
+                        stage = run.id.as_str(),
+                        "{overrun}"
+                    );
+                    run_ledger.attach(overrun, gmeow_errors::StageId::new(run.id.as_str()));
+                }
+                if matches!(ready_order, ReadyOrder::Memory) {
                     dataset_bytes.insert(run.id.clone(), footprint.dataset_payload_bytes);
                 }
                 memory.push(crate::memory_record::record(

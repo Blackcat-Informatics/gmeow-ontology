@@ -41,6 +41,7 @@ imports = [
     "https://blackcatinformatics.ca/gmeow/slice-dsl",
     "https://blackcatinformatics.ca/gmeow/slices/documentation",
     "https://blackcatinformatics.ca/gmeow/slices/observations",
+    "https://blackcatinformatics.ca/gmeow/mapping-dsl",
 ]
 declares = []
 
@@ -63,6 +64,7 @@ imports = [
     # §3.1 states that a grounding generator's findings ride the shared
     # diagnostics rail, naming gmeow:Finding — a diagnostics-owned term.
     "https://blackcatinformatics.ca/gmeow/slices/diagnostics",
+    "https://blackcatinformatics.ca/gmeow/slices/pipeline",
 ]
 declares = []
 
@@ -71,6 +73,7 @@ path = "docs/PROJECTION-VOCABULARY-RATCHET.md"
 imports = [
     "https://blackcatinformatics.ca/gmeow/mapping-dsl",
     "https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric",
+    "https://blackcatinformatics.ca/gmeow/slices/logic",
 ]
 declares = []
 
@@ -98,6 +101,7 @@ imports = [
     "https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric",
     "https://blackcatinformatics.ca/gmeow/slices/tags",
     "https://blackcatinformatics.ca/gmeow/test-dsl",
+    "https://blackcatinformatics.ca/gmeow/slices/standpoint",
 ]
 declares = []
 
@@ -181,6 +185,14 @@ declares = []
 path = "docs/foundational-bridging.md"
 imports = [
     "https://blackcatinformatics.ca/gmeow/mapping-dsl",
+    "https://blackcatinformatics.ca/gmeow/slices/rights",
+    "https://blackcatinformatics.ca/gmeow/slices/observations",
+    "https://blackcatinformatics.ca/gmeow/slices/teleology",
+    "https://blackcatinformatics.ca/gmeow/slices/sources",
+    "https://blackcatinformatics.ca/gmeow/slices/events",
+    "https://blackcatinformatics.ca/gmeow/slices/logic",
+    "https://blackcatinformatics.ca/gmeow/slices/kernel",
+    "https://blackcatinformatics.ca/gmeow/slices/versions",
 ]
 declares = []
 
@@ -246,6 +258,7 @@ imports = [
     "https://blackcatinformatics.ca/gmeow/slices/profiles",
     "https://blackcatinformatics.ca/gmeow/slices/rights",
     "https://blackcatinformatics.ca/gmeow/slices/temporal",
+    "https://blackcatinformatics.ca/gmeow/slices/lifecycle",
 ]
 declares = [
     "https://blackcatinformatics.ca/gmeow/alternateName",
@@ -392,5 +405,33 @@ path = "docs/wikidata-mapping.md"
 imports = [
     "https://blackcatinformatics.ca/gmeow/mapping-dsl",
     "https://blackcatinformatics.ca/gmeow/slices/coreference",
+]
+declares = []
+
+[[document]]
+path = "docs/claim-lifecycle.md"
+imports = [
+    "https://blackcatinformatics.ca/gmeow/slices/concepts",
+    "https://blackcatinformatics.ca/gmeow/slices/events",
+    "https://blackcatinformatics.ca/gmeow/slices/lifecycle",
+    "https://blackcatinformatics.ca/gmeow/slices/standpoint",
+    "https://blackcatinformatics.ca/gmeow/slices/provenance",
+    "https://blackcatinformatics.ca/gmeow/slices/epistemics",
+    "https://blackcatinformatics.ca/gmeow/slices/kernel",
+    "https://blackcatinformatics.ca/gmeow/slices/rights",
+    "https://blackcatinformatics.ca/gmeow/slices/coreference",
+    "https://blackcatinformatics.ca/gmeow/slices/temporal",
+]
+declares = []
+
+[[document]]
+path = "docs/identity-and-disclosure.md"
+imports = [
+    "https://blackcatinformatics.ca/gmeow/slices/attestation",
+    "https://blackcatinformatics.ca/gmeow/slices/contacts",
+    "https://blackcatinformatics.ca/gmeow/slices/trust",
+    "https://blackcatinformatics.ca/gmeow/slices/observations",
+    "https://blackcatinformatics.ca/gmeow/slices/email",
+    "https://blackcatinformatics.ca/gmeow/slices/provenance",
 ]
 declares = []

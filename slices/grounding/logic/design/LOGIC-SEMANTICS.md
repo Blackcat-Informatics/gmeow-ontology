@@ -204,6 +204,29 @@ An absent premise does not derive negative data. A shared or anonymous
 formula root, an unbound variable, or a formula outside this lowering retains
 the general formula route and its coverage diagnostics.
 
+### Asserted non-identity at top level
+
+A standalone, top-level ground `logic:termDistinct` formula over two `logic:termIri`
+constants, listed by `logic:hasFormula`, asserts that the two named terms are not the
+same term. It lowers to the individual-distinctness axiom `logic:differentFrom`, which the
+native engine reads and checks against sameness, so it is inconsistent exactly when the two
+terms are the same term or are derived the same, and alone it is consistent and leaves no
+unread formula. The logic has no unique-name assumption, so neither form is given for free.
+
+Types are reified as first-order individuals. Non-identity of two class terms is therefore
+the same statement about two individuals; it says the two terms are not one class and says
+nothing about their extensions, so two such classes may still share instances. It is not
+`logic:disjointWith`, which claims no common instance, and it is the one declared form for
+"not the same class" short of disjointness. `logic:differentFrom` relates individuals and
+`logic:termDistinct` carries the same assertion over class terms.
+
+`logic:termDistinct` keeps its role as the inequality test inside a rule body or constraint,
+where it binds nothing. A top-level atom with a variable argument asserts nothing, and any
+other procedural relation (`logic:termEqual`, `logic:termSameComponent`, `logic:termIn`,
+`logic:termRegex`, `logic:directType`) used as a top-level atom has no asserted reading. The
+compiler rejects each with `PROCEDURAL_ATOM_AT_TOP_LEVEL`, which names the canonical form,
+rather than leaving it as an inert triple.
+
 ### Explicit module composition
 
 `gmeow prove --module IRI` selects a declared module root; repeating the option
@@ -1079,6 +1102,34 @@ A consumer reads four distinct non-positive outcomes for one named query under o
 
 Only the last licenses "not entailed under this contract and fragment"; silence and an unfinished search
 establish nothing, and explicit negation is evidence for the negation, not the absence of evidence.
+
+## Schematic individuals, determination and concretization
+
+A `logic:SchematicIndividual` is a repeatable individual whose identity does not depend on any description
+or copy of it: a model, a procedure, a standing specification. `logic:SchematicThing` covers enduring
+things and `logic:SchematicEventuality` covers occurrences. A `logic:ConcreteParticular` is an identified
+unit or run, and it is disjoint from every schematic individual.
+
+- `logic:isDeterminationOf` (inverse `logic:hasDetermination`) is transitive and relates a more specific
+  schematic individual to the less specific one it determines further. A determination retains every
+  `logic:essentialCommitment` of the individual it determines and may add more;
+  `logic:DeterminationRetainsEssentialCommitmentConstraint` rejects a revision that drops one, so a
+  revision is never entailed to be a determination.
+- `logic:isConcretizationOf` (inverse `logic:hasConcretization`) relates a concrete particular to a
+  schematic individual. Its `logic:propertyChainAxiom` with `logic:isDeterminationOf` makes a
+  concretization of a determination also concretize the determined ancestor, and the native reasoner
+  executes that chain to its closure. Concretization of the determined individual does not concretize its
+  determinations.
+- Concretization alone entails no class hierarchy, no passing assessment and no advertised value as an
+  observation. Exhaustiveness and single-location commitments stay in the selected LOZE theory.
+- Domain links stay at their domains: `logic:instantiatesPlan`, `logic:instantiatesSchema` and
+  `logic:enactsPrescriptionVersion` are not replaced. `logic:RefinementEpisode` (plan decomposition) and
+  `gmeow:Refinement` (a reading of evidence) are unrelated to determination.
+
+The worked example is `examples/schematic-individuals.ttl`: a model, a revision and a variant, two
+identified units, and a procedure with a run. The competency queries list the specifications each unit
+realizes and the distinct units sharing the model through the path
+`logic:isConcretizationOf/logic:isDeterminationOf*`.
 
 ---
 

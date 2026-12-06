@@ -18,7 +18,9 @@
 
 use std::collections::BTreeSet;
 
-use gmeow_logic_compile::frontend::{ClaimCarrier, ClaimStatement, CompiledTheory, SourceNode};
+use gmeow_logic_compile::frontend::{
+    AxiomSource, ClaimCarrier, ClaimStatement, CompiledTheory, SourceNode,
+};
 use gmeow_logic_compile::ir::{
     AtomicTerm, ContextualScope, EvidenceCoordinate, LogicAxiom, LogicProgram, ScopeMembership,
     TheorySelection,
@@ -29,6 +31,8 @@ use gmeow_logic_compile::source_inventory::{
 use purrdf::TermValue;
 
 use super::program::prepare_default_reasoning_input;
+
+const DIFFERENT_FROM: &str = "https://blackcatinformatics.ca/logic/differentFrom";
 use super::{PreparedReasoningInput, reason_err};
 use crate::physical::LogicalGraph;
 use crate::rule_ir::Fact;
@@ -332,6 +336,30 @@ pub fn prepare_selected_theory_input(
                 axiom: index,
                 evidence,
                 carriers,
+            });
+        }
+    }
+    // A top-level ground `logic:termDistinct` formula lowers to the individual-distinctness axiom
+    // its formula asserts. The formula is reified source syntax, not a statement the dataset
+    // view carries, so the engine reads the assertion as the fact it states.
+    for (index, axiom) in program.axioms.iter().enumerate() {
+        if axiom.predicate != DIFFERENT_FROM
+            || axiom.scope != ContextualScope::default()
+            || !view
+                .axiom_sources_at(index)?
+                .any(|source| matches!(source, AxiomSource::Formula(_)))
+            || matches!(
+                view.axiom_selection(index)?,
+                TheoryUnitSelection::OutsideRequestedTheory
+            )
+        {
+            continue;
+        }
+        if let AtomicTerm::Iri(object) = &axiom.obj {
+            facts.push(Fact {
+                subject: TermValue::Iri(axiom.subject.clone()),
+                predicate: axiom.predicate.clone(),
+                object: TermValue::Iri(object.clone()),
             });
         }
     }

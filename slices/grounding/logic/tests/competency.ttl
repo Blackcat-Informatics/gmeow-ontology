@@ -2678,3 +2678,70 @@ ex:cqLogicFailureClassesRowHelperSourceAdmissionRefusal a gmeow:ExpectedRow ;
 
 ex:cqLogicFailureClassesRowCompilerSourceRefusal a gmeow:ExpectedRow ;
     gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "term" ; gmeow:cellValueIri logic:CompilerSourceRefusal ] .
+
+# ── Schematic individuals: realized specifications and shared models ─────────────
+# With a model, a revision, a variant and two identified units, the ancestors of each unit
+# are the individual it concretizes and every individual that one determines, and the
+# distinct units sharing the model are exactly the two built to its determinations.
+@prefix sch: <https://blackcatinformatics.ca/gmeow/examples/logic/schematic/> .
+
+ex:cqSchematicRealizedSpecifications a gmeow:CompetencyQuestion ;
+    gmeow:cqQueryFile "slices/grounding/logic/queries/competency/schematic-realized-specifications.rq" ;
+    gmeow:cqDataFile "examples/schematic-individuals.ttl" ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "Each identified realization must report the specification it was built to and every specification that one determines further, so a query over the model answers which specification a unit realizes without a separate entailment step."@x-gmeow-english ;
+    gmeow:cqExactRows true ;
+    gmeow:cqResultShape ex:cqSchematicRealizedSpecificationsShape ;
+    gmeow:cqExpectRow ex:rowSchUnit17Rev, ex:rowSchUnit17Model, ex:rowSchUnit18Variant,
+        ex:rowSchUnit18Rev, ex:rowSchUnit18Model .
+
+ex:cqSchematicRealizedSpecificationsShape a logic:ResultShape ;
+    logic:declaresColumn
+        [ logic:columnVariable "unit" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "specification" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:shapeCardinality logic:RowsExact .
+
+ex:rowSchUnit17Rev a gmeow:ExpectedRow ;
+    gmeow:rowCell
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "unit" ; gmeow:cellValueIri sch:unit17 ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "specification" ; gmeow:cellValueIri sch:pumpModelRevB ] .
+
+ex:rowSchUnit17Model a gmeow:ExpectedRow ;
+    gmeow:rowCell
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "unit" ; gmeow:cellValueIri sch:unit17 ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "specification" ; gmeow:cellValueIri sch:pumpModel ] .
+
+ex:rowSchUnit18Variant a gmeow:ExpectedRow ;
+    gmeow:rowCell
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "unit" ; gmeow:cellValueIri sch:unit18 ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "specification" ; gmeow:cellValueIri sch:pumpModelRevBHighFlow ] .
+
+ex:rowSchUnit18Rev a gmeow:ExpectedRow ;
+    gmeow:rowCell
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "unit" ; gmeow:cellValueIri sch:unit18 ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "specification" ; gmeow:cellValueIri sch:pumpModelRevB ] .
+
+ex:rowSchUnit18Model a gmeow:ExpectedRow ;
+    gmeow:rowCell
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "unit" ; gmeow:cellValueIri sch:unit18 ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "specification" ; gmeow:cellValueIri sch:pumpModel ] .
+
+ex:cqSchematicUnitsSharingAModel a gmeow:CompetencyQuestion ;
+    gmeow:cqQueryFile "slices/grounding/logic/queries/competency/schematic-units-sharing-a-model.rq" ;
+    gmeow:cqDataFile "examples/schematic-individuals.ttl" ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "The distinct units sharing a model are those built to the model or to any determination of it; one unit is listed once however many determinations it passes through."@x-gmeow-english ;
+    gmeow:cqExactRows true ;
+    gmeow:cqResultShape ex:cqSchematicUnitsSharingAModelShape ;
+    gmeow:cqExpectRow ex:rowSchShareUnit17, ex:rowSchShareUnit18 .
+
+ex:cqSchematicUnitsSharingAModelShape a logic:ResultShape ;
+    logic:declaresColumn
+        [ logic:columnVariable "unit" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:shapeCardinality logic:RowsExact .
+
+ex:rowSchShareUnit17 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "unit" ; gmeow:cellValueIri sch:unit17 ] .
+
+ex:rowSchShareUnit18 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "unit" ; gmeow:cellValueIri sch:unit18 ] .

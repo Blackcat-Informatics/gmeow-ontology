@@ -384,9 +384,27 @@ ASK {
 
 ex:saNoRetiredMonetaryScalar a gmeow:StructuralAssertion ;
     gmeow:saPolarity gmeow:mustNot ; gmeow:saScope gmeow:scopeModule ;
+    gmeow:saFailWitness "tests/counter-examples/retired-monetary-scalar.ttl" ;
     gmeow:saPattern """PREFIX g: <https://blackcatinformatics.ca/gmeow/>
-ASK { { g:monetaryValue ?p ?o } UNION { ?s g:monetaryValue ?o } UNION { ?s ?p g:monetaryValue } }""" ;
-    gmeow:saRationale "Finance uses the sole math:quantityValue owner; retired monetary scalar declaration and use are forbidden." .
+ASK {
+    VALUES ?legacy { g:Quantity g:ScalarQuantity g:MeasuredValue g:quantityValue g:monetaryValue g:monetaryValueFunctionality }
+    { ?legacy ?p ?o } UNION { ?s ?legacy ?o } UNION { ?s ?p ?legacy }
+}""" ;
+    gmeow:saRationale "Finance uses math:Quantity and the sole math:quantityValue owner; the retired gmeow: quantity, scalar, measured-value and monetary-scalar vocabulary is forbidden in declaration and use." .
+ex:saNoBareNumericFinanceProperty a gmeow:StructuralAssertion ;
+    gmeow:saPolarity gmeow:mustNot ; gmeow:saScope gmeow:scopeModule ;
+    gmeow:saFailWitness "tests/counter-examples/bare-numeric-finance-property.ttl" ;
+    gmeow:saPattern """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX logic: <https://blackcatinformatics.ca/logic/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ASK {
+    ?property rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/finance> ;
+        a logic:DatatypeProperty .
+    { ?property rdfs:range ?range } UNION { ?property logic:range ?range }
+    VALUES ?range { xsd:decimal xsd:double xsd:float xsd:integer xsd:int xsd:long xsd:short xsd:nonNegativeInteger xsd:positiveInteger }
+}""" ;
+    gmeow:saRationale "A finance property never carries a bare numeric literal: amounts, rates, prices and counts are math:Quantity values with a dimension and a reference frame, and a bare number carries neither." .
 ex:saHoldingQuantityIsObject a gmeow:StructuralAssertion ;
     gmeow:saPolarity gmeow:must ; gmeow:saScope gmeow:scopeModule ;
     gmeow:saPattern """PREFIX g: <https://blackcatinformatics.ca/gmeow/>

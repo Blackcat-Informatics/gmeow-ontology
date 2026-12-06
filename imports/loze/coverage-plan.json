@@ -1,0 +1,596 @@
+{
+  "schema": "gmeow.loze-coverage-plan/1",
+  "families": [
+    {
+      "id": "particular-categories",
+      "name": "LOZE particular categories",
+      "targets": [
+        "Entity",
+        "Particular",
+        "ConcreteParticular",
+        "SchematicParticular",
+        "Thing"
+      ],
+      "native_owner": {
+        "kind": "term",
+        "iri": "https://blackcatinformatics.ca/logic/Individual"
+      },
+      "intended_law": "Subsumption chain Entity, Particular, ConcreteParticular and SchematicParticular, with Thing as the disjoint union of Object, Aggregate, Place and PeriodOfTime.",
+      "scoped_boundary": "Commitment-shifting view: logic:Individual carries no particular/universal split of the LOZE kind, and the Thing partition is not authored natively.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/logic",
+      "intended_consumers": [],
+      "query": null,
+      "status": "proposed"
+    },
+    {
+      "id": "eventuality",
+      "name": "LOZE eventuality",
+      "targets": [
+        "Eventuality"
+      ],
+      "native_owner": {
+        "kind": "term",
+        "iri": "https://blackcatinformatics.ca/logic/Event"
+      },
+      "intended_law": "Every logic:Event is an eventuality; the converse does not hold.",
+      "scoped_boundary": "Scoped broadMatch row only: Eventuality also covers qualities, relations and facts and is individuated by the entities it modifies.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/logic",
+      "intended_consumers": [],
+      "query": null,
+      "status": "proposed"
+    },
+    {
+      "id": "object",
+      "name": "LOZE object",
+      "targets": [
+        "Object"
+      ],
+      "native_owner": {
+        "kind": "term",
+        "iri": "https://blackcatinformatics.ca/logic/Object"
+      },
+      "intended_law": "Object is a Thing individuated by internal organisation, function or form and persists through part replacement.",
+      "scoped_boundary": "Native identity criteria for persistence through part change are not stated as a law.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/logic",
+      "intended_consumers": [],
+      "query": null,
+      "status": "proposed"
+    },
+    {
+      "id": "aggregate",
+      "name": "LOZE aggregate",
+      "targets": [
+        "Aggregate"
+      ],
+      "native_owner": {
+        "kind": "none"
+      },
+      "intended_law": "Aggregate is a Thing disjoint from Object, Place and PeriodOfTime, identified by its members.",
+      "scoped_boundary": "No native class exists: logic:Aggregate is an emergence verdict, not a class of things.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/logic",
+      "intended_consumers": [
+        "https://blackcatinformatics.ca/gmeow/slices/organization",
+        "https://blackcatinformatics.ca/gmeow/slices/entities"
+      ],
+      "query": null,
+      "status": "proposed"
+    },
+    {
+      "id": "place",
+      "name": "LOZE place",
+      "targets": [
+        "Place"
+      ],
+      "native_owner": {
+        "kind": "term",
+        "iri": "https://blackcatinformatics.ca/gmeow/Place"
+      },
+      "intended_law": "Place is a Thing individuated by spatial coordinates.",
+      "scoped_boundary": "Native places are not constrained to be disjoint from Object, Aggregate and PeriodOfTime.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/places",
+      "intended_consumers": [],
+      "query": null,
+      "status": "proposed"
+    },
+    {
+      "id": "period-of-time",
+      "name": "LOZE period of time",
+      "targets": [
+        "PeriodOfTime"
+      ],
+      "native_owner": {
+        "kind": "term",
+        "iri": "https://blackcatinformatics.ca/gmeow/TimeInterval"
+      },
+      "intended_law": "PeriodOfTime is a Thing individuated by its temporal coordinates; equal durations do not make equal periods.",
+      "scoped_boundary": "Native intervals may be open-ended and are not constrained to be disjoint from Object, Aggregate and Place.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/temporal",
+      "intended_consumers": [],
+      "query": null,
+      "status": "proposed"
+    },
+    {
+      "id": "composition-kinds",
+      "name": "LOZE composition kinds",
+      "targets": [
+        "Composition",
+        "Constitution",
+        "Containment",
+        "PlaceOccupation"
+      ],
+      "native_owner": {
+        "kind": "none"
+      },
+      "intended_law": "Composition, Constitution, Containment and PlaceOccupation are Eventualities that each relate a Thing to others.",
+      "scoped_boundary": "No native reified relation class exists; only unreified parthood is native.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/logic",
+      "intended_consumers": [
+        "https://blackcatinformatics.ca/gmeow/slices/kernel",
+        "https://blackcatinformatics.ca/gmeow/slices/places"
+      ],
+      "query": null,
+      "status": "proposed"
+    },
+    {
+      "id": "parthood",
+      "name": "LOZE parthood and component relations",
+      "targets": [
+        "hasComponent",
+        "isComponentIn",
+        "hasComposite",
+        "isCompositeIn",
+        "Parthood"
+      ],
+      "native_owner": {
+        "kind": "term",
+        "iri": "https://blackcatinformatics.ca/logic/partOf"
+      },
+      "intended_law": "Component and composite relations are inverse pairs over Parthood.",
+      "scoped_boundary": "Native partOf is unreified, so the Parthood eventuality is not carried.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/logic",
+      "intended_consumers": [],
+      "query": null,
+      "status": "proposed"
+    },
+    {
+      "id": "participation-roles",
+      "name": "LOZE participation roles",
+      "targets": [
+        "hasParticipant",
+        "isParticipantIn",
+        "hasAgent",
+        "isAgentIn",
+        "hasAffected",
+        "isAffectedIn",
+        "hasTheme",
+        "isThemeIn",
+        "hasCause",
+        "isCauseOf",
+        "hasProduct",
+        "isProductIn"
+      ],
+      "native_owner": {
+        "kind": "term",
+        "iri": "https://blackcatinformatics.ca/gmeow/hasParticipant"
+      },
+      "intended_law": "Each role relation is a sub-relation of hasParticipant and is inverse to its is-in partner.",
+      "scoped_boundary": "Native hasParticipant is the agent-only shortcut and carries no role refinement.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/events",
+      "intended_consumers": [
+        "https://blackcatinformatics.ca/gmeow/slices/agency-records",
+        "https://blackcatinformatics.ca/gmeow/slices/observations"
+      ],
+      "query": null,
+      "status": "proposed"
+    },
+    {
+      "id": "beneficiary-recipient-instrument",
+      "name": "LOZE beneficiary, recipient and instrument roles",
+      "targets": [
+        "hasBeneficiary",
+        "isBeneficiaryIn",
+        "hasRecipient",
+        "isRecipientIn",
+        "hasInstrument",
+        "isInstrumentIn"
+      ],
+      "native_owner": {
+        "kind": "none"
+      },
+      "intended_law": "Each role relation is a sub-relation of hasParticipant and is inverse to its is-in partner.",
+      "scoped_boundary": "No native role relation exists for these three.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/logic",
+      "intended_consumers": [
+        "https://blackcatinformatics.ca/gmeow/slices/agency-records",
+        "https://blackcatinformatics.ca/gmeow/slices/work-orchestration"
+      ],
+      "query": null,
+      "status": "proposed"
+    },
+    {
+      "id": "spatial-roles",
+      "name": "LOZE spatial roles",
+      "targets": [
+        "hasDestination",
+        "isDestinationIn",
+        "hasOrigin",
+        "isOriginIn",
+        "hasWaypoint",
+        "isWaypointIn",
+        "hasReferencePoint",
+        "isReferencePointIn",
+        "hasSetting",
+        "isSettingIn",
+        "hasHost",
+        "isHostIn"
+      ],
+      "native_owner": {
+        "kind": "none"
+      },
+      "intended_law": "Spatial role relations tie an Eventuality to a Place or Thing and are inverse to their is-in partners.",
+      "scoped_boundary": "No native spatial role relations exist.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/logic",
+      "intended_consumers": [
+        "https://blackcatinformatics.ca/gmeow/slices/events",
+        "https://blackcatinformatics.ca/gmeow/slices/places"
+      ],
+      "query": null,
+      "status": "proposed"
+    },
+    {
+      "id": "holding-and-content",
+      "name": "LOZE holding, content and topic relations",
+      "targets": [
+        "hasHeld",
+        "isHeldIn",
+        "hasHolder",
+        "isHolderIn",
+        "hasContent",
+        "isContentIn",
+        "hasTopic",
+        "isTopicIn"
+      ],
+      "native_owner": {
+        "kind": "none"
+      },
+      "intended_law": "Holder, held, content and topic relations are inverse pairs over eventualities.",
+      "scoped_boundary": "No native counterparts; information content and topic are owned by the information slices.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/logic",
+      "intended_consumers": [
+        "https://blackcatinformatics.ca/gmeow/slices/documents",
+        "https://blackcatinformatics.ca/gmeow/slices/creative-works"
+      ],
+      "query": null,
+      "status": "proposed"
+    },
+    {
+      "id": "concretization",
+      "name": "LOZE concretization",
+      "targets": [
+        "hasConcretization",
+        "isConcretizationOf"
+      ],
+      "native_owner": {
+        "kind": "term",
+        "iri": "https://blackcatinformatics.ca/logic/isConcretizationOf"
+      },
+      "intended_law": "Concretization is inverse-paired, and a concretization of a determination also concretizes the determined ancestor through a property chain axiom executed natively.",
+      "scoped_boundary": "Concretization entails neither a class hierarchy, a passing assessment nor an advertised value as an observation; LOZE exhaustiveness and single-location commitments stay in the selected LOZE theory.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/logic",
+      "intended_consumers": [
+        "https://blackcatinformatics.ca/gmeow/slices/inhabitation",
+        "https://blackcatinformatics.ca/gmeow/slices/work-orchestration"
+      ],
+      "query": "schematic-realized-specifications",
+      "status": "verified"
+    },
+    {
+      "id": "determination",
+      "name": "LOZE determination",
+      "targets": [
+        "hasDetermination",
+        "isDeterminationOf"
+      ],
+      "native_owner": {
+        "kind": "term",
+        "iri": "https://blackcatinformatics.ca/logic/isDeterminationOf"
+      },
+      "intended_law": "Determination is transitive with a transitive inverse partner, and a determination retains the essential commitments of the individual it determines.",
+      "scoped_boundary": "A revision that drops an essential commitment is not a determination; determination does not assert a class hierarchy.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/logic",
+      "intended_consumers": [
+        "https://blackcatinformatics.ca/gmeow/slices/events",
+        "https://blackcatinformatics.ca/gmeow/slices/provenance"
+      ],
+      "query": "schematic-units-sharing-a-model",
+      "status": "verified"
+    },
+    {
+      "id": "stage",
+      "name": "LOZE stage",
+      "targets": [
+        "hasStage",
+        "isStageOf"
+      ],
+      "native_owner": {
+        "kind": "none"
+      },
+      "intended_law": "Stage is a transitive relation with a transitive inverse partner.",
+      "scoped_boundary": "No native transitive stage relation exists.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/logic",
+      "intended_consumers": [
+        "https://blackcatinformatics.ca/gmeow/slices/events",
+        "https://blackcatinformatics.ca/gmeow/slices/provenance"
+      ],
+      "query": null,
+      "status": "proposed"
+    },
+    {
+      "id": "concretization-rule",
+      "name": "LOZE concretization inheritance rule",
+      "targets": [
+        "rule"
+      ],
+      "native_owner": {
+        "kind": "none"
+      },
+      "intended_law": "The upstream SPARQL CONSTRUCT inherits properties across concretization and determination.",
+      "scoped_boundary": "The rule is a separate target; native execution needs its own correspondence-law and test.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/logic",
+      "intended_consumers": [
+        "https://blackcatinformatics.ca/gmeow/slices/inhabitation"
+      ],
+      "query": null,
+      "status": "proposed"
+    },
+    {
+      "id": "substance-and-ingredients",
+      "name": "LOZE substance and ingredients",
+      "targets": [
+        "Substance",
+        "hasIngredient",
+        "isIngredientIn"
+      ],
+      "native_owner": {
+        "kind": "none"
+      },
+      "intended_law": "Substance is a Thing-level material; ingredient relations are inverse and relate a composite to a Substance.",
+      "scoped_boundary": "No native material-quantity class or ingredient relation exists.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/logic",
+      "intended_consumers": [
+        "https://blackcatinformatics.ca/gmeow/slices/observations",
+        "https://blackcatinformatics.ca/gmeow/slices/work-orchestration"
+      ],
+      "query": null,
+      "status": "proposed"
+    },
+    {
+      "id": "repetition",
+      "name": "LOZE repetition and occurrence counts",
+      "targets": [
+        "hasNumberOfOccurrences",
+        "hasRepeatedComponent",
+        "isRepeatedComponentIn",
+        "hasRepeatedContent",
+        "isRepeatedContentIn"
+      ],
+      "native_owner": {
+        "kind": "none"
+      },
+      "intended_law": "Repeated component and content relations are inverse pairs; the occurrence count is a non-negative integer.",
+      "scoped_boundary": "Native counts live in math:; the structural repetition relation is not native.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/logic",
+      "intended_consumers": [
+        "https://blackcatinformatics.ca/gmeow/slices/observations"
+      ],
+      "query": null,
+      "status": "proposed"
+    },
+    {
+      "id": "temporal-coordinates",
+      "name": "LOZE temporal coordinates",
+      "targets": [
+        "afterTime",
+        "atTime",
+        "beforeTime",
+        "fromTime",
+        "untilTime",
+        "throughoutTime",
+        "withinTime",
+        "hasTemporalCoordinate"
+      ],
+      "native_owner": {
+        "kind": "term",
+        "iri": "https://blackcatinformatics.ca/gmeow/TimeInterval"
+      },
+      "intended_law": "Each relation places an Eventuality against a coordinate or period.",
+      "scoped_boundary": "Native intervals use validFrom and validUntil clocks; LOZE coordinate relations are not authored.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/temporal",
+      "intended_consumers": [
+        "https://blackcatinformatics.ca/gmeow/slices/events",
+        "https://blackcatinformatics.ca/gmeow/slices/observations"
+      ],
+      "query": null,
+      "status": "proposed"
+    },
+    {
+      "id": "period-ordering",
+      "name": "LOZE period ordering",
+      "targets": [
+        "hasSubperiod",
+        "isSubperiodOf",
+        "hasSubsequentPeriod",
+        "isSubsequentPeriodTo",
+        "isEarlierThanPeriod",
+        "isLaterThanPeriod"
+      ],
+      "native_owner": {
+        "kind": "term",
+        "iri": "https://blackcatinformatics.ca/gmeow/before"
+      },
+      "intended_law": "Subperiod and earlier-than relations are transitive; subsequent-period is the immediate successor.",
+      "scoped_boundary": "Native before and after are event-level, and immediate succession is not stated.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/temporal",
+      "intended_consumers": [
+        "https://blackcatinformatics.ca/gmeow/slices/events"
+      ],
+      "query": null,
+      "status": "proposed"
+    },
+    {
+      "id": "duration",
+      "name": "LOZE duration",
+      "targets": [
+        "hasDuration"
+      ],
+      "native_owner": {
+        "kind": "term",
+        "iri": "https://blackcatinformatics.ca/gmeow/hasDuration"
+      },
+      "intended_law": "A period has a duration as a datatype value.",
+      "scoped_boundary": "Native duration is a length object, not a datatype value.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/events",
+      "intended_consumers": [],
+      "query": null,
+      "status": "proposed"
+    },
+    {
+      "id": "information-artefacts",
+      "name": "LOZE artefacts and information artefacts",
+      "targets": [
+        "Artefact",
+        "InformationArtefact",
+        "Text"
+      ],
+      "native_owner": {
+        "kind": "term",
+        "iri": "https://blackcatinformatics.ca/gmeow/InformationObject"
+      },
+      "intended_law": "Text is an InformationArtefact and InformationArtefact is an Artefact.",
+      "scoped_boundary": "No native physical artefact class; InformationObject covers only the information side.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/kernel",
+      "intended_consumers": [
+        "https://blackcatinformatics.ca/gmeow/slices/documents",
+        "https://blackcatinformatics.ca/gmeow/slices/creative-works"
+      ],
+      "query": null,
+      "status": "proposed"
+    },
+    {
+      "id": "instructions",
+      "name": "LOZE instructions, recipes and standards",
+      "targets": [
+        "hasInstruction",
+        "isInstructionIn",
+        "hasRecipe",
+        "isRecipeIn",
+        "hasStandard",
+        "isStandardIn"
+      ],
+      "native_owner": {
+        "kind": "term",
+        "iri": "https://blackcatinformatics.ca/logic/Plan"
+      },
+      "intended_law": "Each relation ties an InformationArtefact to an eventuality it prescribes and is inverse to its is-in partner.",
+      "scoped_boundary": "Plan is a prescription; standards and recipes are not distinguished natively.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/logic",
+      "intended_consumers": [
+        "https://blackcatinformatics.ca/gmeow/slices/guides",
+        "https://blackcatinformatics.ca/gmeow/slices/work-orchestration"
+      ],
+      "query": null,
+      "status": "proposed"
+    },
+    {
+      "id": "actors",
+      "name": "LOZE actors",
+      "targets": [
+        "Actor",
+        "Person",
+        "Organisation",
+        "OrganisationSubdivision"
+      ],
+      "native_owner": {
+        "kind": "term",
+        "iri": "https://blackcatinformatics.ca/gmeow/Agent"
+      },
+      "intended_law": "Person and Organisation are Actors; OrganisationSubdivision is part of an Organisation.",
+      "scoped_boundary": "Native Agent does not distinguish Actor from Person or Organisation subdivisions.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/entities",
+      "intended_consumers": [
+        "https://blackcatinformatics.ca/gmeow/slices/organization",
+        "https://blackcatinformatics.ca/gmeow/slices/contacts"
+      ],
+      "query": null,
+      "status": "proposed"
+    },
+    {
+      "id": "groups-and-membership",
+      "name": "LOZE groups and membership",
+      "targets": [
+        "Group",
+        "Membership",
+        "hasMember",
+        "isMemberIn",
+        "hasCompositeGroup",
+        "isCompositeGroupIn"
+      ],
+      "native_owner": {
+        "kind": "term",
+        "iri": "https://blackcatinformatics.ca/gmeow/Membership"
+      },
+      "intended_law": "Membership relates a Group to a member over a period; member and composite-group relations are inverse pairs.",
+      "scoped_boundary": "Raw upstream membership assertions and the operational interpretation stay separately attributed.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/organization",
+      "intended_consumers": [
+        "https://blackcatinformatics.ca/gmeow/slices/entities",
+        "https://blackcatinformatics.ca/gmeow/slices/contacts"
+      ],
+      "query": null,
+      "status": "proposed"
+    },
+    {
+      "id": "living-beings",
+      "name": "LOZE living beings",
+      "targets": [
+        "LivingBeing",
+        "Animal",
+        "NonHumanAnimal",
+        "Plant"
+      ],
+      "native_owner": {
+        "kind": "none"
+      },
+      "intended_law": "Animal and Plant are LivingBeings; NonHumanAnimal is an Animal that is not a Person.",
+      "scoped_boundary": "No native taxonomy of living beings exists.",
+      "implementation_owner": "https://blackcatinformatics.ca/gmeow/slices/entities",
+      "intended_consumers": [
+        "https://blackcatinformatics.ca/gmeow/slices/entities"
+      ],
+      "query": null,
+      "status": "proposed"
+    }
+  ],
+  "false_friends": [
+    {
+      "loze": "Aggregate",
+      "candidate": "https://blackcatinformatics.ca/logic/Aggregate",
+      "reason": "logic:Aggregate is an emergence-verdict individual for a part-reducible property, not a class of things composed of members."
+    },
+    {
+      "loze": "hasParticipant",
+      "candidate": "https://blackcatinformatics.ca/gmeow/hasParticipant",
+      "reason": "gmeow:hasParticipant is the agent-only shortcut for an agent that took part, while the LOZE participant is any entity involved in an eventuality."
+    },
+    {
+      "loze": "PeriodOfTime",
+      "candidate": "https://blackcatinformatics.ca/gmeow/Duration",
+      "reason": "gmeow:Duration is a length independent of when it occurs, while a LOZE period is individuated by its temporal coordinates and equal durations still give distinct periods."
+    },
+    {
+      "loze": "Eventuality",
+      "candidate": "https://blackcatinformatics.ca/logic/Situation",
+      "reason": "logic:Situation is declared disjoint with logic:Event, so it cannot be the image of a category that includes events."
+    }
+  ]
+}

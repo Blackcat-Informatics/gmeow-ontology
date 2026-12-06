@@ -1743,6 +1743,54 @@ pub(crate) fn read_source_composition(
     read_composition(&CorrespondenceView::from_dataset(dataset), iri)
 }
 
+/// Read every `logic:CorrespondenceComposition` declared in `dataset`, resolving each member
+/// reference (first, second, result) to a correspondence identity through `resolve`.
+///
+/// A reference `resolve` does not know is a hard error: a composition never names a
+/// correspondence the program does not carry. The result is sorted and independent of
+/// declaration order.
+///
+/// # Errors
+/// Returns an error for a malformed declaration or an unresolved member reference.
+pub fn read_declared_compositions(
+    dataset: &purrdf::RdfDataset,
+    resolve: impl Fn(&str) -> Option<String>,
+) -> gmeow_errors::Result<Vec<crate::ir::CorrespondenceComposition>> {
+    let class = format!("{LOGIC_NAMESPACE}CorrespondenceComposition");
+    let declared: BTreeSet<String> = dataset
+        .owned_quads()
+        .filter_map(|quad| match (quad.subject, quad.object) {
+            (purrdf::RdfTerm::Iri(subject), purrdf::RdfTerm::Iri(object))
+                if quad.predicate == RDF_TYPE && object == class =>
+            {
+                Some(subject)
+            }
+            _ => None,
+        })
+        .collect();
+    let view = CorrespondenceView::from_dataset(dataset);
+    let mut out = Vec::with_capacity(declared.len());
+    for iri in &declared {
+        let mut composition = read_composition(&view, iri)?;
+        for (role, member) in [
+            ("compositionFirst", &mut composition.first),
+            ("compositionSecond", &mut composition.second),
+            ("compositionResult", &mut composition.composite),
+        ] {
+            *member = resolve(member).ok_or_else(|| {
+                field_error(
+                    iri,
+                    &format!("{LOGIC_NAMESPACE}{role}"),
+                    format!("names <{member}>, which is not a correspondence of the program"),
+                )
+            })?;
+        }
+        out.push(composition);
+    }
+    out.sort();
+    Ok(out)
+}
+
 fn read_composition(
     idx: &CorrespondenceView<'_>,
     iri: &str,

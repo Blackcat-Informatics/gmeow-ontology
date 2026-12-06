@@ -95,7 +95,8 @@ pub(crate) fn matches_native_json_owner(
 fn native_selection(workspace: &Path) -> Result<NativeSelection> {
     let manifest =
         std::fs::read_to_string(checked_path(workspace, Path::new("Cargo.toml"))?).map_err(fail)?;
-    let manifest: toml::Value = toml::from_str(&manifest).map_err(fail)?;
+    let manifest: gmeow_toml_value::Value =
+        gmeow_toml_value::Value::parse(&manifest).map_err(fail)?;
     let dependency = manifest
         .get("workspace")
         .and_then(|workspace| workspace.get("dependencies"))
@@ -113,8 +114,12 @@ fn native_selection(workspace: &Path) -> Result<NativeSelection> {
             "native substrate has an unsupported source selector or package override",
         ));
     }
-    let git = dependency.get("git").and_then(toml::Value::as_str);
-    let revision = dependency.get("rev").and_then(toml::Value::as_str);
+    let git = dependency
+        .get("git")
+        .and_then(gmeow_toml_value::Value::as_str);
+    let revision = dependency
+        .get("rev")
+        .and_then(gmeow_toml_value::Value::as_str);
     if dependency.get("git").is_some() || dependency.get("rev").is_some() {
         return match (git, revision) {
             (Some(git), Some(revision))
@@ -135,24 +140,28 @@ fn native_selection(workspace: &Path) -> Result<NativeSelection> {
     }
     let requirement = dependency
         .as_str()
-        .or_else(|| dependency.get("version").and_then(toml::Value::as_str))
+        .or_else(|| {
+            dependency
+                .get("version")
+                .and_then(gmeow_toml_value::Value::as_str)
+        })
         .ok_or_else(|| fail("native registry substrate requires a version requirement"))?;
     let requirement = semver::VersionReq::parse(requirement).map_err(fail)?;
     registry_policy(workspace, &manifest)?;
-    let lock: toml::Value =
+    let lock: gmeow_toml_value::Value =
         std::fs::read_to_string(checked_path(workspace, Path::new("Cargo.lock"))?)
             .map_err(fail)?
             .parse()
             .map_err(fail)?;
     let records = lock
         .get("package")
-        .and_then(toml::Value::as_array)
+        .and_then(gmeow_toml_value::Value::as_array)
         .ok_or_else(|| fail("native substrate Cargo.lock has no package records"))?;
     let mut packages = BTreeMap::new();
     for record in records {
         let name = record
             .get("name")
-            .and_then(toml::Value::as_str)
+            .and_then(gmeow_toml_value::Value::as_str)
             .ok_or_else(|| fail("native substrate lock package has no valid name"))?;
         if name != "purrdf" && !name.starts_with("purrdf-") {
             continue;
@@ -167,16 +176,18 @@ fn native_selection(workspace: &Path) -> Result<NativeSelection> {
         }
         let version = record
             .get("version")
-            .and_then(toml::Value::as_str)
+            .and_then(gmeow_toml_value::Value::as_str)
             .ok_or_else(|| fail(format!("native registry package {name} has no version")))?;
         semver::Version::parse(version).map_err(fail)?;
-        let source = record.get("source").and_then(toml::Value::as_str);
+        let source = record
+            .get("source")
+            .and_then(gmeow_toml_value::Value::as_str);
         if source != Some(crate::json_macros::REGISTRY) {
             return Err(fail(format!(
                 "native registry package {name} has an invalid or mixed source"
             )));
         }
-        let checksum = record.get("checksum").and_then(toml::Value::as_str)
+        let checksum = record.get("checksum").and_then(gmeow_toml_value::Value::as_str)
             .filter(|checksum| crate::json_macros::valid_checksum(checksum))
             .ok_or_else(|| fail(format!("native registry package {name} requires a 64-character lowercase hexadecimal checksum")))?;
         let owner = crate::json_macros::Owner {
@@ -213,7 +224,7 @@ fn native_selection(workspace: &Path) -> Result<NativeSelection> {
 }
 
 /// Refuse Cargo overrides before admitting a registry substrate inventory.
-fn registry_policy(workspace: &Path, manifest: &toml::Value) -> Result<()> {
+fn registry_policy(workspace: &Path, manifest: &gmeow_toml_value::Value) -> Result<()> {
     for document in std::iter::once(manifest.clone()).chain(
         [".cargo/config.toml", ".cargo/config"]
             .into_iter()
@@ -221,7 +232,7 @@ fn registry_policy(workspace: &Path, manifest: &toml::Value) -> Result<()> {
             .map(|path| {
                 std::fs::read_to_string(checked_path(workspace, Path::new(path))?)
                     .map_err(fail)?
-                    .parse::<toml::Value>()
+                    .parse::<gmeow_toml_value::Value>()
                     .map_err(fail)
             })
             .collect::<Result<Vec<_>>>()?,

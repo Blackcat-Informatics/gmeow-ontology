@@ -1,0 +1,53 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Worked example: one contract for a physical specification and a procedure.
+#
+# A model (ex:pumpModel) is determined by a revision (ex:pumpModelRevB) and that by a
+# variant (ex:pumpModelRevBHighFlow). Two identified units are built, one to the
+# revision and one to the variant. The same pattern holds for a procedure, its version
+# and the runs enacting it, using the native enactment link at its own domain.
+#
+# A property path over isConcretizationOf and isDeterminationOf lists every
+# specification a unit realizes without any entailment step; the native reasoner derives
+# the same closure from the property chain axiom.
+
+@prefix logic: <https://blackcatinformatics.ca/logic/> .
+@prefix ex:    <https://blackcatinformatics.ca/gmeow/examples/logic/schematic/> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:ratedFlow a logic:Class ;
+    rdfs:label "rated flow"@x-gmeow-english .
+
+ex:pumpModel a logic:SchematicThing ;
+    rdfs:label "Pump model P"@x-gmeow-english ;
+    logic:essentialCommitment ex:ratedFlow .
+
+ex:pumpModelRevB a logic:SchematicThing ;
+    rdfs:label "Pump model P, revision B"@x-gmeow-english ;
+    logic:isDeterminationOf ex:pumpModel ;
+    logic:essentialCommitment ex:ratedFlow .
+
+ex:pumpModelRevBHighFlow a logic:SchematicThing ;
+    rdfs:label "Pump model P, revision B, high-flow variant"@x-gmeow-english ;
+    logic:isDeterminationOf ex:pumpModelRevB ;
+    logic:essentialCommitment ex:ratedFlow .
+
+ex:unit17 a logic:ConcreteParticular ;
+    rdfs:label "Pump unit 17"@x-gmeow-english ;
+    logic:isConcretizationOf ex:pumpModelRevB .
+
+ex:unit18 a logic:ConcreteParticular ;
+    rdfs:label "Pump unit 18"@x-gmeow-english ;
+    logic:isConcretizationOf ex:pumpModelRevBHighFlow .
+
+ex:cleaningProcedure a logic:SchematicEventuality ;
+    rdfs:label "Cleaning procedure"@x-gmeow-english .
+
+ex:cleaningProcedureV2 a logic:SchematicEventuality ;
+    rdfs:label "Cleaning procedure, version 2"@x-gmeow-english ;
+    logic:isDeterminationOf ex:cleaningProcedure .
+
+ex:cleaningRun9 a logic:ConcreteParticular, logic:Enactment ;
+    rdfs:label "Cleaning run 9"@x-gmeow-english ;
+    logic:isConcretizationOf ex:cleaningProcedureV2 .

@@ -60,6 +60,21 @@ export function gmn_codebook_digest(): string;
 export function gmn_validate(bytes: Uint8Array | number[]): string;
 
 /**
+ * Install the JavaScript host's scratch opener before any bundle is read.
+ *
+ * `opener` is a function returning a fresh host-owned scratch object on every call; the
+ * bundle import stages its frames, rows and quads in those objects, so none of that
+ * scratch occupies linear memory. The package entry installs the host's opener from
+ * `ready`.
+ *
+ * # Errors
+ *
+ * Throws a JS exception when `opener` is not a function, or when called outside the
+ * WebAssembly build, which has no JavaScript host.
+ */
+export function install_scratch(opener: any): void;
+
+/**
  * Run Tier-1 conformance of `data` (RDF text in `format`) against the SHACL shapes
  * and OntoUML disciplines carried in the `gts` bundle bytes, returning the
  * diagnostics `Report` as a JSON string.
@@ -98,15 +113,18 @@ export interface InitOutput {
     readonly bundle_dataset: (a: number, b: number, c: number) => void;
     readonly gmn_codebook_digest: (a: number) => void;
     readonly gmn_validate: (a: number, b: number, c: number) => void;
+    readonly install_scratch: (a: number, b: any) => void;
     readonly install_sparql_host: () => void;
     readonly validate: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number) => void;
     readonly version: (a: number) => void;
+    readonly __wbindgen_export: (a: number, b: number) => number;
+    readonly __wbindgen_export2: (a: number, b: number, c: number, d: number) => number;
+    readonly __wbindgen_export3: (a: number, b: number, c: number) => void;
+    readonly __wbindgen_export4: (a: number) => void;
+    readonly __wbindgen_export5: () => number;
     readonly __wbindgen_externrefs: WebAssembly.Table;
     readonly __wbindgen_add_to_stack_pointer: (a: number) => number;
-    readonly __wbindgen_export: (a: number, b: number) => number;
-    readonly __wbindgen_export2: (a: number, b: number, c: number) => void;
-    readonly __wbindgen_export3: (a: number) => void;
-    readonly __wbindgen_export4: (a: number, b: number, c: number, d: number) => number;
+    readonly __wbindgen_export6: (a: number) => void;
     readonly __wbindgen_start: () => void;
 }
 

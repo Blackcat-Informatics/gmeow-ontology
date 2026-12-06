@@ -296,3 +296,29 @@ mod gmn_tests {
         );
     }
 }
+
+/// Install the JavaScript host's scratch opener before any bundle is read.
+///
+/// `opener` is a function returning a fresh host-owned scratch object on every call; the
+/// bundle import stages its frames, rows and quads in those objects, so none of that
+/// scratch occupies linear memory. The package entry installs the host's opener from
+/// `ready`.
+///
+/// # Errors
+///
+/// Throws a JS exception when `opener` is not a function, or when called outside the
+/// WebAssembly build, which has no JavaScript host.
+#[wasm_bindgen]
+pub fn install_scratch(opener: JsValue) -> Result<(), JsError> {
+    #[cfg(target_arch = "wasm32")]
+    {
+        ::gmeow_browser_host::install_scratch(opener)
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        let _ = opener;
+        Err(JsError::new(
+            "the scratch host exists only in the WebAssembly build",
+        ))
+    }
+}

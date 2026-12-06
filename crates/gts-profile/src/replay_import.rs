@@ -1,15 +1,23 @@
 // SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 // SPDX-License-Identifier: AGPL-3.0-only
 
-//! Full-bundle GTS import over consumer-owned replay scratch.
+//! Full-bundle GTS import over host-owned replay scratch.
 //!
-//! The complete bundle exceeds what a 32-bit address space can hold as one resident
-//! row set, so the importer streams transformed frames, accepted rows and resolved
-//! quads through caller-supplied scratch. This module is that caller: every consumer
-//! that imports the whole bundle (native or browser) supplies the same chunked scratch
-//! through [`import_selected`], so there is one import path.
+//! The complete bundle is too large to hold as one resident row set under a 32-bit
+//! address space, so the importer streams transformed frames, accepted rows and
+//! resolved quads through scratch the host owns. [`import_selected`] is the one
+//! import path for every consumer; it draws each scratch object from the host's
+//! opener, which is the opener the replay API defines.
+//!
+//! A host is a scratch opener installed for the current thread with [`install_host`].
+//! The browser host installs an opener backed by the JavaScript host's own memory, so
+//! no scratch byte lives in WebAssembly linear memory. A native process that installs
+//! nothing gets in-memory scratch from its own address space; a `wasm32` build that
+//! installs nothing fails, because the module has no host to draw scratch from.
 
-use std::io::{self, Read, Seek, SeekFrom, Write};
+use std::cell::RefCell;
+use std::io::{self, Cursor};
+use std::rc::Rc;
 
 use purrdf::gts::reader::GtsReadLimits;
 use purrdf::{
@@ -17,110 +25,102 @@ use purrdf::{
 };
 use purrdf_lex::cbor::ReplayStorage;
 
-/// Bytes per allocation. No single scratch allocation grows with the stream.
-const CHUNK_BYTES: usize = 8 * 1024 * 1024;
+/// One scratch object the importer owns until it calls [`ReplayStorage::finish`].
+pub type Scratch = Box<dyn ReplayStorage>;
 
-/// Seekable scratch held as fixed-size chunks, so a stream never needs one
-/// contiguous allocation.
-#[derive(Default)]
-struct ChunkedScratch {
-    chunks: Vec<Box<[u8]>>,
-    len: u64,
-    position: u64,
+/// The host's scratch opener: each call returns a fresh, empty, seekable object.
+pub type ScratchOpener = Rc<dyn Fn() -> io::Result<Scratch>>;
+
+thread_local! {
+    static HOST: RefCell<Option<ScratchOpener>> = const { RefCell::new(None) };
 }
 
-impl ChunkedScratch {
-    fn locate(position: u64) -> io::Result<(usize, usize)> {
-        let chunk_bytes = CHUNK_BYTES as u64;
-        let chunk = usize::try_from(position / chunk_bytes)
-            .map_err(|_| io::Error::other("replay scratch exceeds the address space"))?;
-        // INVARIANT: the remainder is below CHUNK_BYTES, which fits in usize.
-        let offset = (position % chunk_bytes) as usize;
-        Ok((chunk, offset))
-    }
+/// Install the scratch opener every later [`import_selected`] on this thread draws from,
+/// replacing any earlier one.
+pub fn install_host(opener: ScratchOpener) {
+    HOST.with(|host| *host.borrow_mut() = Some(opener));
 }
 
-impl Read for ChunkedScratch {
+/// In-process scratch for native hosts.
+struct MemoryScratch(Cursor<Vec<u8>>);
+
+impl io::Read for MemoryScratch {
     fn read(&mut self, buffer: &mut [u8]) -> io::Result<usize> {
-        let mut read = 0;
-        while read < buffer.len() && self.position < self.len {
-            let (chunk, offset) = Self::locate(self.position)?;
-            let remaining = usize::try_from(self.len - self.position).unwrap_or(usize::MAX);
-            let count = (buffer.len() - read)
-                .min(CHUNK_BYTES - offset)
-                .min(remaining);
-            buffer[read..read + count].copy_from_slice(&self.chunks[chunk][offset..offset + count]);
-            read += count;
-            self.position += count as u64;
-        }
-        Ok(read)
+        self.0.read(buffer)
     }
 }
 
-impl Write for ChunkedScratch {
+impl io::Write for MemoryScratch {
     fn write(&mut self, buffer: &[u8]) -> io::Result<usize> {
-        let mut written = 0;
-        while written < buffer.len() {
-            let (chunk, offset) = Self::locate(self.position)?;
-            while self.chunks.len() <= chunk {
-                self.chunks.push(vec![0; CHUNK_BYTES].into_boxed_slice());
-            }
-            let count = (buffer.len() - written).min(CHUNK_BYTES - offset);
-            self.chunks[chunk][offset..offset + count]
-                .copy_from_slice(&buffer[written..written + count]);
-            written += count;
-            self.position += count as u64;
-            self.len = self.len.max(self.position);
-        }
-        Ok(written)
+        self.0.write(buffer)
     }
 
     fn flush(&mut self) -> io::Result<()> {
-        Ok(())
+        self.0.flush()
     }
 }
 
-impl Seek for ChunkedScratch {
-    fn seek(&mut self, target: SeekFrom) -> io::Result<u64> {
-        let invalid = || io::Error::new(io::ErrorKind::InvalidInput, "seek before byte zero");
-        let next = match target {
-            SeekFrom::Start(offset) => Some(offset),
-            SeekFrom::End(delta) => self.len.checked_add_signed(delta),
-            SeekFrom::Current(delta) => self.position.checked_add_signed(delta),
-        };
-        self.position = next.ok_or_else(invalid)?;
-        Ok(self.position)
+impl io::Seek for MemoryScratch {
+    fn seek(&mut self, target: io::SeekFrom) -> io::Result<u64> {
+        self.0.seek(target)
     }
 }
 
-impl ReplayStorage for ChunkedScratch {
+impl ReplayStorage for MemoryScratch {
     fn finish(&mut self) -> io::Result<()> {
+        self.0 = Cursor::default();
         Ok(())
     }
 }
 
-fn slot() -> Box<dyn ReplayStorage> {
-    Box::new(ChunkedScratch::default())
+fn host_opener() -> Result<ScratchOpener, RdfDiagnostic> {
+    if let Some(opener) = HOST.with(|host| host.borrow().clone()) {
+        return Ok(opener);
+    }
+    if cfg!(target_arch = "wasm32") {
+        return Err(RdfDiagnostic::error(
+            "gmeow-gts-profile-scratch-host-missing",
+            "the browser host installed no replay scratch opener; the bundle cannot be imported",
+        ));
+    }
+    Ok(Rc::new(|| {
+        Ok(Box::new(MemoryScratch(Cursor::default())) as Scratch)
+    }))
 }
 
 /// Import the whole bundle and exactly the selected blobs, staging transformed
-/// frames, accepted rows and resolved quads in chunked scratch.
+/// frames, accepted rows and resolved quads in scratch from the installed host.
 ///
 /// The bundle is the authenticated product, so whole-read ceilings are explicit
-/// [`GtsReadLimits::UNBOUNDED`], matching the historical reader; `limits` bounds the
+/// [`GtsReadLimits::UNBOUNDED`] and the enclosing-frame decode is unbounded, matching the
+/// historical reader; `limits` bounds the
 /// selected payloads.
 ///
 /// # Errors
 /// Returns the importer's diagnostic for an unreadable bundle, a selection that does
-/// not resolve, a payload over `limits`, or a scratch failure. No partial bundle is
-/// returned.
+/// not resolve, a payload over `limits`, a missing browser scratch host, or a scratch
+/// failure. No partial bundle is returned.
 pub fn import_selected(
     bytes: &[u8],
     selectors: &[GtsBlobSelector<'_>],
     limits: GtsBlobLimits,
 ) -> Result<GtsImportWithBlobs, RdfDiagnostic> {
-    let mut frames = || Ok(slot());
-    let replay = GtsSelectedImportReplay::new(&mut frames, [slot(), slot(), slot()], slot());
+    // The whole-read ceilings are unbounded, so the enclosing-frame decode ceiling is too:
+    // the default would refuse a frame the authenticated bundle legitimately carries.
+    let mut limits = limits;
+    limits.max_frame_decoded_bytes = usize::MAX;
+    let opener = host_opener()?;
+    let open = || opener();
+    let mut frames = || open();
+    let replay = GtsSelectedImportReplay::new(
+        &mut frames,
+        [
+            open().map_err(scratch_failure)?,
+            open().map_err(scratch_failure)?,
+            open().map_err(scratch_failure)?,
+        ],
+        open().map_err(scratch_failure)?,
+    );
     purrdf::import_gts_events_with_blobs_and_replay(
         bytes,
         selectors,
@@ -128,29 +128,22 @@ pub fn import_selected(
         GtsReadLimits::UNBOUNDED,
         replay,
     )
+    .map_err(|error| {
+        let cause = error
+            .native_cause()
+            .map(ToString::to_string)
+            .unwrap_or_default();
+        error.with_detail(cause)
+    })
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    /// A stream spanning chunk boundaries and a seek-back reads back byte for byte.
-    #[test]
-    fn scratch_round_trips_across_chunk_boundaries() {
-        let payload: Vec<u8> = (0..CHUNK_BYTES * 2 + 17).map(|i| (i % 251) as u8).collect();
-        let mut scratch = ChunkedScratch::default();
-        scratch.write_all(&payload).expect("write scratch");
-        scratch
-            .seek(SeekFrom::Start(CHUNK_BYTES as u64 - 3))
-            .expect("seek into the first boundary");
-        let mut window = vec![0; 10];
-        scratch
-            .read_exact(&mut window)
-            .expect("read across boundary");
-        assert_eq!(window, payload[CHUNK_BYTES - 3..CHUNK_BYTES + 7]);
-        scratch.seek(SeekFrom::Start(0)).expect("rewind");
-        let mut all = Vec::new();
-        scratch.read_to_end(&mut all).expect("read all");
-        assert_eq!(all, payload);
-    }
+fn scratch_failure(error: io::Error) -> RdfDiagnostic {
+    RdfDiagnostic::error(
+        "gmeow-gts-profile-scratch-open",
+        format!("the host could not open replay scratch: {error}"),
+    )
 }
+
+#[path = "replay_import.tests.rs"]
+#[cfg(all(test, not(target_arch = "wasm32")))]
+mod tests;

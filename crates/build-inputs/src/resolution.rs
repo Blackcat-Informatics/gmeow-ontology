@@ -112,7 +112,7 @@ fn configuration_sources(workspace: &Path) -> Result<BTreeMap<String, String>> {
     let mut ancestor = 0usize;
     for path in cargo_config2::Walk::new(workspace) {
         let bytes = std::fs::read(&path).map_err(fail)?;
-        let value: toml::Value = std::str::from_utf8(&bytes)
+        let value: gmeow_toml_value::Value = std::str::from_utf8(&bytes)
             .map_err(fail)?
             .parse()
             .map_err(fail)?;
@@ -123,7 +123,7 @@ fn configuration_sources(workspace: &Path) -> Result<BTreeMap<String, String>> {
             || value.get("paths").is_some()
             || value
                 .get("patch")
-                .and_then(toml::Value::as_table)
+                .and_then(gmeow_toml_value::Value::as_table)
                 .is_some_and(|registries| {
                     registries.values().any(|registry| {
                         registry.as_table().is_some_and(|packages| {
@@ -135,7 +135,7 @@ fn configuration_sources(workspace: &Path) -> Result<BTreeMap<String, String>> {
                 })
             || value
                 .get("source")
-                .and_then(toml::Value::as_table)
+                .and_then(gmeow_toml_value::Value::as_table)
                 .is_some_and(|sources| {
                     sources.values().any(|source| {
                         source.get("directory").is_some() || source.get("local-registry").is_some()
@@ -273,7 +273,7 @@ fn selection_digest(selection: &ProductionSelection) -> Result<String> {
 }
 
 fn workspace_patterns(workspace: &Path) -> Result<BTreeMap<String, Vec<String>>> {
-    let manifest: toml::Value =
+    let manifest: gmeow_toml_value::Value =
         std::fs::read_to_string(checked_path(workspace, Path::new("Cargo.toml"))?)
             .map_err(fail)?
             .parse()

@@ -1589,6 +1589,66 @@ msgctxt "https://blackcatinformatics.ca/gmeow/WithdrawalHolderConstraint|http://
 msgid "A closed-world integrity constraint: every interpretation withdrawal is performed by an agent that is also associated with the withdrawn authority claim."
 msgstr "Contrainte d'intégrité en monde clos : chaque retrait d'interprétation est accompli par un agent également associé à la revendication d'autorité retirée."
 
+msgctxt "https://blackcatinformatics.ca/gmeow/VersionBeganByKindConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Version began by kind constraint"
+msgstr "Contrainte sur le genre d'origine d'une version"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/VersionBeganByKindConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: the legal effect event that began a provision version is an enactment, a commencement or an amendment."
+msgstr "Une contrainte d'intégrité en monde clos : l'événement d'effet juridique qui a commencé une version de disposition est une promulgation, une entrée en vigueur ou une modification."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/VersionEndedByKindConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Version ended by kind constraint"
+msgstr "Contrainte sur le genre de fin d'une version"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/VersionEndedByKindConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: the legal effect event that ended a provision version is an amendment or a repeal."
+msgstr "Une contrainte d'intégrité en monde clos : l'événement d'effet juridique qui a terminé une version de disposition est une modification ou une abrogation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RulemapStatusRecord|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Rulemap Status Record"
+msgstr "Enregistrement de statut de carte de règles"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RulemapStatusRecord|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The status that an external rule map declares in its metadata for a provision version, such as expired or replaced. It is a statement of the rule map, not a legal effect event: it ends no provision version and changes no norm, and a version ends only through gmeow:versionEndedBy."
+msgstr "Le statut qu'une carte de règles externe déclare dans ses métadonnées pour une version de disposition, tel que expired ou replaced. C'est une déclaration de la carte de règles, non un événement d'effet juridique : il ne termine aucune version de disposition, ne modifie aucune norme, et une version ne se termine que par gmeow:versionEndedBy."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RulemapStatusRecord|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the enactment, commencement, amendment or repeal itself (use gmeow:LegalEffectEvent), and for a holder's own withdrawal of an interpretation (use gmeow:InterpretationWithdrawal)."
+msgstr "Éviter pour la promulgation, l'entrée en vigueur, la modification ou l'abrogation elle-même (utiliser gmeow:LegalEffectEvent), et pour le retrait par un titulaire de sa propre interprétation (utiliser gmeow:InterpretationWithdrawal)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RulemapStatusRecord|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to keep the status that a rule map declares for a provision version queryable beside the version, so that the status is never read as the change that would explain it."
+msgstr "Utiliser pour garder interrogeable, à côté de la version, le statut qu'une carte de règles déclare pour une version de disposition, afin que le statut ne soit jamais lu comme le changement qui l'expliquerait."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/statusOfVersion|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "status of version"
+msgstr "statut de la version"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/statusOfVersion|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The provision version whose status a rulemap status record declares. Functional and mandatory."
+msgstr "La version de disposition dont un enregistrement de statut de carte de règles déclare le statut. Fonctionnelle et obligatoire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/statusOfVersion|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the provision version that a rule map's status describes."
+msgstr "Utiliser pour désigner la version de disposition que décrit le statut d'une carte de règles."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rulemapStatus|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "rulemap status"
+msgstr "statut de carte de règles"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rulemapStatus|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The status token that the external rule map declares, carried verbatim from its own vocabulary: draft, review, approved, in force, suspended, expired or replaced. Functional and mandatory. The token is evidence of what the map says and never establishes a change to the law."
+msgstr "Le jeton de statut que déclare la carte de règles externe, repris tel quel de son propre vocabulaire : draft, review, approved, in force, suspended, expired ou replaced. Fonctionnelle et obligatoire. Le jeton atteste ce que dit la carte et n'établit jamais un changement du droit."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rulemapStatus|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:statusRecord gmeow:rulemapStatus \"expired\" ."
+msgstr "ex:statusRecord gmeow:rulemapStatus \"expired\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/rulemapStatus|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to carry the status token of a rule map's metadata for the version named by gmeow:statusOfVersion."
+msgstr "Utiliser pour porter le jeton de statut des métadonnées d'une carte de règles pour la version désignée par gmeow:statusOfVersion."
+
 msgctxt "https://blackcatinformatics.ca/gmeow/withdrawsClaimFunctionality|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "withdrawsClaim is functional"
 msgstr "withdrawsClaim est fonctionnelle"
