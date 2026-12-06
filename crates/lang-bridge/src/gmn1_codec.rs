@@ -224,6 +224,17 @@ impl Gmn0Model {
         Ok(builder.freeze()?)
     }
 
+    /// The digest of the RDFC-1.0 canonical line sequence: equal exactly when
+    /// [`canonical_nquads`](Self::canonical_nquads) is equal, with no document built.
+    fn canonical_digest(&self) -> gmeow_errors::Result<impl Eq> {
+        let dataset = self.to_dataset()?;
+        Ok(purrdf::rdfc12::try_canonical_blake3_view(
+            &*dataset,
+            purrdf::rdfc12::CanonHash::Sha256,
+            &mut purrdf::CanonicalizationControl::new(purrdf::rdfc12::RDFC_V2_CORPUS_POLICY, None),
+        )?)
+    }
+
     /// The RDFC-1.0 canonical N-Quads form — the single canonical-comparison primitive
     /// this codec's round-trip gate (and the GTS/N-Quads byte-teeth gates) share.
     ///
@@ -247,7 +258,7 @@ impl Gmn0Model {
 /// # Errors
 /// Returns a native construction failure; an operational error is never inequality.
 pub fn gmn0_canonically_equal(a: &Gmn0Model, b: &Gmn0Model) -> gmeow_errors::Result<bool> {
-    Ok(a.canonical_nquads()? == b.canonical_nquads()?)
+    Ok(a.canonical_digest()? == b.canonical_digest()?)
 }
 
 /// A deterministic, total sort key over an [`RdfQuad`] (string-keyed; blank labels sort

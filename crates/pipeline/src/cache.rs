@@ -1467,26 +1467,38 @@ impl CachedBundle {
 
         // provenance → PUBLIC projection rows only.
         let provenance = bundle.provenance().public_projection();
-        let quads = if provenance.is_empty() {
-            Vec::new()
+        // One pass over the dataset keys only the rows a provenance entry names; the
+        // dataset's quads are never collected into an owned copy.
+        let quad_keys = if provenance.is_empty() {
+            BTreeMap::new()
         } else {
-            bundle.dataset().owned_quads().collect::<Vec<_>>()
+            let wanted: BTreeSet<usize> = provenance.iter().map(|row| row.0).collect();
+            let mut keys = BTreeMap::new();
+            for (index, quad) in bundle.dataset().owned_quads().enumerate() {
+                if wanted.contains(&index) {
+                    keys.insert(index, quad_content_key(&quad));
+                    if keys.len() == wanted.len() {
+                        break;
+                    }
+                }
+            }
+            keys
         };
         let provenance = provenance
             .into_iter()
             .map(|(quad_index, unit, kind, artifact, location)| {
-                let quad = quads.get(quad_index).ok_or_else(|| {
+                let quad_key = quad_keys.get(&quad_index).ok_or_else(|| {
                     gmeow_errors::Diag::of_kind(crate::error::StageFailed {
                         cause: None,
                         stage: product.stage_id.clone(),
                         message: format!(
                             "provenance row references absent quad index {quad_index} of {}",
-                            quads.len()
+                            bundle.dataset().quad_count()
                         ),
                     })
                 })?;
                 Ok(CachedProvRow {
-                    quad_key: quad_content_key(quad),
+                    quad_key: quad_key.clone(),
                     unit,
                     kind,
                     artifact,
