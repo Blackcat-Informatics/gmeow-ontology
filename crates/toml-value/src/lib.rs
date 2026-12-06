@@ -139,14 +139,6 @@ impl Value {
         }
     }
 
-    /// Mutable elements, when this is an array.
-    pub fn as_array_mut(&mut self) -> Option<&mut Vec<Self>> {
-        match self {
-            Self::Array(values) => Some(values),
-            _ => None,
-        }
-    }
-
     /// The table, when this is one.
     #[must_use]
     pub fn as_table(&self) -> Option<&Table> {
@@ -158,9 +150,10 @@ impl Value {
 
     /// The mutable table, when this is one.
     pub fn as_table_mut(&mut self) -> Option<&mut Table> {
-        match self {
-            Self::Table(table) => Some(table),
-            _ => None,
+        if let Self::Table(table) = self {
+            Some(table)
+        } else {
+            None
         }
     }
 }
