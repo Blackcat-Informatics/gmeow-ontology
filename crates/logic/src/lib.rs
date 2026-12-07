@@ -42,7 +42,6 @@ pub(crate) mod execution_cbor;
 pub mod explain;
 /// Query-scoped annotated external relations and their deterministic receipts.
 pub mod external_relation;
-/// Row-at-a-time folding of prepared SELECT cursors, settled before any result is accepted.
 // The typed-fact bridge: dictionary-interned facts (TermInterner / TypedFactSet)
 // exchanged between the store sweep and the reasoning adapters. Crate-internal.
 pub(crate) mod facts;
