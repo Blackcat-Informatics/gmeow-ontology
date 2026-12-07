@@ -588,6 +588,15 @@ pub fn reason_verify(fresh: bool, timings_json: Option<&Path>) -> i32 {
             return fail(format!("verify attestation freshness failed: {error}"));
         }
     };
+    // The moded-builtin family (exact-rational arithmetic, SI-dimension vectors and
+    // `bilinearSqDist`) runs on this gate against the answers the math slice froze.
+    match crate::dev_moded_builtins::run(&root) {
+        Ok(cases) => note(
+            "gmeow-dev.reason-verify.moded-builtins",
+            format!("moded-builtin gold: {cases} case(s) reproduced"),
+        ),
+        Err(drift) => return fail(format!("moded-builtin gold drifted:\n  {drift}")),
+    }
     let elapsed = elapsed_ms(started);
     if let Some(path) = timings_json {
         let payload = purrdf_lex::json::Value::from(

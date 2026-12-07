@@ -58,5 +58,8 @@ pub mod consistency;
 /// Typed native producer observations for independent oracle and proof consumers.
 pub mod observations;
 
+/// Frozen expected answers for the moded-builtin family and their one comparison.
+pub mod numeric_gold;
+
 /// Explicit native case operation and authenticated producer-result transport.
 pub mod native_observation;

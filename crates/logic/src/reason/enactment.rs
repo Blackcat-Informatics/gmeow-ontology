@@ -12,7 +12,7 @@
 //! embedded `slices/grounding/logic/module.ttl` into a VIOLATION-EMITTING forward
 //! `EvalRule` ([`crate::relational_core::lower_violation_rules`]) — the law's antecedent
 //! as an ordinary positive body, its consequent NEGATED and joined on — and drives them
-//! through the native forward semi-naive chase over the SAME reasoned closure `verify()`
+//! through the one program-driven reasoning path over the SAME reasoned closure `verify()`
 //! is checking. A body that fully matches is therefore exactly a record that meets the
 //! law's guard and breaks its obligation, and the rule's head publishes WHICH law it broke
 //! as `record logic:violatedLaw <the constraint>`. The caller splices that edge and the
@@ -92,12 +92,10 @@ use std::sync::Arc;
 
 use purrdf::{RdfDataset, RdfDatasetBuilder, RdfQuad, RdfTerm, TermValue};
 
-use crate::physical::{NativeOutcome, compile_cached, materialize_native};
 use gmeow_logic_compile::relational_core::RcViolationGap;
 
 use crate::relational_core::{VIOLATED_LAW, ViolationLowering};
 use crate::rule_ir::{EvalRule, EvalTerm};
-use crate::store::WorldStore;
 
 /// The `rdf:type` predicate the guard keys its class check on.
 const RDF_TYPE: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type";
@@ -117,14 +115,8 @@ pub(crate) const LOGIC_MODULE_SOURCE_IRI: &str =
 /// is promoted into before the forward chase runs — a single world, so the world-indexed
 /// engine (which only reasons over named-graph worlds) sees the whole dataset regardless
 /// of how its source graphs were named. Never leaks into a caller's data: it exists only
-/// inside this module's own transient [`WorldStore`].
+/// inside this module's own transient promoted dataset.
 const ENACTMENT_GATE_WORLD: &str = "https://blackcatinformatics.ca/gmeow/graph/enactment-gate";
-
-/// The plan-cache contract-hash namespace for the compiled violation rules — distinct from
-/// [`crate::reason::native_contract_hash`]'s DL/EL contract and from the math gate's, so
-/// none of the three collide in the shared process-wide plan cache.
-const ENACTMENT_GATE_CONTRACT: &str =
-    "https://blackcatinformatics.ca/gmeow/reason/enactment-gate/v1";
 
 /// Predicates whose SUBJECT the engine may never derive.
 ///
@@ -385,21 +377,6 @@ fn reject_external_support(predicate: &str) -> gmeow_errors::Result<()> {
 
 /// Decode a materialized row's subject to a bare IRI.
 ///
-/// A violation marker's subject is the enactment record the law condemned, and the kernel's
-/// records are identified individuals — a dispatch intent, a receipt, a lease all have
-/// identity criteria (`design/LOGIC-ENACTMENT.md`), so an IRI is what the data carries. A
-/// literal in that position means the chase bound the focus variable to something that
-/// cannot be an enactment record, which is an engine-invariant failure and is surfaced as
-/// one rather than dropped.
-fn subject_iri(term: &TermValue) -> gmeow_errors::Result<String> {
-    match term {
-        TermValue::Iri(iri) => Ok(iri.clone()),
-        other => Err(enactment_gate_err(format!(
-            "enactment gate: a violation marker's subject must be an IRI, got {other:?}"
-        ))),
-    }
-}
-
 /// One materialized kernel finding: the record the chase condemned, the authored failure
 /// class it is typed with, and the authored `logic:Constraint` whose law condemned it.
 ///
@@ -435,9 +412,8 @@ pub(crate) struct KernelViolation {
 ///
 /// # Errors
 ///
-/// Returns `Err` when the promoted closure fails to freeze, when the compiled laws are not
-/// stratifiable, when the native forward chase declines the program, when a materialized
-/// marker's subject is not an IRI, or when a chase-derived row's rule is not one of the
+/// Returns `Err` when the promoted closure fails to freeze, when the reasoning pass refuses
+/// the compiled laws or does not complete, or when a chase-derived row's rule is not one of the
 /// compiled laws — every case a genuine internal-invariant failure, never a silent empty
 /// result standing in for an error.
 pub(crate) fn enactment_gate_markers_with_laws(
@@ -453,39 +429,33 @@ pub(crate) fn enactment_gate_markers_with_laws(
         .collect();
     let (keep_predicates, keep_type_objects) = gate_read_predicates(&rules);
     let promoted = promote_to_single_world(edb, derived, &keep_predicates, &keep_type_objects)?;
-    let store = WorldStore::from_dataset(promoted.as_ref())?;
+    let input = crate::reason::prepare_reasoning_input(promoted.as_ref())?;
+    let prepared = crate::program_analysis::prepare_rules_program(&rules)?;
+    // The laws are violation rules, not domain axioms: no intrinsic nonempty-domain claim.
+    let domains = crate::physical::SelectedDomains::new([])?;
+    let (result, _, _) = crate::reason::reason_prepared_program(&prepared, input, &domains, None)?;
+    if result.evaluation != crate::result::EvaluationStatus::Completed {
+        return Err(enactment_gate_err(format!(
+            "enactment gate: the reasoning pass did not complete ({:?})",
+            result.evaluation
+        )));
+    }
 
-    let lookup = compile_cached(ENACTMENT_GATE_CONTRACT, rules);
-    let Some(executable) = lookup.executable else {
-        return Err(enactment_gate_err(
-            "enactment gate: the compiled violation rules are not stratifiable — a kernel \
-             law's negated consequent literal names logic:violatedLaw, which every violation \
-             rule heads on, so no finite stratification exists"
-                .to_owned(),
-        ));
-    };
-
-    let outcome = materialize_native(&store, executable.as_ref(), None)?;
-    let budgeted = match outcome {
-        NativeOutcome::Decided(budgeted) => budgeted,
-        NativeOutcome::Unsupported(kind) => {
-            return Err(enactment_gate_err(format!(
-                "enactment gate: the native forward chase declined the compiled violation \
-                 rules ({kind:?})"
-            )));
-        }
-    };
-
+    // A finding is a row the gate's OWN violation rules derived. The fixed calculi that run
+    // beside them derive rows too, and a caller's data asserting `logic:violatedLaw` by hand
+    // is a claim about the world, not a finding this gate made.
+    let gate_rules: BTreeSet<&str> = rules.iter().map(|rule| rule.rule_iri.as_str()).collect();
     let failure_classes = &laws.failure_classes;
     let mut markers: Vec<KernelViolation> = Vec::new();
-    for row in budgeted.rows {
-        // Drop the echoed-EDB rows: a violation marker is always chase-DERIVED, and a
-        // caller's data asserting `logic:violatedLaw` by hand is a claim about the world,
-        // not a finding this gate made.
-        if row.rule_iri == crate::provenance::ASSERT_RULE_IRI {
+    for row in result.inferred() {
+        if row.is_edb || row.predicate != VIOLATED_LAW {
             continue;
         }
-        if row.predicate != VIOLATED_LAW {
+        if !row
+            .rule_name
+            .as_deref()
+            .is_some_and(|rule| gate_rules.contains(rule))
+        {
             continue;
         }
         let TermValue::Iri(law) = &row.object else {
@@ -503,7 +473,7 @@ pub(crate) fn enactment_gate_markers_with_laws(
             ))
         })?;
         markers.push(KernelViolation {
-            subject: subject_iri(&row.subject)?,
+            subject: row.subject.clone(),
             failure_class: failure_class.clone(),
             law: law.clone(),
         });

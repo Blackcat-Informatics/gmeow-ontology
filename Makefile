@@ -294,7 +294,7 @@ reason: ## Run the native Docker-free EL/DL reasoning authority.
 verify: ## Run native reasoned-graph negative tests.
 	$(GMEOW_DEV) verify --mode native
 
-reason-verify: ## Run native reasoning + reasoned-graph verify with one closure.
+reason-verify: ## Run native reasoning + reasoned-graph verify with one closure, then the math slice's frozen moded-builtin answers.
 	$(GMEOW_DEV) reason-verify $(REASON_VERIFY_TIMINGS_ARG)
 
 rust-build: test-corpus-purity $(RUST_READY_STAMP) ## Compile Rust workspace test binaries without running them.
