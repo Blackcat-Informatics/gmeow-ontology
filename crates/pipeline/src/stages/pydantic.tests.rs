@@ -67,7 +67,7 @@ fn synthetic_models() -> (
         let dir = root.path().join(slice);
         std::fs::create_dir_all(&dir).unwrap();
         std::fs::write(dir.join("manifest.ttl"), format!(
-            "@prefix g: <https://blackcatinformatics.ca/gmeow/> .\n<https://blackcatinformatics.ca/gmeow/slices/{slice}> a g:Slice ; g:sliceTier g:tierCore ."
+            "@prefix g: <https://blackcatinformatics.ca/gmeow/> .\n<https://blackcatinformatics.ca/gmeow/slices/{slice}> a g:Slice ; g:sliceTier g:tierCore ; <http://purl.org/dc/terms/creator> \"Test Author\" ."
         )).unwrap();
         std::fs::write(dir.join("module.ttl"), format!(
             "@prefix g: <https://blackcatinformatics.ca/gmeow/> .\n@prefix l: <https://blackcatinformatics.ca/logic/> .\n@prefix s: <http://www.w3.org/2004/02/skos/core#> .\n@prefix r: <http://www.w3.org/2000/01/rdf-schema#> .\ng:{name} a l:Class ; r:label \"{name}\" ; s:definition \"A documented {name}.\" ; g:useWhen \"Use this {name}.\" ; g:avoidWhen \"Avoid guessing.\" ; g:howToUse \"Name its identity.\" ; s:example \"An example {name}.\" ."
@@ -425,4 +425,33 @@ fn pydantic_routing_refuses_colliding_slice_modules() {
             .to_string()
             .contains("collide at model module")
     );
+}
+
+/// Protects the wheel-version policy: the ontology's public PEP 440 version is
+/// stamped verbatim, while surrounding whitespace, local versions, malformed text
+/// and a missing annotation each refuse.
+#[test]
+fn ontology_version_stamp_enforces_the_public_exact_policy() {
+    let stamp_for = |version: Option<&str>| {
+        let root = tempfile::tempdir().expect("synthetic ontology root");
+        std::fs::create_dir_all(root.path().join("ontology")).unwrap();
+        let body = version.map_or_else(String::new, |v| {
+            format!(
+                "<{ONTOLOGY_IRI}> <{}> {v:?} .\n",
+                gmeow_ns::OWL_VERSION_INFO
+            )
+        });
+        std::fs::write(root.path().join("ontology").join("gmeow.ttl"), body).unwrap();
+        ontology_version_stamp(root.path())
+    };
+    assert_eq!(
+        stamp_for(Some("1.2.3rc1"))
+            .expect("public version")
+            .version(),
+        "1.2.3rc1"
+    );
+    for refused in [" 1.2.3", "1.2.3 ", "1.2.3+local", "not-a-version"] {
+        assert!(stamp_for(Some(refused)).is_err(), "{refused:?}");
+    }
+    assert!(stamp_for(None).is_err());
 }

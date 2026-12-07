@@ -240,6 +240,15 @@ everywhere; the losses in §2 are purely target-language expressiveness gaps (a
 TypeScript type alias can't carry `pattern`; a GraphQL identifier can't carry `-`),
 not open-world-vs-closed-world gaps.
 
+**Scope: SHACL-shaped properties only.** Every developer schema is compiled in
+`SchemaSurfaceMode::ShapedOnly`: it carries exactly the properties that an active
+SHACL property shape declares for a target class. A property that the ontology
+declares only through OWL or RDFS axioms (for example the email slice's
+`gmeow:resentDate` and `gmeow:resentMessageId`) has no SHACL property shape, so no
+developer schema surfaces it. The surface is not ontology-complete, and it never
+invents a closed-world constraint for such a property. The canonical sources for those
+properties are the slice `module.ttl` and the `gmeow.gts` bundle.
+
 ---
 
 ## 4. Generator-specific caveats
