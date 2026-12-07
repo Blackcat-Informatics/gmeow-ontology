@@ -4047,38 +4047,69 @@ pub fn build(reporter: &dyn Reporter, out: &Path, gts: Option<&Path>) -> i32 {
         );
     }
 
-    // N-Quads (the full RDF-1.2 statement layer).
-    let writes: &[(&str, &str)] = &[
-        ("gmeow.nq", "application/n-quads"),
-        ("gmeow.ttl", "text/turtle"),
-        ("gmeow.nt", "application/n-triples"),
+    // N-Quads (the full RDF-1.2 statement layer). Each document streams into its file
+    // through a buffered writer, so no finished document is held in memory.
+    let writes: &[(&str, purrdf::NativeRdfFormat)] = &[
+        ("gmeow.nq", purrdf::NativeRdfFormat::NQuads),
+        ("gmeow.ttl", purrdf::NativeRdfFormat::Turtle),
+        ("gmeow.nt", purrdf::NativeRdfFormat::NTriples),
     ];
-    for (name, media) in writes {
-        let selection = if *name == "gmeow.nt" {
-            purrdf::SerializeGraph::DefaultGraph
-        } else {
-            purrdf::SerializeGraph::Dataset
+    for (name, format) in writes {
+        let options = purrdf::SerializeOptions {
+            selection: if *name == "gmeow.nt" {
+                purrdf::SerializeGraph::DefaultGraph
+            } else {
+                purrdf::SerializeGraph::Dataset
+            },
+            statement_layer: purrdf::StatementLayer::Emit,
+            jsonld_options: None,
         };
-        match purrdf::serialize_dataset(&dataset, media, selection) {
-            Ok(data) => {
-                let target = out.join(name);
-                if let Err(e) = std::fs::write(&target, data) {
-                    return fail(
-                        reporter,
-                        "gmeow-cli.io.write",
-                        format!("cannot write {}: {e}", target.display()),
-                    );
-                }
-                println!("wrote {}", target.display());
-            }
+        let target = out.join(name);
+        // Stream into a sibling temporary file and rename it over the target, so a failed
+        // serialization or write never leaves a partial or empty document; the temporary
+        // file is removed when it is dropped on any error path.
+        let mut builder = tempfile::Builder::new();
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt as _;
+            // Creation applies the caller's umask, as an ordinary output write does.
+            builder.permissions(std::fs::Permissions::from_mode(0o666));
+        }
+        let temporary = match builder.tempfile_in(out) {
+            Ok(file) => file,
             Err(e) => {
                 return fail(
                     reporter,
-                    "gmeow-cli.build.serialize",
-                    format!("cannot serialize {name}: {e}"),
+                    "gmeow-cli.io.write",
+                    format!("cannot write {}: {e}", target.display()),
                 );
             }
+        };
+        let mut writer = std::io::BufWriter::new(temporary);
+        if let Err(e) =
+            purrdf::serialize_dataset_to_writer_with(&dataset, *format, None, &options, &mut writer)
+        {
+            return fail(
+                reporter,
+                "gmeow-cli.build.serialize",
+                format!("cannot serialize {name}: {e}"),
+            );
         }
+        let persisted = writer
+            .into_inner()
+            .map_err(std::io::IntoInnerError::into_error)
+            .and_then(|temporary| {
+                temporary.as_file().sync_all()?;
+                temporary.persist(&target).map(|_| ()).map_err(|e| e.error)
+            });
+        if let Err(e) = persisted {
+            return fail(
+                reporter,
+                "gmeow-cli.io.write",
+                format!("cannot write {}: {e}", target.display()),
+            );
+        }
+        println!("wrote {}", target.display());
     }
 
     // RDF-1.2-star: JSON-LD-star + YAML-LD-star, via the native pipeline serializer.

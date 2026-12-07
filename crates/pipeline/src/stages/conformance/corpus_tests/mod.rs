@@ -41,6 +41,7 @@ mod native_scene;
 mod numeric_builtin_oracle_gold;
 mod ontouml_divergence_gate;
 mod refutation;
+mod shared_binding_parity;
 mod source_artifact;
 mod temporal_corpus;
 mod tptp_divergence_gate;
