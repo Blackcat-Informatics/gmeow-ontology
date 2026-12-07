@@ -275,9 +275,10 @@ fn rename_focus(
         .map(|id| importer.term(id))
         .collect::<Result<Vec<_>, _>>()?;
     drop(importer);
-    for quad in rows {
-        builder.push_quad(quad.s, quad.p, quad.o, quad.g)?;
-    }
+    builder.replay_quads(
+        rows.len(),
+        rows.into_iter().map(Ok::<_, gmeow_errors::Diag>),
+    )?;
     for graph in graphs {
         builder.declare_named_graph(graph)?;
     }
