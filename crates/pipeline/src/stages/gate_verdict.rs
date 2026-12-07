@@ -349,7 +349,7 @@ where
             .get(idx)
             .and_then(|t| t.as_ref())
             .and_then(iri_of)
-            .ok_or_else(|| format!("grade term ?{name} must be a bound IRI"))
+            .ok_or_else(|| sb(format!("grade term ?{name} must be a bound IRI")))
     };
     fold_select_rows(
         &gate.engine,
@@ -358,9 +358,9 @@ where
         &[],
         &["f", "sev", "cat", "sp"],
         Vec::new(),
-        |out, columns, cells| -> Result<(), String> {
+        |out, columns, cells| -> gmeow_errors::Result<()> {
             let &[fi, si, ci, pi] = columns.required() else {
-                return Err("grade-tuple query lost a required column".to_owned());
+                return Err(sb("grade-tuple query lost a required column".to_owned()));
             };
             out.push((
                 bound_iri(cells, fi, "f")?,
@@ -372,7 +372,7 @@ where
         },
     )
     .map_err(|error| match error {
-        SelectFoldError::Step(message) => sb(message),
+        SelectFoldError::Step(diagnostic) => diagnostic,
         SelectFoldError::MissingColumn(name) => {
             sb(format!("grade-tuple query missing column {name}"))
         }

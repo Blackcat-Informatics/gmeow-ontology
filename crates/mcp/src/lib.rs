@@ -1875,21 +1875,6 @@ impl McpView {
         docs_select_each(self.documentation()?, sparql, each)
     }
 
-    /// Every row of a documentation SELECT as flat lexical maps, for assertions that compare a
-    /// whole result.
-    #[cfg(all(test, feature = "core"))]
-    fn docs_select_rows(
-        &self,
-        sparql: &str,
-    ) -> gmeow_errors::Result<Vec<BTreeMap<String, String>>> {
-        let mut rows = Vec::new();
-        self.docs_select_each(sparql, |row| {
-            rows.push(row.clone());
-            Ok(())
-        })?;
-        Ok(rows)
-    }
-
     /// Read rationale terms separately from scalar fixture fields and term joins.
     #[cfg(feature = "core")]
     fn fixture_rationales(&self) -> gmeow_errors::Result<BTreeMap<String, Vec<LiteralView>>> {
@@ -4724,3 +4709,7 @@ mod packet_submission_tests;
 #[cfg(all(test, feature = "core"))]
 #[path = "card_json.tests.rs"]
 mod card_json_tests;
+
+#[cfg(all(test, feature = "core"))]
+#[path = "docs_select_rows.tests.rs"]
+mod docs_select_rows_tests;
