@@ -203,23 +203,16 @@ fn build_native_closed_store() -> Result<Arc<RdfDataset>> {
 /// default logical theory. Reifiers and annotations follow their assertions;
 /// provenance graph IRIs remain values and scoped blank identities stay intact.
 /// The caller selects the default domain explicitly, including empty input.
-fn world_scoped(dataset: &Arc<RdfDataset>) -> Result<Arc<RdfDataset>> {
+/// The reasoner ingress reads the routed view in place; no dataset is built.
+fn world_scoped(dataset: &Arc<RdfDataset>) -> Result<purrdf::CompositeDatasetView> {
     let source = purrdf::CompositeSource::new(Arc::clone(dataset))
         .with_graph_placement(purrdf::GraphPlacement::Default);
-    let routed = purrdf::CompositeDatasetView::from_shared_sources(
-        vec![source],
-        purrdf::ViewLimits::default(),
-    )
-    .map_err(|e| {
-        Diag::of_kind(LogicReasoning {
-            detail: format!("constructing the merged graph's reasoner view: {e}"),
+    purrdf::CompositeDatasetView::from_shared_sources(vec![source], purrdf::ViewLimits::default())
+        .map_err(|e| {
+            Diag::of_kind(LogicReasoning {
+                detail: format!("constructing the merged graph's reasoner view: {e}"),
+            })
         })
-    })?;
-    routed.materialize().map_err(|e| {
-        Diag::of_kind(LogicReasoning {
-            detail: format!("re-scoping the merged graph into the reasoner world: {e}"),
-        })
-    })
 }
 
 #[cfg(test)]
