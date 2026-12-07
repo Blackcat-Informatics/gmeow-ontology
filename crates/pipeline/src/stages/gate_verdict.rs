@@ -29,11 +29,11 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
 
 use gmeow_logic::reason::reason_program;
-use gmeow_logic::select_rows::{CursorDatasetView, SelectFoldError, fold_select_rows};
 use gmeow_logic_compile::frontend::{
     CompiledTheory, OwnerDisposition, OwnerFamily, PreparedLogicSource, default_source_statements,
 };
 use gmeow_logic_compile::ir::LogicProgram;
+use gmeow_select_rows::{CursorDatasetView, SelectFoldError, fold_select_rows};
 use purrdf::sparql::{NativeSparqlEngine, PreparedQuery};
 use purrdf::{
     NativeRdfFormat, RdfDataset, RdfDatasetBuilder, RdfQuad, RdfTerm, TermRef, TermValue,
@@ -355,6 +355,7 @@ where
         &gate.engine,
         dataset,
         &gate.grade_query,
+        &[],
         &["f", "sev", "cat", "sp"],
         Vec::new(),
         |out, columns, cells| -> Result<(), String> {

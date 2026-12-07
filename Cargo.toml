@@ -87,6 +87,9 @@ members = [
     # native DL engine. Reasoner-free and wasm-clean; gmeow-logic and
     # gmeow-logic-compile depend on it.
     "crates/term-arena",
+    # Row-at-a-time SELECT consumption through the native cursor; depends only on purrdf, so
+    # the wasm-clean surfaces and the reasoner share it.
+    "crates/select-rows",
     # Owned TOML value tree over the PurRDF TOML parser, for manifests and policy files.
     "crates/toml-value",
     # The executable math: ingestion front-ends: R scripts, ONNX graphs, and TSTP proof

@@ -75,21 +75,27 @@ fn main() -> gmeow_errors::Result<()> {
             let q = format!(
                 "SELECT DISTINCT ?s WHERE {{ ?s a <{cls}> FILTER NOT EXISTS {{ ?s <{pred}> ?v }} }}"
             );
-            for row in gmeow_slicetest::native_query::select(&ds, &q)?.rows {
+            gmeow_slicetest::native_query::select_each(&ds, &q, |_, row| {
                 if let Some(Some(t)) = row.first() {
                     println!(
                         "        offender: {}",
                         gmeow_slicetest::native_query::render_term(t)
                     );
                 }
-            }
+                Ok(())
+            })?;
         }
     }
     Ok(())
 }
 
 fn count(ds: &std::sync::Arc<purrdf::RdfDataset>, q: &str) -> gmeow_errors::Result<usize> {
-    Ok(gmeow_slicetest::native_query::select(ds, q)?.rows.len())
+    let mut rows = 0usize;
+    gmeow_slicetest::native_query::select_each(ds, q, |_, _| {
+        rows += 1;
+        Ok(())
+    })?;
+    Ok(rows)
 }
 fn short(iri: &str) -> String {
     iri.rsplit('/').next().unwrap_or(iri).to_string()

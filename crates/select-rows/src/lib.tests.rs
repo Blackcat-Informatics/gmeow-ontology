@@ -35,6 +35,7 @@ fn cursor_rows_equal_the_retained_result() {
             &engine,
             data.as_ref(),
             &query,
+            &[],
             &["s"],
             Vec::new(),
             |out, _, cells| -> Result<(), Infallible> {
@@ -68,6 +69,7 @@ fn refused_selection_is_not_a_zero_count() {
             &engine,
             data.as_ref(),
             &select,
+            &[],
             &["absent"],
             0usize,
             |_, _, _| -> Result<(), Infallible> { Ok(()) },

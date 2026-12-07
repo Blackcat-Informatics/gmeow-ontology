@@ -276,8 +276,8 @@ impl WorldStore {
         &self,
         sparql: &str,
     ) -> gmeow_errors::Result<Vec<std::collections::BTreeMap<String, String>>> {
+        use gmeow_select_rows::{SelectFoldError, fold_select_rows};
         use purrdf::sparql::NativeSparqlEngine;
-        use purrdf::{SparqlEngine, SparqlRequest, SparqlResult};
 
         let dataset = self
             .inner
@@ -286,39 +286,36 @@ impl WorldStore {
             .map_err(|e| store_err(format!("freeze failed in select: {e}")))?;
 
         let engine = NativeSparqlEngine::new();
-        let result = engine
-            .query(
-                &dataset,
-                SparqlRequest {
-                    query: sparql,
-                    base_iri: None,
-                    substitutions: &[],
-                },
-            )
+        let prepared = engine
+            .prepare_query(sparql, None)
             .map_err(|e| store_err(format!("SPARQL evaluation error: {e}")))?;
-
-        match result {
-            SparqlResult::Solutions {
-                variables, rows, ..
-            } => {
-                let mut out = Vec::new();
-                for row in rows {
-                    let mut bindings = std::collections::BTreeMap::new();
-                    for (var, cell) in variables.iter().zip(row.iter()) {
-                        if let Some(term) = cell {
-                            let canonical = crate::provenance::term_n3(term)
-                                .map_err(|e| store_err(format!("term_n3 failed in select: {e}")))?;
-                            bindings.insert(var.clone(), canonical);
-                        }
+        fold_select_rows(
+            &engine,
+            &dataset,
+            &prepared,
+            &[],
+            &[],
+            Vec::new(),
+            |out, columns, cells| -> gmeow_errors::Result<()> {
+                let mut bindings = std::collections::BTreeMap::new();
+                for (var, cell) in columns.names().iter().zip(cells) {
+                    if let Some(term) = cell {
+                        let canonical = crate::provenance::term_n3(term)
+                            .map_err(|e| store_err(format!("term_n3 failed in select: {e}")))?;
+                        bindings.insert(var.clone(), canonical);
                     }
-                    out.push(bindings);
                 }
-                Ok(out)
-            }
-            SparqlResult::Boolean(_) | SparqlResult::Graph(_) => Err(store_err(
-                "select() requires a SPARQL SELECT query; got ASK or CONSTRUCT/DESCRIBE".to_owned(),
+                out.push(bindings);
+                Ok(())
+            },
+        )
+        .map_err(|error| match error {
+            SelectFoldError::Step(diag) => diag,
+            SelectFoldError::Open(error) => store_err(format!(
+                "select() requires a SPARQL SELECT query the native cursor can open: {error}"
             )),
-        }
+            other => store_err(format!("SPARQL evaluation error: {other}")),
+        })
     }
 
     /// Retain a caller-selected world even when its admitted fact extension is empty.

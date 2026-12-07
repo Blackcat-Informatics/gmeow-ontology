@@ -6,6 +6,20 @@
 use super::*;
 use purrdf::DatasetView;
 
+/// A collected SELECT: these assertions compare a whole result, so the streamed rows are gathered.
+struct Collected {
+    rows: Vec<Vec<Option<TermValue>>>,
+}
+
+fn select(data: &Arc<RdfDataset>, query: &str) -> Result<Collected> {
+    let mut rows = Vec::new();
+    select_each(data, query, |_, row| {
+        rows.push(row.to_vec());
+        Ok(())
+    })?;
+    Ok(Collected { rows })
+}
+
 #[test]
 fn language_status_query_retains_its_bitemporal_answer_with_native_reifiers() {
     let data = dataset_from_turtle(include_str!(

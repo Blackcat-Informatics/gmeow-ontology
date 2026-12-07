@@ -624,10 +624,11 @@ fn verify_prepared(
         // IRIs. The structured evidence-term citation surface is ONLY genuine `TermValue::Iri`
         // bindings, never a literal's lexical form, so an agent-controlled overlay literal like
         // `"see <urn:fake>"` can never be mistaken for a citation.
-        let (mut rows, cited_iris) = crate::select_rows::fold_select_rows(
+        let (mut rows, cited_iris) = gmeow_select_rows::fold_select_rows(
             &prepared.engine,
             reasoned.as_ref(),
             query,
+            &[],
             &[],
             (
                 Vec::<String>::new(),

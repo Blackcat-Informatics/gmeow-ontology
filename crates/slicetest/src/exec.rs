@@ -26,10 +26,12 @@ use gmeow_errors::{Diag, Result, Severity};
 use gmeow_logic::math_expression::check_math_expression_findings;
 use gmeow_logic::reason::math_gate::dimension_gate_markers;
 use gmeow_logic_compile::result_shape::{ObservedBinding, ObservedTerm};
+use gmeow_select_rows::{SelectFoldError, fold_select_rows};
 use gmeow_validate::findings::{FailureClassIndex, finding_from_shacl};
 use gmeow_validate::lint::{LintConfig, structural_lint_dataset};
 use purrdf::shapes::engine::parse_shapes;
 use purrdf::shapes::shapes::Shapes;
+use purrdf::sparql::{NativeSparqlEngine, Query, QueryOptions};
 use purrdf::{DatasetView, GraphMatch, RdfDataset, RdfTerm, SparqlResult, TermValue};
 
 use crate::dsl::{
@@ -398,14 +400,24 @@ fn execute_competency_query(
     cq: &CompetencyQuestion,
     query: &str,
 ) -> Result<()> {
-    let results = native_query::query(store, query).map_err(|e| {
+    let query_error = |detail: String| {
         Diag::of_kind(SparqlEval {
-            detail: format!("query error: {e}"),
+            detail: format!("query error: {detail}"),
         })
-    })?;
+    };
+    let engine = NativeSparqlEngine::new();
+    let prepared = engine
+        .prepare_query(query, None)
+        .map_err(|e| query_error(e.to_string()))?;
 
-    match results {
-        SparqlResult::Boolean(actual) => {
+    match prepared.query() {
+        Query::Ask { .. } => {
+            let SparqlResult::Boolean(actual) = engine
+                .query_prepared(store, &prepared, &[], &QueryOptions::EMPTY)
+                .map_err(|e| query_error(e.to_string()))?
+            else {
+                return Err(query_error("ASK query did not return a boolean".to_owned()));
+            };
             let expected = cq.expect_ask.ok_or_else(|| {
                 Diag::of_kind(CompetencyMismatch {
                     detail: "ASK query but no gmeow:cqExpectAsk on the question".to_owned(),
@@ -418,29 +430,38 @@ fn execute_competency_query(
             }
             Ok(())
         }
-        SparqlResult::Solutions {
-            variables, rows, ..
-        } => {
-            let mut actual: Vec<CanonRow> = Vec::new();
-            // The observed (var, term-kind) bindings, kept alongside the canonical
-            // rows so the declared output shape can type-check them.
-            let mut observed: Vec<Vec<ObservedBinding>> = Vec::new();
-            for solution in &rows {
-                let mut row: CanonRow = Vec::new();
-                let mut obs: Vec<ObservedBinding> = Vec::new();
-                for (v, cell) in variables.iter().zip(solution) {
-                    if let Some(t) = cell {
-                        row.push((v.clone(), render_term(t)));
-                        obs.push(ObservedBinding::new(
-                            v.clone(),
-                            observed_term(&cq.iri, v, t)?,
-                        ));
+        Query::Select { .. } => {
+            // The canonical rows, kept alongside the observed (var, term-kind) bindings so
+            // the declared output shape can type-check them.
+            let (actual, observed) = fold_select_rows(
+                &engine,
+                store,
+                &prepared,
+                &[],
+                &[],
+                (Vec::<CanonRow>::new(), Vec::<Vec<ObservedBinding>>::new()),
+                |(actual, observed), columns, cells| -> Result<()> {
+                    let mut row: CanonRow = Vec::new();
+                    let mut obs: Vec<ObservedBinding> = Vec::new();
+                    for (v, cell) in columns.names().iter().zip(cells) {
+                        if let Some(t) = cell {
+                            row.push((v.clone(), render_term(t)));
+                            obs.push(ObservedBinding::new(
+                                v.clone(),
+                                observed_term(&cq.iri, v, t)?,
+                            ));
+                        }
                     }
-                }
-                row.sort();
-                actual.push(row);
-                observed.push(obs);
-            }
+                    row.sort();
+                    actual.push(row);
+                    observed.push(obs);
+                    Ok(())
+                },
+            )
+            .map_err(|error| match error {
+                SelectFoldError::Step(diag) => diag,
+                other => query_error(other.to_string()),
+            })?;
             // Output contract: type-check the bindings against the declared result
             // shape (term-kind / datatype / requiredness / cardinality) BEFORE the
             // example-row comparison. Hard-fail, surfaced.
@@ -453,9 +474,11 @@ fn execute_competency_query(
             }
             check_select(cq, &actual)
         }
-        SparqlResult::Graph(_) => Err(Diag::of_kind(CompetencyMismatch {
-            detail: "competency query must be ASK or SELECT, got CONSTRUCT/DESCRIBE".to_owned(),
-        })),
+        Query::Construct { .. } | Query::Describe { .. } => {
+            Err(Diag::of_kind(CompetencyMismatch {
+                detail: "competency query must be ASK or SELECT, got CONSTRUCT/DESCRIBE".to_owned(),
+            }))
+        }
     }
 }
 

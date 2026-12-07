@@ -915,43 +915,44 @@ fn execute_leg_relation(
     dataset: &Arc<RdfDataset>,
     query: &PreparedQuery,
 ) -> gmeow_errors::Result<EndpointRelation> {
-    let result = engine
-        .query_prepared(dataset, query, &[], &QueryOptions::EMPTY)
-        .map_err(|error| {
-            exec_error(format!(
-                "correspondence leg SELECT evaluation failed: {error}"
-            ))
-        })?;
-    let SparqlResult::Solutions {
-        variables, rows, ..
-    } = result
-    else {
-        return Err(exec_error(
-            "correspondence leg SELECT did not return solutions",
-        ));
-    };
-    let subject_index = variables
-        .iter()
-        .position(|variable| variable == "s")
-        .ok_or_else(|| exec_error("correspondence leg SELECT omitted ?s".to_owned()))?;
-    let object_index = variables
-        .iter()
-        .position(|variable| variable == "o")
-        .ok_or_else(|| exec_error("correspondence leg SELECT omitted ?o".to_owned()))?;
-
-    let mut relation = EndpointRelation::new();
-    for row in rows {
-        let subject = row
-            .get(subject_index)
-            .and_then(Option::as_ref)
-            .ok_or_else(|| exec_error("correspondence leg SELECT left ?s unbound".to_owned()))?;
-        let object = row
-            .get(object_index)
-            .and_then(Option::as_ref)
-            .ok_or_else(|| exec_error("correspondence leg SELECT left ?o unbound".to_owned()))?;
-        relation.insert((endpoint_key(subject)?, endpoint_key(object)?));
-    }
-    Ok(relation)
+    gmeow_select_rows::fold_select_rows(
+        engine,
+        dataset,
+        query,
+        &[],
+        &["s", "o"],
+        EndpointRelation::new(),
+        |relation, columns, cells| -> gmeow_errors::Result<()> {
+            let &[subject_index, object_index] = columns.required() else {
+                return Err(exec_error(
+                    "correspondence leg SELECT lost a required column".to_owned(),
+                ));
+            };
+            let subject = cells
+                .get(subject_index)
+                .and_then(Option::as_ref)
+                .ok_or_else(|| {
+                    exec_error("correspondence leg SELECT left ?s unbound".to_owned())
+                })?;
+            let object = cells
+                .get(object_index)
+                .and_then(Option::as_ref)
+                .ok_or_else(|| {
+                    exec_error("correspondence leg SELECT left ?o unbound".to_owned())
+                })?;
+            relation.insert((endpoint_key(subject)?, endpoint_key(object)?));
+            Ok(())
+        },
+    )
+    .map_err(|error| match error {
+        gmeow_select_rows::SelectFoldError::Step(diag) => diag,
+        gmeow_select_rows::SelectFoldError::MissingColumn(name) => {
+            exec_error(format!("correspondence leg SELECT omitted ?{name}"))
+        }
+        other => exec_error(format!(
+            "correspondence leg SELECT evaluation failed: {other}"
+        )),
+    })
 }
 
 /// Build a deterministic countermodel for two endpoint relations that should agree.
