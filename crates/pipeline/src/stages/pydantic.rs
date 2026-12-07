@@ -207,9 +207,12 @@ fn render_pydantic_package(
     root: &Path,
     shapes: &purrdf::shapes::shapes::Shapes,
     model: &gmeow_docs::DocsModel,
+    owl_projection: &[u8],
 ) -> Result<BTreeMap<String, Vec<u8>>, gmeow_errors::Diag> {
-    let compiled = crate::stages::schema_compile::enriched_compiled_schema(root, shapes)?;
-    let config = topology::config(&compiled, shapes, model)?
+    let enriched =
+        crate::stages::schema_compile::enriched_compiled_schema(root, shapes, owl_projection)?;
+    let compiled = enriched.compiled;
+    let config = topology::config(&compiled, shapes, model, &enriched.coverage)?
         .with_version_stamp(ontology_version_stamp(root)?)
         .map_err(|e| err(format!("stamp wheel version: {e}")))?;
     let package =
@@ -234,7 +237,8 @@ pub fn render_models_python_package(
         .map_err(|m| err(format!("load shape union: {m}")))?;
     let model = gmeow_docs::DocsModel::discover(root)
         .map_err(|e| err(format!("read model documentation: {e}")))?;
-    render_pydantic_package(root, &shapes, &model)
+    let owl = crate::stages::schema_compile::committed_owl_projection(root)?;
+    render_pydantic_package(root, &shapes, &model, &owl)
 }
 
 // ── Pipeline stage ───────────────────────────────────────────────────────────
@@ -283,7 +287,7 @@ impl Stage for PydanticStage {
         &self.consumes
     }
     fn impl_version(&self) -> &str {
-        "pydantic.v6-purrdf-version-stamp"
+        "pydantic.v7-ontology-complete-surface"
     }
     fn input_files(&self, root: &Path) -> Result<Vec<std::path::PathBuf>, gmeow_errors::Diag> {
         // The AUTHORED half of the shape union (`shapes/*.ttl` minus lints +
@@ -339,7 +343,8 @@ impl Stage for PydanticStage {
             input.root, manifest, catalog,
         )
         .map_err(|e| err(format!("read fresh model documentation: {e}")))?;
-        let rendered = render_pydantic_package(input.root, &shapes, &model)?;
+        let owl = crate::stages::schema_compile::fresh_owl_projection(self.id(), input.upstream)?;
+        let rendered = render_pydantic_package(input.root, &shapes, &model, owl)?;
         // Key every member at its on-disk package path (the wheel source tree); the
         // carrier strips the prefix back to the package-relative blob member key.
         let artifacts: BTreeMap<String, Vec<u8>> = rendered

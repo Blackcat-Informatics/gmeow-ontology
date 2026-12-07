@@ -303,6 +303,7 @@ bundled first so it can be `gmeow`.
 | Release | `make release`; `make release-sign-gts SIGN_KEY=… GTS_OUT=dist/gmeow.gts` |
 | Breadth lanes (CI only) | `make heavy` |
 | Off-gate heavy Rust suite | `make maint-rust-heavy` |
+| Import the produced Pydantic wheel and check it against the packed schema | `make maint-pydantic-conformance` |
 
 Targets prefixed `maint-` are maintainer work (network, Docker, heavyweight or report-only) and stay
 outside `make check`.
