@@ -4065,7 +4065,17 @@ pub fn build(reporter: &dyn Reporter, out: &Path, gts: Option<&Path>) -> i32 {
             jsonld_options: None,
         };
         let target = out.join(name);
-        let file = match std::fs::File::create(&target) {
+        // Stream into a sibling temporary file and rename it over the target, so a failed
+        // serialization or write never leaves a partial or empty document; the temporary
+        // file is removed when it is dropped on any error path.
+        let mut builder = tempfile::Builder::new();
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt as _;
+            // Creation applies the caller's umask, as an ordinary output write does.
+            builder.permissions(std::fs::Permissions::from_mode(0o666));
+        }
+        let temporary = match builder.tempfile_in(out) {
             Ok(file) => file,
             Err(e) => {
                 return fail(
@@ -4075,7 +4085,7 @@ pub fn build(reporter: &dyn Reporter, out: &Path, gts: Option<&Path>) -> i32 {
                 );
             }
         };
-        let mut writer = std::io::BufWriter::new(file);
+        let mut writer = std::io::BufWriter::new(temporary);
         if let Err(e) =
             purrdf::serialize_dataset_to_writer_with(&dataset, *format, None, &options, &mut writer)
         {
@@ -4085,7 +4095,14 @@ pub fn build(reporter: &dyn Reporter, out: &Path, gts: Option<&Path>) -> i32 {
                 format!("cannot serialize {name}: {e}"),
             );
         }
-        if let Err(e) = std::io::Write::flush(&mut writer) {
+        let persisted = writer
+            .into_inner()
+            .map_err(std::io::IntoInnerError::into_error)
+            .and_then(|temporary| {
+                temporary.as_file().sync_all()?;
+                temporary.persist(&target).map(|_| ()).map_err(|e| e.error)
+            });
+        if let Err(e) = persisted {
             return fail(
                 reporter,
                 "gmeow-cli.io.write",
