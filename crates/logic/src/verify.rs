@@ -469,9 +469,9 @@ fn materialize_with_gates(
     // reasoned closure the verify queries below evaluate — the asserted EDB UNIONED with
     // the DL-derived edges layered into `store` just above (`derived_edges`), never the
     // raw pre-inference graph — so a dimension edge that is *derived* rather than
-    // asserted is gated too. The gate runs its own literal-preserving forward chase (the
-    // typed EDB fact stream drops the default-graph literal exponent cells the ℚ⁷
-    // dimension builtins read on demand), but over this reasoned input. Always-on (no
+    // asserted is gated too. The gate runs through the same program-driven forward path
+    // as every other reasoning entry, whose input keeps the default-graph literal
+    // exponent cells the ℚ⁷ dimension builtins read on demand. Always-on (no
     // flag); the marker is an ordinary `rdf:type` triple spliced into `store` before the
     // freeze below, so the `dimensional-inhomogeneity.rq` verify query (and every
     // obligation check below) renders it like any other row — never a Rust side-channel

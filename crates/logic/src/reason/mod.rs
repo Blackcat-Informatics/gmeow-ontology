@@ -831,8 +831,21 @@ pub(crate) fn reason_program_budgeted(
     max_steps: Option<u64>,
 ) -> gmeow_errors::Result<(ReasoningResult, BudgetStatus, u64)> {
     let prepared = crate::program_analysis::prepare_program(program)?;
-    let closure = program::execute(&prepared, input, domains, max_steps)?;
-    result_from_closure(&prepared, closure, max_steps)
+    reason_prepared_program(&prepared, input, domains, max_steps)
+}
+
+/// Execute one native preparation over `input`: the single forward path every
+/// program-driven reasoning entry shares, whether the preparation was lowered from a
+/// [`gmeow_logic_compile::ir::LogicProgram`] or carries gate rules hydrated from an
+/// authenticated law record.
+pub(crate) fn reason_prepared_program(
+    prepared: &crate::program_analysis::PreparedProgram,
+    input: PreparedReasoningInput,
+    domains: &crate::physical::SelectedDomains,
+    max_steps: Option<u64>,
+) -> gmeow_errors::Result<(ReasoningResult, BudgetStatus, u64)> {
+    let closure = program::execute(prepared, input, domains, max_steps)?;
+    result_from_closure(prepared, closure, max_steps)
 }
 
 fn result_from_closure(
