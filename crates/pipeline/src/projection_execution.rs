@@ -10,6 +10,7 @@ use gmeow_errors::{Diag, ResultExt};
 use gmeow_logic_compile::projections::{
     grounding_catalog::GroundingCatalog, profile_program::ProjectionProfileProgram,
 };
+use gmeow_select_rows::{SelectFoldError, fold_select_rows};
 use purrdf::sparql::{NativeSparqlEngine, PreparedQuery, QueryOptions};
 use purrdf::{RdfDataset, SparqlResult, TermValue};
 
@@ -108,83 +109,53 @@ impl PreparedProjectionProfile {
     fn admit<'a>(&'a self, source: &'a RdfDataset) -> gmeow_errors::Result<AdmittedProjection<'a>> {
         let engine = NativeSparqlEngine::new();
         for (check, query) in self.program.payload.checks.iter().zip(&self.checks) {
-            let result = engine
-                .query_prepared_view(source, query, &[], &QueryOptions::EMPTY)
-                .with_ctx(|| format!("execute required native input check {}", check.id))?;
-            let SparqlResult::Solutions {
-                variables, rows, ..
-            } = result
-            else {
-                return Err(Diag::of_kind(crate::error::Projection {
-                    cause: None,
-                    message: format!(
-                        "{}: native input check did not return SELECT solutions",
-                        check.id
-                    ),
-                }));
-            };
             let variable = check.checked_variable();
-            let columns: Vec<_> = variables
-                .iter()
-                .enumerate()
-                .filter_map(|(index, name)| (name == &variable).then_some(index))
-                .collect();
-            let [column] = columns.as_slice() else {
-                return Err(Diag::of_kind(crate::error::Projection {
-                    cause: None,
-                    message: format!(
-                        "{}: required source variable ?{variable} is absent or ambiguous",
-                        check.id
-                    ),
-                }));
-            };
             let subject_variable = check.checked_subject();
-            let subjects: Vec<_> = variables
-                .iter()
-                .enumerate()
-                .filter_map(|(index, name)| (name == &subject_variable).then_some(index))
-                .collect();
-            let [subject_column] = subjects.as_slice() else {
-                return Err(Diag::of_kind(crate::error::Projection {
-                    cause: None,
-                    message: format!(
-                        "{}: required source subject ?{subject_variable} is absent or ambiguous",
-                        check.source_mapping
-                    ),
-                }));
-            };
-            for (row_index, row) in rows.iter().enumerate() {
-                if row.len() != variables.len() {
-                    return Err(Diag::of_kind(crate::error::Projection {
-                        cause: None,
-                        message: format!("{}: malformed native SELECT row {row_index}", check.id),
-                    }));
-                }
-                let Some(Some(TermValue::Literal {
-                    datatype,
-                    language,
-                    direction,
-                    ..
-                })) = row.get(*column)
-                else {
-                    let subject = diagnostic_term(row[*subject_column].as_ref())?;
-                    let value = diagnostic_term(row[*column].as_ref())?;
-                    return Err(Diag::of_kind(crate::error::Projection {
-                        cause: None,
-                        message: format!(
-                            "profile {} mapping <{}> binding <{}>: subject {} <{}> value {} for ?{} in row {} must be a complete RDF literal; IRI, blank, quoted and unbound values are refused before projection",
-                            self.program.payload.profile,
-                            check.source_mapping,
-                            check.binding_iri,
-                            subject,
-                            check.selected.support.source_property,
-                            value,
-                            check.selected.object_variable,
-                            row_index
-                        ),
-                    }));
-                };
-                purrdf::RdfLiteral::validate_components(datatype, language.as_deref(), *direction)
+            // Each matched row is admitted as the cursor yields it; the first malformed value
+            // refuses the whole projection and no prefix is ever accepted.
+            fold_select_rows(
+                &engine,
+                source,
+                query,
+&[],
+                &[variable.as_str(), subject_variable.as_str()],
+                0usize,
+                |row_index, columns, cells| -> gmeow_errors::Result<()> {
+                    let &[column, subject_column] = columns.required() else {
+                        return Err(Diag::of_kind(crate::error::Projection {
+                            cause: None,
+                            message: format!("{}: required columns were not resolved", check.id),
+                        }));
+                    };
+                    let Some(Some(TermValue::Literal {
+                        datatype,
+                        language,
+                        direction,
+                        ..
+                    })) = cells.get(column)
+                    else {
+                        let subject = diagnostic_term(cells[subject_column].as_ref())?;
+                        let value = diagnostic_term(cells[column].as_ref())?;
+                        return Err(Diag::of_kind(crate::error::Projection {
+                            cause: None,
+                            message: format!(
+                                "profile {} mapping <{}> binding <{}>: subject {} <{}> value {} for ?{} in row {} must be a complete RDF literal; IRI, blank, quoted and unbound values are refused before projection",
+                                self.program.payload.profile,
+                                check.source_mapping,
+                                check.binding_iri,
+                                subject,
+                                check.selected.support.source_property,
+                                value,
+                                check.selected.object_variable,
+                                row_index
+                            ),
+                        }));
+                    };
+                    purrdf::RdfLiteral::validate_components(
+                        datatype,
+                        language.as_deref(),
+                        *direction,
+                    )
                     .map_err(|why| {
                         Diag::of_kind(crate::error::Projection::caused_by(
                             format!(
@@ -194,7 +165,28 @@ impl PreparedProjectionProfile {
                             why,
                         ))
                     })?;
-            }
+                    *row_index += 1;
+                    Ok(())
+                },
+            )
+            .map_err(|error| match error {
+                SelectFoldError::Step(diag) => diag,
+                SelectFoldError::MissingColumn(name) => {
+                    let owner = if name == variable {
+                        &check.id
+                    } else {
+                        &check.source_mapping
+                    };
+                    Diag::of_kind(crate::error::Projection {
+                        cause: None,
+                        message: format!("{owner}: required source variable ?{name} is absent"),
+                    })
+                }
+                other => Diag::of_kind(crate::error::Projection {
+                    cause: None,
+                    message: format!("execute required native input check {}: {other}", check.id),
+                }),
+            })?;
         }
         Ok(AdmittedProjection {
             program: self,

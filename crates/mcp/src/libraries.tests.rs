@@ -242,24 +242,20 @@ fn complete_audits(dataset: &Arc<purrdf::RdfDataset>, workflow: Workflow, expect
         workflow.schema(),
         workflow.precondition(),
     );
-    let audits = native_query::select(dataset, &query).expect("read the committed audit graph");
-    assert_eq!(
-        audits.rows.len(),
-        expected,
-        "every successful verdict has an audit"
-    );
-    assert!(
-        audits
-            .rows
-            .iter()
-            .all(|row| row.iter().all(Option::is_some))
-    );
-    let call = audits.col("call").expect("query projects call identity");
-    let identities: BTreeSet<_> = audits
-        .rows
-        .iter()
-        .map(|row| native_query::term_iri(row[call].as_ref()).expect("audit calls have IRIs"))
-        .collect();
+    let mut rows = 0usize;
+    let mut identities = BTreeSet::new();
+    native_query::select_each(dataset, &query, &["call"], |columns, row| {
+        rows += 1;
+        assert!(row.iter().all(Option::is_some));
+        let call = columns
+            .position("call")
+            .expect("query projects call identity");
+        identities
+            .insert(native_query::term_iri(row[call].as_ref()).expect("audit calls have IRIs"));
+        Ok(())
+    })
+    .expect("read the committed audit graph");
+    assert_eq!(rows, expected, "every successful verdict has an audit");
     assert_eq!(
         identities.len(),
         expected,

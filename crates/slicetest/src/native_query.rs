@@ -25,6 +25,7 @@ use std::path::PathBuf;
 use std::sync::Arc;
 
 use gmeow_errors::{Diag, Result};
+use gmeow_select_rows::{SelectColumns, SelectFoldError, fold_select_rows};
 use purrdf::ir::RdfDatasetBuilder;
 use purrdf::parse_dataset;
 use purrdf::sparql::NativeSparqlEngine;
@@ -36,13 +37,6 @@ use crate::error::{DatasetRead, SparqlEval, UnexpectedResultForm};
 #[cfg(test)]
 #[path = "native_query.projection_fixtures.tests.rs"]
 mod projection_fixtures_tests;
-
-/// One SELECT result: the projected variable names and the rows of optional terms,
-/// the dataset-independent egress shape the native engine materializes.
-pub struct Solutions {
-    pub variables: Vec<String>,
-    pub rows: Vec<Vec<Option<TermValue>>>,
-}
 
 struct ParsedFile {
     digest: [u8; 32],
@@ -184,21 +178,38 @@ pub fn query(dataset: &Arc<RdfDataset>, sparql: &str) -> Result<SparqlResult> {
         })
 }
 
-/// Run a SELECT query, hard-failing if it is not a SELECT.
+/// Run a SELECT query and hand each solution row to `each` as the native cursor yields it,
+/// hard-failing if the query is not a SELECT. `each` may already have run for earlier rows
+/// when a later row or the settlement fails, so a caller keeps nothing it folded on `Err`.
 ///
 /// # Errors
-/// Hard-fails on a parse/eval error or if the form is not SELECT.
-pub fn select(dataset: &Arc<RdfDataset>, sparql: &str) -> Result<Solutions> {
-    match query(dataset, sparql)? {
-        SparqlResult::Solutions {
-            variables, rows, ..
-        } => Ok(Solutions { variables, rows }),
-        SparqlResult::Boolean(_) | SparqlResult::Graph(_) => {
-            Err(Diag::of_kind(UnexpectedResultForm {
-                detail: "query must be a SELECT".to_owned(),
-            }))
-        }
-    }
+/// Hard-fails on a parse/eval error, if the form is not SELECT, or with `each`'s own error.
+pub fn select_each(
+    dataset: &Arc<RdfDataset>,
+    sparql: &str,
+    mut each: impl FnMut(&SelectColumns, &[Option<TermValue>]) -> Result<()>,
+) -> Result<()> {
+    let engine = NativeSparqlEngine::new();
+    let eval = |e: String| Diag::of_kind(SparqlEval { detail: e });
+    let prepared = engine
+        .prepare_query(sparql, None)
+        .map_err(|e| eval(e.to_string()))?;
+    fold_select_rows(
+        &engine,
+        dataset,
+        &prepared,
+        &[],
+        &[],
+        (),
+        |(), columns, cells| each(columns, cells),
+    )
+    .map_err(|error| match error {
+        SelectFoldError::Step(diag) => diag,
+        SelectFoldError::Open(_) => Diag::of_kind(UnexpectedResultForm {
+            detail: "query must be a SELECT".to_owned(),
+        }),
+        other => eval(other.to_string()),
+    })
 }
 
 /// Render a [`TermValue`] to a canonical N-Triples lexical form. Used on BOTH the

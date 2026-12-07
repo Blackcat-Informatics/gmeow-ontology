@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: AGPL-3.0-only
+
+[package]
+name = "gmeow-select-rows"
+description = "Row-at-a-time consumption of a prepared SPARQL SELECT through the native cursor, settled as complete before any fold result is accepted"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords = ["sparql", "select", "cursor", "streaming", "rdf"]
+
+[lib]
+# rlib-only substrate with no first-party dependency: the wasm-clean documentation and
+# bundle-view surfaces, the reasoner and the pipeline all consume SELECT rows through it.
+crate-type = ["rlib"]
+path = "src/lib.rs"
+
+[dependencies]
+# The native SPARQL engine, prepared queries and owned term values (wasm-clean umbrella).
+purrdf.workspace = true
+# The cursor dataset view the engine opens a SELECT over.
+purrdf-core.workspace = true

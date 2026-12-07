@@ -53,6 +53,8 @@ gmeow-math = { path = "../math" }
 # project surface (frontend / ir / projections) and bridges its IR into the runtime
 # EvalRule via crate::lower; certify + the compile_logic entrypoint call into it.
 gmeow-logic-compile = { path = "../logic-compile" }
+# Row-at-a-time SELECT consumption through the native cursor.
+gmeow-select-rows = { path = "../select-rows" }
 # THE one structured-term representation: the persistent hash-consed, binder-aware,
 # content-addressed term arena, relocated OUT of this runtime so a front-end can intern
 # terms without linking the native DL engine. This crate is its engine-tier consumer —

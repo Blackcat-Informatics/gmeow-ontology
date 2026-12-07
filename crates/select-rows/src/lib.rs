@@ -26,6 +26,12 @@ impl SelectColumns {
         &self.names
     }
 
+    /// Position of the column named `name`, if the query projects it.
+    #[must_use]
+    pub fn position(&self, name: &str) -> Option<usize> {
+        self.names.iter().position(|candidate| candidate == name)
+    }
+
     /// Positions of the required columns, in the order they were requested.
     #[must_use]
     pub fn required(&self) -> &[usize] {
@@ -106,7 +112,8 @@ where
 }
 
 /// Fold every row of a prepared SELECT into `acc`, resolving its cells to owned terms one row at a
-/// time. `required` names columns that must be projected; their positions are handed to `step`.
+/// time. `substitutions` pre-bind variables of the prepared query. `required` names columns that
+/// must be projected; their positions are handed to `step`.
 ///
 /// # Errors
 /// Returns the native open, traversal or settlement failure, a missing required column, an
@@ -116,6 +123,7 @@ pub fn fold_select_rows<D, A, E>(
     engine: &NativeSparqlEngine,
     dataset: &D,
     prepared: &PreparedQuery,
+    substitutions: &[(String, TermValue)],
     required: &[&str],
     mut acc: A,
     mut step: impl FnMut(&mut A, &SelectColumns, &[Option<TermValue>]) -> Result<(), E>,
@@ -124,7 +132,7 @@ where
     D: CursorDatasetView<ReadError = Infallible>,
 {
     let mut cursor = engine
-        .open_select_cursor(dataset, prepared, &[], &QueryOptions::EMPTY)
+        .open_select_cursor(dataset, prepared, substitutions, &QueryOptions::EMPTY)
         .map_err(SelectFoldError::Open)?;
     let names: Vec<String> = cursor
         .schema()
@@ -163,6 +171,6 @@ where
     Ok(acc)
 }
 
-#[path = "select_rows.tests.rs"]
+#[path = "lib.tests.rs"]
 #[cfg(test)]
 mod tests;

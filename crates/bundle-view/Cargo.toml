@@ -47,6 +47,8 @@ gmeow-validate = { path = "../validate" }
 # `registry_iri`): the CURIE compaction and the grounding-namespace set resolve
 # from it, and `lpg_prefixes`'s coherence test pins the local table against it.
 gmeow-logic-compile = { path = "../logic-compile" }
+# Row-at-a-time SELECT consumption through the native cursor.
+gmeow-select-rows = { path = "../select-rows" }
 # JSON is a first-class egress format on this side: the `transform:denied` blob and
 # the folded JSON Schema are JSON payloads, and the consumer/MCP envelopes
 # (`lookup`, `doc_card`, `okf_index`) plus the statements/terms JSONL tiers are

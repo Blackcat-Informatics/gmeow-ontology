@@ -13,8 +13,9 @@ use gmeow_errors::{Diag, Result};
 use gmeow_pipeline::registry::registry_for;
 use gmeow_pipeline::run::{BuildProfile, RunOutputScope, spec_for_scope};
 use gmeow_pipeline::{PipelineSpec, bind, full_spec};
+use gmeow_select_rows::{SelectFoldError, fold_select_rows};
 use purrdf::sparql::NativeSparqlEngine;
-use purrdf::{RdfDataset, SparqlEngine, SparqlRequest, SparqlResult, TermValue, parse_dataset};
+use purrdf::{RdfDataset, TermValue, parse_dataset};
 
 const MODULE: &str = "slices/core/pipeline/module.ttl";
 const QUERY: &str = "slices/core/pipeline/queries/competency/output-scope-stages.rq";
@@ -35,85 +36,81 @@ fn read_source(root: &Path, relative: &str) -> Result<String> {
 }
 
 fn query_rows(dataset: &Arc<RdfDataset>, query: &str) -> Result<BTreeSet<(String, String)>> {
-    let result = NativeSparqlEngine::new()
-        .query(
-            dataset,
-            SparqlRequest {
-                query,
-                base_iri: None,
-                substitutions: &[],
-            },
-        )
+    let engine = NativeSparqlEngine::new();
+    let prepared = engine
+        .prepare_query(query, None)
         .map_err(|error| crate::error::rdf("execute pipeline scope query").with_source(error))?;
-    let SparqlResult::Solutions {
-        variables, rows, ..
-    } = result
-    else {
-        return Err(invalid("pipeline scope query must return SELECT solutions"));
-    };
-    if variables.len() != 2 {
-        return Err(invalid(format!(
-            "pipeline scope query needs exactly scope/stage columns; got {variables:?}"
-        )));
-    }
-    let column = |name: &str| {
-        variables
-            .iter()
-            .position(|value| value.as_str() == name)
-            .ok_or_else(|| invalid(format!("pipeline scope query is missing ?{name}")))
-    };
-    let scope = column("scope")?;
-    let stage = column("stage")?;
-    let mut selected = BTreeSet::new();
-    for row in rows {
-        if row.len() != variables.len() {
-            return Err(invalid(format!(
-                "pipeline scope query has malformed row {row:?}"
-            )));
+    fold_select_rows(
+        &engine,
+        dataset,
+        &prepared,
+        &[],
+        &["scope", "stage"],
+        BTreeSet::new(),
+        |selected, columns, cells| -> Result<()> {
+            let &[scope, stage] = columns.required() else {
+                return Err(invalid("pipeline scope query lost a required column"));
+            };
+            if columns.names().len() != 2 {
+                return Err(invalid(format!(
+                    "pipeline scope query needs exactly scope/stage columns; got {:?}",
+                    columns.names()
+                )));
+            }
+            let Some(TermValue::Literal {
+                lexical_form,
+                datatype,
+                language: None,
+                direction: None,
+            }) = &cells[scope]
+            else {
+                return Err(invalid(format!(
+                    "pipeline scope query needs a bound untagged scope string; got {:?}",
+                    cells[scope]
+                )));
+            };
+            if datatype.as_str() != "http://www.w3.org/2001/XMLSchema#string"
+                || !SCOPES
+                    .iter()
+                    .any(|(label, _)| *label == lexical_form.as_str())
+            {
+                return Err(invalid(format!(
+                    "pipeline scope query has unknown or ill-typed scope {:?}",
+                    cells[scope]
+                )));
+            }
+            let Some(TermValue::Iri(iri)) = &cells[stage] else {
+                return Err(invalid(format!(
+                    "pipeline scope query needs a bound stage IRI; got {:?}",
+                    cells[stage]
+                )));
+            };
+            let id = iri
+                .strip_prefix(crate::dev_common::NAMESPACE)
+                .filter(|id| !id.is_empty())
+                .ok_or_else(|| {
+                    invalid(format!(
+                        "pipeline scope query stage {iri} is outside the build namespace"
+                    ))
+                })?;
+            if !selected.insert((lexical_form.clone(), id.to_owned())) {
+                return Err(invalid(format!(
+                    "pipeline scope query repeats ({lexical_form}, {iri}) despite DISTINCT"
+                )));
+            }
+            Ok(())
+        },
+    )
+    .map_err(|error| match error {
+        SelectFoldError::Step(diag) => diag,
+        SelectFoldError::MissingColumn(name) => {
+            invalid(format!("pipeline scope query is missing ?{name}"))
         }
-        let Some(TermValue::Literal {
-            lexical_form,
-            datatype,
-            language: None,
-            direction: None,
-        }) = &row[scope]
-        else {
-            return Err(invalid(format!(
-                "pipeline scope query needs a bound untagged scope string; got {:?}",
-                row[scope]
-            )));
-        };
-        if datatype.as_str() != "http://www.w3.org/2001/XMLSchema#string"
-            || !SCOPES
-                .iter()
-                .any(|(label, _)| *label == lexical_form.as_str())
-        {
-            return Err(invalid(format!(
-                "pipeline scope query has unknown or ill-typed scope {:?}",
-                row[scope]
-            )));
+        SelectFoldError::Open(error) => {
+            crate::error::rdf("execute pipeline scope query").with_source(error)
         }
-        let Some(TermValue::Iri(iri)) = &row[stage] else {
-            return Err(invalid(format!(
-                "pipeline scope query needs a bound stage IRI; got {:?}",
-                row[stage]
-            )));
-        };
-        let id = iri
-            .strip_prefix(crate::dev_common::NAMESPACE)
-            .filter(|id| !id.is_empty())
-            .ok_or_else(|| {
-                invalid(format!(
-                    "pipeline scope query stage {iri} is outside the build namespace"
-                ))
-            })?;
-        if !selected.insert((lexical_form.clone(), id.to_owned())) {
-            return Err(invalid(format!(
-                "pipeline scope query repeats ({lexical_form}, {iri}) despite DISTINCT"
-            )));
-        }
-    }
-    Ok(selected)
+        other => invalid(format!("pipeline scope query failed: {other}")),
+    })
 }
 
 fn check(root: &Path) -> Result<Vec<(String, &'static str, String)>> {
