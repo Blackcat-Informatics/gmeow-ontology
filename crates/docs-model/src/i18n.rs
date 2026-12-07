@@ -133,7 +133,7 @@ fn strip_code_and_notation(text: &str) -> String {
                 let rest = &text[index + 1..];
                 if let Some(end) = rest.find(['<', '>'])
                     && rest.as_bytes()[end] == b'>'
-                    && purrdf_core::BaseIri::parse(&rest[..end]).is_ok()
+                    && purrdf_iri::absolute_verdict(&rest[..end]) == Some(true)
                 {
                     for (_, c) in chars.by_ref() {
                         if c == '>' {

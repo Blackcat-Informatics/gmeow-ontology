@@ -176,7 +176,7 @@ fn stable_fingerprint(finding: &Finding) -> String {
         return iri.clone();
     }
     let (severity, code, location, message) = finding.sort_key();
-    let mut hasher = purrdf_hash::blake3::Hasher::new();
+    let mut hasher = purrdf_hash::blake3::RecordHasher::new();
 
     // The primary finding fields, each followed by a field separator.
     for part in [severity.as_str(), code, location.as_str(), message] {

@@ -235,6 +235,8 @@ purrdf-jsonschema = { version = "=5" }
 purrdf-ed25519 = { version = "=5" }
 # The substrate's one BLAKE3/hex home.
 purrdf-hash = { version = "=5" }
+# Allocation-free IRI verdicts (`absolute_verdict`) for callers that only validate.
+purrdf-iri = { version = "=5" }
 # The substrate TOML 1.1 parser behind the workspace's one owned TOML value tree.
 purrdf-toml = { version = "=5" }
 # Native compression bounds for the selected GTS opaque-transport profiles.

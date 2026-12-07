@@ -1595,6 +1595,7 @@ dependencies = [
  "purrdf",
  "purrdf-core",
  "purrdf-hash",
+ "purrdf-iri",
  "purrdf-lex",
  "regex",
  "serde",
