@@ -198,9 +198,9 @@ impl<'a> Model<'a> {
     }
 
     /// True when `root` enumerates resources with `owl:oneOf` over a complete, nonempty
-    /// list and no source uses it as a data range. A data range enumerates literals, so
-    /// such a root is a nominal class: the class model owns it with every other definition
-    /// it has, and it is not a datatype definition. A root used as a data range is still
+    /// list and is not a data range (see `Model::is_data_range`). A data range enumerates
+    /// literals, so such a root is a nominal class: the class model owns it with every
+    /// other definition it has, and it is not a datatype definition. A data range is still
     /// prepared as one, so its resource enumeration is refused.
     fn class_enumeration(&mut self, root: TermId) -> bool {
         let heads = self.objects(root, ONE_OF);
@@ -218,15 +218,15 @@ impl<'a> Model<'a> {
                     TermValue::Iri(_) | TermValue::Blank { .. }
                 )
             })
-            && !self.used_as_data_range(root)
+            && !self.is_data_range(root)
     }
 
-    /// True when a source uses `root` as a data range: typed `rdfs:Datatype`, the range of
-    /// a data property, the `owl:onDataRange`, `owl:onDatatype` or
-    /// `owl:datatypeComplementOf` object, or the filler of an existential or universal
-    /// restriction on a data property. A data range nested in a list is checked where its
-    /// enclosing data range is prepared.
-    fn used_as_data_range(&self, root: TermId) -> bool {
+    /// True when `root` is a data range: an intrinsic datatype, or a resource a source
+    /// uses as one (typed `rdfs:Datatype`, the range of a data property, the
+    /// `owl:onDataRange`, `owl:onDatatype` or `owl:datatypeComplementOf` object, or the
+    /// filler of an existential or universal restriction on a data property). A data range
+    /// nested in a list is checked where its enclosing data range is prepared.
+    fn is_data_range(&self, root: TermId) -> bool {
         let subjects = |predicate: &str| {
             let mut result = BTreeSet::new();
             let mut rows = self.rel.select_semantic(predicate, Bound::Object(root));
@@ -236,9 +236,11 @@ impl<'a> Model<'a> {
             result
         };
         let data_property = |property: &TermId| self.properties.contains(property);
-        self.objects(root, TYPE)
-            .iter()
-            .any(|class| matches!(self.term(*class), TermValue::Iri(iri) if iri == DATATYPE))
+        matches!(self.term(root), TermValue::Iri(iri) if NativeValues::is_named_datatype(iri))
+            || self
+                .objects(root, TYPE)
+                .iter()
+                .any(|class| matches!(self.term(*class), TermValue::Iri(iri) if iri == DATATYPE))
             || subjects(RANGE).iter().any(data_property)
             || [QUALIFIER, ON_DATATYPE, DATATYPE_COMPLEMENT]
                 .into_iter()

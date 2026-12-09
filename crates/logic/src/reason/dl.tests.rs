@@ -1228,6 +1228,33 @@ fn an_enumeration_of_individuals_used_as_a_data_range_is_refused() {
     }
 }
 
+/// An intrinsic datatype is a data range wherever it appears, so a resource enumeration
+/// that redefines one is refused by the datatype family even when nothing else uses it,
+/// and the class model never owns it as a nominal class.
+#[test]
+fn an_enumeration_redefining_an_intrinsic_datatype_is_refused() {
+    let store = dataset(vec![
+        quad(XSD_INTEGER, ONE_OF, "http://gmeow.example/l0"),
+        quad("http://gmeow.example/l0", FIRST, A),
+        quad("http://gmeow.example/l0", REST, NIL),
+    ]);
+    let verdict = dl_consistency(
+        crate::reason::prepare_reasoning_input(store.as_ref()).unwrap(),
+        &crate::reason::SelectedDomains::new([]).unwrap(),
+    )
+    .expect("a redefined intrinsic datatype is a datatype gap");
+    assert!(
+        verdict
+            .gaps
+            .iter()
+            .any(|gap| gap.code == "reason.dl-gap.native-datatype"
+                && gap.message.contains(
+                    "an intrinsic datatype cannot be silently redefined by a constructor"
+                )),
+        "{verdict:?}"
+    );
+}
+
 /// A nominal class with a second, class-valued definition is a class, not a data range:
 /// `E ≡ {a}` and `E ≡ D1 ⊓ D2` with `x ∈ E` is decided consistent, with no datatype
 /// obstruction on `E`.
