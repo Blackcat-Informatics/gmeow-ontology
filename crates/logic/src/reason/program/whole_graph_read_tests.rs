@@ -121,6 +121,31 @@ fn class_expression_equivalence_does_not_withhold_the_whole_graph_read() {
     assert_clash_is_decided(construct);
 }
 
+/// An equivalence between a named class and a class expression entails membership of the
+/// expression for every member of the named class. The read is not withheld, and the
+/// named-to-expression direction is decided: the expression side's general axiom and the
+/// subclass path derive the witness's membership.
+#[test]
+fn class_expression_equivalence_entails_expression_membership_of_a_named_member() {
+    let mut quads = clash();
+    quads.extend(list_of(EXPRESSION, &format!("{OWL}unionOf"), OPERAND));
+    quads.push(fact(NAMED, &format!("{OWL}equivalentClass"), EXPRESSION));
+    quads.push(fact(WITNESS, TYPE, NAMED));
+    let result = run(&program(Vec::new()), &source(quads));
+    assert_eq!(
+        result.native_status,
+        NativeClosureStatus::Completed,
+        "the closure is blocked: {:?}",
+        obstructions(&result)
+    );
+    assert!(
+        result.inferred.iter().any(|row| row.subject == WITNESS
+            && row.predicate == TYPE
+            && crate::provenance::term_display(&row.object) == format!("<{EXPRESSION}>")),
+        "a member of the named class is not entailed to be a member of the equivalent expression"
+    );
+}
+
 /// A restriction predicate on a class connected to a selected class expression leaves the
 /// world's cardinality definitions decidable: the class model decides the restriction, and
 /// the clash is independent of it.
@@ -193,14 +218,11 @@ fn an_uninterpreted_literal_datatype_withholds_the_whole_graph_read() {
 /// A maximum bound on a datatype property leaves an unrelated cardinality definition
 /// decidable.
 ///
-/// Obstruction kind: datatype upper-bound consistency. It depends on the cardinality
-/// obligation: the datatype owner retains an obstruction until the complete native
-/// cardinality obligation decides the bound, so this kind clears only with the cardinality
-/// support. This is a known defect: the world's completed statement read is withheld. The
-/// change that gives the cardinality obligation that support removes the `should_panic`
-/// attribute, which turns the test green.
+/// Obstruction kind: datatype upper-bound consistency. The datatype owner retains an
+/// obstruction until the complete native cardinality obligation decides the bound; the
+/// cardinality obligation decides it, so the world's completed statement read is not
+/// withheld.
 #[test]
-#[should_panic(expected = "a cardinality definition waits on a withheld read")]
 fn a_datatype_upper_bound_does_not_withhold_the_whole_graph_read() {
     assert_clash_is_decided(vec![
         fact("urn:wg:dp", TYPE, &format!("{OWL}DatatypeProperty")),
