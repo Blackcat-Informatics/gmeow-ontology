@@ -361,3 +361,179 @@ fn a_domain_reached_through_an_asserted_sub_property_withholds() {
     ]);
     assert!(withholds(edb.as_ref()));
 }
+
+/// `owner owl:oneOf (members…)` as a list whose nodes are named `{head}/{index}`.
+fn one_of(owner: &str, head: &str, members: &[&str]) -> Vec<RdfQuad> {
+    let nodes: Vec<String> = (0..members.len())
+        .map(|index| format!("{head}/{index}"))
+        .collect();
+    let mut quads = vec![quad(owner, OWL_ONE_OF, &nodes[0])];
+    for (index, member) in members.iter().enumerate() {
+        quads.push(quad(&nodes[index], RDF_FIRST, member));
+        let rest = nodes.get(index + 1).map_or(RDF_NIL, String::as_str);
+        quads.push(quad(&nodes[index], RDF_REST, rest));
+    }
+    quads
+}
+
+/// Set-equality, superset half: every enumerated individual is a member of its nominal
+/// class, so the class's subsumer reaches it. With `C ≡ {a}`, `C ⊑ D` and `a ∈ ¬D` the world
+/// is inconsistent even though nothing is typed `C`.
+#[test]
+fn an_enumerated_member_inherits_its_nominal_class_subsumer() {
+    let mut quads = one_of("http://ex/C", "http://ex/l", &["http://ex/a"]);
+    quads.extend([
+        quad("http://ex/C", RDFS_SUBCLASSOF, "http://ex/D"),
+        quad("http://ex/notD", OWL_COMPLEMENT_OF, "http://ex/D"),
+        quad("http://ex/a", RDF_TYPE, "http://ex/notD"),
+    ]);
+    assert!(is_inconsistent(dataset(quads).as_ref()));
+}
+
+/// A nominal class in a negative position is decided: `¬C` holds of exactly the elements
+/// outside the enumeration. With `C ≡ {a}` and `a ∈ ¬C` the world is inconsistent, and with
+/// `C ≡ {a}` and `x ∈ ¬C` it is consistent (x is some element other than a).
+#[test]
+fn the_complement_of_a_nominal_class_is_decided() {
+    let complement = |subject: &str| {
+        let mut quads = one_of("http://ex/C", "http://ex/l", &["http://ex/a"]);
+        quads.extend([
+            quad("http://ex/notC", OWL_COMPLEMENT_OF, "http://ex/C"),
+            quad(subject, RDF_TYPE, "http://ex/notC"),
+        ]);
+        dataset(quads)
+    };
+    assert!(is_inconsistent(complement("http://ex/a").as_ref()));
+    assert!(is_consistent(complement("http://ex/x").as_ref()));
+}
+
+/// A class disjoint with a nominal class excludes the enumerated individuals, from either
+/// side of the axiom. With `C ≡ {a, b}`, `D disjointWith C` and `b ∈ D` the world is
+/// inconsistent; with `x ∈ D` and `x ∈ C` it is inconsistent too, and with `x ∈ D` alone it
+/// is consistent.
+#[test]
+fn disjointness_with_a_nominal_class_is_decided() {
+    let world = |extra: Vec<RdfQuad>| {
+        let mut quads = one_of(
+            "http://ex/C",
+            "http://ex/l",
+            &["http://ex/a", "http://ex/b"],
+        );
+        quads.push(quad("http://ex/D", OWL_DISJOINT_WITH, "http://ex/C"));
+        quads.extend(extra);
+        dataset(quads)
+    };
+    assert!(is_inconsistent(
+        world(vec![quad("http://ex/b", RDF_TYPE, "http://ex/D")]).as_ref()
+    ));
+    assert!(is_inconsistent(
+        world(vec![
+            quad("http://ex/x", RDF_TYPE, "http://ex/D"),
+            quad("http://ex/x", RDF_TYPE, "http://ex/C"),
+        ])
+        .as_ref()
+    ));
+    assert!(is_consistent(
+        world(vec![quad("http://ex/x", RDF_TYPE, "http://ex/D")]).as_ref()
+    ));
+}
+
+/// Every definition of one owner holds. With `C ≡ {a}` and `C ≡ ¬D`, a member `x` of C is
+/// a, so `x differentFrom a` is inconsistent; resolving C to only one of its definitions
+/// would report a model.
+#[test]
+fn a_nominal_owner_with_a_second_definition_keeps_both() {
+    let mut quads = one_of("http://ex/C", "http://ex/l", &["http://ex/a"]);
+    quads.extend([
+        quad("http://ex/C", OWL_COMPLEMENT_OF, "http://ex/D"),
+        quad("http://ex/x", RDF_TYPE, "http://ex/C"),
+        quad("http://ex/x", OWL_DIFFERENT_FROM, "http://ex/a"),
+    ]);
+    assert!(is_inconsistent(dataset(quads).as_ref()));
+}
+
+/// A universal obligation binds every enumerated individual, typed or not. With
+/// `owl:Thing ≡ ¬D`, `C ≡ {a}` and `C ⊑ D`, the individual a must be in D and outside it.
+#[test]
+fn a_universal_obligation_binds_every_enumerated_member() {
+    let mut quads = one_of("http://ex/C", "http://ex/l", &["http://ex/a"]);
+    quads.extend([
+        quad("http://ex/notD", OWL_COMPLEMENT_OF, "http://ex/D"),
+        quad(OWL_THING, OWL_EQUIVALENT_CLASS, "http://ex/notD"),
+        quad("http://ex/C", RDFS_SUBCLASSOF, "http://ex/D"),
+    ]);
+    assert!(is_inconsistent(dataset(quads).as_ref()));
+}
+
+/// Boundary: a nominal value set under a universal restriction over an asserted property
+/// still withholds. With `x p y`, `x ∈ ∀p.{a}` and `y differentFrom a` the world is
+/// inconsistent, but the class model does not follow property edges, so it must withhold
+/// rather than report `Consistent`.
+#[test]
+fn a_nominal_filler_of_a_restriction_over_an_asserted_property_withholds() {
+    let mut quads = one_of("http://ex/E", "http://ex/l", &["http://ex/a"]);
+    quads.extend([
+        quad("http://ex/r", RDF_TYPE, OWL_RESTRICTION),
+        quad(
+            "http://ex/r",
+            "http://www.w3.org/2002/07/owl#onProperty",
+            "http://ex/p",
+        ),
+        quad(
+            "http://ex/r",
+            "http://www.w3.org/2002/07/owl#allValuesFrom",
+            "http://ex/E",
+        ),
+        quad("http://ex/x", RDF_TYPE, "http://ex/r"),
+        quad("http://ex/x", "http://ex/p", "http://ex/y"),
+        quad("http://ex/y", OWL_DIFFERENT_FROM, "http://ex/a"),
+    ]);
+    assert!(withholds(dataset(quads).as_ref()));
+}
+
+/// An axiom whose subject is a class expression holds of every inhabitant. With
+/// `U ≡ A ⊔ B`, `U ⊑ D` and `x ∈ A ⊓ ¬D` the world is inconsistent; so is
+/// `(A ⊔ B) disjointWith (C ⊔ E)` with `x ∈ A ⊓ C`. Keying either axiom on a label that no
+/// individual carries would report a model.
+#[test]
+fn an_axiom_with_an_expression_subject_binds_its_inhabitants() {
+    let union = |owner: &str, head: &str, tail: &str, a: &str, b: &str| {
+        let mut quads = vec![quad(owner, OWL_UNION_OF, head)];
+        quads.extend(list2(head, a, b, tail));
+        quads
+    };
+    let mut subsumption = union(
+        "http://ex/U",
+        "http://ex/u0",
+        "http://ex/u1",
+        "http://ex/A",
+        "http://ex/B",
+    );
+    subsumption.extend([
+        quad("http://ex/U", RDFS_SUBCLASSOF, "http://ex/D"),
+        quad("http://ex/notD", OWL_COMPLEMENT_OF, "http://ex/D"),
+        quad("http://ex/x", RDF_TYPE, "http://ex/A"),
+        quad("http://ex/x", RDF_TYPE, "http://ex/notD"),
+    ]);
+    assert!(is_inconsistent(dataset(subsumption).as_ref()));
+    let mut disjoint = union(
+        "http://ex/U",
+        "http://ex/u0",
+        "http://ex/u1",
+        "http://ex/A",
+        "http://ex/B",
+    );
+    disjoint.extend(union(
+        "http://ex/V",
+        "http://ex/v0",
+        "http://ex/v1",
+        "http://ex/C",
+        "http://ex/E",
+    ));
+    disjoint.extend([
+        quad("http://ex/U", OWL_DISJOINT_WITH, "http://ex/V"),
+        quad("http://ex/x", RDF_TYPE, "http://ex/A"),
+        quad("http://ex/x", RDF_TYPE, "http://ex/C"),
+    ]);
+    assert!(is_inconsistent(dataset(disjoint).as_ref()));
+}

@@ -878,28 +878,41 @@ fn exact_cardinality_over_finite_datatype_range_is_decided_by_family5() {
     );
 }
 
+/// Two enumerations on one individual are decided by set-equality: x ∈ {a} ⊓ {b} identifies
+/// a with b, which is consistent without unique names, and inconsistent once a and b are
+/// asserted distinct.
 #[test]
-fn individual_typed_to_two_enumerations_is_withheld() {
-    // x : {a,b} AND x : {c,d} — nominal counting across two enumerations ⇒ gap.
-    // (The single-enumeration `differentFrom`-all-members clash stays decided.)
+fn individual_typed_to_two_enumerations_identifies_their_members() {
     let e1 = "http://gmeow.example/E1";
     let e2 = "http://gmeow.example/E2";
-    let store = dataset(vec![
-        quad(e1, ONE_OF, "http://gmeow.example/l0"),
-        quad("http://gmeow.example/l0", FIRST, A),
-        quad("http://gmeow.example/l0", REST, NIL),
-        quad(e2, ONE_OF, "http://gmeow.example/l1"),
-        quad("http://gmeow.example/l1", FIRST, B),
-        quad("http://gmeow.example/l1", REST, NIL),
-        quad(X, TYPE, e1),
-        quad(X, TYPE, e2),
-    ]);
-    let verdict = dl_consistency(
-        crate::reason::prepare_reasoning_input(store.as_ref()).unwrap(),
-        &crate::reason::SelectedDomains::new([]).unwrap(),
-    )
-    .expect("dl consistency should succeed");
-    assert_withheld(&verdict, "oneOf");
+    let verdict = |distinct: bool| {
+        let mut quads = vec![
+            quad(e1, ONE_OF, "http://gmeow.example/l0"),
+            quad("http://gmeow.example/l0", FIRST, A),
+            quad("http://gmeow.example/l0", REST, NIL),
+            quad(e2, ONE_OF, "http://gmeow.example/l1"),
+            quad("http://gmeow.example/l1", FIRST, B),
+            quad("http://gmeow.example/l1", REST, NIL),
+            quad(X, TYPE, e1),
+            quad(X, TYPE, e2),
+        ];
+        if distinct {
+            quads.push(quad(A, DIFFERENT_FROM, B));
+        }
+        dl_consistency(
+            crate::reason::prepare_reasoning_input(dataset(quads).as_ref()).unwrap(),
+            &crate::reason::SelectedDomains::new([]).unwrap(),
+        )
+        .expect("dl consistency should succeed")
+    };
+    for (distinct, consistent) in [(false, true), (true, false)] {
+        let verdict = verdict(distinct);
+        assert_eq!(
+            verdict.consistent, consistent,
+            "a differentFrom b: {distinct}"
+        );
+        assert!(verdict.gaps.is_empty(), "decided: {:?}", verdict.gaps);
+    }
 }
 
 #[test]
@@ -1136,9 +1149,9 @@ fn inverse_functional_collapse_with_differentfrom_is_decided_inconsistent() {
 
 #[test]
 fn single_enumeration_differentfrom_clash_stays_decided_under_withholds() {
-    // Regression: the sound single-enumeration nominal clash (x : {a,b},
-    // x differentFrom a, x differentFrom b ⇒ Nothing) must NOT be withheld by the
-    // multi-enumeration trigger — it has ONE enumeration.
+    // The single-enumeration nominal clash (x : {a,b}, x differentFrom a,
+    // x differentFrom b ⇒ Nothing) is decided: the class model admits the
+    // enumeration with its set-equality and retains no obstruction for it.
     let e1 = "http://gmeow.example/E1";
     let store = dataset(vec![
         quad(e1, ONE_OF, "http://gmeow.example/l0"),
@@ -1163,6 +1176,34 @@ fn single_enumeration_differentfrom_clash_stays_decided_under_withholds() {
         verdict.gaps.is_empty(),
         "single-enumeration clash must NOT be withheld: {:?}",
         verdict.gaps
+    );
+}
+
+/// Boundary: an enumeration of individuals used as a data range is refused. A data range
+/// enumerates literals, so the class model owns `E ≡ {a}` as a nominal class, but a datatype
+/// property whose range is `E` still asks the datatype family to read `E` as a data range,
+/// which it cannot, so the run fails rather than accept or reject the literal.
+#[test]
+fn an_enumeration_of_individuals_used_as_a_data_range_is_refused() {
+    let e = "http://gmeow.example/E";
+    let store = dataset(vec![
+        quad(e, ONE_OF, "http://gmeow.example/l0"),
+        quad("http://gmeow.example/l0", FIRST, A),
+        quad("http://gmeow.example/l0", REST, NIL),
+        quad(P, TYPE, DATATYPE_PROPERTY),
+        quad(P, RDFS_RANGE, e),
+        literal_quad(X, P, "1", "http://www.w3.org/2001/XMLSchema#integer"),
+    ]);
+    let refusal = dl_consistency(
+        crate::reason::prepare_reasoning_input(store.as_ref()).unwrap(),
+        &crate::reason::SelectedDomains::new([]).unwrap(),
+    )
+    .expect_err("a data range of individuals has no literal interpretation");
+    assert!(
+        refusal
+            .to_string()
+            .contains("a datatype enumeration member must be a literal"),
+        "{refusal}"
     );
 }
 

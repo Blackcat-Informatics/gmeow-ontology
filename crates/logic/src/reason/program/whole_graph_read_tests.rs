@@ -238,14 +238,9 @@ fn a_property_a_rule_writes_keeps_its_restriction_premises_obstructed() {
 }
 
 /// A nominal class (an enumeration of individuals) leaves the world's cardinality
-/// definitions decidable.
-///
-/// Obstruction kind: nominal class. The class model requires complete set-equality
-/// admission for an enumeration and retains an obstruction for it, so the world's completed
-/// statement read is withheld; `should_panic` pins that defect, and the test passes as a
-/// plain test once the class model decides enumerations.
+/// definitions decidable: the class model admits the enumeration with its set-equality, so
+/// it retains no obstruction for it and the completed statement read is not withheld.
 #[test]
-#[should_panic(expected = "a cardinality definition waits on a withheld read")]
 fn a_nominal_class_does_not_withhold_the_whole_graph_read() {
     assert_clash_is_decided(list_of(NAMED, &format!("{OWL}oneOf"), WITNESS));
 }

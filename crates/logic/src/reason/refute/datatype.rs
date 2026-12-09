@@ -194,6 +194,34 @@ impl<'a> Model<'a> {
         }
     }
 
+    /// True when `root` is defined only by `owl:oneOf` over a complete, nonempty list of
+    /// resources. A data range enumerates literals, so such a definition is a nominal class:
+    /// the class model owns it, and it is not a datatype definition. A use of `root` as a
+    /// data range still prepares it, and that preparation fails.
+    fn class_enumeration(&mut self, root: TermId) -> bool {
+        let mut definitions = DEFINITION_FIELDS
+            .iter()
+            .filter(|field| !self.objects(root, field).is_empty());
+        if definitions.next() != Some(&ONE_OF) || definitions.next().is_some() {
+            return false;
+        }
+        let heads = self.objects(root, ONE_OF);
+        let (Some(head), 1) = (heads.first(), heads.len()) else {
+            return false;
+        };
+        let head = self.rel.interner().resolve(*head).clone();
+        let Ok(Some(list)) = self.lists.read(self.rel, &head) else {
+            return false;
+        };
+        !list.members.is_empty()
+            && list.members.iter().all(|member| {
+                matches!(
+                    self.rel.interner().resolve(*member),
+                    TermValue::Iri(_) | TermValue::Blank { .. }
+                )
+            })
+    }
+
     fn prepare(&mut self, root: TermId) -> gmeow_errors::Result<Arc<DatatypePlan>> {
         let term = self.rel.interner().resolve(root);
         let plan = self
@@ -772,6 +800,7 @@ pub(crate) fn analyze(
         if ready
             && admitted
             && ledger.charge(1)
+            && !model.class_enumeration(root)
             && let Err(error) = model.prepare(root)
         {
             let fields = DEFINITION_FIELDS
