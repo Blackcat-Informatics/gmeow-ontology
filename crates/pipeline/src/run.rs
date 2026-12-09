@@ -1281,24 +1281,26 @@ fn is_rdf_artifact(path: &str) -> bool {
 /// of quads after RDFC-1.0 blank-node canonicalization. Returns false on any
 /// parse error (treated as drift).
 fn graphs_isomorphic(committed: &[u8], produced: &[u8]) -> bool {
-    canonical_quad_set(committed)
-        .zip(canonical_quad_set(produced))
+    canonical_digest(committed)
+        .zip(canonical_digest(produced))
         .map(|(c, p)| c == p)
         .unwrap_or(false)
 }
 
-/// Parse RDF (lenient, Turtle for `.ttl`, N-Quads otherwise) and return the
-/// canonicalized quad set as sorted strings. `None` on a parse error or a
-/// canonicalization refusal, which the caller reports as drift.
-fn canonical_quad_set(bytes: &[u8]) -> Option<std::collections::BTreeSet<String>> {
+/// Parse RDF (lenient, Turtle for `.ttl`, N-Quads otherwise) and return the digest of
+/// its canonical line sequence. `None` on a parse error or a canonicalization
+/// refusal, which the caller reports as drift.
+///
+/// Only equality is asked, and the canonical document is sorted and deduplicated,
+/// so equal digests are equal quad sets; no document is built.
+fn canonical_digest(bytes: &[u8]) -> Option<impl Eq> {
     // Try Turtle first, then N-Quads — the leaves emit one of these.
     // Native text ingress + native full RDFC-1.0: no oxigraph::io
     // parse, no oxrdf `Dataset::canonicalize`. The parsed IR is FLATTENED back to its
     // un-folded plain-quad stream (`flat_rdf_quads_from_dataset`) before re-freezing
     // and canonicalizing, so the RDF 1.2 statement overlay canonicalizes as the same
     // flat `rdf:reifies` / annotation triple set the prior oxigraph-flat path produced
-    // — NOT the native folded overlay sentinels. The canonical N-Quads lines are then
-    // collected into the order-independent set (each already `.`-terminated).
+    // — NOT the native folded overlay sentinels.
     for media_type in ["text/turtle", "application/n-quads"] {
         let Ok(ir) = purrdf::parse_dataset(bytes, media_type, None) else {
             continue;
@@ -1308,16 +1310,11 @@ fn canonical_quad_set(bytes: &[u8]) -> Option<std::collections::BTreeSet<String>
         let quads = purrdf::flat_rdf_quads_from_dataset(&ir);
         if !quads.is_empty() {
             let flat = purrdf::flat_dataset_from_quads(&quads).ok()?;
-            let set: std::collections::BTreeSet<String> = purrdf::try_canonicalize(
-                &flat,
-                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+            return purrdf::try_canonical_digest_view(
+                &*flat,
+                &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
             )
-            .ok()?
-            .nquads()
-            .lines()
-            .map(str::to_owned)
-            .collect();
-            return Some(set);
+            .ok();
         }
     }
     None

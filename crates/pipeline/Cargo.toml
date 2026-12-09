@@ -71,6 +71,8 @@ gmeow-logic = { path = "../logic" }
 # The pure compiler surface (parse_logic_str + the RDF/text projections) the
 # transcode stage drives, split out of gmeow-logic.
 gmeow-logic-compile = { path = "../logic-compile" }
+# Row-at-a-time SELECT consumption through the native cursor.
+gmeow-select-rows = { path = "../select-rows" }
 # The transcode hub, extracted to a leaf so the MCP `convert` tool can reach it
 # without a pipeline dependency. Re-exported from lib.rs as `transcode` so every
 # existing `gmeow_pipeline::transcode::*` caller is unchanged. stages::yaml_ld's

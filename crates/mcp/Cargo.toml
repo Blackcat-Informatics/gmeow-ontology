@@ -62,6 +62,7 @@ reasoning = ["dep:gmeow-logic", "dep:gmeow-slice-quality"]
 # surface evaluates SPARQL over one, and the grounded-memory triad + the append-only
 # conjecture/candidate libraries are GTS segment files written with purrdf's writer.
 purrdf.workspace = true
+purrdf-core.workspace = true
 # The store COMPACTION lane's mandatory packaging signature: purrdf's
 # `compact_streamable` takes the ordering-commitment signer as a plain tuple (never an
 # `Option`), so an unsigned repack is unrepresentable — the lane has to name the key type.
@@ -118,6 +119,8 @@ gmeow-logic = { path = "../logic", optional = true }
 # The canonical prefix registry (`ingest::prefixes::registry_pairs`) the tool
 # surface renders canonical Turtle with, and `ir::LOGIC_NAMESPACE`.
 gmeow-logic-compile = { path = "../logic-compile" }
+# Row-at-a-time SELECT consumption through the native cursor.
+gmeow-select-rows = { path = "../select-rows" }
 # The shipped validator: `validate_local` runs `data_validate` over the bundle's
 # folded Tier-1 shapes, `advise` runs the advisory catalog, and `local_oracle`
 # supplies the finding JSON Schema + entailment/fixture views.

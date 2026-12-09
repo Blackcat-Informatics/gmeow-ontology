@@ -476,10 +476,7 @@ impl StageReceipt {
                     digest: bundle
                         .graph_digest(
                             &graph,
-                            &mut purrdf::CanonicalizationControl::new(
-                                purrdf::CANON_CORPUS_POLICY,
-                                None,
-                            ),
+                            &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
                         )?
                         .to_hex(),
                     structural_count: u64::try_from(count).map_err(|_| {
@@ -953,7 +950,7 @@ fn validate_handle_projection(
             purrdf::datasets_isomorphic(
                 graph,
                 &expected,
-                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+                &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
             )
             .map_err(|e| error(e.to_string()))?
         }
@@ -1452,7 +1449,7 @@ impl CachedBundle {
         // value and its query indexes without serializing through RDF text.
         let dataset_pack = PackBuilder::build_bytes(
             bundle.dataset(),
-            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+            &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
         )
         .map_err(|e| {
             gmeow_errors::Diag::of_kind(crate::error::Decode::new(format!(
@@ -1470,26 +1467,38 @@ impl CachedBundle {
 
         // provenance → PUBLIC projection rows only.
         let provenance = bundle.provenance().public_projection();
-        let quads = if provenance.is_empty() {
-            Vec::new()
+        // One pass over the dataset keys only the rows a provenance entry names; the
+        // dataset's quads are never collected into an owned copy.
+        let quad_keys = if provenance.is_empty() {
+            BTreeMap::new()
         } else {
-            bundle.dataset().owned_quads().collect::<Vec<_>>()
+            let wanted: BTreeSet<usize> = provenance.iter().map(|row| row.0).collect();
+            let mut keys = BTreeMap::new();
+            for (index, quad) in bundle.dataset().owned_quads().enumerate() {
+                if wanted.contains(&index) {
+                    keys.insert(index, quad_content_key(&quad));
+                    if keys.len() == wanted.len() {
+                        break;
+                    }
+                }
+            }
+            keys
         };
         let provenance = provenance
             .into_iter()
             .map(|(quad_index, unit, kind, artifact, location)| {
-                let quad = quads.get(quad_index).ok_or_else(|| {
+                let quad_key = quad_keys.get(&quad_index).ok_or_else(|| {
                     gmeow_errors::Diag::of_kind(crate::error::StageFailed {
                         cause: None,
                         stage: product.stage_id.clone(),
                         message: format!(
                             "provenance row references absent quad index {quad_index} of {}",
-                            quads.len()
+                            bundle.dataset().quad_count()
                         ),
                     })
                 })?;
                 Ok(CachedProvRow {
-                    quad_key: quad_content_key(quad),
+                    quad_key: quad_key.clone(),
                     unit,
                     kind,
                     artifact,
@@ -1627,7 +1636,7 @@ impl<Bytes: AsRef<[u8]> + Into<Vec<u8>>> CachedBundle<Bytes> {
             let pinned = bundle
                 .graph_digest(
                     &h.graph,
-                    &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+                    &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
                 )
                 .map_err(|e| {
                     gmeow_errors::Diag::of_kind(crate::error::Decode::new(format!(
@@ -1662,7 +1671,7 @@ impl<Bytes: AsRef<[u8]> + Into<Vec<u8>>> CachedBundle<Bytes> {
                     h.graph.clone(),
                     payload,
                     pinned,
-                    &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+                    &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
                 )
                 .map_err(|e| {
                     gmeow_errors::Diag::of_kind(crate::error::Decode::new(format!(
@@ -1680,7 +1689,7 @@ impl<Bytes: AsRef<[u8]> + Into<Vec<u8>>> CachedBundle<Bytes> {
                 crate::bundle::bundle_from_artifacts(BTreeMap::new(), DatasetProvenance::new());
             let carrier_digest = |bundle: &PipelineBundleAlias| {
                 bundle
-                    .digest(&mut purrdf::CanonicalizationControl::new(
+                    .digest(&mut crate::canon_control::admitted(
                         purrdf::CANON_CORPUS_POLICY,
                         None,
                     ))

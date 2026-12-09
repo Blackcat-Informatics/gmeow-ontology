@@ -193,11 +193,11 @@ fn an_engine_failure_keeps_the_selection_and_the_drops_named_before_it() {
     let units = native_admission.units();
     let named = super::DropRecord::new(super::ENGINE_NATIVE, "SCOPED_CLAIM_NOT_READ", "before");
     let report = super::ProveReport::engine_failure(
-        super::EngineFailure {
+        Box::new(super::EngineFailure {
             diagnostic: super::failure("NATIVE_EXECUTION_FAILED", "the engine stopped"),
             claims_read: Vec::new(),
             native: None,
-        },
+        }),
         &loaded.identities,
         Some(admission),
         native_admission,

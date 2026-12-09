@@ -4,6 +4,37 @@
 use super::*;
 use purrdf::TermValue;
 
+/// A fully collected result: the assertions below read whole columns, so each query's streamed
+/// rows are gathered here.
+#[derive(Debug)]
+struct Solutions {
+    variables: Vec<String>,
+    rows: Vec<Vec<Option<TermValue>>>,
+}
+
+impl Solutions {
+    fn col(&self, var: &str) -> Option<usize> {
+        self.variables.iter().position(|v| v == var)
+    }
+}
+
+fn collect_query(
+    query_dir: &Path,
+    name: &str,
+    source_ttl: &str,
+    bindings: &[(String, TermValue)],
+) -> Result<Solutions, gmeow_errors::Diag> {
+    let mut collected = Solutions {
+        variables: Vec::new(),
+        rows: Vec::new(),
+    };
+    run_temporal_query(query_dir, name, source_ttl, bindings, |columns, row| {
+        collected.variables = columns.names().to_vec();
+        collected.rows.push(row.to_vec());
+    })?;
+    Ok(collected)
+}
+
 /// The committed TQL query directory in the worktree.
 fn tql_dir() -> std::path::PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))
@@ -38,7 +69,7 @@ fn registry_matches_the_python_surface() {
 
 #[test]
 fn timeline_runs_over_a_tiny_events_graph() {
-    let sols = run_temporal_query(&tql_dir(), "timeline", EVENTS_TTL, &[]).expect("timeline runs");
+    let sols = collect_query(&tql_dir(), "timeline", EVENTS_TTL, &[]).expect("timeline runs");
     // Two events, each with an effective start, ordered.
     let event_col = sols.col("event").expect("event column");
     let events: Vec<String> = sols
@@ -55,7 +86,7 @@ fn timeline_runs_over_a_tiny_events_graph() {
 #[test]
 fn before_event_binds_the_focus_parameter() {
     let bindings = vec![("focus".to_string(), TermValue::iri("urn:e2"))];
-    let sols = run_temporal_query(&tql_dir(), "before-event", EVENTS_TTL, &bindings)
+    let sols = collect_query(&tql_dir(), "before-event", EVENTS_TTL, &bindings)
         .expect("before-event runs");
     let event_col = sols.col("event").expect("event column");
     let events: Vec<String> = sols
@@ -72,7 +103,7 @@ fn before_event_binds_the_focus_parameter() {
 
 #[test]
 fn missing_parameter_is_a_hard_fail() {
-    let err = run_temporal_query(&tql_dir(), "before-event", EVENTS_TTL, &[])
+    let err = collect_query(&tql_dir(), "before-event", EVENTS_TTL, &[])
         .expect_err("missing focus must fail");
     assert!(
         err.to_string().contains("needs parameter(s) focus"),
@@ -82,7 +113,7 @@ fn missing_parameter_is_a_hard_fail() {
 
 #[test]
 fn unknown_query_name_is_rejected() {
-    let err = run_temporal_query(&tql_dir(), "no-such-query", EVENTS_TTL, &[])
+    let err = collect_query(&tql_dir(), "no-such-query", EVENTS_TTL, &[])
         .expect_err("unknown name must fail");
     assert!(err.to_string().contains("unknown temporal query"));
 }
@@ -185,8 +216,7 @@ fn iri_column(sols: &Solutions, var: &str) -> Vec<String> {
 #[test]
 fn allen_closure_is_transitive() {
     let src = events_source("events.ttl");
-    let sols =
-        run_temporal_query(&tql_dir(), "allen-closure", &src, &[]).expect("allen-closure runs");
+    let sols = collect_query(&tql_dir(), "allen-closure", &src, &[]).expect("allen-closure runs");
     let (early, late) = (
         sols.col("earlier").expect("earlier column"),
         sols.col("later").expect("later column"),
@@ -210,7 +240,7 @@ fn before_event_reaches_lifeevents_and_orders_by_time() {
     let src = events_source("events.ttl");
     let bindings = vec![("focus".to_string(), TermValue::iri(ex("reception")))];
     let sols =
-        run_temporal_query(&tql_dir(), "before-event", &src, &bindings).expect("before-event runs");
+        collect_query(&tql_dir(), "before-event", &src, &bindings).expect("before-event runs");
     let events = iri_column(&sols, "event");
     // alexBirth is a gmeow:LifeEvent, reached only via rdfs:subClassOf* (merged ontology).
     assert!(
@@ -233,7 +263,7 @@ fn during_event_follows_relation_and_inverse() {
     let src = events_source("events.ttl");
     let bindings = vec![("focus".to_string(), TermValue::iri(ex("conference")))];
     let sols =
-        run_temporal_query(&tql_dir(), "during-event", &src, &bindings).expect("during-event runs");
+        collect_query(&tql_dir(), "during-event", &src, &bindings).expect("during-event runs");
     let events = iri_column(&sols, "event");
     // talk is a directly-asserted during; keynote via the inverse of an asserted contains.
     assert!(events.contains(&ex("talk")), "asserted during edge");
@@ -243,7 +273,7 @@ fn during_event_follows_relation_and_inverse() {
 #[test]
 fn timeline_orders_all_events_by_effective_start() {
     let src = events_source("events.ttl");
-    let sols = run_temporal_query(&tql_dir(), "timeline", &src, &[]).expect("timeline runs");
+    let sols = collect_query(&tql_dir(), "timeline", &src, &[]).expect("timeline runs");
     let ordered = iri_column(&sols, "event");
     let siege = ordered.iter().position(|e| e == &ex("siege"));
     let standup2 = ordered.iter().position(|e| e == &ex("standup2"));
@@ -271,7 +301,7 @@ fn overlapping_window_matches_crisp_point_and_fuzzy() {
             TermValue::typed_literal("2015-06-20T23:59:59Z", XSD_DATE_TIME),
         ),
     ];
-    let sols = run_temporal_query(&tql_dir(), "overlapping-window", &src, &bindings)
+    let sols = collect_query(&tql_dir(), "overlapping-window", &src, &bindings)
         .expect("overlapping-window runs");
     let events = iri_column(&sols, "event");
     // The interval wedding + the point reception, both on that day.
@@ -302,8 +332,7 @@ fn bitemporal_four_clocks_returns_standpoint_indexed_claims() {
             TermValue::typed_literal("2020-01-01T00:00:00Z", XSD_DATE_TIME),
         ),
     ];
-    let sols =
-        run_temporal_query(&tql_dir(), "bitemporal", &src, &bindings).expect("bitemporal runs");
+    let sols = collect_query(&tql_dir(), "bitemporal", &src, &bindings).expect("bitemporal runs");
     let subjects: std::collections::BTreeSet<String> =
         iri_column(&sols, "subject").into_iter().collect();
     let standpoints: std::collections::BTreeSet<String> =

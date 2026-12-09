@@ -87,6 +87,9 @@ members = [
     # native DL engine. Reasoner-free and wasm-clean; gmeow-logic and
     # gmeow-logic-compile depend on it.
     "crates/term-arena",
+    # Row-at-a-time SELECT consumption through the native cursor; depends only on purrdf, so
+    # the wasm-clean surfaces and the reasoner share it.
+    "crates/select-rows",
     # Owned TOML value tree over the PurRDF TOML parser, for manifests and policy files.
     "crates/toml-value",
     # The executable math: ingestion front-ends: R scripts, ONNX graphs, and TSTP proof
@@ -232,6 +235,8 @@ purrdf-jsonschema = { version = "=5" }
 purrdf-ed25519 = { version = "=5" }
 # The substrate's one BLAKE3/hex home.
 purrdf-hash = { version = "=5" }
+# Allocation-free IRI verdicts (`absolute_verdict`) for callers that only validate.
+purrdf-iri = { version = "=5" }
 # The substrate TOML 1.1 parser behind the workspace's one owned TOML value tree.
 purrdf-toml = { version = "=5" }
 # Native compression bounds for the selected GTS opaque-transport profiles.

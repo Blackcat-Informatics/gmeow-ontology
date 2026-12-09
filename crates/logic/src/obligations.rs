@@ -37,9 +37,10 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
 
+use gmeow_select_rows::{SelectFoldError, fold_select_rows};
 use purrdf::dataset_view::{DatasetView, GraphMatch};
 use purrdf::sparql::NativeSparqlEngine;
-use purrdf::{RdfDataset, SparqlEngine, SparqlRequest, SparqlResult, TermId, TermRef, TermValue};
+use purrdf::{RdfDataset, TermId, TermRef, TermValue};
 use purrdf_lex::json::record::ToJson;
 use sha2::{Digest, Sha256};
 
@@ -126,41 +127,39 @@ fn select(
     sparql: &str,
 ) -> gmeow_errors::Result<Vec<BTreeMap<String, TermValue>>> {
     let engine = NativeSparqlEngine::new();
-    let result = engine
-        .query(
-            store,
-            SparqlRequest {
-                query: sparql,
-                base_iri: None,
-                substitutions: &[],
-            },
-        )
-        .map_err(|error| {
-            obligation_source_error("governance query evaluation failed".to_owned(), error)
-        })?;
-    let (variables, result_rows) = match result {
-        SparqlResult::Solutions {
-            variables, rows, ..
-        } => (variables, rows),
-        SparqlResult::Boolean(_) | SparqlResult::Graph(_) => {
-            return Err(obligation_err(
-                "governance query must be a SPARQL SELECT".to_owned(),
-            ));
-        }
-    };
-    let mut rows = Vec::new();
-    for sol in &result_rows {
-        let mut row = BTreeMap::new();
-        for (var, cell) in variables.iter().zip(sol.iter()) {
-            // Only bound variables enter the row, mirroring the prior oxigraph
-            // `QuerySolution::iter()` (it yields only bound (var, term) pairs).
-            if let Some(term) = cell {
-                row.insert(var.clone(), term.clone());
+    let prepared = engine.prepare_query(sparql, None).map_err(|error| {
+        obligation_source_error("governance query evaluation failed".to_owned(), error)
+    })?;
+    // Only bound variables enter the row, mirroring the prior oxigraph
+    // `QuerySolution::iter()` (it yields only bound (var, term) pairs).
+    fold_select_rows(
+        &engine,
+        store,
+        &prepared,
+        &[],
+        &[],
+        Vec::new(),
+        |rows, columns, cells| -> Result<(), std::convert::Infallible> {
+            let mut row = BTreeMap::new();
+            for (var, cell) in columns.names().iter().zip(cells) {
+                if let Some(term) = cell {
+                    row.insert(var.clone(), term.clone());
+                }
             }
+            rows.push(row);
+            Ok(())
+        },
+    )
+    .map_err(|error| match error {
+        SelectFoldError::Open(diagnostic) => obligation_source_error(
+            "governance query must be a SPARQL SELECT".to_owned(),
+            diagnostic,
+        ),
+        SelectFoldError::Traverse(error) => {
+            obligation_source_error("governance query evaluation failed".to_owned(), error)
         }
-        rows.push(row);
-    }
-    Ok(rows)
+        other => obligation_err(format!("governance query evaluation failed: {other}")),
+    })
 }
 
 /// The string value of a term: the IRI for an IRI term, the lexical value for a

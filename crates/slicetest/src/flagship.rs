@@ -33,7 +33,7 @@ use std::path::Path;
 use gmeow_errors::{Diag, Result};
 
 use crate::error::SpecCell;
-use crate::native_query::{dataset_from_file, render_term, select, union};
+use crate::native_query::{dataset_from_file, render_term, select_each, union};
 use crate::paths::{example_file, query_file};
 
 /// The shared `gmeow:` namespace the flagship acceptance manifest vocabulary lives under.
@@ -101,29 +101,11 @@ pub fn validate_flagship_manifest(slice_dir: &Path, canonical: &[&str]) -> Resul
     // REQUIRED column: a scenario missing gmeow:demonstratedByProducer will not bind and so
     // never enters `seen`, failing the exact coverage-set pin — the acceptance bar is
     // discharged by a runnable producer, not by an unrun label.
-    let scenarios = select(
-        &dataset,
-        &format!(
-            r"
-            SELECT ?s ?ex ?cq ?prod ?ce ?fc WHERE {{
-                ?s a <{GMEOW_NS}FlagshipScenario> ;
-                   <{GMEOW_NS}demonstratedByExample>    ?ex ;
-                   <{GMEOW_NS}demonstratedByCompetency> ?cq ;
-                   <{GMEOW_NS}demonstratedByProducer>   ?prod ;
-                   <{GMEOW_NS}guardedByCounterExample>  ?ce ;
-                   <{GMEOW_NS}enforcesFailureClass>     ?fc .
-            }}"
-        ),
-    )
-    .map_err(|error| {
-        fail(format!(
-            "query flagship scenarios in {}: {error}",
-            manifest_path.display()
-        ))
-    })?;
-
     let mut seen = BTreeSet::new();
-    for row in &scenarios.rows {
+    // A scenario row that fails its checks is reported as itself, never as a query failure:
+    // the first failure is kept and the remaining rows stream past unchecked.
+    let mut row_failure: Option<gmeow_errors::Diag> = None;
+    let mut check_row = |row: &[Option<purrdf::TermValue>]| -> Result<()> {
         let scenario = as_iri(&rendered(&row[0])?)?;
         let example = as_literal(&rendered(&row[1])?)?;
         let competency_iri = as_iri(&rendered(&row[2])?)?;
@@ -157,6 +139,38 @@ pub fn validate_flagship_manifest(slice_dir: &Path, canonical: &[&str]) -> Resul
         if !seen.insert(scenario.clone()) {
             return Err(fail(format!("duplicate scenario {scenario}")));
         }
+        Ok(())
+    };
+    select_each(
+        &dataset,
+        &format!(
+            r"
+            SELECT ?s ?ex ?cq ?prod ?ce ?fc WHERE {{
+                ?s a <{GMEOW_NS}FlagshipScenario> ;
+                   <{GMEOW_NS}demonstratedByExample>    ?ex ;
+                   <{GMEOW_NS}demonstratedByCompetency> ?cq ;
+                   <{GMEOW_NS}demonstratedByProducer>   ?prod ;
+                   <{GMEOW_NS}guardedByCounterExample>  ?ce ;
+                   <{GMEOW_NS}enforcesFailureClass>     ?fc .
+            }}"
+        ),
+        |_, row| {
+            if row_failure.is_none()
+                && let Err(error) = check_row(row)
+            {
+                row_failure = Some(error);
+            }
+            Ok(())
+        },
+    )
+    .map_err(|error| {
+        fail(format!(
+            "query flagship scenarios in {}: {error}",
+            manifest_path.display()
+        ))
+    })?;
+    if let Some(error) = row_failure {
+        return Err(error);
     }
 
     let expected: BTreeSet<String> = canonical.iter().map(|s| (*s).to_owned()).collect();
@@ -184,20 +198,26 @@ fn validate_competency_is_green(
                 gmeow:cqExpectRow ?row .
         }}"
     );
-    let hits = select(dataset, &q).map_err(|error| {
+    // Every row shares the same cqQueryFile; read the first and stream past the rest.
+    let mut first_query_file: Option<String> = None;
+    select_each(dataset, &q, |_, row| {
+        if first_query_file.is_none() {
+            first_query_file = Some(as_literal(&rendered(&row[0])?)?);
+        }
+        Ok(())
+    })
+    .map_err(|error| {
         fail(format!(
             "{scenario}: resolve demonstrated competency {competency_iri}: {error}"
         ))
     })?;
-    if hits.rows.is_empty() {
+    let Some(query_rel) = first_query_file else {
         return Err(fail(format!(
             "{scenario}: demonstratedByCompetency {competency_iri} does not resolve to a \
              gmeow:CompetencyQuestion carrying gmeow:cqQueryFile + gmeow:cqExpectRow \
              (a dangling or unpinned competency reference)"
         )));
-    }
-    // Every row shares the same cqQueryFile; check the first exists on disk.
-    let query_rel = as_literal(&rendered(&hits.rows[0][0])?)?;
+    };
     let query_abs = query_file(&query_rel);
     if !query_abs.exists() {
         return Err(fail(format!(

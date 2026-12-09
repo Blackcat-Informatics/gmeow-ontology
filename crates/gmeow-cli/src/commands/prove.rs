@@ -383,7 +383,7 @@ impl<'inventory> ProveReport<'inventory> {
     /// what was established before the failure, marked incomplete, so the drops
     /// already named are not lost with the verdict.
     fn engine_failure(
-        failure: EngineFailure,
+        failure: Box<EngineFailure>,
         inputs: &[InputIdentity],
         admission: Option<SourceAdmission>,
         native_admission: NativeSourceAdmission<'inventory>,
@@ -395,7 +395,7 @@ impl<'inventory> ProveReport<'inventory> {
             diagnostic,
             claims_read,
             native,
-        } = failure;
+        } = *failure;
         let completed = native.map(|native| (native, OwlDlLeg::failed(&diagnostic)));
         let mut report = Self::blank(
             DecisionClass::ExecutionFailure,
@@ -826,11 +826,11 @@ fn prove_admitted(reporter: &dyn Reporter, request: &ProveRequest<'_>, files: &F
     )
     .and_then(|native| match owl_dl_leg(&canonical, request.step_cap) {
         Ok(owl) => Ok((native, owl)),
-        Err(diagnostic) => Err(EngineFailure {
+        Err(diagnostic) => Err(Box::new(EngineFailure {
             diagnostic,
             claims_read: native.claims_read.clone(),
             native: Some(native),
-        }),
+        })),
     });
     let (native, (owl_dl, proof)) = match legs {
         Ok(legs) => legs,
@@ -1114,7 +1114,7 @@ fn native_leg(
     admission: &mut NativeSourceAdmission<'_>,
     max_steps: Option<u64>,
     drops: &mut BTreeSet<DropRecord>,
-) -> Result<NativeLeg, EngineFailure> {
+) -> Result<NativeLeg, Box<EngineFailure>> {
     let theory = inventory.theory();
     // Every scoped claim of the compiled theory is read into the selected world or
     // named here before the engine starts; the engine then ignores axiom scopes.
@@ -1196,7 +1196,7 @@ fn native_leg(
         Ok(outcome) => outcome,
         Err(error) => {
             if let Some(budget) = diag_canonicalization_limit(&error) {
-                return Err(EngineFailure {
+                return Err(Box::new(EngineFailure {
                     native: None,
                     diagnostic: canonicalization_limit_failure(
                         &budget,
@@ -1205,7 +1205,7 @@ fn native_leg(
                         &[],
                     ),
                     claims_read,
-                });
+                }));
             }
             let authored = match selected
                 .as_ref()
@@ -1214,11 +1214,11 @@ fn native_leg(
             {
                 Ok(names) => names.unwrap_or_default(),
                 Err(diagnostic) => {
-                    return Err(EngineFailure {
+                    return Err(Box::new(EngineFailure {
                         native: None,
                         diagnostic,
                         claims_read,
-                    });
+                    }));
                 }
             };
             if let Some(refusal) = error.downcast_ref::<gmeow_logic::error::NativeRefusal>() {
@@ -1257,7 +1257,7 @@ fn native_leg(
                 insert_lowering_residue(drops, selected.as_ref());
                 return Ok(NativeLeg::refused(claims_read));
             }
-            return Err(EngineFailure {
+            return Err(Box::new(EngineFailure {
                 native: None,
                 diagnostic: caused_diagnostic(
                     "NATIVE_EXECUTION_FAILED",
@@ -1266,16 +1266,16 @@ fn native_leg(
                     serde_json::Value::Null,
                 ),
                 claims_read,
-            });
+            }));
         }
     };
-    let source_complete = admission
-        .complete_for(&result)
-        .map_err(|diagnostic| EngineFailure {
+    let source_complete = admission.complete_for(&result).map_err(|diagnostic| {
+        Box::new(EngineFailure {
             native: None,
             diagnostic,
             claims_read: claims_read.clone(),
-        })?;
+        })
+    })?;
     let mut refutations: Vec<Refutation> = result
         .inferred()
         .iter()

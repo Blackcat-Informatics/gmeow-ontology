@@ -88,6 +88,25 @@ fn flat_claim_json_preserves_flags_evidence_and_contradictions() {
     assert!(render_claim_audit_text(report).contains("claims audited: 5"));
 }
 
+/// Record synthetic result rows through the same per-row path the streamed audit queries use,
+/// for rows a parsed dataset cannot express (unbound cells, distinct blank scopes).
+pub(super) fn record_rows(
+    report: &mut ClaimAuditReport,
+    path: &Path,
+    name: &str,
+    variables: &[&str],
+    rows: Vec<Vec<Option<TermValue>>>,
+) {
+    let variables: Vec<String> = variables.iter().map(|name| (*name).to_owned()).collect();
+    let (code, _) = audit_query_contract(name);
+    let claim_column = variables.iter().position(|variable| variable == "claim");
+    let rows = rows
+        .iter()
+        .map(|row| report.record_row(path, code, &variables, claim_column, row))
+        .collect();
+    report.query_rows.insert(name.to_owned(), rows);
+}
+
 pub(super) fn synthetic_claim_audit(severity: &str) -> ClaimAuditReport {
     let store = parse_dataset(b"<urn:claim> a <urn:Claim> .", "text/turtle", None).unwrap();
     let text = format!(
@@ -116,19 +135,16 @@ gm:StaleSourceConstraintProceduralConstraintShape a sh:NodeShape ;
         .ledger
         .union(&validate_claim_shapes(&store, &shapes, &classes).unwrap());
     for name in AUDIT_HEADLINE {
-        report
-            .record_query(
-                &PathBuf::from("queries/audit").join(format!("{name}.rq")),
-                (*name).to_owned(),
-                native_query::Solutions {
-                    variables: vec!["claim".to_owned(), "source".to_owned()],
-                    rows: vec![vec![
-                        Some(TermValue::iri("urn:claim")),
-                        Some(TermValue::iri("urn:source")),
-                    ]],
-                },
-            )
-            .unwrap();
+        record_rows(
+            &mut report,
+            &PathBuf::from("queries/audit").join(format!("{name}.rq")),
+            name,
+            &["claim", "source"],
+            vec![vec![
+                Some(TermValue::iri("urn:claim")),
+                Some(TermValue::iri("urn:source")),
+            ]],
+        );
     }
     report
 }
@@ -188,16 +204,13 @@ fn claim_audit_keeps_nonfatal_native_levels_and_rejects_unknown_severity() {
     assert!(warning_only.ok());
     assert_eq!(warning_only.shacl_count(Severity::Warning), 2);
     assert_eq!(warning_only.shacl_count(Severity::Info), 1);
-    warning_only
-        .record_query(
-            Path::new("queries/audit/evidence-coverage.rq"),
-            "evidence-coverage".to_owned(),
-            native_query::Solutions {
-                variables: vec!["claim".to_owned()],
-                rows: vec![vec![Some(TermValue::iri("urn:other"))]],
-            },
-        )
-        .unwrap();
+    record_rows(
+        &mut warning_only,
+        Path::new("queries/audit/evidence-coverage.rq"),
+        "evidence-coverage",
+        &["claim"],
+        vec![vec![Some(TermValue::iri("urn:other"))]],
+    );
     assert_eq!(
         warning_only.flagged(),
         3,
@@ -212,17 +225,21 @@ fn claim_audit_keeps_nonfatal_native_levels_and_rejects_unknown_severity() {
 fn claim_audit_query_identity_retains_native_binding_distinctions() {
     let store = parse_dataset(br#"<urn:claim> <urn:value> <urn:item>, "urn:item", "", "text"@en, "text"@fr, "text"@en--ltr, "text"@en--rtl,
         <<( <urn:first> <urn:predicate> <urn:object> )>>, <<( <urn:second> <urn:predicate> <urn:object> )>> ."#, "text/turtle", None).unwrap();
-    let mut solutions = native_query::select(
+    let mut rows = Vec::new();
+    native_query::select_each(
         &store,
         "SELECT ?claim ?value WHERE { ?claim <urn:value> ?value }",
+        &[],
+        |_, row| {
+            rows.push(row.to_vec());
+            Ok(())
+        },
     )
     .unwrap();
-    assert_eq!(solutions.rows.len(), 9);
-    solutions
-        .rows
-        .push(vec![Some(TermValue::iri("urn:claim")), None]);
+    assert_eq!(rows.len(), 9);
+    rows.push(vec![Some(TermValue::iri("urn:claim")), None]);
     for scope in [1, 2] {
-        solutions.rows.push(vec![
+        rows.push(vec![
             Some(TermValue::iri("urn:claim")),
             Some(TermValue::Blank {
                 label: "shared".to_owned(),
@@ -231,13 +248,13 @@ fn claim_audit_query_identity_retains_native_binding_distinctions() {
         ]);
     }
     let mut report = ClaimAuditReport::default();
-    report
-        .record_query(
-            Path::new("queries/audit/stale-source-claims.rq"),
-            "stale-source-claims".to_owned(),
-            solutions,
-        )
-        .unwrap();
+    record_rows(
+        &mut report,
+        Path::new("queries/audit/stale-source-claims.rq"),
+        "stale-source-claims",
+        &["claim", "value"],
+        rows,
+    );
     assert_eq!(
         report.ledger().len(),
         12,
@@ -275,10 +292,7 @@ fn claim_audit_binding_roles_survive_column_reordering_and_reject_missing_claims
     let mut right = ClaimAuditReport::default();
     for (report, columns) in [(&mut left, "?claim ?value"), (&mut right, "?value ?claim")] {
         let query = format!("SELECT {columns} WHERE {{ ?claim <urn:value> ?value }}");
-        let solutions = native_query::select(&store, &query).unwrap();
-        report
-            .record_query(path, "stale-source-claims".to_owned(), solutions)
-            .unwrap();
+        report.query(&store, path, &query).unwrap();
     }
     assert_eq!(left.query_rows, right.query_rows);
     assert_eq!(
@@ -293,11 +307,13 @@ fn claim_audit_binding_roles_survive_column_reordering_and_reject_missing_claims
             .as_deref(),
         Some("urn:claim")
     );
-    let missing =
-        native_query::select(&store, "SELECT ?value WHERE { ?claim <urn:value> ?value }").unwrap();
     let mut refused = ClaimAuditReport::default();
     let failure = refused
-        .record_query(path, "stale-source-claims".to_owned(), missing)
+        .query(
+            &store,
+            path,
+            "SELECT ?value WHERE { ?claim <urn:value> ?value }",
+        )
         .unwrap_err();
     assert_eq!(
         failure.inner().source_ctx.location.path.as_deref(),

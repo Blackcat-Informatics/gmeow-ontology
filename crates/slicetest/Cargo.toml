@@ -33,6 +33,8 @@ gmeow-validate = { path = "../validate" }
 # gmeow-logic-compile crate, so the harness gets the canonical authority without
 # pulling the full reasoning crate into its build graph.
 gmeow-logic-compile = { path = "../logic-compile" }
+# Row-at-a-time SELECT consumption through the native cursor.
+gmeow-select-rows = { path = "../select-rows" }
 # The native `logic:` reasoner (`reason_program_closure_dataset`) for the
 # gmeow:reasoningLogic competency lane: the four math: algebra laws run as LIVE
 # entailment consumers, deriving their consequents through fixed-arity n-ary predication.

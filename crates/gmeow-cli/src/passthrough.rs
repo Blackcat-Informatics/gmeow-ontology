@@ -54,12 +54,17 @@ fn gts_write_stdout(reporter: &dyn Reporter, bytes: &[u8]) -> i32 {
     let mut stdout = std::io::stdout().lock();
     match stdout.write_all(bytes).and_then(|()| stdout.flush()) {
         Ok(()) => 0,
-        Err(error) => fail(
-            reporter,
-            "gmeow-cli.gts.write",
-            format!("cannot write to standard output: {error}"),
-        ),
+        Err(error) => gts_stdout_failed(reporter, &error),
     }
+}
+
+/// Report a failed write to standard output.
+fn gts_stdout_failed(reporter: &dyn Reporter, error: &dyn std::fmt::Display) -> i32 {
+    fail(
+        reporter,
+        "gmeow-cli.gts.write",
+        format!("cannot write to standard output: {error}"),
+    )
 }
 
 /// `gmeow gts …` — the closed set of in-process GTS container verbs, built on the linked
@@ -450,12 +455,26 @@ fn gts_fold(reporter: &dyn Reporter, file: Option<&Path>) -> i32 {
         Ok(dataset) => dataset,
         Err(error) => return fold_failed(&error),
     };
-    match purrdf::serialize_dataset(
+    // The document streams to standard output; no finished N-Quads buffer is held.
+    let options = purrdf::SerializeOptions {
+        selection: purrdf::SerializeGraph::Dataset,
+        statement_layer: purrdf::StatementLayer::Emit,
+        jsonld_options: None,
+    };
+    let mut stdout = std::io::BufWriter::new(std::io::stdout().lock());
+    let written = purrdf::serialize_dataset_to_writer_with(
         &dataset,
-        "application/n-quads",
-        purrdf::SerializeGraph::Dataset,
-    ) {
-        Ok(nquads) => gts_write_stdout(reporter, &nquads),
+        purrdf::NativeRdfFormat::NQuads,
+        None,
+        &options,
+        &mut stdout,
+    );
+    match written {
+        Ok(_) => match stdout.flush() {
+            Ok(()) => 0,
+            Err(error) => gts_stdout_failed(reporter, &error),
+        },
+        Err(error) if error.code == "native-codec-write" => gts_stdout_failed(reporter, &error),
         Err(error) => fold_failed(&error),
     }
 }

@@ -21,8 +21,8 @@ use gmeow_logic_compile::projections::paths::{leg_path_canonical, lower_leg_path
 use purrdf::RdfDataset;
 use purrdf::rdfc12::CanonHash;
 use purrdf::sparql::{
-    Child, GraphPattern, NativeSparqlEngine, PreparedQuery, Query, QueryOptions, SparqlResult,
-    TermPattern, Variable,
+    Child, GraphPattern, NativeSparqlEngine, PreparedQuery, Query, QueryOptions, TermPattern,
+    Variable,
 };
 use serde::{Deserialize, Serialize};
 
@@ -709,40 +709,40 @@ fn execute_fused(
     dataset: &Arc<RdfDataset>,
     query: &PreparedQuery,
 ) -> gmeow_errors::Result<BTreeSet<CompositionRelationRow>> {
-    let result = engine
-        .query_prepared(dataset, query, &[], &QueryOptions::EMPTY)
-        .map_err(|error| exec_error(format!("execute fused correspondence relation: {error}")))?;
-    let SparqlResult::Solutions {
-        variables, rows, ..
-    } = result
-    else {
-        return Err(exec_error(
-            "fused correspondence relation did not return solutions",
-        ));
-    };
-    let index = |name: &str| {
-        variables
-            .iter()
-            .position(|variable| variable == name)
-            .ok_or_else(|| exec_error(format!("fused correspondence omitted ?{name}")))
-    };
-    let source = index("s")?;
-    let middle = index("m")?;
-    let target = index("o")?;
-    let mut out = BTreeSet::new();
-    for row in rows {
-        let value = |position: usize, name: &str| {
-            row.get(position)
-                .and_then(Option::as_ref)
-                .ok_or_else(|| exec_error(format!("fused correspondence left ?{name} unbound")))
-        };
-        out.insert(CompositionRelationRow {
-            source: endpoint_key(value(source, "s")?)?,
-            middle: endpoint_key(value(middle, "m")?)?,
-            target: endpoint_key(value(target, "o")?)?,
-        });
-    }
-    Ok(out)
+    gmeow_select_rows::fold_select_rows(
+        engine,
+        dataset,
+        query,
+        &[],
+        &["s", "m", "o"],
+        BTreeSet::new(),
+        |out, columns, cells| -> gmeow_errors::Result<()> {
+            let &[source, middle, target] = columns.required() else {
+                return Err(exec_error(
+                    "fused correspondence lost a required column".to_owned(),
+                ));
+            };
+            let value = |position: usize, name: &str| {
+                cells
+                    .get(position)
+                    .and_then(Option::as_ref)
+                    .ok_or_else(|| exec_error(format!("fused correspondence left ?{name} unbound")))
+            };
+            out.insert(CompositionRelationRow {
+                source: endpoint_key(value(source, "s")?)?,
+                middle: endpoint_key(value(middle, "m")?)?,
+                target: endpoint_key(value(target, "o")?)?,
+            });
+            Ok(())
+        },
+    )
+    .map_err(|error| match error {
+        gmeow_select_rows::SelectFoldError::Step(diag) => diag,
+        gmeow_select_rows::SelectFoldError::MissingColumn(name) => {
+            exec_error(format!("fused correspondence omitted ?{name}"))
+        }
+        other => exec_error(format!("execute fused correspondence relation: {other}")),
+    })
 }
 
 fn join_relations(

@@ -143,7 +143,11 @@ fn producer_turtles() -> [(&'static str, String); 10] {
     ]
 }
 
-fn canonical_turtle(bytes: &[u8], label: &str) -> Result<String, gmeow_errors::Diag> {
+/// Parse Turtle and freeze its flat quad stream, the input both canonical forms read.
+fn flat_dataset(
+    bytes: &[u8],
+    label: &str,
+) -> Result<std::sync::Arc<purrdf::RdfDataset>, gmeow_errors::Diag> {
     let parsed = purrdf::parse_dataset(bytes, "text/turtle", None).map_err(|error| {
         gmeow_errors::Diag::of_kind(crate::error::StageFailed {
             cause: None,
@@ -152,24 +156,42 @@ fn canonical_turtle(bytes: &[u8], label: &str) -> Result<String, gmeow_errors::D
         })
     })?;
     let quads = purrdf::flat_rdf_quads_from_dataset(&parsed);
-    let flat = purrdf::flat_dataset_from_quads(&quads).map_err(|error| {
+    purrdf::flat_dataset_from_quads(&quads).map_err(|error| {
         gmeow_errors::Diag::of_kind(crate::error::StageFailed {
             cause: None,
             stage: "stage-math-producers".to_owned(),
             message: format!("cannot freeze {label} graph for producer parity: {error}"),
         })
-    })?;
-    let canonical = purrdf::try_canonicalize(
-        &flat,
-        &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+    })
+}
+
+fn canonicalization_failure(label: &str, error: impl std::fmt::Display) -> gmeow_errors::Diag {
+    gmeow_errors::Diag::of_kind(crate::error::StageFailed {
+        cause: None,
+        stage: "stage-math-producers".to_owned(),
+        message: format!("cannot canonicalize {label} graph for producer parity: {error}"),
+    })
+}
+
+/// The digest of the canonical line sequence; no document is built.
+fn canonical_digest(flat: &purrdf::RdfDataset, label: &str) -> Result<impl Eq, gmeow_errors::Diag> {
+    purrdf::try_canonical_digest_view(
+        flat,
+        &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
     )
-    .map_err(|error| {
-        gmeow_errors::Diag::of_kind(crate::error::StageFailed {
-            cause: None,
-            stage: "stage-math-producers".to_owned(),
-            message: format!("cannot canonicalize {label} graph for producer parity: {error}"),
-        })
-    })?;
+    .map_err(|error| canonicalization_failure(label, error))
+}
+
+/// The canonical document, built only to describe a parity mismatch line by line.
+fn canonical_document(
+    flat: &purrdf::RdfDataset,
+    label: &str,
+) -> Result<String, gmeow_errors::Diag> {
+    let canonical = purrdf::try_canonicalize(
+        flat,
+        &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
+    )
+    .map_err(|error| canonicalization_failure(label, error))?;
     Ok(canonical.nquads().to_owned())
 }
 
@@ -238,9 +260,13 @@ fn enforce_producer_fixture_parity(
                 ),
             })
         })?;
-        let fixture_graph = canonical_turtle(&fixture, relative_path)?;
-        let producer_graph = canonical_turtle(produced[producer_index].1.as_bytes(), label)?;
-        if fixture_graph != producer_graph {
+        let fixture_flat = flat_dataset(&fixture, relative_path)?;
+        let producer_flat = flat_dataset(produced[producer_index].1.as_bytes(), label)?;
+        if canonical_digest(&fixture_flat, relative_path)?
+            != canonical_digest(&producer_flat, label)?
+        {
+            let fixture_graph = canonical_document(&fixture_flat, relative_path)?;
+            let producer_graph = canonical_document(&producer_flat, label)?;
             return Err(gmeow_errors::Diag::of_kind(crate::error::StageFailed {
                 cause: None,
                 stage: "stage-math-producers".to_owned(),

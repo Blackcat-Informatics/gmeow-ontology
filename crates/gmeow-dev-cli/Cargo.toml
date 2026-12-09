@@ -40,6 +40,8 @@ gmeow-mcp = { path = "../mcp" }
 gmeow-logic = { path = "../logic" }
 gmeow-bundle-import = { path = "../bundle-import" }
 gmeow-logic-compile = { path = "../logic-compile" }
+# Row-at-a-time SELECT consumption through the native cursor.
+gmeow-select-rows = { path = "../select-rows" }
 gmeow-validate = { path = "../validate" }
 # Repository-wide declarative slice validation is an explicit, cache-keyed producer
 # action. It is linked into this maintenance binary rather than exposed to nextest,

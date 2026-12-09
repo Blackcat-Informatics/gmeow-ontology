@@ -2254,7 +2254,7 @@ impl ActionIdentity for StageProduct {
                 .raw_bundle()
                 .graph_digest(
                     entity,
-                    &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+                    &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
                 )?
                 .to_hex(),
             self.handle_commitments()

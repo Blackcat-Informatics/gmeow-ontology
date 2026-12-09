@@ -764,16 +764,16 @@ pub fn temporal(
         query,
         &source_ttl,
         &bindings,
+        |_, row| {
+            let rendered: Vec<String> = row
+                .iter()
+                .map(|v| v.as_ref().map(|t| format!("{t:?}")).unwrap_or_default())
+                .collect();
+            println!("{}", rendered.join(" "));
+        },
     ) {
-        Ok(solutions) => {
-            for row in &solutions.rows {
-                let rendered: Vec<String> = row
-                    .iter()
-                    .map(|v| v.as_ref().map(|t| format!("{t:?}")).unwrap_or_default())
-                    .collect();
-                println!("{}", rendered.join(" "));
-            }
-            println!("{query}: {} row(s)", solutions.rows.len());
+        Ok(rows) => {
+            println!("{query}: {rows} row(s)");
             0
         }
         Err(e) => fail(format!("temporal query failed: {e}")),

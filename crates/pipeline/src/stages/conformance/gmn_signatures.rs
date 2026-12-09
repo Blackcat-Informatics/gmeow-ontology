@@ -13,7 +13,7 @@ use std::sync::{Arc, OnceLock};
 use gmeow_action_cache::{
     ActionInput, ActionStore, FileKind, STORE_FORMAT_VERSION, StoreLimits, bytes_digest,
 };
-use gmeow_logic::select_rows::{SelectFoldError, count_select_rows};
+use gmeow_select_rows::{SelectFoldError, count_select_rows};
 use purrdf::sparql::{NativeSparqlEngine, PreparedQuery};
 use purrdf::{DatasetMut, MutableDataset, RdfDataset, parse_dataset};
 

@@ -254,7 +254,7 @@ fn production_manifest(
         .get_mut("target")
         .and_then(gmeow_toml_value::Value::as_table_mut)
     {
-        for (_, target) in targets.iter_mut() {
+        for target in targets.values_mut() {
             if let Some(target) = target.as_table_mut() {
                 target.remove("dev-dependencies");
             }
@@ -309,7 +309,7 @@ fn select_profiles(
 }
 fn retain_controller_cfg(value: &mut gmeow_toml_value::Value) {
     if let Some(table) = value.as_table_mut() {
-        for (_, child) in table.iter_mut() {
+        for child in table.values_mut() {
             if child.is_table() {
                 retain_controller_cfg(child);
             }
@@ -325,7 +325,7 @@ fn retain_controller_cfg(value: &mut gmeow_toml_value::Value) {
 
 fn prune_empty_tables(value: &mut gmeow_toml_value::Value) {
     if let Some(table) = value.as_table_mut() {
-        for (_, value) in table.iter_mut() {
+        for value in table.values_mut() {
             prune_empty_tables(value);
         }
         table.retain(|_, value| !value.as_table().is_some_and(|table| table.is_empty()));

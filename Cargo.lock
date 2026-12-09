@@ -1418,6 +1418,7 @@ dependencies = [
  "gmeow-gts-profile",
  "gmeow-logic-compile",
  "gmeow-ns",
+ "gmeow-select-rows",
  "gmeow-validate",
  "purrdf",
  "purrdf-hash",
@@ -1528,6 +1529,7 @@ dependencies = [
  "gmeow-music",
  "gmeow-ns",
  "gmeow-pipeline",
+ "gmeow-select-rows",
  "gmeow-slice-quality",
  "gmeow-slicetest",
  "gmeow-toml-value",
@@ -1595,6 +1597,7 @@ dependencies = [
  "purrdf",
  "purrdf-core",
  "purrdf-hash",
+ "purrdf-iri",
  "purrdf-lex",
  "regex",
  "serde",
@@ -1716,6 +1719,7 @@ dependencies = [
  "gmeow-logic-compile",
  "gmeow-math",
  "gmeow-ns",
+ "gmeow-select-rows",
  "gmeow-term-arena",
  "gungraun",
  "hashbrown 0.15.5",
@@ -1810,12 +1814,14 @@ dependencies = [
  "gmeow-logic",
  "gmeow-logic-compile",
  "gmeow-ns",
+ "gmeow-select-rows",
  "gmeow-slice-quality",
  "gmeow-test-batch-macros",
  "gmeow-transcode",
  "gmeow-validate",
  "inventory",
  "purrdf",
+ "purrdf-core",
  "purrdf-ed25519",
  "purrdf-hash",
  "purrdf-lex",
@@ -1918,6 +1924,7 @@ dependencies = [
  "gmeow-math",
  "gmeow-music",
  "gmeow-ns",
+ "gmeow-select-rows",
  "gmeow-slice-brief",
  "gmeow-slice-quality",
  "gmeow-transcode",
@@ -1962,6 +1969,14 @@ dependencies = [
  "purrdf",
  "serde_json",
  "wasm-bindgen",
+]
+
+[[package]]
+name = "gmeow-select-rows"
+version = "0.4.0"
+dependencies = [
+ "purrdf",
+ "purrdf-core",
 ]
 
 [[package]]
@@ -2018,6 +2033,7 @@ dependencies = [
  "gmeow-logic",
  "gmeow-logic-compile",
  "gmeow-ns",
+ "gmeow-select-rows",
  "gmeow-validate",
  "purrdf",
  "purrdf-lex",

@@ -318,7 +318,7 @@ impl StageProduct {
                 Some("release-output-handles"),
             ));
         }
-        let mut control = purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None);
+        let mut control = crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None);
         let digest = measure_stage_phase(&stage_id, "digest-stage-product", || {
             crate::handle_identity::product_digest(&bundle, &handle_commitments, &mut control)
         })

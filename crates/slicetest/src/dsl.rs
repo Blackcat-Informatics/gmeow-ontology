@@ -302,16 +302,16 @@ pub fn load_spec(path: &Path) -> Result<SpecFile> {
 fn parse_competency(store: &Arc<RdfDataset>) -> Result<Vec<CompetencyQuestion>> {
     // 1. Scalars: one solution per CompetencyQuestion (all OPTIONALs single-valued).
     let mut by_iri: BTreeMap<String, CompetencyQuestion> = BTreeMap::new();
-    for sol in select(store, &with_prefix(Q_COMPETENCY))? {
-        let iri = require_iri(&sol, "cq")?;
+    select(store, &with_prefix(Q_COMPETENCY), |sol| {
+        let iri = require_iri(sol, "cq")?;
         let candidate = CompetencyQuestion {
             iri: iri.clone(),
-            query_inline: opt_string(&sol, "query"),
-            query_file: opt_string(&sol, "queryFile"),
-            project_query_file: opt_string(&sol, "project"),
-            expect_ask: opt_bool(&sol, "expectAsk")?,
-            expect_row_count: opt_u64(&sol, "rowCount")?,
-            exact_rows: opt_bool(&sol, "exactRows")?.unwrap_or(false),
+            query_inline: opt_string(sol, "query"),
+            query_file: opt_string(sol, "queryFile"),
+            project_query_file: opt_string(sol, "project"),
+            expect_ask: opt_bool(sol, "expectAsk")?,
+            expect_row_count: opt_u64(sol, "rowCount")?,
+            exact_rows: opt_bool(sol, "exactRows")?.unwrap_or(false),
             expected_rows: Vec::new(),
             reasoning: match sol.get("reasoning").and_then(term_iri) {
                 None => ReasoningProfile::None, // default
@@ -326,10 +326,10 @@ fn parse_competency(store: &Arc<RdfDataset>) -> Result<Vec<CompetencyQuestion>> 
                     }
                 },
             },
-            data_file: opt_string(&sol, "dataFile"),
-            result_shape: opt_shape(store, &sol, "resultShape")?,
-            input_shape: opt_shape(store, &sol, "inputShape")?,
-            consumes: opt_string(&sol, "consumes"),
+            data_file: opt_string(sol, "dataFile"),
+            result_shape: opt_shape(store, sol, "resultShape")?,
+            input_shape: opt_shape(store, sol, "inputShape")?,
+            consumes: opt_string(sol, "consumes"),
             rationales: Vec::new(),
         };
         // A multi-valued OPTIONAL (or a duplicated triple) can yield more than one
@@ -352,7 +352,8 @@ fn parse_competency(store: &Arc<RdfDataset>) -> Result<Vec<CompetencyQuestion>> 
                 }
             }
         }
-    }
+        Ok(())
+    })?;
 
     let rationales = rationale_literals(store, "CompetencyQuestion", "cqRationale")?;
     for (cq, values) in rationales {
@@ -367,14 +368,14 @@ fn parse_competency(store: &Arc<RdfDataset>) -> Result<Vec<CompetencyQuestion>> 
     // 2. Rows: group cells by (cq, row), preserving one cell per variable.
     //    rows_by_cq: cq IRI -> (row term-string -> Vec<ExpectedCell>).
     let mut rows_by_cq: BTreeMap<String, BTreeMap<String, Vec<ExpectedCell>>> = BTreeMap::new();
-    for sol in select(store, &with_prefix(Q_ROWS))? {
-        let cq = require_iri(&sol, "cq")?;
+    select(store, &with_prefix(Q_ROWS), |sol| {
+        let cq = require_iri(sol, "cq")?;
         let row_key = sol.get("row").map(render_term).ok_or_else(|| {
             Diag::of_kind(SpecCell {
                 detail: "cqExpectRow row missing ?row binding".to_owned(),
             })
         })?;
-        let var = opt_string(&sol, "var").ok_or_else(|| {
+        let var = opt_string(sol, "var").ok_or_else(|| {
             Diag::of_kind(SpecCell {
                 detail: "ExpectedCell missing gmeow:cellVar".to_owned(),
             })
@@ -403,7 +404,8 @@ fn parse_competency(store: &Arc<RdfDataset>) -> Result<Vec<CompetencyQuestion>> 
             .entry(row_key)
             .or_default()
             .push(ExpectedCell { var, value });
-    }
+        Ok(())
+    })?;
     for (cq, rows) in rows_by_cq {
         // A gmeow:cqExpectRow whose ?cq matches no CompetencyQuestion is a spec
         // typo — fail loudly rather than silently dropping the rows, which could
@@ -425,9 +427,9 @@ fn parse_competency(store: &Arc<RdfDataset>) -> Result<Vec<CompetencyQuestion>> 
 fn parse_structural(store: &Arc<RdfDataset>) -> Result<Vec<StructuralAssertion>> {
     let mut out = Vec::new();
     let rationales = rationale_literals(store, "StructuralAssertion", "saRationale")?;
-    for sol in select(store, &with_prefix(Q_STRUCTURAL))? {
-        let iri = require_iri(&sol, "sa")?;
-        let polarity = match local_name(&require_iri(&sol, "polarity")?) {
+    select(store, &with_prefix(Q_STRUCTURAL), |sol| {
+        let iri = require_iri(sol, "sa")?;
+        let polarity = match local_name(&require_iri(sol, "polarity")?) {
             "must" => Polarity::Must,
             "mustNot" => Polarity::MustNot,
             other => {
@@ -452,13 +454,14 @@ fn parse_structural(store: &Arc<RdfDataset>) -> Result<Vec<StructuralAssertion>>
         out.push(StructuralAssertion {
             iri,
             polarity,
-            pattern: opt_string(&sol, "pattern"),
+            pattern: opt_string(sol, "pattern"),
             shape: sol.get("shape").and_then(term_iri),
             scope,
-            fail_witness: opt_string(&sol, "failWitness"),
+            fail_witness: opt_string(sol, "failWitness"),
             rationales: values,
         });
-    }
+        Ok(())
+    })?;
     Ok(out)
 }
 
@@ -468,38 +471,40 @@ fn rationale_literals(
     path: &str,
 ) -> Result<BTreeMap<String, Vec<purrdf::RdfLiteral>>> {
     let mut rationales = BTreeMap::<String, BTreeMap<_, purrdf::RdfLiteral>>::new();
-    for solution in select(
+    select(
         store,
         &with_prefix(&format!(
             "SELECT ?cq ?value WHERE {{ ?cq a gmeow:{class} ; gmeow:{path} ?value . }}"
         )),
-    )? {
-        let cq = require_iri(&solution, "cq")?;
-        let Some(value) = solution.get("value") else {
-            return Err(Diag::of_kind(SpecCell {
-                detail: format!("{class} <{cq}> has an unbound {path}"),
-            }));
-        };
-        let purrdf::RdfTerm::Literal(literal) = value.to_rdf_term().map_err(|error| {
-            Diag::of_kind(SpecCell {
-                detail: error.to_string(),
-            })
-        })?
-        else {
-            return Err(Diag::of_kind(SpecCell {
-                detail: format!("{class} <{cq}> {path} must be a literal"),
-            }));
-        };
-        let key = (
-            literal.lexical_form.clone(),
-            literal.datatype_iri().to_owned(),
-            literal.language.clone(),
-            literal
-                .direction
-                .map(|direction| direction.as_str().to_owned()),
-        );
-        rationales.entry(cq).or_default().insert(key, literal);
-    }
+        |solution| {
+            let cq = require_iri(solution, "cq")?;
+            let Some(value) = solution.get("value") else {
+                return Err(Diag::of_kind(SpecCell {
+                    detail: format!("{class} <{cq}> has an unbound {path}"),
+                }));
+            };
+            let purrdf::RdfTerm::Literal(literal) = value.to_rdf_term().map_err(|error| {
+                Diag::of_kind(SpecCell {
+                    detail: error.to_string(),
+                })
+            })?
+            else {
+                return Err(Diag::of_kind(SpecCell {
+                    detail: format!("{class} <{cq}> {path} must be a literal"),
+                }));
+            };
+            let key = (
+                literal.lexical_form.clone(),
+                literal.datatype_iri().to_owned(),
+                literal.language.clone(),
+                literal
+                    .direction
+                    .map(|direction| direction.as_str().to_owned()),
+            );
+            rationales.entry(cq).or_default().insert(key, literal);
+            Ok(())
+        },
+    )?;
     Ok(rationales
         .into_iter()
         .map(|(iri, values)| (iri, values.into_values().collect()))
@@ -509,9 +514,9 @@ fn rationale_literals(
 fn parse_conformance(store: &Arc<RdfDataset>) -> Result<Vec<ExampleConformance>> {
     let mut out = Vec::new();
     let rationales = rationale_literals(store, "ExampleConformance", "conformanceRationale")?;
-    for sol in select(store, &with_prefix(Q_CONFORMANCE))? {
-        let iri = require_iri(&sol, "ec")?;
-        let outcome = match local_name(&require_iri(&sol, "outcome")?) {
+    select(store, &with_prefix(Q_CONFORMANCE), |sol| {
+        let iri = require_iri(sol, "ec")?;
+        let outcome = match local_name(&require_iri(sol, "outcome")?) {
             "conforms" => Outcome::Conforms,
             "violates" => Outcome::Violates,
             other => {
@@ -523,21 +528,22 @@ fn parse_conformance(store: &Arc<RdfDataset>) -> Result<Vec<ExampleConformance>>
         let values = rationales.get(&iri).cloned().unwrap_or_default();
         out.push(ExampleConformance {
             iri,
-            file: opt_string(&sol, "file").ok_or_else(|| {
+            file: opt_string(sol, "file").ok_or_else(|| {
                 Diag::of_kind(SpecCell {
                     detail: "ExampleConformance missing gmeow:exampleFile".to_owned(),
                 })
             })?,
             outcome,
-            violation_code: opt_string(&sol, "code"),
+            violation_code: opt_string(sol, "code"),
             // An IRI object; term_iri keeps it as the resolved absolute IRI so it
             // compares directly against the finding's `sh:sourceShape` term.
             expected_source_shape: sol.get("shape").and_then(term_iri),
             expected_failure_class: sol.get("failureClass").and_then(term_iri),
-            expected_sole_finding: opt_bool(&sol, "sole")?,
+            expected_sole_finding: opt_bool(sol, "sole")?,
             rationales: values,
         });
-    }
+        Ok(())
+    })?;
     Ok(out)
 }
 
@@ -586,7 +592,7 @@ fn parse_result_shape(store: &Arc<RdfDataset>, shape_iri: &str) -> Result<Result
          }}"
     );
     let mut columns: Vec<ResultColumn> = Vec::new();
-    for sol in select(store, &cols_q)? {
+    select(store, &cols_q, |sol| {
         // Name the column node in every error so the spec author can locate the
         // offending blank node or IRI in their Turtle source.
         let col = sol
@@ -596,7 +602,7 @@ fn parse_result_shape(store: &Arc<RdfDataset>, shape_iri: &str) -> Result<Result
 
         // All three fields are required; their absence is a hard-fail with a
         // precise per-field error naming both the shape and the column node.
-        let var = opt_string(&sol, "var").ok_or_else(|| {
+        let var = opt_string(sol, "var").ok_or_else(|| {
             Diag::of_kind(ResultShapeParse {
                 detail: format!(
                     "ResultShape <{shape_iri}>: logic:declaresColumn {col} \
@@ -646,7 +652,8 @@ fn parse_result_shape(store: &Arc<RdfDataset>, shape_iri: &str) -> Result<Result
             TermKind::TripleTerm => ColumnKind::TripleTerm,
         };
         columns.push(ResultColumn { var, kind, binding });
-    }
+        Ok(())
+    })?;
     if columns.is_empty() {
         return Err(Diag::of_kind(ResultShapeParse {
             detail: format!(
@@ -662,12 +669,23 @@ fn parse_result_shape(store: &Arc<RdfDataset>, shape_iri: &str) -> Result<Result
          \x20 OPTIONAL {{ <{shape_iri}> logic:shapeRowCount ?count }}\n\
          }}"
     );
-    let card_sols = select(store, &card_q)?;
-    let card_sol = card_sols.first().ok_or_else(|| {
+    // Only the first cardinality row is read; later rows stream past without being kept.
+    let mut card_first: Option<(Vec<String>, Vec<Option<TermValue>>)> = None;
+    select(store, &card_q, |sol| {
+        if card_first.is_none() {
+            card_first = Some((sol.variables.to_vec(), sol.row.to_vec()));
+        }
+        Ok(())
+    })?;
+    let (card_variables, card_cells) = card_first.ok_or_else(|| {
         Diag::of_kind(ResultShapeParse {
             detail: format!("ResultShape <{shape_iri}> has no logic:shapeCardinality"),
         })
     })?;
+    let card_sol = &Sol {
+        variables: &card_variables,
+        row: &card_cells,
+    };
     let card_local = logic_local(&require_iri(card_sol, "card")?).to_owned();
     let cardinality = match card_local.as_str() {
         "RowsExact" => RowCardinality::Exact,
@@ -701,12 +719,12 @@ fn with_prefix(body: &str) -> String {
 
 /// One introspection solution: a variable→term view over a single native result row,
 /// the native replacement for the oxigraph `QuerySolution`.
-pub struct Sol {
-    variables: Arc<Vec<String>>,
-    row: Vec<Option<TermValue>>,
+pub struct Sol<'a> {
+    variables: &'a [String],
+    row: &'a [Option<TermValue>],
 }
 
-impl Sol {
+impl Sol<'_> {
     /// The bound term for `var`, if any (an unbound OPTIONAL column reads `None`).
     fn get(&self, var: &str) -> Option<&TermValue> {
         let idx = self.variables.iter().position(|v| v == var)?;
@@ -714,22 +732,23 @@ impl Sol {
     }
 }
 
-/// Run a SELECT introspection query and collect its solutions as [`Sol`] views.
-fn select(store: &Arc<RdfDataset>, query: &str) -> Result<Vec<Sol>> {
-    let solutions = native_query::select(store, query).map_err(|e| {
+/// Run a SELECT introspection query and hand each solution to `each` as a [`Sol`] view.
+fn select(
+    store: &Arc<RdfDataset>,
+    query: &str,
+    mut each: impl FnMut(&Sol<'_>) -> Result<()>,
+) -> Result<()> {
+    native_query::select_each(store, query, |columns, row| {
+        each(&Sol {
+            variables: columns.names(),
+            row,
+        })
+    })
+    .map_err(|e| {
         Diag::of_kind(SparqlEval {
             detail: format!("introspection query error: {e}"),
         })
-    })?;
-    let variables = Arc::new(solutions.variables);
-    Ok(solutions
-        .rows
-        .into_iter()
-        .map(|row| Sol {
-            variables: Arc::clone(&variables),
-            row,
-        })
-        .collect())
+    })
 }
 
 /// The local name of a `gmeow:` IRI (the part after the namespace).

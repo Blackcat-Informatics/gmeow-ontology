@@ -21,7 +21,7 @@ use gmeow_logic_compile::result_shape::{
 use purrdf::{RdfDataset, TermValue};
 
 use crate::node::{Stage, StageInput, StageOutput, StageProduct};
-use crate::stages::native_query::{self, Solutions};
+use crate::stages::native_query;
 use crate::stages::result_shapes::competency_files;
 
 // ── Namespace constants ────────────────────────────────────────────────────────
@@ -46,8 +46,37 @@ impl Row<'_> {
     }
 }
 
-fn run_select(dataset: &Arc<RdfDataset>, query: &str) -> Result<Solutions, gmeow_errors::Diag> {
-    native_query::select(dataset, query)
+/// The first solution row of a SELECT with its variable schema, owned; later rows are
+/// streamed past without being retained.
+struct FirstRow {
+    vars: Vec<String>,
+    cells: Vec<Option<TermValue>>,
+}
+
+impl FirstRow {
+    fn row(&self) -> Row<'_> {
+        Row {
+            vars: &self.vars,
+            cells: &self.cells,
+        }
+    }
+}
+
+fn first_row(
+    dataset: &Arc<RdfDataset>,
+    query: &str,
+) -> Result<Option<FirstRow>, gmeow_errors::Diag> {
+    let mut first = None;
+    native_query::select_each(dataset, query, &[], |columns, cells| {
+        if first.is_none() {
+            first = Some(FirstRow {
+                vars: columns.names().to_vec(),
+                cells: cells.to_vec(),
+            });
+        }
+        Ok(())
+    })?;
+    Ok(first)
 }
 
 fn sol_iri(row: &Row<'_>, var: &str) -> Option<String> {
@@ -124,10 +153,9 @@ fn parse_result_shape(
          }}"
     );
     let mut columns: Vec<ResultColumn> = Vec::new();
-    let cols_sol = run_select(store, &cols_q)?;
-    for cells in &cols_sol.rows {
+    native_query::select_each(store, &cols_q, &[], |cols, cells| {
         let sol = Row {
-            vars: &cols_sol.variables,
+            vars: cols.names(),
             cells,
         };
         let col = sol
@@ -183,7 +211,8 @@ fn parse_result_shape(
             TermKind::TripleTerm => ColumnKind::TripleTerm,
         };
         columns.push(ResultColumn { var, kind, binding });
-    }
+        Ok(())
+    })?;
     if columns.is_empty() {
         return Err(gmeow_errors::Diag::of_kind(
             crate::error::InvalidDeclaration {
@@ -203,16 +232,12 @@ fn parse_result_shape(
            OPTIONAL {{ <{shape_iri}> logic:shapeRowCount ?count }}\n\
          }}"
     );
-    let card_sols = run_select(store, &card_q)?;
-    let card_cells = card_sols.rows.first().ok_or_else(|| {
+    let card_first = first_row(store, &card_q)?.ok_or_else(|| {
         gmeow_errors::Diag::of_kind(crate::error::InvalidDeclaration {
             message: format!("ResultShape <{shape_iri}> has no logic:shapeCardinality"),
         })
     })?;
-    let card_sol = Row {
-        vars: &card_sols.variables,
-        cells: card_cells,
-    };
+    let card_sol = card_first.row();
     let card_iri = sol_iri(&card_sol, "card").ok_or_else(|| {
         gmeow_errors::Diag::of_kind(crate::error::InvalidDeclaration {
             message: format!(
@@ -275,14 +300,12 @@ pub fn validate_store(store: &Arc<RdfDataset>) -> Result<(), gmeow_errors::Diag>
         SELECT ?consumer ?producer WHERE {\n\
           ?consumer gmeow:cqConsumes ?producer .\n\
         }";
-    let links = run_select(store, links_q)?;
-
     // Collect violations keyed by consumer IRI for deterministic output.
     let mut violations: BTreeMap<String, Vec<String>> = BTreeMap::new();
 
-    for cells in &links.rows {
+    native_query::select_each(store, links_q, &[], |columns, cells| {
         let sol = Row {
-            vars: &links.variables,
+            vars: columns.names(),
             cells,
         };
         let consumer_iri = sol_iri(&sol, "consumer").ok_or_else(|| {
@@ -303,19 +326,8 @@ pub fn validate_store(store: &Arc<RdfDataset>) -> Result<(), gmeow_errors::Diag>
                <{consumer_iri}> gmeow:cqInputShape ?shape .\n\
              }}"
         );
-        let input_sols = run_select(store, &input_shape_iri_q)?;
-        let input_shape_iri = input_sols
-            .rows
-            .first()
-            .and_then(|cells| {
-                sol_iri(
-                    &Row {
-                        vars: &input_sols.variables,
-                        cells,
-                    },
-                    "shape",
-                )
-            })
+        let input_shape_iri = first_row(store, &input_shape_iri_q)?
+            .and_then(|first| sol_iri(&first.row(), "shape"))
             .ok_or_else(|| {
                 gmeow_errors::Diag::of_kind(crate::error::InvalidDeclaration {
                     message: format!(
@@ -332,19 +344,8 @@ pub fn validate_store(store: &Arc<RdfDataset>) -> Result<(), gmeow_errors::Diag>
                <{producer_iri}> gmeow:cqResultShape ?shape .\n\
              }}"
         );
-        let result_sols = run_select(store, &result_shape_iri_q)?;
-        let result_shape_iri = result_sols
-            .rows
-            .first()
-            .and_then(|cells| {
-                sol_iri(
-                    &Row {
-                        vars: &result_sols.variables,
-                        cells,
-                    },
-                    "shape",
-                )
-            })
+        let result_shape_iri = first_row(store, &result_shape_iri_q)?
+            .and_then(|first| sol_iri(&first.row(), "shape"))
             .ok_or_else(|| {
                 gmeow_errors::Diag::of_kind(crate::error::InvalidDeclaration {
                     message: format!(
@@ -367,7 +368,8 @@ pub fn validate_store(store: &Arc<RdfDataset>) -> Result<(), gmeow_errors::Diag>
                     "consumer <{consumer_iri}> <- producer <{producer_iri}>: {mismatch}"
                 ));
         }
-    }
+        Ok(())
+    })?;
 
     if violations.is_empty() {
         return Ok(());

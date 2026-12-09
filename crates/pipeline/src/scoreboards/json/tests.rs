@@ -153,7 +153,7 @@ fn json_claim_audit_fields_keep_missing_null_duplicates_unknown_and_object_only_
 
 #[test]
 fn json_claim_audit_query_focus_literal_retains_native_bytes_nulls_and_fingerprint() {
-    use crate::scoreboards::{ClaimAuditReport, native_query};
+    use crate::scoreboards::ClaimAuditReport;
     use gmeow_errors::{
         Diag, DiagLedger, FindingCategory, Grade, Location, Severity, StageId, Standpoint,
         register_code,
@@ -163,16 +163,13 @@ fn json_claim_audit_query_focus_literal_retains_native_bytes_nulls_and_fingerpri
     // IRI tag0, little-endian length5, then the literal UTF-8 bytes of urn:c.
     const FOCUS: &str = r#"{"claim":[0,5,0,0,0,0,0,0,0,117,114,110,58,99],"z":null}"#;
     let mut report = ClaimAuditReport::default();
-    report
-        .record_query(
-            Path::new("authored.rq"),
-            "stale-source-claims".to_owned(),
-            native_query::Solutions {
-                variables: vec!["z".to_owned(), "claim".to_owned()],
-                rows: vec![vec![None, Some(TermValue::iri("urn:c"))]],
-            },
-        )
-        .unwrap();
+    crate::scoreboards::tests::record_rows(
+        &mut report,
+        Path::new("authored.rq"),
+        "stale-source-claims",
+        &["z", "claim"],
+        vec![vec![None, Some(TermValue::iri("urn:c"))]],
+    );
     let mut expected = DiagLedger::new();
     expected.attach(
         Diag::new(

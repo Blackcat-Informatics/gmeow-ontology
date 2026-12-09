@@ -598,7 +598,7 @@ pub fn snapshot_frames<'a>(
     let lang_form_catalog = purrdf::slice::SliceCatalog::discover(
         &root.join("slices"),
         gmeow_ns::gmeow_slice_vocab(),
-        &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+        &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
     )
     .map_err(|e| stage_err(&format!("lang-form slice catalog: {e}")))?;
     blobs.extend(
@@ -2226,7 +2226,7 @@ fn pass_one_receipt_input_digest(
         let canonical = purrdf::canonical_flat_nquads_with(
             graph.as_ref(),
             purrdf::rdfc12::CanonHash::Sha256,
-            &mut purrdf::CanonicalizationControl::new(purrdf::rdfc12::RDFC_V2_CORPUS_POLICY, None),
+            &mut crate::canon_control::admitted(purrdf::rdfc12::RDFC_V2_CORPUS_POLICY, None),
         )
         .map_err(|e| {
             stage_err(&format!(
@@ -2331,7 +2331,7 @@ fn flat_rdfc_digest<D: purrdf::FallibleDatasetView<Error = std::convert::Infalli
     let measured = purrdf::rdfc12::try_flat_blake3_measured_view(
         view,
         purrdf::rdfc12::CanonHash::Sha256,
-        &mut purrdf::CanonicalizationControl::new(purrdf::rdfc12::RDFC_V2_CORPUS_POLICY, None),
+        &mut crate::canon_control::admitted(purrdf::rdfc12::RDFC_V2_CORPUS_POLICY, None),
     )
     .map_err(|e| {
         let error = match e {
@@ -3815,7 +3815,7 @@ fn build_snapshot_bundle(
         crate::node::measure_stage_phase("stage-snapshot", "digest-logic-handle", || {
             bundle.graph_digest(
                 crate::stages::compile_logic::GRAPH_LOGIC,
-                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+                &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
             )
         })?;
     bundle
@@ -3823,14 +3823,14 @@ fn build_snapshot_bundle(
             crate::stages::compile_logic::GRAPH_LOGIC,
             crate::bundle::PipelineHandle::Logic(program),
             pinned_logic,
-            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+            &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
         )
         .map_err(|e| stage_err(&format!("re-pin Logic handle on snapshot product: {e}")))?;
     let pinned_reasoning =
         crate::node::measure_stage_phase("stage-snapshot", "digest-reasoning-handle", || {
             bundle.graph_digest(
                 gmeow_logic::result_rdf::GRAPH_REASONING,
-                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+                &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
             )
         })?;
     bundle
@@ -3838,14 +3838,14 @@ fn build_snapshot_bundle(
             gmeow_logic::result_rdf::GRAPH_REASONING,
             crate::bundle::PipelineHandle::Reasoning(result),
             pinned_reasoning,
-            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+            &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
         )
         .map_err(|e| stage_err(&format!("re-pin Reasoning handle on snapshot product: {e}")))?;
     let pinned_rc =
         crate::node::measure_stage_phase("stage-snapshot", "digest-relational-handle", || {
             bundle.graph_digest(
                 crate::stages::compile_logic::GRAPH_RELATIONAL_CORE,
-                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+                &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
             )
         })?;
     bundle
@@ -3853,7 +3853,7 @@ fn build_snapshot_bundle(
             crate::stages::compile_logic::GRAPH_RELATIONAL_CORE,
             crate::bundle::PipelineHandle::RelationalCore(rc_program),
             pinned_rc,
-            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+            &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
         )
         .map_err(|e| {
             stage_err(&format!(
@@ -3864,7 +3864,7 @@ fn build_snapshot_bundle(
         crate::node::measure_stage_phase("stage-snapshot", "digest-correspondence-handle", || {
             bundle.graph_digest(
                 crate::stages::compile_logic::GRAPH_CORRESPONDENCE,
-                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+                &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
             )
         })?;
     bundle
@@ -3872,7 +3872,7 @@ fn build_snapshot_bundle(
             crate::stages::compile_logic::GRAPH_CORRESPONDENCE,
             crate::bundle::PipelineHandle::Correspondence(corr_program),
             pinned_corr,
-            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+            &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
         )
         .map_err(|e| {
             stage_err(&format!(
@@ -4006,7 +4006,7 @@ fn merge_translations(root: &Path, quads: &mut Vec<RdfQuad>) -> Result<(), gmeow
     let catalog = purrdf::slice::SliceCatalog::discover(
         &root.join("slices"),
         gmeow_ns::gmeow_slice_vocab(),
-        &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+        &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
     )
     .map_err(|e| stage_err(&format!("slice catalog: {e}")))?;
     let translation_sources = gmeow_docs::ontology_catalogs::for_repository(root, &catalog)?;
@@ -4082,7 +4082,7 @@ fn discover_slice_catalog(root: &Path) -> Result<purrdf::slice::SliceCatalog, gm
     purrdf::slice::SliceCatalog::discover(
         &slices_dir,
         gmeow_ns::gmeow_slice_vocab(),
-        &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+        &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
     )
     .map_err(|e| stage_err(&format!("slice catalog discover: {e}")))
 }
@@ -4537,7 +4537,7 @@ fn canonicalize_nq(nq_bytes: &[u8], _scope: &str) -> Result<String, gmeow_errors
         .map_err(|e| stage_err(&format!("canonicalize parse: {e}")))?;
     purrdf::canonical_flat_nquads(
         &dataset,
-        &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+        &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
     )
     .map(|canonical| canonical.nquads().to_owned())
     .map_err(|e| stage_err(&format!("canonicalize: {e}")))

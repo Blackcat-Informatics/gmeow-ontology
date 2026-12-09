@@ -42,9 +42,6 @@ pub(crate) mod execution_cbor;
 pub mod explain;
 /// Query-scoped annotated external relations and their deterministic receipts.
 pub mod external_relation;
-mod observation_json;
-/// Row-at-a-time folding of prepared SELECT cursors, settled before any result is accepted.
-pub mod select_rows;
 // The typed-fact bridge: dictionary-interned facts (TermInterner / TypedFactSet)
 // exchanged between the store sweep and the reasoning adapters. Crate-internal.
 pub(crate) mod facts;
@@ -54,6 +51,7 @@ pub mod foundation;
 /// `crate::physical::proof::check`), evaluating shipped structured demonstrators into
 /// proof-checked answers the pipeline folds into `graph/goal-directed` of `gmeow.gts`.
 pub mod goal_directed;
+mod observation_json;
 // Runtime-side projection of compiler parse diagnostics into the PyO3-tainted
 // gmeow-errors Report — kept out of the wasm-able compiler crate.
 pub mod logic_diagnostics;
