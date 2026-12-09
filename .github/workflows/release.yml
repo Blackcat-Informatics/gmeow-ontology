@@ -49,7 +49,7 @@ jobs:
       # `cargo nextest run --no-run --workspace`, so the release runner needs
       # cargo-nextest just like the ci.yml jobs do.
       - name: Install cargo-nextest
-        uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2
+        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2
         with:
           tool: cargo-nextest
 
@@ -206,7 +206,7 @@ jobs:
 
       # The SAME pin ci.yml uses; the packaging contract test enforces it.
       - name: Install wasm-bindgen-cli (pinned to the crate version)
-        uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2
+        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2
         with:
           tool: wasm-bindgen-cli@0.2.130
 
