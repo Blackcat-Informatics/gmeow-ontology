@@ -1228,11 +1228,11 @@ fn an_enumeration_of_individuals_used_as_a_data_range_is_refused() {
     }
 }
 
-/// An intrinsic datatype is a data range wherever it appears, so a resource enumeration
-/// that redefines one is refused by the datatype family even when nothing else uses it,
-/// and the class model never owns it as a nominal class.
+/// An intrinsic datatype has a fixed value space, so the class model never admits an
+/// enumeration that redefines one as a nominal class: `xsd:integer ≡ {a}` keeps the class
+/// model's obstruction and the world is withheld, never decided consistent.
 #[test]
-fn an_enumeration_redefining_an_intrinsic_datatype_is_refused() {
+fn an_enumeration_redefining_an_intrinsic_datatype_is_withheld() {
     let store = dataset(vec![
         quad(XSD_INTEGER, ONE_OF, "http://gmeow.example/l0"),
         quad("http://gmeow.example/l0", FIRST, A),
@@ -1242,15 +1242,15 @@ fn an_enumeration_redefining_an_intrinsic_datatype_is_refused() {
         crate::reason::prepare_reasoning_input(store.as_ref()).unwrap(),
         &crate::reason::SelectedDomains::new([]).unwrap(),
     )
-    .expect("a redefined intrinsic datatype is a datatype gap");
+    .expect("a redefined intrinsic datatype is withheld");
     assert!(
         verdict
             .gaps
             .iter()
-            .any(|gap| gap.code == "reason.dl-gap.native-datatype"
-                && gap.message.contains(
-                    "an intrinsic datatype cannot be silently redefined by a constructor"
-                )),
+            .any(|gap| gap.code == "reason.dl-gap.native-class-model"
+                && gap.message.contains(&format!(
+                    "nominal class <{XSD_INTEGER}> requires complete set-equality model admission"
+                ))),
         "{verdict:?}"
     );
 }

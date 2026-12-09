@@ -843,3 +843,27 @@ fn an_opaque_asserted_value_names_its_datatype_and_lexical_form() {
         "long literal summarized in {long:?}"
     );
 }
+
+/// An intrinsic datatype is a data range wherever it appears, so the datatype family keeps
+/// its own refusal of a resource enumeration that redefines one, with no other use of the
+/// datatype, rather than leaving it to the class model as a nominal class.
+#[test]
+fn an_enumeration_on_an_intrinsic_datatype_keeps_its_definition_refusal() {
+    let facts = vec![
+        fact(INTEGER, ONE_OF, "urn:l0"),
+        fact("urn:l0", FIRST, "urn:a"),
+        fact("urn:l0", REST, NIL),
+    ];
+    let details = observations(facts)
+        .iter()
+        .flat_map(|ledger| ledger.outcomes.iter())
+        .flat_map(|outcome| outcome.obstructions.iter())
+        .filter(|obstruction| obstruction.kind == NativeObstructionKind::IncompleteDefinition)
+        .map(|obstruction| obstruction.detail.clone())
+        .collect::<Vec<_>>();
+    assert!(
+        details.iter().any(|detail| detail
+            == "an intrinsic datatype cannot be silently redefined by a constructor"),
+        "{details:?}"
+    );
+}

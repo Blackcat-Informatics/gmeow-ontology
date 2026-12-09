@@ -37,8 +37,8 @@
 //! enumeration, and retains an obstruction when there is none; otherwise any named root
 //! serves. Every other restriction, and every property premise it does not decide, stays a
 //! retained obstruction. An enumeration of `owl:Thing` or `owl:Nothing` constrains the
-//! domain itself and stays a retained obstruction, as does a list that is incomplete or
-//! holds a literal.
+//! domain itself and stays a retained obstruction, as does an enumeration of an intrinsic
+//! datatype, whose value space is fixed, and a list that is incomplete or holds a literal.
 //!
 //! Source grammar refusal precedes all writers. Runtime model obstructions and
 //! resource bounds remain visible alongside positive conflicts. Class diagnostics
@@ -1715,6 +1715,8 @@ impl Resolver<'_> {
 
     /// The enumerated individuals of a nominal owner, with the support of its definition,
     /// when the owner is an ordinary class with a complete resource-valued `owl:oneOf` list.
+    /// An intrinsic datatype has a fixed value space, like `owl:Thing` and `owl:Nothing`,
+    /// so an enumeration on one is never admitted.
     ///
     /// Such an owner resolves to its own atom `C`, and the class model gives the atom the
     /// set-equality `C ≡ {m1, …, mn}`: `C` has the told subsumer `{m1, …, mn}`, so every
@@ -1722,7 +1724,7 @@ impl Resolver<'_> {
     /// enumerated individual is an inhabitant labelled with the owner's full definition.
     fn nominal(&self, owner: &str) -> Option<(Vec<String>, Support)> {
         let head = self.w.one_of.get(owner)?;
-        if is_class_marker(owner) {
+        if is_class_marker(owner) || crate::reason::value::NativeValues::is_named_datatype(owner) {
             return None;
         }
         let raw = self.w.lists.get(head)?;
