@@ -8,7 +8,7 @@ use std::fmt::Write as _;
 
 use gmeow_docs::model::{DocTerm, DocsModel};
 use gmeow_docs::slug::{pydantic_module_slug, term_slug};
-use purrdf::shapes::json_schema::CompiledSchema;
+use purrdf::shapes::json_schema::{CompiledSchema, SchemaCoverageReport};
 use purrdf::shapes::pydantic::{
     PydanticClassConfig, PydanticConfig, PydanticModuleConfig, PydanticPackageTopology,
 };
@@ -60,6 +60,7 @@ pub(super) fn config(
     compiled: &CompiledSchema,
     shapes: &Shapes,
     model: &DocsModel,
+    coverage: &SchemaCoverageReport,
 ) -> Result<PydanticConfig, gmeow_errors::Diag> {
     let ns = gmeow_ns::gmeow_json_schema_namespaces();
     let schema: Value = purrdf_lex::json::read(&compiled.schema_json)
@@ -94,6 +95,31 @@ pub(super) fn config(
                 }
             }
         }
+    }
+    // A carrier class PurRDF synthesizes for an ontology-only class has no SHACL target.
+    // It is an ontology class like any targeted one: its identity joins the target table
+    // and it must resolve to a documented slice term, so none can reach the shared module.
+    for class in coverage
+        .properties
+        .iter()
+        .flat_map(|property| &property.classes)
+        .filter(|class| class.synthesized_open_class)
+    {
+        let iri = class.class_iri.as_str();
+        let key = ns.def_key(iri);
+        if !defs.contains_key(&key) {
+            return Err(err(format!(
+                "synthesized carrier class {iri} has no compiled definition {key}"
+            )));
+        }
+        if let Some(previous) = target_iris.insert(key.clone(), iri)
+            && previous != iri
+        {
+            return Err(err(format!(
+                "model target identity collision for {key}: {previous} and {iri}"
+            )));
+        }
+        required.insert(key);
     }
     let mut terms = BTreeMap::new();
     for term in &model.terms {
@@ -228,12 +254,12 @@ pub(super) fn readme(config: &PydanticConfig) -> Result<Vec<u8>, gmeow_errors::D
         .topology()
         .ok_or_else(|| err("model package requires routed topology"))?;
     let mut text = String::from(
-        "# GMEOW ontology models\n\nPydantic v2 models from the shared closed-world schema. Each ontology model carries\nits IRI, CURIE, definition digest and documentation link in `model_config[\"json_schema_extra\"]`.\n\nImport a slice module, for example `import gmeow_models.tags`. Root package imports\nresolve cross-module references. Generated schema helpers live in `schema_helpers`.\n\n| Module | Source |\n| --- | --- |\n",
+        "# GMEOW ontology models\n\nPydantic v2 models from the shared ontology-complete schema. Each ontology model carries\nits IRI, CURIE, definition digest and documentation link in `model_config[\"json_schema_extra\"]`.\n\nImport a slice module, for example `import gmeow_models.tags`. Root package imports\nresolve cross-module references. Generated schema helpers live in `schema_helpers`.\n\n| Module | Source |\n| --- | --- |\n",
     );
     for module in topology.modules().keys() {
         let _ = writeln!(text, "| `gmeow_models.{module}` | `{module}.py` |");
     }
     text.push_str("\nImported template classes in `schema_helpers` retain their source class IRI and template path\nin `sourceClass` and `sourceArtifact`; they do not claim a slice term definition digest.\n");
-    text.push_str("\nThese models describe the SHACL-derived structural projection. Open-world/RBox-only\nproperties and logical entailments remain in the RDF ontology; absence from a model\nis not a declaration that an ontology property does not exist.\n");
+    text.push_str("\nThese models project the SHACL-shaped properties together with the OWL and RDFS\nproperties of the ontology as optional fields. Logical entailments remain in the RDF\nontology.\n");
     Ok(text.into_bytes())
 }

@@ -71,7 +71,7 @@ fn only_two_exact_legs_compose_to_an_exact_row() {
         ],
         family_of,
     );
-    assert_eq!(both.composed[0].relation, Relation::ExactMatch);
+    assert_eq!(both.composed[0].relation, Relation::Exact);
 
     let above = trace(
         &[
@@ -81,7 +81,7 @@ fn only_two_exact_legs_compose_to_an_exact_row() {
         family_of,
     );
     let row = &above.composed[0];
-    assert_eq!(row.relation, Relation::RelatedMatch);
+    assert_eq!(row.relation, Relation::Related);
     assert!(row.guard.contains(M) && !row.loss.is_empty());
 }
 

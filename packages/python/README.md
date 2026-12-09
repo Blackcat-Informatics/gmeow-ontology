@@ -44,6 +44,15 @@ stamped verbatim into the generated `gmeow_models/__about__.py` and read by
 `owl:versionInfo` and run `make check` — never hand-edit `__about__.py` or
 set `version` in `pyproject.toml` directly.
 
+## Conformance
+
+`make maint-pydantic-conformance` builds the wheel from the produced `gmeow_models/`,
+imports it and checks, for every exported model, that `model_json_schema()` agrees with
+the packed JSON Schema `$defs`, that `__version__` equals the ontology version, and that
+each ontology model carries `iri`, `curie` and `definitionDigest`. It runs off the
+`make check` gate and refuses, naming the fix, when the produced package or packed schema
+is absent or stale. It never produces either; run `make check` first.
+
 ## Do not edit by hand
 
 `gmeow_models/` is regenerated from the ontology by the GMEOW pipeline. Changes

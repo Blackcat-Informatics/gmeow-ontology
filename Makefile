@@ -245,6 +245,7 @@ print-mdbook-ver: ## Print the pinned mdBook lane-tool version (Pages caches exa
 	maint-bench-engines maint-bench-cost-baseline maint-medium-sweep maint-refresh-term-release-authority \
 	maint-medium-model-facing-diff maint-rust-heavy \
 	maint-mdbook-smoke \
+	maint-pydantic-conformance \
 	maint-external-corpora maint-tptp-corpus \
 	maint-chasebench-corpus maint-gmn-cost-matrix
 
@@ -1330,6 +1331,14 @@ compliance-report: ## Emit dist/compliance-report.ttl from already-passing gates
 	$(GMEOW_DEV) compliance-report --from-passing-check
 
 ##@ Maintainer Tasks
+
+PYDANTIC_CONFORMANCE_DIR ?= $(CURDIR)/.stage/pydantic-conformance
+
+maint-pydantic-conformance: ## Import the produced gmeow_models wheel and check version, model_json_schema() agreement and term metadata (off-gate; refuses when the package is absent or stale, never produces it).
+	python3 -I packages/python/tests/conformance.py --preflight
+	rm -rf "$(PYDANTIC_CONFORMANCE_DIR)"
+	uv build --wheel --out-dir "$(PYDANTIC_CONFORMANCE_DIR)" packages/python
+	uv run --isolated --no-project --with pydantic --with "$(PYDANTIC_CONFORMANCE_DIR)"/gmeow_ontology-*.whl python -I packages/python/tests/conformance.py
 
 maint-mdbook-smoke: ## Build and audit the emitted interactive mdBook with pinned off-gate mdBook lane tooling.
 	$(MAKE) check-sync SYNC_MODE=update SYNC_OUTPUTS=docs

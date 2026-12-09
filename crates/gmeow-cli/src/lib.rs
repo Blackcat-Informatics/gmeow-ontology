@@ -119,12 +119,28 @@ pub struct Cli {
 /// The consumer subcommands.
 ///
 /// This is the top-level clap dispatch enum, constructed exactly once per
-/// process from parsed arguments; the flag-rich `HybridQuery` variant makes it
-/// the largest, but there is no hot path allocating many of these, so the
-/// per-variant size difference is immaterial here.
-#[allow(clippy::large_enum_variant)]
+/// process from parsed arguments. Variants with large argument sets carry a
+/// boxed `Args` struct so the enum stays small.
+///
+/// The derived `augment_subcommands` builds one clap `Command` per variant at
+/// startup, so its frame in an unoptimized build grows with the variant count.
+/// It runs once on the main thread, which has ample stack, and is not reachable
+/// from a recursive or worker path; the lint targets exactly that recursion
+/// hazard.
+#[allow(clippy::large_unopt_stack_frames)]
 #[derive(Debug, Subcommand)]
 pub enum Commands {
+    /// Repository inspection and conversion commands.
+    #[command(flatten)]
+    Core(CoreCommands),
+    /// Reasoning, domain-pack and conformance commands.
+    #[command(flatten)]
+    Engine(EngineCommands),
+}
+
+/// The inspection, validation and conversion subcommands.
+#[derive(Debug, Subcommand)]
+pub enum CoreCommands {
     /// Print the gmeow package version; `--verbose` adds the full build identity.
     Version {
         /// Also report the source revision and tree state, the purrdf version, the
@@ -315,6 +331,11 @@ pub enum Commands {
     },
     /// Start the consumer-safe GMEOW MCP server (stdio transport).
     Mcp,
+}
+
+/// The reasoning, domain-pack and conformance subcommands.
+#[derive(Debug, Subcommand)]
+pub enum EngineCommands {
     /// GTS container tools, run in-process (no other program is started): `info`,
     /// `verify`, `heads`, `extract-key`, `ls`, `fold`. Each reads FILE, or the
     /// embedded bundle when none is given.
@@ -557,118 +578,7 @@ pub enum Commands {
     /// query-scoped external-relation engine runs on the shipped `gmeow`
     /// binary, not only inside `crates/logic`'s own test binary.
     #[command(name = "hybrid-query")]
-    HybridQuery {
-        /// RDF facts (Turtle `.ttl`/`.turtle` or N-Triples `.nt`/`.ntriples`)
-        /// re-homed into an isolated query world and joined against the
-        /// provider relation.
-        #[arg(long = "facts")]
-        facts: PathBuf,
-        /// A Datalog query program (`:- prefix(...)` directives, rules, and a
-        /// single `?-` goal) that references the registered provider relation
-        /// IRI (`--relation`) plus any ordinary RDF predicates from `--facts`.
-        #[arg(long = "program")]
-        program: PathBuf,
-        /// TABLE MODE. The external provider's candidate tuples: DERIVED QUERY
-        /// INPUTS, never asserted ontology facts, so this is deliberately a plain
-        /// line-oriented table, not RDF. One tuple per line:
-        /// `<arg1-iri> <arg2-iri> annotation order-key`, whitespace-separated
-        /// (tabs or spaces, repeated whitespace collapses); blank lines and
-        /// lines starting with `#` are ignored. `arg1-iri`/`arg2-iri` MUST be
-        /// bracketed absolute IRIs (`<https://example.org/x>`); `annotation`
-        /// is a signed 64-bit ZWeight integer; `order-key` is the provider's
-        /// own lexical rank key for the pushed-down ascending total order
-        /// (ties break on canonical tuple order). Mutually exclusive with
-        /// `--purremb`; exactly one mode must be selected.
-        #[arg(long = "candidates")]
-        candidates: Option<PathBuf>,
-        /// PURREMB MODE. A `.purremb` artifact to open and fully verify
-        /// (verify-once and source-pack certify), then expose as a query-scoped
-        /// nearest-neighbour relation whose retrieved rows are RDF 1.2 identities.
-        /// Requires `--source` and the full selection surface below; mutually
-        /// exclusive with `--candidates`.
-        #[arg(long = "purremb")]
-        purremb: Option<PathBuf>,
-        /// PURREMB MODE. The exact source pack the `--purremb` artifact is bound
-        /// to (fully verified against exact bytes, RDF identity and ordinal hints).
-        #[arg(long = "source")]
-        source: Option<PathBuf>,
-        /// PURREMB MODE. Target-set identity (64 hex characters).
-        #[arg(long = "target-set")]
-        target_set: Option<String>,
-        /// PURREMB MODE. Embedding-family identity (64 hex characters).
-        #[arg(long = "family")]
-        family: Option<String>,
-        /// PURREMB MODE. Effective vector-space identity (64 hex characters).
-        #[arg(long = "vector-space")]
-        vector_space: Option<String>,
-        /// PURREMB MODE. Stored-matrix identity (64 hex characters).
-        #[arg(long = "matrix")]
-        matrix: Option<String>,
-        /// PURREMB MODE. Effective-projection identity (64 hex characters);
-        /// required only for the Matryoshka prefix-then-rerank policy.
-        #[arg(long = "projection")]
-        projection: Option<String>,
-        /// PURREMB MODE. Declared distance metric: `cosine`, `negative-dot`, or
-        /// `squared-euclidean`.
-        #[arg(long = "metric", default_value = "cosine")]
-        metric: String,
-        /// PURREMB MODE. Effective (leading-prefix) dimension scored against.
-        #[arg(long = "effective-dimension", default_value_t = 0)]
-        effective_dimension: u32,
-        /// PURREMB MODE. Declared stored scalar type: `f32` or `f64`.
-        #[arg(long = "dtype", default_value = "f32")]
-        dtype: String,
-        /// PURREMB MODE. Effective-space prefix postprocessing: `none` or
-        /// `deterministic-l2`.
-        #[arg(long = "postprocessing", default_value = "none")]
-        postprocessing: String,
-        /// PURREMB MODE. Selected retrieval branch: `exact-full-space` or
-        /// `matryoshka-prefix-then-rerank`.
-        #[arg(long = "retrieval-policy", default_value = "exact-full-space")]
-        retrieval_policy: String,
-        /// PURREMB MODE. RDF 1.2 term kind of the corpus target rows, applied to
-        /// both the query and candidate columns: `iri` (default), `triple-term`,
-        /// or `literal`. A `triple-term` corpus is queried with a `<<( s p o )>>`
-        /// goal term and its candidates round-trip as quoted triples.
-        #[arg(long = "term-kind", default_value = "iri")]
-        term_kind: String,
-        /// The provider relation IRI referenced by `--program` (fixed arity 2,
-        /// both arguments IRIs). Table mode carries a
-        /// `logic:SimilarityAnnotation`; PURREMB mode carries a
-        /// `logic:DistanceAnnotation`.
-        #[arg(long = "relation")]
-        relation: String,
-        /// Provider identity IRI (provenance only).
-        #[arg(
-            long = "provider-iri",
-            default_value = "https://blackcatinformatics.ca/gmeow/hybrid-query/provider"
-        )]
-        provider_iri: String,
-        /// Model/algorithm identity IRI (provenance only).
-        #[arg(
-            long = "model-iri",
-            default_value = "https://blackcatinformatics.ca/gmeow/hybrid-query/model"
-        )]
-        model_iri: String,
-        /// Artifact-generation IRI. Table mode: the immutable generation the
-        /// `--candidates` table is pinned to. PURREMB mode: the BASE IRI the
-        /// pinned artifact root and the explicit selection (policy + source
-        /// mode) are folded into, so a differing selection is never cache-aliased.
-        #[arg(
-            long = "artifact-generation",
-            default_value = "https://blackcatinformatics.ca/gmeow/hybrid-query/generation/1"
-        )]
-        artifact_generation: String,
-        /// Ordered-prefix row limit pushed into the provider on each call.
-        #[arg(long = "per-call-limit", default_value_t = 64)]
-        per_call_limit: usize,
-        /// Deterministic operation-wide provider call budget.
-        #[arg(long = "max-calls", default_value_t = 64)]
-        max_calls: u64,
-        /// Deterministic operation-wide provider row budget.
-        #[arg(long = "max-rows", default_value_t = 4096)]
-        max_rows: u64,
-    },
+    HybridQuery(Box<HybridQueryInputs>),
 }
 
 /// The `gmeow medium` nested subcommands — the consumer read of the MEDIUM axis.
@@ -1771,9 +1681,21 @@ pub fn run() -> i32 {
     let reporter = reporter.as_ref();
     let lang = cli.lang;
     match cli.command {
-        Commands::Version { verbose, format } => commands::version(verbose, format),
-        Commands::Info { file } => commands::info(reporter, file.as_deref()),
-        Commands::Medium { command } => match command {
+        Commands::Core(command) => run_core(reporter, lang.as_deref(), command),
+        Commands::Engine(command) => run_engine(reporter, command),
+    }
+}
+
+/// Dispatch an inspection, validation or conversion subcommand.
+fn run_core(
+    reporter: &dyn gmeow_cli_core::Reporter,
+    lang: Option<&str>,
+    command: CoreCommands,
+) -> i32 {
+    match command {
+        CoreCommands::Version { verbose, format } => commands::version(verbose, format),
+        CoreCommands::Info { file } => commands::info(reporter, file.as_deref()),
+        CoreCommands::Medium { command } => match command {
             MediumCommands::List { file } => commands::medium_list(reporter, file.as_deref()),
             MediumCommands::Verify { file, registry } => {
                 commands::medium_verify(reporter, file.as_deref(), registry.as_deref())
@@ -1782,7 +1704,7 @@ pub fn run() -> i32 {
                 commands::medium_explain(reporter, &dictionary, file.as_deref())
             }
         },
-        Commands::Verify {
+        CoreCommands::Verify {
             file,
             trusted_key,
             allow_unsigned,
@@ -1796,7 +1718,7 @@ pub fn run() -> i32 {
             &format,
             deep,
         ),
-        Commands::VerifyReleaseBundle {
+        CoreCommands::VerifyReleaseBundle {
             bundle,
             public_key,
             require_dictionary_evidence,
@@ -1806,7 +1728,7 @@ pub fn run() -> i32 {
             public_key.as_deref(),
             require_dictionary_evidence,
         ),
-        Commands::Substrate {
+        CoreCommands::Substrate {
             gts,
             component,
             dimension,
@@ -1818,48 +1740,29 @@ pub fn run() -> i32 {
             dimension.as_deref(),
             &format,
         ),
-        Commands::Describe { term, gts, format } => commands::describe(
-            reporter,
-            &term,
-            gts.as_deref(),
-            lang.as_deref(),
-            format.into(),
-        ),
-        Commands::Validate {
+        CoreCommands::Describe { term, gts, format } => {
+            commands::describe(reporter, &term, gts.as_deref(), lang, format.into())
+        }
+        CoreCommands::Validate {
             instance,
             schema,
             format,
             deep,
         } => commands::validate(reporter, &instance, schema.as_deref(), &format, deep),
-        Commands::Build { out, gts } => commands::build(reporter, &out, gts.as_deref()),
-        Commands::Project {
+        CoreCommands::Build { out, gts } => commands::build(reporter, &out, gts.as_deref()),
+        CoreCommands::Project {
             source,
             profile,
             out,
             format,
-        } => commands::project(
-            reporter,
-            source.as_deref(),
-            &profile,
-            &out,
-            &format,
-            lang.as_deref(),
-        ),
-        Commands::Transpile {
+        } => commands::project(reporter, source.as_deref(), &profile, &out, &format, lang),
+        CoreCommands::Transpile {
             source,
             out,
             profiles,
-        } => commands::transpile(
-            reporter,
-            &source,
-            out.as_deref(),
-            &profiles,
-            lang.as_deref(),
-        ),
-        Commands::Export { out, gts } => {
-            commands::export(reporter, &out, gts.as_deref(), lang.as_deref())
-        }
-        Commands::Convert {
+        } => commands::transpile(reporter, &source, out.as_deref(), &profiles, lang),
+        CoreCommands::Export { out, gts } => commands::export(reporter, &out, gts.as_deref(), lang),
+        CoreCommands::Convert {
             source,
             from,
             to,
@@ -1875,15 +1778,21 @@ pub fn run() -> i32 {
             loss_report.as_deref(),
             base.as_deref(),
         ),
-        Commands::Crossref { out, gts } => commands::crossref(reporter, &out, gts.as_deref()),
-        Commands::Explain { target_iri, file } => commands::explain(reporter, target_iri, file),
-        Commands::Mcp => commands::mcp(reporter),
-        Commands::Gts { command } => passthrough::gts(reporter, &command),
-        Commands::Music { command } => passthrough::music(reporter, &command),
-        Commands::Affect { command } => passthrough::affect(reporter, &command),
-        Commands::Math { command } => passthrough::math(reporter, &command),
-        Commands::Finance { command } => passthrough::finance(reporter, &command),
-        Commands::Conjecture { command } => match command {
+        CoreCommands::Crossref { out, gts } => commands::crossref(reporter, &out, gts.as_deref()),
+        CoreCommands::Explain { target_iri, file } => commands::explain(reporter, target_iri, file),
+        CoreCommands::Mcp => commands::mcp(reporter),
+    }
+}
+
+/// Dispatch a reasoning, domain-pack or conformance subcommand.
+fn run_engine(reporter: &dyn gmeow_cli_core::Reporter, command: EngineCommands) -> i32 {
+    match command {
+        EngineCommands::Gts { command } => passthrough::gts(reporter, &command),
+        EngineCommands::Music { command } => passthrough::music(reporter, &command),
+        EngineCommands::Affect { command } => passthrough::affect(reporter, &command),
+        EngineCommands::Math { command } => passthrough::math(reporter, &command),
+        EngineCommands::Finance { command } => passthrough::finance(reporter, &command),
+        EngineCommands::Conjecture { command } => match command {
             ConjectureCommands::Test {
                 out,
                 formula,
@@ -1905,7 +1814,7 @@ pub fn run() -> i32 {
                 max_answers,
             ),
         },
-        Commands::Candidate { command } => match command {
+        EngineCommands::Candidate { command } => match command {
             CandidateCommands::Submit {
                 out,
                 formula,
@@ -1939,19 +1848,19 @@ pub fn run() -> i32 {
                 commands::candidate_list(reporter, slice.as_deref(), disposition.as_deref())
             }
         },
-        Commands::Entails {
+        EngineCommands::Entails {
             premise,
             conclusion,
             format,
             gate,
         } => commands::entails(reporter, &premise, &conclusion, format, gate),
-        Commands::Consistency {
+        EngineCommands::Consistency {
             ontology,
             step_cap,
             format,
             gate,
         } => commands::consistency(reporter, &ontology, step_cap, format, gate),
-        Commands::Prove {
+        EngineCommands::Prove {
             inputs,
             dir,
             modules,
@@ -1979,23 +1888,23 @@ pub fn run() -> i32 {
                 out: out.as_deref(),
             },
         ),
-        Commands::Profile { ontology } => commands::profile(reporter, &ontology),
-        Commands::Classify {
+        EngineCommands::Profile { ontology } => commands::profile(reporter, &ontology),
+        EngineCommands::Classify {
             ontology,
             format,
             gate,
         } => commands::classify(reporter, &ontology, format, gate),
-        Commands::Realize {
+        EngineCommands::Realize {
             ontology,
             format,
             gate,
         } => commands::realize(reporter, &ontology, format, gate),
-        Commands::Module {
+        EngineCommands::Module {
             ontology,
             seed,
             method,
         } => commands::module(reporter, &ontology, &seed, &method),
-        Commands::Correspondence { command } => match command {
+        EngineCommands::Correspondence { command } => match command {
             CorrespondenceCommands::Inspect { gts, format } => {
                 commands::correspondence_inspect(reporter, gts.as_deref(), format)
             }
@@ -2057,7 +1966,7 @@ pub fn run() -> i32 {
                 format,
             ),
         },
-        Commands::Logic { command } => match command {
+        EngineCommands::Logic { command } => match command {
             LogicCommands::Evaluate {
                 input,
                 request,
@@ -2172,7 +2081,7 @@ pub fn run() -> i32 {
                 commands::logic_fragments(reporter, bundle.as_deref(), format)
             }
         },
-        Commands::Slice { command } => match command {
+        EngineCommands::Slice { command } => match command {
             SliceCommands::Quality {
                 dir,
                 format,
@@ -2204,13 +2113,13 @@ pub fn run() -> i32 {
                 commands::slice_projection_debt(reporter, &dir, &format)
             }
         },
-        Commands::Docs { cmd } => match cmd {
+        EngineCommands::Docs { cmd } => match cmd {
             DocsCmd::Matrix => commands::docs_matrix(reporter),
             DocsCmd::Verify { dir, format } => {
                 commands::docs_verify(reporter, &dir, format.as_deref())
             }
         },
-        Commands::Gmn { command } => match command {
+        EngineCommands::Gmn { command } => match command {
             GmnCommands::Digest {
                 input,
                 lang_module,
@@ -2255,85 +2164,122 @@ pub fn run() -> i32 {
                 lang_module.as_deref(),
             ),
         },
-        Commands::HybridQuery {
-            facts,
-            program,
-            candidates,
-            purremb,
-            source,
-            target_set,
-            family,
-            vector_space,
-            matrix,
-            projection,
-            metric,
-            effective_dimension,
-            dtype,
-            postprocessing,
-            retrieval_policy,
-            term_kind,
-            relation,
-            provider_iri,
-            model_iri,
-            artifact_generation,
-            per_call_limit,
-            max_calls,
-            max_rows,
-        } => dispatch_hybrid_query(
-            reporter,
-            HybridQueryInputs {
-                facts,
-                program,
-                candidates,
-                purremb,
-                source,
-                target_set,
-                family,
-                vector_space,
-                matrix,
-                projection,
-                metric,
-                effective_dimension,
-                dtype,
-                postprocessing,
-                retrieval_policy,
-                term_kind,
-                relation,
-                provider_iri,
-                model_iri,
-                artifact_generation,
-                per_call_limit,
-                max_calls,
-                max_rows,
-            },
-        ),
+        EngineCommands::HybridQuery(inputs) => dispatch_hybrid_query(reporter, *inputs),
     }
 }
 
 /// Owned `hybrid-query` inputs, threaded from clap to the mode selector.
-struct HybridQueryInputs {
+#[derive(Debug, clap::Args)]
+pub struct HybridQueryInputs {
+    /// RDF facts (Turtle `.ttl`/`.turtle` or N-Triples `.nt`/`.ntriples`)
+    /// re-homed into an isolated query world and joined against the
+    /// provider relation.
+    #[arg(long = "facts")]
     facts: PathBuf,
+    /// A Datalog query program (`:- prefix(...)` directives, rules, and a
+    /// single `?-` goal) that references the registered provider relation
+    /// IRI (`--relation`) plus any ordinary RDF predicates from `--facts`.
+    #[arg(long = "program")]
     program: PathBuf,
+    /// TABLE MODE. The external provider's candidate tuples: DERIVED QUERY
+    /// INPUTS, never asserted ontology facts, so this is deliberately a plain
+    /// line-oriented table, not RDF. One tuple per line:
+    /// `<arg1-iri> <arg2-iri> annotation order-key`, whitespace-separated
+    /// (tabs or spaces, repeated whitespace collapses); blank lines and
+    /// lines starting with `#` are ignored. `arg1-iri`/`arg2-iri` MUST be
+    /// bracketed absolute IRIs (`<https://example.org/x>`); `annotation`
+    /// is a signed 64-bit ZWeight integer; `order-key` is the provider's
+    /// own lexical rank key for the pushed-down ascending total order
+    /// (ties break on canonical tuple order). Mutually exclusive with
+    /// `--purremb`; exactly one mode must be selected.
+    #[arg(long = "candidates")]
     candidates: Option<PathBuf>,
+    /// PURREMB MODE. A `.purremb` artifact to open and fully verify
+    /// (verify-once and source-pack certify), then expose as a query-scoped
+    /// nearest-neighbour relation whose retrieved rows are RDF 1.2 identities.
+    /// Requires `--source` and the full selection surface below; mutually
+    /// exclusive with `--candidates`.
+    #[arg(long = "purremb")]
     purremb: Option<PathBuf>,
+    /// PURREMB MODE. The exact source pack the `--purremb` artifact is bound
+    /// to (fully verified against exact bytes, RDF identity and ordinal hints).
+    #[arg(long = "source")]
     source: Option<PathBuf>,
+    /// PURREMB MODE. Target-set identity (64 hex characters).
+    #[arg(long = "target-set")]
     target_set: Option<String>,
+    /// PURREMB MODE. Embedding-family identity (64 hex characters).
+    #[arg(long = "family")]
     family: Option<String>,
+    /// PURREMB MODE. Effective vector-space identity (64 hex characters).
+    #[arg(long = "vector-space")]
     vector_space: Option<String>,
+    /// PURREMB MODE. Stored-matrix identity (64 hex characters).
+    #[arg(long = "matrix")]
     matrix: Option<String>,
+    /// PURREMB MODE. Effective-projection identity (64 hex characters);
+    /// required only for the Matryoshka prefix-then-rerank policy.
+    #[arg(long = "projection")]
     projection: Option<String>,
+    /// PURREMB MODE. Declared distance metric: `cosine`, `negative-dot`, or
+    /// `squared-euclidean`.
+    #[arg(long = "metric", default_value = "cosine")]
     metric: String,
+    /// PURREMB MODE. Effective (leading-prefix) dimension scored against.
+    #[arg(long = "effective-dimension", default_value_t = 0)]
     effective_dimension: u32,
+    /// PURREMB MODE. Declared stored scalar type: `f32` or `f64`.
+    #[arg(long = "dtype", default_value = "f32")]
     dtype: String,
+    /// PURREMB MODE. Effective-space prefix postprocessing: `none` or
+    /// `deterministic-l2`.
+    #[arg(long = "postprocessing", default_value = "none")]
     postprocessing: String,
+    /// PURREMB MODE. Selected retrieval branch: `exact-full-space` or
+    /// `matryoshka-prefix-then-rerank`.
+    #[arg(long = "retrieval-policy", default_value = "exact-full-space")]
     retrieval_policy: String,
+    /// PURREMB MODE. RDF 1.2 term kind of the corpus target rows, applied to
+    /// both the query and candidate columns: `iri` (default), `triple-term`,
+    /// or `literal`. A `triple-term` corpus is queried with a `<<( s p o )>>`
+    /// goal term and its candidates round-trip as quoted triples.
+    #[arg(long = "term-kind", default_value = "iri")]
     term_kind: String,
+    /// The provider relation IRI referenced by `--program` (fixed arity 2,
+    /// both arguments IRIs). Table mode carries a
+    /// `logic:SimilarityAnnotation`; PURREMB mode carries a
+    /// `logic:DistanceAnnotation`.
+    #[arg(long = "relation")]
     relation: String,
+    /// Provider identity IRI (provenance only).
+    #[arg(
+        long = "provider-iri",
+        default_value = "https://blackcatinformatics.ca/gmeow/hybrid-query/provider"
+    )]
     provider_iri: String,
+    /// Model/algorithm identity IRI (provenance only).
+    #[arg(
+        long = "model-iri",
+        default_value = "https://blackcatinformatics.ca/gmeow/hybrid-query/model"
+    )]
     model_iri: String,
+    /// Artifact-generation IRI. Table mode: the immutable generation the
+    /// `--candidates` table is pinned to. PURREMB mode: the BASE IRI the
+    /// pinned artifact root and the explicit selection (policy + source
+    /// mode) are folded into, so a differing selection is never cache-aliased.
+    #[arg(
+        long = "artifact-generation",
+        default_value = "https://blackcatinformatics.ca/gmeow/hybrid-query/generation/1"
+    )]
     artifact_generation: String,
+    /// Ordered-prefix row limit pushed into the provider on each call.
+    #[arg(long = "per-call-limit", default_value_t = 64)]
     per_call_limit: usize,
+    /// Deterministic operation-wide provider call budget.
+    #[arg(long = "max-calls", default_value_t = 64)]
     max_calls: u64,
+    /// Deterministic operation-wide provider row budget.
+    #[arg(long = "max-rows", default_value_t = 4096)]
     max_rows: u64,
 }
 

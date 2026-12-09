@@ -22,18 +22,20 @@
 //! * `gmeow_models/__init__.py` — re-exports every model, resolving deferred
 //!   forward references via a `model_rebuild()` sweep.
 //! * `gmeow_models/py.typed` — the PEP 561 marker.
-//! * `gmeow_models/__about__.py` — the gmeow-orchestrated wheel-version stamp
-//!   (NOT part of purrdf's emitted package — see below).
+//! * `gmeow_models/__about__.py` — the wheel-version stamp, emitted by PurRDF from
+//!   the caller-supplied version (see below).
 //!
 //! GMEOW supplies routing, term prose, definition digests and documentation links
 //! from the current run's term manifest and documentation sources. PurRDF owns
 //! all target-language rendering and cross-module reference resolution.
 //!
-//! # Wheel version stamping (kept as gmeow orchestration)
+//! # Wheel version stamping
 //!
-//! GMEOW stamps its own `gmeow_models/__about__.py` (the ontology's
-//! `owl:versionInfo`, PEP 440-validated) alongside purrdf's artifacts;
-//! `packages/python/pyproject.toml`'s `[tool.hatch.version]` reads it.
+//! The ontology's `owl:versionInfo` is the version source. GMEOW hands it to
+//! `PydanticVersionStamp`, which validates the complete PEP 440 grammar (at most
+//! 512 ASCII bytes) and emits `__about__.py`; GMEOW additionally refuses surrounding
+//! whitespace and local (`+...`) versions. `packages/python/pyproject.toml`'s
+//! `[tool.hatch.version]` reads the module.
 //!
 //! The [`PydanticStage`] production leaf (`stage-export-pydantic`) renders
 //! through [`render_pydantic_package`] over the FRESH shape union
@@ -47,7 +49,7 @@
 use std::collections::BTreeMap;
 use std::path::Path;
 
-use purrdf::shapes::pydantic::emit_pydantic;
+use purrdf::shapes::pydantic::{PydanticVersionStamp, emit_pydantic};
 
 mod topology;
 
@@ -55,10 +57,6 @@ use crate::node::{Stage, StageInput, StageOutput, StageProduct};
 
 /// The package directory prefix every artifact key carries.
 const PKG: &str = "gmeow_models";
-/// The single-source wheel-version module (`__version__`), read by
-/// `pyproject.toml`'s `[tool.hatch.version]` — gmeow orchestration, NOT part
-/// of purrdf's emitted package.
-const ABOUT_MODULE: &str = "__about__";
 /// The on-disk directory the shipped package lives under (the source tree the
 /// `gmeow-ontology` wheel builds from). Blob members are package-relative
 /// (`gmeow_models/...`); on disk they live under this prefix.
@@ -79,6 +77,13 @@ const PACKAGE_DOCSTRING: &str = "The GMEOW ontology as a Pydantic v2 model packa
 const MODELS_DOCSTRING: &str = "GMEOW Pydantic v2 models: one model per compiled \
     SHACL shape, with SHACL-derived Field constraints and a class-owned \
     model_json_schema() hook onto the shared compiled $defs.";
+/// The `__about__.py` module docstring handed to PurRDF's version stamp.
+const VERSION_DOCSTRING: &str = "The gmeow-ontology wheel version, a single-source projection. \
+    This is the ontology's owl:versionInfo (ontology/gmeow.ttl), verbatim. \
+    pyproject.toml's [tool.hatch.version] reads __version__ from here. To release \
+    a new wheel version, bump owl:versionInfo in ontology/gmeow.ttl and run \
+    `make check`; never hand-edit this file or set `version` in pyproject.toml \
+    directly.";
 
 fn err(message: impl Into<String>) -> gmeow_errors::Diag {
     gmeow_errors::Diag::of_kind(crate::error::StageFailed {
@@ -104,7 +109,7 @@ const ONTOLOGY_IRI: &str = "https://blackcatinformatics.ca/gmeow";
 /// hard requirement: never defaulted, and hard-fails when the value is missing or
 /// is not a PEP 440 PUBLIC version identifier (never a local version — PyPI
 /// rejects a `+local` segment, so this policy forbids one outright).
-fn ontology_version_info(root: &Path) -> Result<String, gmeow_errors::Diag> {
+fn ontology_version_stamp(root: &Path) -> Result<PydanticVersionStamp, gmeow_errors::Diag> {
     let path = root.join("ontology").join("gmeow.ttl");
     let bytes = std::fs::read(&path)
         .map_err(|e| err(format!("read ontology header {}: {e}", path.display())))?;
@@ -126,170 +131,30 @@ fn ontology_version_info(root: &Path) -> Result<String, gmeow_errors::Diag> {
         let purrdf::model::RdfTerm::Literal(literal) = &quad.object else {
             continue;
         };
-        let version = literal.lexical_form.clone();
-        if !is_pep440_public_version(&version) {
+        let version = literal.lexical_form.as_str();
+        if version != version.trim() {
             return Err(err(format!(
-                "ontology {ONTOLOGY_IRI} versionInfo {version:?} is not a PEP 440 public \
-                 version identifier — refusing to stamp a malformed wheel version"
+                "ontology {ONTOLOGY_IRI} versionInfo {version:?} has surrounding whitespace — \
+                 refusing to stamp a malformed wheel version"
             )));
         }
-        return Ok(version);
+        let stamp = PydanticVersionStamp::new(version, VERSION_DOCSTRING).map_err(|e| {
+            err(format!(
+                "ontology {ONTOLOGY_IRI} versionInfo {version:?} is not a stampable PEP 440 \
+                 version: {e}"
+            ))
+        })?;
+        if stamp.is_local() {
+            return Err(err(format!(
+                "ontology {ONTOLOGY_IRI} versionInfo {version:?} is a PEP 440 local version — \
+                 refusing to stamp a wheel version PyPI rejects"
+            )));
+        }
+        return Ok(stamp);
     }
     Err(err(format!(
         "authored ontology {ONTOLOGY_IRI} has no versionInfo (logic:/owl:) — cannot derive the wheel version"
     )))
-}
-
-/// Whether `raw` is a PEP 440–compliant PUBLIC version identifier — i.e. it has
-/// NO local-version segment (`+...`), which this emitter forbids outright (PyPI
-/// rejects a local version, so a wheel version can never legitimately carry one).
-/// Hand-rolled (no external regex dependency): mirrors the canonical PEP 440
-/// `VERSION_PATTERN` public-version grammar,
-///
-/// ```text
-/// [v] [N!] N(.N)* [{a|b|c|rc|alpha|beta|pre|preview}[N]] [{.post|-|post|rev|r}[N]] [{.dev}[N]]
-/// ```
-///
-/// case-insensitively, with the documented `-`/`_`/`.` separator flexibility
-/// between segments. Any trailing byte after the matched grammar (in particular a
-/// `+local` segment) fails the match.
-fn is_pep440_public_version(raw: &str) -> bool {
-    if raw.is_empty() || !raw.is_ascii() {
-        return false;
-    }
-    let lower = raw.to_ascii_lowercase();
-    let b = lower.as_bytes();
-    let n = b.len();
-    let mut i = 0usize;
-
-    fn digits(b: &[u8], i: &mut usize) -> bool {
-        let start = *i;
-        while *i < b.len() && b[*i].is_ascii_digit() {
-            *i += 1;
-        }
-        *i > start
-    }
-    fn sep(b: &[u8], i: &mut usize) {
-        if *i < b.len() && matches!(b[*i], b'-' | b'_' | b'.') {
-            *i += 1;
-        }
-    }
-    fn tag(b: &[u8], i: &mut usize, tags: &[&str]) -> bool {
-        for t in tags {
-            if b[*i..].starts_with(t.as_bytes()) {
-                *i += t.len();
-                return true;
-            }
-        }
-        false
-    }
-
-    // Optional leading "v" (PEP 440 permits it, e.g. `v1.0`).
-    if i < n && b[i] == b'v' {
-        i += 1;
-    }
-    // Optional epoch: digits "!".
-    let save = i;
-    if digits(b, &mut i) && i < n && b[i] == b'!' {
-        i += 1;
-    } else {
-        i = save;
-    }
-    // Release segment: digits ("." digits)*  — at least one group, required.
-    if !digits(b, &mut i) {
-        return false;
-    }
-    loop {
-        let save = i;
-        if i < n && b[i] == b'.' {
-            i += 1;
-            if digits(b, &mut i) {
-                continue;
-            }
-        }
-        i = save;
-        break;
-    }
-    // Optional pre-release: [-_.]? (preview|alpha|beta|pre|rc|a|b|c) [-_.]? N?
-    // (tags ordered longest-first so a short alias never shadows a longer one).
-    {
-        let save = i;
-        let mut j = i;
-        sep(b, &mut j);
-        const PRE_TAGS: &[&str] = &["preview", "alpha", "beta", "pre", "rc", "a", "b", "c"];
-        if tag(b, &mut j, PRE_TAGS) {
-            sep(b, &mut j);
-            digits(b, &mut j);
-            i = j;
-        } else {
-            i = save;
-        }
-    }
-    // Optional post-release: ("-" N) | ([-_.]? (post|rev|r) [-_.]? N?).
-    {
-        let save = i;
-        if i < n && b[i] == b'-' {
-            let mut j = i + 1;
-            if digits(b, &mut j) {
-                i = j;
-            }
-        } else {
-            let mut j = i;
-            sep(b, &mut j);
-            const POST_TAGS: &[&str] = &["post", "rev", "r"];
-            if tag(b, &mut j, POST_TAGS) {
-                sep(b, &mut j);
-                digits(b, &mut j);
-                i = j;
-            } else {
-                i = save;
-            }
-        }
-    }
-    // Optional dev-release: [-_.]? "dev" [-_.]? N?
-    {
-        let save = i;
-        let mut j = i;
-        sep(b, &mut j);
-        if b[j..].starts_with(b"dev") {
-            j += 3;
-            sep(b, &mut j);
-            digits(b, &mut j);
-            i = j;
-        } else {
-            i = save;
-        }
-    }
-    // No local-version segment permitted: the whole string must be consumed.
-    i == n
-}
-
-/// Render `gmeow_models/__about__.py` — the SINGLE source of the wheel version,
-/// the ontology's `owl:versionInfo` verbatim. `pyproject.toml`'s
-/// `[tool.hatch.version] path = "gmeow_models/__about__.py"` reads `__version__`
-/// straight from here, so hatchling and the package agree by construction. This
-/// is gmeow orchestration layered ONTO purrdf's emitted package, not one of its
-/// artifacts.
-///
-/// `version` is PEP 440-validated by [`ontology_version_info`] before it ever
-/// reaches here, so it contains only ASCII alphanumerics and `.`/`-`/`_`/`!` —
-/// no character `{version:?}` would need to escape beyond a plain quote wrap.
-///
-/// # Bump policy
-///
-/// Bump `owl:versionInfo` in `ontology/gmeow.ttl` and `make check` — never
-/// hand-edit this file or set `version` in `pyproject.toml` directly.
-fn render_about(version: &str) -> Vec<u8> {
-    let mut out = String::new();
-    out.push_str("\"\"\"The gmeow-ontology wheel version — a single-source projection.\n\n");
-    out.push_str("This is the ontology's owl:versionInfo (ontology/gmeow.ttl), verbatim.\n");
-    out.push_str("pyproject.toml's [tool.hatch.version] reads __version__ from here. To\n");
-    out.push_str("release a new wheel version, bump owl:versionInfo in ontology/gmeow.ttl\n");
-    out.push_str("and run `make check` — never hand-edit this file or set `version`\n");
-    out.push_str("in pyproject.toml directly.\n\"\"\"\n\n");
-    out.push_str("from __future__ import annotations\n\n");
-    out.push_str(&format!("__version__ = {version:?}\n"));
-    out.into_bytes()
 }
 
 // ── Public entry point ───────────────────────────────────────────────────────
@@ -333,7 +198,7 @@ fn report_losses(losses: &purrdf::LossLedger) {
 
 /// Compile + enrich the fresh shape union through the ONE shared builder, emit
 /// the Pydantic package via `purrdf::shapes::pydantic::emit_pydantic`, report
-/// its loss ledger, and stamp the gmeow-orchestrated `__about__.py` wheel
+/// its loss ledger, and stamp the ontology-sourced `__about__.py` wheel
 /// version alongside purrdf's artifacts.
 ///
 /// Deterministic: `emit_pydantic` sorts every collection, and the version stamp
@@ -342,17 +207,20 @@ fn render_pydantic_package(
     root: &Path,
     shapes: &purrdf::shapes::shapes::Shapes,
     model: &gmeow_docs::DocsModel,
+    owl_projection: &[u8],
 ) -> Result<BTreeMap<String, Vec<u8>>, gmeow_errors::Diag> {
-    let compiled = crate::stages::schema_compile::enriched_compiled_schema(root, shapes)?;
-    let config = topology::config(&compiled, shapes, model)?;
+    let enriched =
+        crate::stages::schema_compile::enriched_compiled_schema(root, shapes, owl_projection)?;
+    let compiled = enriched.compiled;
+    let config = topology::config(&compiled, shapes, model, &enriched.coverage)?
+        .with_version_stamp(ontology_version_stamp(root)?)
+        .map_err(|e| err(format!("stamp wheel version: {e}")))?;
     let package =
         emit_pydantic(&compiled, &config).map_err(|e| err(format!("emit_pydantic: {e}")))?;
     report_losses(&package.losses);
 
-    let version = ontology_version_info(root)?;
     let mut artifacts = package.artifacts;
     artifacts.insert(format!("{PKG}/README.md"), topology::readme(&config)?);
-    artifacts.insert(format!("{PKG}/{ABOUT_MODULE}.py"), render_about(&version));
     Ok(artifacts)
 }
 
@@ -369,7 +237,8 @@ pub fn render_models_python_package(
         .map_err(|m| err(format!("load shape union: {m}")))?;
     let model = gmeow_docs::DocsModel::discover(root)
         .map_err(|e| err(format!("read model documentation: {e}")))?;
-    render_pydantic_package(root, &shapes, &model)
+    let owl = crate::stages::schema_compile::committed_owl_projection(root)?;
+    render_pydantic_package(root, &shapes, &model, &owl)
 }
 
 // ── Pipeline stage ───────────────────────────────────────────────────────────
@@ -418,7 +287,7 @@ impl Stage for PydanticStage {
         &self.consumes
     }
     fn impl_version(&self) -> &str {
-        "pydantic.v5-imported-template-ownership"
+        "pydantic.v7-ontology-complete-surface"
     }
     fn input_files(&self, root: &Path) -> Result<Vec<std::path::PathBuf>, gmeow_errors::Diag> {
         // The AUTHORED half of the shape union (`shapes/*.ttl` minus lints +
@@ -474,7 +343,8 @@ impl Stage for PydanticStage {
             input.root, manifest, catalog,
         )
         .map_err(|e| err(format!("read fresh model documentation: {e}")))?;
-        let rendered = render_pydantic_package(input.root, &shapes, &model)?;
+        let owl = crate::stages::schema_compile::fresh_owl_projection(self.id(), input.upstream)?;
+        let rendered = render_pydantic_package(input.root, &shapes, &model, owl)?;
         // Key every member at its on-disk package path (the wheel source tree); the
         // carrier strips the prefix back to the package-relative blob member key.
         let artifacts: BTreeMap<String, Vec<u8>> = rendered
