@@ -197,7 +197,7 @@ impl<'a> Model<'a> {
     /// True when `root` is defined only by `owl:oneOf` over a complete, nonempty list of
     /// resources. A data range enumerates literals, so such a definition is a nominal class:
     /// the class model owns it, and it is not a datatype definition. A use of `root` as a
-    /// data range still prepares it, and that preparation fails.
+    /// data range is still read as a data range at the use, and refused there.
     fn class_enumeration(&mut self, root: TermId) -> bool {
         let mut definitions = DEFINITION_FIELDS
             .iter()

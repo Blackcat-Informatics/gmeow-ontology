@@ -438,18 +438,34 @@ fn disjointness_with_a_nominal_class_is_decided() {
     ));
 }
 
-/// Every definition of one owner holds. With `C ≡ {a}` and `C ≡ ¬D`, a member `x` of C is
-/// a, so `x differentFrom a` is inconsistent; resolving C to only one of its definitions
-/// would report a model.
+/// Every definition of one owner holds, in both directions. With `C ≡ {a}` and `C ≡ ¬D`:
+/// a member x of C is a, so `x differentFrom a` is inconsistent; and an element y of ¬D is
+/// in C, so with `B disjointWith D`, `y ∈ B` and `y differentFrom a` the world is
+/// inconsistent too. Resolving C to one definition, or keeping only their conjunction,
+/// reports a model for one of them.
 #[test]
 fn a_nominal_owner_with_a_second_definition_keeps_both() {
-    let mut quads = one_of("http://ex/C", "http://ex/l", &["http://ex/a"]);
-    quads.extend([
-        quad("http://ex/C", OWL_COMPLEMENT_OF, "http://ex/D"),
-        quad("http://ex/x", RDF_TYPE, "http://ex/C"),
-        quad("http://ex/x", OWL_DIFFERENT_FROM, "http://ex/a"),
-    ]);
-    assert!(is_inconsistent(dataset(quads).as_ref()));
+    let world = |extra: Vec<RdfQuad>| {
+        let mut quads = one_of("http://ex/C", "http://ex/l", &["http://ex/a"]);
+        quads.push(quad("http://ex/C", OWL_COMPLEMENT_OF, "http://ex/D"));
+        quads.extend(extra);
+        dataset(quads)
+    };
+    assert!(is_inconsistent(
+        world(vec![
+            quad("http://ex/x", RDF_TYPE, "http://ex/C"),
+            quad("http://ex/x", OWL_DIFFERENT_FROM, "http://ex/a"),
+        ])
+        .as_ref()
+    ));
+    assert!(is_inconsistent(
+        world(vec![
+            quad("http://ex/B", OWL_DISJOINT_WITH, "http://ex/D"),
+            quad("http://ex/y", RDF_TYPE, "http://ex/B"),
+            quad("http://ex/y", OWL_DIFFERENT_FROM, "http://ex/a"),
+        ])
+        .as_ref()
+    ));
 }
 
 /// A universal obligation binds every enumerated individual, typed or not. With
@@ -536,4 +552,72 @@ fn an_axiom_with_an_expression_subject_binds_its_inhabitants() {
         quad("http://ex/x", RDF_TYPE, "http://ex/C"),
     ]);
     assert!(is_inconsistent(dataset(disjoint).as_ref()));
+}
+
+/// Boundary: an enumeration that every element must join bounds the domain, so a decided
+/// restriction atom that needs fresh successors withholds. With `owl:Thing ⊑ C`, `C ≡ {m}`
+/// and `x ∈ ≥2 p` the domain has one element and x has no two distinct p-successors: the
+/// world is inconsistent, and the class model must not report `Consistent`.
+#[test]
+fn an_enumeration_that_bounds_the_domain_withholds() {
+    let mut quads = one_of("http://ex/C", "http://ex/l", &["http://ex/m"]);
+    quads.extend([
+        quad(OWL_THING, RDFS_SUBCLASSOF, "http://ex/C"),
+        quad("http://ex/R", RDF_TYPE, OWL_RESTRICTION),
+        quad(
+            "http://ex/R",
+            "http://www.w3.org/2002/07/owl#onProperty",
+            "http://ex/p",
+        ),
+        bnode_quad(
+            "http://ex/R",
+            "http://www.w3.org/2002/07/owl#minCardinality",
+            RdfTerm::Literal(RdfLiteral::typed(
+                "2",
+                "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
+            )),
+        ),
+        quad("http://ex/x", RDF_TYPE, "http://ex/R"),
+    ]);
+    assert!(withholds(dataset(quads).as_ref()));
+}
+
+/// Boundary: a domain is never empty, so universal obligations that no element satisfies
+/// withhold even when the world names no individual. `owl:Thing ⊑ C` with `C ≡ {}` (and,
+/// with no enumeration, `owl:Thing ⊑ ⊔()`) is inconsistent, and the class model must not
+/// report `Consistent` for a world with no element to test.
+#[test]
+fn universal_obligations_without_an_individual_are_tested_on_an_element() {
+    let empty = |predicate: &str| {
+        dataset(vec![
+            quad("http://ex/C", predicate, RDF_NIL),
+            quad(OWL_THING, RDFS_SUBCLASSOF, "http://ex/C"),
+        ])
+    };
+    for predicate in [OWL_ONE_OF, OWL_UNION_OF] {
+        assert!(
+            withholds(empty(predicate).as_ref()),
+            "{predicate} of the empty list"
+        );
+    }
+}
+
+/// A general axiom with a negated union is decided. `N ≡ A ⊔ B` gives every inhabitant
+/// `(¬A ⊓ ¬B) ⊔ N`; once a branch adds both conjuncts the disjunction holds, so the search
+/// must not offer it again. With `y ∈ D` the world is consistent.
+#[test]
+fn a_conjunctive_disjunct_satisfies_its_disjunction() {
+    let mut quads = vec![
+        quad("http://ex/U", OWL_UNION_OF, "http://ex/u0"),
+        quad("http://ex/N", OWL_EQUIVALENT_CLASS, "http://ex/U"),
+        quad("http://ex/y", RDF_TYPE, "http://ex/D"),
+        quad("http://ex/notD", OWL_COMPLEMENT_OF, "http://ex/D"),
+    ];
+    quads.extend(list2(
+        "http://ex/u0",
+        "http://ex/A",
+        "http://ex/B",
+        "http://ex/u1",
+    ));
+    assert!(is_consistent(dataset(quads).as_ref()));
 }

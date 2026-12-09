@@ -13,22 +13,32 @@
 //! expression is resolved wherever it occurs and never labels an individual, so an
 //! axiom whose subject it is (`rdfs:subClassOf`, `owl:disjointWith`, `owl:disjointUnionOf`,
 //! `owl:equivalentClass`) holds as a general axiom over every inhabitant. A node with
-//! several definitions is their conjunction.
+//! several definitions resolves to their conjunction, and general axioms make those
+//! definitions equivalent to one another, so a negative occurrence of the node excludes
+//! every one of them.
 //!
 //! Nominal set-equality. A class `C` defined by `owl:oneOf` over a complete list of
 //! resources `m1, …, mn` is admitted with `C ≡ {m1, …, mn}`. It resolves to its own atom
 //! `C`; the atom has the told subsumer `{m1, …, mn}` (an element labelled `C` is identified
 //! with one `mi`, by merging when n = 1 and by an exhaustive case split otherwise); and each
 //! `mi` is an inhabitant, bound by every universal obligation and labelled with the full
-//! definition of `C`. Soundness: in an open branch, interpret `C` as the elements whose
-//! label holds `C`. Every such element is merged with some `mi`, and every `mi` carries
-//! `C`, so the interpretation of `C` is exactly `{m1, …, mn}`, and the other axioms hold as
-//! they do for any atom, including those that use `¬C`. A closed branch uses only these
-//! consequences of the definition, so a refutation is sound. The class model has no
-//! property successors, and a restriction over a property that an individual uses stays a
-//! retained obstruction, so the elements of an open branch are the named individuals. An
-//! enumeration of `owl:Thing` or `owl:Nothing` constrains the domain itself and stays a
-//! retained obstruction, as does a list that is incomplete or holds a literal.
+//! definition of `C`.
+//!
+//! Soundness. A closed branch uses only consequences of the axioms, so a refutation is
+//! sound. For an open branch, take its roots as elements and interpret each atom as the
+//! roots whose label holds it. Every root labelled `C` is merged with some `mi` and every
+//! `mi` carries `C`, so `C` is exactly `{m1, …, mn}`; every other axiom holds at each root
+//! as for any atom, including those that use `¬C`. Two more conditions make this a model of
+//! the world. The domain must be nonempty, and each isolated restriction atom the class
+//! model decides needs fresh property successors. Both hold when some element outside
+//! every enumeration satisfies the universal obligations: copies of it are
+//! indistinguishable by every class axiom. The class model tests such an element (labelled
+//! `¬C` for every admitted `C`) whenever the world names no individual or admits an
+//! enumeration, and retains an obstruction when there is none; otherwise any named root
+//! serves. Every other restriction, and every property premise it does not decide, stays a
+//! retained obstruction. An enumeration of `owl:Thing` or `owl:Nothing` constrains the
+//! domain itself and stays a retained obstruction, as does a list that is incomplete or
+//! holds a literal.
 //!
 //! Source grammar refusal precedes all writers. Runtime model obstructions and
 //! resource bounds remain visible alongside positive conflicts. Class diagnostics
@@ -1037,7 +1047,20 @@ impl Scan {
 
         let context_started = crate::timing::Instant::now();
         trace_class_phase(world, "construct-native-class-context", "start", 0);
-        let ctx = Ctx::build(w);
+        let mut ctx = Ctx::build(w);
+        // Without a named individual, or with an enumeration that may bound the domain, the
+        // model needs an element outside every enumeration.
+        let unnamed = w.types.is_empty() && w.same_as.is_empty() && ctx.different.is_empty();
+        if (unnamed || !ctx.nominals.is_empty())
+            && let Some(support) = ctx.fresh_element_gap(budget)
+        {
+            let detail = if ctx.nominals.is_empty() {
+                "universal class obligations admit no element".to_owned()
+            } else {
+                "nominal class closure admits no element outside every enumeration".to_owned()
+            };
+            ctx.obstructions.entry(detail).or_default().extend(&support);
+        }
         trace_class_phase(
             world,
             "construct-native-class-context",
@@ -1185,6 +1208,8 @@ struct Ctx {
     /// Each enumerated individual of an admitted nominal owner, with the owner's definition
     /// it inhabits and the support of that definition.
     enumerated: Vec<(String, Concept, Support)>,
+    /// Every admitted nominal owner, with the support of its enumeration.
+    nominals: Vec<(String, Support)>,
 }
 
 impl Ctx {
@@ -1201,6 +1226,9 @@ impl Ctx {
             })
             .map(|(owner, _, _)| owner.as_str())
             .collect();
+        // Several definitions of one node are each an equivalence with it, so they are
+        // equivalent to one another.
+        let mut several = Vec::new();
         for owner in owners {
             let (concept, support) = resolver.resolve_node(owner, 0, false);
             if concept_contains_blocked(&concept) {
@@ -1208,6 +1236,11 @@ impl Ctx {
                     .entry(format!("unsupported selected definition on <{owner}>"))
                     .or_default()
                     .extend(&support);
+            }
+            if resolver.definition_count(owner) > 1
+                && let Concept::And(parts) = concept
+            {
+                several.push((parts, support));
             }
         }
         // An axiom keyed on a class that labels itself is a told subsumer of that label. Any
@@ -1364,6 +1397,18 @@ impl Ctx {
                     .push((a_concept, support));
             }
         }
+        // `D1 ⊑ D2 ⊑ … ⊑ Dk ⊑ D1` over every inhabitant, so each definition of a node with
+        // several holds of exactly the same elements. A resolution keeps only their
+        // conjunction, which a negative occurrence would weaken to a disjunction.
+        for (parts, support) in several {
+            for (index, part) in parts.iter().enumerate() {
+                let next = parts[(index + 1) % parts.len()].clone();
+                general.push((
+                    Concept::Or(vec![negate(part.clone()), next]),
+                    support.clone(),
+                ));
+            }
+        }
         let mut different: Vec<_> = w
             .different_from
             .iter()
@@ -1438,6 +1483,7 @@ impl Ctx {
         // enumeration as a told subsumer (with any further definition of the owner), and
         // each enumerated individual is an inhabitant carrying the owner's definition.
         let mut enumerated = Vec::new();
+        let mut nominals = Vec::new();
         for (owner, head) in &w.one_of {
             let Some((members, support)) = resolver.nominal(owner) else {
                 // `owl:Thing` or `owl:Nothing` as an enumeration fixes the domain itself,
@@ -1455,6 +1501,7 @@ impl Ctx {
                     .extend(&support);
                 continue;
             };
+            nominals.push((owner.clone(), support.clone()));
             let (definition, proof) = resolver.resolve_supported(owner, 0);
             let entry = subsumers.entry(owner.clone()).or_default();
             entry.push((Concept::Nominals(members.clone()), support.clone()));
@@ -1504,9 +1551,42 @@ impl Ctx {
             different,
             obstructions,
             enumerated,
+            nominals,
+        }
+    }
+
+    /// The support of the universal obligations and enumerations when no element outside
+    /// every enumeration satisfies the universal obligations, and `None` when one does.
+    ///
+    /// The class model builds only the named individuals. A model also needs a nonempty
+    /// domain, and an isolated restriction atom it decides needs fresh successors. Copies
+    /// of an element outside every enumeration provide both, since no axiom of the class
+    /// model distinguishes a copy from its original. An element inside an enumeration has
+    /// no copy, so when the obligations force every element into one the domain is bounded
+    /// and neither holds.
+    fn fresh_element_gap(&self, budget: &mut u64) -> Option<Support> {
+        let mut state = State::default();
+        let mut support = Support::default();
+        let obligations = self.universal.iter().cloned().chain(
+            self.nominals
+                .iter()
+                .map(|(owner, proof)| (Concept::Neg(owner.clone()), proof.clone())),
+        );
+        for (obligation, proof) in obligations {
+            support.extend(&proof);
+            if state.add(FRESH_ELEMENT, obligation, proof, budget).is_err() {
+                return Some(support);
+            }
+        }
+        match search(&mut state, self, budget, 0) {
+            SearchResult::Sat => None,
+            SearchResult::Unsat(_) | SearchResult::Bound(_) => Some(support),
         }
     }
 }
+
+/// The element the class model tests outside every enumeration; never a source term.
+const FRESH_ELEMENT: &str = "urn:gmeow:class-model:element-outside-every-enumeration";
 
 /// A class-expression resolver over one world's definition maps.
 struct Resolver<'a> {
@@ -1627,6 +1707,20 @@ impl Resolver<'_> {
             self.list_resources(head),
             self.w.support(owner, OWL_ONE_OF, head).merge(list),
         ))
+    }
+
+    /// How many class definitions (`owl:complementOf`, `owl:intersectionOf`, `owl:unionOf`,
+    /// `owl:oneOf`) `node` has.
+    fn definition_count(&self, node: &str) -> usize {
+        [
+            self.w.complement_of.contains_key(node),
+            self.w.intersection_of.contains_key(node),
+            self.w.union_of.contains_key(node),
+            self.w.one_of.contains_key(node),
+        ]
+        .into_iter()
+        .filter(|present| *present)
+        .count()
     }
 
     /// True when the label `Pos(node)` carries the meaning of `node`: a named class with no
@@ -1876,8 +1970,23 @@ impl State {
     }
 }
 
+/// True when the labels already hold `disjunct`. A conjunction is never a label itself (`add`
+/// spreads it into its conjuncts), so it holds when every conjunct does; a disjunction holds
+/// when it is a label or one of its disjuncts holds.
 fn disjunct_satisfied(labels: &BTreeMap<Concept, Support>, disjunct: &Concept) -> bool {
-    matches!(disjunct, Concept::Top) || labels.contains_key(disjunct)
+    match disjunct {
+        Concept::Top => true,
+        Concept::And(conjuncts) => conjuncts
+            .iter()
+            .all(|conjunct| disjunct_satisfied(labels, conjunct)),
+        Concept::Or(disjuncts) => {
+            labels.contains_key(disjunct)
+                || disjuncts
+                    .iter()
+                    .any(|inner| disjunct_satisfied(labels, inner))
+        }
+        _ => labels.contains_key(disjunct),
+    }
 }
 
 fn disjunct_refutation(labels: &BTreeMap<Concept, Support>, disjunct: &Concept) -> Option<Support> {
