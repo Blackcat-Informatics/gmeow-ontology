@@ -105,6 +105,7 @@ const OWL_CARDINALITY: &str = "http://www.w3.org/2002/07/owl#cardinality";
 const OWL_MIN_CARDINALITY: &str = "http://www.w3.org/2002/07/owl#minCardinality";
 const OWL_MAX_QUALIFIED_CARDINALITY: &str = "http://www.w3.org/2002/07/owl#maxQualifiedCardinality";
 const OWL_ONE_OF: &str = "http://www.w3.org/2002/07/owl#oneOf";
+const OWL_INTERSECTION_OF: &str = "http://www.w3.org/2002/07/owl#intersectionOf";
 const OWL_UNION_OF: &str = "http://www.w3.org/2002/07/owl#unionOf";
 
 fn native_cardinality_clashes(source: &RdfDataset) -> Vec<InconsistencyWitness> {
@@ -1182,29 +1183,75 @@ fn single_enumeration_differentfrom_clash_stays_decided_under_withholds() {
 /// Boundary: an enumeration of individuals used as a data range is refused. A data range
 /// enumerates literals, so the class model owns `E ≡ {a}` as a nominal class, but a datatype
 /// property whose range is `E` still asks the datatype family to read `E` as a data range,
-/// which it cannot, so the run fails rather than accept or reject the literal.
+/// which it cannot. A literal value of the property makes the run fail rather than accept
+/// or reject the literal; without a value the declared range is still an incomplete
+/// datatype definition, so the verdict carries a datatype gap.
 #[test]
 fn an_enumeration_of_individuals_used_as_a_data_range_is_refused() {
+    let e = "http://gmeow.example/E";
+    for valued in [true, false] {
+        let mut quads = vec![
+            quad(e, ONE_OF, "http://gmeow.example/l0"),
+            quad("http://gmeow.example/l0", FIRST, A),
+            quad("http://gmeow.example/l0", REST, NIL),
+            quad(P, TYPE, DATATYPE_PROPERTY),
+            quad(P, RDFS_RANGE, e),
+        ];
+        if valued {
+            quads.push(literal_quad(
+                X,
+                P,
+                "1",
+                "http://www.w3.org/2001/XMLSchema#integer",
+            ));
+        }
+        let result = dl_consistency(
+            crate::reason::prepare_reasoning_input(dataset(quads).as_ref()).unwrap(),
+            &crate::reason::SelectedDomains::new([]).unwrap(),
+        );
+        let refused = |text: &str| text.contains("a datatype enumeration member must be a literal");
+        if valued {
+            let refusal =
+                result.expect_err("a data range of individuals has no literal interpretation");
+            assert!(refused(&refusal.to_string()), "{refusal}");
+        } else {
+            let verdict = result.expect("a declared range without a value is a datatype gap");
+            assert!(
+                verdict
+                    .gaps
+                    .iter()
+                    .any(|gap| gap.code == "reason.dl-gap.native-datatype"
+                        && refused(&gap.message)),
+                "{verdict:?}"
+            );
+        }
+    }
+}
+
+/// A nominal class with a second, class-valued definition is a class, not a data range:
+/// `E ≡ {a}` and `E ≡ D1 ⊓ D2` with `x ∈ E` is decided consistent, with no datatype
+/// obstruction on `E`.
+#[test]
+fn a_nominal_class_with_a_class_intersection_is_not_a_data_range() {
     let e = "http://gmeow.example/E";
     let store = dataset(vec![
         quad(e, ONE_OF, "http://gmeow.example/l0"),
         quad("http://gmeow.example/l0", FIRST, A),
         quad("http://gmeow.example/l0", REST, NIL),
-        quad(P, TYPE, DATATYPE_PROPERTY),
-        quad(P, RDFS_RANGE, e),
-        literal_quad(X, P, "1", "http://www.w3.org/2001/XMLSchema#integer"),
+        quad(e, OWL_INTERSECTION_OF, "http://gmeow.example/i0"),
+        quad("http://gmeow.example/i0", FIRST, "http://gmeow.example/D1"),
+        quad("http://gmeow.example/i0", REST, "http://gmeow.example/i1"),
+        quad("http://gmeow.example/i1", FIRST, "http://gmeow.example/D2"),
+        quad("http://gmeow.example/i1", REST, NIL),
+        quad(X, TYPE, e),
     ]);
-    let refusal = dl_consistency(
+    let verdict = dl_consistency(
         crate::reason::prepare_reasoning_input(store.as_ref()).unwrap(),
         &crate::reason::SelectedDomains::new([]).unwrap(),
     )
-    .expect_err("a data range of individuals has no literal interpretation");
-    assert!(
-        refusal
-            .to_string()
-            .contains("a datatype enumeration member must be a literal"),
-        "{refusal}"
-    );
+    .expect("a nominal class with a class intersection is decided");
+    assert!(verdict.consistent);
+    assert!(verdict.gaps.is_empty(), "decided: {:?}", verdict.gaps);
 }
 
 #[test]

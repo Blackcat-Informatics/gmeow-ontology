@@ -112,7 +112,7 @@ impl WorldData {
         let unconstrained = |term: &str| {
             mentions.get(term).copied() == Some(1)
                 && !resolver.is_expression(term)
-                && matches!(resolver.resolve_supported(term, 0).0, Concept::Pos(_))
+                && matches!(resolver.resolve_supported(term).0, Concept::Pos(_))
         };
         let isolated_property = |property: &str| {
             mentions.get(property).copied() == Some(1) && !self.used_predicate(property)

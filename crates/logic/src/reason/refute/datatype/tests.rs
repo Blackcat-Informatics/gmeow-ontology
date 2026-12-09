@@ -764,9 +764,17 @@ fn a_restricting_class_that_can_still_be_asserted_keeps_the_property_waiting() {
     }
 
     // This is the class owner's actual possible head, unlike an arbitrary B
-    // membership. Its ordinary obstruction withholds a relevant writer.
+    // membership. Its ordinary obstruction withholds a relevant writer: the
+    // existential on the carrier of S is outside the class model, so the class
+    // family stays obstructed.
     let mut facts = obstructed_world(P, STRING, "x", STRING);
-    facts.extend([fact(NOTHING, PROPERTY, P), fact(NOTHING, ALL, INTEGER)]);
+    facts.extend([
+        fact(NOTHING, PROPERTY, P),
+        fact(NOTHING, ALL, INTEGER),
+        fact("urn:carrier", SUBCLASS, "urn:witnessed"),
+        fact("urn:witnessed", PROPERTY, "urn:q"),
+        fact("urn:witnessed", SOME, "urn:B"),
+    ]);
     let held = joint_result(facts, Vec::new());
     assert!(matches!(
         held.native_status,

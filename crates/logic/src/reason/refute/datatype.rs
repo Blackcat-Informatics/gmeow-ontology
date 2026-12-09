@@ -30,6 +30,9 @@ const SOME: &str = "http://www.w3.org/2002/07/owl#someValuesFrom";
 const ALL: &str = "http://www.w3.org/2002/07/owl#allValuesFrom";
 const QUALIFIER: &str = "http://www.w3.org/2002/07/owl#onDataRange";
 const ONE_OF: &str = "http://www.w3.org/2002/07/owl#oneOf";
+const ON_DATATYPE: &str = "http://www.w3.org/2002/07/owl#onDatatype";
+const DATATYPE_COMPLEMENT: &str = "http://www.w3.org/2002/07/owl#datatypeComplementOf";
+const DATATYPE: &str = "http://www.w3.org/2000/01/rdf-schema#Datatype";
 const EXACT: &str = "http://www.w3.org/2002/07/owl#cardinality";
 const MIN: &str = "http://www.w3.org/2002/07/owl#minCardinality";
 const MAX: &str = "http://www.w3.org/2002/07/owl#maxCardinality";
@@ -41,9 +44,9 @@ const EQUIVALENT_PROPERTY: &str = "http://www.w3.org/2002/07/owl#equivalentPrope
 const SAME_AS: &str = "http://www.w3.org/2002/07/owl#sameAs";
 const RULE_NAME: &str = "refute:datatype-value-space";
 const DEFINITION_FIELDS: &[&str] = &[
-    "http://www.w3.org/2002/07/owl#onDatatype",
+    ON_DATATYPE,
     "http://www.w3.org/2002/07/owl#withRestrictions",
-    "http://www.w3.org/2002/07/owl#datatypeComplementOf",
+    DATATYPE_COMPLEMENT,
     ONE_OF,
     "http://www.w3.org/2002/07/owl#intersectionOf",
     "http://www.w3.org/2002/07/owl#unionOf",
@@ -194,17 +197,12 @@ impl<'a> Model<'a> {
         }
     }
 
-    /// True when `root` is defined only by `owl:oneOf` over a complete, nonempty list of
-    /// resources. A data range enumerates literals, so such a definition is a nominal class:
-    /// the class model owns it, and it is not a datatype definition. A use of `root` as a
-    /// data range is still read as a data range at the use, and refused there.
+    /// True when `root` enumerates resources with `owl:oneOf` over a complete, nonempty
+    /// list and no source uses it as a data range. A data range enumerates literals, so
+    /// such a root is a nominal class: the class model owns it with every other definition
+    /// it has, and it is not a datatype definition. A root used as a data range is still
+    /// prepared as one, so its resource enumeration is refused.
     fn class_enumeration(&mut self, root: TermId) -> bool {
-        let mut definitions = DEFINITION_FIELDS
-            .iter()
-            .filter(|field| !self.objects(root, field).is_empty());
-        if definitions.next() != Some(&ONE_OF) || definitions.next().is_some() {
-            return false;
-        }
         let heads = self.objects(root, ONE_OF);
         let (Some(head), 1) = (heads.first(), heads.len()) else {
             return false;
@@ -219,6 +217,38 @@ impl<'a> Model<'a> {
                     self.rel.interner().resolve(*member),
                     TermValue::Iri(_) | TermValue::Blank { .. }
                 )
+            })
+            && !self.used_as_data_range(root)
+    }
+
+    /// True when a source uses `root` as a data range: typed `rdfs:Datatype`, the range of
+    /// a data property, the `owl:onDataRange`, `owl:onDatatype` or
+    /// `owl:datatypeComplementOf` object, or the filler of an existential or universal
+    /// restriction on a data property. A data range nested in a list is checked where its
+    /// enclosing data range is prepared.
+    fn used_as_data_range(&self, root: TermId) -> bool {
+        let subjects = |predicate: &str| {
+            let mut result = BTreeSet::new();
+            let mut rows = self.rel.select_semantic(predicate, Bound::Object(root));
+            while let Some((subject, _, _, _)) = rows.next() {
+                result.insert(subject);
+            }
+            result
+        };
+        let data_property = |property: &TermId| self.properties.contains(property);
+        self.objects(root, TYPE)
+            .iter()
+            .any(|class| matches!(self.term(*class), TermValue::Iri(iri) if iri == DATATYPE))
+            || subjects(RANGE).iter().any(data_property)
+            || [QUALIFIER, ON_DATATYPE, DATATYPE_COMPLEMENT]
+                .into_iter()
+                .any(|predicate| !subjects(predicate).is_empty())
+            || [SOME, ALL].into_iter().any(|predicate| {
+                subjects(predicate).iter().any(|restriction| {
+                    self.objects(*restriction, PROPERTY)
+                        .iter()
+                        .any(data_property)
+                })
             })
     }
 

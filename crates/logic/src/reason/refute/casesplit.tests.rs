@@ -441,7 +441,8 @@ fn disjointness_with_a_nominal_class_is_decided() {
 /// Every definition of one owner holds, in both directions. With `C ≡ {a}` and `C ≡ ¬D`:
 /// a member x of C is a, so `x differentFrom a` is inconsistent; and an element y of ¬D is
 /// in C, so with `B disjointWith D`, `y ∈ B` and `y differentFrom a` the world is
-/// inconsistent too. Resolving C to one definition, or keeping only their conjunction,
+/// inconsistent too. The enumerated individual a is in C, so `a ∈ D` is inconsistent with
+/// no other assertion. Resolving C to one definition, or keeping only their conjunction,
 /// reports a model for one of them.
 #[test]
 fn a_nominal_owner_with_a_second_definition_keeps_both() {
@@ -465,6 +466,9 @@ fn a_nominal_owner_with_a_second_definition_keeps_both() {
             quad("http://ex/y", OWL_DIFFERENT_FROM, "http://ex/a"),
         ])
         .as_ref()
+    ));
+    assert!(is_inconsistent(
+        world(vec![quad("http://ex/a", RDF_TYPE, "http://ex/D")]).as_ref()
     ));
 }
 
@@ -620,4 +624,36 @@ fn a_conjunctive_disjunct_satisfies_its_disjunction() {
         "http://ex/u1",
     ));
     assert!(is_consistent(dataset(quads).as_ref()));
+}
+
+/// Resolving a class definition is bounded in the nodes it expands, not only in its depth.
+/// Each `Nᵢ` here is `owl:unionOf (Nᵢ₊₁ Nᵢ₊₁)`, so the definition of `N0` names `N1`
+/// twice, `N2` four times and the leaf 2¹⁸ times. The world is satisfiable, and a
+/// resolution that exceeds its expansion allowance is an unsupported definition, so the
+/// world withholds with that obstruction instead of materializing the tree.
+#[test]
+fn a_definition_beyond_the_expansion_allowance_withholds() {
+    let node = |level: usize| format!("http://ex/N{level}");
+    let mut quads = vec![quad("http://ex/x", RDF_TYPE, &node(0))];
+    for level in 0..18 {
+        let (first, second) = (
+            format!("http://ex/l{level}a"),
+            format!("http://ex/l{level}b"),
+        );
+        quads.extend([
+            quad(&node(level), OWL_UNION_OF, &first),
+            quad(&first, RDF_FIRST, &node(level + 1)),
+            quad(&first, RDF_REST, &second),
+            quad(&second, RDF_FIRST, &node(level + 1)),
+            quad(&second, RDF_REST, RDF_NIL),
+        ]);
+    }
+    let Some(RefutationCertificate::OutOfFragment { reason }) = decide(dataset(quads).as_ref())
+    else {
+        panic!("an expansion beyond the allowance is not decided")
+    };
+    assert!(
+        format!("{reason:?}").contains("unsupported selected definition on <http://ex/N0>"),
+        "{reason:?}"
+    );
 }

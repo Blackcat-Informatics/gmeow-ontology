@@ -207,6 +207,13 @@ const DECLARATION_TYPE_OBJECTS: &[&str] = &[
 /// unsupported model construct, never an ordinary named-class replacement.
 const RESOLVE_DEPTH: u32 = 64;
 
+/// Maximum class-expression nodes one resolution expands. A definition that names a
+/// shared child more than once expands it once per occurrence, so nested definitions of
+/// that kind grow exponentially with depth. Exceeding the allowance is an unsupported
+/// model construct, like exceeding [`RESOLVE_DEPTH`]. The value is far above the size of
+/// an authored definition and bounds the materialized concept before any search step.
+const RESOLVE_EXPANSION: u32 = 65_536;
+
 /// The maximum case-split search RECURSION depth (nested nondeterministic branch
 /// points along one DFS path). The selected step allowance alone is NOT a recursion
 /// guard: a cyclic class expression (e.g. `_:B = B ⊓ (_:B ⊔ C)`) makes `pick_branch`
@@ -1135,7 +1142,7 @@ impl Scan {
             // Seed the individual membership concepts.
             for (ind, classes) in &w.types {
                 for class in classes {
-                    let (concept, definition) = resolver.resolve_supported(class, 0);
+                    let (concept, definition) = resolver.resolve_supported(class);
                     let support = w.support(ind, RDF_TYPE, class).merge(&definition);
                     if let Err(proof) = state.add(ind, concept, support, budget) {
                         return WorldOutcome::Inconsistent(proof);
@@ -1230,7 +1237,7 @@ impl Ctx {
         // equivalent to one another.
         let mut several = Vec::new();
         for owner in owners {
-            let (concept, support) = resolver.resolve_node(owner, 0, false);
+            let (concept, support) = resolver.resolve_node(owner, false);
             if concept_contains_blocked(&concept) {
                 obstructions
                     .entry(format!("unsupported selected definition on <{owner}>"))
@@ -1257,7 +1264,7 @@ impl Ctx {
                     .or_default()
                     .push((concept, support));
             } else {
-                let (definition, proof) = resolver.resolve_supported(subject, 0);
+                let (definition, proof) = resolver.resolve_supported(subject);
                 general.push((
                     Concept::Or(vec![negate(definition), concept]),
                     support.merge(&proof),
@@ -1272,7 +1279,7 @@ impl Ctx {
                 if !atom && told.is_empty() {
                     continue;
                 }
-                let (concept, definitions) = resolver.resolve_supported(target, 0);
+                let (concept, definitions) = resolver.resolve_supported(target);
                 let support =
                     definitions
                         .merge(&told)
@@ -1300,7 +1307,7 @@ impl Ctx {
                 subjects
             };
             for (subject, target) in directions {
-                let (concept, definitions) = resolver.resolve_supported(target, 0);
+                let (concept, definitions) = resolver.resolve_supported(target);
                 let concept = negate(concept);
                 if scope.contains(subject) && concept_contains_blocked(&concept) {
                     obstructions
@@ -1327,12 +1334,12 @@ impl Ctx {
             let mut support = w
                 .support(class, OWL_DISJOINT_UNION_OF, head)
                 .merge(list_support);
-            let (class_concept, class_definition) = resolver.resolve_supported(class, 0);
+            let (class_concept, class_definition) = resolver.resolve_supported(class);
             support.extend(&class_definition);
             let concepts: Vec<_> = members
                 .iter()
                 .map(|member| {
-                    let (concept, definition) = resolver.resolve_supported(member, 0);
+                    let (concept, definition) = resolver.resolve_supported(member);
                     support.extend(&definition);
                     concept
                 })
@@ -1361,8 +1368,8 @@ impl Ctx {
         // An equivalence is two subsumptions. A side that labels itself carries the other
         // side as a told subsumer; any other expression side holds as a general axiom.
         for (a, b) in &w.equivalent_named {
-            let (a_concept, a_definition) = resolver.resolve_supported(a, 0);
-            let (b_concept, b_definition) = resolver.resolve_supported(b, 0);
+            let (a_concept, a_definition) = resolver.resolve_supported(a);
+            let (b_concept, b_definition) = resolver.resolve_supported(b);
             let support =
                 a_definition
                     .merge(&b_definition)
@@ -1502,7 +1509,7 @@ impl Ctx {
                 continue;
             };
             nominals.push((owner.clone(), support.clone()));
-            let (definition, proof) = resolver.resolve_supported(owner, 0);
+            let (definition, proof) = resolver.resolve_supported(owner);
             let entry = subsumers.entry(owner.clone()).or_default();
             entry.push((Concept::Nominals(members.clone()), support.clone()));
             entry.push((definition.clone(), proof.clone()));
@@ -1515,7 +1522,7 @@ impl Ctx {
                 if !scope.contains(individual) && !scope.contains(class) {
                     continue;
                 }
-                let (concept, definition) = resolver.resolve_supported(class, 0);
+                let (concept, definition) = resolver.resolve_supported(class);
                 if concept_contains_blocked(&concept) {
                     obstructions
                         .entry(format!(
@@ -1530,7 +1537,7 @@ impl Ctx {
         universal.extend(general);
         for (owner, is_empty) in [(OWL_THING, false), (OWL_NOTHING, true)] {
             if resolver.is_expression(owner) {
-                let (definition, support) = resolver.resolve_node(owner, 0, false);
+                let (definition, support) = resolver.resolve_node(owner, false);
                 let concept = if is_empty {
                     negate(definition)
                 } else {
@@ -1611,14 +1618,32 @@ impl Resolver<'_> {
             .unwrap_or_default()
     }
 
-    fn resolve_supported(&self, node: &str, depth: u32) -> (Concept, Support) {
-        self.resolve_node(node, depth, true)
+    /// The concept of `node`, with `owl:Thing` and `owl:Nothing` read as their fixed
+    /// interpretations, and the support of every definition it uses.
+    fn resolve_supported(&self, node: &str) -> (Concept, Support) {
+        self.resolve_node(node, true)
     }
 
-    fn resolve_node(&self, node: &str, depth: u32, intrinsic: bool) -> (Concept, Support) {
-        if depth >= RESOLVE_DEPTH {
+    /// The concept of `node` and the support of every definition it uses. The concept
+    /// contains [`Concept::Blocked`] where the resolution exceeds [`RESOLVE_DEPTH`] or
+    /// [`RESOLVE_EXPANSION`]. Each call has its own allowance, so a node resolves to the
+    /// same concept wherever it is resolved.
+    fn resolve_node(&self, node: &str, intrinsic: bool) -> (Concept, Support) {
+        let mut allowance = RESOLVE_EXPANSION;
+        self.expand(node, 0, intrinsic, &mut allowance)
+    }
+
+    fn expand(
+        &self,
+        node: &str,
+        depth: u32,
+        intrinsic: bool,
+        allowance: &mut u32,
+    ) -> (Concept, Support) {
+        if depth >= RESOLVE_DEPTH || *allowance == 0 {
             return (Concept::Blocked, Support::default());
         }
+        *allowance -= 1;
         let marker = semantic_value(RDF_TYPE, TermValue::iri(node));
         if intrinsic && marker.as_iri() == Some(OWL_THING) {
             return (Concept::Top, Support::default());
@@ -1631,7 +1656,7 @@ impl Resolver<'_> {
         let mut parts = Vec::new();
         let mut support = Support::default();
         if let Some(inner) = self.w.complement_of.get(node) {
-            let (concept, proof) = self.resolve_supported(inner, depth + 1);
+            let (concept, proof) = self.expand(inner, depth + 1, true, allowance);
             parts.push(negate(concept));
             support.extend(&proof.merge(&self.w.support(node, OWL_COMPLEMENT_OF, inner)));
         }
@@ -1668,7 +1693,7 @@ impl Resolver<'_> {
             let concepts = members
                 .iter()
                 .map(|member| {
-                    let (concept, proof) = self.resolve_supported(member, depth + 1);
+                    let (concept, proof) = self.expand(member, depth + 1, true, allowance);
                     support.extend(&proof);
                     concept
                 })
