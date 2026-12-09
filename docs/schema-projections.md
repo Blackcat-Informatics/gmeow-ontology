@@ -240,6 +240,20 @@ everywhere; the losses in §2 are purely target-language expressiveness gaps (a
 TypeScript type alias can't carry `pattern`; a GraphQL identifier can't carry `-`),
 not open-world-vs-closed-world gaps.
 
+**Scope: ontology-complete.** Every developer schema is compiled in
+`SchemaSurfaceMode::OntologyComplete` from the SHACL shape union and the run's OWL 2 DL
+projection. Properties that an active SHACL property shape declares keep their shape
+constraints. A property that the ontology declares only through OWL or RDFS axioms (for
+example the email slice's `gmeow:resentDate` and `gmeow:resentMessageId`) is also
+surfaced, as an optional field typed from its effective domain and range. No
+closed-world constraint is invented for such a property: it is never required, and
+only forward functionality makes it scalar. An ontology class with no SHACL target
+class receives an open carrier definition, and the Pydantic package routes every
+carrier class to its owning slice module or refuses to build. PurRDF's coverage
+manifest accounts for every ontology property, including those excluded by namespace,
+domain or an authoritative closed shape, and the stages report it under the
+`schema_coverage` tracing target.
+
 ---
 
 ## 4. Generator-specific caveats
@@ -251,7 +265,7 @@ not open-world-vs-closed-world gaps.
 | **LinkML** | Single file | A compacted-CURIE property whose local part is not a valid NCName is renamed for this surface only (§2.1); the rename is logged. |
 | **TypeScript** | Single `.d.ts` | Assertions with no structural type-system equivalent (`pattern`, numeric bounds, `format`) are recorded on the loss ledger, not enforced by the type. |
 | **GraphQL** | SDL + `name-map.json` | Identifier-illegal source names (e.g. `signatureSchemeBLS12-381`) are renamed for the SDL; the shipped `name-map.json` carries the canonical original ↔ GraphQL-identifier mapping. |
-| **Pydantic** | `gmeow_models/` — slice modules, `schema_helpers.py`, `_base.py`, `__init__.py`, `py.typed`, `__about__.py`, `README.md` | Ontology metadata and documentation are joined to the shared compiled schema. Generated schema helpers carry no invented ontology identity. The ontology's version stamps `__about__.py`. Rust structural checks do not establish live Python import or runtime conformance. |
+| **Pydantic** | `gmeow_models/` — slice modules, `schema_helpers.py`, `_base.py`, `__init__.py`, `py.typed`, `__about__.py`, `README.md` | Ontology metadata and documentation are joined to the shared compiled schema. Generated schema helpers carry no invented ontology identity. The ontology's version stamps `__about__.py`. Rust structural checks do not establish live Python import; `make maint-pydantic-conformance` is the off-gate check that does. |
 
 ---
 

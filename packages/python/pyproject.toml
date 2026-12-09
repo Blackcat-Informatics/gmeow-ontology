@@ -32,7 +32,7 @@ dependencies = ["pydantic>=2"]
 path = "gmeow_models/__about__.py"
 
 [tool.hatch.build.targets.wheel]
-# The generated package tree — a FLAT single-module package (`models.py`, `_base.py`,
-# `__init__.py`, `py.typed`, `__about__.py`), emitted by
+# The generated package tree — a ROUTED package (slice modules, `schema_helpers.py`, `_base.py`,
+# `__init__.py`, `py.typed`, `__about__.py`, `README.md`), emitted by
 # `purrdf::shapes::pydantic::emit_pydantic` — packaged verbatim.
 packages = ["gmeow_models"]
