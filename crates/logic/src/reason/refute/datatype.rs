@@ -41,6 +41,7 @@ const QUALIFIED_MIN: &str = "http://www.w3.org/2002/07/owl#minQualifiedCardinali
 const QUALIFIED_MAX: &str = "http://www.w3.org/2002/07/owl#maxQualifiedCardinality";
 const SUBPROPERTY: &str = "http://www.w3.org/2000/01/rdf-schema#subPropertyOf";
 const EQUIVALENT_PROPERTY: &str = "http://www.w3.org/2002/07/owl#equivalentProperty";
+const EQUIVALENT_CLASS: &str = "http://www.w3.org/2002/07/owl#equivalentClass";
 const SAME_AS: &str = "http://www.w3.org/2002/07/owl#sameAs";
 const RULE_NAME: &str = "refute:datatype-value-space";
 const DEFINITION_FIELDS: &[&str] = &[
@@ -221,37 +222,82 @@ impl<'a> Model<'a> {
             && !self.is_data_range(root)
     }
 
-    /// True when `root` is a data range: an intrinsic datatype, or a resource a source
-    /// uses as one (typed `rdfs:Datatype`, the range of a data property, the
-    /// `owl:onDataRange`, `owl:onDatatype` or `owl:datatypeComplementOf` object, or the
-    /// filler of an existential or universal restriction on a data property). A data range
-    /// nested in a list is checked where its enclosing data range is prepared.
+    /// True when `root` is a data range: an intrinsic datatype, or a resource that a
+    /// source uses as one or makes equivalent (`owl:equivalentClass`, either direction) to
+    /// one. A resource is used as a data range when it is typed `rdfs:Datatype`, is the
+    /// range of a data property, is the `owl:onDataRange`, `owl:onDatatype` or
+    /// `owl:datatypeComplementOf` object, or fills an existential or universal restriction
+    /// on a data property. A data range nested in a list is checked where its enclosing
+    /// data range is prepared.
     fn is_data_range(&self, root: TermId) -> bool {
-        let subjects = |predicate: &str| {
+        let data_properties = self.data_properties();
+        let data_property = |property: &TermId| data_properties.contains(property);
+        let subjects = |node: TermId, predicate: &str| {
             let mut result = BTreeSet::new();
-            let mut rows = self.rel.select_semantic(predicate, Bound::Object(root));
+            let mut rows = self.rel.select_semantic(predicate, Bound::Object(node));
             while let Some((subject, _, _, _)) = rows.next() {
                 result.insert(subject);
             }
             result
         };
-        let data_property = |property: &TermId| self.properties.contains(property);
-        matches!(self.term(root), TermValue::Iri(iri) if NativeValues::is_named_datatype(iri))
-            || self
-                .objects(root, TYPE)
-                .iter()
-                .any(|class| matches!(self.term(*class), TermValue::Iri(iri) if iri == DATATYPE))
-            || subjects(RANGE).iter().any(data_property)
-            || [QUALIFIER, ON_DATATYPE, DATATYPE_COMPLEMENT]
-                .into_iter()
-                .any(|predicate| !subjects(predicate).is_empty())
-            || [SOME, ALL].into_iter().any(|predicate| {
-                subjects(predicate).iter().any(|restriction| {
-                    self.objects(*restriction, PROPERTY)
-                        .iter()
-                        .any(data_property)
+        let used = |node: TermId| {
+            matches!(self.term(node), TermValue::Iri(iri) if NativeValues::is_named_datatype(iri))
+                || self.objects(node, TYPE).iter().any(
+                    |class| matches!(self.term(*class), TermValue::Iri(iri) if iri == DATATYPE),
+                )
+                || subjects(node, RANGE).iter().any(data_property)
+                || [QUALIFIER, ON_DATATYPE, DATATYPE_COMPLEMENT]
+                    .into_iter()
+                    .any(|predicate| !subjects(node, predicate).is_empty())
+                || [SOME, ALL].into_iter().any(|predicate| {
+                    subjects(node, predicate).iter().any(|restriction| {
+                        self.objects(*restriction, PROPERTY)
+                            .iter()
+                            .any(data_property)
+                    })
                 })
-            })
+        };
+        let mut seen = BTreeSet::from([root]);
+        let mut pending = vec![root];
+        while let Some(node) = pending.pop() {
+            if used(node) {
+                return true;
+            }
+            for equivalent in self
+                .objects(node, EQUIVALENT_CLASS)
+                .into_iter()
+                .chain(subjects(node, EQUIVALENT_CLASS))
+            {
+                if seen.insert(equivalent) {
+                    pending.push(equivalent);
+                }
+            }
+        }
+        false
+    }
+
+    /// The data properties of the source: those typed `owl:DatatypeProperty` or qualified
+    /// by a data range, closed under `rdfs:subPropertyOf` and `owl:equivalentProperty` in
+    /// both directions, since a property related to a data property is a data property.
+    fn data_properties(&self) -> BTreeSet<TermId> {
+        let mut related = BTreeMap::<TermId, BTreeSet<TermId>>::new();
+        for predicate in [SUBPROPERTY, EQUIVALENT_PROPERTY] {
+            let mut rows = self.rel.select_semantic(predicate, Bound::Any);
+            while let Some((subject, object, _, _)) = rows.next() {
+                related.entry(subject).or_default().insert(object);
+                related.entry(object).or_default().insert(subject);
+            }
+        }
+        let mut closed = self.properties.clone();
+        let mut pending: Vec<_> = closed.iter().copied().collect();
+        while let Some(property) = pending.pop() {
+            for next in related.get(&property).into_iter().flatten() {
+                if closed.insert(*next) {
+                    pending.push(*next);
+                }
+            }
+        }
+        closed
     }
 
     fn prepare(&mut self, root: TermId) -> gmeow_errors::Result<Arc<DatatypePlan>> {

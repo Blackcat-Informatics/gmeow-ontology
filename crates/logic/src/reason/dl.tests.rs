@@ -90,6 +90,7 @@ const OWL_ASYMMETRIC_PROPERTY: &str = "http://www.w3.org/2002/07/owl#AsymmetricP
 const OWL_IRREFLEXIVE_PROPERTY: &str = "http://www.w3.org/2002/07/owl#IrreflexiveProperty";
 const OWL_PROPERTY_DISJOINT_WITH: &str = "http://www.w3.org/2002/07/owl#propertyDisjointWith";
 const OWL_EQUIVALENT_PROPERTY: &str = "http://www.w3.org/2002/07/owl#equivalentProperty";
+const RDFS_SUBPROPERTY_OF: &str = "http://www.w3.org/2000/01/rdf-schema#subPropertyOf";
 const OWL_ALL_DISJOINT_PROPERTIES: &str = "http://www.w3.org/2002/07/owl#AllDisjointProperties";
 const OWL_ALL_DISJOINT_CLASSES: &str = "http://www.w3.org/2002/07/owl#AllDisjointClasses";
 const OWL_ALL_DIFFERENT: &str = "http://www.w3.org/2002/07/owl#AllDifferent";
@@ -1253,6 +1254,45 @@ fn an_enumeration_redefining_an_intrinsic_datatype_is_withheld() {
                 ))),
         "{verdict:?}"
     );
+}
+
+/// A resource enumeration is a data range wherever a data range is required, not only as
+/// the declared range of a typed data property: as the range of a sub-property or an
+/// equivalent property of a data property, and as a class equivalent to a declared data
+/// range. Each such world carries the datatype refusal.
+#[test]
+fn an_enumeration_reached_as_a_data_range_is_refused() {
+    let e = "http://gmeow.example/E";
+    let q = "http://gmeow.example/q";
+    let r = "http://gmeow.example/R";
+    for extra in [
+        vec![quad(q, RDFS_SUBPROPERTY_OF, P), quad(q, RDFS_RANGE, e)],
+        vec![quad(q, OWL_EQUIVALENT_PROPERTY, P), quad(q, RDFS_RANGE, e)],
+        vec![quad(P, RDFS_RANGE, r), quad(r, OWL_EQUIVALENT_CLASS, e)],
+    ] {
+        let mut quads = vec![
+            quad(e, ONE_OF, "http://gmeow.example/l0"),
+            quad("http://gmeow.example/l0", FIRST, A),
+            quad("http://gmeow.example/l0", REST, NIL),
+            quad(P, TYPE, DATATYPE_PROPERTY),
+        ];
+        quads.extend(extra);
+        let verdict = dl_consistency(
+            crate::reason::prepare_reasoning_input(dataset(quads).as_ref()).unwrap(),
+            &crate::reason::SelectedDomains::new([]).unwrap(),
+        )
+        .expect("a data range of individuals is a datatype gap");
+        assert!(
+            verdict
+                .gaps
+                .iter()
+                .any(|gap| gap.code == "reason.dl-gap.native-datatype"
+                    && gap
+                        .message
+                        .contains("a datatype enumeration member must be a literal")),
+            "{verdict:?}"
+        );
+    }
 }
 
 /// A nominal class with a second, class-valued definition is a class, not a data range:

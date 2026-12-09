@@ -626,28 +626,92 @@ fn a_conjunctive_disjunct_satisfies_its_disjunction() {
     assert!(is_consistent(dataset(quads).as_ref()));
 }
 
-/// Resolving a class definition is bounded in the nodes it expands, not only in its depth.
-/// Each `Nᵢ` here is `owl:unionOf (Nᵢ₊₁ Nᵢ₊₁)`, so the definition of `N0` names `N1`
-/// twice, `N2` four times and the leaf 2¹⁸ times. The world is satisfiable, and a
-/// resolution that exceeds its expansion allowance is an unsupported definition, so the
+/// A chain of definitions over `Nᵢ` built from `shape` for every level below `levels`,
+/// with `x ∈ N0`.
+fn definition_chain(
+    levels: usize,
+    shape: impl Fn(&str, &str, usize) -> Vec<RdfQuad>,
+) -> Vec<RdfQuad> {
+    let node = |level: usize| format!("http://ex/N{level}");
+    let mut quads = vec![quad("http://ex/x", RDF_TYPE, &node(0))];
+    for level in 0..levels {
+        quads.extend(shape(&node(level), &node(level + 1), level));
+    }
+    quads
+}
+
+/// A one- or two-member list at `head`.
+fn members(head: &str, first: &str, second: Option<&str>) -> Vec<RdfQuad> {
+    let Some(second) = second else {
+        return vec![quad(head, RDF_FIRST, first), quad(head, RDF_REST, RDF_NIL)];
+    };
+    let tail = format!("{head}/rest");
+    vec![
+        quad(head, RDF_FIRST, first),
+        quad(head, RDF_REST, &tail),
+        quad(&tail, RDF_FIRST, second),
+        quad(&tail, RDF_REST, RDF_NIL),
+    ]
+}
+
+/// Resolution expands a shared child once and builds conjunctions and disjunctions in
+/// canonical form, so definitions that name the same child twice stay small however
+/// deeply they nest. Over 17 levels: `Nᵢ ≡ Nᵢ₊₁ ⊔ Nᵢ₊₁` and `Nᵢ ≡ (Nᵢ₊₁) ⊓ (Nᵢ₊₁)` with
+/// `Nᵢ ≡ ⊔(Nᵢ₊₁)` are consistent, and `Nᵢ ≡ ¬Nᵢ₊₁` with `Nᵢ ≡ ⊔(Nᵢ₊₁)` makes every
+/// `Nᵢ` empty, so `x ∈ N0` is inconsistent.
+#[test]
+fn definitions_sharing_a_child_are_decided_at_any_depth() {
+    let twice = definition_chain(17, |node, child, level| {
+        let list = format!("http://ex/u{level}");
+        let mut quads = vec![quad(node, OWL_UNION_OF, &list)];
+        quads.extend(members(&list, child, Some(child)));
+        quads
+    });
+    assert!(is_consistent(dataset(twice).as_ref()));
+    let both = definition_chain(17, |node, child, level| {
+        let (and, or) = (format!("http://ex/i{level}"), format!("http://ex/u{level}"));
+        let mut quads = vec![
+            quad(node, OWL_INTERSECTION_OF, &and),
+            quad(node, OWL_UNION_OF, &or),
+        ];
+        quads.extend(members(&and, child, None));
+        quads.extend(members(&or, child, None));
+        quads
+    });
+    assert!(is_consistent(dataset(both).as_ref()));
+    let complement = definition_chain(17, |node, child, level| {
+        let or = format!("http://ex/u{level}");
+        let mut quads = vec![
+            quad(node, OWL_COMPLEMENT_OF, child),
+            quad(node, OWL_UNION_OF, &or),
+        ];
+        quads.extend(members(&or, child, None));
+        quads
+    });
+    assert!(is_inconsistent(dataset(complement).as_ref()));
+}
+
+/// Resolving a class definition is bounded in the concept nodes it materializes. With
+/// `Nᵢ ≡ Nᵢ₊₁ ⊔ (Nᵢ₊₁ ⊓ Aᵢ)` for distinct `Aᵢ` nothing simplifies, so the definition of
+/// `N0` unfolds into a tree that doubles with each of its 13 levels. The world is
+/// satisfiable, and a resolution past its allowance is an unsupported definition, so the
 /// world withholds with that obstruction instead of materializing the tree.
 #[test]
 fn a_definition_beyond_the_expansion_allowance_withholds() {
-    let node = |level: usize| format!("http://ex/N{level}");
-    let mut quads = vec![quad("http://ex/x", RDF_TYPE, &node(0))];
-    for level in 0..18 {
-        let (first, second) = (
-            format!("http://ex/l{level}a"),
-            format!("http://ex/l{level}b"),
+    let quads = definition_chain(13, |node, child, level| {
+        let (or, inner, and) = (
+            format!("http://ex/u{level}"),
+            format!("http://ex/I{level}"),
+            format!("http://ex/i{level}"),
         );
-        quads.extend([
-            quad(&node(level), OWL_UNION_OF, &first),
-            quad(&first, RDF_FIRST, &node(level + 1)),
-            quad(&first, RDF_REST, &second),
-            quad(&second, RDF_FIRST, &node(level + 1)),
-            quad(&second, RDF_REST, RDF_NIL),
-        ]);
-    }
+        let mut quads = vec![
+            quad(node, OWL_UNION_OF, &or),
+            quad(&inner, OWL_INTERSECTION_OF, &and),
+        ];
+        quads.extend(members(&or, child, Some(&inner)));
+        quads.extend(members(&and, child, Some(&format!("http://ex/A{level}"))));
+        quads
+    });
     let Some(RefutationCertificate::OutOfFragment { reason }) = decide(dataset(quads).as_ref())
     else {
         panic!("an expansion beyond the allowance is not decided")

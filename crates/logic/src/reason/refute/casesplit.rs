@@ -46,7 +46,7 @@
 //! one retained source Scan and the shared native store/proof DAG; source-only
 //! assertion helpers below exist exclusively for tiny synthetic tests.
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
 use purrdf::{DatasetView, RdfTerm, TermValue};
 
@@ -207,12 +207,14 @@ const DECLARATION_TYPE_OBJECTS: &[&str] = &[
 /// unsupported model construct, never an ordinary named-class replacement.
 const RESOLVE_DEPTH: u32 = 64;
 
-/// Maximum class-expression nodes one resolution expands. A definition that names a
-/// shared child more than once expands it once per occurrence, so nested definitions of
-/// that kind grow exponentially with depth. Exceeding the allowance is an unsupported
-/// model construct, like exceeding [`RESOLVE_DEPTH`]. The value is far above the size of
-/// an authored definition and bounds the materialized concept before any search step.
-const RESOLVE_EXPANSION: u32 = 65_536;
+/// Maximum concept nodes one resolution materializes. A resolution expands each node once
+/// and builds conjunctions and disjunctions in canonical form, but a definition that names
+/// a shared child in positions that do not simplify still unfolds into a tree that grows
+/// with every such level. The search clones a label set per branch and walks each concept,
+/// so the allowance bounds that work before any search step. Exceeding it is an
+/// unsupported model construct, like exceeding [`RESOLVE_DEPTH`]. The value is far above
+/// the size of an authored definition.
+const RESOLVE_EXPANSION: u32 = 4_096;
 
 /// The maximum case-split search RECURSION depth (nested nondeterministic branch
 /// points along one DFS path). The selected step allowance alone is NOT a recursion
@@ -241,6 +243,94 @@ fn negate(c: Concept) -> Concept {
         // The complement of a nominal set is not a sound fragment concept.
         Concept::Nominals(_) | Concept::Blocked => Concept::Blocked,
     }
+}
+
+/// The conjunction of `parts` in canonical form: nested conjunctions are flattened in
+/// order, a repeated or `Top` conjunct is dropped, and a `Bottom` conjunct or an atom with
+/// its own negation makes the whole `Bottom`. Each step is an equivalence, so the result
+/// holds of exactly the elements the conjunction does.
+fn conjunction(parts: Vec<Concept>) -> Concept {
+    let mut kept = Vec::new();
+    let mut seen = BTreeSet::new();
+    let mut pending: VecDeque<Concept> = parts.into();
+    while let Some(part) = pending.pop_front() {
+        match part {
+            Concept::And(inner) => {
+                for concept in inner.into_iter().rev() {
+                    pending.push_front(concept);
+                }
+            }
+            Concept::Top => {}
+            Concept::Bottom => return Concept::Bottom,
+            other => {
+                if seen.insert(other.clone()) {
+                    kept.push(other);
+                }
+            }
+        }
+    }
+    if kept.iter().any(|concept| complemented(concept, &seen)) {
+        return Concept::Bottom;
+    }
+    match kept.len() {
+        0 => Concept::Top,
+        1 => kept.remove(0),
+        _ => Concept::And(kept),
+    }
+}
+
+/// The disjunction of `parts` in canonical form, the dual of [`conjunction`].
+fn disjunction(parts: Vec<Concept>) -> Concept {
+    let mut kept = Vec::new();
+    let mut seen = BTreeSet::new();
+    let mut pending: VecDeque<Concept> = parts.into();
+    while let Some(part) = pending.pop_front() {
+        match part {
+            Concept::Or(inner) => {
+                for concept in inner.into_iter().rev() {
+                    pending.push_front(concept);
+                }
+            }
+            Concept::Bottom => {}
+            Concept::Top => return Concept::Top,
+            other => {
+                if seen.insert(other.clone()) {
+                    kept.push(other);
+                }
+            }
+        }
+    }
+    if kept.iter().any(|concept| complemented(concept, &seen)) {
+        return Concept::Top;
+    }
+    match kept.len() {
+        0 => Concept::Bottom,
+        1 => kept.remove(0),
+        _ => Concept::Or(kept),
+    }
+}
+
+/// True when `concept` is a positive atom whose negation is also in `others`.
+fn complemented(concept: &Concept, others: &BTreeSet<Concept>) -> bool {
+    matches!(concept, Concept::Pos(atom) if others.contains(&Concept::Neg(atom.clone())))
+}
+
+/// The number of concept nodes in `concept`.
+fn concept_size(concept: &Concept) -> u32 {
+    match concept {
+        Concept::And(parts) | Concept::Or(parts) => parts
+            .iter()
+            .fold(1_u32, |size, part| size.saturating_add(concept_size(part))),
+        _ => 1,
+    }
+}
+
+/// One resolution's state: every node it has resolved, and the concept nodes it has
+/// materialized against [`RESOLVE_EXPANSION`].
+#[derive(Default)]
+struct Expansion {
+    resolved: BTreeMap<String, (Concept, Support)>,
+    spent: u32,
 }
 
 fn concept_contains_blocked(c: &Concept) -> bool {
@@ -1244,10 +1334,8 @@ impl Ctx {
                     .or_default()
                     .extend(&support);
             }
-            if resolver.definition_count(owner) > 1
-                && let Concept::And(parts) = concept
-            {
-                several.push((parts, support));
+            if resolver.definition_count(owner) > 1 {
+                several.push(resolver.definitions(owner));
             }
         }
         // An axiom keyed on a class that labels itself is a told subsumer of that label. Any
@@ -1628,37 +1716,64 @@ impl Resolver<'_> {
 
     /// The concept of `node` and the support of every definition it uses. The concept
     /// contains [`Concept::Blocked`] where the resolution exceeds [`RESOLVE_DEPTH`] or
-    /// [`RESOLVE_EXPANSION`]. Each call has its own allowance, which the nested
-    /// occurrences it expands share, so every call for one node returns the same concept.
+    /// [`RESOLVE_EXPANSION`]. Each call resolves every node once, reuses that concept at
+    /// each further occurrence, and charges every node it materializes to its own
+    /// allowance, so every call for one node returns the same concept.
     fn resolve_node(&self, node: &str, intrinsic: bool) -> (Concept, Support) {
-        let mut allowance = RESOLVE_EXPANSION;
-        self.expand(node, 0, intrinsic, &mut allowance)
+        let mut expansion = Expansion::default();
+        let (parts, support) = self.parts(node, 0, intrinsic, &mut expansion);
+        (conjunction(parts), support)
     }
 
-    fn expand(
+    /// Each definition of `node`, resolved on its own, with the support of all of them.
+    fn definitions(&self, node: &str) -> (Vec<Concept>, Support) {
+        let mut expansion = Expansion::default();
+        self.parts(node, 0, false, &mut expansion)
+    }
+
+    fn expand(&self, node: &str, depth: u32, expansion: &mut Expansion) -> (Concept, Support) {
+        if let Some((concept, support)) = expansion.resolved.get(node) {
+            let size = concept_size(concept);
+            if expansion.spent.saturating_add(size) > RESOLVE_EXPANSION {
+                return (Concept::Blocked, Support::default());
+            }
+            expansion.spent += size;
+            return (concept.clone(), support.clone());
+        }
+        let (parts, support) = self.parts(node, depth, true, expansion);
+        let concept = conjunction(parts);
+        expansion
+            .resolved
+            .insert(node.to_owned(), (concept.clone(), support.clone()));
+        (concept, support)
+    }
+
+    /// The concept of each definition of `node`. A node with none is its own atom, so its
+    /// only part is `Pos(node)`.
+    fn parts(
         &self,
         node: &str,
         depth: u32,
         intrinsic: bool,
-        allowance: &mut u32,
-    ) -> (Concept, Support) {
-        if depth >= RESOLVE_DEPTH || *allowance == 0 {
-            return (Concept::Blocked, Support::default());
+        expansion: &mut Expansion,
+    ) -> (Vec<Concept>, Support) {
+        if depth >= RESOLVE_DEPTH || expansion.spent >= RESOLVE_EXPANSION {
+            return (vec![Concept::Blocked], Support::default());
         }
-        *allowance -= 1;
+        expansion.spent += 1;
         let marker = semantic_value(RDF_TYPE, TermValue::iri(node));
         if intrinsic && marker.as_iri() == Some(OWL_THING) {
-            return (Concept::Top, Support::default());
+            return (vec![Concept::Top], Support::default());
         }
         if intrinsic && marker.as_iri() == Some(OWL_NOTHING) {
-            return (Concept::Bottom, Support::default());
+            return (vec![Concept::Bottom], Support::default());
         }
         // Each definition of a node is an equivalence, so a node with several definitions
         // is their conjunction; none of them is dropped.
         let mut parts = Vec::new();
         let mut support = Support::default();
         if let Some(inner) = self.w.complement_of.get(node) {
-            let (concept, proof) = self.expand(inner, depth + 1, true, allowance);
+            let (concept, proof) = self.expand(inner, depth + 1, expansion);
             parts.push(negate(concept));
             support.extend(&proof.merge(&self.w.support(node, OWL_COMPLEMENT_OF, inner)));
         }
@@ -1695,22 +1810,21 @@ impl Resolver<'_> {
             let concepts = members
                 .iter()
                 .map(|member| {
-                    let (concept, proof) = self.expand(member, depth + 1, true, allowance);
+                    let (concept, proof) = self.expand(member, depth + 1, expansion);
                     support.extend(&proof);
                     concept
                 })
                 .collect();
             parts.push(if predicate == OWL_UNION_OF {
-                Concept::Or(concepts)
+                disjunction(concepts)
             } else {
-                Concept::And(concepts)
+                conjunction(concepts)
             });
         }
-        match parts.len() {
-            0 => (Concept::Pos(node.to_owned()), Support::default()),
-            1 => (parts.remove(0), support),
-            _ => (Concept::And(parts), support),
+        if parts.is_empty() {
+            return (vec![Concept::Pos(node.to_owned())], Support::default());
         }
+        (parts, support)
     }
 
     /// The enumerated individuals of a nominal owner, with the support of its definition,
