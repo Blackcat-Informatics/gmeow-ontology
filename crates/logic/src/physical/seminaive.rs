@@ -1566,10 +1566,10 @@ impl CellResolver for RelationCellResolver<'_> {
     fn dimension(&self, iri: &str) -> Option<gmeow_math::dimension::DimVector> {
         // The ONLY substrate the `math:` dimension-gate builtins (`DimEqual`/
         // `DimProduct`) ever probe: a constraint-tagged violation rule's forward
-        // chase seeds its `RelationStore` from the FULL asserted quad set (via
-        // `WorldStore::load_dataset`, never the literal-dropping typed-EDB fact
-        // stream), so a dimension's `math:baseDimensionExponent` cells — numerator
-        // and denominator literals included — are present here to walk.
+        // chase seeds its `RelationStore` from the full native input, literal objects
+        // included (never the literal-dropping fixed-calculus EDB), so a dimension's
+        // `math:baseDimensionExponent` cells — numerator and denominator literals
+        // included — are present here to walk.
         load_dimension_cells(self, iri)
     }
 }

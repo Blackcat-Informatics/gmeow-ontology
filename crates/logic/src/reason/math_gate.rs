@@ -7,24 +7,27 @@
 //! `slices/grounding/math/module.ttl` (`math:DimensionalHomogeneityConstraint`,
 //! `math:IntegralDimensionCompositionConstraint`) into VIOLATION-EMITTING forward
 //! `EvalRule`s ([`crate::relational_core::lower_constraint_violation_rules`]) and drives
-//! them through the native forward semi-naive chase over the SAME dataset `verify()` is
-//! checking, so a `math:DimensionalInhomogeneity` marker is REASONER-derived from the
-//! authored laws, never a Rust side-channel decision.
+//! them through [`crate::reason::reason_prepared_program`], the one forward path every
+//! program-driven reasoning entry shares, over the SAME dataset `verify()` is checking,
+//! so a `math:DimensionalInhomogeneity` marker is REASONER-derived from the authored
+//! laws, never a Rust side-channel decision.
 //!
-//! # A dedicated dimensional-verification profile
+//! # Input
 //!
 //! [`crate::reason::prepare_reasoning_input`] preserves native literal identity and
-//! default and named source contexts in [`crate::reason::PreparedReasoningInput`].
-//! This gate selects a union of dimension-relevant asserted statements and the
-//! caller's derived edges for its own violation rules.
+//! default and named source contexts in [`crate::reason::PreparedReasoningInput`], so the
+//! exact-rational exponent cells the dimension builtins read arrive as literal facts of
+//! the same input the reasoner consumes. This gate selects a union of dimension-relevant
+//! asserted statements and the caller's derived edges.
 //!
 //! [`promote_to_single_world`] retains predicates read by the compiled rules and
 //! dimension builtins, plus the dimension-classification `rdf:type` values. It
 //! preserves the selected terms, including exact-rational exponent literals, and
-//! places them in one scratch world. [`WorldStore::from_dataset`] loads that
-//! projection; [`compile_cached`] prepares the rules and [`materialize_native`]
-//! derives the violation markers. The scratch world belongs to this gate and does
-//! not alter the caller's source contexts.
+//! places them in one scratch world, because a dimension law spans every original
+//! context. The scratch world belongs to this gate and does not alter the caller's
+//! source contexts. The prepared rules run unchanged as a
+//! [`crate::program_analysis::PreparedProgram`]; a marker is a non-asserted row whose
+//! rule is one of the gate's own violation rules.
 //!
 //! # Module and [`dimension_gate_markers`] visibility
 //!
@@ -38,9 +41,7 @@ use std::sync::Arc;
 
 use purrdf::{RdfDataset, RdfDatasetBuilder, RdfQuad, RdfTerm, TermValue};
 
-use crate::physical::{NativeOutcome, compile_cached, materialize_native};
 use crate::rule_ir::EvalRule;
-use crate::store::WorldStore;
 
 /// Wrap a math-dimension-gate condition message as a typed diagnostic on the shared
 /// substrate, preserving the authored text verbatim.
@@ -64,12 +65,6 @@ const RDFS_SEE_ALSO: &str = "http://www.w3.org/2000/01/rdf-schema#seeAlso";
 /// from all original contexts participate in this shared world. It exists only in
 /// this module's transient [`WorldStore`] and never leaks into the caller's data.
 const MATH_GATE_WORLD: &str = "https://blackcatinformatics.ca/gmeow/graph/math-dimension-gate";
-/// The plan-cache contract-hash namespace for the compiled violation rules — distinct
-/// from [`crate::reason::native_contract_hash`]'s DL/EL contract, so the two never
-/// collide in the shared process-wide plan cache.
-const MATH_GATE_CONTRACT: &str =
-    "https://blackcatinformatics.ca/gmeow/reason/math-dimension-gate/v1";
-
 /// The exact-rational dimension-cell predicates the `=:=` / `⊕` dimension builtins walk
 /// on demand (via [`crate::physical::builtin_eval::load_dimension_cells`]) to project a
 /// dimension IRI's ℚ⁷ exponent vector out of the store. Kept in the EDB projection below
@@ -211,18 +206,6 @@ fn promote_to_single_world(
 #[path = "math_gate_routing_tests.rs"]
 mod routing_tests;
 
-/// Decode a materialized row's subject to a bare IRI — every dimension-gate violation
-/// marker's subject is a `math:DimensionalExpression` or `math:Integral` node (always an
-/// IRI or Skolemized blank node in the reified sense, never a literal).
-fn subject_iri(term: &TermValue) -> gmeow_errors::Result<String> {
-    match term {
-        TermValue::Iri(iri) => Ok(iri.clone()),
-        other => Err(math_gate_err(format!(
-            "math dimension-gate: a violation marker's subject must be an IRI, got {other:?}"
-        ))),
-    }
-}
-
 /// Run the reasoner-derived `math:` dimensional-homogeneity gate over the reasoned closure
 /// (`edb` UNIONED with the DL-`derived` non-EDB edges the caller layered onto the reasoned
 /// graph), returning every materialized `(subject, failure_class)` marker pair —
@@ -240,10 +223,9 @@ fn subject_iri(term: &TermValue) -> gmeow_errors::Result<String> {
 ///
 /// # Errors
 ///
-/// Returns `Err` if the promoted closure fails to freeze, if the compiled violation rules
-/// are (unexpectedly) not stratifiable, or if the native forward chase declines the
-/// program — every case a genuine internal-invariant failure, never a silent empty result
-/// standing in for an error.
+/// Returns `Err` if the promoted closure fails to freeze, or if the reasoning pass
+/// refuses the compiled violation rules or does not complete — every case a genuine
+/// internal-invariant failure, never a silent empty result standing in for an error.
 pub fn dimension_gate_markers(
     edb: &RdfDataset,
     derived: &[RdfQuad],
@@ -262,43 +244,38 @@ pub(crate) fn dimension_gate_markers_with_rules(
 
     let keep_predicates = gate_read_predicates(rules);
     let promoted = promote_to_single_world(edb, derived, &keep_predicates)?;
-    let store = WorldStore::from_dataset(promoted.as_ref())?;
+    let input = crate::reason::prepare_reasoning_input(promoted.as_ref())?;
+    let prepared = crate::program_analysis::prepare_rules_program(rules)?;
+    // The gate's laws are violation rules, not domain axioms: they select no intrinsic
+    // nonempty-domain claim, so no logical world is selected beyond the input's own.
+    let domains = crate::physical::SelectedDomains::new([])?;
+    let (result, _, _) = crate::reason::reason_prepared_program(&prepared, input, &domains, None)?;
+    if result.evaluation != crate::result::EvaluationStatus::Completed {
+        return Err(math_gate_err(format!(
+            "math dimension-gate: the reasoning pass did not complete ({:?})",
+            result.evaluation
+        )));
+    }
 
-    let lookup = compile_cached(MATH_GATE_CONTRACT, rules.to_vec());
-    let Some(executable) = lookup.executable else {
-        return Err(math_gate_err(
-            "math dimension-gate: the compiled violation rules are not stratifiable — an \
-             internal invariant is violated (the two authored laws are single-stratum, \
-             negation-free Horn-shaped rules)"
-                .to_owned(),
-        ));
-    };
-
-    let outcome = materialize_native(&store, executable.as_ref(), None)?;
-    let budgeted = match outcome {
-        NativeOutcome::Decided(budgeted) => budgeted,
-        NativeOutcome::Unsupported(kind) => {
-            return Err(math_gate_err(format!(
-                "math dimension-gate: the native forward chase declined the compiled \
-                 violation rules ({kind:?})"
-            )));
-        }
-    };
-
+    // A marker is a row the gate's OWN violation rules derived. The fixed calculi that
+    // run beside them in the same pass derive rows too; none of those is a finding.
+    let gate_rules: BTreeSet<&str> = rules.iter().map(|rule| rule.rule_iri.as_str()).collect();
     let mut markers: Vec<(String, String)> = Vec::new();
-    for row in budgeted.rows {
-        // Drop the echoed-EDB rows: a violation marker is always chase-DERIVED, and the
-        // caller's data never asserts `a math:DimensionalInhomogeneity` directly.
-        if row.rule_iri == crate::provenance::ASSERT_RULE_IRI {
+    for row in result.inferred() {
+        if row.is_edb || row.predicate != RDF_TYPE {
             continue;
         }
-        if row.predicate != RDF_TYPE {
+        if !row
+            .rule_name
+            .as_deref()
+            .is_some_and(|rule| gate_rules.contains(rule))
+        {
             continue;
         }
         let TermValue::Iri(class) = &row.object else {
             continue;
         };
-        markers.push((subject_iri(&row.subject)?, class.clone()));
+        markers.push((row.subject.clone(), class.clone()));
     }
     markers.sort();
     markers.dedup();

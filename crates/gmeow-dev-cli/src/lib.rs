@@ -30,6 +30,7 @@ mod dev_loze_coverage;
 mod dev_loze_inventory;
 mod dev_loze_trace;
 mod dev_medium_sweep;
+mod dev_moded_builtins;
 mod dev_native_receipt_vectors;
 mod dev_pipeline_reads;
 mod dev_pipeline_scope;

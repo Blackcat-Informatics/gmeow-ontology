@@ -1,0 +1,17 @@
+{
+  "op": "rational_multiply",
+  "mode": "value",
+  "program": ":- prefix(ex, 'https://example.org/moded/').\nex:ans(X, D) :- X is 0, A is 2/3, B is 9/4, D is A * B.\n?- ex:ans(X, D).\n",
+  "checks": [
+    {
+      "var": "D",
+      "value_kind": "rational",
+      "expected": "3/2"
+    }
+  ],
+  "provenance": {
+    "generator": "hand-derived exact-ℚ reference",
+    "derivation": "2/3 * 9/4 = 18/12, reduced by gcd 6 to 3/2.",
+    "note": "independently derived; never hand-edited to match the native engine"
+  }
+}

@@ -262,6 +262,30 @@ impl PreparedProgram {
         })
     }
 
+    /// A preparation over already-lowered executable rules, with no source program.
+    /// The caller owns the rules' authored identity (their `rule_iri`s and the digest
+    /// `identity` that commits to the whole rule set).
+    fn from_rules(rules: Vec<EvalRule>, identity: [u8; 32]) -> Self {
+        let empty = LogicProgram::new(vec![], vec![], vec![], None);
+        Self {
+            identity,
+            admission: crate::native_semantics::ProgramAdmission::capture(
+                &empty,
+                SourceAdmissionProfile::WorldLocalTemplatesV1,
+            ),
+            rules,
+            existential_rules: Vec::new(),
+            preservation: PreservationClaim::exact(),
+            formula_rules: BTreeMap::new(),
+            denial_owners: BTreeMap::new(),
+            incomplete_formulas: BTreeSet::new(),
+            joint: Mutex::new(None),
+            reasoning_rules: std::sync::OnceLock::new(),
+            schema_plans: Mutex::new(SchemaPlans::default()),
+            schema_templates: Mutex::new(SchemaTemplates::default()),
+        }
+    }
+
     /// Share the ordinary/existential execution plan across selected stores.
     pub(crate) fn joint_program(&self) -> gmeow_errors::Result<NativeOutcome<Arc<JointProgram>>> {
         self.prepare_joint(
@@ -562,9 +586,42 @@ fn prepare_program_view(
     profile: SourceAdmissionProfile,
     selected: Option<SelectedSource<'_, '_>>,
 ) -> gmeow_errors::Result<Arc<PreparedProgram>> {
+    let key = preparation_identity(program, &profile)?;
+    prepare_cached(key, || {
+        PreparedProgram::lower(program, key, profile, selected)
+    })
+}
+
+/// Prepare already-lowered executable rules (for example the violation rules a gate
+/// hydrates from its authenticated law record) for the one program-driven reasoning
+/// path, once per rule-set identity. The rules are carried unchanged: no source program
+/// exists, so nothing is lowered, selected or dropped.
+///
+/// # Errors
+///
+/// Returns `Err` if the rule set cannot be identified.
+pub(crate) fn prepare_rules_program(
+    rules: &[EvalRule],
+) -> gmeow_errors::Result<Arc<PreparedProgram>> {
+    let mut digest = ProgramDigest::default();
+    digest.hasher.update(b"gmeow-native-rules-preparation-v1\0");
+    ciborium::ser::into_writer(rules, &mut digest).map_err(|error| {
+        gmeow_errors::Diag::of_kind(crate::error::Lower {
+            detail: format!("cannot identify the prepared rule set: {error}"),
+        })
+    })?;
+    let key = *digest.hasher.finalize().as_bytes();
+    prepare_cached(key, || Ok(PreparedProgram::from_rules(rules.to_vec(), key)))
+}
+
+/// The one process-wide preparation cache. A miss lowers outside the lock; an
+/// oversized preparation is returned without being retained.
+fn prepare_cached(
+    key: [u8; 32],
+    lower: impl FnOnce() -> gmeow_errors::Result<PreparedProgram>,
+) -> gmeow_errors::Result<Arc<PreparedProgram>> {
     static CACHE: OnceLock<Mutex<PreparationCache>> = OnceLock::new();
     let cache = CACHE.get_or_init(|| Mutex::new(PreparationCache::default()));
-    let key = preparation_identity(program, &profile)?;
     if let Some(prepared) = cache
         .lock()
         .expect("native program cache poisoned")
@@ -572,7 +629,7 @@ fn prepare_program_view(
     {
         return Ok(prepared);
     }
-    let prepared = Arc::new(PreparedProgram::lower(program, key, profile, selected)?);
+    let prepared = Arc::new(lower()?);
     if !prepared.cacheable() {
         return Ok(prepared);
     }
