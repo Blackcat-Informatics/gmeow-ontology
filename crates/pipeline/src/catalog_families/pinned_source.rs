@@ -717,7 +717,6 @@ where
 }
 
 /// Follow a cited source to the module, target and native owner of each grounding row.
-#[must_use]
 pub fn follow_cited_source<'a>(
     traces: &'a [SourceTrace],
     cited_source: &'a str,

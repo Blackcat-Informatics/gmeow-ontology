@@ -124,7 +124,7 @@ fn crate_name(manifest: &Value) -> Option<&str> {
 fn dependency_tables(manifest: &Value) -> Vec<&gmeow_toml_value::Table> {
     let mut tables = Vec::new();
     for key in DEP_TABLE_KEYS {
-        if let Some(table) = manifest.get(*key).and_then(Value::as_table) {
+        if let Some(table) = manifest.get(key).and_then(Value::as_table) {
             tables.push(table);
         }
     }
