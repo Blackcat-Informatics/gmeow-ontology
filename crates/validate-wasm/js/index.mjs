@@ -15,6 +15,7 @@ import init, {
   bundle_dataset,
   gmn_codebook_digest,
   gmn_validate,
+  install_scratch,
   validate,
   version,
 } from "./pkg/gmeow_validate_wasm.js";
@@ -25,7 +26,7 @@ import init, {
 // cache is cleared so a later call can retry.
 let _ready = null;
 
-async function instantiate(wasmBytesOrUrl) {
+async function instantiate(wasmBytesOrUrl, scratchOpener) {
   if (wasmBytesOrUrl !== undefined) {
     await init({ module_or_path: wasmBytesOrUrl });
   } else if (typeof process !== "undefined" && process.versions?.node) {
@@ -38,6 +39,7 @@ async function instantiate(wasmBytesOrUrl) {
   } else {
     await init();
   }
+  install_scratch(scratchOpener);
 }
 
 /**
@@ -46,9 +48,9 @@ async function instantiate(wasmBytesOrUrl) {
  * in a browser, pass the bytes/URL (or omit to fetch the colocated `.wasm`). Must be
  * awaited once before `validate` / `version` are used.
  */
-export function ready(wasmBytesOrUrl) {
+export function ready(wasmBytesOrUrl, scratchOpener = openScratch) {
   if (_ready === null) {
-    _ready = instantiate(wasmBytesOrUrl).catch((error) => {
+    _ready = instantiate(wasmBytesOrUrl, scratchOpener).catch((error) => {
       _ready = null;
       throw error;
     });
@@ -56,4 +58,46 @@ export function ready(wasmBytesOrUrl) {
   return _ready;
 }
 
-export { bundle_dataset, gmn_codebook_digest, gmn_validate, validate, version };
+export { bundle_dataset, gmn_codebook_digest, gmn_validate, install_scratch, validate, version };
+
+// Host-owned replay scratch. The bundle import stages its transformed frames, accepted
+// rows and resolved quads here, in JavaScript memory held as fixed chunks, never in the
+// module's linear memory. The module draws one object per staged stream from the opener.
+const SCRATCH_CHUNK_BYTES = 1 << 20;
+
+/** The default host scratch opener: a fresh, empty, chunked in-memory object per call. */
+export function openScratch() {
+  const chunks = [];
+  let length = 0;
+  return {
+    len: () => length,
+    readInto(position, view) {
+      let done = 0;
+      while (done < view.length && position + done < length) {
+        const at = position + done;
+        const offset = at % SCRATCH_CHUNK_BYTES;
+        const count = Math.min(view.length - done, SCRATCH_CHUNK_BYTES - offset, length - at);
+        view.set(chunks[Math.floor(at / SCRATCH_CHUNK_BYTES)].subarray(offset, offset + count), done);
+        done += count;
+      }
+      return done;
+    },
+    writeAt(position, bytes) {
+      let done = 0;
+      while (done < bytes.length) {
+        const at = position + done;
+        const chunk = Math.floor(at / SCRATCH_CHUNK_BYTES);
+        const offset = at % SCRATCH_CHUNK_BYTES;
+        while (chunks.length <= chunk) chunks.push(new Uint8Array(SCRATCH_CHUNK_BYTES));
+        const count = Math.min(bytes.length - done, SCRATCH_CHUNK_BYTES - offset);
+        chunks[chunk].set(bytes.subarray(done, done + count), offset);
+        done += count;
+      }
+      length = Math.max(length, position + bytes.length);
+    },
+    finish() {
+      chunks.length = 0;
+      length = 0;
+    },
+ };
+}
