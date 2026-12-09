@@ -1830,7 +1830,7 @@ fn dependency_tables_static(manifest: &gmeow_toml_value::Value) -> Vec<&gmeow_to
     let mut tables = Vec::new();
     for key in DEP_TABLE_KEYS_STATIC {
         if let Some(table) = manifest
-            .get(*key)
+            .get(key)
             .and_then(gmeow_toml_value::Value::as_table)
         {
             tables.push(table);

@@ -624,10 +624,9 @@ fn authored_composition_gate(
             .get(declaration.composite.as_str())
             .copied()
             .flatten(),
-    ) {
-        if let Some(reason) = commutation_refusal(first, second, result) {
-            refuse(reason);
-        }
+    ) && let Some(reason) = commutation_refusal(first, second, result)
+    {
+        refuse(reason);
     }
     report
 }

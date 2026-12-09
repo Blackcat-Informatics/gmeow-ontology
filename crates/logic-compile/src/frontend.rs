@@ -133,7 +133,7 @@ pub use crate::xcl::parse_xcl_str;
 enum TopLevelProcedural {
     /// A ground `logic:termDistinct` over two named terms: the asserted non-identity of those
     /// terms, lowered to the individual-distinctness axiom the native engine reads.
-    AssertedDistinct(LogicAxiom),
+    AssertedDistinct(Box<LogicAxiom>),
     /// Any other procedural atom has no asserted reading; the reason names the canonical form.
     Refused(String),
 }
@@ -163,7 +163,7 @@ fn top_level_procedural_atom(formula: &Formula) -> Option<TopLevelProcedural> {
             crate::ir::AtomicTerm::Iri(right.clone()),
         )
     {
-        return Some(TopLevelProcedural::AssertedDistinct(axiom));
+        return Some(TopLevelProcedural::AssertedDistinct(Box::new(axiom)));
     }
     Some(TopLevelProcedural::Refused(if local == "termDistinct" {
         "a top-level logic:termDistinct asserts the non-identity of two named terms and needs two \
@@ -4765,7 +4765,7 @@ fn compile_source_graph(
     for SourceFormula { source, formula: f } in extracted_formulas {
         if f.is_trivially_horn() {
             let routed = match top_level_procedural_atom(&f) {
-                Some(TopLevelProcedural::AssertedDistinct(axiom)) => Ok(Some(axiom)),
+                Some(TopLevelProcedural::AssertedDistinct(axiom)) => Ok(Some(*axiom)),
                 Some(TopLevelProcedural::Refused(reason)) => Err(reason),
                 None => Ok(f.as_horn_axiom()),
             };

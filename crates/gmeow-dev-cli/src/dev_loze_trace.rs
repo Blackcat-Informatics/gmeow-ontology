@@ -102,12 +102,15 @@ impl Leg {
 
 /// The relation of the composed row, oriented from the LOZE target to the external target.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
-#[serde(rename_all = "camelCase")]
 pub(crate) enum Relation {
-    ExactMatch,
-    NarrowMatch,
-    BroadMatch,
-    RelatedMatch,
+    #[serde(rename = "exactMatch")]
+    Exact,
+    #[serde(rename = "narrowMatch")]
+    Narrow,
+    #[serde(rename = "broadMatch")]
+    Broad,
+    #[serde(rename = "relatedMatch")]
+    Related,
 }
 
 /// One composed correspondence.
@@ -148,35 +151,35 @@ fn compose(loze: &Leg, other: &Leg) -> (Relation, String) {
     );
     match (a, b) {
         (Position::Equal, Position::Equal) => (
-            Relation::ExactMatch,
+            Relation::Exact,
             format!(
                 "both legs are exactMatch rows with ExactPreservation at <{m}>, so equivalence \
                  is transitive through it"
             ),
         ),
         (Position::Equal | Position::Below, Position::Equal | Position::Above) => (
-            Relation::NarrowMatch,
+            Relation::Narrow,
             format!(
                 "<{m}> bounds the LOZE target from above and the external target from below; \
                  the subsumption holds only to the extent of {judgments}"
             ),
         ),
         (Position::Equal | Position::Above, Position::Equal | Position::Below) => (
-            Relation::BroadMatch,
+            Relation::Broad,
             format!(
                 "<{m}> bounds the LOZE target from below and the external target from above; \
                  the subsumption holds only to the extent of {judgments}"
             ),
         ),
         (Position::Above, Position::Above) => (
-            Relation::RelatedMatch,
+            Relation::Related,
             format!(
                 "both targets subsume <{m}>, so they overlap only while <{m}> is inhabited; no \
                  subsumption between them is entailed, under {judgments}"
             ),
         ),
         _ => (
-            Relation::RelatedMatch,
+            Relation::Related,
             format!(
                 "the legs share <{m}> but at least one leg is near rather than ordered, so no \
                  subsumption or equivalence between the targets is entailed, under {judgments}"
@@ -254,7 +257,7 @@ pub(crate) fn trace(legs: &[Leg], family_of: impl Fn(&str) -> Option<String>) ->
                 external_target: other.target.clone(),
                 external_family: family.unwrap_or_default(),
                 relation,
-                exact: relation == Relation::ExactMatch,
+                exact: relation == Relation::Exact,
                 guard,
                 loss: losses(loze, other),
                 loze_leg: loze.clone(),
@@ -427,7 +430,7 @@ pub(crate) fn read_legs(root: &Path) -> Result<(Vec<Leg>, BTreeSet<Composite>), 
                 preservation: cell
                     .preservation
                     .as_deref()
-                    .map_or_else(|| "none".to_owned(), |p| local(p)),
+                    .map_or_else(|| "none".to_owned(), local),
                 morphism_kind: cell
                     .morphism_kind
                     .as_deref()
