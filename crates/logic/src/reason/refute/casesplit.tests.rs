@@ -657,3 +657,32 @@ fn a_definition_beyond_the_expansion_allowance_withholds() {
         "{reason:?}"
     );
 }
+
+/// The obstruction for a bounded domain carries the argument that closes it. With
+/// `C ≡ {a}`, `owl:Thing ⊑ B` and `B ⊑ C`, an element outside the enumeration is in B and
+/// so in C; the published support names `B ⊑ C`, without which its premises admit such an
+/// element.
+#[test]
+fn a_bounded_domain_obstruction_carries_its_closing_argument() {
+    let mut quads = one_of("http://ex/C", "http://ex/l", &["http://ex/a"]);
+    quads.extend([
+        quad(OWL_THING, RDFS_SUBCLASSOF, "http://ex/B"),
+        quad("http://ex/B", RDFS_SUBCLASSOF, "http://ex/C"),
+    ]);
+    let edb = dataset(quads);
+    let scan = Scan::of(edb.as_ref());
+    let mut budget = test_support::SEARCH_BUDGET;
+    let (_, obstructions) = scan.run_world_budget(W, &mut budget);
+    let support = obstructions
+        .get("nominal class closure admits no element outside every enumeration")
+        .expect("the enumeration bounds the domain");
+    assert!(
+        support.rows().iter().any(|row| {
+            row.subject == TermValue::iri("http://ex/B")
+                && row.predicate == RDFS_SUBCLASSOF
+                && row.object == TermValue::iri("http://ex/C")
+        }),
+        "{:?}",
+        support.rows()
+    );
+}

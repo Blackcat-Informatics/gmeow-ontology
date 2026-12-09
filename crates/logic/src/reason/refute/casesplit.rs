@@ -1562,8 +1562,9 @@ impl Ctx {
         }
     }
 
-    /// The support of the universal obligations and enumerations when no element outside
-    /// every enumeration satisfies the universal obligations, and `None` when one does.
+    /// The support of the universal obligations and enumerations, with the closing argument
+    /// when one is found, when no element outside every enumeration satisfies the
+    /// universal obligations, and `None` when one does.
     ///
     /// The class model builds only the named individuals. A model also needs a nonempty
     /// domain, and an isolated restriction atom it decides needs fresh successors. Copies
@@ -1581,13 +1582,14 @@ impl Ctx {
         );
         for (obligation, proof) in obligations {
             support.extend(&proof);
-            if state.add(FRESH_ELEMENT, obligation, proof, budget).is_err() {
-                return Some(support);
+            if let Err(closing) = state.add(FRESH_ELEMENT, obligation, proof, budget) {
+                return Some(support.merge(&Support::of_proof(&closing)));
             }
         }
         match search(&mut state, self, budget, 0) {
             SearchResult::Sat => None,
-            SearchResult::Unsat(_) | SearchResult::Bound(_) => Some(support),
+            SearchResult::Unsat(closing) => Some(support.merge(&Support::of_proof(&closing))),
+            SearchResult::Bound(_) => Some(support),
         }
     }
 }
@@ -1626,8 +1628,8 @@ impl Resolver<'_> {
 
     /// The concept of `node` and the support of every definition it uses. The concept
     /// contains [`Concept::Blocked`] where the resolution exceeds [`RESOLVE_DEPTH`] or
-    /// [`RESOLVE_EXPANSION`]. Each call has its own allowance, so a node resolves to the
-    /// same concept wherever it is resolved.
+    /// [`RESOLVE_EXPANSION`]. Each call has its own allowance, which the nested
+    /// occurrences it expands share, so every call for one node returns the same concept.
     fn resolve_node(&self, node: &str, intrinsic: bool) -> (Concept, Support) {
         let mut allowance = RESOLVE_EXPANSION;
         self.expand(node, 0, intrinsic, &mut allowance)
