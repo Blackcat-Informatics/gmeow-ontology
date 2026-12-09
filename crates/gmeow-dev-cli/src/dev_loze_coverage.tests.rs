@@ -41,7 +41,9 @@ fn committed_coverage_is_the_derivation_of_its_inputs() {
     );
     assert_eq!(coverage.counts.verified_targets, 0);
     assert_eq!(
-        coverage.render().expect("render").into_bytes(),
+        crate::dev_common::pretty_json(&coverage, "coverage")
+            .expect("render")
+            .into_bytes(),
         committed(COVERAGE_PATH),
         "run `gmeow-dev loze-coverage --write`"
     );

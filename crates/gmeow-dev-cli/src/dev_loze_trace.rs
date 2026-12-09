@@ -457,18 +457,6 @@ pub enum Mode {
     Write,
 }
 
-/// `gmeow-dev loze-trace [--write]`.
-pub fn run(mode: Mode) -> i32 {
-    let root = crate::dev_common::project_root();
-    match execute(&root, mode) {
-        Ok(summary) => {
-            println!("{summary}");
-            0
-        }
-        Err(diag) => crate::dev_common::fail(diag),
-    }
-}
-
 fn named_constructs(root: &Path) -> Result<BTreeSet<String>, Diag> {
     #[derive(serde::Deserialize)]
     struct File {
@@ -492,7 +480,8 @@ fn named_constructs(root: &Path) -> Result<BTreeSet<String>, Diag> {
         .collect())
 }
 
-fn execute(root: &Path, mode: Mode) -> Result<String, Diag> {
+/// `gmeow-dev loze-trace [--write]`.
+pub(crate) fn execute(root: &Path, mode: Mode) -> Result<String, Diag> {
     let (legs, shipped) = read_legs(root)?;
     let registry = load_catalog_registry(root)?;
     let trace = trace(&legs, |target| family_name(&registry.families, target));
@@ -513,9 +502,7 @@ fn execute(root: &Path, mode: Mode) -> Result<String, Diag> {
             lines.join("\n")
         )));
     }
-    let mut published = serde_json::to_string_pretty(&trace)
-        .map_err(|e| error::source(format!("trace serialization: {e}")))?;
-    published.push('\n');
+    let published = crate::dev_common::pretty_json(&trace, "trace")?;
     let path = root.join(TRACE_PATH);
     if mode == Mode::Write {
         std::fs::write(&path, &published)

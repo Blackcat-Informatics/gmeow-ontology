@@ -44,8 +44,6 @@ gmeow-mcp = { path = "../mcp", default-features = false, features = ["reasoning"
 # core image's does. `make mcp-wasm-pkg` and the CI Node lane install the
 # `wasm-bindgen-cli` matching the workspace version.
 wasm-bindgen.workspace = true
-
-[target.'cfg(target_arch = "wasm32")'.dependencies]
 gmeow-browser-host.workspace = true
 
 [dev-dependencies]

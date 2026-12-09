@@ -320,14 +320,6 @@ impl Coverage {
     pub(crate) fn findings(&self) -> &[Finding] {
         &self.findings
     }
-
-    /// The deterministic published form.
-    pub(crate) fn render(&self) -> Result<String, Diag> {
-        let mut text = serde_json::to_string_pretty(self)
-            .map_err(|e| error::source(format!("coverage serialization: {e}")))?;
-        text.push('\n');
-        Ok(text)
-    }
 }
 
 fn iri(local: &str) -> String {
@@ -566,18 +558,7 @@ pub enum Mode {
 }
 
 /// `gmeow-dev loze-coverage [--write]`.
-pub fn run(mode: Mode) -> i32 {
-    let root = crate::dev_common::project_root();
-    match execute(&root, mode) {
-        Ok(summary) => {
-            println!("{summary}");
-            0
-        }
-        Err(diag) => crate::dev_common::fail(diag),
-    }
-}
-
-fn execute(root: &Path, mode: Mode) -> Result<String, Diag> {
+pub(crate) fn execute(root: &Path, mode: Mode) -> Result<String, Diag> {
     let read = |relative: &str| {
         std::fs::read(root.join(relative)).map_err(|e| error::source(format!("{relative}: {e}")))
     };
@@ -595,7 +576,7 @@ fn execute(root: &Path, mode: Mode) -> Result<String, Diag> {
             lines.join("\n")
         )));
     }
-    let published = coverage.render()?;
+    let published = crate::dev_common::pretty_json(&coverage, "coverage")?;
     let path = root.join(COVERAGE_PATH);
     if mode == Mode::Write {
         std::fs::write(&path, &published)

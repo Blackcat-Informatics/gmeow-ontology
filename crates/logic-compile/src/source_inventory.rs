@@ -89,31 +89,43 @@ fn read_property_chain(
     let first = dataset.term_id_by_iri(crate::lists::RDF_FIRST)?;
     let rest = dataset.term_id_by_iri(crate::lists::RDF_REST)?;
     let nil = dataset.term_id_by_iri(crate::lists::RDF_NIL)?;
+    // Each cell's `rdf:first` and `rdf:rest` statement is recorded as the walk reads it,
+    // in cell order, so the chain's carriers are exactly the statements the walk used.
+    let carriers = std::cell::RefCell::new(Vec::new());
     let sole = |cell: TermId, predicate: TermId| {
         let mut quads =
             crate::graphutil::default_graph_pattern(dataset, Some(cell), Some(predicate), None);
-        let only = quads.next()?;
-        quads.next().is_none().then_some(only)
+        match (quads.next(), quads.next()) {
+            (None, _) => purrdf_core::SoleObject::None,
+            (Some(only), None) => {
+                carriers.borrow_mut().push(only);
+                purrdf_core::SoleObject::One(only.o)
+            }
+            (Some(_), Some(_)) => purrdf_core::SoleObject::Many,
+        }
     };
-    let (mut members, mut cells, mut seen) = (Vec::new(), Vec::new(), BTreeSet::new());
-    let mut cell = quad.o;
-    while cell != nil {
-        if !seen.insert(cell) {
-            return None;
-        }
-        let (head, tail) = (sole(cell, first)?, sole(cell, rest)?);
-        let TermRef::Iri(member) = dataset.resolve(head.o) else {
-            return None;
-        };
-        members.push(member.to_owned());
-        for statement in [head, tail] {
-            cells.push(SourceStatementBinding {
-                canonical: statement,
-                carrier: SourceCarrier::Statement,
-            });
-        }
-        cell = tail.o;
-    }
+    let heads = purrdf_core::walk_rdf_list(
+        quad.o,
+        Some(nil),
+        |cell| sole(cell, first),
+        |cell| sole(cell, rest),
+    )
+    .ok()?;
+    let members = heads
+        .into_iter()
+        .map(|head| match dataset.resolve(head) {
+            TermRef::Iri(member) => Some(member.to_owned()),
+            _ => None,
+        })
+        .collect::<Option<Vec<_>>>()?;
+    let cells = carriers
+        .into_inner()
+        .into_iter()
+        .map(|canonical| SourceStatementBinding {
+            canonical,
+            carrier: SourceCarrier::Statement,
+        })
+        .collect();
     (members.len() >= 2).then(|| {
         (
             PropertyChain {

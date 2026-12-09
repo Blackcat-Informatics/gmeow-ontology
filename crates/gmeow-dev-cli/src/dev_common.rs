@@ -97,6 +97,31 @@ pub fn fail_code(message: impl std::fmt::Display, code: i32) -> i32 {
     code
 }
 
+/// Run one repository-anchored command that yields a one-line summary: print the
+/// summary and exit `0`, or report the diagnostic and exit `1`.
+pub(crate) fn report_summary(execute: impl FnOnce(&Path) -> Result<String, Diag>) -> i32 {
+    match execute(&project_root()) {
+        Ok(summary) => {
+            println!("{summary}");
+            0
+        }
+        Err(diag) => fail(diag),
+    }
+}
+
+/// The deterministic published JSON form of `value`: pretty-printed with a trailing
+/// newline. `what` names the artifact in the serialization diagnostic.
+///
+/// # Errors
+///
+/// Returns a diagnostic when `value` cannot be serialized.
+pub(crate) fn pretty_json(value: &impl serde::Serialize, what: &str) -> Result<String, Diag> {
+    let mut text = serde_json::to_string_pretty(value)
+        .map_err(|e| crate::error::source(format!("{what} serialization: {e}")))?;
+    text.push('\n');
+    Ok(text)
+}
+
 /// The repository root the dev CLI operates on.
 ///
 /// An explicit `GMEOW_ROOT` is authoritative. Otherwise use the checkout enclosing

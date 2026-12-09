@@ -20,9 +20,9 @@ fn pinned_sources() -> (Pin, Sources) {
 fn rebased(pin: &Pin, sources: &Sources) -> Pin {
     let mut pin = pin.clone();
     for (module, bytes) in pin.modules.iter_mut().zip(&sources.modules) {
-        module.sha256 = sha256_hex(bytes);
+        module.sha256 = bytes_digest(bytes);
     }
-    pin.rule_sha256 = sha256_hex(&sources.rule);
+    pin.rule_sha256 = bytes_digest(&sources.rule);
     pin
 }
 
@@ -64,7 +64,10 @@ fn pinned_source_derives_the_baseline_and_matches_the_committed_inventory() {
     assert_eq!(inventory.named_constructs, 109);
     let committed = std::fs::read_to_string(repo_root().join(INVENTORY_PATH))
         .expect("the inventory is published");
-    assert_eq!(committed, inventory.render().expect("renders"));
+    assert_eq!(
+        committed,
+        crate::dev_common::pretty_json(&inventory, "inventory").expect("renders")
+    );
 }
 
 /// Every row names its module, that module's digest and an owning construct; axioms are owned
@@ -210,7 +213,7 @@ fn check_leaves_the_pinned_source_untouched() {
             .iter()
             .map(|m| m.file.clone())
             .chain([pin.rule_path.clone()])
-            .map(|f| sha256_hex(&std::fs::read(dir.join(&f)).expect("pinned file")))
+            .map(|f| bytes_digest(&std::fs::read(dir.join(&f)).expect("pinned file")))
             .collect::<Vec<_>>()
     };
     let before = snapshot();

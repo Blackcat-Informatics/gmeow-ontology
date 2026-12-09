@@ -26,9 +26,9 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::{self, Write as _};
 use std::path::Path;
 
+use gmeow_action_cache::bytes_digest;
 use gmeow_errors::Diag;
 use serde::Serialize;
-use sha2::{Digest, Sha256};
 
 use crate::error;
 
@@ -298,10 +298,6 @@ impl Sources {
         }
         Ok(Self { files })
     }
-}
-
-fn sha256_hex(bytes: &[u8]) -> String {
-    format!("{:x}", Sha256::digest(bytes))
 }
 
 /// What a violation is about; tests and callers discriminate on this.
@@ -672,14 +668,6 @@ impl Inventory {
     pub(crate) fn relations(&self) -> &[Relation] {
         &self.relations
     }
-
-    /// The deterministic published form.
-    pub(crate) fn render(&self) -> Result<String, Diag> {
-        let mut text = serde_json::to_string_pretty(self)
-            .map_err(|e| error::source(format!("inventory serialization: {e}")))?;
-        text.push('\n');
-        Ok(text)
-    }
 }
 
 /// Derive the inventory of `sources` against `pin`. Fails only when the source cannot be read at
@@ -697,7 +685,7 @@ pub(crate) fn derive(pin: &Pin, sources: &Sources) -> Result<Inventory, Diag> {
             .files
             .get(&spec.file)
             .ok_or_else(|| error::source(format!("{}: not supplied", spec.file)))?;
-        let sha256 = sha256_hex(bytes);
+        let sha256 = bytes_digest(bytes);
         if sha256 != spec.sha256 {
             findings.push(Violation {
                 kind: ViolationKind::Digest,
@@ -922,7 +910,7 @@ fn read_core(
             module: spec.key.clone(),
             id: id.clone(),
             ordinal: index + 1,
-            sha256: sha256_hex(canonical.as_bytes()),
+            sha256: bytes_digest(canonical.as_bytes()),
             ternary: found.iter().any(|(_, arity)| *arity == 3),
         });
     }
@@ -940,7 +928,7 @@ fn read_core(
     for occurrence in &out {
         let _ = writeln!(list, "{}:{}", occurrence.id, occurrence.sha256);
     }
-    let summary = sha256_hex(list.as_bytes());
+    let summary = bytes_digest(list.as_bytes());
     if summary != occurrence_pin {
         findings.push(Violation {
             kind: ViolationKind::ModuleOccurrences,
@@ -965,18 +953,7 @@ pub enum Mode {
 }
 
 /// `gmeow-dev bfo-inventory [--write | --vendor]`.
-pub fn run(mode: Mode) -> i32 {
-    let root = crate::dev_common::project_root();
-    match execute(&root, mode) {
-        Ok(summary) => {
-            println!("{summary}");
-            0
-        }
-        Err(diag) => crate::dev_common::fail(diag),
-    }
-}
-
-fn execute(root: &Path, mode: Mode) -> Result<String, Diag> {
+pub(crate) fn execute(root: &Path, mode: Mode) -> Result<String, Diag> {
     let pin = Pin::bfo();
     let dir = root.join(SOURCE_DIR);
     if mode == Mode::Vendor {
@@ -994,7 +971,7 @@ fn execute(root: &Path, mode: Mode) -> Result<String, Diag> {
             lines.join("\n")
         )));
     }
-    let published = inventory.render()?;
+    let published = crate::dev_common::pretty_json(&inventory, "inventory")?;
     let path = root.join(INVENTORY_PATH);
     if mode == Mode::Write {
         std::fs::write(&path, &published)
@@ -1039,7 +1016,7 @@ fn vendor(pin: &Pin, dir: &Path) -> Result<String, Diag> {
         let bytes = body
             .read_to_vec()
             .map_err(|e| error::refresh(format!("{url}: read body: {e}")))?;
-        let actual = sha256_hex(&bytes);
+        let actual = bytes_digest(&bytes);
         if actual != input.sha256 {
             return Err(error::refresh(format!(
                 "{url}: digest {actual} differs from the pinned {}; nothing was written",
