@@ -1,0 +1,9 @@
+# Worktrunk project config: ignored files kept out of new worktrees.
+# Worktrunk adds these entries to the Stage-wide copy-ignored excludes; tracked
+# files are still checked out by Git.
+[step.copy-ignored]
+exclude = [
+    # The Graphify snapshot is maintained only in the main checkout and is never
+    # rebuilt in a worktree, so a seeded copy is a stale duplicate.
+    "/graphify-out/",
+]
