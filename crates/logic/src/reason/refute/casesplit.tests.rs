@@ -303,3 +303,61 @@ fn cardinality_over_a_subproperty_is_not_decided_as_isolated() {
     ]);
     assert!(withholds(edb.as_ref()));
 }
+
+/// A domain on a property asserted between individuals stays a retained obstruction. With
+/// `x p y`, `p rdfs:domain D` and `x ∈ ¬D` the world is inconsistent, but the class model
+/// does not see property assertions, so it must withhold rather than report `Consistent`.
+#[test]
+fn a_domain_on_an_asserted_property_withholds() {
+    let edb = dataset(vec![
+        quad("http://ex/notD", OWL_COMPLEMENT_OF, "http://ex/D"),
+        quad("http://ex/x", RDF_TYPE, "http://ex/notD"),
+        quad("http://ex/x", "http://ex/p", "http://ex/y"),
+        quad("http://ex/p", RDFS_DOMAIN, "http://ex/D"),
+    ]);
+    assert!(withholds(edb.as_ref()));
+}
+
+/// A universal restriction in a negative position keeps its property's domain undecided.
+/// With `∀p.F ⊑ X`, `p rdfs:domain D` and `x ∈ ¬X ⊓ ¬D`, the member `x` needs a p-successor
+/// outside F, which puts it in D: the world is inconsistent. The empty interpretation of `p`
+/// does not hold here, so the class model must withhold rather than report `Consistent`.
+#[test]
+fn a_universal_restriction_in_a_negative_position_withholds() {
+    let edb = dataset(vec![
+        quad("http://ex/notX", OWL_COMPLEMENT_OF, "http://ex/X"),
+        quad("http://ex/notD", OWL_COMPLEMENT_OF, "http://ex/D"),
+        quad("http://ex/x", RDF_TYPE, "http://ex/notX"),
+        quad("http://ex/x", RDF_TYPE, "http://ex/notD"),
+        quad("http://ex/r", RDF_TYPE, OWL_RESTRICTION),
+        quad(
+            "http://ex/r",
+            "http://www.w3.org/2002/07/owl#onProperty",
+            "http://ex/p",
+        ),
+        quad(
+            "http://ex/r",
+            "http://www.w3.org/2002/07/owl#allValuesFrom",
+            "http://ex/F",
+        ),
+        quad("http://ex/r", RDFS_SUBCLASSOF, "http://ex/X"),
+        quad("http://ex/p", RDFS_DOMAIN, "http://ex/D"),
+    ]);
+    assert!(withholds(edb.as_ref()));
+}
+
+/// A property that is a sub-property of an asserted one is not empty on its own account,
+/// and the property it specializes keeps its domain undecided. With `q ⊑ p`, `a q b`,
+/// `p rdfs:domain D` and `a ∈ ¬D`, the edge `a p b` puts `a` in D: the world is
+/// inconsistent, so the class model must withhold rather than report `Consistent`.
+#[test]
+fn a_domain_reached_through_an_asserted_sub_property_withholds() {
+    let edb = dataset(vec![
+        quad("http://ex/notD", OWL_COMPLEMENT_OF, "http://ex/D"),
+        quad("http://ex/a", RDF_TYPE, "http://ex/notD"),
+        quad("http://ex/a", "http://ex/q", "http://ex/b"),
+        quad("http://ex/q", RDFS_SUBPROPERTYOF, "http://ex/p"),
+        quad("http://ex/p", RDFS_DOMAIN, "http://ex/D"),
+    ]);
+    assert!(withholds(edb.as_ref()));
+}

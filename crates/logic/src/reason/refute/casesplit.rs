@@ -23,6 +23,7 @@ use proof::Support;
 pub(crate) mod execution;
 pub use execution::ClassExecutionOutcome;
 mod admission;
+mod empty_property;
 mod receipt_cbor;
 mod restriction;
 pub use admission::{
@@ -213,6 +214,18 @@ fn concept_contains_blocked(c: &Concept) -> bool {
 
 // ── EDB scan ─────────────────────────────────────────────────────────────────────
 
+/// Which property terms of a world were checked against the writers of the native closure.
+#[derive(Default)]
+enum WriterCheck {
+    /// A standalone source view: no closure runs, so nothing writes a predicate.
+    #[default]
+    SourceOnly,
+    /// Joint execution: these terms were checked when the world was prepared, and every
+    /// writable one is in the world's used predicates. A property term that appears later,
+    /// through derived schema, was never checked and counts as used.
+    Checked(BTreeSet<String>),
+}
+
 /// One world's parsed data.
 #[derive(Default)]
 struct WorldData {
@@ -238,8 +251,11 @@ struct WorldData {
     different_from: Vec<(String, String)>,
     /// `owl:AllDifferent` distinct-member list heads.
     all_different_heads: Vec<(String, String)>,
-    /// every predicate present (for the consistent-fragment gate).
+    /// Every used predicate of the world: the predicate of a source statement, or one
+    /// that a writer of the native closure can produce.
     predicates: BTreeSet<String>,
+    /// The writer check behind `predicates`; see [`WriterCheck`].
+    writers: WriterCheck,
     /// every `rdf:type` object present (for the consistent-fragment gate).
     type_objects: BTreeSet<String>,
     /// Reachable list nodes are owned by selected definitions, never bare list fields.
@@ -626,6 +642,26 @@ struct Scan {
     firsts: BTreeMap<String, BTreeMap<String, RdfTerm>>,
     rests: BTreeMap<String, BTreeMap<String, BTreeSet<String>>>,
     worlds: BTreeMap<String, WorldData>,
+    /// Joint execution checks property terms against closure writers; every world this
+    /// scan creates then starts with no checked term, so each of its property terms fails
+    /// closed until preparation checks it.
+    joint: bool,
+}
+
+/// The world `world` of a scan, created with the scan's writer check when it is new.
+fn world_entry(
+    worlds: &mut BTreeMap<String, WorldData>,
+    world: String,
+    joint: bool,
+) -> &mut WorldData {
+    worlds.entry(world).or_insert_with(|| WorldData {
+        writers: if joint {
+            WriterCheck::Checked(BTreeSet::new())
+        } else {
+            WriterCheck::SourceOnly
+        },
+        ..WorldData::default()
+    })
 }
 
 impl Scan {
@@ -679,6 +715,7 @@ impl Scan {
             source_alias,
             firsts,
             rests,
+            joint: false,
         };
         for row in rows {
             let (quad, support) = row?;
@@ -706,6 +743,11 @@ impl Scan {
         // role-checked; nominal members and other data IRIs remain exact. The
         // evidence table retains each original statement before interpretation.
         let predicate = semantic_predicate(&quad.predicate);
+        // A predicate holds between its subject and object whatever the subject's kind, so
+        // every use counts, quoted owners included.
+        world_entry(&mut self.worlds, world.clone(), self.joint)
+            .predicates
+            .insert(predicate.clone());
         let Some(subject) = resource_key(&quad.subject) else {
             // A quoted owner does not become its embedded subject. Retain only
             // actual source grammar fields so selected operators cannot vanish.
@@ -717,7 +759,7 @@ impl Scan {
             {
                 let owner = crate::reason::dataset::value(&quad.subject);
                 let owner_key = gmeow_term_arena::engine::native_term_key(&owner);
-                let w = self.worlds.entry(world).or_default();
+                let w = world_entry(&mut self.worlds, world, self.joint);
                 w.note(&owner_key, &predicate, &quad, &support);
                 if predicate != RDF_TYPE {
                     w.unsupported_expression_owners
@@ -727,8 +769,7 @@ impl Scan {
             return;
         };
         let subject = semantic_class_owner(&predicate, subject);
-        let w = self.worlds.entry(world.clone()).or_default();
-        w.predicates.insert(predicate.clone());
+        let w = world_entry(&mut self.worlds, world.clone(), self.joint);
         if CONSISTENT_BLOCKING_PREDICATES.contains(&predicate.as_str())
             || matches!(
                 predicate.as_str(),
@@ -1276,6 +1317,7 @@ impl Ctx {
             }
         }
         let decided = w.decided_restrictions(&resolver);
+        let empty = w.empty_interpretation(&resolver);
         for ((subject, predicate, object), support) in &w.source_premises {
             if !scope.contains(subject) {
                 continue;
@@ -1286,6 +1328,11 @@ impl Ctx {
                 && (restriction::is_structural(predicate)
                     || (predicate == RDF_TYPE && object.as_iri() == Some(OWL_RESTRICTION)))
             {
+                continue;
+            }
+            // A premise that holds once its property is empty completes: no statement and no
+            // closure writer makes that property hold between two elements.
+            if empty.decides(subject, predicate, object) {
                 continue;
             }
             if CONSISTENT_BLOCKING_PREDICATES.contains(&predicate.as_str()) {

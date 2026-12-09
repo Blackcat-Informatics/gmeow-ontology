@@ -9,8 +9,9 @@
 //! must stay realizable by an individual whose property successors are free of other
 //! constraints. A restriction is therefore decided when
 //!
-//! * its property occurs in no other premise and is never asserted between individuals, so
-//!   no other restriction, property axiom or assertion constrains the successors;
+//! * its property occurs in no other premise and is not a used predicate of the world (no
+//!   source statement uses it and no closure writer produces it), so no other restriction,
+//!   property axiom, assertion or derived edge constrains the successors;
 //! * its filler class or individual occurs in no other premise, so nothing can empty it;
 //! * the restriction and its complement are both satisfiable: a filler of `owl:Thing` or
 //!   `owl:Nothing` and a minimum of zero make one of the two empty, and stay undecided.
@@ -22,7 +23,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use purrdf::TermValue;
 
-use super::{Concept, RDF_TYPE, Resolver, WorldData, semantic_predicate};
+use super::{Concept, RDF_TYPE, Resolver, WorldData};
 
 const ON_PROPERTY: &str = "http://www.w3.org/2002/07/owl#onProperty";
 const ON_CLASS: &str = "http://www.w3.org/2002/07/owl#onClass";
@@ -111,9 +112,7 @@ impl WorldData {
                 && matches!(resolver.resolve_supported(term, 0).0, Concept::Pos(_))
         };
         let isolated_property = |property: &str| {
-            mentions.get(property).copied() == Some(1)
-                && !self.predicates.contains(property)
-                && !self.predicates.contains(&semantic_predicate(property))
+            mentions.get(property).copied() == Some(1) && !self.used_predicate(property)
         };
         structural
             .into_iter()

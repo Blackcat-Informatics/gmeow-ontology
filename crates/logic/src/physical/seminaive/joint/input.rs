@@ -1088,10 +1088,21 @@ impl JointInput<'_> {
             selected_worlds: BTreeMap::new(),
         };
         for (world, graph) in graphs {
+            let effects = self.world_effects.get(world).ok_or_else(|| {
+                seminaive_err("native class preparation lacks its world's producer effects")
+            })?;
             let class = crate::reason::refute::PreparedClassAnalysis::from_native_sources(
                 world,
                 graph.as_ref(),
                 &sources[world],
+                |predicate| {
+                    self.flow
+                        .overlapping_writer(
+                            &StatementPattern::relation(Some(predicate), None),
+                            effects,
+                        )
+                        .is_some()
+                },
             )?;
             class_admission.source_worlds.extend(
                 class
