@@ -592,6 +592,10 @@ fn prepare_program_view(
     })
 }
 
+/// The preimage family of a prepared rule set's identity.
+const RULES_PREPARATION_DOMAIN: purrdf_hash::Domain =
+    purrdf_hash::Domain::new(b"gmeow-native-rules-preparation-v1\0");
+
 /// Prepare already-lowered executable rules (for example the violation rules a gate
 /// hydrates from its authenticated law record) for the one program-driven reasoning
 /// path, once per rule-set identity. The rules are carried unchanged: no source program
@@ -604,7 +608,7 @@ pub(crate) fn prepare_rules_program(
     rules: &[EvalRule],
 ) -> gmeow_errors::Result<Arc<PreparedProgram>> {
     let mut digest = ProgramDigest::default();
-    digest.hasher.update(b"gmeow-native-rules-preparation-v1\0");
+    digest.hasher.update(RULES_PREPARATION_DOMAIN.as_bytes());
     ciborium::ser::into_writer(rules, &mut digest).map_err(|error| {
         gmeow_errors::Diag::of_kind(crate::error::Lower {
             detail: format!("cannot identify the prepared rule set: {error}"),

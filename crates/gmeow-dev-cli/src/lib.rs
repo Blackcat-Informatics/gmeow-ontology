@@ -1475,29 +1475,37 @@ pub fn run() -> i32 {
             dev_project::refresh_target_axioms(&target)
         }
         Commands::BfoInventory(BfoInventoryArgs { write, vendor }) => {
-            dev_bfo_inventory::run(match (write, vendor) {
+            let mode = match (write, vendor) {
                 (_, true) => dev_bfo_inventory::Mode::Vendor,
                 (true, _) => dev_bfo_inventory::Mode::Write,
                 _ => dev_bfo_inventory::Mode::Check,
-            })
+            };
+            dev_common::report_summary(|root| dev_bfo_inventory::execute(root, mode))
         }
         Commands::LozeInventory(LozeInventoryArgs { write, vendor }) => {
-            dev_loze_inventory::run(match (write, vendor) {
+            let mode = match (write, vendor) {
                 (_, true) => dev_loze_inventory::Mode::Vendor,
                 (true, _) => dev_loze_inventory::Mode::Write,
                 _ => dev_loze_inventory::Mode::Check,
-            })
+            };
+            dev_common::report_summary(|root| dev_loze_inventory::execute(root, mode))
         }
-        Commands::LozeCoverage(LozeCoverageArgs { write }) => dev_loze_coverage::run(if write {
-            dev_loze_coverage::Mode::Write
-        } else {
-            dev_loze_coverage::Mode::Check
-        }),
-        Commands::LozeTrace(LozeTraceArgs { write }) => dev_loze_trace::run(if write {
-            dev_loze_trace::Mode::Write
-        } else {
-            dev_loze_trace::Mode::Check
-        }),
+        Commands::LozeCoverage(LozeCoverageArgs { write }) => {
+            let mode = if write {
+                dev_loze_coverage::Mode::Write
+            } else {
+                dev_loze_coverage::Mode::Check
+            };
+            dev_common::report_summary(|root| dev_loze_coverage::execute(root, mode))
+        }
+        Commands::LozeTrace(LozeTraceArgs { write }) => {
+            let mode = if write {
+                dev_loze_trace::Mode::Write
+            } else {
+                dev_loze_trace::Mode::Check
+            };
+            dev_common::report_summary(|root| dev_loze_trace::execute(root, mode))
+        }
         Commands::Mappings => dev_build::mappings(),
         Commands::Wikidata(WikidataArgs {
             existence,

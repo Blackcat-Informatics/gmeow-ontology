@@ -69,6 +69,7 @@ gmeow-foundation-corpus = { path = "../foundation-corpus" }
 # The RDF-1.2 umbrella: GTS read/fold, the slice ownership/fix-deps analyzer, and
 # the OpenPGP secret-key parse the signed release/compile-gts lanes need.
 purrdf.workspace = true
+purrdf-core.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 sha2.workspace = true

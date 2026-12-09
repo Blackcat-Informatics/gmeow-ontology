@@ -26,11 +26,11 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::{self, Write as _};
 use std::path::Path;
 
+use gmeow_action_cache::bytes_digest;
 use gmeow_errors::Diag;
 use purrdf::RdfTerm;
 use purrdf::iri::vocab::{owl, rdf, rdfs, skos};
 use serde::Serialize;
-use sha2::{Digest, Sha256};
 
 use crate::error;
 
@@ -168,10 +168,6 @@ impl Sources {
             rule: load(&pin.rule_path)?,
         })
     }
-}
-
-fn sha256_hex(bytes: &[u8]) -> String {
-    format!("{:x}", Sha256::digest(bytes))
 }
 
 /// What a violation is about; tests and callers discriminate on this.
@@ -316,14 +312,6 @@ impl Inventory {
     pub(crate) fn modules(&self) -> &[ModuleRecord] {
         &self.modules
     }
-
-    /// The deterministic published form.
-    pub(crate) fn render(&self) -> Result<String, Diag> {
-        let mut text = serde_json::to_string_pretty(self)
-            .map_err(|e| error::source(format!("inventory serialization: {e}")))?;
-        text.push('\n');
-        Ok(text)
-    }
 }
 
 /// A term of a module graph, reduced to what the derivation reads.
@@ -433,44 +421,57 @@ impl ModuleGraph<'_> {
     }
 
     fn render_list(&mut self, head: &Node, path: &mut Vec<String>) -> String {
-        let mut items = Vec::new();
-        let mut visited = BTreeSet::new();
-        let mut cursor = head.clone();
-        loop {
-            match &cursor {
-                Node::Iri(iri) if iri == rdf::NIL => break,
-                Node::Blank(label) if visited.insert(label.clone()) => {
-                    self.owned.insert(label.clone());
-                }
-                _ => {
-                    self.flag(
-                        ViolationKind::Unclassified,
-                        "malformed or cyclic RDF list".to_owned(),
-                    );
-                    break;
-                }
+        use purrdf_core::{ListErrorKind, SoleObject};
+        const CYCLIC: &str = "malformed or cyclic RDF list";
+        const BRANCHED: &str = "RDF list node without exactly one first and one rest";
+        let nil = Node::Iri(rdf::NIL.to_owned());
+        let index = &self.index;
+        let edge = |cell: &Node, predicate: &str| {
+            SoleObject::of(
+                index
+                    .get(cell)
+                    .into_iter()
+                    .flatten()
+                    .filter(|(p, _)| p == predicate)
+                    .map(|(_, o)| o),
+            )
+        };
+        let mut cells = Vec::new();
+        let walked = purrdf_core::walk_rdf_list(
+            head,
+            Some(&nil),
+            |cell| {
+                cells.push(cell.clone());
+                edge(cell, rdf::FIRST)
+            },
+            |cell| edge(cell, rdf::REST),
+        );
+        let (members, mut defect) = match walked {
+            Ok(members) => (members, None),
+            Err(error) => {
+                let defect = match error.kind {
+                    ListErrorKind::Cycle => CYCLIC,
+                    _ => BRANCHED,
+                };
+                (error.members, Some(defect))
             }
-            let entries = self.index.get(&cursor).cloned().unwrap_or_default();
-            let firsts: Vec<&Node> = entries
-                .iter()
-                .filter(|(p, _)| p == rdf::FIRST)
-                .map(|(_, o)| o)
-                .collect();
-            let rests: Vec<&Node> = entries
-                .iter()
-                .filter(|(p, _)| p == rdf::REST)
-                .map(|(_, o)| o)
-                .collect();
-            let (&[first], &[rest]) = (firsts.as_slice(), rests.as_slice()) else {
-                self.flag(
-                    ViolationKind::Unclassified,
-                    "RDF list node without exactly one first and one rest".to_owned(),
-                );
-                break;
-            };
-            let (first, rest) = (first.clone(), rest.clone());
-            items.push(self.render(&first, path));
-            cursor = rest;
+        };
+        let members: Vec<Node> = members.into_iter().cloned().collect();
+        for cell in cells {
+            match cell {
+                Node::Blank(label) => {
+                    self.owned.insert(label);
+                }
+                Node::Iri(iri) if iri == rdf::NIL => {}
+                _ => defect = Some(CYCLIC),
+            }
+        }
+        let items: Vec<String> = members
+            .iter()
+            .map(|member| self.render(member, path))
+            .collect();
+        if let Some(defect) = defect {
+            self.flag(ViolationKind::Unclassified, defect.to_owned());
         }
         if items.is_empty() {
             "()".to_owned()
@@ -493,7 +494,7 @@ pub(crate) fn derive(pin: &Pin, sources: &Sources) -> Result<Inventory, Diag> {
     let mut declared: BTreeMap<String, Vec<String>> = BTreeMap::new();
 
     for (spec, bytes) in pin.modules.iter().zip(&sources.modules) {
-        let digest = sha256_hex(bytes);
+        let digest = bytes_digest(bytes);
         if digest != spec.sha256 {
             findings.push(Violation {
                 kind: ViolationKind::Digest,
@@ -555,7 +556,7 @@ pub(crate) fn derive(pin: &Pin, sources: &Sources) -> Result<Inventory, Diag> {
         }
     }
 
-    let rule_digest = sha256_hex(&sources.rule);
+    let rule_digest = bytes_digest(&sources.rule);
     if rule_digest != pin.rule_sha256 {
         findings.push(Violation {
             kind: ViolationKind::Digest,
@@ -926,18 +927,7 @@ pub enum Mode {
 }
 
 /// `gmeow-dev loze-inventory [--write | --vendor]`.
-pub fn run(mode: Mode) -> i32 {
-    let root = crate::dev_common::project_root();
-    match execute(&root, mode) {
-        Ok(summary) => {
-            println!("{summary}");
-            0
-        }
-        Err(diag) => crate::dev_common::fail(diag),
-    }
-}
-
-fn execute(root: &Path, mode: Mode) -> Result<String, Diag> {
+pub(crate) fn execute(root: &Path, mode: Mode) -> Result<String, Diag> {
     let pin = Pin::loze();
     let dir = root.join(SOURCE_DIR);
     if mode == Mode::Vendor {
@@ -955,7 +945,7 @@ fn execute(root: &Path, mode: Mode) -> Result<String, Diag> {
             lines.join("\n")
         )));
     }
-    let published = inventory.render()?;
+    let published = crate::dev_common::pretty_json(&inventory, "inventory")?;
     let path = root.join(INVENTORY_PATH);
     if mode == Mode::Write {
         std::fs::write(&path, &published)
@@ -1010,7 +1000,7 @@ fn vendor(pin: &Pin, dir: &Path) -> Result<String, Diag> {
         let bytes = body
             .read_to_vec()
             .map_err(|e| error::refresh(format!("{url}: read body: {e}")))?;
-        let actual = sha256_hex(&bytes);
+        let actual = bytes_digest(&bytes);
         if actual != expected {
             return Err(error::refresh(format!(
                 "{url}: digest {actual} differs from the pinned {expected}; nothing was written"

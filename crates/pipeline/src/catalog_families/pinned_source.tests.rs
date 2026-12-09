@@ -51,8 +51,8 @@ impl Release {
             ),
         );
         let (f, e) = (
-            sha256_hex(foundation.as_bytes()),
-            sha256_hex(extension.as_bytes()),
+            bytes_digest(foundation.as_bytes()),
+            bytes_digest(extension.as_bytes()),
         );
         let row = |iri: &str, key: &str, sha: &str| serde_json::json!({"target":"named","module":key,"module_sha256":sha,"owner":iri});
         let inventory = serde_json::json!({
@@ -62,7 +62,7 @@ impl Release {
                 {"key":"f","file":"foundation.ttl","ontology_iri":"https://t.example/","sha256":f,"named_constructs":2},
                 {"key":"e","file":"ext.ttl","ontology_iri":"https://t.example/ext","sha256":e,"named_constructs":1}
             ],
-            "rule": {"file":"rule.rq","sha256":sha256_hex(b"CONSTRUCT {} WHERE {}")},
+            "rule": {"file":"rule.rq","sha256":bytes_digest(b"CONSTRUCT {} WHERE {}")},
             "rows": [
                 row("https://t.example/A","f",&f), row("https://t.example/B","f",&f),
                 row("https://t.example/C","e",&e)
@@ -83,7 +83,7 @@ impl Release {
 
     fn registry_ttl(&self, owners: &str) -> String {
         let read = |name: &str| {
-            sha256_hex(&std::fs::read(self.dir.path().join(name)).expect("vendored file"))
+            bytes_digest(&std::fs::read(self.dir.path().join(name)).expect("vendored file"))
         };
         format!(
             r#"@prefix g: <https://blackcatinformatics.ca/gmeow/> .

@@ -24,7 +24,7 @@ fn kinds(inventory: &Inventory) -> BTreeSet<ViolationKind> {
 fn rebased(pin: &Pin, sources: &Sources) -> Pin {
     let mut pin = pin.clone();
     for input in &mut pin.inputs {
-        input.sha256 = sha256_hex(&sources.files[&input.file]);
+        input.sha256 = bytes_digest(&sources.files[&input.file]);
     }
     pin
 }
@@ -54,7 +54,10 @@ fn pinned_source_reproduces_the_baseline_and_matches_the_committed_inventory() {
     assert_eq!(inventory.occurrences.len(), 342);
     let committed =
         std::fs::read_to_string(repo_root().join(INVENTORY_PATH)).expect("inventory is published");
-    assert_eq!(committed, inventory.render().expect("renders"));
+    assert_eq!(
+        committed,
+        crate::dev_common::pretty_json(&inventory, "inventory").expect("renders")
+    );
 }
 
 /// An axiom identifier shared by two modules is two occurrences, and the temporalized

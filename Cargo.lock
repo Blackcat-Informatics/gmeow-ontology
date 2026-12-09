@@ -1536,6 +1536,7 @@ dependencies = [
  "gmeow-validate",
  "predicates",
  "purrdf",
+ "purrdf-core",
  "purrdf-hash",
  "purrdf-lex",
  "serde",

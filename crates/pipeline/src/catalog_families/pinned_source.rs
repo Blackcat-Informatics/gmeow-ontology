@@ -25,8 +25,8 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
+use gmeow_action_cache::bytes_digest;
 use serde::Deserialize;
-use sha2::{Digest, Sha256};
 
 use super::{
     CatalogFamily, CatalogRegistry, GMEOW, NativeKernelEvidence, RDF_TYPE, families_for_target,
@@ -170,10 +170,6 @@ impl Index {
 
 fn gmeow(local: &str) -> String {
     format!("{GMEOW}{local}")
-}
-
-fn sha256_hex(bytes: &[u8]) -> String {
-    format!("{:x}", Sha256::digest(bytes))
 }
 
 fn is_hex(value: &str, length: usize) -> bool {
@@ -423,7 +419,7 @@ pub fn verify_release(
     };
     for module in &pin.modules {
         let bytes = read(&module.file)?;
-        let actual = sha256_hex(&bytes);
+        let actual = bytes_digest(&bytes);
         if actual != module.sha256 {
             return Err(registry_err(format!(
                 "wrong module identity: {} has SHA-256 {actual}, the pin for <{}> binds {}",
@@ -432,7 +428,7 @@ pub fn verify_release(
         }
         verify_header(&bytes, module)?;
     }
-    let rule = sha256_hex(&read(&pin.rule.file)?);
+    let rule = bytes_digest(&read(&pin.rule.file)?);
     if rule != pin.rule.sha256 {
         return Err(registry_err(format!(
             "wrong rule identity: {} has SHA-256 {rule}, the pin binds {}",
