@@ -7,7 +7,7 @@
  * browser pass the bytes/URL, or omit to fetch the colocated `.wasm`. Must be awaited
  * once before any other export is used.
  */
-export function ready(wasmBytesOrUrl?: BufferSource | URL | string): Promise<void>;
+export function ready(wasmBytesOrUrl?: BufferSource | URL | string, scratchOpener?: () => HostScratch): Promise<void>;
 
 /**
  * Install a `gmeow.gts` snapshot into the engine. Must be called once (after `ready()`)
@@ -33,3 +33,25 @@ export function admit_artifact(bytes: Uint8Array): string;
 
 /** The engine version (the crate's SemVer). */
 export function version(): string;
+
+/**
+ * Scratch the JavaScript host owns. The bundle import stages its frames, rows and quads
+ * in objects drawn from the host's opener, so none of that scratch occupies the module's
+ * linear memory. `view` and `bytes` are valid only for the duration of the call.
+ */
+export interface HostScratch {
+  /** Current length in bytes. */
+  len(): number;
+  /** Fill `view` from `position`; return the byte count, zero at the end. */
+  readInto(position: number, view: Uint8Array): number;
+  /** Copy `bytes` to `position`, growing the object when needed. */
+  writeAt(position: number, bytes: Uint8Array): void;
+  /** Release the object after a successful import. */
+  finish(): void;
+}
+
+/** Install the host's scratch opener; `ready()` installs `openScratch` by default. */
+export function install_scratch(opener: () => HostScratch): void;
+
+/** The default host scratch opener: a fresh, empty, chunked in-memory object per call. */
+export function openScratch(): HostScratch;

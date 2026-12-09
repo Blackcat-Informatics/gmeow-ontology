@@ -279,7 +279,7 @@ use purrdf::{RdfDatasetBuilder, RdfQuad, RdfTerm};
 
 // The bundle READ side is a CORE-segment dependency in full: the fold view, the consumer
 // term record, and the export renderers are reached only by core tools and core resources.
-// The reasoning image reads the carrier dataset straight off `purrdf::import_gts_events`
+// The reasoning image reads the carrier dataset straight off the replay import
 // and needs none of it.
 #[cfg(feature = "core")]
 use gmeow_bundle_view::export::{self, FoldView, Term};
@@ -2824,9 +2824,7 @@ fn import_snapshot_dataset(snapshot: &[u8]) -> gmeow_errors::Result<Arc<purrdf::
         }
     }
 
-    purrdf::import_gts_events(snapshot)
-        .with_ctx(|| "read snapshot gmeow.gts".to_string())
-        .map(|bundle| bundle.dataset)
+    read_snapshot_dataset(snapshot)
 }
 
 /// Reuse the complete immutable MCP view for the exact bundle identity selected by the
@@ -2869,9 +2867,19 @@ fn selected_snapshot_view(snapshot: &[u8]) -> gmeow_errors::Result<Option<Arc<Mc
 /// Browser and explicitly core-only builds carry no filesystem cache dependency.
 #[cfg(target_arch = "wasm32")]
 fn import_snapshot_dataset(snapshot: &[u8]) -> gmeow_errors::Result<Arc<purrdf::RdfDataset>> {
-    purrdf::import_gts_events(snapshot)
-        .with_ctx(|| "read snapshot gmeow.gts".to_string())
-        .map(|bundle| bundle.dataset)
+    read_snapshot_dataset(snapshot)
+}
+
+/// The one whole-bundle read: frames, accepted rows and resolved quads stage through
+/// chunked scratch, so the complete bundle imports under a 32-bit address space.
+fn read_snapshot_dataset(snapshot: &[u8]) -> gmeow_errors::Result<Arc<purrdf::RdfDataset>> {
+    gmeow_gts_profile::replay_import::import_selected(
+        snapshot,
+        &[],
+        purrdf::GtsBlobLimits::new(0, 0),
+    )
+    .with_ctx(|| "read snapshot gmeow.gts".to_string())
+    .map(|imported| imported.bundle.dataset)
 }
 
 impl McpServer {
