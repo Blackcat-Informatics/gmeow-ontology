@@ -16,9 +16,10 @@
 //!   `purrdf_hash`.
 //! * `rdf-list-walk`: a function that names both `rdf:first` and `rdf:rest` and
 //!   loops (or calls itself), and calls none of the home's list entry points
-//!   (`walk_rdf_list`, `build_rdf_list`, `convertible_list_cells`, `rdf_list*`). That is a hand-rolled list walk with its own
-//!   malformed-list contract; the walk lives in `DatasetView` (`rdf_list_with`),
-//!   whose policy argument names the contract. Code inside an `impl` of, or the
+//!   (`walk_rdf_list`, `build_rdf_list`, `convertible_list_cells`, `rdf_list`,
+//!   `rdf_list_strict`). That is a hand-rolled list walk with its own
+//!   malformed-list contract; the walk lives in `DatasetView::rdf_list` and
+//!   `rdf_list_strict`, which name the contract. Code inside an `impl` of, or the
 //!   definition of, `DatasetView` is the home and is not reported.
 //!
 //! * `wasm-import-date-now` and `wasm-import-reflect-get`: a `#[wasm_bindgen]`
@@ -66,19 +67,18 @@ const HASHER_DETAIL: &str = "`std`'s `DefaultHasher` is an unspecified algorithm
 const HOST_IMPORT_DETAIL: &str = "a second wasm host import of `Date.now` or `Reflect.get`; call the one home's \
      function (`js_sys::Date::now`, `purrdf_wasm::host::reflect_get`)";
 const LIST_DETAIL: &str = "a hand-rolled `rdf:first`/`rdf:rest` walk; walk lists through \
-     `DatasetView::rdf_list_with`, whose policy names the malformed-list contract";
+     `DatasetView::rdf_list` or `rdf_list_strict`, which name the malformed-list contract";
 
 /// The list entry points of the home (`purrdf_core::collections` and
 /// `DatasetView`): a function that calls one reads or builds lists through the
 /// home, and naming `rdf:first`/`rdf:rest` beside it is supplying the accessors.
-const LIST_HOME_ENTRY_POINTS: [&str; 7] = [
+const LIST_HOME_ENTRY_POINTS: [&str; 6] = [
     "walk_rdf_list",
     "RdfListWalk",
     "build_rdf_list",
     "convertible_list_cells",
     "rdf_list",
     "rdf_list_strict",
-    "rdf_list_with",
 ];
 
 /// Per-function evidence for the list-walk rule.
