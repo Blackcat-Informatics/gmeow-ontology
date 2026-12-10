@@ -5791,6 +5791,8 @@ math:lorentzianStructure
 math:Chart
     a logic:Class ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "A chart covers only its domain, so a whole manifold usually needs several charts collected in an atlas."@x-gmeow-english ;
+    skos:example "The stereographic projection from the north pole, defined on the sphere minus that pole, is a chart of the 2-sphere with coordinate space ℝ²."@x-gmeow-english ;
     rdfs:label "Chart"@x-gmeow-english ;
     skos:definition "A chart (coordinate patch) on a manifold: it names the region it covers through math:chartDomain, the math:CoordinateMap taking that region to coordinates through math:coordinateMap, and the target coordinate space (ℝⁿ or ℂⁿ) through math:targetCoordinateSpace. A chart missing its domain, coordinate map, or target space is ill-formed (math:UnderspecifiedChart). Its coordinate map is a homeomorphism onto its image, and the target space's dimension must match the manifold's (math:DimensionMismatch)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -6857,6 +6859,8 @@ math:ResidualInterpretationClaim
 math:CenteringPolicy
     a logic:Class ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Name the policy on the analysis itself: centering changes the matrix being decomposed, so the same data can give different components under the two policies."@x-gmeow-english ;
+    skos:example "A principal component analysis with math:meanCentered subtracts the column means before decomposing the covariance; with math:uncentered it decomposes the second-moment matrix."@x-gmeow-english ;
     rdfs:label "Centering Policy"@x-gmeow-english ;
     skos:definition "The centering policy of a math:PCAAnalysis: whether the input is mean-centered before decomposition — one of math:meanCentered or math:uncentered. A value vocabulary (individuals, never subclasses); a PCA names exactly one through math:centeringPolicy, because the covariance a PCA decomposes depends on it."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -7415,6 +7419,8 @@ math:ActivationFunction
     a logic:Class ;
     rdfs:subClassOf math:Function ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Use it for a nonlinearity that a math:NeuralLayer applies in its computation graph. A math:LinearMap is a math:Function but never an activation function, because it lacks the nonlinearity."@x-gmeow-english ;
+    skos:example "The ReLU function applied to a vector is an activation function, while the matrix product that the same layer computes is not."@x-gmeow-english ;
     rdfs:label "Activation Function"@x-gmeow-english ;
     skos:definition "A nonlinear activation applied elementwise in a math:NeuralLayer — ReLU, GELU, softmax, and the like. A subclass of math:Function; the nonlinearity that makes a stack of linear maps expressive. Applied as an operator inside the tensor computation graph's expression nodes."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -9729,6 +9735,8 @@ math:midpointRel
 math:affineCombinationRel
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Betweenness is strict: the relation fails when z equals x or when z equals y, and it does not depend on the order of x and y."@x-gmeow-english ;
+    skos:example "affineCombinationRel(1/2, 0, 1) holds, while affineCombinationRel(0, 0, 1) fails because the point z coincides with x."@x-gmeow-english ;
     rdfs:label "affineCombination(z, x, y) ⟺ z lies strictly between x and y on the line"@x-gmeow-english ;
     skos:definition "The betweenness relation the non-affinity law quantifies over: affineCombination(z, x, y) holds exactly when z is a proper affine combination of x and y — a point strictly between them on the real line. A ternary HiLog relation individual (an uninterpreted geometric relation, never an invented arithmetic function) so the non-affinity law can witness a graph point over an interior point of a chord inside a logic:Formula atom."@x-gmeow-english .
 
@@ -9761,6 +9769,8 @@ math:boundOnIntervalRel
 math:absBoundRel
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Use it only as the consequent atom of the boundedness law, with the value first and the bound second. It is never asserted as a triple about data, and the comparison is non-strict."@x-gmeow-english ;
+    skos:example "absBoundRel(−0.3, 0.5) holds because |−0.3| = 0.3 ≤ 0.5; absBoundRel(0.5, 0.5) holds at equality; absBoundRel(−0.7, 0.5) fails."@x-gmeow-english ;
     rdfs:label "absBound(v, ε) ⟺ |v| ≤ ε"@x-gmeow-english ;
     skos:definition "The absolute-bound relation the boundedness law states as its consequent: absBound(v, ε) holds exactly when the magnitude of v does not exceed ε, i.e. |v| ≤ ε. A binary HiLog relation individual so the boundedness law can conclude that a bounded function's value at any interior point is within ε inside a logic:Formula atom; no first-class asserted property is minted, because the absolute-value comparison is a derived construction, not authored data."@x-gmeow-english .
 
@@ -10130,6 +10140,8 @@ math:SimplicialComplex
 math:ChainComplex
     a logic:Class ; logic:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Its maps lower degree and square to zero; a sequence whose maps raise degree is a cochain complex instead."@x-gmeow-english ;
+    skos:example "The simplicial chain complex of a filled triangle has its three vertices in degree 0, its three edges in degree 1 and its face in degree 2."@x-gmeow-english ;
     rdfs:label "Chain Complex"@x-gmeow-english ;
     rdfs:seeAlso math:boundarySquareZeroLaw ;
     math:definingLaw math:boundarySquareZeroLaw ;
@@ -10166,6 +10178,8 @@ math:CoboundaryOperator
 math:Cell
     a logic:Class ; logic:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Name its codimension-1 faces through math:incidentTo; a face two dimensions lower is reached through an intermediate face, not named directly."@x-gmeow-english ;
+    skos:example "An edge of a square is a 1-cell with two vertex faces, and the square's interior is a 2-cell whose faces are its four edges."@x-gmeow-english ;
     rdfs:label "Cell"@x-gmeow-english ;
     skos:definition "One graded cell of a math:CellComplex: an n-dimensional building block — a 0-cell vertex, a 1-cell edge, a 2-cell face, and so on — whose grade n is fixed by math:cellDimension and whose codimension-1 faces are named through math:incidentTo. A subclass of math:MathematicalObject that carries its own grade and, optionally, its math:orientation. It is NOT the whole math:CellComplex it belongs to, NOT a math:SheafStalk sitting over a cell, and NOT a math:BettiNumber counting cells of a grade — it is a single graded cell, and a cell whose dimension is left implicit is ill-formed (math:IncompleteCell)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -10181,6 +10195,8 @@ math:CellIncidence
 math:CellOrientation
     a logic:Class ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Orientation is chosen per cell, and reversing it negates the sign of every incidence that involves that cell."@x-gmeow-english ;
+    skos:example "A triangle abc marked math:positivelyOriented takes the vertex order a, b, c, so its boundary is bc − ac + ab; marking it math:negativelyOriented negates every term."@x-gmeow-english ;
     rdfs:label "Cell Orientation"@x-gmeow-english ;
     skos:definition "The orientation a math:Cell carries: the chosen sign of an ordering of the cell — one of math:positivelyOriented or math:negativelyOriented. An OPEN vocabulary of math:NamedIndividuals (never an OWL oneOf enumeration), exactly like math:MonotonicityKind, so a new orientation convention joins by minting an individual. A cell names its orientation through math:orientation. It is NOT the incidence sign ±1 (that is math:incidenceSign on a math:CellIncidence) and NOT a numeric coordinate — it is the qualitative choice of the cell's own orientation."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
@@ -10693,6 +10709,8 @@ math:VietorisRipsComplex
 math:CechComplex
     a logic:Class ; logic:subClassOf math:SimplicialComplex ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Use it when simplices must be certified by a common intersection, for example to apply the nerve theorem to convex sets; use a Vietoris–Rips complex when only pairwise distances are available."@x-gmeow-english ;
+    skos:example "Three equal-radius discs that pairwise overlap but share no common point form three edges and no triangle in the Čech complex."@x-gmeow-english ;
     rdfs:label "Čech Complex"@x-gmeow-english ;
     skos:definition "The nerve simplicial complex of a family of equal-radius balls, with a simplex for each subfamily having nonempty total intersection. It is not a Vietoris–Rips complex: a common intersection, not merely pairwise proximity, licenses a simplex."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -10700,6 +10718,8 @@ math:CechComplex
 math:AlphaComplex
     a logic:Class ; logic:subClassOf math:SimplicialComplex ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "The scale is part of its identity, so complexes at different scales are distinct objects; the family indexed by increasing scale is a filtration."@x-gmeow-english ;
+    skos:example "At one scale, three points whose restricted balls pairwise overlap but share no common point give three edges of the alpha complex and no triangle."@x-gmeow-english ;
     rdfs:label "Alpha Complex"@x-gmeow-english ;
     skos:definition "A scale-indexed subcomplex of a Delaunay complex that captures the homotopy type of the union of restricted balls. It is not the full Delaunay complex or an arbitrary proximity complex."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -12380,6 +12400,8 @@ math:BrokenCoboundarySquareZero
 math:BrokenBoundaryCoboundaryAdjunction
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "A violation means the coboundary incidence is not the transpose of its boundary incidence; derive the coboundary signs by transposing rather than authoring them separately."@x-gmeow-english ;
+    skos:example "A boundary incidence with sign +1, paired by math:adjointIncidence with a coboundary incidence of sign −1, raises this failure."@x-gmeow-english ;
     rdfs:label "Broken Boundary Coboundary Adjunction"@x-gmeow-english ;
     skos:definition "The failure raised when the boundary/coboundary adjunction δ = ∂* is violated: a boundary math:CellIncidence and its transpose coboundary math:CellIncidence, linked by math:adjointIncidence, carry DISAGREEING ±1 signs, so the coboundary matrix is not the transpose of the boundary matrix. Enforced by math:BoundaryCoboundaryAdjunctionConstraint; the adjunction the math:HodgeLaplacian L = δδ* + δ*δ depends on."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
