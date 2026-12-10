@@ -25489,3 +25489,95 @@ msgstr "数学"
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/math|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The mathematics slice (core tier): the home of GMEOW Mathematics — the `math:` grounding layer, a peer of `logic:` and `lang:`. It owns local mathematical reference identity (concepts, symbols, notations, theories, contexts, and definitions), typed expression ASTs with strict zero-based contiguous slots, applied-category-theory referents (categories, morphisms, functors, and natural transformations), the sole dimensioned Quantity/value authority, number systems and exactness, arithmetic, sets, relations, functions, probability, and statistics. Expressions lower explicitly into `logic:` and render through `lang:`; external standards and upper ontologies are typed target correspondences, never semantic owners. Typed conformance failures make every well-formedness violation queryable, and preservation vocabulary is reused from the `logic:` loss ledger. The manifest is the sole source of slice identity and tier."
 msgstr "GMEOW 本体的 math 切片（核心层）：GMEOW 数学的归属——`math:` 基础层，与 `logic:` 和 `lang:` 平级。它承载局部数学引用的身份（概念、符号、记法、理论、语境与定义）、带有严格从零开始连续槽位的类型化表达式 AST、应用范畴论的指称（范畴、态射、函子与自然变换）、唯一的带量纲量与值的权威、数系及其精确性、算术、集合、关系、函数、概率与统计。表达式显式降低为 `logic:` 并通过 `lang:` 渲染；外部标准与上层本体只是类型化的目标对应，绝不是语义的所有者。类型化的一致性失败使每一项良构性违例都可查询，保留词汇则复用自 `logic:` 的损失账本。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"
+
+msgctxt "https://blackcatinformatics.ca/math/PersistentHomology|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The frame requires the analysis to name at least one input, exactly one filtration, and at least one persistence diagram as output. It states presence and cardinality only."
+msgstr "该框架要求分析至少命名一个输入、恰好一个滤过以及至少一个持续图作为输出。它只陈述存在性与基数。"
+
+msgctxt "https://blackcatinformatics.ca/math/PersistentHomology|http://www.w3.org/2004/02/skos/core#example"
+msgid "An analysis of a point cloud that names one filtration and one persistence diagram as its output satisfies the frame. An analysis naming no filtration isolates math:IncompletePersistentHomologyAnalysis."
+msgstr "对一个点云的分析，若命名一个滤过和一个持续图作为输出，则满足该框架。未命名滤过的分析会隔离 math:IncompletePersistentHomologyAnalysis。"
+
+msgctxt "https://blackcatinformatics.ca/math/DimensionalReduction|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The frame requires at least one input, exactly one nonnegative integer target dimension, and at least one embedding as output. It checks presence and cardinality, not that the embedding preserves any property of its input."
+msgstr "该框架要求至少一个输入、恰好一个非负整数目标维数，以及至少一个嵌入作为输出。它检查存在性与基数，不检查嵌入是否保持输入的任何性质。"
+
+msgctxt "https://blackcatinformatics.ca/math/DimensionalReduction|http://www.w3.org/2004/02/skos/core#example"
+msgid "A reduction of a data matrix that names the target dimension 2 and a two-dimensional embedding as output satisfies the frame. A reduction that omits the target dimension isolates math:IncompleteDimensionalityReductionAnalysis."
+msgstr "对数据矩阵的降维，若命名目标维数 2 并以二维嵌入作为输出，则满足该框架。省略目标维数的降维会隔离 math:IncompleteDimensionalityReductionAnalysis。"
+
+msgctxt "https://blackcatinformatics.ca/math/HamiltonianSystem|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The frame requires exactly one state space, one symplectic form, one Hamiltonian function and one generated flow. It states presence and cardinality only."
+msgstr "该框架要求恰好一个状态空间、一个辛形式、一个哈密顿函数和一个生成的流。它只陈述存在性与基数。"
+
+msgctxt "https://blackcatinformatics.ca/math/HamiltonianSystem|http://www.w3.org/2004/02/skos/core#example"
+msgid "A system with one phase space, one symplectic form, one energy function and one flow satisfies the frame. Naming a second phase space violates its single-valued restriction and isolates math:IncompleteHamiltonianSystem."
+msgstr "具有一个相空间、一个辛形式、一个能量函数和一个流的系统满足该框架。命名第二个相空间违反其单值限制，并隔离 math:IncompleteHamiltonianSystem。"
+
+msgctxt "https://blackcatinformatics.ca/math/Coboundary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The frame requires a coboundary to name at least one coboundary operator it is the image under. It states presence and cardinality only."
+msgstr "该框架要求上边缘至少命名一个其为其像的上边缘算子。它只陈述存在性与基数。"
+
+msgctxt "https://blackcatinformatics.ca/math/Coboundary|http://www.w3.org/2004/02/skos/core#example"
+msgid "A coboundary that names the coboundary operator it is the image under satisfies the frame. A coboundary that names no operator isolates math:IncompleteCoboundary."
+msgstr "命名其所为其像的上边缘算子的上边缘满足该框架。未命名任何算子的上边缘会隔离 math:IncompleteCoboundary。"
+
+msgctxt "https://blackcatinformatics.ca/math/GlobalSection|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The frame requires exactly one carrier sheaf and at least one section region. A region that is a proper subcomplex belongs to the separate cross-node constraint math:MisscopedSectionConstraint, not to this frame."
+msgstr "该框架要求恰好一个载体层，以及至少一个截面区域。作为真子复形的区域属于跨节点约束 math:MisscopedSectionConstraint，而非本框架。"
+
+msgctxt "https://blackcatinformatics.ca/math/GlobalSection|http://www.w3.org/2004/02/skos/core#example"
+msgid "A global section of a cellular sheaf over a cell complex names that sheaf as its carrier and the complex as its region. A section that names a sheaf but no region isolates math:IncompleteGlobalSection."
+msgstr "胞腔层在胞腔复形上的整体截面，以该层为载体、以该复形为区域。只命名层而无区域的截面会隔离 math:IncompleteGlobalSection。"
+
+msgctxt "https://blackcatinformatics.ca/math/LocalSection|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The frame requires exactly one carrier sheaf and at least one section region. It applies only to the local-section subclass, not to the general sheaf section, whose instances also serve as Hodge signals."
+msgstr "该框架要求恰好一个载体层，以及至少一个截面区域。它只适用于局部截面子类，不适用于一般层截面，后者的实例还用作 Hodge 信号。"
+
+msgctxt "https://blackcatinformatics.ca/math/LocalSection|http://www.w3.org/2004/02/skos/core#example"
+msgid "A local section over a declared cellular sheaf that covers a subcomplex names the sheaf and the region. A local section with no carrier sheaf isolates math:IncompleteSheafSection."
+msgstr "覆盖某子复形、基于已声明胞腔层的局部截面，命名该层与区域。没有载体层的局部截面会隔离 math:IncompleteSheafSection。"
+
+msgctxt "https://blackcatinformatics.ca/math/GluingObstruction|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The frame requires exactly one sheaf that the obstruction obstructs. It states that anchor only and does not compute the obstruction class."
+msgstr "该框架要求恰好一个被该障碍阻碍的层。它只陈述此锚定，不计算障碍类。"
+
+msgctxt "https://blackcatinformatics.ca/math/GluingObstruction|http://www.w3.org/2004/02/skos/core#example"
+msgid "A gluing obstruction in H¹ that names the cellular sheaf whose lifting it obstructs satisfies the frame. One that names no sheaf isolates math:UnanchoredGluingObstruction."
+msgstr "H¹ 中的粘合障碍若命名其阻碍提升的胞腔层，则满足该框架。未命名任何层的障碍会隔离 math:UnanchoredGluingObstruction。"
+
+msgctxt "https://blackcatinformatics.ca/math/RestrictionImage|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The frame requires one exact-integer input and one exact-integer output on a restriction image. It does not require a restriction map to declare an image, so a map with none is accepted."
+msgstr "该框架要求限制像具有一个精确整数输入和一个精确整数输出。它不要求限制映射声明像，因此无像的映射也被接受。"
+
+msgctxt "https://blackcatinformatics.ca/math/RestrictionImage|http://www.w3.org/2004/02/skos/core#example"
+msgid "A restriction image sending the integer 3 to the integer 1 names both values and satisfies the frame. A restriction image that names only its input isolates math:IncompleteRestrictionImage."
+msgstr "将整数 3 映为整数 1 的限制像，命名两个值，满足该框架。仅命名输入的限制像会隔离 math:IncompleteRestrictionImage。"
+
+msgctxt "https://blackcatinformatics.ca/math/MultiparameterFiltration|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The frame requires an index poset and at least one stage. The requirement that each stage carry a multi-index belongs to the cross-node constraint math:CollapsedMultiparameterFiltrationConstraint, not to this frame."
+msgstr "该框架要求一个指标偏序集和至少一个阶段。每个阶段携带多重指标的要求属于跨节点约束 math:CollapsedMultiparameterFiltrationConstraint，而非本框架。"
+
+msgctxt "https://blackcatinformatics.ca/math/MultiparameterFiltration|http://www.w3.org/2004/02/skos/core#example"
+msgid "A bifiltration indexed by a product of two chains, with its poset named and at least one stage, satisfies the frame. A filtration with no stage isolates math:IncompleteMultiparameterFiltration."
+msgstr "以两个链之积为指标的双滤过，命名其偏序集并至少有一个阶段，满足该框架。没有阶段的滤过会隔离 math:IncompleteMultiparameterFiltration。"
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceModule|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The frame requires an index poset and at least one structure map. It checks no other property of the maps."
+msgstr "该框架要求一个指标偏序集和至少一个结构映射。它不检查映射的任何其他性质。"
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceModule|http://www.w3.org/2004/02/skos/core#example"
+msgid "A module indexed by the integers that names its index and one structure map satisfies the frame. A module with no structure map isolates math:IncompletePersistenceModule."
+msgstr "以整数为索引、命名其指标和一个结构映射的模，满足该框架。没有结构映射的模会隔离 math:IncompletePersistenceModule。"
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceMorphism|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The frame requires both a source and a target persistence module. It states presence only."
+msgstr "该框架要求源持续模和目标持续模。它只陈述存在性。"
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceMorphism|http://www.w3.org/2004/02/skos/core#example"
+msgid "A morphism that names a source module and a target module satisfies the frame. A morphism that names only its target isolates math:IncompletePersistenceMorphism."
+msgstr "命名源模和目标模的态射满足该框架。只命名其目标的态射会隔离 math:IncompletePersistenceMorphism。"
+
+msgctxt "https://blackcatinformatics.ca/math/CellIncidence|http://www.w3.org/2004/02/skos/core#example"
+msgid "The incidence of an edge on one of its endpoint vertices, with the edge as coface, the vertex as face and sign 1, satisfies the frame. An incidence with no sign isolates math:UnorientedIncidence."
+msgstr "边在其一个端点顶点上的关联，以该边为上边缘、以该顶点为面、符号为 1，满足该框架。没有符号的关联会隔离 math:UnorientedIncidence。"
