@@ -3,7 +3,7 @@
 #
 # How homomorphic encryption works — flagship 2. A homomorphic-encryption scheme is a
 # ring homomorphism whose preservation law IS the property that makes it useful:
-# Dec(E(a) ⊗ E(b)) = a ⊕ b — computation on ciphertexts corresponds to computation on
+# Dec(E(a) ⊗ E(b)) = a · b — computation on ciphertexts corresponds to computation on
 # plaintexts. That law is authored as a real logic:Formula carried exactly in the canonical
 # logic: layer (the purest exercise of the one-way math: → logic: bridge). The scheme names
 # the operation it is homomorphic over, its RLWE hardness assumption, and its noise model;
@@ -66,18 +66,18 @@ exa:evaluateActivity a gmeow:Activity ; rdfs:label "Evaluate: compute on ciphert
 exa:decryptActivity a gmeow:Activity ; rdfs:label "Decrypt: ciphertext ↦ plaintext"@x-gmeow-english .
 
 # --- The homomorphic law as a real logic:Formula AST ----------------------- #
-# ∀a,b,ea,eb,prod,decv,sum:
-#   enc(a,ea) ∧ enc(b,eb) ∧ ctMul(ea,eb,prod) ∧ dec(prod,decv) ∧ ptAdd(a,b,sum) → eq(decv,sum)
-# i.e. Dec(E(a) ⊗ E(b)) = a ⊕ b.
+# ∀a,b,ea,eb,prod,decv,pt:
+#   enc(a,ea) ∧ enc(b,eb) ∧ ctMul(ea,eb,prod) ∧ dec(prod,decv) ∧ ptMul(a,b,pt) → eq(decv,pt)
+# i.e. Dec(E(a) ⊗ E(b)) = a · b.
 
 exa:encRel a logic:Type ; rdfs:label "enc(x,y) ⟺ E(x) = y"@x-gmeow-english .
 exa:ctMulRel a logic:Type ; rdfs:label "ctMul(x,y,z) ⟺ x ⊗ y = z"@x-gmeow-english .
 exa:decRel a logic:Type ; rdfs:label "dec(x,y) ⟺ Dec(x) = y"@x-gmeow-english .
-exa:ptAddRel a logic:Type ; rdfs:label "ptAdd(x,y,z) ⟺ x ⊕ y = z"@x-gmeow-english .
+exa:ptMulRel a logic:Type ; rdfs:label "ptMul(x,y,z) ⟺ x · y = z"@x-gmeow-english .
 
 exa:heLaw a math:Axiom , logic:Formula ;
-    rdfs:label "Dec(E(a) ⊗ E(b)) = a ⊕ b"@x-gmeow-english ;
-    skos:definition "The homomorphic property of the scheme: decrypting the ciphertext product recovers the plaintext sum. Denotes ∀a,b,ea,eb,prod,decv,sum: enc(a,ea) ∧ enc(b,eb) ∧ ctMul(ea,eb,prod) ∧ dec(prod,decv) ∧ ptAdd(a,b,sum) → eq(decv,sum) — a logic: formula over the declared ring structure."@x-gmeow-english ;
+    rdfs:label "Dec(E(a) ⊗ E(b)) = a · b"@x-gmeow-english ;
+    skos:definition "The homomorphic property of the scheme: decrypting the ciphertext product recovers the plaintext product. Denotes ∀a,b,ea,eb,prod,decv,pt: enc(a,ea) ∧ enc(b,eb) ∧ ctMul(ea,eb,prod) ∧ dec(prod,decv) ∧ ptMul(a,b,pt) → eq(decv,pt) — a logic: formula over the declared ring structure."@x-gmeow-english ;
     logic:quantifiedVariable
         [ logic:termIndex 0 ; logic:termVariable "a" ] ,
         [ logic:termIndex 1 ; logic:termVariable "b" ] ,
@@ -85,7 +85,7 @@ exa:heLaw a math:Axiom , logic:Formula ;
         [ logic:termIndex 3 ; logic:termVariable "eb" ] ,
         [ logic:termIndex 4 ; logic:termVariable "prod" ] ,
         [ logic:termIndex 5 ; logic:termVariable "decv" ] ,
-        [ logic:termIndex 6 ; logic:termVariable "sum" ] ;
+        [ logic:termIndex 6 ; logic:termVariable "pt" ] ;
     logic:forall exa:heImpl .
 
 exa:heImpl a logic:Formula ;
@@ -103,20 +103,20 @@ exa:heA3 a logic:Formula ; logic:relation exa:ctMulRel ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "ea" ] , [ logic:termIndex 1 ; logic:termVariable "eb" ] , [ logic:termIndex 2 ; logic:termVariable "prod" ] .
 exa:heA4 a logic:Formula ; logic:relation exa:decRel ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "prod" ] , [ logic:termIndex 1 ; logic:termVariable "decv" ] .
-exa:heA5 a logic:Formula ; logic:relation exa:ptAddRel ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "a" ] , [ logic:termIndex 1 ; logic:termVariable "b" ] , [ logic:termIndex 2 ; logic:termVariable "sum" ] .
+exa:heA5 a logic:Formula ; logic:relation exa:ptMulRel ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "a" ] , [ logic:termIndex 1 ; logic:termVariable "b" ] , [ logic:termIndex 2 ; logic:termVariable "pt" ] .
 
 exa:heCons a logic:Formula ; logic:relation exa:eqRel ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "decv" ] , [ logic:termIndex 1 ; logic:termVariable "sum" ] .
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "decv" ] , [ logic:termIndex 1 ; logic:termVariable "pt" ] .
 
 # ===========================================================================
 # LIVE-ENTAILMENT WITNESS EDB — the homomorphic-encryption law as an
 # evaluable consumer in the native competency lane (gmeow:reasoningLogic).
 # ===========================================================================
 # Concrete plaintexts a,b encrypting to ea,eb; the ciphertext product decrypts to
-# `heP`, and the plaintext sum a⊕b is the SAME `heP` (the homomorphic property holds
+# `heP`, and the plaintext product a·b is the SAME `heP` (the homomorphic property holds
 # on this instance). The binary enc/dec atoms are plain triples (exa:encRel/exa:decRel);
-# the ternary ctMul/ptAdd atoms are PRE-REIFIED (logic:instanceOf + logic:naryArg0/1/2).
+# the ternary ctMul/ptMul atoms are PRE-REIFIED (logic:instanceOf + logic:naryArg0/1/2).
 # Firing heLaw over this data DERIVES the binary consequent eq(heP, heP), present in
 # the reasoned closure only because the law fired. The he-scheme-frame competency
 # question queries exactly that derived tuple.
@@ -126,7 +126,7 @@ exa:heWb    rdfs:label "HE witness plaintext b"@x-gmeow-english .
 exa:heWea   rdfs:label "E(a)"@x-gmeow-english .
 exa:heWeb   rdfs:label "E(b)"@x-gmeow-english .
 exa:heWprod rdfs:label "E(a) ⊗ E(b)"@x-gmeow-english .
-exa:heWp    rdfs:label "Dec(E(a) ⊗ E(b)) = a ⊕ b = p"@x-gmeow-english .
+exa:heWp    rdfs:label "Dec(E(a) ⊗ E(b)) = a · b = p"@x-gmeow-english .
 
 exa:heWa    exa:encRel exa:heWea .   # E(a) = ea
 exa:heWb    exa:encRel exa:heWeb .   # E(b) = eb
@@ -134,5 +134,5 @@ exa:heWprod exa:decRel exa:heWp .    # Dec(prod) = p
 
 exa:heCtMul logic:instanceOf exa:ctMulRel ;
     logic:naryArg0 exa:heWea ; logic:naryArg1 exa:heWeb ; logic:naryArg2 exa:heWprod .  # ea ⊗ eb = prod
-exa:hePtAdd logic:instanceOf exa:ptAddRel ;
-    logic:naryArg0 exa:heWa ; logic:naryArg1 exa:heWb ; logic:naryArg2 exa:heWp .        # a ⊕ b = p
+exa:hePtMul logic:instanceOf exa:ptMulRel ;
+    logic:naryArg0 exa:heWa ; logic:naryArg1 exa:heWb ; logic:naryArg2 exa:heWp .        # a · b = p
