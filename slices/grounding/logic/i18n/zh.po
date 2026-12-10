@@ -24827,6 +24827,90 @@ msgctxt "https://blackcatinformatics.ca/logic/termGreater|https://blackcatinform
 msgid "Supply exactly two ordered operands and bind every variable through positive stored relations. Native evaluation compares shared finite numeric values; procedural projection emits greater-than or its less-than-or-equal negation. Retain explicit numeric admission for equivalence within a finite numeric profile."
 msgstr "提供恰好两个有序操作数，并通过正向存储关系绑定每个变量。原生求值比较共享的有限数值；过程式投影生成大于比较或其小于等于否定。保留显式数值准入，以在有限数值配置内保持等价。"
 
+msgctxt "https://blackcatinformatics.ca/logic/termTypedLess|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "term typed less than"
+msgstr "类型化小于项"
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedLess|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A bound integrity predicate that holds when the first time or digest value is strictly before the second under the typed comparison of their shared value family."
+msgstr "一个已绑定的完整性谓词：当第一个时间值或摘要值在其共享值族的类型化比较下严格早于第二个时成立。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedLess|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The two ordered operands are original RDF terms. Time operands are xsd:dateTime or xsd:dateTimeStamp values that both carry a timezone; digest operands share one declared digest datatype. Any other pair is refused explicitly, and the refusal holds in both polarities: a refused comparison is never true and its negation is also refused. It creates no value or output binding and is never a stored tuple."
+msgstr "两个有序操作数是原始 RDF 项。时间操作数是都带时区的 xsd:dateTime 或 xsd:dateTimeStamp 值；摘要操作数共享同一个已声明的摘要数据类型。任何其他配对都会被明确拒绝，且拒绝在两个极性上都成立：被拒绝的比较从不为真，其否定也被拒绝。它不产生任何值或输出绑定，也从不是存储的元组。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedLess|http://www.w3.org/2004/02/skos/core#example"
+msgid "A bound integrity atom termTypedLess(startedAt, endedAt) tests that a run began before it ended, both operands being timestamps with a timezone."
+msgstr "已绑定完整性原子 termTypedLess(startedAt, endedAt) 检验某次运行是否在结束之前开始，两个操作数都是带时区的时间戳。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedLess|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use in an integrity Formula to order bound time values or same-datatype digests without lexical ordering, numeric coercion or RDF term-identity comparison."
+msgstr "在完整性 Formula 中使用，以对已绑定的时间值或同一数据类型的摘要排序，不使用词法排序、数值强制转换或 RDF 项同一性比较。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedLess|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting this predicate as data, binding an operand with it, comparing a timezone-bearing time with a timezoneless one, ordering digests of different datatypes, or using the numeric termGreater for time or digest operands."
+msgstr "避免将此谓词断言为数据、用它绑定操作数、比较带时区时间与不带时区时间、对不同数据类型的摘要排序，或对时间或摘要操作数使用数值 termGreater。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedLess|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Supply exactly two ordered operands and bind every variable through positive stored relations. State frame, profile and algorithm compatibility as a separate premise; this predicate does not establish it. Native evaluation uses the typed literal comparison with the declared digest profile."
+msgstr "提供恰好两个有序操作数，并通过正向存储关系绑定每个变量。将框架、配置和算法的兼容性作为单独的前提陈述；此谓词不建立该兼容性。原生求值使用类型化字面量比较，并采用已声明的摘要配置。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedAtMost|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "term typed at most"
+msgstr "类型化不大于项"
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedAtMost|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A bound integrity predicate that holds when the first time or digest value is before or equal to the second under the typed comparison of their shared value family."
+msgstr "一个已绑定的完整性谓词：当第一个时间值或摘要值在其共享值族的类型化比较下早于或等于第二个时成立。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedAtMost|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The two ordered operands are original RDF terms with the same value families and refusal behaviour as the typed less-than predicate. Equality is equality of the typed value, not of the lexical form. A refused comparison is never true and its negation is also refused."
+msgstr "两个有序操作数是原始 RDF 项，其值族和拒绝行为与类型化小于谓词相同。相等指类型化值的相等，而非词法形式的相等。被拒绝的比较从不为真，其否定也被拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedAtMost|http://www.w3.org/2004/02/skos/core#example"
+msgid "A bound integrity atom termTypedAtMost(observedAt, recordedAt) tests that a fact was recorded no earlier than it was observed."
+msgstr "已绑定完整性原子 termTypedAtMost(observedAt, recordedAt) 检验某事实的记录时间不早于其观测时间。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedAtMost|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use in an integrity Formula for a non-strict order over bound time values or same-datatype digests."
+msgstr "在完整性 Formula 中使用，以对已绑定的时间值或同一数据类型的摘要进行非严格排序。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedAtMost|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting this predicate as data, binding an operand with it, coercing operands of different families, or using it where the strict order is meant."
+msgstr "避免将此谓词断言为数据、用它绑定操作数、强制转换不同值族的操作数，或在本意为严格排序的地方使用它。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedAtMost|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Supply exactly two ordered operands and bind every variable through positive stored relations. State frame, profile and algorithm compatibility as a separate premise."
+msgstr "提供恰好两个有序操作数，并通过正向存储关系绑定每个变量。将框架、配置和算法的兼容性作为单独的前提陈述。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedEqual|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "term typed equal"
+msgstr "类型化等于项"
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedEqual|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A bound integrity predicate that holds when the first time or digest value equals the second under the typed comparison of their shared value family."
+msgstr "一个已绑定的完整性谓词：当第一个时间值或摘要值在其共享值族的类型化比较下等于第二个时成立。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedEqual|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The two ordered operands are original RDF terms. Two time values with a timezone are equal when they denote one instant. Two digests are equal only within one declared digest datatype. Any other pair is refused in both polarities, so its negation is not true either; this differs from the RDF term-identity predicate termEqual."
+msgstr "两个有序操作数是原始 RDF 项。两个带时区的时间值在表示同一时刻时相等。两个摘要只有在同一个已声明的摘要数据类型内才相等。任何其他配对都在两个极性上被拒绝，因此其否定同样不为真；这与 RDF 项同一性谓词 termEqual 不同。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedEqual|http://www.w3.org/2004/02/skos/core#example"
+msgid "A bound integrity atom termTypedEqual(sealedAt, closedAt) tests that two timestamps denote the same instant even when written in different timezones."
+msgstr "已绑定完整性原子 termTypedEqual(sealedAt, closedAt) 检验两个时间戳即使以不同时区书写，也表示同一时刻。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedEqual|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use in an integrity Formula to compare time instants or same-datatype digests by value."
+msgstr "在完整性 Formula 中使用，以按值比较时刻或同一数据类型的摘要。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedEqual|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting this predicate as data, binding an operand with it, using it for RDF term identity (use termEqual) or relying on its negation to hold for operands that are refused."
+msgstr "避免将此谓词断言为数据、用它绑定操作数、将其用于 RDF 项同一性（应使用 termEqual），或依赖其否定对被拒绝的操作数成立。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedEqual|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Supply exactly two ordered operands and bind every variable through positive stored relations. State frame, profile and algorithm compatibility as a separate premise."
+msgstr "提供恰好两个有序操作数，并通过正向存储关系绑定每个变量。将框架、配置和算法的兼容性作为单独的前提陈述。"
+
 msgctxt "https://blackcatinformatics.ca/logic/canonProfileId|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "canonical profile identifier"
 msgstr "规范配置文件标识符"
