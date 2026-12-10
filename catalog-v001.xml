@@ -15,6 +15,7 @@
     <uri name="https://blackcatinformatics.ca/gmeow/slices/accessibility" uri="slices/extensions/accessibility/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/accounts" uri="slices/core/accounts/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/affect" uri="slices/core/affect/module.ttl"/>
+    <uri name="https://blackcatinformatics.ca/gmeow/slices/agency-records" uri="slices/core/agency-records/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/agentic" uri="slices/core/agentic/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/aggregation" uri="slices/extensions/aggregation/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/agreements" uri="slices/core/agreements/module.ttl"/>
@@ -23,7 +24,9 @@
     <uri name="https://blackcatinformatics.ca/gmeow/slices/attestation" uri="slices/core/attestation/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/awareness" uri="slices/core/awareness/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/calendar" uri="slices/core/calendar/module.ttl"/>
+    <uri name="https://blackcatinformatics.ca/gmeow/slices/chat" uri="slices/extensions/chat/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/citations" uri="slices/core/citations/module.ttl"/>
+    <uri name="https://blackcatinformatics.ca/gmeow/slices/civil-dating" uri="slices/extensions/civil-dating/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/cognition" uri="slices/core/cognition/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/concepts" uri="slices/core/concepts/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/connectivity" uri="slices/extensions/connectivity/module.ttl"/>
@@ -39,6 +42,7 @@
     <uri name="https://blackcatinformatics.ca/gmeow/slices/embedding-projection" uri="slices/extensions/embedding-projection/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/employment" uri="slices/extensions/employment/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/entities" uri="slices/core/entities/module.ttl"/>
+    <uri name="https://blackcatinformatics.ca/gmeow/slices/environment-records" uri="slices/core/environment-records/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/epistemics" uri="slices/core/epistemics/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/events" uri="slices/core/events/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/evidence" uri="slices/core/evidence/module.ttl"/>
@@ -46,6 +50,7 @@
     <uri name="https://blackcatinformatics.ca/gmeow/slices/finance" uri="slices/extensions/finance/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/gender" uri="slices/core/gender/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/genealogy" uri="slices/extensions/genealogy/module.ttl"/>
+    <uri name="https://blackcatinformatics.ca/gmeow/slices/generation-settings" uri="slices/core/generation-settings/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/graphrag" uri="slices/extensions/graphrag/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/gts" uri="slices/core/gts/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/guides" uri="slices/core/guides/module.ttl"/>
@@ -63,7 +68,9 @@
     <uri name="https://blackcatinformatics.ca/gmeow/slices/lifecycle" uri="slices/core/lifecycle/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/logic" uri="slices/grounding/logic/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/math" uri="slices/grounding/math/module.ttl"/>
+    <uri name="https://blackcatinformatics.ca/gmeow/slices/memory-records" uri="slices/core/memory-records/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/mentation" uri="slices/core/mentation/module.ttl"/>
+    <uri name="https://blackcatinformatics.ca/gmeow/slices/messaging" uri="slices/core/messaging/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/metacognition" uri="slices/core/metacognition/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/model-serving" uri="slices/extensions/model-serving/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/music" uri="slices/extensions/music/module.ttl"/>
@@ -73,13 +80,23 @@
     <uri name="https://blackcatinformatics.ca/gmeow/slices/notation" uri="slices/core/notation/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/notes" uri="slices/core/notes/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/observations" uri="slices/core/observations/module.ttl"/>
+    <uri name="https://blackcatinformatics.ca/gmeow/slices/operational-conditions" uri="slices/extensions/operational-conditions/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/organization" uri="slices/core/organization/module.ttl"/>
+    <uri name="https://blackcatinformatics.ca/gmeow/slices/persona-context" uri="slices/core/persona-context/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/pipeline" uri="slices/core/pipeline/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/places" uri="slices/core/places/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/preference" uri="slices/core/preference/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/profiles" uri="slices/core/profiles/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/provenance" uri="slices/core/provenance/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/quality" uri="slices/core/quality/module.ttl"/>
+    <uri name="https://blackcatinformatics.ca/gmeow/slices/query-context" uri="slices/core/query-context/module.ttl"/>
+    <uri name="https://blackcatinformatics.ca/gmeow/slices/query-program" uri="slices/core/query-program/module.ttl"/>
+    <uri name="https://blackcatinformatics.ca/gmeow/slices/recall-context" uri="slices/core/recall-context/module.ttl"/>
+    <uri name="https://blackcatinformatics.ca/gmeow/slices/record-metadata" uri="slices/core/record-metadata/module.ttl"/>
+    <uri name="https://blackcatinformatics.ca/gmeow/slices/reference-apparatus" uri="slices/extensions/reference-apparatus/module.ttl"/>
+    <uri name="https://blackcatinformatics.ca/gmeow/slices/reference-navigation" uri="slices/extensions/reference-navigation/module.ttl"/>
+    <uri name="https://blackcatinformatics.ca/gmeow/slices/refinement-cues" uri="slices/core/refinement-cues/module.ttl"/>
+    <uri name="https://blackcatinformatics.ca/gmeow/slices/refinement-readings" uri="slices/core/refinement-readings/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/rights" uri="slices/core/rights/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/risk" uri="slices/extensions/risk/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/semantic-topology" uri="slices/extensions/semantic-topology/module.ttl"/>
@@ -90,6 +107,7 @@
     <uri name="https://blackcatinformatics.ca/gmeow/slices/software" uri="slices/extensions/software/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/sources" uri="slices/core/sources/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/standpoint" uri="slices/core/standpoint/module.ttl"/>
+    <uri name="https://blackcatinformatics.ca/gmeow/slices/state-records" uri="slices/core/state-records/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/tags" uri="slices/core/tags/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/teleology" uri="slices/core/teleology/module.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/slices/temporal" uri="slices/core/temporal/module.ttl"/>
@@ -103,5 +121,6 @@
     <uri name="https://blackcatinformatics.ca/gmeow/profiles/memory" uri="generated/profiles/memory.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/profiles/music" uri="generated/profiles/music.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/profiles/narrative" uri="generated/profiles/narrative.ttl"/>
+    <uri name="https://blackcatinformatics.ca/gmeow/profiles/operational-conditions" uri="generated/profiles/operational-conditions.ttl"/>
     <uri name="https://blackcatinformatics.ca/gmeow/profiles/purremb" uri="generated/profiles/purremb.ttl"/>
 </catalog>
