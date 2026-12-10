@@ -367,12 +367,19 @@ fn one_of(owner: &str, head: &str, members: &[&str]) -> Vec<RdfQuad> {
     let nodes: Vec<String> = (0..members.len())
         .map(|index| format!("{head}/{index}"))
         .collect();
-    let mut quads = vec![quad(owner, OWL_ONE_OF, &nodes[0])];
-    for (index, member) in members.iter().enumerate() {
-        quads.push(quad(&nodes[index], RDF_FIRST, member));
-        let rest = nodes.get(index + 1).map_or(RDF_NIL, String::as_str);
-        quads.push(quad(&nodes[index], RDF_REST, rest));
-    }
+    let vocab = purrdf_core::collections::ListVocab {
+        first: RDF_FIRST,
+        rest: RDF_REST,
+        nil: RDF_NIL,
+    };
+    let mut quads = Vec::new();
+    let list_head = purrdf_core::collections::build_rdf_list(
+        members.iter().copied(),
+        &vocab,
+        |index| nodes[index].as_str(),
+        |subject, predicate, object| quads.push(quad(subject, predicate, object)),
+    );
+    quads.insert(0, quad(owner, OWL_ONE_OF, list_head));
     quads
 }
 
