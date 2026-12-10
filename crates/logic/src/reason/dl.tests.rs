@@ -3753,3 +3753,51 @@ fn native_conflicts_publish_only_supported_local_membership() {
         }));
     }
 }
+
+/// A chain of definitions whose derived subclass relations grow with the square of its
+/// depth must be withheld at the class model's universal allowance without first building
+/// every obligation: each level is the complement of the next and a union with an atom,
+/// and sixteen individuals sit in the first. The verdict keeps the class-model gap.
+#[test]
+fn a_deep_definition_chain_is_withheld_before_its_obligations_are_built() {
+    const DEPTH: usize = 45;
+    let node = |level: usize| format!("http://gmeow.example/chain/N{level}");
+    let first = "http://www.w3.org/1999/02/22-rdf-syntax-ns#first";
+    let rest = "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest";
+    let nil = "http://www.w3.org/1999/02/22-rdf-syntax-ns#nil";
+    let mut quads = Vec::new();
+    for level in 0..DEPTH {
+        let head = format!("http://gmeow.example/chain/u{level}");
+        let tail = format!("{head}/1");
+        quads.push(quad(&node(level), COMPLEMENT_OF, &node(level + 1)));
+        quads.push(quad(&node(level), UNION_OF, &head));
+        quads.push(quad(&head, first, &node(level + 1)));
+        quads.push(quad(&head, rest, &tail));
+        quads.push(quad(
+            &tail,
+            first,
+            &format!("http://gmeow.example/chain/A{level}"),
+        ));
+        quads.push(quad(&tail, rest, nil));
+    }
+    for individual in 0..16 {
+        quads.push(quad(
+            &format!("http://gmeow.example/chain/x{individual}"),
+            RDF_TYPE,
+            &node(0),
+        ));
+    }
+    let verdict = dl_consistency(
+        crate::reason::prepare_reasoning_input(dataset(quads).as_ref()).unwrap(),
+        &crate::reason::SelectedDomains::new([]).unwrap(),
+    )
+    .expect("dl consistency should succeed");
+    assert!(
+        verdict
+            .gaps
+            .iter()
+            .any(|gap| gap.code.contains("native-class-model")),
+        "the class model withholds the chain: {:?}",
+        verdict.coverage
+    );
+}

@@ -1190,7 +1190,7 @@ impl Scan {
             "end",
             context_started.elapsed().as_millis(),
         );
-        let resolver = Resolver { w };
+        let resolver = Resolver::new(w);
         let outcome = (|| {
             // Initial tableau: assert every individual's membership concepts, then the
             // sameAs merges and differentFrom constraints.
@@ -1338,7 +1338,7 @@ struct Ctx {
 impl Ctx {
     fn build(w: &WorldData) -> Self {
         let mut subsumers: BTreeMap<String, Vec<(Concept, Support)>> = BTreeMap::new();
-        let resolver = Resolver { w };
+        let resolver = Resolver::new(w);
         let scope = w.model_scope();
         let mut obstructions = BTreeMap::<String, Support>::new();
         let owners: BTreeSet<_> = w
@@ -1371,7 +1371,14 @@ impl Ctx {
         // `subject ⊑ concept`: a told subsumer of a subject that labels itself, otherwise a
         // general axiom `¬subject ⊔ concept` over every inhabitant. A blocked subject
         // definition is already a retained obstruction of its owner above.
+        // Past the universal allowance the world is withheld, so further general axioms are
+        // not built: the running size bounds the work before the allowance check.
+        let general_size = std::cell::Cell::new(0_u32);
+        let exceeded = || general_size.get() > UNIVERSAL_CONCEPT_ALLOWANCE;
         let mut tell = |subject: &str, concept: Concept, support: Support| {
+            if exceeded() {
+                return;
+            }
             if resolver.labels_itself(subject) {
                 subsumers
                     .entry(subject.to_owned())
@@ -1379,15 +1386,20 @@ impl Ctx {
                     .push((concept, support));
             } else {
                 let (definition, proof) = resolver.resolve_supported(subject);
-                general.push((
-                    Concept::Or(vec![negate(definition), concept]),
-                    support.merge(&proof),
-                ));
+                let axiom = Concept::Or(vec![negate(definition), concept]);
+                general_size.set(general_size.get().saturating_add(concept_size(&axiom)));
+                general.push((axiom, support.merge(&proof)));
             }
         };
         for (class, supers) in &w.subclass_of {
+            if exceeded() {
+                break;
+            }
             let atom = resolver.labels_itself(class);
             for target in supers {
+                if exceeded() {
+                    break;
+                }
                 let told = w.support(class, RDFS_SUBCLASSOF, target);
                 // An equivalence with an expression subject is the general axiom below.
                 if !atom && told.is_empty() {
@@ -1408,6 +1420,9 @@ impl Ctx {
             }
         }
         for (a, b) in &w.disjoint_with {
+            if exceeded() {
+                break;
+            }
             let support = w.support(a, OWL_DISJOINT_WITH, b);
             // Disjointness is symmetric: one direction keyed on a side that labels itself
             // states it, and a pair of two other expressions is one general axiom.
@@ -1714,6 +1729,18 @@ const FRESH_ELEMENT: &str = "urn:gmeow:class-model:element-outside-every-enumera
 /// A class-expression resolver over one world's definition maps.
 struct Resolver<'a> {
     w: &'a WorldData,
+    /// The concept of each node already resolved, so every call for one node returns the
+    /// same concept without expanding its definitions again.
+    resolved: std::cell::RefCell<BTreeMap<(String, bool), (Concept, Support)>>,
+}
+
+impl<'a> Resolver<'a> {
+    fn new(w: &'a WorldData) -> Self {
+        Self {
+            w,
+            resolved: std::cell::RefCell::default(),
+        }
+    }
 }
 
 impl Resolver<'_> {
@@ -1746,9 +1773,15 @@ impl Resolver<'_> {
     /// each further occurrence, and charges every node it materializes to its own
     /// allowance, so every call for one node returns the same concept.
     fn resolve_node(&self, node: &str, intrinsic: bool) -> (Concept, Support) {
+        let key = (node.to_owned(), intrinsic);
+        if let Some(hit) = self.resolved.borrow().get(&key) {
+            return hit.clone();
+        }
         let mut expansion = Expansion::default();
         let (parts, support) = self.parts(node, 0, intrinsic, &mut expansion);
-        (conjunction(parts), support)
+        let resolved = (conjunction(parts), support);
+        self.resolved.borrow_mut().insert(key, resolved.clone());
+        resolved
     }
 
     /// Each definition of `node`, resolved on its own, with the support of all of them.
