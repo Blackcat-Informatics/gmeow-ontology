@@ -42,6 +42,8 @@ const QUALIFIED_MAX: &str = "http://www.w3.org/2002/07/owl#maxQualifiedCardinali
 const SUBPROPERTY: &str = "http://www.w3.org/2000/01/rdf-schema#subPropertyOf";
 const EQUIVALENT_PROPERTY: &str = "http://www.w3.org/2002/07/owl#equivalentProperty";
 const EQUIVALENT_CLASS: &str = "http://www.w3.org/2002/07/owl#equivalentClass";
+const TOP_DATA_PROPERTY: &str = "http://www.w3.org/2002/07/owl#topDataProperty";
+const BOTTOM_DATA_PROPERTY: &str = "http://www.w3.org/2002/07/owl#bottomDataProperty";
 const SAME_AS: &str = "http://www.w3.org/2002/07/owl#sameAs";
 const RULE_NAME: &str = "refute:datatype-value-space";
 const DEFINITION_FIELDS: &[&str] = &[
@@ -222,9 +224,12 @@ impl<'a> Model<'a> {
             && !self.is_data_range(root)
     }
 
-    /// True when `root` is a data range: an intrinsic datatype, or a resource that a
-    /// source uses as one or makes equivalent (`owl:equivalentClass`, either direction) to
-    /// one. A resource is used as a data range when it is typed `rdfs:Datatype`, is the
+    /// True when `root` is a data range: an intrinsic datatype, or a resource that a source
+    /// uses as one, is equivalent to one, or reaches one through its superclasses or
+    /// through its subclasses (`rdfs:subClassOf`, transitively, with `owl:equivalentClass`
+    /// in either direction). A class axiom between a data range and a class is outside
+    /// OWL 2 DL, so such a resource is read as a data range and refused, never decided as a
+    /// class. A resource is used as a data range when it is typed `rdfs:Datatype`, is the
     /// range of a data property, is the `owl:onDataRange`, `owl:onDatatype` or
     /// `owl:datatypeComplementOf` object, or fills an existential or universal restriction
     /// on a data property. A data range nested in a list is checked where its enclosing
@@ -257,28 +262,38 @@ impl<'a> Model<'a> {
                     })
                 })
         };
-        let mut seen = BTreeSet::from([root]);
-        let mut pending = vec![root];
-        while let Some(node) = pending.pop() {
-            if used(node) {
-                return true;
-            }
-            for equivalent in self
-                .objects(node, EQUIVALENT_CLASS)
-                .into_iter()
-                .chain(subjects(node, EQUIVALENT_CLASS))
-            {
-                if seen.insert(equivalent) {
-                    pending.push(equivalent);
+        // A superclass of `root` that is a data range makes `root` one, and a data range
+        // below `root` puts data values in it; equivalences hold in both walks.
+        for upward in [true, false] {
+            let mut seen = BTreeSet::from([root]);
+            let mut pending = vec![root];
+            while let Some(node) = pending.pop() {
+                if used(node) {
+                    return true;
+                }
+                let related = if upward {
+                    self.objects(node, SUBCLASS)
+                } else {
+                    subjects(node, SUBCLASS)
+                };
+                for next in related
+                    .into_iter()
+                    .chain(self.objects(node, EQUIVALENT_CLASS))
+                    .chain(subjects(node, EQUIVALENT_CLASS))
+                {
+                    if seen.insert(next) {
+                        pending.push(next);
+                    }
                 }
             }
         }
         false
     }
 
-    /// The data properties of the source: those typed `owl:DatatypeProperty` or qualified
-    /// by a data range, closed under `rdfs:subPropertyOf` and `owl:equivalentProperty` in
-    /// both directions, since a property related to a data property is a data property.
+    /// The data properties of the source: the two built-in data properties and those
+    /// typed `owl:DatatypeProperty` or qualified by a data range, closed under
+    /// `rdfs:subPropertyOf` and `owl:equivalentProperty` in both directions, since a
+    /// property related to a data property is a data property.
     fn data_properties(&self) -> BTreeSet<TermId> {
         let mut related = BTreeMap::<TermId, BTreeSet<TermId>>::new();
         for predicate in [SUBPROPERTY, EQUIVALENT_PROPERTY] {
@@ -289,6 +304,11 @@ impl<'a> Model<'a> {
             }
         }
         let mut closed = self.properties.clone();
+        closed.extend(
+            [TOP_DATA_PROPERTY, BOTTOM_DATA_PROPERTY]
+                .into_iter()
+                .filter_map(|iri| self.rel.term_id(&TermValue::iri(iri))),
+        );
         let mut pending: Vec<_> = closed.iter().copied().collect();
         while let Some(property) = pending.pop() {
             for next in related.get(&property).into_iter().flatten() {

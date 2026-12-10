@@ -216,6 +216,12 @@ const RESOLVE_DEPTH: u32 = 64;
 /// the size of an authored definition.
 const RESOLVE_EXPANSION: u32 = 4_096;
 
+/// Maximum total concept nodes of the universal obligations of one world. Each is asserted
+/// of every element the search builds, so a large total makes every search step expensive;
+/// a world past the allowance is withheld before any search, as an unsupported model
+/// construct.
+const UNIVERSAL_CONCEPT_ALLOWANCE: u32 = 16_384;
+
 /// The maximum case-split search RECURSION depth (nested nondeterministic branch
 /// points along one DFS path). The selected step allowance alone is NOT a recursion
 /// guard: a cyclic class expression (e.g. `_:B = B ⊓ (_:B ⊔ C)`) makes `pick_branch`
@@ -1145,6 +1151,26 @@ impl Scan {
         let context_started = crate::timing::Instant::now();
         trace_class_phase(world, "construct-native-class-context", "start", 0);
         let mut ctx = Ctx::build(w);
+        // Every universal obligation is asserted of every element the search builds, so
+        // their total size bounds the work of each search step. Past the allowance the
+        // world is withheld before any search.
+        let mut obligations = Support::default();
+        let size = ctx
+            .universal
+            .iter()
+            .fold(0_u32, |size, (concept, support)| {
+                obligations.extend(support);
+                size.saturating_add(concept_size(concept))
+            });
+        if size > UNIVERSAL_CONCEPT_ALLOWANCE {
+            let detail =
+                "universal class obligations exceed the class model's allowance".to_owned();
+            ctx.obstructions
+                .entry(detail.clone())
+                .or_default()
+                .extend(&obligations);
+            return (WorldOutcome::OutOfFragment(detail), ctx.obstructions);
+        }
         // Without a named individual, or with an enumeration that may bound the domain, the
         // model needs an element outside every enumeration.
         let unnamed = w.types.is_empty() && w.same_as.is_empty() && ctx.different.is_empty();

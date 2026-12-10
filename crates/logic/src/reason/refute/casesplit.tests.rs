@@ -722,6 +722,40 @@ fn a_definition_beyond_the_expansion_allowance_withholds() {
     );
 }
 
+/// The universal obligations of a world are bounded in total size before any search. Each
+/// `Nᵢ` here has `owl:complementOf Nᵢ₊₁` and `owl:unionOf (Nᵢ₊₁ Aᵢ)`, so the axioms that
+/// make its two definitions equivalent each carry the definition below it, and over 15
+/// levels they exceed the allowance. Sixteen individuals are typed `N0`; the world
+/// withholds with that obstruction instead of asserting the obligations of each one.
+#[test]
+fn universal_obligations_beyond_their_allowance_withhold() {
+    let mut quads = definition_chain(15, |node, child, level| {
+        let or = format!("http://ex/u{level}");
+        let mut quads = vec![
+            quad(node, OWL_COMPLEMENT_OF, child),
+            quad(node, OWL_UNION_OF, &or),
+        ];
+        quads.extend(members(&or, child, Some(&format!("http://ex/A{level}"))));
+        quads
+    });
+    for individual in 1..16 {
+        quads.push(quad(
+            &format!("http://ex/x{individual}"),
+            RDF_TYPE,
+            "http://ex/N0",
+        ));
+    }
+    let Some(RefutationCertificate::OutOfFragment { reason }) = decide(dataset(quads).as_ref())
+    else {
+        panic!("obligations beyond the allowance are not decided")
+    };
+    assert!(
+        format!("{reason:?}")
+            .contains("universal class obligations exceed the class model's allowance"),
+        "{reason:?}"
+    );
+}
+
 /// The obstruction for a bounded domain carries the argument that closes it. With
 /// `C ≡ {a}`, `owl:Thing ⊑ B` and `B ⊑ C`, an element outside the enumeration is in B and
 /// so in C; the published support names `B ⊑ C`, without which its premises admit such an

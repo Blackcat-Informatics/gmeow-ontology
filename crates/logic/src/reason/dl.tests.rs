@@ -72,6 +72,8 @@ const OWL_THING: &str = "http://www.w3.org/2002/07/owl#Thing";
 const OWL_EQUIVALENT_CLASS: &str = "http://www.w3.org/2002/07/owl#equivalentClass";
 const OWL_BOTTOM_OBJECT_PROPERTY: &str = "http://www.w3.org/2002/07/owl#bottomObjectProperty";
 const OWL_BOTTOM_DATA_PROPERTY: &str = "http://www.w3.org/2002/07/owl#bottomDataProperty";
+const OWL_TOP_DATA_PROPERTY: &str = "http://www.w3.org/2002/07/owl#topDataProperty";
+const XSD_BOOLEAN: &str = "http://www.w3.org/2001/XMLSchema#boolean";
 const OWL_HAS_KEY: &str = "http://www.w3.org/2002/07/owl#hasKey";
 const OWL_FUNCTIONAL_PROPERTY: &str = "http://www.w3.org/2002/07/owl#FunctionalProperty";
 const LOGIC_CHARACTERIZES: &str = "https://blackcatinformatics.ca/logic/characterizes";
@@ -1258,8 +1260,10 @@ fn an_enumeration_redefining_an_intrinsic_datatype_is_withheld() {
 
 /// A resource enumeration is a data range wherever a data range is required, not only as
 /// the declared range of a typed data property: as the range of a sub-property or an
-/// equivalent property of a data property, and as a class equivalent to a declared data
-/// range. Each such world carries the datatype refusal.
+/// equivalent property of a data property or of a built-in data property, as a class
+/// equivalent to a declared data range, as a subclass of an intrinsic datatype, and as a
+/// superclass of one, which puts its data values in the enumeration. Each such world
+/// carries the datatype refusal.
 #[test]
 fn an_enumeration_reached_as_a_data_range_is_refused() {
     let e = "http://gmeow.example/E";
@@ -1269,6 +1273,13 @@ fn an_enumeration_reached_as_a_data_range_is_refused() {
         vec![quad(q, RDFS_SUBPROPERTY_OF, P), quad(q, RDFS_RANGE, e)],
         vec![quad(q, OWL_EQUIVALENT_PROPERTY, P), quad(q, RDFS_RANGE, e)],
         vec![quad(P, RDFS_RANGE, r), quad(r, OWL_EQUIVALENT_CLASS, e)],
+        vec![quad(OWL_BOTTOM_DATA_PROPERTY, RDFS_RANGE, e)],
+        vec![
+            quad(q, RDFS_SUBPROPERTY_OF, OWL_TOP_DATA_PROPERTY),
+            quad(q, RDFS_RANGE, e),
+        ],
+        vec![quad(e, SUBCLASS, XSD_INTEGER)],
+        vec![quad(XSD_BOOLEAN, SUBCLASS, e)],
     ] {
         let mut quads = vec![
             quad(e, ONE_OF, "http://gmeow.example/l0"),
