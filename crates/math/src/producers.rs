@@ -171,8 +171,8 @@ pub struct AdditiveHeDemo {
     /// The decrypted homomorphic sum `Dec(Enc(a) ⊕ Enc(b))`, verified equal to
     /// `(a + b) mod q` inside the producer.
     pub decrypted_sum: i128,
-    /// The `math:HomomorphicEncryptionScheme` graph (homomorphic operation, RLWE/LWE
-    /// hardness assumption, noise model, and the preservation law).
+    /// The `math:EncryptionScheme` and `math:Homomorphism` graph (the preserved additive
+    /// operation and its preservation law).
     pub turtle: String,
 }
 
@@ -183,9 +183,8 @@ pub struct AdditiveHeDemo {
 /// additively homomorphic: `Enc(a) ⊕ Enc(b) = ((c_a + c_b) mod q, (r_a + r_b) mod q)` and
 /// `Dec(Enc(a) ⊕ Enc(b)) = (a + b) mod q`, which this function VERIFIES exactly (every
 /// product `r·s` stays inside `i128`; the modulus `q < 2³¹` bounds it). It emits a
-/// `math:HomomorphicEncryptionScheme` graph naming the operation it is `math:homomorphicOver`,
-/// its `math:securityAssumption` (`math:learningWithErrors`), its `math:noiseModel`, and its
-/// preservation law — the shape `math:HomomorphicEncryptionSchemeShape` requires.
+/// `math:EncryptionScheme` that is a `math:Homomorphism` over the additive operation, with
+/// its preservation law. It makes no multiplicative, security or noise claim.
 ///
 /// # Panics
 ///
@@ -224,15 +223,16 @@ pub fn additive_he_demo() -> AdditiveHeDemo {
     let mut t = header();
     t.push_str("# Flagship 2 — an exact additive-homomorphic encryption scheme.\n");
     t.push_str("# Dec(Enc(a) ⊕ Enc(b)) = a ⊕ b holds exactly over ℤ_q; verified in-code.\n");
-    t.push_str("p:heScheme a math:HomomorphicEncryptionScheme ;\n");
-    t.push_str("    math:homomorphicOver p:heAdd ;\n");
+    // The demonstrator proves one additive law and nothing more: no multiplication, no
+    // LWE sampling, no noise bound. It is therefore typed as an encryption scheme that
+    // carries the additive operation through a homomorphism, and not as a
+    // math:HomomorphicEncryptionScheme (which is a math:RingHomomorphism and requires a
+    // security assumption and a noise model this demonstrator does not implement).
+    t.push_str("p:heScheme a math:EncryptionScheme , math:Homomorphism ;\n");
     t.push_str("    math:preservedOperation p:heAdd ;\n");
-    t.push_str("    math:preservationLaw p:heLaw ;\n");
-    t.push_str("    math:securityAssumption math:learningWithErrors ;\n");
-    t.push_str("    math:noiseModel p:heNoise .\n\n");
+    t.push_str("    math:preservationLaw p:heLaw .\n\n");
     t.push_str("p:heAdd a math:Operation .\n");
     t.push_str("p:heLaw a math:Axiom .\n");
-    t.push_str("p:heNoise a math:MathematicalObject .\n");
 
     AdditiveHeDemo {
         a: A,
