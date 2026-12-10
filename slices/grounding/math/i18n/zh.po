@@ -25704,7 +25704,7 @@ msgstr "哥德巴赫的陈述，即每个大于二的偶数都是两个素数之
 
 msgctxt "https://blackcatinformatics.ca/math/Boundary|http://www.w3.org/2004/02/skos/core#example"
 msgid "In a triangulated disc, the sum of the three oriented edges of a triangle is the boundary of that triangle's 2-chain."
-msgstr "在三角化的圆盘中，一个三角形的三条有向边之和，即该三角形二链的边界。"
+msgstr "在三角化的圆盘中，一个三角形的三条有向边之和，即该三角形2-链的边界。"
 
 msgctxt "https://blackcatinformatics.ca/math/CliffordAnticommutationWitness|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "It is a calculated record for one pair of generators. It proves anticommutation for that pair only and not for a whole algebra."

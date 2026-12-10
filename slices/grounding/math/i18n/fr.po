@@ -25572,7 +25572,7 @@ msgstr "Une matrice de Gram portant la valeur 2 à la ligne 1, colonne 2, mais r
 
 msgctxt "https://blackcatinformatics.ca/math/AsymmetricGramMatrix|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "A Gram matrix is symmetric by construction, so a missing or unequal transpose entry means the matrix is malformed rather than merely unusual. Fix the entry rather than reclassifying the matrix."
-msgstr "Une matrice de Gram est symétrique par construction ; une entrée de transposée absente ou inégale signifie donc que la matrice est mal formée, et non simplement inhabituelle. Corrigez l’entrée plutôt que de reclasser la matrice."
+msgstr "Une matrice de Gram est symétrique par construction ; une entrée de transposée absente ou inégale signifie donc que la matrice est mal formée, et non simplement inhabituelle. Corriger l’entrée plutôt que de reclasser la matrice."
 
 msgctxt "https://blackcatinformatics.ca/math/ConstantSheaf|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "All stalks are one field and every restriction map is the identity. Its cohomology recovers the ordinary cohomology of the complex."
@@ -25580,7 +25580,7 @@ msgstr "Toutes les tiges sont un même corps et chaque application de restrictio
 
 msgctxt "https://blackcatinformatics.ca/math/BettiNumber|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Always scope a Betti number by degree and by the space or complex it counts. A bare number with no declared degree is not a Betti number in this vocabulary."
-msgstr "Rapportez toujours un nombre de Betti à son degré et à l’espace ou au complexe qu’il compte. Un simple nombre sans degré déclaré n’est pas un nombre de Betti dans ce vocabulaire."
+msgstr "Rapporter toujours un nombre de Betti à son degré et à l’espace ou au complexe qu’il compte. Un simple nombre sans degré déclaré n’est pas un nombre de Betti dans ce vocabulaire."
 
 msgctxt "https://blackcatinformatics.ca/math/Atlas|http://www.w3.org/2004/02/skos/core#example"
 msgid "An atlas of the circle with two charts, each a stereographic projection from a different pole, covers the circle and carries one transition map on the overlap."
@@ -25640,7 +25640,7 @@ msgstr "Un triangle abc marqué math:positivelyOriented suit l’ordre de sommet
 
 msgctxt "https://blackcatinformatics.ca/math/Counterexample|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Attach it to the statement it refutes through the dedicated property. It is an object, not an argument, so give the witness instance and not just a claim."
-msgstr "Rattachez-le à l’énoncé qu’il réfute par la propriété dédiée. C’est un objet et non un argument : donnez l’instance témoin, pas seulement une affirmation."
+msgstr "Rattacher-le à l’énoncé qu’il réfute par la propriété dédiée. C’est un objet et non un argument : donner l’instance témoin, pas seulement une affirmation."
 
 msgctxt "https://blackcatinformatics.ca/math/BrokenBoundarySquareZero|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "A violation means some pair of cells has an unmatched path, so the boundary of a boundary is not zero. The usual cause is a missing or wrongly signed incidence."
@@ -25648,7 +25648,7 @@ msgstr "Une violation signifie qu’une paire de cellules a un chemin non appari
 
 msgctxt "https://blackcatinformatics.ca/math/BrokenBoundaryCoboundaryAdjunction|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "A violation means the coboundary incidence is not the transpose of its boundary incidence; derive the coboundary signs by transposing rather than authoring them separately."
-msgstr "Une violation signifie que l’incidence de cobord n’est pas la transposée de son incidence de bord ; déduisez les signes du cobord par transposition plutôt que de les écrire séparément."
+msgstr "Une violation signifie que l’incidence de cobord n’est pas la transposée de son incidence de bord ; déduire les signes du cobord par transposition plutôt que de les écrire séparément."
 
 msgctxt "https://blackcatinformatics.ca/math/ArrowDirection|http://www.w3.org/2004/02/skos/core#example"
 msgid "A zigzag arrow whose math:arrowDirection is math:backwardArrow points from the later stage to the earlier one."
@@ -25660,7 +25660,7 @@ msgstr "Un diagramme en zigzag avec une flèche directe et une flèche rétrogra
 
 msgctxt "https://blackcatinformatics.ca/math/affineCombinationRel|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Betweenness is strict: the relation fails when z equals x or when z equals y, and it does not depend on the order of x and y."
-msgstr "La relation d’interposition est stricte : elle échoue lorsque z égale x ou lorsque z égale y, et elle ne dépend pas de l’ordre de x et y."
+msgstr "La relation d’entre-deux est stricte : elle échoue lorsque z égale x ou lorsque z égale y, et elle ne dépend pas de l’ordre de x et y."
 
 msgctxt "https://blackcatinformatics.ca/math/Cover|http://www.w3.org/2004/02/skos/core#example"
 msgid "exf:cov a math:Cover ; math:hasCoverElement exf:u1 ."
@@ -25728,7 +25728,7 @@ msgstr "C’est une projection de rôle définition, vraie par stipulation dans 
 
 msgctxt "https://blackcatinformatics.ca/math/CombinatorialLaplacian|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "It is built from the complex's own boundary operators and so needs no metric. State the degree; each degree has its own operator."
-msgstr "Il est construit à partir des opérateurs de bord propres au complexe et n’a donc pas besoin de métrique. Indiquez le degré ; chaque degré a son propre opérateur."
+msgstr "Il est construit à partir des opérateurs de bord propres au complexe et n’a donc pas besoin de métrique. Indiquer le degré ; chaque degré a son propre opérateur."
 
 msgctxt "https://blackcatinformatics.ca/math/DegenerateZigzagDiagramConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "It is closed world: a backward arrow must exist. A diagram with no arrows yet is also refused once the constraint applies."
@@ -25760,7 +25760,7 @@ msgstr "Elle exige une correspondance déclarée dès qu’une valeur de probabi
 
 msgctxt "https://blackcatinformatics.ca/math/DenotationKind|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "It says what an expression denotes when it crosses into reasoning: an object, a proposition or another kind. State it so the expression maps to the right logic term."
-msgstr "Il indique ce qu’une expression désigne lorsqu’elle passe dans le raisonnement : un objet, une proposition ou un autre genre. Indiquez-le pour que l’expression corresponde au bon terme logique."
+msgstr "Il indique ce qu’une expression désigne lorsqu’elle passe dans le raisonnement : un objet, une proposition ou un autre genre. Indiquer-le pour que l’expression corresponde au bon terme logique."
 
 msgctxt "https://blackcatinformatics.ca/math/CrossEntropy|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "It scores a model distribution against a separate data distribution and is not symmetric. It differs from entropy, which uses one distribution only."
@@ -25772,15 +25772,15 @@ msgstr "Ses applications abaissent le degré et sont de carré nul ; une suite d
 
 msgctxt "https://blackcatinformatics.ca/math/Cell|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Name its codimension-1 faces through math:incidentTo; a face two dimensions lower is reached through an intermediate face, not named directly."
-msgstr "Nommez ses faces de codimension 1 par math:incidentTo ; une face deux dimensions plus basse s’atteint par une face intermédiaire, et non directement."
+msgstr "Nommer ses faces de codimension 1 par math:incidentTo ; une face deux dimensions plus basse s’atteint par une face intermédiaire, et non directement."
 
 msgctxt "https://blackcatinformatics.ca/math/Cycle|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Name the complex through math:cycleOf: a cycle naming no complex is ungrounded and is flagged math:UngroundedCycle."
-msgstr "Nommez le complexe par math:cycleOf : un cycle ne nommant aucun complexe est non ancré et est signalé math:UngroundedCycle."
+msgstr "Nommer le complexe par math:cycleOf : un cycle ne nommant aucun complexe est non ancré et est signalé math:UngroundedCycle."
 
 msgctxt "https://blackcatinformatics.ca/math/CenteringPolicy|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Name the policy on the analysis itself: centering changes the matrix being decomposed, so the same data can give different components under the two policies."
-msgstr "Nommez la politique sur l’analyse elle-même : le centrage modifie la matrice décomposée, de sorte que les mêmes données peuvent donner des composantes différentes selon les deux politiques."
+msgstr "Nommer la politique sur l’analyse elle-même : le centrage modifie la matrice décomposée, de sorte que les mêmes données peuvent donner des composantes différentes selon les deux politiques."
 
 msgctxt "https://blackcatinformatics.ca/math/Chain|http://www.w3.org/2004/02/skos/core#example"
 msgid "On a triangle abc, the 1-chain ab + bc is a chain of degree 1."
@@ -25792,35 +25792,35 @@ msgstr "L’orientation est choisie par cellule, et l’inverser change le signe
 
 msgctxt "https://blackcatinformatics.ca/math/ConfidenceAsProbability|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Raised when a confidence score is read as a probability with no declared mapping. Declare the mapping, or keep the value as a confidence."
-msgstr "Levé lorsqu’un score de confiance est lu comme une probabilité sans correspondance déclarée. Déclarez la correspondance, ou conservez la valeur comme confiance."
+msgstr "Levé lorsqu’un score de confiance est lu comme une probabilité sans correspondance déclarée. Déclarer la correspondance, ou conserver la valeur comme confiance."
 
 msgctxt "https://blackcatinformatics.ca/math/FalseStructuralNormalizationClaim|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Raised when a declaration claims structural normalization but the source and target keys differ. Either fix the claim or lower it to a weaker level."
-msgstr "Levé lorsqu’une déclaration revendique la normalisation structurelle alors que les clés source et cible diffèrent. Corrigez la revendication ou abaissez-la à un niveau plus faible."
+msgstr "Levé lorsqu’une déclaration revendique la normalisation structurelle alors que les clés source et cible diffèrent. Corriger la revendication ou l’abaisser à un niveau plus faible."
 
 msgctxt "https://blackcatinformatics.ca/math/DistributionParameterConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Raised when a parameter's quantity breaks the positivity or dimension rule its role declares. Check the role before the value."
-msgstr "Levé lorsque la quantité d’un paramètre enfreint la règle de positivité ou de dimension que son rôle déclare. Vérifiez le rôle avant la valeur."
+msgstr "Levé lorsque la quantité d’un paramètre enfreint la règle de positivité ou de dimension que son rôle déclare. Vérifier le rôle avant la valeur."
 
 msgctxt "https://blackcatinformatics.ca/math/DegenerateZigzagDiagram|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Raised when a zigzag diagram has no backward arrow and so reduces to ordinary forward persistence. Add a backward arrow or use a plain filtration."
-msgstr "Levé lorsqu’un diagramme en zigzag n’a aucune flèche rétrograde et se réduit donc à une persistance directe ordinaire. Ajoutez une flèche rétrograde ou utilisez une filtration simple."
+msgstr "Levé lorsqu’un diagramme en zigzag n’a aucune flèche rétrograde et se réduit donc à une persistance directe ordinaire. Ajouter une flèche rétrograde ou utiliser une filtration simple."
 
 msgctxt "https://blackcatinformatics.ca/math/DiagonalDegenerateFiltration|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Raised when one filtration index is a function of the other, so the two-index filtration is really one-parametric. Use a one-parameter filtration instead."
-msgstr "Levé lorsqu’un indice de filtration est une fonction de l’autre, de sorte que la filtration à deux indices est en réalité à un paramètre. Utilisez plutôt une filtration à un paramètre."
+msgstr "Levé lorsqu’un indice de filtration est une fonction de l’autre, de sorte que la filtration à deux indices est en réalité à un paramètre. Utiliser plutôt une filtration à un paramètre."
 
 msgctxt "https://blackcatinformatics.ca/math/CollapsedMultiparameterFiltration|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Raised when the stages of a nominally multiparameter filtration carry only one real threshold. Supply the multi-index for each stage or declare the filtration one-parameter."
-msgstr "Levé lorsque les étapes d’une filtration nominalement multiparamétrique ne portent qu’un seul seuil réel. Fournissez le multi-indice de chaque étape ou déclarez la filtration à un paramètre."
+msgstr "Levé lorsque les étapes d’une filtration nominalement multiparamétrique ne portent qu’un seul seuil réel. Fournir le multi-indice de chaque étape ou déclarer la filtration à un paramètre."
 
 msgctxt "https://blackcatinformatics.ca/math/DuplicateArgumentSlotIndex|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Raised when two slots of one parent share an index, which makes the argument order ambiguous. Renumber so each index appears once."
-msgstr "Levé lorsque deux emplacements d’un même parent partagent un indice, ce qui rend ambigu l’ordre des arguments. Renumérotez pour que chaque indice n’apparaisse qu’une fois."
+msgstr "Levé lorsque deux emplacements d’un même parent partagent un indice, ce qui rend ambigu l’ordre des arguments. Renuméroter pour que chaque indice n’apparaisse qu’une fois."
 
 msgctxt "https://blackcatinformatics.ca/math/Compactification|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Record the unbounded space, the bounded space and the dense embedding. The added points are the boundary at infinity and are not part of the original space."
-msgstr "Enregistrez l’espace non borné, l’espace borné et le plongement dense. Les points ajoutés constituent le bord à l’infini et ne font pas partie de l’espace d’origine."
+msgstr "Enregistrer l’espace non borné, l’espace borné et le plongement dense. Les points ajoutés constituent le bord à l’infini et ne font pas partie de l’espace d’origine."
 
 msgctxt "https://blackcatinformatics.ca/math/ExpressionRendering|http://www.w3.org/2004/02/skos/core#example"
 msgid "Rendering the expression x² as the LaTeX string x^2 is an expression rendering."
@@ -25832,7 +25832,7 @@ msgstr "L’attention par produit scalaire mis à l’échelle softmax(QKᵀ/√
 
 msgctxt "https://blackcatinformatics.ca/math/ArrowDirection|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Select one member to say which way a structure map of a zigzag diagram points. The vocabulary is open, so a project may add a direction, but a standard zigzag diagram uses only forward and backward."
-msgstr "Sélectionnez un membre pour indiquer le sens d’une application de structure d’un diagramme en zigzag. Le vocabulaire est ouvert, donc un projet peut ajouter une direction, mais un diagramme en zigzag standard n’utilise que les directions directe et rétrograde."
+msgstr "Sélectionner un membre pour indiquer le sens d’une application de structure d’un diagramme en zigzag. Le vocabulaire est ouvert, donc un projet peut ajouter une direction, mais un diagramme en zigzag standard n’utilise que les directions directe et rétrograde."
 
 msgctxt "https://blackcatinformatics.ca/math/ClusteringRule|http://www.w3.org/2004/02/skos/core#example"
 msgid "Single-linkage clustering with distance threshold 0.5 is a clustering rule."
@@ -25840,7 +25840,7 @@ msgstr "Le regroupement par liaison unique à seuil de distance 0,5 est une règ
 
 msgctxt "https://blackcatinformatics.ca/math/Entropy|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "State the logarithm base, since the units depend on it. It uses one distribution; cross entropy and divergence use two."
-msgstr "Indiquez la base du logarithme, car les unités en dépendent. Elle utilise une seule distribution ; l’entropie croisée et la divergence en utilisent deux."
+msgstr "Indiquer la base du logarithme, car les unités en dépendent. Elle utilise une seule distribution ; l’entropie croisée et la divergence en utilisent deux."
 
 msgctxt "https://blackcatinformatics.ca/math/FormalVerificationResult|http://www.w3.org/2004/02/skos/core#example"
 msgid "The accepted verdict of a proof checker on a proof of the commutativity of addition is a formal verification result."
@@ -25852,7 +25852,7 @@ msgstr "L’algèbre de signature (3, 0) se décompose en l’algèbre de base d
 
 msgctxt "https://blackcatinformatics.ca/math/ChartDimensionMatchConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The check compares dimensions only. Use it to catch a chart whose coordinate space has a different dimension from the manifold it charts."
-msgstr "La vérification ne compare que les dimensions. Utilisez-la pour repérer une carte dont l’espace de coordonnées a une dimension différente de la variété qu’elle décrit."
+msgstr "La vérification ne compare que les dimensions. Utiliser-la pour repérer une carte dont l’espace de coordonnées a une dimension différente de la variété qu’elle décrit."
 
 msgctxt "https://blackcatinformatics.ca/math/BoundaryCoboundaryAdjunctionConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The check compares signs only. It requires that a coboundary incidence be the transpose of its boundary incidence and does not test the values of any particular cochain."
@@ -25904,7 +25904,7 @@ msgstr "La fonction ReLU appliquée à un vecteur est une fonction d’activatio
 
 msgctxt "https://blackcatinformatics.ca/math/ClusteringRule|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The rule must be deterministic, so the same inverse image always splits into the same clusters. State its parameters, such as a distance threshold, alongside it."
-msgstr "La règle doit être déterministe : la même image inverse se divise toujours en les mêmes groupes. Indiquez ses paramètres, comme un seuil de distance, à côté d’elle."
+msgstr "La règle doit être déterministe : la même image inverse se divise toujours en les mêmes groupes. Indiquer ses paramètres, comme un seuil de distance, à côté d’elle."
 
 msgctxt "https://blackcatinformatics.ca/math/AlphaComplex|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The scale is part of its identity, so complexes at different scales are distinct objects; the family indexed by increasing scale is a filtration."
@@ -25924,7 +25924,7 @@ msgstr "La projection stéréographique depuis le pôle nord, définie sur la sp
 
 msgctxt "https://blackcatinformatics.ca/math/CliffordModuleDecomposition|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The summands are a copy of the base algebra and the base algebra multiplied by the new generator. It describes one extension; it is not a general module decomposition."
-msgstr "Les sommandes sont une copie de l’algèbre de base et l’algèbre de base multipliée par le nouveau générateur. Elle décrit une extension ; ce n’est pas une décomposition en modules générale."
+msgstr "Les sommants sont une copie de l’algèbre de base et l’algèbre de base multipliée par le nouveau générateur. Elle décrit une extension ; ce n’est pas une décomposition en modules générale."
 
 msgctxt "https://blackcatinformatics.ca/math/BettiSummary|http://www.w3.org/2004/02/skos/core#example"
 msgid "The summary of a torus lists the Betti numbers 1, 2 and 1 for degrees 0, 1 and 2."
@@ -25940,44 +25940,44 @@ msgstr "Trois disques de même rayon qui se recouvrent deux à deux sans partage
 
 msgctxt "https://blackcatinformatics.ca/math/Atlas|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Use an atlas to say that a family of charts covers a manifold and that its overlaps are related by transition maps. A single chart that covers the whole manifold is still an atlas of one chart."
-msgstr "Utilisez un atlas pour dire qu’une famille de cartes couvre une variété et que ses recouvrements sont liés par des applications de transition. Une carte unique couvrant toute la variété reste un atlas d’une seule carte."
+msgstr "Utiliser un atlas pour dire qu’une famille de cartes couvre une variété et que ses recouvrements sont liés par des applications de transition. Une carte unique couvrant toute la variété reste un atlas d’une seule carte."
 
 msgctxt "https://blackcatinformatics.ca/math/ActivationFunction|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Use it for a nonlinearity that a math:NeuralLayer applies in its computation graph. A math:LinearMap is a math:Function but never an activation function, because it lacks the nonlinearity."
-msgstr "Utilisez-la pour une non-linéarité qu’une math:NeuralLayer applique dans son graphe de calcul. Une math:LinearMap est une math:Function, mais jamais une fonction d’activation, car elle n’a pas de non-linéarité."
+msgstr "Utiliser-la pour une non-linéarité qu’une math:NeuralLayer applique dans son graphe de calcul. Une math:LinearMap est une math:Function, mais jamais une fonction d’activation, car elle n’a pas de non-linéarité."
 
 msgctxt "https://blackcatinformatics.ca/math/EncryptionScheme|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Use it for any scheme with encrypt and decrypt under a key. A scheme that also preserves an algebraic operation is a homomorphic scheme."
-msgstr "Utilisez-le pour tout schéma avec chiffrement et déchiffrement sous une clé. Un schéma qui préserve en plus une opération algébrique est un schéma homomorphe."
+msgstr "Utiliser-le pour tout schéma avec chiffrement et déchiffrement sous une clé. Un schéma qui préserve en plus une opération algébrique est un schéma homomorphe."
 
 msgctxt "https://blackcatinformatics.ca/math/absBoundRel|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Use it only as the consequent atom of the boundedness law, with the value first and the bound second. It is never asserted as a triple about data, and the comparison is non-strict."
-msgstr "Utilisez-la seulement comme atome conséquent de la loi de bornitude, avec la valeur d’abord et la borne ensuite. Elle n’est jamais affirmée comme triplet sur des données, et la comparaison est non stricte."
+msgstr "Utiliser-la seulement comme atome conséquent de la loi de bornitude, avec la valeur d’abord et la borne ensuite. Elle n’est jamais affirmée comme triplet sur des données, et la comparaison est non stricte."
 
 msgctxt "https://blackcatinformatics.ca/math/AttentionOperation|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Use it to describe the attention operator itself as mathematics, independent of any network that applies it. It is not a trained layer and holds no weights."
-msgstr "Utilisez-la pour décrire l’opérateur d’attention lui-même comme mathématique, indépendamment de tout réseau qui l’applique. Ce n’est pas une couche entraînée et elle ne porte aucun poids."
+msgstr "Utiliser-la pour décrire l’opérateur d’attention lui-même comme mathématique, indépendamment de tout réseau qui l’applique. Ce n’est pas une couche entraînée et elle ne porte aucun poids."
 
 msgctxt "https://blackcatinformatics.ca/math/CliffordExtension|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Use it to record how a base algebra embeds in one with a further generator. The signature of both algebras and the embedding convention must be given."
-msgstr "Utilisez-la pour enregistrer comment une algèbre de base se plonge dans une algèbre à un générateur supplémentaire. La signature des deux algèbres et la convention de plongement doivent être données."
+msgstr "Utiliser-la pour enregistrer comment une algèbre de base se plonge dans une algèbre à un générateur supplémentaire. La signature des deux algèbres et la convention de plongement doivent être données."
 
 msgctxt "https://blackcatinformatics.ca/math/CellComplex|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Use it when cells of several dimensions must be attached together. A simplicial complex is a special case with simplicial cells, but a cell complex allows other shapes."
-msgstr "Utilisez-le lorsque des cellules de plusieurs dimensions doivent être attachées ensemble. Un complexe simplicial en est un cas particulier à cellules simpliciales, mais un complexe cellulaire admet d’autres formes."
+msgstr "Utiliser-le lorsque des cellules de plusieurs dimensions doivent être attachées ensemble. Un complexe simplicial en est un cas particulier à cellules simpliciales, mais un complexe cellulaire admet d’autres formes."
 
 msgctxt "https://blackcatinformatics.ca/math/BettiSummary|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Use it when several degrees are reported together for one declared object. Reporting a single degree on its own is a Betti number, not a summary."
-msgstr "Utilisez-le lorsque plusieurs degrés sont rapportés ensemble pour un objet déclaré. Rapporter un seul degré isolément est un nombre de Betti, non un résumé."
+msgstr "Utiliser-le lorsque plusieurs degrés sont rapportés ensemble pour un objet déclaré. Rapporter un seul degré isolément est un nombre de Betti, non un résumé."
 
 msgctxt "https://blackcatinformatics.ca/math/CechComplex|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Use it when simplices must be certified by a common intersection, for example to apply the nerve theorem to convex sets; use a Vietoris–Rips complex when only pairwise distances are available."
-msgstr "Utilisez-le lorsque les simplexes doivent être certifiés par une intersection commune, par exemple pour appliquer le théorème du nerf à des ensembles convexes ; utilisez un complexe de Vietoris–Rips lorsque seules les distances par paires sont disponibles."
+msgstr "Utiliser-le lorsque les simplexes doivent être certifiés par une intersection commune, par exemple pour appliquer le théorème du nerf à des ensembles convexes ; utiliser un complexe de Vietoris–Rips lorsque seules les distances par paires sont disponibles."
 
 msgctxt "https://blackcatinformatics.ca/math/CellularSheaf|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Use it when stalks vary from cell to cell. When every stalk is the same field and every restriction map is the identity, use the constant sheaf instead."
-msgstr "Utilisez-le lorsque les tiges varient d’une cellule à l’autre. Lorsque chaque tige est le même corps et que chaque application de restriction est l’identité, utilisez plutôt le faisceau constant."
+msgstr "Utiliser-le lorsque les tiges varient d’une cellule à l’autre. Lorsque chaque tige est le même corps et que chaque application de restriction est l’identité, utiliser plutôt le faisceau constant."
 
 msgctxt "https://blackcatinformatics.ca/math/BoundaryAtInfinity|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Use it when the ideal points added by a compactification are themselves being described. The points are not members of the original space; they only record what the space approaches."
-msgstr "Utilisez-la lorsque les points idéaux ajoutés par une compactification sont eux-mêmes décrits. Ces points ne sont pas membres de l’espace d’origine ; ils enregistrent seulement ce que l’espace approche."
+msgstr "Utiliser-la lorsque les points idéaux ajoutés par une compactification sont eux-mêmes décrits. Ces points ne sont pas membres de l’espace d’origine ; ils enregistrent seulement ce que l’espace approche."
