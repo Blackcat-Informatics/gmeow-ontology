@@ -3957,6 +3957,8 @@ math:commutativeNormalization
 math:algebraicNormalization
     a logic:NamedIndividual , math:NormalizationStrength ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "The normalization strength coarser than commutative equivalence. It applies only where an attributed normalization procedure certifies the algebraic rewrite; a bare structural or commutative match does not qualify."@x-gmeow-english ;
+    skos:example "A Gröbner basis reduction certified by a normalization procedure establishes algebraic normalization between two polynomial expressions that agree under the ring identities."@x-gmeow-english ;
     rdfs:label "algebraic normalization"@x-gmeow-english ;
     skos:definition "The normalization strength one rung coarser than commutative: the source and target agree under the algebraic laws of the ambient structure (associativity, distributivity, ring/field identities) — a rewrite an attributed math:normalizationProcedure such as a Gröbner basis reduction certifies, not a bare structural or commutative match. Layered on top of commutative equivalence (math:coarserNormalizationThan math:commutativeNormalization)."@x-gmeow-english .
 
@@ -7395,6 +7397,8 @@ math:ActivationFunction
     a logic:Class ;
     rdfs:subClassOf math:Function ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "The class of elementwise nonlinear operators applied inside a neural layer. A linear map is a math:Function but not an activation function."@x-gmeow-english ;
+    skos:example "A rectified linear unit applied elementwise to a layer's output is an activation function in this sense, while a matrix product is not."@x-gmeow-english ;
     rdfs:label "Activation Function"@x-gmeow-english ;
     skos:definition "A nonlinear activation applied elementwise in a math:NeuralLayer — ReLU, GELU, softmax, and the like. A subclass of math:Function; the nonlinearity that makes a stack of linear maps expressive. Applied as an operator inside the tensor computation graph's expression nodes."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -9697,6 +9701,8 @@ math:midpointRel
 math:affineCombinationRel
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "An uninterpreted ternary betweenness relation over points on a line. It is never an arithmetic function and carries no computed value."@x-gmeow-english ;
+    skos:example "affineCombinationRel(z, x, y) holds for z = 1/2 between x = 0 and y = 1, and fails for z = 2."@x-gmeow-english ;
     rdfs:label "affineCombination(z, x, y) ⟺ z lies strictly between x and y on the line"@x-gmeow-english ;
     skos:definition "The betweenness relation the non-affinity law quantifies over: affineCombination(z, x, y) holds exactly when z is a proper affine combination of x and y — a point strictly between them on the real line. A ternary HiLog relation individual (an uninterpreted geometric relation, never an invented arithmetic function) so the non-affinity law can witness a graph point over an interior point of a chord inside a logic:Formula atom."@x-gmeow-english .
 
@@ -9729,6 +9735,8 @@ math:boundOnIntervalRel
 math:absBoundRel
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "The derived absolute-bound comparison |v| ≤ ε reflected as a binary relation individual for use in a formula. It asserts no data and mints no first-class property."@x-gmeow-english ;
+    skos:example "absBoundRel(v, ε) holds exactly when |v| ≤ ε, so a bounded value at an interior point satisfies absBoundRel(value, ε) inside a boundedness atom."@x-gmeow-english ;
     rdfs:label "absBound(v, ε) ⟺ |v| ≤ ε"@x-gmeow-english ;
     skos:definition "The absolute-bound relation the boundedness law states as its consequent: absBound(v, ε) holds exactly when the magnitude of v does not exceed ε, i.e. |v| ≤ ε. A binary HiLog relation individual so the boundedness law can conclude that a bounded function's value at any interior point is within ε inside a logic:Formula atom; no first-class asserted property is minted, because the absolute-value comparison is a derived construction, not authored data."@x-gmeow-english .
 
@@ -10395,6 +10403,8 @@ math:oppositeIncidenceProductRel
 math:adjointIncidenceRel
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "The binary relation individual reflecting math:adjointIncidence inside formulas. It reuses that declaration and mints no second relation."@x-gmeow-english ;
+    skos:example "adjointIncidenceRel(i, j) holds when entry j is the transpose of boundary incidence i, with the same sign."@x-gmeow-english ;
     rdfs:label "adjointIncidence(i,j) ⟺ j is the transpose entry of boundary incidence i"@x-gmeow-english ;
     rdfs:seeAlso math:adjointIncidence ;
     skos:definition "The HiLog reflection of math:adjointIncidence as a binary relation individual, so the adjunction law can predicate 'j is the coboundary transpose of the boundary incidence i' inside a logic:Formula atom. Reflects the existing math:adjointIncidence declaration (rdfs:seeAlso), minting no second relation."@x-gmeow-english .
@@ -10658,6 +10668,8 @@ math:CechComplex
 math:AlphaComplex
     a logic:Class ; logic:subClassOf math:SimplicialComplex ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "A scale-indexed subcomplex of a Delaunay complex, not the full Delaunay complex. It is the object to use for the homotopy type of the union of restricted balls at a chosen scale."@x-gmeow-english ;
+    skos:example "At scale r, a Delaunay simplex belongs to the alpha complex when the ball realizing it, restricted to its Voronoi cells, has radius at most r."@x-gmeow-english ;
     rdfs:label "Alpha Complex"@x-gmeow-english ;
     skos:definition "A scale-indexed subcomplex of a Delaunay complex that captures the homotopy type of the union of restricted balls. It is not the full Delaunay complex or an arbitrary proximity complex."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
