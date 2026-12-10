@@ -5810,6 +5810,8 @@ math:CoordinateMap
     a logic:Class ;
     rdfs:subClassOf math:Function ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "A coordinate map is a homeomorphism onto an open set, so a map that is not injective on its chart is not a coordinate map."@x-gmeow-english ;
+    skos:example "exf:xmap a math:CoordinateMap ; math:domain exf:chart1 ."@x-gmeow-english ;
     rdfs:label "Coordinate Map"@x-gmeow-english ;
     skos:definition "A coordinate map of a chart: a homeomorphism from the chart's domain onto an open subset of the target coordinate space, assigning coordinates to points. A subclass of math:Function, so it declares its math:domain (the chart region) and math:codomain (the coordinate space). Transition maps between charts are compositions of coordinate maps and their inverses."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -7148,6 +7150,7 @@ math:CredenceDerivationKind
     a logic:Class ;
     rdfs:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "It names the evidence kind, not the confidence value, so two credences with the same value can carry different derivation kinds."@x-gmeow-english ;
     rdfs:label "Credence Derivation Kind"@x-gmeow-english ;
     skos:definition "The kind of evidence a credence on a latent-meaning claim is derived from — the axis that names WHICH signal produced a logic:confidence. A value vocabulary (individuals, never subclasses): its two members are math:similarityDerivedCredence (credence from embedding-space similarity/nearest-neighbour search, the status-quo signal) and math:persistenceDerivedCredence (credence from the topological persistence of the feature the latent direction realizes, warranted by math:bottleneckStabilityTheorem). A math:StabilityCalibrationRecord names exactly one through math:credenceDerivationKind, so which evidence a confidence rests on is queryable rather than implicit. Minting the axis with BOTH siblings — rather than a lone persistence individual — keeps the two credence sources one system, not two parallel ones."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -10305,6 +10308,8 @@ math:CochainComplex
 math:Cycle
     a logic:Class ; logic:subClassOf math:Chain ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Name the complex through math:cycleOf: a cycle naming no complex is ungrounded and is flagged math:UngroundedCycle."@x-gmeow-english ;
+    skos:example "exf:z a math:Cycle ; math:cycleOf exf:cc ."@x-gmeow-english ;
     rdfs:label "Cycle"@x-gmeow-english ;
     skos:definition "An n-cycle: a math:Chain in the kernel of the boundary operator (∂z = 0) — a chain with empty boundary. A subclass of math:Chain naming the math:ChainComplex it cycles in through math:cycleOf. The cycles of a grade form the cycle group Z = ker ∂, whose quotient by the boundary group B = im ∂ is the math:HomologyGroup (H = Z/B). It is NOT an arbitrary math:Chain (a cycle is closed, ∂z = 0) and NOT a math:Boundary (a boundary is a cycle, but not every cycle bounds — that gap IS homology). A cycle naming no complex is ungrounded (math:UngroundedCycle)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -10808,6 +10813,8 @@ math:MetricSpace
 math:Cover
     a logic:Class ; logic:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "The covering property is a claim about the union of the elements, and the family alone does not establish it."@x-gmeow-english ;
+    skos:example "exf:cov a math:Cover ; math:hasCoverElement exf:u1 ."@x-gmeow-english ;
     rdfs:label "Cover"@x-gmeow-english ;
     skos:definition "A cover of a space: a finite family of overlapping sets (its math:CoverElement members, named through math:hasCoverElement) whose union contains the covered space. In a Mapper construction the cover is taken of the filter function's codomain, and the overlaps between adjacent cover elements are what create the edges of the output nerve. The cover is declared and finitely enumerated, never an implicit resolution parameter; a Mapper construction missing it is ill-formed (math:IncompleteMapperConstruction)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -16437,6 +16444,8 @@ math:CollapsedMultiparameterFiltrationConstraint
     a logic:Constraint ;
     rdfs:label "Collapsed-multiparameter-filtration constraint (a stage must carry a multi-index)"@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "A filtration with no stage yet is not checked, since the constraint applies once a stage exists; a filtration whose every stage is a bare one-parameter threshold has collapsed."@x-gmeow-english ;
+    skos:example "exf:mf a math:MultiparameterFiltration ; math:hasFiltrationStage exf:st1 . exf:st1 math:filtrationThreshold exf:eps ."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
     skos:definition "A closed-world integrity constraint enforcing non-collapse of a math:MultiparameterFiltration: for every multiparameter filtration that already has at least one math:hasFiltrationStage, there MUST exist a math:hasFiltrationStage whose math:multiIndex names a tuple in the parameter poset. A filtration whose stages carry only a single real math:filtrationThreshold and no math:multiIndex has collapsed to the one-parameter case (math:CollapsedMultiparameterFiltration). A positive existential consequent modelled on math:BoundarySquareZeroConstraint; the missing-frame case (no poset, no stage) is math:IncompleteMultiparameterFiltration. This constraint only applies once at least one stage exists; a filtration with zero stages is exclusively covered by math:IncompleteMultiparameterFiltration — the guard's own stage-existence conjunct keeps this constraint from vacuously double-firing on a zero-stage filtration."@x-gmeow-english ;
     logic:formalizes math:MultiparameterFiltration ;
