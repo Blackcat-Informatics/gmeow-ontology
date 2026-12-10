@@ -3,7 +3,7 @@
 
 //! Shared source leaves and native proof addresses carried by tableau labels.
 
-use super::super::{NativeProofId, RefutationPremise};
+use super::super::{NativeProofId, RefutationPremise, RefutationProof};
 use std::{collections::BTreeSet, sync::Arc};
 
 /// Reuse immutable operands when their union already has an owned representation.
@@ -68,6 +68,13 @@ impl Support {
         Self {
             sources: Arc::new(sources),
             native: Arc::new(native.into_iter().collect()),
+        }
+    }
+    /// The source rows and native proof nodes of a whole closing argument.
+    pub(super) fn of_proof(proof: &RefutationProof) -> Self {
+        Self {
+            sources: Arc::new(proof.premises().into_iter().map(Arc::new).collect()),
+            native: Arc::new(proof.native_support().into_iter().collect()),
         }
     }
     pub(super) fn merge(&self, other: &Self) -> Self {

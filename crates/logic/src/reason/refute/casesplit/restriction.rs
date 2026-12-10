@@ -107,9 +107,12 @@ impl WorldData {
                 undecided.insert(subject);
             }
         }
+        // A filler is unconstrained when it is mentioned only here and is a named class with
+        // no definition; a nominal owner also resolves to its own atom but is constrained.
         let unconstrained = |term: &str| {
             mentions.get(term).copied() == Some(1)
-                && matches!(resolver.resolve_supported(term, 0).0, Concept::Pos(_))
+                && !resolver.is_expression(term)
+                && matches!(resolver.resolve_supported(term).0, Concept::Pos(_))
         };
         let isolated_property = |property: &str| {
             mentions.get(property).copied() == Some(1) && !self.used_predicate(property)

@@ -8,13 +8,45 @@
 //! native committed support. Only subjects contradicted in every branch receive a
 //! local empty-class head from the shared governor.
 //!
+//! Class axioms. A class that labels itself (a named class with no definition, or an
+//! admitted nominal owner) keys its axioms as told subsumers of its label. Any other
+//! expression is resolved wherever it occurs and never labels an individual, so an
+//! axiom whose subject it is (`rdfs:subClassOf`, `owl:disjointWith`, `owl:disjointUnionOf`,
+//! `owl:equivalentClass`) holds as a general axiom over every inhabitant. A node with
+//! several definitions resolves to their conjunction, and general axioms make those
+//! definitions equivalent to one another, so a negative occurrence of the node excludes
+//! every one of them.
+//!
+//! Nominal set-equality. A class `C` defined by `owl:oneOf` over a complete list of
+//! resources `m1, …, mn` is admitted with `C ≡ {m1, …, mn}`. It resolves to its own atom
+//! `C`; the atom has the told subsumer `{m1, …, mn}` (an element labelled `C` is identified
+//! with one `mi`, by merging when n = 1 and by an exhaustive case split otherwise); and each
+//! `mi` is an inhabitant, bound by every universal obligation and labelled with the full
+//! definition of `C`.
+//!
+//! Soundness. A closed branch uses only consequences of the axioms, so a refutation is
+//! sound. For an open branch, take its roots as elements and interpret each atom as the
+//! roots whose label holds it. Every root labelled `C` is merged with some `mi` and every
+//! `mi` carries `C`, so `C` is exactly `{m1, …, mn}`; every other axiom holds at each root
+//! as for any atom, including those that use `¬C`. Two more conditions make this a model of
+//! the world. The domain must be nonempty, and each isolated restriction atom the class
+//! model decides needs fresh property successors. Both hold when some element outside
+//! every enumeration satisfies the universal obligations: copies of it are
+//! indistinguishable by every class axiom. The class model tests such an element (labelled
+//! `¬C` for every admitted `C`) whenever the world names no individual or admits an
+//! enumeration, and retains an obstruction when there is none; otherwise any named root
+//! serves. Every other restriction, and every property premise it does not decide, stays a
+//! retained obstruction. An enumeration of `owl:Thing` or `owl:Nothing` constrains the
+//! domain itself and stays a retained obstruction, as does an enumeration of an intrinsic
+//! datatype, whose value space is fixed, and a list that is incomplete or holds a literal.
+//!
 //! Source grammar refusal precedes all writers. Runtime model obstructions and
 //! resource bounds remain visible alongside positive conflicts. Class diagnostics
 //! make no whole-program consistency claim. Typed production execution consumes
 //! one retained source Scan and the shared native store/proof DAG; source-only
 //! assertion helpers below exist exclusively for tiny synthetic tests.
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
 use purrdf::{DatasetView, RdfTerm, TermValue};
 
@@ -175,6 +207,21 @@ const DECLARATION_TYPE_OBJECTS: &[&str] = &[
 /// unsupported model construct, never an ordinary named-class replacement.
 const RESOLVE_DEPTH: u32 = 64;
 
+/// Maximum concept nodes one resolution materializes. A resolution expands each node once
+/// and builds conjunctions and disjunctions in canonical form, but a definition that names
+/// a shared child in positions that do not simplify still unfolds into a tree that grows
+/// with every such level. The search clones a label set per branch and walks each concept,
+/// so the allowance bounds that work before any search step. Exceeding it is an
+/// unsupported model construct, like exceeding [`RESOLVE_DEPTH`]. The value is far above
+/// the size of an authored definition.
+const RESOLVE_EXPANSION: u32 = 4_096;
+
+/// Maximum total concept nodes of the universal obligations of one world. Each is asserted
+/// of every element the search builds, so a large total makes every search step expensive;
+/// a world past the allowance is withheld before any search, as an unsupported model
+/// construct.
+const UNIVERSAL_CONCEPT_ALLOWANCE: u32 = 16_384;
+
 /// The maximum case-split search RECURSION depth (nested nondeterministic branch
 /// points along one DFS path). The selected step allowance alone is NOT a recursion
 /// guard: a cyclic class expression (e.g. `_:B = B ⊓ (_:B ⊔ C)`) makes `pick_branch`
@@ -202,6 +249,94 @@ fn negate(c: Concept) -> Concept {
         // The complement of a nominal set is not a sound fragment concept.
         Concept::Nominals(_) | Concept::Blocked => Concept::Blocked,
     }
+}
+
+/// The conjunction of `parts` in canonical form: nested conjunctions are flattened in
+/// order, a repeated or `Top` conjunct is dropped, and a `Bottom` conjunct or an atom with
+/// its own negation makes the whole `Bottom`. Each step is an equivalence, so the result
+/// holds of exactly the elements the conjunction does.
+fn conjunction(parts: Vec<Concept>) -> Concept {
+    let mut kept = Vec::new();
+    let mut seen = BTreeSet::new();
+    let mut pending: VecDeque<Concept> = parts.into();
+    while let Some(part) = pending.pop_front() {
+        match part {
+            Concept::And(inner) => {
+                for concept in inner.into_iter().rev() {
+                    pending.push_front(concept);
+                }
+            }
+            Concept::Top => {}
+            Concept::Bottom => return Concept::Bottom,
+            other => {
+                if seen.insert(other.clone()) {
+                    kept.push(other);
+                }
+            }
+        }
+    }
+    if kept.iter().any(|concept| complemented(concept, &seen)) {
+        return Concept::Bottom;
+    }
+    match kept.len() {
+        0 => Concept::Top,
+        1 => kept.remove(0),
+        _ => Concept::And(kept),
+    }
+}
+
+/// The disjunction of `parts` in canonical form, the dual of [`conjunction`].
+fn disjunction(parts: Vec<Concept>) -> Concept {
+    let mut kept = Vec::new();
+    let mut seen = BTreeSet::new();
+    let mut pending: VecDeque<Concept> = parts.into();
+    while let Some(part) = pending.pop_front() {
+        match part {
+            Concept::Or(inner) => {
+                for concept in inner.into_iter().rev() {
+                    pending.push_front(concept);
+                }
+            }
+            Concept::Bottom => {}
+            Concept::Top => return Concept::Top,
+            other => {
+                if seen.insert(other.clone()) {
+                    kept.push(other);
+                }
+            }
+        }
+    }
+    if kept.iter().any(|concept| complemented(concept, &seen)) {
+        return Concept::Top;
+    }
+    match kept.len() {
+        0 => Concept::Bottom,
+        1 => kept.remove(0),
+        _ => Concept::Or(kept),
+    }
+}
+
+/// True when `concept` is a positive atom whose negation is also in `others`.
+fn complemented(concept: &Concept, others: &BTreeSet<Concept>) -> bool {
+    matches!(concept, Concept::Pos(atom) if others.contains(&Concept::Neg(atom.clone())))
+}
+
+/// The number of concept nodes in `concept`.
+fn concept_size(concept: &Concept) -> u32 {
+    match concept {
+        Concept::And(parts) | Concept::Or(parts) => parts
+            .iter()
+            .fold(1_u32, |size, part| size.saturating_add(concept_size(part))),
+        _ => 1,
+    }
+}
+
+/// One resolution's state: every node it has resolved, and the concept nodes it has
+/// materialized against [`RESOLVE_EXPANSION`].
+#[derive(Default)]
+struct Expansion {
+    resolved: BTreeMap<String, (Concept, Support)>,
+    spent: u32,
 }
 
 fn concept_contains_blocked(c: &Concept) -> bool {
@@ -1015,14 +1150,47 @@ impl Scan {
 
         let context_started = crate::timing::Instant::now();
         trace_class_phase(world, "construct-native-class-context", "start", 0);
-        let ctx = Ctx::build(w);
+        let mut ctx = Ctx::build(w);
+        // Every universal obligation is asserted of every element the search builds, so
+        // their total size bounds the work of each search step. Past the allowance the
+        // world is withheld before any search.
+        let mut obligations = Support::default();
+        let size = ctx
+            .universal
+            .iter()
+            .fold(0_u32, |size, (concept, support)| {
+                obligations.extend(support);
+                size.saturating_add(concept_size(concept))
+            });
+        if size > UNIVERSAL_CONCEPT_ALLOWANCE {
+            let detail =
+                "universal class obligations exceed the class model's allowance".to_owned();
+            ctx.obstructions
+                .entry(detail.clone())
+                .or_default()
+                .extend(&obligations);
+            return (WorldOutcome::OutOfFragment(detail), ctx.obstructions);
+        }
+        // Without a named individual, or with an enumeration that may bound the domain, the
+        // model needs an element outside every enumeration.
+        let unnamed = w.types.is_empty() && w.same_as.is_empty() && ctx.different.is_empty();
+        if (unnamed || !ctx.nominals.is_empty())
+            && let Some(support) = ctx.fresh_element_gap(budget)
+        {
+            let detail = if ctx.nominals.is_empty() {
+                "universal class obligations admit no element".to_owned()
+            } else {
+                "nominal class closure admits no element outside every enumeration".to_owned()
+            };
+            ctx.obstructions.entry(detail).or_default().extend(&support);
+        }
         trace_class_phase(
             world,
             "construct-native-class-context",
             "end",
             context_started.elapsed().as_millis(),
         );
-        let resolver = Resolver { w };
+        let resolver = Resolver::new(w);
         let outcome = (|| {
             // Initial tableau: assert every individual's membership concepts, then the
             // sameAs merges and differentFrom constraints.
@@ -1041,6 +1209,12 @@ impl Scan {
             for (a, b, _) in &ctx.different {
                 all_individuals.insert(a.clone());
                 all_individuals.insert(b.clone());
+            }
+            // An enumerated individual exists by the definition that names it.
+            let mut enumerated = BTreeMap::<&str, Support>::new();
+            for (member, _, support) in &ctx.enumerated {
+                all_individuals.insert(member.clone());
+                enumerated.entry(member).or_default().extend(support);
             }
             for ind in &all_individuals {
                 state.make(ind);
@@ -1066,6 +1240,9 @@ impl Scan {
                         existence.extend(support);
                     }
                 }
+                if let Some(support) = enumerated.get(individual.as_str()) {
+                    existence.extend(support);
+                }
                 for (obligation, definition) in &ctx.universal {
                     if let Err(proof) = state.add(
                         individual,
@@ -1081,11 +1258,16 @@ impl Scan {
             // Seed the individual membership concepts.
             for (ind, classes) in &w.types {
                 for class in classes {
-                    let (concept, definition) = resolver.resolve_supported(class, 0);
+                    let (concept, definition) = resolver.resolve_supported(class);
                     let support = w.support(ind, RDF_TYPE, class).merge(&definition);
                     if let Err(proof) = state.add(ind, concept, support, budget) {
                         return WorldOutcome::Inconsistent(proof);
                     }
+                }
+            }
+            for (member, definition, support) in &ctx.enumerated {
+                if let Err(proof) = state.add(member, definition.clone(), support.clone(), budget) {
+                    return WorldOutcome::Inconsistent(proof);
                 }
             }
 
@@ -1146,12 +1328,17 @@ struct Ctx {
     /// Every selected model obstruction with exact source/native support, retained
     /// even when a different obligation already closes the current branches.
     obstructions: BTreeMap<String, Support>,
+    /// Each enumerated individual of an admitted nominal owner, with the owner's definition
+    /// it inhabits and the support of that definition.
+    enumerated: Vec<(String, Concept, Support)>,
+    /// Every admitted nominal owner, with the support of its enumeration.
+    nominals: Vec<(String, Support)>,
 }
 
 impl Ctx {
     fn build(w: &WorldData) -> Self {
         let mut subsumers: BTreeMap<String, Vec<(Concept, Support)>> = BTreeMap::new();
-        let resolver = Resolver { w };
+        let resolver = Resolver::new(w);
         let scope = w.model_scope();
         let mut obstructions = BTreeMap::<String, Support>::new();
         let owners: BTreeSet<_> = w
@@ -1162,46 +1349,162 @@ impl Ctx {
             })
             .map(|(owner, _, _)| owner.as_str())
             .collect();
+        // Several definitions of one node are each an equivalence with it, so they are
+        // equivalent to one another.
+        let mut several = Vec::new();
         for owner in owners {
-            let (concept, support) = resolver.resolve_node(owner, 0, false);
+            let (concept, support) = resolver.resolve_node(owner, false);
             if concept_contains_blocked(&concept) {
                 obstructions
                     .entry(format!("unsupported selected definition on <{owner}>"))
                     .or_default()
                     .extend(&support);
             }
+            if resolver.definition_count(owner) > 1 {
+                several.push(resolver.definitions(owner));
+            }
         }
+        // An axiom keyed on a class that labels itself is a told subsumer of that label. Any
+        // other expression is never the label of an individual, so an axiom with it as the
+        // subject holds as a general axiom `¬subject ⊔ target` over every inhabitant.
+        let mut general = Vec::<(Concept, Support)>::new();
+        // `subject ⊑ concept`: a told subsumer of a subject that labels itself, otherwise a
+        // general axiom `¬subject ⊔ concept` over every inhabitant. A blocked subject
+        // definition is already a retained obstruction of its owner above.
+        // Past the universal allowance the world is withheld, so further general axioms are
+        // not built: the running size bounds the work before the allowance check.
+        let general_size = std::cell::Cell::new(0_u32);
+        let exceeded = || general_size.get() > UNIVERSAL_CONCEPT_ALLOWANCE;
+        let mut tell = |subject: &str, concept: Concept, support: Support| {
+            if exceeded() {
+                return;
+            }
+            if resolver.labels_itself(subject) {
+                subsumers
+                    .entry(subject.to_owned())
+                    .or_default()
+                    .push((concept, support));
+            } else {
+                let (definition, proof) = resolver.resolve_supported(subject);
+                let axiom = Concept::Or(vec![negate(definition), concept]);
+                general_size.set(general_size.get().saturating_add(concept_size(&axiom)));
+                general.push((axiom, support.merge(&proof)));
+            }
+        };
         for (class, supers) in &w.subclass_of {
+            if exceeded() {
+                break;
+            }
+            let atom = resolver.labels_itself(class);
             for target in supers {
-                let (concept, definitions) = resolver.resolve_supported(target, 0);
-                let support = definitions
-                    .merge(&w.support(class, RDFS_SUBCLASSOF, target))
-                    .merge(&w.support(class, OWL_EQUIVALENT_CLASS, target));
+                if exceeded() {
+                    break;
+                }
+                let told = w.support(class, RDFS_SUBCLASSOF, target);
+                // An equivalence with an expression subject is the general axiom below.
+                if !atom && told.is_empty() {
+                    continue;
+                }
+                let (concept, definitions) = resolver.resolve_supported(target);
+                let support =
+                    definitions
+                        .merge(&told)
+                        .merge(&w.support(class, OWL_EQUIVALENT_CLASS, target));
                 if concept_contains_blocked(&concept) && scope.contains(class) {
                     obstructions
                         .entry(format!("unsupported subsumer <{target}> of <{class}>"))
                         .or_default()
                         .extend(&support);
                 }
-                subsumers
-                    .entry(class.clone())
-                    .or_default()
-                    .push((concept, support));
+                tell(class, concept, support);
             }
         }
-        // An equivalence is two subsumptions. A named side carries the other side as a told
-        // subsumer; an expression side is never the label of an individual, so its
-        // subsumption holds as a general axiom over every inhabitant.
-        let mut general = Vec::<(Concept, Support)>::new();
+        for (a, b) in &w.disjoint_with {
+            if exceeded() {
+                break;
+            }
+            let support = w.support(a, OWL_DISJOINT_WITH, b);
+            // Disjointness is symmetric: one direction keyed on a side that labels itself
+            // states it, and a pair of two other expressions is one general axiom.
+            let subjects: Vec<_> = [(a, b), (b, a)]
+                .into_iter()
+                .filter(|(subject, _)| resolver.labels_itself(subject))
+                .collect();
+            let directions = if subjects.is_empty() {
+                vec![(a, b)]
+            } else {
+                subjects
+            };
+            for (subject, target) in directions {
+                let (concept, definitions) = resolver.resolve_supported(target);
+                let concept = negate(concept);
+                if scope.contains(subject) && concept_contains_blocked(&concept) {
+                    obstructions
+                        .entry(format!(
+                            "unsupported disjoint expression <{target}> against <{subject}>"
+                        ))
+                        .or_default()
+                        .extend(&definitions.merge(&support));
+                }
+                tell(subject, concept, definitions.merge(&support));
+            }
+        }
+        for (class, head) in &w.disjoint_union_of {
+            let Some(list_support) = w.list_premises.get(head) else {
+                obstructions
+                    .entry(format!(
+                        "incomplete disjoint union list <{head}> for <{class}>"
+                    ))
+                    .or_default()
+                    .extend(&w.support(class, OWL_DISJOINT_UNION_OF, head));
+                continue;
+            };
+            let members = resolver.list_resources(head);
+            let mut support = w
+                .support(class, OWL_DISJOINT_UNION_OF, head)
+                .merge(list_support);
+            let (class_concept, class_definition) = resolver.resolve_supported(class);
+            support.extend(&class_definition);
+            let concepts: Vec<_> = members
+                .iter()
+                .map(|member| {
+                    let (concept, definition) = resolver.resolve_supported(member);
+                    support.extend(&definition);
+                    concept
+                })
+                .collect();
+            let blocked = concept_contains_blocked(&class_concept)
+                || concepts.iter().any(|concept| {
+                    concept_contains_blocked(concept)
+                        || concept_contains_blocked(&negate(concept.clone()))
+                });
+            if blocked && (scope.contains(class) || members.iter().any(|m| scope.contains(m))) {
+                obstructions
+                    .entry(format!("unsupported disjoint union member of <{class}>"))
+                    .or_default()
+                    .extend(&support);
+            }
+            tell(class, Concept::Or(concepts.clone()), support.clone());
+            for (index, member) in members.iter().enumerate() {
+                tell(member, class_concept.clone(), support.clone());
+                for (other_index, other) in concepts.iter().enumerate() {
+                    if index != other_index {
+                        tell(member, negate(other.clone()), support.clone());
+                    }
+                }
+            }
+        }
+        // An equivalence is two subsumptions. A side that labels itself carries the other
+        // side as a told subsumer; any other expression side holds as a general axiom.
         for (a, b) in &w.equivalent_named {
-            let (a_concept, a_definition) = resolver.resolve_supported(a, 0);
-            let (b_concept, b_definition) = resolver.resolve_supported(b, 0);
+            let (a_concept, a_definition) = resolver.resolve_supported(a);
+            let (b_concept, b_definition) = resolver.resolve_supported(b);
             let support =
                 a_definition
                     .merge(&b_definition)
                     .merge(&w.support(a, OWL_EQUIVALENT_CLASS, b));
-            let a_expression = resolver.is_expression(a);
-            let b_expression = resolver.is_expression(b);
+            let a_expression = !resolver.labels_itself(a);
+            let b_expression = !resolver.labels_itself(b);
             if (a_expression || b_expression)
                 && (concept_contains_blocked(&a_concept) || concept_contains_blocked(&b_concept))
                 && (scope.contains(a) || scope.contains(b))
@@ -1230,56 +1533,16 @@ impl Ctx {
                     .push((a_concept, support));
             }
         }
-        for (a, b) in &w.disjoint_with {
-            for (subject, target) in [(a, b), (b, a)] {
-                let (concept, definitions) = resolver.resolve_supported(target, 0);
-                let concept = negate(concept);
-                let support = definitions.merge(&w.support(a, OWL_DISJOINT_WITH, b));
-                if scope.contains(subject) && concept_contains_blocked(&concept) {
-                    obstructions
-                        .entry(format!(
-                            "unsupported disjoint expression <{target}> against <{subject}>"
-                        ))
-                        .or_default()
-                        .extend(&support);
-                }
-                subsumers
-                    .entry(subject.clone())
-                    .or_default()
-                    .push((concept, support));
-            }
-        }
-        for (class, head) in &w.disjoint_union_of {
-            let Some(list_support) = w.list_premises.get(head) else {
-                obstructions
-                    .entry(format!(
-                        "incomplete disjoint union list <{head}> for <{class}>"
-                    ))
-                    .or_default()
-                    .extend(&w.support(class, OWL_DISJOINT_UNION_OF, head));
-                continue;
-            };
-            let members = resolver.list_resources(head);
-            let support = w
-                .support(class, OWL_DISJOINT_UNION_OF, head)
-                .merge(list_support);
-            subsumers.entry(class.clone()).or_default().push((
-                Concept::Or(members.iter().cloned().map(Concept::Pos).collect()),
-                support.clone(),
-            ));
-            for (index, member) in members.iter().enumerate() {
-                subsumers
-                    .entry(member.clone())
-                    .or_default()
-                    .push((Concept::Pos(class.clone()), support.clone()));
-                for (other_index, other) in members.iter().enumerate() {
-                    if index != other_index {
-                        subsumers
-                            .entry(member.clone())
-                            .or_default()
-                            .push((Concept::Neg(other.clone()), support.clone()));
-                    }
-                }
+        // `D1 ⊑ D2 ⊑ … ⊑ Dk ⊑ D1` over every inhabitant, so each definition of a node with
+        // several holds of exactly the same elements. A resolution keeps only their
+        // conjunction, which a negative occurrence would weaken to a disjunction.
+        for (parts, support) in several {
+            for (index, part) in parts.iter().enumerate() {
+                let next = parts[(index + 1) % parts.len()].clone();
+                general.push((
+                    Concept::Or(vec![negate(part.clone()), next]),
+                    support.clone(),
+                ));
             }
         }
         let mut different: Vec<_> = w
@@ -1352,25 +1615,43 @@ impl Ctx {
                     .extend(support);
             }
         }
+        // Set-equality `C ≡ {m1, …, mn}` of each admitted nominal owner: the atom `C` has the
+        // enumeration as a told subsumer (with any further definition of the owner), and
+        // each enumerated individual is an inhabitant carrying the owner's definition.
+        let mut enumerated = Vec::new();
+        let mut nominals = Vec::new();
         for (owner, head) in &w.one_of {
-            let source = w.support(owner, OWL_ONE_OF, head);
-            let support = w
-                .list_premises
-                .get(head)
-                .map_or(source.clone(), |path| source.merge(path));
-            obstructions
-                .entry(format!(
-                    "nominal class <{owner}> requires complete set-equality model admission"
-                ))
-                .or_default()
-                .extend(&support);
+            let Some((members, support)) = resolver.nominal(owner) else {
+                // `owl:Thing` or `owl:Nothing` as an enumeration fixes the domain itself,
+                // and a malformed list has no enumeration to admit.
+                let source = w.support(owner, OWL_ONE_OF, head);
+                let support = w
+                    .list_premises
+                    .get(head)
+                    .map_or(source.clone(), |path| source.merge(path));
+                obstructions
+                    .entry(format!(
+                        "nominal class <{owner}> requires complete set-equality model admission"
+                    ))
+                    .or_default()
+                    .extend(&support);
+                continue;
+            };
+            nominals.push((owner.clone(), support.clone()));
+            let (definition, proof) = resolver.resolve_supported(owner);
+            let entry = subsumers.entry(owner.clone()).or_default();
+            entry.push((Concept::Nominals(members.clone()), support.clone()));
+            entry.push((definition.clone(), proof.clone()));
+            for member in members {
+                enumerated.push((member, definition.clone(), proof.clone()));
+            }
         }
         for (individual, classes) in &w.types {
             for class in classes {
                 if !scope.contains(individual) && !scope.contains(class) {
                     continue;
                 }
-                let (concept, definition) = resolver.resolve_supported(class, 0);
+                let (concept, definition) = resolver.resolve_supported(class);
                 if concept_contains_blocked(&concept) {
                     obstructions
                         .entry(format!(
@@ -1385,7 +1666,7 @@ impl Ctx {
         universal.extend(general);
         for (owner, is_empty) in [(OWL_THING, false), (OWL_NOTHING, true)] {
             if resolver.is_expression(owner) {
-                let (definition, support) = resolver.resolve_node(owner, 0, false);
+                let (definition, support) = resolver.resolve_node(owner, false);
                 let concept = if is_empty {
                     negate(definition)
                 } else {
@@ -1405,13 +1686,61 @@ impl Ctx {
             subsumers,
             different,
             obstructions,
+            enumerated,
+            nominals,
+        }
+    }
+
+    /// The support of the universal obligations and enumerations, with the closing argument
+    /// when one is found, when no element outside every enumeration satisfies the
+    /// universal obligations, and `None` when one does.
+    ///
+    /// The class model builds only the named individuals. A model also needs a nonempty
+    /// domain, and an isolated restriction atom it decides needs fresh successors. Copies
+    /// of an element outside every enumeration provide both, since no axiom of the class
+    /// model distinguishes a copy from its original. An element inside an enumeration has
+    /// no copy, so when the obligations force every element into one the domain is bounded
+    /// and neither holds.
+    fn fresh_element_gap(&self, budget: &mut u64) -> Option<Support> {
+        let mut state = State::default();
+        let mut support = Support::default();
+        let obligations = self.universal.iter().cloned().chain(
+            self.nominals
+                .iter()
+                .map(|(owner, proof)| (Concept::Neg(owner.clone()), proof.clone())),
+        );
+        for (obligation, proof) in obligations {
+            support.extend(&proof);
+            if let Err(closing) = state.add(FRESH_ELEMENT, obligation, proof, budget) {
+                return Some(support.merge(&Support::of_proof(&closing)));
+            }
+        }
+        match search(&mut state, self, budget, 0) {
+            SearchResult::Sat => None,
+            SearchResult::Unsat(closing) => Some(support.merge(&Support::of_proof(&closing))),
+            SearchResult::Bound(_) => Some(support),
         }
     }
 }
 
+/// The element the class model tests outside every enumeration; never a source term.
+const FRESH_ELEMENT: &str = "urn:gmeow:class-model:element-outside-every-enumeration";
+
 /// A class-expression resolver over one world's definition maps.
 struct Resolver<'a> {
     w: &'a WorldData,
+    /// The concept of each node already resolved, so every call for one node returns the
+    /// same concept without expanding its definitions again.
+    resolved: std::cell::RefCell<BTreeMap<(String, bool), (Concept, Support)>>,
+}
+
+impl<'a> Resolver<'a> {
+    fn new(w: &'a WorldData) -> Self {
+        Self {
+            w,
+            resolved: std::cell::RefCell::default(),
+        }
+    }
 }
 
 impl Resolver<'_> {
@@ -1432,27 +1761,80 @@ impl Resolver<'_> {
             .unwrap_or_default()
     }
 
-    fn resolve_supported(&self, node: &str, depth: u32) -> (Concept, Support) {
-        self.resolve_node(node, depth, true)
+    /// The concept of `node`, with `owl:Thing` and `owl:Nothing` read as their fixed
+    /// interpretations, and the support of every definition it uses.
+    fn resolve_supported(&self, node: &str) -> (Concept, Support) {
+        self.resolve_node(node, true)
     }
 
-    fn resolve_node(&self, node: &str, depth: u32, intrinsic: bool) -> (Concept, Support) {
-        if depth >= RESOLVE_DEPTH {
-            return (Concept::Blocked, Support::default());
+    /// The concept of `node` and the support of every definition it uses. The concept
+    /// contains [`Concept::Blocked`] where the resolution exceeds [`RESOLVE_DEPTH`] or
+    /// [`RESOLVE_EXPANSION`]. Each call resolves every node once, reuses that concept at
+    /// each further occurrence, and charges every node it materializes to its own
+    /// allowance, so every call for one node returns the same concept.
+    fn resolve_node(&self, node: &str, intrinsic: bool) -> (Concept, Support) {
+        let key = (node.to_owned(), intrinsic);
+        if let Some(hit) = self.resolved.borrow().get(&key) {
+            return hit.clone();
         }
+        let mut expansion = Expansion::default();
+        let (parts, support) = self.parts(node, 0, intrinsic, &mut expansion);
+        let resolved = (conjunction(parts), support);
+        self.resolved.borrow_mut().insert(key, resolved.clone());
+        resolved
+    }
+
+    /// Each definition of `node`, resolved on its own, with the support of all of them.
+    fn definitions(&self, node: &str) -> (Vec<Concept>, Support) {
+        let mut expansion = Expansion::default();
+        self.parts(node, 0, false, &mut expansion)
+    }
+
+    fn expand(&self, node: &str, depth: u32, expansion: &mut Expansion) -> (Concept, Support) {
+        if let Some((concept, support)) = expansion.resolved.get(node) {
+            let size = concept_size(concept);
+            if expansion.spent.saturating_add(size) > RESOLVE_EXPANSION {
+                return (Concept::Blocked, Support::default());
+            }
+            expansion.spent += size;
+            return (concept.clone(), support.clone());
+        }
+        let (parts, support) = self.parts(node, depth, true, expansion);
+        let concept = conjunction(parts);
+        expansion
+            .resolved
+            .insert(node.to_owned(), (concept.clone(), support.clone()));
+        (concept, support)
+    }
+
+    /// The concept of each definition of `node`. A node with none is its own atom, so its
+    /// only part is `Pos(node)`.
+    fn parts(
+        &self,
+        node: &str,
+        depth: u32,
+        intrinsic: bool,
+        expansion: &mut Expansion,
+    ) -> (Vec<Concept>, Support) {
+        if depth >= RESOLVE_DEPTH || expansion.spent >= RESOLVE_EXPANSION {
+            return (vec![Concept::Blocked], Support::default());
+        }
+        expansion.spent += 1;
         let marker = semantic_value(RDF_TYPE, TermValue::iri(node));
         if intrinsic && marker.as_iri() == Some(OWL_THING) {
-            return (Concept::Top, Support::default());
+            return (vec![Concept::Top], Support::default());
         }
         if intrinsic && marker.as_iri() == Some(OWL_NOTHING) {
-            return (Concept::Bottom, Support::default());
+            return (vec![Concept::Bottom], Support::default());
         }
+        // Each definition of a node is an equivalence, so a node with several definitions
+        // is their conjunction; none of them is dropped.
+        let mut parts = Vec::new();
+        let mut support = Support::default();
         if let Some(inner) = self.w.complement_of.get(node) {
-            let (concept, support) = self.resolve_supported(inner, depth + 1);
-            return (
-                negate(concept),
-                support.merge(&self.w.support(node, OWL_COMPLEMENT_OF, inner)),
-            );
+            let (concept, proof) = self.expand(inner, depth + 1, expansion);
+            parts.push(negate(concept));
+            support.extend(&proof.merge(&self.w.support(node, OWL_COMPLEMENT_OF, inner)));
         }
         for (predicate, head) in [
             (OWL_INTERSECTION_OF, self.w.intersection_of.get(node)),
@@ -1463,35 +1845,98 @@ impl Resolver<'_> {
             let source = self.w.support(node, predicate, head);
             let (Some(raw), Some(list)) = (self.w.lists.get(head), self.w.list_premises.get(head))
             else {
-                return (Concept::Blocked, source);
+                parts.push(Concept::Blocked);
+                support.extend(&source);
+                continue;
             };
+            support.extend(&source.merge(list));
             if raw.iter().any(|term| resource_key(term).is_none()) {
-                return (Concept::Blocked, source.merge(list));
+                parts.push(Concept::Blocked);
+                continue;
             }
             let members = self.list_resources(head);
-            let mut support = source.merge(list);
             if predicate == OWL_ONE_OF {
-                return (Concept::Nominals(members), support);
+                // A nominal owner is its own atom; the class model ties the atom to the
+                // enumeration (see `Resolver::nominal`). The two class markers keep the
+                // enumeration itself, since their atoms are fixed.
+                parts.push(if is_class_marker(node) {
+                    Concept::Nominals(members)
+                } else {
+                    Concept::Pos(node.to_owned())
+                });
+                continue;
             }
             let concepts = members
                 .iter()
                 .map(|member| {
-                    let (concept, proof) = self.resolve_supported(member, depth + 1);
+                    let (concept, proof) = self.expand(member, depth + 1, expansion);
                     support.extend(&proof);
                     concept
                 })
                 .collect();
-            return (
-                if predicate == OWL_UNION_OF {
-                    Concept::Or(concepts)
-                } else {
-                    Concept::And(concepts)
-                },
-                support,
-            );
+            parts.push(if predicate == OWL_UNION_OF {
+                disjunction(concepts)
+            } else {
+                conjunction(concepts)
+            });
         }
-        (Concept::Pos(node.to_owned()), Support::default())
+        if parts.is_empty() {
+            return (vec![Concept::Pos(node.to_owned())], Support::default());
+        }
+        (parts, support)
     }
+
+    /// The enumerated individuals of a nominal owner, with the support of its definition,
+    /// when the owner is an ordinary class with a complete resource-valued `owl:oneOf` list.
+    /// An intrinsic datatype has a fixed value space, like `owl:Thing` and `owl:Nothing`,
+    /// so an enumeration on one is never admitted.
+    ///
+    /// Such an owner resolves to its own atom `C`, and the class model gives the atom the
+    /// set-equality `C ≡ {m1, …, mn}`: `C` has the told subsumer `{m1, …, mn}`, so every
+    /// element labelled `C` is identified with an enumerated individual, and every
+    /// enumerated individual is an inhabitant labelled with the owner's full definition.
+    fn nominal(&self, owner: &str) -> Option<(Vec<String>, Support)> {
+        let head = self.w.one_of.get(owner)?;
+        if is_class_marker(owner) || crate::reason::value::NativeValues::is_named_datatype(owner) {
+            return None;
+        }
+        let raw = self.w.lists.get(head)?;
+        let list = self.w.list_premises.get(head)?;
+        if raw.iter().any(|term| resource_key(term).is_none()) {
+            return None;
+        }
+        Some((
+            self.list_resources(head),
+            self.w.support(owner, OWL_ONE_OF, head).merge(list),
+        ))
+    }
+
+    /// How many class definitions (`owl:complementOf`, `owl:intersectionOf`, `owl:unionOf`,
+    /// `owl:oneOf`) `node` has.
+    fn definition_count(&self, node: &str) -> usize {
+        [
+            self.w.complement_of.contains_key(node),
+            self.w.intersection_of.contains_key(node),
+            self.w.union_of.contains_key(node),
+            self.w.one_of.contains_key(node),
+        ]
+        .into_iter()
+        .filter(|present| *present)
+        .count()
+    }
+
+    /// True when the label `Pos(node)` carries the meaning of `node`: a named class with no
+    /// definition, or a well-formed nominal owner. Any other expression is resolved
+    /// wherever it occurs and never appears as a label, so an axiom keyed on it must hold
+    /// as a general axiom instead.
+    fn labels_itself(&self, node: &str) -> bool {
+        !self.is_expression(node) || self.nominal(node).is_some()
+    }
+}
+
+/// `owl:Thing` and `owl:Nothing` have fixed interpretations, so neither is a free atom.
+fn is_class_marker(node: &str) -> bool {
+    matches!(node, OWL_THING | OWL_NOTHING)
 }
 
 // ── The bounded tableau ──────────────────────────────────────────────────────────
@@ -1727,8 +2172,23 @@ impl State {
     }
 }
 
+/// True when the labels already hold `disjunct`. A conjunction is never a label itself (`add`
+/// spreads it into its conjuncts), so it holds when every conjunct does; a disjunction holds
+/// when it is a label or one of its disjuncts holds.
 fn disjunct_satisfied(labels: &BTreeMap<Concept, Support>, disjunct: &Concept) -> bool {
-    matches!(disjunct, Concept::Top) || labels.contains_key(disjunct)
+    match disjunct {
+        Concept::Top => true,
+        Concept::And(conjuncts) => conjuncts
+            .iter()
+            .all(|conjunct| disjunct_satisfied(labels, conjunct)),
+        Concept::Or(disjuncts) => {
+            labels.contains_key(disjunct)
+                || disjuncts
+                    .iter()
+                    .any(|inner| disjunct_satisfied(labels, inner))
+        }
+        _ => labels.contains_key(disjunct),
+    }
 }
 
 fn disjunct_refutation(labels: &BTreeMap<Concept, Support>, disjunct: &Concept) -> Option<Support> {

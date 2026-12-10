@@ -552,9 +552,12 @@ fn nominal_members_keep_exact_data_identity_even_when_their_iris_name_class_mark
     assert!(
         matches!(
             decide(dataset(&rows).as_ref()),
-            Some(RefutationCertificate::OutOfFragment { .. })
+            Some(RefutationCertificate::InFragment {
+                decision: Decision::Consistent,
+                ..
+            })
         ),
-        "nominal data spellings are distinct resources without an explicit equality; this fragment still withholds nominal consistency"
+        "nominal data spellings are distinct resources without an explicit equality, so x is the enumerated resource and differs from owl:Thing"
     );
     let mut contradicted = rows.to_vec();
     contradicted.push(fact(canonical_thing, OWL_SAME_AS, OWL_THING));

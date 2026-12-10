@@ -30,6 +30,9 @@ const SOME: &str = "http://www.w3.org/2002/07/owl#someValuesFrom";
 const ALL: &str = "http://www.w3.org/2002/07/owl#allValuesFrom";
 const QUALIFIER: &str = "http://www.w3.org/2002/07/owl#onDataRange";
 const ONE_OF: &str = "http://www.w3.org/2002/07/owl#oneOf";
+const ON_DATATYPE: &str = "http://www.w3.org/2002/07/owl#onDatatype";
+const DATATYPE_COMPLEMENT: &str = "http://www.w3.org/2002/07/owl#datatypeComplementOf";
+const DATATYPE: &str = "http://www.w3.org/2000/01/rdf-schema#Datatype";
 const EXACT: &str = "http://www.w3.org/2002/07/owl#cardinality";
 const MIN: &str = "http://www.w3.org/2002/07/owl#minCardinality";
 const MAX: &str = "http://www.w3.org/2002/07/owl#maxCardinality";
@@ -38,12 +41,15 @@ const QUALIFIED_MIN: &str = "http://www.w3.org/2002/07/owl#minQualifiedCardinali
 const QUALIFIED_MAX: &str = "http://www.w3.org/2002/07/owl#maxQualifiedCardinality";
 const SUBPROPERTY: &str = "http://www.w3.org/2000/01/rdf-schema#subPropertyOf";
 const EQUIVALENT_PROPERTY: &str = "http://www.w3.org/2002/07/owl#equivalentProperty";
+const EQUIVALENT_CLASS: &str = "http://www.w3.org/2002/07/owl#equivalentClass";
+const TOP_DATA_PROPERTY: &str = "http://www.w3.org/2002/07/owl#topDataProperty";
+const BOTTOM_DATA_PROPERTY: &str = "http://www.w3.org/2002/07/owl#bottomDataProperty";
 const SAME_AS: &str = "http://www.w3.org/2002/07/owl#sameAs";
 const RULE_NAME: &str = "refute:datatype-value-space";
 const DEFINITION_FIELDS: &[&str] = &[
-    "http://www.w3.org/2002/07/owl#onDatatype",
+    ON_DATATYPE,
     "http://www.w3.org/2002/07/owl#withRestrictions",
-    "http://www.w3.org/2002/07/owl#datatypeComplementOf",
+    DATATYPE_COMPLEMENT,
     ONE_OF,
     "http://www.w3.org/2002/07/owl#intersectionOf",
     "http://www.w3.org/2002/07/owl#unionOf",
@@ -192,6 +198,126 @@ impl<'a> Model<'a> {
             TermValue::Iri(iri) => iri.clone(),
             other => crate::provenance::term_display(other),
         }
+    }
+
+    /// True when `root` enumerates resources with `owl:oneOf` over a complete, nonempty
+    /// list and is not a data range (see `Model::is_data_range`). A data range enumerates
+    /// literals, so such a root is a nominal class: the class model owns it with every
+    /// other definition it has, and it is not a datatype definition. A data range is still
+    /// prepared as one, so its resource enumeration is refused.
+    fn class_enumeration(&mut self, root: TermId) -> bool {
+        let heads = self.objects(root, ONE_OF);
+        let (Some(head), 1) = (heads.first(), heads.len()) else {
+            return false;
+        };
+        let head = self.rel.interner().resolve(*head).clone();
+        let Ok(Some(list)) = self.lists.read(self.rel, &head) else {
+            return false;
+        };
+        !list.members.is_empty()
+            && list.members.iter().all(|member| {
+                matches!(
+                    self.rel.interner().resolve(*member),
+                    TermValue::Iri(_) | TermValue::Blank { .. }
+                )
+            })
+            && !self.is_data_range(root)
+    }
+
+    /// True when `root` is a data range: an intrinsic datatype, or a resource that a source
+    /// uses as one, is equivalent to one, or reaches one through its superclasses or
+    /// through its subclasses (`rdfs:subClassOf`, transitively, with `owl:equivalentClass`
+    /// in either direction). A class axiom between a data range and a class is outside
+    /// OWL 2 DL, so such a resource is read as a data range and refused, never decided as a
+    /// class. A resource is used as a data range when it is typed `rdfs:Datatype`, is the
+    /// range of a data property, is the `owl:onDataRange`, `owl:onDatatype` or
+    /// `owl:datatypeComplementOf` object, or fills an existential or universal restriction
+    /// on a data property. A data range nested in a list is checked where its enclosing
+    /// data range is prepared.
+    fn is_data_range(&self, root: TermId) -> bool {
+        let data_properties = self.data_properties();
+        let data_property = |property: &TermId| data_properties.contains(property);
+        let subjects = |node: TermId, predicate: &str| {
+            let mut result = BTreeSet::new();
+            let mut rows = self.rel.select_semantic(predicate, Bound::Object(node));
+            while let Some((subject, _, _, _)) = rows.next() {
+                result.insert(subject);
+            }
+            result
+        };
+        let used = |node: TermId| {
+            matches!(self.term(node), TermValue::Iri(iri) if NativeValues::is_named_datatype(iri))
+                || self.objects(node, TYPE).iter().any(
+                    |class| matches!(self.term(*class), TermValue::Iri(iri) if iri == DATATYPE),
+                )
+                || subjects(node, RANGE).iter().any(data_property)
+                || [QUALIFIER, ON_DATATYPE, DATATYPE_COMPLEMENT]
+                    .into_iter()
+                    .any(|predicate| !subjects(node, predicate).is_empty())
+                || [SOME, ALL].into_iter().any(|predicate| {
+                    subjects(node, predicate).iter().any(|restriction| {
+                        self.objects(*restriction, PROPERTY)
+                            .iter()
+                            .any(data_property)
+                    })
+                })
+        };
+        // A superclass of `root` that is a data range makes `root` one, and a data range
+        // below `root` puts data values in it; equivalences hold in both walks.
+        for upward in [true, false] {
+            let mut seen = BTreeSet::from([root]);
+            let mut pending = vec![root];
+            while let Some(node) = pending.pop() {
+                if used(node) {
+                    return true;
+                }
+                let related = if upward {
+                    self.objects(node, SUBCLASS)
+                } else {
+                    subjects(node, SUBCLASS)
+                };
+                for next in related
+                    .into_iter()
+                    .chain(self.objects(node, EQUIVALENT_CLASS))
+                    .chain(subjects(node, EQUIVALENT_CLASS))
+                {
+                    if seen.insert(next) {
+                        pending.push(next);
+                    }
+                }
+            }
+        }
+        false
+    }
+
+    /// The data properties of the source: the two built-in data properties and those
+    /// typed `owl:DatatypeProperty` or qualified by a data range, closed under
+    /// `rdfs:subPropertyOf` and `owl:equivalentProperty` in both directions, since a
+    /// property related to a data property is a data property.
+    fn data_properties(&self) -> BTreeSet<TermId> {
+        let mut related = BTreeMap::<TermId, BTreeSet<TermId>>::new();
+        for predicate in [SUBPROPERTY, EQUIVALENT_PROPERTY] {
+            let mut rows = self.rel.select_semantic(predicate, Bound::Any);
+            while let Some((subject, object, _, _)) = rows.next() {
+                related.entry(subject).or_default().insert(object);
+                related.entry(object).or_default().insert(subject);
+            }
+        }
+        let mut closed = self.properties.clone();
+        closed.extend(
+            [TOP_DATA_PROPERTY, BOTTOM_DATA_PROPERTY]
+                .into_iter()
+                .filter_map(|iri| self.rel.term_id(&TermValue::iri(iri))),
+        );
+        let mut pending: Vec<_> = closed.iter().copied().collect();
+        while let Some(property) = pending.pop() {
+            for next in related.get(&property).into_iter().flatten() {
+                if closed.insert(*next) {
+                    pending.push(*next);
+                }
+            }
+        }
+        closed
     }
 
     fn prepare(&mut self, root: TermId) -> gmeow_errors::Result<Arc<DatatypePlan>> {
@@ -772,6 +898,7 @@ pub(crate) fn analyze(
         if ready
             && admitted
             && ledger.charge(1)
+            && !model.class_enumeration(root)
             && let Err(error) = model.prepare(root)
         {
             let fields = DEFINITION_FIELDS
