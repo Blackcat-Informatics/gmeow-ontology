@@ -240,19 +240,16 @@ everywhere; the losses in §2 are purely target-language expressiveness gaps (a
 TypeScript type alias can't carry `pattern`; a GraphQL identifier can't carry `-`),
 not open-world-vs-closed-world gaps.
 
-**Scope: ontology-complete.** Every developer schema is compiled in
-`SchemaSurfaceMode::OntologyComplete` from the SHACL shape union and the run's OWL 2 DL
-projection. Properties that an active SHACL property shape declares keep their shape
-constraints. A property that the ontology declares only through OWL or RDFS axioms (for
-example the email slice's `gmeow:resentDate` and `gmeow:resentMessageId`) is also
-surfaced, as an optional field typed from its effective domain and range. No
-closed-world constraint is invented for such a property: it is never required, and
-only forward functionality makes it scalar. An ontology class with no SHACL target
-class receives an open carrier definition, and the Pydantic package routes every
-carrier class to its owning slice module or refuses to build. PurRDF's coverage
-manifest accounts for every ontology property, including those excluded by namespace,
-domain or an authoritative closed shape, and the stages report it under the
-`schema_coverage` tracing target.
+**Scope: SHACL-shaped properties only.** Every developer schema is compiled in
+`SchemaSurfaceMode::ShapedOnly`: it carries exactly the properties that an active SHACL
+property shape declares for a target class. A property that the ontology declares only
+through OWL or RDFS axioms (for example the email slice's `gmeow:resentDate` and
+`gmeow:resentMessageId`) has no SHACL property shape, so no developer schema surfaces
+it, and no closed-world constraint is invented for it. PurRDF's ontology-complete mode
+would surface such properties, but its coverage relation holds one row per property and
+class pair, each with its own provenance copy, and it exhausts memory on the full
+ontology (about 2,100 classes and 800 properties). The properties are surfaced when
+PurRDF offers a bounded ontology-complete compile.
 
 ---
 

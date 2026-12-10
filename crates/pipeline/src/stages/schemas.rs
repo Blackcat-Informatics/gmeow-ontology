@@ -374,11 +374,8 @@ fn report_linkml_renames(renames: &[(String, String, String)]) {
 fn render_schemas(
     root: &Path,
     shapes: &purrdf::shapes::shapes::Shapes,
-    owl_projection: &[u8],
 ) -> Result<BTreeMap<String, Vec<u8>>, gmeow_errors::Diag> {
-    let compiled =
-        crate::stages::schema_compile::enriched_compiled_schema(root, shapes, owl_projection)?
-            .compiled;
+    let compiled = crate::stages::schema_compile::enriched_compiled_schema(root, shapes)?;
 
     // LinkML alone requires every slot local part to be an NCName; sanitize a
     // PRIVATE copy of the schema for it so TypeScript/GraphQL keep rendering the
@@ -485,7 +482,7 @@ impl Stage for SchemasStage {
         // v4: cut over from the hand-rolled OWL→LinkML model (which read the composed
         // carrier dataset) to purrdf's native SHACL-derived LinkML/TypeScript/GraphQL
         // emitters over the SAME fresh shape union json-schema/pydantic compile.
-        "schemas.v5-ontology-complete-surface"
+        "schemas.v4-purrdf"
     }
     fn input_files(&self, root: &Path) -> Result<Vec<std::path::PathBuf>, gmeow_errors::Diag> {
         // The AUTHORED half of the shape union (`shapes/*.ttl` minus lints +
@@ -508,8 +505,7 @@ impl Stage for SchemasStage {
         )?;
         let (_store, shapes) =
             crate::stages::shape_union_fresh::load_shapes_fresh(input.root, &fresh)?;
-        let owl = crate::stages::schema_compile::fresh_owl_projection(self.id(), input.upstream)?;
-        let artifacts = render_schemas(input.root, &shapes, owl)?;
+        let artifacts = render_schemas(input.root, &shapes)?;
         Ok(StageOutput::new(StageProduct::from_artifacts(
             self.id(),
             artifacts,
