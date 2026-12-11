@@ -11,6 +11,13 @@ TARGET ?= foaf
 # Override: make commit MESSAGE="feat: add foaf alignment"
 MESSAGE ?= chore: synchronize checked-in artifacts
 GMEOW_DEV ?= cargo xtask producer run --
+
+# Fail before the producer build when a generated input a gate reads is absent. The gate
+# DAG (`make check`) materializes generated/ first and calls each target while it holds
+# the host gate lock, so a target must not re-run the pipeline itself.
+define require-generated
+	@test -e "$(1)" || { echo "error: $(1) is missing; materialize generated/ first with: make check-sync SYNC_MODE=update" >&2; exit 1; }
+endef
 # The single producer's two selectors (see the `check-sync` target). ONE variable
 # names the mode: `check` is read-only verification, `update` materializes. The
 # default is deliberately read-only so a bare `make check-sync` can never mutate the
@@ -313,6 +320,7 @@ gts-frame-profile-gate: ## Enforce zstd-rsyncable level 12 on every materialized
 	$(GMEOW_DEV) gts-frame-profile generated/dist/gmeow.gts
 
 medium-gate: ## Audit the whole medium axis of the materialized bundle: every frame decoded, every envelope re-derived, every dictionary paid for, and the declared reader contract matched.
+	$(call require-generated,generated/dist/gmeow.gts)
 	$(GMEOW_DEV) medium-gate generated/dist/gmeow.gts
 
 medium-consumer-surface: test-corpus-purity ## HEAVY (CI-only lane, `make heavy`) the two CONSUMER-SURFACE medium suites over the authenticated producer-materialized bundle.
@@ -682,6 +690,8 @@ lint-alignment: ## Lint SSSOM mappings for inverse and domain/range mismatches.
 	$(GMEOW_DEV) lint-alignment
 
 doc-lint: ## Lint ontology-docs for dangling links and coverage gaps.
+	$(call require-generated,generated/catalog/constraint-catalog.nq)
+	$(call require-generated,generated/catalog/term-content-manifest.nq)
 	$(GMEOW_DEV) doc-lint
 
 # The three Rust lanes are INDEPENDENT once `rust-build` has warmed the workspace: none
