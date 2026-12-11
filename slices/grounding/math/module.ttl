@@ -2708,6 +2708,8 @@ math:securityAssumption
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "security assumption"@x-gmeow-english ;
+    skos:scopeNote "Choose math:securityAssumption to link a scheme to the assumption its protection depends on, and math:LatticeHardnessAssumption to classify that assumption. Do not use this property to assert that the assumption holds or that the scheme is secure, because the link records only what the scheme relies on."@x-gmeow-english ;
+    skos:example "The focus is math:securityAssumption, a property whose domain is math:EncryptionScheme and whose range is math:LatticeHardnessAssumption. The encryption scheme exf:cipher, an individual of math:EncryptionScheme, names math:learningWithErrors through math:securityAssumption. The object math:learningWithErrors is an individual of math:LatticeHardnessAssumption, so it lies in the range. The example gives no parameter of exf:cipher, because the module gives none."@x-gmeow-english ;
     skos:definition "Names the hardness assumption a scheme's security rests on. Domain math:EncryptionScheme, range math:LatticeHardnessAssumption (stated in prose). A homomorphic-encryption scheme without a stated hardness assumption is ill-formed."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
@@ -10224,6 +10226,8 @@ math:positivelyOriented
     a logic:NamedIndividual , math:CellOrientation ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "positively oriented"@x-gmeow-english ;
+    skos:scopeNote "Use math:positivelyOriented as the value of math:orientation for a cell that keeps its reference ordering. Its nearest neighbour is math:negativelyOriented, the reversal: choose this individual over it for the reference ordering, and choose math:negativelyOriented when the ordering is reversed, since that negates every incidence sign of the cell. Do not use math:positivelyOriented as the value of math:incidenceSign, which takes plus one or minus one, because this individual is a qualitative orientation of a cell."@x-gmeow-english ;
+    skos:example "The filled triangle exf:t1, with vertices exf:v0, exf:v1 and exf:v2 (indices counted from 0), has math:orientation math:positivelyOriented. Its edges are exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0, and the orientation of exf:t1 is positive, in the order exf:v0, exf:v1, exf:v2, so its boundary is exf:e01 + exf:e12 + exf:e20, with incidence sign +1 on each edge. If exf:t1 instead had math:orientation math:negativelyOriented, the boundary would be −exf:e01 − exf:e12 − exf:e20. The focus is exf:t1."@x-gmeow-english ;
     skos:definition "Positive orientation: the math:CellOrientation naming a cell's chosen ordering as the reference (+) orientation. A member of the open math:CellOrientation vocabulary; it is the orientation whose signed boundary the math:incidenceSign coefficients are read relative to."@x-gmeow-english .
 
 math:negativelyOriented
@@ -10372,6 +10376,8 @@ math:cochainCoboundary
 math:chainOf
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "chain of"@x-gmeow-english ;
+    skos:scopeNote "Use math:chainOf to name the math:ChainComplex that a math:Chain belongs to. The nearest neighbour is math:boundaryOf: a math:Boundary is also a math:Chain, so it carries math:chainOf as well as math:boundaryOf. Choose math:chainOf, not math:boundaryOf, when the chain's boundary status is not asserted. Do not use it to attach the boundary operator: math:chainBoundary relates the complex to its math:BoundaryOperator."@x-gmeow-english ;
+    skos:example "In the math:ChainComplex exf:K, which contains the filled triangle exf:t1 (vertices exf:v0, exf:v1 and exf:v2, indices counted from 0; edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0), the chain exf:c1 = exf:e01 + exf:e12, with coefficient 1 on exf:e01 and on exf:e12, belongs to exf:K, so exf:c1 math:chainOf exf:K. The focus is exf:c1, a math:Chain. Its boundary status is not asserted here, so no math:boundaryOf is recorded."@x-gmeow-english ;
     skos:definition "Relates a math:Chain to the math:ChainComplex it is an element of. Domain math:Chain, range math:ChainComplex (stated in prose). A chain is graded by the complex it lives in; a chain naming no complex is ungrounded (math:UngroundedChain)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
@@ -10390,6 +10396,8 @@ math:boundaryOf
 math:coboundaryOf
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "coboundary of"@x-gmeow-english ;
+    skos:scopeNote "Use math:coboundaryOf to name the math:CoboundaryOperator that produced a math:Coboundary. The nearest neighbour is math:cochainCoboundary, which relates a math:CochainComplex to its math:CoboundaryOperator: choose it to state that the operator belongs to the complex, and choose math:coboundaryOf to state that a given math:Coboundary is its image. Do not use math:coboundaryOf to name the cochain the operator acts on, since it names the operator only. Do not use it for the boundary operator: math:boundaryOf relates a math:Boundary to a math:ChainComplex."@x-gmeow-english ;
+    skos:example "In the math:CochainComplex exf:L of the filled triangle exf:t1 (vertices exf:v0, exf:v1 and exf:v2, indices counted from 0; edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0), let the math:CoboundaryOperator exf:delta send the 0-cochain exf:f, which assigns 1 to exf:v0, 4 to exf:v1 and 6 to exf:v2, to the 1-cochain exf:g. Then exf:g assigns 3 to exf:e01 (4 − 1, the value at its end minus the value at its start), 2 to exf:e12 (6 − 4) and −5 to exf:e20 (1 − 6), so exf:g, a math:Coboundary, has exf:g math:coboundaryOf exf:delta. The focus is exf:g."@x-gmeow-english ;
     skos:definition "Relates a math:Coboundary to the math:CoboundaryOperator it is an image under (c = δd). Domain math:Coboundary, range math:CoboundaryOperator (stated in prose). A coboundary that names neither the cochain it is the coboundary of nor the operator applied is ill-formed (math:IncompleteCoboundary)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
