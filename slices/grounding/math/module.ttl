@@ -2724,6 +2724,8 @@ math:encryptOperation
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "encrypt operation"@x-gmeow-english ;
+    skos:scopeNote "Choose math:encryptOperation for the forward mapping of a scheme and math:decryptOperation for the reverse mapping. Do not use math:encryptOperation for the ciphertext that a run produces, since that is the result, and do not use it as a statement that encryption was performed."@x-gmeow-english ;
+    skos:example "The focus is exf:cipher, an individual of math:EncryptionScheme. It names exf:encProcess, an individual of gmeow:Activity, through math:encryptOperation, and exf:decProcess, a second individual of gmeow:Activity, through math:decryptOperation. The activity exf:encProcess is the process that maps plaintext to ciphertext and exf:decProcess is the process that maps ciphertext back to plaintext; neither names a performed run or a result. Both edges run from the scheme to the activity, and the example gives no plaintext, ciphertext or key."@x-gmeow-english ;
     skos:definition "Relates an encryption scheme to its encryption process — a gmeow:Activity mapping plaintext to ciphertext. Domain math:EncryptionScheme, range gmeow:Activity (stated in prose). The process, not the result or the claim."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
