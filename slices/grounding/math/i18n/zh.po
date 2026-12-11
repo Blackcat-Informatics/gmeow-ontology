@@ -25489,3 +25489,495 @@ msgstr "数学"
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/math|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The mathematics slice (core tier): the home of GMEOW Mathematics — the `math:` grounding layer, a peer of `logic:` and `lang:`. It owns local mathematical reference identity (concepts, symbols, notations, theories, contexts, and definitions), typed expression ASTs with strict zero-based contiguous slots, applied-category-theory referents (categories, morphisms, functors, and natural transformations), the sole dimensioned Quantity/value authority, number systems and exactness, arithmetic, sets, relations, functions, probability, and statistics. Expressions lower explicitly into `logic:` and render through `lang:`; external standards and upper ontologies are typed target correspondences, never semantic owners. Typed conformance failures make every well-formedness violation queryable, and preservation vocabulary is reused from the `logic:` loss ledger. The manifest is the sole source of slice identity and tier."
 msgstr "GMEOW 本体的 math 切片（核心层）：GMEOW 数学的归属——`math:` 基础层，与 `logic:` 和 `lang:` 平级。它承载局部数学引用的身份（概念、符号、记法、理论、语境与定义）、带有严格从零开始连续槽位的类型化表达式 AST、应用范畴论的指称（范畴、态射、函子与自然变换）、唯一的带量纲量与值的权威、数系及其精确性、算术、集合、关系、函数、概率与统计。表达式显式降低为 `logic:` 并通过 `lang:` 渲染；外部标准与上层本体只是类型化的目标对应，绝不是语义的所有者。类型化的一致性失败使每一项良构性违例都可查询，保留词汇则复用自 `logic:` 的损失账本。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"
+
+msgctxt "https://blackcatinformatics.ca/math/DiagonalDegenerateFiltration|http://www.w3.org/2004/02/skos/core#example"
+msgid "A bifiltration whose stage indices are always of the form (t, t) raises this failure."
+msgstr "当阶段索引始终为 (t, t) 形式时，双滤过会引发此失败。"
+
+msgctxt "https://blackcatinformatics.ca/math/BoundaryCoboundaryAdjunctionConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "A boundary incidence with sign +1 from an edge to a vertex must have a coboundary incidence with sign +1 from that vertex to that edge."
+msgstr "从边指向顶点、符号为 +1 的边界关联，必须对应一个从该顶点指向该边、符号为 +1 的上边界关联。"
+
+msgctxt "https://blackcatinformatics.ca/math/BrokenBoundaryCoboundaryAdjunction|http://www.w3.org/2004/02/skos/core#example"
+msgid "A boundary incidence with sign +1, paired by math:adjointIncidence with a coboundary incidence of sign −1, raises this failure."
+msgstr "符号为 +1 的边界关联，若通过 math:adjointIncidence 与符号为 −1 的上边界关联配对，则会引发此失败。"
+
+msgctxt "https://blackcatinformatics.ca/math/Boundary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A boundary is always a boundary of some higher chain in the same complex. Every boundary is a cycle, but a cycle need not be a boundary; the difference is what homology measures."
+msgstr "边界总是同一复形中某个更高链的边界。每个边界都是闭链，但闭链未必是边界；二者之差正是同调所度量的内容。"
+
+msgctxt "https://blackcatinformatics.ca/math/absBoundRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "absBoundRel(−0.3, 0.5) holds because |−0.3| = 0.3 ≤ 0.5; absBoundRel(0.5, 0.5) holds at equality; absBoundRel(−0.7, 0.5) fails."
+msgstr "absBoundRel(−0.3, 0.5) 成立，因为 |−0.3| = 0.3 ≤ 0.5；absBoundRel(0.5, 0.5) 在等号处成立；absBoundRel(−0.7, 0.5) 不成立。"
+
+msgctxt "https://blackcatinformatics.ca/math/CellularSheaf|http://www.w3.org/2004/02/skos/core#example"
+msgid "A cellular sheaf on a graph assigns a vector space to each vertex and edge and a linear map from each vertex space to each incident edge space."
+msgstr "图上的胞腔层为每个顶点和边分配一个向量空间，并为从每个顶点空间到每条关联边空间分配一个线性映射。"
+
+msgctxt "https://blackcatinformatics.ca/math/Chain|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A chain lives in one degree of one chain complex. It is a formal combination, so its coefficients are signed integers or ring elements, not geometric sets."
+msgstr "链位于某条链复形的某一个次数上。它是形式组合，因此其系数是有符号整数或环元素，而不是几何集合。"
+
+msgctxt "https://blackcatinformatics.ca/math/Chart|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A chart covers only its domain, so a whole manifold usually needs several charts collected in an atlas."
+msgstr "一个坐标图只覆盖其定义域，因此整个流形通常需要若干个坐标图，并收集在一个图册中。"
+
+msgctxt "https://blackcatinformatics.ca/math/ChartDimensionMatchConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "A chart of a 2-manifold into a 3-dimensional coordinate space violates the constraint."
+msgstr "将二维流形映到三维坐标空间的坐标图违反该约束。"
+
+msgctxt "https://blackcatinformatics.ca/math/FlatConnection|http://www.w3.org/2004/02/skos/core#example"
+msgid "A connection with identity transport on every edge of a graph is flat."
+msgstr "在图的每条边上传输为恒等映射的联络是平坦的。"
+
+msgctxt "https://blackcatinformatics.ca/math/CoordinateMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A coordinate map is a homeomorphism onto an open set, so a map that is not injective on its chart is not a coordinate map."
+msgstr "坐标映射是到开集的同胚，因此在其坐标图上非单射的映射不是坐标映射。"
+
+msgctxt "https://blackcatinformatics.ca/math/FalseStructuralNormalizationClaim|http://www.w3.org/2004/02/skos/core#example"
+msgid "A declaration that x + 0 normalizes to x at the structural level, where the structural keys differ, raises this failure."
+msgstr "当结构键不同时，声明 x + 0 在结构层面规范化为 x，会引发此失败。"
+
+msgctxt "https://blackcatinformatics.ca/math/DegenerateZigzagDiagram|http://www.w3.org/2004/02/skos/core#example"
+msgid "A diagram whose three arrows all point forward raises this failure."
+msgstr "若一个图的三条箭头均向前，则会引发此失败。"
+
+msgctxt "https://blackcatinformatics.ca/math/DistributionParameterizationDeclaredConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A distribution that supplies parameters must also name the parameterization they follow. The same parameters mean different things under different parameterizations."
+msgstr "提供参数的分布还必须指明这些参数所遵循的参数化。同样的参数在不同参数化下含义不同。"
+
+msgctxt "https://blackcatinformatics.ca/math/Entropy|http://www.w3.org/2004/02/skos/core#example"
+msgid "A fair coin has entropy of one bit."
+msgstr "一枚公平硬币的熵为一比特。"
+
+msgctxt "https://blackcatinformatics.ca/math/affineCombinationRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "affineCombinationRel(1/2, 0, 1) holds, while affineCombinationRel(0, 0, 1) fails because the point z coincides with x."
+msgstr "affineCombinationRel(1/2, 0, 1) 成立，而 affineCombinationRel(0, 0, 1) 不成立，因为点 z 与 x 重合。"
+
+msgctxt "https://blackcatinformatics.ca/math/CollapsedMultiparameterFiltration|http://www.w3.org/2004/02/skos/core#example"
+msgid "A filtration stated as bifiltered whose stages each carry only a single scale threshold raises this failure."
+msgstr "声明为双滤过、但每个阶段只携带单一尺度阈值的滤过，会引发此失败。"
+
+msgctxt "https://blackcatinformatics.ca/math/CollapsedMultiparameterFiltrationConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A filtration with no stage yet is not checked, since the constraint applies once a stage exists; a filtration whose every stage is a bare one-parameter threshold has collapsed."
+msgstr "尚无阶段的滤过不会被检查，因为该约束在阶段存在后才适用；若其每个阶段都只是单参数阈值，则该滤过已退化。"
+
+msgctxt "https://blackcatinformatics.ca/math/DistributionParameterizationDeclaredConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "A gamma distribution with shape and scale also states that it uses the shape-scale parameterization."
+msgstr "带形状与尺度参数的伽马分布同时声明它使用形状-尺度参数化。"
+
+msgctxt "https://blackcatinformatics.ca/math/AsymmetricGramMatrix|http://www.w3.org/2004/02/skos/core#example"
+msgid "A Gram matrix holding the entry 2 at row 1, column 2 but nothing at row 2, column 1 raises this failure."
+msgstr "在第 1 行第 2 列为 2、而第 2 行第 1 列为空的 Gram 矩阵会引发此失败。"
+
+msgctxt "https://blackcatinformatics.ca/math/AsymmetricGramMatrix|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A Gram matrix is symmetric by construction, so a missing or unequal transpose entry means the matrix is malformed rather than merely unusual. Fix the entry rather than reclassifying the matrix."
+msgstr "Gram 矩阵按构造是对称的，因此缺失或不相等的转置项意味着矩阵构造有误，而非仅仅不寻常。应修正该项，而不是重新分类该矩阵。"
+
+msgctxt "https://blackcatinformatics.ca/math/ConstantSheaf|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "All stalks are one field and every restriction map is the identity. Its cohomology recovers the ordinary cohomology of the complex."
+msgstr "所有茎均为同一域，且每个限制映射都是恒等映射。其上同调恢复该复形的普通上同调。"
+
+msgctxt "https://blackcatinformatics.ca/math/BettiNumber|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Always scope a Betti number by degree and by the space or complex it counts. A bare number with no declared degree is not a Betti number in this vocabulary."
+msgstr "Betti 数必须按次数及其所计数的空间或复形来限定。在此词汇中，未声明次数的裸数字不是 Betti 数。"
+
+msgctxt "https://blackcatinformatics.ca/math/Atlas|http://www.w3.org/2004/02/skos/core#example"
+msgid "An atlas of the circle with two charts, each a stereographic projection from a different pole, covers the circle and carries one transition map on the overlap."
+msgstr "由两个坐标图构成的圆图册（各为从不同极点出发的球极投影）覆盖整个圆，并在重叠区上携带一个过渡映射。"
+
+msgctxt "https://blackcatinformatics.ca/math/Cell|http://www.w3.org/2004/02/skos/core#example"
+msgid "An edge of a square is a 1-cell with two vertex faces, and the square's interior is a 2-cell whose faces are its four edges."
+msgstr "正方形的一条边是具有两个顶点面的 1-胞腔，正方形的内部是以其四条边为面的 2-胞腔。"
+
+msgctxt "https://blackcatinformatics.ca/math/ArgumentSlotContiguityConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "An expression with argument slots at indices 0, 1 and 3 and none at 2 violates this constraint; slots at 0, 1, 2 and 3 satisfy it."
+msgstr "若参数槽位位于索引 0、1 和 3 而在 2 处无槽位，则违反此约束；位于 0、1、2 和 3 的槽位满足该约束。"
+
+msgctxt "https://blackcatinformatics.ca/math/DuplicateArgumentSlotIndex|http://www.w3.org/2004/02/skos/core#example"
+msgid "An expression with two slots both at index 1 raises this failure."
+msgstr "同一父节点下两个槽位的索引均为 1，会引发此失败。"
+
+msgctxt "https://blackcatinformatics.ca/math/DistributionParameterConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "A normal distribution whose standard deviation is -1 violates the positivity rule."
+msgstr "标准差为 -1 的正态分布违反正性规则。"
+
+msgctxt "https://blackcatinformatics.ca/math/CenteringPolicy|http://www.w3.org/2004/02/skos/core#example"
+msgid "A principal component analysis with math:meanCentered subtracts the column means before decomposing the covariance; with math:uncentered it decomposes the second-moment matrix."
+msgstr "带 math:meanCentered 的主成分分析在分解协方差之前减去列均值；带 math:uncentered 时，则分解二阶矩矩阵。"
+
+msgctxt "https://blackcatinformatics.ca/math/ConfidenceAsProbability|http://www.w3.org/2004/02/skos/core#example"
+msgid "A probability value of 0.9 copied from a model's confidence score with no calibration mapping raises this failure."
+msgstr "从模型置信分数复制而来、且无校准映射的概率值 0.9，会引发此失败。"
+
+msgctxt "https://blackcatinformatics.ca/math/ConfidenceAsProbabilityDeclaredConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "A probability value with logic:confidence 0.8 and a declared calibration mapping satisfies the constraint."
+msgstr "带有 logic:confidence 0.8 并声明了校准映射的概率值满足该约束。"
+
+msgctxt "https://blackcatinformatics.ca/math/BrokenBoundarySquareZero|http://www.w3.org/2004/02/skos/core#example"
+msgid "A simplicial complex whose edge ab is missing its incidence to vertex b leaves the triangle's boundary of boundary non-zero."
+msgstr "若单纯复形中边 ab 缺少其指向顶点 b 的关联，则三角形边界的边界不为零。"
+
+msgctxt "https://blackcatinformatics.ca/math/CellComplex|http://www.w3.org/2004/02/skos/core#example"
+msgid "A square with its four edges and four vertices is a cell complex with one 2-cell."
+msgstr "由四条边和四个顶点构成的正方形是只有一个 2-胞腔的胞腔复形。"
+
+msgctxt "https://blackcatinformatics.ca/math/Corollary|http://www.w3.org/2004/02/skos/core#example"
+msgid "A statement that every group of prime order is cyclic, following from Lagrange's theorem, is held as a corollary."
+msgstr "由拉格朗日定理推出的、“每个素数阶群都是循环群”的命题，被视为一个推论。"
+
+msgctxt "https://blackcatinformatics.ca/math/EncryptionScheme|http://www.w3.org/2004/02/skos/core#example"
+msgid "A symmetric block cipher with a key is an encryption scheme."
+msgstr "带有密钥的对称分组密码是一种加密方案。"
+
+msgctxt "https://blackcatinformatics.ca/math/AlphaComplex|http://www.w3.org/2004/02/skos/core#example"
+msgid "At one scale, three points whose restricted balls pairwise overlap but share no common point give three edges of the alpha complex and no triangle."
+msgstr "在某一尺度下，三点两两的限制球相交但没有公共点，则给出 Alpha 复形的三条边而没有三角形。"
+
+msgctxt "https://blackcatinformatics.ca/math/CellOrientation|http://www.w3.org/2004/02/skos/core#example"
+msgid "A triangle abc marked math:positivelyOriented takes the vertex order a, b, c, so its boundary is bc − ac + ab; marking it math:negativelyOriented negates every term."
+msgstr "标记为 math:positivelyOriented 的三角形 abc 采用顶点顺序 a, b, c，因此其边界为 bc − ac + ab；标记为 math:negativelyOriented 则使每一项变号。"
+
+msgctxt "https://blackcatinformatics.ca/math/Counterexample|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Attach it to the statement it refutes through the dedicated property. It is an object, not an argument, so give the witness instance and not just a claim."
+msgstr "通过专用属性将其附加到它所反驳的陈述上。它是对象而非论证，因此应给出见证实例，而不仅仅是一个断言。"
+
+msgctxt "https://blackcatinformatics.ca/math/BrokenBoundarySquareZero|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A violation means some pair of cells has an unmatched path, so the boundary of a boundary is not zero. The usual cause is a missing or wrongly signed incidence."
+msgstr "违反意味着某对胞腔存在一条不匹配的路径，因此边界的边界不为零。通常原因是关联缺失或符号错误。"
+
+msgctxt "https://blackcatinformatics.ca/math/BrokenBoundaryCoboundaryAdjunction|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A violation means the coboundary incidence is not the transpose of its boundary incidence; derive the coboundary signs by transposing rather than authoring them separately."
+msgstr "违反意味着上边界关联不是其边界关联的转置；应通过转置推导上边界的符号，而不是单独编写。"
+
+msgctxt "https://blackcatinformatics.ca/math/ArrowDirection|http://www.w3.org/2004/02/skos/core#example"
+msgid "A zigzag arrow whose math:arrowDirection is math:backwardArrow points from the later stage to the earlier one."
+msgstr "若 math:arrowDirection 为 math:backwardArrow，则该之字形箭头从较晚的阶段指向较早的阶段。"
+
+msgctxt "https://blackcatinformatics.ca/math/DegenerateZigzagDiagramConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "A zigzag diagram with one forward and one backward arrow satisfies the constraint."
+msgstr "同时含一个正向箭头和一个反向箭头的之字形图满足该约束。"
+
+msgctxt "https://blackcatinformatics.ca/math/affineCombinationRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Betweenness is strict: the relation fails when z equals x or when z equals y, and it does not depend on the order of x and y."
+msgstr "介于关系是严格的：当 z 等于 x 或 z 等于 y 时该关系不成立，并且它不依赖于 x 与 y 的顺序。"
+
+msgctxt "https://blackcatinformatics.ca/math/Cover|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:cov a math:Cover ; math:hasCoverElement exf:u1 ."
+msgstr "exf:cov a math:Cover ; math:hasCoverElement exf:u1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/CollapsedMultiparameterFiltrationConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:mf a math:MultiparameterFiltration ; math:hasFiltrationStage exf:st1 . exf:st1 math:filtrationThreshold exf:eps ."
+msgstr "exf:mf a math:MultiparameterFiltration ; math:hasFiltrationStage exf:st1 . exf:st1 math:filtrationThreshold exf:eps ."
+
+msgctxt "https://blackcatinformatics.ca/math/CoordinateMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:xmap a math:CoordinateMap ; math:domain exf:chart1 ."
+msgstr "exf:xmap a math:CoordinateMap ; math:domain exf:chart1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/Cycle|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:z a math:Cycle ; math:cycleOf exf:cc ."
+msgstr "exf:z a math:Cycle ; math:cycleOf exf:cc ."
+
+msgctxt "https://blackcatinformatics.ca/math/CliffordExtension|http://www.w3.org/2004/02/skos/core#example"
+msgid "Extending the algebra of signature (2, 0) by one more generator that squares to +1 gives an algebra of signature (3, 0)."
+msgstr "将惯性指数对为 (2, 0) 的代数再扩充一个平方为 +1 的生成元，得到惯性指数对为 (3, 0) 的代数。"
+
+msgctxt "https://blackcatinformatics.ca/math/FlatConnection|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Flat means closed: the transport cochain is a cocycle. A connection that is not flat has curvature."
+msgstr "平坦即闭：传输上链是一个上闭链。非平坦的联络具有曲率。"
+
+msgctxt "https://blackcatinformatics.ca/math/CombinatorialLaplacian|http://www.w3.org/2004/02/skos/core#example"
+msgid "For a graph, the degree-0 combinatorial Laplacian is the graph Laplacian, with degrees on the diagonal and minus one for each adjacent pair."
+msgstr "对于图而言，0 次组合拉普拉斯算子即图拉普拉斯算子，其对角线为顶点度数，每个相邻点对处为负一。"
+
+msgctxt "https://blackcatinformatics.ca/math/BettiNumber|http://www.w3.org/2004/02/skos/core#example"
+msgid "For a torus, the Betti number in degree 1 is 2 and in degree 2 is 1."
+msgstr "对于环面，1 次的 Betti 数为 2，2 次的 Betti 数为 1。"
+
+msgctxt "https://blackcatinformatics.ca/math/CliffordAnticommutationWitness|http://www.w3.org/2004/02/skos/core#example"
+msgid "For generators e1 and e2 the witness records that e1 e2 equals minus e2 e1."
+msgstr "对于生成元 e1 和 e2，该见证记录 e1 e2 等于 −e2 e1。"
+
+msgctxt "https://blackcatinformatics.ca/math/Conjecture|http://www.w3.org/2004/02/skos/core#example"
+msgid "Goldbach's statement that every even number above two is a sum of two primes is held as a conjecture."
+msgstr "哥德巴赫的陈述，即每个大于二的偶数都是两个素数之和，被视为一个猜想。"
+
+msgctxt "https://blackcatinformatics.ca/math/Boundary|http://www.w3.org/2004/02/skos/core#example"
+msgid "In a triangulated disc, the sum of the three oriented edges of a triangle is the boundary of that triangle's 2-chain."
+msgstr "在三角化的圆盘中，一个三角形的三条有向边之和，即该三角形2-链的边界。"
+
+msgctxt "https://blackcatinformatics.ca/math/CliffordAnticommutationWitness|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "It is a calculated record for one pair of generators. It proves anticommutation for that pair only and not for a whole algebra."
+msgstr "这是针对一对生成元的计算记录。它仅证明该对的反交换性，而不证明整个代数的反交换性。"
+
+msgctxt "https://blackcatinformatics.ca/math/Filtration|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "It is a monotone family indexed by a threshold, so a smaller threshold's structure sits inside a larger one's. Persistent homology reads it."
+msgstr "它是以阈值为索引的单调族，因此较小阈值的结构包含于较大阈值的结构之中。持久同调读取的正是这种族。"
+
+msgctxt "https://blackcatinformatics.ca/math/Conjecture|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "It is a projection of a statement with the conjecture role and carries no truth of its own. When the statement is proved, its role changes and this projection no longer applies."
+msgstr "它是具有猜想角色的陈述的投影，本身不携带真值。当该陈述被证明后，其角色随之改变，此投影不再适用。"
+
+msgctxt "https://blackcatinformatics.ca/math/Corollary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "It is a projection of a statement with the corollary role, usually one that follows from a nearby theorem. It does not hold truth itself."
+msgstr "它是具有推论角色的陈述的投影，通常是由邻近定理推出的结论。它本身不持有真值。"
+
+msgctxt "https://blackcatinformatics.ca/math/DefinitionStatement|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "It is a projection with the definition role and holds true by stipulation within its theory. It is not tested by proof."
+msgstr "它是定义角色的投影，在其理论内依据约定为真，不通过证明来检验。"
+
+msgctxt "https://blackcatinformatics.ca/math/CombinatorialLaplacian|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "It is built from the complex's own boundary operators and so needs no metric. State the degree; each degree has its own operator."
+msgstr "它由复形自身的边界算子构造，因此无需度量。应指明次数；每个次数都有其自身的算子。"
+
+msgctxt "https://blackcatinformatics.ca/math/DegenerateZigzagDiagramConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "It is closed world: a backward arrow must exist. A diagram with no arrows yet is also refused once the constraint applies."
+msgstr "这是封闭世界：必须存在反向箭头。在约束适用后，没有箭头的图同样被拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/math/CochainComplex|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "It is the dual of a chain complex and its coboundary also squares to zero. Cohomology is computed from it."
+msgstr "它是链复形的对偶，其上边界同样平方为零。上同调由它计算得出。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactComponent|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "It is the part of a Hodge decomposition in the image of the boundary or coboundary operator and is orthogonal to the other two parts."
+msgstr "它是霍奇分解中属于边界或上边界算子像的部分，并与另外两部分正交。"
+
+msgctxt "https://blackcatinformatics.ca/math/FormalVerificationResult|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "It is the result object of a proof assistant checking a proof. It is not an observation; ground it with one that names it."
+msgstr "它是证明助手检查证明后得到的结果对象。它不是观测；应以命名它的观测为其依据。"
+
+msgctxt "https://blackcatinformatics.ca/math/CredenceDerivationKind|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "It names the evidence kind, not the confidence value, so two credences with the same value can carry different derivation kinds."
+msgstr "它命名的是证据类型，而非置信值，因此两个数值相同的可信度可以携带不同的推导类型。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExpressionRendering|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "It records one realization of an expression as a notation form, such as LaTeX. It is a record of the act and not the rendered text alone."
+msgstr "它记录表达式的一种实现形式，例如 LaTeX 记号。它是该行为的记录，而不仅仅是渲染后的文本。"
+
+msgctxt "https://blackcatinformatics.ca/math/ConfidenceAsProbabilityDeclaredConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "It requires a declared mapping whenever a probability value also carries a confidence. The mapping states how one is read as the other."
+msgstr "当概率值同时携带置信度时，它要求声明映射。该映射说明二者如何相互解读。"
+
+msgctxt "https://blackcatinformatics.ca/math/DenotationKind|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "It says what an expression denotes when it crosses into reasoning: an object, a proposition or another kind. State it so the expression maps to the right logic term."
+msgstr "它说明表达式在进入推理时所指代的内容：对象、命题或其他种类。应将其声明清楚，使该表达式映射到正确的逻辑项。"
+
+msgctxt "https://blackcatinformatics.ca/math/CrossEntropy|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "It scores a model distribution against a separate data distribution and is not symmetric. It differs from entropy, which uses one distribution only."
+msgstr "它将模型分布与一个单独的数据分布进行比较，且不对称。它不同于仅使用单一分布的熵。"
+
+msgctxt "https://blackcatinformatics.ca/math/ChainComplex|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Its maps lower degree and square to zero; a sequence whose maps raise degree is a cochain complex instead."
+msgstr "其映射降低次数且平方为零；若映射提升次数，则该序列是上链复形。"
+
+msgctxt "https://blackcatinformatics.ca/math/Cell|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Name its codimension-1 faces through math:incidentTo; a face two dimensions lower is reached through an intermediate face, not named directly."
+msgstr "通过 math:incidentTo 命名其余维度为 1 的面；低两个维度的面须经由中间面到达，而不能直接命名。"
+
+msgctxt "https://blackcatinformatics.ca/math/Cycle|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Name the complex through math:cycleOf: a cycle naming no complex is ungrounded and is flagged math:UngroundedCycle."
+msgstr "通过 math:cycleOf 命名复形：未命名任何复形的闭链无依据，并被标记为 math:UngroundedCycle。"
+
+msgctxt "https://blackcatinformatics.ca/math/CenteringPolicy|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Name the policy on the analysis itself: centering changes the matrix being decomposed, so the same data can give different components under the two policies."
+msgstr "对分析本身命名其策略：中心化会改变被分解的矩阵，因此同一数据在两种策略下可能给出不同的成分。"
+
+msgctxt "https://blackcatinformatics.ca/math/Chain|http://www.w3.org/2004/02/skos/core#example"
+msgid "On a triangle abc, the 1-chain ab + bc is a chain of degree 1."
+msgstr "在三角形 abc 上，1-链 ab + bc 是次数为 1 的链。"
+
+msgctxt "https://blackcatinformatics.ca/math/CellOrientation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Orientation is chosen per cell, and reversing it negates the sign of every incidence that involves that cell."
+msgstr "定向按胞腔逐个选取，反转某胞腔的定向会使涉及该胞腔的每个关联变号。"
+
+msgctxt "https://blackcatinformatics.ca/math/ConfidenceAsProbability|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Raised when a confidence score is read as a probability with no declared mapping. Declare the mapping, or keep the value as a confidence."
+msgstr "当置信分数被读作概率而未声明映射时引发。应声明映射，或将该值保留为置信度。"
+
+msgctxt "https://blackcatinformatics.ca/math/FalseStructuralNormalizationClaim|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Raised when a declaration claims structural normalization but the source and target keys differ. Either fix the claim or lower it to a weaker level."
+msgstr "当声明宣称结构规范化而源键与目标键不同时引发。应修正该声明，或将其降级为较弱的层级。"
+
+msgctxt "https://blackcatinformatics.ca/math/DistributionParameterConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Raised when a parameter's quantity breaks the positivity or dimension rule its role declares. Check the role before the value."
+msgstr "当参数的量违反其角色所声明的正性或量纲规则时引发。应先检查角色，再检查数值。"
+
+msgctxt "https://blackcatinformatics.ca/math/DegenerateZigzagDiagram|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Raised when a zigzag diagram has no backward arrow and so reduces to ordinary forward persistence. Add a backward arrow or use a plain filtration."
+msgstr "当之字形图没有反向箭头、因而退化为普通正向持续性时引发。应添加反向箭头，或改用普通滤过。"
+
+msgctxt "https://blackcatinformatics.ca/math/DiagonalDegenerateFiltration|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Raised when one filtration index is a function of the other, so the two-index filtration is really one-parametric. Use a one-parameter filtration instead."
+msgstr "当一个滤过指标是另一个的函数时引发，此时二指标滤过实际上是单参数的。应改用单参数滤过。"
+
+msgctxt "https://blackcatinformatics.ca/math/CollapsedMultiparameterFiltration|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Raised when the stages of a nominally multiparameter filtration carry only one real threshold. Supply the multi-index for each stage or declare the filtration one-parameter."
+msgstr "当名义上的多参数滤过各阶段只携带一个实数阈值时引发。应为每个阶段提供多指标，或将该滤过声明为单参数。"
+
+msgctxt "https://blackcatinformatics.ca/math/DuplicateArgumentSlotIndex|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Raised when two slots of one parent share an index, which makes the argument order ambiguous. Renumber so each index appears once."
+msgstr "当同一父节点的两个槽位共享一个索引、使参数顺序产生歧义时引发。应重新编号，使每个索引只出现一次。"
+
+msgctxt "https://blackcatinformatics.ca/math/Compactification|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Record the unbounded space, the bounded space and the dense embedding. The added points are the boundary at infinity and are not part of the original space."
+msgstr "记录无界空间、有界空间与稠密嵌入。所添加的点是无穷远处的边界，不属于原始空间。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExpressionRendering|http://www.w3.org/2004/02/skos/core#example"
+msgid "Rendering the expression x² as the LaTeX string x^2 is an expression rendering."
+msgstr "将表达式 x² 渲染为 LaTeX 字符串 x^2，是一种表达式渲染。"
+
+msgctxt "https://blackcatinformatics.ca/math/AttentionOperation|http://www.w3.org/2004/02/skos/core#example"
+msgid "Scaled dot-product attention softmax(QKᵀ/√d)V over query, key and value tensors is an attention operation."
+msgstr "在查询、键和值张量上的缩放点积注意力 softmax(QKᵀ/√d)V，是一种注意力运算。"
+
+msgctxt "https://blackcatinformatics.ca/math/ArrowDirection|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Select one member to say which way a structure map of a zigzag diagram points. The vocabulary is open, so a project may add a direction, but a standard zigzag diagram uses only forward and backward."
+msgstr "选定一个成员，以说明之字形图的某一结构映射指向哪个方向。词汇表是开放的，项目可以添加方向，但标准之字形图只使用正向和反向。"
+
+msgctxt "https://blackcatinformatics.ca/math/ClusteringRule|http://www.w3.org/2004/02/skos/core#example"
+msgid "Single-linkage clustering with distance threshold 0.5 is a clustering rule."
+msgstr "距离阈值为 0.5 的单连接聚类，是一种聚类规则。"
+
+msgctxt "https://blackcatinformatics.ca/math/Entropy|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "State the logarithm base, since the units depend on it. It uses one distribution; cross entropy and divergence use two."
+msgstr "应说明对数的底，因为单位取决于它。它使用一个分布；交叉熵与散度则使用两个分布。"
+
+msgctxt "https://blackcatinformatics.ca/math/FormalVerificationResult|http://www.w3.org/2004/02/skos/core#example"
+msgid "The accepted verdict of a proof checker on a proof of the commutativity of addition is a formal verification result."
+msgstr "证明检查器对加法交换律证明所给出的接受性结论，是一个形式验证结果。"
+
+msgctxt "https://blackcatinformatics.ca/math/CliffordModuleDecomposition|http://www.w3.org/2004/02/skos/core#example"
+msgid "The algebra of signature (3, 0) splits as the base algebra of signature (2, 0) plus that algebra multiplied by e3."
+msgstr "惯性指数对为 (3, 0) 的代数分解为惯性指数对为 (2, 0) 的基代数，加上该代数乘以 e3。"
+
+msgctxt "https://blackcatinformatics.ca/math/ChartDimensionMatchConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The check compares dimensions only. Use it to catch a chart whose coordinate space has a different dimension from the manifold it charts."
+msgstr "该检查仅比较维数。用它来发现坐标空间维数与其所描述流形不同的坐标图。"
+
+msgctxt "https://blackcatinformatics.ca/math/BoundaryCoboundaryAdjunctionConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The check compares signs only. It requires that a coboundary incidence be the transpose of its boundary incidence and does not test the values of any particular cochain."
+msgstr "该检查仅比较符号。它要求某个上边界关联是其边界关联的转置，但不检验任何特定上链的取值。"
+
+msgctxt "https://blackcatinformatics.ca/math/ArgumentSlotContiguityConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The check is about gaps in slot indices, not about duplicates, which a separate failure covers. It applies to every positive slot index under one parent, so index 3 with no index 2 is refused."
+msgstr "该检查针对的是槽位索引中的缺口，而不是重复项（后者由另一失败覆盖）。它适用于同一父节点下的每个正槽位索引，因此没有索引 2 的索引 3 会被拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/math/CochainComplex|http://www.w3.org/2004/02/skos/core#example"
+msgid "The cochain complex of a graph has vertex functions in degree 0 and edge functions in degree 1."
+msgstr "图的上链复形在次数 0 处为顶点函数，在次数 1 处为边函数。"
+
+msgctxt "https://blackcatinformatics.ca/math/BoundaryAtInfinity|http://www.w3.org/2004/02/skos/core#example"
+msgid "The conformal boundary of Minkowski space, adjoined by a Penrose compactification, is a boundary at infinity."
+msgstr "由彭罗斯紧化加入的闵可夫斯基空间的共形边界，是无穷远处的边界。"
+
+msgctxt "https://blackcatinformatics.ca/math/ConstantSheaf|http://www.w3.org/2004/02/skos/core#example"
+msgid "The constant sheaf of the reals on a graph assigns the reals to each vertex and edge with identity maps."
+msgstr "图上实数的常值层为每个顶点和边分配实数，并使用恒等映射。"
+
+msgctxt "https://blackcatinformatics.ca/math/Cover|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The covering property is a claim about the union of the elements, and the family alone does not establish it."
+msgstr "覆盖性质是关于各元素并集的论断，仅凭该族本身并不能确立它。"
+
+msgctxt "https://blackcatinformatics.ca/math/CrossEntropy|http://www.w3.org/2004/02/skos/core#example"
+msgid "The cross entropy of a model q against data p is the expected value of minus log q under p."
+msgstr "模型 q 相对于数据 p 的交叉熵，是在 p 下 −log q 的期望值。"
+
+msgctxt "https://blackcatinformatics.ca/math/DenotationKind|http://www.w3.org/2004/02/skos/core#example"
+msgid "The expression 2 + 2 denotes an object, and the expression 2 + 2 = 4 denotes a proposition."
+msgstr "表达式 2 + 2 表示一个对象，而表达式 2 + 2 = 4 表示一个命题。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactComponent|http://www.w3.org/2004/02/skos/core#example"
+msgid "The gradient part of an edge flow on a graph is its exact component."
+msgstr "图上边流的梯度部分即其恰当分量。"
+
+msgctxt "https://blackcatinformatics.ca/math/Counterexample|http://www.w3.org/2004/02/skos/core#example"
+msgid "The number 4 is a counterexample to the statement that every even number is prime."
+msgstr "数 4 是“每个偶数都是素数”这一陈述的反例。"
+
+msgctxt "https://blackcatinformatics.ca/math/Compactification|http://www.w3.org/2004/02/skos/core#example"
+msgid "The one-point compactification of the real line adds a single point and gives a circle."
+msgstr "实直线的单点紧化加入一个点，得到一个圆。"
+
+msgctxt "https://blackcatinformatics.ca/math/ActivationFunction|http://www.w3.org/2004/02/skos/core#example"
+msgid "The ReLU function applied to a vector is an activation function, while the matrix product that the same layer computes is not."
+msgstr "将 ReLU 函数作用于一个向量，是一种激活函数；而同一层所计算的矩阵乘积则不是。"
+
+msgctxt "https://blackcatinformatics.ca/math/ClusteringRule|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The rule must be deterministic, so the same inverse image always splits into the same clusters. State its parameters, such as a distance threshold, alongside it."
+msgstr "该规则必须是确定性的，因此同一逆像总是划分为相同的簇。应将其参数（例如距离阈值）与之并列声明。"
+
+msgctxt "https://blackcatinformatics.ca/math/AlphaComplex|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The scale is part of its identity, so complexes at different scales are distinct objects; the family indexed by increasing scale is a filtration."
+msgstr "尺度是其身份的一部分，因此不同尺度的复形是不同的对象；按递增尺度索引的族即是一个滤过。"
+
+msgctxt "https://blackcatinformatics.ca/math/ChainComplex|http://www.w3.org/2004/02/skos/core#example"
+msgid "The simplicial chain complex of a filled triangle has its three vertices in degree 0, its three edges in degree 1 and its face in degree 2."
+msgstr "充满的三角形的单纯链复形在次数 0 处有其三个顶点，在次数 1 处有其三条边，在次数 2 处有其面。"
+
+msgctxt "https://blackcatinformatics.ca/math/DefinitionStatement|http://www.w3.org/2004/02/skos/core#example"
+msgid "The statement that a group is a set with an associative operation, an identity and inverses is a definition statement."
+msgstr "“群是一个带有结合运算、单位元和逆元的集合”这一陈述是一个定义性陈述。"
+
+msgctxt "https://blackcatinformatics.ca/math/Chart|http://www.w3.org/2004/02/skos/core#example"
+msgid "The stereographic projection from the north pole, defined on the sphere minus that pole, is a chart of the 2-sphere with coordinate space ℝ²."
+msgstr "从北极出发、定义在去除该极点后的球面上的球极投影，是二维球面的一个坐标图，其坐标空间为 ℝ²。"
+
+msgctxt "https://blackcatinformatics.ca/math/CliffordModuleDecomposition|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The summands are a copy of the base algebra and the base algebra multiplied by the new generator. It describes one extension; it is not a general module decomposition."
+msgstr "这些加项是基代数的一个副本，以及基代数乘以新生成元的结果。它描述的是一个扩张，而不是一般的模分解。"
+
+msgctxt "https://blackcatinformatics.ca/math/BettiSummary|http://www.w3.org/2004/02/skos/core#example"
+msgid "The summary of a torus lists the Betti numbers 1, 2 and 1 for degrees 0, 1 and 2."
+msgstr "环面的摘要列出次数为 0、1 和 2 的 Betti 数 1、2 和 1。"
+
+msgctxt "https://blackcatinformatics.ca/math/Filtration|http://www.w3.org/2004/02/skos/core#example"
+msgid "The Vietoris–Rips complexes of a point cloud at increasing radii form a filtration."
+msgstr "在递增半径下，一个点云的 Vietoris–Rips 复形构成一个滤过。"
+
+msgctxt "https://blackcatinformatics.ca/math/CechComplex|http://www.w3.org/2004/02/skos/core#example"
+msgid "Three equal-radius discs that pairwise overlap but share no common point form three edges and no triangle in the Čech complex."
+msgstr "两两相交、但没有公共点的三个等半径圆盘，在 Čech 复形中构成三条边而没有三角形。"
+
+msgctxt "https://blackcatinformatics.ca/math/Atlas|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use an atlas to say that a family of charts covers a manifold and that its overlaps are related by transition maps. A single chart that covers the whole manifold is still an atlas of one chart."
+msgstr "用图册来说明一族坐标图覆盖一个流形，且它们的重叠区通过过渡映射相互关联。仅含一个覆盖整个流形的坐标图，仍是一个只含一个坐标图的图册。"
+
+msgctxt "https://blackcatinformatics.ca/math/ActivationFunction|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use it for a nonlinearity that a math:NeuralLayer applies in its computation graph. A math:LinearMap is a math:Function but never an activation function, because it lacks the nonlinearity."
+msgstr "用于 math:NeuralLayer 在其计算图中施加的非线性。math:LinearMap 是 math:Function，但从不是激活函数，因为它不具备非线性。"
+
+msgctxt "https://blackcatinformatics.ca/math/EncryptionScheme|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use it for any scheme with encrypt and decrypt under a key. A scheme that also preserves an algebraic operation is a homomorphic scheme."
+msgstr "用于任何在密钥下包含加密与解密的方案。若一个方案还保持某种代数运算，则它是同态方案。"
+
+msgctxt "https://blackcatinformatics.ca/math/absBoundRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use it only as the consequent atom of the boundedness law, with the value first and the bound second. It is never asserted as a triple about data, and the comparison is non-strict."
+msgstr "仅将其用作有界性定律的结论原子，且值在前、界在后。它从不被断言为关于数据的三元组，并且该比较是非严格的。"
+
+msgctxt "https://blackcatinformatics.ca/math/AttentionOperation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use it to describe the attention operator itself as mathematics, independent of any network that applies it. It is not a trained layer and holds no weights."
+msgstr "用于将注意力算子本身作为数学对象来描述，独立于应用它的任何网络。它不是训练得到的层，也不包含权重。"
+
+msgctxt "https://blackcatinformatics.ca/math/CliffordExtension|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use it to record how a base algebra embeds in one with a further generator. The signature of both algebras and the embedding convention must be given."
+msgstr "用于记录基代数如何嵌入到一个附加一个生成元的代数中。必须给出两个代数的惯性指数对以及嵌入约定。"
+
+msgctxt "https://blackcatinformatics.ca/math/CellComplex|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use it when cells of several dimensions must be attached together. A simplicial complex is a special case with simplicial cells, but a cell complex allows other shapes."
+msgstr "当需要将多个维度的胞腔粘合在一起时使用。单纯复形是采用单纯胞腔的特例，而胞腔复形允许其他形状。"
+
+msgctxt "https://blackcatinformatics.ca/math/BettiSummary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use it when several degrees are reported together for one declared object. Reporting a single degree on its own is a Betti number, not a summary."
+msgstr "当为一个已声明的对象同时报告多个次数时使用。单独报告一个次数则是 Betti 数，而非摘要。"
+
+msgctxt "https://blackcatinformatics.ca/math/CechComplex|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use it when simplices must be certified by a common intersection, for example to apply the nerve theorem to convex sets; use a Vietoris–Rips complex when only pairwise distances are available."
+msgstr "当单纯形须由共同的交集来证明时使用，例如对凸集应用神经定理；仅有两两距离可用时则使用 Vietoris–Rips 复形。"
+
+msgctxt "https://blackcatinformatics.ca/math/CellularSheaf|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use it when stalks vary from cell to cell. When every stalk is the same field and every restriction map is the identity, use the constant sheaf instead."
+msgstr "当各茎随胞腔而变化时使用。若每个茎都是同一域且每个限制映射都是恒等映射，则应改用常值层。"
+
+msgctxt "https://blackcatinformatics.ca/math/BoundaryAtInfinity|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use it when the ideal points added by a compactification are themselves being described. The points are not members of the original space; they only record what the space approaches."
+msgstr "当由紧化所添加的理想点本身正在被描述时使用。这些点不属于原始空间；它们仅记录该空间所趋近的内容。"
