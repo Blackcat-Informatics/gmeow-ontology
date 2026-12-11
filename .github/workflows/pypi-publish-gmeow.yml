@@ -62,9 +62,10 @@ jobs:
         run: |
           python -m pip install --upgrade wheel
           W=$(ls dist/gmeow_ontology-*.whl)
-          python -m zipfile -l "$W" | grep -q 'gmeow_models/__init__.py' \
+          LISTING=$(python -m zipfile -l "$W")
+          grep -q 'gmeow_models/__init__.py' <<< "$LISTING" \
             || { echo "built wheel does not contain gmeow_models/__init__.py"; exit 1; }
-          python -m zipfile -l "$W" | grep -q 'gmeow_models/py.typed' \
+          grep -q 'gmeow_models/py.typed' <<< "$LISTING" \
             || { echo "built wheel does not contain the py.typed marker"; exit 1; }
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
