@@ -688,6 +688,8 @@ math:ExpressionRendering
     a logic:Class ;
     rdfs:subClassOf lang:Rendering ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "It records one realization of an expression as a notation form, such as LaTeX. It is a record of the act and not the rendered text alone."@x-gmeow-english ;
+    skos:example "Rendering the expression x² as the LaTeX string x^2 is an expression rendering."@x-gmeow-english ;
     rdfs:label "Expression Rendering"@x-gmeow-english ;
     skos:definition "A reified record of realizing a mathematical expression as a notation form: the lang:Rendering whose lang:renderedContent is a math:MathematicalExpression, whose lang:renderingKind is lang:renderingNotation, whose lang:renderingConvention names a mathematical notation system (the LaTeX, MathML, or OpenMath convention that fixes how the expression AST becomes a surface), and whose lang:renderingPreservation carries a logic:PreservationKind judging the crossing. It grafts onto the general lang:Rendering theory rather than forking it — no math: display class ladder and no math: preservation enum are minted. A projection target reads renderedContent, renderingConvention, and renderingPreservation directly off this record to emit MathML or LaTeX, which attaches later without re-shaping this class; the convenience shortcut math:rendersAs points at the expression whose reified rendering this is."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -2659,6 +2661,8 @@ math:WrongE8WeylOrder
 math:EncryptionScheme
     a logic:Class ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Use it for any scheme with encrypt and decrypt under a key. A scheme that also preserves an algebraic operation is a homomorphic scheme."@x-gmeow-english ;
+    skos:example "A symmetric block cipher with a key is an encryption scheme."@x-gmeow-english ;
     rdfs:label "Encryption Scheme"@x-gmeow-english ;
     skos:definition "A scheme mapping plaintexts to ciphertexts under a key, with encrypt and decrypt operations. The parent of math:HomomorphicEncryptionScheme; an ordinary scheme need not preserve any algebraic operation."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -3671,6 +3675,8 @@ math:VariableOccurrence
 math:DenotationKind
     a logic:Class ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "It says what an expression denotes when it crosses into reasoning: an object, a proposition or another kind. State it so the expression maps to the right logic term."@x-gmeow-english ;
+    skos:example "The expression 2 + 2 denotes an object, and the expression 2 + 2 = 4 denotes a proposition."@x-gmeow-english ;
     rdfs:label "Denotation Kind"@x-gmeow-english ;
     skos:definition "What a math:MathematicalExpression denotes when it crosses into reasoning: one of math:denotesObject (a mathematical object/value → a logic: term), math:denotesProposition (a proposition → a logic: formula), math:denotesType (a type/sort → a logic: type), math:denotesOperator (a function/relation/operator → a logic: predicate or function symbol), or math:denotesProof (a proof-term → a logic: proof object). The AST is not a second logic: an expression declares its denotation kind and its lowering so the mathematical surface and the reasoning surface compose instead of duplicating."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -3751,6 +3757,8 @@ math:DuplicateArgumentSlotIndex
     a logic:Class ;
     logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Raised when two slots of one parent share an index, which makes the argument order ambiguous. Renumber so each index appears once."@x-gmeow-english ;
+    skos:example "An expression with two slots both at index 1 raises this failure."@x-gmeow-english ;
     rdfs:label "Duplicate Argument Slot Index"@x-gmeow-english ;
     skos:definition "The failure raised when two math:argumentSlot cells of one parent share the same math:slotIndex. Operand order is carried by unique indexed slots; a duplicated index makes that order ambiguous."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
@@ -4006,6 +4014,8 @@ math:FalseStructuralNormalizationClaim
     a logic:Class ;
     logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Raised when a declaration claims structural normalization but the source and target keys differ. Either fix the claim or lower it to a weaker level."@x-gmeow-english ;
+    skos:example "A declaration that x + 0 normalizes to x at the structural level, where the structural keys differ, raises this failure."@x-gmeow-english ;
     rdfs:label "False Structural-Normalization Claim"@x-gmeow-english ;
     skos:definition "The failure raised when a math:NormalizationDeclaration held at math:structuralNormalization has a math:normalizes source and a math:normalizesTo target whose math:structuralKey values disagree, or when either end carries no math:structuralKey at all. Structural identity is decided directly against the computed digests, never asserted on faith."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
@@ -5781,6 +5791,8 @@ math:lorentzianStructure
 math:Chart
     a logic:Class ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "A chart covers only its domain, so a whole manifold usually needs several charts collected in an atlas."@x-gmeow-english ;
+    skos:example "The stereographic projection from the north pole, defined on the sphere minus that pole, is a chart of the 2-sphere with coordinate space ℝ²."@x-gmeow-english ;
     rdfs:label "Chart"@x-gmeow-english ;
     skos:definition "A chart (coordinate patch) on a manifold: it names the region it covers through math:chartDomain, the math:CoordinateMap taking that region to coordinates through math:coordinateMap, and the target coordinate space (ℝⁿ or ℂⁿ) through math:targetCoordinateSpace. A chart missing its domain, coordinate map, or target space is ill-formed (math:UnderspecifiedChart). Its coordinate map is a homeomorphism onto its image, and the target space's dimension must match the manifold's (math:DimensionMismatch)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -5788,6 +5800,8 @@ math:Chart
 math:Atlas
     a logic:Class ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Use an atlas to say that a family of charts covers a manifold and that its overlaps are related by transition maps. A single chart that covers the whole manifold is still an atlas of one chart."@x-gmeow-english ;
+    skos:example "An atlas of the circle with two charts, each a stereographic projection from a different pole, covers the circle and carries one transition map on the overlap."@x-gmeow-english ;
     rdfs:label "Atlas"@x-gmeow-english ;
     skos:definition "An atlas of a manifold: a covering family of charts (math:hasChart) whose domains cover the manifold, together with the transition maps φᵢ∘φⱼ⁻¹ on chart overlaps (math:transitionMap, reusing the landed math:functionComposition to express the composite). The transition maps' regularity (continuous, smooth, holomorphic) is what fixes the manifold's structure kind — the real mathematical content of an atlas, not just a bag of charts."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -5796,6 +5810,8 @@ math:CoordinateMap
     a logic:Class ;
     rdfs:subClassOf math:Function ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "A coordinate map is a homeomorphism onto an open set, so a map that is not injective on its chart is not a coordinate map."@x-gmeow-english ;
+    skos:example "exf:xmap a math:CoordinateMap ; math:domain exf:chart1 ."@x-gmeow-english ;
     rdfs:label "Coordinate Map"@x-gmeow-english ;
     skos:definition "A coordinate map of a chart: a homeomorphism from the chart's domain onto an open subset of the target coordinate space, assigning coordinates to points. A subclass of math:Function, so it declares its math:domain (the chart region) and math:codomain (the coordinate space). Transition maps between charts are compositions of coordinate maps and their inverses."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -6038,6 +6054,8 @@ math:signatureNegative
 math:Compactification
     a logic:Class ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Record the unbounded space, the bounded space and the dense embedding. The added points are the boundary at infinity and are not part of the original space."@x-gmeow-english ;
+    skos:example "The one-point compactification of the real line adds a single point and gives a circle."@x-gmeow-english ;
     rdfs:label "Compactification"@x-gmeow-english ;
     skos:definition "A compactification: a structured record embedding an unbounded space in a bounded (compact) one as a dense subset, so the points the original space runs off toward are adjoined as a boundary at infinity. It names FOUR roles — the original unbounded space through math:originalSpace, the embedding/map through math:compactifyingMap, the resulting bounded space through math:compactifiedSpace, and the boundary added at infinity through math:boundaryAtInfinity. It is NOT any one construction — not the one-point (Alexandroff) versus Stone–Čech distinction per se — but the general structured record every such construction instantiates; a compactification missing any of the four roles is ill-formed (math:UnderspecifiedCompactification)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
@@ -6061,6 +6079,8 @@ math:ConformalCompactification
 math:BoundaryAtInfinity
     a logic:Class ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Use it when the ideal points added by a compactification are themselves being described. The points are not members of the original space; they only record what the space approaches."@x-gmeow-english ;
+    skos:example "The conformal boundary of Minkowski space, adjoined by a Penrose compactification, is a boundary at infinity."@x-gmeow-english ;
     rdfs:label "Boundary at Infinity"@x-gmeow-english ;
     skos:definition "The boundary a compactification adjoins at infinity: the ideal points — the conformal boundary — the original unbounded space approaches but never reaches, made a first-class object rather than an informal edge. Named by a math:Compactification through math:boundaryAtInfinity. For a math:ConformalCompactification it is where the math:conformalFactor vanishes; for the radial half-line r ∈ [0, ∞) it is the single ideal point r = +∞."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
@@ -6624,6 +6644,8 @@ math:AsymmetricGramMatrix
     a logic:Class ;
     rdfs:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "A Gram matrix is symmetric by construction, so a missing or unequal transpose entry means the matrix is malformed rather than merely unusual. Fix the entry rather than reclassifying the matrix."@x-gmeow-english ;
+    skos:example "A Gram matrix holding the entry 2 at row 1, column 2 but nothing at row 2, column 1 raises this failure."@x-gmeow-english ;
     rdfs:label "Asymmetric Gram Matrix"@x-gmeow-english ;
     skos:definition "The failure raised when a math:GramMatrix carries a math:MatrixEntry with no transpose entry of equal value — an entry at (row, column) whose (column, row) mate is absent or carries a different math:entryValue. A Gram matrix is the matrix of a symmetric form and must be symmetric; a non-symmetric one is ill-formed."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -6839,6 +6861,8 @@ math:ResidualInterpretationClaim
 math:CenteringPolicy
     a logic:Class ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Name the policy on the analysis itself: centering changes the matrix being decomposed, so the same data can give different components under the two policies."@x-gmeow-english ;
+    skos:example "A principal component analysis with math:meanCentered subtracts the column means before decomposing the covariance; with math:uncentered it decomposes the second-moment matrix."@x-gmeow-english ;
     rdfs:label "Centering Policy"@x-gmeow-english ;
     skos:definition "The centering policy of a math:PCAAnalysis: whether the input is mean-centered before decomposition — one of math:meanCentered or math:uncentered. A value vocabulary (individuals, never subclasses); a PCA names exactly one through math:centeringPolicy, because the covariance a PCA decomposes depends on it."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -7097,6 +7121,8 @@ math:Filtration
     a logic:Class ;
     rdfs:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "It is a monotone family indexed by a threshold, so a smaller threshold's structure sits inside a larger one's. Persistent homology reads it."@x-gmeow-english ;
+    skos:example "The Vietoris–Rips complexes of a point cloud at increasing radii form a filtration."@x-gmeow-english ;
     rdfs:label "Filtration"@x-gmeow-english ;
     skos:definition "A filtration (Kε): a monotone family of substructures of an ambient object indexed by a real-valued threshold ε, such that a smaller threshold's structure is contained in a larger one's — for thresholds ε₁ ≤ ε₂ the stage at ε₁ satisfies Kε₁ math:subsetOf Kε₂ (the containment is the EXISTING transitive math:subsetOf, not a new order relation). A subclass of math:MathematicalObject. It names the object it filters through math:filtrationAmbient, the index quantity kind through math:filtrationIndexKind (the dimension the threshold ε ranges over — a distance/scale/density), and its stages through math:hasFiltrationStage, each a math:FiltrationStage pairing a threshold with the substructure present at it. The nesting law that ε₁ ≤ ε₂ entails containment is authored as the first-order logic:Formula math:filtrationMonotonicityLaw; the SHACL gate enforces only the structural presence of stages (a filtration naming no stage, or a stage missing its threshold or structure, is ill-formed, math:UnderspecifiedFiltration). The persistence of a feature across a filtration is a math:PersistenceLifetime."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
@@ -7124,6 +7150,7 @@ math:CredenceDerivationKind
     a logic:Class ;
     rdfs:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "It names the evidence kind, not the confidence value, so two credences with the same value can carry different derivation kinds."@x-gmeow-english ;
     rdfs:label "Credence Derivation Kind"@x-gmeow-english ;
     skos:definition "The kind of evidence a credence on a latent-meaning claim is derived from — the axis that names WHICH signal produced a logic:confidence. A value vocabulary (individuals, never subclasses): its two members are math:similarityDerivedCredence (credence from embedding-space similarity/nearest-neighbour search, the status-quo signal) and math:persistenceDerivedCredence (credence from the topological persistence of the feature the latent direction realizes, warranted by math:bottleneckStabilityTheorem). A math:StabilityCalibrationRecord names exactly one through math:credenceDerivationKind, so which evidence a confidence rests on is queryable rather than implicit. Minting the axis with BOTH siblings — rather than a lone persistence individual — keeps the two credence sources one system, not two parallel ones."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -7395,6 +7422,8 @@ math:ActivationFunction
     a logic:Class ;
     rdfs:subClassOf math:Function ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Use it for a nonlinearity that a math:NeuralLayer applies in its computation graph. A math:LinearMap is a math:Function but never an activation function, because it lacks the nonlinearity."@x-gmeow-english ;
+    skos:example "The ReLU function applied to a vector is an activation function, while the matrix product that the same layer computes is not."@x-gmeow-english ;
     rdfs:label "Activation Function"@x-gmeow-english ;
     skos:definition "A nonlinear activation applied elementwise in a math:NeuralLayer — ReLU, GELU, softmax, and the like. A subclass of math:Function; the nonlinearity that makes a stack of linear maps expressive. Applied as an operator inside the tensor computation graph's expression nodes."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -7403,6 +7432,8 @@ math:AttentionOperation
     a logic:Class ;
     rdfs:subClassOf math:Operation ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Use it to describe the attention operator itself as mathematics, independent of any network that applies it. It is not a trained layer and holds no weights."@x-gmeow-english ;
+    skos:example "Scaled dot-product attention softmax(QKᵀ/√d)V over query, key and value tensors is an attention operation."@x-gmeow-english ;
     rdfs:label "Attention Operation"@x-gmeow-english ;
     skos:definition "The attention operation as a mathematical operator: a bilinear form over query, key, and value tensors producing a context-weighted combination (softmax(QKᵀ/√d)V). A subclass of math:Operation, so it is applied inside a math:ApplicationExpression with indexed math:ArgumentSlot operands (the Q/K/V positions) exactly like any other operator — no parallel machinery. The core operator of transformer architectures."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -8570,6 +8601,8 @@ math:FormalVerificationResult
     rdfs:subClassOf math:MathematicalObject ;
     logic:disjointWith gmeow:Observation ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "It is the result object of a proof assistant checking a proof. It is not an observation; ground it with one that names it."@x-gmeow-english ;
+    skos:example "The accepted verdict of a proof checker on a proof of the commutativity of addition is a formal verification result."@x-gmeow-english ;
     rdfs:label "Formal Verification Result"@x-gmeow-english ;
     skos:definition "A formal verification result: the structured RESULT OBJECT of checking a math:Proof — the QED verdict a proof assistant returns. A subclass of math:MathematicalObject, NOT a gmeow:Observation: it is the result object of the process / result / claim separation, and the held verdict is a separate gmeow:Observation naming the checker as gmeow:vantage, the result through gmeow:observationResult, and the run through gmeow:wasGeneratedBy. None is typed as another; a result object roled as the claim is ill-formed (math:ResultRoleConflation), and a result not grounded by such an observation is ill-formed (math:UngroundedVerificationResult)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
@@ -8770,6 +8803,8 @@ math:Corollary
     a logic:Class ;
     rdfs:subClassOf math:MathematicalStatement ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "It is a projection of a statement with the corollary role, usually one that follows from a nearby theorem. It does not hold truth itself."@x-gmeow-english ;
+    skos:example "A statement that every group of prime order is cyclic, following from Lagrange's theorem, is held as a corollary."@x-gmeow-english ;
     rdfs:label "Corollary"@x-gmeow-english ;
     skos:definition "A convenience PROJECTION of a math:MathematicalStatement carrying math:statementRole math:roleCorollary — a flat type for consumers that want one, never the canonical bearer of truth. The canonical carrier is the role scoped by math:roleInTheory; the flat type is generated from the role."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -8778,6 +8813,8 @@ math:Conjecture
     a logic:Class ;
     rdfs:subClassOf math:MathematicalStatement ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "It is a projection of a statement with the conjecture role and carries no truth of its own. When the statement is proved, its role changes and this projection no longer applies."@x-gmeow-english ;
+    skos:example "Goldbach's statement that every even number above two is a sum of two primes is held as a conjecture."@x-gmeow-english ;
     rdfs:label "Conjecture"@x-gmeow-english ;
     skos:definition "A convenience PROJECTION of a math:MathematicalStatement carrying math:statementRole math:roleConjecture — a candidate held under active test, not yet proved or refuted, never the canonical bearer of truth. The canonical carrier is the role scoped by math:roleInTheory. A math:Conjecture is the STATEMENT-layer object; it links through math:conjectureUnderTest to the logic:Conjecture (the runtime-testable candidate) that formalizes it for KB testing, and a refutation is carried structurally by a math:hasCounterexample witness corresponding to the logic:ContradictionWitness the refutation exposes."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -8786,6 +8823,8 @@ math:DefinitionStatement
     a logic:Class ;
     rdfs:subClassOf math:MathematicalStatement ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "It is a projection with the definition role and holds true by stipulation within its theory. It is not tested by proof."@x-gmeow-english ;
+    skos:example "The statement that a group is a set with an associative operation, an identity and inverses is a definition statement."@x-gmeow-english ;
     rdfs:label "Definition Statement"@x-gmeow-english ;
     skos:definition "A convenience PROJECTION of a math:MathematicalStatement carrying math:statementRole math:roleDefinition — a statement introducing a term or notion, true by stipulation within its theory, never the canonical bearer of truth. The canonical carrier is the role scoped by math:roleInTheory. Named math:DefinitionStatement (not math:Definition) so it never collides with the object-layer notion of a definition."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -8796,6 +8835,8 @@ math:Counterexample
     a logic:Class ;
     rdfs:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Attach it to the statement it refutes through the dedicated property. It is an object, not an argument, so give the witness instance and not just a claim."@x-gmeow-english ;
+    skos:example "The number 4 is a counterexample to the statement that every even number is prime."@x-gmeow-english ;
     rdfs:label "Counterexample"@x-gmeow-english ;
     skos:definition "A first-class mathematical object that refutes a math:MathematicalStatement — a witness instance falsifying a conjectured universal, attached through math:hasCounterexample. A subclass of math:MathematicalObject, so a refuted conjecture carries its refutation STRUCTURALLY rather than merely flipping a status flag. The same witness node is what the logic: refutation exposes as a logic:ContradictionWitness (the two-projection witness): math: names the mathematical counterexample object, logic: owns the runtime contradiction it constitutes."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -9697,6 +9738,8 @@ math:midpointRel
 math:affineCombinationRel
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Betweenness is strict: the relation fails when z equals x or when z equals y, and it does not depend on the order of x and y."@x-gmeow-english ;
+    skos:example "affineCombinationRel(1/2, 0, 1) holds, while affineCombinationRel(0, 0, 1) fails because the point z coincides with x."@x-gmeow-english ;
     rdfs:label "affineCombination(z, x, y) ⟺ z lies strictly between x and y on the line"@x-gmeow-english ;
     skos:definition "The betweenness relation the non-affinity law quantifies over: affineCombination(z, x, y) holds exactly when z is a proper affine combination of x and y — a point strictly between them on the real line. A ternary HiLog relation individual (an uninterpreted geometric relation, never an invented arithmetic function) so the non-affinity law can witness a graph point over an interior point of a chord inside a logic:Formula atom."@x-gmeow-english .
 
@@ -9729,6 +9772,8 @@ math:boundOnIntervalRel
 math:absBoundRel
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Use it only as the consequent atom of the boundedness law, with the value first and the bound second. It is never asserted as a triple about data, and the comparison is non-strict."@x-gmeow-english ;
+    skos:example "absBoundRel(−0.3, 0.5) holds because |−0.3| = 0.3 ≤ 0.5; absBoundRel(0.5, 0.5) holds at equality; absBoundRel(−0.7, 0.5) fails."@x-gmeow-english ;
     rdfs:label "absBound(v, ε) ⟺ |v| ≤ ε"@x-gmeow-english ;
     skos:definition "The absolute-bound relation the boundedness law states as its consequent: absBound(v, ε) holds exactly when the magnitude of v does not exceed ε, i.e. |v| ≤ ε. A binary HiLog relation individual so the boundedness law can conclude that a bounded function's value at any interior point is within ε inside a logic:Formula atom; no first-class asserted property is minted, because the absolute-value comparison is a derived construction, not authored data."@x-gmeow-english .
 
@@ -10082,6 +10127,8 @@ math:smoothnessBoundary
 math:CellComplex
     a logic:Class ; logic:subClassOf math:TopologicalSpace ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Use it when cells of several dimensions must be attached together. A simplicial complex is a special case with simplicial cells, but a cell complex allows other shapes."@x-gmeow-english ;
+    skos:example "A square with its four edges and four vertices is a cell complex with one 2-cell."@x-gmeow-english ;
     rdfs:label "Cell Complex"@x-gmeow-english ;
     skos:definition "A topological space assembled from cells by attaching each cell boundary to lower-dimensional cells. It is not merely a partition or mesh: cell dimensions and attaching maps are constitutive."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -10096,6 +10143,8 @@ math:SimplicialComplex
 math:ChainComplex
     a logic:Class ; logic:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Its maps lower degree and square to zero; a sequence whose maps raise degree is a cochain complex instead."@x-gmeow-english ;
+    skos:example "The simplicial chain complex of a filled triangle has its three vertices in degree 0, its three edges in degree 1 and its face in degree 2."@x-gmeow-english ;
     rdfs:label "Chain Complex"@x-gmeow-english ;
     rdfs:seeAlso math:boundarySquareZeroLaw ;
     math:definingLaw math:boundarySquareZeroLaw ;
@@ -10132,6 +10181,8 @@ math:CoboundaryOperator
 math:Cell
     a logic:Class ; logic:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Name its codimension-1 faces through math:incidentTo; a face two dimensions lower is reached through an intermediate face, not named directly."@x-gmeow-english ;
+    skos:example "An edge of a square is a 1-cell with two vertex faces, and the square's interior is a 2-cell whose faces are its four edges."@x-gmeow-english ;
     rdfs:label "Cell"@x-gmeow-english ;
     skos:definition "One graded cell of a math:CellComplex: an n-dimensional building block — a 0-cell vertex, a 1-cell edge, a 2-cell face, and so on — whose grade n is fixed by math:cellDimension and whose codimension-1 faces are named through math:incidentTo. A subclass of math:MathematicalObject that carries its own grade and, optionally, its math:orientation. It is NOT the whole math:CellComplex it belongs to, NOT a math:SheafStalk sitting over a cell, and NOT a math:BettiNumber counting cells of a grade — it is a single graded cell, and a cell whose dimension is left implicit is ill-formed (math:IncompleteCell)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -10147,6 +10198,8 @@ math:CellIncidence
 math:CellOrientation
     a logic:Class ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Orientation is chosen per cell, and reversing it negates the sign of every incidence that involves that cell."@x-gmeow-english ;
+    skos:example "A triangle abc marked math:positivelyOriented takes the vertex order a, b, c, so its boundary is bc − ac + ab; marking it math:negativelyOriented negates every term."@x-gmeow-english ;
     rdfs:label "Cell Orientation"@x-gmeow-english ;
     skos:definition "The orientation a math:Cell carries: the chosen sign of an ordering of the cell — one of math:positivelyOriented or math:negativelyOriented. An OPEN vocabulary of math:NamedIndividuals (never an OWL oneOf enumeration), exactly like math:MonotonicityKind, so a new orientation convention joins by minting an individual. A cell names its orientation through math:orientation. It is NOT the incidence sign ±1 (that is math:incidenceSign on a math:CellIncidence) and NOT a numeric coordinate — it is the qualitative choice of the cell's own orientation."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
@@ -10228,6 +10281,8 @@ math:orientation
 math:Chain
     a logic:Class ; logic:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "A chain lives in one degree of one chain complex. It is a formal combination, so its coefficients are signed integers or ring elements, not geometric sets."@x-gmeow-english ;
+    skos:example "On a triangle abc, the 1-chain ab + bc is a chain of degree 1."@x-gmeow-english ;
     rdfs:label "Chain"@x-gmeow-english ;
     skos:definition "An n-chain of a math:ChainComplex: a graded formal signed combination of same-dimension math:Cells — the element the boundary operator ∂ acts on. A subclass of math:MathematicalObject that names the math:ChainComplex it lives in through math:chainOf. It is NOT a single math:Cell (a chain is a signed combination of cells of one grade), NOT the whole math:ChainComplex it belongs to, and NOT a math:CellIncidence coefficient — it is a graded element of the chain group. A chain naming no complex is ungrounded (math:UngroundedChain)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -10242,6 +10297,8 @@ math:Cochain
 math:CochainComplex
     a logic:Class ; logic:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "It is the dual of a chain complex and its coboundary also squares to zero. Cohomology is computed from it."@x-gmeow-english ;
+    skos:example "The cochain complex of a graph has vertex functions in degree 0 and edge functions in degree 1."@x-gmeow-english ;
     rdfs:label "Cochain Complex"@x-gmeow-english ;
     skos:definition "A cochain complex: the dual graded sequence of modules connected by coboundary maps δ whose consecutive composite δ∘δ is zero — the degree-raising dual of a math:ChainComplex. A subclass of math:MathematicalObject naming its coboundary operator through math:cochainCoboundary. It is NOT the math:ChainComplex it is dual to (the arrows raise degree rather than lower it), and it is not a graded collection alone: the square-zero coboundary law is constitutive, authored as the first-order math:coboundarySquareZeroLaw. A cochain complex naming no coboundary operator is ill-formed (math:IncompleteCochainComplex)."@x-gmeow-english ;
     math:definingLaw math:coboundarySquareZeroLaw ;
@@ -10251,6 +10308,8 @@ math:CochainComplex
 math:Cycle
     a logic:Class ; logic:subClassOf math:Chain ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Name the complex through math:cycleOf: a cycle naming no complex is ungrounded and is flagged math:UngroundedCycle."@x-gmeow-english ;
+    skos:example "exf:z a math:Cycle ; math:cycleOf exf:cc ."@x-gmeow-english ;
     rdfs:label "Cycle"@x-gmeow-english ;
     skos:definition "An n-cycle: a math:Chain in the kernel of the boundary operator (∂z = 0) — a chain with empty boundary. A subclass of math:Chain naming the math:ChainComplex it cycles in through math:cycleOf. The cycles of a grade form the cycle group Z = ker ∂, whose quotient by the boundary group B = im ∂ is the math:HomologyGroup (H = Z/B). It is NOT an arbitrary math:Chain (a cycle is closed, ∂z = 0) and NOT a math:Boundary (a boundary is a cycle, but not every cycle bounds — that gap IS homology). A cycle naming no complex is ungrounded (math:UngroundedCycle)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -10265,6 +10324,8 @@ math:Cocycle
 math:Boundary
     a logic:Class ; logic:subClassOf math:Chain ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "A boundary is always a boundary of some higher chain in the same complex. Every boundary is a cycle, but a cycle need not be a boundary; the difference is what homology measures."@x-gmeow-english ;
+    skos:example "In a triangulated disc, the sum of the three oriented edges of a triangle is the boundary of that triangle's 2-chain."@x-gmeow-english ;
     rdfs:label "Boundary"@x-gmeow-english ;
     skos:definition "An n-boundary: a math:Chain in the image of the boundary operator (b = ∂c for some (n+1)-chain c) — a chain that bounds. A subclass of math:Chain naming the math:ChainComplex it bounds in through math:boundaryOf. Because ∂∘∂ = 0, every boundary is a math:Cycle; the boundaries of a grade form the boundary group B = im ∂, quotiented out of the cycle group to form the math:HomologyGroup (H = Z/B). It is NOT a topological boundary (closure minus interior) and NOT a math:CellIncidence sign — it is a homological boundary chain."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -10347,6 +10408,8 @@ math:recoversHomology
 math:ConstantSheaf
     a logic:Class ; logic:subClassOf math:CellularSheaf ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "All stalks are one field and every restriction map is the identity. Its cohomology recovers the ordinary cohomology of the complex."@x-gmeow-english ;
+    skos:example "The constant sheaf of the reals on a graph assigns the reals to each vertex and edge with identity maps."@x-gmeow-english ;
     rdfs:label "Constant Sheaf"@x-gmeow-english ;
     skos:definition "The constant cellular sheaf on a math:CellComplex: the math:CellularSheaf whose stalks are all one fixed field and whose restriction maps are all the identity. A subclass of math:CellularSheaf; at each degree k its sheaf cohomology H^k(X;F) naturally corresponds — dimension-for-dimension over a field, via the universal coefficient theorem, at that SAME degree k — to the ordinary degree-k cellular homology of the base complex (math:constantSheafRecoversHomologyLaw, math:recoversHomology), the specialisation that shows the sheaf-Laplacian machinery generalises plain homology rather than replacing it; this is a same-degree (co)homology correspondence, NOT a claim that sheaf COHOMOLOGY and chain HOMOLOGY are the identical construction, and NOT the first-cohomology H¹ math:GluingObstruction reading. It is NOT an arbitrary math:CellularSheaf (identity restriction maps and a single constant stalk field are constitutive)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -10651,6 +10714,8 @@ math:VietorisRipsComplex
 math:CechComplex
     a logic:Class ; logic:subClassOf math:SimplicialComplex ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Use it when simplices must be certified by a common intersection, for example to apply the nerve theorem to convex sets; use a Vietoris–Rips complex when only pairwise distances are available."@x-gmeow-english ;
+    skos:example "Three equal-radius discs that pairwise overlap but share no common point form three edges and no triangle in the Čech complex."@x-gmeow-english ;
     rdfs:label "Čech Complex"@x-gmeow-english ;
     skos:definition "The nerve simplicial complex of a family of equal-radius balls, with a simplex for each subfamily having nonempty total intersection. It is not a Vietoris–Rips complex: a common intersection, not merely pairwise proximity, licenses a simplex."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -10658,6 +10723,8 @@ math:CechComplex
 math:AlphaComplex
     a logic:Class ; logic:subClassOf math:SimplicialComplex ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "The scale is part of its identity, so complexes at different scales are distinct objects; the family indexed by increasing scale is a filtration."@x-gmeow-english ;
+    skos:example "At one scale, three points whose restricted balls pairwise overlap but share no common point give three edges of the alpha complex and no triangle."@x-gmeow-english ;
     rdfs:label "Alpha Complex"@x-gmeow-english ;
     skos:definition "A scale-indexed subcomplex of a Delaunay complex that captures the homotopy type of the union of restricted balls. It is not the full Delaunay complex or an arbitrary proximity complex."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -10693,6 +10760,8 @@ math:PersistenceLandscape
 math:BettiSummary
     a logic:Class ; logic:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Use it when several degrees are reported together for one declared object. Reporting a single degree on its own is a Betti number, not a summary."@x-gmeow-english ;
+    skos:example "The summary of a torus lists the Betti numbers 1, 2 and 1 for degrees 0, 1 and 2."@x-gmeow-english ;
     rdfs:label "Betti Summary"@x-gmeow-english ;
     skos:definition "A degree-indexed collection of Betti numbers for a declared complex, space, filtration stage, or persistence result. It is not one unscoped Betti number."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -10700,6 +10769,8 @@ math:BettiSummary
 math:BettiNumber
     a logic:Class ; logic:subClassOf math:NaturalNumber ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Always scope a Betti number by degree and by the space or complex it counts. A bare number with no declared degree is not a Betti number in this vocabulary."@x-gmeow-english ;
+    skos:example "For a torus, the Betti number in degree 1 is 2 and in degree 2 is 1."@x-gmeow-english ;
     rdfs:label "Betti Number"@x-gmeow-english ;
     skos:definition "The rank of a homology group in a specified degree, counting independent topological features of that degree. It is not a simplex count or an Euler characteristic."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -10742,6 +10813,8 @@ math:MetricSpace
 math:Cover
     a logic:Class ; logic:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "The covering property is a claim about the union of the elements, and the family alone does not establish it."@x-gmeow-english ;
+    skos:example "exf:cov a math:Cover ; math:hasCoverElement exf:u1 ."@x-gmeow-english ;
     rdfs:label "Cover"@x-gmeow-english ;
     skos:definition "A cover of a space: a finite family of overlapping sets (its math:CoverElement members, named through math:hasCoverElement) whose union contains the covered space. In a Mapper construction the cover is taken of the filter function's codomain, and the overlaps between adjacent cover elements are what create the edges of the output nerve. The cover is declared and finitely enumerated, never an implicit resolution parameter; a Mapper construction missing it is ill-formed (math:IncompleteMapperConstruction)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -10756,6 +10829,8 @@ math:CoverElement
 math:ClusteringRule
     a logic:Class ; logic:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "The rule must be deterministic, so the same inverse image always splits into the same clusters. State its parameters, such as a distance threshold, alongside it."@x-gmeow-english ;
+    skos:example "Single-linkage clustering with distance threshold 0.5 is a clustering rule."@x-gmeow-english ;
     rdfs:label "Clustering Rule"@x-gmeow-english ;
     skos:definition "The declared, deterministic rule applied to the inverse image of each cover element to partition it into clusters — for example single-linkage clustering at a fixed distance threshold (math:clusteringThreshold). A subclass of math:MathematicalObject naming the rule as a first-class object so a Mapper's node set is reproducible, never the output of an unspecified clustering step. A Mapper construction whose clustering rule is omitted or left to convention is ill-formed (math:IncompleteMapperConstruction)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -10823,6 +10898,8 @@ math:HamiltonianSystem
 math:CellularSheaf
     a logic:Class ; logic:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Use it when stalks vary from cell to cell. When every stalk is the same field and every restriction map is the identity, use the constant sheaf instead."@x-gmeow-english ;
+    skos:example "A cellular sheaf on a graph assigns a vector space to each vertex and edge and a linear map from each vertex space to each incident edge space."@x-gmeow-english ;
     rdfs:label "Cellular Sheaf"@x-gmeow-english ;
     skos:definition "A sheaf on a cell complex assigning a stalk to each cell and a compatible restriction map to each face relation. Unlike a constant sheaf, its stalks and restriction maps may differ from cell to cell, and it is not merely the underlying cell complex, which carries no stalk data."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -10928,6 +11005,8 @@ math:ZigzagDiagram
 math:ArrowDirection
     a logic:Class ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Select one member to say which way a structure map of a zigzag diagram points. The vocabulary is open, so a project may add a direction, but a standard zigzag diagram uses only forward and backward."@x-gmeow-english ;
+    skos:example "A zigzag arrow whose math:arrowDirection is math:backwardArrow points from the later stage to the earlier one."@x-gmeow-english ;
     rdfs:label "Arrow Direction"@x-gmeow-english ;
     skos:definition "The direction a math:ZigzagDiagram structure map points: one of math:forwardArrow or math:backwardArrow. An OPEN vocabulary of math:NamedIndividuals (never an OWL oneOf enumeration), exactly like math:CellOrientation, so a new orientation convention joins by minting an individual. A math:zigzagArrow names its direction through math:arrowDirection. It is the qualitative forward/backward sense of a single arrow, NOT the ±1 math:incidenceSign of a boundary and NOT a numeric coordinate; the presence of at least one math:backwardArrow is what keeps a zigzag from collapsing to a forward-only filtration (math:DegenerateZigzagDiagram)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
@@ -10972,6 +11051,8 @@ math:HodgeLaplacian
 math:CombinatorialLaplacian
     a logic:Class ; logic:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "It is built from the complex's own boundary operators and so needs no metric. State the degree; each degree has its own operator."@x-gmeow-english ;
+    skos:example "For a graph, the degree-0 combinatorial Laplacian is the graph Laplacian, with degrees on the diagonal and minus one for each adjacent pair."@x-gmeow-english ;
     rdfs:label "Combinatorial Laplacian"@x-gmeow-english ;
     skos:definition "The degree-k combinatorial (graph/cell) Laplacian of a math:CellComplex, built entirely from the complex's own signed boundary operators: L_k = ∂_{k+1}∘∂_{k+1}* + ∂_k*∘∂_k, the sum of an UP term (the degree-(k+1) boundary math:upperBoundaryOperator ∂_{k+1} composed with its own adjoint) and a DOWN term (the adjoint of the degree-k boundary math:lowerBoundaryOperator ∂_k composed with itself), both assembled from the reified ±1 math:CellIncidence coefficients (math:incidenceSign) of the named math:combinatorialLaplacianComplex at math:laplacianDegree k. Its kernel — the harmonic k-cochains annihilated by both terms — has dimension the k-th math:BettiNumber of the complex (the discrete Hodge theorem). Identity criteria: two combinatorial Laplacians coincide exactly when their complex, degree, and both named boundary operators coincide. It is NOT the general math:HodgeLaplacian — the manifold/continuum operator formed from a differential-form Hodge star and exterior derivative over a smooth or Riemannian structure, of which this class is the finite-dimensional, purely combinatorial specialisation over a bare cell complex, assuming no metric or smooth structure beyond the signed incidence data — and it is NOT the math:SheafLaplacian, which generalises this exact construction to a math:CellularSheaf's NON-CONSTANT stalks and math:SheafRestrictionMaps rather than the plain, unweighted boundary operators of an unadorned complex (this class is the math:SheafLaplacian's specialisation to the math:ConstantSheaf case, the companion of math:constantSheafRecoversHomologyLaw at the operator level rather than the cohomology level). A combinatorial Laplacian naming no complex, no degree, or missing either constitutive boundary operator is ill-formed (math:IncompleteCombinatorialLaplacian)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -10993,6 +11074,8 @@ math:HarmonicComponent
 math:ExactComponent
     a logic:Class ; logic:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "It is the part of a Hodge decomposition in the image of the boundary or coboundary operator and is orthogonal to the other two parts."@x-gmeow-english ;
+    skos:example "The gradient part of an edge flow on a graph is its exact component."@x-gmeow-english ;
     rdfs:label "Exact Component"@x-gmeow-english ;
     skos:definition "The component of a Hodge decomposition lying in the image of the applicable boundary or coboundary operator."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -11044,6 +11127,8 @@ math:Holonomy
 math:FlatConnection
     a logic:Class ; logic:subClassOf math:Connection ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Flat means closed: the transport cochain is a cocycle. A connection that is not flat has curvature."@x-gmeow-english ;
+    skos:example "A connection with identity transport on every edge of a graph is flat."@x-gmeow-english ;
     rdfs:label "Flat Connection"@x-gmeow-english ;
     rdfs:seeAlso math:Cocycle ;
     skos:definition "A connection whose transport cochain is CLOSED — flat ⇔ closed. A subclass of math:Connection carrying the EL-safe, CHECKABLE link that its math:transportCochain is a math:Cocycle (the min-1 qualified + allValuesFrom restriction onto math:Cocycle): flatness is the vanishing of holonomy around every loop, which for the discrete reading is exactly the closedness (δ-kernel, a math:Cocycle from the chain-complex surface) of the associated transport cochain. This is a checkable frame link, NOT a claim of the full curvature calculus — the path-ordered curvature integral F = dA + A∧A over all loops stays the honest higher-order boundary math:holonomyCurvatureBoundary carried on math:Connection. It is NOT an arbitrary math:Connection (a flat connection's transport cochain is closed) and NOT a math:Cocycle itself (it is the connection whose transport cochain IS one)."@x-gmeow-english ;
@@ -11197,6 +11282,8 @@ math:InformationMeasure
 math:Entropy
     a logic:Class ; logic:subClassOf math:InformationMeasure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "State the logarithm base, since the units depend on it. It uses one distribution; cross entropy and divergence use two."@x-gmeow-english ;
+    skos:example "A fair coin has entropy of one bit."@x-gmeow-english ;
     rdfs:label "Information Entropy"@x-gmeow-english ;
     skos:definition "An information measure of uncertainty in a declared probability distribution, with the logarithm base and units forming part of its frame. Unlike math:CrossEntropy or math:KullbackLeiblerDivergence, it scores a single distribution against itself, not one distribution against a separate reference distribution."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -11218,6 +11305,8 @@ math:KullbackLeiblerDivergence
 math:CrossEntropy
     a logic:Class ; logic:subClassOf math:InformationMeasure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "It scores a model distribution against a separate data distribution and is not symmetric. It differs from entropy, which uses one distribution only."@x-gmeow-english ;
+    skos:example "The cross entropy of a model q against data p is the expected value of minus log q under p."@x-gmeow-english ;
     rdfs:label "Cross Entropy"@x-gmeow-english ;
     skos:definition "The expected negative log likelihood assigned by one declared distribution to outcomes drawn from another. Unlike math:Entropy, it scores a model distribution against a separate data distribution and is therefore never below that data distribution's own entropy; unlike math:KullbackLeiblerDivergence, it keeps that irreducible entropy term rather than subtracting it out."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -11425,6 +11514,8 @@ math:BasisBlade
 math:CliffordAnticommutationWitness
     a logic:Class ; logic:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "It is a calculated record for one pair of generators. It proves anticommutation for that pair only and not for a whole algebra."@x-gmeow-english ;
+    skos:example "For generators e1 and e2 the witness records that e1 e2 equals minus e2 e1."@x-gmeow-english ;
     rdfs:label "Clifford Anticommutation Witness"@x-gmeow-english ;
     skos:definition "A calculated record that names two distinct Clifford generators and verifies that reversing their geometric-product order negates the result."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -11539,12 +11630,14 @@ math:DirectSumDecomposition
     a logic:Class ; logic:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Direct-Sum Decomposition"@x-gmeow-english ;
-    skos:definition "A decomposition of one mathematical object into explicitly named summands with zero pairwise intersection and a jointly exhaustive span in the declared category. Unlike a mere set partition, its summands are subobjects whose internal sum reconstructs the whole, not disjoint blocks of elements."@x-gmeow-english ;
+    skos:definition "A decomposition of one mathematical object into explicitly named summands, each meeting the sum of the others only in zero, and a jointly exhaustive span in the declared category. Unlike a mere set partition, its summands are subobjects whose internal sum reconstructs the whole, not disjoint blocks of elements."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:CliffordModuleDecomposition
     a logic:Class ; logic:subClassOf math:DirectSumDecomposition ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "The summands are a copy of the base algebra and the base algebra multiplied by the new generator. It describes one extension; it is not a general module decomposition."@x-gmeow-english ;
+    skos:example "The algebra of signature (3, 0) splits as the base algebra of signature (2, 0) plus that algebra multiplied by e3."@x-gmeow-english ;
     rdfs:label "Clifford Module Decomposition"@x-gmeow-english ;
     skos:definition "The vector-space or module decomposition of an extended Clifford algebra into an embedded base-algebra summand and the new-generator multiple of that summand; it is not an algebra direct sum."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -11552,6 +11645,8 @@ math:CliffordModuleDecomposition
 math:CliffordExtension
     a logic:Class ; logic:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Use it to record how a base algebra embeds in one with a further generator. The signature of both algebras and the embedding convention must be given."@x-gmeow-english ;
+    skos:example "Extending the algebra of signature (2, 0) by one more generator that squares to +1 gives an algebra of signature (3, 0)."@x-gmeow-english ;
     rdfs:label "Clifford Extension"@x-gmeow-english ;
     skos:definition "A declared extension from a base Clifford algebra to one with an additional generator, recording both signatures and the embedding convention."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -12296,6 +12391,8 @@ math:UnbackedAnalyticProperty
 math:BrokenBoundarySquareZero
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "A violation means some pair of cells has an unmatched path, so the boundary of a boundary is not zero. The usual cause is a missing or wrongly signed incidence."@x-gmeow-english ;
+    skos:example "A simplicial complex whose edge ab is missing its incidence to vertex b leaves the triangle's boundary of boundary non-zero."@x-gmeow-english ;
     rdfs:label "Broken Boundary Square Zero"@x-gmeow-english ;
     skos:definition "The failure raised when the twice-applied boundary does not vanish (∂∘∂ ≠ 0): on a math:SimplicialComplex a codimension-2 composition path lacks its cancelling partner face (the broken diamond, math:BoundarySquareZeroConstraint), or on a general CW complex some codimension-2 pair's finite signed sum Σ_b [c:b]·[b:a] is non-zero (math:GeneralBoundarySquareZeroConstraint). Both reasoning-layer and general-layer enforcement raise this one failure; the sign COHERENCE it checks is distinct from the sign PRESENCE frame math:UnorientedIncidence."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -12310,6 +12407,8 @@ math:BrokenCoboundarySquareZero
 math:BrokenBoundaryCoboundaryAdjunction
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "A violation means the coboundary incidence is not the transpose of its boundary incidence; derive the coboundary signs by transposing rather than authoring them separately."@x-gmeow-english ;
+    skos:example "A boundary incidence with sign +1, paired by math:adjointIncidence with a coboundary incidence of sign −1, raises this failure."@x-gmeow-english ;
     rdfs:label "Broken Boundary Coboundary Adjunction"@x-gmeow-english ;
     skos:definition "The failure raised when the boundary/coboundary adjunction δ = ∂* is violated: a boundary math:CellIncidence and its transpose coboundary math:CellIncidence, linked by math:adjointIncidence, carry DISAGREEING ±1 signs, so the coboundary matrix is not the transpose of the boundary matrix. Enforced by math:BoundaryCoboundaryAdjunctionConstraint; the adjunction the math:HodgeLaplacian L = δδ* + δ*δ depends on."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -12398,6 +12497,8 @@ math:IncompleteMultiparameterFiltration
 math:CollapsedMultiparameterFiltration
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Raised when the stages of a nominally multiparameter filtration carry only one real threshold. Supply the multi-index for each stage or declare the filtration one-parameter."@x-gmeow-english ;
+    skos:example "A filtration stated as bifiltered whose stages each carry only a single scale threshold raises this failure."@x-gmeow-english ;
     rdfs:label "Collapsed Multiparameter Filtration"@x-gmeow-english ;
     skos:definition "The failure raised when a math:MultiparameterFiltration's stages carry ONLY a single real math:filtrationThreshold and NO math:multiIndex — a nominally multi-parameter filtration that has silently degraded to the one-parameter case, indexed by a single real line rather than a poset of dimension ≥ 2. A multiparameter filtration MUST index its stages by multi-index tuples; one whose every stage is a bare one-parameter threshold is not multiparameter at all. Enforced by the cross-node existence logic:Constraint math:CollapsedMultiparameterFiltrationConstraint (a multiparameter filtration must have at least one stage carrying a math:multiIndex), lowered to a SHACL sh:sparql constraint (shacl.SPARQLConstraintComponent). It is NOT math:IncompleteMultiparameterFiltration (that is the missing-poset/missing-stage frame) — here the stages are present but one-parametric."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -12405,6 +12506,8 @@ math:CollapsedMultiparameterFiltration
 math:DiagonalDegenerateFiltration
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Raised when one filtration index is a function of the other, so the two-index filtration is really one-parametric. Use a one-parameter filtration instead."@x-gmeow-english ;
+    skos:example "A bifiltration whose stage indices are always of the form (t, t) raises this failure."@x-gmeow-english ;
     rdfs:label "Diagonal Degenerate Filtration"@x-gmeow-english ;
     skos:definition "The failure raised when a math:MultiparameterFiltration's coordinates are FUNCTIONALLY DEPENDENT — one index a function of the other — so the 2-index is genuinely one-parametric despite wearing a 2-tuple: the literal diagonal (t, t) is the simplest case, but (t, 2t), (t, t+1), and any other coordinate pair that never varies independently are equally degenerate. A stage that reindexes a single parameter along such a curve buys none of the extra discrimination a real two-parameter poset gives; it is a one-parameter run in multiparameter clothing. TWO cross-node logic:Constraints jointly enforce this, each lowered to a SHACL sh:sparql constraint (shacl.SPARQLConstraintComponent): math:DiagonalDegenerateFiltrationConstraint catches the literal per-stage diagonal (two components of ONE stage's math:multiIndex at distinct indices sharing the same math:componentValue node, checkable from a single stage), and math:MultiparameterFunctionalDependenceConstraint catches the general case (whenever at least two stages exist, it requires a genuine coordinate-independence WITNESS — two stages whose multi-index VARIES at one position while holding the OTHER position fixed — proving both parameters are actually live; when no such witness exists among the declared stages, the filtration is flagged degenerate, since no functionally-dependent family can ever exhibit one coordinate varying alone). It is subtler than math:CollapsedMultiparameterFiltration: there a multi-index is absent, here it is present but degenerate."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -12426,6 +12529,8 @@ math:IncompletePersistenceMorphism
 math:DegenerateZigzagDiagram
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Raised when a zigzag diagram has no backward arrow and so reduces to ordinary forward persistence. Add a backward arrow or use a plain filtration."@x-gmeow-english ;
+    skos:example "A diagram whose three arrows all point forward raises this failure."@x-gmeow-english ;
     rdfs:label "Degenerate Zigzag Diagram"@x-gmeow-english ;
     skos:definition "The failure raised when a math:ZigzagDiagram declares NO math:backwardArrow — every math:zigzagArrow points forward, so the diagram has collapsed to ordinary forward-only single-parameter persistence and buys none of the additions-and-removals a zigzag exists to model. A zigzag is distinguished from a filtration exactly by admitting backward maps; one with none is a filtration wearing a zigzag label. Enforced by the cross-node existence logic:Constraint math:DegenerateZigzagDiagramConstraint (a zigzag diagram must have at least one arrow whose math:arrowDirection is math:backwardArrow), lowered to a SHACL sh:sparql constraint (shacl.SPARQLConstraintComponent)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -12470,6 +12575,8 @@ math:PersistentHomology logic:subClassOf
     [ a logic:Restriction ; logic:onProperty math:overFiltration ; logic:allValuesFrom math:Filtration ] ,
     [ a logic:Restriction ; logic:onProperty math:analysisOutput ; logic:minQualifiedCardinality 1 ; logic:onClass math:PersistenceDiagram ] ,
     [ a logic:Restriction ; logic:onProperty math:analysisOutput ; logic:allValuesFrom math:MathematicalObject ] ;
+    skos:scopeNote "The frame requires the analysis to name at least one input, exactly one filtration, and at least one persistence diagram as output. It states presence and cardinality only."@x-gmeow-english ;
+    skos:example "An analysis of a point cloud that names one filtration and one persistence diagram as its output satisfies the frame. An analysis naming no filtration isolates math:IncompletePersistentHomologyAnalysis."@x-gmeow-english ;
     gmeow:enforcesFailureClass math:IncompletePersistentHomologyAnalysis .
 
 math:DimensionalReduction logic:subClassOf
@@ -12479,6 +12586,8 @@ math:DimensionalReduction logic:subClassOf
     [ a logic:Restriction ; logic:onProperty math:targetDimension ; logic:maxQualifiedCardinality 1 ; logic:onDataRange xsd:nonNegativeInteger ] ,
     [ a logic:Restriction ; logic:onProperty math:analysisOutput ; logic:minQualifiedCardinality 1 ; logic:onClass math:Embedding ] ,
     [ a logic:Restriction ; logic:onProperty math:analysisOutput ; logic:allValuesFrom math:Embedding ] ;
+    skos:scopeNote "The frame requires at least one input, exactly one nonnegative integer target dimension, and at least one embedding as output. It checks presence and cardinality, not that the embedding preserves any property of its input."@x-gmeow-english ;
+    skos:example "A reduction of a data matrix that names the target dimension 2 and a two-dimensional embedding as output satisfies the frame. A reduction that omits the target dimension isolates math:IncompleteDimensionalityReductionAnalysis."@x-gmeow-english ;
     gmeow:enforcesFailureClass math:IncompleteDimensionalityReductionAnalysis .
 
 math:HamiltonianSystem logic:subClassOf
@@ -12494,6 +12603,8 @@ math:HamiltonianSystem logic:subClassOf
     [ a logic:Restriction ; logic:onProperty math:generatesFlow ; logic:minQualifiedCardinality 1 ; logic:onClass math:HamiltonianFlow ] ,
     [ a logic:Restriction ; logic:onProperty math:generatesFlow ; logic:maxQualifiedCardinality 1 ; logic:onClass math:HamiltonianFlow ] ,
     [ a logic:Restriction ; logic:onProperty math:generatesFlow ; logic:allValuesFrom math:HamiltonianFlow ] ;
+    skos:scopeNote "The frame requires exactly one state space, one symplectic form, one Hamiltonian function and one generated flow. It states presence and cardinality only."@x-gmeow-english ;
+    skos:example "A system with one phase space, one symplectic form, one energy function and one flow satisfies the frame. Naming a second phase space violates its single-valued restriction and isolates math:IncompleteHamiltonianSystem."@x-gmeow-english ;
     gmeow:enforcesFailureClass math:IncompleteHamiltonianSystem .
 
 # Graded-cell coverage: a math:Cell is well-formed only when its grade is
@@ -12517,6 +12628,7 @@ math:CellIncidence logic:subClassOf
     [ a logic:Restriction ; logic:onProperty math:incidenceCoface ; logic:minQualifiedCardinality 1 ; logic:onClass math:Cell ] ,
     [ a logic:Restriction ; logic:onProperty math:incidenceFace ; logic:minQualifiedCardinality 1 ; logic:onClass math:Cell ] ,
     [ a logic:Restriction ; logic:onProperty math:incidenceSign ; logic:minQualifiedCardinality 1 ; logic:onDataRange xsd:integer ] ;
+    skos:example "The incidence of an edge on one of its endpoint vertices, with the edge as coface, the vertex as face and sign 1, satisfies the frame. An incidence with no sign isolates math:UnorientedIncidence."@x-gmeow-english ;
     gmeow:enforcesFailureClass math:UnorientedIncidence .
 
 # Cochain-complex frame: a math:CochainComplex is well-formed only when it names its
@@ -12534,6 +12646,8 @@ math:CochainComplex logic:subClassOf
 math:Coboundary logic:subClassOf
     [ a logic:Restriction ; logic:onProperty math:coboundaryOf ; logic:minQualifiedCardinality 1 ; logic:onClass math:CoboundaryOperator ] ,
     [ a logic:Restriction ; logic:onProperty math:coboundaryOf ; logic:allValuesFrom math:CoboundaryOperator ] ;
+    skos:scopeNote "The frame requires a coboundary to name at least one coboundary operator it is the image under. It states presence and cardinality only."@x-gmeow-english ;
+    skos:example "A coboundary that names the coboundary operator it is the image under satisfies the frame. A coboundary that names no operator isolates math:IncompleteCoboundary."@x-gmeow-english ;
     gmeow:enforcesFailureClass math:IncompleteCoboundary .
 
 # Chain frame (light): a math:Chain must name its math:chainOf complex — a min-1
@@ -12572,6 +12686,8 @@ math:GlobalSection logic:subClassOf
     [ a logic:Restriction ; logic:onProperty math:overSheaf ; logic:allValuesFrom math:CellularSheaf ] ,
     [ a logic:Restriction ; logic:onProperty math:sectionRegion ; logic:minQualifiedCardinality 1 ; logic:onClass math:CellComplex ] ,
     [ a logic:Restriction ; logic:onProperty math:sectionRegion ; logic:allValuesFrom math:CellComplex ] ;
+    skos:scopeNote "The frame requires exactly one carrier sheaf and at least one section region. A region that is a proper subcomplex belongs to the separate cross-node constraint math:MisscopedSectionConstraint, not to this frame."@x-gmeow-english ;
+    skos:example "A global section of a cellular sheaf over a cell complex names that sheaf as its carrier and the complex as its region. A section that names a sheaf but no region isolates math:IncompleteGlobalSection."@x-gmeow-english ;
     gmeow:enforcesFailureClass math:IncompleteGlobalSection .
 
 # Local-section frame: a math:LocalSection declares the actual stalk-and-restriction
@@ -12586,6 +12702,8 @@ math:LocalSection logic:subClassOf
     [ a logic:Restriction ; logic:onProperty math:overSheaf ; logic:allValuesFrom math:CellularSheaf ] ,
     [ a logic:Restriction ; logic:onProperty math:sectionRegion ; logic:minQualifiedCardinality 1 ; logic:onClass math:CellComplex ] ,
     [ a logic:Restriction ; logic:onProperty math:sectionRegion ; logic:allValuesFrom math:CellComplex ] ;
+    skos:scopeNote "The frame requires exactly one carrier sheaf and at least one section region. It applies only to the local-section subclass, not to the general sheaf section, whose instances also serve as Hodge signals."@x-gmeow-english ;
+    skos:example "A local section over a declared cellular sheaf that covers a subcomplex names the sheaf and the region. A local section with no carrier sheaf isolates math:IncompleteSheafSection."@x-gmeow-english ;
     gmeow:enforcesFailureClass math:IncompleteSheafSection .
 
 # Gluing-obstruction frame: a math:GluingObstruction names the math:obstructionOf sheaf
@@ -12595,6 +12713,8 @@ math:GluingObstruction logic:subClassOf
     [ a logic:Restriction ; logic:onProperty math:obstructionOf ; logic:minQualifiedCardinality 1 ; logic:onClass math:CellularSheaf ] ,
     [ a logic:Restriction ; logic:onProperty math:obstructionOf ; logic:maxQualifiedCardinality 1 ; logic:onClass math:CellularSheaf ] ,
     [ a logic:Restriction ; logic:onProperty math:obstructionOf ; logic:allValuesFrom math:CellularSheaf ] ;
+    skos:scopeNote "The frame requires exactly one sheaf that the obstruction obstructs. It states that anchor only and does not compute the obstruction class."@x-gmeow-english ;
+    skos:example "A gluing obstruction in H¹ that names the cellular sheaf whose lifting it obstructs satisfies the frame. One that names no sheaf isolates math:UnanchoredGluingObstruction."@x-gmeow-english ;
     gmeow:enforcesFailureClass math:UnanchoredGluingObstruction .
 
 # Restriction-image frame: a math:RestrictionImage is well-formed only when it names
@@ -12607,6 +12727,8 @@ math:GluingObstruction logic:subClassOf
 math:RestrictionImage logic:subClassOf
     [ a logic:Restriction ; logic:onProperty math:imageSourceValue ; logic:minQualifiedCardinality 1 ; logic:onDataRange xsd:integer ] ,
     [ a logic:Restriction ; logic:onProperty math:imageTargetValue ; logic:minQualifiedCardinality 1 ; logic:onDataRange xsd:integer ] ;
+    skos:scopeNote "The frame requires one exact-integer input and one exact-integer output on a restriction image. It does not require a restriction map to declare an image, so a map with none is accepted."@x-gmeow-english ;
+    skos:example "A restriction image sending the integer 3 to the integer 1 names both values and satisfies the frame. A restriction image that names only its input isolates math:IncompleteRestrictionImage."@x-gmeow-english ;
     gmeow:enforcesFailureClass math:IncompleteRestrictionImage .
 
 # Multiparameter-filtration frame: a math:MultiparameterFiltration names its
@@ -12620,6 +12742,8 @@ math:MultiparameterFiltration logic:subClassOf
     [ a logic:Restriction ; logic:onProperty math:filtrationIndexPoset ; logic:allValuesFrom math:MathematicalObject ] ,
     [ a logic:Restriction ; logic:onProperty math:hasFiltrationStage ; logic:minQualifiedCardinality 1 ; logic:onClass math:FiltrationStage ] ,
     [ a logic:Restriction ; logic:onProperty math:hasFiltrationStage ; logic:allValuesFrom math:FiltrationStage ] ;
+    skos:scopeNote "The frame requires an index poset and at least one stage. The requirement that each stage carry a multi-index belongs to the cross-node constraint math:CollapsedMultiparameterFiltrationConstraint, not to this frame."@x-gmeow-english ;
+    skos:example "A bifiltration indexed by a product of two chains, with its poset named and at least one stage, satisfies the frame. A filtration with no stage isolates math:IncompleteMultiparameterFiltration."@x-gmeow-english ;
     gmeow:enforcesFailureClass math:IncompleteMultiparameterFiltration .
 
 # Persistence-module frame: a math:PersistenceModule names its math:moduleIndex
@@ -12630,6 +12754,8 @@ math:PersistenceModule logic:subClassOf
     [ a logic:Restriction ; logic:onProperty math:moduleIndex ; logic:allValuesFrom math:MathematicalObject ] ,
     [ a logic:Restriction ; logic:onProperty math:structureMap ; logic:minQualifiedCardinality 1 ; logic:onClass math:MathematicalObject ] ,
     [ a logic:Restriction ; logic:onProperty math:structureMap ; logic:allValuesFrom math:MathematicalObject ] ;
+    skos:scopeNote "The frame requires an index poset and at least one structure map. It checks no other property of the maps."@x-gmeow-english ;
+    skos:example "A module indexed by the integers that names its index and one structure map satisfies the frame. A module with no structure map isolates math:IncompletePersistenceModule."@x-gmeow-english ;
     gmeow:enforcesFailureClass math:IncompletePersistenceModule .
 
 # Persistence-morphism frame: a math:PersistenceMorphism names BOTH its
@@ -12641,6 +12767,8 @@ math:PersistenceMorphism logic:subClassOf
     [ a logic:Restriction ; logic:onProperty math:morphismSource ; logic:allValuesFrom math:PersistenceModule ] ,
     [ a logic:Restriction ; logic:onProperty math:morphismTarget ; logic:minQualifiedCardinality 1 ; logic:onClass math:PersistenceModule ] ,
     [ a logic:Restriction ; logic:onProperty math:morphismTarget ; logic:allValuesFrom math:PersistenceModule ] ;
+    skos:scopeNote "The frame requires both a source and a target persistence module. It states presence only."@x-gmeow-english ;
+    skos:example "A morphism that names a source module and a target module satisfies the frame. A morphism that names only its target isolates math:IncompletePersistenceMorphism."@x-gmeow-english ;
     gmeow:enforcesFailureClass math:IncompletePersistenceMorphism .
 
 # Connection frame: a math:Connection names what it is a connection ON
@@ -14657,6 +14785,8 @@ math:ConfidenceAsProbability
     a logic:Class ;
     rdfs:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Raised when a confidence score is read as a probability with no declared mapping. Declare the mapping, or keep the value as a confidence."@x-gmeow-english ;
+    skos:example "A probability value of 0.9 copied from a model's confidence score with no calibration mapping raises this failure."@x-gmeow-english ;
     rdfs:label "Confidence As Probability"@x-gmeow-english ;
     skos:definition "The failure raised when a math:ProbabilityValue is inferred from a confidence score (logic:confidence) without an explicit declared mapping. The logic: probability/confidence boundary is enforced here, not eroded: a confidence annotation is never silently read as a probability, so a probability derived from confidence without a declared mapping is ill-formed."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -14697,6 +14827,8 @@ math:DistributionParameterConstraint
     a logic:Class ;
     rdfs:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Raised when a parameter's quantity breaks the positivity or dimension rule its role declares. Check the role before the value."@x-gmeow-english ;
+    skos:example "A normal distribution whose standard deviation is -1 violates the positivity rule."@x-gmeow-english ;
     rdfs:label "Distribution Parameter Constraint"@x-gmeow-english ;
     skos:definition "The failure raised when a math:DistributionParameter's quantity violates the positivity (math:requiresPositiveValue) or dimensional (math:quantityDimension) constraint its role declares — a negative standard deviation, a variance carrying unsquared units. The parameter constraints are carried on the role and checked, so a mis-constrained parameter is a caught error, not a silent one."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -15931,6 +16063,8 @@ math:ArgumentSlotContiguityConstraint
     a logic:Constraint ;
     rdfs:label "Argument-slot contiguity constraint"@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "The check is about gaps in slot indices, not about duplicates, which a separate failure covers. It applies to every positive slot index under one parent, so index 3 with no index 2 is refused."@x-gmeow-english ;
+    skos:example "An expression with argument slots at indices 0, 1 and 3 and none at 2 violates this constraint; slots at 0, 1, 2 and 3 satisfy it."@x-gmeow-english ;
     skos:definition "A closed-world integrity constraint requiring every positive math:slotIndex under one math:argumentSlot parent to have a sibling at the immediately preceding index. Combined with the non-negative and sibling-uniqueness rules, this enforces exactly 0..n−1 for every non-empty slot family."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
     logic:formalizes math:ArgumentSlotContiguityShape ;
@@ -16193,6 +16327,8 @@ math:BoundaryCoboundaryAdjunctionConstraint
     a logic:Constraint ;
     rdfs:label "Boundary/coboundary adjunction constraint (δ = ∂*)"@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "The check compares signs only. It requires that a coboundary incidence be the transpose of its boundary incidence and does not test the values of any particular cochain."@x-gmeow-english ;
+    skos:example "A boundary incidence with sign +1 from an edge to a vertex must have a coboundary incidence with sign +1 from that vertex to that edge."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
     skos:definition "A closed-world integrity constraint enforcing the boundary/coboundary adjunction δ = ∂* at the sign level: a boundary math:CellIncidence and its transpose coboundary math:CellIncidence (linked by math:adjointIncidence) must carry the SAME ±1 math:incidenceSign — the transpose entry equals the original. A linked transpose pair whose signs disagree witnesses a broken adjunction (math:BrokenBoundaryCoboundaryAdjunction), the failure the math:HodgeLaplacian L = δδ* + δ*δ cannot tolerate. The machine law is math:boundaryCoboundaryAdjunctionLaw."@x-gmeow-english ;
     logic:formalizes math:AdjunctionSignShape ;
@@ -16331,6 +16467,8 @@ math:CollapsedMultiparameterFiltrationConstraint
     a logic:Constraint ;
     rdfs:label "Collapsed-multiparameter-filtration constraint (a stage must carry a multi-index)"@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "A filtration with no stage yet is not checked, since the constraint applies once a stage exists; a filtration whose every stage is a bare one-parameter threshold has collapsed."@x-gmeow-english ;
+    skos:example "exf:mf a math:MultiparameterFiltration ; math:hasFiltrationStage exf:st1 . exf:st1 math:filtrationThreshold exf:eps ."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
     skos:definition "A closed-world integrity constraint enforcing non-collapse of a math:MultiparameterFiltration: for every multiparameter filtration that already has at least one math:hasFiltrationStage, there MUST exist a math:hasFiltrationStage whose math:multiIndex names a tuple in the parameter poset. A filtration whose stages carry only a single real math:filtrationThreshold and no math:multiIndex has collapsed to the one-parameter case (math:CollapsedMultiparameterFiltration). A positive existential consequent modelled on math:BoundarySquareZeroConstraint; the missing-frame case (no poset, no stage) is math:IncompleteMultiparameterFiltration. This constraint only applies once at least one stage exists; a filtration with zero stages is exclusively covered by math:IncompleteMultiparameterFiltration — the guard's own stage-existence conjunct keeps this constraint from vacuously double-firing on a zero-stage filtration."@x-gmeow-english ;
     logic:formalizes math:MultiparameterFiltration ;
@@ -16585,6 +16723,8 @@ math:DegenerateZigzagDiagramConstraint
     a logic:Constraint ;
     rdfs:label "Degenerate-zigzag-diagram constraint (a backward arrow must exist)"@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "It is closed world: a backward arrow must exist. A diagram with no arrows yet is also refused once the constraint applies."@x-gmeow-english ;
+    skos:example "A zigzag diagram with one forward and one backward arrow satisfies the constraint."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
     skos:definition "A closed-world integrity constraint enforcing that a math:ZigzagDiagram is genuinely bidirectional: there MUST exist a math:zigzagArrow whose math:arrowDirection is math:backwardArrow. A diagram whose every arrow is a math:forwardArrow has collapsed to ordinary forward-only single-parameter persistence and is degenerate (math:DegenerateZigzagDiagram) — the backward arrow is exactly what distinguishes a zigzag from a filtration. A positive existential consequent modelled on math:BoundarySquareZeroConstraint."@x-gmeow-english ;
     logic:formalizes math:ZigzagDiagram ;
@@ -16773,6 +16913,8 @@ math:ChartDimensionMatchConstraint
     a logic:Constraint ;
     rdfs:label "Chart dimension-match constraint"@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "The check compares dimensions only. Use it to catch a chart whose coordinate space has a different dimension from the manifold it charts."@x-gmeow-english ;
+    skos:example "A chart of a 2-manifold into a 3-dimensional coordinate space violates the constraint."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
     skos:definition "A closed-world integrity constraint: a math:Chart's target coordinate space dimension equals its manifold's dimension."@x-gmeow-english ;
     logic:formalizes math:ChartDimensionShape ;
@@ -17745,6 +17887,8 @@ math:ConfidenceAsProbabilityDeclaredConstraint
     a logic:GuardedImplicationConstraint ;
     rdfs:label "Confidence-as-probability declared-mapping constraint"@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "It requires a declared mapping whenever a probability value also carries a confidence. The mapping states how one is read as the other."@x-gmeow-english ;
+    skos:example "A probability value with logic:confidence 0.8 and a declared calibration mapping satisfies the constraint."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
     skos:definition "The canonical grounding of the retired math:ConfidenceAsProbabilityConstraint shape: a math:ProbabilityValue that carries a logic:confidence must declare a logic:probabilityModel — the mapping from confidence to probability. The logic: probability/confidence boundary is enforced, not eroded (math:ConfidenceAsProbability)."@x-gmeow-english ;
     logic:onClass math:ProbabilityValue ;
@@ -17761,6 +17905,8 @@ math:DistributionParameterizationDeclaredConstraint
     a logic:GuardedImplicationConstraint ;
     rdfs:label "Distribution parameterization-declared constraint"@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "A distribution that supplies parameters must also name the parameterization they follow. The same parameters mean different things under different parameterizations."@x-gmeow-english ;
+    skos:example "A gamma distribution with shape and scale also states that it uses the shape-scale parameterization."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
     skos:definition "The canonical grounding of the retired math:DistributionParameterizationShape: any math:Distribution that supplies a math:hasDistributionParameter also names its math:distributionParameterization — the explicit convention fixing which parametric form of its family those parameters fill (math:MissingDistributionParameterization)."@x-gmeow-english ;
     logic:onClass math:Distribution ;
