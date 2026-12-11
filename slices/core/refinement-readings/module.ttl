@@ -753,6 +753,34 @@ gmeow:habitDayPart
     gmeow:howToUse "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:reading gmeow:habitDayPart ex:value ."@x-gmeow-english .
 
+gmeow:awaitingHabitDayPart
+    a logic:ObjectProperty ;
+    logic:domain gmeow:OpenItemReading ;
+    logic:range gmeow:DayPart ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/refinement-readings> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "awaiting habit day part"@x-gmeow-english ;
+    skos:definition "Relates an open-item reading that is waiting for a habit figure to the day part of the figure it is waiting for."@x-gmeow-english ;
+    skos:scopeNote "Set only while the figure does not yet exist. It is asserted together with awaitingHabitActivity, and the pair names the one figure the reading waits for."@x-gmeow-english ;
+    skos:example "An open-item reading written before the habit figure for the morning day part and a drafting activity exists states both awaiting properties, naming that day part and that activity."@x-gmeow-english ;
+    gmeow:useWhen "Use to let a consumer select the readings waiting for one day part’s habit figure by exact IRI."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid asserting it for a reading whose figure already exists, or without the matching awaitingHabitActivity value."@x-gmeow-english ;
+    gmeow:howToUse "Assert the day part’s IRI as the object, together with awaitingHabitActivity on the same reading."@x-gmeow-english .
+
+gmeow:awaitingHabitActivity
+    a logic:ObjectProperty ;
+    logic:domain gmeow:OpenItemReading ;
+    logic:range logic:Thing ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/refinement-readings> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "awaiting habit activity"@x-gmeow-english ;
+    skos:definition "Relates an open-item reading that is waiting for a habit figure to the activity whose figure it is waiting for."@x-gmeow-english ;
+    skos:scopeNote "Set only while the figure does not yet exist. It is asserted together with awaitingHabitDayPart, and the pair names the one figure the reading waits for."@x-gmeow-english ;
+    skos:example "An open-item reading written before the habit figure for the morning day part and a drafting activity exists states the drafting activity here."@x-gmeow-english ;
+    gmeow:useWhen "Use to let a consumer select the readings waiting for one activity’s habit figure by exact IRI."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid asserting it for a reading whose figure already exists, or without the matching awaitingHabitDayPart value."@x-gmeow-english ;
+    gmeow:howToUse "Assert the activity’s IRI as the object, together with awaitingHabitDayPart on the same reading."@x-gmeow-english .
+
 gmeow:habitMember
     a logic:ObjectProperty ;
     logic:domain gmeow:HabitFigure ;
