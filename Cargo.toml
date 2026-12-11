@@ -417,6 +417,12 @@ opt-level = 3
 debug-assertions = false
 overflow-checks = false
 
+# The `gmeow-dev` binary is a command surface, not a hot path. Its codegen units are
+# split so that its compile does not hold the whole crate in one optimization unit; the
+# other workspace crates keep one unit each.
+[profile.pipeline.package.gmeow-dev-cli]
+codegen-units = 16
+
 # === First-party release tuning ===
 # Our own crates carry the runtime hot paths (logic chase, SHACL evaluation,
 # validation lints). The default release profile splits each crate into 16
