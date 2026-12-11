@@ -2152,3 +2152,31 @@ gmeow:timeJoinPacket
 [ a logic:ClosureEntry ; logic:closureKey "https://blackcatinformatics.ca/gmeow/timeJoinBasis" ; logic:closureValue logic:ClosedWorldClosure ] .
 
 [ a logic:ClosureEntry ; logic:closureKey "https://blackcatinformatics.ca/gmeow/timeJoinedTo" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:openItemEvidence
+    a logic:ObjectProperty ;
+    logic:domain gmeow:OpenItemReading ;
+    logic:range gmeow:HabitFigure ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/refinement-readings> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "open item evidence"@x-gmeow-english ;
+    skos:definition "Relates an open-item reading to the habit figure that the reading rests on, so the basis of the reading is recoverable from the reading alone."@x-gmeow-english ;
+    skos:scopeNote "A reading that used no habit figure has no value for this property. The property names the figure only; the window the figure covers is stated by openItemEvidenceWindow."@x-gmeow-english ;
+    skos:example "An open-item reading that rests on the habit figure for one day part and one activity states that figure here, and its window size with openItemEvidenceWindow."@x-gmeow-english ;
+    gmeow:useWhen "Use to record which measured habit figure an open-item reading rested on."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid recording a figure the reading did not use, or the figure belonging to another reading."@x-gmeow-english ;
+    gmeow:howToUse "Give the habit figure’s IRI as the object, and assert openItemEvidenceWindow on the same reading so the window is recoverable with the figure."@x-gmeow-english .
+
+gmeow:openItemEvidenceWindow
+    a logic:ObjectProperty ;
+    logic:domain gmeow:OpenItemReading ;
+    logic:range math:Quantity ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/refinement-readings> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "open item evidence window"@x-gmeow-english ;
+    skos:definition "States the window size of the habit figure that an open-item reading used, as the number of recent situations the figure’s measurement covers."@x-gmeow-english ;
+    skos:scopeNote "The window is a fact about the figure the reading used, not a setting of a rule. It has the kind of quantity that habitWindow states for a rule, and it is asserted only together with openItemEvidence."@x-gmeow-english ;
+    skos:example "An open-item reading that rests on a figure measured over the last twenty recent situations states a window quantity of twenty."@x-gmeow-english ;
+    gmeow:useWhen "Use to record the window size of the habit figure an open-item reading rested on."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid stating a window for a reading that used no habit figure, or stating the window a rule configured rather than the one the figure measured."@x-gmeow-english ;
+    gmeow:howToUse "Assert a math:Quantity as the object, with the value the figure’s measurement covered, and assert it together with openItemEvidence on the same reading."@x-gmeow-english .
