@@ -3762,7 +3762,6 @@ math:DuplicateArgumentSlotIndex
     logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     skos:scopeNote "Raised when two slots of one parent share an index, which makes the argument order ambiguous. Renumber so each index appears once."@x-gmeow-english ;
-    skos:example "An expression with two slots both at index 1 raises this failure."@x-gmeow-english ;
     rdfs:label "Duplicate Argument Slot Index"@x-gmeow-english ;
     skos:definition "The failure raised when two math:argumentSlot cells of one parent share the same math:slotIndex. Operand order is carried by unique indexed slots; a duplicated index makes that order ambiguous."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
@@ -4019,7 +4018,6 @@ math:FalseStructuralNormalizationClaim
     logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     skos:scopeNote "Raised when a declaration claims structural normalization but the source and target keys differ. Either fix the claim or lower it to a weaker level."@x-gmeow-english ;
-    skos:example "A declaration that x + 0 normalizes to x at the structural level, where the structural keys differ, raises this failure."@x-gmeow-english ;
     rdfs:label "False Structural-Normalization Claim"@x-gmeow-english ;
     skos:definition "The failure raised when a math:NormalizationDeclaration held at math:structuralNormalization has a math:normalizes source and a math:normalizesTo target whose math:structuralKey values disagree, or when either end carries no math:structuralKey at all. Structural identity is decided directly against the computed digests, never asserted on faith."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
@@ -6059,7 +6057,6 @@ math:Compactification
     a logic:Class ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     skos:scopeNote "Record the unbounded space, the bounded space and the dense embedding. The added points are the boundary at infinity and are not part of the original space."@x-gmeow-english ;
-    skos:example "The one-point compactification of the real line adds a single point and gives a circle."@x-gmeow-english ;
     rdfs:label "Compactification"@x-gmeow-english ;
     skos:definition "A compactification: a structured record embedding an unbounded space in a bounded (compact) one as a dense subset, so the points the original space runs off toward are adjoined as a boundary at infinity. It names FOUR roles — the original unbounded space through math:originalSpace, the embedding/map through math:compactifyingMap, the resulting bounded space through math:compactifiedSpace, and the boundary added at infinity through math:boundaryAtInfinity. It is NOT any one construction — not the one-point (Alexandroff) versus Stone–Čech distinction per se — but the general structured record every such construction instantiates; a compactification missing any of the four roles is ill-formed (math:UnderspecifiedCompactification)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
@@ -6084,7 +6081,6 @@ math:BoundaryAtInfinity
     a logic:Class ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     skos:scopeNote "Use it when the ideal points added by a compactification are themselves being described. The points are not members of the original space; they only record what the space approaches."@x-gmeow-english ;
-    skos:example "The conformal boundary of Minkowski space, adjoined by a Penrose compactification, is a boundary at infinity."@x-gmeow-english ;
     rdfs:label "Boundary at Infinity"@x-gmeow-english ;
     skos:definition "The boundary a compactification adjoins at infinity: the ideal points — the conformal boundary — the original unbounded space approaches but never reaches, made a first-class object rather than an informal edge. Named by a math:Compactification through math:boundaryAtInfinity. For a math:ConformalCompactification it is where the math:conformalFactor vanishes; for the radial half-line r ∈ [0, ∞) it is the single ideal point r = +∞."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
@@ -10221,8 +10217,7 @@ math:CellOrientation
     gmeow:graphBoxRole gmeow:boxTBox ;
     gmeow:useWhen "Reach for it as the type of a cell's chosen orientation — the reference (+) sense or its reversal (−)."@x-gmeow-english ;
     gmeow:avoidWhen "Do not model it as an OWL oneOf enumeration and do not conflate it with the ±1 math:incidenceSign; a new orientation convention joins by minting a math:NamedIndividual."@x-gmeow-english ;
-    gmeow:howToUse "Attach one of its members to a math:Cell through math:orientation."@x-gmeow-english ;
-    skos:example "exg:faceABC math:orientation math:positivelyOriented ."@x-gmeow-english .
+    gmeow:howToUse "Attach one of its members to a math:Cell through math:orientation."@x-gmeow-english .
 
 math:positivelyOriented
     a logic:NamedIndividual , math:CellOrientation ;
@@ -11056,8 +11051,7 @@ math:ArrowDirection
     gmeow:graphBoxRole gmeow:boxTBox ;
     gmeow:useWhen "Reach for it as the type of a zigzag structure map's orientation — a forward map or a backward map."@x-gmeow-english ;
     gmeow:avoidWhen "Do not model it as an OWL oneOf enumeration; a new direction convention joins by minting a math:NamedIndividual."@x-gmeow-english ;
-    gmeow:howToUse "Attach one of its members to a math:zigzagArrow through math:arrowDirection."@x-gmeow-english ;
-    skos:example "exz:arrow1 math:arrowDirection math:backwardArrow ."@x-gmeow-english .
+    gmeow:howToUse "Attach one of its members to a math:zigzagArrow through math:arrowDirection."@x-gmeow-english .
 
 math:forwardArrow
     a logic:NamedIndividual , math:ArrowDirection ;
