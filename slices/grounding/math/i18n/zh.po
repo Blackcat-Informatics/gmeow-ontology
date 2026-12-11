@@ -24774,14 +24774,6 @@ msgctxt "https://blackcatinformatics.ca/math/boundOnInterval|http://www.w3.org/2
 msgid "exf:plateauPiece math:boundOnInterval exf:plateauInterval ."
 msgstr "exf:plateauPiece math:boundOnInterval exf:plateauInterval ."
 
-msgctxt "https://blackcatinformatics.ca/math/CellOrientation|http://www.w3.org/2004/02/skos/core#example"
-msgid "exg:faceABC math:orientation math:positivelyOriented ."
-msgstr "exg:faceABC math:orientation math:positivelyOriented ."
-
-msgctxt "https://blackcatinformatics.ca/math/ArrowDirection|http://www.w3.org/2004/02/skos/core#example"
-msgid "exz:arrow1 math:arrowDirection math:backwardArrow ."
-msgstr "exz:arrow1 math:arrowDirection math:backwardArrow ."
-
 msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedPiecewiseFunction|http://www.w3.org/2004/02/skos/core#example"
 msgid "exf:pw a math:PiecewiseFunction ; math:domain exf:reals ; math:codomain exf:reals . # no math:hasPiece -> math:UnderspecifiedPiecewiseFunction"
 msgstr "exf:pw a math:PiecewiseFunction ; math:domain exf:reals ; math:codomain exf:reals . # 无 math:hasPiece -> math:UnderspecifiedPiecewiseFunction"
@@ -25626,10 +25618,6 @@ msgctxt "https://blackcatinformatics.ca/math/CoordinateMap|http://www.w3.org/200
 msgid "A coordinate map is a homeomorphism onto an open set, so a map that is not injective on its chart is not a coordinate map."
 msgstr "坐标映射是到开集的同胚，因此在其坐标图上非单射的映射不是坐标映射。"
 
-msgctxt "https://blackcatinformatics.ca/math/FalseStructuralNormalizationClaim|http://www.w3.org/2004/02/skos/core#example"
-msgid "A declaration that x + 0 normalizes to x at the structural level, where the structural keys differ, raises this failure."
-msgstr "当结构键不同时，声明 x + 0 在结构层面规范化为 x，会引发此失败。"
-
 msgctxt "https://blackcatinformatics.ca/math/DegenerateZigzagDiagram|http://www.w3.org/2004/02/skos/core#example"
 msgid "A diagram whose three arrows all point forward raises this failure."
 msgstr "若一个图的三条箭头均向前，则会引发此失败。"
@@ -25685,10 +25673,6 @@ msgstr "正方形的一条边是具有两个顶点面的 1-胞腔，正方形的
 msgctxt "https://blackcatinformatics.ca/math/ArgumentSlotContiguityConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "An expression with argument slots at indices 0, 1 and 3 and none at 2 violates this constraint; slots at 0, 1, 2 and 3 satisfy it."
 msgstr "若参数槽位位于索引 0、1 和 3 而在 2 处无槽位，则违反此约束；位于 0、1、2 和 3 的槽位满足该约束。"
-
-msgctxt "https://blackcatinformatics.ca/math/DuplicateArgumentSlotIndex|http://www.w3.org/2004/02/skos/core#example"
-msgid "An expression with two slots both at index 1 raises this failure."
-msgstr "同一父节点下两个槽位的索引均为 1，会引发此失败。"
 
 msgctxt "https://blackcatinformatics.ca/math/DistributionParameterConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "A normal distribution whose standard deviation is -1 violates the positivity rule."
@@ -25958,10 +25942,6 @@ msgctxt "https://blackcatinformatics.ca/math/CochainComplex|http://www.w3.org/20
 msgid "The cochain complex of a graph has vertex functions in degree 0 and edge functions in degree 1."
 msgstr "图的上链复形在次数 0 处为顶点函数，在次数 1 处为边函数。"
 
-msgctxt "https://blackcatinformatics.ca/math/BoundaryAtInfinity|http://www.w3.org/2004/02/skos/core#example"
-msgid "The conformal boundary of Minkowski space, adjoined by a Penrose compactification, is a boundary at infinity."
-msgstr "由彭罗斯紧化加入的闵可夫斯基空间的共形边界，是无穷远处的边界。"
-
 msgctxt "https://blackcatinformatics.ca/math/ConstantSheaf|http://www.w3.org/2004/02/skos/core#example"
 msgid "The constant sheaf of the reals on a graph assigns the reals to each vertex and edge with identity maps."
 msgstr "图上实数的常值层为每个顶点和边分配实数，并使用恒等映射。"
@@ -25985,10 +25965,6 @@ msgstr "图上边流的梯度部分即其恰当分量。"
 msgctxt "https://blackcatinformatics.ca/math/Counterexample|http://www.w3.org/2004/02/skos/core#example"
 msgid "The number 4 is a counterexample to the statement that every even number is prime."
 msgstr "数 4 是“每个偶数都是素数”这一陈述的反例。"
-
-msgctxt "https://blackcatinformatics.ca/math/Compactification|http://www.w3.org/2004/02/skos/core#example"
-msgid "The one-point compactification of the real line adds a single point and gives a circle."
-msgstr "实直线的单点紧化加入一个点，得到一个圆。"
 
 msgctxt "https://blackcatinformatics.ca/math/ActivationFunction|http://www.w3.org/2004/02/skos/core#example"
 msgid "The ReLU function applied to a vector is an activation function, while the matrix product that the same layer computes is not."
@@ -26141,7 +26117,6 @@ msgstr "顶点为 exf:v0、exf:v1 和 exf:v2（从 0 计数），边 exf:e01 从
 msgctxt "https://blackcatinformatics.ca/math/chainBoundaryRel|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Use math:chainBoundaryRel only as the relation of an atom in a law that quantifies over boundary operators. A plain statement about one complex uses math:chainBoundary."
 msgstr "仅在一个针对边界算子进行量化的律中，把 math:chainBoundaryRel 用作原子的关系。针对单个复形的普通陈述使用 math:chainBoundary。"
-
 
 msgctxt "https://blackcatinformatics.ca/math/cochainCoboundary|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Use math:cochainCoboundary to attach a coboundary operator to its cochain complex. Do not attach a boundary operator with it: a chain complex takes its boundary operator through math:chainBoundary, even when both operators act on the same cells."
