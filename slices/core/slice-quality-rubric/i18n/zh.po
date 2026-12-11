@@ -1221,3 +1221,7 @@ msgstr "GMEOW 本体的 slice-quality-rubric 切片（核心层）：驻留于�
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The GMEOW Slice-Quality Rubric Module — classes, properties, and individuals of the GMEOW super-vocabulary that make per-slice quality a queryable, reasoned, data-driven rubric."
 msgstr "GMEOW 切片质量评分标准模块——GMEOW 超级词汇表中的类、属性与个体，使每个切片的质量成为可查询、可推理、由数据驱动的评分标准。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProjectionCeilingCommitment|skos:scopeNote"
+msgid "Each record names one slice, one vocabulary and one count, and this class states the rule that applies to every record. A record exists only where the measured ungrounded residue is nonzero. The count is a ceiling, not a claim that the slice has no residue."
+msgstr "每条记录指明一个切片、一个词汇表和一个计数，本类陈述适用于每条记录的规则。仅当实测的无根据残留非零时，才存在一条记录。该计数是上限，而不是断言该切片没有残留。"

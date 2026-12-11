@@ -2779,3 +2779,115 @@ msgstr "Définir timeJoinBasis à cette valeur et conserver l’enregistrement d
 msgctxt "https://blackcatinformatics.ca/gmeow/timeJoinPacket|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:join gmeow:timeJoinBasis gmeow:timeJoinPacket ."
 msgstr "ex:join gmeow:timeJoinBasis gmeow:timeJoinPacket ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitDayPart|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "awaiting habit day part"
+msgstr "en attente de la partie de journée d’habitude"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitDayPart|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an open-item reading that is waiting for a habit figure to the day part of the figure it is waiting for."
+msgstr "Relie une lecture d’élément ouvert qui attend une figure d’habitude à la partie de journée de la figure qu’elle attend."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitDayPart|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Set only while the figure does not yet exist. It is asserted together with awaitingHabitActivity, and the pair names the one figure the reading waits for."
+msgstr "À n’asserter que tant que la figure n’existe pas encore. Elle s’asserte conjointement avec awaitingHabitActivity, et le couple désigne l’unique figure que la lecture attend."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitDayPart|http://www.w3.org/2004/02/skos/core#example"
+msgid "An open-item reading written before the habit figure for the morning day part and a drafting activity exists states both awaiting properties, naming that day part and that activity."
+msgstr "Une lecture d’élément ouvert écrite avant que la figure d’habitude de la partie de journée du matin et d’une activité de rédaction n’existe énonce les deux propriétés d’attente, désignant cette partie de journée et cette activité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitDayPart|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to let a consumer select the readings waiting for one day part’s habit figure by exact IRI."
+msgstr "À utiliser pour permettre à un consommateur de sélectionner, par IRI exact, les lectures qui attendent la figure d’une partie de journée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitDayPart|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it for a reading whose figure already exists, or without the matching awaitingHabitActivity value."
+msgstr "À éviter pour une lecture dont la figure existe déjà, ou sans la valeur correspondante d’awaitingHabitActivity."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitDayPart|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert the day part’s IRI as the object, together with awaitingHabitActivity on the same reading."
+msgstr "Donner l’IRI de la partie de journée comme objet, conjointement avec awaitingHabitActivity sur la même lecture."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitActivity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "awaiting habit activity"
+msgstr "en attente de l’activité d’habitude"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitActivity|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an open-item reading that is waiting for a habit figure to the activity whose figure it is waiting for."
+msgstr "Relie une lecture d’élément ouvert qui attend une figure d’habitude à l’activité dont elle attend la figure."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitActivity|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Set only while the figure does not yet exist. It is asserted together with awaitingHabitDayPart, and the pair names the one figure the reading waits for."
+msgstr "À n’asserter que tant que la figure n’existe pas encore. Elle s’asserte conjointement avec awaitingHabitDayPart, et le couple désigne l’unique figure que la lecture attend."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitActivity|http://www.w3.org/2004/02/skos/core#example"
+msgid "An open-item reading written before the habit figure for the morning day part and a drafting activity exists states the drafting activity here."
+msgstr "Une lecture d’élément ouvert écrite avant que la figure d’habitude de la partie de journée du matin et de l’activité de rédaction n’existe énonce ici l’activité de rédaction."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitActivity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to let a consumer select the readings waiting for one activity’s habit figure by exact IRI."
+msgstr "À utiliser pour permettre à un consommateur de sélectionner, par IRI exact, les lectures qui attendent la figure d’une activité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitActivity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it for a reading whose figure already exists, or without the matching awaitingHabitDayPart value."
+msgstr "À éviter pour une lecture dont la figure existe déjà, ou sans la valeur correspondante d’awaitingHabitDayPart."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitActivity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert the activity’s IRI as the object, together with awaitingHabitDayPart on the same reading."
+msgstr "Donner l’IRI de l’activité comme objet, conjointement avec awaitingHabitDayPart sur la même lecture."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/openItemEvidence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "open item evidence"
+msgstr "preuve de l’élément ouvert"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/openItemEvidence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an open-item reading to the habit figure that the reading rests on, so the basis of the reading is recoverable from the reading alone."
+msgstr "Relie une lecture d’élément ouvert à la figure d’habitude sur laquelle elle repose, de sorte que le fondement de la lecture se retrouve à partir de la seule lecture."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/openItemEvidence|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A reading that used no habit figure has no value for this property. The property names the figure only; the window the figure covers is stated by openItemEvidenceWindow."
+msgstr "Une lecture qui n’a utilisé aucune figure d’habitude n’a pas de valeur pour cette propriété. La propriété ne désigne que la figure ; la fenêtre couverte par la figure est énoncée par openItemEvidenceWindow."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/openItemEvidence|http://www.w3.org/2004/02/skos/core#example"
+msgid "An open-item reading that rests on the habit figure for one day part and one activity states that figure here, and its window size with openItemEvidenceWindow."
+msgstr "Une lecture d’élément ouvert qui repose sur la figure d’habitude d’une partie de journée et d’une activité énonce cette figure ici, et sa taille de fenêtre avec openItemEvidenceWindow."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/openItemEvidence|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record which measured habit figure an open-item reading rested on."
+msgstr "À utiliser pour enregistrer la figure d’habitude mesurée sur laquelle une lecture d’élément ouvert a reposé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/openItemEvidence|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid recording a figure the reading did not use, or the figure belonging to another reading."
+msgstr "À éviter pour enregistrer une figure que la lecture n’a pas utilisée, ou la figure appartenant à une autre lecture."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/openItemEvidence|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give the habit figure’s IRI as the object, and assert openItemEvidenceWindow on the same reading so the window is recoverable with the figure."
+msgstr "Donner l’IRI de la figure d’habitude comme objet, et asserter openItemEvidenceWindow sur la même lecture afin que la fenêtre se retrouve avec la figure."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/openItemEvidenceWindow|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "open item evidence window"
+msgstr "fenêtre de preuve de l’élément ouvert"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/openItemEvidenceWindow|http://www.w3.org/2004/02/skos/core#definition"
+msgid "States the window size of the habit figure that an open-item reading used, as the number of recent situations the figure’s measurement covers."
+msgstr "Énonce la taille de la fenêtre de la figure d’habitude qu’une lecture d’élément ouvert a utilisée, comme nombre de situations récentes couvertes par la mesure de la figure."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/openItemEvidenceWindow|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The window is a fact about the figure the reading used, not a setting of a rule. It has the kind of quantity that habitWindow states for a rule, and it is asserted only together with openItemEvidence."
+msgstr "La fenêtre est un fait sur la figure utilisée par la lecture, non un réglage d’une règle. Elle a la nature de quantité qu’habitWindow énonce pour une règle, et elle n’est assertée qu’avec openItemEvidence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/openItemEvidenceWindow|http://www.w3.org/2004/02/skos/core#example"
+msgid "An open-item reading that rests on a figure measured over the last twenty recent situations states a window quantity of twenty."
+msgstr "Une lecture d’élément ouvert qui repose sur une figure mesurée sur les vingt dernières situations récentes énonce une quantité de fenêtre égale à vingt."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/openItemEvidenceWindow|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the window size of the habit figure an open-item reading rested on."
+msgstr "À utiliser pour enregistrer la taille de fenêtre de la figure d’habitude sur laquelle une lecture d’élément ouvert a reposé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/openItemEvidenceWindow|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid stating a window for a reading that used no habit figure, or stating the window a rule configured rather than the one the figure measured."
+msgstr "À éviter pour énoncer une fenêtre pour une lecture qui n’a utilisé aucune figure d’habitude, ou pour énoncer la fenêtre qu’une règle a configurée plutôt que celle que la figure a mesurée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/openItemEvidenceWindow|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert a math:Quantity as the object, with the value the figure’s measurement covered, and assert it together with openItemEvidence on the same reading."
+msgstr "Asserter un math:Quantity comme objet, avec la valeur couverte par la mesure de la figure, et l’asserter avec openItemEvidence sur la même lecture."
