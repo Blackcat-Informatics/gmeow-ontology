@@ -153,9 +153,21 @@ pub fn reason_over_dataset(
             "pipeline theory roles require Default or named IRIs; a selected blank graph cannot cross canonical relabelling without its issuer mapping",
         ));
     }
+    // The `math:` expression-identity derivation over the SAME asserted EDB the closure is
+    // reasoned from. Lowered from `edb`, not `canon` and not the closure: the derivation is a
+    // claim about the structure an author WROTE, and
+    // `gmeow_logic::math_expression::alpha_equivalence_edges` is the one place that rule
+    // lives (it is also what the reason-verify / `validate --deep` gates splice into their
+    // in-process reasoned graph). It runs first, while the canonical copy does not yet exist,
+    // so its string index never coexists with the canonical dataset.
+    let alpha_edges = measure_stage_phase("stage-reason", "project-expression-identities", || {
+        gmeow_logic::math_expression::alpha_equivalence_edges(&edb)
+    });
     // Issue canonical labels directly over the native RDF 1.2 carrier. The
     // shared issuer determines Skolem identity without a text document and a
     // second parse/freeze; every statement-layer row remains in its own table.
+    // The canonical copy is built from `edb`, so the asserted dataset stays resident
+    // until that copy exists; it is released immediately after.
     let input_quads = edb.quad_count();
     let input_terms = edb.term_count();
     let canon = measure_stage_phase("stage-reason", "canonicalize-edb", || {
@@ -171,17 +183,6 @@ pub fn reason_over_dataset(
         output_terms = canon.term_count(),
         "canonical reasoning input size",
     );
-    // The `math:` expression-identity derivation over the SAME asserted EDB the closure is
-    // reasoned from. Lowered from `edb`, not `canon` and not the closure: the derivation is a
-    // claim about the structure an author WROTE, and
-    // `gmeow_logic::math_expression::alpha_equivalence_edges` is the one place that rule
-    // lives (it is also what the reason-verify / `validate --deep` gates splice into their
-    // in-process reasoned graph). It is a function of the asserted dataset alone and is the
-    // dataset's last reader, so it runs here and the dataset is released before the engine
-    // starts rather than held through the whole reasoning pass.
-    let alpha_edges = measure_stage_phase("stage-reason", "project-expression-identities", || {
-        gmeow_logic::math_expression::alpha_equivalence_edges(&edb)
-    });
     drop(edb);
     let input = measure_stage_phase("stage-reason", "prepare-reasoning-input", || {
         prepare_reasoning_input(canon.as_ref())

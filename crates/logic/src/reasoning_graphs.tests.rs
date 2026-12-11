@@ -180,3 +180,63 @@ fn endpoint_predicates_identify_a_correspondence_without_its_type_triple() {
         "ordinary object-level axioms (logic:Person a logic:Class) must be preserved"
     );
 }
+
+/// Protects the fused object-level filter: `without_correspondences_and_recovery_case_envelopes`
+/// must equal the composition it replaces, `without_recovery_case_envelopes` applied to
+/// `exclude_grounding_correspondences`, quad for quad and graph for graph. Ownership is computed
+/// over the quads that survive the correspondence exclusion, so a recovery envelope and a
+/// correspondence subject are both removed, while an unrelated statement survives.
+#[test]
+fn fused_correspondence_and_recovery_filter_equals_the_composition() {
+    let mut builder = RdfDatasetBuilder::new();
+    let statements = builder.intern_iri(GRAPH_STATEMENTS).unwrap();
+    builder.declare_named_graph(statements).unwrap();
+    builder
+        .push_owned_quad(
+            &RdfQuad::new(
+                RdfTerm::iri("urn:kept"),
+                "http://www.w3.org/2000/01/rdf-schema#label",
+                RdfTerm::iri("urn:label"),
+            )
+            .in_graph(RdfTerm::iri(GRAPH_STATEMENTS)),
+        )
+        .unwrap();
+    builder
+        .push_owned_quad(
+            &RdfQuad::new(
+                RdfTerm::iri("urn:correspondence"),
+                LOGIC_SOURCE_ENDPOINT_IRI,
+                RdfTerm::iri("urn:source"),
+            )
+            .in_graph(RdfTerm::iri(GRAPH_IMPORTS)),
+        )
+        .unwrap();
+    builder
+        .push_owned_quad(
+            &RdfQuad::new(
+                RdfTerm::iri("urn:correspondence"),
+                "https://blackcatinformatics.ca/logic/recoveryCase",
+                RdfTerm::iri("urn:recovery"),
+            )
+            .in_graph(RdfTerm::iri(GRAPH_LOGIC)),
+        )
+        .unwrap();
+    let source = builder.freeze().expect("small GMEOW envelope");
+
+    let composed = without_recovery_case_envelopes(
+        &exclude_grounding_correspondences(&source).expect("exclude correspondence"),
+    )
+    .expect("exclude recovery");
+    let fused =
+        without_correspondences_and_recovery_case_envelopes(&source).expect("fused exclusion");
+
+    assert!(fused.quad_count() < source.quad_count());
+    assert_eq!(
+        fused.owned_quads().collect::<HashSet<_>>(),
+        composed.owned_quads().collect::<HashSet<_>>()
+    );
+    assert_eq!(
+        fused.owned_named_graphs().collect::<HashSet<_>>(),
+        composed.owned_named_graphs().collect::<HashSet<_>>()
+    );
+}

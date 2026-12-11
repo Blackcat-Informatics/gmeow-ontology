@@ -1847,26 +1847,17 @@ pub fn assemble_object_level_edb(
     // per-world certificate ships into `gmeow.gts` (the reasoner dogfooding its full
     // termination-certification power into the deliverable).
     datasets.extend(termination_demonstrator_graphs()?);
-    let refs: Vec<&purrdf::RdfDataset> = datasets.iter().map(|d| d.as_ref()).collect();
     // Exclude any inline `logic:GroundingCorrespondence` records (authored in an object-level
     // graph body) exactly as the snapshot twin `project_object_level_edb` does, so the shipped
     // reasoned closure and a consumer's fresh re-derivation cannot drift: a correspondence is
     // meta-level, re-projected into `graph/correspondence-laws`, never an object-level construct.
-    let unioned = purrdf::RdfDataset::union(&refs)?;
-    let unioned = gmeow_logic::reasoning_graphs::exclude_grounding_correspondences(&unioned)?;
-    without_recovery_case_envelopes(unioned.as_ref())
-}
-
-/// Remove correspondence-owned recovery evidence from an otherwise object-level dataset —
-/// a thin re-export of
-/// [`gmeow_logic::reasoning_graphs::without_recovery_case_envelopes`], the SHARED
-/// authority [`snapshot_reasoning_edb`] (via
-/// [`gmeow_logic::reasoning_graphs::project_object_level_edb`]) and `crates/validate`'s
-/// deep-semantic pass also delegate to.
-fn without_recovery_case_envelopes(
-    dataset: &purrdf::RdfDataset,
-) -> Result<std::sync::Arc<purrdf::RdfDataset>, gmeow_errors::Diag> {
-    gmeow_logic::reasoning_graphs::without_recovery_case_envelopes(dataset)
+    let union = {
+        let refs: Vec<&purrdf::RdfDataset> = datasets.iter().map(|d| d.as_ref()).collect();
+        purrdf::RdfDataset::union(&refs)?
+    };
+    // The union holds every input's statements: release the inputs before the filters run.
+    drop(datasets);
+    gmeow_logic::reasoning_graphs::without_correspondences_and_recovery_case_envelopes(&union)
 }
 
 /// Project a shipped snapshot back to the exact object-level EDB admitted by

@@ -149,8 +149,8 @@ fn without_recovery_case_envelopes_prunes_annotations_on_pruned_reifiers() {
     builder.push_owned_annotation(&r2_annotation).unwrap();
     let dataset = builder.freeze().expect("valid RDF 1.2 fixture");
 
-    let edb =
-        without_recovery_case_envelopes(dataset.as_ref()).expect("prune recovery-case envelope");
+    let edb = gmeow_logic::reasoning_graphs::without_recovery_case_envelopes(dataset.as_ref())
+        .expect("prune recovery-case envelope");
 
     let reifiers: Vec<purrdf::RdfReifier> = edb.owned_reifiers().collect();
     let annotations: Vec<purrdf::RdfAnnotation> = edb.owned_annotations().collect();
