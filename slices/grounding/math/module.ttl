@@ -10362,6 +10362,8 @@ math:chainBoundary
 math:cochainCoboundary
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "cochain coboundary"@x-gmeow-english ;
+    skos:scopeNote "Use math:cochainCoboundary to attach a coboundary operator to its cochain complex. Do not attach a boundary operator with it: a chain complex takes its boundary operator through math:chainBoundary, even when both operators act on the same cells."@x-gmeow-english ;
+    skos:example "The cochain complex exf:C, a math:CochainComplex, of the path with vertices exf:v0, exf:v1 and exf:v2 (indices counted from 0), with edges exf:e01 from exf:v0 to exf:v1 and exf:e12 from exf:v1 to exf:v2, has the coboundary operator exf:delta0, a math:CoboundaryOperator, so exf:C math:cochainCoboundary exf:delta0. The vertex cochain exf:f, assigning 1, 4 and 6 to exf:v0, exf:v1 and exf:v2, is a degree-zero element of exf:C."@x-gmeow-english ;
     skos:definition "Relates a math:CochainComplex to the math:CoboundaryOperator whose degree-plus-one maps assemble it — the δ of the cochain complex. Domain math:CochainComplex, range math:CoboundaryOperator (stated in prose). Every cochain complex names exactly one; a cochain complex without it is ill-formed (math:IncompleteCochainComplex)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
@@ -10404,6 +10406,8 @@ math:homologyBoundaries
 math:coboundaryAdjoint
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "coboundary adjoint"@x-gmeow-english ;
+    skos:scopeNote "Use math:coboundaryAdjoint to state that a coboundary operator and a boundary operator are transposes of one another. Do not use it to compare the sign of one entry: math:boundaryCoboundaryAdjunctionLaw compares the signs, and math:adjointIncidence pairs single entries."@x-gmeow-english ;
+    skos:example "The path with vertices exf:v0, exf:v1 and exf:v2 (indices counted from 0), with edges exf:e01 from exf:v0 to exf:v1 and exf:e12 from exf:v1 to exf:v2, has the boundary operator exf:dP1, a math:BoundaryOperator, and the coboundary operator exf:delta0, a math:CoboundaryOperator. Then exf:delta0 math:coboundaryAdjoint exf:dP1. The entry of exf:dP1 at exf:v0 in the boundary of exf:e01 is −1, and the entry of exf:delta0 at exf:e01 for exf:v0 is also −1."@x-gmeow-english ;
     skos:definition "Relates a math:CoboundaryOperator δ to the math:BoundaryOperator ∂ it is the adjoint of (δ = ∂*). Domain math:CoboundaryOperator, range math:BoundaryOperator (stated in prose). The adjunction is the property the math:HodgeLaplacian L = δδ* + δ*δ depends on; the sign-level content — that the coboundary matrix is the transpose of the boundary matrix — is enforced through math:adjointIncidence and math:boundaryCoboundaryAdjunctionLaw."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
@@ -10434,6 +10438,8 @@ math:chainBoundaryRel
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "chainBoundary(K,∂) ⟺ ∂ is the boundary operator of chain complex K"@x-gmeow-english ;
+    skos:scopeNote "Use math:chainBoundaryRel only as the relation of an atom in a law that quantifies over boundary operators. A plain statement about one complex uses math:chainBoundary."@x-gmeow-english ;
+    skos:example "The focus is the atom whose relation is math:chainBoundaryRel. For the filled triangle exf:t1, with vertices exf:v0, exf:v1 and exf:v2 (indices counted from 0) and edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0, the chain complex exf:K has the boundary operator exf:dK, a math:BoundaryOperator, which sends exf:t1 to exf:e01 + exf:e12 + exf:e20. The atom with arguments exf:K and exf:dK holds. For the hollow triangle's complex exf:H, whose boundary operator is exf:dH, the atom with arguments exf:K and exf:dH fails."@x-gmeow-english ;
     rdfs:seeAlso math:chainBoundary ;
     skos:definition "The HiLog reflection of math:chainBoundary as a binary relation individual, so the boundary-square-zero law can ground itself in the complex's own boundary operator inside a logic:Formula atom: chainBoundary(K,∂) holds exactly when ∂ is the math:BoundaryOperator of the math:ChainComplex K. Reflects the existing math:chainBoundary declaration (rdfs:seeAlso), minting no second relation."@x-gmeow-english .
 

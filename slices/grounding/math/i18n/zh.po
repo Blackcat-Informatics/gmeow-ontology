@@ -26129,3 +26129,28 @@ msgstr "使用 math:Cochain 表示按维数分级、把数值赋予胞腔的映�
 msgctxt "https://blackcatinformatics.ca/math/Cochain|http://www.w3.org/2004/02/skos/core#example"
 msgid "On the path with vertices exf:v0, exf:v1 and exf:v2 (indices counted from 0), with edges exf:e01 from exf:v0 to exf:v1 and exf:e12 from exf:v1 to exf:v2, the vertex cochain exf:f, assigning 1, 4 and 6 to exf:v0, exf:v1 and exf:v2, is a math:Cochain of degree 0. The edge cochain exf:g, assigning 3 to exf:e01 and 2 to exf:e12, is a math:Cochain of degree 1."
 msgstr "在顶点为 exf:v0、exf:v1 和 exf:v2（从 0 计数）、边 exf:e01 从 exf:v0 到 exf:v1、exf:e12 从 exf:v1 到 exf:v2 的道路上，将 1、4 和 6 分别赋予 exf:v0、exf:v1 和 exf:v2 的顶点上链 exf:f 是 0 次的 math:Cochain。将 3 赋予 exf:e01、将 2 赋予 exf:e12 的边上链 exf:g 是 1 次的 math:Cochain。"
+
+msgctxt "https://blackcatinformatics.ca/math/cochainCoboundary|http://www.w3.org/2004/02/skos/core#example"
+msgid "The cochain complex exf:C, a math:CochainComplex, of the path with vertices exf:v0, exf:v1 and exf:v2 (indices counted from 0), with edges exf:e01 from exf:v0 to exf:v1 and exf:e12 from exf:v1 to exf:v2, has the coboundary operator exf:delta0, a math:CoboundaryOperator, so exf:C math:cochainCoboundary exf:delta0. The vertex cochain exf:f, assigning 1, 4 and 6 to exf:v0, exf:v1 and exf:v2, is a degree-zero element of exf:C."
+msgstr "道路的上链复形 exf:C（一个 math:CochainComplex）（顶点为 exf:v0、exf:v1 和 exf:v2，从 0 计数；边 exf:e01 从 exf:v0 到 exf:v1、exf:e12 从 exf:v1 到 exf:v2）以上边界算子 exf:delta0（一个 math:CoboundaryOperator）为其上边界算子，因此 exf:C math:cochainCoboundary exf:delta0。将 1、4 和 6 分别赋予 exf:v0、exf:v1 和 exf:v2 的顶点上链 exf:f 是 exf:C 中的零次元素。"
+
+msgctxt "https://blackcatinformatics.ca/math/coboundaryAdjoint|http://www.w3.org/2004/02/skos/core#example"
+msgid "The path with vertices exf:v0, exf:v1 and exf:v2 (indices counted from 0), with edges exf:e01 from exf:v0 to exf:v1 and exf:e12 from exf:v1 to exf:v2, has the boundary operator exf:dP1, a math:BoundaryOperator, and the coboundary operator exf:delta0, a math:CoboundaryOperator. Then exf:delta0 math:coboundaryAdjoint exf:dP1. The entry of exf:dP1 at exf:v0 in the boundary of exf:e01 is −1, and the entry of exf:delta0 at exf:e01 for exf:v0 is also −1."
+msgstr "顶点为 exf:v0、exf:v1 和 exf:v2（从 0 计数），边 exf:e01 从 exf:v0 到 exf:v1、exf:e12 从 exf:v1 到 exf:v2 的道路具有边界算子 exf:dP1（一个 math:BoundaryOperator）和上边界算子 exf:delta0（一个 math:CoboundaryOperator）。因此 exf:delta0 math:coboundaryAdjoint exf:dP1。exf:dP1 在 exf:v0 处对 exf:e01 边界的元素为 −1，而 exf:delta0 在 exf:e01 处对 exf:v0 的元素同样为 −1。"
+
+msgctxt "https://blackcatinformatics.ca/math/chainBoundaryRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:chainBoundaryRel only as the relation of an atom in a law that quantifies over boundary operators. A plain statement about one complex uses math:chainBoundary."
+msgstr "仅在一个针对边界算子进行量化的律中，把 math:chainBoundaryRel 用作原子的关系。针对单个复形的普通陈述使用 math:chainBoundary。"
+
+
+msgctxt "https://blackcatinformatics.ca/math/cochainCoboundary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:cochainCoboundary to attach a coboundary operator to its cochain complex. Do not attach a boundary operator with it: a chain complex takes its boundary operator through math:chainBoundary, even when both operators act on the same cells."
+msgstr "使用 math:cochainCoboundary 把上边界算子附加到其上链复形上。不要用它附加边界算子：链复形的边界算子通过 math:chainBoundary 给出，即使两个算子作用于相同的胞腔。"
+
+msgctxt "https://blackcatinformatics.ca/math/coboundaryAdjoint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:coboundaryAdjoint to state that a coboundary operator and a boundary operator are transposes of one another. Do not use it to compare the sign of one entry: math:boundaryCoboundaryAdjunctionLaw compares the signs, and math:adjointIncidence pairs single entries."
+msgstr "使用 math:coboundaryAdjoint 陈述上边界算子与边界算子互为转置。不要用它比较单个元素的符号：math:boundaryCoboundaryAdjunctionLaw 比较符号，而 math:adjointIncidence 配对单个元素。"
+
+msgctxt "https://blackcatinformatics.ca/math/chainBoundaryRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "The focus is the atom whose relation is math:chainBoundaryRel. For the filled triangle exf:t1, with vertices exf:v0, exf:v1 and exf:v2 (indices counted from 0) and edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0, the chain complex exf:K has the boundary operator exf:dK, a math:BoundaryOperator, which sends exf:t1 to exf:e01 + exf:e12 + exf:e20. The atom with arguments exf:K and exf:dK holds. For the hollow triangle's complex exf:H, whose boundary operator is exf:dH, the atom with arguments exf:K and exf:dH fails."
+msgstr "焦点是关系为 math:chainBoundaryRel 的原子。对于填充三角形 exf:t1（顶点 exf:v0、exf:v1 和 exf:v2，从 0 计数；边 exf:e01 从 exf:v0 到 exf:v1、exf:e12 从 exf:v1 到 exf:v2、exf:e20 从 exf:v2 到 exf:v0），链复形 exf:K 以边界算子 exf:dK（一个 math:BoundaryOperator）为边界算子，它将 exf:t1 映为 exf:e01 + exf:e12 + exf:e20。以 exf:K 与 exf:dK 为参数的原子成立。对于空心三角形的复形 exf:H，其边界算子为 exf:dH，以 exf:K 与 exf:dH 为参数的原子不成立。"
