@@ -422,6 +422,7 @@ dependencies = [
  "gmeow-logic-compile",
  "gmeow-math",
  "gmeow-ns",
+ "gmeow-select-rows",
  "gmeow-term-arena",
  "hashbrown 0.15.5",
  "petgraph",
@@ -482,6 +483,14 @@ name = "gmeow-ns"
 version = "0.4.0"
 dependencies = [
  "purrdf",
+]
+
+[[package]]
+name = "gmeow-select-rows"
+version = "0.4.0"
+dependencies = [
+ "purrdf",
+ "purrdf-core",
 ]
 
 [[package]]
