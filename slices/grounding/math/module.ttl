@@ -6776,6 +6776,8 @@ math:atIndex
     a logic:DatatypeProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "at index"@x-gmeow-english ;
+    skos:scopeNote "Choose math:atIndex over math:atRow and math:atColumn for a position that has one coordinate, on a math:VectorComponent. Do not put it on a math:MatrixEntry, which has two positions."@x-gmeow-english ;
+    skos:example "Indices count from 0. The vector (3, 7, 5) has three components. The component exf:c1 with math:componentValue exf:r7 has math:atIndex 1, not 7: exf:r7 is a math:RationalValue whose value is 7, and the index counts places rather than values."@x-gmeow-english ;
     skos:definition "The zero-based position of a math:VectorComponent within its vector. Domain math:VectorComponent, range xsd:nonNegativeInteger (stated in prose). Single-valued (documented in prose, not an OWL characteristic — the math profile is EL-clean) — a component sits at exactly one index."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
@@ -6783,6 +6785,8 @@ math:atRow
     a logic:DatatypeProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "at row"@x-gmeow-english ;
+    skos:scopeNote "Choose math:atRow only for a matrix entry, which has two positions; use math:atIndex for a vector component, which has one. The row is the horizontal line of entries, so every entry in one row shares its math:atRow value."@x-gmeow-english ;
+    skos:example "In the 2 by 3 matrix with rows (a, b, c) and (d, e, f), the entry e has math:atRow 1 and math:atColumn 1, and the entries a, b and c all have math:atRow 0. Counting starts at 0."@x-gmeow-english ;
     skos:definition "The zero-based row index of a math:MatrixEntry. Domain math:MatrixEntry, range xsd:nonNegativeInteger (stated in prose). Single-valued (documented in prose, not an OWL characteristic — the math profile is EL-clean) — an entry sits in exactly one row. Paired with math:atColumn to place the entry, so a symmetric matrix's transpose entries are identifiable."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
@@ -6790,6 +6794,8 @@ math:atColumn
     a logic:DatatypeProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "at column"@x-gmeow-english ;
+    skos:scopeNote "Choose math:atColumn with math:atRow for a matrix entry; a column is the vertical line of entries, so every entry in one column shares its math:atColumn value. Do not read a column value as the position of a vector component, which is math:atIndex."@x-gmeow-english ;
+    skos:example "The matrix with rows (a, b, c) and (d, e, f) has the entry f with math:atRow 1 and math:atColumn 2, and the entries c and f share math:atColumn 2. Counting starts at 0; the row is written first and the column second."@x-gmeow-english ;
     skos:definition "The zero-based column index of a math:MatrixEntry. Domain math:MatrixEntry, range xsd:nonNegativeInteger (stated in prose). Single-valued (documented in prose, not an OWL characteristic — the math profile is EL-clean) — an entry sits in exactly one column. Paired with math:atRow to place the entry."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
@@ -7274,6 +7280,8 @@ math:bornAt
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "born at"@x-gmeow-english ;
+    skos:scopeNote "Choose math:bornAt for the filtration value where a feature enters, and math:diesAt for the value where it leaves. Do not swap the two when reading a persistence diagram, which writes birth first."@x-gmeow-english ;
+    skos:example "exf:q02, exf:q04 and exf:q09 are math:Quantity individuals whose values are 2, 4 and 9. A feature enters the filtration at exf:q02 and leaves at exf:q09: its lifetime has math:bornAt exf:q02 and math:diesAt exf:q09, so birth comes first. A second feature enters at exf:q04 and never leaves: its lifetime has math:bornAt exf:q04 and math:diesAt math:PositiveInfinity."@x-gmeow-english ;
     skos:definition "Relates a math:PersistenceLifetime to the threshold at which its feature appears in the filtration — the birth ε of the feature. Domain math:PersistenceLifetime, range math:Quantity (stated in prose). Every lifetime names exactly one birth; a lifetime without it is ill-formed (math:UnderspecifiedPersistenceLifetime). Birth is always a finite threshold (a feature is born when it first appears); the death (math:diesAt) may be finite or math:PositiveInfinity."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
