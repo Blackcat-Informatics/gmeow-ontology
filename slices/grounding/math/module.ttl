@@ -10172,6 +10172,8 @@ math:CoboundaryOperator
     a logic:Class ; logic:subClassOf math:Operation ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Coboundary Operator"@x-gmeow-english ;
+    skos:scopeNote "Choose math:CoboundaryOperator for the map that raises degree on cochains. The chain-side map is math:BoundaryOperator, and math:coboundaryAdjoint links the two, so naming a coboundary where a boundary is meant breaks the pairing between them."@x-gmeow-english ;
+    skos:example "The path with vertices exf:v0, exf:v1 and exf:v2 (indices counted from 0), with edges exf:e01 from exf:v0 to exf:v1 and exf:e12 from exf:v1 to exf:v2, has the coboundary operator exf:delta0, a math:CoboundaryOperator. It sends the vertex cochain exf:f, assigning 1, 4 and 6 to exf:v0, exf:v1 and exf:v2, to the edge cochain taking 3 on exf:e01 and 2 on exf:e12."@x-gmeow-english ;
     rdfs:seeAlso math:coboundarySquareZeroLaw ;
     math:definingLaw math:coboundarySquareZeroLaw ;
     skos:definition "The degree-plus-one operation on a cochain complex, dual to a boundary operator, whose square is zero. It is not an arbitrary delta operator: the cochain grading and square-zero law are required. Its square-is-zero condition δ∘δ = 0 is authored in machine form as the first-order logic:Formula math:coboundarySquareZeroLaw (math:definingLaw), the transposed dual of the boundary law; it is the adjoint of the boundary operator (math:coboundaryAdjoint, math:boundaryCoboundaryAdjunctionLaw)."@x-gmeow-english ;
@@ -10299,6 +10301,8 @@ math:Cochain
     a logic:Class ; logic:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Cochain"@x-gmeow-english ;
+    skos:scopeNote "Use math:Cochain for a degree-graded assignment of values to cells, such as a value at each vertex. Choose math:Coboundary or math:Cocycle only when the cochain is known to be an image or a closed element, and do not use this term for a formal sum of cells, which is a math:Chain."@x-gmeow-english ;
+    skos:example "On the path with vertices exf:v0, exf:v1 and exf:v2 (indices counted from 0), with edges exf:e01 from exf:v0 to exf:v1 and exf:e12 from exf:v1 to exf:v2, the vertex cochain exf:f, assigning 1, 4 and 6 to exf:v0, exf:v1 and exf:v2, is a math:Cochain of degree 0. The edge cochain exf:g, assigning 3 to exf:e01 and 2 to exf:e12, is a math:Cochain of degree 1."@x-gmeow-english ;
     skos:definition "An n-cochain of a math:CochainComplex: a graded functional on n-chains — the element the coboundary operator δ acts on, dual to a math:Chain. A subclass of math:MathematicalObject. It is NOT a math:Chain (a cochain is a functional on chains, living in the dual graded complex), NOT a single math:Cell, and NOT a math:CellIncidence — it is a graded element of the cochain group."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
@@ -10350,6 +10354,8 @@ math:Coboundary
 math:chainBoundary
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "chain boundary"@x-gmeow-english ;
+    skos:scopeNote "Use math:chainBoundary to attach a boundary operator to its chain complex in a statement about the complex. Inside a logic:Formula that must take the operator as an argument, use math:chainBoundaryRel. Attach a coboundary operator with math:cochainCoboundary instead."@x-gmeow-english ;
+    skos:example "The filled triangle exf:t1 has vertices exf:v0, exf:v1 and exf:v2 (indices counted from 0) and edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0. Its chain complex exf:K, a math:ChainComplex, has the boundary operator exf:dK, a math:BoundaryOperator, which sends exf:t1 to exf:e01 + exf:e12 + exf:e20. So exf:K math:chainBoundary exf:dK."@x-gmeow-english ;
     skos:definition "Relates a math:ChainComplex to the math:BoundaryOperator whose degree-minus-one maps assemble it — the ∂ of the complex. Domain math:ChainComplex, range math:BoundaryOperator (stated in prose). The reflected form math:chainBoundaryRel grounds the square-zero law in the complex's own boundary operator, so ∂∘∂ = 0 predicates over the operator the complex actually carries rather than a free-floating ∂."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
