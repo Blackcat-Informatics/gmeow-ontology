@@ -28,9 +28,11 @@ use gmeow_pipeline::stages::compile_logic::{
     OWL_EL_PATH, PROJECTION_REPORT_PATH, XCL_PATH,
 };
 
-use crate::dev_common::{fail, note, project_root, reporter_for, resolve_console, resolve_jobs};
 use crate::dev_sync::accept_pipeline_report;
-use crate::error;
+use gmeow_dev_support::dev_common::{
+    fail, note, project_root, reporter_for, resolve_console, resolve_jobs,
+};
+use gmeow_dev_support::error;
 
 /// One resolved answer binding, `var → canonical-value`, plus an optional weight.
 struct Answer {

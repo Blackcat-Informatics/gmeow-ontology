@@ -10,8 +10,10 @@ use std::path::Path;
 
 use gmeow_cli_core::{DocsProjectionReport, reconcile_docs_projection_tree};
 
-use crate::dev_common::{emit_error, fail, fail_code, note, project_root, snapshot_bytes};
-use crate::error;
+use gmeow_dev_support::dev_common::{
+    emit_error, fail, fail_code, note, project_root, snapshot_bytes,
+};
+use gmeow_dev_support::error;
 
 /// Aggregate render and filesystem-reconciliation outcome for the complete
 /// external documentation fanout selected by `gmeow-dev sync`.
@@ -85,7 +87,7 @@ pub fn describe(term: &str, gts: Option<&Path>, lang: Option<&str>) -> i32 {
 /// A missing or unreadable committed bundle is a hard fail (no-optionality): the `Err`
 /// carries the console exit code the caller returns.
 fn playground_exec_from_bundle(root: &Path) -> Result<gmeow_docs::ExecutableDocsData, i32> {
-    let gts_path = root.join(crate::dev_common::GTS_SNAPSHOT_REL);
+    let gts_path = root.join(gmeow_dev_support::dev_common::GTS_SNAPSHOT_REL);
     let bytes = std::fs::read(&gts_path).map_err(|e| {
         fail(format!(
             "cannot read committed bundle {}: {e}",
@@ -279,7 +281,7 @@ pub fn sync_docs(update: bool, lang: Option<&str>) -> Result<DocsSyncReport, i32
     // SAME committed-bundle carrier dataset the site's reasoned playground reads,
     // through the single production serializer authority
     // (`gmeow_pipeline::docs_distribution`) — never re-implemented here.
-    let gts_path = root.join(crate::dev_common::GTS_SNAPSHOT_REL);
+    let gts_path = root.join(gmeow_dev_support::dev_common::GTS_SNAPSHOT_REL);
     let gts_bytes = std::fs::read(&gts_path).map_err(|e| {
         fail(format!(
             "cannot read committed bundle {}: {e}",

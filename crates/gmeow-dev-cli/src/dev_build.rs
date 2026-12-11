@@ -10,7 +10,7 @@ use gmeow_cli_core::ConsoleMode;
 use gmeow_pipeline::fanout::fanout as run_fanout;
 use gmeow_pipeline::run::{RunMode, run_full};
 
-use crate::dev_common::{
+use gmeow_dev_support::dev_common::{
     GTS_SNAPSHOT_REL, fail, project_root, reporter_for, resolve_console, resolve_jobs,
     write_timings_json,
 };
@@ -262,7 +262,7 @@ fn admit_release_source<'a>(
 ) -> gmeow_errors::Result<gmeow_pipeline::stages::release::ReleaseSource<'a>> {
     let receipt_path = gmeow_gts_profile::ingestion_receipt_path(source);
     let invalid_receipt = |cause: &dyn std::fmt::Display| {
-        crate::error::source(format!(
+        gmeow_dev_support::error::source(format!(
             "invalid release input receipt {}: {cause}",
             receipt_path.display()
         ))
@@ -275,7 +275,7 @@ fn admit_release_source<'a>(
         gmeow_pipeline::medium::rdf::EvidenceRequirement::RequireRecords,
     )
     .map_err(|error| {
-        crate::error::source(format!(
+        gmeow_dev_support::error::source(format!(
             "source snapshot {} cannot be released: {error}",
             source.display()
         ))

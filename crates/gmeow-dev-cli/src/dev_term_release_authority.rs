@@ -14,7 +14,7 @@
 /// check and publication (or an unchanged release), or 1 on refusal or failure.
 /// `bootstrap` permits only the initial authority and never overwrites one.
 pub(crate) fn run(bootstrap: bool) -> i32 {
-    let root = crate::dev_common::project_root();
+    let root = gmeow_dev_support::dev_common::project_root();
 
     match gmeow_pipeline::stages::term_manifest::refresh_release_authority(&root, bootstrap) {
         Ok((release, terms, wrote)) => {

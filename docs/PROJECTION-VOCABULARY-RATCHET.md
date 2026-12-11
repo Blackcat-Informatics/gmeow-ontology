@@ -379,7 +379,7 @@ These scenarios are illustrative only (not wired as slice-resident
 fixture file dropped under `tests/`, and no existing Rust harness treats
 projection-ceiling scenarios as pass/fail cells the way the SHACL
 example-conformance harness does); the gate's own unit tests
-(`crates/slice-quality/src/gate.rs`, `crates/gmeow-dev-cli/src/dev_slice_quality.rs`)
+(`crates/slice-quality/src/gate.rs`, `crates/dev-slice-quality/src/dev_slice_quality.rs`)
 exercise each invariant directly against inline fixtures.
 
 ### Tooling surfaces

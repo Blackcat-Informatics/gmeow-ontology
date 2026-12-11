@@ -17,7 +17,7 @@ use gmeow_cli_core::{ConsoleMode, Reporter, report_diag};
 use gmeow_errors::{Diag, FindingCategory, Grade, Severity, Standpoint};
 // The reporter factory is the shared cli-core surface both bins construct from
 // (no per-crate re-implementation) — re-exported here so the dev command modules
-// keep importing it from `crate::dev_common`.
+// keep importing it from `gmeow_dev_support::dev_common`.
 pub use gmeow_cli_core::reporter_for;
 
 /// gmeow's canonical ontology IRI (no trailing slash) — the `ONTOLOGY_IRI`.
@@ -99,7 +99,7 @@ pub fn fail_code(message: impl std::fmt::Display, code: i32) -> i32 {
 
 /// Run one repository-anchored command that yields a one-line summary: print the
 /// summary and exit `0`, or report the diagnostic and exit `1`.
-pub(crate) fn report_summary(execute: impl FnOnce(&Path) -> Result<String, Diag>) -> i32 {
+pub fn report_summary(execute: impl FnOnce(&Path) -> Result<String, Diag>) -> i32 {
     match execute(&project_root()) {
         Ok(summary) => {
             println!("{summary}");
@@ -115,7 +115,7 @@ pub(crate) fn report_summary(execute: impl FnOnce(&Path) -> Result<String, Diag>
 /// # Errors
 ///
 /// Returns a diagnostic when `value` cannot be serialized.
-pub(crate) fn pretty_json(value: &impl serde::Serialize, what: &str) -> Result<String, Diag> {
+pub fn pretty_json(value: &impl serde::Serialize, what: &str) -> Result<String, Diag> {
     let mut text = serde_json::to_string_pretty(value)
         .map_err(|e| crate::error::source(format!("{what} serialization: {e}")))?;
     text.push('\n');
@@ -200,7 +200,7 @@ pub fn write_timings_json(path: &Path, value: &purrdf_lex::json::Value) -> i32 {
 }
 
 /// Encode metadata with recursively sorted keys, pretty JSON and one LF.
-pub(super) fn encode_metadata_json(value: &purrdf_lex::json::Value) -> std::io::Result<Vec<u8>> {
+pub fn encode_metadata_json(value: &purrdf_lex::json::Value) -> std::io::Result<Vec<u8>> {
     let mut value = value.clone();
     purrdf_lex::json::record::sorted_last_wins(&mut value);
     let mut resident = purrdf_lex::allocation::Resident;

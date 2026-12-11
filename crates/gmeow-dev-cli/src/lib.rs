@@ -18,7 +18,6 @@
 
 mod dev_bfo_inventory;
 mod dev_build;
-mod dev_common;
 mod dev_conformance;
 mod dev_docs_measure;
 mod dev_docs_package;
@@ -38,20 +37,19 @@ mod dev_producer;
 mod dev_project;
 mod dev_reason;
 mod dev_shapes;
-mod dev_slice_quality;
 mod dev_sync;
 mod dev_targets;
 mod dev_term_release_authority;
 mod dev_test_fixtures;
 mod dev_transpile;
 mod dev_validate;
-mod error;
 pub mod feedback_bundle;
 
 use std::path::PathBuf;
 
 use clap::{Parser, Subcommand, ValueEnum};
 use gmeow_cli_core::ConsoleMode;
+use gmeow_dev_slice_quality::dev_slice_quality;
 /// Whether synchronization updates the worktree or verifies it read-only.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, ValueEnum)]
 pub enum SyncMode {
@@ -139,7 +137,7 @@ impl SyncOutput {
     }
 }
 
-use dev_common::{project_root, snapshot_bytes};
+use gmeow_dev_support::dev_common::{self, project_root, snapshot_bytes};
 
 /// The `gmeow-dev` repo-maintenance CLI.
 #[derive(Debug, Parser)]
