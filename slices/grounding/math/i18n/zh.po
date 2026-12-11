@@ -26073,3 +26073,35 @@ msgstr "当各茎随胞腔而变化时使用。若每个茎都是同一域且每
 msgctxt "https://blackcatinformatics.ca/math/BoundaryAtInfinity|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Use it when the ideal points added by a compactification are themselves being described. The points are not members of the original space; they only record what the space approaches."
 msgstr "当由紧化所添加的理想点本身正在被描述时使用。这些点不属于原始空间；它们仅记录该空间所趋近的内容。"
+
+msgctxt "https://blackcatinformatics.ca/math/atIndex|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose math:atIndex over math:atRow and math:atColumn for a position that has one coordinate, on a math:VectorComponent. Do not put it on a math:MatrixEntry, which has two positions."
+msgstr "当位置只有一个坐标、且作用于 math:VectorComponent 时，选用 math:atIndex 而非 math:atRow 与 math:atColumn。不要用于 math:MatrixEntry，它有两个位置。"
+
+msgctxt "https://blackcatinformatics.ca/math/atIndex|http://www.w3.org/2004/02/skos/core#example"
+msgid "Indices count from 0. The vector (3, 7, 5) has three components. The component exf:c1 with math:componentValue exf:r7 has math:atIndex 1, not 7: exf:r7 is a math:RationalValue whose value is 7, and the index counts places rather than values."
+msgstr "索引从 0 开始计数。向量 (3, 7, 5) 有三个分量。分量 exf:c1 的 math:componentValue 为 exf:r7，其 math:atIndex 为 1，而非 7：exf:r7 是值为 7 的 math:RationalValue，索引计数的是位置而非数值。"
+
+msgctxt "https://blackcatinformatics.ca/math/atRow|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose math:atRow only for a matrix entry, which has two positions; use math:atIndex for a vector component, which has one. The row is the horizontal line of entries, so every entry in one row shares its math:atRow value."
+msgstr "只有 math:MatrixEntry（它有两个位置）才选用 math:atRow；对只有一个位置的 math:VectorComponent 应使用 math:atIndex。行是水平方向的一排元素，同一行的所有元素共享同一个 math:atRow 值。"
+
+msgctxt "https://blackcatinformatics.ca/math/atRow|http://www.w3.org/2004/02/skos/core#example"
+msgid "In the 2 by 3 matrix with rows (a, b, c) and (d, e, f), the entry e has math:atRow 1 and math:atColumn 1, and the entries a, b and c all have math:atRow 0. Counting starts at 0."
+msgstr "在行为 (a, b, c) 与 (d, e, f) 的 2 行 3 列矩阵中，元素 e 的 math:atRow 为 1、math:atColumn 为 1；a、b、c 的 math:atRow 均为 0。计数从 0 开始。"
+
+msgctxt "https://blackcatinformatics.ca/math/atColumn|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose math:atColumn with math:atRow for a matrix entry; a column is the vertical line of entries, so every entry in one column shares its math:atColumn value. Do not read a column value as the position of a vector component, which is math:atIndex."
+msgstr "对 math:MatrixEntry 应与 math:atRow 一起选用 math:atColumn；列是竖直方向的一列元素，同一列的所有元素共享同一个 math:atColumn 值。不要把列值读作向量分量的位置，那是 math:atIndex。"
+
+msgctxt "https://blackcatinformatics.ca/math/atColumn|http://www.w3.org/2004/02/skos/core#example"
+msgid "The matrix with rows (a, b, c) and (d, e, f) has the entry f with math:atRow 1 and math:atColumn 2, and the entries c and f share math:atColumn 2. Counting starts at 0; the row is written first and the column second."
+msgstr "行为 (a, b, c) 与 (d, e, f) 的矩阵中，元素 f 的 math:atRow 为 1、math:atColumn 为 2；元素 c 与 f 共享 math:atColumn 2。计数从 0 开始；先写行，后写列。"
+
+msgctxt "https://blackcatinformatics.ca/math/bornAt|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose math:bornAt for the filtration value where a feature enters, and math:diesAt for the value where it leaves. Do not swap the two when reading a persistence diagram, which writes birth first."
+msgstr "用 math:bornAt 表示特征进入滤过的值，用 math:diesAt 表示其离开的值。读持续性图时不要颠倒二者，图中的配对按出生在前、消亡在后书写。"
+
+msgctxt "https://blackcatinformatics.ca/math/bornAt|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:q02, exf:q04 and exf:q09 are math:Quantity individuals whose values are 2, 4 and 9. A feature enters the filtration at exf:q02 and leaves at exf:q09: its lifetime has math:bornAt exf:q02 and math:diesAt exf:q09, so birth comes first. A second feature enters at exf:q04 and never leaves: its lifetime has math:bornAt exf:q04 and math:diesAt math:PositiveInfinity."
+msgstr "exf:q02、exf:q04 与 exf:q09 是值分别为 2、4 与 9 的 math:Quantity 个体。一个特征在 exf:q02 处进入滤过、在 exf:q09 处离开：其寿命的 math:bornAt 为 exf:q02，math:diesAt 为 exf:q09，出生因此在前。另一个特征在 exf:q04 处进入且永不离开：其寿命的 math:bornAt 为 exf:q04，math:diesAt 为 math:PositiveInfinity。"

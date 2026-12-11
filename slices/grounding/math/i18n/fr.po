@@ -26073,3 +26073,35 @@ msgstr "L’utiliser lorsque les tiges varient d’une cellule à l’autre. Lor
 msgctxt "https://blackcatinformatics.ca/math/BoundaryAtInfinity|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Use it when the ideal points added by a compactification are themselves being described. The points are not members of the original space; they only record what the space approaches."
 msgstr "L’utiliser lorsque les points idéaux ajoutés par une compactification sont eux-mêmes décrits. Ces points ne sont pas membres de l’espace d’origine ; ils enregistrent seulement ce que l’espace approche."
+
+msgctxt "https://blackcatinformatics.ca/math/atIndex|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose math:atIndex over math:atRow and math:atColumn for a position that has one coordinate, on a math:VectorComponent. Do not put it on a math:MatrixEntry, which has two positions."
+msgstr "Choisir math:atIndex plutôt que math:atRow et math:atColumn pour une position à une seule coordonnée, sur un math:VectorComponent. Ne pas l’employer sur un math:MatrixEntry, qui a deux positions."
+
+msgctxt "https://blackcatinformatics.ca/math/atIndex|http://www.w3.org/2004/02/skos/core#example"
+msgid "Indices count from 0. The vector (3, 7, 5) has three components. The component exf:c1 with math:componentValue exf:r7 has math:atIndex 1, not 7: exf:r7 is a math:RationalValue whose value is 7, and the index counts places rather than values."
+msgstr "Les indices comptent à partir de 0. Le vecteur (3, 7, 5) a trois composantes. La composante exf:c1 de math:componentValue exf:r7 a math:atIndex 1, et non 7 : exf:r7 est un math:RationalValue dont la valeur est 7, et l’indice compte des places plutôt que des valeurs."
+
+msgctxt "https://blackcatinformatics.ca/math/atRow|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose math:atRow only for a matrix entry, which has two positions; use math:atIndex for a vector component, which has one. The row is the horizontal line of entries, so every entry in one row shares its math:atRow value."
+msgstr "Choisir math:atRow seulement pour une entrée de matrice, qui a deux positions ; utiliser math:atIndex pour une composante de vecteur, qui en a une. La ligne est la rangée horizontale d’entrées : toutes les entrées d’une même ligne partagent la même valeur de math:atRow."
+
+msgctxt "https://blackcatinformatics.ca/math/atRow|http://www.w3.org/2004/02/skos/core#example"
+msgid "In the 2 by 3 matrix with rows (a, b, c) and (d, e, f), the entry e has math:atRow 1 and math:atColumn 1, and the entries a, b and c all have math:atRow 0. Counting starts at 0."
+msgstr "Dans la matrice 2 par 3 de lignes (a, b, c) et (d, e, f), l’entrée e a math:atRow 1 et math:atColumn 1, et les entrées a, b et c ont toutes math:atRow 0. Le comptage commence à 0."
+
+msgctxt "https://blackcatinformatics.ca/math/atColumn|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose math:atColumn with math:atRow for a matrix entry; a column is the vertical line of entries, so every entry in one column shares its math:atColumn value. Do not read a column value as the position of a vector component, which is math:atIndex."
+msgstr "Choisir math:atColumn avec math:atRow pour une entrée de matrice ; une colonne est la ligne verticale d’entrées, donc toutes les entrées d’une même colonne partagent la même valeur de math:atColumn. Ne pas lire une valeur de colonne comme la position d’une composante de vecteur, qui est math:atIndex."
+
+msgctxt "https://blackcatinformatics.ca/math/atColumn|http://www.w3.org/2004/02/skos/core#example"
+msgid "The matrix with rows (a, b, c) and (d, e, f) has the entry f with math:atRow 1 and math:atColumn 2, and the entries c and f share math:atColumn 2. Counting starts at 0; the row is written first and the column second."
+msgstr "La matrice de lignes (a, b, c) et (d, e, f) a l’entrée f avec math:atRow 1 et math:atColumn 2, et les entrées c et f partagent math:atColumn 2. Le comptage commence à 0 ; la ligne s’écrit en premier, la colonne en second."
+
+msgctxt "https://blackcatinformatics.ca/math/bornAt|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose math:bornAt for the filtration value where a feature enters, and math:diesAt for the value where it leaves. Do not swap the two when reading a persistence diagram, which writes birth first."
+msgstr "Choisir math:bornAt pour la valeur de filtration où une caractéristique entre, et math:diesAt pour la valeur où elle sort. Ne pas inverser les deux lorsqu’on lit un diagramme de persistance, où la naissance s’écrit d’abord."
+
+msgctxt "https://blackcatinformatics.ca/math/bornAt|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:q02, exf:q04 and exf:q09 are math:Quantity individuals whose values are 2, 4 and 9. A feature enters the filtration at exf:q02 and leaves at exf:q09: its lifetime has math:bornAt exf:q02 and math:diesAt exf:q09, so birth comes first. A second feature enters at exf:q04 and never leaves: its lifetime has math:bornAt exf:q04 and math:diesAt math:PositiveInfinity."
+msgstr "exf:q02, exf:q04 et exf:q09 sont des individus math:Quantity dont les valeurs sont 2, 4 et 9. Une caractéristique entre dans la filtration en exf:q02 et sort en exf:q09 : sa durée de vie a math:bornAt exf:q02 et math:diesAt exf:q09, la naissance venant donc en premier. Une seconde entre en exf:q04 et ne sort jamais : sa durée de vie a math:bornAt exf:q04 et math:diesAt math:PositiveInfinity."
