@@ -10,41 +10,22 @@
 //! `slice-fix-deps` renders the native ownership analyzer's manifest patches as a
 //! reviewable unified diff.
 
-use std::collections::HashMap;
 use std::io::IsTerminal;
 use std::path::Path;
 use std::process::Command;
 
 use gmeow_cli_core::{ConsoleMode, DiagnosticsConfig};
-use gmeow_errors::{Finding, Report, Severity, render};
+use gmeow_errors::{Finding, Report, Severity};
 
-use crate::dev_common::{NAMESPACE, ONTOLOGY_IRI, fail, note, project_root, reporter_for};
-use crate::error;
+use gmeow_dev_support::dev_common::{NAMESPACE, ONTOLOGY_IRI, fail, project_root, reporter_for};
+use gmeow_dev_support::diagnostics_rail::{diagnostics_env, write_artifacts};
+use gmeow_dev_support::error;
 
 /// Logs at or under this many characters ride verbatim in a finding's detail;
 /// larger logs are digested (head + tail + a SHA-256 of the full bytes).
 const DEFAULT_DETAIL_LIMIT: usize = 4096;
 
 // ── external-tool ─────────────────────────────────────────────────────────────
-
-/// Read the `GMEOW_DIAGNOSTICS_*` environment variables into a map for
-/// [`DiagnosticsConfig::resolve`]. Only variables the config cares about are
-/// captured; everything else is ignored.
-pub(crate) fn diagnostics_env() -> HashMap<String, String> {
-    let mut env = HashMap::new();
-    for key in [
-        "GMEOW_DIAGNOSTICS_CONSOLE",
-        "GMEOW_DIAGNOSTICS_ARTIFACTS",
-        "GMEOW_DIAGNOSTICS_CATEGORY",
-        "GMEOW_DIAGNOSTICS_STEM",
-        "GMEOW_DIAGNOSTICS_DIR",
-    ] {
-        if let Ok(value) = std::env::var(key) {
-            env.insert(key.to_owned(), value);
-        }
-    }
-    env
-}
 
 /// Deterministic head/tail digest of an over-budget log (mirrors `_digest_detail`).
 fn digest_detail(raw: &str, limit: usize) -> String {
@@ -161,50 +142,6 @@ pub fn external_tool(
         // still fails (use 1).
         if code != 0 { code } else { 1 }
     }
-}
-
-/// Write the selected `{json,sarif,html}` artifacts for a report under the
-/// resolved directory. Product artifacts → filesystem; the "wrote" lines → stdout.
-pub(crate) fn write_artifacts(report: &Report, config: &DiagnosticsConfig) -> Result<(), i32> {
-    if config.artifacts.is_empty() {
-        return Ok(());
-    }
-    if let Err(e) = std::fs::create_dir_all(&config.directory) {
-        return Err(fail(format!(
-            "cannot create {}: {e}",
-            config.directory.display()
-        )));
-    }
-    let normalized = report.normalized();
-    for kind in DiagnosticsConfig::ARTIFACT_KINDS {
-        if !config.artifacts.contains(*kind) {
-            continue;
-        }
-        let (ext, body) = match *kind {
-            "json" => (
-                "json",
-                render::to_json(&normalized).map_err(|e| fail(format!("json render: {e}")))?,
-            ),
-            "sarif" => (
-                "sarif",
-                render::to_sarif(&normalized).map_err(|e| fail(format!("sarif render: {e}")))?,
-            ),
-            "html" => ("html", render::to_html(&normalized)),
-            other => return Err(fail(format!("unknown artifact kind {other:?}"))),
-        };
-        let path = config.directory.join(format!("{}.{ext}", config.stem));
-        if let Err(e) = std::fs::write(&path, body) {
-            return Err(fail(format!("cannot write {}: {e}", path.display())));
-        }
-        // Progress notice on STDERR, never stdout: stdout carries the command's data
-        // render (e.g. `slice-quality --all --format json`), so a "wrote …" line must
-        // not contaminate an otherwise single, parseable JSON/SARIF document.
-        note(
-            "gmeow-dev.feedback.wrote",
-            format!("wrote {}", path.display()),
-        );
-    }
-    Ok(())
 }
 
 // ── feedback ──────────────────────────────────────────────────────────────────

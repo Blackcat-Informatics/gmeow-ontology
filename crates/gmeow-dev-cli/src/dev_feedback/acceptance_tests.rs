@@ -57,7 +57,7 @@ fn native_report(grade: Grade) -> RunReport {
 
 #[test]
 fn cli_and_feedback_preserve_the_native_verdict_and_every_finding() {
-    let reporter = crate::dev_common::reporter_for(gmeow_cli_core::ConsoleMode::Text);
+    let reporter = gmeow_dev_support::dev_common::reporter_for(gmeow_cli_core::ConsoleMode::Text);
     for (grade, expected) in [
         (
             Grade::new(
@@ -219,7 +219,9 @@ fn failed_selected_surface_retains_the_successful_pipeline_verdict() {
         Ok(pipeline_feedback(run)),
         [(
             "selected",
-            Err(crate::error::feedback("synthetic selected surface failure")),
+            Err(gmeow_dev_support::error::feedback(
+                "synthetic selected surface failure",
+            )),
         )],
     );
     assert!(!accepted);

@@ -48,7 +48,7 @@ pub(crate) struct BlessedCase {
 
 /// Refresh the named cases and print what changed. Returns the process exit code.
 pub(crate) fn conformance_bless(cases: &[PathBuf], init: bool) -> i32 {
-    let root = crate::dev_common::project_root();
+    let root = gmeow_dev_support::dev_common::project_root();
     let goldens = if init {
         Goldens::All
     } else {
@@ -68,7 +68,7 @@ pub(crate) fn conformance_bless(cases: &[PathBuf], init: bool) -> i32 {
             }
             0
         }
-        Err(diag) => crate::dev_common::fail(format!("conformance-bless: {diag}")),
+        Err(diag) => gmeow_dev_support::dev_common::fail(format!("conformance-bless: {diag}")),
     }
 }
 

@@ -33,7 +33,9 @@ pub(super) fn query_key(select: &str, preserve_variables: bool) -> Result<QueryK
         .parse_query(select)
         .map_err(Diag::from)?;
     if !matches!(query, Query::Select { .. }) {
-        return Err(crate::error::clearance("identity requires a SELECT query"));
+        return Err(gmeow_dev_support::error::clearance(
+            "identity requires a SELECT query",
+        ));
     }
     let rendered = try_pattern_to_select_query(query.pattern()).map_err(Diag::from)?;
     let mut observed: BTreeSet<String> = query
@@ -66,7 +68,7 @@ pub(super) fn query_key(select: &str, preserve_variables: bool) -> Result<QueryK
     for token in tokens {
         match token.token {
             Token::Variable("currentShape" | "shapesGraph") => {
-                return Err(crate::error::clearance(
+                return Err(gmeow_dev_support::error::clearance(
                     "shape-dependent query bindings require a separate equivalence proof",
                 ));
             }
@@ -133,15 +135,15 @@ pub(super) fn raw_sparql_block_key(
     let Some(shape) = shapes.node_shapes.iter().find(|shape| {
         matches!(&shape.id, purrdf::shapes::term::Term::NamedNode(node) if node.as_str() == iri)
     }) else {
-        return Err(crate::error::clearance(format!("missing native shape {iri}")));
+        return Err(gmeow_dev_support::error::clearance(format!("missing native shape {iri}")));
     };
     // Exported roots retain targets and rules; the original constraint body and
     // its reporting/deactivation metadata belong to that root's native owner.
     let owner = shape.owner.as_ref().ok_or_else(|| {
-        crate::error::clearance(format!("native shape {iri} has no definition owner"))
+        gmeow_dev_support::error::clearance(format!("native shape {iri} has no definition owner"))
     })?;
     let definition = owner.definition(&shape.id).ok_or_else(|| {
-        crate::error::clearance(format!("native shape {iri} has no owned definition"))
+        gmeow_dev_support::error::clearance(format!("native shape {iri} has no owned definition"))
     })?;
     let [
         Target::Sparql {

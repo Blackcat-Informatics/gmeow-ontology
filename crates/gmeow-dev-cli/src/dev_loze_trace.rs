@@ -33,7 +33,7 @@ use gmeow_pipeline::catalog_families::{CatalogFamily, families_for_target, load_
 use serde::Serialize;
 
 use crate::dev_loze_coverage::Survey;
-use crate::error;
+use gmeow_dev_support::error;
 
 /// The generated trace inventory, relative to the repository root.
 pub(crate) const TRACE_PATH: &str = "imports/loze/composition-trace.json";
@@ -502,7 +502,7 @@ pub(crate) fn execute(root: &Path, mode: Mode) -> Result<String, Diag> {
             lines.join("\n")
         )));
     }
-    let published = crate::dev_common::pretty_json(&trace, "trace")?;
+    let published = gmeow_dev_support::dev_common::pretty_json(&trace, "trace")?;
     let path = root.join(TRACE_PATH);
     if mode == Mode::Write {
         std::fs::write(&path, &published)

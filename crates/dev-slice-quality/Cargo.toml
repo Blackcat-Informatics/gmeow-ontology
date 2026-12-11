@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: AGPL-3.0-only
+
+[package]
+name = "gmeow-dev-slice-quality"
+description = "The `gmeow-dev slice-quality*` command bodies: scoring sweep, monotonic floor and ceiling gates, seed lanes, projection debt and relocation preview."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords = ["gmeow", "slice-quality", "ratchet", "developer"]
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+gmeow-cli-core = { path = "../cli-core" }
+gmeow-dev-support = { path = "../dev-support" }
+gmeow-errors = { path = "../errors" }
+gmeow-logic-compile = { path = "../logic-compile" }
+gmeow-pipeline = { path = "../pipeline" }
+gmeow-slice-quality = { path = "../slice-quality" }
+gmeow-validate = { path = "../validate" }
+purrdf.workspace = true
+# Self-cleaning system temp dirs. A NORMAL (not dev-only) dependency: the slice-quality
+# ratchet materializes the merge-base authoring surfaces into one on the PRODUCTION gate
+# path, and the guard is what removes that tree on a hard-failing gate and while unwinding
+# from a panic. Hand-rolling a path under `std::env::temp_dir()` is banned by
+# `check_no_unmanaged_temp_dir` in crates/validate/src/repo_static.rs.
+tempfile.workspace = true

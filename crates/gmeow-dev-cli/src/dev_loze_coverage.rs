@@ -33,7 +33,7 @@ use purrdf::iri::vocab::rdfs;
 use serde::{Deserialize, Serialize};
 
 use crate::dev_loze_inventory::INVENTORY_PATH;
-use crate::error;
+use gmeow_dev_support::error;
 
 /// The authored plan, relative to the repository root.
 pub(crate) const PLAN_PATH: &str = "imports/loze/coverage-plan.json";
@@ -576,7 +576,7 @@ pub(crate) fn execute(root: &Path, mode: Mode) -> Result<String, Diag> {
             lines.join("\n")
         )));
     }
-    let published = crate::dev_common::pretty_json(&coverage, "coverage")?;
+    let published = gmeow_dev_support::dev_common::pretty_json(&coverage, "coverage")?;
     let path = root.join(COVERAGE_PATH);
     if mode == Mode::Write {
         std::fs::write(&path, &published)

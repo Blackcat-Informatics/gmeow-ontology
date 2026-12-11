@@ -18,10 +18,10 @@ use gmeow_logic::reason::{native_contract_hash, reason_all};
 use gmeow_logic::result::ReasoningResult;
 use gmeow_logic::verify::{PreparedReasonedGates, PreparedVerification};
 
-use crate::dev_common::{
+use gmeow_dev_support::dev_common::{
     elapsed_ms, emit_report, fail, note, project_root, snapshot_bytes, write_timings_json,
 };
-use crate::error;
+use gmeow_dev_support::error;
 
 const TELEMETRY_SCHEMA_VERSION: u32 = 1;
 

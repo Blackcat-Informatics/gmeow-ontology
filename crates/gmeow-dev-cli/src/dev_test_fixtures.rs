@@ -15,8 +15,8 @@ use gmeow_errors::Diag;
 use purrdf::ContentDigest;
 use purrdf_lex::json::{self, Object, Value, record::ToJson as _};
 
-use crate::dev_common::encode_metadata_json;
 use crate::{TestFixtureMode, TestFixtureScope};
+use gmeow_dev_support::dev_common::encode_metadata_json;
 
 mod bundle_artifacts;
 
@@ -30,7 +30,7 @@ const WASM_CODEBOOK_MANIFEST_RELATIVE_PATH: &str =
 const DOCS_FIXTURE_MANIFEST_RELATIVE_PATH: &str = ".cache/gmeow-sync/docs-fixture-manifest-v2.json";
 
 fn fail(detail: impl std::fmt::Display) -> Diag {
-    crate::error::sync(detail)
+    gmeow_dev_support::error::sync(detail)
 }
 
 impl TestFixtureScope {
@@ -76,7 +76,7 @@ pub(crate) fn run(
     bundle_cache_root: Option<&Path>,
     expected_source_digest: Option<&str>,
 ) -> i32 {
-    let root = crate::dev_common::project_root();
+    let root = gmeow_dev_support::dev_common::project_root();
     if scope == TestFixtureScope::CompilerOwner {
         let result = match mode {
             TestFixtureMode::Verify => {
@@ -85,7 +85,9 @@ pub(crate) fn run(
             TestFixtureMode::Produce => produce_compiler_owner(&root, timings_path),
         };
         return result.map_or_else(
-            |error| crate::dev_common::fail(format!("compiler owner fixtures: {error}")),
+            |error| {
+                gmeow_dev_support::dev_common::fail(format!("compiler owner fixtures: {error}"))
+            },
             |()| 0,
         );
     }
@@ -95,7 +97,7 @@ pub(crate) fn run(
             TestFixtureMode::Produce => produce_wasm_codebook(&root, timings_path),
         };
         return result.map_or_else(
-            |error| crate::dev_common::fail(format!("wasm codebook: {error}")),
+            |error| gmeow_dev_support::dev_common::fail(format!("wasm codebook: {error}")),
             |()| 0,
         );
     }
@@ -114,7 +116,7 @@ pub(crate) fn run(
     };
     match result {
         Ok(()) => 0,
-        Err(error) => crate::dev_common::fail(format!("test fixtures: {error:#}")),
+        Err(error) => gmeow_dev_support::dev_common::fail(format!("test fixtures: {error:#}")),
     }
 }
 
@@ -130,25 +132,29 @@ pub(crate) fn run_slice_spec_worker(
 ) -> i32 {
     let expected = gmeow_slicetest::BUILD_FINGERPRINT;
     if gmeow_pipeline::cache::PRODUCER_BUILD_CONTRACT.is_empty() {
-        return crate::dev_common::fail("slice-spec-worker requires an optimized producer build");
+        return gmeow_dev_support::dev_common::fail(
+            "slice-spec-worker requires an optimized producer build",
+        );
     }
     let authority = std::env::var("GMEOW_SLICE_SPEC_WORKER_AUTHORITY").unwrap_or_default();
     if authority != expected {
-        return crate::dev_common::fail(
+        return gmeow_dev_support::dev_common::fail(
             "slice-spec-worker lacks the exact parent producer authority",
         );
     }
     if workers == 0 {
-        return crate::dev_common::fail("slice-spec-worker --workers must be positive");
+        return gmeow_dev_support::dev_common::fail("slice-spec-worker --workers must be positive");
     }
     let kind = match gmeow_slicetest::repository::SliceSpecKind::parse(kind) {
         Ok(kind) => kind,
-        Err(error) => return crate::dev_common::fail(format!("slice-spec-worker: {error}")),
+        Err(error) => {
+            return gmeow_dev_support::dev_common::fail(format!("slice-spec-worker: {error}"));
+        }
     };
-    let root = crate::dev_common::project_root();
+    let root = gmeow_dev_support::dev_common::project_root();
     match gmeow_slicetest::repository::execute_worker(&root, expected, kind, specs, workers) {
         Ok(()) => 0,
-        Err(error) => crate::dev_common::fail(format!("slice-spec-worker: {error}")),
+        Err(error) => gmeow_dev_support::dev_common::fail(format!("slice-spec-worker: {error}")),
     }
 }
 

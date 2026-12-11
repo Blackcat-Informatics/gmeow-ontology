@@ -15,8 +15,8 @@ use gmeow_pipeline::projections::{
     self, GTS_VIEW_ALL, GTS_VIEW_GMEOW, MaximalInputs, TagMap, UpProjectionInputs,
 };
 
-use crate::dev_common::{fail, note, project_root, snapshot_bytes};
-use crate::error;
+use gmeow_dev_support::dev_common::{fail, note, project_root, snapshot_bytes};
+use gmeow_dev_support::error;
 
 /// The internal→BCP-47 retag map (used-tags only) built from a snapshot.
 fn tag_map(bytes: &[u8]) -> TagMap {

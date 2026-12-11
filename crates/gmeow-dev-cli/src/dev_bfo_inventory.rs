@@ -30,7 +30,7 @@ use gmeow_action_cache::bytes_digest;
 use gmeow_errors::Diag;
 use serde::Serialize;
 
-use crate::error;
+use gmeow_dev_support::error;
 
 const REPOSITORY: &str = "https://github.com/BFO-ontology/BFO-2020";
 const COMMIT: &str = "bd1fb61c5fa4e358fc9690f0d214b1ac63fae594";
@@ -971,7 +971,7 @@ pub(crate) fn execute(root: &Path, mode: Mode) -> Result<String, Diag> {
             lines.join("\n")
         )));
     }
-    let published = crate::dev_common::pretty_json(&inventory, "inventory")?;
+    let published = gmeow_dev_support::dev_common::pretty_json(&inventory, "inventory")?;
     let path = root.join(INVENTORY_PATH);
     if mode == Mode::Write {
         std::fs::write(&path, &published)

@@ -32,7 +32,7 @@ mod tests;
 
 use std::path::PathBuf;
 
-use crate::dev_common::{fail, project_root};
+use gmeow_dev_support::dev_common::{fail, project_root};
 
 /// The materialized external documentation distribution root, relative to the
 /// project root (the base `sync_docs` reconciles every rendered tree + the
