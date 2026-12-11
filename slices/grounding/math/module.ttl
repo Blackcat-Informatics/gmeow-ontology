@@ -10275,6 +10275,8 @@ math:incidenceSign
 math:orientation
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "orientation"@x-gmeow-english ;
+    skos:scopeNote "Use math:orientation to give a math:Cell its chosen math:CellOrientation value. The nearest neighbour is math:incidenceSign on a math:CellIncidence, which gives the plus or minus one coefficient of one face: choose math:incidenceSign for that coefficient and math:orientation for the choice a whole cell makes. Do not apply math:orientation to a math:CellIncidence, because its domain is math:Cell, and do not use it to state a numeric sign."@x-gmeow-english ;
+    skos:example "The filled triangle exf:t1, with vertices exf:v0, exf:v1 and exf:v2 (indices counted from 0), has math:orientation math:positivelyOriented. Its edges are exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0, and the orientation of exf:t1 is positive, in the order exf:v0, exf:v1, exf:v2, so each of the three incidences of exf:t1 on its edges has math:incidenceSign +1, and the boundary of exf:t1 is exf:e01 + exf:e12 + exf:e20. If exf:t1 instead had math:orientation math:negativelyOriented, each of those three signs would be −1 and the boundary would be −exf:e01 − exf:e12 − exf:e20. The focus is exf:t1."@x-gmeow-english ;
     skos:definition "Relates a math:Cell to the math:CellOrientation it carries — math:positivelyOriented or math:negativelyOriented. Domain math:Cell, range math:CellOrientation (stated in prose). It records the cell's own chosen orientation, distinct from the ±1 math:incidenceSign that a math:CellIncidence attaches to a boundary face."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
@@ -10336,6 +10338,8 @@ math:Cocycle
     a logic:Class ; logic:subClassOf math:Cochain ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Cocycle"@x-gmeow-english ;
+    skos:scopeNote "Use math:Cocycle for a math:Cochain known to be closed, whether or not it is also an image of a coboundary map. The nearest neighbour is math:Coboundary, which sits inside math:Cocycle: choose math:Coboundary when the cochain is known to be an image, and choose math:Cocycle when it is known only to be closed. Do not use math:Cocycle for a cochain whose closedness is not established: math:Cochain covers it."@x-gmeow-english ;
+    skos:example "In the filled triangle exf:t1 (vertices exf:v0, exf:v1 and exf:v2, indices counted from 0; edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0; the orientation of exf:t1 is positive, in the order exf:v0, exf:v1, exf:v2), let exf:g be the 1-cochain of the math:CochainComplex exf:L that assigns 3 to exf:e01, 2 to exf:e12 and −5 to exf:e20. Under the math:CoboundaryOperator exf:delta1 of exf:L, the value on exf:t1 is the sum, over the edges of exf:t1, of the value of exf:g on each edge times the incidence sign of exf:t1 on that edge. Each of those incidence signs is +1 for the stated orientation of exf:t1, so the value is 3 + 2 − 5 = 0. Hence exf:g, a math:Cocycle, is closed. The focus is exf:g."@x-gmeow-english ;
     skos:definition "An n-cocycle: a math:Cochain in the kernel of the coboundary operator (δc = 0) — a closed cochain, dual to a math:Cycle. A subclass of math:Cochain. The cocycles of a grade form the cocycle group ker δ, whose quotient by the coboundary group im δ is the cohomology group. It is NOT an arbitrary math:Cochain (a cocycle is closed, δc = 0) and NOT a math:Coboundary (every coboundary is a cocycle, but not conversely — that gap is cohomology)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
@@ -10390,6 +10394,8 @@ math:cycleOf
 math:boundaryOf
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "boundary of"@x-gmeow-english ;
+    skos:scopeNote "Use math:boundaryOf to name the math:ChainComplex in which a math:Boundary bounds. A math:Boundary is also a math:Chain, so it carries math:chainOf to its complex as well, and math:boundaryOf adds the claim that it bounds there. The nearest neighbour is math:chainOf: choose math:chainOf alone for a chain whose boundary status is not asserted. Do not use math:boundaryOf for such a chain, or for a math:Cycle that is not shown to bound."@x-gmeow-english ;
+    skos:example "In the math:ChainComplex exf:K of the filled triangle exf:t1 (vertices exf:v0, exf:v1 and exf:v2, indices counted from 0; edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0; the orientation of exf:t1 is positive, in the order exf:v0, exf:v1, exf:v2), the chain exf:b1 = exf:e01 + exf:e12 + exf:e20, with coefficient 1 on each edge, is the boundary of exf:t1. So the math:Boundary exf:b1 has exf:b1 math:boundaryOf exf:K, and it also has exf:b1 math:chainOf exf:K. The chain exf:c1 = exf:e01 + exf:e12 is linked to exf:K only by math:chainOf. The focus is exf:b1."@x-gmeow-english ;
     skos:definition "Relates a math:Boundary to the math:ChainComplex whose image of ∂ it lies in. Domain math:Boundary, range math:ChainComplex (stated in prose). A boundary is a chain that bounds inside a named complex."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
