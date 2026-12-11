@@ -365,6 +365,8 @@ make reason-verify   # one fresh native closure feeding reasoned-graph verify (n
 make reason-verify   # native reasoning + reasoned-graph verify (consistency), one closure (Docker-free)
 ```
 
+The producer can reuse a verified build from a per-host store. Set `GMEOW_PRODUCER_STORE` to an absolute directory (for example in the shell profile of the account that runs the gates) to enable it. Unset, every worktree builds its own producer. A worktree restores a stored pair only when its receipt verifies against the current recipe; the store keeps the newest three recipes.
+
 `make check` is the normal local gate and the normal synchronization entry point:
 it updates only byte-changed generated outputs, then runs fully Java/Docker-free
 validation (native EL/DL reasoning and native reasoned-graph verify). A clean

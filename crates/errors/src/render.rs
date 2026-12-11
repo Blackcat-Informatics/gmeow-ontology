@@ -12,9 +12,23 @@ use purrdf_lex::json::{
 
 use crate::model::{Finding, Location, RelatedLabel, Report, Rule};
 
-/// Render a report as stable pretty JSON.
+/// Render a report as stable pretty JSON, normalizing it first.
+///
+/// # Errors
+/// Refuses a report whose metadata cannot be projected to JSON.
 pub fn to_json(report: &Report) -> Result<String, DecodeError> {
-    Ok(json::write_pretty(&report.normalized().json_value()?))
+    to_json_normalized(&report.normalized())
+}
+
+/// Render an already normalized report as stable pretty JSON, without cloning it.
+///
+/// The caller normalizes the report (see [`Report::normalize`]); the output is then
+/// identical to [`to_json`].
+///
+/// # Errors
+/// Refuses a report whose metadata cannot be projected to JSON.
+pub fn to_json_normalized(report: &Report) -> Result<String, DecodeError> {
+    Ok(json::write_pretty(&report.json_value()?))
 }
 
 /// Render a report as SARIF 2.1.0.
@@ -32,9 +46,19 @@ pub fn to_json(report: &Report) -> Result<String, DecodeError> {
 /// per-category SARIF uploads on. Absent the key, no `automationDetails` is
 /// emitted (so existing single-category uploads are unchanged).
 pub fn to_sarif(report: &Report) -> Result<String, DecodeError> {
-    let normalized = report.normalized();
-    let rules = sarif_rules(&normalized);
-    let artifacts = sarif_artifacts(&normalized);
+    to_sarif_normalized(&report.normalized())
+}
+
+/// Render an already normalized report as SARIF 2.1.0, without cloning it.
+///
+/// The caller normalizes the report (see [`Report::normalize`]); the output is then
+/// identical to [`to_sarif`].
+///
+/// # Errors
+/// Refuses a report whose metadata cannot be projected to JSON.
+pub fn to_sarif_normalized(normalized: &Report) -> Result<String, DecodeError> {
+    let rules = sarif_rules(normalized);
+    let artifacts = sarif_artifacts(normalized);
     let results: Vec<Value> = normalized.findings.iter().map(sarif_result).collect();
     let mut run: Value = Object::new()
         .with(
@@ -53,7 +77,7 @@ pub fn to_sarif(report: &Report) -> Result<String, DecodeError> {
         .with("artifacts", artifacts)
         .with("results", results)
         .into();
-    if let Some(category) = sarif_category(&normalized)? {
+    if let Some(category) = sarif_category(normalized)? {
         run["automationDetails"] = Object::new().with("id", category.as_ref()).into();
     }
     if !normalized.metadata.is_empty() {
@@ -692,9 +716,16 @@ fn has_advisory_content(report: &Report, rules: &BTreeMap<&str, &Rule>) -> bool 
 
 /// Render a self-contained static HTML report.
 pub fn to_html(report: &Report) -> String {
-    let normalized = report.normalized();
-    let rules = rule_map(&normalized);
-    let advisory_css = if has_advisory_content(&normalized, &rules) {
+    to_html_normalized(&report.normalized())
+}
+
+/// Render an already normalized report as one self-contained HTML page, without cloning it.
+///
+/// The caller normalizes the report (see [`Report::normalize`]); the output is then
+/// identical to [`to_html`].
+pub fn to_html_normalized(normalized: &Report) -> String {
+    let rules = rule_map(normalized);
+    let advisory_css = if has_advisory_content(normalized, &rules) {
         "\n    .suggestions { margin: 0.25rem 0 0 0; padding-left: 1.2rem; color: #4b5563; font-size: 0.9rem; }\n    .help { color: #175cd3; font-size: 0.85rem; margin-left: 0.4rem; text-decoration: none; }\n    .help:hover { text-decoration: underline; }"
     } else {
         ""

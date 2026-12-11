@@ -101,11 +101,19 @@ pub(crate) fn execute(args: &[String]) -> Result<ExitCode> {
         .resolution
         .verify_current(&root, &recipe.source_inventory.selection)
         .map_err(fail)?;
+    let store = producer_store()?;
     let fresh = staged_is_fresh(&staged, &receipt_path, recipe)?;
-    if !fresh {
-        build(&root, &staged, &receipt_path, recipe)?;
-    } else {
+    if fresh {
         refresh_resolution(&root, &staged, &receipt_path, &admitted)?;
+    } else if let Some(store) = &store
+        && restore_from_store(store, recipe, &staged, &receipt_path)?
+    {
+        refresh_resolution(&root, &staged, &receipt_path, &admitted)?;
+    } else {
+        build(&root, &staged, &receipt_path, recipe)?;
+        if let Some(store) = &store {
+            publish_to_store(store, recipe, &staged, &receipt_path)?;
+        }
     }
     verify(&root, &staged, &receipt_path, recipe)?;
     election.unlock().map_err(fail)?;
@@ -1327,6 +1335,115 @@ fn staged_is_fresh(staged: &Path, receipt_path: &Path, recipe: &ExecutableRecipe
         .verify(staged, &receipt.recipe.digest().map_err(fail)?)
         .map_err(fail)?;
     Ok(&receipt.recipe == recipe)
+}
+
+/// Number of recipe entries the per-host producer store keeps; older entries are removed on publish.
+const PRODUCER_STORE_KEEP: usize = 3;
+
+/// The per-host store of verified producer pairs, selected by `GMEOW_PRODUCER_STORE`.
+///
+/// Unset means no store: each worktree builds its own pair. A set value must be an absolute
+/// path; it is created if absent.
+fn producer_store() -> Result<Option<PathBuf>> {
+    let Some(value) = std::env::var_os("GMEOW_PRODUCER_STORE") else {
+        return Ok(None);
+    };
+    let path = PathBuf::from(value);
+    if !path.is_absolute() {
+        return Err(fail("GMEOW_PRODUCER_STORE must be an absolute path"));
+    }
+    std::fs::create_dir_all(&path).map_err(fail)?;
+    Ok(Some(path))
+}
+
+/// The store entry directory for one recipe digest.
+fn store_entry(store: &Path, recipe: &ExecutableRecipe) -> Result<PathBuf> {
+    Ok(store.join(recipe.digest().map_err(fail)?))
+}
+
+/// Copy a stored pair into the worktree when it verifies against the current recipe.
+///
+/// Returns `false` when the store holds no entry for this recipe, so the caller builds. The
+/// freshness test is [`staged_is_fresh`], applied to the stored pair.
+fn restore_from_store(
+    store: &Path,
+    recipe: &ExecutableRecipe,
+    staged: &Path,
+    receipt_path: &Path,
+) -> Result<bool> {
+    let entry = store_entry(store, recipe)?;
+    let stored_binary = entry.join("gmeow-dev");
+    let stored_receipt = entry.join("gmeow-dev.receipt.json");
+    if !stored_receipt.try_exists().map_err(fail)? {
+        return Ok(false);
+    }
+    if !staged_is_fresh(&stored_binary, &stored_receipt, recipe)? {
+        return Err(fail(format!(
+            "producer store entry {} holds a pair that does not verify against its recipe",
+            entry.display()
+        )));
+    }
+    let parent = staged
+        .parent()
+        .ok_or_else(|| fail("missing staging directory"))?;
+    let temporary = parent.join(".producer-restore.tmp");
+    std::fs::copy(&stored_binary, &temporary).map_err(fail)?;
+    replace_staged_executable(&temporary, staged, receipt_path)?;
+    std::fs::copy(&stored_receipt, receipt_path).map_err(fail)?;
+    Ok(true)
+}
+
+/// Publish a freshly built pair as one complete store entry, then bound the store.
+///
+/// The pair is written to a staging directory and renamed into place, so a reader sees either
+/// no entry or a whole one. An entry that already exists for this recipe is kept as it is.
+fn publish_to_store(
+    store: &Path,
+    recipe: &ExecutableRecipe,
+    staged: &Path,
+    receipt_path: &Path,
+) -> Result<()> {
+    let entry = store_entry(store, recipe)?;
+    if !entry.try_exists().map_err(fail)? {
+        let staging = store.join(format!(".staging-{}", std::process::id()));
+        match std::fs::remove_dir_all(&staging) {
+            Ok(()) => {}
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+            Err(error) => return Err(fail(error)),
+        }
+        std::fs::create_dir_all(&staging).map_err(fail)?;
+        std::fs::copy(staged, staging.join("gmeow-dev")).map_err(fail)?;
+        std::fs::copy(receipt_path, staging.join("gmeow-dev.receipt.json")).map_err(fail)?;
+        if let Err(error) = std::fs::rename(&staging, &entry) {
+            // Another builder published this recipe first; its entry is identical by digest.
+            std::fs::remove_dir_all(&staging).map_err(fail)?;
+            if !entry.try_exists().map_err(fail)? {
+                return Err(fail(error));
+            }
+        }
+    }
+    prune_store(store)
+}
+
+/// Keep the newest [`PRODUCER_STORE_KEEP`] recipe entries and remove the rest by their paths.
+fn prune_store(store: &Path) -> Result<()> {
+    let mut entries: Vec<(std::time::SystemTime, PathBuf)> = Vec::new();
+    for item in std::fs::read_dir(store).map_err(fail)? {
+        let item = item.map_err(fail)?;
+        let name = item.file_name();
+        let is_entry =
+            item.file_type().map_err(fail)?.is_dir() && !name.to_string_lossy().starts_with('.');
+        if !is_entry {
+            continue;
+        }
+        let modified = item.metadata().map_err(fail)?.modified().map_err(fail)?;
+        entries.push((modified, item.path()));
+    }
+    entries.sort_by(|left, right| right.0.cmp(&left.0).then_with(|| left.1.cmp(&right.1)));
+    for (_, stale) in entries.into_iter().skip(PRODUCER_STORE_KEEP) {
+        std::fs::remove_dir_all(&stale).map_err(fail)?;
+    }
+    Ok(())
 }
 
 /// Retire the prior receipt before replacing its executable under the builder election lock.
