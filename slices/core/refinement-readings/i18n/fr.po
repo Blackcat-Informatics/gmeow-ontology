@@ -2779,3 +2779,59 @@ msgstr "Définir timeJoinBasis à cette valeur et conserver l’enregistrement d
 msgctxt "https://blackcatinformatics.ca/gmeow/timeJoinPacket|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:join gmeow:timeJoinBasis gmeow:timeJoinPacket ."
 msgstr "ex:join gmeow:timeJoinBasis gmeow:timeJoinPacket ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitDayPart|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "awaiting habit day part"
+msgstr "en attente de la partie de journée d’habitude"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitDayPart|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an open-item reading that is waiting for a habit figure to the day part of the figure it is waiting for."
+msgstr "Relie une lecture d’élément ouvert qui attend une figure d’habitude à la partie de journée de la figure qu’elle attend."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitDayPart|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Set only while the figure does not yet exist. It is asserted together with awaitingHabitActivity, and the pair names the one figure the reading waits for."
+msgstr "À n’asserter que tant que la figure n’existe pas encore. Elle s’asserte conjointement avec awaitingHabitActivity, et le couple désigne l’unique figure que la lecture attend."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitDayPart|http://www.w3.org/2004/02/skos/core#example"
+msgid "An open-item reading written before the habit figure for the morning day part and a drafting activity exists states both awaiting properties, naming that day part and that activity."
+msgstr "Une lecture d’élément ouvert écrite avant que la figure d’habitude de la partie de journée du matin et d’une activité de rédaction n’existe énonce les deux propriétés d’attente, désignant cette partie de journée et cette activité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitDayPart|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to let a consumer select the readings waiting for one day part’s habit figure by exact IRI."
+msgstr "À utiliser pour permettre à un consommateur de sélectionner, par IRI exact, les lectures qui attendent la figure d’une partie de journée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitDayPart|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it for a reading whose figure already exists, or without the matching awaitingHabitActivity value."
+msgstr "À éviter pour une lecture dont la figure existe déjà, ou sans la valeur correspondante d’awaitingHabitActivity."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitDayPart|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert the day part’s IRI as the object, together with awaitingHabitActivity on the same reading."
+msgstr "Donner l’IRI de la partie de journée comme objet, conjointement avec awaitingHabitActivity sur la même lecture."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitActivity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "awaiting habit activity"
+msgstr "en attente de l’activité d’habitude"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitActivity|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an open-item reading that is waiting for a habit figure to the activity whose figure it is waiting for."
+msgstr "Relie une lecture d’élément ouvert qui attend une figure d’habitude à l’activité dont elle attend la figure."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitActivity|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Set only while the figure does not yet exist. It is asserted together with awaitingHabitDayPart, and the pair names the one figure the reading waits for."
+msgstr "À n’asserter que tant que la figure n’existe pas encore. Elle s’asserte conjointement avec awaitingHabitDayPart, et le couple désigne l’unique figure que la lecture attend."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitActivity|http://www.w3.org/2004/02/skos/core#example"
+msgid "An open-item reading written before the habit figure for the morning day part and a drafting activity exists states the drafting activity here."
+msgstr "Une lecture d’élément ouvert écrite avant que la figure d’habitude de la partie de journée du matin et de l’activité de rédaction n’existe énonce ici l’activité de rédaction."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitActivity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to let a consumer select the readings waiting for one activity’s habit figure by exact IRI."
+msgstr "À utiliser pour permettre à un consommateur de sélectionner, par IRI exact, les lectures qui attendent la figure d’une activité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitActivity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it for a reading whose figure already exists, or without the matching awaitingHabitDayPart value."
+msgstr "À éviter pour une lecture dont la figure existe déjà, ou sans la valeur correspondante d’awaitingHabitDayPart."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitActivity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert the activity’s IRI as the object, together with awaitingHabitDayPart on the same reading."
+msgstr "Donner l’IRI de l’activité comme objet, conjointement avec awaitingHabitDayPart sur la même lecture."

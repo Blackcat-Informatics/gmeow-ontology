@@ -2779,3 +2779,59 @@ msgstr "将 timeJoinBasis 设为此值，并保留带时间记录、双方所提
 msgctxt "https://blackcatinformatics.ca/gmeow/timeJoinPacket|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:join gmeow:timeJoinBasis gmeow:timeJoinPacket ."
 msgstr "ex:join gmeow:timeJoinBasis gmeow:timeJoinPacket ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitDayPart|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "awaiting habit day part"
+msgstr "等待习惯日段"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitDayPart|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an open-item reading that is waiting for a habit figure to the day part of the figure it is waiting for."
+msgstr "将等待习惯数值的开放项读数与其所等待数值的日段相关联。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitDayPart|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Set only while the figure does not yet exist. It is asserted together with awaitingHabitActivity, and the pair names the one figure the reading waits for."
+msgstr "仅在数值尚不存在时设置。它与 awaitingHabitActivity 一同断言，二者共同指明读数所等待的唯一数值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitDayPart|http://www.w3.org/2004/02/skos/core#example"
+msgid "An open-item reading written before the habit figure for the morning day part and a drafting activity exists states both awaiting properties, naming that day part and that activity."
+msgstr "在早间日段与起草活动的习惯数值存在之前写入的开放项读数，陈述这两个等待属性，分别指明该日段与该活动。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitDayPart|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to let a consumer select the readings waiting for one day part’s habit figure by exact IRI."
+msgstr "用于让消费者按精确 IRI 选择等待某一日段习惯数值的读数。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitDayPart|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it for a reading whose figure already exists, or without the matching awaitingHabitActivity value."
+msgstr "避免为数值已存在的读数断言它，或在缺少对应 awaitingHabitActivity 值时断言它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitDayPart|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert the day part’s IRI as the object, together with awaitingHabitActivity on the same reading."
+msgstr "以日段的 IRI 作为宾语，并与同一读数上的 awaitingHabitActivity 一同断言。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitActivity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "awaiting habit activity"
+msgstr "等待习惯活动"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitActivity|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an open-item reading that is waiting for a habit figure to the activity whose figure it is waiting for."
+msgstr "将等待习惯数值的开放项读数与其所等待数值的活动相关联。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitActivity|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Set only while the figure does not yet exist. It is asserted together with awaitingHabitDayPart, and the pair names the one figure the reading waits for."
+msgstr "仅在数值尚不存在时设置。它与 awaitingHabitDayPart 一同断言，二者共同指明读数所等待的唯一数值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitActivity|http://www.w3.org/2004/02/skos/core#example"
+msgid "An open-item reading written before the habit figure for the morning day part and a drafting activity exists states the drafting activity here."
+msgstr "在早间日段与起草活动的习惯数值存在之前写入的开放项读数，在此陈述起草活动。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitActivity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to let a consumer select the readings waiting for one activity’s habit figure by exact IRI."
+msgstr "用于让消费者按精确 IRI 选择等待某一活动习惯数值的读数。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitActivity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it for a reading whose figure already exists, or without the matching awaitingHabitDayPart value."
+msgstr "避免为数值已存在的读数断言它，或在缺少对应 awaitingHabitDayPart 值时断言它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitActivity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert the activity’s IRI as the object, together with awaitingHabitDayPart on the same reading."
+msgstr "以活动的 IRI 作为宾语，并与同一读数上的 awaitingHabitDayPart 一同断言。"
