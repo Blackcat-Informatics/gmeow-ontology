@@ -30,10 +30,6 @@ gmeow-errors = { path = "../errors" }
 gmeow-pipeline = { path = "../pipeline", features = ["print"] }
 # The conformance runner and its golden writer, for `conformance-bless`.
 gmeow-conformance = { path = "../conformance" }
-# The DEVELOPER MCP surface `gmeow-dev mcp` serves: the consumer engine (pulled in
-# transitively) plus the four repo-reading tools this crate's checkout makes
-# possible, registered through the MCP extension seam.
-gmeow-mcp-dev = { path = "../mcp-dev" }
 # The consumer engine itself: the medium gate reads the bundle's medium resource off a
 # real `McpServer`, which is the surface a consumer actually sees.
 gmeow-mcp = { path = "../mcp" }

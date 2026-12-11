@@ -73,6 +73,8 @@ members = [
     "crates/dev-support",
     # The `gmeow-dev slice-quality*` command bodies, split out of the dev command surface.
     "crates/dev-slice-quality",
+    # The repository-anchored MCP developer server, its own binary so gmeow-dev does not link it.
+    "crates/dev-mcp",
     # The lang: form AST, content keys, and interning (FORMS): a pure rlib peer of
     # logic-compile with no reasoning-runtime deps, keying forms by structural content.
     "crates/lang-form",

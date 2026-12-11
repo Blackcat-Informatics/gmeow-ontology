@@ -1006,8 +1006,6 @@ pub enum Commands {
     /// Compile the statement-complete GTS snapshot and its ingestion companion.
     #[command(name = "compile-gts")]
     CompileGts(CompileGtsArgs),
-    /// Start the GMEOW MCP server (wired in the MCP task).
-    Mcp,
     /// Import the foundation corpus.
     #[command(name = "import-foundation")]
     ImportFoundation(ImportFoundationArgs),
@@ -1226,29 +1224,6 @@ fn info() -> i32 {
         );
     }
     0
-}
-
-/// `gmeow-dev mcp` — serve the native, repo-anchored MCP developer surface over
-/// stdio. Reads the on-disk `generated/dist/gmeow.gts` snapshot from the working
-/// tree (like every other dev command) and passes the repository root to
-/// [`gmeow_mcp_dev::dev_server`], which registers the four repo-reading maintenance
-/// tools (validate/reason/sync/constitution) plus the Constitution resource into the
-/// consumer surface through the MCP extension seam. Blocks on the JSON-RPC loop
-/// until EOF.
-fn mcp() -> i32 {
-    let root = project_root();
-    let bytes = match snapshot_bytes(&root) {
-        Ok(b) => b,
-        Err(code) => return code,
-    };
-    let server = match gmeow_mcp_dev::dev_server(&bytes, root) {
-        Ok(server) => server,
-        Err(e) => return dev_common::fail(format!("mcp: {e}")),
-    };
-    match server.run_stdio() {
-        Ok(()) => 0,
-        Err(e) => dev_common::fail(format!("mcp: {e}")),
-    }
 }
 
 /// Report a selected allocator observation failure through the dev CLI console.
@@ -1569,7 +1544,6 @@ pub fn run() -> i32 {
             public_key.as_deref(),
             profile.build_profile(),
         ),
-        Commands::Mcp => mcp(),
         Commands::ImportFoundation(ImportFoundationArgs { jsonl, out, nq }) => {
             dev_project::import_foundation(&jsonl, &out, nq.as_deref())
         }

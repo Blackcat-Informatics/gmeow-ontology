@@ -71,7 +71,6 @@ pub(crate) fn requires_admission(command: &Commands) -> bool {
         | Commands::Logic(crate::LogicArgs {
             command: LogicCommands::Compile { .. },
         })
-        | Commands::Mcp
         | Commands::SliceQuality(_)
         | Commands::SliceQualityGate
         | Commands::SliceQualitySeedFloors(_)

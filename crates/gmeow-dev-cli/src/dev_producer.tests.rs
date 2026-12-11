@@ -28,7 +28,6 @@ fn source_bound_commands_require_admission_without_dispatching_them() {
         ],
         vec!["gmeow-dev", "feedback"],
         vec!["gmeow-dev", "logic", "compile"],
-        vec!["gmeow-dev", "mcp"],
         vec!["gmeow-dev", "medium-sweep"],
         vec!["gmeow-dev", "medium-seed"],
         vec!["gmeow-dev", "docs-measure-verify"],
