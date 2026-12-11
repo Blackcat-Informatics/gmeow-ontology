@@ -27,9 +27,97 @@ use gmeow_build_inputs::{
 pub(crate) type Result<T> = gmeow_errors::Result<T>;
 const CONTRACT_ENV: &str = "GMEOW_PRODUCER_BUILD_CONTRACT";
 
+/// Registered code of the refusal that keeps a symbol-keeping recipe out of every
+/// operation that writes, publishes, or runs a producer.
+const DIAGNOSTIC_RECIPE_REFUSED: &str = "xtask.producer.diagnostic-recipe-refused";
+/// The switch that selects the diagnostic recipe for a read-only operation.
+const KEEP_SYMBOLS: &str = "--keep-symbols";
+
 /// Attach producer-build context to the shared typed evidence diagnostic.
 fn fail(error: impl std::fmt::Display) -> Diag {
     crate::evidence::failure(format!("producer build: {error}"))
+}
+
+/// Symbol policy of a producer recipe.
+///
+/// `Strip` is the admitted recipe. `Keep` is the diagnostic recipe: it differs only
+/// in retaining the symbol table (debuginfo is still stripped), which gives it its
+/// own recipe digest and its own staging path. No operation admits it for writing,
+/// publication, or execution.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum SymbolPolicy {
+    Strip,
+    Keep,
+}
+
+impl SymbolPolicy {
+    /// The `profile.pipeline.strip` Cargo configuration this policy selects.
+    #[must_use]
+    fn profile_config(self) -> &'static str {
+        match self {
+            Self::Strip => "profile.pipeline.strip=\"symbols\"",
+            Self::Keep => "profile.pipeline.strip=\"debuginfo\"",
+        }
+    }
+
+    /// The final rustc strip flag pinned into the recipe's encoded rustflags.
+    #[must_use]
+    fn rustc_flag(self) -> &'static str {
+        match self {
+            Self::Strip => "-Cstrip=symbols",
+            Self::Keep => "-Cstrip=debuginfo",
+        }
+    }
+
+    /// The staged executable path. The diagnostic recipe never shares the
+    /// admitted producer's path.
+    #[must_use]
+    fn staged(self, root: &Path) -> PathBuf {
+        match self {
+            Self::Strip => root.join("dist/bin/gmeow-dev"),
+            Self::Keep => root.join("dist/bin/diagnostic/gmeow-dev"),
+        }
+    }
+}
+
+/// Split the operation's own switches from its arguments. `--keep-symbols` is
+/// recognized only before a `--` command separator, so a forwarded producer
+/// command keeps its arguments verbatim.
+fn select_symbol_policy(args: &[String]) -> (SymbolPolicy, Vec<String>) {
+    let separator = args
+        .iter()
+        .position(|arg| arg == "--")
+        .unwrap_or(args.len());
+    let (own, forwarded) = args.split_at(separator);
+    let keep = own.iter().any(|arg| arg == KEEP_SYMBOLS);
+    let mut selected: Vec<String> = own
+        .iter()
+        .filter(|arg| *arg != KEEP_SYMBOLS)
+        .cloned()
+        .collect();
+    selected.extend_from_slice(forwarded);
+    let policy = if keep {
+        SymbolPolicy::Keep
+    } else {
+        SymbolPolicy::Strip
+    };
+    (policy, selected)
+}
+
+/// Refuse a symbol-keeping recipe for an operation that writes, publishes, or runs.
+fn diagnostic_recipe_refused(operation: &str) -> Diag {
+    Diag::new(
+        gmeow_errors::code::register_code(DIAGNOSTIC_RECIPE_REFUSED),
+        gmeow_errors::Grade::new(
+            gmeow_errors::Severity::Error,
+            gmeow_errors::FindingCategory::ModelingDisciplineViolation,
+            gmeow_errors::Standpoint::Binding,
+        ),
+        format!(
+            "producer {operation}: {KEEP_SYMBOLS} selects the diagnostic recipe, which no \
+             writing, publishing, or running operation admits"
+        ),
+    )
 }
 
 /// Dispatch a producer operation, printing typed failures and returning its exit status.
@@ -49,26 +137,36 @@ pub(super) fn command(args: Vec<String>) -> ExitCode {
 /// Verification never compiles. Build and run elect one builder, authenticate any
 /// staged pair, and rebuild an authenticated stale recipe or an absent receipt.
 /// Release the election lock before running the staged producer command.
+///
+/// `--keep-symbols` selects the diagnostic recipe for the read-only `source-selection`,
+/// `recipe` and `verify` operations. Every other operation refuses it before resolving
+/// anything, with the `xtask.producer.diagnostic-recipe-refused` diagnostic.
 pub(crate) fn execute(args: &[String]) -> Result<ExitCode> {
-    let root = crate::workspace_root();
+    let (symbols, args) = select_symbol_policy(args);
     let Some(operation) = args.first() else {
         return Err(fail("expected build, verify, recipe, or run -- COMMAND"));
     };
+    if symbols == SymbolPolicy::Keep
+        && !matches!(operation.as_str(), "source-selection" | "recipe" | "verify")
+    {
+        return Err(diagnostic_recipe_refused(operation));
+    }
+    let root = crate::workspace_root();
     if operation == "source-selection" && args.len() == 1 {
-        let resolved = resolve_context(&root)?;
+        let resolved = resolve_context(&root, symbols)?;
         println!(
             "{}",
             json::write_pretty(&resolved.source_selection.to_json())
         );
         return Ok(ExitCode::SUCCESS);
     }
-    let admitted = resolve_admission(&root)?;
+    let admitted = resolve_admission(&root, symbols)?;
     let recipe = &admitted.recipe;
     if operation == "recipe" && args.len() == 1 {
         println!("{}", recipe.digest().map_err(fail)?);
         return Ok(ExitCode::SUCCESS);
     }
-    let staged = root.join("dist/bin/gmeow-dev");
+    let staged = symbols.staged(&root);
     let receipt_path = staged.with_extension("receipt.json");
     if operation == "verify" && args.len() == 1 {
         verify(&root, &staged, &receipt_path, recipe)?;
@@ -110,7 +208,7 @@ pub(crate) fn execute(args: &[String]) -> Result<ExitCode> {
     {
         refresh_resolution(&root, &staged, &receipt_path, &admitted)?;
     } else {
-        build(&root, &staged, &receipt_path, recipe)?;
+        build(&root, &staged, &receipt_path, recipe, symbols)?;
         if let Some(store) = &store {
             publish_to_store(store, recipe, &staged, &receipt_path)?;
         }
@@ -215,9 +313,9 @@ fn validate_flags(flags: &[String]) -> Result<()> {
 
 /// Prepare a locked pipeline-profile Cargo build with admitted Rust and native flags.
 ///
-/// Force the selected C/C++ settings and symbol stripping while selecting only the
+/// Force the selected C/C++ settings and symbol policy while selecting only the
 /// developer producer binary. The returned command has not been executed.
-fn cargo_build(root: &Path, flags: &str, native_flags: &str) -> Command {
+fn cargo_build(root: &Path, flags: &str, native_flags: &str, symbols: SymbolPolicy) -> Command {
     let mut command = Command::new(cargo_program());
     command
         .current_dir(root)
@@ -231,7 +329,7 @@ fn cargo_build(root: &Path, flags: &str, native_flags: &str) -> Command {
             "--config",
             "env.CXXFLAGS.force=true",
         ])
-        .args(["--config", "profile.pipeline.strip=\"symbols\""])
+        .args(["--config", symbols.profile_config()])
         .args([
             "build",
             "--locked",
@@ -485,8 +583,8 @@ fn canonicalize_source_graph(units: &mut Vec<UnitSelection>, roots: &mut Vec<usi
     Ok(())
 }
 
-fn resolve_admission(root: &Path) -> Result<AdmittedProducer> {
-    let resolved = resolve_context(root)?;
+fn resolve_admission(root: &Path, symbols: SymbolPolicy) -> Result<AdmittedProducer> {
+    let resolved = resolve_context(root, symbols)?;
     let source_inventory =
         InputInventory::collect(root, &resolved.source_selection).map_err(fail)?;
     resolved
@@ -512,7 +610,7 @@ fn resolve_admission(root: &Path) -> Result<AdmittedProducer> {
 /// Resolve actual Cargo units without admitting source implementation. The
 /// extraction planner uses this read-only context before the strict source
 /// partition can be admitted; it never constructs an executable recipe.
-fn resolve_context(root: &Path) -> Result<ResolvedProducer> {
+fn resolve_context(root: &Path, symbols: SymbolPolicy) -> Result<ResolvedProducer> {
     let manifests = metadata_manifests(root)?;
     let resolution_inputs = CargoResolutionInputs::capture(
         root,
@@ -544,8 +642,8 @@ fn resolve_context(root: &Path) -> Result<ResolvedProducer> {
     let cpu = if portable { "x86-64-v3" } else { "native" };
     flags.push(format!("-Ctarget-cpu={cpu}"));
     // Some Cargo versions resolve an inherited strip setting to debuginfo.
-    // Pin the final rustc operation explicitly as part of the admitted recipe.
-    flags.push("-Cstrip=symbols".into());
+    // Pin the final rustc operation explicitly as part of the recipe.
+    flags.push(symbols.rustc_flag().into());
     flags.push("-Dwarnings".into());
     let native_flags = if portable {
         "-O3 -march=x86-64-v3 -mtune=generic"
@@ -553,7 +651,7 @@ fn resolve_context(root: &Path) -> Result<ResolvedProducer> {
         "-O3 -march=native -mtune=native"
     };
     let encoded = flags.join("\u{1f}");
-    let mut command = cargo_build(root, &encoded, native_flags);
+    let mut command = cargo_build(root, &encoded, native_flags, symbols);
     command.args(["--unit-graph", "-Z", "unstable-options"]);
     let graph: Value = record::read_document(checked_output(command)?.as_bytes()).map_err(fail)?;
     let units = graph["units"]
@@ -1467,13 +1565,20 @@ fn replace_staged_executable(temporary: &Path, staged: &Path, receipt_path: &Pat
 /// publication. Hash the prepared copy, retire the prior receipt, replace the
 /// executable, then atomically publish its receipt. Any compile, freshness,
 /// identity, or publication error fails.
-fn build(root: &Path, staged: &Path, receipt_path: &Path, recipe: &ExecutableRecipe) -> Result<()> {
+fn build(
+    root: &Path,
+    staged: &Path,
+    receipt_path: &Path,
+    recipe: &ExecutableRecipe,
+    symbols: SymbolPolicy,
+) -> Result<()> {
     let packages = metadata_package_ids(root)?;
     let environment = &recipe.compiler_environment;
     let mut command = cargo_build(
         root,
         &environment["CARGO_ENCODED_RUSTFLAGS"],
         &environment["CFLAGS"],
+        symbols,
     );
     command.env(CONTRACT_ENV, recipe.digest().map_err(fail)?);
     // A resolved workspace graph can exceed the platform's single-environment-
@@ -1534,7 +1639,7 @@ fn build(root: &Path, staged: &Path, receipt_path: &Path, recipe: &ExecutableRec
     }
     // Re-resolve after compiling: source/config changes during a build cannot be
     // stamped as the pre-build recipe.
-    let after = resolve_admission(root)?;
+    let after = resolve_admission(root, symbols)?;
     if &after.recipe != recipe {
         return Err(fail(
             "producer inputs changed during compilation; no receipt published",

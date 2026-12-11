@@ -158,6 +158,23 @@ pub(crate) fn admit() -> gmeow_errors::Result<()> {
             "producer receipt does not select the pipeline profile".into(),
         ));
     }
+    // The diagnostic recipe keeps the symbol table. It authenticates against its own
+    // embedded digest, so only this check keeps it from any command.
+    let final_strip = receipt
+        .recipe
+        .compiler_environment
+        .get("CARGO_ENCODED_RUSTFLAGS")
+        .and_then(|flags| {
+            flags
+                .split('\u{1f}')
+                .rfind(|flag| flag.starts_with("-Cstrip="))
+        });
+    if final_strip != Some("-Cstrip=symbols") {
+        return Err(fail(
+            "producer receipt does not strip symbols; a diagnostic producer is admitted for no command"
+                .into(),
+        ));
+    }
     let root = crate::dev_common::project_root();
     receipt
         .verify_current_sources(&root)

@@ -811,3 +811,20 @@ fn canonical_source_graph_retains_selected_target_edition() {
     canonicalize_source_graph(&mut legacy, &mut legacy_roots).unwrap();
     assert_ne!(modern, legacy);
 }
+
+/// INVARIANT: the symbol-keeping diagnostic recipe is admitted by no operation that
+/// writes, publishes, or runs a producer. `build` and `run` refuse `--keep-symbols`
+/// with the typed refusal before resolving, compiling, or staging anything.
+#[test]
+fn publishing_operations_refuse_the_symbol_keeping_recipe() {
+    let refused = gmeow_errors::code::register_code(DIAGNOSTIC_RECIPE_REFUSED);
+    for args in [
+        vec!["build", "--keep-symbols"],
+        vec!["run", "--keep-symbols", "--", "sync", "--mode", "update"],
+    ] {
+        let args: Vec<String> = args.into_iter().map(str::to_owned).collect();
+        let error =
+            execute(&args).expect_err("a publishing operation refuses the diagnostic recipe");
+        assert_eq!(error.code(), refused, "{args:?}: {error}");
+    }
+}
