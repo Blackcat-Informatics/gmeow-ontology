@@ -12575,6 +12575,8 @@ math:PersistentHomology logic:subClassOf
     [ a logic:Restriction ; logic:onProperty math:overFiltration ; logic:allValuesFrom math:Filtration ] ,
     [ a logic:Restriction ; logic:onProperty math:analysisOutput ; logic:minQualifiedCardinality 1 ; logic:onClass math:PersistenceDiagram ] ,
     [ a logic:Restriction ; logic:onProperty math:analysisOutput ; logic:allValuesFrom math:MathematicalObject ] ;
+    skos:scopeNote "The frame requires the analysis to name at least one input, exactly one filtration, and at least one persistence diagram as output. It states presence and cardinality only."@x-gmeow-english ;
+    skos:example "An analysis of a point cloud that names one filtration and one persistence diagram as its output satisfies the frame. An analysis naming no filtration isolates math:IncompletePersistentHomologyAnalysis."@x-gmeow-english ;
     gmeow:enforcesFailureClass math:IncompletePersistentHomologyAnalysis .
 
 math:DimensionalReduction logic:subClassOf
@@ -12584,6 +12586,8 @@ math:DimensionalReduction logic:subClassOf
     [ a logic:Restriction ; logic:onProperty math:targetDimension ; logic:maxQualifiedCardinality 1 ; logic:onDataRange xsd:nonNegativeInteger ] ,
     [ a logic:Restriction ; logic:onProperty math:analysisOutput ; logic:minQualifiedCardinality 1 ; logic:onClass math:Embedding ] ,
     [ a logic:Restriction ; logic:onProperty math:analysisOutput ; logic:allValuesFrom math:Embedding ] ;
+    skos:scopeNote "The frame requires at least one input, exactly one nonnegative integer target dimension, and at least one embedding as output. It checks presence and cardinality, not that the embedding preserves any property of its input."@x-gmeow-english ;
+    skos:example "A reduction of a data matrix that names the target dimension 2 and a two-dimensional embedding as output satisfies the frame. A reduction that omits the target dimension isolates math:IncompleteDimensionalityReductionAnalysis."@x-gmeow-english ;
     gmeow:enforcesFailureClass math:IncompleteDimensionalityReductionAnalysis .
 
 math:HamiltonianSystem logic:subClassOf
@@ -12599,6 +12603,8 @@ math:HamiltonianSystem logic:subClassOf
     [ a logic:Restriction ; logic:onProperty math:generatesFlow ; logic:minQualifiedCardinality 1 ; logic:onClass math:HamiltonianFlow ] ,
     [ a logic:Restriction ; logic:onProperty math:generatesFlow ; logic:maxQualifiedCardinality 1 ; logic:onClass math:HamiltonianFlow ] ,
     [ a logic:Restriction ; logic:onProperty math:generatesFlow ; logic:allValuesFrom math:HamiltonianFlow ] ;
+    skos:scopeNote "The frame requires exactly one state space, one symplectic form, one Hamiltonian function and one generated flow. It states presence and cardinality only."@x-gmeow-english ;
+    skos:example "A system with one phase space, one symplectic form, one energy function and one flow satisfies the frame. Naming a second phase space violates its single-valued restriction and isolates math:IncompleteHamiltonianSystem."@x-gmeow-english ;
     gmeow:enforcesFailureClass math:IncompleteHamiltonianSystem .
 
 # Graded-cell coverage: a math:Cell is well-formed only when its grade is
@@ -12622,6 +12628,7 @@ math:CellIncidence logic:subClassOf
     [ a logic:Restriction ; logic:onProperty math:incidenceCoface ; logic:minQualifiedCardinality 1 ; logic:onClass math:Cell ] ,
     [ a logic:Restriction ; logic:onProperty math:incidenceFace ; logic:minQualifiedCardinality 1 ; logic:onClass math:Cell ] ,
     [ a logic:Restriction ; logic:onProperty math:incidenceSign ; logic:minQualifiedCardinality 1 ; logic:onDataRange xsd:integer ] ;
+    skos:example "The incidence of an edge on one of its endpoint vertices, with the edge as coface, the vertex as face and sign 1, satisfies the frame. An incidence with no sign isolates math:UnorientedIncidence."@x-gmeow-english ;
     gmeow:enforcesFailureClass math:UnorientedIncidence .
 
 # Cochain-complex frame: a math:CochainComplex is well-formed only when it names its
@@ -12639,6 +12646,8 @@ math:CochainComplex logic:subClassOf
 math:Coboundary logic:subClassOf
     [ a logic:Restriction ; logic:onProperty math:coboundaryOf ; logic:minQualifiedCardinality 1 ; logic:onClass math:CoboundaryOperator ] ,
     [ a logic:Restriction ; logic:onProperty math:coboundaryOf ; logic:allValuesFrom math:CoboundaryOperator ] ;
+    skos:scopeNote "The frame requires a coboundary to name at least one coboundary operator it is the image under. It states presence and cardinality only."@x-gmeow-english ;
+    skos:example "A coboundary that names the coboundary operator it is the image under satisfies the frame. A coboundary that names no operator isolates math:IncompleteCoboundary."@x-gmeow-english ;
     gmeow:enforcesFailureClass math:IncompleteCoboundary .
 
 # Chain frame (light): a math:Chain must name its math:chainOf complex — a min-1
@@ -12677,6 +12686,8 @@ math:GlobalSection logic:subClassOf
     [ a logic:Restriction ; logic:onProperty math:overSheaf ; logic:allValuesFrom math:CellularSheaf ] ,
     [ a logic:Restriction ; logic:onProperty math:sectionRegion ; logic:minQualifiedCardinality 1 ; logic:onClass math:CellComplex ] ,
     [ a logic:Restriction ; logic:onProperty math:sectionRegion ; logic:allValuesFrom math:CellComplex ] ;
+    skos:scopeNote "The frame requires exactly one carrier sheaf and at least one section region. A region that is a proper subcomplex belongs to the separate cross-node constraint math:MisscopedSectionConstraint, not to this frame."@x-gmeow-english ;
+    skos:example "A global section of a cellular sheaf over a cell complex names that sheaf as its carrier and the complex as its region. A section that names a sheaf but no region isolates math:IncompleteGlobalSection."@x-gmeow-english ;
     gmeow:enforcesFailureClass math:IncompleteGlobalSection .
 
 # Local-section frame: a math:LocalSection declares the actual stalk-and-restriction
@@ -12691,6 +12702,8 @@ math:LocalSection logic:subClassOf
     [ a logic:Restriction ; logic:onProperty math:overSheaf ; logic:allValuesFrom math:CellularSheaf ] ,
     [ a logic:Restriction ; logic:onProperty math:sectionRegion ; logic:minQualifiedCardinality 1 ; logic:onClass math:CellComplex ] ,
     [ a logic:Restriction ; logic:onProperty math:sectionRegion ; logic:allValuesFrom math:CellComplex ] ;
+    skos:scopeNote "The frame requires exactly one carrier sheaf and at least one section region. It applies only to the local-section subclass, not to the general sheaf section, whose instances also serve as Hodge signals."@x-gmeow-english ;
+    skos:example "A local section over a declared cellular sheaf that covers a subcomplex names the sheaf and the region. A local section with no carrier sheaf isolates math:IncompleteSheafSection."@x-gmeow-english ;
     gmeow:enforcesFailureClass math:IncompleteSheafSection .
 
 # Gluing-obstruction frame: a math:GluingObstruction names the math:obstructionOf sheaf
@@ -12700,6 +12713,8 @@ math:GluingObstruction logic:subClassOf
     [ a logic:Restriction ; logic:onProperty math:obstructionOf ; logic:minQualifiedCardinality 1 ; logic:onClass math:CellularSheaf ] ,
     [ a logic:Restriction ; logic:onProperty math:obstructionOf ; logic:maxQualifiedCardinality 1 ; logic:onClass math:CellularSheaf ] ,
     [ a logic:Restriction ; logic:onProperty math:obstructionOf ; logic:allValuesFrom math:CellularSheaf ] ;
+    skos:scopeNote "The frame requires exactly one sheaf that the obstruction obstructs. It states that anchor only and does not compute the obstruction class."@x-gmeow-english ;
+    skos:example "A gluing obstruction in H¹ that names the cellular sheaf whose lifting it obstructs satisfies the frame. One that names no sheaf isolates math:UnanchoredGluingObstruction."@x-gmeow-english ;
     gmeow:enforcesFailureClass math:UnanchoredGluingObstruction .
 
 # Restriction-image frame: a math:RestrictionImage is well-formed only when it names
@@ -12712,6 +12727,8 @@ math:GluingObstruction logic:subClassOf
 math:RestrictionImage logic:subClassOf
     [ a logic:Restriction ; logic:onProperty math:imageSourceValue ; logic:minQualifiedCardinality 1 ; logic:onDataRange xsd:integer ] ,
     [ a logic:Restriction ; logic:onProperty math:imageTargetValue ; logic:minQualifiedCardinality 1 ; logic:onDataRange xsd:integer ] ;
+    skos:scopeNote "The frame requires one exact-integer input and one exact-integer output on a restriction image. It does not require a restriction map to declare an image, so a map with none is accepted."@x-gmeow-english ;
+    skos:example "A restriction image sending the integer 3 to the integer 1 names both values and satisfies the frame. A restriction image that names only its input isolates math:IncompleteRestrictionImage."@x-gmeow-english ;
     gmeow:enforcesFailureClass math:IncompleteRestrictionImage .
 
 # Multiparameter-filtration frame: a math:MultiparameterFiltration names its
@@ -12725,6 +12742,8 @@ math:MultiparameterFiltration logic:subClassOf
     [ a logic:Restriction ; logic:onProperty math:filtrationIndexPoset ; logic:allValuesFrom math:MathematicalObject ] ,
     [ a logic:Restriction ; logic:onProperty math:hasFiltrationStage ; logic:minQualifiedCardinality 1 ; logic:onClass math:FiltrationStage ] ,
     [ a logic:Restriction ; logic:onProperty math:hasFiltrationStage ; logic:allValuesFrom math:FiltrationStage ] ;
+    skos:scopeNote "The frame requires an index poset and at least one stage. The requirement that each stage carry a multi-index belongs to the cross-node constraint math:CollapsedMultiparameterFiltrationConstraint, not to this frame."@x-gmeow-english ;
+    skos:example "A bifiltration indexed by a product of two chains, with its poset named and at least one stage, satisfies the frame. A filtration with no stage isolates math:IncompleteMultiparameterFiltration."@x-gmeow-english ;
     gmeow:enforcesFailureClass math:IncompleteMultiparameterFiltration .
 
 # Persistence-module frame: a math:PersistenceModule names its math:moduleIndex
@@ -12735,6 +12754,8 @@ math:PersistenceModule logic:subClassOf
     [ a logic:Restriction ; logic:onProperty math:moduleIndex ; logic:allValuesFrom math:MathematicalObject ] ,
     [ a logic:Restriction ; logic:onProperty math:structureMap ; logic:minQualifiedCardinality 1 ; logic:onClass math:MathematicalObject ] ,
     [ a logic:Restriction ; logic:onProperty math:structureMap ; logic:allValuesFrom math:MathematicalObject ] ;
+    skos:scopeNote "The frame requires an index poset and at least one structure map. It checks no other property of the maps."@x-gmeow-english ;
+    skos:example "A module indexed by the integers that names its index and one structure map satisfies the frame. A module with no structure map isolates math:IncompletePersistenceModule."@x-gmeow-english ;
     gmeow:enforcesFailureClass math:IncompletePersistenceModule .
 
 # Persistence-morphism frame: a math:PersistenceMorphism names BOTH its
@@ -12746,6 +12767,8 @@ math:PersistenceMorphism logic:subClassOf
     [ a logic:Restriction ; logic:onProperty math:morphismSource ; logic:allValuesFrom math:PersistenceModule ] ,
     [ a logic:Restriction ; logic:onProperty math:morphismTarget ; logic:minQualifiedCardinality 1 ; logic:onClass math:PersistenceModule ] ,
     [ a logic:Restriction ; logic:onProperty math:morphismTarget ; logic:allValuesFrom math:PersistenceModule ] ;
+    skos:scopeNote "The frame requires both a source and a target persistence module. It states presence only."@x-gmeow-english ;
+    skos:example "A morphism that names a source module and a target module satisfies the frame. A morphism that names only its target isolates math:IncompletePersistenceMorphism."@x-gmeow-english ;
     gmeow:enforcesFailureClass math:IncompletePersistenceMorphism .
 
 # Connection frame: a math:Connection names what it is a connection ON

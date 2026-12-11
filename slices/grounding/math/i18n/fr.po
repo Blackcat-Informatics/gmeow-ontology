@@ -25490,6 +25490,98 @@ msgctxt "https://blackcatinformatics.ca/gmeow/slices/math|http://www.w3.org/2004
 msgid "The mathematics slice (core tier): the home of GMEOW Mathematics — the `math:` grounding layer, a peer of `logic:` and `lang:`. It owns local mathematical reference identity (concepts, symbols, notations, theories, contexts, and definitions), typed expression ASTs with strict zero-based contiguous slots, applied-category-theory referents (categories, morphisms, functors, and natural transformations), the sole dimensioned Quantity/value authority, number systems and exactness, arithmetic, sets, relations, functions, probability, and statistics. Expressions lower explicitly into `logic:` and render through `lang:`; external standards and upper ontologies are typed target correspondences, never semantic owners. Typed conformance failures make every well-formedness violation queryable, and preservation vocabulary is reused from the `logic:` loss ledger. The manifest is the sole source of slice identity and tier."
 msgstr "La tranche « mathematics » (niveau cœur) : le siège de GMEOW Mathématiques — la couche de fondement `math:`, pair de `logic:` et de `lang:`. Elle porte l’identité de référence mathématique locale (concepts, symboles, notations, théories, contextes et définitions), les AST d’expressions typés avec des emplacements stricts, contigus et indexés à partir de zéro, les référents de théorie des catégories appliquée (catégories, morphismes, foncteurs et transformations naturelles), la seule autorité de Quantité et de valeur dimensionnée, les systèmes de nombres et leur exactitude, l’arithmétique, les ensembles, les relations, les fonctions, les probabilités et la statistique. Les expressions s’abaissent explicitement vers `logic:` et se rendent par `lang:` ; les normes externes et les ontologies supérieures sont des correspondances cibles typées, jamais des propriétaires sémantiques. Les échecs de conformité typés rendent interrogeable chaque violation de bonne formation, et le vocabulaire de préservation est réutilisé depuis le registre de pertes de `logic:`. Le manifeste est la seule source de l’identité et du niveau de la tranche."
 
+msgctxt "https://blackcatinformatics.ca/math/PersistentHomology|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The frame requires the analysis to name at least one input, exactly one filtration, and at least one persistence diagram as output. It states presence and cardinality only."
+msgstr "Le cadre exige que l'analyse nomme au moins une entrée, exactement une filtration et au moins un diagramme de persistance en sortie. Il énonce seulement la présence et la cardinalité."
+
+msgctxt "https://blackcatinformatics.ca/math/PersistentHomology|http://www.w3.org/2004/02/skos/core#example"
+msgid "An analysis of a point cloud that names one filtration and one persistence diagram as its output satisfies the frame. An analysis naming no filtration isolates math:IncompletePersistentHomologyAnalysis."
+msgstr "Une analyse d'un nuage de points qui nomme une filtration et un diagramme de persistance en sortie satisfait le cadre. Une analyse sans filtration isole math:IncompletePersistentHomologyAnalysis."
+
+msgctxt "https://blackcatinformatics.ca/math/DimensionalReduction|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The frame requires at least one input, exactly one nonnegative integer target dimension, and at least one embedding as output. It checks presence and cardinality, not that the embedding preserves any property of its input."
+msgstr "Le cadre exige au moins une entrée, exactement une dimension cible entière non négative et au moins un plongement en sortie. Il vérifie la présence et la cardinalité, et non la conservation d'une propriété de l'entrée par le plongement."
+
+msgctxt "https://blackcatinformatics.ca/math/DimensionalReduction|http://www.w3.org/2004/02/skos/core#example"
+msgid "A reduction of a data matrix that names the target dimension 2 and a two-dimensional embedding as output satisfies the frame. A reduction that omits the target dimension isolates math:IncompleteDimensionalityReductionAnalysis."
+msgstr "La réduction d'une matrice de données qui nomme la dimension cible 2 et un plongement bidimensionnel en sortie satisfait le cadre. Une réduction qui omet la dimension cible isole math:IncompleteDimensionalityReductionAnalysis."
+
+msgctxt "https://blackcatinformatics.ca/math/HamiltonianSystem|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The frame requires exactly one state space, one symplectic form, one Hamiltonian function and one generated flow. It states presence and cardinality only."
+msgstr "Le cadre exige exactement un espace des états, une forme symplectique, une fonction de Hamilton et un flot engendré. Il énonce seulement la présence et la cardinalité."
+
+msgctxt "https://blackcatinformatics.ca/math/HamiltonianSystem|http://www.w3.org/2004/02/skos/core#example"
+msgid "A system with one phase space, one symplectic form, one energy function and one flow satisfies the frame. Naming a second phase space violates its single-valued restriction and isolates math:IncompleteHamiltonianSystem."
+msgstr "Un système ayant un espace de phase, une forme symplectique, une fonction d'énergie et un flot satisfait le cadre. Nommer un second espace de phase viole sa restriction de valeur unique et isole math:IncompleteHamiltonianSystem."
+
+msgctxt "https://blackcatinformatics.ca/math/Coboundary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The frame requires a coboundary to name at least one coboundary operator it is the image under. It states presence and cardinality only."
+msgstr "Le cadre exige qu'un cobord nomme au moins un opérateur de cobord dont il est l'image. Il énonce seulement la présence et la cardinalité."
+
+msgctxt "https://blackcatinformatics.ca/math/Coboundary|http://www.w3.org/2004/02/skos/core#example"
+msgid "A coboundary that names the coboundary operator it is the image under satisfies the frame. A coboundary that names no operator isolates math:IncompleteCoboundary."
+msgstr "Un cobord qui nomme l'opérateur de cobord dont il est l'image satisfait le cadre. Un cobord qui n'en nomme aucun isole math:IncompleteCoboundary."
+
+msgctxt "https://blackcatinformatics.ca/math/GlobalSection|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The frame requires exactly one carrier sheaf and at least one section region. A region that is a proper subcomplex belongs to the separate cross-node constraint math:MisscopedSectionConstraint, not to this frame."
+msgstr "Le cadre exige exactement un faisceau porteur et au moins une région de section. Une région qui est un sous-complexe propre relève de la contrainte inter-nœuds math:MisscopedSectionConstraint, non de ce cadre."
+
+msgctxt "https://blackcatinformatics.ca/math/GlobalSection|http://www.w3.org/2004/02/skos/core#example"
+msgid "A global section of a cellular sheaf over a cell complex names that sheaf as its carrier and the complex as its region. A section that names a sheaf but no region isolates math:IncompleteGlobalSection."
+msgstr "Une section globale d'un faisceau cellulaire sur un complexe cellulaire nomme ce faisceau comme porteur et le complexe comme région. Une section qui nomme un faisceau sans région isole math:IncompleteGlobalSection."
+
+msgctxt "https://blackcatinformatics.ca/math/LocalSection|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The frame requires exactly one carrier sheaf and at least one section region. It applies only to the local-section subclass, not to the general sheaf section, whose instances also serve as Hodge signals."
+msgstr "Le cadre exige exactement un faisceau porteur et au moins une région de section. Il ne s'applique qu'à la sous-classe des sections locales, non à la section de faisceau générale, dont les instances servent aussi de signaux de Hodge."
+
+msgctxt "https://blackcatinformatics.ca/math/LocalSection|http://www.w3.org/2004/02/skos/core#example"
+msgid "A local section over a declared cellular sheaf that covers a subcomplex names the sheaf and the region. A local section with no carrier sheaf isolates math:IncompleteSheafSection."
+msgstr "Une section locale d'un faisceau cellulaire déclaré qui couvre un sous-complexe nomme le faisceau et la région. Une section locale sans faisceau porteur isole math:IncompleteSheafSection."
+
+msgctxt "https://blackcatinformatics.ca/math/GluingObstruction|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The frame requires exactly one sheaf that the obstruction obstructs. It states that anchor only and does not compute the obstruction class."
+msgstr "Le cadre exige exactement un faisceau que l'obstruction obstrue. Il énonce seulement cet ancrage et ne calcule pas la classe d'obstruction."
+
+msgctxt "https://blackcatinformatics.ca/math/GluingObstruction|http://www.w3.org/2004/02/skos/core#example"
+msgid "A gluing obstruction in H¹ that names the cellular sheaf whose lifting it obstructs satisfies the frame. One that names no sheaf isolates math:UnanchoredGluingObstruction."
+msgstr "Une obstruction de recollement dans H¹ qui nomme le faisceau cellulaire dont elle obstrue le relèvement satisfait le cadre. Une obstruction qui ne nomme aucun faisceau isole math:UnanchoredGluingObstruction."
+
+msgctxt "https://blackcatinformatics.ca/math/RestrictionImage|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The frame requires one exact-integer input and one exact-integer output on a restriction image. It does not require a restriction map to declare an image, so a map with none is accepted."
+msgstr "Le cadre exige une entrée entière exacte et une sortie entière exacte pour une image de restriction. Il n'exige pas qu'une application de restriction déclare une image : une application sans image est acceptée."
+
+msgctxt "https://blackcatinformatics.ca/math/RestrictionImage|http://www.w3.org/2004/02/skos/core#example"
+msgid "A restriction image sending the integer 3 to the integer 1 names both values and satisfies the frame. A restriction image that names only its input isolates math:IncompleteRestrictionImage."
+msgstr "Une image de restriction qui envoie l'entier 3 vers l'entier 1 nomme les deux valeurs et satisfait le cadre. Une image qui ne nomme que son entrée isole math:IncompleteRestrictionImage."
+
+msgctxt "https://blackcatinformatics.ca/math/MultiparameterFiltration|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The frame requires an index poset and at least one stage. The requirement that each stage carry a multi-index belongs to the cross-node constraint math:CollapsedMultiparameterFiltrationConstraint, not to this frame."
+msgstr "Le cadre exige un poset d'indices et au moins une étape. L'exigence que chaque étape porte un multi-indice relève de la contrainte inter-nœuds math:CollapsedMultiparameterFiltrationConstraint, non de ce cadre."
+
+msgctxt "https://blackcatinformatics.ca/math/MultiparameterFiltration|http://www.w3.org/2004/02/skos/core#example"
+msgid "A bifiltration indexed by a product of two chains, with its poset named and at least one stage, satisfies the frame. A filtration with no stage isolates math:IncompleteMultiparameterFiltration."
+msgstr "Une bifiltration indexée par un produit de deux chaînes, dont le poset est nommé et qui possède au moins une étape, satisfait le cadre. Une filtration sans étape isole math:IncompleteMultiparameterFiltration."
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceModule|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The frame requires an index poset and at least one structure map. It checks no other property of the maps."
+msgstr "Le cadre exige un poset d'indices et au moins une application de structure. Il ne vérifie aucune autre propriété des applications."
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceModule|http://www.w3.org/2004/02/skos/core#example"
+msgid "A module indexed by the integers that names its index and one structure map satisfies the frame. A module with no structure map isolates math:IncompletePersistenceModule."
+msgstr "Un module indexé par les entiers qui nomme son indice et une application de structure satisfait le cadre. Un module sans application de structure isole math:IncompletePersistenceModule."
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceMorphism|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The frame requires both a source and a target persistence module. It states presence only."
+msgstr "Le cadre exige un module de persistance source et un module de persistance cible. Il énonce seulement la présence."
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceMorphism|http://www.w3.org/2004/02/skos/core#example"
+msgid "A morphism that names a source module and a target module satisfies the frame. A morphism that names only its target isolates math:IncompletePersistenceMorphism."
+msgstr "Un morphisme qui nomme un module source et un module cible satisfait le cadre. Un morphisme qui ne nomme que sa cible isole math:IncompletePersistenceMorphism."
+
+msgctxt "https://blackcatinformatics.ca/math/CellIncidence|http://www.w3.org/2004/02/skos/core#example"
+msgid "The incidence of an edge on one of its endpoint vertices, with the edge as coface, the vertex as face and sign 1, satisfies the frame. An incidence with no sign isolates math:UnorientedIncidence."
+msgstr "L'incidence d'une arête sur l'un de ses sommets extrémités, avec l'arête comme cobord, le sommet comme face et le signe 1, satisfait le cadre. Une incidence sans signe isole math:UnorientedIncidence."
+
 msgctxt "https://blackcatinformatics.ca/math/DiagonalDegenerateFiltration|http://www.w3.org/2004/02/skos/core#example"
 msgid "A bifiltration whose stage indices are always of the form (t, t) raises this failure."
 msgstr "Une bifiltration dont les indices d’étape ont toujours la forme (t, t) déclenche cet échec."
