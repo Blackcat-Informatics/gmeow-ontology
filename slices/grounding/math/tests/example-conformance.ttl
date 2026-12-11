@@ -298,7 +298,7 @@ ex:ecHeSchemeComplete a gmeow:ExampleConformance ;
 ex:ecHeSchemeProduced a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/conformance-fixtures/he-scheme-produced.ttl" ;
     gmeow:expectedOutcome gmeow:conforms ;
-    gmeow:conformanceRationale "The homomorphicEncryption flagship's worked example — the exact output of math::producers::additive_he_demo — a math:HomomorphicEncryptionScheme declaring math:homomorphicOver, math:securityAssumption (math:learningWithErrors), math:noiseModel, and — as a math:RingHomomorphism — math:preservedOperation and a resource-valued math:preservationLaw. It satisfies math:HomomorphicEncryptionSchemeShape, math:HomomorphismShape, and math:PreservationLawShape and validates with no findings." .
+    gmeow:conformanceRationale "The homomorphicEncryption flagship's worked example — the exact output of math::producers::additive_he_demo — an additive-only math:EncryptionScheme that is a math:Homomorphism, declaring math:preservedOperation and a resource-valued math:preservationLaw. It makes no ring, security or noise claim. It satisfies math:HomomorphismShape and math:PreservationLawShape and validates with no findings." .
 
 ex:ecHeMissingNoiseModel a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/counter-examples/he-scheme-missing-noise-model.ttl" ;

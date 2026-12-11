@@ -2276,7 +2276,7 @@ math:preservationLaw
     gmeow:useWhen "Use when a preservation claim needs to retain the actual structured law resource and its formula realization."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid a prose-only string, retyping an action merely to fit a narrowed subject description, or treating a selected HE formula as proof of all ring laws or a quotient theorem."@x-gmeow-english ;
     gmeow:howToUse "Link the existing subject to its actual law resource, retain the formula tree and operation interpretation, and preserve any separately checked result and evidence. Keep formula realization, truth checking and execution as distinct claims; do not manufacture a law from the link alone."@x-gmeow-english ;
-    skos:definition "Names a resource denoting a structured logic: formula for a preservation claim, with existing subjects including math:Homomorphism, homomorphic-encryption schemes and math:GroupAction; these subjects do not define a closed global domain. Examples include φ(a·b) = φ(a)·φ(b), action compatibility and Dec(E(a) ⊗ E(b)) = a ⊕ b. The value is never an opaque string: math: declares the law and logic: owns reasoning over its realized formula. A homomorphism without a preservation law is ill-formed; a descriptive link alone establishes neither checked truth nor execution."@x-gmeow-english ;
+    skos:definition "Names a resource denoting a structured logic: formula for a preservation claim, with existing subjects including math:Homomorphism, homomorphic-encryption schemes and math:GroupAction; these subjects do not define a closed global domain. Examples include φ(a·b) = φ(a)·φ(b), action compatibility and Dec(E(a) ⊗ E(b)) = a · b. The value is never an opaque string: math: declares the law and logic: owns reasoning over its realized formula. A homomorphism without a preservation law is ill-formed; a descriptive link alone establishes neither checked truth nor execution."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:kernel
@@ -2652,7 +2652,7 @@ math:WrongE8WeylOrder
 # Algebra — homomorphic encryption (the HE flagship) and secret sharing
 #
 # Homomorphic encryption is a ring homomorphism whose preservation law
-# (Dec(E(a) ⊗ E(b)) = a ⊕ b) is exactly what makes it useful — a logic: formula over
+# (Dec(E(a) ⊗ E(b)) = a · b) is exactly what makes it useful — a logic: formula over
 # the ring/lattice structure. It names the operation it is homomorphic over, its
 # lattice-hardness assumption, and its noise model; encrypt/evaluate/decrypt are
 # activities. The purest exercise of the one-way math: → logic: bridge.
@@ -2669,10 +2669,10 @@ math:EncryptionScheme
 
 math:HomomorphicEncryptionScheme
     a logic:Class ;
-    rdfs:subClassOf math:EncryptionScheme , math:RingHomomorphism ;
+    rdfs:subClassOf math:EncryptionScheme , math:Homomorphism ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Homomorphic Encryption Scheme"@x-gmeow-english ;
-    skos:definition "An encryption scheme that is (partially or fully) a math:RingHomomorphism — computation on ciphertexts corresponds to computation on plaintexts. It names the operation it is math:homomorphicOver, its math:securityAssumption (a math:LatticeHardnessAssumption), and its math:noiseModel; its math:preservationLaw is Dec(E(a) ⊗ E(b)) = a ⊕ b as a logic: formula; and its encrypt/evaluate/decrypt steps are gmeow:Activity processes. Both a math:EncryptionScheme and a math:RingHomomorphism — the same map+law object as det and the Weyl action."@x-gmeow-english ;
+    skos:definition "An encryption scheme that is a math:Homomorphism over the operation it is math:homomorphicOver: computation on ciphertexts corresponds to the named plaintext operation. It names that operation, its math:securityAssumption (a math:LatticeHardnessAssumption), and its math:noiseModel; its math:preservationLaw is the logic: formula stating that preservation for the selected operation; and its encrypt/evaluate/decrypt steps are gmeow:Activity processes. A scheme that preserves both ring operations is a math:RingHomomorphism, and the class does not assert that."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:LatticeHardnessAssumption
@@ -2692,7 +2692,7 @@ math:ringLearningWithErrors
     a logic:NamedIndividual , math:LatticeHardnessAssumption ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Ring Learning With Errors (RLWE)"@x-gmeow-english ;
-    skos:definition "The ring variant of Learning With Errors, over a math:PolynomialRing — more efficient and the basis of most practical homomorphic-encryption schemes."@x-gmeow-english .
+    skos:definition "The ring variant of Learning With Errors, over a quotient of a math:PolynomialRing by a cyclotomic polynomial (commonly X^n + 1 with n a power of two), not over the polynomial ring itself. It is more efficient than LWE and the basis of most practical homomorphic-encryption schemes."@x-gmeow-english .
 
 # --- Homomorphic-encryption properties ------------------------------------- #
 
