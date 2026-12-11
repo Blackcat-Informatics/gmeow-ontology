@@ -2183,8 +2183,8 @@ msgid "Direct-Sum Decomposition"
 msgstr "直和分解"
 
 msgctxt "https://blackcatinformatics.ca/math/DirectSumDecomposition|skos:definition"
-msgid "A decomposition of one mathematical object into explicitly named summands with zero pairwise intersection and a jointly exhaustive span in the declared category. Unlike a mere set partition, its summands are subobjects whose internal sum reconstructs the whole, not disjoint blocks of elements."
-msgstr "将一个数学对象分解为显式命名的加项，它们两两交为零，并在已声明范畴中共同张成全部。与单纯的集合划分不同，这些加项是通过内部和重构整体的子对象，而不是互不相交的元素块。"
+msgid "A decomposition of one mathematical object into explicitly named summands, each meeting the sum of the others only in zero, and a jointly exhaustive span in the declared category. Unlike a mere set partition, its summands are subobjects whose internal sum reconstructs the whole, not disjoint blocks of elements."
+msgstr "将一个数学对象分解为显式命名的加项，每个加项与其余加项之和的交仅为零，并在已声明范畴中共同张成全部。与单纯的集合划分不同，这些加项是通过内部和重构整体的子对象，而不是互不相交的元素块。"
 
 msgctxt "https://blackcatinformatics.ca/math/CliffordModuleDecomposition|rdfs:label"
 msgid "Clifford Module Decomposition"

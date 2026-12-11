@@ -2183,8 +2183,8 @@ msgid "Direct-Sum Decomposition"
 msgstr "Décomposition en somme directe"
 
 msgctxt "https://blackcatinformatics.ca/math/DirectSumDecomposition|skos:definition"
-msgid "A decomposition of one mathematical object into explicitly named summands with zero pairwise intersection and a jointly exhaustive span in the declared category. Unlike a mere set partition, its summands are subobjects whose internal sum reconstructs the whole, not disjoint blocks of elements."
-msgstr "Une décomposition d’un objet mathématique en sous-objets explicitement nommés, d’intersection deux à deux nulle et dont l’enveloppe conjointe est exhaustive dans la catégorie déclarée. Contrairement à une simple partition ensembliste, ses composantes sont des sous-objets dont la somme interne reconstitue le tout, et non des blocs disjoints d’éléments."
+msgid "A decomposition of one mathematical object into explicitly named summands, each meeting the sum of the others only in zero, and a jointly exhaustive span in the declared category. Unlike a mere set partition, its summands are subobjects whose internal sum reconstructs the whole, not disjoint blocks of elements."
+msgstr "Une décomposition d’un objet mathématique en sous-objets explicitement nommés, dont chacun ne rencontre la somme des autres qu’en zéro, et dont l’enveloppe conjointe est exhaustive dans la catégorie déclarée. Contrairement à une simple partition ensembliste, ses composantes sont des sous-objets dont la somme interne reconstitue le tout, et non des blocs disjoints d’éléments."
 
 msgctxt "https://blackcatinformatics.ca/math/CliffordModuleDecomposition|rdfs:label"
 msgid "Clifford Module Decomposition"

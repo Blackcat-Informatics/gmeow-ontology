@@ -11630,7 +11630,7 @@ math:DirectSumDecomposition
     a logic:Class ; logic:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Direct-Sum Decomposition"@x-gmeow-english ;
-    skos:definition "A decomposition of one mathematical object into explicitly named summands with zero pairwise intersection and a jointly exhaustive span in the declared category. Unlike a mere set partition, its summands are subobjects whose internal sum reconstructs the whole, not disjoint blocks of elements."@x-gmeow-english ;
+    skos:definition "A decomposition of one mathematical object into explicitly named summands, each meeting the sum of the others only in zero, and a jointly exhaustive span in the declared category. Unlike a mere set partition, its summands are subobjects whose internal sum reconstructs the whole, not disjoint blocks of elements."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:CliffordModuleDecomposition
