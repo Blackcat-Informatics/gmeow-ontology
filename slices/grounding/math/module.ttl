@@ -2692,6 +2692,8 @@ math:ringLearningWithErrors
     a logic:NamedIndividual , math:LatticeHardnessAssumption ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Ring Learning With Errors (RLWE)"@x-gmeow-english ;
+    skos:scopeNote "Choose math:ringLearningWithErrors when the problem is posed on a math:PolynomialRing; choose math:learningWithErrors for the unstructured linear form. Do not use this individual for a problem over plain vectors, because the ring structure that gives it its efficiency is then absent."@x-gmeow-english ;
+    skos:example "The focus is math:ringLearningWithErrors, and the example is abstract, with no numbers. The problem is posed over exf:R, an individual of math:PolynomialRing whose base ring the module does not name, and no degree is given for exf:R. The module records no property that links the problem to exf:R, so the link is stated here in prose and not as a triple. By contrast, the definition of math:learningWithErrors names no ring."@x-gmeow-english ;
     skos:definition "The ring variant of Learning With Errors, over a math:PolynomialRing — more efficient and the basis of most practical homomorphic-encryption schemes."@x-gmeow-english .
 
 # --- Homomorphic-encryption properties ------------------------------------- #
@@ -2717,6 +2719,8 @@ math:noiseModel
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "noise model"@x-gmeow-english ;
+    skos:scopeNote "Choose math:noiseModel to record how noise grows under the homomorphic operations of a scheme, and math:securityAssumption to record the hardness the scheme depends on; these are separate claims. Do not use math:noiseModel to record one measured noise value for one ciphertext, since the model describes growth across operations rather than a single reading."@x-gmeow-english ;
+    skos:example "The focus is exf:heScheme, a math:HomomorphicEncryptionScheme, which names exf:noise through math:noiseModel. Here exf:noise is an individual of the noise-model range that the module describes only in prose. Let exf:c0 be a fresh ciphertext, and let exf:c1 and exf:c2 be the ciphertexts after one and two homomorphic operations, with the index counted from 0 as the number of operations applied. Their noise levels are exf:n0, exf:n1 and exf:n2, and each must stay below the decryption threshold exf:T. The module gives no values for these levels or for exf:T, so the example names them and asserts no numbers."@x-gmeow-english ;
     skos:definition "Names the noise-growth model of a lattice-based scheme — noise accumulates with each homomorphic operation and must stay below a decryption threshold. Domain math:HomomorphicEncryptionScheme, range a noise-model object (stated in prose). A homomorphic scheme without a noise model is ill-formed."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 

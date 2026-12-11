@@ -26233,3 +26233,19 @@ msgstr "对方案的正向映射选择 math:encryptOperation，对反向映射�
 msgctxt "https://blackcatinformatics.ca/math/encryptOperation|http://www.w3.org/2004/02/skos/core#example"
 msgid "The focus is exf:cipher, an individual of math:EncryptionScheme. It names exf:encProcess, an individual of gmeow:Activity, through math:encryptOperation, and exf:decProcess, a second individual of gmeow:Activity, through math:decryptOperation. The activity exf:encProcess is the process that maps plaintext to ciphertext and exf:decProcess is the process that maps ciphertext back to plaintext; neither names a performed run or a result. Both edges run from the scheme to the activity, and the example gives no plaintext, ciphertext or key."
 msgstr "焦点为 exf:cipher，即 math:EncryptionScheme 的个体。它通过 math:encryptOperation 指向 exf:encProcess（gmeow:Activity 的个体），通过 math:decryptOperation 指向 exf:decProcess（第二个 gmeow:Activity 的个体）。活动 exf:encProcess 是将明文映射为密文的过程，exf:decProcess 是将密文映射回明文的过程；二者都不指某次已执行的运行或某个结果。两条边均由方案指向活动，示例不给出任何明文、密文或密钥。"
+
+msgctxt "https://blackcatinformatics.ca/math/ringLearningWithErrors|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose math:ringLearningWithErrors when the problem is posed on a math:PolynomialRing; choose math:learningWithErrors for the unstructured linear form. Do not use this individual for a problem over plain vectors, because the ring structure that gives it its efficiency is then absent."
+msgstr "当问题定义在 math:PolynomialRing 上时，选择 math:ringLearningWithErrors；对于无结构的线性形式，选择 math:learningWithErrors。不要把此个体用于普通向量上的问题，因为使其更高效的环结构在那里并不存在。"
+
+msgctxt "https://blackcatinformatics.ca/math/ringLearningWithErrors|http://www.w3.org/2004/02/skos/core#example"
+msgid "The focus is math:ringLearningWithErrors, and the example is abstract, with no numbers. The problem is posed over exf:R, an individual of math:PolynomialRing whose base ring the module does not name, and no degree is given for exf:R. The module records no property that links the problem to exf:R, so the link is stated here in prose and not as a triple. By contrast, the definition of math:learningWithErrors names no ring."
+msgstr "焦点为 math:ringLearningWithErrors，示例是抽象的，不含任何数字。该问题定义在个体 exf:R 上，exf:R 是 math:PolynomialRing 的个体，模块未命名其基环，也未给出 exf:R 的次数。模块中没有将该问题与 exf:R 相连的属性，因此此处以文字陈述该联系，而非写成三元组。相比之下，math:learningWithErrors 的定义未涉及任何环。"
+
+msgctxt "https://blackcatinformatics.ca/math/noiseModel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose math:noiseModel to record how noise grows under the homomorphic operations of a scheme, and math:securityAssumption to record the hardness the scheme depends on; these are separate claims. Do not use math:noiseModel to record one measured noise value for one ciphertext, since the model describes growth across operations rather than a single reading."
+msgstr "选择 math:noiseModel 记录方案的同态运算下噪声如何增长，选择 math:securityAssumption 记录方案所依赖的困难性假设；二者是独立的断言。不要用 math:noiseModel 记录某一密文的一次实测噪声值，因为该模型描述的是跨运算的增长，而非单次读数。"
+
+msgctxt "https://blackcatinformatics.ca/math/noiseModel|http://www.w3.org/2004/02/skos/core#example"
+msgid "The focus is exf:heScheme, a math:HomomorphicEncryptionScheme, which names exf:noise through math:noiseModel. Here exf:noise is an individual of the noise-model range that the module describes only in prose. Let exf:c0 be a fresh ciphertext, and let exf:c1 and exf:c2 be the ciphertexts after one and two homomorphic operations, with the index counted from 0 as the number of operations applied. Their noise levels are exf:n0, exf:n1 and exf:n2, and each must stay below the decryption threshold exf:T. The module gives no values for these levels or for exf:T, so the example names them and asserts no numbers."
+msgstr "焦点为 exf:heScheme，即 math:HomomorphicEncryptionScheme 的个体，它通过 math:noiseModel 指向 exf:noise。exf:noise 是值域中的个体，模块仅以文字描述该值域。令 exf:c0 为新鲜密文，exf:c1 与 exf:c2 分别为经历一次和两次同态运算后的密文，索引从 0 开始，等于所施加的运算次数。它们的噪声水平为 exf:n0、exf:n1 与 exf:n2，且每一者都必须保持低于解密阈值 exf:T。模块未给出这些水平或 exf:T 的取值，因此示例只命名它们，不断言任何数字。"
