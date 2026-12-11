@@ -1527,7 +1527,6 @@ dependencies = [
  "gmeow-logic",
  "gmeow-logic-compile",
  "gmeow-mcp",
- "gmeow-mcp-dev",
  "gmeow-music",
  "gmeow-ns",
  "gmeow-pipeline",
@@ -1546,6 +1545,14 @@ dependencies = [
  "tempfile",
  "trycmd",
  "ureq",
+]
+
+[[package]]
+name = "gmeow-dev-mcp"
+version = "0.4.0"
+dependencies = [
+ "gmeow-dev-support",
+ "gmeow-mcp-dev",
 ]
 
 [[package]]
