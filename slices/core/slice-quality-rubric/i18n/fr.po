@@ -2371,3 +2371,7 @@ msgstr "La tranche « slice-quality-rubric » de l’ontologie GMEOW (niveau cœ
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The GMEOW Slice-Quality Rubric Module — classes, properties, and individuals of the GMEOW super-vocabulary that make per-slice quality a queryable, reasoned, data-driven rubric."
 msgstr "Module GMEOW Grille de qualité des tranches — classes, propriétés et individus du super-vocabulaire GMEOW qui font de la qualité de chaque tranche une grille interrogeable, raisonnée et pilotée par les données."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProjectionCeilingCommitment|skos:scopeNote"
+msgid "Each record names one slice, one vocabulary and one count, and this class states the rule that applies to every record. A record exists only where the measured ungrounded residue is nonzero. The count is a ceiling, not a claim that the slice has no residue."
+msgstr "Chaque enregistrement nomme une tranche, un vocabulaire et un compte, et cette classe énonce la règle qui s'applique à chaque enregistrement. Un enregistrement n'existe que lorsque le résidu non fondé mesuré est non nul. Le compte est un plafond, et non l'affirmation que la tranche n'a aucun résidu."
