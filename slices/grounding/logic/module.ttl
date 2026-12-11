@@ -25697,6 +25697,45 @@ logic:termGreater
     gmeow:avoidWhen "Avoid asserting this predicate as data, binding an operand with it, coercing invalid literals, treating it as ordinary-rule rdfNumericGreater or claiming identical projected semantics for every RDF datatype."@x-gmeow-english ;
     gmeow:howToUse "Supply exactly two ordered operands and bind every variable through positive stored relations. Native evaluation compares shared finite numeric values; procedural projection emits greater-than or its less-than-or-equal negation. Retain explicit numeric admission for equivalence within a finite numeric profile."@x-gmeow-english .
 
+logic:termTypedLess
+    a logic:ObjectProperty ;
+    gmeow:groundingConceptDomain gmeow:groundingDomainLogical ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "term typed less than"@x-gmeow-english ;
+    skos:definition "A bound integrity predicate that holds when the first time or digest value is strictly before the second under the typed comparison of their shared value family."@x-gmeow-english ;
+    skos:scopeNote "The two ordered operands are original RDF terms. Time operands are xsd:dateTime or xsd:dateTimeStamp values that both carry a timezone; digest operands share one declared digest datatype. Any other pair is refused explicitly, and the refusal holds in both polarities: a refused comparison is never true and its negation is also refused. It creates no value or output binding and is never a stored tuple."@x-gmeow-english ;
+    skos:example "A bound integrity atom termTypedLess(startedAt, endedAt) tests that a run began before it ended, both operands being timestamps with a timezone."@x-gmeow-english ;
+    gmeow:useWhen "Use in an integrity Formula to order bound time values or same-datatype digests without lexical ordering, numeric coercion or RDF term-identity comparison."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid asserting this predicate as data, binding an operand with it, comparing a timezone-bearing time with a timezoneless one, ordering digests of different datatypes, or using the numeric termGreater for time or digest operands."@x-gmeow-english ;
+    gmeow:howToUse "Supply exactly two ordered operands and bind every variable through positive stored relations. State frame, profile and algorithm compatibility as a separate premise; this predicate does not establish it. Native evaluation uses the typed literal comparison with the declared digest profile."@x-gmeow-english .
+
+logic:termTypedAtMost
+    a logic:ObjectProperty ;
+    gmeow:groundingConceptDomain gmeow:groundingDomainLogical ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "term typed at most"@x-gmeow-english ;
+    skos:definition "A bound integrity predicate that holds when the first time or digest value is before or equal to the second under the typed comparison of their shared value family."@x-gmeow-english ;
+    skos:scopeNote "The two ordered operands are original RDF terms with the same value families and refusal behaviour as the typed less-than predicate. Equality is equality of the typed value, not of the lexical form. A refused comparison is never true and its negation is also refused."@x-gmeow-english ;
+    skos:example "A bound integrity atom termTypedAtMost(observedAt, recordedAt) tests that a fact was recorded no earlier than it was observed."@x-gmeow-english ;
+    gmeow:useWhen "Use in an integrity Formula for a non-strict order over bound time values or same-datatype digests."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid asserting this predicate as data, binding an operand with it, coercing operands of different families, or using it where the strict order is meant."@x-gmeow-english ;
+    gmeow:howToUse "Supply exactly two ordered operands and bind every variable through positive stored relations. State frame, profile and algorithm compatibility as a separate premise."@x-gmeow-english .
+
+logic:termTypedEqual
+    a logic:ObjectProperty ;
+    gmeow:groundingConceptDomain gmeow:groundingDomainLogical ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "term typed equal"@x-gmeow-english ;
+    skos:definition "A bound integrity predicate that holds when the first time or digest value equals the second under the typed comparison of their shared value family."@x-gmeow-english ;
+    skos:scopeNote "The two ordered operands are original RDF terms. Two time values with a timezone are equal when they denote one instant. Two digests are equal only within one declared digest datatype. Any other pair is refused in both polarities, so its negation is not true either; this differs from the RDF term-identity predicate termEqual."@x-gmeow-english ;
+    skos:example "A bound integrity atom termTypedEqual(sealedAt, closedAt) tests that two timestamps denote the same instant even when written in different timezones."@x-gmeow-english ;
+    gmeow:useWhen "Use in an integrity Formula to compare time instants or same-datatype digests by value."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid asserting this predicate as data, binding an operand with it, using it for RDF term identity (use termEqual) or relying on its negation to hold for operands that are refused."@x-gmeow-english ;
+    gmeow:howToUse "Supply exactly two ordered operands and bind every variable through positive stored relations. State frame, profile and algorithm compatibility as a separate premise."@x-gmeow-english .
+
 # --- Schematic individuals: determination and concretization ---------------------
 
 logic:SchematicIndividual

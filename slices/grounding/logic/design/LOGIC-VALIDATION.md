@@ -464,3 +464,47 @@ comparison sibling or grounding seam (Principles 4, 12, 17 and 19).
 Ordinary constraints without an authored failure-class binding retain their
 generated procedural-validation role; this declaration does not select native
 violation-marker production or establish runtime qualification.
+
+## Bound typed order comparisons over time and digests
+
+`logic:termTypedLess`, `logic:termTypedAtMost` and `logic:termTypedEqual` are
+bound integrity predicates with exactly two ordered operands. They are one
+predicate per relation, following the convention of `logic:termEqual`,
+`logic:termDistinct` and `logic:termGreater`; a single operator-parameterized
+predicate would not match that convention.
+
+The supported value families are frozen here and nowhere else:
+
+- the built-in time family: `xsd:dateTime` and `xsd:dateTimeStamp`;
+- the digest family: the datatypes a caller declares in an explicit digest
+  profile, each with a fixed-length lexical form. A digest profile may not
+  replace a built-in time datatype.
+
+Two time values that both carry a timezone compare by instant. A time value
+with a timezone against one without is a refusal, not a comparison. Two digest
+values compare only within one declared digest datatype. Any other pair is a
+refusal.
+
+Each predicate keeps the original operands in comparison order. Its truth is
+decided, or refused with the original operands, in both polarities: a refused
+comparison is never true, and its negation is also a refusal. A refusal is
+never coerced into a comparison of lexical forms, numeric values or RDF term
+identity. The native integrity path preserves the same original terms that the
+bound numeric comparison preserves.
+
+Formula position: integrity Formulas only. The predicates never create a value,
+never bind an output and never become a stored relation. A law that compares
+frame, profile or algorithm compatibility states that premise separately; these
+predicates do not establish it.
+
+Target policy: the procedural projection lowers each predicate to the
+projection's own typed comparison only where the target expresses the same
+value families and refusal behaviour. Where it does not, the projection records
+the predicate as loss in the loss ledger and refuses to emit a weaker
+comparison. The numeric integrity comparison (`logic:termGreater`) is never
+used for time or digest operands.
+
+Lowering to the native evaluator is Rust work owned by the compiler. It maps
+each predicate to PurRDF's literal comparison with the caller's declared digest
+profile. This design section states the contract that lowering must satisfy;
+it does not claim that lowering exists.
