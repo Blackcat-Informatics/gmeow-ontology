@@ -2745,3 +2745,43 @@ ex:rowSchShareUnit17 a gmeow:ExpectedRow ;
 
 ex:rowSchShareUnit18 a gmeow:ExpectedRow ;
     gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "unit" ; gmeow:cellValueIri sch:unit18 ] .
+
+ex:cqObservedAchievement a gmeow:CompetencyQuestion ;
+    gmeow:cqQueryFile "slices/grounding/logic/queries/competency/goal-request.rq" ;
+    gmeow:cqExternalCorpus <urn:gmeow:goal-demo:corpus> ;
+    gmeow:cqDataFile "tests/fixtures/goal-request.trig" ;
+    gmeow:cqReasoning gmeow:reasoningLogic ;
+    gmeow:cqRationale "An attributed arrival settles the selected achievement while its path remains open. A counterclaim in a different world cannot change that judgment." ;
+    gmeow:cqExpectAsk true .
+
+ex:cqRchopsReported a gmeow:CompetencyQuestion ;
+    gmeow:cqQueryFile "slices/grounding/logic/queries/competency/rchops21-reported.rq" ;
+    gmeow:cqExternalCorpus <urn:openehr:rchops21:reported> ;
+    gmeow:cqDataFile "../../../docs/APPLIED_CATEGORY_THEORY/fixtures/rchops21.observed.ttl" ;
+    gmeow:cqImportFile "../../../docs/APPLIED_CATEGORY_THEORY/fixtures/rchops21.plan.ttl" ;
+    gmeow:cqReasoning gmeow:reasoningLogic ;
+    gmeow:cqRationale "Only three occurrences in the partial record instantiate schemas of the imported plan. The guard, alternative branch, compensation and remaining cycles supply no further observations." ;
+    gmeow:cqExactRows true ;
+    gmeow:cqResultShape ex:cqRchopsReportedShape ;
+    gmeow:cqExpectRow ex:rowRchopsPremedicate , ex:rowRchopsAdminister , ex:rowRchopsObserve .
+
+ex:cqRchopsReportedShape a logic:ResultShape ;
+    logic:declaresColumn
+        [ logic:columnVariable "event" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "schema" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:shapeCardinality logic:RowsExact .
+
+ex:rowRchopsPremedicate a gmeow:ExpectedRow ;
+    gmeow:rowCell
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "event" ; gmeow:cellValueIri <urn:gmeow:execution:rchops21/cycle-1/premedicate> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "schema" ; gmeow:cellValueIri <urn:gmeow:action:premedicate> ] .
+
+ex:rowRchopsAdminister a gmeow:ExpectedRow ;
+    gmeow:rowCell
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "event" ; gmeow:cellValueIri <urn:gmeow:execution:rchops21/cycle-1/administer> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "schema" ; gmeow:cellValueIri <urn:gmeow:action:administer-regime> ] .
+
+ex:rowRchopsObserve a gmeow:ExpectedRow ;
+    gmeow:rowCell
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "event" ; gmeow:cellValueIri <urn:gmeow:execution:rchops21/cycle-1/observe> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "schema" ; gmeow:cellValueIri <urn:gmeow:action:observe-response> ] .

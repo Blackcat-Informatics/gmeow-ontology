@@ -16,8 +16,8 @@
 //! Lawful `put` comes from exactly two sources, never from naive backward-execution (the
 //! amnesic anti-pattern):
 //!
-//! 1. **a declared mnemomorphic witness** — `mnemomorphic = true` on an injective-enough rung
-//!    (≤ [`crate::ir::MorphismClass::WellBehavedLens`]). The candidate requests recovery
+//! 1. **a declared mnemomorphic witness** on an isomorphism or section.
+//!    The candidate requests recovery
 //!    of `S` along that witness: a `CompleteOver` preservation claim carrying
 //!    an unverified [`CorrespondenceLaw::SectionLaw`] obligation — `put ∘ get
 //!    = id_S`. Only the native executor can discharge it under its actual evidence class.
@@ -126,10 +126,8 @@ pub(crate) enum PutClass {
 
 /// Classify one cell's `put` up-lift from the three inputs the derivation reads — the
 /// SINGLE authority for the polarity decision. The `CompleteOver` arm is the
-/// witness-retraction predicate: `mnemomorphic` on an injective-enough rung
-/// (`Isomorphism` / `SectionRetraction` / `WellBehavedLens`), decided by the explicit
-/// [`MorphismClass::is_injective_rung`] predicate rather than the fragile derived-`Ord`
-/// `≤ WellBehavedLens` comparison (a spine reorder must not silently reclassify recovery).
+/// witness-retraction predicate. A recovery candidate requires a retained witness
+/// on a rung that requires source injectivity under [`MorphismClass::is_injective_rung`].
 /// A non-empty `law_claims` without a witness is `ValidationOnly`; otherwise `Unsupported`.
 pub(crate) fn classify_put(
     mnemomorphic: bool,

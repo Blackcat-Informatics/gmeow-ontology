@@ -13,6 +13,39 @@ use super::*;
 
 const BASE: &str = "https://example.org/explanation/transitive-derivation/";
 
+/// An ideal-world goal needs that world's evidence even with an identical local fact.
+#[test]
+fn goal_explanation_resolves_only_the_selected_observation() {
+    let mut rows = transitive_rows();
+    let mut observed = rows[0].clone();
+    observed.predicate = "http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies".into();
+    observed.obj = "<<( <urn:s> <urn:p> <urn:o> )>>".into();
+    observed.source_quad_ids = vec![reifier_from_row(&observed)];
+    rows[0] = observed.clone();
+    observed.graph = "urn:world:ideal".into();
+    rows[2].rule_iri = crate::teleology::TELEOLOGY_RULE_IRI.into();
+    rows[2].source_quad_ids[0] = crate::modal::occurrence_id(
+        &observed.graph,
+        &observed.subject,
+        &observed.predicate,
+        &observed.obj,
+    );
+    assert!(matches!(
+        explain_one(&rows, 2),
+        Err(ExplainError::UnresolvedReifier { .. })
+    ));
+    rows.push(observed);
+    let proof = explain_one(&rows, 2).expect("the selected world supplies the observation");
+    assert!(proof.cited_iris.contains("urn:world:ideal"));
+    assert!(proof.cited_iris.iter().all(|iri| !iri.starts_with('<')));
+    assert!(
+        proof
+            .step_skeleton
+            .iter()
+            .any(|step| step.graph_iri == "urn:world:ideal")
+    );
+}
+
 /// Build the three rows for the transitive-derivation case (two asserted facts +
 /// one derived quad), in the same input order the runner produces them.
 fn transitive_rows() -> Vec<Row> {

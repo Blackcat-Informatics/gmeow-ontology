@@ -150,6 +150,7 @@ ex:wfCats
     a lang:WordForm ;
     rdfs:label "cats"@x-gmeow-english ;
     lang:inSignSystem ex:english ;
+    lang:lexemeOf ex:lexCat ;
     lang:inflectionOf ex:lexCat ;
     lang:morphFeature ex:featPlur .
 
@@ -157,6 +158,7 @@ ex:wfChase
     a lang:WordForm ;
     rdfs:label "chase"@x-gmeow-english ;
     lang:inSignSystem ex:english ;
+    lang:lexemeOf ex:lexChase ;
     lang:inflectionOf ex:lexChase ;
     lang:morphFeature ex:featPres .
 
@@ -164,6 +166,7 @@ ex:wfMice
     a lang:WordForm ;
     rdfs:label "mice"@x-gmeow-english ;
     lang:inSignSystem ex:english ;
+    lang:lexemeOf ex:lexMouse ;
     lang:inflectionOf ex:lexMouse ;
     lang:morphFeature ex:featPlur .
 
@@ -314,14 +317,14 @@ ex:featPast
     lang:featureKey lang:featTense ;
     lang:featureValue lang:valPast .
 
-# Word forms shared across both readings ("I", "saw", "her") plus the two
-# category-distinct forms of "duck". "I" and "her" have no lang:partOfSpeech
-# individual in the framework's part-of-speech inventory (which carries only
-# noun and verb), so their CoNLL-U UPOS is the Universal Dependencies "other"
-# tag X — a faithful encoding, never a fabricated category.
+# Both readings share the pronouns. The examples leave their part of speech
+# unspecified, so the UD rows carry "_" and the loss ledger names the gap.
+ex:lexI a lang:Lexeme ; rdfs:label "I"@x-gmeow-english ; lang:inSignSystem ex:english .
+ex:lexShe a lang:Lexeme ; rdfs:label "she"@x-gmeow-english ; lang:inSignSystem ex:english .
 
 ex:wfI
     a lang:WordForm ;
+    lang:lexemeOf ex:lexI ;
     rdfs:label "I"@x-gmeow-english ;
     lang:inSignSystem ex:english .
 
@@ -329,11 +332,13 @@ ex:wfSaw
     a lang:WordForm ;
     rdfs:label "saw"@x-gmeow-english ;
     lang:inSignSystem ex:english ;
+    lang:lexemeOf ex:lexSee ;
     lang:inflectionOf ex:lexSee ;
     lang:morphFeature ex:featPast .
 
 ex:wfHer
     a lang:WordForm ;
+    lang:lexemeOf ex:lexShe ;
     rdfs:label "her"@x-gmeow-english ;
     lang:inSignSystem ex:english .
 
@@ -341,12 +346,14 @@ ex:wfDuckNoun
     a lang:WordForm ;
     rdfs:label "duck"@x-gmeow-english ;
     lang:inSignSystem ex:english ;
+    lang:lexemeOf ex:lexDuckBird ;
     lang:inflectionOf ex:lexDuckBird .
 
 ex:wfDuckVerb
     a lang:WordForm ;
     rdfs:label "duck"@x-gmeow-english ;
     lang:inSignSystem ex:english ;
+    lang:lexemeOf ex:lexDuckCrouch ;
     lang:inflectionOf ex:lexDuckCrouch .
 
 ex:analysisDuckBird

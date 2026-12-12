@@ -98,14 +98,14 @@ math:Quantity skos:closeMatch qudt:QuantityValue {|
     logic:preservationKind logic:ValidationOnly
 |} .
 
-math:quantityValue skos:closeMatch qudt:quantityValue {|
+math:quantityValue skos:closeMatch qudt:numericValue {|
     a logic:GroundingCorrespondence ;
     gmeow:sssomFile "gmeow-qudt.sssom.tsv" ;
     gmeow:justification semapv:ManualMappingCuration ;
     gmeow:confidence 0.9 ;
-    gmeow:comment "Both properties carry the concrete numeric magnitude of their quantity object; closeMatch remains validation-only because the surrounding GMEOW quantity contract also requires dimension and keeps observation qualifiers in their owning slices." ;
+    gmeow:comment "qudt:numericValue carries the magnitude of a qudt:QuantityValue. The mapping supports validation because a GMEOW quantity also requires a dimension and keeps observation qualifiers in their owning slices." ;
     logic:sourceEndpoint math:quantityValue ;
-    logic:targetEndpoint qudt:quantityValue ;
+    logic:targetEndpoint qudt:numericValue ;
     logic:morphismClass logic:AffineCorrespondence ;
     logic:morphismKind logic:InstitutionMorphism ;
     logic:preservationKind logic:ValidationOnly

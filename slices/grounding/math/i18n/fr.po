@@ -15591,8 +15591,8 @@ msgid "Each row represents an outcome assignment in the declared joint scope. Th
 msgstr "Chaque ligne représente une affectation d’issue dans le périmètre conjoint déclaré. Les issues doivent être disjointes et exhaustives, avec une masse non négative normalisée. Une collection nommée de lignes peut avoir une somme égale à un tout en omettant ou en dupliquant des affectations ; la normalisation arithmétique seule n’établit donc pas un modèle conjoint complet."
 
 msgctxt "https://blackcatinformatics.ca/math/JointProbabilityTable|http://www.w3.org/2004/02/skos/core#example"
-msgid "The probability scene gives ex:rainSprinklerJoint four logic:jointOutcome rows with logic:jointProbability values 0.3, 0.2, 0.4 and 0.1. They sum to one; row names and comments describe rain and sprinkler assignments, without structured assignment triples in those records."
-msgstr "La scène de probabilité donne à ex:rainSprinklerJoint quatre lignes logic:jointOutcome dont les valeurs logic:jointProbability sont 0.3, 0.2, 0.4 et 0.1. Leur somme vaut un ; les noms de lignes et les commentaires décrivent des affectations de pluie et d’arroseur, sans triplets structurés d’affectation dans ces enregistrements."
+msgid "The four outcomes of ex:rainSprinklerJoint carry exact masses 0.3, 0.2, 0.4 and 0.1. Each logic:outcomeAssignment names a fact true in that row. Neither fact holds in the last row."
+msgstr "Les quatre issues de ex:rainSprinklerJoint ont pour masses exactes 0,3, 0,2, 0,4 et 0,1. Chaque logic:outcomeAssignment nomme un fait vrai dans la ligne. Aucun des deux faits ne vaut dans la dernière ligne."
 
 msgctxt "https://blackcatinformatics.ca/math/JointProbabilityTable|https://blackcatinformatics.ca/gmeow/useWhen"
 msgid "Use for an explicitly tabulated discrete joint law whose outcome assignments, scope and masses are supplied, including a joint table for variables modeled as independent."
@@ -15619,8 +15619,8 @@ msgid "The graph and compatible local conditional laws jointly specify the model
 msgstr "Le graphe et les lois conditionnelles locales compatibles spécifient conjointement le modèle. Les tables conditionnelles constituent le cas discret fini ; d’autres espaces de variables nécessitent des lois conditionnelles appropriées et une cible prise en charge. Un identifiant dependencyGraph ne fournit à lui seul ni inventaire d’arêtes, ni preuve d’acyclicité, ni lois conditionnelles complètes, ni interprétation causale."
 
 msgctxt "https://blackcatinformatics.ca/math/BayesianNetwork|http://www.w3.org/2004/02/skos/core#example"
-msgid "The probability scene gives ex:sprinklerNet dependencyGraph ex:sprinklerDag and lets ex:forecastWorld reference the network through logic:probabilityModel. The graph label describes arrows, but its inspected record supplies neither structured edges nor conditional tables."
-msgstr "La scène de probabilité donne à ex:sprinklerNet dependencyGraph ex:sprinklerDag et fait référencer le réseau par ex:forecastWorld au moyen de logic:probabilityModel. Le libellé du graphe décrit des flèches, mais son enregistrement examiné ne fournit ni arêtes structurées ni tables conditionnelles."
+msgid "The declaration ex:sprinklerNet lacks conditional probability tables. The forecast world selects ex:rainSprinklerJoint through logic:probabilityModel."
+msgstr "La déclaration ex:sprinklerNet ne contient pas de tables de probabilités conditionnelles. Le monde de prévision sélectionne ex:rainSprinklerJoint par logic:probabilityModel."
 
 msgctxt "https://blackcatinformatics.ca/math/BayesianNetwork|https://blackcatinformatics.ca/gmeow/useWhen"
 msgid "Use for a supplied directed acyclic probabilistic factorization with its variable scope and local conditional laws, retaining the selected reasoning target and its representation limits."
@@ -20134,6 +20134,10 @@ msgctxt "https://blackcatinformatics.ca/math/DegenerateZigzagDiagramConstraint|h
 msgid "Degenerate-zigzag-diagram constraint (a backward arrow must exist)"
 msgstr "Contrainte de diagramme en zigzag dégénéré (une flèche rétrograde doit exister)"
 
+msgctxt "https://blackcatinformatics.ca/math/LogicLoweringDeclaredConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Formula lowering constraint"
+msgstr "Contrainte de traduction en formule"
+
 msgctxt "https://blackcatinformatics.ca/math/TheoremWarrantConstraint|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Theorem warrant constraint"
 msgstr "Contrainte de garantie de théorème"
@@ -22150,9 +22154,13 @@ msgctxt "https://blackcatinformatics.ca/math/DegenerateZigzagDiagramConstraint|h
 msgid "A closed-world integrity constraint enforcing that a math:ZigzagDiagram is genuinely bidirectional: there MUST exist a math:zigzagArrow whose math:arrowDirection is math:backwardArrow. A diagram whose every arrow is a math:forwardArrow has collapsed to ordinary forward-only single-parameter persistence and is degenerate (math:DegenerateZigzagDiagram) — the backward arrow is exactly what distinguishes a zigzag from a filtration. A positive existential consequent modelled on math:BoundarySquareZeroConstraint."
 msgstr "Une contrainte d’intégrité en monde clos qui impose qu’un math:ZigzagDiagram soit véritablement bidirectionnel : il DOIT exister une math:zigzagArrow dont la math:arrowDirection est math:backwardArrow. Un diagramme dont chaque flèche est une math:forwardArrow s’est effondré en persistance ordinaire à un paramètre, à flèches seulement directes, et est dégénéré (math:DegenerateZigzagDiagram) — la flèche rétrograde est exactement ce qui distingue un zigzag d’une filtration. Un conséquent existentiel positif modélisé sur math:BoundarySquareZeroConstraint."
 
+msgctxt "https://blackcatinformatics.ca/math/LogicLoweringDeclaredConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Every math:compilesToLogicFormula edge lowers a mathematical expression denoting a proposition to a logic:Formula. The expression records a preservation judgment for that lowering."
+msgstr "Chaque lien math:compilesToLogicFormula traduit une expression mathématique qui dénote une proposition en une logic:Formula. L’expression porte un jugement de préservation pour cette traduction."
+
 msgctxt "https://blackcatinformatics.ca/math/TheoremWarrantConstraint|http://www.w3.org/2004/02/skos/core#definition"
-msgid "A closed-world integrity constraint: a math:Theorem must be warranted by an in-graph math:Proof that math:provesStatement it, or by a declared math:externalWarrant; a theorem with neither is an ungrounded truth-bit claim."
-msgstr "Une contrainte d’intégrité en monde clos : un math:Theorem doit être garanti par une math:Proof présente dans le graphe qui le math:provesStatement, ou par une math:externalWarrant déclarée ; un théorème sans l’une ni l’autre est une revendication de bit de vérité non fondée."
+msgid "A statement with math:statementRole math:roleTheorem or the projected type math:Theorem requires a math:Proof targeting that statement or an external warrant on it. A theorem claim has one theory context. Sharing a conclusion across theories does not transfer the evidence."
+msgstr "Un énoncé qui porte math:statementRole math:roleTheorem ou le type projeté math:Theorem exige une math:Proof qui le vise ou une garantie externe déclarée sur cet énoncé. Chaque énoncé de théorème relève d’une seule théorie. Le partage d’une conclusion entre théories ne transfère pas la preuve."
 
 msgctxt "https://blackcatinformatics.ca/math/ChartDimensionMatchConstraint|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A closed-world integrity constraint: a math:Chart's target coordinate space dimension equals its manifold's dimension."

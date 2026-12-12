@@ -210,6 +210,42 @@ fn authored_composition_checks_endpoints_and_unspecified_standpoint() {
     assert_gates(&report(&scoped)).unwrap();
 }
 
+/// Mixed approximation directions cannot authorize an exact result. A
+/// commitment shift and a vague premise survive composition independently.
+#[test]
+fn composition_honours_direction_commitment_and_determinacy() {
+    use crate::ir::{Determinacy, MorphismKind};
+    let mut program = typed_program();
+    for cell in &mut program.correspondences {
+        cell.preservation = Some(if cell.iri.ends_with("first") {
+            PreservationKind::SoundUnder
+        } else {
+            PreservationKind::CompleteOver
+        });
+    }
+    let result = program
+        .correspondences
+        .iter()
+        .position(|cell| cell.iri.ends_with("result"))
+        .expect("result record");
+    assert!(report(&program).per_composition[0].composition.is_red());
+    program.correspondences[result].preservation = Some(PreservationKind::ValidationOnly);
+    assert_gates(&report(&program)).expect("the common validation boundary survives");
+    let first = program
+        .correspondences
+        .iter()
+        .position(|cell| cell.iri.ends_with("first"))
+        .expect("first record");
+    program.correspondences[first].morphism_kind = MorphismKind::CommitmentShiftingBridge;
+    assert!(report(&program).per_composition[0].composition.is_red());
+    program.correspondences[result].morphism_kind = MorphismKind::CommitmentShiftingBridge;
+    program.correspondences[first].determinacy = Some(Determinacy::Vague);
+    program.correspondences[result].determinacy = Some(Determinacy::Crisp);
+    assert!(report(&program).per_composition[0].composition.is_red());
+    program.correspondences[result].determinacy = Some(Determinacy::Vague);
+    assert_gates(&report(&program)).expect("conditional bridge observation");
+}
+
 #[test]
 fn composition_keys_bind_order_result_and_source_identity() {
     let original = typed_program();

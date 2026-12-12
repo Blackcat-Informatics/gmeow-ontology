@@ -13,7 +13,7 @@
 @prefix semapv:   <https://w3id.org/semapv/vocab/> .
 
 # The prescription / enactment / action-schema spine's bridges onto the external
-# process-model surfaces: P-Plan, PROV-O, schema.org HowTo/Recipe, OPMW, BPMN,
+# process-model surfaces: P-Plan, PROV-O, schema.org HowTo/Recipe, OPMW, BPMN, BSPL, WS-CDL,
 # the RO-Crate Workflow-Run profile, the workflow engines (Airflow, CWL, WDL,
 # Temporal, Nextflow), and openEHR Task Planning.
 #
@@ -63,8 +63,15 @@ gmeow:mapsetLogicBpmn a gmeow:MappingSet ;
     gmeow:sssomFile "gmeow-logic-bpmn.sssom.tsv" ;
     gmeow:setId "https://blackcatinformatics.ca/gmeow/mappings/logic-bpmn" ;
     gmeow:license "https://creativecommons.org/licenses/by/4.0/" ;
-    gmeow:setComment "By-reference bridge views onto BPMN 2.0's sequence flow, data association and gateway. BPMN publishes no canonical RDF ontology with stable term IRIs, so each row is a skos:relatedMatch onto the spec's MODEL namespace rather than an equivalence, and will be re-pointed if a stable vocabulary emerges." ;
+    gmeow:setComment "By-reference bridge views onto BPMN 2.0 sequence flow, message flow, data association and gateway. Each row uses skos:relatedMatch in the specification's MODEL namespace." ;
     gmeow:setTrailer "# BPMN terms are named by reference into the OMG MODEL namespace; nothing is imported." .
+
+gmeow:mapsetLogicProtocol a gmeow:MappingSet ;
+    gmeow:sssomFile "gmeow-logic-protocol.sssom.tsv" ;
+    gmeow:setId "https://blackcatinformatics.ca/gmeow/mappings/logic-protocol" ;
+    gmeow:license "https://creativecommons.org/licenses/by/4.0/" ;
+    gmeow:setComment "Message schemas in BSPL and WS-CDL are linked by reference to their specification texts. Each bridge records the limits of the comparison." ;
+    gmeow:setTrailer "# The cited specifications supply documentary anchors only." .
 
 gmeow:mapsetLogicRoCrate a gmeow:MappingSet ;
     gmeow:sssomFile "gmeow-logic-ro-crate.sssom.tsv" ;
@@ -381,6 +388,20 @@ logic:ActionSchema skos:closeMatch opmw:WorkflowTemplateProcess {|
 
 # ── BPMN 2.0 — by reference (no canonical RDF ontology with stable term IRIs) ──
 
+logic:ProtocolMessage skos:relatedMatch bpmn:messageFlow {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-bpmn.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:objectLabel "BPMN message flow" ;
+    gmeow:comment "BPMN message flow connects two participants in a collaboration. The sender and receiver scopes identify their respective sides of an interaction." ;
+    gmeow:lossyDrop "The message flow alone omits the causal prerequisites and the authorized commitment transition." ;
+    logic:sourceEndpoint logic:ProtocolMessage ;
+    logic:targetEndpoint bpmn:messageFlow ;
+    logic:morphismClass logic:BridgeView ;
+    logic:morphismKind logic:CommitmentShiftingBridge ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
 logic:ControlFlowEdge skos:relatedMatch bpmn:sequenceFlow {|
     a logic:GroundingCorrespondence ;
     gmeow:sssomFile "gmeow-logic-bpmn.sssom.tsv" ;
@@ -422,6 +443,36 @@ logic:Choice skos:relatedMatch bpmn:gateway {|
     gmeow:lossyDrop "gateway MERGE semantics (a converging gateway joining branches) is carried in logic: by the combinator's operand structure rather than by a node, so the join node itself does not round-trip" ;
     logic:sourceEndpoint logic:Choice ;
     logic:targetEndpoint bpmn:gateway ;
+    logic:morphismClass logic:BridgeView ;
+    logic:morphismKind logic:CommitmentShiftingBridge ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+# Protocol specifications linked by reference to their published editions.
+
+logic:ProtocolMessage skos:relatedMatch <https://doi.org/10.65109/fzrh4519> {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-protocol.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:objectLabel "BSPL message schema" ;
+    gmeow:comment "BSPL assigns a sender and receiver to a message schema. Its publication identifies the language and the schema construct by reference." ;
+    gmeow:lossyDrop "Explicit message prerequisites omit BSPL parameter adornments and key-based information dependencies. A BSPL schema alone omits commitment authority." ;
+    logic:sourceEndpoint logic:ProtocolMessage ;
+    logic:targetEndpoint <https://doi.org/10.65109/fzrh4519> ;
+    logic:morphismClass logic:BridgeView ;
+    logic:morphismKind logic:CommitmentShiftingBridge ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+logic:ProtocolMessage skos:relatedMatch <https://www.w3.org/TR/2005/CR-ws-cdl-10-20051109/#Interaction-Syntax> {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-logic-protocol.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:objectLabel "WS-CDL interaction" ;
+    gmeow:comment "A WS-CDL interaction identifies participating roles and the exchanges between them. The correspondence concerns a single directed exchange." ;
+    gmeow:lossyDrop "A single directed message omits response exchanges, channel variables and fault handling. An interaction alone omits commitment authority." ;
+    logic:sourceEndpoint logic:ProtocolMessage ;
+    logic:targetEndpoint <https://www.w3.org/TR/2005/CR-ws-cdl-10-20051109/#Interaction-Syntax> ;
     logic:morphismClass logic:BridgeView ;
     logic:morphismKind logic:CommitmentShiftingBridge ;
     logic:preservationKind logic:ValidationOnly

@@ -10,6 +10,7 @@ const FORMULA_DEN: &str = r#"
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix ex:    <http://example.org/lang/> .
 
+logic:catsChaseMiceFormula a logic:Formula .
 ex:sent a lang:ComposedForm ; rdfs:label "cats chase mice" .
 ex:act a lang:CommunicativeAct ; lang:performedOn ex:sent ; lang:communicativeForce lang:assertForce .
 ex:den a lang:Denotation ;
@@ -49,6 +50,7 @@ fn logic_formula_denotation_lowers_to_amr_soundunder() {
     // The communicative force lowered to a SemAF dialogue act.
     assert!(amr.contains("::semaf-dialogue-act Inform"), "{amr}");
     assert!(amr.contains("catsChaseMiceFormula"), "{amr}");
+    assert!(amr.contains("assert-01"));
 
     // Program-dependent judgment: SoundUnder, never exact.
     assert!(!is_exact_correspondence(&e.correspondence));
@@ -58,6 +60,49 @@ fn logic_formula_denotation_lowers_to_amr_soundunder() {
     assert!(joined.contains("no quantifier scope"), "{joined}");
     assert!(joined.contains("no modality depth"), "{joined}");
     assert!(joined.contains("no vantage"), "{joined}");
+}
+
+/// A vocabulary name cannot serve as evidence of formula typing or of speech force.
+#[test]
+fn formula_projection_requires_the_type_and_respects_the_act() {
+    let emit = |ttl: &str| {
+        SemafBridge
+            .emit(&LangProjectionInput {
+                lang_models: vec![src("act", ttl)],
+                ..Default::default()
+            })
+            .expect("valid source")
+    };
+    for ttl in [
+        FORMULA_DEN.replace("logic:catsChaseMiceFormula a logic:Formula .", ""),
+        FORMULA_DEN.replace("lang:denotesLogicFormula", "ex:denotesLogicFormula"),
+    ] {
+        let e = &emit(&ttl)[0];
+        assert_eq!(e.lossy_kind, PreservationKind::Unsupported);
+        assert!(e.artifacts.is_empty());
+    }
+    let mixed = emit(&format!(
+        "{FORMULA_DEN}\nex:ask a lang:CommunicativeAct ; lang:performedOn ex:sent ; lang:communicativeForce lang:askForce ."
+    ));
+    let amr = std::str::from_utf8(&mixed[0].artifacts[0].bytes).expect("AMR header");
+    assert!(amr.contains("::act <http://example.org/lang/act> ::semaf-dialogue-act Inform"));
+    assert!(amr.contains("::act <http://example.org/lang/ask> ::semaf-dialogue-act Question"));
+    assert!(!amr.contains("assert-01"));
+    assert!(
+        mixed[0]
+            .dropped_iris
+            .contains(&format!("{LANG_NS}communicativeForce"))
+    );
+    let question = emit(&FORMULA_DEN.replace("lang:assertForce", "lang:askForce , ex:assertForce"));
+    let amr = std::str::from_utf8(&question[0].artifacts[0].bytes).expect("AMR header");
+    assert!(amr.contains("::semaf-dialogue-act Question"));
+    assert!(!amr.contains("assert-01") && !amr.contains("Inform"));
+    assert!(
+        question[0]
+            .unsupported
+            .iter()
+            .any(|s| s.contains("http://example.org/lang/assertForce"))
+    );
 }
 
 /// A properly-modelled denotation whose target is an EXAMPLE-namespace individual TYPED

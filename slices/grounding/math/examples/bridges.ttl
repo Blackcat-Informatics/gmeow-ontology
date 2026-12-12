@@ -131,13 +131,13 @@ ex:obs1Residual a math:Residual ;
     math:residualOf ex:mtcarsFit ;
     gmeow:wasGeneratedBy ex:rRun .
 
-# The computation (the fitting algorithm) routes to logic: (the math:/logic: split).
-# A node whose only structured child is math:hasMathematicalSymbol IS a math:SymbolReference —
-# the concrete form the lowering has a production for, and the honest way to name a computation
-# without decomposing it. The abstract math:MathematicalExpression base is not an alternative:
-# it names no concrete form, so it carries no structural identity at all
-# (math:UnrecognizedExpressionType).
-ex:fitComputation a math:SymbolReference ;
+# The fitting statement has a propositional conclusion. The symbol names the
+# computation and the formula carries its logical interpretation.
+ex:fitStatement a math:MathematicalStatement ;
+    gmeow:wasGeneratedBy ex:rRun ;
+    math:hasConclusion ex:fitComputation .
+ex:fitComputation a math:MathematicalExpression , math:SymbolReference ;
+    gmeow:wasGeneratedBy ex:rRun ;
     math:hasMathematicalSymbol ex:fitComputationSymbol ;
     math:compilesToLogicFormula ex:fitLogicFormula ;
     math:logicLoweringPreservation logic:SoundUnderApproximation ;

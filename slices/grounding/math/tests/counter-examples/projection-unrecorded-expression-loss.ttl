@@ -28,4 +28,4 @@ ex:exprProjection a math:ProjectionRecord ;
     math:projectionSource ex:sumExpr ;
     math:projectionTargetName "OWL annotation (string only)" ;
     logic:preservationKind logic:SoundUnderApproximation ;
-    logic:unsupportedConstruct "irrelevant-other-drop" .
+    logic:unsupportedConstruct <http://other.example/math/sumExpr> .

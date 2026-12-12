@@ -8,4 +8,4 @@ ex:overclaimedProjection a math:ProjectionRecord ;
     math:projectionSource ex:quantity ;
     math:projectionTargetName "QUDT quantity view" ;
     logic:preservationKind logic:ExactPreservation ;
-    logic:unsupportedConstruct "claim provenance" .
+    logic:unsupportedConstruct logic:provenance .

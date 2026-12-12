@@ -9,6 +9,54 @@ use tempfile::tempdir;
 
 use super::{snapshot_worker_executable_with, worker_snapshot_temporary_path};
 
+/// External selectors bind only named source bytes. A warm selection and an
+/// unrelated module edit preserve its identity. A changed or absent import
+/// cannot reuse the verdict, and a different lane selects a different action.
+#[test]
+fn external_corpus_receipt_binds_complete_inputs_without_checkout_modules() {
+    let dir = tempdir().expect("synthetic repository");
+    let root = dir.path().canonicalize().expect("repository root");
+    let slice = root.join("slices/core/synthetic");
+    let tests = slice.join("tests");
+    std::fs::create_dir_all(&tests).expect("synthetic slice");
+    let task = super::SpecTask {
+        kind: super::SliceSpecKind::Competency,
+        path: tests.join("competency.ttl"),
+    };
+    let spec = r#"@prefix g: <https://blackcatinformatics.ca/gmeow/> .
+        <urn:q> a g:CompetencyQuestion ; g:cqExternalCorpus <urn:test> ;
+        g:cqDataFile "tests/data.ttl" ; g:cqImportFile "schema.ttl", "types.ttl" ;
+        g:cqReasoning g:reasoningLogic ; g:cqQuery "ASK { <urn:e> a <urn:Cat> }" ; g:cqExpectAsk true ."#;
+    let select =
+        || super::task_action_context(&root, "synthetic", &task).map(|action| action.key());
+    std::fs::write(&task.path, spec).expect("spec");
+    std::fs::write(tests.join("data.ttl"), "<urn:e> a <urn:Kitten> .").expect("overlay");
+    std::fs::write(
+        slice.join("schema.ttl"),
+        "<urn:Kitten> <urn:rel> <urn:Cat> .",
+    )
+    .expect("schema");
+    assert!(select().is_err(), "all declared imports are required");
+    std::fs::write(slice.join("types.ttl"), "<urn:Cat> a <urn:Type> .").expect("types");
+    let cold = select().expect("complete corpus");
+    assert_eq!(cold, select().expect("warm selection"));
+    std::fs::write(slice.join("module.ttl"), "<urn:e> a <urn:Dog> .").expect("unselected module");
+    assert_eq!(cold, select().expect("isolated selection"));
+    std::fs::write(slice.join("types.ttl"), "<urn:Dog> a <urn:Type> .").expect("changed import");
+    let changed = select().expect("changed selection");
+    assert_ne!(cold, changed);
+    std::fs::write(&task.path, spec.replace("reasoningLogic", "reasoningRdfs")).expect("lane");
+    assert_ne!(changed, select().expect("RDFS selection"));
+    for malformed in [
+        spec.replace("g:cqExternalCorpus <urn:test> ;", ""),
+        spec.replace("g:cqDataFile \"tests/data.ttl\" ;", ""),
+        spec.replace("g:reasoningLogic", "<urn:reasoningLogic>"),
+    ] {
+        std::fs::write(&task.path, malformed).expect("invalid declaration");
+        assert!(select().is_err());
+    }
+}
+
 /// Preserve selected spec identity across the child cwd change and reject paths outside the root.
 #[test]
 fn worker_paths_survive_a_relative_checkout_and_changed_working_directory() {

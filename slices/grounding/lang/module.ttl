@@ -1878,7 +1878,7 @@ lang:evokes
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
     rdfs:label "evokes"@x-gmeow-english ;
-    skos:definition "Relates a sense to the lexical concept it evokes. Domain lang:Sense, range lang:LexicalConcept (stated in prose). Two senses evoking one concept are synonymous — synonymy derived, not asserted flat. The OntoLex ontolex:evokes peer."@x-gmeow-english ;
+    skos:definition "Relates a sense to the lexical concept it evokes. Domain lang:Sense, range lang:LexicalConcept (stated in prose). Two senses evoking one concept are synonymous — synonymy derived, not asserted flat. The OntoLex ontolex:isLexicalizedSenseOf peer."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 lang:relatesSense
@@ -2120,7 +2120,7 @@ lang:TranslationMethod
     a logic:Class ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
     rdfs:label "Translation Method"@x-gmeow-english ;
-    skos:definition "How a translation was produced — human, machine, or compositional. Its instances are the named individuals lang:methodHuman, lang:methodMachine, and lang:methodCompositional. A lang:Translation or lang:TranslationUnit points at one through lang:translationMethod; the method is provenance for the crossing, not a substitute for the preservation judgment carried by the logic:Correspondence."@x-gmeow-english ;
+    skos:definition "How a crossing was produced or recorded. The method distinguishes human, machine and compositional translation from catalog import and an untranslated gap. The correspondence records preservation."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
 lang:Paraphrase
@@ -2188,6 +2188,75 @@ lang:renderingSnippet
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
     rdfs:label "snippet"@x-gmeow-english ;
     skos:definition "The rendering kind that lifts ontology documentation into flat per-term snippets — standalone Markdown blocks carrying no cross-links, search, or diagrams, the poorest surface on the documentation loss chain."@x-gmeow-english .
+
+# --- Catalog provenance and the staged formula derivation ---
+
+lang:catalogFuzzy
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    rdfs:label "catalog fuzzy flag"@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    logic:domain lang:TranslationUnit ; logic:range xsd:boolean ;
+    skos:definition "Whether the source catalog marks this translation unit as fuzzy. A fuzzy unit retains this flag and withholds its unreviewed target text."@x-gmeow-english .
+
+lang:methodCatalog
+    a logic:NamedIndividual , lang:TranslationMethod ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    rdfs:label "catalog import"@x-gmeow-english ;
+    skos:definition "The crossing imports a reviewed catalog pair or assembles catalog units. Review status gives no evidence of human or machine authorship."@x-gmeow-english .
+
+lang:methodUntranslated
+    a logic:NamedIndividual , lang:TranslationMethod ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    rdfs:label "untranslated gap"@x-gmeow-english ;
+    skos:definition "No translation was produced. A unit with this status records a translation gap and an unsupported correspondence."@x-gmeow-english .
+
+lang:CompositionalLowering
+    a logic:Class , logic:SubKind ;
+    logic:subClassOf lang:Denotation ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    rdfs:label "compositional lowering"@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    skos:definition "A denotation that derives a formula from a structured form through ordered stages with individual preservation judgments."@x-gmeow-english .
+
+lang:LoweringStage
+    a logic:Class , logic:Event ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    rdfs:label "lowering stage"@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    skos:definition "One step in the derivation of a formula from a form. Its preservation judgment covers that step alone."@x-gmeow-english .
+
+lang:formulaKey
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    rdfs:label "formula content key"@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    logic:domain lang:CompositionalLowering ; logic:range xsd:string ;
+    skos:definition "The structural content key of the formula targeted by a compositional lowering."@x-gmeow-english .
+
+lang:loweringStageOf
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    rdfs:label "stage of lowering"@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    logic:domain lang:LoweringStage ; logic:range lang:CompositionalLowering ;
+    skos:definition "Links a lowering stage to the compositional lowering whose formula it helps derive."@x-gmeow-english .
+
+lang:stageName
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    rdfs:label "lowering stage name"@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    logic:domain lang:LoweringStage ; logic:range xsd:string ;
+    skos:definition "The stable name of the operation performed by a lowering stage."@x-gmeow-english .
+
+lang:loweringIndex
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    rdfs:label "lowering stage index"@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    logic:domain lang:LoweringStage ; logic:range xsd:nonNegativeInteger ;
+    skos:definition "The zero-based position of a stage within the ordered derivation of the denoted formula."@x-gmeow-english .
 
 # --- Translation-method individuals ----------------------------------------- #
 
@@ -2523,7 +2592,7 @@ lang:ProjectionEmission
     a logic:Class ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
     rdfs:label "Projection Emission"@x-gmeow-english ;
-    skos:definition "A recorded emission of a lang: structure to an external target — OntoLex-Lemon, CoNLL-U, EBNF, TEI, NIF, SemAF/AMR, BCP-47, and their siblings — carrying its honest per-emission preservation judgment. Every projection out of the canonical lang: core is lossy or exact, but never silent: an emission names the target it lowers to through lang:projectionTargetName, the lang: structure it projects through lang:projectsSource, its logic:preservationKind, and — where it drops anything — the constructs it cannot carry through lang:unsupportedConstruct. Instances live in the projection corpus graph (boxABox in that graph), so the loss ledger is queryable alongside every other GMEOW lowering rather than hidden in generator code."@x-gmeow-english ;
+    skos:definition "A recorded emission of a lang: structure to an external target — OntoLex-Lemon, CoNLL-U, EBNF, TEI, NIF, SemAF/AMR, BCP-47, and their siblings — carrying its honest per-emission preservation judgment. Every projection out of the canonical lang: core is lossy or exact, but never silent: an emission names the target it lowers to through lang:projectionTargetName, the lang: structure it projects through lang:projectsSource, its logic:preservationKind, and — where it drops anything — the constructs it cannot carry through logic:unsupportedConstruct. Instances live in the projection corpus graph (boxABox in that graph), so the loss ledger is queryable alongside every other GMEOW lowering rather than hidden in generator code."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
 lang:projectionTargetName
@@ -2538,13 +2607,6 @@ lang:projectsSource
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
     rdfs:label "projects source"@x-gmeow-english ;
     skos:definition "Relates a lang:ProjectionEmission to the source lang: structure it projects — a lang:Form, lang:ComposedForm, lang:Grammar, lang:Lexeme, or lang:Sense. Domain lang:ProjectionEmission, range a lang: structure (stated in prose). The emission's honesty is judged against what this source carries: an epistemic stratum on the source that the target cannot hold must be enumerated as dropped, and a per-reading emission must produce one emission per co-resident reading the source form holds."@x-gmeow-english ;
-    gmeow:graphBoxRole gmeow:boxRBox .
-
-lang:unsupportedConstruct
-    a logic:DatatypeProperty ;
-    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
-    rdfs:label "unsupported construct"@x-gmeow-english ;
-    skos:definition "Names one enumerated construct a lang:ProjectionEmission cannot carry into its target — one entry of the emission's honest drop list. Domain lang:ProjectionEmission, range xsd:string (stated in prose), multi-valued. A lossy emission (any logic:preservationKind other than logic:ExactPreservation) enumerates every construct it drops; an undeclared unsupported construct is a conformance failure (lang:UndeclaredUnsupportedConstruct), the overclaim floor carried as bundle data rather than trusted to generator prose."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 lang:emittedReadingCount
@@ -2574,7 +2636,7 @@ lang:UndeclaredUnsupportedConstruct
     rdfs:subClassOf lang:LangConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
     rdfs:label "Undeclared Unsupported Construct"@x-gmeow-english ;
-    skos:definition "The failure raised when a lang:ProjectionEmission whose logic:preservationKind is NOT logic:ExactPreservation — an emission that admits dropping something — enumerates NO lang:unsupportedConstruct. A lossy projection that declares nothing dropped has claimed a completeness its own preservation kind denies: the overclaim floor, enforced over bundle data. A projection drops nothing (exact) or names everything it drops; it never drops silently."@x-gmeow-english ;
+    skos:definition "The failure raised when a lang:ProjectionEmission whose logic:preservationKind is NOT logic:ExactPreservation — an emission that admits dropping something — enumerates NO logic:unsupportedConstruct. A lossy projection that declares nothing dropped has claimed a completeness its own preservation kind denies: the overclaim floor, enforced over bundle data. A projection drops nothing (exact) or names everything it drops; it never drops silently."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
 lang:UnrecordedEpistemicLoss
@@ -2582,7 +2644,7 @@ lang:UnrecordedEpistemicLoss
     rdfs:subClassOf lang:LangConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
     rdfs:label "Unrecorded Epistemic Loss"@x-gmeow-english ;
-    skos:definition "The failure raised when a form-view-flattening lang:ProjectionEmission — one whose lang:projectsSource carries epistemic structure (a gmeow:vantage, a lang:InterpretationAct, two or more co-resident readings, or a lang:Translation) — omits that flattened stratum from its lang:unsupportedConstruct set. Lemon-family and other form-view emissions flatten the epistemic layer, folding vantage-held readings into flat lexical structure; an emission that flattens the epistemic stratum yet names none of it as dropped has hidden the loss the reader most needs to see."@x-gmeow-english ;
+    skos:definition "The failure raised when a form-view-flattening lang:ProjectionEmission — one whose lang:projectsSource carries epistemic structure (a gmeow:vantage, a lang:InterpretationAct, two or more co-resident readings, or a lang:Translation) — omits that flattened stratum from its logic:unsupportedConstruct set. Lemon-family and other form-view emissions flatten the epistemic layer, folding vantage-held readings into flat lexical structure; an emission that flattens the epistemic stratum yet names none of it as dropped has hidden the loss the reader most needs to see."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
 lang:ProjectionSilentDisambiguation
@@ -11947,7 +12009,7 @@ lang:AmbiguousDenotationRoutingConstraint
     gmeow:graphBoxRole gmeow:boxTBox ;
     skos:definition "A closed-world integrity constraint: a lang:Denotation whose denoted form's head lexeme carries more than one lang:Sense (two distinct senses lang:senseOf the lexeme) routes through one via lang:viaSense."@x-gmeow-english ;
     logic:formalizes lang:AmbiguityRoutingShape ;
-    logic:message "The denoted form's head lexeme has more than one sense but the denotation omits lang:viaSense." ;
+    logic:message "Route an ambiguous denotation through a sense of the denoted head lexeme." ;
     logic:integrity lang:adrForall .
 lang:adrForall a logic:Formula ;
     logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
@@ -11957,9 +12019,32 @@ lang:adrGuard a logic:Formula ; logic:relation rdf:type ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri lang:Denotation ] .
 lang:adrPhi a logic:Formula ; logic:not lang:adrEx .
 lang:adrEx a logic:Formula ;
-    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "f" ] , [ logic:termIndex 1 ; logic:termVariable "lex" ] , [ logic:termIndex 2 ; logic:termVariable "s1" ] , [ logic:termIndex 3 ; logic:termVariable "s2" ] ;
+    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "lex" ] , [ logic:termIndex 1 ; logic:termVariable "s1" ] , [ logic:termIndex 2 ; logic:termVariable "s2" ] ;
     logic:exists lang:adrBody .
-lang:adrBody a logic:Formula ; logic:and lang:adrForm , lang:adrLex , lang:adrS1 , lang:adrS2 , lang:adrDistinct , lang:adrNoVia .
+lang:adrBody a logic:Formula ; logic:and lang:adrHeadLexeme , lang:adrS1 , lang:adrS2 , lang:adrDistinct , lang:adrNoVia .
+lang:adrHeadLexeme a logic:Formula ; logic:or lang:adrDirect , lang:adrFormEx .
+lang:adrDirect a logic:Formula ; logic:relation lang:denotedForm ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "lex" ] .
+lang:adrFormEx a logic:Formula ;
+    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "f" ] ;
+    logic:exists lang:adrLocated .
+lang:adrLocated a logic:Formula ; logic:and lang:adrForm , lang:adrRoute .
+lang:adrRoute a logic:Formula ; logic:or lang:adrLex , lang:adrInflection , lang:adrHeadLex , lang:adrHeadEx .
+lang:adrInflection a logic:Formula ; logic:relation lang:inflectionOf ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "f" ] , [ logic:termIndex 1 ; logic:termVariable "lex" ] .
+lang:adrHeadLex a logic:Formula ; logic:relation lang:formHead ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "f" ] , [ logic:termIndex 1 ; logic:termVariable "lex" ] .
+lang:adrHeadEx a logic:Formula ;
+    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "head" ] ;
+    logic:exists lang:adrHeadWord .
+lang:adrHeadWord a logic:Formula ; logic:and lang:adrHead , lang:adrMembership .
+lang:adrHead a logic:Formula ; logic:relation lang:formHead ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "f" ] , [ logic:termIndex 1 ; logic:termVariable "head" ] .
+lang:adrMembership a logic:Formula ; logic:or lang:adrMember , lang:adrInflected .
+lang:adrMember a logic:Formula ; logic:relation lang:lexemeOf ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "head" ] , [ logic:termIndex 1 ; logic:termVariable "lex" ] .
+lang:adrInflected a logic:Formula ; logic:relation lang:inflectionOf ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "head" ] , [ logic:termIndex 1 ; logic:termVariable "lex" ] .
 lang:adrForm a logic:Formula ; logic:relation lang:denotedForm ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "f" ] .
 lang:adrLex a logic:Formula ; logic:relation lang:lexemeOf ;
@@ -11973,7 +12058,10 @@ lang:adrDistinct a logic:Formula ; logic:relation logic:termDistinct ;
 lang:adrNoVia a logic:Formula ; logic:not lang:adrViaEx .
 lang:adrViaEx a logic:Formula ;
     logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "vs" ] ;
-    logic:exists lang:adrVia .
+    logic:exists lang:adrWitness .
+lang:adrWitness a logic:Formula ; logic:and lang:adrVia , lang:adrViaHead .
+lang:adrViaHead a logic:Formula ; logic:relation lang:senseOf ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "vs" ] , [ logic:termIndex 1 ; logic:termVariable "lex" ] .
 lang:adrVia a logic:Formula ; logic:relation lang:viaSense ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "vs" ] .
 

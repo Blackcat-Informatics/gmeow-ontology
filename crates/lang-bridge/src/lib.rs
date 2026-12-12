@@ -69,8 +69,7 @@ pub use bridge::{
 };
 pub use conllu::{
     ConlluBridge, ConlluDoc, ConlluSentence, ConlluToken, TokenId, UD_SIGN_SYSTEM, analysis_level,
-    conllu_correspondence, conllu_leg_pair, parse as parse_conllu, parse_feats,
-    serialize as serialize_conllu, to_forms,
+    conllu_leg_pair, parse as parse_conllu, parse_feats, serialize as serialize_conllu, to_forms,
 };
 pub use emit::{assert_no_digest_collision, digest16, ntriples_sorted};
 pub use engine::{

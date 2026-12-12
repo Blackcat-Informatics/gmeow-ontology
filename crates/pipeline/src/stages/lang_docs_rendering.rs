@@ -44,7 +44,9 @@ use gmeow_logic_compile::ir::PreservationKind;
 use gmeow_logic_compile::loss_ledger::LossLedger;
 use gmeow_logic_compile::projections::ProjectionResult;
 
-use crate::stages::lang_translation::{script_for_lang, target_surface_iri, unit_iri};
+use crate::stages::lang_translation::{
+    catalog_surface_iri, emit_surface, script_for_lang, unit_iri,
+};
 
 use gmeow_ns::LANG_NS;
 use gmeow_ns::LOGIC_NS;
@@ -79,7 +81,7 @@ pub struct LangDocsRenderingCorpus {
 /// One `.po` entry, reduced to what the docs re-typing needs (its `msgctxt` and target).
 struct EntryRef {
     msgctxt: String,
-    msgstr: String,
+    rendered_surface: String,
     present: bool,
 }
 
@@ -141,7 +143,7 @@ pub fn build_corpus_from_sources(
         }
         // Resolve the target script now (fallible): an unknown catalog language HARD-FAILS
         // rather than minting a materially-underspecified rendering.
-        let _ = script_for_lang(&lang)?;
+        let script = script_for_lang(&lang)?;
         langs.insert(lang.clone());
         for entry in &parse_po(text, false)? {
             if entry.msgctxt.is_empty() || !entry.msgctxt.contains('|') {
@@ -165,7 +167,11 @@ pub fn build_corpus_from_sources(
                 .push(EntryRef {
                     msgctxt: entry.msgctxt.clone(),
                     present: !msgstr.is_empty(),
-                    msgstr,
+                    rendered_surface: if msgstr.is_empty() {
+                        catalog_surface_iri(&entry.msgid, "en", "latinScript")
+                    } else {
+                        catalog_surface_iri(&msgstr, &lang, script)
+                    },
                 });
         }
     }
@@ -264,7 +270,7 @@ fn emit_ntriples(groups: &[PageGroup], langs: &[String]) -> Result<Vec<u8>, gmeo
             lines.push(triple(
                 &rendering,
                 &iri(LANG_NS, "renderingForm"),
-                &target_surface_iri(&entry.msgctxt, &entry.msgstr, &group.lang),
+                &entry.rendered_surface,
             ));
         }
         // The DERIVED per-page preservation facet onto the shared logic: judgment — the join
@@ -296,7 +302,7 @@ fn emit_ntriples(groups: &[PageGroup], langs: &[String]) -> Result<Vec<u8>, gmeo
         lines.push(triple(
             &translation,
             &iri(LANG_NS, "translationMethod"),
-            &iri(LANG_NS, "methodHuman"),
+            &iri(LANG_NS, "methodCatalog"),
         ));
         for entry in &group.entries {
             lines.push(triple(
@@ -329,11 +335,8 @@ fn emit_exec_gap(lang: &str, script: &str, lines: &mut Vec<String>) {
         "docs-execgap-correspondence",
         &digest16("execgap-corr", lang),
     );
-    let en_surface = example("surface-form", &digest16("surface", "execdocs-en"));
-    let tgt_surface = example(
-        "surface-form",
-        &digest16("surface", &format!("{lang}\u{1f}execdocs\u{1f}")),
-    );
+    let en_surface = catalog_surface_iri(EXEC_DOCS_BOUNDARY, "en", "latinScript");
+    let tgt_surface = catalog_surface_iri("", lang, script);
 
     // The crossing (kept clean of surface-stratum predicates), marked as a gap.
     lines.push(triple(&unit, RDF_TYPE, &iri(LANG_NS, "TranslationUnit")));
@@ -350,7 +353,7 @@ fn emit_exec_gap(lang: &str, script: &str, lines: &mut Vec<String>) {
     lines.push(triple(
         &unit,
         &iri(LANG_NS, "translationMethod"),
-        &iri(LANG_NS, "methodHuman"),
+        &iri(LANG_NS, "methodUntranslated"),
     ));
     lines.push(triple(
         &unit,
@@ -390,38 +393,17 @@ fn emit_exec_gap(lang: &str, script: &str, lines: &mut Vec<String>) {
 
     // The two surfaces (material identity per lang:SurfaceMaterialShape). The English source
     // carries the boundary prose; the target is an empty untranslated surface.
-    for (surface, sys_lang, surface_script, locale, text) in [
-        (
-            &en_surface,
-            "english",
-            "latinScript",
-            "en",
-            EXEC_DOCS_BOUNDARY,
-        ),
-        (&tgt_surface, lang, script, lang, ""),
-    ] {
-        let sign_system = example("sign-system", sys_lang);
-        lines.push(triple(surface, RDF_TYPE, &iri(LANG_NS, "SurfaceForm")));
-        lines.push(triple(surface, RDF_TYPE, &iri(LANG_NS, "UnanalyzedProse")));
-        lines.push(triple(surface, &iri(LANG_NS, "inSignSystem"), &sign_system));
-        lines.push(triple(
-            surface,
-            &iri(LANG_NS, "inScript"),
-            &iri(LANG_NS, surface_script),
-        ));
-        lines.push(triple_lit(
-            surface,
-            &iri(LANG_NS, "unicodeNormalization"),
-            "NFC",
-        ));
-        lines.push(triple_lit(
-            surface,
-            &iri(LANG_NS, "collationLocale"),
-            locale,
-        ));
-        lines.push(triple_lit(surface, &iri(LANG_NS, "surfaceText"), text));
-        lines.push(triple(&sign_system, RDF_TYPE, &iri(LANG_NS, "SignSystem")));
-    }
+    emit_surface(
+        lines,
+        &en_surface,
+        &iri(LANG_NS, "gmeowEnglish"),
+        "latinScript",
+        "en",
+        EXEC_DOCS_BOUNDARY,
+    );
+    let sign_system = docs_sign_system_iri(lang);
+    emit_surface(lines, &tgt_surface, &sign_system, script, lang, "");
+    lines.push(triple(&sign_system, RDF_TYPE, &iri(LANG_NS, "SignSystem")));
 }
 
 /// The DOCUMENTED gmeow: source term a per-page loss attributes to — the page's `term_iri`
@@ -553,10 +535,6 @@ fn digest16(domain: &str, key: &str) -> String {
 
 fn triple(subject: &str, predicate: &str, object: &str) -> String {
     format!("<{subject}> <{predicate}> <{object}> .")
-}
-
-fn triple_lit(subject: &str, predicate: &str, literal: &str) -> String {
-    format!("<{subject}> <{predicate}> {} .", nt_literal(literal))
 }
 
 fn triple_typed(subject: &str, predicate: &str, literal: &str, datatype: &str) -> String {

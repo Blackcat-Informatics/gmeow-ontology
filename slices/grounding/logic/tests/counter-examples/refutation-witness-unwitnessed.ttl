@@ -11,5 +11,4 @@
 @prefix ex:    <http://example.org/logic/> .
 
 ex:refutationWitness a logic:RefutationAcceptanceWitness ;
-    ex:executesNativeProducer "logic::conjecture::conjecture_test" ;
-    ex:observesRuntimeFailure logic:UnwitnessedRefutation .
+    ex:predicate ex:unestablished ; ex:standpoint ex:vantage .

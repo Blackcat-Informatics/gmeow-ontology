@@ -1786,6 +1786,7 @@ dependencies = [
  "gmeow-gts-profile",
  "gmeow-math-lift",
  "purrdf",
+ "serde",
 ]
 
 [[package]]

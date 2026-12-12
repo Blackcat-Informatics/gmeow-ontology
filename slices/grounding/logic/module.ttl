@@ -700,6 +700,260 @@ logic:GoalEvaluation
     skos:definition "The reified, vantage-indexed record of whether a goal is met: one logic:GoalEvaluation per (goal, situation or world it is judged against, evaluator holding the judgment, time of judgment, criterion applied), identified by that tuple of subjects and attributed through gmeow:accordingTo. Its outcome is factored into independent axes rather than one collapsed label — logic:satisfactionStatus, logic:feasibilityStatus, logic:lifecycleStatus, logic:goalEvaluationStatus, and the logic:satisfactionDegree quantity — each varying independently. The binary gmeow:satisfiedBy edge is the conclusive projection of this record: an edge is generated from each evaluation whose satisfaction status is logic:Satisfied and whose goal-evaluation status is logic:GoalEvaluationCompleted, and a directly authored gmeow:satisfiedBy edge deterministically expands into a default such evaluation under the asserting vantage, so the flat and reified records never disagree. Two evaluators who disagree are two coexisting evaluations, each retained rather than reconciled (Principle 9)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
+logic:GoalEvaluationRequest a logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "goal evaluation request"@x-gmeow-english ;
+    skos:definition "Selects a goal, evaluator, criterion, world, standpoint, path and anchor for a single judgment."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+logic:evaluationPath a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "evaluation path"@x-gmeow-english ;
+    skos:definition "Selects the finite state path that supplies the evidence for a goal request."@x-gmeow-english ;
+    logic:domain rdfs:Resource ;
+    logic:range logic:Path ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:evaluationAnchor a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "evaluation anchor"@x-gmeow-english ;
+    skos:definition "Selects the state at which the judgment begins within the admitted path."@x-gmeow-english ;
+    logic:domain rdfs:Resource ;
+    logic:range gmeow:State ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:pathMember a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "path member"@x-gmeow-english ;
+    skos:definition "Includes a state in the selected path. Temporal succession orders the members."@x-gmeow-english ;
+    logic:domain logic:Path ;
+    logic:range gmeow:State ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:pathFinalized a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "path finalized"@x-gmeow-english ;
+    skos:definition "States whether the path admits any further states. True closes its last position."@x-gmeow-english ;
+    logic:domain logic:Path ;
+    logic:range xsd:boolean ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:evidenceClosed a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "evidence inventory closed"@x-gmeow-english ;
+    skos:definition "Records whether the selected evidence inventory is complete. Missing claims supply no opposition."@x-gmeow-english ;
+    logic:domain logic:Path ;
+    logic:range xsd:boolean ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:observationThrough a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "observation coverage through"@x-gmeow-english ;
+    skos:definition "Gives the last instant covered by observation in the path’s declared time frame."@x-gmeow-english ;
+    logic:domain logic:Path ;
+    logic:range xsd:dateTimeStamp ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:stateTime a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "state time"@x-gmeow-english ;
+    skos:definition "Locates the observed state in its declared time frame."@x-gmeow-english ;
+    logic:domain gmeow:State ;
+    logic:range xsd:dateTimeStamp ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:windowStart a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "window start"@x-gmeow-english ;
+    skos:definition "Gives the lower temporal bound of a deadline window."@x-gmeow-english ;
+    logic:range xsd:dateTimeStamp ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:windowEnd a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "window end"@x-gmeow-english ;
+    skos:definition "Gives the upper temporal bound of a deadline window."@x-gmeow-english ;
+    logic:range xsd:dateTimeStamp ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:startInclusive a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "inclusive start"@x-gmeow-english ;
+    skos:definition "States whether an observation at the lower bound belongs to the window."@x-gmeow-english ;
+    logic:range xsd:boolean ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:endInclusive a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "inclusive end"@x-gmeow-english ;
+    skos:definition "States whether an observation at the upper bound belongs to the window."@x-gmeow-english ;
+    logic:range xsd:boolean ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:objectiveQuantity a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "objective quantity"@x-gmeow-english ;
+    skos:definition "Identifies the measured quantity to optimize. The magnitude alone establishes neither goal satisfaction nor optimality."@x-gmeow-english ;
+    logic:domain rdfs:Resource ;
+    logic:range math:Quantity ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:goalInformation a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "goal evidence state"@x-gmeow-english ;
+    skos:definition "Records support and opposition for the evaluated goal independently of applicability."@x-gmeow-english ;
+    logic:domain logic:GoalEvaluation ;
+    logic:range logic:InformationState ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:goalApplicability a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "goal applicability"@x-gmeow-english ;
+    skos:definition "Records evidence for and against applying the goal at the requested anchor."@x-gmeow-english ;
+    logic:domain logic:GoalEvaluation ;
+    logic:range logic:InformationState ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:goalEvidence a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "goal evidence"@x-gmeow-english ;
+    skos:definition "Links an evaluation to a premise reifier that actually contributed to its assessment."@x-gmeow-english ;
+    logic:domain logic:GoalEvaluation ;
+    logic:range rdfs:Resource ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:goalRequest a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "goal request"@x-gmeow-english ;
+    skos:definition "Identifies a goal request selected by a deontic context, the request answered by an evaluation, or the context that selects an aggregate judgment."@x-gmeow-english ;
+    logic:range rdfs:Resource ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:ObjectiveDirection a logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "objective direction kind"@x-gmeow-english ;
+    skos:definition "Specifies which way a quantity must move to attain a threshold."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+logic:Maximize a logic:NamedIndividual , logic:ObjectiveDirection ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "maximize"@x-gmeow-english ;
+    skos:definition "An objective meets its threshold at or above the specified magnitude."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxABox .
+
+logic:Minimize a logic:NamedIndividual , logic:ObjectiveDirection ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "minimize"@x-gmeow-english ;
+    skos:definition "An objective meets its threshold at or below the specified magnitude."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxABox .
+
+logic:attainmentThreshold a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "attainment threshold"@x-gmeow-english ;
+    skos:definition "Gives the criterion’s comparison quantity in the same dimension, unit and reference frame as the objective."@x-gmeow-english ;
+    logic:range math:Quantity ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:goalExecutionStatus a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "goal execution status"@x-gmeow-english ;
+    skos:definition "Records whether execution completed, exhausted its budget or encountered an unsupported operation."@x-gmeow-english ;
+    logic:domain logic:GoalEvaluation ;
+    logic:range logic:EvaluationStatus ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:goalTemporalPending a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "temporal judgment pending"@x-gmeow-english ;
+    skos:definition "States whether a future observation can still settle the temporal judgment."@x-gmeow-english ;
+    logic:domain logic:GoalEvaluation ;
+    logic:range xsd:boolean ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:GoalSatisfactionEvidenceConstraint a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "goal satisfaction evidence"@x-gmeow-english ;
+    skos:definition "Requires a single satisfaction status for a determinate, applicable conclusion. Other requested assessments retain their evidence without projecting a status."@x-gmeow-english ;
+    logic:formalizes logic:GoalEvaluation ;
+    logic:severity "Violation" ;
+    logic:message "A goal evaluation requires a satisfaction status exactly when the judgment is determinate and applicable." ;
+    logic:integrity logic:goalStatusForall ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+logic:goalStatusForall a logic:Formula ;
+    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
+    logic:forall logic:goalStatusImplies .
+logic:goalStatusImplies a logic:Formula ;
+    logic:antecedent logic:goalStatusEvaluation ; logic:consequent logic:goalStatusAlternatives .
+logic:goalStatusEvaluation a logic:Formula ; logic:relation rdf:type ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] ,
+        [ logic:termIndex 1 ; logic:termIri logic:GoalEvaluation ] .
+logic:goalStatusAlternatives a logic:Formula ; logic:or logic:goalStatusAuthored , logic:goalStatusRequested .
+logic:goalStatusAuthored a logic:Formula ; logic:and logic:goalStatusHasScalar , logic:goalStatusNoRequest .
+logic:goalStatusNoRequest a logic:Formula ; logic:not logic:goalStatusHasRequest .
+logic:goalStatusRequested a logic:Formula ; logic:and logic:goalStatusHasRequest ,
+    logic:goalStatusHasInfo , logic:goalStatusHasApplicability , logic:goalStatusHasExecution ,
+    logic:goalStatusHasPending , logic:goalStatusProjection .
+logic:goalStatusProjection a logic:Formula ; logic:or logic:goalStatusConclusive , logic:goalStatusWithheld .
+logic:goalStatusConclusive a logic:Formula ; logic:and logic:goalStatusDeterminate , logic:goalStatusHasScalar .
+logic:goalStatusWithheld a logic:Formula ; logic:and logic:goalStatusIndeterminate , logic:goalStatusNoScalar .
+logic:goalStatusIndeterminate a logic:Formula ; logic:not logic:goalStatusDeterminate .
+logic:goalStatusNoScalar a logic:Formula ; logic:not logic:goalStatusHasScalar .
+logic:goalStatusDeterminate a logic:Formula ; logic:and logic:goalStatusComplete , logic:goalStatusExecuted ,
+    logic:goalStatusApplicable , logic:goalStatusDecided .
+logic:goalStatusExecuted a logic:Formula ; logic:relation logic:goalExecutionStatus ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] ,
+        [ logic:termIndex 1 ; logic:termIri logic:EvaluationCompleted ] .
+logic:goalStatusDecided a logic:Formula ; logic:or logic:goalStatusSupport , logic:goalStatusOpposition .
+logic:goalStatusComplete a logic:Formula ; logic:relation logic:goalEvaluationStatus ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] ,
+        [ logic:termIndex 1 ; logic:termIri logic:GoalEvaluationCompleted ] .
+logic:goalStatusApplicable a logic:Formula ; logic:relation logic:goalApplicability ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] ,
+        [ logic:termIndex 1 ; logic:termIri logic:InfoSupported ] .
+logic:goalStatusSupport a logic:Formula ; logic:relation logic:goalInformation ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] ,
+        [ logic:termIndex 1 ; logic:termIri logic:InfoSupported ] .
+logic:goalStatusOpposition a logic:Formula ; logic:relation logic:goalInformation ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] ,
+        [ logic:termIndex 1 ; logic:termIri logic:InfoOpposed ] .
+logic:goalStatusHasScalar a logic:Formula ;
+    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "scalar" ] ;
+    logic:exists logic:goalStatusScalar .
+logic:goalStatusScalar a logic:Formula ; logic:relation logic:satisfactionStatus ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] ,
+        [ logic:termIndex 1 ; logic:termVariable "scalar" ] .
+logic:goalStatusHasRequest a logic:Formula ;
+    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "request" ] ;
+    logic:exists logic:goalStatusRequest .
+logic:goalStatusRequest a logic:Formula ; logic:relation logic:goalRequest ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] ,
+        [ logic:termIndex 1 ; logic:termVariable "request" ] .
+logic:goalStatusHasInfo a logic:Formula ;
+    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "info" ] ;
+    logic:exists logic:goalStatusInfo .
+logic:goalStatusInfo a logic:Formula ; logic:relation logic:goalInformation ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] ,
+        [ logic:termIndex 1 ; logic:termVariable "info" ] .
+logic:goalStatusHasApplicability a logic:Formula ;
+    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "applicability" ] ;
+    logic:exists logic:goalStatusApplicability .
+logic:goalStatusApplicability a logic:Formula ; logic:relation logic:goalApplicability ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] ,
+        [ logic:termIndex 1 ; logic:termVariable "applicability" ] .
+logic:goalStatusHasExecution a logic:Formula ;
+    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "execution" ] ;
+    logic:exists logic:goalStatusExecution .
+logic:goalStatusExecution a logic:Formula ; logic:relation logic:goalExecutionStatus ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] ,
+        [ logic:termIndex 1 ; logic:termVariable "execution" ] .
+logic:goalStatusHasPending a logic:Formula ;
+    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "pending" ] ;
+    logic:exists logic:goalStatusPending .
+logic:goalStatusPending a logic:Formula ; logic:relation logic:goalTemporalPending ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] ,
+        [ logic:termIndex 1 ; logic:termVariable "pending" ] .
+
 logic:GoalEvaluationStatus
     a logic:Class ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
@@ -2656,13 +2910,14 @@ logic:objectiveValue
     a logic:DatatypeProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
     rdfs:label "objective value"@x-gmeow-english ;
-    skos:definition "The measured quantity an optimization goal extremizes, carried on a logic:GoalEvaluation. Domain logic:GoalEvaluation (stated in prose). The range is intentionally left open (no rdfs:range), matching the module's quantitative axes; its direction and unit/frame are carried by logic:objectiveDirection. NEVER folded into a truth value and never into an uncertainty measure — DISTINCT from logic:confidence, logic:probability, logic:weight, logic:evidenceStrength, from logic:satisfactionDegree, and from logic:utility. A probability over outcomes is never the objective value being optimized."@x-gmeow-english .
+    skos:definition "The observed magnitude of the objective quantity on an optimization evaluation. The magnitude alone establishes neither satisfaction nor optimality. It is independent of confidence, utility and satisfaction degree."@x-gmeow-english .
 
 logic:objectiveDirection
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
     rdfs:label "objective direction"@x-gmeow-english ;
-    skos:definition "Relates an optimization-goal logic:GoalEvaluation to the direction and unit/frame against which its logic:objectiveValue is read — whether the measure is to be maximized or minimized, and in what units the value is stated. Domain logic:GoalEvaluation (stated in prose); the range is left open so the direction/unit-frame may be carried as a structured value. The companion of logic:objectiveValue: a value without its direction and frame is uninterpretable."@x-gmeow-english ;
+    logic:range logic:ObjectiveDirection ;
+    skos:definition "Identifies whether an optimization expression or its evaluation seeks to maximize or minimize the objective quantity. The quantity supplies its dimension, unit and reference frame."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 logic:utility
@@ -4246,10 +4501,10 @@ logic:resultPreservation
     skos:definition "Relates a logic:ReasoningResult to each logic:PreservationKind polarity that co-holds for it — MULTI-valued, because the preservation field is a SET of polarities, not a single choice (logic:ValidationOnly is excluded; it names a lowering's purpose, not an answer-preservation polarity). Domain logic:ReasoningResult, range logic:PreservationKind (stated in prose)."@x-gmeow-english .
 
 logic:unsupportedConstruct
-    a logic:DatatypeProperty ;
+    a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
     rdfs:label "unsupported construct"@x-gmeow-english ;
-    skos:definition "Names a construct the lowering could not carry at all, carried on a logic:ReasoningResult's preservation field or on logic:PresentationEvidence — MULTI-valued. A query whose constructs intersect this set is loss-affected (a derived diagnostic, never a stored field). Domain logic:ReasoningResult or logic:PresentationEvidence (stated in prose)."@x-gmeow-english .
+    skos:definition "Identifies a construct or occurrence omitted by a lowering using its full IRI. A result, projection, certificate or presentation may name several losses. The same local name in a different namespace identifies a different construct. Human explanations and diagnostic codes are separate."@x-gmeow-english .
 
 logic:projectionLoss
     a logic:DatatypeProperty ;
@@ -6283,7 +6538,7 @@ logic:satisfactionStatusFunctionality
         logic:PropertyCharacteristicAssertion ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
     rdfs:label "satisfactionStatus is functional"@x-gmeow-english ;
-    skos:definition "Asserts on the canonical carrier that logic:satisfactionStatus is functional: a goal evaluation carries exactly one logic:SatisfactionStatus — the satisfaction axis of the factored outcome — a single value that varies independently of the feasibility, lifecycle, and goal-evaluation axes yet is itself one-valued per evaluation. This record is not a definition of that term and never a shape: the obligation is reasoned from the record, not restated elsewhere."@x-gmeow-english ;
+    skos:definition "A goal evaluation carries at most one satisfaction status. The evidence constraint determines when a status is required."@x-gmeow-english ;
     logic:characterizes logic:satisfactionStatus ;
     logic:characteristicSort logic:functionalProperty ;
     logic:formalizes logic:satisfactionStatus ;
@@ -20409,7 +20664,6 @@ logic:candidateNoOverTyping
 [ a logic:ClosureEntry ; logic:onClass logic:FormalizationCandidate ; logic:closureKey "https://blackcatinformatics.ca/logic/candidateSemanticRisk" ; logic:closureValue logic:ClosedWorldClosure ] .
 [ a logic:ClosureEntry ; logic:onClass logic:Plan ; logic:closureKey "https://blackcatinformatics.ca/logic/planGoal" ; logic:closureValue logic:ClosedWorldClosure ] .
 [ a logic:ClosureEntry ; logic:onClass logic:Plan ; logic:closureKey "https://blackcatinformatics.ca/logic/planSuccessMode" ; logic:closureValue logic:ClosedWorldClosure ] .
-[ a logic:ClosureEntry ; logic:onClass logic:GoalEvaluation ; logic:closureKey "https://blackcatinformatics.ca/logic/satisfactionStatus" ; logic:closureValue logic:ClosedWorldClosure ] .
 [ a logic:ClosureEntry ; logic:onClass logic:GoalEvaluation ; logic:closureKey "https://blackcatinformatics.ca/logic/feasibilityStatus" ; logic:closureValue logic:ClosedWorldClosure ] .
 [ a logic:ClosureEntry ; logic:onClass logic:GoalEvaluation ; logic:closureKey "https://blackcatinformatics.ca/logic/lifecycleStatus" ; logic:closureValue logic:ClosedWorldClosure ] .
 [ a logic:ClosureEntry ; logic:onClass logic:GoalEvaluation ; logic:closureKey "https://blackcatinformatics.ca/logic/goalEvaluationStatus" ; logic:closureValue logic:ClosedWorldClosure ] .
@@ -25839,3 +26093,102 @@ logic:determinationRetainsCommitmentBaseCommits a logic:Formula ; logic:relation
     logic:argument [ logic:termIndex 0 ; logic:termVariable "base" ] , [ logic:termIndex 1 ; logic:termVariable "commitment" ] .
 logic:determinationRetainsCommitmentCons a logic:Formula ; logic:relation logic:essentialCommitment ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "commitment" ] .
+
+logic:ProtocolMessage
+    a logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "protocol message"@x-gmeow-english ;
+    skos:definition "An action schema for one communication between two scoped protocol roles. The schema specifies observable prerequisites and any authorized commitment transition."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    logic:subClassOf logic:ActionSchema .
+
+logic:protocolMessage
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "protocol message schema"@x-gmeow-english ;
+    skos:definition "Includes a named communication in the finite message inventory of an interaction plan."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    logic:domain logic:Plan ;
+    logic:range logic:ProtocolMessage .
+
+logic:protocolAgent
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "protocol agent"@x-gmeow-english ;
+    skos:definition "Identifies the agent acting in a participant role within one protocol scope."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    logic:domain logic:ProtocolScope ;
+    logic:range gmeow:Agent .
+
+logic:messageSender
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "message sender scope"@x-gmeow-english ;
+    skos:definition "Selects the scope that binds the sending role to the message protocol."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    logic:domain logic:ProtocolMessage ;
+    logic:range logic:ProtocolScope .
+
+logic:messageReceiver
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "message receiver scope"@x-gmeow-english ;
+    skos:definition "Selects the scope that binds the receiving role to the message protocol."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    logic:domain logic:ProtocolMessage ;
+    logic:range logic:ProtocolScope .
+
+logic:messagePrerequisite
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "message prerequisite"@x-gmeow-english ;
+    skos:definition "Names a message whose occurrence must precede an occurrence of the subject message in the same interaction plan."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    logic:domain logic:ProtocolMessage ;
+    logic:range logic:ProtocolMessage .
+
+logic:messageMove
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "message transition"@x-gmeow-english ;
+    skos:definition "Names the commitment transition prescribed by a message. Only an attributed occurrence can change the observed position."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    logic:domain logic:ProtocolMessage ;
+    logic:range logic:AxisMove .
+
+logic:moveAuthority
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "transition authority"@x-gmeow-english ;
+    skos:definition "Identifies the protocol scope authorized to trigger this move by sending the governing message."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    logic:domain logic:AxisMove ;
+    logic:range logic:ProtocolScope .
+
+logic:moveCommitment
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "affected commitment"@x-gmeow-english ;
+    skos:definition "Identifies the commitment whose lifecycle position changes when the authorized message occurs."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    logic:domain logic:AxisMove ;
+    logic:range gmeow:Commitment .
+
+logic:roleProjectionEvidence
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "role projection evidence"@x-gmeow-english ;
+    skos:definition "Records the source identities, checked relational plan, role observations and commitment effects of a finite protocol projection."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    logic:domain logic:Correspondence ;
+    logic:range rdf:JSON .
+
+logic:ProtocolMessage logic:subClassOf
+    [ a logic:Restriction ; logic:onProperty logic:messageSender ; logic:allValuesFrom logic:ProtocolScope ] ,
+    [ a logic:Restriction ; logic:onProperty logic:messageSender ; logic:maxQualifiedCardinality 1 ; logic:onClass logic:ProtocolScope ] .
+[ a logic:ClosureEntry ; logic:onClass logic:ProtocolMessage ; logic:closureKey "https://blackcatinformatics.ca/logic/messageSender" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+logic:ProtocolMessage logic:subClassOf
+    [ a logic:Restriction ; logic:onProperty logic:messageReceiver ; logic:allValuesFrom logic:ProtocolScope ] ,
+    [ a logic:Restriction ; logic:onProperty logic:messageReceiver ; logic:maxQualifiedCardinality 1 ; logic:onClass logic:ProtocolScope ] .
+[ a logic:ClosureEntry ; logic:onClass logic:ProtocolMessage ; logic:closureKey "https://blackcatinformatics.ca/logic/messageReceiver" ; logic:closureValue logic:ClosedWorldClosure ] .

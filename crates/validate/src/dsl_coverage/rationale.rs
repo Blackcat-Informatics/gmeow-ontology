@@ -17,8 +17,15 @@ const REQUIRED: &str =
 
 pub(super) fn compose(vocabulary: &[u8], residual: &str) -> gmeow_errors::Result<String> {
     let source = purrdf::parse_dataset(vocabulary, "text/turtle", None)?;
+    let mut competency = canonical_property(source.as_ref(), CLASS, PATH)?;
+    let reasoning = canonical_property(
+        source.as_ref(),
+        CLASS,
+        "https://blackcatinformatics.ca/gmeow/cqReasoning",
+    )?;
+    competency.properties.extend(reasoning.properties);
     let properties = vec![
-        canonical_property(source.as_ref(), CLASS, PATH)?,
+        competency,
         canonical_property(
             source.as_ref(),
             "https://blackcatinformatics.ca/gmeow/StructuralAssertion",

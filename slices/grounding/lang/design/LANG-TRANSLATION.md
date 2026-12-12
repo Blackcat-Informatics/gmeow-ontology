@@ -175,6 +175,13 @@ about whether a rewrite preserved the sense, and the model holds both.
 
 ## Explicit catalog ownership and documentation output
 
+A live catalog entry uses `lang:methodCatalog`. Empty and fuzzy targets use
+`lang:methodUntranslated` and an unsupported correspondence. The `lang:catalogFuzzy` flag
+distinguishes a withheld seed from an empty entry without publishing its text. Neither state
+identifies a translator. Documentation renders the English source for a gap. The source,
+translation and glossary share material surface identities. Normalization is measured on the
+actual text, preserving the supplied Unicode sequence.
+
 Translation inputs retain their actual owning ontology and original catalog
 artifact bytes. Slice catalogs use their manifest identity; the mapping DSL uses
 its explicitly registered ontology and two required canonical sources

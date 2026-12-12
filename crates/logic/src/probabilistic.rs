@@ -3,8 +3,7 @@
 
 //! Probabilistic / weighted inference under `logic:ProbabilisticProfile` (v6).
 //!
-//! This is the final rung of the Logic EPIC: exact marginal inference over
-//! probabilistic facts, ProbLog-style, by **weighted model counting**.
+//! Compute exact marginal probabilities by weighted model counting.
 //!
 //! # Semantics
 //!
@@ -25,9 +24,8 @@
 //!
 //! For each θ we compute the **least Herbrand model** of `(Horn rules ∪ deterministic
 //! facts ∪ the facts θ makes true)`. The **marginal** of a query binding is the sum of
-//! `P(θ)` over the choices whose model derives it. Inference is exact by enumeration —
-//! `#P-hard` in general (matches `logic_certify.py`'s `"probabilistic/#P-hard"`), which
-//! is the right tool for the tiny, fully-enumerable conformance corpora.
+//! `P(θ)` over the choices whose model derives it. Exact enumeration is `#P-hard`
+//! in general. The evaluator bounds both choice count and rational components.
 //!
 //! # Epistemic hygiene (the named failure mode this prevents)
 //!
@@ -43,8 +41,10 @@ mod model_selection;
 #[cfg(test)]
 mod test_support;
 
+use gmeow_math::{ExactRational, exact};
 use std::collections::{BTreeMap, BTreeSet, HashSet};
-use std::simd::{Select, Simd, cmp::SimdPartialEq};
+
+pub use gmeow_math::Probability;
 
 use crate::profile_gate::is_probabilistic_profile;
 use crate::query_ir::{QAtom, QBodyLit, QGoal, QProbModel, QProgram, QRule, QTerm};
@@ -58,17 +58,9 @@ fn probabilistic_err(detail: String) -> gmeow_errors::Diag {
     gmeow_errors::Diag::of_kind(crate::error::Probabilistic { detail })
 }
 
-/// Tolerance for the joint-table sum-to-one check and for treating a marginal as zero.
-const EPS: f64 = 1e-9;
-/// Decimals of precision the returned marginals are rounded to, so the float matches
-/// the captured golden JSON byte-for-byte under `json.dumps` shortest-repr comparison.
-const ROUND_DECIMALS: i32 = 10;
-/// Hard cap on the number of independent probabilistic facts. Exact weighted model
-/// counting enumerates `2^N` total choices, so `N` is bounded both to keep the
-/// `1u64 << N` shift well-defined (it would overflow at `N ≥ 64`) and to refuse
-/// runs that would exhaust memory/CPU well before that. Over the cap is a hard
-/// failure with a clear message — never a silent truncation (no-optionality doctrine).
+/// Bound the depth of the binary choice tree and the full joint cross product.
 const MAX_INDEPENDENT_FACTS: usize = 20;
+const MAX_CHOICES: usize = 1 << MAX_INDEPENDENT_FACTS;
 
 /// The certified fragment a complete probabilistic result is relative to:
 /// `logic:PositiveBinaryHornFragment`, binary Horn rules whose bodies are positive
@@ -80,7 +72,7 @@ pub const FRAGMENT: &str = "https://blackcatinformatics.ca/logic/PositiveBinaryH
 /// Content identity of one probabilistic evaluation contract: the certified
 /// fragment, the reasoning contract, the program (rules, goal, probabilistic
 /// facts, model and confidence annotations), the profile and the enumeration and
-/// rounding budgets.
+/// exact-arithmetic budgets.
 fn contract_identity(
     program: &QProgram,
     profile: &str,
@@ -121,8 +113,12 @@ fn contract_identity(
         facts.join("\n"),
         confidences.join("\n")
     );
-    let budgets =
-        format!("max_independent_facts={MAX_INDEPENDENT_FACTS};decimals={ROUND_DECIMALS}");
+    let budgets = format!(
+        "exact-rational-v1;max_independent_facts={MAX_INDEPENDENT_FACTS};max_choices={MAX_CHOICES};max_numeric_bytes={};max_exponent={};max_limbs={}",
+        exact::MAX_NUMERIC_BYTES,
+        exact::MAX_DECIMAL_EXPONENT,
+        exact::MAX_RATIONAL_LIMBS
+    );
     let rules = crate::counterfactual::hash_rules(program);
     let goal = crate::counterfactual::hash_goal(&program.goal);
     let engine = crate::runtime::EngineContract::current();
@@ -249,13 +245,13 @@ pub fn prob_status_string(result: &crate::result::ReasoningResult) -> &'static s
 }
 
 /// One answer binding with its marginal probability.
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct ProbBinding {
     /// Goal-variable bindings (variable name → canonical constant). Empty for a
     /// fully-ground goal.
     pub vars: BTreeMap<String, String>,
-    /// The marginal probability of this binding, rounded to [`ROUND_DECIMALS`].
-    pub probability: f64,
+    /// The reduced marginal probability of this binding.
+    pub probability: Probability,
 }
 
 /// The result of a probabilistic query.
@@ -401,49 +397,29 @@ pub fn evaluate(
         .filter(|r| !r.body.is_empty())
         .collect();
 
-    // ── Weighted model counting ───────────────────────────────────────────────
-    // Accumulate marginal mass per goal binding (keyed by sorted (var,val) pairs).
-    // Total choices are STREAMED one at a time (see `for_each_choice`): each
-    // subset's fact list is materialized on demand, weighted into the model
-    // count, then dropped — so we never hold all `2^N` fact lists at once.
-    let mut marginals: BTreeMap<Vec<(String, String)>, f64> = BTreeMap::new();
-    for_each_choice(program, &mut |true_facts: &[Fact], p: f64| {
+    // Each choice contributes its exact mass once per distinct answer. The map
+    // orders bindings lexicographically and contains no zero-mass rows.
+    let mut marginals: BTreeMap<BTreeMap<String, String>, ExactRational> = BTreeMap::new();
+    for_each_choice(program, &mut |true_facts, weight| {
         let mut facts = deterministic.clone();
-        for f in true_facts {
-            facts.insert(f.clone());
-        }
+        facts.extend(true_facts.iter().cloned());
         let model = closure(facts, &rules);
         for binding in goal_bindings(&program.goal, &model) {
-            let key: Vec<(String, String)> = binding.into_iter().collect();
-            *marginals.entry(key).or_insert(0.0) += p;
+            let mass = marginals.entry(binding).or_insert_with(ExactRational::zero);
+            *mass = mass.checked_add(weight.value())?;
         }
+        Ok(())
     })?;
 
-    // ── Build sorted, rounded, non-zero answer bindings ───────────────────────
-    let mut bindings: Vec<ProbBinding> = marginals
+    let bindings = marginals
         .into_iter()
-        .filter_map(|(key, mass)| {
-            let prob = round(mass);
-            if prob <= 0.0 {
-                None
-            } else {
-                Some(ProbBinding {
-                    vars: key.into_iter().collect(),
-                    probability: prob,
-                })
-            }
+        .map(|(vars, mass)| {
+            Ok(ProbBinding {
+                vars,
+                probability: Probability::try_from(mass)?,
+            })
         })
-        .collect();
-    // Deterministic order: by the binding pairs, then probability.
-    bindings.sort_by(|a, b| {
-        let ap: Vec<(&String, &String)> = a.vars.iter().collect();
-        let bp: Vec<(&String, &String)> = b.vars.iter().collect();
-        ap.cmp(&bp).then(
-            a.probability
-                .partial_cmp(&b.probability)
-                .unwrap_or(std::cmp::Ordering::Equal),
-        )
-    });
+        .collect::<gmeow_errors::Result<Vec<_>>>()?;
 
     let result = prob_result(
         ProbStatus::Ok,
@@ -465,37 +441,49 @@ pub fn evaluate(
     })
 }
 
-/// Stream every total choice as `(facts true in the choice, P(choice))`, invoking
-/// `sink` once per choice. Choices are produced one at a time and the fact list is
-/// materialized on demand, so the caller never holds all `2^N` subsets at once.
-///
-/// The choice order, the per-choice fact order, and the per-choice weight (and its
-/// scalar product order) are **byte-identical** to the previous materialize-all
-/// implementation — the only change is when, not how, each subset is built.
-///
-/// ## SIMD (`std::simd`) — vertical-lane vectorization
-/// The per-subset weight is `∏ p_i (in subset) · ∏ (1 − p_i) (out of subset)`,
-/// accumulated as a sequential scalar `f64` in index order `i = 0..n`.
-/// [`power_set_weights`] vectorizes this **vertically**: each SIMD lane carries
-/// one mask's running product, advancing four masks in lock-step over the same
-/// sequential `i = 0..n` loop. Because there is no horizontal cross-lane
-/// reduction (which would reassociate a single product and drift the last ULP),
-/// every lane reproduces the exact scalar multiply order — so the marginals stay
-/// the same as the exact-tested goldens (`assert_eq!(.., Some(0.75))` and the
-/// `conformance/logic/cases/profiles/probabilistic-*` cases). On-demand mask
-/// materialization (`push_facts_for_mask`, streamed through `sink`) still avoids
-/// the upfront `2^N Vec<Fact>` allocation.
-fn for_each_choice(
-    program: &QProgram,
-    sink: &mut dyn FnMut(&[Fact], f64),
+/// A fact and its false and true branch probabilities.
+struct Bernoulli<'a> {
+    fact: Fact,
+    absent: Probability,
+    present: &'a Probability,
+}
+
+type ChoiceSink<'a> = dyn FnMut(&[Fact], &Probability) -> gmeow_errors::Result<()> + 'a;
+
+/// Stream one positive-mass leaf at a time, sharing partial products between
+/// descendants. The stack and scratch fact list are bounded by the admitted
+/// independent depth plus the initial joint assignment.
+fn visit_choices(
+    independent: &[Bernoulli<'_>],
+    facts: &mut Vec<Fact>,
+    weight: &Probability,
+    sink: &mut ChoiceSink<'_>,
 ) -> gmeow_errors::Result<()> {
-    // Independent probabilistic facts (always present; under a dependency model
-    // they are the facts OUTSIDE the correlated set). Each fact must be declared
-    // at most once: a duplicate `:- probability(...)` would otherwise be counted
-    // as two independent variables, silently corrupting the marginal — so a repeat
-    // is a hard failure, not a merge.
-    let mut indep: Vec<(Fact, f64)> = Vec::new();
-    let mut seen: HashSet<Fact> = HashSet::new();
+    if weight.value().is_zero() {
+        return Ok(());
+    }
+    let Some((next, rest)) = independent.split_first() else {
+        return sink(facts, weight);
+    };
+    visit_choices(rest, facts, &weight.checked_mul(&next.absent)?, sink)?;
+    facts.push(next.fact.clone());
+    visit_choices(rest, facts, &weight.checked_mul(next.present)?, sink)?;
+    facts.pop();
+    Ok(())
+}
+
+/// Each joint assignment owns a disjoint part of the probability space. Validate
+/// the full table before evaluating any choices, including rows of mass zero.
+fn for_each_choice(program: &QProgram, sink: &mut ChoiceSink<'_>) -> gmeow_errors::Result<()> {
+    let count = program.prob_facts.len();
+    if count > MAX_INDEPENDENT_FACTS {
+        return Err(probabilistic_err(format!(
+            "too many independent probabilistic facts ({count}); exact weighted model counting is \
+             limited to {MAX_INDEPENDENT_FACTS}"
+        )));
+    }
+    let mut independent = Vec::with_capacity(count);
+    let mut seen = HashSet::new();
     for pf in &program.prob_facts {
         let fact = atom_to_fact(&pf.atom)?;
         if !seen.insert(fact.clone()) {
@@ -504,190 +492,63 @@ fn for_each_choice(
                  fact must be declared at most once"
             )));
         }
-        indep.push((fact, parse_prob(&pf.prob)?));
+        independent.push(Bernoulli {
+            fact,
+            absent: pf.prob.complement(),
+            present: &pf.prob,
+        });
     }
 
-    // Exact enumeration is 2^N over the independent facts; refuse an N that would
-    // overflow the `1u64 << N` shift or exhaust memory/CPU (see MAX_INDEPENDENT_FACTS).
-    if indep.len() > MAX_INDEPENDENT_FACTS {
+    // Canonical order keeps intermediate arithmetic limits independent of input order.
+    independent.sort_unstable_by(|a, b| a.fact.cmp(&b.fact));
+    let joints = match &program.prob_model {
+        Some(QProbModel::Dependency { joints }) => joints,
+        Some(QProbModel::Artifact(selection)) => {
+            return Err(probabilistic_err(format!(
+                "selected artifact <{}> reached enumeration without a joint table",
+                selection.artifact
+            )));
+        }
+        Some(QProbModel::FullIndependence) | None => {
+            return visit_choices(&independent, &mut Vec::new(), &Probability::one(), sink);
+        }
+    };
+    if joints.len() > MAX_CHOICES >> count {
         return Err(probabilistic_err(format!(
-            "too many independent probabilistic facts ({}); exact weighted model counting is \
-             limited to {MAX_INDEPENDENT_FACTS} to avoid overflow and out-of-memory",
-            indep.len()
+            "{} joint outcomes × 2^{count} independent choices exceeds the limit of {MAX_CHOICES}",
+            joints.len()
         )));
     }
-
-    // The independent power set as `(u64 mask, product weight)` — masks only, so we
-    // never materialize all `2^N` fact lists. Each subset's facts are built on
-    // demand via `push_facts_for_mask` at the single point a consumer needs them.
-    let indep_masks = power_set_weights(&indep);
-
-    match &program.prob_model {
-        Some(QProbModel::Dependency { joints }) => {
-            // Correlated atoms come from the joint table; they must be disjoint
-            // from the independent prob_facts (a fact is correlated XOR independent).
-            let correlated: HashSet<Fact> = joints
-                .iter()
-                .flat_map(|j| j.true_atoms.iter())
-                .map(atom_to_fact)
-                .collect::<Result<HashSet<_>, _>>()?;
-            for (f, _) in &indep {
-                if correlated.contains(f) {
-                    return Err(probabilistic_err(format!(
-                        "fact {f:?} is declared both as an independent probability(...) and in a \
-                         joint(...) outcome; it must be one or the other"
-                    )));
-                }
-            }
-            // Joint outcome probabilities must sum to one.
-            let mut sum = 0.0;
-            let mut joint_choices: Vec<(Vec<Fact>, f64)> = Vec::with_capacity(joints.len());
-            for j in joints {
-                let p = parse_prob(&j.prob)?;
-                sum += p;
-                let facts: Vec<Fact> = j
-                    .true_atoms
-                    .iter()
-                    .map(atom_to_fact)
-                    .collect::<Result<Vec<_>, _>>()?;
-                joint_choices.push((facts, p));
-            }
-            if (sum - 1.0).abs() > EPS {
-                return Err(probabilistic_err(format!(
-                    "joint(...) outcome probabilities must sum to 1.0; got {sum}"
-                )));
-            }
-            // Cross product: each joint outcome × each independent subset, streamed.
-            // The combined fact list is built in a reusable scratch buffer and
-            // dropped after `sink` returns, preserving the exact historical fact
-            // order (`jfacts` then the mask facts) and the exact `jp * ip` order.
-            let mut scratch: Vec<Fact> = Vec::new();
-            for (jfacts, jp) in &joint_choices {
-                for (mask, ip) in &indep_masks {
-                    scratch.clear();
-                    scratch.extend(jfacts.iter().cloned());
-                    push_facts_for_mask(&indep, *mask, &mut scratch);
-                    sink(&scratch, jp * ip);
-                }
-            }
-            Ok(())
+    let mut assignments = BTreeMap::new();
+    for joint in joints {
+        let facts = joint
+            .true_atoms
+            .iter()
+            .map(atom_to_fact)
+            .collect::<gmeow_errors::Result<BTreeSet<_>>>()?;
+        if let Some(fact) = facts.iter().find(|f| seen.contains(*f)) {
+            return Err(probabilistic_err(format!(
+                "fact {fact:?} is declared both as an independent probability(...) and in a joint(...) outcome"
+            )));
         }
-        Some(QProbModel::Artifact(selection)) => Err(probabilistic_err(format!(
-            "the selected artifact <{}> reached enumeration without being lowered to a joint table",
-            selection.artifact
-        ))),
-        Some(QProbModel::FullIndependence) | None => {
-            // Pure independence (or a degenerate deterministic query with no prob
-            // facts → the single empty choice with weight 1.0). Materialize each
-            // subset's fact list on demand from its mask in the same i=0..n order,
-            // reusing one scratch buffer and dropping it after each `sink` call.
-            let mut scratch: Vec<Fact> = Vec::new();
-            for (mask, w) in &indep_masks {
-                scratch.clear();
-                push_facts_for_mask(&indep, *mask, &mut scratch);
-                sink(&scratch, *w);
-            }
-            Ok(())
+        if assignments.insert(facts, &joint.prob).is_some() {
+            return Err(probabilistic_err("duplicate joint(...) assignment".into()));
         }
     }
-}
-
-/// SIMD lane width for the power-set weight computation. `f64x4` is the widest
-/// width that maps to a single AVX/AVX2 register on the portable `x86-64-v3`
-/// floor this crate targets (4×f64 = 256 bits = one YMM register).
-const LANES: usize = 4;
-
-/// The power set of `items` as `(u64 mask, product weight)`, one entry per subset:
-/// `weight = ∏_{i in subset} p_i · ∏_{i not in subset} (1 − p_i)`.
-///
-/// Returns the single empty subset (mask `0`) with weight `1.0` when `items` is
-/// empty. Only the `2^N` masks + weights are allocated here — the `Vec<Fact>` for
-/// each subset is built on demand by [`push_facts_for_mask`], not up front.
-///
-/// # Vectorization (`std::simd`)
-///
-/// This is a *vertical* SIMD over masks: lane `j ∈ 0..LANES` holds the running
-/// product for mask `base + j`. The masks of `LANES` consecutive subsets are
-/// processed together. For each item `i` (outer, sequential `i = 0..n`) every
-/// lane multiplies its product by `p_i` if bit `i` is set in that lane's mask,
-/// else by `q_i = 1 − p_i`. The choice is a SIMD `select` over a per-lane mask
-/// vector built from `(base + j) & (1<<i)`.
-///
-/// Because the per-item loop `i = 0..n` is still sequential and identical across
-/// all lanes, **each lane's product is the same sequence of multiplies, in the
-/// same order, as the historical scalar loop** — the only thing SIMD changes is
-/// that four masks' products advance in step. There is **no horizontal reduction
-/// across lanes** (that would reassociate a single product and drift the ULP);
-/// every lane is an independent, in-order product. The blend chooses between two
-/// already-computed scalars per lane, it does not sum across lanes. So the result
-/// is expected to be bit-identical to the scalar product — see the analysis in
-/// the PR/report.
-fn power_set_weights(items: &[(Fact, f64)]) -> Vec<(u64, f64)> {
-    let n = items.len();
-    // Precompute the complement `1 - p_i` once per item; same value, same order.
-    let p: Vec<f64> = items.iter().map(|(_, p)| *p).collect();
-    let q: Vec<f64> = items.iter().map(|(_, p)| 1.0 - *p).collect();
-
-    let total: u64 = 1u64 << n; // number of subsets (n ≤ MAX_INDEPENDENT_FACTS = 20)
-    let mut out: Vec<(u64, f64)> = Vec::with_capacity(total as usize);
-
-    // ── Vectorized body: process LANES consecutive masks at a time ────────────
-    let chunks = total / LANES as u64; // number of full SIMD chunks
-    for c in 0..chunks {
-        let base = c * LANES as u64;
-        // Per-lane mask values: [base, base+1, base+2, base+3].
-        let mut lane_masks = [0u64; LANES];
-        for (j, m) in lane_masks.iter_mut().enumerate() {
-            *m = base + j as u64;
-        }
-        let masks_v: Simd<u64, LANES> = Simd::from_array(lane_masks);
-
-        // Running product per lane, in-order over i = 0..n (one multiply per item).
-        let mut weight_v: Simd<f64, LANES> = Simd::splat(1.0_f64);
-        for i in 0..n {
-            // bit_v[lane] = (mask_lane >> i) & 1  ; compare == 1 → SIMD bool mask.
-            let bit_v = (masks_v >> Simd::splat(i as u64)) & Simd::splat(1u64);
-            let set_mask = bit_v.simd_eq(Simd::splat(1u64));
-            // Choose p_i where bit set, q_i where clear — both lanes multiply by a
-            // single scalar broadcast, so each lane's product order is unchanged.
-            let factor = set_mask.select(Simd::splat(p[i]), Simd::splat(q[i]));
-            weight_v *= factor;
-        }
-
-        let weights = weight_v.to_array();
-        for (j, w) in weights.iter().enumerate() {
-            out.push((base + j as u64, *w));
-        }
+    let sum = assignments
+        .values()
+        .try_fold(ExactRational::zero(), |sum, mass| {
+            sum.checked_add(mass.value())
+        })?;
+    if sum != ExactRational::one() {
+        return Err(probabilistic_err(format!(
+            "joint(...) outcome probabilities must sum to 1; got {sum}"
+        )));
     }
-
-    // ── Scalar tail: the remaining masks (total not a multiple of LANES) ──────
-    // Same in-order i = 0..n product as the vector lanes. With n ≥ 2 the count
-    // 2^n is a multiple of 4 so this never runs; for n = 0 (1 mask) and n = 1
-    // (2 masks) the whole computation falls through to here.
-    for mask in (chunks * LANES as u64)..total {
-        let mut weight = 1.0_f64;
-        for i in 0..n {
-            if mask & (1 << i) != 0 {
-                weight *= p[i];
-            } else {
-                weight *= q[i];
-            }
-        }
-        out.push((mask, weight));
+    for (facts, mass) in assignments {
+        visit_choices(&independent, &mut facts.into_iter().collect(), mass, sink)?;
     }
-
-    out
-}
-
-/// Push the in-subset facts selected by `mask` onto `out`, in index order
-/// `i = 0..n` — the same order the previous `power_set_weights` built each
-/// subset's `Vec<Fact>`, so any downstream fact ordering is preserved.
-fn push_facts_for_mask(items: &[(Fact, f64)], mask: u64, out: &mut Vec<Fact>) {
-    for (i, (f, _)) in items.iter().enumerate() {
-        if mask & (1 << i) != 0 {
-            out.push(f.clone());
-        }
-    }
+    Ok(())
 }
 
 /// Admit exactly the fragment the weighted model counter evaluates: positive,
@@ -956,13 +817,6 @@ fn ground_atom_to_fact(atom: &QAtom) -> Option<Fact> {
     Some((atom.pred.clone(), comps[0].clone(), comps[1].clone()))
 }
 
-/// Parse a probability token to `f64` (already range-validated by the parser).
-fn parse_prob(tok: &str) -> gmeow_errors::Result<f64> {
-    tok.trim()
-        .parse::<f64>()
-        .map_err(|e| probabilistic_err(format!("probability token {tok:?} is not a decimal: {e}")))
-}
-
 /// Strip surrounding angle brackets from an `<iri>` string; pass other forms through.
 fn strip_angle(s: &str) -> String {
     if s.starts_with('<') && s.ends_with('>') && s.len() >= 2 {
@@ -970,13 +824,6 @@ fn strip_angle(s: &str) -> String {
     } else {
         s.to_owned()
     }
-}
-
-/// Round a marginal to [`ROUND_DECIMALS`] decimals and clamp to `[0, 1]`.
-fn round(p: f64) -> f64 {
-    let factor = 10f64.powi(ROUND_DECIMALS);
-    let r = (p * factor).round() / factor;
-    r.clamp(0.0, 1.0)
 }
 
 // ── Unit tests ────────────────────────────────────────────────────────────────

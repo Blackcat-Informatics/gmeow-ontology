@@ -10,7 +10,7 @@
 
 use super::*;
 use crate::store::WorldStore;
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeSet;
 
 const W: &str = "https://blackcatinformatics.ca/gmeow/examples/w1/world";
 
@@ -143,221 +143,47 @@ fn goal_expr_nq(local: &str, kind: &str, extra: &str) -> String {
     )
 }
 
-// ── Scenario 1: conjunctive vs disjunctive ──────────────────────────────────────
-
-#[test]
-fn conjunctive_all_satisfied_vs_one_missing() {
-    let mut nq = path_nq(&[&["sitA"]]);
-    nq.push_str(&goal_expr_nq(
-        "atomA",
-        "AtomicGoal",
-        &format!(
-            "<{W}#atomA> {} <{W}#sitA> <{W}> .\n",
-            l("boundSituationType")
-        ),
-    ));
-    nq.push_str(&goal_expr_nq(
-        "atomB",
-        "AtomicGoal",
-        &format!(
-            "<{W}#atomB> {} <{W}#sitB> <{W}> .\n",
-            l("boundSituationType")
-        ),
-    ));
-    nq.push_str(&goal_expr_nq(
-        "conj",
-        "ConjunctiveGoal",
-        &format!(
-            "<{W}#conj> {0} <{W}#atomA> <{W}> .\n<{W}#conj> {0} <{W}#atomB> <{W}> .\n",
-            l("operand")
-        ),
-    ));
-    nq.push_str(&goal_expr_nq(
-        "disj",
-        "DisjunctiveGoal",
-        &format!(
-            "<{W}#disj> {0} <{W}#atomA> <{W}> .\n<{W}#disj> {0} <{W}#atomB> <{W}> .\n",
-            l("operand")
-        ),
-    ));
-    let f = facts_of(&nq);
-    let states = ordered_states(&f).unwrap();
-    let conj = evaluate_goal_over_path(&f, &format!("{W}#conj"), &states).unwrap();
-    let disj = evaluate_goal_over_path(&f, &format!("{W}#disj"), &states).unwrap();
-    assert_eq!(conj.satisfaction, Satisfaction::Unsatisfied);
-    assert_eq!(conj.evaluation_status, EvaluationStatus::Completed);
-    assert_eq!(disj.satisfaction, Satisfaction::Satisfied);
-    assert_eq!(disj.evaluation_status, EvaluationStatus::Completed);
+fn request_axes(local: &str) -> String {
+    [
+        (l("evaluationEvaluator"), format!("<{W}#evaluator>")),
+        (l("evaluationCriterion"), format!("<{W}#criterion>")),
+        (g("accordingTo"), format!("<{W}#observer>")),
+        (l("feasibilityStatus"), l("FeasibilityUnknown")),
+        (l("lifecycleStatus"), l("LifecycleActive")),
+    ]
+    .into_iter()
+    .map(|(property, object)| format!("<{W}#{local}> {property} {object} <{W}> .\n"))
+    .collect()
 }
 
-// ── Scenario 2: maintenance fail-midway vs open-window undetermined ──────────────
-
-#[test]
-fn maintenance_fail_midway_is_violated() {
-    let mut nq = path_nq(&[&["safe"], &["safe"], &[]]);
-    nq.push_str(&goal_expr_nq(
-        "maint",
-        "MaintenanceGoal",
-        &format!(
-            "<{W}#maint> {} <{W}#safe> <{W}> .\n",
-            l("boundSituationType")
-        ),
+/// Explicit request and attributed evidence used by the materialization cases.
+fn request_nq(goal: &str, world: &str, target: &str) -> String {
+    let mut nq = request_axes(&format!("request{goal}"));
+    for (property, object) in [
+        (rdf_type_tok().to_owned(), l("GoalEvaluationRequest")),
+        (l("evaluatesGoal"), format!("<{W}#{goal}>")),
+        (l("evaluatedAgainst"), format!("<{world}>")),
+        (l("evaluationPath"), format!("<{W}#path{goal}>")),
+        (l("evaluationAnchor"), format!("<{world}#state0>")),
+    ] {
+        nq.push_str(&format!(
+            "<{W}#request{goal}> {property} {object} <{W}> .\n"
+        ));
+    }
+    for property in ["pathFinalized", "evidenceClosed"] {
+        nq.push_str(&format!(
+            "<{W}#path{goal}> {} \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean> <{W}> .\n",
+            l(property)
+        ));
+    }
+    nq.push_str(&format!(
+        "<{W}#path{goal}> {} <{world}#state0> <{W}> .\n\
+         <{world}#claim> <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <<( <{world}#state0> {} <{world}#{target}> )>> <{world}> .\n\
+         <{world}#claim> {} <{W}#observer> <{world}> .\n\
+         <{world}#claim> {} {} <{world}> .\n",
+         l("pathMember"),l("situationObtains"),g("accordingTo"),g("standpointSupportStatus"),g("supportSupported"),
     ));
-    let f = facts_of(&nq);
-    let states = ordered_states(&f).unwrap();
-    let v = evaluate_goal_over_path(&f, &format!("{W}#maint"), &states).unwrap();
-    assert_eq!(v.satisfaction, Satisfaction::Violated);
-    assert_eq!(v.evaluation_status, EvaluationStatus::Completed);
-}
-
-#[test]
-fn maintenance_open_window_is_undetermined() {
-    let mut nq = path_nq(&[&["safe"], &["safe"], &["safe"]]);
-    nq.push_str(&goal_expr_nq(
-        "maint",
-        "MaintenanceGoal",
-        &format!(
-            "<{W}#maint> {} <{W}#safe> <{W}> .\n",
-            l("boundSituationType")
-        ),
-    ));
-    let f = facts_of(&nq);
-    let states = ordered_states(&f).unwrap();
-    let v = evaluate_goal_over_path(&f, &format!("{W}#maint"), &states).unwrap();
-    assert_eq!(v.satisfaction, Satisfaction::Satisfied);
-    assert_eq!(
-        v.evaluation_status,
-        EvaluationStatus::Undetermined,
-        "open maintenance window must be Undetermined, not conclusively Satisfied"
-    );
-}
-
-#[test]
-fn deadline_window_closed_promotes_to_conclusive() {
-    let mut nq = path_nq(&[&["safe"], &["safe"]]);
-    nq.push_str(&goal_expr_nq(
-        "maint",
-        "MaintenanceGoal",
-        &format!(
-            "<{W}#maint> {} <{W}#safe> <{W}> .\n",
-            l("boundSituationType")
-        ),
-    ));
-    nq.push_str(&goal_expr_nq(
-        "dw",
-        "DeadlineWindowGoal",
-        &format!(
-            "<{W}#dw> {} <{W}#maint> <{W}> .\n<{W}#dw> {} \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean> <{W}> .\n",
-            l("operand"),
-            l("deadlineWindowClosed")
-        ),
-    ));
-    let f = facts_of(&nq);
-    let states = ordered_states(&f).unwrap();
-    let v = evaluate_goal_over_path(&f, &format!("{W}#dw"), &states).unwrap();
-    assert_eq!(v.satisfaction, Satisfaction::Satisfied);
-    assert_eq!(v.evaluation_status, EvaluationStatus::Completed);
-}
-
-#[test]
-fn avoidance_dual_of_maintenance() {
-    let mut nq = path_nq(&[&[], &["bad"]]);
-    nq.push_str(&goal_expr_nq(
-        "avoid",
-        "AvoidanceGoal",
-        &format!(
-            "<{W}#avoid> {} <{W}#bad> <{W}> .\n",
-            l("boundSituationType")
-        ),
-    ));
-    let f = facts_of(&nq);
-    let states = ordered_states(&f).unwrap();
-    let v = evaluate_goal_over_path(&f, &format!("{W}#avoid"), &states).unwrap();
-    assert_eq!(v.satisfaction, Satisfaction::Violated);
-    assert_eq!(v.evaluation_status, EvaluationStatus::Completed);
-}
-
-// ── Scenario 3: conditional false-guard prescribes nothing ──────────────────────
-
-#[test]
-fn conditional_false_guard_does_not_apply() {
-    let mut nq = path_nq(&[&["unrelated"]]);
-    nq.push_str(&goal_expr_nq(
-        "atom",
-        "AtomicGoal",
-        &format!(
-            "<{W}#atom> {} <{W}#target> <{W}> .\n",
-            l("boundSituationType")
-        ),
-    ));
-    nq.push_str(&goal_expr_nq(
-        "cond",
-        "ConditionalGoal",
-        &format!(
-            "<{W}#cond> {} <{W}#guardSit> <{W}> .\n<{W}#cond> {} <{W}#atom> <{W}> .\n",
-            l("guardSituation"),
-            l("operand")
-        ),
-    ));
-    let f = facts_of(&nq);
-    let states = ordered_states(&f).unwrap();
-    let v = evaluate_goal_over_path(&f, &format!("{W}#cond"), &states).unwrap();
-    assert_eq!(
-        v.satisfaction,
-        Satisfaction::DoesNotApply,
-        "false guard must prescribe nothing"
-    );
-    assert_eq!(v.evaluation_status, EvaluationStatus::Completed);
-}
-
-#[test]
-fn conditional_true_guard_evaluates_operand() {
-    let mut nq = path_nq(&[&["guardSit", "target"]]);
-    nq.push_str(&goal_expr_nq(
-        "atom",
-        "AtomicGoal",
-        &format!(
-            "<{W}#atom> {} <{W}#target> <{W}> .\n",
-            l("boundSituationType")
-        ),
-    ));
-    nq.push_str(&goal_expr_nq(
-        "cond",
-        "ConditionalGoal",
-        &format!(
-            "<{W}#cond> {} <{W}#guardSit> <{W}> .\n<{W}#cond> {} <{W}#atom> <{W}> .\n",
-            l("guardSituation"),
-            l("operand")
-        ),
-    ));
-    let f = facts_of(&nq);
-    let states = ordered_states(&f).unwrap();
-    let v = evaluate_goal_over_path(&f, &format!("{W}#cond"), &states).unwrap();
-    assert_eq!(v.satisfaction, Satisfaction::Satisfied);
-}
-
-// ── Scenario 4: partial satisfaction kept apart from low confidence ─────────────
-
-#[test]
-fn optimization_records_degree_not_truth_value() {
-    let mut nq = String::new();
-    nq.push_str(&goal_expr_nq(
-        "opt",
-        "OptimizationGoal",
-        &format!(
-            "<{W}#opt> {} \"0.62\"^^<http://www.w3.org/2001/XMLSchema#decimal> <{W}> .\n",
-            l("satisfactionDegree")
-        ),
-    ));
-    let f = facts_of(&nq);
-    let v = evaluate_goal_over_path(&f, &format!("{W}#opt"), &[]).unwrap();
-    assert_eq!(v.satisfaction, Satisfaction::PartiallySatisfied);
-    assert_eq!(v.degree.as_deref(), Some("0.62"));
-    assert_ne!(
-        v.satisfaction,
-        Satisfaction::Satisfied,
-        "a degree is never folded into a crisp truth value"
-    );
+    nq
 }
 
 // ── Scenario 5: weak vs strong plan over the same outcome set ────────────────────
@@ -434,109 +260,6 @@ fn outcome_specific_compensation_picks_the_right_branch() {
     assert_eq!(c1, format!("{W}#undo1"));
     assert_eq!(c2, format!("{W}#undo2"));
     assert_ne!(c1, c2, "each branch must name its own compensation");
-}
-
-// ── Scenario 7: deontic no-accessible-ideal-world → undetermined ────────────────
-
-#[test]
-fn deontic_no_ideal_world_is_undetermined() {
-    let base_nq = path_nq(&[&["sit"]]);
-    let base = facts_of(&base_nq);
-    let ideals: BTreeMap<String, WorldFacts> = BTreeMap::new();
-    let v = evaluate_deontic(
-        &base,
-        W,
-        &ideals,
-        &format!("{W}#goalSit"),
-        &format!("{W}#proscribed"),
-    )
-    .expect("valid deontic path");
-    assert_eq!(
-        v,
-        DeonticVerdict::Undetermined,
-        "no accessible ideal world must be Undetermined, NOT a vacuous obligation"
-    );
-}
-
-#[test]
-fn deontic_obligation_holds_in_every_ideal_world() {
-    let iw = "https://blackcatinformatics.ca/gmeow/examples/w1/ideal";
-    let base_nq = format!("<{W}#x> {} <{iw}> <{W}> .\n", l("deonticallyIdeal"));
-    let base = facts_of(&base_nq);
-    let ideal_nq = format!(
-        "<{iw}#s0> {} <{iw}#goalSit> <{iw}> .\n",
-        l("situationObtains")
-    );
-    let store = store_from(&ideal_nq);
-    let mut ideals: BTreeMap<String, WorldFacts> = BTreeMap::new();
-    ideals.insert(iw.to_owned(), WorldFacts::read(&store, iw));
-    let v = evaluate_deontic(
-        &base,
-        W,
-        &ideals,
-        &format!("{iw}#goalSit"),
-        &format!("{iw}#proscribed"),
-    )
-    .expect("valid deontic path");
-    assert_eq!(v, DeonticVerdict::ObligationHolds);
-}
-
-#[test]
-fn deontic_prohibition_needs_support_for_negation() {
-    let iw = "https://blackcatinformatics.ca/gmeow/examples/w1/ideal";
-    let base_nq = format!("<{W}#x> {} <{iw}> <{W}> .\n", l("deonticallyIdeal"));
-    let base = facts_of(&base_nq);
-    let ideal_nq = format!(
-        "<{iw}#s0> {} <{iw}#proscribed> <{iw}> .\n",
-        l("situationObtains")
-    );
-    let store = store_from(&ideal_nq);
-    let mut ideals: BTreeMap<String, WorldFacts> = BTreeMap::new();
-    ideals.insert(iw.to_owned(), WorldFacts::read(&store, iw));
-    let v = evaluate_deontic(
-        &base,
-        W,
-        &ideals,
-        &format!("{iw}#goalSit"),
-        &format!("{iw}#proscribed"),
-    )
-    .expect("valid deontic path");
-    assert_eq!(
-        v,
-        DeonticVerdict::ProhibitionHolds,
-        "support-for-negation (positive witness) must give ProhibitionHolds"
-    );
-}
-
-// ── Scenario 7b: deontic forked ideal-world path → hard error ───────────────────
-
-#[test]
-fn deontic_forked_ideal_world_path_is_hard_error() {
-    // Build an ideal world whose temporallySucceeds graph is forked: both s1 and s2
-    // succeed s0, giving s0 two successors — ordered_states must return Err.
-    let iw = "https://blackcatinformatics.ca/gmeow/examples/w1/ideal";
-    let base_nq = format!("<{W}#x> {} <{iw}> <{W}> .\n", l("deonticallyIdeal"));
-    let base = facts_of(&base_nq);
-    // s1 → s0 and s2 → s0 both via temporallySucceeds: s0 has two successors.
-    let ideal_nq = format!(
-        "<{iw}#s1> {ts} <{iw}#s0> <{iw}> .\n\
-         <{iw}#s2> {ts} <{iw}#s0> <{iw}> .\n",
-        ts = l("temporallySucceeds"),
-    );
-    let store = store_from(&ideal_nq);
-    let mut ideals: BTreeMap<String, WorldFacts> = BTreeMap::new();
-    ideals.insert(iw.to_owned(), WorldFacts::read(&store, iw));
-    let result = evaluate_deontic(
-        &base,
-        W,
-        &ideals,
-        &format!("{iw}#goalSit"),
-        &format!("{iw}#proscribed"),
-    );
-    assert!(
-        result.is_err(),
-        "a forked ideal-world path must hard-fail, not degrade to Neither"
-    );
 }
 
 // ── Serialization-anomaly detection ─────────────────────────────────────────────
@@ -805,94 +528,6 @@ fn store_claim_gate_is_deterministic() {
     );
     assert_eq!(a, b);
     assert_eq!(a, ActionGate::Admit);
-}
-
-// ── Scenario 8: contested evaluations (two coexisting GoalEvaluations) ───────────
-
-#[test]
-fn contested_evaluations_retained_with_factored_axes() {
-    let mut nq = path_nq(&[&["sitA"]]);
-    nq.push_str(&goal_expr_nq(
-        "atomA",
-        "AtomicGoal",
-        &format!(
-            "<{W}#atomA> {} <{W}#sitA> <{W}> .\n",
-            l("boundSituationType")
-        ),
-    ));
-    nq.push_str(&format!(
-        "<{W}#goal1> {} <{W}#atomA> <{W}> .\n",
-        l("hasGoalCondition")
-    ));
-    let store = store_from(&nq);
-    let out = evaluate_world_goals(&store, W).unwrap();
-    let evals: Vec<&TeleologyQuad> = out
-        .iter()
-        .filter(|q| q.predicate == RDF_TYPE && q.object == n3(&logic("GoalEvaluation")))
-        .collect();
-    assert_eq!(
-        evals.len(),
-        1,
-        "driver emits the default-vantage evaluation"
-    );
-    // Factored axes are emitted as DISTINCT predicates — never collapsed into one label.
-    assert!(
-        out.iter()
-            .any(|q| q.predicate == logic("satisfactionStatus"))
-    );
-    assert!(
-        out.iter()
-            .any(|q| q.predicate == logic("goalEvaluationStatus"))
-    );
-    let sat = out
-        .iter()
-        .find(|q| q.predicate == logic("satisfactionStatus"));
-    assert_eq!(sat.unwrap().object, n3(&logic("Satisfied")));
-}
-
-// ── Determinism: same input → same provenance ids ───────────────────────────────
-
-#[test]
-fn determinism_same_input_same_derivation_ids() {
-    let mut nq = path_nq(&[&["sitA"]]);
-    nq.push_str(&goal_expr_nq(
-        "atomA",
-        "AtomicGoal",
-        &format!(
-            "<{W}#atomA> {} <{W}#sitA> <{W}> .\n",
-            l("boundSituationType")
-        ),
-    ));
-    nq.push_str(&format!(
-        "<{W}#goal1> {} <{W}#atomA> <{W}> .\n",
-        l("hasGoalCondition")
-    ));
-    let a = evaluate_world_goals(&store_from(&nq), W).unwrap();
-    let b = evaluate_world_goals(&store_from(&nq), W).unwrap();
-    assert_eq!(
-        a, b,
-        "same input must yield byte-identical quads + provenance"
-    );
-    for q in &a {
-        assert!(
-            q.derivation_id
-                .starts_with("https://blackcatinformatics.ca/gmeow/derivation/")
-        );
-    }
-}
-
-#[test]
-fn unknown_goal_kind_is_hard_error() {
-    let nq = format!(
-        "<{W}#bad> {} <{W}#NotAKind> <{W}> .\n",
-        l("goalExpressionKind")
-    );
-    let f = facts_of(&nq);
-    let err = evaluate_goal_over_path(&f, &format!("{W}#bad"), &[]).unwrap_err();
-    assert!(
-        err.message().contains("Unknown logic:GoalExpressionKind"),
-        "got: {err}"
-    );
 }
 
 // ── satisfiedBy ⟷ GoalEvaluation dual-authority bridge ──────────────────────────
@@ -1282,36 +917,6 @@ fn bridge_determinism_same_input_identical_quads_and_ids() {
     assert_eq!(a, b, "same input → byte-identical quads + provenance ids");
 }
 
-#[test]
-fn driver_post_pass_emits_bridged_satisfied_by_edge() {
-    // The driver evaluates an atomic goal whose situation obtains → Satisfied/Completed,
-    // and the bridge post-pass projects the flat gmeow:satisfiedBy edge from it.
-    let mut nq = path_nq(&[&["sitA"]]);
-    nq.push_str(&goal_expr_nq(
-        "atomA",
-        "AtomicGoal",
-        &format!(
-            "<{W}#atomA> {} <{W}#sitA> <{W}> .\n",
-            l("boundSituationType")
-        ),
-    ));
-    nq.push_str(&format!(
-        "<{W}#goal1> {} <{W}#atomA> <{W}> .\n",
-        l("hasGoalCondition")
-    ));
-    let out = evaluate_world_goals(&store_from(&nq), W).unwrap();
-    // The driver emitted a Satisfied+Completed evaluation; the bridge post-pass projects
-    // the flat edge AND its vantage index.
-    assert!(
-        out.iter().any(|q| q.predicate == gmeow(SATISFIED_BY)),
-        "driver post-pass must emit the flat gmeow:satisfiedBy edge: {out:?}"
-    );
-    assert!(
-        out.iter().any(|q| q.predicate == gmeow(ACCORDING_TO)),
-        "the bridged edge must carry its vantage (gmeow:accordingTo)"
-    );
-}
-
 // ── Whole-store materialize_teleology driver ────────────────────────────────────
 
 #[test]
@@ -1332,6 +937,7 @@ fn materialize_teleology_runs_all_families_and_is_deterministic() {
         "<{W}#goal1> {} <{W}#atomA> <{W}> .\n",
         l("hasGoalCondition")
     ));
+    nq.push_str(&request_nq("goal1", W, "sitA"));
     // Family 2: a plan over a 2-outcome schema where every outcome reaches the goal → Strong.
     nq.push_str(&format!(
         "<{W}#plan1> {ty} {plan} <{W}> .\n\
@@ -1356,10 +962,17 @@ fn materialize_teleology_runs_all_families_and_is_deterministic() {
         pgs = l("prescribedGoalSituation"),
         di = l("deonticallyIdeal"),
     ));
-    let ideal_nq = format!(
-        "<{iw}#s0> {} <{iw}#mustHold> <{iw}> .\n",
-        l("situationObtains")
-    );
+    nq.push_str(&request_axes("ctx"));
+    nq.push_str(&format!(
+        "<{W}#ctx> {} <{W}#requestgoalNorm> <{W}> .\n\
+         <{W}#goalNorm> {} <{W}#atomNorm> <{W}> .\n\
+         <{W}#atomNorm> {} <{iw}#mustHold> <{W}> .\n",
+        l("goalRequest"),
+        l("hasGoalCondition"),
+        l("boundSituationType")
+    ));
+    nq.push_str(&goal_expr_nq("atomNorm", "AtomicGoal", ""));
+    let ideal_nq = request_nq("goalNorm", iw, "mustHold");
     // Family 4: a cyclic conflict history → SerializationAnomaly finding.
     nq.push_str(&format!(
         "<{W}#hist> {ty} {ch} <{W}> .\n\
@@ -1423,6 +1036,9 @@ fn materialize_teleology_deontic_no_ideal_world_is_undetermined() {
     );
     let store = WorldStore::new().unwrap();
     store.load_nquads(&nq).expect("base world");
+    store
+        .load_nquads(&request_axes("ctx"))
+        .expect("required context fields");
     let out = materialize_teleology(&store).unwrap().0;
     // The deontic evaluation carries goalEvaluationStatus = Undetermined.
     let is_undetermined = out.iter().any(|q| {
@@ -1542,22 +1158,6 @@ fn materialize_teleology_derives_concurrent_anomaly_from_execution() {
     let store2 = WorldStore::new().unwrap();
     store2.load_nquads(&nq).expect("world");
     assert_eq!(out, materialize_teleology(&store2).unwrap().0);
-}
-
-#[test]
-fn nonlinear_path_is_hard_error() {
-    let nq = format!(
-        "<{W}#state2> {0} <{W}#state0> <{W}> .\n<{W}#state2> {0} <{W}#state1> <{W}> .\n",
-        l("temporallySucceeds")
-    );
-    let f = facts_of(&nq);
-    let err = ordered_states(&f).unwrap_err();
-    assert!(
-        err.message().contains("not linear")
-            || err.message().contains("predecessors")
-            || err.message().contains("start"),
-        "got: {err}"
-    );
 }
 
 // ── Facet: invariant (breach denies the action) ──────────────────────────────────
@@ -2060,6 +1660,7 @@ fn evaluation_time_iri_and_absent_from_driver_emitted_eval() {
         "<{W}#goalA> {has_cond} <{W}#atomA> <{W}> .\n",
         has_cond = l("hasGoalCondition"),
     ));
+    nq.push_str(&request_nq("goalA", W, "sitA"));
     let store = store_from(&nq);
     let out = materialize_teleology(&store).unwrap().0;
     // At least one GoalEvaluation quad must have been emitted.

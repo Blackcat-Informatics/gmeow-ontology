@@ -173,8 +173,11 @@ fn select(world: &WorldStore, artifact: &str, variables: &str) -> gmeow_errors::
     evaluate(world, WORLD, &program, PROFILE, None)
 }
 
-fn both_marginal(answer: &ProbAnswer) -> Option<f64> {
-    answer.bindings.first().map(|binding| binding.probability)
+fn both_marginal(answer: &ProbAnswer) -> Option<String> {
+    answer
+        .bindings
+        .first()
+        .map(|binding| binding.probability.to_string())
 }
 
 fn refusal_kind(result: gmeow_errors::Result<ProbAnswer>) -> Kind {
@@ -196,7 +199,7 @@ fn selected_slice_artifact_governs_the_answer_and_its_identity_is_retained() {
 
     let selected = select_slice(&world, "rainSprinklerJoint").expect("a valid selection");
     assert_eq!(selected.status_str(), "ok");
-    assert_eq!(both_marginal(&selected), Some(0.3));
+    assert_eq!(both_marginal(&selected).as_deref(), Some("3/10"));
     let identity = selected
         .selected_model
         .clone()
@@ -217,7 +220,7 @@ fn selected_slice_artifact_governs_the_answer_and_its_identity_is_retained() {
     assert_eq!(again.selected_model.as_ref(), Some(&identity));
 
     let other = select_slice(&world, "perfectCorrelation").expect("a valid selection");
-    assert_eq!(both_marginal(&other), Some(0.5));
+    assert_eq!(both_marginal(&other).as_deref(), Some("1/2"));
     let other_identity = other
         .selected_model
         .clone()
@@ -230,6 +233,31 @@ fn selected_slice_artifact_governs_the_answer_and_its_identity_is_retained() {
     assert_ne!(
         other.result.provenance.contract_hash, selected.result.provenance.contract_hash,
         "the selected model is part of the evaluation contract"
+    );
+}
+
+/// A selected table preserves a positive mass below machine precision and
+/// refuses a normalization error of that same magnitude.
+#[test]
+fn selected_table_keeps_tiny_mass_and_checks_exact_normalization() {
+    let tiny = format!("0.{}1", "0".repeat(59));
+    let rest = format!("0.{}", "9".repeat(60));
+    let table = PERFECT_CORRELATION
+        .replacen("0.5", &tiny, 1)
+        .replacen("0.5", &rest, 1);
+    let answer =
+        select(&standard_world(&table), "perfectCorrelation", VARIABLES).expect("exact unit mass");
+    assert_eq!(
+        both_marginal(&answer),
+        Some(format!("1/1{}", "0".repeat(60)))
+    );
+    assert_eq!(
+        refusal_kind(select(
+            &standard_world(&table.replace(&rest, "1.0")),
+            "perfectCorrelation",
+            VARIABLES
+        )),
+        Kind::MassNotNormalized
     );
 }
 

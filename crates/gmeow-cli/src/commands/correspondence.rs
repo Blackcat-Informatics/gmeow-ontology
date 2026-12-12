@@ -9,7 +9,7 @@ use std::path::Path;
 use gmeow_cli_core::Reporter;
 use gmeow_logic::correspondence_exec::physical_plan::{
     CompositionPhysicalPlan, CompositionPlanCertificate, CompositionPlanLimits,
-    PreparedCompositionProgram, verify_composition_report,
+    PreparedCompositionProgram,
 };
 use gmeow_logic::correspondence_exec::plan_projection::{
     PlanProjectionLimits, project_plan, recover_planned_schema_skeleton,
@@ -20,37 +20,72 @@ use gmeow_logic_compile::projections::correspondence::{
 };
 use serde::Serialize;
 
-use super::{fail, gts_bytes, parse_rdf_file};
+use super::{fail, parse_rdf_file, scoped_dataset};
 use crate::OutputFormat;
+use gmeow_logic::correspondence_exec::{CellInputs, LawReceipt, execute_cell, program_execution};
 
 const CODE: &str = "gmeow-cli.correspondence";
 
 struct LoadedProgram {
     program: CorrespondenceProgram,
+    mappings: CorrespondenceProgram,
     prepared: PreparedCompositionProgram,
 }
 
 fn load_program(reporter: &dyn Reporter, gts: Option<&Path>) -> Result<LoadedProgram, i32> {
-    let bytes = gts_bytes(reporter, gts)?;
-    let dataset = purrdf::gts::flattened_dataset_from_bytes(&bytes).map_err(|error| {
-        fail(
-            reporter,
-            &format!("{CODE}.bundle"),
-            format!("cannot fold correspondence bundle: {error}"),
-        )
-    })?;
-    let program = parse_correspondence(&dataset).map_err(|error| {
-        fail(
-            reporter,
-            &format!("{CODE}.program"),
-            format!("cannot reconstruct the typed correspondence program: {error}"),
-        )
-    })?;
-    if program.correspondences.is_empty() {
+    let bundle = scoped_dataset(reporter, gts)?;
+    let read = |name: &str| {
+        let graph =
+            purrdf::RdfTerm::iri(format!("https://blackcatinformatics.ca/gmeow/graph/{name}"));
+        let dataset = bundle
+            .project_graph(Some(&graph))
+            .map_err(|error| fail(reporter, CODE, format!("cannot select {name}: {error}")))?;
+        let program = parse_correspondence(&dataset).map_err(|error| {
+            fail(
+                reporter,
+                &format!("{CODE}.program"),
+                format!("cannot reconstruct {name}: {error}"),
+            )
+        })?;
+        if program.correspondences.is_empty() {
+            return Err(fail(
+                reporter,
+                &format!("{CODE}.empty-program"),
+                format!("empty {name} graph"),
+            ));
+        }
+        Ok(program)
+    };
+    // Both inventories retain their producer's program identity. By-reference
+    // mapping chains carry structural judgments and need no executable path.
+    let program = read("correspondence")?;
+    let mappings = read("correspondence-laws")?;
+    let mut identities = std::collections::BTreeSet::new();
+    for inventory in [&program, &mappings] {
+        for iri in inventory
+            .correspondences
+            .iter()
+            .map(|cell| &cell.iri)
+            .chain(inventory.compositions.iter().map(|chain| &chain.iri))
+        {
+            if !identities.insert(iri) {
+                return Err(fail(
+                    reporter,
+                    CODE,
+                    format!("ambiguous correspondence identity <{iri}>"),
+                ));
+            }
+        }
+    }
+    if let Some((iri, reason)) =
+        gmeow_logic_compile::projections::correspondence_gates::composition_refusals(&mappings)
+            .into_iter()
+            .next()
+    {
         return Err(fail(
             reporter,
-            &format!("{CODE}.empty-program"),
-            "the selected bundle carries no correspondence cells",
+            &format!("{CODE}.mapping-composition"),
+            format!("mapping composition <{iri}>: {reason}"),
         ));
     }
     let prepared = PreparedCompositionProgram::prepare(&program, CompositionPlanLimits::default())
@@ -61,14 +96,11 @@ fn load_program(reporter: &dyn Reporter, gts: Option<&Path>) -> Result<LoadedPro
                 format!("cannot prepare the typed correspondence program: {error}"),
             )
         })?;
-    verify_composition_report(prepared.report(), &program).map_err(|error| {
-        fail(
-            reporter,
-            &format!("{CODE}.certificate"),
-            format!("correspondence physical-plan verification failed: {error}"),
-        )
-    })?;
-    Ok(LoadedProgram { program, prepared })
+    Ok(LoadedProgram {
+        program,
+        mappings,
+        prepared,
+    })
 }
 
 fn selected_certificate<'a>(
@@ -76,6 +108,20 @@ fn selected_certificate<'a>(
     loaded: &'a LoadedProgram,
     declaration: &str,
 ) -> Result<&'a CompositionPlanCertificate, i32> {
+    if loaded
+        .mappings
+        .compositions
+        .iter()
+        .any(|chain| chain.iri == declaration)
+    {
+        return Err(fail(
+            reporter,
+            CODE,
+            format!(
+                "mapping composition <{declaration}> has a structural judgment only. Use correspondence inspect to read its declarations"
+            ),
+        ));
+    }
     loaded
         .prepared
         .report()
@@ -114,10 +160,22 @@ pub(crate) fn correspondence_inspect(
         Ok(loaded) => loaded,
         Err(code) => return code,
     };
+    let execution = match program_execution(&loaded.program) {
+        Ok(execution) => execution,
+        Err(error) => {
+            return fail(
+                reporter,
+                CODE,
+                format!("cannot execute correspondence laws: {error}"),
+            );
+        }
+    };
     if matches!(format, OutputFormat::Json) {
         #[derive(Serialize)]
         struct Inspection<'a> {
             program: &'a CorrespondenceProgram,
+            mappings: &'a CorrespondenceProgram,
+            law_receipts: &'a std::collections::BTreeMap<String, Vec<LawReceipt>>,
             physical_plans:
                 &'a gmeow_logic::correspondence_exec::physical_plan::CompositionPlanReport,
         }
@@ -125,13 +183,24 @@ pub(crate) fn correspondence_inspect(
             reporter,
             &Inspection {
                 program: &loaded.program,
+                mappings: &loaded.mappings,
+                law_receipts: &execution.receipts,
                 physical_plans: loaded.prepared.report(),
             },
         );
     }
     println!("preservation: {}", loaded.program.preservation.as_str());
     println!("correspondences: {}", loaded.program.correspondences.len());
-    for correspondence in &loaded.program.correspondences {
+    println!(
+        "mapping correspondences: {}",
+        loaded.mappings.correspondences.len()
+    );
+    for correspondence in loaded
+        .program
+        .correspondences
+        .iter()
+        .chain(&loaded.mappings.correspondences)
+    {
         println!(
             "cell <{}> relation={} class={} source={} target={} get={} put={}",
             correspondence.iri,
@@ -142,8 +211,25 @@ pub(crate) fn correspondence_inspect(
             correspondence.get_leg.as_deref().unwrap_or("-"),
             correspondence.put_leg.as_deref().unwrap_or("-"),
         );
+        for receipt in execution
+            .receipts
+            .get(&correspondence.iri)
+            .into_iter()
+            .flatten()
+        {
+            println!(
+                "  {:?} {:?} domain={} contract={}",
+                receipt.law, receipt.outcome.verdict, receipt.domain, receipt.contract_digest
+            );
+        }
     }
     println!("compositions: {}", loaded.program.compositions.len());
+    for chain in &loaded.mappings.compositions {
+        println!(
+            "mapping composition <{}> first={} second={} result={} structural",
+            chain.iri, chain.first, chain.second, chain.composite
+        );
+    }
     for certificate in &loaded.prepared.report().certificates {
         println!(
             "composition <{}> plan={} certificate={}",
@@ -153,6 +239,162 @@ pub(crate) fn correspondence_inspect(
         );
     }
     0
+}
+
+pub(crate) fn project_protocol(
+    reporter: &dyn Reporter,
+    input: &Path,
+    protocol: &str,
+    role: &str,
+) -> i32 {
+    let dataset = match parse_rdf_file(reporter, "gmeow-cli.logic.project-protocol", input) {
+        Ok(dataset) => dataset,
+        Err(code) => return code,
+    };
+    match gmeow_logic::correspondence_exec::protocol::project(&dataset, protocol, role) {
+        Ok(projection) => {
+            use std::io::Write as _;
+            if let Err(error) = std::io::stdout().lock().write_all(&projection.report()) {
+                return fail(
+                    reporter,
+                    "gmeow-cli.logic.project-protocol",
+                    error.to_string(),
+                );
+            }
+            i32::from(!projection.is_projectable())
+        }
+        Err(error) => fail(
+            reporter,
+            "gmeow-cli.logic.project-protocol",
+            error.to_string(),
+        ),
+    }
+}
+
+fn require_named_identities(
+    reporter: &dyn Reporter,
+    dataset: &purrdf::RdfDataset,
+) -> Result<(), i32> {
+    let count = u32::try_from(dataset.term_count())
+        .map_err(|error| fail(reporter, CODE, error.to_string()))?;
+    for index in 0..count {
+        let id = purrdf::TermId::from_index(index)
+            .map_err(|error| fail(reporter, CODE, error.to_string()))?;
+        if matches!(dataset.resolve(id), purrdf::TermRef::Blank { .. }) {
+            return Err(fail(
+                reporter,
+                CODE,
+                "independent cell inputs cannot share blank node scope. Name the nodes with IRIs",
+            ));
+        }
+    }
+    Ok(())
+}
+
+pub(crate) fn correspondence_cell(
+    reporter: &dyn Reporter,
+    correspondence: &str,
+    source: &Path,
+    [prior, first, second, complement]: [Option<&Path>; 4],
+    gts: Option<&Path>,
+    format: OutputFormat,
+) -> i32 {
+    let load = |path: &Path| parse_rdf_file(reporter, CODE, path);
+    let run = || {
+        let loaded = load_program(reporter, gts)?;
+        let inputs = CellInputs {
+            source: load(source)?,
+            prior: prior.map(load).transpose()?,
+            first_edit: first.map(load).transpose()?,
+            second_edit: second.map(load).transpose()?,
+            complement: complement.map(load).transpose()?,
+        };
+        let independent = [
+            &inputs.prior,
+            &inputs.first_edit,
+            &inputs.second_edit,
+            &inputs.complement,
+        ];
+        if independent.iter().any(|dataset| dataset.is_some()) {
+            require_named_identities(reporter, &inputs.source)?;
+            for dataset in independent.into_iter().flatten() {
+                require_named_identities(reporter, dataset)?;
+            }
+        }
+        let owner = if loaded
+            .mappings
+            .correspondences
+            .iter()
+            .any(|cell| cell.iri == correspondence)
+        {
+            &loaded.mappings
+        } else {
+            &loaded.program
+        };
+        let result = execute_cell(owner, correspondence, inputs).map_err(|error| {
+            fail(
+                reporter,
+                CODE,
+                format!("cannot execute cell <{correspondence}>: {error}"),
+            )
+        })?;
+        let mut outputs = std::collections::BTreeMap::new();
+        for (name, dataset) in [
+            ("view", Some(&result.view)),
+            ("complement", Some(&result.complement)),
+            ("recovered", result.recovered.as_ref()),
+            ("updated", result.updated.as_ref()),
+        ] {
+            let Some(dataset) = dataset else { continue };
+            let bytes = purrdf::serialize_dataset(
+                dataset.as_ref(),
+                "application/trig",
+                purrdf::SerializeGraph::Dataset,
+            )
+            .map_err(|error| fail(reporter, CODE, format!("cannot render {name}: {error}")))?;
+            let trig = String::from_utf8(bytes).map_err(|error| {
+                fail(reporter, CODE, format!("invalid TriG for {name}: {error}"))
+            })?;
+            outputs.insert(name, trig);
+        }
+        Ok((result.report, outputs))
+    };
+    let (report, outputs) = match run() {
+        Ok(result) => result,
+        Err(code) => return code,
+    };
+    let violated = report.laws.iter().any(|law| {
+        law.outcome.verdict == gmeow_logic_compile::ir::DischargeVerdict::ObligationViolated
+    });
+    if matches!(format, OutputFormat::Json) {
+        #[derive(Serialize)]
+        struct CellOutput<R, D> {
+            report: R,
+            trig: D,
+        }
+        return print_json(
+            reporter,
+            &CellOutput {
+                report,
+                trig: outputs,
+            },
+        )
+        .max(i32::from(violated));
+    }
+    println!(
+        "cell <{correspondence}> {:?} program={}",
+        report.acquisition, report.program_digest
+    );
+    for law in &report.laws {
+        println!(
+            "{:?} {:?} domain={}",
+            law.law, law.outcome.verdict, law.domain
+        );
+    }
+    for (name, trig) in outputs {
+        println!("--- {name} ---\n{trig}");
+    }
+    i32::from(violated)
 }
 
 pub(crate) fn correspondence_compose(

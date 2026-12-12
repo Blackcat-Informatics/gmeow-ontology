@@ -3760,6 +3760,78 @@ msgctxt "https://blackcatinformatics.ca/lang/renderingSnippet|rdfs:label"
 msgid "snippet"
 msgstr "片段"
 
+msgctxt "https://blackcatinformatics.ca/lang/catalogFuzzy|rdfs:label"
+msgid "catalog fuzzy flag"
+msgstr "目录模糊标记"
+
+msgctxt "https://blackcatinformatics.ca/lang/catalogFuzzy|skos:definition"
+msgid "Whether the source catalog marks this translation unit as fuzzy. A fuzzy unit retains this flag and withholds its unreviewed target text."
+msgstr "源目录是否将此翻译单元标记为模糊。模糊单元保留标记，不发布未经审核的目标文本。"
+
+msgctxt "https://blackcatinformatics.ca/lang/methodCatalog|rdfs:label"
+msgid "catalog import"
+msgstr "目录导入"
+
+msgctxt "https://blackcatinformatics.ca/lang/methodCatalog|skos:definition"
+msgid "The crossing imports a reviewed catalog pair or assembles catalog units. Review status gives no evidence of human or machine authorship."
+msgstr "该转换导入经过审核的目录词对或组合目录单元。审核状态无法证明译文来自人工或机器。"
+
+msgctxt "https://blackcatinformatics.ca/lang/methodUntranslated|rdfs:label"
+msgid "untranslated gap"
+msgstr "未翻译空缺"
+
+msgctxt "https://blackcatinformatics.ca/lang/methodUntranslated|skos:definition"
+msgid "No translation was produced. A unit with this status records a translation gap and an unsupported correspondence."
+msgstr "尚无译文。处于此状态的单元记录翻译空缺及不受支持的对应关系。"
+
+msgctxt "https://blackcatinformatics.ca/lang/CompositionalLowering|rdfs:label"
+msgid "compositional lowering"
+msgstr "组合式降级"
+
+msgctxt "https://blackcatinformatics.ca/lang/CompositionalLowering|skos:definition"
+msgid "A denotation that derives a formula from a structured form through ordered stages with individual preservation judgments."
+msgstr "从结构化形式经有序阶段推导公式的指称，每个阶段都有独立的保持性判断。"
+
+msgctxt "https://blackcatinformatics.ca/lang/LoweringStage|rdfs:label"
+msgid "lowering stage"
+msgstr "降级阶段"
+
+msgctxt "https://blackcatinformatics.ca/lang/LoweringStage|skos:definition"
+msgid "One step in the derivation of a formula from a form. Its preservation judgment covers that step alone."
+msgstr "从形式推导公式的一个步骤。其保持性判断仅适用于该步骤。"
+
+msgctxt "https://blackcatinformatics.ca/lang/formulaKey|rdfs:label"
+msgid "formula content key"
+msgstr "公式内容键"
+
+msgctxt "https://blackcatinformatics.ca/lang/formulaKey|skos:definition"
+msgid "The structural content key of the formula targeted by a compositional lowering."
+msgstr "组合式降级所指向公式的结构内容键。"
+
+msgctxt "https://blackcatinformatics.ca/lang/loweringStageOf|rdfs:label"
+msgid "stage of lowering"
+msgstr "所属降级过程"
+
+msgctxt "https://blackcatinformatics.ca/lang/loweringStageOf|skos:definition"
+msgid "Links a lowering stage to the compositional lowering whose formula it helps derive."
+msgstr "将一个降级阶段关联到它参与推导公式的组合式降级过程。"
+
+msgctxt "https://blackcatinformatics.ca/lang/stageName|rdfs:label"
+msgid "lowering stage name"
+msgstr "降级阶段名称"
+
+msgctxt "https://blackcatinformatics.ca/lang/stageName|skos:definition"
+msgid "The stable name of the operation performed by a lowering stage."
+msgstr "降级阶段所执行操作的稳定名称。"
+
+msgctxt "https://blackcatinformatics.ca/lang/loweringIndex|rdfs:label"
+msgid "lowering stage index"
+msgstr "降级阶段索引"
+
+msgctxt "https://blackcatinformatics.ca/lang/loweringIndex|skos:definition"
+msgid "The zero-based position of a stage within the ordered derivation of the denoted formula."
+msgstr "在所指公式的有序推导中，阶段从零开始的位置。"
+
 msgctxt "https://blackcatinformatics.ca/lang/methodHuman|rdfs:label"
 msgid "human"
 msgstr "人工"
@@ -3939,10 +4011,6 @@ msgstr "投影目标名称"
 msgctxt "https://blackcatinformatics.ca/lang/projectsSource|rdfs:label"
 msgid "projects source"
 msgstr "投影来源"
-
-msgctxt "https://blackcatinformatics.ca/lang/unsupportedConstruct|rdfs:label"
-msgid "unsupported construct"
-msgstr "不支持的构造"
 
 msgctxt "https://blackcatinformatics.ca/lang/emittedReadingCount|rdfs:label"
 msgid "emitted reading count"
@@ -5197,8 +5265,8 @@ msgid "Relates a sense to the lexeme or composed form it is a way of meaning. Do
 msgstr "将义项关联到其作为一种表意方式所属的词位或组合形式。定义域为 lang:Sense，值域为 lang:Lexeme 或 lang:Form（以文字说明）。"
 
 msgctxt "https://blackcatinformatics.ca/lang/evokes|skos:definition"
-msgid "Relates a sense to the lexical concept it evokes. Domain lang:Sense, range lang:LexicalConcept (stated in prose). Two senses evoking one concept are synonymous — synonymy derived, not asserted flat. The OntoLex ontolex:evokes peer."
-msgstr "将义项关联到其所唤起的词汇概念。定义域为 lang:Sense，值域为 lang:LexicalConcept（以文字说明）。唤起同一概念的两个义项互为同义——同义关系是推导出来的，而不是平铺断言的。对应 OntoLex 的 ontolex:evokes。"
+msgid "Relates a sense to the lexical concept it evokes. Domain lang:Sense, range lang:LexicalConcept (stated in prose). Two senses evoking one concept are synonymous — synonymy derived, not asserted flat. The OntoLex ontolex:isLexicalizedSenseOf peer."
+msgstr "将义项关联到其所唤起的词汇概念。定义域为 lang:Sense，值域为 lang:LexicalConcept（以文字说明）。唤起同一概念的两个义项互为同义——同义关系是推导出来的，而不是平铺断言的。对应 OntoLex 的 ontolex:isLexicalizedSenseOf。"
 
 msgctxt "https://blackcatinformatics.ca/lang/relatesSense|skos:definition"
 msgid "Relates a reified sense relation to a sense it holds between. Domain lang:SenseRelation, range lang:Sense (stated in prose). A sense relation names two."
@@ -5313,8 +5381,8 @@ msgid "A document-level translation: a crossing of content from a source sign sy
 msgstr "文档级的翻译：内容从源符号系统到目标符号系统的跨越，汇总构成它的具体化 lang:TranslationUnit 配对。它通过 lang:rollsUpFrom 命名其组成单元，并通过 lang:translationMethod（一个 lang:TranslationMethod 个体）命名产生它的方法。翻译是由单元装配而成的整体；其妥当性是各单元保持性判断的联合，每个判断由该单元的 logic:Correspondence 携带，绝不是在 lang: 中创建的文档级保持性标志。文档级汇总由各单元推出，绝不独立于它们而断言。"
 
 msgctxt "https://blackcatinformatics.ca/lang/TranslationMethod|skos:definition"
-msgid "How a translation was produced — human, machine, or compositional. Its instances are the named individuals lang:methodHuman, lang:methodMachine, and lang:methodCompositional. A lang:Translation or lang:TranslationUnit points at one through lang:translationMethod; the method is provenance for the crossing, not a substitute for the preservation judgment carried by the logic:Correspondence."
-msgstr "翻译的产生方式——人工、机器或组合式。其实例是具名个体 lang:methodHuman、lang:methodMachine 和 lang:methodCompositional。lang:Translation 或 lang:TranslationUnit 通过 lang:translationMethod 指向其中之一；方法是该跨越的出处，不能取代由 logic:Correspondence 携带的保持性判断。"
+msgid "How a crossing was produced or recorded. The method distinguishes human, machine and compositional translation from catalog import and an untranslated gap. The correspondence records preservation."
+msgstr "转换的产生或记录方式。该方法区分人工翻译、机器翻译、组合式翻译、目录导入及未翻译空缺。对应关系记录保持性。"
 
 msgctxt "https://blackcatinformatics.ca/lang/Paraphrase|skos:definition"
 msgid "A form-to-form crossing within one sign system under a declared sameness kind — a restatement, a plain-language rewrite, a definitional gloss. Names its source form through lang:paraphraseOf, its produced form through lang:paraphraseForm, the sameness it claims to preserve through lang:paraphraseSamenessKind (a lang:ParaphraseSamenessKind individual — same denotation, same sense, or same force and content), and, where the crossing is judged, a preservation kind through lang:paraphrasePreservation, which carries a logic:preservationKind. Sameness is never a bare assertion: a paraphrase claim is vantage-held, so that a paraphrase-correctness claim is a gmeow:Observation from a gmeow:vantage rather than a groundless equivalence. Unlike translation, both forms belong to one sign system; unlike rendering, both sides are forms rather than content and form."
@@ -5525,8 +5593,8 @@ msgid "Relates an editorial promotion act to the lang:Reading it elevates from a
 msgstr "将编辑性提升行为关联到其所提升的 lang:Reading，使之从引擎所声称的候选解读升为切片所断言的分析。定义域为 gmeow:Activity，值域为 lang:Reading（以文字说明）。提升仅当作为携带来源的明确行为时才合法：提升主体是携带 gmeow:vantage 的 gmeow:Activity，该立场指明为该解读担保的编辑者；来自既非活动、也非由立场持有的主体的 lang:promotedReading 边，就是静默提升了该解读（lang:SilentPromotion）。"
 
 msgctxt "https://blackcatinformatics.ca/lang/ProjectionEmission|skos:definition"
-msgid "A recorded emission of a lang: structure to an external target — OntoLex-Lemon, CoNLL-U, EBNF, TEI, NIF, SemAF/AMR, BCP-47, and their siblings — carrying its honest per-emission preservation judgment. Every projection out of the canonical lang: core is lossy or exact, but never silent: an emission names the target it lowers to through lang:projectionTargetName, the lang: structure it projects through lang:projectsSource, its logic:preservationKind, and — where it drops anything — the constructs it cannot carry through lang:unsupportedConstruct. Instances live in the projection corpus graph (boxABox in that graph), so the loss ledger is queryable alongside every other GMEOW lowering rather than hidden in generator code."
-msgstr "对某个 lang: 结构向外部目标作出的已记录发射——OntoLex-Lemon、CoNLL-U、EBNF、TEI、NIF、SemAF/AMR、BCP-47 及其同类——携带其逐次发射的诚实保持性判断。从规范 lang: 内核发出的每个投影，要么有损要么精确，但绝不静默：发射通过 lang:projectionTargetName 指明其降级所指向的目标，通过 lang:projectsSource 指明所投影的 lang: 结构，给出其 logic:preservationKind，并在丢弃任何内容时，通过 lang:unsupportedConstruct 指明其无法携带的构造。实例位于投影语料图中（该图中的 boxABox），使损失账本与所有其他 GMEOW 降级并列可查询，而不是藏在生成器代码里。"
+msgid "A recorded emission of a lang: structure to an external target — OntoLex-Lemon, CoNLL-U, EBNF, TEI, NIF, SemAF/AMR, BCP-47, and their siblings — carrying its honest per-emission preservation judgment. Every projection out of the canonical lang: core is lossy or exact, but never silent: an emission names the target it lowers to through lang:projectionTargetName, the lang: structure it projects through lang:projectsSource, its logic:preservationKind, and — where it drops anything — the constructs it cannot carry through logic:unsupportedConstruct. Instances live in the projection corpus graph (boxABox in that graph), so the loss ledger is queryable alongside every other GMEOW lowering rather than hidden in generator code."
+msgstr "对某个 lang: 结构向外部目标作出的已记录发射——OntoLex-Lemon、CoNLL-U、EBNF、TEI、NIF、SemAF/AMR、BCP-47 及其同类——携带其逐次发射的诚实保持性判断。从规范 lang: 内核发出的每个投影，要么有损要么精确，但绝不静默：发射通过 lang:projectionTargetName 指明其降级所指向的目标，通过 lang:projectsSource 指明所投影的 lang: 结构，给出其 logic:preservationKind，并在丢弃任何内容时，通过 logic:unsupportedConstruct 指明其无法携带的构造。实例位于投影语料图中（该图中的 boxABox），使损失账本与所有其他 GMEOW 降级并列可查询，而不是藏在生成器代码里。"
 
 msgctxt "https://blackcatinformatics.ca/lang/projectionTargetName|skos:definition"
 msgid "Names the external target a lang:ProjectionEmission lowers to — OntoLex-Lemon, CoNLL-U, EBNF, TEI, NIF, SemAF/AMR, BCP-47, and the like. Domain lang:ProjectionEmission, range xsd:string (stated in prose). The target is the addressee of the loss judgment: what preservation kind and unsupported constructs mean is fixed relative to it."
@@ -5535,10 +5603,6 @@ msgstr "指明 lang:ProjectionEmission 降级所指向的外部目标——OntoL
 msgctxt "https://blackcatinformatics.ca/lang/projectsSource|skos:definition"
 msgid "Relates a lang:ProjectionEmission to the source lang: structure it projects — a lang:Form, lang:ComposedForm, lang:Grammar, lang:Lexeme, or lang:Sense. Domain lang:ProjectionEmission, range a lang: structure (stated in prose). The emission's honesty is judged against what this source carries: an epistemic stratum on the source that the target cannot hold must be enumerated as dropped, and a per-reading emission must produce one emission per co-resident reading the source form holds."
 msgstr "将 lang:ProjectionEmission 关联到其所投影的源 lang: 结构——lang:Form、lang:ComposedForm、lang:Grammar、lang:Lexeme 或 lang:Sense。定义域为 lang:ProjectionEmission，值域为某个 lang: 结构（以文字说明）。发射是否诚实，依据该源所携带的内容来判断：源上目标无法容纳的认知层必须被列为丢弃，而逐解读发射必须为源形式所持有的每个共存解读各产生一次发射。"
-
-msgctxt "https://blackcatinformatics.ca/lang/unsupportedConstruct|skos:definition"
-msgid "Names one enumerated construct a lang:ProjectionEmission cannot carry into its target — one entry of the emission's honest drop list. Domain lang:ProjectionEmission, range xsd:string (stated in prose), multi-valued. A lossy emission (any logic:preservationKind other than logic:ExactPreservation) enumerates every construct it drops; an undeclared unsupported construct is a conformance failure (lang:UndeclaredUnsupportedConstruct), the overclaim floor carried as bundle data rather than trusted to generator prose."
-msgstr "指明 lang:ProjectionEmission 无法带入其目标的一个被列举的构造——该发射诚实丢弃清单中的一项。定义域为 lang:ProjectionEmission，值域为 xsd:string（以文字说明），可多值。有损发射（任何不是 logic:ExactPreservation 的 logic:preservationKind）须列举其丢弃的每个构造；未声明的不受支持构造是合规失败（lang:UndeclaredUnsupportedConstruct），即以包数据形式携带、而非托付给生成器文字的过度声称底线。"
 
 msgctxt "https://blackcatinformatics.ca/lang/emittedReadingCount|skos:definition"
 msgid "For a per-reading projection (CoNLL-U and its kin), the number of co-resident readings a lang:ProjectionEmission actually produced. Domain lang:ProjectionEmission, range xsd:nonNegativeInteger (stated in prose). It MUST equal the co-resident reading count of the source form (the distinct lang:Reading objects reading it, or the lang:Analysis nodes over it): a per-reading projection emits one row per reading and never silently picks a single winner (lang:ProjectionSilentDisambiguation)."
@@ -5553,12 +5617,12 @@ msgid "The failure raised when a lang:ProjectionEmission declares no logic:prese
 msgstr "当某个 lang:ProjectionEmission 未声明任何 logic:preservationKind 时引发的失败。从规范内核发出的每个投影都声明其保持性类型，并原样复用 logic: 损失账本词汇；没有声明的发射带着未声明的保持性判断进入了损失账本，其符号学损失无法查询，其目标也无法确知自己收到了什么。"
 
 msgctxt "https://blackcatinformatics.ca/lang/UndeclaredUnsupportedConstruct|skos:definition"
-msgid "The failure raised when a lang:ProjectionEmission whose logic:preservationKind is NOT logic:ExactPreservation — an emission that admits dropping something — enumerates NO lang:unsupportedConstruct. A lossy projection that declares nothing dropped has claimed a completeness its own preservation kind denies: the overclaim floor, enforced over bundle data. A projection drops nothing (exact) or names everything it drops; it never drops silently."
-msgstr "当某个 lang:ProjectionEmission 的 logic:preservationKind 不是 logic:ExactPreservation——即承认丢弃了某些内容的发射——却没有列举任何 lang:unsupportedConstruct 时引发的失败。声明没有丢弃任何内容的有损投影，声称了其自身保持性类型所否定的完整性：这是在包数据上强制执行的过度声称底线。投影要么什么都不丢（精确），要么点明它丢弃的一切；它绝不静默丢弃。"
+msgid "The failure raised when a lang:ProjectionEmission whose logic:preservationKind is NOT logic:ExactPreservation — an emission that admits dropping something — enumerates NO logic:unsupportedConstruct. A lossy projection that declares nothing dropped has claimed a completeness its own preservation kind denies: the overclaim floor, enforced over bundle data. A projection drops nothing (exact) or names everything it drops; it never drops silently."
+msgstr "当某个 lang:ProjectionEmission 的 logic:preservationKind 不是 logic:ExactPreservation——即承认丢弃了某些内容的发射——却没有列举任何 logic:unsupportedConstruct 时引发的失败。声明没有丢弃任何内容的有损投影，声称了其自身保持性类型所否定的完整性：这是在包数据上强制执行的过度声称底线。投影要么什么都不丢（精确），要么点明它丢弃的一切；它绝不静默丢弃。"
 
 msgctxt "https://blackcatinformatics.ca/lang/UnrecordedEpistemicLoss|skos:definition"
-msgid "The failure raised when a form-view-flattening lang:ProjectionEmission — one whose lang:projectsSource carries epistemic structure (a gmeow:vantage, a lang:InterpretationAct, two or more co-resident readings, or a lang:Translation) — omits that flattened stratum from its lang:unsupportedConstruct set. Lemon-family and other form-view emissions flatten the epistemic layer, folding vantage-held readings into flat lexical structure; an emission that flattens the epistemic stratum yet names none of it as dropped has hidden the loss the reader most needs to see."
-msgstr "当压平形式视图的 lang:ProjectionEmission——其 lang:projectsSource 携带认知结构（gmeow:vantage、lang:InterpretationAct、两个或更多共存解读，或 lang:Translation）——在其 lang:unsupportedConstruct 集合中遗漏了被压平的那一层时引发的失败。Lemon 系及其他形式视图发射会压平认知层，把由立场持有的解读折叠成扁平的词汇结构；压平了认知层却不将其任何部分列为丢弃的发射，隐藏了读者最需要看到的损失。"
+msgid "The failure raised when a form-view-flattening lang:ProjectionEmission — one whose lang:projectsSource carries epistemic structure (a gmeow:vantage, a lang:InterpretationAct, two or more co-resident readings, or a lang:Translation) — omits that flattened stratum from its logic:unsupportedConstruct set. Lemon-family and other form-view emissions flatten the epistemic layer, folding vantage-held readings into flat lexical structure; an emission that flattens the epistemic stratum yet names none of it as dropped has hidden the loss the reader most needs to see."
+msgstr "当压平形式视图的 lang:ProjectionEmission——其 lang:projectsSource 携带认知结构（gmeow:vantage、lang:InterpretationAct、两个或更多共存解读，或 lang:Translation）——在其 logic:unsupportedConstruct 集合中遗漏了被压平的那一层时引发的失败。Lemon 系及其他形式视图发射会压平认知层，把由立场持有的解读折叠成扁平的词汇结构；压平了认知层却不将其任何部分列为丢弃的发射，隐藏了读者最需要看到的损失。"
 
 msgctxt "https://blackcatinformatics.ca/lang/ProjectionSilentDisambiguation|skos:definition"
 msgid "The failure raised when a per-reading lang:ProjectionEmission declares a lang:emittedReadingCount LESS than the number of co-resident readings its lang:projectsSource form holds — the distinct lang:Reading objects reading the form, or the lang:Analysis nodes over it. Distinct from the bundle-wide lang:SilentDisambiguation, which flags a structural collapse in the meaning layer, this failure is projection-scoped: a per-reading emission (CoNLL-U) that produced fewer rows than there are readings has collapsed co-resident readings to a silently-chosen winner at the projection seam, the projection-layer form of fabricating certainty."

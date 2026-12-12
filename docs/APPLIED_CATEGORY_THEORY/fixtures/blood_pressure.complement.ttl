@@ -1,57 +1,116 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
-#
-# The GMEOW in-band complement for the openEHR Blutdruck composition (S ∖ im(get)).
-# This is the payload that rides inside blood_pressure.augmented.json as
-# feeder_audit.original_content (DV_PARSABLE, formalism "text/turtle"). It carries
-# exactly what the openEHR RM slice cannot hold; `u` (up-projection) reads it to make
-# u(d(g)) = id_GMEOW hold. Complement nodes link back to RM nodes by archetype path
-# (gmeow:rmPath) — the mnemomorphic witness.
 
 @prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix lang:  <https://blackcatinformatics.ca/lang/> .
 @prefix logic: <https://blackcatinformatics.ca/logic/> .
-@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix math:  <https://blackcatinformatics.ca/math/> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix bp:    <urn:openehr:blutdruck:> .
+@prefix role:  <urn:openehr:pressure-role:> .
+@prefix q:     <urn:gmeow:quality:> .
+@prefix obs:   <urn:gmeow:obs:> .
 
-# --- Persistent qualities the HISTORY events are *of* (YAMATO quality ladder; not in the RM) ---
-<urn:gmeow:quality:sysBP> a logic:Quality ;
-    logic:genericQuality gmeow:pressure ;            # == OPT property openehr::pressure
-    logic:qualityRole    gmeow:systolicRole ;        # == archetype node at0004 "Systolisch"
-    gmeow:bearer         <urn:openehr:subject:PARTY_SELF> ;
-    gmeow:rmPath "/content[openEHR-EHR-OBSERVATION.blood_pressure.v2]/data/events/data/items[at0004]" .
-
-<urn:gmeow:quality:diaBP> a logic:Quality ;
-    logic:genericQuality gmeow:pressure ;
-    logic:qualityRole    gmeow:diastolicRole ;       # == archetype node at0005 "Diastolisch"
-    gmeow:bearer         <urn:openehr:subject:PARTY_SELF> ;
-    gmeow:rmPath "/content[openEHR-EHR-OBSERVATION.blood_pressure.v2]/data/events/data/items[at0005]" .
-
-# --- The observations as attributed, dated, standpoint-indexed claims (the four axes + ---
-# --- determinacy; none of which has an RM slot) ---
-<urn:gmeow:obs:sys1> a gmeow:Observation ;
-    gmeow:observationOf    <urn:gmeow:quality:sysBP> ;
-    gmeow:rmPathResult     "…/items[at0004]/value" ;
-    gmeow:observedAt       "2012-09-17T00:00:00+02:00"^^xsd:dateTime ;
-    gmeow:accordingTo      <urn:gmeow:standpoint:clinic-DE> ;
-    logic:confidence       "0.98"^^xsd:decimal ;     # device-calibration confidence
-    logic:evidenceStrength "device-measured" ;       # provenance warrant (≠ confidence)
-    logic:determinacy      logic:Crisp ;             # the relationship is crisp (≠ how sure)
-    gmeow:authorityLink    <fhir:Observation/816ddebd-ef90-4d6a-9c97-cba47eafb292/_history/1> .
-
-<urn:gmeow:obs:dia1> a gmeow:Observation ;
-    gmeow:observationOf    <urn:gmeow:quality:diaBP> ;
-    gmeow:rmPathResult     "…/items[at0005]/value" ;
-    gmeow:observedAt       "2012-09-17T00:00:00+02:00"^^xsd:dateTime ;
-    gmeow:accordingTo      <urn:gmeow:standpoint:clinic-DE> ;
-    logic:confidence       "0.98"^^xsd:decimal ;
-    logic:evidenceStrength "device-measured" ;
-    logic:determinacy      logic:Crisp .
-
-# --- RDF-1.2 reifier identity for the systolic value statement (citable; not in the RM) ---
-<urn:gmeow:reifier:sys1-value> logic:reifies
-    <<( <urn:gmeow:quality:sysBP> gmeow:measuredValue "1.0 mm[Hg]" )>> ;
+# The target is the witnessed pair of RM magnitudes in the selected template.
+bp:magnitudeProjection a logic:Correspondence ;
+    logic:sourceEndpoint math:quantityValue ; logic:targetEndpoint bp:rmMagnitude ;
+    logic:correspondenceRelation logic:Subsumes ;
+    logic:morphismClass logic:SectionRetraction ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ExactPreservation ;
+    logic:mnemomorphic true ; logic:hasDeterminacy logic:Crisp ;
+    logic:getLeg bp:get ; logic:putLeg bp:put ;
     gmeow:accordingTo <urn:gmeow:standpoint:clinic-DE> .
+bp:get a logic:TransactionProgram ; gmeow:path math:quantityValue .
+bp:put a logic:TransactionProgram ; gmeow:path bp:inverse .
+bp:inverse a gmeow:InversePath ; gmeow:pathStep math:quantityValue .
 
-# --- The standpoint itself (unindexed ≠ universal: this is the DE clinic vantage) ---
-<urn:gmeow:standpoint:clinic-DE> a logic:Standpoint ;
-    skos:prefLabel "Secondary-care clinic, Germany (de-DE), 2012-09-17"@en .
+# Persistent qualities, the German word forms and their template-specific readings.
+role:at0004 a logic:Role , gmeow:Entity .
+role:at0005 a logic:Role , gmeow:Entity .
+q:sysBP a gmeow:Quality , logic:Quality ;
+    gmeow:bearer <urn:openehr:subject:PARTY_SELF> ;
+    logic:genericQuality gmeow:pressure ; logic:qualityRole role:at0004 .
+q:diaBP a gmeow:Quality , logic:Quality ;
+    gmeow:bearer <urn:openehr:subject:PARTY_SELF> ;
+    logic:genericQuality gmeow:pressure ; logic:qualityRole role:at0005 .
+
+bp:german a lang:SignSystem ;
+    lang:signSystemKind lang:naturalLanguageKind ; lang:modality lang:writtenModality .
+bp:adjective a lang:PartOfSpeech .
+bp:systolicLexeme a lang:Lexeme ; lang:inSignSystem bp:german ;
+    lang:partOfSpeech bp:adjective ; rdfs:label "systolisch"@de .
+bp:diastolicLexeme a lang:Lexeme ; lang:inSignSystem bp:german ;
+    lang:partOfSpeech bp:adjective ; rdfs:label "diastolisch"@de .
+bp:sysForm a lang:Form , lang:WordForm ; lang:inSignSystem bp:german ;
+    lang:lexemeOf bp:systolicLexeme ; lang:inflectionOf bp:systolicLexeme ;
+    rdfs:label "Systolisch"@de .
+bp:diaForm a lang:Form , lang:WordForm ; lang:inSignSystem bp:german ;
+    lang:lexemeOf bp:diastolicLexeme ; lang:inflectionOf bp:diastolicLexeme ;
+    rdfs:label "Diastolisch"@de .
+bp:sysDenotation a lang:Denotation ; lang:denotedForm bp:sysForm ;
+    lang:denotationKind lang:denotesEntity ; lang:denotationTarget role:at0004 ;
+    lang:denotationContext <urn:openehr:template:Blutdruck> ; lang:isIndexical false .
+bp:diaDenotation a lang:Denotation ; lang:denotedForm bp:diaForm ;
+    lang:denotationKind lang:denotesEntity ; lang:denotationTarget role:at0005 ;
+    lang:denotationContext <urn:openehr:template:Blutdruck> ; lang:isIndexical false .
+
+# Pressure has dimension M L⁻¹ T⁻². The frame belongs to each measured result.
+bp:pressure a math:DerivedDimension ;
+    math:baseDimensionExponent bp:massPower , bp:lengthPower , bp:timePower .
+bp:massPower a math:DimensionExponent ; math:exponentOfDimension math:massDimension ;
+    math:exponentNumerator 1 ; math:exponentDenominator 1 .
+bp:lengthPower a math:DimensionExponent ; math:exponentOfDimension math:lengthDimension ;
+    math:exponentNumerator -1 ; math:exponentDenominator 1 .
+bp:timePower a math:DimensionExponent ; math:exponentOfDimension math:timeDimension ;
+    math:exponentNumerator -2 ; math:exponentDenominator 1 .
+bp:clinicFrame a gmeow:ReferenceFrame ;
+    gmeow:determinacyModel gmeow:determinacyCrisp ;
+    gmeow:dimensionCount "1"^^xsd:nonNegativeInteger ;
+    gmeow:frameKind gmeow:frameKindScalar ; gmeow:frameRealm gmeow:frameRealmMeasurement ;
+    gmeow:hasAxis gmeow:axisScalar ; gmeow:requiresHost false .
+bp:sysMagnitude a gmeow:Magnitude ; gmeow:dimension gmeow:pressure .
+bp:diaMagnitude a gmeow:Magnitude ; gmeow:dimension gmeow:pressure .
+bp:sysResult a math:Quantity ; math:hasDimension bp:pressure ;
+    gmeow:trueQuantity bp:sysMagnitude ; gmeow:hasReferenceFrame bp:clinicFrame ;
+    gmeow:unit <http://qudt.org/vocab/unit/MilliM_HG> .
+bp:diaResult a math:Quantity ; math:hasDimension bp:pressure ;
+    gmeow:trueQuantity bp:diaMagnitude ; gmeow:hasReferenceFrame bp:clinicFrame ;
+    gmeow:unit <http://qudt.org/vocab/unit/MilliM_HG> .
+
+# Only the explicitly bound observations project into this RM event.
+<urn:gmeow:standpoint:clinic-DE> a gmeow:Standpoint .
+obs:sys1 a gmeow:Observation , gmeow:Measurement ;
+    bp:rmPath "/content[openEHR-EHR-OBSERVATION.blood_pressure.v2]/data[at0001]/events[at0006]/data[at0003]/items[at0004]/value" ;
+    gmeow:observationOf q:sysBP ; gmeow:observationResult bp:sysResult ;
+    gmeow:observationMethod gmeow:methodInstrumentalReading ;
+    gmeow:observedAt "2012-09-17T00:00:00+02:00"^^xsd:dateTime ;
+    gmeow:vantage <urn:gmeow:standpoint:clinic-DE> ;
+    gmeow:wasAttributedTo <http://external.fhir.server/Practitioner/example> ;
+    gmeow:authorityLink <fhir:Observation/816ddebd-ef90-4d6a-9c97-cba47eafb292/_history/1> .
+obs:dia1 a gmeow:Observation , gmeow:Measurement ;
+    bp:rmPath "/content[openEHR-EHR-OBSERVATION.blood_pressure.v2]/data[at0001]/events[at0006]/data[at0003]/items[at0005]/value" ;
+    gmeow:observationOf q:diaBP ; gmeow:observationResult bp:diaResult ;
+    gmeow:observationMethod gmeow:methodInstrumentalReading ;
+    gmeow:observedAt "2012-09-17T00:00:00+02:00"^^xsd:dateTime ;
+    gmeow:vantage <urn:gmeow:standpoint:clinic-DE> ;
+    gmeow:wasAttributedTo <http://external.fhir.server/Practitioner/example> ;
+    gmeow:authorityLink <fhir:Observation/816ddebd-ef90-4d6a-9c97-cba47eafb292/_history/1> .
+
+# Cite result identity so that an edit cannot leave a quoted magnitude stale.
+<urn:gmeow:reifier:sys1-value> rdf:reifies <<( obs:sys1 gmeow:observationResult bp:sysResult )>> ;
+    gmeow:accordingTo <urn:gmeow:standpoint:clinic-DE> ; logic:confidence 0.98 .
+<urn:gmeow:reifier:dia1-value> rdf:reifies <<( obs:dia1 gmeow:observationResult bp:diaResult )>> ;
+    gmeow:accordingTo <urn:gmeow:standpoint:clinic-DE> ; logic:confidence 0.98 .
+
+# A separate standpoint disputes the same systolic reading. No RM path selects it.
+bp:otherStandpoint a gmeow:Standpoint .
+obs:contested a gmeow:Observation ;
+    gmeow:observationOf q:sysBP ; gmeow:observationResult bp:otherResult ;
+    gmeow:observedAt "2012-09-17T00:00:00+02:00"^^xsd:dateTime ;
+    gmeow:vantage bp:otherStandpoint .
+bp:otherResult a math:Quantity ; math:hasDimension bp:pressure ;
+    gmeow:trueQuantity bp:sysMagnitude ; gmeow:hasReferenceFrame bp:clinicFrame ;
+    gmeow:unit <http://qudt.org/vocab/unit/MilliM_HG> ; math:quantityValue 2.0 .

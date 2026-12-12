@@ -32,11 +32,9 @@ the kernel as one foundation and depend on its members individually.
 Two hard rules govern the kernel:
 
 1. **The seam rule.** Every cross-slice term reference between peered slices
-   must land on a seam registered in this document. Peerage is a registry of
-   sanctioned mutual seams, never a license for unregistered coupling. A new
-   seam requires a registration here — name, direction, carrying terms, and
-   the design doc that owns it — before the first referencing triple is
-   authored.
+   must use a registered direction, term and artifact role. A dependency
+   declaration cannot authorize another crossing. Register the direction,
+   carrying terms and owning design document in the manifest before use.
 2. **The tier rule.** A grounding slice never depends on a non-grounding
    slice for a grounding concept. Where a grounding concept is found split
    across a grounding and a non-grounding slice, the reconciliation direction
@@ -101,25 +99,25 @@ domain publication alignments retain their by-reference meaning (Principles 4, 5
 
 The shipped grounding surface is split by semantic owner:
 
-- `logic:` carries 143 core correspondences for gUFO, BFO, OBO/RO, SUMO,
+- `logic:` carries 187 core correspondences for gUFO, BFO, OBO/RO, SUMO,
   OWL/RDFS, and SHACL Core/AF in
   [`grounding-bridges.ttl`](../slices/grounding/logic/mappings/grounding-bridges.ttl),
-  plus 25 commitment-shifting DUL, IAO, OBI, PATO, YAMATO, and OpenCyc rows in
+  plus 27 commitment-shifting DUL, IAO, OBI, PATO, YAMATO, and OpenCyc rows in
   [`foundation-bridges.ttl`](../slices/grounding/logic/mappings/foundation-bridges.ttl).
   OBI's catalog is `logic:`-owned because its backbone is a planned-process
   upper ontology: the prescription and enactment bridges
   (`logic:Plan` → OBI protocol, `logic:Enactment` → OBI planned process) are
   authored there once, and every downstream `obi:` surface is a generated
-  projection of them. The same ownership carries the remaining process-model
-  surfaces: 37 by-reference rows for P-Plan, PROV-O, schema.org HowTo/Recipe,
-  OPMW, BPMN, the RO-Crate Workflow-Run profile, the workflow engines (Airflow,
+  projection of them. The same slice owns 40 by-reference process-model rows
+  for P-Plan, PROV-O, schema.org HowTo/Recipe, OPMW, BPMN, BSPL, WS-CDL,
+  the RO-Crate Workflow-Run profile, the workflow engines (Airflow,
   CWL, WDL, Temporal, Nextflow), and openEHR Task Planning in
   [`plan-enactment-bridges.ttl`](../slices/grounding/logic/mappings/plan-enactment-bridges.ttl).
   A work-orchestration or process-authoring slice consumes `logic:Plan`,
   `logic:ActionSchema`, `logic:Enactment`, `logic:precondition`,
   `logic:effect` and `logic:planBody` together with these correspondences; it
   never mints a second alignment onto the same external term.
-- `math:` carries its identity catalog, six direct quantity/value bridges to
+- `math:` carries its identity catalog, seven direct quantity/value bridges to
   SOSA, OM 1.8, IVOA ObsCore, LOINC, and QUDT in
   [`quantity-bridges.ttl`](../slices/grounding/math/mappings/quantity-bridges.ttl),
   plus 13 validation-only Data Cube, STATO, OBCS, SIO, and OBI rows in
@@ -128,7 +126,7 @@ The shipped grounding surface is split by semantic owner:
   predates the ownership split and sits off the owner boundary, so it is an
   explicitly ceilinged residue of exactly one (`gmeow:pcc-math-obi`) that may
   only fall — never a second OBI authoring home.
-- `lang:` carries its identity catalog plus 21 validation-only OntoLex-Lemon,
+- `lang:` carries its identity catalog plus 24 rows for OntoLex-Lemon,
   LexInfo, Global WordNet schema, NIF, and Web Annotation rows in
   [`lexical-bridges.ttl`](../slices/grounding/lang/mappings/lexical-bridges.ttl).
 
@@ -146,9 +144,8 @@ The closed set of sanctioned seams among the grounding slices — directions are
 reference directions (who names whose terms) — is **canonical governance
 data**, not hand-maintained prose. Each seam is a `gmeow:Seam` individual
 (`gmeow:seamDirection`, `gmeow:seamCarryingTerm`, `gmeow:seamOwningDoc`)
-authored in a grounding slice's `manifest.ttl` (today, `logic:`'s registers
-all eight, as the neutral registrar); the vocabulary is defined in
-`slices/vocabulary.ttl`. A new seam requires a new `gmeow:Seam` individual
+authored in a grounding slice's manifest. The [logic manifest](../slices/grounding/logic/manifest.ttl)
+registers all eleven using the vocabulary in [slices/vocabulary.ttl](../slices/vocabulary.ttl). A new seam requires a new `gmeow:Seam` individual
 here before the first referencing triple is authored — never a new row typed
 into this document. The registry's size is itself gated: the shipped-graph
 non-vacuity check in `crates/pipeline/src/stages/carrier.rs` pins the closed
@@ -174,17 +171,22 @@ hand-maintained:
   projection of the same data, and a validator gate keeps it from drifting out
   of sync with the manifests.
 
-`logic:` reaches into a peer exactly once, and the registry says where: the
-**quantity-boundary seam** carries the single term `math:Quantity`, because
-`logic:` owns the SUMO boundary while the tier rule fixes `math:Quantity` as
-the sole authority for dimensioned magnitude, so the honest bridge row has a
-peer-owned source endpoint (`LOGIC-CORRESPONDENCE.md`, "The quantity
-boundary"). Everything else `logic:` might be tempted to say about a peer's
-term belongs in the peer: a `logic:PropertyCharacteristicAssertion` about a
-`lang:`-owned property is a fact about `lang:`'s own term and is authored in
-`lang:`'s `module.ttl`, exactly as it is for a non-grounding slice. Prose in
-`logic:` definitions does not name `lang:`/`math:` terms; illustrative
-examples belong in the peer's own documents.
+Three roles explain the references from logic into its peers.
+
+- The SUMO quantity mapping uses `math:Quantity` as its source endpoint.
+  The same boundary permits the quantity class as the range of the objective
+  and threshold properties. The comparison uses the dimension, unit and frame.
+- Logical-plane verification reads language-owned GMN signs and signatures.
+  The module marks scope and named keys. The verification queries check the signs.
+- Logic and language use math-owned digest datatypes in range and value restrictions.
+  A logic constraint may also compare the datatype component of a literal to a digest type.
+  Neither slice defines the datatypes or assigns meaning to a digest value.
+
+The mathematical readings seam permits language competency queries to inspect
+the expression, rendering and observation records behind a reading. The
+mathematics slice owns these records and their semantics.
+
+Author property characteristics in the slice that owns the property.
 
 ## Shared disciplines
 

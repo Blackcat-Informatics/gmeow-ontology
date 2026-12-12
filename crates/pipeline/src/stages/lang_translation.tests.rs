@@ -3,11 +3,24 @@
 
 use super::*;
 
+fn catalog_unit(msgctxt: &str, msgid: &str, msgstr: &str, lang: &str, tgt_script: &str) -> Unit {
+    build_unit(
+        &PoEntry {
+            msgctxt: msgctxt.into(),
+            msgid: msgid.into(),
+            msgstr: msgstr.into(),
+            fuzzy: false,
+        },
+        lang,
+        tgt_script,
+    )
+}
+
 #[test]
 fn gap_path_is_unsupported_with_nonempty_residue() {
     // A synthetic gap (empty msgstr) is typed Unsupported on the floor rung with the
     // English carrier carried as residue — untranslatability-as-data.
-    let unit = build_unit(
+    let unit = catalog_unit(
         "https://blackcatinformatics.ca/gmeow/Foo|rdfs:label",
         "Foo",
         "",
@@ -27,12 +40,6 @@ fn gap_path_is_unsupported_with_nonempty_residue() {
 
 #[test]
 fn fuzzy_entry_is_not_a_live_crossing() {
-    use gmeow_docs::i18n_compile::PoEntry;
-    // A machine-seeded `#, fuzzy` entry carries a non-empty msgstr but is not yet a
-    // reviewed translation. Routed through the SAME shared policy the corpus loop uses
-    // (`live_translation_target`) into the SAME `build_unit`, it must render as a
-    // not-yet-live (Unsupported, empty-target) crossing — never a live translation —
-    // so unreviewed content cannot surface as reviewed in the gmeow.gts projection.
     let ctx = "https://blackcatinformatics.ca/gmeow/Foo|rdfs:label";
     let fuzzy = PoEntry {
         msgctxt: ctx.to_string(),
@@ -44,20 +51,8 @@ fn fuzzy_entry_is_not_a_live_crossing() {
         fuzzy: false,
         ..fuzzy.clone()
     };
-    let fuzzy_unit = build_unit(
-        &fuzzy.msgctxt,
-        &fuzzy.msgid,
-        live_translation_target(&fuzzy),
-        "fr",
-        "latinScript",
-    );
-    let reviewed_unit = build_unit(
-        &reviewed.msgctxt,
-        &reviewed.msgid,
-        live_translation_target(&reviewed),
-        "fr",
-        "latinScript",
-    );
+    let fuzzy_unit = build_unit(&fuzzy, "fr", "latinScript");
+    let reviewed_unit = build_unit(&reviewed, "fr", "latinScript");
     assert!(
         !fuzzy_unit.present,
         "a #, fuzzy entry must not be a present (live) translation crossing"
@@ -66,14 +61,37 @@ fn fuzzy_entry_is_not_a_live_crossing() {
         reviewed_unit.present,
         "removing the #, fuzzy flag makes the same entry a present crossing"
     );
-    // The fuzzy crossing is byte-identical to a genuinely untranslated (empty-msgstr)
-    // one: the machine seed contributes NO target surface to the shipped bundle.
-    let untranslated_unit = build_unit(ctx, "Foo", "", "fr", "latinScript");
-    assert_eq!(
-        emit_ntriples(&[fuzzy_unit]),
-        emit_ntriples(&[untranslated_unit]),
-        "a fuzzy seed must project identically to an untranslated entry (English fallback)"
-    );
+    let untranslated_unit = catalog_unit(ctx, "Foo", "", "fr", "latinScript");
+    assert_eq!(fuzzy_unit.tgt_surface, untranslated_unit.tgt_surface);
+    let text = String::from_utf8(emit_ntriples(&[fuzzy_unit])).expect("N-Triples");
+    assert!(text.contains("/catalogFuzzy> \"true\""));
+    assert!(!text.contains("Machine seed"));
+    let empty = String::from_utf8(emit_ntriples(&[untranslated_unit])).expect("N-Triples");
+    assert!(empty.contains("/catalogFuzzy> \"false\""));
+}
+
+/// Review status cannot attest the translator. Material identity includes the actual
+/// normalization of the bytes and remains stable across catalog contexts.
+#[test]
+fn catalog_import_and_gap_have_distinct_provenance() {
+    let first = catalog_unit("urn:a|rdfs:label", "key", "cle\u{301}", "fr", "latinScript");
+    let second = catalog_unit("urn:b|rdfs:label", "key", "cle\u{301}", "fr", "latinScript");
+    let gap = catalog_unit("urn:d|rdfs:label", "gap", "", "fr", "latinScript");
+    assert_eq!(first.tgt_surface, second.tgt_surface);
+    assert_ne!(first.unit_iri, second.unit_iri);
+    let surface = first.tgt_surface.clone();
+    let unit = gap.unit_iri.clone();
+    let text = String::from_utf8(emit_ntriples(&[first, second, gap])).expect("catalog graph");
+    assert!(text.contains(&format!(
+        "<{surface}> <{LANG_NS}unicodeNormalization> \"NFD\""
+    )));
+    assert!(text.contains(&format!(
+        "<{surface}> <{LANG_NS}analysisLevel> <{LANG_NS}rawLevel>"
+    )));
+    assert!(text.contains(&format!(
+        "<{unit}> <{LANG_NS}translationMethod> <{LANG_NS}methodUntranslated>"
+    )));
+    assert!(text.contains("/methodCatalog>") && !text.contains("/methodHuman>"));
 }
 
 #[test]

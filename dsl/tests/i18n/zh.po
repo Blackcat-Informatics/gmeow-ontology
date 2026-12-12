@@ -6,6 +6,30 @@ msgstr ""
 "Language: zh\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
+msgctxt "https://blackcatinformatics.ca/gmeow/cqExternalCorpus|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "external competency corpus"
+msgstr "外部能力问题语料库"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/cqExternalCorpus|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The IRI identifying a self-contained competency corpus. The selected files preserve the default graph and all explicit named worlds. No repository module enters implicitly."
+msgstr "标识独立能力问题语料库的 IRI。所选文件保留默认图和所有显式命名的世界。系统不会隐式加入仓库中的模块。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/cqImportFile|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "competency import file"
+msgstr "能力问题导入文件"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/cqImportFile|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A required Turtle input for an external competency corpus. Resolve each path relative to the owning slice and admit all selected inputs before computing the closure."
+msgstr "外部能力问题语料库所需的 Turtle 输入。相对于所属切片解析各路径，并在计算闭包前载入选定的全部输入。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/testDslCqExternalCorpusFunctionality|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "single external corpus"
+msgstr "单个外部语料库"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/testDslCqExternalCorpusFunctionality|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A competency question names at most one external corpus."
+msgstr "每个能力问题至多指定一个外部语料库。"
+
 msgctxt "https://blackcatinformatics.ca/gmeow/cqRationale|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "competency rationale"
 msgstr "能力问题依据"

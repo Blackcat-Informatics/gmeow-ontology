@@ -149,12 +149,12 @@ fn label_language_tags_are_preserved() {
 }
 
 /// NON-VACUITY, over the REAL repository: the shipped `graph/grounding-seams` payload
-/// built from the real slice catalog carries ALL NINE authored seams, each with its
+/// built from the real slice catalog carries ALL ELEVEN authored seams, each with its
 /// real `rdfs:label`, its real owning design doc, and at least one direction leg.
 /// This is the test that fails if the registry ever stops reaching the bundle — a
 /// fixture-only suite would pass while `gmeow.gts` shipped nothing.
 #[test]
-fn the_real_registry_ships_all_nine_authored_seams() {
+fn the_real_registry_ships_all_eleven_authored_seams() {
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("..")
         .join("..")
@@ -165,7 +165,13 @@ fn the_real_registry_ships_all_nine_authored_seams() {
     let text = String::from_utf8(nq).expect("utf8");
 
     // (seam IRI local name, authored rdfs:label, an authored owning doc)
-    const AUTHORED: [(&str, &str, &str); 9] = [
+    const AUTHORED: [(&str, &str, &str); 11] = [
+        (
+            "mathematical-readings",
+            "Mathematical readings seam",
+            "LANG-MEANING.md",
+        ),
+        ("digest-datatypes", "Digest datatype seam", "LANG-GMN.md"),
         ("denotation", "Denotation seam", "LANG-MEANING.md"),
         (
             "compilation",
@@ -223,14 +229,15 @@ fn the_real_registry_ships_all_nine_authored_seams() {
             "seam \"{label}\" must carry at least one direction leg"
         );
     }
-    // The registry is CLOSED at nine: an added or dropped seam is a governance change
+    // The registry is CLOSED at eleven: an added or dropped seam is a governance change
     // that must be made deliberately, not discovered by drift.
     let seam_types = text
         .matches(&format!("<{RDF_TYPE}> <{GMEOW_NS}Seam>"))
         .count();
     assert_eq!(
-        seam_types, 9,
-        "the authored registry is the CLOSED set of nine sanctioned seams; got {seam_types}"
+        seam_types,
+        AUTHORED.len(),
+        "the authored registry is the CLOSED set of eleven sanctioned seams; got {seam_types}"
     );
     // Every leg is fully paired: as many seamToSlice as seamFromSlice assertions.
     assert_eq!(

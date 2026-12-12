@@ -14,7 +14,8 @@ use crate::conformance_support::*;
 use purrdf::shapes::report::Severity;
 use purrdf::shapes::term::Term;
 
-const PRODUCER_NS: &str = "https://blackcatinformatics.ca/gmeow/examples/math/producers/";
+const REPORT: &str =
+    "https://blackcatinformatics.ca/gmeow/examples/math/statistics/pvalue-tri-slice#";
 const E8_WEYL: &str = "https://blackcatinformatics.ca/gmeow/graph/math-producers/e8-weyl";
 const ADDITIVE_HE: &str = "https://blackcatinformatics.ca/gmeow/graph/math-producers/additive-he";
 const PROOF_INGEST: &str = "https://blackcatinformatics.ca/gmeow/graph/math-producers/proof-ingest";
@@ -33,15 +34,43 @@ const PROOF_LIFT: &str = "https://blackcatinformatics.ca/gmeow/graph/math-produc
 /// ontology, returning every violation on a producer-minted focus node.
 fn bundled_producer_violations(graph_iri: &str) -> Vec<String> {
     let graph = authenticated_named_graph_dataset(graph_iri);
-    let report = validate_native_with_ontology(&graph);
+    let iris: std::collections::BTreeSet<_> = graph
+        .owned_quads()
+        .flat_map(|row| [row.subject, row.object])
+        .filter_map(|term| match term {
+            purrdf::RdfTerm::Iri(iri) => Some(iri),
+            _ => None,
+        })
+        .collect();
+    let evaluated = std::sync::Mutex::new(std::collections::BTreeSet::new());
+    let report = validate_native_with_ontology(&graph, |term| match term {
+        Term::NamedNode(iri) if iris.contains(iri.as_str()) => {
+            evaluated
+                .lock()
+                .expect("record evaluated focus")
+                .insert(iri.as_str().to_owned());
+            true
+        }
+        Term::BlankNode(_) => true,
+        _ => false,
+    });
+    let evaluated = evaluated.into_inner().expect("read evaluated focus");
+    assert!(
+        !evaluated.is_empty(),
+        "no focus in <{graph_iri}> reached a shape"
+    );
+    if graph_iri == PVALUE_TRI_SLICE {
+        for node in ["tTestPValue", "pValueMagnitude"] {
+            assert!(
+                evaluated.contains(&format!("{REPORT}{node}")),
+                "missing report focus {node}"
+            );
+        }
+    }
     report
         .results
         .iter()
         .filter(|result| result.severity == Severity::Violation)
-        .filter(|result| match &result.focus_node {
-            Term::NamedNode(iri) => iri.as_str().starts_with(PRODUCER_NS),
-            _ => false,
-        })
         .map(|result| {
             format!(
                 "focus={:?} shape-component={} msg={}",
@@ -93,6 +122,14 @@ fn probability_model_seam_graph_validates_clean() {
 #[gmeow_test_batch_macros::batch_test]
 fn pvalue_tri_slice_graph_validates_clean() {
     assert_bundled_producer_graph_clean(PVALUE_TRI_SLICE, "p-value tri-slice producer");
+    let store = GraphStore::wrap_dataset(authenticated_named_graph_dataset(PVALUE_TRI_SLICE));
+    assert!(
+        store.ask(
+            &[],
+            include_str!("../../../../queries/competency/pvalue-report.rq")
+        ),
+        "the reported value, formula arguments, context and provenance must agree"
+    );
 }
 
 #[gmeow_test_batch_macros::batch_test]

@@ -6,7 +6,10 @@
 //! only — every identity and law it references is defined in [`gmeow_logic_compile::ir`].
 
 use gmeow_lang_form::{Form, SurfaceForm};
-use gmeow_logic_compile::ir::{Correspondence, DischargeVerdict, LegPath};
+use gmeow_logic_compile::ir::{
+    Correspondence, CorrespondenceLaw, DischargeCondition, DischargeVerdict, LegPath, MorphismKind,
+    PreservationKind,
+};
 use gmeow_logic_compile::loss_ledger::LossLedger;
 use gmeow_logic_compile::projections::ProjectionResult;
 
@@ -121,21 +124,35 @@ impl LangFailure {
     }
 }
 
-/// Whether the exact-round-trip law holds for a get/put leg pair: `put == get.invert()`
-/// over the normalized canonical [`LegPath`] form. This is the DECIDABLE round-trip check
-/// the correspondence gates reuse — a structural graph-iso identity over the landed leg
-/// bodies, not a data-execution round-trip.
+/// Compare the normalized path syntax. Equality supplies a candidate inverse only.
+#[must_use]
 pub fn exact_round_trip_holds(get: &LegPath, put: &LegPath) -> bool {
     put.normalize() == get.invert().normalize()
 }
 
-/// Whether a carried correspondence is *exact*: it sits on an injective rung (iso,
-/// section/retraction, or well-behaved lens) AND at least one of its law claims is
-/// conclusively discharged. Both are required — an injective rung whose laws are all
-/// merely `ObligationUnknown` is a claim, not a discharge, so it is not exact.
+/// Check the source-recovery claim on the declared carrier. Producers must also
+/// compare the actual recovered input before publishing exact preservation.
+#[must_use]
 pub fn is_exact_correspondence(c: &Correspondence) -> bool {
     c.morphism_class.is_injective_rung()
+        && c.morphism_kind == MorphismKind::InstitutionMorphism
+        && c.preservation
+            .is_none_or(|kind| kind == PreservationKind::Exact)
+        && c.loss_evidence.is_empty()
+        && c.get_leg.is_some()
+        && c.put_leg.is_some()
         && c.law_claims
             .iter()
-            .any(|lc| lc.verdict == DischargeVerdict::ObligationDischarged)
+            .all(|claim| claim.verdict != DischargeVerdict::ObligationViolated)
+        && c.law_claims.iter().any(|claim| {
+            claim.law == CorrespondenceLaw::SectionLaw
+                && claim.verdict == DischargeVerdict::ObligationDischarged
+                && matches!(
+                    claim.condition,
+                    Some(
+                        DischargeCondition::DischargeBoundedCorpus
+                            | DischargeCondition::DischargeCertifiedFragment
+                    )
+                )
+        })
 }

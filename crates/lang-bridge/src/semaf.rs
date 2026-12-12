@@ -21,9 +21,9 @@ use purrdf::{RdfDataset, TermId};
 use crate::bridge::IngestDiagnostic;
 use crate::emit::digest16;
 use crate::rdf_scan::{
-    EXAMPLE_BASE, LANG_NS, LOGIC_NS, has_type, iri_id, iri_of, label_of, local_name,
-    lossy_lens_correspondence, object_iri, object_literal, objects, parse_lang_turtle,
-    subjects_with_object, term_label, unrepresentable,
+    EXAMPLE_BASE, LANG_NS, LOGIC_NS, has_type, iri_of, label_of, local_name,
+    lossy_lens_correspondence, object_literal, objects, parse_lang_turtle, subjects_with_object,
+    term_label, unrepresentable,
 };
 use crate::registry::{
     EmittedArtifact, LangEmission, LangProjectionInput, LangProjectionTarget, NamedSource,
@@ -45,25 +45,25 @@ const SEMAF_UNSUPPORTED: &[&str] = &[
 /// A parsed denotation ready to judge and (where lowerable) project.
 struct Denotation {
     iri: String,
-    /// The `lang:denotationKind` local name (`denotesLogicFormula`, `denotesQuery`, …).
+    /// Complete kind IRI. Local names can collide across vocabularies.
     kind: String,
     /// The `lang:denotationTarget` IRI (a `logic:` formula for the lowerable case).
     target: Option<String>,
-    /// Whether the target is a `logic:Formula` — either an IRI in the `logic:` namespace or an
-    /// individual typed `logic:Formula` (a properly-modelled example formula lives in the example
-    /// namespace, so the type — not the IRI's namespace — decides lowerability).
+    /// Whether the named target is explicitly typed as a formula.
     target_is_formula: bool,
     /// The denoted form's label, for the AMR `::snt` header.
     form_label: Option<String>,
     /// Whether the denotation is indexical (`lang:isIndexical` = true) — indexicality is not
     /// carried into a context-free AMR graph.
     indexical: bool,
-    /// The SemAF dialogue-act label derived from a `lang:CommunicativeAct` performed on the
-    /// denoted form, where one is declared AND its force has a DiAML mapping.
-    dialogue_act: Option<String>,
-    /// A declared `lang:communicativeForce` local name that has NO SemAF DiAML mapping — carried
-    /// so an unmapped force is enumerated as residue rather than silently defaulted to `Inform`.
-    unmapped_force: Option<String>,
+    /// Preserve every declared force, including co-resident acts and unsupported IRIs.
+    forces: Vec<(String, String)>,
+}
+
+impl Denotation {
+    fn sole_assertion(&self) -> bool {
+        matches!(self.forces.as_slice(), [(_, force)] if force.strip_prefix(LANG_NS) == Some("assertForce"))
+    }
 }
 
 /// The SemAF / AMR meaning-annotation projection target.
@@ -102,51 +102,45 @@ fn parse_denotation(ds: &RdfDataset, den: TermId) -> Result<Denotation, IngestDi
             digest16("lang-semaf-blank", &term_label(ds, den))
         )
     });
-    let kind = object_iri(ds, den, &format!("{LANG_NS}denotationKind"))
-        .map(|k| local_name(&k).to_owned())
+    let single = |predicate| crate::rdf_scan::one_lang(ds, den, predicate);
+    let kind = single("denotationKind")?
+        .and_then(|id| iri_of(ds, id))
         .ok_or_else(|| {
             unrepresentable(format!(
-                "lang:Denotation {} has no lang:denotationKind; a meaning assignment cannot be \
-                 judged for projection without its kind",
-                term_label(ds, den)
+                "lang:Denotation {iri} requires a named lang:denotationKind"
             ))
         })?;
-    let target = object_iri(ds, den, &format!("{LANG_NS}denotationTarget"));
-    // The target is a logic:Formula if its IRI is in the logic: namespace OR it is an individual
-    // typed logic:Formula (the properly-modelled example case — the DenotationKindMatchShape
-    // requires this typing, so the type is the authoritative test, not the IRI's namespace).
-    let target_is_formula = target
-        .as_deref()
-        .map(|t| {
-            t.starts_with(LOGIC_NS)
-                || iri_id(ds, t)
-                    .map(|tid| has_type(ds, tid, &format!("{LOGIC_NS}Formula")))
-                    .unwrap_or(false)
-        })
-        .unwrap_or(false);
-    let denoted = objects(ds, den, &format!("{LANG_NS}denotedForm"))
-        .into_iter()
-        .next();
+    let target_id = single("denotationTarget")?;
+    let target = target_id.and_then(|id| iri_of(ds, id));
+    let target_is_formula = target.is_some()
+        && target_id.is_some_and(|id| has_type(ds, id, &format!("{LOGIC_NS}Formula")));
+    let denoted = single("denotedForm")?;
     let form_label = denoted.and_then(|f| label_of(ds, f));
     let indexical = object_literal(ds, den, &format!("{LANG_NS}isIndexical"))
-        .map(|v| v.trim().eq_ignore_ascii_case("true"))
+        .map(|v| matches!(v.trim(), "1" | "true"))
         .unwrap_or(false);
 
-    // The dialogue act: a lang:CommunicativeAct performed on the denoted form, mapped to a SemAF
-    // DiAML dialogue-act class from its lang:communicativeForce. An unmapped force is NOT
-    // defaulted to Inform (that would fabricate a judgment) — it is enumerated as residue.
-    let force = denoted.and_then(|form| {
-        subjects_with_object(ds, &format!("{LANG_NS}performedOn"), form)
-            .into_iter()
-            .find_map(|act| object_iri(ds, act, &format!("{LANG_NS}communicativeForce")))
-    });
-    let (dialogue_act, unmapped_force) = match force.as_deref().map(local_name) {
-        Some(local) => match diaml_act(local) {
-            Some(act) => (Some(act.to_owned()), None),
-            None => (None, Some(local.to_owned())),
-        },
-        None => (None, None),
-    };
+    let mut forces = Vec::new();
+    if let Some(form) = denoted {
+        for act in subjects_with_object(ds, &format!("{LANG_NS}performedOn"), form) {
+            if !has_type(ds, act, &format!("{LANG_NS}CommunicativeAct")) {
+                continue;
+            }
+            for force in objects(ds, act, &format!("{LANG_NS}communicativeForce")) {
+                forces.push((
+                    term_label(ds, act),
+                    iri_of(ds, force).ok_or_else(|| {
+                        unrepresentable(format!(
+                            "{} has a non-IRI communicative force",
+                            term_label(ds, act)
+                        ))
+                    })?,
+                ));
+            }
+        }
+    }
+    forces.sort();
+    forces.dedup();
 
     Ok(Denotation {
         iri,
@@ -155,15 +149,14 @@ fn parse_denotation(ds: &RdfDataset, den: TermId) -> Result<Denotation, IngestDi
         target_is_formula,
         form_label,
         indexical,
-        dialogue_act,
-        unmapped_force,
+        forces,
     })
 }
 
 /// Map a `lang:communicativeForce` individual to its ISO-24617 DiAML dialogue-act class. The
 /// SemAF classes are coarser than the flat force vocabulary (carried as alignment, not identity).
-fn diaml_act(force_local: &str) -> Option<&'static str> {
-    Some(match force_local {
+fn diaml_act(force: &str) -> Option<&'static str> {
+    Some(match force.strip_prefix(LANG_NS)? {
         "assertForce" => "Inform",
         "askForce" => "Question",
         "orderForce" => "Instruct",
@@ -179,7 +172,7 @@ fn diaml_act(force_local: &str) -> Option<&'static str> {
 /// preservation is JUDGED here, per emission — disclosed, never assumed.
 fn emit_denotation(source: &NamedSource, d: &Denotation) -> LangEmission {
     let local = local_name(&d.iri).to_owned();
-    let is_formula = d.kind == "denotesLogicFormula";
+    let is_formula = d.kind == format!("{LANG_NS}denotesLogicFormula");
     // A logic:Formula target is required for the lowerable case; a formula-kind denotation whose
     // target is not a logic:Formula is treated as non-lowerable (disclosed, not faked).
     let target_is_logic = d.target_is_formula;
@@ -194,12 +187,26 @@ fn emit_denotation(source: &NamedSource, d: &Denotation) -> LangEmission {
             None,
         );
         let mut residue: Vec<String> = SEMAF_UNSUPPORTED.iter().map(|s| (*s).to_owned()).collect();
+        let mut dropped_iris = vec![
+            format!("{LOGIC_NS}quantifiedVariable"),
+            format!("{LANG_NS}loss/modality-depth"),
+            format!("{}vantage", gmeow_ns::GMEOW_NS),
+            format!("{LOGIC_NS}argument"),
+        ];
         // A declared communicative force with no DiAML mapping is enumerated, never defaulted to
         // Inform: the dialogue-act line is omitted and the unmapped force is carried as residue.
-        if let Some(force) = &d.unmapped_force {
+        if !d.forces.is_empty() && !d.sole_assertion() {
+            dropped_iris.push(format!("{LANG_NS}communicativeForce"));
+            residue.push("The AMR body is a neutral proposition. The header records each mapped act separately.".to_owned());
+        }
+        for (act, force) in d
+            .forces
+            .iter()
+            .filter(|(_, force)| diaml_act(force).is_none())
+        {
+            dropped_iris.push(force.clone());
             residue.push(format!(
-                "lang:communicativeForce lang:{force} has no SemAF DiAML dialogue-act mapping; the \
-                 dialogue act is omitted from the AMR header, not defaulted to Inform"
+                "{act} has lang:communicativeForce <{force}> with no SemAF DiAML dialogue-act mapping"
             ));
         }
         residue.sort();
@@ -226,6 +233,7 @@ fn emit_denotation(source: &NamedSource, d: &Denotation) -> LangEmission {
             leg_pair: None,
             emitted_reading_count: None,
             source_iri: d.iri.clone(),
+            dropped_iris,
             unsupported: residue,
             grammar_reparse: None,
             round_trip_holds: false,
@@ -249,7 +257,7 @@ fn emit_denotation(source: &NamedSource, d: &Denotation) -> LangEmission {
             )
         } else {
             format!(
-                "lang:Denotation <{}> has lang:denotationKind lang:{} whose target has no AMR/SemAF \
+                "lang:Denotation <{}> has lang:denotationKind <{}> whose target has no AMR/SemAF \
                  meaning-graph form (only lang:denotesLogicFormula lowers)",
                 d.iri, d.kind
             )
@@ -275,6 +283,11 @@ fn emit_denotation(source: &NamedSource, d: &Denotation) -> LangEmission {
             leg_pair: None,
             emitted_reading_count: None,
             source_iri: d.iri.clone(),
+            dropped_iris: vec![if d.indexical {
+                format!("{LANG_NS}isIndexical")
+            } else {
+                d.kind.clone()
+            }],
             unsupported: residue,
             grammar_reparse: None,
             round_trip_holds: false,
@@ -294,13 +307,21 @@ fn render_amr(d: &Denotation) -> String {
     out.push_str(&format!("# ::snt {snt}\n"));
     // The dialogue-act header is emitted ONLY when a mapped force is present — a missing or
     // unmapped force omits the line rather than fabricating an `Inform` judgment.
-    if let Some(act) = &d.dialogue_act {
-        out.push_str(&format!("# ::semaf-dialogue-act {act}\n"));
+    for (act, force) in &d.forces {
+        if let Some(label) = diaml_act(force) {
+            out.push_str(&format!("# ::act {act} ::semaf-dialogue-act {label}\n"));
+        }
     }
     out.push_str(&format!("# ::denotation {}\n", d.iri));
-    out.push_str("(a / assert-01\n");
-    out.push_str("      :ARG1 (f / logic-formula\n");
-    out.push_str(&format!("                  :value \"{target}\"))\n"));
+    // Content alone never entails assertion. Attach an assertion only when that is
+    // the sole recorded force. Other uses retain their own dialogue-act headers.
+    let formula = format!("(f / logic-formula :value \"{target}\")");
+    if d.sole_assertion() {
+        out.push_str(&format!("(a / assert-01 :ARG1 {formula})\n"));
+    } else {
+        out.push_str(&formula);
+        out.push('\n');
+    }
     out
 }
 

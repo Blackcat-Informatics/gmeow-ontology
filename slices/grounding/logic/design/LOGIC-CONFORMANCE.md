@@ -248,14 +248,15 @@ execution:
   source→view formula; the native executor lowers it to get/put `CONSTRUCT`s, instantiates its complete
   positive-conjunctive binary RDF source pattern as a deterministic seed, runs get then candidate put,
   and compares the recovered **RDF atom set** to the source — `put ∘ get = id_source` over the declared
-  query class.  An atomic one-triple leg may synthesize the complete case, while a composite leg without
-  one remains `ObligationUnknown`.  In this fragment every view variable is bound by the source, so the
-  declared view is exactly `im(get)`: an `iso` cell that discharges the section direction is bijective on
-  its declared corpus, so `get ∘ put = id_view` is entailed rather than executed as a separate leg, and
-  iso rung-strength is enforced by the injective-rung and overclaim gates.
+  query class. A resolved atomic pair may synthesize a source, prior and independent edits.
+  A composite leg without a complete case remains `ObligationUnknown`. Source recovery establishes
+  a bijection only onto the tested forward image. Isomorphism also requires independent PutGet
+  evidence on the declared view domain.
 - **Mnemomorphism gate** — if a correspondence is declared `mnemomorphic`, its retained witness must
-  actually recover the source (the in-band complement reconstructs `S ∖ im(get)`); missing or
-  fabricated atoms yield `ObligationViolated` and a countermodel.  The discharge is explicitly
+  actually recover the source. For `get⁺(s) = (get(s), w(s))`, the complement distinguishes sources
+  with the same projected view and the executor tests `put(get⁺(s), s₀) = s`. A missing or corrupt
+  selected complement fails admission. Missing or fabricated atoms in a recovered result yield
+  `ObligationViolated` and a countermodel. The discharge is explicitly
   bounded by the authored query class (`logic:DischargeBoundedCorpus`), never presented as a global
   proof over unenumerated source structures.
 - **Composition gate** — composing correspondences may only preserve or weaken claims (class by

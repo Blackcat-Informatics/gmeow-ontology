@@ -67,7 +67,8 @@ ex:annotationProjection a math:ProjectionRecord ;
     math:projectionSource ex:sumExpr ;
     math:projectionTargetName "the OWL annotation surface" ;
     logic:preservationKind logic:SoundUnderApproximation ;
-    logic:unsupportedConstruct "flattens the argument-slot/operator AST of ex:sumExpr to the display string \"Addition(2, 3)\" on the OWL annotation surface — the slot structure, the operator individual, and the two math:NumberLiteral leaves do not survive the string-only target" .
+    logic:unsupportedConstruct ex:sumExpr ;
+    rdfs:comment "flattens the argument-slot/operator AST of ex:sumExpr to the display string \"Addition(2, 3)\" on the OWL annotation surface — the slot structure, the operator individual, and the two math:NumberLiteral leaves do not survive the string-only target" .
 
 # ── 2. The Distribution → SciPy/Stan parameter-form projection (exact) ────────────────────
 #
@@ -172,4 +173,5 @@ ex:confidenceProjection a math:ProjectionRecord ;
     math:projectsConfidenceAsProbability true ;
     math:declaredConfidenceMapping ex:identityCalibrationMapping ;
     logic:preservationKind logic:SoundUnderApproximation ;
-    logic:unsupportedConstruct "the epistemic-confidence / aleatory-probability distinction, collapsed by the identity calibration mapping from ex:mortalityInference to ex:calibratedProbability" .
+    logic:unsupportedConstruct logic:confidence ;
+    rdfs:comment "the epistemic-confidence / aleatory-probability distinction, collapsed by the identity calibration mapping from ex:mortalityInference to ex:calibratedProbability" .

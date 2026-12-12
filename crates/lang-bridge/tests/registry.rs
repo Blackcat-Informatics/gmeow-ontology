@@ -408,9 +408,10 @@ fn conllu_target_emits_one_artifact_per_reading() {
         2,
         "two co-resident analyses must emit two artifacts, never one"
     );
-    // The emitted CoNLL-U byte-round-trips, so single-reading morphosyntax is Exact.
-    assert!(is_exact_correspondence(&e.correspondence));
-    assert!(e.round_trip_holds);
+    assert!(!is_exact_correspondence(&e.correspondence));
+    assert!(!e.round_trip_holds);
+    assert_eq!(e.lossy_kind, PreservationKind::SoundUnder);
+    assert!(!e.unsupported.is_empty());
 }
 
 // ── Invariant 5: Exact-negative teeth (falsifiable exactness) ───────────────────────

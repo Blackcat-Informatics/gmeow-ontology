@@ -46,11 +46,15 @@ use std::collections::BTreeSet;
 use std::collections::HashMap;
 use std::collections::HashSet;
 
+use gmeow_logic_compile::projections::{GOAL_EVAL_COLLAPSE_DROP, SATISFIED_BY_IRI};
 use purrdf::TermValue;
 
 use crate::provenance::{mint_derivation_id, mint_reifier};
 use crate::result::PreservationClaim;
 use crate::store::WorldStore;
+
+mod goals;
+pub use goals::{GoalAssessment, evaluate_goal_requests};
 
 // ── Namespace + vocabulary constants ───────────────────────────────────────────
 
@@ -61,7 +65,7 @@ const LOGIC_NS: &str = "https://blackcatinformatics.ca/logic/";
 const RDF_TYPE: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type";
 
 /// Rule IRI stamped on every emitted teleology record (`logic:rule/teleology`).
-const TELEOLOGY_RULE_IRI: &str = "https://blackcatinformatics.ca/logic/rule/teleology";
+pub(crate) const TELEOLOGY_RULE_IRI: &str = "https://blackcatinformatics.ca/logic/rule/teleology";
 
 /// Build a `logic:`-namespaced IRI string.
 fn logic(local: &str) -> String {
@@ -94,7 +98,7 @@ pub enum GoalKind {
     Maintenance,
     /// `logic:AvoidanceGoal` — the proscribed target never obtains (dual of maintenance).
     Avoidance,
-    /// `logic:OptimizationGoal` — directed at a measure; recorded as a degree.
+    /// `logic:OptimizationGoal` — an objective measurement with optional typed attainment.
     Optimization,
     /// `logic:ConditionalGoal` — the operand applies only when the guard holds.
     Conditional,
@@ -109,7 +113,9 @@ impl GoalKind {
     ///
     /// Returns `Err` for any IRI outside the closed nine-member set.
     pub fn from_iri(iri: &str) -> gmeow_errors::Result<Self> {
-        let local = iri.strip_prefix(LOGIC_NS).unwrap_or(iri);
+        let local = iri
+            .strip_prefix(LOGIC_NS)
+            .ok_or_else(|| teleology_err(format!("Unknown logic:GoalExpressionKind {iri:?}")))?;
         match local {
             "AtomicGoal" => Ok(Self::Atomic),
             "ConjunctiveGoal" => Ok(Self::Conjunctive),
@@ -184,24 +190,6 @@ impl EvaluationStatus {
     }
 }
 
-/// A typed goal-evaluation verdict over the factored axes (P12: classification only).
-///
-/// Satisfaction and conclusiveness vary independently; `degree` is the
-/// `logic:satisfactionDegree` quantity carried for an optimization or partial goal and
-/// is NEVER a confidence value (the two are different questions and never substitute).
-#[derive(Debug, Clone, PartialEq)]
-pub struct GoalVerdict {
-    /// The evaluated goal-expression IRI.
-    pub goal_expression: String,
-    /// The satisfaction-axis verdict.
-    pub satisfaction: Satisfaction,
-    /// The conclusiveness-axis verdict.
-    pub evaluation_status: EvaluationStatus,
-    /// The `logic:satisfactionDegree` quantity, when the verdict carries one
-    /// (optimization or partial).  A unit-interval decimal lexical form.
-    pub degree: Option<String>,
-}
-
 // ── Output quad type (mirrors [`crate::foundation::FoundationQuad`]) ─────────────
 
 /// A materialized teleology quad with the full seam provenance contract.
@@ -209,7 +197,7 @@ pub struct GoalVerdict {
 /// Shape-identical to [`crate::foundation::FoundationQuad`] so the conformance runner
 /// folds both evaluators the same way: `object` is canonical N3 (`<iri>` for an IRI,
 /// `"lex"^^<dt>` for a typed literal).
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize)]
 pub struct TeleologyQuad {
     /// The world / named-graph IRI the record is recorded in.
     pub graph: String,
@@ -441,476 +429,17 @@ fn strip_angle_opt(s: &str) -> Option<&str> {
     s.strip_prefix('<').and_then(|x| x.strip_suffix('>'))
 }
 
-// ── Path: an ordered run of states via logic:temporallySucceeds ─────────────────
-
-/// Local name of `logic:temporallySucceeds`.
-const TEMPORALLY_SUCCEEDS: &str = "temporallySucceeds";
 /// Local name of `logic:situationObtains`.
 const SITUATION_OBTAINS: &str = "situationObtains";
-
-/// The ordered state sequence of a `logic:Path`, recovered from the
-/// `logic:temporallySucceeds` strict order over its states.
-///
-/// `temporallySucceeds(b, a)` is read "b succeeds a", i.e. `a` precedes `b`; the
-/// sequence is the topological chain from the unique minimum.  A cycle or a fork is a
-/// hard error — a path is a linear run, not a branching tree.
-///
-/// # Errors
-///
-/// Returns `Err` for a non-linear path (a fork, a cycle, more than one start, or a
-/// disconnected component).
-pub fn ordered_states(facts: &WorldFacts) -> gmeow_errors::Result<Vec<String>> {
-    let succ_iri = logic(TEMPORALLY_SUCCEEDS);
-    let mut succ_of: BTreeMap<String, String> = BTreeMap::new();
-    let mut pred_of: BTreeMap<String, String> = BTreeMap::new();
-    let mut nodes: BTreeSet<String> = BTreeSet::new();
-    for t in &facts.triples {
-        if t.predicate == succ_iri
-            && let Some(a) = t.object_iri.as_deref()
-        {
-            let b = t.subject.clone();
-            if succ_of.insert(a.to_owned(), b.clone()).is_some() {
-                return Err(teleology_err(format!(
-                    "logic:Path is not linear: state {a:?} has two successors"
-                )));
-            }
-            if pred_of.insert(b.clone(), a.to_owned()).is_some() {
-                return Err(teleology_err(format!(
-                    "logic:Path is not linear: state {b:?} has two predecessors"
-                )));
-            }
-            nodes.insert(a.to_owned());
-            nodes.insert(b);
-        }
-    }
-    // A path may consist of a SINGLE state with no temporallySucceeds edge: gather
-    // any state that bears a logic:situationObtains fact as a candidate path position.
-    let obtains_iri = logic(SITUATION_OBTAINS);
-    for t in &facts.triples {
-        if t.predicate == obtains_iri {
-            nodes.insert(t.subject.clone());
-        }
-    }
-    if nodes.is_empty() {
-        return Ok(Vec::new());
-    }
-    // Degenerate single-state path: one state, no ordering edges.
-    if succ_of.is_empty() && pred_of.is_empty() {
-        if nodes.len() == 1 {
-            return Ok(vec![nodes.into_iter().next().expect("len==1")]);
-        }
-        return Err(teleology_err(format!(
-            "logic:Path has {} states but no logic:temporallySucceeds ordering edges              (cannot order a multi-state path)",
-            nodes.len()
-        )));
-    }
-    let starts: Vec<&String> = nodes.iter().filter(|n| !pred_of.contains_key(*n)).collect();
-    if starts.len() != 1 {
-        return Err(teleology_err(format!(
-            "logic:Path must have exactly one start state (states with no predecessor); found {}",
-            starts.len()
-        )));
-    }
-    let mut seq = Vec::with_capacity(nodes.len());
-    let mut cur = starts[0].clone();
-    let mut seen: HashSet<String> = HashSet::new();
-    loop {
-        if !seen.insert(cur.clone()) {
-            return Err(teleology_err("logic:Path contains a cycle".to_owned()));
-        }
-        seq.push(cur.clone());
-        match succ_of.get(&cur) {
-            Some(next) => cur = next.clone(),
-            None => break,
-        }
-    }
-    if seq.len() != nodes.len() {
-        return Err(teleology_err(
-            "logic:Path is disconnected (not all states reachable from the start)".to_owned(),
-        ));
-    }
-    Ok(seq)
-}
 
 /// Whether a situation type obtains at a state (`logic:situationObtains`).
 fn obtains_at(facts: &WorldFacts, state: &str, situation: &str) -> bool {
     facts.has(state, &logic(SITUATION_OBTAINS), situation)
 }
 
-// ── Goal-expression structure property local names ──────────────────────────────
-
-const GOAL_EXPR_KIND: &str = "goalExpressionKind";
-const OPERAND: &str = "operand";
-const BOUND_SITUATION_TYPE: &str = "boundSituationType";
-const GUARD_SITUATION: &str = "guardSituation";
-
-/// The recursion-depth ceiling for compositional goal evaluation — a malformed cyclic
-/// operand graph is bounded here rather than overflowing the stack.
-const MAX_GOAL_DEPTH: usize = 256;
-
-/// Evaluate a `logic:GoalExpression` over the ordered states of a `logic:Path`.
-///
-/// Pure classification over given structure (P12): reads the expression's kind,
-/// operands, and bound/guard situation, decides the factored verdict, never searches.
-///
-/// # Errors
-///
-/// Returns `Err` for a malformed expression (no kind, unknown kind IRI, a
-/// conditional/deadline goal with no operand, or an operand cycle beyond
-/// [`MAX_GOAL_DEPTH`]).
-pub fn evaluate_goal_over_path(
-    facts: &WorldFacts,
-    goal_expr: &str,
-    states: &[String],
-) -> gmeow_errors::Result<GoalVerdict> {
-    let (sat, status, degree) = eval_goal(facts, goal_expr, states, 0)?;
-    Ok(GoalVerdict {
-        goal_expression: goal_expr.to_owned(),
-        satisfaction: sat,
-        evaluation_status: status,
-        degree,
-    })
-}
-
-/// Inner recursive evaluation returning the factored axes for one expression.
-fn eval_goal(
-    facts: &WorldFacts,
-    goal_expr: &str,
-    states: &[String],
-    depth: usize,
-) -> gmeow_errors::Result<(Satisfaction, EvaluationStatus, Option<String>)> {
-    if depth > MAX_GOAL_DEPTH {
-        return Err(teleology_err(format!(
-            "logic:GoalExpression operand graph exceeds depth {MAX_GOAL_DEPTH} \
-             (malformed cyclic operands?) at {goal_expr:?}"
-        )));
-    }
-    let kind_iri = facts
-        .object(goal_expr, &logic(GOAL_EXPR_KIND))
-        .ok_or_else(|| {
-            teleology_err(format!(
-                "logic:GoalExpression {goal_expr:?} has no logic:goalExpressionKind"
-            ))
-        })?;
-    let kind = GoalKind::from_iri(kind_iri)?;
-
-    match kind {
-        GoalKind::Atomic => eval_atomic(facts, goal_expr, states),
-        GoalKind::Achievement => eval_achievement(facts, goal_expr, states),
-        GoalKind::Maintenance => eval_maintenance(facts, goal_expr, states, false),
-        GoalKind::Avoidance => eval_maintenance(facts, goal_expr, states, true),
-        GoalKind::Conjunctive => eval_junction(facts, goal_expr, states, depth, true),
-        GoalKind::Disjunctive => eval_junction(facts, goal_expr, states, depth, false),
-        GoalKind::Conditional => eval_conditional(facts, goal_expr, states, depth),
-        GoalKind::DeadlineWindow => eval_deadline_window(facts, goal_expr, states, depth),
-        GoalKind::Optimization => eval_optimization(facts, goal_expr),
-    }
-}
-
-/// Read the bound situation type of an atomic/achievement/maintenance/avoidance goal.
-fn bound_situation(facts: &WorldFacts, goal_expr: &str) -> gmeow_errors::Result<String> {
-    facts
-        .object(goal_expr, &logic(BOUND_SITUATION_TYPE))
-        .map(str::to_owned)
-        .ok_or_else(|| {
-            teleology_err(format!(
-                "goal {goal_expr:?} has no logic:boundSituationType"
-            ))
-        })
-}
-
-/// Atomic: satisfied iff the bound situation obtains at the LAST (most recent) state.
-fn eval_atomic(
-    facts: &WorldFacts,
-    goal_expr: &str,
-    states: &[String],
-) -> gmeow_errors::Result<(Satisfaction, EvaluationStatus, Option<String>)> {
-    let sit = bound_situation(facts, goal_expr)?;
-    let met = states.last().is_some_and(|s| obtains_at(facts, s, &sit));
-    Ok((
-        if met {
-            Satisfaction::Satisfied
-        } else {
-            Satisfaction::Unsatisfied
-        },
-        EvaluationStatus::Completed,
-        None,
-    ))
-}
-
-/// Achievement: satisfied once the target FIRST obtains anywhere along the path.
-fn eval_achievement(
-    facts: &WorldFacts,
-    goal_expr: &str,
-    states: &[String],
-) -> gmeow_errors::Result<(Satisfaction, EvaluationStatus, Option<String>)> {
-    let sit = bound_situation(facts, goal_expr)?;
-    let met = states.iter().any(|s| obtains_at(facts, s, &sit));
-    Ok((
-        if met {
-            Satisfaction::Satisfied
-        } else {
-            Satisfaction::Unsatisfied
-        },
-        EvaluationStatus::Completed,
-        None,
-    ))
-}
-
-/// Maintenance / avoidance over the path interval.
-///
-/// Maintenance: the target must hold at EVERY state; violated at the FIRST failure;
-/// while the window is still open holding-so-far is `Undetermined`, not conclusive.
-/// Avoidance is the dual: the proscribed target must NEVER obtain.
-fn eval_maintenance(
-    facts: &WorldFacts,
-    goal_expr: &str,
-    states: &[String],
-    avoidance: bool,
-) -> gmeow_errors::Result<(Satisfaction, EvaluationStatus, Option<String>)> {
-    let sit = bound_situation(facts, goal_expr)?;
-    for s in states {
-        let obtains = obtains_at(facts, s, &sit);
-        let failed = if avoidance { obtains } else { !obtains };
-        if failed {
-            return Ok((Satisfaction::Violated, EvaluationStatus::Completed, None));
-        }
-    }
-    Ok((
-        Satisfaction::Satisfied,
-        EvaluationStatus::Undetermined,
-        None,
-    ))
-}
-
-/// Conjunctive / disjunctive junction over operands.
-fn eval_junction(
-    facts: &WorldFacts,
-    goal_expr: &str,
-    states: &[String],
-    depth: usize,
-    conjunctive: bool,
-) -> gmeow_errors::Result<(Satisfaction, EvaluationStatus, Option<String>)> {
-    let operands_ref = facts.objects(goal_expr, &logic(OPERAND));
-    if operands_ref.is_empty() {
-        return Err(teleology_err(format!(
-            "{} goal {goal_expr:?} has no logic:operand",
-            if conjunctive {
-                "conjunctive"
-            } else {
-                "disjunctive"
-            }
-        )));
-    }
-    let operands: Vec<String> = operands_ref.iter().map(|s| (*s).to_owned()).collect();
-    let mut all_completed = true;
-    let mut any_satisfied = false;
-    let mut all_satisfied = true;
-    let mut any_violated = false;
-    for op in &operands {
-        let (sat, st, _deg) = eval_goal(facts, op, states, depth + 1)?;
-        if st != EvaluationStatus::Completed {
-            all_completed = false;
-        }
-        match sat {
-            Satisfaction::Satisfied => any_satisfied = true,
-            Satisfaction::Violated => {
-                any_violated = true;
-                all_satisfied = false;
-            }
-            _ => all_satisfied = false,
-        }
-    }
-    let satisfaction = if conjunctive {
-        if all_satisfied {
-            Satisfaction::Satisfied
-        } else if any_violated {
-            Satisfaction::Violated
-        } else {
-            Satisfaction::Unsatisfied
-        }
-    } else if any_satisfied {
-        Satisfaction::Satisfied
-    } else if any_violated {
-        Satisfaction::Violated
-    } else {
-        Satisfaction::Unsatisfied
-    };
-    let status = if conjunctive {
-        if all_completed {
-            EvaluationStatus::Completed
-        } else {
-            EvaluationStatus::Undetermined
-        }
-    } else if any_satisfied || all_completed {
-        EvaluationStatus::Completed
-    } else {
-        EvaluationStatus::Undetermined
-    };
-    Ok((satisfaction, status, None))
-}
-
-/// Conditional: if the guard situation does NOT hold (at the last state), the goal
-/// prescribes nothing — `DoesNotApply`.
-fn eval_conditional(
-    facts: &WorldFacts,
-    goal_expr: &str,
-    states: &[String],
-    depth: usize,
-) -> gmeow_errors::Result<(Satisfaction, EvaluationStatus, Option<String>)> {
-    let guard = facts
-        .object(goal_expr, &logic(GUARD_SITUATION))
-        .ok_or_else(|| {
-            teleology_err(format!(
-                "conditional goal {goal_expr:?} has no logic:guardSituation"
-            ))
-        })?
-        .to_owned();
-    let operand = facts
-        .object(goal_expr, &logic(OPERAND))
-        .ok_or_else(|| {
-            teleology_err(format!(
-                "conditional goal {goal_expr:?} has no logic:operand (target)"
-            ))
-        })?
-        .to_owned();
-    let guard_holds = states.last().is_some_and(|s| obtains_at(facts, s, &guard));
-    if !guard_holds {
-        return Ok((
-            Satisfaction::DoesNotApply,
-            EvaluationStatus::Completed,
-            None,
-        ));
-    }
-    eval_goal(facts, &operand, states, depth + 1)
-}
-
-/// Deadline-window: an achievement/maintenance target indexed to a bounding interval.
-///
-/// Closure is signalled by the boolean marker `logic:deadlineWindowClosed "true"` on
-/// the goal.  While open → `Undetermined`; once closed the operand's verdict becomes
-/// conclusive.
-fn eval_deadline_window(
-    facts: &WorldFacts,
-    goal_expr: &str,
-    states: &[String],
-    depth: usize,
-) -> gmeow_errors::Result<(Satisfaction, EvaluationStatus, Option<String>)> {
-    let operand = facts
-        .object(goal_expr, &logic(OPERAND))
-        .ok_or_else(|| {
-            teleology_err(format!(
-                "deadline-window goal {goal_expr:?} has no logic:operand (target)"
-            ))
-        })?
-        .to_owned();
-    let closed = facts
-        .object_n3(goal_expr, &logic("deadlineWindowClosed"))
-        .is_some_and(|v| v.starts_with("\"true\""));
-    let (sat, op_status, deg) = eval_goal(facts, &operand, states, depth + 1)?;
-    if closed {
-        let status = match op_status {
-            EvaluationStatus::Undetermined => EvaluationStatus::Completed,
-            other => other,
-        };
-        Ok((sat, status, deg))
-    } else {
-        Ok((sat, EvaluationStatus::Undetermined, deg))
-    }
-}
-
-/// Optimization: directed at `logic:objectiveValue` read in `logic:objectiveDirection`.
-///
-/// Records the degree (`logic:satisfactionDegree`) rather than a crisp boolean: the
-/// verdict is `PartiallySatisfied` carrying the degree, never folded into a truth
-/// value.  The degree is read verbatim off the goal's `logic:satisfactionDegree`.
-fn eval_optimization(
-    facts: &WorldFacts,
-    goal_expr: &str,
-) -> gmeow_errors::Result<(Satisfaction, EvaluationStatus, Option<String>)> {
-    let degree = facts
-        .object_n3(goal_expr, &logic("satisfactionDegree"))
-        .map(|n| literal_lexical(n).to_owned());
-    Ok((
-        Satisfaction::PartiallySatisfied,
-        EvaluationStatus::Completed,
-        degree,
-    ))
-}
-
-/// Extract the lexical form from an N3 literal (`"lex"^^<dt>` or `"lex"`), or pass an
-/// IRI/bare form through unchanged.
-fn literal_lexical(value: &str) -> &str {
-    if let Some(rest) = value.strip_prefix('"')
-        && let Some(end) = rest.find('"')
-    {
-        return &rest[..end];
-    }
-    value
-}
-
-// ── Emitting a GoalEvaluation as quads with provenance ──────────────────────────
-
 const SATISFACTION_STATUS: &str = "satisfactionStatus";
 const GOAL_EVALUATION_STATUS: &str = "goalEvaluationStatus";
-const SATISFACTION_DEGREE: &str = "satisfactionDegree";
 const EVALUATES_GOAL: &str = "evaluatesGoal";
-const HAS_GOAL_CONDITION: &str = "hasGoalCondition";
-
-/// Emit a `logic:GoalEvaluation` for one verdict as provenance-carrying quads.
-///
-/// Each quad's provenance hashes `TELEOLOGY_RULE_IRI` over the reifier of the
-/// goal-condition link that grounded the evaluation, so the same input yields the same
-/// derivation IRIs (determinism).
-fn emit_goal_evaluation(
-    world: &str,
-    eval_iri: &str,
-    goal_iri: &str,
-    verdict: &GoalVerdict,
-    out: &mut Vec<TeleologyQuad>,
-) -> gmeow_errors::Result<()> {
-    let source = triple_reifier(
-        goal_iri,
-        &logic(HAS_GOAL_CONDITION),
-        &verdict.goal_expression,
-    )?;
-    let mut push = |p: &str, o_n3: &str| {
-        let deriv = mint_derivation_id(TELEOLOGY_RULE_IRI, &[source.as_str()]);
-        out.push(TeleologyQuad {
-            graph: world.to_owned(),
-            subject: eval_iri.to_owned(),
-            predicate: p.to_owned(),
-            object: o_n3.to_owned(),
-            rule_iri: TELEOLOGY_RULE_IRI.to_owned(),
-            source_quad_ids: vec![source.clone()],
-            derivation_id: deriv,
-        });
-    };
-    push(RDF_TYPE, &n3(&logic("GoalEvaluation")));
-    push(&logic(EVALUATES_GOAL), &n3(goal_iri));
-    // The situation/world judged against and the holding vantage complete the
-    // identifying tuple, making a driver-emitted evaluation a well-formed,
-    // vantage-indexed record the dual-authority bridge can project a flat
-    // gmeow:satisfiedBy edge from. A path evaluation is judged against the world
-    // (its path) under the default-of-silence vantage (gmeow:unspecifiedStandpoint).
-    push(&logic(EVALUATED_AGAINST), &n3(world));
-    push(
-        &logic(EVALUATION_EVALUATOR),
-        &n3(&gmeow(UNSPECIFIED_STANDPOINT)),
-    );
-    if let Some(local) = verdict.satisfaction.local() {
-        push(&logic(SATISFACTION_STATUS), &n3(&logic(local)));
-    }
-    push(
-        &logic(GOAL_EVALUATION_STATUS),
-        &n3(&logic(verdict.evaluation_status.local())),
-    );
-    if let Some(deg) = &verdict.degree {
-        let lit = format!("\"{deg}\"^^<http://www.w3.org/2001/XMLSchema#decimal>");
-        push(&logic(SATISFACTION_DEGREE), &lit);
-    }
-    Ok(())
-}
 
 // ── satisfiedBy ⟷ GoalEvaluation dual-authority bridge ──────────────────────────
 
@@ -922,19 +451,6 @@ const GMEOW_NS: &str = crate::provenance::NAMESPACE;
 /// `gmeow:satisfiedBy` — the flat, conclusive projection of a satisfied+completed
 /// `logic:GoalEvaluation`.
 const SATISFIED_BY: &str = "satisfiedBy";
-
-/// The IRI of the flat `gmeow:satisfiedBy` edge (used to detect the collapse in the output).
-const SATISFIED_BY_IRI: &str = "https://blackcatinformatics.ca/gmeow/satisfiedBy";
-
-/// The runtime preservation drop note emitted when `gmeow:satisfiedBy` edges appear in the
-/// materialized output, indicating that the factored `logic:GoalEvaluation` axes were
-/// collapsed to a flat binary edge.  Wording matches the compile-time disclosure in
-/// `gmeow_logic_compile::projections::GOAL_EVAL_COLLAPSE_DROP` exactly.
-const GOAL_EVAL_COLLAPSE_DROP: &str = concat!(
-    "logic:GoalEvaluation factored axes (satisfaction/feasibility/lifecycle status, ",
-    "satisfaction degree, criterion, evaluator/standpoint vantage multiplicity) ",
-    "collapsed to flat binary gmeow:satisfiedBy edge"
-);
 
 /// `gmeow:accordingTo` — the vantage / standpoint a flat statement is asserted under
 /// (the surface alias of `logic:evaluationEvaluator`; vantage ⊑ accordingTo).
@@ -1007,7 +523,9 @@ fn satisfied_completed_evals(facts: &WorldFacts) -> Vec<SatisfiedEval> {
         let (Some(goal), Some(situation), Some(vantage)) = (
             facts.object(e, &logic(EVALUATES_GOAL)),
             facts.object(e, &logic(EVALUATED_AGAINST)),
-            facts.object(e, &logic(EVALUATION_EVALUATOR)),
+            facts
+                .object(e, &gmeow(ACCORDING_TO))
+                .or_else(|| facts.object(e, &logic(EVALUATION_EVALUATOR))),
         ) else {
             // An incomplete (goal/situation/vantage missing) evaluation cannot project a
             // vantage-indexed edge — skip rather than mint a non-vantage-indexed one.
@@ -1144,7 +662,7 @@ fn authored_satisfied_by(facts: &WorldFacts) -> gmeow_errors::Result<Vec<Authore
 
 /// Mint the content-addressed IRI of the DEFAULT `logic:GoalEvaluation` for an authored
 /// edge, hashing `(goal, situation, vantage)` so re-running yields the SAME node
-/// (idempotent, deterministic) — the reverse direction's analogue of [`mint_eval_iri`].
+/// (idempotent, deterministic) for the reverse direction.
 fn mint_default_eval_iri(goal: &str, situation: &str, vantage: &str) -> String {
     let payload = format!("{goal}\n{situation}\n{vantage}");
     format!("{LOGIC_NS}eval/{}", crate::provenance::sha1_hex(&payload))
@@ -1212,6 +730,11 @@ pub fn bridge_expand_authored_satisfied_by(
         push(&logic(EVALUATES_GOAL), n3(&edge.goal));
         push(&logic(EVALUATED_AGAINST), n3(&edge.situation));
         push(&logic(EVALUATION_EVALUATOR), n3(&edge.vantage));
+        push(
+            &logic("feasibilityStatus"),
+            n3(&logic("FeasibilityUnknown")),
+        );
+        push(&logic("lifecycleStatus"), n3(&logic("LifecycleActive")));
         push(&logic(SATISFACTION_STATUS), n3(&logic("Satisfied")));
         push(
             &logic(GOAL_EVALUATION_STATUS),
@@ -1363,84 +886,6 @@ pub fn compensation_for_outcome(facts: &WorldFacts, outcome: &str) -> gmeow_erro
 // ── 3. Deontic obligation / prohibition evaluation ──────────────────────────────
 
 const DEONTICALLY_IDEAL: &str = "deonticallyIdeal";
-
-/// A deontic verdict over the ideal worlds accessible from a base world.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum DeonticVerdict {
-    /// The goal is satisfied in EVERY accessible ideal world — the obligation holds.
-    ObligationHolds,
-    /// The goal's NEGATION is supported in every accessible ideal world — the
-    /// prohibition holds (support-for-negation, stronger than failure-of-support).
-    ProhibitionHolds,
-    /// The goal is neither obligatory nor prohibited across the ideal worlds.
-    Neither,
-    /// No accessible ideal world exists → `logic:GoalEvaluationUndetermined` (NOT a
-    /// vacuously-true obligation).
-    Undetermined,
-}
-
-/// Evaluate an obligation/prohibition for an atomic goal over the deontic-ideal worlds
-/// accessible from `base_world` via `logic:deonticallyIdeal` (serial accessibility).
-///
-/// The goal is atomic on `goal_situation`: satisfied in an ideal world iff that
-/// situation obtains at the ideal world's last state; its negation is SUPPORTED iff
-/// `proscribed_situation` obtains there (a positive witness of the negation, kept
-/// distinct from the goal merely failing to hold).
-///
-/// - obligation: satisfied in EVERY accessible ideal world
-/// - prohibition: negation supported in EVERY accessible ideal world
-/// - no accessible ideal world → `Undetermined` (never vacuously true)
-///
-/// P12: classification over the given accessibility structure; no search.
-///
-/// # Errors
-///
-/// Returns `Err` if any accessible ideal world carries a non-linear path
-/// (cyclic, forked, or disconnected).  The caller must surface this error;
-/// degrading to `Neither` is not permitted.
-pub fn evaluate_deontic(
-    base_facts: &WorldFacts,
-    base_world: &str,
-    ideal_world_facts: &BTreeMap<String, WorldFacts>,
-    goal_situation: &str,
-    proscribed_situation: &str,
-) -> gmeow_errors::Result<DeonticVerdict> {
-    let _ = base_world;
-    let mut ideals: Vec<&str> = base_facts
-        .triples
-        .iter()
-        .filter(|t| t.predicate == logic(DEONTICALLY_IDEAL))
-        .filter_map(|t| t.object_iri.as_deref())
-        .filter(|w| ideal_world_facts.contains_key(*w))
-        .collect();
-    ideals.sort_unstable();
-    ideals.dedup();
-    if ideals.is_empty() {
-        return Ok(DeonticVerdict::Undetermined);
-    }
-    let mut all_satisfied = true;
-    let mut all_negation_supported = true;
-    for w in &ideals {
-        let wf = &ideal_world_facts[*w];
-        let states = ordered_states(wf)?;
-        let last = states.last().map(String::as_str);
-        let satisfied = last.is_some_and(|s| obtains_at(wf, s, goal_situation));
-        let neg_supported = last.is_some_and(|s| obtains_at(wf, s, proscribed_situation));
-        if !satisfied {
-            all_satisfied = false;
-        }
-        if !neg_supported {
-            all_negation_supported = false;
-        }
-    }
-    if all_satisfied {
-        Ok(DeonticVerdict::ObligationHolds)
-    } else if all_negation_supported {
-        Ok(DeonticVerdict::ProhibitionHolds)
-    } else {
-        Ok(DeonticVerdict::Neither)
-    }
-}
 
 // ── 4. Serialization-anomaly detection ──────────────────────────────────────────
 
@@ -2592,46 +2037,22 @@ const TRANSACTION_STEP_CLASS: &str = "TransactionStep";
 /// `logic:ActionSchema` — the reusable action template the facets are declared on.
 const ACTION_SCHEMA_CLASS: &str = "ActionSchema";
 
-// ── Top-level driver: evaluate all goals in a world & emit GoalEvaluations ───────
-
-/// Evaluate every goal in `world` that carries a `logic:hasGoalCondition` over the
-/// world's path, emitting one `logic:GoalEvaluation` per goal with full provenance.
-///
-/// The evaluation node IRI is minted deterministically so re-running over the same
-/// input yields the same evaluation IRIs (and thus the same provenance).  Two
-/// evaluators (two distinct criteria) are two coexisting evaluations — this driver
-/// emits the default-vantage evaluation; a contested one is the caller's to add.
-///
-/// # Errors
-///
-/// Returns `Err` for any malformed goal expression or non-linear path.
-pub fn evaluate_world_goals(
-    store: &WorldStore,
+/// Join the already assessed requests with explicit evaluations before
+/// projecting the vantage-indexed bridge in the selected source world.
+fn world_goal_rows(
+    facts: &WorldFacts,
     world: &str,
+    assessments: &[GoalAssessment],
+    worlds: &BTreeMap<String, WorldFacts>,
 ) -> gmeow_errors::Result<Vec<TeleologyQuad>> {
-    let facts = WorldFacts::read(store, world);
-    let states = ordered_states(&facts)?;
-    let mut goal_links: Vec<(String, String)> = facts
-        .triples
+    let mut out = assessments
         .iter()
-        .filter(|t| t.predicate == logic(HAS_GOAL_CONDITION))
-        .filter_map(|t| {
-            t.object_iri
-                .as_deref()
-                .map(|o| (t.subject.clone(), o.to_owned()))
-        })
-        .collect();
-    goal_links.sort();
-    goal_links.dedup();
-
-    let mut out: Vec<TeleologyQuad> = Vec::new();
-    for (goal, goal_expr) in &goal_links {
-        let verdict = evaluate_goal_over_path(&facts, goal_expr, &states)?;
-        let eval_iri = mint_eval_iri(goal, goal_expr, world);
-        emit_goal_evaluation(world, &eval_iri, goal, &verdict, &mut out)?;
+        .filter(|entry| entry.source_graph.as_deref().unwrap_or(&entry.world) == world)
+        .flat_map(|entry| entry.quads.iter().cloned())
+        .collect::<Vec<_>>();
+    for ctx in typed_subjects(facts, DEONTIC_CONTEXT_CLASS) {
+        out.extend(goals::deontic(facts, world, &ctx, worlds, assessments)?);
     }
-    canonical_sort(&mut out);
-
     // ── Dual-authority bridge post-pass ───────────────────────────────────────
     // Run BOTH directions over the input facts EXTENDED with the evaluations this
     // driver just emitted, so: (a) the forward direction projects a flat,
@@ -2716,10 +2137,6 @@ const DAG_CYCLE_UNSUPPORTED_DROP: &str = concat!(
 
 /// `rdf:type` object for a `logic:DeonticContext`.
 const DEONTIC_CONTEXT_CLASS: &str = "DeonticContext";
-/// `logic:prescribedGoalSituation` — the atomic goal situation a deontic context prescribes.
-const PRESCRIBED_GOAL_SITUATION: &str = "prescribedGoalSituation";
-/// `logic:proscribedSituation` — the situation whose obtaining positively supports the goal's negation.
-const PROSCRIBED_SITUATION: &str = "proscribedSituation";
 /// `logic:prescribesGoal` — the (gmeow:Goal) the deontic context attributes the obligation/prohibition verdict to.
 const PRESCRIBES_GOAL: &str = "prescribesGoal";
 
@@ -2742,23 +2159,21 @@ const DEFAULT_SERIALIZABILITY_CRITERION: &str = "ConflictSerializability";
 ///
 /// The five families, each a pure classification over the given structure (P12):
 ///
-/// 1. **Goal-expression evaluation** — every `goal logic:hasGoalCondition expr` bound
-///    to a `logic:GoalExpression`, evaluated over the world's `logic:Path`, emitted as a
-///    factored `logic:GoalEvaluation` ([`evaluate_world_goals`], which ALSO runs the
-///    satisfiedBy⟷GoalEvaluation bridge post-pass — family 5).
+/// 1. **Goal-expression evaluation** — every explicit goal evaluation request,
+///    with its source graph, selected path, evaluator, criterion and standpoint.
 /// 2. **Plan-success classification** — every `logic:Plan` (with a `logic:planSchema`
 ///    and a `logic:planGoalSituation`), emitting `logic:planSuccessMode`; when the plan
 ///    names a `logic:realizedOutcome`, the outcome-specific `logic:selectedCompensation`
 ///    is selected from THAT branch.
 /// 3. **Deontic obligation/prohibition** — every `logic:DeonticContext` (with a
-///    `logic:prescribesGoal`, `logic:prescribedGoalSituation`, and the
+///    `logic:prescribesGoal`, requests for its selected worlds and the
 ///    `logic:deonticallyIdeal` accessibility into other worlds of the same store),
 ///    emitting a `logic:GoalEvaluation` whose status is `GoalEvaluationUndetermined`
 ///    when no accessible ideal world exists (never a vacuous obligation).
 /// 4. **Serialization-anomaly detection** — every `logic:ConcurrentHistory` carrying
 ///    `logic:precedes` conflict edges, emitting a `logic:SerializationAnomaly` finding
 ///    when the precedence graph has a cycle (a finding, never a ⊥ witness).
-/// 5. **satisfiedBy⟷GoalEvaluation bridge** — run inside [`evaluate_world_goals`]'s
+/// 5. **satisfiedBy⟷GoalEvaluation bridge** — run inside the selected world's
 ///    post-pass over each world's facts (forward + reverse), keeping the flat and
 ///    reified records in agreement per-vantage.
 ///
@@ -2774,6 +2189,8 @@ const DEFAULT_SERIALIZABILITY_CRITERION: &str = "ConflictSerializability";
 pub fn materialize_teleology(
     store: &WorldStore,
 ) -> gmeow_errors::Result<(Vec<TeleologyQuad>, PreservationClaim)> {
+    let dataset = store.snapshot()?;
+    let assessments = evaluate_goal_requests(&dataset, None, None)?;
     let mut worlds = store.worlds();
     worlds.sort();
     worlds.dedup();
@@ -2805,10 +2222,8 @@ pub fn materialize_teleology(
             out.push(asserted_quad(world, t));
         }
 
-        // ── Family 1 + 5: goal-expression evaluation + bridge post-pass ──────────
-        // `evaluate_world_goals` reads its own WorldFacts and runs the bridge; reuse it
-        // wholesale so the conformance fold matches the unit-tested driver exactly.
-        out.extend(evaluate_world_goals(store, world)?);
+        // Goal, deontic and bridge projections consume the same prepared results.
+        out.extend(world_goal_rows(facts, world, &assessments, &world_facts)?);
 
         // ── Family 2: plan-success classification (+ outcome compensation) +──────
         //    DAG-workflow certification for a plan run under logic:DagWorkflowResource.
@@ -2817,11 +2232,6 @@ pub fn materialize_teleology(
             let (dag_quads, cyclic) = emit_dag_certification(facts, world, &plan)?;
             out.extend(dag_quads);
             dag_unsupported |= cyclic;
-        }
-
-        // ── Family 3: deontic obligation / prohibition ───────────────────────────
-        for ctx in typed_subjects(facts, DEONTIC_CONTEXT_CLASS) {
-            out.extend(emit_deontic_evaluation(facts, world, &ctx, &world_facts)?);
         }
 
         // ── Family 4: serialization-anomaly detection ────────────────────────────
@@ -2889,17 +2299,9 @@ pub fn materialize_teleology(
         ))
     });
 
-    // Runtime preservation disclosure: when the forward bridge emitted one or more flat
-    // `gmeow:satisfiedBy` edges (projecting a factored `logic:GoalEvaluation` to a
-    // binary edge), the factored axes are absent from the materialized quads.  Disclose
-    // the collapse as a non-exact (SoundUnder) claim so downstream consumers see what
-    // was dropped.  When no `satisfiedBy` edge was generated the materialization is
-    // exact — the full `logic:GoalEvaluation` structure is present in the quads.
-    // Two independent runtime disclosures fold into one claim: the satisfiedBy collapse
-    // (a factored GoalEvaluation projected to a flat binary edge) and a DAG-workflow
-    // `unsupported` verdict (a cyclic plan whose loop the acyclic fragment cannot carry).
-    // Either makes the fold non-exact (SoundUnder), naming exactly what was dropped; a run
-    // with neither stays exact and reproduces the prior golden byte-for-byte.
+    // A flat satisfiedBy edge loses the evaluation axes even though the full
+    // record remains available separately. Cyclic plans have an independent
+    // disclosure when the selected workflow fragment requires a DAG.
     let mut drops: Vec<&str> = Vec::new();
     if out.iter().any(|q| q.predicate == SATISFIED_BY_IRI) {
         drops.push(GOAL_EVAL_COLLAPSE_DROP);
@@ -3131,90 +2533,6 @@ fn emit_dag_certification(
     Ok((out, cyclic))
 }
 
-/// Evaluate one `logic:DeonticContext` and emit a `logic:GoalEvaluation` over its
-/// deontically-ideal accessible worlds.
-///
-/// The verdict maps to the factored axes: an obligation that holds → `Satisfied` +
-/// `Completed`; a prohibition that holds → `Violated` + `Completed`; neither →
-/// `Unsatisfied` + `Completed`; NO accessible ideal world → `Unsatisfied` +
-/// `Undetermined` (never a vacuous obligation — the conclusiveness axis carries the
-/// "no ideal world" signal, not a fabricated truth value).
-fn emit_deontic_evaluation(
-    facts: &WorldFacts,
-    world: &str,
-    ctx: &str,
-    world_facts: &BTreeMap<String, WorldFacts>,
-) -> gmeow_errors::Result<Vec<TeleologyQuad>> {
-    let goal = facts
-        .object(ctx, &logic(PRESCRIBES_GOAL))
-        .ok_or_else(|| {
-            teleology_err(format!(
-                "logic:DeonticContext {ctx:?} has no logic:prescribesGoal"
-            ))
-        })?
-        .to_owned();
-    let goal_situation = facts
-        .object(ctx, &logic(PRESCRIBED_GOAL_SITUATION))
-        .ok_or_else(|| {
-            teleology_err(format!(
-                "logic:DeonticContext {ctx:?} has no logic:prescribedGoalSituation"
-            ))
-        })?
-        .to_owned();
-    // A proscribed situation is optional: a context that names none can never witness
-    // ProhibitionHolds (no positive support for the negation), which is correct.
-    let proscribed = facts
-        .object(ctx, &logic(PROSCRIBED_SITUATION))
-        .unwrap_or("")
-        .to_owned();
-
-    let verdict = evaluate_deontic(facts, world, world_facts, &goal_situation, &proscribed)?;
-    let (sat, status) = match verdict {
-        DeonticVerdict::ObligationHolds => (Satisfaction::Satisfied, EvaluationStatus::Completed),
-        DeonticVerdict::ProhibitionHolds => (Satisfaction::Violated, EvaluationStatus::Completed),
-        DeonticVerdict::Neither => (Satisfaction::Unsatisfied, EvaluationStatus::Completed),
-        DeonticVerdict::Undetermined => (Satisfaction::Unsatisfied, EvaluationStatus::Undetermined),
-    };
-
-    // The evaluation node is content-addressed over (context, goal, world) so re-running
-    // is idempotent. The deontic verdict is judged against the BASE world under the
-    // default-of-silence vantage, exactly like a path evaluation.
-    let eval_iri = mint_deontic_eval_iri(ctx, &goal, world);
-    let source = triple_reifier(ctx, &logic(PRESCRIBES_GOAL), &goal)?;
-    let deriv = mint_derivation_id(TELEOLOGY_RULE_IRI, &[source.as_str()]);
-    let mut out: Vec<TeleologyQuad> = Vec::new();
-    let mut push = |p: &str, o_n3: String| {
-        out.push(TeleologyQuad {
-            graph: world.to_owned(),
-            subject: eval_iri.clone(),
-            predicate: p.to_owned(),
-            object: o_n3,
-            rule_iri: TELEOLOGY_RULE_IRI.to_owned(),
-            source_quad_ids: vec![source.clone()],
-            derivation_id: deriv.clone(),
-        });
-    };
-    push(RDF_TYPE, n3(&logic("GoalEvaluation")));
-    push(&logic(EVALUATES_GOAL), n3(&goal));
-    push(&logic(EVALUATED_AGAINST), n3(world));
-    push(
-        &logic(EVALUATION_EVALUATOR),
-        n3(&gmeow(UNSPECIFIED_STANDPOINT)),
-    );
-    if let Some(local) = sat.local() {
-        push(&logic(SATISFACTION_STATUS), n3(&logic(local)));
-    }
-    push(&logic(GOAL_EVALUATION_STATUS), n3(&logic(status.local())));
-    Ok(out)
-}
-
-/// Mint a deterministic deontic-evaluation node IRI (content-addressed over context,
-/// goal, and base world), so re-running yields the same node.
-fn mint_deontic_eval_iri(ctx: &str, goal: &str, world: &str) -> String {
-    let payload = format!("deontic\n{ctx}\n{goal}\n{world}");
-    format!("{LOGIC_NS}eval/{}", crate::provenance::sha1_hex(&payload))
-}
-
 /// Detect a serialization anomaly over one `logic:ConcurrentHistory`'s `logic:precedes`
 /// conflict edges, emitting a `logic:SerializationAnomaly` finding for a cycle.
 ///
@@ -3268,12 +2586,6 @@ pub(crate) fn mint_anomaly_finding_iri(history: &str, cycle: &[String]) -> Strin
         "{LOGIC_NS}finding/{}",
         crate::provenance::sha1_hex(&payload)
     )
-}
-
-/// Mint a deterministic evaluation node IRI for the default vantage.
-fn mint_eval_iri(goal: &str, goal_expr: &str, world: &str) -> String {
-    let payload = format!("{goal}\n{goal_expr}\n{world}");
-    format!("{LOGIC_NS}eval/{}", crate::provenance::sha1_hex(&payload))
 }
 
 /// Canonical output sort: `(graph, subject, predicate, object)`.

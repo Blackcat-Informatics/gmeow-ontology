@@ -847,41 +847,19 @@ pub fn discharged_section_cells_from_triples(
     cells
 }
 
-/// The [`discharged_section_cells_from_triples`] extractor over a `graph/correspondence-laws`
-/// N-Triples projection (the acceptance-harness / root-recompute path). Every relevant term is an
-/// IRI, so the term value strings are compared directly.
-pub fn discharged_section_cells_from_corpus(
-    corr_laws_nt: &str,
-) -> gmeow_errors::Result<BTreeSet<String>> {
-    let graph = Graph::parse(corr_laws_nt.as_bytes(), "application/n-triples").map_err(|e| {
-        gmeow_errors::Diag::of_kind(crate::error::UpProjection {
-            message: e.to_string(),
+/// Extract named law evidence directly from the native projection. A literal
+/// spelling an IRI cannot confer authority on another cell.
+pub fn discharged_section_cells_from_dataset(graph: &purrdf::RdfDataset) -> BTreeSet<String> {
+    let triples = graph
+        .owned_quads()
+        .filter_map(|row| {
+            let (RdfTerm::Iri(subject), RdfTerm::Iri(object)) = (row.subject, row.object) else {
+                return None;
+            };
+            Some((subject, row.predicate, object))
         })
-    })?;
-    let triples: Vec<(String, String, String)> = graph
-        .quads
-        .iter()
-        .map(|q| {
-            (
-                term_value(&q.subject),
-                q.predicate.clone(),
-                term_value(&q.object),
-            )
-        })
-        .collect();
-    Ok(discharged_section_cells_from_triples(&triples))
-}
-
-/// The bare value of an RDF term for graph-shape comparison: the IRI, blank-node label, or literal
-/// lexical form (no delimiters). The discharged-cell extraction only matches IRI-valued positions,
-/// so a literal/blank simply fails to match — never mis-attributed.
-fn term_value(term: &RdfTerm) -> String {
-    match term {
-        RdfTerm::Iri(iri) => iri.clone(),
-        RdfTerm::BlankNode(id) => id.clone(),
-        RdfTerm::Literal(lit) => lit.lexical_form.clone(),
-        RdfTerm::Triple(_) => String::new(),
-    }
+        .collect::<Vec<_>>();
+    discharged_section_cells_from_triples(&triples)
 }
 
 /// The gate tier for a single term's correspondence shape, computed through the EXACT gate

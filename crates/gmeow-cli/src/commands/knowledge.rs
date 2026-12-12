@@ -1515,6 +1515,36 @@ pub(super) fn parse_rdf_file(
     }
 }
 
+/// Print the requests and all independent goal verdicts, including interrupted evidence.
+/// Returns nonzero for unusable input, absent requests or incomplete execution.
+pub(crate) fn logic_goals(reporter: &dyn Reporter, path: &Path, max_steps: Option<u64>) -> i32 {
+    const CODE: &str = "gmeow-cli.logic-goals";
+    let dataset = match parse_rdf_file(reporter, CODE, path) {
+        Ok(dataset) => dataset,
+        Err(code) => return code,
+    };
+    let assessments =
+        match gmeow_logic::teleology::evaluate_goal_requests(&dataset, max_steps, None) {
+            Ok(rows) if rows.is_empty() => {
+                return fail(reporter, CODE, "no logic:GoalEvaluationRequest in input");
+            }
+            Ok(rows) => rows,
+            Err(error) => {
+                reporter.report(&report_diag(error, "gmeow"));
+                return 1;
+            }
+        };
+    match serde_json::to_string_pretty(&assessments) {
+        Ok(json) => println!("{json}"),
+        Err(error) => return fail(reporter, CODE, error.to_string()),
+    }
+    i32::from(
+        assessments
+            .iter()
+            .any(|row| row.execution != gmeow_logic::result::EvaluationStatus::Completed),
+    )
+}
+
 fn native_program(operation: ReasoningOperation, fragment: &str) -> ProgramIdentity {
     match operation {
         ReasoningOperation::Consistency
@@ -1970,7 +2000,7 @@ pub fn entails(
 /// `gmeow consistency` — decide whether an ontology has a model (OWL 2
 /// Direct-Semantics consistency), natively over the purrdf DL reasoner
 /// ([`gmeow_logic::reasoner_services::DlReasoner`]). The reasoner reads OWL/RDFS
-/// spelling only; canonical `logic:` axioms, formulas and rules are not read here
+/// spelling only. It refuses asserted canonical `logic:` predicates and types
 /// (`gmeow prove` decides a `logic:` selection). Prints a stable, greppable
 /// three-valued verdict (`true` / `false` / `unknown`) together with the run's
 /// completeness, measured cost, and every construct boundary — none of it flattened
@@ -1999,6 +2029,23 @@ pub fn consistency(
             );
         }
     };
+    if has_canonical_assertions(&input.dataset) {
+        return publish_reasoning_failure(
+            reporter,
+            "gmeow-cli.consistency",
+            ReasoningOperation::Consistency,
+            FRAGMENT,
+            DecisionClass::Unsupported,
+            "unsupported",
+            "valid",
+            vec![input.identity],
+            ReportDiagnostic::from_diag(&error_diag("gmeow-cli.consistency.canonical",
+                "OWL Direct Semantics cannot certify the asserted logic: predicates or types. Use gmeow prove with an explicit canonical selection."))
+                .with_operation_code("CANONICAL_SOURCE_REQUIRES_SELECTION"),
+            format,
+            gate,
+        );
+    }
     // A `--step-cap` narrows the per-decision tableau budget (clamped down only), so the honest
     // budget-exhausted `unknown` verdict is deterministically reachable; without it the reasoner
     // runs under its full size-derived ceiling.
@@ -2402,6 +2449,14 @@ pub fn module(reporter: &dyn Reporter, ontology: &Path, seed: &[String], method:
 
 /// The `logic:` grounding namespace the decidability manifest is authored in.
 const LOGIC_FRAGMENTS_NS: &str = "https://blackcatinformatics.ca/logic/";
+
+fn has_canonical_assertions(dataset: &RdfDataset) -> bool {
+    use purrdf::{DatasetView, GraphMatch, TermRef};
+    dataset.quads_for_pattern(None, None, None, GraphMatch::Any).any(|row| {
+        matches!(dataset.resolve(row.p), TermRef::Iri(p) if p.starts_with(LOGIC_FRAGMENTS_NS)
+            || (p == RDF_TYPE_IRI && matches!(dataset.resolve(row.o), TermRef::Iri(class) if class.starts_with(LOGIC_FRAGMENTS_NS))))
+    })
+}
 
 /// `rdf:type` and `rdfs:label` — the two external predicates the manifest query keys on.
 pub(super) const RDF_TYPE_IRI: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type";

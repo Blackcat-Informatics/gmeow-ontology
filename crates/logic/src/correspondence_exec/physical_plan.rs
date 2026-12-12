@@ -4,25 +4,28 @@
 //! Certified physical plans for authored correspondence compositions.
 //!
 //! This layer compiles a declared `first ; second = composite` obligation into
-//! one reusable native plan. The only fusion rule here is the exact relational
-//! law for two pure [`LegPath`] reads: evaluate both paths in one join while
+//! one reusable native plan. Bounded equality saturation applies only inside
+//! pure endpoint-set relations. Fusion evaluates both paths in one join while
 //! retaining the shared middle witness. It never fuses stateful `put`, derives a
 //! recovery law from a bounded corpus, or treats a relation path as an atomic
 //! predicate-renaming lens.
 
 mod json;
+mod saturation;
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
 
-use gmeow_logic_compile::ir::{Correspondence, CorrespondenceComposition, LegPath};
+use gmeow_logic_compile::ir::{
+    Correspondence, CorrespondenceComposition, LegPath, ReasoningContract, SemanticProfileId,
+};
 use gmeow_logic_compile::projections::correspondence::CorrespondenceProgram;
 use gmeow_logic_compile::projections::paths::{leg_path_canonical, lower_leg_path};
 use purrdf::RdfDataset;
 use purrdf::rdfc12::CanonHash;
 use purrdf::sparql::{
-    Child, GraphPattern, NativeSparqlEngine, PreparedQuery, Query, QueryOptions, TermPattern,
-    Variable,
+    Child, GraphPattern, NamedNodePattern, NativeSparqlEngine, PreparedQuery, Query, QueryOptions,
+    TermPattern, TriplePattern, Variable,
 };
 use serde::{Deserialize, Serialize};
 
@@ -34,8 +37,8 @@ use super::{
 #[cfg(test)]
 mod tests;
 
-const CERTIFICATE_VERSION: &str = "gmeow-correspondence-composition-plan-v1";
-const REPORT_VERSION: &str = "gmeow-correspondence-composition-plans-v1";
+const CERTIFICATE_VERSION: &str = "gmeow-correspondence-composition-plan-v2";
+const REPORT_VERSION: &str = "gmeow-correspondence-composition-plans-v2";
 const OUTPUT_CONTRACT: &str = "default-graph-composite-relation-with-middle-witness-v1";
 const RULE_ID: &str = "typed-property-path-witness-join-fusion-v1";
 const RULE_THEOREM: &str = "for pure set-valued property-path relations P:S→M and Q:M→T, one native join on the shared M witness equals relational composition Q∘P without publishing either endpoint relation";
@@ -209,14 +212,48 @@ pub struct CompositionExecution {
 pub struct PreparedCompositionProgram {
     report: CompositionPlanReport,
     plans: BTreeMap<String, PreparedCompositionPlan>,
+    engine: NativeSparqlEngine,
 }
 
 struct PreparedCompositionPlan {
-    engine: NativeSparqlEngine,
     first: Arc<PreparedQuery>,
     second: Arc<PreparedQuery>,
     fused: Option<Arc<PreparedQuery>>,
     certificate: CompositionPlanCertificate,
+}
+
+struct PreparedReads {
+    engine: NativeSparqlEngine,
+    paths: BTreeMap<String, Arc<PreparedQuery>>,
+    joins: BTreeMap<(String, String), Arc<PreparedQuery>>,
+}
+
+impl PreparedReads {
+    fn path(&mut self, path: &LegPath) -> gmeow_errors::Result<Arc<PreparedQuery>> {
+        let key = saturation::identity(path);
+        if let Some(query) = self.paths.get(&key) {
+            return Ok(Arc::clone(query));
+        }
+        let query = prepare_path(&self.engine, path)?;
+        self.paths.insert(key, Arc::clone(&query));
+        Ok(query)
+    }
+
+    fn join(
+        &mut self,
+        extraction: &saturation::Extraction,
+    ) -> gmeow_errors::Result<Arc<PreparedQuery>> {
+        let key = (
+            saturation::identity(&extraction.first),
+            saturation::identity(&extraction.second),
+        );
+        if let Some(query) = self.joins.get(&key) {
+            return Ok(Arc::clone(query));
+        }
+        let query = prepare_fused(&self.engine, &extraction.first, &extraction.second)?;
+        self.joins.insert(key, Arc::clone(&query));
+        Ok(query)
+    }
 }
 
 impl PreparedCompositionProgram {
@@ -229,9 +266,14 @@ impl PreparedCompositionProgram {
     ) -> gmeow_errors::Result<Self> {
         let program_digest = program_digest(program);
         let mut plans = BTreeMap::new();
+        let mut reads = PreparedReads {
+            engine: NativeSparqlEngine::new(),
+            paths: BTreeMap::new(),
+            joins: BTreeMap::new(),
+        };
         let mut certificates = Vec::with_capacity(program.compositions.len());
         for declaration in &program.compositions {
-            let plan = PreparedCompositionPlan::prepare(program, declaration, limits)?;
+            let plan = PreparedCompositionPlan::prepare(program, declaration, limits, &mut reads)?;
             if plans.insert(declaration.iri.clone(), plan).is_some() {
                 return Err(exec_error(format!(
                     "duplicate correspondence composition identity <{}>",
@@ -246,7 +288,11 @@ impl PreparedCompositionProgram {
             certificates,
         };
         verify_composition_report(&report, program)?;
-        Ok(Self { report, plans })
+        Ok(Self {
+            report,
+            plans,
+            engine: reads.engine,
+        })
     }
 
     pub fn report(&self) -> &CompositionPlanReport {
@@ -273,7 +319,7 @@ impl PreparedCompositionProgram {
                     "correspondence composition <{declaration}> has no prepared plan"
                 ))
             })?
-            .execute(dataset)
+            .execute(&self.engine, dataset)
     }
 }
 
@@ -282,6 +328,7 @@ impl PreparedCompositionPlan {
         program: &CorrespondenceProgram,
         declaration: &CorrespondenceComposition,
         limits: CompositionPlanLimits,
+        reads: &mut PreparedReads,
     ) -> gmeow_errors::Result<Self> {
         let first = unique_correspondence(program, &declaration.first)?;
         let second = unique_correspondence(program, &declaration.second)?;
@@ -299,50 +346,39 @@ impl PreparedCompositionPlan {
             )));
         }
 
-        let engine = NativeSparqlEngine::new();
-        let first_query = prepare_path(&engine, first_path)?;
-        let second_query = prepare_path(&engine, second_path)?;
+        let first_query = reads.path(first_path)?;
+        let second_query = reads.path(second_path)?;
         let path_nodes = path_nodes(first_path)
             .saturating_add(path_nodes(second_path))
             .saturating_add(1);
         let original_cost = original_cost(path_nodes);
-        let (selected, selected_cost, fused) = if path_nodes > limits.max_path_nodes {
-            (
-                CompositionPhysicalPlan::Original {
-                    reason: OriginalPlanReason::SearchLimit,
-                },
-                original_cost.clone(),
-                None,
-            )
-        } else {
-            match prepare_fused(&engine, first_path, second_path) {
-                Ok(query) => {
-                    let candidate = fused_cost(path_nodes);
-                    if candidate < original_cost {
-                        (
-                            CompositionPhysicalPlan::FusedWitnessJoin,
-                            candidate,
-                            Some(query),
-                        )
-                    } else {
-                        (
-                            CompositionPhysicalPlan::Original {
-                                reason: OriginalPlanReason::NativeAdmission,
-                            },
-                            original_cost.clone(),
-                            None,
-                        )
-                    }
-                }
-                Err(_) => (
+        let (selected, selected_cost, fused, applied_rules) =
+            match saturation::extract(first_path, second_path, limits) {
+                None => (
                     CompositionPhysicalPlan::Original {
-                        reason: OriginalPlanReason::NativeAdmission,
+                        reason: OriginalPlanReason::SearchLimit,
                     },
                     original_cost.clone(),
                     None,
+                    Vec::new(),
                 ),
-            }
-        };
+                Some(extraction) => match reads.join(&extraction) {
+                    Ok(query) => (
+                        CompositionPhysicalPlan::FusedWitnessJoin,
+                        fused_cost(extraction.nodes),
+                        Some(query),
+                        extraction.trace,
+                    ),
+                    Err(_) => (
+                        CompositionPhysicalPlan::Original {
+                            reason: OriginalPlanReason::NativeAdmission,
+                        },
+                        original_cost.clone(),
+                        None,
+                        Vec::new(),
+                    ),
+                },
+            };
 
         let first_stage = logical_stage(first, first_leg, first_path)?;
         let second_stage = logical_stage(second, second_leg, second_path)?;
@@ -361,9 +397,7 @@ impl PreparedCompositionPlan {
             second: second_stage,
             composite: composite_stage,
             output_contract: OUTPUT_CONTRACT.to_owned(),
-            applied_rules: matches!(&selected, CompositionPhysicalPlan::FusedWitnessJoin)
-                .then(|| vec![RULE_ID.to_owned()])
-                .unwrap_or_default(),
+            applied_rules,
             selected,
             rule_catalog_digest: rule_catalog_digest(),
             original_cost,
@@ -373,9 +407,7 @@ impl PreparedCompositionPlan {
             certificate_digest: String::new(),
         };
         certificate.certificate_digest = certificate_digest(&certificate);
-        verify_composition_certificate(&certificate, program)?;
         Ok(Self {
-            engine,
             first: first_query,
             second: second_query,
             fused,
@@ -383,11 +415,15 @@ impl PreparedCompositionPlan {
         })
     }
 
-    fn execute(&self, dataset: &Arc<RdfDataset>) -> gmeow_errors::Result<CompositionExecution> {
+    fn execute(
+        &self,
+        engine: &NativeSparqlEngine,
+        dataset: &Arc<RdfDataset>,
+    ) -> gmeow_errors::Result<CompositionExecution> {
         let (rows, intermediate_rows) = match &self.certificate.selected {
             CompositionPhysicalPlan::Original { .. } => {
-                let first = execute_leg_relation(&self.engine, dataset, &self.first)?;
-                let second = execute_leg_relation(&self.engine, dataset, &self.second)?;
+                let first = execute_leg_relation(engine, dataset, &self.first)?;
+                let second = execute_leg_relation(engine, dataset, &self.second)?;
                 let count = first.len().saturating_add(second.len());
                 (join_relations(&first, &second), count)
             }
@@ -395,7 +431,7 @@ impl PreparedCompositionPlan {
                 let query = self.fused.as_ref().ok_or_else(|| {
                     exec_error("fused correspondence certificate has no admitted native plan")
                 })?;
-                (execute_fused(&self.engine, dataset, query)?, 0)
+                (execute_fused(engine, dataset, query)?, 0)
             }
         };
         let input_digest = purrdf::rdfc12::try_flat_digest_view(
@@ -502,6 +538,9 @@ pub fn verify_composition_certificate(
     let (first_leg, first_path) = required_get(program, first)?;
     let (second_leg, second_path) = required_get(program, second)?;
     let (composite_leg, composite_path) = required_get(program, composite)?;
+    for path in [first_path, second_path, composite_path] {
+        super::validate_leg_path(path)?;
+    }
     let fused = LegPath::Seq(vec![first_path.clone(), second_path.clone()]).normalize();
     if leg_path_canonical(&fused) != leg_path_canonical(composite_path) {
         return Err(exec_error(
@@ -530,22 +569,27 @@ pub fn verify_composition_certificate(
             "composition certificate is rebound to a different typed program",
         ));
     }
+    let extracted = saturation::extract(first_path, second_path, certificate.limits);
     match &certificate.selected {
         CompositionPhysicalPlan::Original {
             reason: OriginalPlanReason::SearchLimit,
-        } if nodes > certificate.limits.max_path_nodes
+        } if extracted.is_none()
             && certificate.applied_rules.is_empty()
             && certificate.selected_cost == certificate.original_cost => {}
         CompositionPhysicalPlan::Original {
             reason: OriginalPlanReason::NativeAdmission,
-        } if certificate.applied_rules.is_empty()
+        } if extracted.is_some()
+            && certificate.applied_rules.is_empty()
             && certificate.selected_cost == certificate.original_cost => {}
         CompositionPhysicalPlan::FusedWitnessJoin
-            if nodes <= certificate.limits.max_path_nodes
-                && certificate.applied_rules.len() == 1
-                && certificate.applied_rules[0] == RULE_ID
-                && certificate.selected_cost == fused_cost(nodes)
-                && certificate.selected_cost < certificate.original_cost => {}
+            if extracted.as_ref().is_some_and(|expected| {
+                expected.trace == certificate.applied_rules
+                    && certificate.selected_cost == fused_cost(expected.nodes)
+                    && saturation::replay(first_path, second_path, &certificate.applied_rules)
+                        .is_some_and(|(left, right)| {
+                            left == expected.first && right == expected.second
+                        })
+            }) && certificate.selected_cost < certificate.original_cost => {}
         _ => {
             return Err(exec_error(
                 "composition certificate carries an invalid deterministic extraction",
@@ -555,7 +599,7 @@ pub fn verify_composition_certificate(
     Ok(())
 }
 
-fn unique_correspondence<'a>(
+pub(super) fn unique_correspondence<'a>(
     program: &'a CorrespondenceProgram,
     iri: &str,
 ) -> gmeow_errors::Result<&'a Correspondence> {
@@ -574,7 +618,7 @@ fn unique_correspondence<'a>(
     Ok(value)
 }
 
-fn required_get<'a>(
+pub(super) fn required_get<'a>(
     program: &'a CorrespondenceProgram,
     correspondence: &'a Correspondence,
 ) -> gmeow_errors::Result<(&'a str, &'a LegPath)> {
@@ -605,35 +649,17 @@ fn verify_composition_boundary(
     second: &Correspondence,
     composite: &Correspondence,
 ) -> gmeow_errors::Result<()> {
-    let (source, middle) = composition_endpoints(first)?;
-    let (next_source, target) = composition_endpoints(second)?;
-    let (composite_source, composite_target) = composition_endpoints(composite)?;
-    if middle != next_source || source != composite_source || target != composite_target {
+    if let Some(reason) =
+        gmeow_logic_compile::projections::correspondence_gates::commutation_refusal(
+            first, second, composite,
+        )
+    {
         return Err(exec_error(format!(
-            "correspondence composition <{}> endpoints do not commute in acquisition order",
-            declaration.iri
-        )));
-    }
-    if first.according_to != second.according_to || first.according_to != composite.according_to {
-        return Err(exec_error(format!(
-            "correspondence composition <{}> changes standpoint without an explicit context transport",
+            "correspondence composition <{}>: {reason}",
             declaration.iri
         )));
     }
     Ok(())
-}
-
-fn composition_endpoints(value: &Correspondence) -> gmeow_errors::Result<(&str, &str)> {
-    value
-        .source_endpoint
-        .as_deref()
-        .zip(value.target_endpoint.as_deref())
-        .ok_or_else(|| {
-            exec_error(format!(
-                "correspondence <{}> requires explicit source and target endpoints for composition",
-                value.iri
-            ))
-        })
 }
 
 fn logical_stage(
@@ -672,25 +698,39 @@ fn prepare_fused(
     second: &LegPath,
 ) -> gmeow_errors::Result<Arc<PreparedQuery>> {
     engine
-        .prepare_algebra(fused_relation_algebra(first, second), &QueryOptions::EMPTY)
+        .prepare_algebra(fused_relation_algebra(first, second)?, &QueryOptions::EMPTY)
         .map_err(|error| exec_error(format!("prepare fused correspondence relation: {error}")))
 }
 
-fn fused_relation_algebra(first: &LegPath, second: &LegPath) -> Query {
+fn endpoint_pattern(
+    path: &LegPath,
+    from: &Variable,
+    to: &Variable,
+) -> gmeow_errors::Result<GraphPattern> {
+    if let Some(step) = super::atomic_path(path) {
+        let (subject, object) = if step.inverse { (to, from) } else { (from, to) };
+        return Ok(GraphPattern::Bgp {
+            patterns: vec![TriplePattern {
+                subject: TermPattern::Variable(subject.clone()),
+                predicate: NamedNodePattern::NamedNode(super::algebra_iri(step.predicate)?),
+                object: TermPattern::Variable(object.clone()),
+            }],
+        });
+    }
+    Ok(GraphPattern::Path {
+        subject: TermPattern::Variable(from.clone()),
+        path: lower_leg_path(path),
+        object: TermPattern::Variable(to.clone()),
+    })
+}
+
+fn fused_relation_algebra(first: &LegPath, second: &LegPath) -> gmeow_errors::Result<Query> {
     let source = Variable::new("s");
     let middle = Variable::new("m");
     let target = Variable::new("o");
-    let left = GraphPattern::Path {
-        subject: TermPattern::Variable(source.clone()),
-        path: lower_leg_path(first),
-        object: TermPattern::Variable(middle.clone()),
-    };
-    let right = GraphPattern::Path {
-        subject: TermPattern::Variable(middle.clone()),
-        path: lower_leg_path(second),
-        object: TermPattern::Variable(target.clone()),
-    };
-    Query::Select {
+    let left = endpoint_pattern(first, &source, &middle)?;
+    let right = endpoint_pattern(second, &middle, &target)?;
+    Ok(Query::Select {
         pattern: GraphPattern::Project {
             inner: Child::new(GraphPattern::Join {
                 left: Child::new(left),
@@ -701,7 +741,7 @@ fn fused_relation_algebra(first: &LegPath, second: &LegPath) -> Query {
         dataset: Default::default(),
         base_iri: None,
         version: None,
-    }
+    })
 }
 
 fn execute_fused(
@@ -796,12 +836,16 @@ fn fused_cost(path_nodes: usize) -> CompositionPlanCost {
     }
 }
 
-fn program_digest(program: &CorrespondenceProgram) -> String {
+pub(super) fn program_digest(program: &CorrespondenceProgram) -> String {
     digest_text("gmeow-correspondence-program-v1", &program.content_key())
 }
 
 fn rule_catalog_digest() -> String {
-    let mut digest = StableDigest::new("gmeow-correspondence-physical-rules-v1");
+    let mut digest = StableDigest::new("gmeow-correspondence-physical-rules-v2");
+    for (rule, theorem) in saturation::THEOREMS {
+        digest.text("rule.id", rule);
+        digest.text("rule.theorem", theorem);
+    }
     digest.text("rule.id", RULE_ID);
     digest.text("rule.theorem", RULE_THEOREM);
     digest.finish()
@@ -842,6 +886,7 @@ fn optimization_scope(
                 .unwrap_or(""),
         );
         effects.text(&format!("{prefix}.path"), &leg_path_canonical(path));
+        effects.text(&format!("{prefix}.tree"), &saturation::identity(path));
 
         complements.text(&format!("{prefix}.iri"), &correspondence.iri);
         complements.usize(
@@ -934,6 +979,10 @@ fn optimization_scope(
         &crate::runtime::EngineContract::current().descriptor_hash,
     );
     contract.text("rule-catalog", &rule_catalog_digest());
+    contract.text(
+        "contract",
+        &ReasoningContract::from_preset(SemanticProfileId::PositiveHorn).content_digest(),
+    );
     contract.text("output-contract", OUTPUT_CONTRACT);
     CompositionOptimizationScope {
         program_digest: program_digest(program),

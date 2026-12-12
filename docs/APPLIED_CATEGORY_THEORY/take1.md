@@ -6,7 +6,7 @@
 > **Genre.** A design charter and SME-breakout brief, synthesizing research
 > The declarative present tense is intended
 > normatively — "X is" means "a conforming realization implements X" — but nothing here is
-> claimed already-built; the conformance corpus (§14) is what would establish it.
+> claimed already-built. The conformance cases in §15 define the required evidence.
 >
 > **Audience.** Readers fluent in lens/optic theory, abstract interpretation, institution
 > theory, and data-integration theory. GMEOW is the worked instance, not a system the theory
@@ -218,7 +218,7 @@ with the categorical notion of subobject):
 | Rung | Categorical structure | Laws claimable | GMEOW reading |
 |---|---|---|---|
 | **Isomorphism** | iso (`get∘put = id`, `put∘get = id`) | full round-trip, both directions | `gmeow:Person ≡ schema:Person`, conf 1.0 |
-| **Section / retraction** | split mono (`put∘get = id_S`; `get∘put` idempotent on `V⊕complement`) | source embeds losslessly; augmentation = `S ∖ im(get)`, carried in the complement | **"perfect subsumption" — the OpenEHR target** |
+| **Section / retraction** | split mono on the augmented view | `put(get⁺(s), s₀) = s` | **perfect subsumption** on the tested domain |
 | **Well-behaved lens** | asymmetric lens | GetPut + PutGet (PutPut optional) | structured→flat downcasts with sound update |
 | **Lossy lens** | lens with non-injective `get` | one direction faithful; inverse needs witness/claim/defaults | most schema.org/FOAF downcasts |
 | **Prism** | partial map `S → V + S` on a sum/optional | match/build on the in-focus variant only | applies on one variant, passes through otherwise |
@@ -238,9 +238,8 @@ Two cross-cutting qualifiers:
   bridge. Already latent in the charter's gUFO (truth-preserving down-projection) vs.
   BFO/DOLCE/SUMO (bridge views) distinction; naming it lets the loss ledger *refuse* to emit
   `owl:equivalentClass` for a bridge.
-- **`mnemomorphic? ∈ {yes, no}`** — whether the forward leg retains a source witness (§6).
-  Orthogonal to the rung: it is the property that lets a correspondence *climb* the spine,
-  because a retained witness is what discharges `put∘get = id`.
+- **`mnemomorphic? ∈ {yes, no}`** records whether the forward leg retains a source witness (§6).
+  The declared rung stays fixed and actual recovery requires separate evidence.
 
 Composition can only weaken the rung, never strengthen it (§8.1).
 
@@ -248,11 +247,12 @@ Composition can only weaken the rung, never strengthen it (§8.1).
 
 ## 6. Mnemomorphism — the keystone
 
-**Definition.** A correspondence is a *mnemomorphism* (μνήμη, *memory*, + -morphism) when its
-forward map `get` factors through the **graph of the correspondence** — the source-witness — so
-that `put` is obtained by *projecting along the retained witness* rather than synthesizing a
-plausible source. Equivalently: `get` carries, in its output, enough of its input that
-`put∘get = id` holds *because nothing the retraction needs was discarded*.
+**Definition.** An augmented view `get⁺(s) = (get(s), w(s))` carries a witness
+that distinguishes sources in each fiber of `get`. A mnemomorphic correspondence
+recovers the actual source through `put(get⁺(s), s₀) = s`. This establishes a
+bijection onto the augmented forward image. The
+[independent law domains](../../slices/grounding/logic/design/LOGIC-CORRESPONDENCE.md#independent-law-domains-and-evidence)
+define the separate checks on prior state and edited views.
 
 **Lineage** (so the construct can be placed precisely):
 
@@ -269,13 +269,10 @@ plausible source. Equivalently: `get` carries, in its output, enough of its inpu
 - **MDE.** The witness is the TGG **correspondence graph** — the middle node that makes
   forward/backward derivable from one rule set.
 
-**Why it is the keystone.** It dissolves the status-quo defect (§2.1) that `put` is a separate
-heuristic: *if `get` is mnemomorphic, `put` is not authored — it is the projection along the
-witness, derived and law-bearing by construction.* Correspondences that are **not**
-mnemomorphic (amnesic) fall to the lossy-lens/prism rungs and need a co-authored
-put-with-claim with explicit "minted-with-claim" provenance. So mnemomorphism is the precise
-dividing line between *subsumption* (recoverable) and *approximation* (reconstructed), and the
-loss ledger reports it per correspondence — that single bit predicts the rung.
+For `get(x, y) = x` and `put(v, (x, y)) = (v, y)`, the three update laws hold
+because the prior supplies `y`. Empty-state recovery needs a witness that
+supplies that coordinate. The executor must check the resolved candidate put
+against the augmented view and the declared initial state.
 
 ### 6.1 Settled: backwards-execution is a candidate preimage, not a lawful `put`
 
@@ -413,9 +410,9 @@ entailment dress.
 | law-status indexed by query class / contract / constructs | preservation claim indexed by query class, contract, construct set |
 | round-trip is a decidable check, not equivalence search | content-addressed canonical-IR identity (graph-iso check) |
 
-`logic:LawClaim.status` *reuses these exact individuals.* A correspondence proves PutGet the
-way a projection proves `ExactPreservation`: a conformance case round-trips a witness through
-`get` then `put` and checks canonical-IR identity. The conformance corpus gains a
+`logic:LawClaim.status` uses these individuals. PutGet starts with an independently
+edited view `v` and an admitted prior `s`, then checks `get(put(v, s)) = v`
+on the declared carrier. The conformance corpus includes a
 `Correspondence` category that generalizes the Common-Logic round-trip gate from "CL
 emit/re-ingest" to "any correspondence's get/put." The **overclaim gate** now fires for
 alignment too: marking a caveated overlap as `sssom exactMatch`, or a bridge view as
@@ -450,8 +447,8 @@ frontend syntax (slice-local, ergonomic)
 - **E-graph / equality saturation** (the `egg` lineage) normalizes equivalent path
   expressions and *selects the cheapest plan that provably preserves the declared semantics*
   (e.g. `schema:contactPoint/telephone` vs. `inverse(contactFor)/telephoneLiteral`). When
-  equivalence *cannot* be proven, it forces a preservation downgrade rather than silently
-  emitting a lossy target ("unsupported carried and flagged").
+  equivalence cannot be proven or a deterministic search bound is exhausted, the
+  original admitted plan executes with its full preservation and output obligations.
 - **Theory.** The `get`/`put` derivation draws on **functorial data migration** (the Δ/Σ/Π
   adjoint triple for schema mappings) and **GLAV data integration + the chase** (GAV = `get`;
   LAV = `put` by query rewriting; GLAV = the bidirectional correspondence; chase = the
@@ -614,57 +611,46 @@ Each existing artifact becomes a registered lowering with its own preservation c
 
 ## 12. Riding along in `gmeow.gts`
 
-The compiled correspondence capsule rides in the existing **`gmeow:graph/alignments`** named
-graph — but its *content* changes: from generated SSSOM/EDOAL metadata to the **canonical,
-content-addressed `logic:Correspondence` IR** (the authored source). SSSOM/EDOAL/FnO/CONSTRUCT
-become emitted-on-demand views that no longer need to ship inside the bundle. This is a net
-*shrink*: the authored correspondences plus their once-stored, content-addressed `get`/`put`
-legs (shared transforms deduped, not copied four ways) replace dozens of serialized artifacts.
-
-A repo-free consumer loads `gmeow:graph/alignments`, then:
-
-```sh
-gmeow ingest  --from foaf     input.ttl          # put: external → GMEOW (lift via witness/claim)
-gmeow project --from gmeow --to schema.org data  # get: GMEOW → external view
-gmeow project --from gmeow --to openehr    data  # get → OpenEHR-valid file + in-band complement
-gmeow emit    --target sssom | edoal | fno | oaei  # render a dialect on demand
-gmeow explain-projection --correspondence <hash> # the loss ledger + law statuses for one cell
-```
-
-`gmeow project` returns a *typed result* (input validity, evaluation status, completeness,
-preservation, information state, loss-ledger pointer, artifact hashes), not merely files —
-reusing the `ReasoningResult` structure. The up-projection is now the `put` leg of the same
-correspondence, not a separate SSSOM heuristic; the old "81% liftable" number becomes a derived
-statistic of the loss ledger (`count(PutGet holds) / count(correspondences)`).
+The bundle carries two meta-level inventories. `graph/correspondence`
+contains the source and worked programs with their executable paths.
+`graph/correspondence-laws` contains the admitted mapping catalog, its
+discharged binding laws and the selected role projection. Each retains its
+own program identity. Caveats stay outside object-level closure.
+SSSOM, EDOAL, FnO and SPARQL CONSTRUCT are projections of the same declarations.
+Each selected profile must retain all its outputs. Compiling shared leg bodies
+once reduces repeated work while preserving each correspondence's own loss
+evidence, law obligations and standpoint. Installed consumers use
+`gmeow correspondence` to work with the shipped program.
 
 ---
 
-## 13. Perfect subsumption and the OpenEHR replacement target
+## 13. The openEHR replacement target
 
-"Subsume, extend, enhance" has, for OpenEHR, an exact categorical meaning and an exact test.
-And OpenEHR is not one model but a **six-layer standard**; GMEOW subsumes each layer with the
-*same* projection doctrine — verified against real GECCO data (the `Genkidata` corpus:
-`blood_pressure.json` + `Blutdruck.opt`) and the openEHR PROC 1.6.0 process examples:
+The same correspondence criteria apply to six openEHR surfaces. The
+[Blutdruck profile](usecase_openehr_bloodpressure.md) exercises two quantities
+in a synthetic GECCO composition. The
+[`RCHOPS21` process case](usecase_openehr_taskplan_rchops21.md) separates a plan
+from its enactment. The table identifies the target of each lowering.
 
 | OpenEHR layer | Artifact | GMEOW canonical core | Mechanism |
 |---|---|---|---|
-| Data (RM) | `DV_QUANTITY` in `blood_pressure.json` | `logic:` foundation; frame-relative quantity (P11) | correspondence / lens (§13.3) |
-| Constraints (AM/ADL) | `C_DV_QUANTITY` in `Blutdruck.opt` | `logic:` validation-shapes (full-FOL ⊃ ADL) | ADL → FOL lowering |
+| Data (RM) | `DV_QUANTITY` | `math:Quantity` with a reference frame (Principle 11) | witnessed magnitude projection (§13.3) |
+| Constraints (AM/ADL) | `C_DV_QUANTITY` | `logic:` constraints | selected unit and magnitude intervals |
 | Process (PROC/TP-VML) | Task Plan / Work Plan | `logic:Plan` | correspondence; DAG-profile by-reference target (§13.5) |
 | Decision logic (DLM) | input / tracked-state / rules | `logic:` derivation rules + observation-conditioned policies | rule projection |
 | Query (AQL) | DLM-variable ↔ EHR-path bindings | `logic:` query / SPARQL projection | query lowering |
 | Terminology | `DV_CODED_TEXT` (SNOMED/LOINC) | identity-by-reference (P5) | nested correspondence |
 
-Layers 1–2 are the **data axis** (§13.1–13.4); layer 3 the **process axis** (§13.5); layers
-4–6 are recorded as further lowerings/nested correspondences. The foundational refinements that
-make these round-trips precise are adopted by reference from **YAMATO** (Mizoguchi 2010) — a
-*bridge view* (P5), never imported, authored canonically in `logic:` (P17) — and noted inline.
+Layers 1 and 2 form the data axis (§13.1–13.4). Layer 3 forms the process
+axis (§13.5). The other rows specify additional lowering requirements.
+[Foundational bridging](../foundational-bridging.md) describes the by-reference
+YAMATO refinements used in the two examples (Principles 5 and 17).
 
 ### 13.1 The replacement requirement
 
-Down-projecting GMEOW produces an artifact `d(g) = ⟨ openEHR_file ⊕ gmeow_additions ⟩` such
-that the `openEHR_file` slice validates **and** the artifact back-transforms losslessly. This
-is a **section–retraction pair with an in-band complement**, with three laws:
+Full replacement requires a pair `d(g) = ⟨ openEHR_file, complement ⟩` whose
+openEHR component validates independently and whose inverse recovers the source.
+Three obligations apply.
 
 1. **Validation.** `π_openEHR(d(g)) ⊨ RM ∧ AM` — the OpenEHR slice validates standalone against
    the Reference Model and the relevant archetypes/Operational Templates (Archie, EHRbase, the
@@ -673,30 +659,29 @@ is a **section–retraction pair with an in-band complement**, with three laws:
 3. **Store-replacement duality.** For a faithful OpenEHR instance `o`, `d(u(o)) ≅ o` under
    OpenEHR canonical equality — GMEOW ingests and re-emits indistinguishably.
 
-### 13.2 The in-band complement
+### 13.2 The complement
 
-The `gmeow_additions` are the **complement object of a symmetric lens (Hofmann–Pierce–Wagner)
-— materialized in-band** rather than in a side channel. That is mnemomorphism at the
-serialization layer: the witness travels inside the artifact, which is exactly what makes the
-ingest-with-no-prior-state `put` lawful (§4). The validation law forces the complement to
-occupy **validation-transparent** carriers — `ARCHETYPED.archetype_details`, `FEEDER_AUDIT`,
-`ITEM.*` tags, `other_details`, `DV_PARSABLE`, `LINK` — or a content-hash-bound RDF sidecar the
-validator never sees but `u` always does. The complement carries `S ∖ im(get)`: standpoint
-indices, the four axes, RDF-1.2 reifier identities, multi-vantage claims.
+The Blutdruck projection removes exactly the selected systolic and diastolic
+`math:quantityValue` assertions. Its complement retains the other RDF 1.2
+statements, including reifier identities, standpoint indices, competing claims
+and the correspondence program. The caller selects an empty
+`feeder_audit.original_content` slot carrying a `DV_PARSABLE` or a separate
+hash-bound sidecar. Both carriers bind the complement to the composition and
+template. Missing or mismatched witnesses fail recovery. An update additionally
+requires a matching prior source and permits edits only to the two magnitudes.
 
-### 13.3 Structural alignments (why subsumption is honest, not asserted)
+### 13.3 Structural alignments
 
-- **`DV_QUANTITY` ↔ frame-relative quantity** (Principle 11: value+unit; a value without its
-  frame is ill-formed) — mnemomorphic, section rung. Sharpened by the **YAMATO unit-independent
-  true-quantity** refinement: the *pressure* exists independent of `mm[Hg]`; the unit belongs to
-  the *measurement*, not the quantity. So `DV_QUANTITY {magnitude, units}` decomposes into a
-  frame-independent magnitude + a `value+unit+frame` measurement — exactly the seam P11 names.
-- **`OBSERVATION`/`HISTORY` of dated values ↔ a persistent `logic:Quality`.** YAMATO's
-  most-evaluated refinement: "the patient's systolic pressure" is **one** enduring quality whose
-  dated results change; openEHR's `data.events[]` HISTORY is literally a time-series of results of
-  that one quality. GMEOW reifies the persistent `logic:Quality` (inhering in the patient) with
-  the dated `gmeow:Observation`s attached — so "how did this value change over time?" is a
-  first-class query, and the HISTORY round-trips as the quality's result-series.
+- **Frame-relative quantity.** The declared well-behaved lens resolves a
+  `math:quantityValue` step and its inverse. Each `math:Quantity` records
+  pressure dimension, unit and reference frame. The selected `DV_QUANTITY`
+  magnitudes are decimals in `[0, 1000)` with units `mm[Hg]`. Exact recovery
+  applies to the augmented view in §13.2.
+- **Observation and quality.** The dated `gmeow:Observation` refers to a
+  persistent `gmeow:Quality`. Its `logic:qualityRole` distinguishes systolic
+  and diastolic readings. A `lang:Denotation` relates the German form to the
+  role in the template context. The selected observation, role, label and
+  full path must agree.
 - **OPT `property` ↔ the YAMATO generic-quality→quality-role ladder.** `Blutdruck.opt`'s
   `C_DV_QUANTITY` declares `property = openehr::pressure` (the **generic quality**), while the
   archetype node `at0004`/"Systolisch" is the **quality-role** that generic quality plays in the
@@ -706,16 +691,15 @@ indices, the four axes, RDF-1.2 reifier identities, multi-vantage claims.
   - authority anchor; no identity collapse).
 - **`ENTRY`/`OBSERVATION`/`COMPOSITION` ↔ the attributed-claim spine** (Principles 9, 14:
   committer/time/audit ↔ `ai-package` Source→Chunk→EvidenceSpan→Claim).
-- **ADL ↔ FOL validation-shapes.** Archetypes constrain the RM (two-level modelling); `logic:`
-  does multi-level modelling natively (HiLog, `Kind`/`Category`, powertype instantiation), and
-  full-FOL strictly exceeds ADL constraint expressivity — so archetype rules become first-class
-  axioms, not out-of-band text checks. *This is the "augment": the part outside `im(get)`.*
+- **ADL constraints.** Each supported constraint requires a typed lowering
+  and a preservation judgment. Interval checks cover the two selected paths.
+  Broader ADL conformance requires independent evidence.
 
 ### 13.4 Genuine open problems (breakout)
 
 1. **In-band complement transparency** — which extension points carry the complement without
    perturbing validation across the validator zoo; embedded vs. sidecar. *Falsifiable: either a
-   validation-transparent complement exists for every field in `S ∖ im(get)`, or the exact
+   validation-transparent complement exists for every distinction lost by `get`, or the exact
    field that forces a validation-vs-losslessness choice is the nameable boundary of GMEOW's
    subsumption.*
 2. **Retraction-to-ADL fidelity** — is regenerating idiomatic ADL2/OPT in scope for "replace,"
@@ -848,9 +832,9 @@ the strict `sync` mappings golden set is the oracle); only then are the old DSL,
 fno_emit, sparql_emit, mapping_emit}.rs` (rendering logic *moves* under the new back-ends).
 
 **Canonical placement:** correspondence semantics, vocabulary and laws belong to
-`slices/grounding/logic/`, governed by the normative logic design and shipped in
-`graph/correspondence-laws`. Target views and examples do not create a separate
-semantic owner.
+`slices/grounding/logic/`, governed by the normative logic design and shipped
+in the two named graphs described in §12. Target views and examples do not
+create a separate semantic owner.
 
 ---
 
@@ -887,10 +871,9 @@ Breakout tracks:
    diagnostics for overclaim; isolated-graph round-trip in parallel.
 
 **The single sharpest question for the breakout:** can the in-band complement be made
-validation-transparent across real OpenEHR tooling for *every* field in `S ∖ im(get)`? If yes,
-"perfectly replace OpenEHR" is a theorem with a test. If even one field forces a
-validation-vs-losslessness tradeoff, that field is the exact, nameable boundary of GMEOW's
-subsumption — and naming it honestly is worth more than papering over it.
+validation-transparent across real OpenEHR tooling for every distinction lost by `get`?
+An answer applies to the selected fields, validators and versions. Store replacement
+also requires independent evidence on edited external views.
 
 ---
 

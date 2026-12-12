@@ -11,10 +11,7 @@
 //!
 //! The lift CARRIES a `logic:Correspondence` (never a bespoke round-trip harness) that is
 //! **exact on the surface stratum**: [`Bridge::emit`] re-emits the lifted bytes verbatim,
-//! so the surface round-trip is an [`Isomorphism`](MorphismClass::Isomorphism) whose
-//! `GetPut`/`PutGet`/`SectionLaw` claims are conclusively discharged (the identity map
-//! trivially satisfies them). [`is_exact_correspondence`](crate::is_exact_correspondence)
-//! reads that fact off the landed correspondence.
+//! so the surface round-trip records recovery on the selected UTF-8 text.
 //!
 //! Non-UTF-8 input is a HARD FAIL ([`LangFailure::NonUtf8Surface`]): a lossy repair would
 //! corrupt the surface material a stable hash is taken over, so the bridge refuses it
@@ -67,24 +64,32 @@ pub fn normalization_label(text: &str) -> &'static str {
     }
 }
 
-/// Build the EXACT surface-round-trip `logic:Correspondence` a plain-text lift carries for
-/// `surface`: an [`Isomorphism`](MorphismClass::Isomorphism) on the satisfaction-preserving
-/// rung whose `GetPut`, `PutGet`, and `SectionLaw` claims are conclusively discharged (the
-/// identity surface map trivially satisfies them, decidable by syntactic reachability). The
-/// IRI is content-addressed on the surface's material key, so the same surface always
-/// carries the same correspondence.
+fn encode_text(surface: &SurfaceForm) -> &[u8] {
+    surface.text.as_bytes()
+}
+
+/// Check both directions between UTF-8 bytes and the text of a surface.
+/// Script and collation metadata are outside this projection.
+///
+/// # Errors
+/// Rejects different input bytes, a non-UTF-8 encoding or malformed evidence.
 pub fn exact_surface_correspondence(
     surface: &SurfaceForm,
+    input: &[u8],
 ) -> Result<Correspondence, IngestDiagnostic> {
     let iri = format!(
         "{PLAIN_TEXT_CORR_BASE}{}",
         digest16("lang-plain-text-corr", &surface.surface_key())
     );
-    let discharged = |law: CorrespondenceLaw| LawClaimIr {
-        law,
-        verdict: DischargeVerdict::ObligationDischarged,
-        condition: Some(DischargeCondition::DischargeSyntacticReachability),
-    };
+    if surface.encoding != "UTF-8"
+        || encode_text(surface) != input
+        || std::str::from_utf8(input) != Ok(surface.text.as_str())
+    {
+        return Err(IngestDiagnostic {
+            failure_class: LangFailure::SilentIngestDrop,
+            construct: "plain text did not round-trip through UTF-8".into(),
+        });
+    }
     Correspondence::new(
         iri,
         CorrespondenceRelation::Equiv,
@@ -93,13 +98,15 @@ pub fn exact_surface_correspondence(
         // The identity forward leg retains the full source witness.
         true,
         Some(Determinacy::Crisp),
-        None,
-        None,
-        vec![
-            discharged(CorrespondenceLaw::GetPut),
-            discharged(CorrespondenceLaw::PutGet),
-            discharged(CorrespondenceLaw::SectionLaw),
-        ],
+        Some(format!("{}encodeUtf8", gmeow_ns::LANG_NS)),
+        Some(format!("{}decodeUtf8", gmeow_ns::LANG_NS)),
+        [CorrespondenceLaw::SectionLaw, CorrespondenceLaw::PutGet]
+            .map(|law| LawClaimIr {
+                law,
+                verdict: DischargeVerdict::ObligationDischarged,
+                condition: Some(DischargeCondition::DischargeBoundedCorpus),
+            })
+            .into(),
         None,
         None,
         None,
@@ -133,7 +140,7 @@ impl Bridge for PlainTextBridge {
             normalization: normalization_label(text).to_owned(),
             collation: "und".to_owned(),
         };
-        let correspondence = exact_surface_correspondence(&surface)?;
+        let correspondence = exact_surface_correspondence(&surface, bytes)?;
         // One honest ledger row: the surface stratum round-trips exactly (nothing is
         // dropped). The unanalyzed status is recorded via the raw analysis level, never
         // charged as a projection loss.
@@ -167,7 +174,7 @@ impl Bridge for PlainTextBridge {
         lifted
             .surfaces
             .first()
-            .map(|s| s.text.clone().into_bytes())
+            .map(|surface| encode_text(surface).to_vec())
             .unwrap_or_default()
     }
 }

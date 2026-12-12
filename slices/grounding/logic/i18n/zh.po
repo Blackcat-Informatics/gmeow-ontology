@@ -13,6 +13,278 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgctxt "https://blackcatinformatics.ca/logic/GoalEvaluationRequest|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "goal evaluation request"
+msgstr "目标评估请求"
+
+msgctxt "https://blackcatinformatics.ca/logic/GoalEvaluationRequest|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Selects a goal, evaluator, criterion, world, standpoint, path and anchor for a single judgment."
+msgstr "为一次判定指定目标、评估者、准则、世界、立场、路径和起点。"
+
+msgctxt "https://blackcatinformatics.ca/logic/evaluationPath|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "evaluation path"
+msgstr "评估路径"
+
+msgctxt "https://blackcatinformatics.ca/logic/evaluationPath|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Selects the finite state path that supplies the evidence for a goal request."
+msgstr "指定为目标评估提供证据的有限状态路径。"
+
+msgctxt "https://blackcatinformatics.ca/logic/evaluationAnchor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "evaluation anchor"
+msgstr "评估锚点"
+
+msgctxt "https://blackcatinformatics.ca/logic/evaluationAnchor|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Selects the state at which the judgment begins within the admitted path."
+msgstr "指定已接纳路径中开始判定的状态。"
+
+msgctxt "https://blackcatinformatics.ca/logic/pathMember|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "path member"
+msgstr "路径成员"
+
+msgctxt "https://blackcatinformatics.ca/logic/pathMember|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Includes a state in the selected path. Temporal succession orders the members."
+msgstr "将状态纳入选定路径。时间先后关系决定成员的顺序。"
+
+msgctxt "https://blackcatinformatics.ca/logic/pathFinalized|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "path finalized"
+msgstr "路径已结束"
+
+msgctxt "https://blackcatinformatics.ca/logic/pathFinalized|http://www.w3.org/2004/02/skos/core#definition"
+msgid "States whether the path admits any further states. True closes its last position."
+msgstr "表明路径是否还允许后续状态。真值表示末位已经封闭。"
+
+msgctxt "https://blackcatinformatics.ca/logic/evidenceClosed|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "evidence inventory closed"
+msgstr "证据清单已封闭"
+
+msgctxt "https://blackcatinformatics.ca/logic/evidenceClosed|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Records whether the selected evidence inventory is complete. Missing claims supply no opposition."
+msgstr "记录选定证据清单是否完整。缺少断言不构成反证。"
+
+msgctxt "https://blackcatinformatics.ca/logic/observationThrough|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "observation coverage through"
+msgstr "观测覆盖截至时刻"
+
+msgctxt "https://blackcatinformatics.ca/logic/observationThrough|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Gives the last instant covered by observation in the path’s declared time frame."
+msgstr "给出路径所声明时间参考系内观测覆盖的最后时刻。"
+
+msgctxt "https://blackcatinformatics.ca/logic/stateTime|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "state time"
+msgstr "状态时刻"
+
+msgctxt "https://blackcatinformatics.ca/logic/stateTime|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Locates the observed state in its declared time frame."
+msgstr "在声明的时间参考系中定位观测状态。"
+
+msgctxt "https://blackcatinformatics.ca/logic/windowStart|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "window start"
+msgstr "时间窗起点"
+
+msgctxt "https://blackcatinformatics.ca/logic/windowStart|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Gives the lower temporal bound of a deadline window."
+msgstr "给出期限时间窗的时间下界。"
+
+msgctxt "https://blackcatinformatics.ca/logic/windowEnd|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "window end"
+msgstr "时间窗终点"
+
+msgctxt "https://blackcatinformatics.ca/logic/windowEnd|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Gives the upper temporal bound of a deadline window."
+msgstr "给出期限时间窗的时间上界。"
+
+msgctxt "https://blackcatinformatics.ca/logic/startInclusive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "inclusive start"
+msgstr "包含起点"
+
+msgctxt "https://blackcatinformatics.ca/logic/startInclusive|http://www.w3.org/2004/02/skos/core#definition"
+msgid "States whether an observation at the lower bound belongs to the window."
+msgstr "表明下界处的观测是否属于时间窗。"
+
+msgctxt "https://blackcatinformatics.ca/logic/endInclusive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "inclusive end"
+msgstr "包含终点"
+
+msgctxt "https://blackcatinformatics.ca/logic/endInclusive|http://www.w3.org/2004/02/skos/core#definition"
+msgid "States whether an observation at the upper bound belongs to the window."
+msgstr "表明上界处的观测是否属于时间窗。"
+
+msgctxt "https://blackcatinformatics.ca/logic/objectiveQuantity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "objective quantity"
+msgstr "优化目标量"
+
+msgctxt "https://blackcatinformatics.ca/logic/objectiveQuantity|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Identifies the measured quantity to optimize. The magnitude alone establishes neither goal satisfaction nor optimality."
+msgstr "指定待优化的测量量。单凭量值无法证明目标已满足或已达最优。"
+
+msgctxt "https://blackcatinformatics.ca/logic/goalInformation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "goal evidence state"
+msgstr "目标证据状态"
+
+msgctxt "https://blackcatinformatics.ca/logic/goalInformation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Records support and opposition for the evaluated goal independently of applicability."
+msgstr "记录目标的支持证据与反对证据，独立于适用性。"
+
+msgctxt "https://blackcatinformatics.ca/logic/goalApplicability|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "goal applicability"
+msgstr "目标适用性"
+
+msgctxt "https://blackcatinformatics.ca/logic/goalApplicability|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Records evidence for and against applying the goal at the requested anchor."
+msgstr "记录在所选锚点应用目标的支持证据与反对证据。"
+
+msgctxt "https://blackcatinformatics.ca/logic/goalEvidence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "goal evidence"
+msgstr "目标证据"
+
+msgctxt "https://blackcatinformatics.ca/logic/goalEvidence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Links an evaluation to a premise reifier that actually contributed to its assessment."
+msgstr "将评估与实际参与判定的前提的具体化节点关联。"
+
+msgctxt "https://blackcatinformatics.ca/logic/goalRequest|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "goal request"
+msgstr "目标请求"
+
+msgctxt "https://blackcatinformatics.ca/logic/goalRequest|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Identifies a goal request selected by a deontic context, the request answered by an evaluation, or the context that selects an aggregate judgment."
+msgstr "标识道义上下文选定的目标请求、评估所回应的请求，或选定汇总判断的上下文。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ObjectiveDirection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "objective direction kind"
+msgstr "优化方向类型"
+
+msgctxt "https://blackcatinformatics.ca/logic/ObjectiveDirection|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Specifies which way a quantity must move to attain a threshold."
+msgstr "指定量值达到阈值所需的变化方向。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Maximize|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "maximize"
+msgstr "最大化"
+
+msgctxt "https://blackcatinformatics.ca/logic/Maximize|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An objective meets its threshold at or above the specified magnitude."
+msgstr "目标量值达到或高于指定阈值时满足条件。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Minimize|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "minimize"
+msgstr "最小化"
+
+msgctxt "https://blackcatinformatics.ca/logic/Minimize|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An objective meets its threshold at or below the specified magnitude."
+msgstr "目标量值达到或低于指定阈值时满足条件。"
+
+msgctxt "https://blackcatinformatics.ca/logic/attainmentThreshold|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "attainment threshold"
+msgstr "达标阈值"
+
+msgctxt "https://blackcatinformatics.ca/logic/attainmentThreshold|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Gives the criterion’s comparison quantity in the same dimension, unit and reference frame as the objective."
+msgstr "给出与目标具有相同量纲、单位和参考系的准则比较量。"
+
+msgctxt "https://blackcatinformatics.ca/logic/goalExecutionStatus|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "goal execution status"
+msgstr "目标计算状态"
+
+msgctxt "https://blackcatinformatics.ca/logic/goalExecutionStatus|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Records whether execution completed, exhausted its budget or encountered an unsupported operation."
+msgstr "记录计算是否完成、预算是否耗尽或是否遇到不支持的操作。"
+
+msgctxt "https://blackcatinformatics.ca/logic/goalTemporalPending|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "temporal judgment pending"
+msgstr "时序判定待定"
+
+msgctxt "https://blackcatinformatics.ca/logic/goalTemporalPending|http://www.w3.org/2004/02/skos/core#definition"
+msgid "States whether a future observation can still settle the temporal judgment."
+msgstr "表明后续观测是否仍可确定时序判定。"
+
+msgctxt "https://blackcatinformatics.ca/logic/GoalSatisfactionEvidenceConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "goal satisfaction evidence"
+msgstr "目标满足证据"
+
+msgctxt "https://blackcatinformatics.ca/logic/GoalSatisfactionEvidenceConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Requires a single satisfaction status for a determinate, applicable conclusion. Other requested assessments retain their evidence without projecting a status."
+msgstr "对确定且适用的结论要求唯一的满足状态。其他请求评估保留其证据，不投射满足状态。"
+
+msgctxt "https://blackcatinformatics.ca/logic/ProtocolMessage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "protocol message"
+msgstr "协议消息"
+
+msgctxt "https://blackcatinformatics.ca/logic/ProtocolMessage|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An action schema for one communication between two scoped protocol roles. The schema specifies observable prerequisites and any authorized commitment transition."
+msgstr "描述两个协议角色之间一次通信的动作模式，规定可观察的前提以及获授权的承诺状态迁移。"
+
+msgctxt "https://blackcatinformatics.ca/logic/protocolMessage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "protocol message schema"
+msgstr "协议消息模式"
+
+msgctxt "https://blackcatinformatics.ca/logic/protocolMessage|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Includes a named communication in the finite message inventory of an interaction plan."
+msgstr "将具名通信纳入交互计划的有限消息集合。"
+
+msgctxt "https://blackcatinformatics.ca/logic/protocolAgent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "protocol agent"
+msgstr "协议行动者"
+
+msgctxt "https://blackcatinformatics.ca/logic/protocolAgent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Identifies the agent acting in a participant role within one protocol scope."
+msgstr "标识在特定协议范围内担任参与者角色的行动者。"
+
+msgctxt "https://blackcatinformatics.ca/logic/messageSender|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "message sender scope"
+msgstr "消息发送方作用域"
+
+msgctxt "https://blackcatinformatics.ca/logic/messageSender|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Selects the scope that binds the sending role to the message protocol."
+msgstr "指定将发送角色绑定到消息协议的作用域。"
+
+msgctxt "https://blackcatinformatics.ca/logic/messageReceiver|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "message receiver scope"
+msgstr "消息接收方作用域"
+
+msgctxt "https://blackcatinformatics.ca/logic/messageReceiver|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Selects the scope that binds the receiving role to the message protocol."
+msgstr "指定将接收角色绑定到消息协议的作用域。"
+
+msgctxt "https://blackcatinformatics.ca/logic/messagePrerequisite|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "message prerequisite"
+msgstr "前置消息"
+
+msgctxt "https://blackcatinformatics.ca/logic/messagePrerequisite|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names a message whose occurrence must precede an occurrence of the subject message in the same interaction plan."
+msgstr "指定在同一交互计划中必须先于主语消息发生的消息。"
+
+msgctxt "https://blackcatinformatics.ca/logic/messageMove|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "message transition"
+msgstr "消息触发的迁移"
+
+msgctxt "https://blackcatinformatics.ca/logic/messageMove|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the commitment transition prescribed by a message. Only an attributed occurrence can change the observed position."
+msgstr "指定消息规定的承诺状态迁移。只有已确定归属的发生记录才能改变观察到的状态。"
+
+msgctxt "https://blackcatinformatics.ca/logic/moveAuthority|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "transition authority"
+msgstr "迁移权限"
+
+msgctxt "https://blackcatinformatics.ca/logic/moveAuthority|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Identifies the protocol scope authorized to trigger this move by sending the governing message."
+msgstr "标明有权通过发送规定消息触发该迁移的协议作用域。"
+
+msgctxt "https://blackcatinformatics.ca/logic/moveCommitment|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "affected commitment"
+msgstr "受影响的承诺"
+
+msgctxt "https://blackcatinformatics.ca/logic/moveCommitment|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Identifies the commitment whose lifecycle position changes when the authorized message occurs."
+msgstr "指定在获授权消息发生时改变生命周期状态的承诺。"
+
+msgctxt "https://blackcatinformatics.ca/logic/roleProjectionEvidence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "role projection evidence"
+msgstr "角色投影证据"
+
+msgctxt "https://blackcatinformatics.ca/logic/roleProjectionEvidence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Records the source identities, checked relational plan, role observations and commitment effects of a finite protocol projection."
+msgstr "记录有限协议投影的来源标识、经核验的关系计划、角色观察和承诺效应。"
+
 msgctxt "https://blackcatinformatics.ca/logic/SchematicIndividual|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Schematic Individual"
 msgstr "图式个体"
@@ -8887,12 +9159,12 @@ msgid "The uncertainty-measure value carrying no graded belief: reasoning is cat
 msgstr "不携带任何分级信念的不确定性度量值：推理是断然的。它是不确定性集合面的默认值（空选择），与 logic:ProbabilisticMeasure、logic:WeightedRankingMeasure 和 logic:FuzzyMeasure 相对照，这些中的任意组合都可以同时生效。"
 
 msgctxt "https://blackcatinformatics.ca/logic/objectiveDirection|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Relates an optimization-goal logic:GoalEvaluation to the direction and unit/frame against which its logic:objectiveValue is read — whether the measure is to be maximized or minimized, and in what units the value is stated. Domain logic:GoalEvaluation (stated in prose); the range is left open so the direction/unit-frame may be carried as a structured value. The companion of logic:objectiveValue: a value without its direction and frame is uninterpretable."
-msgstr "将一个优化目标的 logic:GoalEvaluation 关联到读取其 logic:objectiveValue 所依据的方向和单位/参照系——即该度量是要被最大化还是被最小化，以及该值以何种单位陈述。定义域 logic:GoalEvaluation（以散文形式说明）；值域被保持开放，以便方向/单位参照系可以作为结构化值携带。它是 logic:objectiveValue 的伴随物：一个缺少其方向和参照系的值是不可解释的。"
+msgid "Identifies whether an optimization expression or its evaluation seeks to maximize or minimize the objective quantity. The quantity supplies its dimension, unit and reference frame."
+msgstr "指明优化表达式或其评估是要使目标量最大化还是最小化。目标量给出维度、单位和参考系。"
 
 msgctxt "https://blackcatinformatics.ca/logic/objectiveValue|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The measured quantity an optimization goal extremizes, carried on a logic:GoalEvaluation. Domain logic:GoalEvaluation (stated in prose). The range is intentionally left open (no rdfs:range), matching the module's quantitative axes; its direction and unit/frame are carried by logic:objectiveDirection. NEVER folded into a truth value and never into an uncertainty measure — DISTINCT from logic:confidence, logic:probability, logic:weight, logic:evidenceStrength, from logic:satisfactionDegree, and from logic:utility. A probability over outcomes is never the objective value being optimized."
-msgstr "一个优化目标所极值化的被测量量，携带在一个 logic:GoalEvaluation 上。定义域 logic:GoalEvaluation（以散文形式说明）。值域被有意保持开放（无 rdfs:range），符合模块的定量轴；其方向和单位/参照系由 logic:objectiveDirection 携带。绝不折叠为真值，也绝不折叠为不确定性度量——区别于 logic:confidence、logic:probability、logic:weight、logic:evidenceStrength，区别于 logic:satisfactionDegree，也区别于 logic:utility。对各结果的概率绝不是正在被优化的目标值。"
+msgid "The observed magnitude of the objective quantity on an optimization evaluation. The magnitude alone establishes neither satisfaction nor optimality. It is independent of confidence, utility and satisfaction degree."
+msgstr "优化评估中目标量的观测值。仅凭该值无法确定目标是否达成或是否最优。该值与置信度、效用及满足程度相互独立。"
 
 msgctxt "https://blackcatinformatics.ca/logic/ObjectLevelFormula|http://www.w3.org/2004/02/skos/core#definition"
 msgid "An ordinary first-order formula over the domain of discourse: the object-level node kind. Its quantifiers range over individuals in the domain, some of which may be reified predicates or types, so the object level stays first-order even where it expresses what reads as quantification over predicates or types."
@@ -10451,8 +10723,8 @@ msgid "The logic:SatisfactionStatus value for a goal not met, with no positive p
 msgstr "针对未达成目标的 logic:SatisfactionStatus 取值，且未记录任何正向的部分进展。区别于 logic:Violated（对某维持或规避目标的活跃违反）以及 logic:PartiallySatisfied（已取得一些进展）。"
 
 msgctxt "https://blackcatinformatics.ca/logic/unsupportedConstruct|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Names a construct the lowering could not carry at all, carried on a logic:ReasoningResult's preservation field or on logic:PresentationEvidence — MULTI-valued. A query whose constructs intersect this set is loss-affected (a derived diagnostic, never a stored field). Domain logic:ReasoningResult or logic:PresentationEvidence (stated in prose)."
-msgstr "命名降级完全无法携带的构造，记录在 logic:ReasoningResult 的保留字段或 logic:PresentationEvidence 上。多值。查询使用的构造若与此集合相交，即受损失影响；这是派生诊断，绝非存储字段。定义域为 logic:ReasoningResult 或 logic:PresentationEvidence，以文字说明。"
+msgid "Identifies a construct or occurrence omitted by a lowering using its full IRI. A result, projection, certificate or presentation may name several losses. The same local name in a different namespace identifies a different construct. Human explanations and diagnostic codes are separate."
+msgstr "以完整 IRI 标识投影中遗漏的构造或实例。结果、投影、证书或呈示可以列出多项损失。不同命名空间中的同一本地名称表示不同的构造。说明文本与诊断代码分别记录。"
 
 msgctxt "https://blackcatinformatics.ca/logic/Unsupported|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The weakest preservation polarity: the construct cannot be expressed in the target at all. A formula that lowers to unsupported is carried and flagged in the loss ledger, never silently dropped, and every result downstream of the lowering discloses which formulas the target did not evaluate. The legalization floor — a lowering is a total function into legal output plus flagged residue, and an unsupported construct is residue, never loss in silence."
@@ -11367,8 +11639,8 @@ msgid "Asserts on the canonical carrier that logic:satisfactionDegree is functio
 msgstr "在规范载体上断言 logic:satisfactionDegree 是函数性的:一次目标评估恰好携带一个满足度——即目标达成程度在单位区间上的唯一度量——它不同于不确定性度量、logic:objectiveValue 以及 logic:utility,也不能替代其中任何一个。"
 
 msgctxt "https://blackcatinformatics.ca/logic/satisfactionStatusFunctionality|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Asserts on the canonical carrier that logic:satisfactionStatus is functional: a goal evaluation carries exactly one logic:SatisfactionStatus — the satisfaction axis of the factored outcome — a single value that varies independently of the feasibility, lifecycle, and goal-evaluation axes yet is itself one-valued per evaluation. This record is not a definition of that term and never a shape: the obligation is reasoned from the record, not restated elsewhere."
-msgstr "在规范载体上断言 logic:satisfactionStatus 是函数性的:一次目标评估恰好携带一个 logic:SatisfactionStatus——即分解结果中的满足轴——这是一个独立于可行性、生命周期与目标评估各轴变化的单一值,但就每次评估而言其本身是单值的。该记录不是该术语的定义，也绝不是形状：义务由该记录推理得出，而非在别处重述。"
+msgid "A goal evaluation carries at most one satisfaction status. The evidence constraint determines when a status is required."
+msgstr "目标评估至多具有一个满足状态。证据约束决定何时必须给出该状态。"
 
 msgctxt "https://blackcatinformatics.ca/logic/termApplicationFunctionality|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Asserts on the canonical carrier that logic:termApplication is functional: a term-carrier bears exactly one term value, so when that value is a compound function term the carrier points at a single logic:FunctionTerm sub-tree — the fifth of the five mutually exclusive term-value properties, exactly one of which is present on each carrier. This record is not a definition of that term and never a shape: the obligation is reasoned from the record, not restated elsewhere."

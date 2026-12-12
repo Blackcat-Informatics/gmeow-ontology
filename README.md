@@ -145,7 +145,7 @@ slice's model *and* how it aligns/projects.
 | [`CONSTITUTION.md`](./CONSTITUTION.md) | Governance | The nineteen normative principles every design decision and PR is measured against |
 | [`docs/RATIONALE.md`](./docs/RATIONALE.md) | Doctrine | Why GMEOW exists — the nine challenges of digital existence and the architectural answers |
 | [`docs/mcp-server.md`](./docs/mcp-server.md) | Product | The MCP server: the grounded-memory triad (`store_claim`/`recall`/`revise_belief`) + the ontology toolchain tools; one-line install |
-| [`docs/hallucination-resistant-kg.md`](./docs/hallucination-resistant-kg.md) | Doctrine | The claim-extraction spine done right — fixture, prompt, audit gates, `gmeow audit`; scored across models on the [eval leaderboard](./generated/evals/leaderboard.md) |
+| [`docs/hallucination-resistant-kg.md`](./docs/hallucination-resistant-kg.md) | Doctrine | The claim-extraction spine done right — fixture, prompt, audit gates, `gmeow audit`; scored across models on the eval leaderboard in `generated/evals/leaderboard.md` |
 | [`docs/GTS-SPEC.md`](https://github.com/Blackcat-Informatics/gmeow-gts/blob/main/docs/GTS-SPEC.md) | Specification | The Graph Transport Substrate — the content-addressed, append-only single-file format behind the `ai-package` memory and the narrow-waist exports |
 | [`docs/VERIFY-EXAMPLE.md`](./docs/VERIFY-EXAMPLE.md) | Reference | Sample signed `gmeow.gts` verification output: signature counts, transport-key fingerprint, emoji hash, randomart, and bundled ontology checks |
 | [`docs/cli-extensions.md`](./docs/cli-extensions.md) | Specification | The `gmeow` CLI extension roll-up — subcommand discovery from slice manifests, GTS profile gating, and solver-layer transforms |
@@ -547,7 +547,7 @@ docs/APPLIED_CATEGORY_THEORY/  the correspondence-calculus rationale; read in
 ```
 
 The per-slice audit state — tier, dependencies, term counts, documentation
-status — is the generated [`generated/module-status.md`](./generated/module-status.md).
+status — is the generated `generated/module-status.md`.
 
 ### Reasoning: native authority, single source of truth
 
@@ -578,7 +578,7 @@ second engine on every build.
   `BridgeView` + `CommitmentShiftingBridge` correspondences, so no equivalence can be fabricated.
   BFO IRIs and labels are verified against `imports/targets/bfo.ttl`; BFO/OBO/SUMO target axioms
   stay outside object-level closure. OWL/RDFS is a `SoundUnderApproximation` compiler dialect and
-  SHACL Core/AF is `ValidationOnly`. The 140-row core and 25-row additive sources are
+  SHACL Core/AF is `ValidationOnly`. The core and additive sources are
   `slices/grounding/logic/mappings/grounding-bridges.ttl` and
   `slices/grounding/logic/mappings/foundation-bridges.ttl`; the 37-row process-model
   catalog (P-Plan, PROV-O, schema.org HowTo/Recipe, OPMW, BPMN, RO-Crate Workflow-Run,
@@ -591,6 +591,33 @@ second engine on every build.
   OpenMath, and mathematical identifier correspondences; `lang:` owns
   OntoLex-Lemon, LexInfo, Global WordNet schema, NIF, Web Annotation, and linguistic identifier
   correspondences. Domain slices consume the grounding terms and do not re-author these links.
+
+### Trace a grounding claim
+
+Run `gmeow trace <iri> --format json` against the embedded bundle or select a
+snapshot with `--gts`. For the statistical report, start at
+`https://blackcatinformatics.ca/gmeow/examples/math/statistics/pvalue-tri-slice#pvalueSurface`.
+The trace follows all readings within each graph and retains RDF 1.2 statement
+evidence. It reports the authored probability and input activity. It does
+not recompute a test statistic.
+
+Use `gmeow correspondence inspect` to find a cell, then
+`gmeow correspondence cell <iri> <source.ttl> --format json` to acquire its
+view and inspect the applicable law receipts. Supply independent inputs with
+`--prior`, `--edit`, `--second-edit` and `--complement`. Use named nodes
+across files. Each document has its own blank node scope. A violated law
+produces a nonzero exit status even when the report renders successfully.
+
+Use `gmeow logic goals <input.trig>` to evaluate every explicit goal request.
+The JSON keeps the selected path, standpoint, supporting and opposing evidence,
+and execution status together. An open observation can decide an achievement
+while leaving a maintenance goal pending. Set `--max-steps` to share a budget
+across requests. An exhausted budget returns the evidence and a nonzero exit
+status. See [goal evaluation](slices/grounding/logic/design/LOGIC-TELEOLOGY.md).
+
+Use `gmeow prove` for a canonical logic selection. The OWL Direct Semantics
+`consistency` command reports unsupported when the input asserts a `logic:`
+predicate or assigns a `logic:` type.
 
 ### Linking & the license policy
 
@@ -663,7 +690,7 @@ Beyond what it projects, GMEOW **aligns by reference** (`skos:exactMatch` / `clo
 `owl:equivalentClass`, copying no axioms — [Principle 5](./CONSTITUTION.md)) to dozens more
 vocabularies, so data already published elsewhere is covered without rewriting. The
 **exhaustive, authoritative list is the SSSOM output set** under
-[`generated/mappings/`](./generated/mappings/) (one table per slice/domain); this is a
+`generated/mappings/` (one table per slice/domain); this is a
 representative, grouped sample:
 
 | Domain | Aligned vocabularies (by reference) |
@@ -740,9 +767,8 @@ named × which name × toward whom × in what register × over what period*. Tha
 non-standard in deliberate, useful ways (full rationale in
 [`slices/core/names/docs.md`](./slices/core/names/docs.md)):
 
-- **Co-equal, anti-colonial.** A person's names in different languages/scripts (e.g.
-  *Patrick Colm Audley* and *欧德理*) are **co-equal full names** — neither is the other's
-  alternate or romanization, and **there is no `primaryName`/`preferredForDisplay` term**.
+- **Co-equal names.** A person can hold full names in multiple languages and scripts.
+  Each name has equal standing. There is no `primaryName` or `preferredForDisplay`.
   Display selection is locale-relative and symmetric; self-asserted names are top authority.
 - **Genuinely multi-cultural.** Name parts are an open value vocabulary — patronymic, Arabic
   *ism/kunya/nasab/laqab/nisba*, Spanish double surname, East-Asian generation & clan names,
@@ -880,7 +906,7 @@ wizard's tower (full rationale in [`docs/location-mapping.md`](./docs/location-m
   descriptors (`frameRealm`, `frameKind`, `hasAxis`, `dimensionCount`, `hasMetricKind`,
   `determinacyModel`) and open values. Seed frames span terrestrial (WGS-84), indoor (Cartesian
   grid), celestial (ICRS, FK5, Galactic), virtual/network (IP/DNS topology), robotic (C-space,
-  TF), mathematical/n-D (Hilbert, latent vector, phase space), biological-sequence (GRCh38),
+  TF), mathematical/n-D (Hilbert, latent vector, phase space), biological-sequence (`GRCh38`),
   geocoding (Plus Codes, what3words), psychological/cognitive, and fictional/narrative realms.
   A new realm is *data*, never a schema change.
 - **Time-scoped, contested, never a winner.** A place's name, jurisdiction, boundary, and
@@ -904,7 +930,7 @@ wizard's tower (full rationale in [`docs/location-mapping.md`](./docs/location-m
   `GranularityLevel`) withholds or generalizes sensitive locations at projection time.
 - **Maximal bridging, by reference.** Aligned to GeoSPARQL, BOT, CIDOC-CRM+CRMgeo, IVOA, UAT,
   SWEET, FALDO, Sequence Ontology, LADM, AIXM, UNCLOS, IEEE 1872-2015, OGC GeoPose, schema.org,
-  vCard, WGS84, Wikidata — all by reference, never imported (Principle 5).
+  vCard, `WGS84`, Wikidata — all by reference, never imported (Principle 5).
 
 ### Scientific & measurement utility
 
@@ -936,7 +962,7 @@ provenance/confidence/standpoint layer every other slice already uses:
   **ISO 19157** records completeness, accuracy, and lineage as structured, queryable claims.
 - **Domain realms for real disciplines.** The reference-frame kernel now spans
   **astronomy** (celestial frames ICRS/FK5/Galactic; IVOA/UAT/SWEET), **genomics**
-  (biological-sequence locations on GRCh38; FALDO/Sequence Ontology/GFF3, with liftover left
+  (biological-sequence locations on `GRCh38`; FALDO/Sequence Ontology/GFF3, with liftover left
   to the solver), **robotics** (C-space, TF transform trees, SLAM occupancy grids;
   IEEE 1872-2015), and **mathematics/n-D** (Hilbert spaces, latent vectors, phase spaces;
   OpenMath/MEX) — each *data over the same kernel*, never a schema fork. Domain-specific
@@ -1023,8 +1049,8 @@ to grant separate commercial/proprietary licenses.
   place of — Blackcat Informatics®' right to license either part under separate commercial
   terms. Contact `licensing@blackcatinformatics.ca`.
 
-**Trademarks.** "BLACKCAT INFORMATICS" (word mark, CIPO TMA1066935) and the
-black-cat-silhouette & Sierpinski-triangle design mark (CIPO TMA1233860) are registered
+**Trademarks.** "BLACKCAT INFORMATICS" (word mark, CIPO `TMA1066935`) and the
+black-cat-silhouette & Sierpinski-triangle design mark (CIPO `TMA1233860`) are registered
 trademarks of Blackcat Informatics® Inc.; "GMEOW" is not a trademark. Neither open license
 grants any right to use these marks or logos (the AGPL-3.0 grants no trademark rights;
 CC BY 4.0 §2(b)).

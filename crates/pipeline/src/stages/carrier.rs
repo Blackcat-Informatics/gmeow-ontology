@@ -337,13 +337,10 @@ pub(crate) const CORRESPONDENCE_LAWS_PATH: &str = "generated/logic/gmeow.corresp
 pub(crate) const GRAPH_AUTHORED_DEFAULT: &str =
     "https://blackcatinformatics.ca/gmeow/graph/authored-default";
 
-/// The ten `math:` producer graphs, one per native producer entrypoint — five bound to the
+/// The ten `math:` producer graphs, five bound to the
 /// flagship-acceptance manifest's `gmeow:FlagshipScenario` individuals (`e8-weyl`,
 /// `additive-he`, `proof-ingest`, `r-lift`, `pca-residual`), plus
-/// `probability-model` ([`gmeow_math::producers::probability_model_seam`]), the probability
-/// layer's live `logic:probabilityModel` seam producer, and `pvalue-tri-slice`
-/// ([`gmeow_math::producers::pvalue_tri_slice`]), the signature `lang:` → `logic:` → `math:`
-/// p-value round-trip, and `clifford-12-13`
+/// the slice-owned examples `probability-model` and `pvalue-tri-slice`, and `clifford-12-13`
 /// ([`gmeow_math::producers::clifford_twelve_thirteen`]), the exact positive-extension
 /// calculation. `r-lift` / `onnx-lift` /
 /// `proof-lift` ([`gmeow_math::producers::r_lift`], [`onnx_lift`](gmeow_math::producers::onnx_lift),

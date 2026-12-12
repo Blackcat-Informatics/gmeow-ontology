@@ -1,0 +1,8 @@
+{
+  "polarities": [
+    "SoundUnderApproximation"
+  ],
+  "unsupported_constructs": [
+    "https://blackcatinformatics.ca/logic/GoalEvaluation"
+  ]
+}

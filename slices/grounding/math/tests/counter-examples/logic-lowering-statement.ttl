@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+
+@prefix math:  <https://blackcatinformatics.ca/math/> .
+@prefix logic: <https://blackcatinformatics.ca/logic/> .
+@prefix ex:    <http://example.org/math/> .
+
+# The lowering belongs on the conclusion expression.
+ex:statement a math:MathematicalStatement ;
+    math:hasConclusion ex:expression ;
+    math:denotationKind math:denotesProposition ;
+    math:logicLoweringPreservation logic:SoundUnderApproximation ;
+    math:compilesToLogicFormula ex:formula .
+ex:expression a math:SymbolReference ; math:hasMathematicalSymbol ex:symbol .
+ex:symbol a math:MathematicalSymbol .
+ex:formula a logic:Formula ;
+    logic:relation ex:holds ;
+    logic:argument [ logic:termIndex 0 ; logic:termIri ex:symbol ] .

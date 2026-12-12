@@ -29,13 +29,11 @@
 //!   does **not** claim a `math:Estimand`: an estimand is well-posed only with its six
 //!   framing coordinates, none of which an R script states.
 //!
-//! # The `logic:` lowering trap
+//! # Propositional conclusions
 //!
-//! `math:LogicLoweringDeclaredConstraint` fires `math:UndeclaredLogicLowering` on any
-//! subject of `math:compilesToLogicFormula` that does not also declare
-//! `math:denotationKind` and `math:logicLoweringPreservation`. `Lift::lower_to_logic` is
-//! the ONLY place this crate emits that edge, and it emits all three together, so the
-//! constraint cannot be violated by construction.
+//! Each computation statement points to a symbol reference through
+//! `math:hasConclusion`. That expression denotes a proposition and lowers to
+//! a `logic:Formula` with `logic:SoundUnderApproximation`.
 //!
 //! # The `logic:` lowering itself
 //!
@@ -1558,41 +1556,42 @@ impl Lift<'_> {
         }
     }
 
-    /// Route control flow and general computation into `logic:`.
-    ///
-    /// This is the ONLY emitter of `math:compilesToLogicFormula` in the crate, and it emits
-    /// the two co-required declarations in the same breath —
-    /// `math:LogicLoweringDeclaredConstraint` fires `math:UndeclaredLogicLowering` on any
-    /// subject that carries the edge without them.
-    ///
-    /// The computation node is an ANCHOR, not the content: everything the R parser
-    /// recovered rides in the `logic:` formula tree [`Lift::lower_formula`] builds beneath
-    /// it. The `rdfs:label` is a full rendering for readability and carries no meaning that
-    /// the structure does not already carry.
+    /// State the computation with a propositional conclusion. Its symbol identifies
+    /// this run's parsed computation, while the compiled formula carries the actual
+    /// control structure, operands and bindings.
     fn lower_to_logic(&mut self, expr: &RExpr) -> gmeow_errors::Result<()> {
         let key = expr.structure_key();
-        let (iri, fresh) = self.mint("computation", &key)?;
+        let (statement, fresh) = self.mint("computation", &key)?;
         if !fresh {
             return Ok(());
         }
         let formula = self.lower_formula(expr)?;
-        // A math:MathematicalStatement, NOT a math:MathematicalExpression. This node denotes a
-        // PROPOSITION (see the math:denotationKind below) and, as the doc above says, is an
-        // anchor whose content rides entirely in the logic: formula tree beneath it — it carries
-        // no math:argumentSlot / boundVariable / symbol / literal child of its own. Typed as an
-        // expression it is exactly the anti-pattern math:StringOnlyComputableExpression exists to
-        // forbid: an expression whose only self-contained content is its rendered source string.
-        self.sink.typed(&iri, &math("MathematicalStatement"))?;
+        let (symbol, _) = self.mint("computation-symbol", &key)?;
+        self.sink.typed(&symbol, &math("MathematicalSymbol"))?;
+        self.label(&symbol, &render(expr))?;
+
+        let (conclusion, _) = self.mint("conclusion", &key)?;
         self.sink
-            .iri(&iri, &math("compilesToLogicFormula"), &formula)?;
+            .typed(&statement, &math("MathematicalStatement"))?;
         self.sink
-            .iri(&iri, &math("denotationKind"), &math("denotesProposition"))?;
+            .iri(&statement, &math("hasConclusion"), &conclusion)?;
+        self.sink
+            .typed(&conclusion, &math("MathematicalExpression"))?;
+        self.sink.typed(&conclusion, &math("SymbolReference"))?;
+        self.sink
+            .iri(&conclusion, &math("hasMathematicalSymbol"), &symbol)?;
+        self.sink
+            .iri(&conclusion, &math("compilesToLogicFormula"), &formula)?;
         self.sink.iri(
-            &iri,
+            &conclusion,
+            &math("denotationKind"),
+            &math("denotesProposition"),
+        )?;
+        self.sink.iri(
+            &conclusion,
             &math("logicLoweringPreservation"),
             &logic("SoundUnderApproximation"),
         )?;
-        self.label(&iri, &render(expr))?;
         self.lowerings += 1;
         Ok(())
     }

@@ -23,22 +23,22 @@ fn observation(source: &str) -> &'static FormulaObservation {
         .expect("source compiled")
 }
 
-/// The authored flagship reaches the real native adapter in the explicit producer.
+/// The authored universal reaches the real native adapter in the explicit producer.
 /// Its authenticated observation must retain exact Horn shape and preservation.
 #[test]
-fn flagship_cats_chase_mice_lowers_to_evaluable_rules_with_exact_preservation() {
+fn universal_cats_chase_mice_lowers_to_evaluable_rules_with_exact_preservation() {
     let observation = observation(CATS);
     let diagnostics = &observation.diagnostics;
     assert!(
         !diagnostics.iter().any(|d| d.code == "MALFORMED_FORMULA"),
-        "the flagship formula AST must reconstruct cleanly, got: {diagnostics:?}"
+        "the universal formula AST must reconstruct cleanly, got: {diagnostics:?}"
     );
 
     // The front-end lifted the sentence's denoted formula as a top-level assertion.
     assert_eq!(
         observation.formulas.len(),
         1,
-        "exactly the one top-level flagship formula is lifted: {:?}",
+        "exactly the one top-level universal formula is lifted: {:?}",
         observation.formulas
     );
 
@@ -51,7 +51,7 @@ fn flagship_cats_chase_mice_lowers_to_evaluable_rules_with_exact_preservation() 
     assert_eq!(
         out.rules.len(),
         1,
-        "the flagship formula lowers to exactly one evaluable Horn rule: {:?}",
+        "the universal formula lowers to exactly one evaluable Horn rule: {:?}",
         out.rules
     );
 
@@ -88,7 +88,7 @@ fn flagship_cats_chase_mice_lowers_to_evaluable_rules_with_exact_preservation() 
         out.preservation
             .polarities
             .contains(&PreservationKind::Exact),
-        "the flagship formula lowers with exact preservation: {:?}",
+        "the universal formula lowers with exact preservation: {:?}",
         out.preservation.polarities
     );
 }

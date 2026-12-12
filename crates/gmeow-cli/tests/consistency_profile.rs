@@ -101,6 +101,24 @@ fn json(output: &Output) -> serde_json::Value {
 
 // ── consistency ───────────────────────────────────────────────────────────────────────
 
+/// A DL certificate cannot silently exclude an authored canonical theory.
+#[test]
+fn consistency_refuses_canonical_assertions_but_accepts_lexical_mentions() {
+    for assertion in ["ex:x a logic:Formula .", "ex:A logic:subClassOf ex:B ."] {
+        let input = format!(
+            "{CONSISTENT_TTL}@prefix logic: <https://blackcatinformatics.ca/logic/> .\n{assertion}"
+        );
+        let (_, _, output) = run("consistency", &["--format", "json", "--gate"], &input);
+        assert_eq!(output.status.code(), Some(3), "{output:?}");
+        assert_eq!(json(&output)["decision"], "unsupported");
+    }
+    let input = format!(
+        "{CONSISTENT_TTL}ex:A rdfs:label \"https://blackcatinformatics.ca/logic/Formula\" ."
+    );
+    let (_, _, output) = run("consistency", &["--format", "json", "--gate"], &input);
+    assert_eq!(json(&output)["decision"], "positive");
+}
+
 #[test]
 fn consistency_reports_true_and_exits_zero_on_a_consistent_ontology() {
     let (_d, _p, out) = run("consistency", &[], CONSISTENT_TTL);

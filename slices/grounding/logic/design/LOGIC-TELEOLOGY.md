@@ -91,8 +91,8 @@ engine can evaluate it compositionally. A goal expression is one of:
 - **maintenance** — satisfied only while the target holds at every state of an interval, and
   violated at the first state it fails;
 - **avoidance** — the dual of maintenance: satisfied while a proscribed situation never obtains;
-- **optimization** — directed at a measure, satisfied to the degree the measure is extremized rather
-  than by a crisp boundary;
+- **optimization** — records a quantity and direction. A comparable attainment
+  threshold can establish whether the observed value meets the criterion.
 - **conditional** — a target that applies only when a guard situation holds;
 - **deadline-window** — an achievement or maintenance target indexed to a bounding interval, after
   which the window closes.
@@ -104,6 +104,37 @@ folded into a truth value and never into an uncertainty measure. A goal expressi
 the intermediate representation ([`LOGIC-IR.md`](LOGIC-IR.md)), so the same construct compiles toward
 whichever consumer a projection serves and records its loss when a target form cannot hold the
 distinction.
+
+### Select the evidence for a judgment
+
+A `logic:GoalEvaluationRequest` identifies a goal, an evaluator, a criterion,
+a world and a standpoint. Supply `logic:feasibilityStatus` and `logic:lifecycleStatus`
+independently. Specify the complete path with `logic:evaluationPath`
+and select a member with `logic:evaluationAnchor`. Temporal succession orders
+the explicit `logic:pathMember` states. The anchor supplies the current state
+for atoms and guards, and starts the suffix for temporal judgments. Path
+finalization and evidence closure are independent. Neither supplies negative
+evidence for a missing claim.
+
+The request graph supplies the goal and criterion. The selected world supplies
+the observed claims, temporal order and timestamps. When the graphs differ,
+each observation in the proof identifies its world. An identical assertion in
+the request graph cannot replace a missing observation.
+
+For a deadline, use `xsd:dateTimeStamp` instants with at most nine fractional
+digits. Supply both timestamp bounds, their inclusion flags and a
+reference frame. Compare state times only in that frame. Record the observation
+horizon separately with `logic:observationThrough`. A continuing maintenance
+goal cannot conclude from a finite run of positive samples. An optimization
+criterion compares `logic:objectiveQuantity` with its `logic:attainmentThreshold`
+only when dimension, unit and frame agree. Use `logic:Maximize` for a lower
+threshold and `logic:Minimize` for an upper threshold. Reaching a threshold
+does not establish a global optimum.
+
+Run `gmeow logic goals <input.trig>` to inspect the JSON evidence. In a
+deontic context, select a request with `logic:goalRequest` for each accessible
+ideal world. The aggregate evaluation points back to the deontic context.
+Without an accessible ideal world that evaluation remains undetermined.
 
 ## Goal evaluation is reified and factored
 
@@ -119,7 +150,14 @@ one collapsed label:
 - **evaluation status** — `completed`, `undetermined`, or `unsupported`;
 - **satisfaction degree** — a quantity, for a goal met to a degree rather than crisply.
 
-The axes vary independently: a goal can be `partial` in satisfaction, `blocked` in feasibility, and
+For a request, `logic:goalInformation` retains support and opposition and
+`logic:goalApplicability` records the guard independently. Record execution
+status and pending temporal evidence even when a finite witness decides the
+goal. Emit a satisfaction status only for an applicable, conclusive judgment
+with a single direction of evidence. A disputed guard blocks that projection.
+Keep the request and the contributing premise reifiers on the result.
+
+The axes vary independently. A goal can be `partial` in satisfaction, `blocked` in feasibility, and
 `active` in lifecycle at once, and the engine records each rather than choosing a single token. A
 maintenance or avoidance goal whose window has not closed has evaluation status `undetermined` —
 holding so far is not conclusive satisfaction; it reaches `completed` only when the window closes

@@ -14,7 +14,7 @@ ex:lexChase a lang:Lexeme ; rdfs:label "chase" ; lang:partOfSpeech lang:verb .
 ex:lexMouse a lang:Lexeme ; rdfs:label "mouse" ; lang:partOfSpeech lang:noun .
 ex:featPlur a lang:MorphFeature ; lang:featureKey lang:featNumber ; lang:featureValue lang:valPlur .
 ex:featPres a lang:MorphFeature ; lang:featureKey lang:featTense ; lang:featureValue lang:valPres .
-ex:wfCats a lang:WordForm ; rdfs:label "cats" ; lang:inflectionOf ex:lexCat ; lang:morphFeature ex:featPlur .
+ex:wfCats a lang:WordForm ; rdfs:label "cats" ; lang:lexemeOf ex:lexCat ; lang:morphFeature ex:featPlur .
 ex:wfChase a lang:WordForm ; rdfs:label "chase" ; lang:inflectionOf ex:lexChase ; lang:morphFeature ex:featPres .
 ex:wfMice a lang:WordForm ; rdfs:label "mice" ; lang:inflectionOf ex:lexMouse ; lang:morphFeature ex:featPlur .
 
@@ -72,10 +72,62 @@ fn composed_form_lowers_to_a_ud_tree() {
     );
     assert!(e.artifacts[0].path_suffix.ends_with(".reading-0.conllu"));
 
-    // Faithful morphosyntax: byte round-trips, so the derived kind is Exact.
+    // Bare lexical membership and its refinement both recover the supported reading.
     assert!(e.round_trip_holds);
     assert!(is_exact_correspondence(&e.correspondence));
     assert_eq!(e.lossy_kind, PreservationKind::Exact);
+}
+
+/// A well-formed UD document may still corrupt a supported head or drop a feature.
+#[test]
+fn inverse_rejects_changed_heads_and_missing_features() {
+    let ds = crate::rdf_scan::parse_lang_turtle(SENTENCE.as_bytes(), "test").expect("reading");
+    let form = crate::rdf_scan::iri_id(&ds, "http://example.org/lang/sent").expect("sentence");
+    let words = source_words(&ds, form, None, &mut ReadingLoss::default()).expect("declared slots");
+    let input = LangProjectionInput {
+        lang_models: vec![source()],
+        ..Default::default()
+    };
+    let out = ConlluTarget.emit(&input).expect("UD rows");
+    let text = std::str::from_utf8(&out[0].artifacts[0].bytes).expect("CoNLL-U");
+    for changed in [
+        text.replace("\t2\tnsubj", "\t3\tnsubj"),
+        text.replacen("Number=Plur", "_", 1),
+    ] {
+        let doc = parse(changed.as_bytes()).expect("still valid rows");
+        assert!(verify_recovered(&words, &doc.sentences[0].tokens, "sent").is_err());
+    }
+}
+
+/// Missing lexical evidence and unmapped morphology survive as explicit projection loss
+/// even when the ten-column carrier round-trips byte for byte.
+#[test]
+fn codec_equality_does_not_discharge_morphosyntax_loss() {
+    for (broken, column) in [
+        (SENTENCE.replace("lang:lexemeOf ex:lexCat ;", ""), "LEMMA"),
+        (SENTENCE.replace("lang:valPlur", "ex:valPlur"), "FEATS"),
+        (
+            SENTENCE.replace("lang:subjectRole", "ex:subjectRole"),
+            "DEPREL",
+        ),
+    ] {
+        let input = LangProjectionInput {
+            lang_models: vec![NamedSource {
+                name: "partial".into(),
+                bytes: broken.into_bytes(),
+            }],
+            ..Default::default()
+        };
+        let e = &ConlluTarget.emit(&input).expect("partial reading")[0];
+        let bytes = &e.artifacts[0].bytes;
+        assert_eq!(
+            &ConlluBridge.round_trip(bytes).expect("valid UD carrier"),
+            bytes
+        );
+        assert_eq!(e.ledger[0].preservation, PreservationKind::SoundUnder);
+        assert!(!e.round_trip_holds && !is_exact_correspondence(&e.correspondence));
+        assert!(e.unsupported.iter().any(|item| item.contains(column)));
+    }
 }
 
 #[test]

@@ -27,6 +27,7 @@ mod json;
 use std::collections::{BTreeMap, BTreeSet};
 
 use crate::seam::BudgetStatus;
+use gmeow_math::{ExactRational, Probability};
 use gmeow_term_arena::engine::StructNodeParts;
 
 /// Wrap a query-program parse condition message as a typed diagnostic on the
@@ -392,9 +393,8 @@ pub struct QCounterfactual {
 /// `:- probability(pred(S, O), p).`
 ///
 /// The ground atom `pred(S, O)` is an independent Bernoulli variable that is true
-/// with probability `prob` and false with probability `1 - prob`. The probability is
-/// carried as its raw decimal token (parsed to `f64` by the evaluator) so this IR
-/// stays `Eq`/hashable and preserves the source text exactly.
+/// with probability `prob` and false with probability `1 - prob`. A decimal,
+/// scientific token or integer ratio denotes one normalized mass.
 ///
 /// Surface (a query-layer directive, NOT an ontology term — exactly as
 /// `:- counterfactual(...)` is the surface for `logic:counterfactualOf`, this is the
@@ -403,8 +403,8 @@ pub struct QCounterfactual {
 pub struct QProbFact {
     /// The ground atom this probability annotates.
     pub atom: QAtom,
-    /// Raw decimal token for the probability in `[0, 1]` (e.g. `"0.7"`).
-    pub prob: String,
+    /// Exact probability in `[0, 1]`.
+    pub prob: Probability,
 }
 
 /// One row of a dependency model's explicit joint table, declared by
@@ -419,8 +419,8 @@ pub struct QProbFact {
 pub struct QJointOutcome {
     /// Ground atoms true in this outcome (the positive set; complement = false).
     pub true_atoms: Vec<QAtom>,
-    /// Raw decimal token for this outcome's joint probability.
-    pub prob: String,
+    /// Exact probability of this assignment.
+    pub prob: Probability,
 }
 
 /// The declared probability model governing probabilistic inference — the
@@ -1009,17 +1009,14 @@ fn parse_depth_budget_directive(body: &str) -> gmeow_errors::Result<u64> {
 
 // ── Probabilistic directive parsers ───────────────────────────────────
 
-/// Validate a probability/confidence decimal token: must parse as `f64` and lie
-/// in `[0, 1]`. Returns the trimmed token verbatim (the IR keeps the raw text).
-fn validate_unit_decimal(tok: &str, what: &str) -> gmeow_errors::Result<String> {
-    let t = tok.trim();
-    let v: f64 = t
-        .parse::<f64>()
-        .map_err(|e| query_err(format!("{what} value {t:?} is not a decimal: {e}")))?;
-    if !(0.0..=1.0).contains(&v) || v.is_nan() {
-        return Err(query_err(format!("{what} value {t:?} must be in [0, 1]")));
+/// Admit a decimal or explicit integer ratio once at the query boundary.
+fn parse_mass(token: &str, what: &str) -> gmeow_errors::Result<Probability> {
+    match token.split_once('/') {
+        Some((num, den)) => ExactRational::from_ratio(num, den),
+        None => ExactRational::parse_decimal(token),
     }
-    Ok(t.to_owned())
+    .and_then(Probability::try_from)
+    .map_err(|cause| cause.with_context(format!("invalid {what} mass")))
 }
 
 /// Require every term of `atom` to be a constant (no variables) — probabilistic
@@ -1122,7 +1119,7 @@ fn parse_probability_directive(
     }
     let atom = parse_atom(parts[0].trim(), prefixes)?;
     require_ground(&atom, "probability")?;
-    let prob = validate_unit_decimal(parts[1], "probability")?;
+    let prob = parse_mass(parts[1], "probability")?;
     Ok(QProbFact { atom, prob })
 }
 
@@ -1144,7 +1141,7 @@ fn parse_joint_directive(
             "joint(...) requires a probability in {body:?}"
         )));
     }
-    let prob = validate_unit_decimal(parts[0], "joint")?;
+    let prob = parse_mass(parts[0], "joint")?;
     let mut true_atoms = Vec::new();
     for tok in &parts[1..] {
         let atom = parse_atom(tok.trim(), prefixes)?;
@@ -1172,7 +1169,12 @@ fn parse_confidence_directive(
     }
     let atom = parse_atom(parts[0].trim(), prefixes)?;
     require_ground(&atom, "confidence")?;
-    let confidence = validate_unit_decimal(parts[1], "confidence")?;
+    let confidence = parts[1].trim().to_owned();
+    let value = ExactRational::parse_decimal(&confidence)
+        .map_err(|cause| cause.with_context("invalid confidence value"))?;
+    if value < ExactRational::zero() || value > ExactRational::one() {
+        return Err(query_err("confidence must be in [0, 1]".to_owned()));
+    }
     Ok(QConfidence { atom, confidence })
 }
 
