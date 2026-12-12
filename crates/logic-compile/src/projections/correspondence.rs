@@ -504,7 +504,7 @@ impl CorrespondenceProgram {
             }
         }
         if !self.projection_bindings.is_empty() {
-            component("projection-bindings-v1");
+            component("projection-bindings-v2");
             for binding in &self.projection_bindings {
                 component(
                     &String::from_utf8(purrdf_lex::json::record::to_vec(binding))

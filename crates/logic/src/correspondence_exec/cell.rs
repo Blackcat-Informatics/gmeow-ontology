@@ -99,6 +99,16 @@ pub enum Acquisition {
     AffineComponent,
     BridgeRead,
     RecoveryFormula,
+    /// Forward acquisition from one admitted projection mapping. No update or
+    /// recovery law follows from evaluating a CONSTRUCT.
+    ProjectionBinding {
+        mapping: String,
+        profile: String,
+        profile_program: String,
+        binding: String,
+        preservation: gmeow_logic_compile::ir::PreservationKind,
+        lossy_drops: Vec<String>,
+    },
 }
 
 /// Portable observations of one bounded operation, without authority to rewrite.
@@ -109,6 +119,40 @@ pub struct CellReport {
     pub program_digest: String,
     pub carriers: BTreeMap<String, String>,
     pub laws: Vec<LawReceipt>,
+}
+
+impl CellReport {
+    /// Identify the source and view observed by an admitted projection binding.
+    /// A forward observation supplies no lens-law receipts.
+    ///
+    /// # Errors
+    /// Refuses an unresolved cell or a carrier that cannot be canonicalized.
+    pub fn projection(
+        program: &CorrespondenceProgram,
+        binding: &gmeow_logic_compile::projections::profile_program::ProjectionBindingProgram,
+        profile_program: &str,
+        source: &RdfDataset,
+        view: &RdfDataset,
+    ) -> gmeow_errors::Result<Self> {
+        let cell = unique_correspondence(program, &binding.correspondence)?;
+        Ok(Self {
+            correspondence: cell.iri.clone(),
+            acquisition: Acquisition::ProjectionBinding {
+                mapping: binding.source_mapping.clone(),
+                profile: binding.profile.clone(),
+                profile_program: profile_program.to_owned(),
+                binding: binding.id.clone(),
+                preservation: cell.preservation.unwrap_or(program.preservation),
+                lossy_drops: binding.lossy_drops.clone(),
+            },
+            program_digest: program_digest(program),
+            carriers: BTreeMap::from([
+                ("source".into(), carrier_digest(source)?),
+                ("view".into(), carrier_digest(view)?),
+            ]),
+            laws: Vec::new(),
+        })
+    }
 }
 
 /// Output datasets retain RDF 1.2 terms and graph catalogues in native form.

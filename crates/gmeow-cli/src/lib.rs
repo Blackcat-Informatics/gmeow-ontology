@@ -999,9 +999,9 @@ pub enum CorrespondenceCommands {
         #[command(subcommand)]
         operation: BloodPressureCommands,
     },
-    /// Acquire a view and check recovery and updates against independent inputs.
+    /// Acquire one mapping or lens view. Only executable inverses admit edits or recovery.
     Cell {
-        /// Exact correspondence IRI.
+        /// Exact correspondence IRI from correspondence inspect, including per-profile bindings.
         correspondence: String,
         /// Source RDF for acquisition.
         source: PathBuf,

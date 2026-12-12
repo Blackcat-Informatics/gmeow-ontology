@@ -51,7 +51,8 @@ fn native_report(grade: Grade) -> RunReport {
         output_paths: vec![],
         certification:
             gmeow_logic::dag_profile::certify_acyclic(std::iter::empty::<(&str, &str)>())
-                .into_reasoning_result("urn:synthetic:build-contract", "urn:synthetic:build-world"),
+                .into_reasoning_result("urn:synthetic:build-contract", "urn:synthetic:build-world")
+                .expect("empty build graph is acyclic"),
     }
 }
 

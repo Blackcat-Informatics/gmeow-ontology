@@ -51,6 +51,17 @@ impl OriginalMapping {
         self.physical
             .get_or_try_init(|| OwnedGroundingSource::new(&self.owner, &self.path, &self.bytes))
     }
+
+    /// Count physical declarations before union and semantic deduplication.
+    /// Anonymous RDF 1.2 reifiers and named mappings are both subjects.
+    pub(crate) fn grounding_declarations(&self) -> (&str, usize) {
+        let count = DslView::new(&self.dataset)
+            .quads_with_predicate(RDF_TYPE)
+            .into_iter()
+            .filter(|(_, class)| class.as_iri() == Some(GROUNDING))
+            .count();
+        (&self.path, count)
+    }
 }
 
 /// Producer-verified ownership and admitted identity of one kernel correspondence.

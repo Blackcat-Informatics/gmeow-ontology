@@ -272,8 +272,18 @@ pub fn lower_all(
     loss.union(&sparql.loss);
     loss.union(&emotionml.loss);
 
-    let dsl_stats = statistics::emit(&dsl_view, &lookup, &gmeow_ns::gmeow_slice_vocab())
-        .map_err(|error| crate::error::parse_diag(error.to_string()))?;
+    let grounding = statistics::GroundingInventory::collect(
+        &originals,
+        &correspondences,
+        &catalog_registry.families,
+    )?;
+    let dsl_stats = statistics::emit(
+        &dsl_view,
+        &lookup,
+        &gmeow_ns::gmeow_slice_vocab(),
+        grounding,
+    )
+    .map_err(|error| crate::error::parse_diag(error.to_string()))?;
 
     Ok(CorrespondenceArtifacts {
         projection,

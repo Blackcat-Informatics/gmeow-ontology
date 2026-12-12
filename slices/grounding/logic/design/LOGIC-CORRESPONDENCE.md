@@ -59,6 +59,25 @@ The installed consumer reads both inventories, refuses ambiguous identities
 and prepares path certificates from the executable program. A structural
 mapping declaration alone grants no execution authority.
 
+Use `gmeow correspondence inspect` to find the correspondence IRI of a
+realized projection binding. The `projection-binding-v2` identity covers
+`lowering_residue`, the list of source expressions omitted during lowering.
+An omitted filter can widen a match. Inspection flags any binding with
+residue, and individual cell execution refuses it. Regenerate archives
+that lack this field before use.
+
+`gmeow correspondence cell <iri> <source>`
+admits the owning profile from the selected bundle, checks the selected
+binding's matched values, and executes its own forward CONSTRUCT over the
+supplied default graph. Other bindings in the same profile contribute
+neither matches nor output. Named source graphs require an explicit graph
+selection before acquisition. The report binds the view to its source,
+mapping, profile, program identities, preservation judgment and declared losses.
+This operation produces no complement or law receipts and refuses prior
+states, edits and recovery inputs. A target IRI alone cannot supply a put
+program. For a resolved lens, the independent law domains below govern
+recovery and updates.
+
 ## The ninth node kind
 
 [`LOGIC-IR.md`](LOGIC-IR.md) defines the typed IR as a sum of node kinds. `logic:Correspondence` is a

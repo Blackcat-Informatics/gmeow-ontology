@@ -49,6 +49,7 @@ use std::collections::HashSet;
 use gmeow_logic_compile::projections::{GOAL_EVAL_COLLAPSE_DROP, SATISFIED_BY_IRI};
 use purrdf::TermValue;
 
+use crate::dag_profile::PLAN_FLOW_EDGE;
 use crate::provenance::{mint_derivation_id, mint_reifier};
 use crate::result::PreservationClaim;
 use crate::store::WorldStore;
@@ -2105,9 +2106,6 @@ const REALIZED_OUTCOME: &str = "realizedOutcome";
 /// `logic:selectedCompensation` — the outcome-specific compensation the driver selects for a realized outcome.
 const SELECTED_COMPENSATION: &str = "selectedCompensation";
 
-/// `logic:planFlowEdge` — a reified flow edge (logic:ControlFlowEdge / logic:DataFlowEdge)
-/// that constitutes a plan's flow graph (the certifier's input).
-const PLAN_FLOW_EDGE: &str = "planFlowEdge";
 /// `logic:planCertification` — links a plan to the logic:ReasoningResult recording its
 /// DAG-workflow certification verdict.
 const PLAN_CERTIFICATION: &str = "planCertification";
@@ -2125,15 +2123,6 @@ const DAG_CYCLE_WITNESS: &str = "dagCycleWitness";
 /// `logic:resultEvaluation` / `logic:resultCompleteness` — the reasoning-result status fields.
 const RESULT_EVALUATION: &str = "resultEvaluation";
 const RESULT_COMPLETENESS: &str = "resultCompleteness";
-
-/// The runtime preservation drop note emitted when a plan under the DAG-workflow profile
-/// carries a cyclic flow graph: the loop is unsupported under the certified acyclic
-/// fragment and is disclosed (logic:dagCycleWitness), never silently truncated.
-const DAG_CYCLE_UNSUPPORTED_DROP: &str = concat!(
-    "logic:Plan flow-graph cycle is unsupported under the DAG-workflow profile ",
-    "(logic:DagWorkflowResource): the offending cycle members are disclosed by ",
-    "logic:dagCycleWitness; the plan stays valid under a non-DAG contract"
-);
 
 /// `rdf:type` object for a `logic:DeonticContext`.
 const DEONTIC_CONTEXT_CLASS: &str = "DeonticContext";
@@ -2302,18 +2291,16 @@ pub fn materialize_teleology(
     // A flat satisfiedBy edge loses the evaluation axes even though the full
     // record remains available separately. Cyclic plans have an independent
     // disclosure when the selected workflow fragment requires a DAG.
-    let mut drops: Vec<&str> = Vec::new();
+    let mut drops = Vec::new();
     if out.iter().any(|q| q.predicate == SATISFIED_BY_IRI) {
-        drops.push(GOAL_EVAL_COLLAPSE_DROP);
+        drops.push(GOAL_EVAL_COLLAPSE_DROP.to_owned());
     }
     if dag_unsupported {
-        drops.push(DAG_CYCLE_UNSUPPORTED_DROP);
+        // The DAG profile cannot carry cyclic planFlowEdge links. The
+        // certification result identifies their members via dagCycleWitness.
+        drops.push(crate::dag_profile::cycle_construct());
     }
-    let claim = if drops.is_empty() {
-        PreservationClaim::exact()
-    } else {
-        PreservationClaim::for_unsupported(drops)
-    };
+    let claim = PreservationClaim::for_unsupported(drops);
     Ok((out, claim))
 }
 

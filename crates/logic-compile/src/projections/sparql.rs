@@ -156,14 +156,11 @@ pub(super) fn lower_cells(
                     binding,
                     binding_iri.clone(),
                     profile_order,
-                    &lowered.pattern,
-                    &lowered.template,
+                    &lowered,
                 )?;
-                let (template, pattern) = realized.body()?;
+                let get = realized.get_leg()?;
                 result.bindings.push(realized);
                 profile_order += 1;
-                let mut own_get = native::LegBuilder::default();
-                own_get.push(&template, &pattern);
                 let mut own_put = native::LegBuilder::default();
                 let mut residue = binding
                     .lossy_drops
@@ -203,9 +200,7 @@ pub(super) fn lower_cells(
                 result.legs.insert(
                     key,
                     MappingLegs {
-                        get: own_get
-                            .finish()
-                            .ok_or_else(|| error("binding lost its required get leg"))?,
+                        get,
                         put: own_put.finish(),
                     },
                 );

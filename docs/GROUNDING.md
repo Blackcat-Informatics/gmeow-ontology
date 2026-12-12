@@ -97,18 +97,31 @@ supply missing local grounding metadata or promote an off-owner copy. Ordinary
 domain publication alignments retain their by-reference meaning (Principles 4, 5,
 17 and 19).
 
-The shipped grounding surface is split by semantic owner:
+### Grounding inventory
 
-- `logic:` carries 187 core correspondences for gUFO, BFO, OBO/RO, SUMO,
+Read `grounding` in `generated/mappings/dsl-stats.json` for the inventory
+carried in the bundle. The mappings stage counts explicit
+`logic:GroundingCorrespondence` declarations in each original file, including
+anonymous reifiers and named projection mappings. Mapping set headers and
+ordinary alignments contribute no declarations. After deduplication the
+admitted program supplies the correspondence count, distinct target count,
+counts by registered family and preservation judgment, and the number of
+grounding cells with a completely lowered forward binding. Bindings that
+omit source expressions do not count. Executing a recovery law requires
+separate evidence.
+
+Each grounding slice owns a specific part of the catalog.
+
+- `logic:` carries core correspondences for gUFO, BFO, OBO/RO, SUMO,
   OWL/RDFS, and SHACL Core/AF in
   [`grounding-bridges.ttl`](../slices/grounding/logic/mappings/grounding-bridges.ttl),
-  plus 27 commitment-shifting DUL, IAO, OBI, PATO, YAMATO, and OpenCyc rows in
+  plus commitment-shifting DUL, IAO, OBI, PATO, YAMATO, and OpenCyc rows in
   [`foundation-bridges.ttl`](../slices/grounding/logic/mappings/foundation-bridges.ttl).
   OBI's catalog is `logic:`-owned because its backbone is a planned-process
   upper ontology: the prescription and enactment bridges
   (`logic:Plan` → OBI protocol, `logic:Enactment` → OBI planned process) are
   authored there once, and every downstream `obi:` surface is a generated
-  projection of them. The same slice owns 40 by-reference process-model rows
+  projection of them. The same slice owns by-reference process-model rows
   for P-Plan, PROV-O, schema.org HowTo/Recipe, OPMW, BPMN, BSPL, WS-CDL,
   the RO-Crate Workflow-Run profile, the workflow engines (Airflow,
   CWL, WDL, Temporal, Nextflow), and openEHR Task Planning in
@@ -117,17 +130,17 @@ The shipped grounding surface is split by semantic owner:
   `logic:ActionSchema`, `logic:Enactment`, `logic:precondition`,
   `logic:effect` and `logic:planBody` together with these correspondences; it
   never mints a second alignment onto the same external term.
-- `math:` carries its identity catalog, seven direct quantity/value bridges to
+- `math:` carries its identity catalog, direct quantity and value bridges to
   SOSA, OM 1.8, IVOA ObsCore, LOINC, and QUDT in
   [`quantity-bridges.ttl`](../slices/grounding/math/mappings/quantity-bridges.ttl),
-  plus 13 validation-only Data Cube, STATO, OBCS, SIO, and OBI rows in
+  plus validation-only Data Cube, STATO, OBCS, SIO, and OBI rows in
   [`statistical-bridges.ttl`](../slices/grounding/math/mappings/statistical-bridges.ttl).
   The single OBI row there (`math:DataTransformation` → OBI data transformation)
   predates the ownership split and sits off the owner boundary, so it is an
   explicitly ceilinged residue of exactly one (`gmeow:pcc-math-obi`) that may
   only fall — never a second OBI authoring home.
-- `lang:` carries its identity catalog plus 24 rows for OntoLex-Lemon,
-  LexInfo, Global WordNet schema, NIF, and Web Annotation rows in
+- `lang:` carries its identity catalog plus bridges for OntoLex-Lemon,
+  LexInfo, Global WordNet schema, NIF, and Web Annotation in
   [`lexical-bridges.ttl`](../slices/grounding/lang/mappings/lexical-bridges.ttl).
 
 Every grounding row is oriented from its grounding namespace and states its

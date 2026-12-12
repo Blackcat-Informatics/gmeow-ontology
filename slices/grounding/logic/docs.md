@@ -146,6 +146,9 @@ The calculus document is the canonical owner. Its consumers are the grounding br
 ([`mappings/grounding-bridges.ttl`](./mappings/grounding-bridges.ttl)), the pipeline mapping and
 compile-logic stages, and the `gmeow correspondence` commands.
 
+- **Forward mappings.** Select a realized projection binding by its correspondence IRI with
+  `gmeow correspondence cell`. The [execution contract](./design/LOGIC-CORRESPONDENCE.md)
+  separates that view from evidence of an inverse.
 - **Law domains.** GetPut, PutGet, PutPut and source recovery with the required complement are four laws
   on four input domains ([law domains](./design/LOGIC-CORRESPONDENCE.md#independent-law-domains-and-evidence)).
   The native atomic property lens executes all four: GetPut against a nonempty prior source, PutGet on

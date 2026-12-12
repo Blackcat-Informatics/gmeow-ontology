@@ -272,7 +272,28 @@ presence, named table-row presence and readable exact mass sums. They do not est
 DAG or conditional-law completeness, kernel totality, exhaustive assignments or factor normalization.
 The class-level lowering query exposes declarations, and the worked scene names graph and endpoint
 resources without supplying complete edge, conditional-law or transition inventories. These are
-structural examples, not instance preservation certificates.
+structural declarations.
+
+### Exact forecast inference
+
+The [weather example](../examples/probability.ttl) supplies one executable
+forecast. The math producer follows `forecastWorld` into its named
+`graph/math-producers/probability-model` graph. It loads this graph as the
+evaluation world, including the two `rdf:reifies` statements, and requires a
+single `logic:probabilityModel` link to `rainSprinklerJoint`. The native query
+explicitly selects that table and both facts. The answer must retain the
+table IRI, its `math:JointProbabilityTable` class and a content digest.
+
+The [native evaluator](../../logic/design/LOGIC-SEMANTICS.md#marginals-by-weighted-model-counting)
+computes rain at `1/2`, sprinkler operation at `7/10` and their conjunction at
+`3/10`. A second execution uses the same rules and the two computed marginals
+with explicit full independence. Both individual marginals must stay unchanged
+and the conjunction must be `7/20`. The producer
+rejects an ambiguous selection, incomplete support, a failed evaluation or a
+different exact result. The network and factor graph declarations in the
+example supply no substitute for this table.
+
+### Bayesian updates and diagnostics
 
 The Bayesian update chain is first-class: `math:PriorDistribution`, `math:LikelihoodFunction`, and
 `math:PosteriorDistribution` carry distinct roles linked by

@@ -34,6 +34,13 @@ struct LoadedProgram {
 
 fn load_program(reporter: &dyn Reporter, gts: Option<&Path>) -> Result<LoadedProgram, i32> {
     let bundle = scoped_dataset(reporter, gts)?;
+    load_from_dataset(reporter, &bundle)
+}
+
+fn load_from_dataset(
+    reporter: &dyn Reporter,
+    bundle: &purrdf::RdfDataset,
+) -> Result<LoadedProgram, i32> {
     let read = |name: &str| {
         let graph =
             purrdf::RdfTerm::iri(format!("https://blackcatinformatics.ca/gmeow/graph/{name}"));
@@ -195,6 +202,17 @@ pub(crate) fn correspondence_inspect(
         "mapping correspondences: {}",
         loaded.mappings.correspondences.len()
     );
+    for binding in &loaded.mappings.projection_bindings {
+        let status = if binding.lowering_residue.is_empty() {
+            "forward"
+        } else {
+            "incomplete"
+        };
+        println!(
+            "{status} <{}> mapping=<{}> profile={} binding=<{}>",
+            binding.correspondence, binding.source_mapping, binding.profile, binding.id
+        );
+    }
     for correspondence in loaded
         .program
         .correspondences
@@ -301,7 +319,14 @@ pub(crate) fn correspondence_cell(
 ) -> i32 {
     let load = |path: &Path| parse_rdf_file(reporter, CODE, path);
     let run = || {
-        let loaded = load_program(reporter, gts)?;
+        let bytes = super::gts_bytes(reporter, gts)?;
+        let graph = purrdf::gts::read_all_segments(&bytes)
+            .map_err(|error| fail(reporter, CODE, format!("cannot read snapshot: {error}")))?;
+        let loaded = {
+            let dataset = purrdf::gts::dataset_from_gts_graph(&graph)
+                .map_err(|error| fail(reporter, CODE, format!("cannot read dataset: {error}")))?;
+            load_from_dataset(reporter, &dataset)?
+        };
         let inputs = CellInputs {
             source: load(source)?,
             prior: prior.map(load).transpose()?,
@@ -331,19 +356,41 @@ pub(crate) fn correspondence_cell(
         } else {
             &loaded.program
         };
-        let result = execute_cell(owner, correspondence, inputs).map_err(|error| {
+        let failure = |error: gmeow_errors::Diag| {
             fail(
                 reporter,
                 CODE,
                 format!("cannot execute cell <{correspondence}>: {error}"),
             )
-        })?;
+        };
+        let (report, view, complement, recovered, updated) = if owner
+            .projection_bindings
+            .iter()
+            .any(|binding| binding.correspondence == correspondence)
+        {
+            let (report, view) = gmeow_pipeline::projection_execution::execute_projection_cell(
+                &graph,
+                correspondence,
+                &inputs,
+            )
+            .map_err(failure)?;
+            (report, view, None, None, None)
+        } else {
+            let result = execute_cell(owner, correspondence, inputs).map_err(failure)?;
+            (
+                result.report,
+                result.view,
+                Some(result.complement),
+                result.recovered,
+                result.updated,
+            )
+        };
         let mut outputs = std::collections::BTreeMap::new();
         for (name, dataset) in [
-            ("view", Some(&result.view)),
-            ("complement", Some(&result.complement)),
-            ("recovered", result.recovered.as_ref()),
-            ("updated", result.updated.as_ref()),
+            ("view", Some(view)),
+            ("complement", complement),
+            ("recovered", recovered),
+            ("updated", updated),
         ] {
             let Some(dataset) = dataset else { continue };
             let bytes = purrdf::serialize_dataset(
@@ -357,7 +404,7 @@ pub(crate) fn correspondence_cell(
             })?;
             outputs.insert(name, trig);
         }
-        Ok((result.report, outputs))
+        Ok((report, outputs))
     };
     let (report, outputs) = match run() {
         Ok(result) => result,

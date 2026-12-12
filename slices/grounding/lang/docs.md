@@ -51,7 +51,7 @@ status. Competing analyses of one surface are held co-resident and non-collapsin
 | [GMN](design/LANG-GMN.md) | The dialect specifies glyph and dictionary resolution, round trips and cost measurements on selected inputs. |
 | [Projections](design/LANG-PROJECTIONS.md) | The [bridge implementations](../../../crates/lang-bridge/src/) judge each emitted reading against its supported fragment. |
 | [Runtime](design/LANG-RUNTIME.md) | Ingestion, interning and engine handoff have separate contracts from the target projections. |
-| [Regex](design/LANG-REGEX.md) | The [observation example](examples/regex-observations.ttl) distinguishes membership from first-span extraction. A datatype declaration alone proves neither search nor equivalence. |
+| [Regex](design/LANG-REGEX.md) | The producer checks exhaustive membership for the literal alternatives in the [observation example](examples/regex-observations.ttl) and verifies both first spans by searching the original text. |
 | [Conformance](design/LANG-CONFORMANCE.md) | [Registered cases](tests/example-conformance.ttl) identify the acceptance and refusal boundaries. |
 | [References](design/LANG-REFERENCES.md) | [Mappings](mappings/equivalences.ttl) identify external correspondences. They carry no execution verdict by themselves. |
 
