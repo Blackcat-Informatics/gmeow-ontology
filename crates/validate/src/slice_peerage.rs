@@ -51,7 +51,7 @@
 //! # R6: grounding doctrine (a grounding slice never consumes a grounding concept downward)
 //!
 //! [`peerage_aware_ownership_findings`] ALSO folds in
-//! [`grounding_doctrine_findings`]: `docs/GROUNDING.md`'s **tier rule** — "a
+//! [`grounding_doctrine_findings`]: `slices/grounding/README.md`'s **tier rule** — "a
 //! grounding slice never depends on a non-grounding slice **for a grounding
 //! concept**" — is invisible to [`is_forbidden_edge`], because all three
 //! grounding slices are `gmeow:tierCore`, so `logic → cognition` reads as an
@@ -173,7 +173,7 @@ const GMEOW_SEAM_OWNING_DOC: &str = "https://blackcatinformatics.ca/gmeow/seamOw
 pub(crate) const GMEOW_CO_FOUNDATIONAL_WITH: &str =
     "https://blackcatinformatics.ca/gmeow/sliceCoFoundationalWith";
 /// `gmeow:GroundingDomain` — one of the three external-grounding subject-matter
-/// domains of `docs/GROUNDING.md`'s "External grounding ownership" table.
+/// domains of `slices/grounding/README.md`'s "External grounding ownership" table.
 const GMEOW_GROUNDING_DOMAIN: &str = "https://blackcatinformatics.ca/gmeow/GroundingDomain";
 /// `gmeow:groundingDomainOwner` — the grounding slice a domain's concepts belong to.
 const GMEOW_GROUNDING_DOMAIN_OWNER: &str =
@@ -827,7 +827,7 @@ fn quantity_source_only(ds: &purrdf::RdfDataset) -> bool {
 // ── Grounding concepts: the authored subject-matter judgment ─────────────────
 
 /// One `gmeow:GroundingDomain` individual: one of the three external-grounding
-/// subject-matter domains of `docs/GROUNDING.md`'s "External grounding
+/// subject-matter domains of `slices/grounding/README.md`'s "External grounding
 /// ownership" table, read off the grounding manifest that declares it.
 #[derive(Debug, Clone, PartialEq, Eq)]
 struct GroundingDomainRecord {
@@ -844,7 +844,7 @@ struct GroundingDomainRecord {
 /// Which terms the corpus DECLARES to be grounding concepts, and in which
 /// grounding domain.
 ///
-/// `docs/GROUNDING.md`'s tier rule is qualified — "a grounding slice never
+/// `slices/grounding/README.md`'s tier rule is qualified — "a grounding slice never
 /// depends on a non-grounding slice **for a grounding concept**" — and whether
 /// a term's subject matter is linguistic, mathematical or logical is a
 /// judgment about MEANING that no graph shape can decide. It is therefore
@@ -1295,7 +1295,7 @@ struct CrossingWitness {
     /// crossing, sorted by IRI. Empty for a declaration-only crossing.
     ///
     /// Carried because [`grounding_doctrine_findings`] judges the tier rule
-    /// PER TERM — `docs/GROUNDING.md` forbids a grounding slice depending on a
+    /// PER TERM — `slices/grounding/README.md` forbids a grounding slice depending on a
     /// non-grounding slice *for a grounding concept*, not in general — so the
     /// slice pair alone is not enough to decide the verdict.
     terms: BTreeSet<NamedNode>,
@@ -1484,7 +1484,7 @@ fn forbidden_tier_findings(
 /// term owned by a non-grounding slice AND that term is an authored GROUNDING
 /// CONCEPT (`gmeow:groundingConceptDomain`).
 ///
-/// This encodes `docs/GROUNDING.md`'s **tier rule** verbatim — "a grounding
+/// This encodes `slices/grounding/README.md`'s **tier rule** verbatim — "a grounding
 /// slice never depends on a non-grounding slice **for a grounding concept**.
 /// Where a grounding concept is found split across a grounding and a
 /// non-grounding slice, the reconciliation direction is fixed: the grounding
@@ -1544,7 +1544,7 @@ fn grounding_doctrine_findings(
                     "{from} is a gmeow:GroundingSlice but depends on the non-grounding slice \
                      {to} [{witness}] for the grounding concept {term} — that term is authored \
                      gmeow:groundingConceptDomain <{domain_iri}> ({domain_label}), whose \
-                     gmeow:groundingDomainOwner is {owner}. docs/GROUNDING.md's tier rule fixes \
+                     gmeow:groundingDomainOwner is {owner}. slices/grounding/README.md's tier rule fixes \
                      the reconciliation direction: {owner} must own {term} (re-point its \
                      rdfs:isDefinedBy and move its block there) and {to} must consume it. The \
                      IRI does not change; ownership is by rdfs:isDefinedBy, never by namespace.",

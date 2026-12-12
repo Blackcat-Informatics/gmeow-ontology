@@ -3,38 +3,34 @@
 
 # GMEOW Logic — Named & Parametric Predicate Paths
 
-> The **traversal** chapter of the GMEOW Logic design set: how a reusable, by-name
-> graph walk — with a predicate wildcard and a bounded depth — is authored as a
-> canonical `logic:` individual and projected to SPARQL property paths and Datalog.
-> It makes precise the doctrine stated once in [`LOGIC.md`](LOGIC.md): `logic:`
-> subsumes a standard as a fragment and then exceeds it. `logic:PathShape` is also the
-> pattern substrate reused by the correspondence calculus's `get`/`put` legs
-> ([`LOGIC-CORRESPONDENCE.md`](LOGIC-CORRESPONDENCE.md)).
+[Grounding](../../README.md) · [Logic](../docs.md) · [Relations and sets](../../math/design/MATHEMATICS-NUMBERS-AND-SETS.md) · [Pattern languages](../../lang/design/LANG-REGEX.md)
+
+A named `logic:PathShape` lets a [correspondence](LOGIC-CORRESPONDENCE.md)
+or query reuse a traversal with different bounds. The target must preserve
+the meaning of a step and the allowed lengths.
 
 ## What SPARQL §9 cannot say
 
-SPARQL 1.1 property paths (Query Language §9) are the closest standard surface for
-"walk the graph along these predicates." They are also a fixed grammar, and three
-things a real topology query needs fall outside it:
+[SPARQL 1.1 Query, §§9.1 and 9.3](https://www.w3.org/TR/sparql11-query/)<!-- cite:logic-paths-sparql -->
+defines `?`, `*` and `+`, sequences, alternatives and negated property sets.
+It has no counted repetition token `{n,m}` or named path invocation with
+parameter binding. A missing token does not imply a missing reachability query.
 
-- **No predicate wildcard.** A property path names predicates (`p`, `p1|p2`,
-  `!(p1|…|pn)`). There is no operator for "follow *any* predicate," so "every node
-  reachable within *n* hops, regardless of edge label" is not expressible.
-- **No bounded depth `{n,m}`.** The repetition operators are `?` (0–1), `*` (0–∞)
-  and `+` (1–∞). There is no `{1,3}`. "Within at most three hops" can only be
-  approximated by writing out the union of sequences by hand.
-- **No named or parameterized reuse.** A path is an anonymous string inlined at each
-  query site. There is no `:nearbyOrgs`, and certainly no `:nearbyOrgs(?maxDepth := 2)`
-  that binds the depth at the call.
+For one to three hops along `:p`, use `(:p|:p/:p|:p/:p/:p)`. For any forward
+predicate, `(:p|!:p)` includes both `:p` and every other predicate. A finite
+union of triple patterns with a fresh predicate variable at each step also
+allows a namespace filter on each variable. Use `SELECT DISTINCT` on the
+endpoints when the contract asks only for reachable pairs. The number of
+matching routes can differ from the number of distinct pairs.
 
-These are not accidental omissions a future SPARQL revision will patch; they are the
-shape of the language. `logic:` does not wait for them.
+These are ways to express the query. The [projection](#two-projections-and-where-the-loss-is)
+and its recorded loss determine what a particular consumer receives.
 
 ## The PathShape construct
 
 A [`logic:PathShape`](../module.ttl) is a **named, parametric predicate-path traversal
 specification** — a reusable description of how to walk the graph. It carries exactly
-three facets, mirroring the issue's decomposition:
+three facets.
 
 1. **A base step** — either a named predicate ([`logic:pathStepPredicate`](../module.ttl))
    *or* a predicate wildcard ([`logic:pathWildcard`](../module.ttl) `true`). The two
@@ -51,9 +47,8 @@ three facets, mirroring the issue's decomposition:
    diagnostic; the shape is skipped.
 3. **A predicate-namespace scope** — [`logic:pathNamespaceScope`](../module.ttl), an
    IRI prefix that bounds a wildcard step to a single vocabulary. An unscoped wildcard
-   matches predicates in any namespace; scoping it keeps the fan-out of an
-   any-predicate walk finite and intentional. (The issue calls out unbounded
-   wildcard fan-out as a risk; the namespace scope is the answer to it.)
+   matches predicates in any namespace. A prefix limits which predicates match
+   but imposes no fixed bound on the number of matching neighbors.
 
 The shape is the **canonical** form. It is not OWL, not SPARQL, not Datalog — it is
 the `logic:` individual those surfaces are projected *from* (Principle 17). Authoring
@@ -93,16 +88,12 @@ reachK(X,Y) :- reach«K-1»(X, Z), edge(Z, Y).
 reachable(X,Y) :- reachK(X, Y).            % for K in min..=max
 ```
 
-An unbounded path (no maximum) lowers to the recursive transitive closure. Either way
-the result is **exact** — neither missing reachable nodes nor adding spurious ones —
-and the program is just ordinary Datalog, so it runs on the **existing native
-least-model fixpoint engine** with no new machinery. This is the PathShape *runtime*.
-
-> A note on reuse. The earlier design suggested reusing the graph-descent resolver as the
-> runtime. That resolver performs context-aware, triple-by-triple up-projection
-> lifting — it is not a generic *n*-hop traversal engine, and bending it into one
-> would be the wrong tool. The honest reuse is the Datalog fixpoint above: "all nodes
-> within *n* hops" *is* a least-model computation, and GMEOW already has that engine.
+For a finite input and a positive minimum, the expansion computes the union of
+the endpoint pairs for the requested lengths. For an unbounded maximum, compute
+the minimum prefix and close under additional steps to a least fixed point.
+A zero-length case requires a separate identity relation over the selected
+nodes. The graph-descent resolver for [lifting](LOGIC-CORRESPONDENCE.md)
+answers a different question about reconstructing source assertions.
 
 ### SPARQL property paths — extended, with declared exit loss
 
@@ -115,21 +106,16 @@ the path to fit §9:
   alternative-of-sequences (`p | p/p | p/p/p`) for a standard consumer.
 - A wildcard step projects to an any-predicate node, optionally namespace-scoped.
 
-The extension lives in the algebra, so the *canonical* SPARQL projection is faithful.
-Loss appears only at the **standard-SPARQL exit gate**: a consumer restricted to
-SPARQL 1.1 §9 receives the unrolled (bounded) or approximated (wildcard) form, and
-that fact is recorded in the ledger against the
-[`logic:PropertyPathProjection`](../module.ttl) target. Trimming happens at the exit,
-never in the canon — the project's maximal-information-flow rule.
+The target `logic:PropertyPathProjection` must distinguish exact expansion
+from approximation. For example, dropping a namespace filter can introduce
+extra answers. A consumer of the extended algebra may support a wildcard even
+when a standard export cannot carry the same scoped node directly.
 
 #### A declared asymmetry
 
-The extended algebra is symmetric for **bounded depth**: GMEOW parses `p{n,m}` and
-serializes it. The **predicate wildcard** is, for now, *emit-only*: it has a
-serialization but no surface query syntax to parse it back from, because no
-GMEOW query surface yet consumes one. This is stated here rather than hidden — when a
-query surface lands, the parse direction closes the loop. A reader must not infer a
-round-trip the grammar does not yet provide.
+GMEOW parses and serializes extended `p{n,m}` syntax. The predicate wildcard
+is emit-only in the GMEOW query surface. Its serialization alone provides
+no round-trip guarantee.
 
 ## Where this sits
 

@@ -589,7 +589,7 @@ fn dialect_target(dialect: &str) -> &str {
 /// tagged with the closed [`FormulaShape`](crate::ir::FormulaShape) set naming *which*
 /// first-order constructs exceed the Horn+NAF fragment — carried-and-flagged in the
 /// canonical `logic:` layer (lossless under canonical-rdf12, reached for execution through
-/// the relational-core lowering), never silently dropped (take1 §10.1 legalization). The
+/// the relational-core lowering), never silently dropped. The
 /// per-instance, closed-tag form keeps the ledger informative and the goldens stable (no
 /// free text). Emitted only when the program carries formulas, so a formula-free program's
 /// ledger is byte-unchanged.
@@ -1139,7 +1139,7 @@ pub(crate) fn contract_drop_notes(
         })
         .collect();
     // The full-FOL formula layer is beyond every Horn-fragment target; disclose each formula
-    // as its own shape-tagged drop (take1 §10.1 legalization — carried+flagged, never
+    // as its own shape-tagged drop (carried+flagged, never
     // silent). A formula-free program adds nothing, so its ledger is byte-unchanged.
     notes.extend(formula_residue_notes(program, target_label, representable));
     match &program.presentations {

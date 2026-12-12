@@ -6,9 +6,9 @@
 The GECCO `Blutdruck` example maps two framed quantities to a pair of
 `DV_QUANTITY` magnitudes in an existing openEHR composition. A recovery witness
 carries the rest of the RDF 1.2 source. The example exercises the data axis of
-[the correspondence calculus](take1.md) alongside the
+[the correspondence calculus](rationale.md) alongside the
 [`RCHOPS21` plan](usecase_openehr_taskplan_rchops21.md). The
-[logic design](../../slices/grounding/logic/design/LOGIC-CORRESPONDENCE.md#independent-law-domains-and-evidence)
+[logic design](../LOGIC-CORRESPONDENCE.md#independent-law-domains-and-evidence)
 defines the independent law domains.
 
 ## 1. Inputs
@@ -93,6 +93,11 @@ the original RM envelope. This refreshes the witness binding.
 
 ## 5. Choose a witness carrier
 
+The [openEHR Common Information Model § 3.2.5](https://specifications.openehr.org/releases/RM/Release-1.1.0/common.html)<!-- cite:example-feeder -->
+describes `original_content` as the original material from the feeder system.
+Embedding a GMEOW complement there is a convention specific to this example.
+Choose the sidecar when that distinction matters.
+
 - `--embedded` uses an unoccupied `feeder_audit.original_content` field. It
   writes a `DV_PARSABLE` with formalism `text/turtle`. The first line is a
   binding comment. A populated slot causes an error.
@@ -134,9 +139,9 @@ composition and complement.
 | PutGet | Project the updated graph into the same RM envelope. The selected values must match the edit. |
 | PutPut | Compare two successive edits with a direct edit to the final values, including all other source assertions. |
 
-The [production API tests](../../crates/logic-compile/tests/openehr_bloodpressure_roundtrip.rs)
+The [production API tests](../../../../../crates/logic-compile/tests/openehr_bloodpressure_roundtrip.rs)
 exercise both carriers and reject stale priors, damaged complements and incorrect
-leg or path selections. The [math competency query](../../slices/grounding/math/queries/competency/blutdruck-claims.rq)
+leg or path selections. The [math competency query](../../../math/queries/competency/blutdruck-claims.rq)
 selects the external source explicitly and checks the role, frame, competing
 claim and scoped reifiers under native reasoning. The separate three-edge
 recovery case in the [fixture inventory](fixtures/README.md) checks a bounded
@@ -153,7 +158,7 @@ ambiguous path or out-of-range value fails before the operation returns a result
 
 ## 9. External validation
 
-The [standalone validator lane](../../validations/openehr-bloodpressure/README.md)
+The [standalone validator lane](../../../../../validations/openehr-bloodpressure/README.md)
 compares the source and embedded compositions under EHRbase or Archie. Record
 the exact OPT, input composition, augmented composition and validator identities
 with the result. A result applies only to those artifacts. The internal path

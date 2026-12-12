@@ -78,7 +78,7 @@ inferred from its characters. A supplied typed literal retains its own datatype
 semantics even when a source has typed it incorrectly: preserving such a record
 is evidence of the producer’s assertion, never endorsement of that typing.
 Do not retype non-Gregorian wording as `xsd:date` to make it resemble a machine
-calendar value. See [literal semantics](../../../docs/LITERALS.md).
+calendar value. See [literal semantics](../../grounding/lang/design/LANG-FORMS.md#literal-language-and-direction).
 
 ## Discovery and limits
 

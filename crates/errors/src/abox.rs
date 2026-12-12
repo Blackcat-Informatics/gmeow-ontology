@@ -17,7 +17,7 @@
 //! [`purrdf_core::RdfDatasetBuilder`].
 //!
 //! Label/definition literals carry the [`X_GMEOW_ENGLISH`] private-use carrier
-//! language tag, never bare `en` — see `docs/GROUNDING.md` for why the carrier
+//! language tag, never bare `en` — see `slices/grounding/README.md` for why the carrier
 //! tag exists.
 
 use std::io::Write;

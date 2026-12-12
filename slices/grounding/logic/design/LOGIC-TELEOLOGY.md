@@ -3,6 +3,8 @@
 
 # GMEOW Logic — Teleology: Goals and Action
 
+[Grounding](../../README.md) · [Logic](../docs.md) · [Relations and sets](../../math/design/MATHEMATICS-NUMBERS-AND-SETS.md) · [Meaning](../../lang/design/LANG-MEANING.md)
+
 > The goal-and-action member of the GMEOW Logic design set ([`LOGIC.md`](LOGIC.md)). It gives the
 > meaning of goal-directed reasoning in `logic:`: structured goal expressions, the reified goal
 > evaluation of which `gmeow:satisfiedBy` is the conclusive view, action schemas and their
@@ -262,7 +264,12 @@ limited to what it is told, and a wait names exactly which external fact it is s
 
 ## Plans and nondeterministic outcomes
 
-A **plan** (`logic:Plan`) is a transaction program whose primitive operations invoke action schemas
+The [P-PLAN ontology](https://www.opmw.org/model/p-plan/)<!-- cite:logic-teleology-pplan -->
+distinguishes the structure of a plan from the provenance of its execution.
+GMEOW similarly separates [prescription and enactment](LOGIC-ENACTMENT.md).
+A plan that contains a payment step supplies no evidence of payment.
+
+For this design a **plan** (`logic:Plan`) is a transaction program whose primitive operations invoke action schemas
 and whose success criterion is a goal expression. As a program it carries the structure a decomposed
 goal alone cannot — ordering and serial composition, guards, branching, concurrency, loops, and
 fallback behaviour — all in the operators of the transaction layer

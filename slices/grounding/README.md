@@ -1,29 +1,33 @@
 <!-- SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca> -->
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 
-# The Grounding Contract — logic:, lang:, math: as one foundation
+# Grounding in GMEOW
 
-> The cross-slice contract for the three grounding slices. It is canonical for
-> any work touching `slices/grounding/` or the seams between the grounding
-> layers and the rest of the ontology, in the same way
-> [`PIPELINE_SPINE.md`](./PIPELINE_SPINE.md) is canonical for the regeneration
-> pipeline. Each slice's own design set (`slices/grounding/*/design/`) remains
-> canonical for that slice's interior; this document governs what the three
-> must share, how they may reference one another, and what every other slice
-> owes them.
+[Language](lang/docs.md), [mathematics](math/docs.md) and [logic](logic/docs.md)
+share a foundation under [Principle 19](../../CONSTITUTION.md). This contract
+governs references between peers and the use of their terms by other slices.
+The [position on grounding](../../docs/POSITIONS/grounding.md) explains why
+each peer needs its own account of identity.
+
+## One comparison in three slices
+
+Follow [two is less than three](lang/examples/shared-inequality.ttl) from
+a reading to the proposition it expresses.
+
+| Question | Owner | Inspect in the example |
+| --- | --- | --- |
+| Which words act together? | [Language and denotation](lang/design/LANG-MEANING.md) | Under `ex:reading`, “is less than” occupies one predicate slot. |
+| Which two arguments does the comparison use? | [Mathematical expressions](math/design/MATHEMATICS-EXPRESSIONS.md) | `ex:left` and `ex:right` bind exact integers to distinct positions. |
+| Which proposition does this reading denote? | [Logical semantics](logic/design/LOGIC-SEMANTICS.md) | `ex:proposition` retains the relation and argument order. |
+
+Both the reading and the application identify the formula. Exchanging the
+argument positions would change the proposition even if the vocabulary
+stayed the same. See the [correspondence calculus](logic/design/LOGIC-CORRESPONDENCE.md)
+for the evidence needed to claim preservation across representations.
 
 ## The grounding kernel
 
-The three grounding slices — `logic:` (reasoning), `lang:` (semiosis), and
-`math:` (structure and quantity) — are **co-foundational peers** (Principle
-19). They form one interlocked foundation, not an internal dependency ladder:
-signs denote logical content, mathematical content is rendered as signs, and
-measured magnitudes on signs are mathematical quantities. Forcing these three
-into an acyclic order would amputate one of them — quantity is mathematics,
-rendering is language, denotation is logic — and any ordering that makes a
-grounding concept flee its home slice is a tier error.
-
-The peerage is declared, not implicit: each grounding manifest carries
+Each grounding manifest carries
 `gmeow:sliceCoFoundationalWith` naming the other two. `gmeow:sliceDependsOn`
 remains acyclic and keeps its existing meaning everywhere; peerage is a
 different relation, restricted to the grounding triple. Downstream slices see
@@ -114,9 +118,9 @@ Each grounding slice owns a specific part of the catalog.
 
 - `logic:` carries core correspondences for gUFO, BFO, OBO/RO, SUMO,
   OWL/RDFS, and SHACL Core/AF in
-  [`grounding-bridges.ttl`](../slices/grounding/logic/mappings/grounding-bridges.ttl),
+  [`grounding-bridges.ttl`](logic/mappings/grounding-bridges.ttl),
   plus commitment-shifting DUL, IAO, OBI, PATO, YAMATO, and OpenCyc rows in
-  [`foundation-bridges.ttl`](../slices/grounding/logic/mappings/foundation-bridges.ttl).
+  [`foundation-bridges.ttl`](logic/mappings/foundation-bridges.ttl).
   OBI's catalog is `logic:`-owned because its backbone is a planned-process
   upper ontology: the prescription and enactment bridges
   (`logic:Plan` → OBI protocol, `logic:Enactment` → OBI planned process) are
@@ -125,23 +129,23 @@ Each grounding slice owns a specific part of the catalog.
   for P-Plan, PROV-O, schema.org HowTo/Recipe, OPMW, BPMN, BSPL, WS-CDL,
   the RO-Crate Workflow-Run profile, the workflow engines (Airflow,
   CWL, WDL, Temporal, Nextflow), and openEHR Task Planning in
-  [`plan-enactment-bridges.ttl`](../slices/grounding/logic/mappings/plan-enactment-bridges.ttl).
+  [`plan-enactment-bridges.ttl`](logic/mappings/plan-enactment-bridges.ttl).
   A work-orchestration or process-authoring slice consumes `logic:Plan`,
   `logic:ActionSchema`, `logic:Enactment`, `logic:precondition`,
   `logic:effect` and `logic:planBody` together with these correspondences; it
   never mints a second alignment onto the same external term.
 - `math:` carries its identity catalog, direct quantity and value bridges to
-  SOSA, OM 1.8, IVOA ObsCore, LOINC, and QUDT in
-  [`quantity-bridges.ttl`](../slices/grounding/math/mappings/quantity-bridges.ttl),
+  SOSA, OM 1.8, IVOA ObsCore, LOINC, QUDT and `schema:value` in
+  [`quantity-bridges.ttl`](math/mappings/quantity-bridges.ttl),
   plus validation-only Data Cube, STATO, OBCS, SIO, and OBI rows in
-  [`statistical-bridges.ttl`](../slices/grounding/math/mappings/statistical-bridges.ttl).
+  [`statistical-bridges.ttl`](math/mappings/statistical-bridges.ttl).
   The single OBI row there (`math:DataTransformation` → OBI data transformation)
   predates the ownership split and sits off the owner boundary, so it is an
   explicitly ceilinged residue of exactly one (`gmeow:pcc-math-obi`) that may
   only fall — never a second OBI authoring home.
 - `lang:` carries its identity catalog plus bridges for OntoLex-Lemon,
   LexInfo, Global WordNet schema, NIF, and Web Annotation in
-  [`lexical-bridges.ttl`](../slices/grounding/lang/mappings/lexical-bridges.ttl).
+  [`lexical-bridges.ttl`](lang/mappings/lexical-bridges.ttl).
 
 Every grounding row is oriented from its grounding namespace and states its
 morphism class, morphism kind, and preservation kind. Commitment-shifting
@@ -149,7 +153,7 @@ views are never promoted to equivalence. This division is also the migration
 rule for domain slices: use the `logic:`, `math:`, or `lang:` term and its one
 owned correspondence instead of asserting an external vocabulary term again.
 The foundation policy and coverage ledger is
-[`foundational-bridging.md`](./foundational-bridging.md).
+[foundation bridge inventory](logic/design/LOGIC-BRIDGES.md).
 
 ## The seam registry
 
@@ -157,8 +161,8 @@ The closed set of sanctioned seams among the grounding slices — directions are
 reference directions (who names whose terms) — is **canonical governance
 data**, not hand-maintained prose. Each seam is a `gmeow:Seam` individual
 (`gmeow:seamDirection`, `gmeow:seamCarryingTerm`, `gmeow:seamOwningDoc`)
-authored in a grounding slice's manifest. The [logic manifest](../slices/grounding/logic/manifest.ttl)
-registers all eleven using the vocabulary in [slices/vocabulary.ttl](../slices/vocabulary.ttl). A new seam requires a new `gmeow:Seam` individual
+authored in a grounding slice's manifest. The [logic manifest](logic/manifest.ttl)
+registers all eleven using the vocabulary in [slices/vocabulary.ttl](../vocabulary.ttl). A new seam requires a new `gmeow:Seam` individual
 here before the first referencing triple is authored — never a new row typed
 into this document. The registry's size is itself gated: the shipped-graph
 non-vacuity check in `crates/pipeline/src/stages/carrier.rs` pins the closed
@@ -203,9 +207,6 @@ Author property characteristics in the slice that owns the property.
 
 ## Shared disciplines
 
-The disciplines every grounding slice satisfies identically. Where a slice
-pioneered the discipline, its form is normative for the other two.
-
 - **Preservation vocabulary — reused verbatim, never shadowed.**
   `logic:preservationKind` and the loss-ledger vocabulary are the single
   preservation surface. The lang: precedent is normative: domain-specific
@@ -214,12 +215,8 @@ pioneered the discipline, its form is normative for the other two.
   loss ledger.
 - **Content-addressed identity — one discipline, one arena.** Structural
   content keys (surfaces, encodings, and renderings excluded) identify forms,
-  formulas, and expressions across all three slices. The realization target
-  is a single shared structured-term store serving all three (the
-  hash-consed, alpha-normalized term arena of
-  [`LOGIC-PERFORMANCE.md`](../slices/grounding/logic/design/LOGIC-PERFORMANCE.md)
-  § Grounding-layer computability); slice-local key predicates are staging
-  surfaces for that unification, not permanent forks.
+  formulas, and expressions across all three slices. See the [execution model](logic/design/LOGIC-PERFORMANCE.md)
+  for the scope of shared storage and normalization.
 - **The solver seam — logic-owned, observation-carried.** Budgeted evaluation
   and its incomplete-never-wrong contract live in `logic:`. When `lang:` or
   `math:` need heavy computation (parsers, provers, samplers, decompositions),
@@ -228,7 +225,7 @@ pioneered the discipline, its form is normative for the other two.
   never as a private budget vocabulary.
 - **The document set template.** Each slice keeps a manifesto with a
   document-set table, a `*-CONFORMANCE.md` gate matrix, and a
-  `*-REFERENCES.md` staging appendix. The conformance stance is shared and
+  `*-REFERENCES.md` source guide. The conformance stance is shared and
   literal: **a rule with no negative fixture is not enforced.**
 - **Naming-collision ledger.** Known benign collisions, recorded so greps
   don't mislead: `math:preservationLaw` is the algebraic
@@ -255,74 +252,20 @@ structural / SHACL well-formedness proxy; the depth target is a reasoner-driven
 counter-example whose malformed input the native solver runs to observe the
 missing entailment directly, and each scenario records its discharge honestly so
 the gap is surfaced (see
-[`LOGIC-CONFORMANCE.md`](../slices/grounding/logic/design/LOGIC-CONFORMANCE.md)).
+[`LOGIC-CONFORMANCE.md`](logic/design/LOGIC-CONFORMANCE.md)).
 
 ## The coverage duty
 
-Coverage is audited in both directions:
+Each slice's `docs.md` identifies the realized state of every design.
+Distinguish built behavior, partial support and design-only proposals.
+The [slice guide](../../docs/SLICE_GUIDE.md) defines the
+`gmeow:dimRealizedState` maturity measure. Cite a concrete input and
+a check for each enforcement claim.
 
-- **Design-promise direction:** every surface a design doc promises is
-  realized, explicitly gated as design-only in the doc itself, or carried by
-  a wired issue. Silent omission from a slice's own status table is a defect.
-- **Built-beyond-docs direction:** what is built often exceeds the documents;
-  when it does, the documents follow the built form. A stale "queued" or
-  "deferred" marker for work that has landed is a defect of the same weight
-  as an unrealized promise.
-
-The design-promise direction is now **gated, not audited by vigilance.** The per-doc
-realized-state column of a slice's `docs.md` design-set table (every artifact marked
-design-only / partial / built) is scored by the `gmeow:dimRealizedState` coverage dimension
-(`slices/core/documentation/module.ttl`; the standard is [`SLICE_GUIDE.md`](SLICE_GUIDE.md)
-§ 6.8). A design-set-table entry with **no** realized-state marker misses the dimension, so
-the silent omission this duty warns against is a scored, gating defect — the missing marker
-drops the slice below the tier it claims and the `asserted ⊄ earned` maturity gate reds the
-build. Because `gmeow:dimRealizedState` sits at the FULL floor, a grounding slice asserting
-`≥ FULL` cannot quietly drop a status-table marker; the gate bites before review does.
-
-Downstream, MAXIMAL GROUNDING (`.goals`) is a duty owed *to* the kernel:
-every slice grounds in `logic:`; every slice with a textual, nominal, or
-notational surface grounds it in `lang:`; every slice with quantities,
-magnitudes, rates, scores, or statistical claims grounds them in `math:`
-(`math:Quantity`, dimensions, and the statistics vocabulary) rather than
-minting bare numerics. A quantitative slice with no `math:` reference is
-carrying an ungrounded number.
-
-## Selected literal projection contracts
-
-`lang:literalValue` carries a complete RDF literal: lexical form, datatype,
-language and direction. Domain properties may specialize this carrier without
-moving their ownership, domain or cardinality into Lang. The named
-`lang:literalValueSchemaBridge` is an owned native correspondence to
-`schema:value`; its `ValidationOnly` judgment does not equate numeric, textual
-or domain-specific meanings.
-
-A mapping template may select that correspondence with
-`gmeow:tPredFromCorrespondence` instead of `gmeow:tPred`. Exactly one target mode
-is required. Selection admits the actual named correspondence, its canonical
-native content identity, original owned mapping artifact and exact source-property
-premises. The template subject and object must be the variables of one strictly
-admitted mandatory source atom. An unresolved alias, conflicting mode, malformed
-witness or missing source specialization fails before lowering or residue
-classification. A domain mapping cannot supply grounding authority by redeclaring
-a valid-looking correspondence.
-
-The native correspondence graph retains each binding's realized source body and
-selected dependency roster. The typed `<profile>.projection.json` product derives
-its forward CONSTRUCT and required SELECT checks from that same body. Transport
-reconstruction checks those independent binding premises; changing a product and
-its check list together cannot remove an obligation. Native content, catalog,
-binding and program identities bind the actual content and original source
-identities. `.rq` files remain human-readable views, not executable fallback inputs.
-
-All selected profiles in an operation preflight their matched subject/value rows
-against the same immutable input before any CONSTRUCT runs. A nonliteral,
-unbound or malformed value is an actionable refusal, never a filter, coercion or
-partial projection. Valid literals retain their RDF components unchanged.
-Installed consumers require the structural correspondence graph and exact bounded
-members of the authenticated cells and query archives; missing or duplicate
-required members fail closed.
-
-Authored fixture controls exercise these boundaries without producing the
-repository corpus. They do not establish generated-bundle, installed-consumer,
-whole-repository ratchet or full production acceptance; those require their
-separately selected authenticated producer outputs.
+Other slices use `logic:` for semantic rules, `lang:` for text, names and
+notation, and `math:` for quantities, magnitudes, rates and statistical
+claims. Consult the [literal projection contract](lang/design/LANG-PROJECTIONS.md#selected-literal-projection-contracts)
+before selecting a language-owned correspondence from a domain mapping.
+The [bridge inventory](logic/design/LOGIC-BRIDGES.md) and
+[mathematical projections](math/design/MATHEMATICS-PROJECTIONS.md)
+describe the commitments of the target views.

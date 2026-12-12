@@ -223,7 +223,7 @@ pub fn example_files(root: &Path) -> Result<Vec<PathBuf>, gmeow_errors::Diag> {
 /// `logic:GroundingCorrespondence` and, alongside it, representative `logic:`-native
 /// class-expression constructs (`logic:inverseFunctionalProperty`, `logic:oneOf`, …) purely
 /// to DEMONSTRATE the grounding surface. That is META/grounding material — the same doctrine
-/// (`docs/GROUNDING.md`, CONSTITUTION Principle 17) that keeps `graph/correspondence-laws`
+/// (`slices/grounding/README.md`, CONSTITUTION Principle 17) that keeps `graph/correspondence-laws`
 /// OUT of the reasoned object-level EDB applies to it: a worked grounding surface is a
 /// correspondence demonstration, not a production object-level ABox, so its out-of-fragment
 /// demonstration constructs must not enter object-level reasoning (where the native DL path

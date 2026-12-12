@@ -4,9 +4,9 @@
 # External openEHR blood pressure validation
 
 Check whether the same validator accepts the original composition and its
-[embedded projection](../../docs/APPLIED_CATEGORY_THEORY/usecase_openehr_bloodpressure.md)
+[embedded projection](../../slices/grounding/logic/design/correspondence/usecase_openehr_bloodpressure.md)
 under the supplied `Blutdruck.opt`. Both use the
-[shared composition fixtures](../../docs/APPLIED_CATEGORY_THEORY/fixtures/README.md).
+[shared composition fixtures](../../slices/grounding/logic/design/correspondence/fixtures/README.md).
 The Genkidata template is vendored under Apache-2.0. See `Blutdruck.opt.license`.
 
 These standalone probes require external infrastructure. The Rust correspondence

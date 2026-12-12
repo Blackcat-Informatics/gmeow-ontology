@@ -35,7 +35,7 @@
         <https://blackcatinformatics.ca/gmeow/slices/teleology> ;
     gmeow:sliceCoFoundationalWith <https://blackcatinformatics.ca/gmeow/slices/lang> ,
         <https://blackcatinformatics.ca/gmeow/slices/math> ;
-    gmeow:sliceConsumer "The reasoning layer and every projection consumer: the native `logic:` solver is the production reasoning authority, and OWL/Datalog/SHACL/Prolog/N3 reasoners consume generated views of it (Principle 17). Foundational by Principle 15: it serves every consumer by construction, and it anchors the co-foundational grounding kernel (docs/GROUNDING.md) as the semantic target of the `lang:` denotation seam and the `math:` compilation seam."@x-gmeow-english ;
+    gmeow:sliceConsumer "The reasoning layer and every projection consumer: the native `logic:` solver is the production reasoning authority, and OWL/Datalog/SHACL/Prolog/N3 reasoners consume generated views of it (Principle 17). Foundational by Principle 15: it serves every consumer by construction, and it anchors the co-foundational grounding kernel (slices/grounding/README.md) as the semantic target of the `lang:` denotation seam and the `math:` compilation seam."@x-gmeow-english ;
     gmeow:sliceQualityTier gmeow:tierRegistered .
 
 # --------------------------------------------------------------------------- #
@@ -43,7 +43,7 @@
 #
 # `logic:` is the neutral registrar that hosts the closed set of eleven
 # sanctioned cross-grounding reference channels between `lang:`, `math:`, and
-# `logic:` as canonical gmeow:Seam individuals (docs/GROUNDING.md, "The seam
+# `logic:` as canonical gmeow:Seam individuals (slices/grounding/README.md, "The seam
 # registry"). This registry is governance data, never object-level reasoned: a
 # Manifest-role reference such as gmeow:seamCarryingTerm or
 # gmeow:seamFromSlice/gmeow:seamToSlice is not a semantic dependency edge, so
@@ -296,7 +296,7 @@
 # --------------------------------------------------------------------------- #
 # The logical grounding domain.
 #
-# One of the three subject-matter domains of docs/GROUNDING.md's "External
+# One of the three subject-matter domains of slices/grounding/README.md's "External
 # grounding ownership" table, declared here by the slice that owns it. A term
 # marked gmeow:groundingConceptDomain gmeow:groundingDomainLogical is a
 # GROUNDING CONCEPT that `logic:` must own; the tier rule fires when a grounding

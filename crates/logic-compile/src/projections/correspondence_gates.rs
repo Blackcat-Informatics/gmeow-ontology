@@ -432,7 +432,7 @@ fn preservation_gate(c: &Correspondence) -> GateVerdict {
     }
 }
 
-/// The **Composition gate** (take1 §8.1): a sequential composite may only *weaken* the
+/// The **Composition gate**: a sequential composite may only *weaken* the
 /// rung. The weaker declaration is a necessary lower bound, not a proof that
 /// the two optics compose at that type. Each claimed law has its own premises.
 fn composition_gate(

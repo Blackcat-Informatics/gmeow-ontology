@@ -883,7 +883,7 @@ fn walk_markdown(dir: &Path, out: &mut Vec<std::path::PathBuf>) -> Result<(), gm
 /// every recursively-discovered per-slice Markdown source (the `docs.md` guide AND
 /// every nested `design/*.md` / other `*.md` — the same `text/markdown` set the
 /// model projects as first-class `DocMarkdownDocument`s), the vendored documentation
-/// site assets (`crates/docs/assets/**`), slice `examples/*.ttl`, `docs/four-boxes.md`,
+/// site assets (`crates/docs/assets/**`), slice `examples/*.ttl`, shared publications, citation ledger and linked files,
 /// per-slice `i18n/<lang>.po` gettext translation catalogs, per-slice
 /// `shapes.ttl` SHACL constraint files, per-slice `tests/competency.ttl`
 /// competency-question overlays, per-slice `tests/conformance-fixtures/*.ttl` /
@@ -976,10 +976,7 @@ pub(crate) fn docs_source_files(
         // `gmeow:cqQueryFile` this slice's `competency.ttl` declares may resolve here.
         walk_files(&dir.join("queries"), &mut files)?;
     }
-    let four_boxes = root.join("docs").join("four-boxes.md");
-    if four_boxes.is_file() {
-        files.push(four_boxes);
-    }
+    gmeow_docs::publications::extend_publication_inputs(root, &mut files)?;
     // NOTE: the term content manifest is NOT declared here. The in-pipeline
     // `DocsRenderStage` consumes `stage-term-manifest` as an upstream PRODUCT and
     // reads the fresh manifest bytes off it (see `render_docs_graph`), so the cache
@@ -1111,7 +1108,7 @@ impl Stage for DocsRenderStage {
         // v6: adds `term_loss_digest_from_upstream`, folding the dynamic per-term
         // projection-loss join from the `stage-mappings` product's live
         // `GRAPH_PROJECTION_LEDGER` graph.
-        "docs_render.v18-admit-rendered-graph"
+        "docs_render.v19-publications"
     }
     fn input_files(&self, root: &Path) -> Result<Vec<std::path::PathBuf>, gmeow_errors::Diag> {
         // Guides, four-boxes patterns and locale catalogs contribute to the graph

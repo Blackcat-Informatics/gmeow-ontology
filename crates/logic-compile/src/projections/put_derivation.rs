@@ -11,7 +11,7 @@
 //! folds the result back so every up-lift leg is a projection of the *same* canonical
 //! object as its `get`.
 //!
-//! # The two lawful sources of `put` (take1 §6.1) — and the honest floor
+//! # The two lawful sources of `put` — and the honest floor
 //!
 //! Lawful `put` comes from exactly two sources, never from naive backward-execution (the
 //! amnesic anti-pattern):
@@ -212,7 +212,7 @@ pub fn derive_put(c: &Correspondence) -> gmeow_errors::Result<PutDerivation> {
             residue: vec![
                 "put minted-with-claim: a candidate preimage under a declared law status, \
                  NOT a lawful recovery — naive backward-execution is forbidden as the \
-                 architecture (take1 §6.1)"
+                 architecture"
                     .to_owned(),
             ],
         })),
@@ -222,7 +222,7 @@ pub fn derive_put(c: &Correspondence) -> gmeow_errors::Result<PutDerivation> {
         PutClass::Unsupported => Ok(PutDerivation::Unsupported {
             residue: vec![
                 "up-lift unsupported: get is non-injective and the cell carries neither a \
-                 mnemomorphic witness nor a co-authored put-with-claim (take1 §11)"
+                 mnemomorphic witness nor a co-authored put-with-claim"
                     .to_owned(),
             ],
         }),

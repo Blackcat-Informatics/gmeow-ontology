@@ -1595,6 +1595,7 @@ dependencies = [
  "gmeow-logic-compile",
  "gmeow-ns",
  "gmeow-validate",
+ "pulldown-cmark",
  "purrdf",
  "purrdf-core",
  "purrdf-hash",
@@ -1603,6 +1604,7 @@ dependencies = [
  "regex",
  "serde",
  "serde_json",
+ "sha2",
  "tempfile",
 ]
 

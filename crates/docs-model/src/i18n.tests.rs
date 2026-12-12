@@ -223,10 +223,10 @@ fn ui_string_uses_override_when_present() {
 
 #[test]
 fn ui_templates_key_count_is_pinned() {
-    // 60 legacy nav/page/section/category/footer keys + 159 `body_*` chrome
+    // 62 nav/page/section/category/footer keys + 159 `body_*` chrome
     // keys routing the Markdown body renderers through the override catalog
     // (incl. the pipeline-stage attach surface: body_pipeline_attaches[_blob]).
-    assert_eq!(UI_TEMPLATES.len(), 219);
+    assert_eq!(UI_TEMPLATES.len(), 221);
 }
 
 #[test]

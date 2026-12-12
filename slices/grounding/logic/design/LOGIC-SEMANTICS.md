@@ -3,6 +3,8 @@
 
 # GMEOW Logic — Formal Semantics
 
+[Grounding](../../README.md) · [Logic](../docs.md) · [Probability](../../math/design/MATHEMATICS-PROBABILITY.md) · [Meaning](../../lang/design/LANG-MEANING.md)
+
 > The formal-semantics member of the
 > [GMEOW Logic document set](LOGIC.md#the-document-set). It defines the unified core, the
 > triple-term/assertion rules, the reasoning contract's semantic meaning, the typed reasoning
@@ -26,19 +28,17 @@
   single semantics, selected by the contract's Closure facet (see
   [LOGIC-CONTRACT.md](LOGIC-CONTRACT.md)).
 - **Monotonic and non-monotonic rules.** Monotonic derivation *and* defeasible defaults,
-  negation-as-failure, and classical negation. Recursion is unrestricted. Existential rules
+  negation-as-failure, and classical negation. Recursive programs require explicit admission. Existential rules
   (tuple-generating dependencies) permit value invention. Which non-monotonic semantics governs a
   rule set is **declared, not assumed** — it is the Model-semantics and Negation facets of the
   reasoning contract (see [The reasoning contract](#the-reasoning-contract)).
-- **Logic programming, Prolog-grade.** Unification, goal-directed resolution through subsumptive
-  demand transformation, query-as-program, builtins, and generative/relational computation. The
-  engine runs **both** directions through one fixpoint core: forward materialization and
-  classification *and* demand-restricted goal resolution. Graph query becomes a projection of goal
-  resolution, not a separate paradigm. Procedural control — cut — is retired and rejected.
+- **Logic programming.** Unification, goal-directed resolution, builtins
+  and relational computation. The [runtime](LOGIC-RUNTIME.md) identifies
+  the admitted forms of forward and backward evaluation.
 - **Contextual, temporal, modal, and probabilistic scope as first-class.** Every axiom or clause
   may carry standpoint, valid time, asserted time, provenance, confidence, modality, and
-  disclosure/display state. These four quantitative axes are distinct and **not interchangeable**
-  (see [Confidence, probability, weight, evidence](#confidence-probability-weight-and-evidence)).
+  disclosure or display state. Keep the four quantitative axes separate
+  (see [Confidence, probability, weight and evidence](#confidence-probability-weight-and-evidence)).
   Temporal scope ties to the temporal query algebra.
 - **Paraconsistency.** A contradiction does not explode the model. Inconsistency is localized to
   the contexts and scopes that disagree, witnessed explicitly, and reasoned around. The guarantee is
@@ -49,14 +49,15 @@
   metadata are native, not encoded — but a triple term *names* a proposition; it does not assert it
   (see [Triple terms, reifiers, and assertion](#triple-terms-reifiers-and-assertion)).
 
-These three concerns, which OWL tends to entangle, are kept distinct: **logical structure** (what
-follows from the canonical model), **validation** (what data is ill-formed for a target purpose),
-and **projection** (what weaker consumers can safely receive).
+Distinguish [logical consequence and validation](LOGIC-VALIDATION.md#inference-and-validation)
+from the [preservation claim](LOGIC-CONFORMANCE.md#the-loss-ledger-and-preservation-claims)
+that a consumer can make about a projection.
 
 ## Canonical Model
 
-`logic:` resolves to `https://blackcatinformatics.ca/logic/`, declared once in the unified prefix
-registry alongside `gmeow`, so it propagates to every serializer and the JSON-LD context.
+The [logic namespace](https://blackcatinformatics.ca/logic/)<!-- cite:063f173f800151f2 -->
+is declared in the prefix registry alongside `gmeow:`. Serializers and the
+JSON-LD context use that declaration.
 
 The core authoring vocabulary includes:
 
@@ -79,39 +80,24 @@ reifier. `logic:` lifts that same form from statements-about-facts to axioms-and
 
 ### RDF 1.2 triple terms, precisely
 
-`logic:` targets **normative RDF 1.2**, and uses the term *RDF 1.2 triple terms* consistently —
-never "RDF-star," except when discussing lineage (the RDF-star community drafts that preceded RDF
-1.2). The distinction is operational, not pedantic: the storage substrate **dropped RDF-star support
-in favor of RDF 1.2**, and RDF 1.2 no longer admits triple terms in subject position. RDF 1.2 *Full*
-conformance supports graphs and datasets whose triples contain triple
-terms (in object position); *Basic* conformance excludes triple terms entirely. Symmetric or
-generalized forms that place triple terms in subject, predicate, or graph-name position are
-**non-standard extensions** that cause interoperability problems.
+The [RDF 1.2 Concepts draft, §§1.5, 2, 3.1 and 3.6](https://www.w3.org/TR/rdf12-concepts/)<!-- cite:logic-semantics-rdf -->
+distinguishes Full conformance, which supports triple terms, from Basic
+conformance, which excludes them. A triple term can occupy object position,
+including within another triple term. A subject must be an IRI or blank node
+and a predicate must be an IRI.
 
-Rule:
-
-> `logic:` MUST restrict canonical RDF output to normative **RDF 1.2 Full**. Any symmetric or
-> generalized use of triple terms outside normative positions is an **internal IR extension** and
-> MUST be downcast or rejected before emitting public RDF 1.2 artifacts.
-
-This strengthens the projection doctrine: normative RDF 1.2 Full is the canonical *interchange*
-surface; any more-general internal graph calculus is a **compiler concern**, not a standards
-ambiguity exposed to consumers.
+GMEOW selects Full conformance. Any internal representation that generalizes
+the permitted positions must lower to a legal RDF graph with an explicit
+preservation judgment or fail before publication.
 
 ### Triple terms, reifiers, and assertion
 
-The single most bug-prone confusion in a triple-term logic is treating `<<( x rdf:type T )>>` as
-*both* a quoted object and an asserted fact. The rule that prevents it, stated early and normatively:
-
-> A triple term denotes a **proposition-shaped term**. It does **not**, by itself, assert the
-> embedded triple. Assertion, quotation, denial, refutation, provenance, confidence, and
-> world-indexed truth are all mediated by explicit `logic:` predicates.
-
-So a triple term gives **statement grouping** — the ability to name, quote, and annotate a
-statement — and nothing more. Modal force, epistemic stance, and truth-in-a-world come only from
-predicates over the reifier; they are never implicit in the quoting. This rule recurs wherever
-triple terms appear (the foundation's modal lowering, the worlds layer), and it is the reason the
-foundation needs explicit lowering rather than getting modality "for free."
+A graph containing only `:report rdf:reifies <<( :x rdf:type :T )>>` asserts
+a relation between `:report` and a triple term. The graph does not assert
+`:x rdf:type :T`. Adding that triple as a member of the graph asserts it.
+The reifier can carry a standpoint, time or provenance independently of the
+assertion. This distinction also governs the foundation's modal lowering and
+world indexing.
 
 Selected-theory execution admits two closed assertion routes:
 
@@ -302,15 +288,19 @@ They compose rather than exclude.
 
 | Facet | Value | Formal meaning | Decidability character |
 |---|---|---|---|
-| Model semantics | least-model (positive Horn) | monotonic Horn entailment; the least model | terminating for the function-free fragment |
-| Model semantics | least-model + stratified default negation | the unique perfect model under stratification | PTIME data complexity |
-| Model semantics | well-founded | well-founded semantics; three-valued | total, polynomial |
-| Model semantics | stable-model | answer-set / stable-model semantics; possibly several models | NP-hard |
+| Model semantics | least-model (positive Horn) | least-model entailment | finite saturation for function-free rules over a fixed finite domain |
+| Model semantics | least-model + stratified default negation | complete lower strata before applying default negation | requires finite saturation in each of finitely many strata |
+| Model semantics | well-founded | allows an undefined truth value | on finite ground inputs, distinguish an undefined value from an incomplete run |
+| Model semantics | stable-model | possibly zero, one or several stable models | finite ground normal programs admit a finite candidate search |
 | Negation operators | `{default}` / `{explicit}` / both | which "not" a rule may use; a **set**, composed *with* a model semantics, never one of its own | inherits the model semantics it composes with |
-| Truth / inconsistency | a Belnap-family configuration (FDE, LP, K3, …) | four-valued / paraconsistent truth; contradiction does not explode | localized, witness-bearing |
+| Truth / inconsistency | selected algebra, admissible valuations and designated values | [truth policy](LOGIC-CONTRACT.md#truth-values-admissible-valuations-and-the-designated-value-policy) | contradiction tolerance depends on the selection |
 | Uncertainty | `{probabilistic}` (and/or weighted, fuzzy) | a graded-belief **measure** carried alongside the model semantics | requires a declared dependency model |
 
-Two attributions matter especially, because the old single-column table got them wrong:
+For the [stable-model definition](https://www.cs.utexas.edu/~vl/papers/stable.pdf)<!-- cite:logic-semantics-stable -->,
+test a candidate against the program reduced relative to that candidate.
+A result for one model does not prove a claim for all models.
+
+Two distinctions matter when composing these facets.
 
 - **Stratified negation-as-failure is not a model semantics of its own.** It is least-model semantics
   composed with the `Negation` facet value `{default}` under a stratification condition. Negation is a
@@ -384,9 +374,9 @@ to treat as logical proofs. It therefore stays out of the canonical declarative 
 > typed retirement diagnostic before execution; no preset licenses it, and an artifact containing
 > cut is rejected rather than projected as a declarative rule (see [LOGIC-IR.md](LOGIC-IR.md)).
 
-This preserves Prolog-grade *computation* (in its own profile, where it belongs) without letting
-procedural pruning become part of the logic's truth theory or contaminate the faithful-by-
-construction explanation contract.
+For example, a procedure that stops at the first matching rule can return
+a different answer when two clauses exchange places. A claim of logical
+consequence needs a justification beyond which clause the evaluator tried first.
 
 ### Confidence, probability, weight, and evidence
 
@@ -408,7 +398,9 @@ The governing rules:
 > `probabilistic`. A `logic:confidence` annotation MUST NOT be interpreted as a probability unless an
 > explicit mapping to `logic:probability` is declared.
 
-ProbLog-style inference is thus a *facet value*, not a default reading of every confidence number.
+The [ProbLog modeling guide, §2.2.1](https://problog.readthedocs.io/en/latest/modeling_basic.html)<!-- cite:logic-semantics-problog -->
+illustrates probability attached to a fact. GMEOW requires a selected
+probability model before drawing probabilistic conclusions from assertions.
 
 #### Marginals by weighted model counting
 
@@ -655,64 +647,45 @@ passes and certifies nothing).
 
 ## Turing-Completeness, Decidability, and Termination
 
-**Turing-completeness is a design goal, not a side effect.** `logic:` is meant to compute, not
-merely classify — a general-purpose substrate in which any computable function is expressible as a
-logic program. Builtins, arithmetic, unrestricted recursion, value-inventing existential rules, and
-backward goal resolution are together Turing-complete, and that is the intent: the logic can express
-its own transformations, validations, and solver-layer computations — including, metacircularly, the
-rules that generate its own downcast projections.
+Turing completeness is a design objective. A list of features such as recursion,
+arithmetic and witness generation is insufficient to prove it for an executable
+fragment. A proof would need an encoding of a universal computation and an
+argument that evaluation preserves it. The
+[computability results in §§8 and 11](https://www.cs.virginia.edu/~robins/Turing_Paper_1936.pdf)<!-- cite:logic-semantics-turing -->
+explain why an unrestricted system capable of such a simulation cannot offer
+a general termination decision.
 
-Turing-completeness entails undecidability and the halting problem, by Church and Turing. That is a
-theorem and the accepted shadow of a deliberately chosen capability, not a defect to be patched.
-`logic:` manages it the way the project manages every hard constraint: by making termination a
-**projection/profile property** and incompleteness **honest** rather than silent. Power at the
-center, guarantees at the edges.
+Keep three questions separate.
 
-**Decidability is a contract `Resource` facet, not a canonical-layer promise.** The canonical layer
-is maximally expressive and therefore only *semi-decidable*: consequences are enumerable, but the
-*absence* of a proof need not be decidable in finite time. The decidable, tractable systems are
-exactly the projections: OWL 2 EL (PTIME), OWL 2 DL (decidable, N2EXPTIME-complete), Datalog (PTIME
-data complexity, terminating because function-free over a finite domain), and the chase-terminating
-existential-rule fragments. "Decidability" joins "OWL-compatibility" as something a consumer **buys
-by selecting a `Resource` facet** that names a certified-complete fragment, recorded in the
-preservation judgment of any lowering it travels through.
+1. **Is the problem decidable?** Name the problem, semantics and measure.
+   For ontology consistency, [OWL 2 Profiles, §5, Table 10](https://www.w3.org/TR/owl2-profiles/)<!-- cite:logic-semantics-owlprofile -->
+   gives PTIME-completeness for EL and N2EXPTIME-completeness for general
+   OWL 2 under Direct Semantics in combined complexity. These bounds do not
+   characterize all query languages or the cost of a particular run.
+2. **Does the chosen procedure terminate?** Over a fixed finite domain, a
+   positive function-free program has finitely many possible ground facts.
+   Adding new witnesses can invalidate that argument. For example,
+   `A(x) → ∃y (R(x,y) ∧ A(y))` can generate a fresh successor at every
+   step from `A(a)`. A guard covering the body's variables alone does not
+   stop this chase. A [termination certificate](LOGIC-PERFORMANCE.md#chase-doctrine)
+   is sufficient for its specified procedure. Failure to find one does not
+   prove divergence.
+3. **Did this evaluation complete?** A terminating program can still exhaust
+   a finite budget. Report `evaluation = budget-exhausted` and
+   `completeness = incomplete` when that happens. Keep committed witnesses.
+   A search that has established neither support nor opposition before the
+   cutoff reports `undetermined`. Reserve `neither` for a conclusive search.
 
-**Contracts certify decidable fragments statically.** A model or slice may select a `Resource` facet
-declaring that it lives in a decidable, terminating fragment — DL-safe rules, stratified negation,
-weakly- or jointly-acyclic existential rules, guarded or sticky TGDs — and the compiler **statically
-certifies membership**, flagging violations the same way it flags any structural anti-pattern.
-Because termination is itself undecidable, certification uses *sufficient* acyclicity conditions, not
-a complete test — a known, accepted tradeoff. Inside a certified fragment there is a hard termination
-and complexity guarantee, and the result reports `completeness = complete-for-fragment`; outside it,
-full expressivity and an explicit `completeness = incomplete` (typically alongside
-`evaluation = budget-exhausted`).
-
-**The canonical engine is sound-but-incomplete under an explicit budget.** Operationally the solver
-runs under stratified semi-naive evaluation, subsumptive demand transformation over that fixpoint,
-and a resource budget — the
-`bounded` value of the contract's `Resource` facet, generalized. When the budget is exhausted it
-returns `evaluation = budget-exhausted` with `completeness = incomplete`, never a false answer.
-Soundness is total; completeness is relative to the budget and the certified fragment. Because
-`logic:` is open-world, paraconsistent, and provenance-carrying, budget exhaustion is a normal state,
-not a crash: the query returns the answers and witnesses found so far plus an explicit incompleteness
-marker. Unprovable-within-budget is **not** false, and it is **not** the Belnap `neither` either: a
-search that ran out of budget has not *established* the absence of a proof, so its information state is
-`undetermined` (witnesses found so far are reported as provisional `supported`/`opposed`/`both`) — never
-`opposed`, never the conclusive `neither`, and — since the engine *did* reason — never `not-evaluated`.
-
-OWL 2 DL is decidable but N2EXPTIME-complete, the everyday face of "decidable but intractable."
-`logic:` does not hide that cost behind a silent timeout; it makes the decidability class, the
-fragment certification, and the budget boundary explicit, machine-readable, and tested.
+The [resource facet](LOGIC-CONTRACT.md) states the selected fragment and
+budget. [Context strata](#decidability-across-the-context-strata) specify the
+additional evidence needed to claim completeness within a world.
 
 ## The `logic:` Foundation (UFO⁺)
 
-A maximally expressive logic demands a foundational ontology authored *in that logic*, not imported
-from a weaker one. "gUFO" is *gentle* UFO — a deliberately lightweight OWL 2 realization that drops
-the modal distinctions and higher-order types of full UFO to stay inside OWL's decidable ceiling, so
-it embodies the very restraint `logic:` rejects. The foundational theory — **UFO⁺** — is authored
-canonically in the `logic:` namespace; gUFO becomes a generated down-projection (the gUFO/BFO/DOLCE
-distinction is in
-[LOGIC-FOUNDATION.md](LOGIC-FOUNDATION.md#foundation-projection-and-discipline)).
+GMEOW authors UFO⁺ in the `logic:` namespace. The
+[foundation charter](LOGIC-FOUNDATION.md#foundation-projection-and-discipline)
+compares its identity, dependence and world conditions with gUFO. The
+[bridge catalog](LOGIC-BRIDGES.md) identifies what each mapping preserves.
 
 The foundational categories are `logic:` terms in the one namespace: `logic:Kind`, `logic:SubKind`,
 `logic:Phase`, `logic:Role`, `logic:Category`, `logic:Mixin`, `logic:RoleMixin`, `logic:PhaseMixin`,
@@ -775,12 +748,13 @@ operators are the **standard translation** of modal logic into first-order logic
   unbounded space of all logically possible worlds — evaluation is bounded universal quantification,
   not full modal theorem proving.
 
-**Second-order identity supply is HiLog/F-logic reification, not native second-order logic.** Types
-are reified as first-order individuals (the OWL-punning move GMEOW already uses), so "quantifying
-over types" becomes first-order quantification over those individuals: `logic:suppliesIdentity(K, x)`
-is a first-order relation, and "every object instantiates exactly one ultimate sortal" is a
-first-order **counting constraint** over `instantiates(x, K) ∧ Kind(K)`. This is the Flora-2/Ergo
-lineage: syntactically second-order, semantically first-order, executable.
+**Identity supply.** The [HiLog account](https://www3.cs.stonybrook.edu/~kifer/TechReports/hilog.pdf)<!-- cite:logic-semantics-hl -->
+distinguishes higher-order syntax from first-order semantics. Here the objects
+representing types are individuals in the domain. `logic:suppliesIdentity(K, x)`
+is a first-order relation. Requiring exactly one ultimate sortal amounts to
+a counting constraint on the individuals satisfying
+`instantiates(x, K) ∧ Kind(K)`. This quantification ranges over represented
+types and does not range over all possible subsets of the domain.
 
 **The lowering is specified by the disciplines it replaces.** Over the gUFO downcast the lowered rules
 must produce exactly the verdicts the external structural checks yield — the conformance suite is the
@@ -985,14 +959,10 @@ conformance category checks the materialized closure for it. It gives counterfac
 constructing a context. It constrains what is derived; it is not a termination argument, and
 decidability comes from the fragment the program is evaluated in, as stated below.
 
-**Generative counterfactual contexts (the frontier).** Genuine Lewis/Stalnaker counterfactuals: *if A
-had been, C would follow*, where the A-context must be **constructed**. This is what an AI agent does
-when it plans, models another mind (theory of mind = the held/projected divergence run forward), or
-weighs a risk. The enabling reuses everything above: a counterfactual context is a **derived `logic:`
-context** whose contents are *computed by a revision rule*, not asserted; the depiction seam generalizes
-to a counterfactual seam; context construction is a logic program (the Turing-complete payoff); and
-**closeness is declared data, not a fixed semantics** (Lewis comparative similarity = a generalized
-closeness poset over contexts).
+**Generative counterfactual contexts.** To ask whether `C` would follow
+given `A`, the selected revision rule constructs a context admitting `A`.
+Its ordering of alternatives is part of the request. The resulting judgment
+belongs to that context and cannot silently change the base context.
 
 ### Inconsistency across contexts, and context-indexed entailment
 
@@ -1021,35 +991,33 @@ queries that touch it, and reasoned around. It is not a global inconsistency tha
 and it is not silently repaired into apparent consistency. "Consistent" is the wrong predicate; the
 right ones are *world-local entailment scope* and *contained, witnessed inconsistency*.
 
-### Deterministic revision: taming the AGM mutation explosion
+### Deterministic revision
 
-Generative counterfactual reasoning computes AGM belief revision — minimally mutate a base context to
-admit `A`, then chase. The hazard is real: revision is **not uniquely determined**. Retracting facts to
-admit `A` in a tightly-linked graph can be done many ways (the multiple-maximal-consistent-subsets
-problem, exponential). Stalnaker assumes a single closest context; Lewis admits ties, and resolving a
-tie means quantifying over *all* closest contexts. Naive generative revision is a branching bomb: one
-retracted fact (a failed mitigation) can break dozens of dependencies, each with several minimal repairs.
+The [partial-meet theory of contraction and revision](https://doi.org/10.2307/2274239)<!-- cite:logic-semantics-agm -->
+motivates the question of which information to retain when admitting a
+new proposition. GMEOW specifies its own deterministic selection policy.
+It does not claim that an arbitrary priority order satisfies the AGM
+postulates.
 
-`logic:` does not defuse this by computing the permutations. It takes the design's own clause
-literally — **closeness is declared data, not a fixed semantics** — and recognizes that the selection
-among minimal revisions is exactly AGM's **epistemic entrenchment** (Gärdenfors–Makinson: entrenchment
-orderings correspond to revision functions; a *total* order gives a unique, maxichoice revision). A
-declared entrenchment ordering yields a single revised context, with no branching.
+Suppose admitting `A` requires withdrawing one of two incompatible supports.
+Priorities on their types may leave both supports tied. A unique revision
+needs a unique choice among admissible repairs, including a rule for residual
+ties. A [revision](../../../../docs/POSITIONS/revision-and-erasure.md)
+changes the selected context and grants no permission to erase evidence.
 
-**Deterministic revision** is the default, and the only mode generative revision runs in unless a slice
-opts out:
+The default contract requests one revised context.
 
-- **Ties are broken by declared type-level priority** — an entrenchment ordering for which `logic:`
-  already owns the vocabulary: norm precedence (`gmeow:overrides`, `gmeow:AuthorityLevel`'s
+- **Apply declared type-level priorities.** Examples of ordering data include
+  norm precedence (`gmeow:overrides`, `gmeow:AuthorityLevel`'s
   `absolute ≻ high ≻ medium ≻ conditional`, `gmeow:PrecedenceTenure`), risk grading
   (`gmeow:moreSevereThan`, `causalModality`'s `necessitates ≻ promotes ≻ enables`), source warrant
   (`gmeow:SourceTier` / `EvidenceClass`), and the `gmeow:sharpens` poset. The revision retracts the
-  *least entrenched* facts first; a total order picks exactly one context.
+  least entrenched supports first when this selects a unique admissible repair.
 - **A genuine tie is not enumerated.** If the order is partial and leaves two minimal revisions
   incomparable, the solver does **not** branch — the revision *ran* but selected no unique context, so
   it returns `information = undetermined` (the classification is not established because the selection
   was ambiguous; this is neither the conclusive Belnap `neither` nor `not-evaluated`) within budget.
-- **Multi-context quantification is opt-in and budget-capped.** A slice that needs Lewis ties — `C` in
+- **Multi-context quantification is opt-in and budget-capped.** A slice that needs to test `C` in
   *every* closest `A`-context (skeptical) or in *some* (credulous) — may request it as a non-default
   contract under a hard branch budget that degrades to an incomplete result on exhaustion. Never the
   default, never unbounded.
@@ -1146,8 +1114,4 @@ identified units, and a procedure with a run. The competency queries list the sp
 realizes and the distinct units sharing the model through the path
 `logic:isConcretizationOf/logic:isDeterminationOf*`.
 
----
-
-*Works cited here — AGM revision, Lewis/Stalnaker counterfactuals, Church/Turing, HiLog, F-logic,
-the chase, well-founded and stable-model semantics — are listed in
-[LOGIC-REFERENCES.md](LOGIC-REFERENCES.md).*
+See also the [source guide](LOGIC-REFERENCES.md).

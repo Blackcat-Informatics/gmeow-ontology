@@ -3,6 +3,8 @@
 
 # GMEOW Logic — The Reasoning Contract
 
+[Grounding](../../README.md) · [Logic](../docs.md) · [Probability models](../../math/design/MATHEMATICS-PROBABILITY.md) · [Meaning](../../lang/design/LANG-MEANING.md)
+
 > How GMEOW's reasoning configuration is specified. This document
 > defines how a reasoning request is specified. It is a member of the GMEOW Logic design set
 > (see [`LOGIC.md`](LOGIC.md)); the formal semantics each facet selects are made precise in
@@ -115,22 +117,22 @@ Three cardinalities deserve emphasis because the earlier framing flattened them:
 
 ### Truth values, admissible valuations, and the designated-value policy
 
-Paraconsistency is **not** a single interchangeable setting. It is modelled in **three** parts that
-vary independently:
+The [four-valued account](https://doi.org/10.1007/978-94-010-1161-7_2)<!-- cite:logic-contract-belnap -->
+distinguishes an order of information from an order of truth. GMEOW
+specifies three parts of a consequence policy.
 
-1. a **truth algebra** — the **Belnap bilattice** with the four values *true*, *false*, *both*
-   (over-determined / glut), and *neither* (under-determined / gap);
+1. a **truth algebra** with four values, *true*, *false*, *both* (glut)
+   and *neither* (gap),
 2. an **admissible-valuation set** (the **gap/glut policy**) — which of the four values a valuation is
    *allowed* to assign. Forbidding the gap, forbidding the glut, or forbidding both carves the classic
    sub-logics out of the *same* algebra; and
 3. a **designated-value set** — which values count as *designated*, i.e. which count as "holding" for
    the purpose of consequence.
 
-It is a **formal error** to say FDE and LP differ only in their designated values. In the standard
-presentations **both designate *true* and *both***; what distinguishes them is the
-**admissible-valuation set** — LP forbids the *neither* gap (every atom is at least true or false),
-while FDE admits all four values. K3 is the dual restriction (it forbids the *both* glut), and classical
-logic forbids both gap and glut. Only the three components together separate these related logics:
+In the following GMEOW presets, FDE and LP designate the same values.
+LP excludes the gap from its admissible valuations. K3 excludes the glut.
+The classical preset excludes both. A table of designated values alone
+cannot capture these differences.
 
 | Logic | Admissible values | Designated |
 |---|---|---|

@@ -4,18 +4,18 @@
 # Foundation grounding correspondences
 
 > **Status: realized and shipped.** The canonical source is
-> [`slices/grounding/logic/mappings/grounding-bridges.ttl`](../slices/grounding/logic/mappings/grounding-bridges.ttl)
+> [`slices/grounding/logic/mappings/grounding-bridges.ttl`](../mappings/grounding-bridges.ttl)
 > and
-> [`slices/grounding/logic/mappings/foundation-bridges.ttl`](../slices/grounding/logic/mappings/foundation-bridges.ttl).
+> [`slices/grounding/logic/mappings/foundation-bridges.ttl`](../mappings/foundation-bridges.ttl).
 > It compiles to content-addressed `logic:Correspondence` records in the
 > `graph/correspondence-laws` named graph of `generated/dist/gmeow.gts`.
 > The target-specific SSSOM tables under `generated/mappings/` are generated review views,
 > not alignment authorities.
 
 This is the concrete grounding instance of the correspondence calculus in
-[`LOGIC-CORRESPONDENCE.md`](../slices/grounding/logic/design/LOGIC-CORRESPONDENCE.md)
+[`LOGIC-CORRESPONDENCE.md`](LOGIC-CORRESPONDENCE.md)
 and its applied-category-theory rationale in
-[`take1.md`](./APPLIED_CATEGORY_THEORY/take1.md). It applies four constitutional
+[the rationale](correspondence/rationale.md). It applies four constitutional
 rules together:
 
 - **Principle 4:** one canonical source; SSSOM and other interchange dialects are
@@ -33,12 +33,13 @@ All formal and upper-ontology grounding is owned by the `logic:` grounding
 slice. Every catalog row is oriented the same way:
 
 ```text
-canonical logic: source  --get / projection-->  external target view
+canonical grounding source  --get / projection-->  external target view
 ```
 
 The external vocabulary is never the source from which GMEOW derives its
-meaning. Inverse ingestion is the correspondence's `put` direction; it does not
-reverse semantic ownership.
+meaning. The [law domains](LOGIC-CORRESPONDENCE.md#independent-law-domains-and-evidence)
+distinguish a candidate inverse from a verified update. A registered seam
+permits the SUMO quantity row to name `math:Quantity` as its source.
 
 Each authored row is a native alignment cell — a reified RDF-1.2 match statement
 (`skos:*Match` / `owl:equivalent*`) carrying `gmeow:sssomFile` — whose reifier is
@@ -64,7 +65,7 @@ equivalence claim.
 | **OWL / RDFS** | `WellBehavedLens` + `InstitutionMorphism` | `SoundUnderApproximation` | The complete adapter, restriction, property-characteristic, and projector construct surface |
 | **SHACL Core / AF** | `AffineCorrespondence` + `InstitutionMorphism` | `ValidationOnly` | Validation shapes, property paths, constraints, rules, targets, and logical constraint operators |
 
-The [grounding inventory](./GROUNDING.md#grounding-inventory) reports
+The [grounding inventory](../../README.md#grounding-inventory) reports
 declarations by mapping file and admitted correspondences by family and
 preservation judgment. Multiple cells may name one target. Extend the catalog
 and its coverage test together when extending an adapter or target surface.
@@ -87,12 +88,16 @@ Shared labels do not erase differences in identity,
 participation, process/event, role, collection, or microtheory commitments.
 YAMATO uses the versioned
 `http://www.hozo.jp/owl/YAMATO20210808.miz.owl#` namespace. OpenCyc uses the
-permanent `http://sw.opencyc.org/concept/` identifiers published by the
-[OpenCyc KB repository](https://github.com/therohk/opencyc-kb).
+`http://sw.opencyc.org/concept/` identifiers. The
+[Hozo release listing](https://www.hozo.jp/onto_library/upperOnto.htm)<!-- cite:bridge-yamato -->
+identifies the YAMATO OWL export. The [OpenCyc archive](https://github.com/therohk/opencyc-kb)<!-- cite:bridge-cyc -->
+distinguishes the permanent-ID file from the human-readable export.
+The archive is a distribution mirror.
 
 ### gUFO is a projection floor, not the canon
 
-The gUFO catalog distinguishes validation from unsupported projections.
+The [gUFO definition of external dependence](https://nemo-ufes.github.io/gufo/#externallyDependsOn)<!-- cite:cbf1a257d1552e9e -->
+assigns that property to an extrinsic mode. The gUFO catalog distinguishes validation from unsupported projections.
 The unsupported cases preserve the following distinctions.
 
 - `logic:Disposition` against gUFO's coarser `gufo:IntrinsicMode`;
@@ -248,19 +253,29 @@ the GMEOW foundation. Their rows therefore carry
 related match, but the compiler never upgrades those rows to
 `owl:equivalentClass` or an equivalent preservation claim.
 
+Consult the [BFO release structure](https://github.com/BFO-ontology/BFO-2020)<!-- cite:26fb2f97548a220b -->
+for the distinction between Common Logic modules and the OWL artifact.
+The [SUMO source](https://github.com/ontologyportal/sumo/blob/master/Merge.kif)<!-- cite:bridge-sumo -->
+places both Object and Process under Physical. The catalog's selected
+correspondences do not assert the whole hierarchy.
+
 BFO target classes and labels are checked against the offline snapshot at
 `imports/targets/bfo.ttl`. BFO/OBO/SUMO target axioms remain outside the
 object-level reasoned closure.
 
 ### OWL and SHACL are dialect boundaries
 
-OWL/RDFS is a sound-under down-projection of the richer `logic:` source. Its
+The [OWL 2 EL grammar](https://www.w3.org/TR/owl2-profiles/#OWL_2_EL)<!-- cite:bridge-owl -->
+limits which class expressions the profile can express. GMEOW classifies
+the OWL/RDFS catalog as a sound under-approximation. Its
 rows cover the named constructs actually handled by the adapter, restriction
 frontend, and OWL projector; adding compiler support without a catalog row is a
 test failure.
 
-SHACL Core and SHACL-AF validate rather than entail. Their rows are therefore
-institution morphisms marked `ValidationOnly`, including the deliberate
+The [SHACL validation procedure](https://www.w3.org/TR/shacl/#validation)<!-- cite:bridge-shacl -->
+produces a report. [SHACL Advanced Features § 8](https://www.w3.org/TR/shacl-af/#rules)<!-- cite:bridge-af -->
+also specifies rules that can produce inferred triples. The GMEOW
+catalog uses `ValidationOnly` for these rows, including the deliberate
 `logic:onClass` split between OWL qualified restrictions and SHACL class
 targets.
 
@@ -417,11 +432,11 @@ selects by module.
 
 LOZE is a registered catalog family under the native kernel guard, owned by the
 `logic:` grounding slice (`gmeow:catalogFamily-loze` in
-[`catalog-families.ttl`](../dsl/mappings/catalog-families.ttl)). The family names a
+[`catalog-families.ttl`](../../../../dsl/mappings/catalog-families.ttl)). The family names a
 `gmeow:CatalogSource` pin that binds the upstream revision, each module's ontology IRI,
 import graph, SHA-256 and named-construct count, the rule file's SHA-256, the derived
 inventory path, the CC BY 4.0 licence and credit line, and the citation in
-[`references.ttl`](../metadata/references.ttl). The pin reuses the sources contract
+[`references.ttl`](../../../../metadata/references.ttl). The pin reuses the sources contract
 (`gmeow:contentDigest`, `gmeow:sourceLocation`), the versions contract
 (`gmeow:versionFingerprint`) and the rights contract (`gmeow:attributionText`).
 
@@ -513,26 +528,7 @@ composite, and a published trace that is not the derivation of the catalogs.
 
 ## Explicit non-foundation dispositions
 
-The OBO Sequence Ontology (`SO_`) and Emotion Ontology (`MFOEM_`) remain cited
-lineage and domain-specific alignment targets, not foundation bridge rows.
-Neither supplies a trustworthy identity-strength counterpart for a `logic:`
-foundation term: SO describes biological sequence entities, while MFOEM
-describes emotion and mental-functioning phenomena. Fabricating a broad
-foundation correspondence merely to make the inventory look complete would
-be semantically false. Their eventual term-level use must be routed through an
-owned grounding term with a specific warrant; until then the disposition is
-**citation/reference only**, not an unspecified deferral.
-
-## References
-
-- gUFO — Almeida et al., *gUFO: A Lightweight Implementation of the Unified
-  Foundational Ontology (UFO)*.
-- BFO 2020 — ISO/IEC 21838-2:2021 and the OBO Foundry BFO release.
-- DOLCE+DnS Ultralite (DUL) — Ontology Design Patterns DUL release.
-- YAMATO — Mizoguchi, *Yet Another More Advanced Top-level Ontology* and the
-  version-pinned Hozo OWL export.
-- OpenCyc — the permanent-identifier OWL export in
-  <https://github.com/therohk/opencyc-kb>.
-- SUMO — Suggested Upper Merged Ontology, published OWL translation namespace.
-- W3C OWL 2, RDF Schema, SHACL Core, and SHACL Advanced Features.
-- Trojahn et al., *Foundational ontologies meet ontology matching: a survey*.
+The catalog treats Sequence Ontology (`SO_`) and Emotion Ontology
+(`MFOEM_`) as domain references. Neither supplies an admitted foundation
+bridge. A new bridge needs an owned source term and a warrant specific
+to the proposed relation. See [external grounding ownership](../../README.md#external-grounding-ownership).
