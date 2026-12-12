@@ -46,15 +46,11 @@
 //! the five scalar axes, the preservation polarity set + unsupported constructs, the
 //! whole provenance bundle (contract hash, query, conclusion, proof/counterproof refs,
 //! engine, budget, context, certified fragment, assumptions, contradiction witnesses),
-//! and the payload **discriminant**. What does NOT round-trip is the payload *contents*
-//! of the `Bindings` / `Marginals` surfaces. Derived `Inferred` rows do round-trip
-//! their full rule, immediate premises, source reifiers, and content-addressed identity.
-//! So the re-derived result carries an
-//! `Empty`/`Inferred(derived-only)` payload faithful for the *handle's* purpose (a
-//! consumer reads the verdict + provenance, and reads the closure from the dataset),
-//! and the parser is documented as reconstructing the verdict-and-provenance result,
-//! not the original bindings. This mirrors the C6 precedent: exact where it holds
-//! (axes/provenance), faithful-subset where the payload rows are carried elsewhere.
+//! and the payload **discriminant**. A `DagCycleWitness` retains all cycle members
+//! through `logic:dagCycleWitness`. Derived `Inferred` rows retain their full rule,
+//! immediate premises, source reifiers and content-addressed identity. Consumers
+//! read the closure and the original `Bindings` and `Marginals` rows from the
+//! respective stage datasets.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
@@ -1499,6 +1495,19 @@ fn project_payload(sink: &mut Sink, subject: &Node, payload: &ResultPayload) {
         ResultPayload::Inferred(axioms) => ("inferred", axioms.len() as u64),
         ResultPayload::Bindings(rows) => ("bindings", rows.len() as u64),
         ResultPayload::Marginals(rows) => ("marginals", rows.len() as u64),
+        ResultPayload::DagCycleWitness(members) => {
+            for member in members {
+                let node = if purrdf::iri::BaseIri::parse(member).is_ok() {
+                    Node::iri(member.clone())
+                } else {
+                    let node = Node::blank(sink.fresh_blank("cycle"));
+                    sink.push(node.clone(), PROV_VALUE, Node::string(member.clone()));
+                    node
+                };
+                sink.push(subject.clone(), logic("dagCycleWitness"), node);
+            }
+            ("dag-cycle", members.len() as u64)
+        }
         ResultPayload::Empty => ("empty", 0),
     };
     sink.push(
@@ -2110,6 +2119,12 @@ fn read_reasoning_result_expecting(
     // Payload discriminant — derived rows retain their complete receipts.
     let payload_kind = req(one_str("resultPayloadKind")?, "resultPayloadKind")?;
     let payload_count = req(one_u64("resultPayloadCount")?, "resultPayloadCount")?;
+    let cycle_members = parse_cycle_members(triples, subject)?;
+    if payload_kind != "dag-cycle" && !cycle_members.is_empty() {
+        return Err(result_err(
+            "graph/reasoning: unexpected dagCycleWitness for payload kind".into(),
+        ));
+    }
     let payload = match payload_kind.as_str() {
         "inferred" => {
             let rows = parse_derived_axioms(triples, subject)?;
@@ -2122,6 +2137,14 @@ fn read_reasoning_result_expecting(
         }
         "bindings" => ResultPayload::Bindings(Vec::new()),
         "marginals" => ResultPayload::Marginals(Vec::new()),
+        "dag-cycle" => {
+            if cycle_members.len() as u64 != payload_count {
+                return Err(result_err(
+                    "graph/reasoning: dagCycleWitness count differs from resultPayloadCount".into(),
+                ));
+            }
+            ResultPayload::DagCycleWitness(cycle_members)
+        }
         "empty" if payload_count == 0 => ResultPayload::Empty,
         "empty" => {
             return Err(result_err(
@@ -2207,6 +2230,43 @@ fn read_reasoning_result_expecting(
         resolver.admit_closure(&address, &worlds)?;
     }
     Ok(result)
+}
+
+/// Process nodes use their absolute IRI or carry a local step name on a blank resource.
+fn parse_cycle_members(
+    triples: &ResultGraph<'_>,
+    subject: TermId,
+) -> gmeow_errors::Result<BTreeSet<String>> {
+    let mut members = BTreeSet::new();
+    let predicate = logic("dagCycleWitness");
+    for link in triples
+        .for_subject(subject)
+        .filter(|t| t.predicate == predicate)
+    {
+        let member = if let Some(iri) = link.object_iri() {
+            iri
+        } else if let Some(node) = link.object_blank() {
+            let mut values = triples
+                .for_subject(node)
+                .filter(|t| t.predicate == PROV_VALUE);
+            let (Some(value), None) = (values.next(), values.next()) else {
+                return Err(result_err(
+                    "graph/reasoning: local dagCycleWitness requires one prov:value".into(),
+                ));
+            };
+            component_text(triples, value)?
+        } else {
+            return Err(result_err(
+                "graph/reasoning: dagCycleWitness must link a process node".into(),
+            ));
+        };
+        if !members.insert(member) {
+            return Err(result_err(
+                "graph/reasoning: duplicate dagCycleWitness member".into(),
+            ));
+        }
+    }
+    Ok(members)
 }
 
 /// Admit a linked component by its RDF role in the selected graph. Ordinary

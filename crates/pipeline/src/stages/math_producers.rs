@@ -6,13 +6,13 @@
 //! the same identities, statement evidence and values as the authored corpus.
 //! The seven parity fixtures are independent witnesses for computed graphs.
 
+mod examples;
 mod pair;
 
-use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
-use purrdf::{RdfDataset, RdfDatasetBuilder, RdfTerm};
+use purrdf::{RdfDataset, RdfTerm};
 
 use crate::node::{Stage, StageInput, StageOutput, StageProduct, measure_stage_phase};
 use crate::stages::carrier::{MATH_PRODUCER_GRAPHS, parse_into_graph};
@@ -94,66 +94,6 @@ fn producer_turtles() -> [(&'static str, String); 8] {
             gmeow_math::producers::proof_lift().turtle,
         ),
     ]
-}
-
-/// Follow the local individuals of a worked example from its public entry points.
-/// A reified fact belongs to the selection even when its triple is unasserted.
-fn select_example(
-    examples: &RdfDataset,
-    namespace: &str,
-    roots: &[&str],
-    destination: &str,
-) -> gmeow_errors::Result<Arc<RdfDataset>> {
-    let mut edges: HashMap<String, Vec<_>> = HashMap::new();
-    for quad in examples.owned_quads() {
-        if let RdfTerm::Iri(subject) = &quad.subject
-            && subject.starts_with(namespace)
-        {
-            edges.entry(subject.clone()).or_default().push(quad);
-        }
-    }
-    let graph = RdfTerm::iri(destination);
-    let mut builder = RdfDatasetBuilder::new();
-    let mut pending = Vec::new();
-    for root in roots {
-        let iri = format!("{namespace}{root}");
-        if !edges.contains_key(&iri) {
-            return Err(gmeow_errors::Diag::of_kind(crate::error::StageFailed {
-                cause: None,
-                stage: "stage-math-producers".to_owned(),
-                message: format!("missing example root <{iri}> for <{destination}>"),
-            }));
-        }
-        pending.push(iri);
-    }
-    let mut seen = HashSet::new();
-    while let Some(iri) = pending.pop() {
-        if !seen.insert(iri.clone()) {
-            continue;
-        }
-        for mut quad in edges.remove(&iri).into_iter().flatten() {
-            if let RdfTerm::Iri(object) = &quad.object
-                && object.starts_with(namespace)
-            {
-                pending.push(object.clone());
-            }
-            quad.graph_name = Some(graph.clone());
-            builder.push_owned_quad(&quad)?;
-        }
-    }
-    for mut reifier in examples.owned_reifiers() {
-        if matches!(&reifier.reifier, RdfTerm::Iri(iri) if seen.contains(iri)) {
-            reifier.graph = Some(graph.clone());
-            builder.push_owned_reifier(&reifier)?;
-        }
-    }
-    for mut annotation in examples.owned_annotations() {
-        if matches!(&annotation.reifier, RdfTerm::Iri(iri) if seen.contains(iri)) {
-            annotation.graph = Some(graph.clone());
-            builder.push_owned_annotation(&annotation)?;
-        }
-    }
-    Ok(builder.freeze()?)
 }
 
 /// Parse Turtle and freeze its flat quad stream, the input both canonical forms read.
@@ -346,7 +286,7 @@ impl Stage for MathProducersStage {
         crate::stages::attach::blob_reps(self.id())
     }
     fn impl_version(&self) -> &str {
-        "math_producers.v12-slice-examples-pair"
+        "math_producers.v13-forecast-inference"
     }
     fn input_files(&self, root: &Path) -> Result<Vec<PathBuf>, gmeow_errors::Diag> {
         // The computed producers are self-contained native functions whose bytes ride the
@@ -430,13 +370,10 @@ impl Stage for MathProducersStage {
         )))?;
         pair::check(&examples)?;
         let mut graphs = vec![
-            select_example(
-                &examples,
-                "https://blackcatinformatics.ca/gmeow/examples/math/",
-                &["forecastWorld"],
-                MATH_PRODUCER_GRAPHS[4],
-            )?,
-            select_example(
+            measure_stage_phase(self.id(), "math-forecast-inference", || {
+                examples::forecast(&examples, MATH_PRODUCER_GRAPHS[4])
+            })?,
+            examples::select(
                 &examples,
                 "https://blackcatinformatics.ca/gmeow/examples/math/statistics/pvalue-tri-slice#",
                 &[

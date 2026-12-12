@@ -146,6 +146,9 @@ gmeow-lang-bridge = { path = "../lang-bridge" }
 # The `lang:` form AST: the prose-lift corpus interns each distinct English literal as a
 # `lang:SurfaceForm` addressed by its material `SurfaceForm::surface_key`.
 gmeow-lang-form = { path = "../lang-form" }
+# Whole-language and leftmost-first observations for the lang regex example.
+regex.workspace = true
+regex-syntax.workspace = true
 # The `json_schema` export leaf compiles the SHACL shape union into JSON Schema +
 # OpenAPI natively (gmeow_shacl::shape_union::load_shapes + json_schema::compile),
 # replacing the Python LinkML JSON-Schema/OpenAPI generators.

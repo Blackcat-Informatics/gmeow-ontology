@@ -1562,17 +1562,27 @@ fn dag_certification_acyclic_plan_is_complete_for_fragment() {
     );
 }
 
+/// Cyclic flow edges have a stable loss identity and a separate witness of the affected nodes.
 #[test]
 fn dag_certification_cyclic_plan_is_unsupported_with_witness() {
     // probe -> recover -> probe (the retry back-edge) + probe -> commit (success).
-    let nq = dag_plan_nq(&[
+    let mut nq = dag_plan_nq(&[
         ("e1", "probe", "recover"),
         ("e2", "recover", "probe"),
         ("e3", "probe", "commit"),
     ]);
-    let facts = facts_of(&nq);
-    let (out, cyclic) = emit_dag_certification(&facts, W, &format!("{W}#plan")).unwrap();
-    assert!(cyclic, "a cyclic plan resolves to unsupported");
+    nq.push_str(&format!(
+        "<{W}#plan> {} <{W}#schema> <{W}> .\n\
+         <{W}#plan> {} <{W}#goalSit> <{W}> .\n",
+        l("planSchema"),
+        l("planGoalSituation"),
+    ));
+    nq.push_str(&two_outcome_schema_nq(true, false, true));
+    let (out, claim) = materialize_teleology(&store_from(&nq)).expect("valid cyclic plan");
+    assert_eq!(
+        claim.unsupported_constructs,
+        BTreeSet::from([logic("planFlowEdge")])
+    );
     let result = dag_result_iri(&out);
     assert!(
         out.iter().any(|q| q.subject == result

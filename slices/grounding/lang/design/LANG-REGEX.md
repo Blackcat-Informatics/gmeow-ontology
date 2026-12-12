@@ -22,12 +22,9 @@ datatype name promises no stronger total-enumeration bound. Checking only an
 empty input does not prove a pattern cannot match zero-width in a nonempty
 context.
 
-This declaration adds neither lexical validation machinery nor a matcher.
-Canonical constraints can require the datatype of supplied values, but that is
-not proof of lexical membership, nonempty-match capability, runtime complexity
-or actual search. A selected operation requiring such checks must provide them
-and fail explicitly when they are unavailable. No placeholder formula using
-`logic:termRegex` claims to implement this dialect.
+Canonical constraints can require the datatype of supplied values. An operation that
+claims lexical validity, nonempty matches or actual search must check those properties
+and fail explicitly when it cannot. The worked example exercises one restricted fragment.
 
 The cue application's phrase comparison and sentence scope are separate
 contracts: its word categories/simple-fold pairs use Unicode 16.0.0; its default
@@ -46,8 +43,20 @@ quantifies equality of their membership predicates. This justifies reordering fo
 On input `ab`, leftmost-first extraction returns `[0, 1)` for the first pattern and `[0, 2)` for
 the second. Both anchors use code-point offsets on the original input. The
 [competency query](../queries/competency/regex-observations.rq) checks the enumerations,
-formula linkage and recorded spans. It does not run a pattern engine or certify a general
-automaton transformation.
+formula linkage and recorded spans.
+
+The [conformance producer](../../../../crates/pipeline/src/stages/conformance/regex_observations.rs)
+reads both expressions and both denotation contexts from the example. It admits only an
+alternation of nonempty literal words. Every branch of the parsed expression contributes
+one word, so enumerating the branches rules out additional accepted words. The producer
+checks the declared cardinalities and member identities, reconstructs the membership
+formula and runs both whole-string recognizers against the complete enumeration.
+
+Each unanchored search uses the original input. The producer converts the returned UTF-8
+byte range to code-point offsets and checks the anchor source, offset space and both
+endpoints. The grounding observations record the source digest, input, accepted words,
+expressions and distinct first spans. This evidence applies to the selected example.
+It grants no general permission to reorder alternatives.
 
 External authorities and inspected software sources are recorded in the canonical
 [reference ledger](../../../../metadata/references.ttl). They are by-reference
