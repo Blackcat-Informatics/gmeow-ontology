@@ -14,7 +14,7 @@
 # (slices/grounding/logic/mappings/plan-enactment-bridges.ttl for the process-model
 # surfaces, mappings/foundation-bridges.ttl for OBI). This slice CONSUMES the
 # logic: term and those correspondences rather than minting a second alignment
-# onto the same external term (docs/GROUNDING.md, "External grounding ownership").
+# onto the same external term (slices/grounding/README.md, "External grounding ownership").
 #
 # What remains here is the one kind of cell that is NOT external grounding: the
 # INTERNAL structural correspondence from a control-flow edge's branch-guard VALUE
@@ -26,7 +26,7 @@ gmeow:mapsetWorkOrchestration a gmeow:MappingSet ;
     gmeow:sssomFile "gmeow-work-orchestration.sssom.tsv" ;
     gmeow:setId "https://blackcatinformatics.ca/gmeow/mappings/work-orchestration" ;
     gmeow:license "https://creativecommons.org/licenses/by/4.0/" ;
-    gmeow:setComment "Internal structural correspondences from a control-flow edge's branch-guard value onto the canonical logic: program combinator the guarded edge realizes. This set AUTHORS no external alignment: the plan ⟂ execution bridges onto P-Plan, PROV-O, schema.org HowTo/Recipe, OPMW, BPMN, RO-Crate Workflow-Run, the workflow engines Airflow / CWL / WDL / Temporal / Nextflow, openEHR Task Planning, and OBI are owned by the logic: grounding slice and are CONSUMED here through the logic: term (docs/GROUNDING.md, \"External grounding ownership\"). Both endpoints of every row below are GMEOW-side, which is why they stay in the domain slice." .
+    gmeow:setComment "Internal structural correspondences from a control-flow edge's branch-guard value onto the canonical logic: program combinator the guarded edge realizes. This set AUTHORS no external alignment: the plan ⟂ execution bridges onto P-Plan, PROV-O, schema.org HowTo/Recipe, OPMW, BPMN, RO-Crate Workflow-Run, the workflow engines Airflow / CWL / WDL / Temporal / Nextflow, openEHR Task Planning, and OBI are owned by the logic: grounding slice and are CONSUMED here through the logic: term (slices/grounding/README.md, \"External grounding ownership\"). Both endpoints of every row below are GMEOW-side, which is why they stay in the domain slice." .
 
 # --------------------------------------------------------------------------- #
 # Guard value → structured-program combinator (the combinator TREE).           #

@@ -243,11 +243,11 @@ pub const CORRESPONDENCE_EXAMPLE_PATH: &str =
 /// compensation and a conditional addition. It is projected by the same native
 /// correspondence execution layer, never treated as an observed run.
 pub const RCHOPS21_PLAN_SOURCE_PATH: &str =
-    "docs/APPLIED_CATEGORY_THEORY/fixtures/rchops21.plan.ttl";
+    "slices/grounding/logic/design/correspondence/fixtures/rchops21.plan.ttl";
 /// A descriptive process record whose occurrences carry the two in-band
 /// plan/schema witnesses required for honest planned-skeleton recovery.
 pub const RCHOPS21_OBSERVED_SOURCE_PATH: &str =
-    "docs/APPLIED_CATEGORY_THEORY/fixtures/rchops21.observed.ttl";
+    "slices/grounding/logic/design/correspondence/fixtures/rchops21.observed.ttl";
 /// Certified bounded projection of [`RCHOPS21_PLAN_SOURCE_PATH`].
 pub const RCHOPS21_PLAN_PROJECTION_PATH: &str = "generated/logic/rchops21-plan-projection.json";
 /// Certified planned-skeleton recovery from [`RCHOPS21_OBSERVED_SOURCE_PATH`].

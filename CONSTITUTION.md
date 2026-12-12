@@ -99,7 +99,7 @@ into one.
 
 *Embodied in:* [`docs/RATIONALE.md`](./docs/RATIONALE.md) § The solution; `dsl/mappings/`,
 `generated/mappings/*.sssom.tsv`; the foundational bridge
-[`docs/foundational-bridging.md`](./docs/foundational-bridging.md).
+[`slices/grounding/logic/design/LOGIC-BRIDGES.md`](slices/grounding/logic/design/LOGIC-BRIDGES.md).
 
 ## 6. Greenfield — get it right, not compatible
 
@@ -185,9 +185,10 @@ recorded explicitly rather than assumed away — distinct from *how sure we are*
 *Embodied in:* [`slices/core/names/docs.md`](./slices/core/names/docs.md),
 [`slices/extensions/languages/docs.md`](./slices/extensions/languages/docs.md),
 [`docs/identity-mapping.md`](./docs/identity-mapping.md),
-[`docs/standpoints.md`](./docs/standpoints.md) (no preferred/primary claim — a contested fact is
+[self-asserted identity](docs/POSITIONS/identity.md), [language identity](docs/POSITIONS/languages.md),
+[standpoints](docs/POSITIONS/standpoints.md) (no preferred/primary claim — a contested fact is
 several coequal standpoint-indexed claims). *Tested by:* the 7-axis orthogonality matrix tests;
-`tests/test_standpoint.py` (coexistence + no-preferred-claim guards).
+[standpoint cases](crates/validate/tests/conformance_cases/conformance_standpoint.rs) (coexistence + no-preferred-claim guards).
 
 ## 10. Suppression for revision; governed erasure
 
@@ -218,7 +219,7 @@ stores. See [claim lifecycle](./docs/claim-lifecycle.md).
 the `gmeow:GranularityLevel` axis, `fnCoarsenToGranularity` (coarsen — aligned to
 `dpv:Generalisation`); [`docs/projections.md`](./docs/projections.md);
 [`docs/identity-mapping.md`](./docs/identity-mapping.md);
-[`docs/standpoints.md`](./docs/standpoints.md) (a standpoint tenure whose holder withdrew
+[revision and erasure](docs/POSITIONS/revision-and-erasure.md) (a standpoint tenure whose holder withdrew
 it is suppressed, not deleted; a tenure that merely closed is not). *Tested by:* the projection
 suppression tests.
 
@@ -584,7 +585,7 @@ equivalence) remain `math:` objects referencing `lang:` individuals, exactly as 
 quantitative facets abstract for `math:` objects to satisfy. The kernel is therefore a declared
 peerage (`gmeow:sliceCoFoundationalWith`), not an internal dependency ladder: `gmeow:sliceDependsOn`
 stays acyclic everywhere, every inter-layer reference must land on a seam registered in the
-grounding contract ([`docs/GROUNDING.md`](./docs/GROUNDING.md)), and a new seam is a
+[grounding contract](slices/grounding/README.md) for [the three peers](docs/POSITIONS/grounding.md), and a new seam is a
 constitutional change, never a convenience edit.
 
 **Each layer carries a signature never-conflate rule** — the Principle 1 never-overclaim

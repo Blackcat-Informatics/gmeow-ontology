@@ -144,7 +144,7 @@ pub const SLICE_OWNERSHIP_PEERED_UNREGISTERED_SEAM: &str =
 pub const SLICE_OWNERSHIP_FORBIDDEN_DEPENDENCY: &str = "slice-ownership.forbidden-dependency";
 /// `crates/validate/src/slice_peerage.rs` — a slice typed `gmeow:GroundingSlice`
 /// references a GROUNDING CONCEPT owned by a slice that is not
-/// (`docs/GROUNDING.md`, the tier rule: "a grounding slice never depends on a
+/// (`slices/grounding/README.md`, the tier rule: "a grounding slice never depends on a
 /// non-grounding slice **for a grounding concept**. Where a grounding concept is
 /// found split across a grounding and a non-grounding slice, the reconciliation
 /// direction is fixed: the grounding slice owns the concept and the

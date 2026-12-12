@@ -886,7 +886,7 @@ fn genuine_term_use_from_a_grounding_slice_still_fires() {
     assert_eq!(undeclared[0].severity, Severity::Error);
     // `logic:` is a gmeow:GroundingSlice and `widgets` is not, but
     // `gmeow:widgetOtherTerm` carries no gmeow:groundingConceptDomain
-    // marker: it is ordinary domain vocabulary, which docs/GROUNDING.md's
+    // marker: it is ordinary domain vocabulary, which slices/grounding/README.md's
     // tier rule explicitly permits a grounding slice to consume. The
     // crossing is an UNDECLARED dependency (declare it) and nothing more.
     assert!(
@@ -1597,7 +1597,7 @@ fn a_grounding_slice_consuming_ordinary_domain_vocabulary_never_fires_the_doctri
         !findings
             .iter()
             .any(|f| f.code == crate::codes::SLICE_OWNERSHIP_GROUNDING_DOWNWARD_DEPENDENCY),
-        "docs/GROUNDING.md forbids the downward dependency only FOR A GROUNDING CONCEPT; \
+        "slices/grounding/README.md forbids the downward dependency only FOR A GROUNDING CONCEPT; \
              gmeow:beliefState carries no gmeow:groundingConceptDomain marker: {findings:?}"
     );
 }

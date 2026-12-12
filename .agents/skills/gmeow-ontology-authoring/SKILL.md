@@ -2,7 +2,7 @@
 name: gmeow-ontology-authoring
 description: >-
   Helps edit, compile, validate, and reason about the GMEOW ontology modules, mappings, and statement metadata.
-  Use when you need to make changes to classes, mappings, properties, or statement provenance.
+  Use for classes, mappings, properties, statement provenance, grounding designs, position essays and their citations.
 ---
 
 # GMEOW Ontology Authoring & Verification
@@ -46,7 +46,7 @@ resources in the current slices-first, Rust-native repository.
    - A slice still shipping a hand-authored `shapes.ttl` (or contributing to a
      root `shapes/*.ttl`) carries per-slice migration debt, surfaced by the
      `slice-quality.projection.ungrounded-shape` advisory. Discharge it by
-     re-expressing each shape as a `logic:Constraint` / OWL axiom in `module.ttl`
+     re-expressing each shape as a `logic:Constraint` or a `logic:` axiom in `module.ttl`
      that PROJECTS to `generated/shapes/*`, proving parity, then retiring the
      hand-authored file — the exact procedure in
      [`docs/MIGRATING-SHAPES-TO-LOGIC.md`](../../../docs/MIGRATING-SHAPES-TO-LOGIC.md).
@@ -81,12 +81,38 @@ resources in the current slices-first, Rust-native repository.
      [`slices/grounding/logic/design/LOGIC-CONFORMANCE.md`](../../../slices/grounding/logic/design/LOGIC-CONFORMANCE.md)
      (Tests as ontology data) for the counter-example depth expectation.
 
+## Grounding and publication
+
+Start with the [shared contract](../../../slices/grounding/README.md).
+Use the [language](../../../slices/grounding/lang/docs.md),
+[mathematics](../../../slices/grounding/math/docs.md) and
+[logic](../../../slices/grounding/logic/docs.md) guides to find the
+technical owner. Check manifest directions, carrying terms and artifact
+roles for cross-peer references. A dependency alone cannot authorize a seam.
+
+- Put technical detail in the owner's `docs.md` or `design/` tree. Give
+  every indexed design a realized state and evidence. Keep shared rules
+  in the grounding contract, operational procedures with tooling and domain
+  guidance with its slice.
+- Put a distinctive design argument in [Positions](../../../docs/POSITIONS/README.md).
+  Use a lowercase, hyphenated filename. Show a concrete choice, consequences
+  and costs. Link the essay from the index and the technical owner. Link
+  back to the governing design from the essay.
+- For an external claim, read the primary source and apply the
+  [citation protocol](../../../docs/CITATIONS.md#citing-a-source-on-a-published-page).
+  Give the passage its own act and locator. Keep proof scope separate
+  from the published specification and from GMEOW's design choice.
+- For mappings, check the [independent law domains](../../../slices/grounding/logic/design/LOGIC-CORRESPONDENCE.md#independent-law-domains-and-evidence).
+  A candidate inverse or one successful recovery cannot establish edit laws.
+- Use relative Markdown links to source files and real GitHub heading
+  fragments. On a move, update the citing IRI, inbound links, fixture
+  paths and all consumers. Follow the [publication checks](../gmeow-developer-workflows/SKILL.md#documentation-changes).
+
 ## Actionable Instructions
 
 - **Orient first**:
-  Read `.goals`, `.baseline`, `AGENTS.md`, the relevant slice docs, and the
-  relevant `slices/grounding/logic/design/` documents before editing ontology
-  semantics.
+  Read `.goals`, `.baseline`, `AGENTS.md`, the owning slice guide and its
+  applicable designs before editing ontology semantics.
 
 - **Edit ontology terms**:
   Modify the owning slice, normally `slices/<group>/<name>/module.ttl`.

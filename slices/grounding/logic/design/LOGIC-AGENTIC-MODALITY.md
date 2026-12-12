@@ -3,6 +3,8 @@
 
 # Agentic modality
 
+[Grounding](../../README.md) · [Logic](../docs.md) · [Relations and sets](../../math/design/MATHEMATICS-NUMBERS-AND-SETS.md) · [Meaning](../../lang/design/LANG-MEANING.md)
+
 This design composes the typed context algebra in [LOGIC-SEMANTICS.md](./LOGIC-SEMANTICS.md)
 with [LOGIC-TELEOLOGY.md](./LOGIC-TELEOLOGY.md) and the finite journals in
 [LOGIC-ENACTMENT.md](./LOGIC-ENACTMENT.md). Its semantic owner is the grounding kernel.
@@ -169,7 +171,7 @@ a finalized, nonempty journal:
 | globally φ | φ at every current or later position |
 
 The classical two-valued restriction follows the formal clauses in
-[De Giacomo and Vardi (2013), section 2](https://www.ijcai.org/Proceedings/13/Papers/132.pdf).
+[Linear Temporal Logic and Linear Dynamic Logic on Finite Traces, §2](https://www.ijcai.org/Proceedings/13/Papers/132.pdf)<!-- cite:a117b8d20f1abd95 -->.
 The independent evidence coordinates and open-prefix treatment below are this
 kernel's declared extension. The general interpretation retains
 independent support and counter-support. Temporal recurrence is evaluated over

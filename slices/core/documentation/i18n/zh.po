@@ -117,9 +117,89 @@ msgid "GMEOW Documentation Module"
 msgstr "GMEOW 文档模块"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/documentation|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The documentation slice of the GMEOW ontology (core tier): GMEOW Documentation Module. It owns — as TBox — the gmeow:doc* projection vocabulary that the self-hosting documentation projection (crates/docs) emits into the gmeow:graph/documentation named graph: the documentation-entry record classes (gmeow:DocumentedTerm / gmeow:DocumentedSlice / gmeow:DocumentedConcern / gmeow:DocumentedMappingSet), the uniform gmeow:DocEvidence justification node and its gmeow:DocEvidenceKind value vocabulary, and the doc-projection predicates. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
-msgstr "GMEOW 本体的 documentation 切片（核心层）：GMEOW 文档模块。作为 TBox，它拥有 gmeow:doc* 投影词汇，即自托管文档投影（crates/docs）输出到 gmeow:graph/documentation 命名图中的内容：文档条目记录类（gmeow:DocumentedTerm、gmeow:DocumentedSlice、gmeow:DocumentedConcern、gmeow:DocumentedMappingSet）、统一的论证节点 gmeow:DocEvidence 及其值词汇 gmeow:DocEvidenceKind，以及文档投影谓词。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"
+msgid "The core documentation slice owns the vocabulary for describing published pages and their evidence as RDF. A gmeow:DocumentedDocument identifies the Markdown source of a slice page or a shared publication."
+msgstr "文档核心切片负责定义用 RDF 描述已发布页面及其证据的词汇。gmeow:DocumentedDocument 记录标识切片页面或共享出版物的 Markdown 源文件。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/documentation|https://blackcatinformatics.ca/gmeow/sliceConsumer"
+msgid "The documentation model in crates/docs-model projects the records into the named graph https://blackcatinformatics.ca/gmeow/graph/documentation. The site generator in crates/docs renders the pages and their evidence from the same model."
+msgstr "crates/docs-model 中的文档模型将记录投影到命名图 https://blackcatinformatics.ca/gmeow/graph/documentation 中。crates/docs 中的站点生成器使用同一个模型渲染页面及其证据。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/documentation|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The GMEOW Documentation Module — classes, properties, and individuals of the GMEOW super-vocabulary."
 msgstr "GMEOW 文档模块——GMEOW 超级词汇表中的类、属性与个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentedTerm|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use this record to query a term’s documentation page and its evidence in the documentation graph."
+msgstr "使用此记录在文档图中查询术语的文档页及其证据。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentedDocument|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The generated record for one published Markdown source. It associates the owning slice or shared work with the source path, title, raw byte digest and rendered page."
+msgstr "为每个已发布的 Markdown 源文件生成的记录。它将所属切片或共享作品与源文件路径、标题、原始字节摘要和渲染页面关联起来。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentedDocument|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:guide a gmeow:DocumentedDocument ; gmeow:documents <https://blackcatinformatics.ca/gmeow/repo/slices/grounding/README.md> ; gmeow:docSourcePath \"slices/grounding/README.md\" ; gmeow:docTitle \"Grounding in GMEOW\"@x-gmeow-english ; gmeow:docUrl \"grounding/\" ."
+msgstr "ex:guide a gmeow:DocumentedDocument ; gmeow:documents <https://blackcatinformatics.ca/gmeow/repo/slices/grounding/README.md> ; gmeow:docSourcePath \"slices/grounding/README.md\" ; gmeow:docTitle \"Grounding in GMEOW\"@x-gmeow-english ; gmeow:docUrl \"grounding/\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentedDocument|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Includes Markdown files discovered in a slice and the shared publications at slices/grounding/README.md, docs/POSITIONS/*.md and docs/four-boxes.md."
+msgstr "包括在切片中发现的 Markdown 文件，以及位于 slices/grounding/README.md、docs/POSITIONS/*.md 和 docs/four-boxes.md 的共享出版物。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentedDocument|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Use gmeow:DocumentedSlice for the slice manifest and gmeow:DocumentedTerm for a vocabulary term. A slice and its docs.md have distinct records even when they share a page."
+msgstr "用 gmeow:DocumentedSlice 表示切片清单的记录，用 gmeow:DocumentedTerm 表示词汇术语的记录。即使切片及其 docs.md 共用一个页面，两者也各有一条记录。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentedDocument|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Identify a source by the pair gmeow:documents and gmeow:docSourcePath. Follow gmeow:docUrl to the page and compare gmeow:docRawDigest with the SHA-256 digest of the file."
+msgstr "通过 gmeow:documents 与 gmeow:docSourcePath 的组合识别源文件。沿 gmeow:docUrl 访问页面，并将 gmeow:docRawDigest 与文件的 SHA-256 摘要进行比较。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentedDocument|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use this record to find which Markdown source supplies a page or which pages belong to a slice."
+msgstr "使用此记录查找页面所用的 Markdown 源文件或属于某个切片的页面。"
+
+msgctxt "https://blackcatinformatics.ca/logic/documentedDocumentSubsumption|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The axiom ∀x. DocumentedDocument(x) → InformationObject(x) classifies every record of a published Markdown source as an information object."
+msgstr "公理 ∀x. DocumentedDocument(x) → InformationObject(x) 将每个已发布的 Markdown 源文件的记录归为信息对象。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/documents|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Links a documentation record to the IRI of a subject it describes. The annotation can point directly to a class or property without treating it as an individual in the OWL view."
+msgstr "将文档记录链接到它所描述的主体的 IRI。此注解可直接指向类或属性，无需在 OWL 视图中将其视为个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/documents|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Each gmeow:DocumentedDocument points to one subject. For slice Markdown, follow the slice IRI. For a shared publication, follow the gmeow:CreativeWork IRI https://blackcatinformatics.ca/gmeow/repo/{path} with the repository-relative source path."
+msgstr "每条 gmeow:DocumentedDocument 记录指向一个主体。对于切片中的 Markdown 文件，使用切片的 IRI。对于共享出版物，使用 gmeow:CreativeWork 的 IRI https://blackcatinformatics.ca/gmeow/repo/{path}，其中路径以仓库根目录为基准。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/documents|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use this link to find documentation for a term, slice, concern, mapping set or shared work."
+msgstr "使用此链接查找术语、切片、关注点、映射集或共享作品的文档。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/docSourcePath|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The normalized path to a published Markdown file, relative to its slice directory for a slice source or to the repository root for a shared work."
+msgstr "已发布的 Markdown 文件的规范化路径。切片源文件以其切片目录为基准，共享作品以仓库根目录为基准。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/docSourcePath|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use forward slashes, preserve case and omit leading ./ or / and parent directory segments. For the shared grounding guide the path is slices/grounding/README.md."
+msgstr "使用正斜杠，保留大小写，省略开头的 ./ 或 / 以及指向父目录的路径段。共享的奠基指南的路径为 slices/grounding/README.md。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/docSourcePath|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Exclude absolute filesystem paths. Use gmeow:docUrl for the site path of the rendered page."
+msgstr "排除文件系统的绝对路径。用 gmeow:docUrl 表示渲染页面在站点中的路径。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/docSourcePath|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read gmeow:documents before resolving the path. Several slices can each have a source named docs.md."
+msgstr "解析路径前先读取 gmeow:documents。多个切片可以各自拥有名为 docs.md 的源文件。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/docTitle|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The display title of a slice or shared Markdown document. The first nonempty ATX level-one heading supplies the title. Otherwise the projection forms a title from the filename stem."
+msgstr "切片或共享 Markdown 文档的显示标题。取第一个非空的 ATX 一级标题。若没有此类标题，则由投影根据不含扩展名的文件名生成标题。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/docTitle|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The title belongs to the source document. The slice and the documentation record have their own labels."
+msgstr "标题属于源文档。切片和文档记录各有自己的标签。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/docTitle|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Use the title as link text for the document and gmeow:docUrl as the destination."
+msgstr "以标题作为文档链接的文本，以 gmeow:docUrl 作为目标。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/documentation|http://www.w3.org/2000/01/rdf-schema#comment"
+msgid "This slice defines the vocabulary of the documentation graph. Generated records describe terms, slices, concerns, mapping sets and published Markdown from slices and shared works. Each gmeow:DocEvidence links a claim to its grounds. The versions slice owns the version and changelog terms."
+msgstr "本切片定义文档图的词汇。生成的记录描述术语、切片、关注点、映射集，以及切片和共享作品中已发布的 Markdown 文件。每个 gmeow:DocEvidence 将一项声明与其依据关联起来。版本及变更日志术语由 versions 切片负责。"

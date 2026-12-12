@@ -23,7 +23,7 @@
 # gmeow:catalogTargetMinimum is forbidden — the floor rises with the catalog and a
 # retired catalog loses its row outright.
 #
-# Ownership is the AUTHORING boundary (docs/GROUNDING.md, "External grounding
+# Ownership is the AUTHORING boundary (slices/grounding/README.md, "External grounding
 # ownership"): the grounding slice whose mappings/ directory holds the family's
 # bridge cells. Most families have exactly one; the cross-cutting authorities
 # (Wikidata at all three boundaries, RDFS and OBI at two) declare each home they

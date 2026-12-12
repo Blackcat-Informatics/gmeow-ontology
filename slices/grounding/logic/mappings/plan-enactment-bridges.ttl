@@ -20,7 +20,7 @@
 # They are authored HERE, on the logic: owner surface, for the same reason the OBI
 # planned-process pair in mappings/foundation-bridges.ttl is: an external formalism
 # has exactly one authoring home, and for upper-ontology, logical, rule and process
-# surfaces that home is the logic: grounding slice (docs/GROUNDING.md, "External
+# surfaces that home is the logic: grounding slice (slices/grounding/README.md, "External
 # grounding ownership"). A downstream slice consumes the logic: term and these
 # correspondences; it never mints a second alignment onto the same external term.
 #

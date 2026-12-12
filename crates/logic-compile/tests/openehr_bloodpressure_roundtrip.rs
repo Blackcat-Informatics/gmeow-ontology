@@ -8,13 +8,16 @@ use purrdf_lex::json::{self, Number, Value};
 
 const OPT: &[u8] = include_bytes!("../../../validations/openehr-bloodpressure/Blutdruck.opt");
 const SOURCE: &str =
-    include_str!("../../../docs/APPLIED_CATEGORY_THEORY/fixtures/blood_pressure.source.ttl");
-const COMPLEMENT: &[u8] =
-    include_bytes!("../../../docs/APPLIED_CATEGORY_THEORY/fixtures/blood_pressure.complement.ttl");
-const RM: &[u8] =
-    include_bytes!("../../../docs/APPLIED_CATEGORY_THEORY/fixtures/blood_pressure.source.json");
-const AUGMENTED: &[u8] =
-    include_bytes!("../../../docs/APPLIED_CATEGORY_THEORY/fixtures/blood_pressure.augmented.json");
+    include_str!("../../../validations/openehr-bloodpressure/fixtures/blood_pressure.source.ttl");
+const COMPLEMENT: &[u8] = include_bytes!(
+    "../../../validations/openehr-bloodpressure/fixtures/blood_pressure.complement.ttl"
+);
+const RM: &[u8] = include_bytes!(
+    "../../../validations/openehr-bloodpressure/fixtures/blood_pressure.source.json"
+);
+const AUGMENTED: &[u8] = include_bytes!(
+    "../../../validations/openehr-bloodpressure/fixtures/blood_pressure.augmented.json"
+);
 
 fn canonical(bytes: &[u8]) -> String {
     let data = purrdf::parse_dataset(bytes, "text/turtle", None).expect("RDF 1.2 fixture graph");

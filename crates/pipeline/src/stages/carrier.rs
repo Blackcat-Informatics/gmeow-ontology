@@ -123,7 +123,7 @@ pub(crate) const GRAPH_VERIFY: &str = "https://blackcatinformatics.ca/gmeow/grap
 const GRAPH_SLICE_ANALYSIS: &str = "https://blackcatinformatics.ca/gmeow/graph/slice-analysis";
 /// The grounding seam registry: every `gmeow:Seam` individual authored in a grounding
 /// slice's `manifest.ttl` — the CLOSED set of sanctioned cross-grounding reference
-/// channels (docs/GROUNDING.md, "The seam registry") — re-projected LOSSLESSLY as its
+/// channels (slices/grounding/README.md, "The seam registry") — re-projected LOSSLESSLY as its
 /// own queryable named graph: each seam's `rdfs:label`(s), every `gmeow:seamDirection`
 /// leg (with its `gmeow:seamFromSlice` / `gmeow:seamToSlice`), every
 /// `gmeow:seamCarryingTerm`, and every `gmeow:seamOwningDoc`.

@@ -3,56 +3,44 @@
 
 # GMEOW Logic — Validation as a Projection: the SHACL / ShEx shape surface
 
-> The **shape-surface** chapter of the GMEOW Logic design set: how closed-world
-> data-shape validation — the constraints others hand-author *in* SHACL or ShEx — is
-> authored once as canonical `logic:` validation shapes and **projected** to a SHACL
-> Core surface and a ShEx surface, never authored on the surface directly. It is the
-> constraint peer of the derivation projection in
-> [`LOGIC-SHACL-AF.md`](LOGIC-SHACL-AF.md): that document projects the productive subset
-> (`derivation rule` → `sh:SPARQLRule`, *these derive*); this document projects the
-> integrity subset (`validation shape` → `sh:NodeShape` / ShEx shape, *these validate*).
-> Both obey the doctrine stated once in [`LOGIC.md`](LOGIC.md) and generalized in
-> [`LOGIC-META-SEMANTICS.md`](LOGIC-META-SEMANTICS.md): every prior formalism — OWL,
-> Datalog, N3, SPARQL, SHACL, **and ShEx** — is a generated lossy projection of the
-> canon, so power is added to the canon and emitted to the surface.
->
-> **Reading this document.** The declarative present tense is normative: "X is" means a
-> conforming realization implements X, established by the loss ledger and the
-> conformance corpus ([`LOGIC-CONFORMANCE.md`](LOGIC-CONFORMANCE.md)). It is not a claim
-> that any implementation realizes more than the corpus demonstrates.
+[Grounding](../../README.md) · [Logic](../docs.md) · [Math conformance](../../math/design/MATHEMATICS-CONFORMANCE.md) · [Literal forms](../../lang/design/LANG-FORMS.md)
 
-## The proposal this inverts
+Author a data requirement in `logic:`. Generate validation views for the
+consumers that need them. Keep the source expression, the selected graph, the
+target population and the preservation judgment together. A
+[derivation rule](LOGIC-SHACL-AF.md) adds triples and can therefore change
+the graph on which a subsequent validation runs.
 
-The default practice — and the practice a naive reading of the RDF stack invites — is
-to **hand-author shapes on a validation surface**: write `sh:NodeShape` / `sh:PropertyShape`
-in a `shapes.ttl`, or write ShEx shape expressions, and treat that surface file as the
-place where the data contract lives. That is what most SHACL/ShEx tooling assumes, and
-it is what a portion of GMEOW's own tree still does (the slice-resident `shapes.ttl`
-files and the vocabulary-derived `gmeow.shex` export).
+## Inference and validation
 
-GMEOW's position is the exact inverse, and — as with the computation surface — it is not
-a matter of taste. It follows from Constitution **Principle 17** (the logic is canonical;
-OWL/Datalog/SHACL/SPARQL are projections of it), **Principle 4** (one canonical source;
-everything else a generated lossy projection), and **Principle 12** (the expressivity
-ceiling is set by the canon, not by a downstream surface). Hand-authoring shapes would:
+Suppose every invoice must name exactly one recipient. Compare two questions.
 
-- make a **validation surface** the home of the data contract, so the contract is capped
-  at that surface's expressivity *at authoring time* — a shape that is really a full-FOL
-  integrity condition can never be stated, and there is no honest account of what the
-  surface could not say;
-- create a **second source of truth** — a constraint no reasoner backs, that cannot be
-  reasoned over (shape subsumption, redundancy, and contradiction between two shapes stay
-  invisible), and that no loss ledger governs;
-- leave two surfaces (SHACL and ShEx) free to **drift** from each other, because each is
-  authored apart rather than lowered from one object — the same decoupled-asymmetry defect
-  the correspondence calculus ([`LOGIC-CORRESPONDENCE.md`](LOGIC-CORRESPONDENCE.md)) removes
-  from alignment.
+- **Inference.** Is there a model of the invoice assertions and the axiom?
+  What is true in every such model?
+- **Validation.** How many distinct recipient nodes does the path reach in the
+  graph supplied for each selected invoice?
 
-So GMEOW does not author shapes on the SHACL or ShEx surface. It authors data-shape
-conditions in `logic:` — where they are typed, reasoned over, standpoint-indexable, and
-governed by the loss ledger — and **projects** a SHACL Core surface and a ShEx surface for
-any consumer that wants the contract expressed in a standard shape language. Each
-projection is generated, drift-gated, and carries a preservation judgment at the boundary.
+[OWL 2 Direct Semantics, §§2.2.3, 2.3.6 and 2.4–5](https://www.w3.org/TR/owl2-direct-semantics/)<!-- cite:logic-validation-owlsem -->
+defines cardinality using domain elements. Different IRIs can denote the same
+individual. [SHACL, §§4.2 and 4.7.3](https://www.w3.org/TR/shacl/)<!-- cite:5e7ecd987ed01ce6 -->
+counts the path's value nodes, qualified by a shape when specified.
+
+| Supplied data for one invoice | Consequence under the OWL axiom alone | SHACL with minimum and maximum count one |
+|---|---|---|
+| No recipient edge | A model can supply a recipient without a named edge in the input. | Minimum count fails. |
+| One recipient IRI | The stated recipient can satisfy the axiom. | Both counts pass. |
+| Two different IRIs | The recipients must denote the same individual. An explicit inequality makes this inconsistent. | Maximum count fails on the supplied graph. |
+
+The example assumes a simple object property, a selected invoice, no other
+constraints and no preprocessing of the validation graph. Name any prior
+materialization or identity normalization. It can change the values counted.
+
+The [OWL 2 EL grammar, §2.2.3](https://www.w3.org/TR/owl2-profiles/)<!-- cite:logic-validation-owlprofile -->
+excludes cardinality expressions. A qualified restriction accepted by a GMEOW
+profile does not thereby become legal OWL 2 EL syntax. For a required value,
+declare the value restriction and a class-scoped closed-world entry as
+[described below](#deriving-the-fragment-from-slice-axioms). Check consistency
+and data completeness separately.
 
 ## The canonical object: the `validation shape` node kind
 
@@ -76,23 +64,15 @@ confused with the full-FOL integrity condition it may only *approximate*.
   (below). This is the exact analogue of the SHACL-AF rule surface, where a full-FOL rule
   body is carried and only its stratified-Horn fragment projects.
 
-The frontend stays ergonomic and slice-local — an author does not hand-write the canonical
-form. The reasoned, law-bearing validation shape is what the *compiler produces* from that
-frontend, the same language/IR separation the correspondence calculus uses
-([`LOGIC-CORRESPONDENCE.md`](LOGIC-CORRESPONDENCE.md) §"Frontend syntax versus canonical
-form"). What this buys, that a hand-authored shape cannot: the shape is **reasoned over**
-(subsumption, redundancy, and contradiction between shapes become inferences, not review);
-it is **content-addressed** (so it dedups and rides compactly in `gmeow.gts`); it is
-**standpoint-indexable** (a shape may hold under one standpoint and not another, rather than
-silently universal); and it is **governed by the loss ledger** (so every shape surface
-carries an honest preservation judgment and the purity gate can red the build).
+The compiler derives a validation shape from the slice's authored axioms.
+Preserve its identity, the scope of its target and any residue. For instance,
+checking a range on values already present does not answer whether the path
+must have at least one value.
 
 ## The two shape projections
 
-A `logic:` validation shape projects to two target dialects. There is **one** shape
-lowering, reused, so the two surfaces cannot drift from each other — exactly as OWL-DL and
-OWL-EL cannot drift from one `LogicProgram`, and as SSSOM and EDOAL cannot drift from one
-correspondence leg.
+The SHACL and ShEx projections share a validation shape as input. Each target
+must still account for its own selection rules and residual constraints.
 
 ### SHACL Core
 
@@ -110,24 +90,20 @@ one `sh:qualifiedValueShape`: lower bounds combine by maximum and upper bounds b
 minimum. Conflicting bounds stay conflicting. Restrictions over different value
 sets produce separate property shapes on the same path, each carrying the owning
 law's failure class, severity and message. Ordinary value, total-cardinality and
-reifier constraints occur once. This layout preserves the conjunction of the
-canonical restrictions and satisfies the target's
-[single qualified-shape parameter rule](https://www.w3.org/TR/shacl/#QualifiedValueShapeConstraintComponent).
+reifier constraints occur once. This layout preserves conjunction and follows
+the single qualified-shape parameter rule in SHACL §4.7.3.
 It changes no canonical constraint, provenance or loss record. The bound
 intersection follows from cardinality arithmetic on the identical set; finite
 test examples do not authorize it or a rewrite across different qualifying sets.
 
 ### ShEx
 
-The **same** validation shape projects to a ShEx shape expression: the target becomes the
-shape's node selector, each path becomes a triple constraint with its cardinality and value
-set (`NodeKind`, datatype, value-set, and XSD facets). ShEx is a **strictly narrower**
-surface than SHACL Core — it has no SPARQL-based constraint form, no cross-node comparison,
-and a thinner facet vocabulary — so its preservation claim is weaker and its residue set
-larger, and both are declared, never inferred by the reader. The existing `gmeow.shex`
-export, today derived structurally from the vocabulary fold, is subsumed by this projection:
-its shapes become lowerings of the authored validation shapes, not an independent
-structural downcast of property domains and ranges.
+The [ShEx 2.1 Community Group Report, §5](https://shex.io/shex-semantics/)<!-- cite:logic-validation-shex -->
+defines how a node satisfies a shape expression. For a supported path the
+projection emits a triple constraint with its cardinality and value condition.
+Keep the node selection explicit. A SHACL-SPARQL check has no direct
+counterpart in this projection. Report it as residue rather than treating the
+absence of an equivalent expression as a pass.
 
 ## Where the loss is
 
@@ -136,22 +112,15 @@ declares its preservation in the loss ledger
 ([`LOGIC-CONFORMANCE.md`](LOGIC-CONFORMANCE.md), `target_meta`), never silently — reusing
 the preservation-polarity vocabulary verbatim rather than inventing a parallel loss system:
 
-- Within the closed-world shape fragment each surface can express, the projection is
-  faithful for the validation query class: the surface flags exactly the focus nodes the
-  canonical shape flags. The applicable polarity is `logic:ValidationOnly` for that class
-  (a shape surface validates; it does not entail), sharpening to
-  `logic:SoundUnderApproximation` for any conjunct the surface can only partially enforce.
-- **Full-FOL integrity conditions** (genuine quantifier/connective trees), **standpoint- /
-  world- / time-indexed** constraints, **paraconsistent** contradiction witnesses, and any
-  cross-node condition **ShEx** in particular cannot state, have no faithful shape form.
-  They are **carried and flagged** in the canonical layer (lossless under the canonical
-  RDF-1.2 projection, reachable for checking through the relational-core lowering of
-  [`LOGIC-RUNTIME.md`](LOGIC-RUNTIME.md)), and recorded as ledgered drops on the affected
-  target — never dropped in silence.
-- The two targets carry **different** residue sets against the same canonical shape: a
-  condition that survives to SHACL Core may be a `logic:unsupported` drop for ShEx. The
-  ledger records the polarities and the unsupported-construct set per target, so "this
-  contract holds in SHACL but degrades in ShEx" is a machine-readable fact, not a footnote.
+- For a fully supported fragment, compare the sets of focus nodes that
+  violate the canonical condition and its projection on the same graph.
+- For a partial projection, name the observation being approximated. If
+  the projected check omits a required condition, it may detect fewer
+  violations and admit more data. The direction reverses when comparing
+  accepted records instead of violations.
+- Keep each target's unsupported constraints explicit. A full formula,
+  a standpoint restriction or a contradiction witness can carry information
+  that the selected validation fragment cannot represent.
 
 The asymmetry is stated, not hidden: the canon authors the shape; both shape surfaces are
 **emit-only** — there is no parse-back from `sh:NodeShape` or a ShEx expression into a
@@ -224,11 +193,11 @@ closed-world validation obligation. A closure entry without `logic:onClass` may 
 property's `logic:domain`/`logic:range` projection in globally, but it cannot make a path required for
 every class that uses the property.
 
-**The statement-layer reifier obligation (`sh:reifierShape` / `sh:reificationRequired`).** One
-closed-world condition has **no ordinary-OWL antecedent**: "every `K`→`P`→value assertion must be
-reified, and the reifier of that statement must conform to shape `C`." OWL cannot say it, and
-minting a hand-authored shape predicate for it would reintroduce the parallel shape vocabulary this
-layer forbids. The schema-obligation reader currently recognizes existing classic RDF records:
+**The statement-layer reifier obligation.** The
+[SHACL 1.2 Core Working Draft, §7.8.5](https://www.w3.org/TR/2026/WD-shacl12-core-20260602/)<!-- cite:logic-validation-shacl12 -->
+distinguishes a constraint on each reifier from a requirement to supply one.
+The GMEOW view combines the two when an assertion must have a reifier of a
+constrained kind. The schema-obligation reader recognizes these records through
 a reifier `?r` (`a rdf:Statement`) typed with a GMEOW class `C`, with `rdf:subject K`,
 `rdf:predicate P`, and `rdf:object O`. This reader is separate from the native rule-atom
 grammar. Native RDF 1.2 quotations travel losslessly through the reifier/annotation layer
@@ -291,9 +260,8 @@ declarative `sh:PropertyShape` closed-world checks (cardinality, datatype, node-
 value-set) and the ShEx surface are sealed as well. Legacy surfaces retire under
 equivalence-before-deletion ([`LOGIC-CONFORMANCE.md`](LOGIC-CONFORMANCE.md)): the current
 committed shapes are the golden oracle the projector must reproduce before those authored
-versions are deleted. SPARQL/cross-node constraints have no ShEx form — ShEx has no
-SPARQL-based constraint — so the FOL-axiom fragment is SHACL-only, recorded as a `logic:unsupported`
-ShEx drop in the loss ledger.
+versions are deleted. The ShEx projection records procedural SPARQL
+conditions outside its supported fragment as `logic:unsupported`.
 
 ## A named consumer (P15)
 

@@ -965,11 +965,11 @@ pub const UI_TEMPLATES: &[(&str, &str)] = &[
         "**Not evaluated** — satisfiability is a class notion; the reasoner decides none \
          for this term.",
     ),
+    ("body_reasoning_status", "Reasoning status"),
     (
         "body_reasoning_undetermined",
         "**Undetermined** — the available reasoning evidence does not establish this class's realizability.",
     ),
-    ("body_reasoning_status", "Reasoning status"),
     (
         "body_reasoning_unsatisfiable",
         "**Unsatisfiable** — the native DL reasoner proved this class necessarily empty \
@@ -1035,11 +1035,13 @@ pub const UI_TEMPLATES: &[(&str, &str)] = &[
     ("nav_external", "External"),
     ("nav_four_boxes", "Four Boxes"),
     ("nav_getting_started", "Getting Started"),
+    ("nav_grounding", "Grounding"),
     ("nav_home", "Home"),
     ("nav_integrity", "Integrity Constraints"),
     ("nav_learning_paths", "Learning Paths"),
     ("nav_linkages", "Linkages"),
     ("nav_logic", "Logic & Reasoning"),
+    ("nav_positions", "Positions"),
     ("nav_rdf12", "RDF 1.2"),
     ("nav_recipes", "Recipes"),
     ("nav_reference", "Reference"),

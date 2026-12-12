@@ -3,6 +3,8 @@
 
 # GMEOW Logic — Runtime and Engine Architecture
 
+[Grounding](../../README.md) · [Logic](../docs.md) · [Math runtime](../../math/design/MATHEMATICS-RUNTIME.md) · [Language runtime](../../lang/design/LANG-RUNTIME.md)
+
 > The **runtime** member of the
 > [GMEOW Logic document set](LOGIC.md#the-document-set). It defines the native solver, the
 > compiler/runtime split, the forward materialization ↔ backward resolution seam and its data
@@ -98,18 +100,16 @@ filled by a component optimized for that purpose; the architecture does not conf
 Production forward and backward reasoning are native Rust. Storage and SPARQL use PurRDF's native
 RDF 1.2 dataset and query interfaces, consumed through `purrdf` by the
 [logic runtime](../../../../crates/logic/Cargo.toml) and
-[pipeline](../../../../crates/pipeline/Cargo.toml). Oxigraph is a historical substrate, absent from
-the current workspace lock.
+[pipeline](../../../../crates/pipeline/Cargo.toml).
 
 The [mechanism ownership rule](../../../../AGENTS.md#reasoning) assigns generic RDF, datatype,
 Datalog/chase and OWL-Direct mechanisms to PurRDF. GMEOW owns `logic:` semantics, compilation,
 world scope, grounding and proof-ledger policy. This ownership boundary also governs the remaining
 local mechanism adoption; current RDF/SPARQL integration does not establish that adoption is complete.
 
-**Trajectory.** The former external forward and backward engines are retired, with no embedded
-external fallback. Native reasoning is the single authority in the runtime and required gate.
-Frozen external corpora remain independent evidence; they do not select a live second reasoner or
-an external projection-validation mode in the reasoning commands.
+The native reasoner evaluates production requests. Frozen external cases supply
+[comparison evidence](LOGIC-CONFORMANCE.md#the-two-orthogonal-correctness-axes)
+without invoking a second live reasoner.
 
 > Ownership boundary. The existential-rule substrate provides the chase *mechanism* used by
 > `logic:` typed-context construction — it is not, by itself, a context-construction engine.
@@ -164,11 +164,12 @@ materializer writes; goal resolution reads. The three runtime phases map one-to-
 
 **Phase 1 — materialize (forward engine owns it; Strata A and B).** The forward-stratified rules
 — the lowered modal constraints, the frame-indexed contexts, the type-level no-occurrence rules —
-run to fixpoint and write their closure into named graphs. Termination within this phase is
-guaranteed when the contract's `Resource` facet certifies a terminating fragment (weakly-acyclic,
-jointly-acyclic, or other certified-sufficient condition): stratified Datalog rules over a finite
-domain terminate, and the certified-fragment annotation governs existential rules, which outside a
-certified acyclicity condition do not. The guarantee is per program, not per world inventory: one
+run to a fixed point and write their closure into named graphs. Function-free
+stratified Datalog over a fixed finite domain has only finitely many ground
+facts to add. Existential rules need a separate argument. The
+[acyclicity results for existential rules](https://arxiv.org/pdf/1406.4110)<!-- cite:logic-runtime-chase -->
+give sufficient conditions under specific chase semantics. Lack of a certificate
+leaves termination unproved. The guarantee is per program. A single
 world can hold a chase whose every witness needs a fresh witness. Every forward chase entry, the
 single-world router, the multi-world sweep and the joint native run, applies one admission rule: a
 `ChaseAdmission` certificate runs unbudgeted, an uncertified program runs only under a step budget,
@@ -198,8 +199,7 @@ same program runs and is cut deterministically.
 goal reaches a counterfactual predicate — `holds(W_cf, φ)` with
 `W_cf = counterfactualOf(W_base, A)` — the native path calls `construct_context(W_base, A,
 W_cf)`. That seeds a fresh, **isolated** named graph from the base context minimally revised to
-admit `A` (the AGM step, made deterministic by a declared entrenchment ordering — see
-[LOGIC-SEMANTICS.md § Deterministic revision](LOGIC-SEMANTICS.md#deterministic-revision-taming-the-agm-mutation-explosion)),
+admit `A` under the [declared ordering](LOGIC-SEMANTICS.md#deterministic-revision),
 runs an isolated resolution scoped to that context, and only then resolves `φ` inside it. For a
 fixed positive-Datalog program the cache retains one signed incremental base session and each
 closest-world branch cheaply shares its immutable rule/arena/iteration-history roots and applies
@@ -396,21 +396,12 @@ within-context inconsistency.
 
 ## The native physical engine — execution and optimization
 
-Routing every query to bootstrap substrates was the starting point,
-not the long-term architecture: two black-box whole-program engines cannot be planned across,
-specialized, parallelized, or made incremental, and each boundary pays re-serialization. On the
-forward path that starting point is now behind us, so the
-production reasoning engine is the single native physical core in Rust that the IR's progressive
-lowering ([LOGIC-IR.md § IR commitments](LOGIC-IR.md)) targets *downward*. `forward_oracle()` returns
-the native forward oracle; the fixed OWL-profile rule texts (EL, RL, and the DL Horn fragment) run on
-the native chase, and the RL `triple/4` fragment is evaluated by the native generic n-ary evaluator
-(predicate-as-data) rather than by a black-box substrate. The backward substrate and fallback
-router are deleted. Native results remain **corpus-gated** by the divergence ledger
-([LOGIC-CONFORMANCE.md](LOGIC-CONFORMANCE.md)); captured external expectations keep the native core
-honest without shipping another executable reasoner. Native's consistency verdict is gated on-gate by
-`reason-verify` (`ReasoningResult::is_decided_consistent`); an independent OWL-Direct tableau consistency
-differential was evaluated as an off-gate arm and retired as empirically intractable at bundle scale
-(per-world OWL-Direct consistency does not complete).
+The native Rust core consumes the [typed IR](LOGIC-IR.md). Fixed OWL-profile
+rule texts for EL, RL and the DL Horn fragment use the native chase.
+The RL `triple/4` fragment uses the generic n-ary evaluator with predicates
+represented as data. A consistency verdict and an agreement check against
+[captured expectations](LOGIC-CONFORMANCE.md) answer different questions.
+Neither requires a second live reasoner.
 
 The execution lowering stack:
 
@@ -422,30 +413,21 @@ logic: IR (full-FOL, facets)
   → native core: semi-naive + alternating fixpoint, demand transformation, incremental, compiled
 ```
 
-Seven levers on the native Rust core: (1) **one
-relational core** — Datalog *is* relational algebra + fixpoint, and forward (materialize) and backward
-(resolve) both reduce to it; (2) **magic-sets / demand transformation** — dissolves the forward-vs-
-backward two-engine split into one bottom-up core; (3) **incremental maintenance** via differential
-dataflow / DBSP — the biggest lever, making re-reason-after-edit proportional to the change (the
-upgrade of the "incremental maintenance belongs to the custom solver layer" note above), now
-built for fixed-contract finite positive binary Datalog; (4) **worst-case-optimal joins** for
-planner-certified cyclic subplans, now selectively built; (5) **provenance semirings** — computing
-world/standpoint and the quantitative axes in one pass, where the semiring *is* the axis algebra; (6)
-**compile-don't-interpret** — specialized per content-addressed `contract_hash`; (7) **fragment-routing**
-— the `ReasoningContract` ([LOGIC-CONTRACT.md](LOGIC-CONTRACT.md)) as the physical-plan selector, i.e.
-decidability-as-projection applied to performance.
+The selected contract and fragment determine which lowerings and execution
+strategies are legal. The [physical plan](LOGIC-PERFORMANCE.md) can restrict
+work by demand, choose an order for joins and reuse supported incremental
+state. A single changed edge can connect two large components, so the cost
+of maintaining reachability can exceed the size of the input delta.
 
-Honest staging: native subsumption is fragment-by-fragment and corpus-gated. The forward-chase
-profiles (EL, RL, DL Horn) are native and in production, and the backward path is now native too —
-structured-term unification (with order-sorted subsumption), proof objects, and full-FOL resolution
-with three-valued SLG-WFS negation (see *Structured terms, proof objects, and full-FOL backward
-resolution* below). The hard parts that remain staged are the *incremental* versions —
-well-founded / stable-model semantics *incrementally*, existential-rule chase with termination *and*
-incrementality together — and the paraconsistent/modal facets; these stay heavy-path fallbacks longest
-and are flagged non-incremental in the perf ledger. The full rationale and the MLIR/LLVM lineage
-(architecture borrowed, substrate not) are in
-[`docs/APPLIED_CATEGORY_THEORY/take1.md`](../../../../docs/APPLIED_CATEGORY_THEORY/take1.md) §10.1–§10.2;
-the correspondence calculus that rides this engine is in [`LOGIC-CORRESPONDENCE.md`](LOGIC-CORRESPONDENCE.md).
+The [reasoning contract](LOGIC-CONTRACT.md) also governs which answer
+annotations the plan must retain. For backward execution see
+[Structured terms, proof objects, and full-FOL backward
+resolution](#structured-terms-proof-objects-and-full-fol-backward-resolution). Report non-incremental evaluation explicitly for each
+unsupported incremental fragment. The [performance ledger](LOGIC-PERFORMANCE.md#perf-ledger--recorded-fragments)
+identifies which operations can reuse state. See the
+[IR commitments](LOGIC-IR.md#ir-commitments--legalization-load-bearing-annotations-the-relational-core)
+and [correspondence rationale](correspondence/rationale.md) for how lowering
+relates to these choices.
 
 ### Structured terms, proof objects, and full-FOL backward resolution
 
@@ -461,13 +443,13 @@ and dense node ids never escaping the runtime — backs:
   metavariables unify at their meet — so the `math:` consumer's subsort demand is met natively, not
   by exact sort-equality alone.
 - **Proof objects as first-class, checkable arena terms** — a proof is a term in the same DAG whose
-  `check()` re-derives its goal from its premises (de Bruijn / Curry-Howard criterion), turning
-  "incomplete, never wrong" from a sampled property into a structural one; its derivation identity
-  reuses the existing `mint_derivation_id` recipe byte-for-byte (numeric ids never enter the hash).
-- **Full-FOL backward resolution** — SLG-style answer tables over compound terms (subsumptive demand
-  keying, `unify` the join primitive, occurs-check ⇒ finite terms), including **three-valued SLG-WFS
-  well-founded negation** (van-Gelder alternating fixpoint): an atom trapped in a negative loop
-  evaluates to **undefined**, never a fabricated true/false. Budget exhaustion returns a
+  `check()` re-derives its goal from its premises. Its derivation identity
+  uses `mint_derivation_id`, which excludes internal numeric IDs from the hash.
+  A verified proof establishes a supported result under the admitted rules.
+  It does not certify that the search enumerated every answer.
+- **Backward resolution** — answer tables for compound terms use subsumptive
+  demand keys and unification with an occurs check. Well-founded negation
+  can leave an atom undefined in a negative loop. Budget exhaustion returns a
   **deterministic sound partial** answer set (`BudgetStatus::Exhausted`); an unsupported goal shape is
   a typed `Unsupported` hard failure — no external oracle, no demotion.
 
@@ -597,11 +579,9 @@ own preservation judgments.
 The **explain and query roles** expose derivation traces and backward goal resolution,
 respectively, as first-class operations on the running solver.
 
----
-
-*Historical substrates and research influences, including Oxigraph, ProbLog and EYE/cwm, are
-listed in [LOGIC-REFERENCES.md](LOGIC-REFERENCES.md#engines-and-tools-intentbridgedbyreference).
-Their citation records describe lineage, not the current dependency or command surface.*
+See the [tool references](LOGIC-REFERENCES.md#engines-and-tools-intentbridgedbyreference)
+for comparisons with other designs. Dependency declarations and the selected
+runtime contract govern execution.
 
 ## Private satisfaction support for integrity joins
 

@@ -100,7 +100,7 @@ gmeow:sliceCoFoundationalWith a logic:ObjectProperty ;
     rdfs:label "slice co-foundational with"@x-gmeow-english ;
     logic:domain gmeow:Slice ;
     logic:range gmeow:Slice ;
-    skos:definition "A symmetric peerage relation restricted to the grounding slices (Principle 19): the co-foundational grounding layers form one interlocked foundation, not an internal dependency ladder, so mutual term reference among them is declared here rather than forced through the acyclic gmeow:sliceDependsOn. Every cross-slice reference between peered slices must still land on a seam registered in the grounding contract (docs/GROUNDING.md); peerage is a registry of sanctioned mutual seams, never a license for unregistered coupling. Non-grounding slices never use this relation — downstream consumers see the peered triple as one foundation and depend on its members individually through gmeow:sliceDependsOn."@x-gmeow-english ;
+    skos:definition "A symmetric peerage relation restricted to the grounding slices (Principle 19): the co-foundational grounding layers form one interlocked foundation, not an internal dependency ladder, so mutual term reference among them is declared here rather than forced through the acyclic gmeow:sliceDependsOn. Every cross-slice reference between peered slices must still land on a seam registered in the grounding contract (slices/grounding/README.md); peerage is a registry of sanctioned mutual seams, never a license for unregistered coupling. Non-grounding slices never use this relation — downstream consumers see the peered triple as one foundation and depend on its members individually through gmeow:sliceDependsOn."@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slice-dsl> .
 
 gmeow:sliceConsumer a logic:DatatypeProperty ;
@@ -171,7 +171,7 @@ gmeow:seamOwningDoc a logic:DatatypeProperty ;
 # --------------------------------------------------------------------------- #
 # Grounding concepts — the subject-matter judgment the tier rule turns on.
 #
-# docs/GROUNDING.md's tier rule is qualified: a grounding slice never depends
+# slices/grounding/README.md's tier rule is qualified: a grounding slice never depends
 # on a non-grounding slice FOR A GROUNDING CONCEPT, and where a grounding
 # concept is found split across a grounding and a non-grounding slice the
 # grounding slice owns it and the non-grounding slice consumes it. The
@@ -184,20 +184,20 @@ gmeow:seamOwningDoc a logic:DatatypeProperty ;
 
 gmeow:GroundingDomain a logic:Class ;
     rdfs:label "grounding domain"@x-gmeow-english ;
-    skos:definition "One of the three external-grounding subject-matter domains of docs/GROUNDING.md's \"External grounding ownership\" table: linguistic/lexical/semiotic/serialization formalisms, mathematical structures/quantities/interchange languages, and upper ontologies/logical formalisms/rule languages/validation dialects. Each domain names exactly one owning grounding slice through gmeow:groundingDomainOwner, so a term marked with a domain also names the slice that must own it. The three domains are authored as individuals in the manifest of the grounding slice that owns each, alongside that slice's gmeow:Seam registrations."@x-gmeow-english ;
+    skos:definition "One of the three external-grounding subject-matter domains of slices/grounding/README.md's \"External grounding ownership\" table: linguistic/lexical/semiotic/serialization formalisms, mathematical structures/quantities/interchange languages, and upper ontologies/logical formalisms/rule languages/validation dialects. Each domain names exactly one owning grounding slice through gmeow:groundingDomainOwner, so a term marked with a domain also names the slice that must own it. The three domains are authored as individuals in the manifest of the grounding slice that owns each, alongside that slice's gmeow:Seam registrations."@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slice-dsl> .
 
 gmeow:groundingDomainOwner a logic:ObjectProperty ;
     rdfs:label "grounding domain owner"@x-gmeow-english ;
     logic:domain gmeow:GroundingDomain ;
     logic:range gmeow:GroundingSlice ;
-    skos:definition "The single grounding slice that owns every grounding concept whose subject matter falls in this domain. Functional in intent and in effect: the reconciliation direction docs/GROUNDING.md fixes has exactly one answer per domain, so a domain naming two owners would leave the direction undetermined."@x-gmeow-english ;
+    skos:definition "The single grounding slice that owns every grounding concept whose subject matter falls in this domain. Functional in intent and in effect: the reconciliation direction slices/grounding/README.md fixes has exactly one answer per domain, so a domain naming two owners would leave the direction undetermined."@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slice-dsl> .
 
 gmeow:groundingConceptDomain a logic:AnnotationProperty ;
     rdfs:label "grounding concept domain"@x-gmeow-english ;
     logic:range gmeow:GroundingDomain ;
-    skos:definition "Marks the subject term as a GROUNDING CONCEPT and names the grounding domain its subject matter falls in. This is the marker docs/GROUNDING.md's tier rule is keyed on: a reference from a grounding slice into a non-grounding slice is a tier violation exactly when the referenced term carries this marker, and the domain's gmeow:groundingDomainOwner is the grounding slice that must own it. Ownership is by rdfs:isDefinedBy and physical module, never by IRI namespace, so promoting a marked term is a re-homing of its block, not a re-minting of its IRI. An annotation property: it records a governance judgment about the term and carries no OWL logical semantics, exactly like gmeow:graphBoxRole."@x-gmeow-english ;
+    skos:definition "Marks the subject term as a GROUNDING CONCEPT and names the grounding domain its subject matter falls in. This is the marker slices/grounding/README.md's tier rule is keyed on: a reference from a grounding slice into a non-grounding slice is a tier violation exactly when the referenced term carries this marker, and the domain's gmeow:groundingDomainOwner is the grounding slice that must own it. Ownership is by rdfs:isDefinedBy and physical module, never by IRI namespace, so promoting a marked term is a re-homing of its block, not a re-minting of its IRI. An annotation property: it records a governance judgment about the term and carries no OWL logical semantics, exactly like gmeow:graphBoxRole."@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slice-dsl> .
 
 # --------------------------------------------------------------------------- #

@@ -1416,7 +1416,7 @@ gmeow:projVocab-sio
 gmeow:projVocab-obi
     a gmeow:ProjectionVocabulary ;
     rdfs:label "projection vocabulary — Ontology for Biomedical Investigations"@x-gmeow-english ;
-    skos:definition "The OBI vocabulary guarded by the projection-vocabulary ratchet. OBI's backbone is a planned-process upper ontology (protocol, planned process, assay, device), so its catalog is owned by the logic: grounding slice — the owner named by docs/GROUNDING.md's domain table for upper ontologies and logical formalisms, and the slice this vocabulary was already declared SUBSUMED BY. The math: slice keeps its one data-transformation bridge onto OBI_0200000 as an explicitly ceilinged off-owner row rather than re-minting the concept. Counted by TYPED AXIOM over the OBI OBO stem. Its alignment predicates exempt only complete by-reference grounding correspondences to an EXTERNAL OBI object, and only on the owner surface; other authored use remains residue."@x-gmeow-english ;
+    skos:definition "The OBI vocabulary guarded by the projection-vocabulary ratchet. OBI's backbone is a planned-process upper ontology (protocol, planned process, assay, device), so its catalog is owned by the logic: grounding slice — the owner named by slices/grounding/README.md's domain table for upper ontologies and logical formalisms, and the slice this vocabulary was already declared SUBSUMED BY. The math: slice keeps its one data-transformation bridge onto OBI_0200000 as an explicitly ceilinged off-owner row rather than re-minting the concept. Counted by TYPED AXIOM over the OBI OBO stem. Its alignment predicates exempt only complete by-reference grounding correspondences to an EXTERNAL OBI object, and only on the owner surface; other authored use remains residue."@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ;
     gmeow:graphBoxRole gmeow:boxABox ;
     gmeow:vocabularyPrefix "obi" ;
@@ -1627,7 +1627,7 @@ gmeow:projVocab-glottolog
 gmeow:projVocab-pplan
     a gmeow:ProjectionVocabulary ;
     rdfs:label "projection vocabulary — P-Plan"@x-gmeow-english ;
-    skos:definition "The P-Plan plan/step/variable vocabulary guarded by the projection-vocabulary ratchet — a process-model surface the logic: prescription/enactment spine bridges onto by reference, owned by the logic: grounding slice (the owner docs/GROUNDING.md's domain table assigns to process and upper-ontology formalisms, and the slice that authors the bridge). Counted by TYPED AXIOM over the P-Plan namespace. Its alignment predicates exempt only complete by-reference grounding correspondences to an EXTERNAL P-Plan object, and only on that owner surface; a domain slice that re-mints a P-Plan alignment keeps it in the residue."@x-gmeow-english ;
+    skos:definition "The P-Plan plan/step/variable vocabulary guarded by the projection-vocabulary ratchet — a process-model surface the logic: prescription/enactment spine bridges onto by reference, owned by the logic: grounding slice (the owner slices/grounding/README.md's domain table assigns to process and upper-ontology formalisms, and the slice that authors the bridge). Counted by TYPED AXIOM over the P-Plan namespace. Its alignment predicates exempt only complete by-reference grounding correspondences to an EXTERNAL P-Plan object, and only on that owner surface; a domain slice that re-mints a P-Plan alignment keeps it in the residue."@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ;
     gmeow:graphBoxRole gmeow:boxABox ;
     gmeow:vocabularyPrefix "pplan" ;
@@ -3272,7 +3272,7 @@ This slice is its own self-application capstone: it must itself score Maximal on
 # the condition, and the OWL grounding view projects OWL FunctionalProperty (and friends)
 # from it. Authored here rather than in the logic slice because the fact asserted is a
 # fact about this slice's own term, and a grounding slice never depends on a non-grounding
-# slice (docs/GROUNDING.md, the tier rule): the logic: assertion vocabulary is CONSUMED
+# slice (slices/grounding/README.md, the tier rule): the logic: assertion vocabulary is CONSUMED
 # here (gmeow:sliceDependsOn logic), never owned.
 #   logic:PropertyCharacteristicAssertion — logic:characterizes names the property, logic:characteristicSort its characteristic.
 

@@ -6144,7 +6144,7 @@ lang:GmnUncostedScriptGlyph
 # hook already in the envelope's nine-field contract, so mentation names no  #
 # lang term and gains no gmeow:sliceDependsOn edge on lang — the reference    #
 # direction stays lang -> mentation (this slice's manifest declares the       #
-# dependency; docs/GROUNDING.md's tier rule permits a grounding slice to      #
+# dependency; slices/grounding/README.md's tier rule permits a grounding slice to      #
 # depend on a non-grounding slice for a non-grounding concept, and lang       #
 # already depends on other core-tier slices such as provenance and events).   #
 # =========================================================================== #
@@ -12500,7 +12500,7 @@ lang:UnwiredFlagshipScenario a logic:Situation .
 # condition, and the OWL grounding view projects OWL FunctionalProperty from it.
 # Authored here rather than in the logic slice because the fact asserted is a
 # fact about this slice's own term, and `logic:` references neither grounding
-# peer structurally (docs/GROUNDING.md, the seam rule): the logic: assertion
+# peer structurally (slices/grounding/README.md, the seam rule): the logic: assertion
 # vocabulary is CONSUMED here (gmeow:sliceDependsOn logic), never owned.
 #   logic:PropertyCharacteristicAssertion — logic:characterizes names the property, logic:characteristicSort its characteristic.
 

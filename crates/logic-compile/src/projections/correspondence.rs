@@ -203,8 +203,7 @@ fn may_claim_equivalence(relation: CorrespondenceRelation, kind: MorphismKind) -
         && matches!(kind, MorphismKind::InstitutionMorphism)
 }
 
-/// Enforce the correspondence overclaim contract (LOGIC-CORRESPONDENCE §overclaim→red,
-/// take1 §14): a correspondence that is NOT a satisfaction-preserving true equivalence
+/// Enforce the correspondence overclaim contract. a correspondence that is NOT a satisfaction-preserving true equivalence
 /// may not emit a class equivalence. A caller asking to surface `owl:equivalentClass`
 /// or `skos:exactMatch` for a caveated overlap / affine / bridge correspondence is a
 /// BUILD FAILURE — never a silently over-aligned view.

@@ -5887,7 +5887,7 @@ logic:wemiChainCons a logic:Formula ; logic:relation gmeow:exemplifies ;
 # THIS SLICE OWNS THE VOCABULARY, NOT EVERY RECORD: an assertion about a term owned by
 # a non-grounding slice is authored in THAT slice's module.ttl, which declares
 # gmeow:sliceDependsOn logic to consume this vocabulary. A grounding slice never
-# depends on a non-grounding slice (docs/GROUNDING.md, the tier rule), so only the
+# depends on a non-grounding slice (slices/grounding/README.md, the tier rule), so only the
 # assertions characterising logic:'s and its grounding peers' own terms live below.
 
 logic:symmetricProperty
@@ -5957,7 +5957,7 @@ logic:characteristicSort
 # The OWL grounding view projects OWL FunctionalProperty from these records; no slice declares it
 # directly. Records are individually crafted from each property's own definition (no templates).
 # The same carrier records for ANY other slice's own properties live in that slice's module.ttl,
-# under its "logic: assertion carriers" section — a grounding peer included: docs/GROUNDING.md's
+# under its "logic: assertion carriers" section — a grounding peer included: slices/grounding/README.md's
 # seam rule makes an unregistered logic: -> lang:/math: reference a violation exactly as its tier
 # rule makes a downward one. This slice reaches into a peer exactly once, through the registered
 # quantity-boundary seam (one term, math:Quantity, in mappings/grounding-bridges.ttl), and never
@@ -6780,7 +6780,7 @@ logic:guardedByCounterExampleFunctionality
 # logic:distinctnessTarget + the two logic:distinctnessRole values to raise a violation
 # when they coincide, and the generated SHACL constraint surface is its projection.
 # This slice owns the vocabulary; every record whose logic:distinctnessTarget is a term of a
-# non-grounding slice is authored in THAT slice's module.ttl (the tier rule, docs/GROUNDING.md).
+# non-grounding slice is authored in THAT slice's module.ttl (the tier rule, slices/grounding/README.md).
 
 logic:RelatumDistinctnessAssertion
     a logic:Class ;
@@ -6814,7 +6814,7 @@ logic:distinctnessRole
 # joins logic:keyClass + logic:keyProperty to decide the key-agreement clash; the OWL OWL hasKey
 # axiom is its lossy DL view and the derived inverse sh:maxCount 1 its SHACL projection.
 # This slice owns the vocabulary; every record whose logic:keyClass is a term of a non-grounding
-# slice is authored in THAT slice's module.ttl (the tier rule, docs/GROUNDING.md).
+# slice is authored in THAT slice's module.ttl (the tier rule, slices/grounding/README.md).
 
 logic:KeyAssertion
     a logic:Class ;
@@ -6852,7 +6852,7 @@ logic:keyProperty
 # violation when the discriminant matches but the required type is absent, and the generated
 # SHACL constraint surface is its projection. This slice owns the vocabulary; every record whose
 # logic:conditionalRangeTarget is a term of a non-grounding slice is authored in THAT slice's
-# module.ttl (the tier rule, docs/GROUNDING.md).
+# module.ttl (the tier rule, slices/grounding/README.md).
 
 logic:ConditionalRangeAssertion
     a logic:Class ;
@@ -6910,7 +6910,7 @@ logic:conditionalRangeRequiredType
 # the native coherence gate raises a violation when the part role coincides with a component of
 # the whole role, and the generated SHACL constraint surface is its projection. This slice owns
 # the vocabulary; every record whose logic:compositionExclusionTarget is a term of a non-grounding
-# slice is authored in THAT slice's module.ttl (the tier rule, docs/GROUNDING.md).
+# slice is authored in THAT slice's module.ttl (the tier rule, slices/grounding/README.md).
 
 logic:RoleCompositionExclusionAssertion
     a logic:Class ;
@@ -6959,7 +6959,7 @@ logic:compositionExclusionVia
 # the native coherence gate raises a violation when a mediated value lacks the required
 # property, and the generated SHACL constraint surface is its projection. This slice owns the
 # vocabulary; every record whose logic:mediatedRequirementTarget is a term of a non-grounding
-# slice is authored in THAT slice's module.ttl (the tier rule, docs/GROUNDING.md).
+# slice is authored in THAT slice's module.ttl (the tier rule, slices/grounding/README.md).
 
 logic:MediatedPropertyRequirementAssertion
     a logic:Class ;
@@ -23132,7 +23132,7 @@ logic:existentialChaseDemonstrandBeta
 # TBox / RBox / ABox is the description-logic partition of a knowledge base
 # into terminology, role behaviour, and assertions; CBox and ConfigBox extend
 # it to statement context and operational configuration. That subject matter is
-# a LOGICAL FORMALISM, so docs/GROUNDING.md's "External grounding ownership"
+# a LOGICAL FORMALISM, so slices/grounding/README.md's "External grounding ownership"
 # table places it in the logical grounding domain and its tier rule fixes the
 # reconciliation direction: `logic:` owns the concept and every other slice
 # consumes it. The cluster — the gmeow:GraphBoxRole value type, its five role

@@ -84,7 +84,7 @@ ex:rowPairSectionLaw a gmeow:ExpectedRow ;
 ex:cqBlutdruckClaims a gmeow:CompetencyQuestion ;
     gmeow:cqQueryFile "slices/grounding/math/queries/competency/blutdruck-claims.rq" ;
     gmeow:cqExternalCorpus <urn:openehr:blutdruck:claims> ;
-    gmeow:cqDataFile "../../../docs/APPLIED_CATEGORY_THEORY/fixtures/blood_pressure.source.ttl" ;
+    gmeow:cqDataFile "../../../validations/openehr-bloodpressure/fixtures/blood_pressure.source.ttl" ;
     gmeow:cqReasoning gmeow:reasoningLogic ;
     gmeow:cqRationale "The correspondence selects two framed quantities under one standpoint. The German forms distinguish the roles, each reified assertion keeps its source, and a conflicting result for the same systolic quality remains independently accessible." ;
     gmeow:cqExpectAsk true .
