@@ -69,7 +69,7 @@ is shown of it is reader policy decided at projection.
 A standpoint-indexed claim is not only an annotated statement — it is also a
 first-class **observation**. `gmeow:StandpointClaim` is a `gufo:SubKind` of
 `gmeow:Observation`, realising the doctrine that *Observation ≡ Measurement ≡
-Standpoint* (Principle #3).
+Standpoint* (Principle 3).
 
 ### Promotion and flattening
 
@@ -136,10 +136,11 @@ formal grounding rather than an ad-hoc shape:
   and even the recent attributions work, leave ambiguous.
 - **`gmeow:sharpens`** — the standpoint partial order: S₁ sharpens S₂ when every
   precisification S₁ admits is admitted by S₂ (the more specific frame).
-- **`gmeow:universalStandpoint`** — the universal standpoint `*`, the top of the
-  poset: the uncontested global facts every standpoint shares. **An unindexed
-  statement is held according to the universal standpoint** — which is exactly why
-  the common, uncontested case needs no `accordingTo` at all.
+- **`gmeow:universalStandpoint`** denotes the top of the standpoint order.
+  Use it explicitly for a claim that holds across all standpoints.
+- **`gmeow:unspecifiedStandpoint`** is the index for an omitted `gmeow:accordingTo`.
+  Silence about a claim's standpoint gives no authority to propagate the claim
+  into other standpoints.
 
 ## Worked example — Crimea, end to end
 

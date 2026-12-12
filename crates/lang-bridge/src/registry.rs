@@ -220,7 +220,9 @@ pub struct LangEmission {
     pub emitted_reading_count: Option<u64>,
     /// The source `lang:` structure this emission projects (`lang:projectsSource`).
     pub source_iri: String,
-    /// Each enumerated construct the emission cannot carry into its target.
+    /// Full IRIs of the constructs lost on this input. Discharged sections have none.
+    pub dropped_iris: Vec<String>,
+    /// Diagnostics and out-of-fragment limits for the emitted view.
     pub unsupported: Vec<String>,
     /// The MEASURED round-trip verdict (re-parse / byte round-trip) — the value
     /// `lang:roundTripHolds` carries. Computed by the target, never asserted.
@@ -374,7 +376,8 @@ impl LangProjectionTarget for EbnfTarget {
                     bytes: text.as_bytes().to_vec(),
                     is_rdf: false,
                 }],
-                correspondence: grammar_correspondence(text),
+                correspondence: grammar_correspondence(text, canon, &grammar_reparse.grammar)
+                    .map_err(IngestDiagnostic::into_diag)?,
                 ledger: vec![grammar_ledger_row(
                     &mut loss,
                     "ebnf",
@@ -386,6 +389,7 @@ impl LangProjectionTarget for EbnfTarget {
                 leg_pair: Some(grammar_leg_pair()),
                 emitted_reading_count: None,
                 source_iri: grammar_iri,
+                dropped_iris: Vec::new(),
                 unsupported: NON_CF_SIDE_CONDITIONS
                     .iter()
                     .map(|s| (*s).to_owned())
@@ -444,7 +448,12 @@ impl LangProjectionTarget for AbnfTarget {
                         bytes: text.clone().into_bytes(),
                         is_rdf: false,
                     }],
-                    correspondence: grammar_correspondence(&text),
+                    correspondence: grammar_correspondence(
+                        &text,
+                        &abnf_view,
+                        &grammar_reparse.grammar,
+                    )
+                    .map_err(IngestDiagnostic::into_diag)?,
                     ledger: vec![grammar_ledger_row(
                         &mut loss,
                         "abnf",
@@ -456,6 +465,7 @@ impl LangProjectionTarget for AbnfTarget {
                     leg_pair: Some(grammar_leg_pair()),
                     emitted_reading_count: None,
                     source_iri,
+                    dropped_iris: Vec::new(),
                     unsupported: NON_CF_SIDE_CONDITIONS
                         .iter()
                         .map(|s| (*s).to_owned())
@@ -486,6 +496,7 @@ impl LangProjectionTarget for AbnfTarget {
                     leg_pair: None,
                     emitted_reading_count: None,
                     source_iri,
+                    dropped_iris: vec![format!("{LANG_NS}GrammarRule")],
                     unsupported,
                     grammar_reparse: None,
                     round_trip_holds: false,
@@ -622,7 +633,8 @@ fn gmn_glyph_grammar_emissions(
                 bytes: text.clone().into_bytes(),
                 is_rdf: false,
             }],
-            correspondence: grammar_correspondence(&text),
+            correspondence: grammar_correspondence(&text, &view, &grammar_reparse.grammar)
+                .map_err(IngestDiagnostic::into_diag)?,
             ledger: vec![grammar_ledger_row(
                 &mut loss,
                 target,
@@ -634,6 +646,7 @@ fn gmn_glyph_grammar_emissions(
             leg_pair: Some(grammar_leg_pair()),
             emitted_reading_count: None,
             source_iri,
+            dropped_iris: Vec::new(),
             unsupported: NON_CF_SIDE_CONDITIONS
                 .iter()
                 .map(|s| (*s).to_owned())
@@ -663,6 +676,7 @@ fn gmn_glyph_grammar_emissions(
             leg_pair: None,
             emitted_reading_count: None,
             source_iri,
+            dropped_iris: vec![format!("{LANG_NS}GrammarRule")],
             unsupported,
             grammar_reparse: None,
             round_trip_holds: false,
@@ -835,7 +849,7 @@ impl LangProjectionTarget for Gmn1Target {
             );
             emissions.push(gmn1_conformance_pack_emission(
                 dict, codebook, grammar, major, &ecosystem,
-            ));
+            )?);
         }
         // The two ecosystem products ride into the bundle AFTER the pack (same emission order as
         // before), now that the pack has folded their bytes.
@@ -922,6 +936,11 @@ impl Gmn1Target {
                 leg_pair: exact.then(gmn1_leg_pair),
                 emitted_reading_count: None,
                 source_iri,
+                dropped_iris: if exact {
+                    Vec::new()
+                } else {
+                    vec![format!("{LANG_NS}loss/gmn-unrepresentable")]
+                },
                 unsupported,
                 grammar_reparse: None,
                 round_trip_holds: exact,
@@ -947,36 +966,53 @@ const GMN_PACK_IRI: &str = "https://blackcatinformatics.ca/gmeow/gmnPackCurrent"
 /// pack correspondence names its own projection step rather than conflating with the codec.
 const GMN1_PACK_GET_LEG: &str = "https://blackcatinformatics.ca/lang/gmn1PackProjectStep";
 
+/// The exact domain here is the set of terminal record statements. It contains
+/// reported measurements or digest values, never the corpus that produced them.
+/// Recover its named rows independently from the published bytes.
+fn checked_record(rows: Vec<String>) -> gmeow_errors::Result<Vec<u8>> {
+    let bytes = ntriples_sorted(rows.clone());
+    let record = purrdf::parse_dataset(&bytes, "application/n-triples", None)
+        .map_err(|error| gmeow_errors::Diag::from(error).with_context("read GMN record"))?;
+    let decoded = std::str::from_utf8(&bytes)
+        .map_err(|error| gmeow_errors::Diag::from(error).with_context("decode GMN record rows"))?;
+    let source: std::collections::BTreeSet<_> = rows.iter().map(String::as_str).collect();
+    if record.rdf_row_count() != source.len() || decoded.lines().ne(source) {
+        return Err(IngestDiagnostic {
+            failure_class: LangFailure::SilentIngestDrop,
+            construct: "GMN record omitted or changed a named statement".into(),
+        }
+        .into_diag());
+    }
+    Ok(bytes)
+}
+
 /// The bundle-level self-certifying conformance-pack emission: ONE RDF artifact
 /// (`gmn1/v<major>/conformance-pack.ttl`, `is_rdf: true`) carrying the DERIVED codebook Merkle digest
 /// on `gmnCodebookCurrent`, the pack individual typed `gmeow:GmnConformancePack` with its
 /// `gmeow:gmnPackRoot` Merkle root, and the pack's `gmeow:references` to the codebook, the
 /// dictionary bijection, and the grammar. The same triples ride into the reasoned
 /// `graph/lang-projection-corpus` via `source_rdf`, so a bundle consumer resolves the pack
-/// root by query, not only by reading the file. Carries an EXACT `logic:Correspondence` (the
-/// pack is a faithful projection of the codebook — its root recomputes from the parts it
-/// names), with its own leg pair and a measured-true round-trip (the digests are
-/// deterministic and recompute).
+/// root by query. The recovery domain is the pack record, including every part reference.
 fn gmn1_conformance_pack_emission(
     dict: &GmnDictionary,
     codebook: &CurrentCodebook,
     grammar_bytes: &[u8],
     major: &str,
     ecosystem: &EcosystemLeaves,
-) -> LangEmission {
+) -> gmeow_errors::Result<LangEmission> {
     let digest = codebook_digest(codebook, dict);
     let root = pack_root(&digest, dict, grammar_bytes, ecosystem);
     let grammar_digest = grammar_leaf(grammar_bytes);
-    let nt = ntriples_sorted(pack_triples(&digest, &root, &grammar_digest, ecosystem));
+    let nt = checked_record(pack_triples(&digest, &root, &grammar_digest, ecosystem))?;
 
     let mut loss = LossLedger::new();
-    LangEmission {
+    Ok(LangEmission {
         artifacts: vec![EmittedArtifact {
             path_suffix: format!("gmn1/v{major}/conformance-pack.ttl"),
             bytes: nt.clone(),
             is_rdf: true,
         }],
-        correspondence: gmn1_pack_correspondence(),
+        correspondence: gmn1_pack_correspondence(&root),
         ledger: vec![emit_ledger_row(
             &mut loss,
             "gmn1:conformance-pack".to_owned(),
@@ -991,12 +1027,13 @@ fn gmn1_conformance_pack_emission(
         leg_pair: Some(gmn1_pack_leg_pair()),
         emitted_reading_count: None,
         source_iri: GMN_PACK_IRI.to_owned(),
+        dropped_iris: Vec::new(),
         unsupported: Vec::new(),
         grammar_reparse: None,
         round_trip_holds: true,
         lossy_kind: PreservationKind::Exact,
         source_rdf: nt,
-    }
+    })
 }
 
 /// The conformance-pack N-Triples: the codebook self-digest on `gmnCodebookCurrent`, the grammar
@@ -1055,14 +1092,11 @@ fn pack_triples(
     ]
 }
 
-/// The EXACT `logic:Correspondence` the conformance-pack emission carries: a
-/// `logic:SectionRetraction`/`logic:ExactPreservation` rung with a discharged `GetPut`,
-/// named on its own `gmn1-conformance-pack` source key and pack projection leg — the pack is
-/// a faithful projection of the codebook whose root recomputes from the parts it names.
-fn gmn1_pack_correspondence() -> Correspondence {
+/// Recovery of the exact digest and part-reference record under its Merkle root.
+fn gmn1_pack_correspondence(root: &str) -> Correspondence {
     let iri = format!(
         "{GMN1_CORR_BASE}{}",
-        digest16("gmn1-corr", "gmn1-conformance-pack")
+        digest16("gmn1-conformance-pack", root)
     );
     Correspondence::new(
         iri,
@@ -1072,11 +1106,11 @@ fn gmn1_pack_correspondence() -> Correspondence {
         true,
         Some(Determinacy::Crisp),
         Some(GMN1_PACK_GET_LEG.to_owned()),
-        None,
+        Some(format!("{GMN1_PACK_GET_LEG}/read")),
         vec![LawClaimIr {
-            law: CorrespondenceLaw::GetPut,
+            law: CorrespondenceLaw::SectionLaw,
             verdict: DischargeVerdict::ObligationDischarged,
-            condition: Some(DischargeCondition::DischargeSyntacticReachability),
+            condition: Some(DischargeCondition::DischargeBoundedCorpus),
         }],
         None,
         None,
@@ -1153,7 +1187,7 @@ fn gmn1_token_metrics_emission(
         })
         .into_diag());
     }
-    let nt = ntriples_sorted(token_metrics_triples(metrics, dict));
+    let nt = checked_record(token_metrics_triples(metrics, dict))?;
     let mut loss = LossLedger::new();
     Ok(Some(LangEmission {
         artifacts: vec![EmittedArtifact {
@@ -1161,7 +1195,7 @@ fn gmn1_token_metrics_emission(
             bytes: nt.clone(),
             is_rdf: true,
         }],
-        correspondence: gmn1_metrics_correspondence(),
+        correspondence: gmn1_metrics_correspondence(&nt),
         ledger: vec![emit_ledger_row(
             &mut loss,
             "gmn1:token-metrics".to_owned(),
@@ -1176,6 +1210,7 @@ fn gmn1_token_metrics_emission(
         leg_pair: Some(gmn1_metrics_leg_pair()),
         emitted_reading_count: None,
         source_iri: GMN_METRICS_IRI.to_owned(),
+        dropped_iris: Vec::new(),
         unsupported: Vec::new(),
         grammar_reparse: None,
         round_trip_holds: true,
@@ -1303,14 +1338,11 @@ fn render_schema_version(quad: &purrdf::RdfQuad) -> String {
     )
 }
 
-/// The EXACT `logic:Correspondence` the token-metrics emission carries: the measured 7-vector
-/// is a faithful, deterministically-recomputable projection of the corpus + codebook, so the
-/// rung is `logic:SectionRetraction`/`logic:ExactPreservation` with a discharged `GetPut`,
-/// named on its own `gmn1-token-metrics` source key and metrics projection leg.
-fn gmn1_metrics_correspondence() -> Correspondence {
+/// Recovery of reported metrics at the published numerical precision.
+fn gmn1_metrics_correspondence(record: &[u8]) -> Correspondence {
     let iri = format!(
         "{GMN1_CORR_BASE}{}",
-        digest16("gmn1-corr", "gmn1-token-metrics")
+        purrdf_hash::hex::encode(purrdf_hash::blake3::hash(record).as_bytes())
     );
     Correspondence::new(
         iri,
@@ -1320,11 +1352,11 @@ fn gmn1_metrics_correspondence() -> Correspondence {
         true,
         Some(Determinacy::Crisp),
         Some(GMN1_METRICS_GET_LEG.to_owned()),
-        None,
+        Some(format!("{GMN1_METRICS_GET_LEG}/read")),
         vec![LawClaimIr {
-            law: CorrespondenceLaw::GetPut,
+            law: CorrespondenceLaw::SectionLaw,
             verdict: DischargeVerdict::ObligationDischarged,
-            condition: Some(DischargeCondition::DischargeSyntacticReachability),
+            condition: Some(DischargeCondition::DischargeBoundedCorpus),
         }],
         None,
         None,
@@ -1428,6 +1460,7 @@ fn gmn1_verbalizer_emission(
         leg_pair: exact.then(gmn1_verbalizer_leg_pair),
         emitted_reading_count: None,
         source_iri: GMN_VERBALIZER_IRI.to_owned(),
+        dropped_iris: Vec::new(),
         unsupported: Vec::new(),
         grammar_reparse: None,
         round_trip_holds: exact,
@@ -1584,7 +1617,7 @@ fn verbalization_triples(
 }
 
 /// The `logic:Correspondence` the verbalizer emission carries: an EXACT
-/// `logic:SectionRetraction`/`logic:ExactPreservation` rung with a discharged `GetPut` when
+/// `logic:SectionRetraction`/`logic:ExactPreservation` rung with a discharged `SectionLaw` when
 /// the measured inverse round-trips (the GMN⇄NL map is a bijection over the operator
 /// inventory), else the honest lossy lens with an unknown `GetPut`.
 fn gmn1_verbalizer_correspondence(exact: bool) -> Correspondence {
@@ -1601,11 +1634,11 @@ fn gmn1_verbalizer_correspondence(exact: bool) -> Correspondence {
             true,
             Some(Determinacy::Crisp),
             Some(GMN1_VERBALIZER_GET_LEG.to_owned()),
-            None,
+            Some(format!("{GMN1_VERBALIZER_GET_LEG}/read")),
             vec![LawClaimIr {
-                law: CorrespondenceLaw::GetPut,
+                law: CorrespondenceLaw::SectionLaw,
                 verdict: DischargeVerdict::ObligationDischarged,
-                condition: Some(DischargeCondition::DischargeSyntacticReachability),
+                condition: Some(DischargeCondition::DischargeBoundedCorpus),
             }],
             None,
             None,
@@ -1659,7 +1692,7 @@ fn gmn1_correspondence(exact: bool, source_key: &str) -> Correspondence {
         let discharged = |law: CorrespondenceLaw| LawClaimIr {
             law,
             verdict: DischargeVerdict::ObligationDischarged,
-            condition: Some(DischargeCondition::DischargeSyntacticReachability),
+            condition: Some(DischargeCondition::DischargeBoundedCorpus),
         };
         Correspondence::new(
             iri,
@@ -1669,8 +1702,8 @@ fn gmn1_correspondence(exact: bool, source_key: &str) -> Correspondence {
             true,
             Some(Determinacy::Crisp),
             Some(GMN1_GET_LEG.to_owned()),
-            None,
-            vec![discharged(CorrespondenceLaw::GetPut)],
+            Some(format!("{GMN1_GET_LEG}/read")),
+            vec![discharged(CorrespondenceLaw::SectionLaw)],
             None,
             None,
             None,

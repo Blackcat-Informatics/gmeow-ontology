@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+
+PREFIX ex: <https://blackcatinformatics.ca/gmeow/examples/math/pair/>
+PREFIX math: <https://blackcatinformatics.ca/math/>
+PREFIX logic: <https://blackcatinformatics.ca/logic/>
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# The GMN mathematical plane spells the Cartesian product with the key cross.
+ex:pairs a math:Set ; rdfs:seeAlso gmeow:gmnCandidateMathCartesianProduct .
+ex:views a math:Set .
+ex:augmentedViews a math:Set .
+ex:project a math:Morphism ;
+    math:sourceObject ex:pairs ; math:targetObject ex:views ;
+    rdfs:seeAlso ex:getPut , ex:putGet , ex:putPut , ex:left , ex:right .
+ex:augment a math:Morphism ;
+    math:sourceObject ex:pairs ; math:targetObject ex:augmentedViews ;
+    math:composesWith ex:recover .
+ex:recover a math:Morphism ;
+    math:sourceObject ex:augmentedViews ; math:targetObject ex:pairs ;
+    math:composesWith ex:project ; rdfs:seeAlso ex:section .
+
+# The examples identify values, independent edits and a fixed prior.
+ex:left ex:first 1 ; ex:second 2 .
+ex:right ex:first 1 ; ex:second 3 .
+ex:editOne ex:value 4 .
+ex:editTwo ex:value 5 .
+
+# The math producer checks both sources and both edits. Section applies only
+# to the augmented view with the second coordinate in its complement.
+ex:getPut a logic:LawClaim ; logic:lawClaimed logic:GetPut ;
+    logic:lawDischargeCondition logic:DischargeBoundedCorpus ;
+    logic:lawDischargeVerdict logic:ObligationDischarged .
+ex:putGet a logic:LawClaim ; logic:lawClaimed logic:PutGet ;
+    logic:lawDischargeCondition logic:DischargeBoundedCorpus ;
+    logic:lawDischargeVerdict logic:ObligationDischarged .
+ex:putPut a logic:LawClaim ; logic:lawClaimed logic:PutPut ;
+    logic:lawDischargeCondition logic:DischargeBoundedCorpus ;
+    logic:lawDischargeVerdict logic:ObligationDischarged .
+ex:section a logic:LawClaim ; logic:lawClaimed logic:SectionLaw ;
+    logic:lawDischargeCondition logic:DischargeBoundedCorpus ;
+    logic:lawDischargeVerdict logic:ObligationDischarged .

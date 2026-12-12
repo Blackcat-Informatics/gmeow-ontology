@@ -194,8 +194,7 @@ addition and its field siblings are framed `ℝ → ℝ`, an even root or a real
 (`ℝ → ℂ`, stated honestly rather than pretending the result stays real), and `math:Negation` ranges
 over the signed extended real line `ℝ̄ → ℝ̄` so `−(+∞) = −∞` is data, not an undefined edge. The
 signature is **required on every operator** — an operator missing either half is a
-`math:UnframedOperator` — so the operator filling a `math:operator` slot always says what system it
-computes over.
+`math:UnframedOperator`. Each `math:operator` filler identifies its number system.
 
 A **closed-form function** is a `math:ClosedFormFunction`, a subclass of `math:Function` (so it
 inherits the obligation to declare its `math:domain` and `math:codomain`, an unframed one being
@@ -241,6 +240,11 @@ The lowering is explicit and preservation-judged: `math:compilesToLogicFormula`,
 `math:compilesToLogicTerm`, and `math:compilesToLogicType` link an expression to the `logic:` IR
 node it lowers to, and `math:logicLoweringPreservation` records the polarity in the shared
 `logic:preservationKind` vocabulary ([`MATHEMATICS-CONFORMANCE.md`](MATHEMATICS-CONFORMANCE.md)).
+
+For a computation statement, point `math:hasConclusion` at a structured expression.
+Place `math:compilesToLogicFormula`, `math:denotationKind math:denotesProposition` and
+`math:logicLoweringPreservation` on that expression. Each target is a `logic:Formula`
+and each judgment is a `logic:PreservationKind`.
 
 > **Hard rule.** A truth-valued mathematical expression does **not** become a `logic:` formula
 > unless its `math:denotationKind` and its lowering preservation are declared. Silent promotion of
@@ -322,6 +326,11 @@ theory, not an unconditional global fact. The named classes `math:Theorem`, `mat
 rest are retained as **convenience projections** (shaped subclasses generated from the role for
 consumers that want a flat type), never as the canonical bearer of truth. This prevents the failure
 mode where a consumer reads `a math:Theorem` as "proved, everywhere, unconditionally".
+
+Represent the same conclusion under different theories with separate statement nodes
+that share the conclusion expression. Target the scoped theorem statement with
+`math:provesStatement` from a `math:Proof`, or declare an external warrant on that
+statement. A proof for one claim supplies no evidence for another claim sharing its conclusion.
 
 ### Process, result, and claim are three objects
 
@@ -419,7 +428,7 @@ The core is accepted only when it can answer these structurally
 1. What symbols does this formula reference, and which theory or context defines each symbol?
 2. Which variables are bound, and which are free — and what type/domain does each free variable
    carry?
-3. What is the operator and the argument order of this expression?
+3. Which operation does this expression apply, and in what argument order?
 4. Which formulas are equivalent by declared normalization, and who or what declared that
    equivalence?
 5. Which theorem does this proof claim to prove, under which axioms and which theory version — and

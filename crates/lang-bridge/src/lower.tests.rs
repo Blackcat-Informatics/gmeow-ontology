@@ -34,6 +34,103 @@ fn flagship_lowers_to_the_expected_compositional_formula() {
     );
 }
 
+/// A closed finite model distinguishes the scoped existential from the all-pairs
+/// and shared-witness readings. Each pair is a complete cat-to-mouse relation.
+#[test]
+fn flagship_requires_a_witness_per_cat() {
+    struct Model {
+        cats: usize,
+        mice: usize,
+        chase: &'static [(usize, usize)],
+    }
+
+    impl Model {
+        fn holds(&self, formula: &Formula, env: &[(&str, usize)]) -> bool {
+            let val = |term: &Term| {
+                let Term::Var(name) = term else {
+                    panic!("expected a bound variable")
+                };
+                env.iter()
+                    .rev()
+                    .find(|(var, _)| *var == name)
+                    .expect("bound variable")
+                    .1
+            };
+            match formula {
+                Formula::Forall { vars, body } | Formula::Exists { vars, body } => {
+                    let [var] = vars.as_slice() else {
+                        panic!("single quantifier")
+                    };
+                    let domain = 0..self.cats + self.mice;
+                    let check = |i| {
+                        let mut extended = env.to_vec();
+                        extended.push((var.as_str(), i));
+                        self.holds(body, &extended)
+                    };
+                    if matches!(formula, Formula::Forall { .. }) {
+                        domain.into_iter().all(check)
+                    } else {
+                        domain.into_iter().any(check)
+                    }
+                }
+                Formula::Implies(a, b) => !self.holds(a, env) || self.holds(b, env),
+                Formula::And(parts) => parts.iter().all(|term| self.holds(term, env)),
+                Formula::Atom {
+                    relation: Term::Iri(iri),
+                    args,
+                } => match (iri.strip_prefix(PREDICATE_NS), args.as_slice()) {
+                    (Some("cat"), [x]) => val(x) < self.cats,
+                    (Some("mouse"), [y]) => val(y) >= self.cats,
+                    (Some("chase"), [x, y]) => self.chase.contains(&(val(x), val(y))),
+                    _ => panic!("unknown SVO predicate"),
+                },
+                _ => panic!("unexpected SVO formula"),
+            }
+        }
+    }
+
+    let lowering = lower_svo(&flagship_svo_sentence()).expect("flagship lowers");
+    for (model, expected) in [
+        (
+            Model {
+                cats: 1,
+                mice: 2,
+                chase: &[(0, 1)],
+            },
+            [true, false, true],
+        ),
+        (
+            Model {
+                cats: 2,
+                mice: 2,
+                chase: &[(0, 2), (1, 3)],
+            },
+            [true, false, false],
+        ),
+        (
+            Model {
+                cats: 1,
+                mice: 0,
+                chase: &[],
+            },
+            [false, true, false],
+        ),
+    ] {
+        let cats = 0..model.cats;
+        let mice = model.cats..model.cats + model.mice;
+        let all_pairs = cats
+            .clone()
+            .all(|x| mice.clone().all(|y| model.chase.contains(&(x, y))));
+        let shared = mice
+            .clone()
+            .any(|y| cats.clone().all(|x| model.chase.contains(&(x, y))));
+        assert_eq!(
+            [model.holds(&lowering.formula, &[]), all_pairs, shared],
+            expected
+        );
+    }
+}
+
 #[test]
 fn every_stage_carries_a_preservation_record() {
     let lowering = lower_svo(&flagship_svo_sentence()).expect("flagship lowers");
@@ -136,6 +233,37 @@ fn bare_nominal_subject_hard_fails() {
     }
     let err = lower_svo(&sentence).expect_err("bare nominal subject is unmodeled");
     assert!(err.construct.contains("bare nominal"), "{err}");
+}
+
+/// An unmodeled negation or nominal modifier cannot be dropped from an exact formula.
+#[test]
+fn additional_constituents_refuse_exact_lowering() {
+    for sentence_level in [true, false] {
+        let mut sentence = flagship_svo_sentence();
+        let Form::Composed { slots, .. } = &mut sentence else {
+            unreachable!()
+        };
+        let parent = if sentence_level {
+            slots
+        } else {
+            let Form::Composed { slots, .. } = &mut slots[0].form else {
+                unreachable!()
+            };
+            slots
+        };
+        parent.push(Slot {
+            index: parent.len() as u32,
+            role: None,
+            dep_relation: Some(if sentence_level { "neg" } else { "amod" }.to_owned()),
+            depends_on: Some(1),
+            form: if sentence_level {
+                lexeme("not", "PART")
+            } else {
+                lexeme("small", "ADJ")
+            },
+        });
+        lower_svo(&sentence).expect_err("extra semantics require a different fragment");
+    }
 }
 
 #[test]

@@ -28,4 +28,4 @@ ex:droppedProjection a math:ProjectionRecord ;
     math:projectionSource ex:normalDistribution ;
     math:projectionTargetName "SciPy stats (family label only)" ;
     logic:preservationKind logic:SoundUnderApproximation ;
-    logic:unsupportedConstruct "dropped the declared support bounds" .
+    logic:unsupportedConstruct <http://other.example/math/meanStddev> .

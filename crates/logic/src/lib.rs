@@ -1,6 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 // SPDX-License-Identifier: AGPL-3.0-only
-#![feature(portable_simd)]
 #![doc = include_str!("../README.md")]
 //!
 //! This crate is single-target native only.
@@ -42,6 +41,7 @@ pub(crate) mod execution_cbor;
 pub mod explain;
 /// Query-scoped annotated external relations and their deterministic receipts.
 pub mod external_relation;
+pub mod flagship;
 // The typed-fact bridge: dictionary-interned facts (TermInterner / TypedFactSet)
 // exchanged between the store sweep and the reasoning adapters. Crate-internal.
 pub(crate) mod facts;

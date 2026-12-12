@@ -1,39 +1,15 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# The signature lang: -> logic: -> math: round-trip, worked as one grounded scene: the
-# English sentence "the p-value was 0.03" grounded UP the stack into a canonical,
-# reasoning-facing math:PValue with a framed measure. The load-bearing shape is that this
-# is ONE connected chain, not three disconnected islands:
-#
-#   lang:  a lang:SurfaceForm ("the p-value was 0.03") lang:realizes an analyzed
-#          lang:ComposedForm; a lang:Denotation whose lang:denotationKind is
-#          lang:denotesLogicFormula carries the meaning, and its lang:denotationTarget is a
-#          SPECIFIC logic:Formula (the one-way bridge into logic:). The round-trip preserves
-#          the assertion exactly, recorded HONESTLY as logic:ExactPreservation on the
-#          denotation (the math-producer inline-preservation convention, reused verbatim
-#          from the logic: loss ledger).
-#   logic: that logic:Formula is an atomic predication (logic:relation over ordered
-#          logic:argument term-carriers); its first argument's logic:termIri is the SPECIFIC
-#          math:PValue — the logic -> math crossing triple.
-#   math:  the math:PValue carries its WHOLE frame, so it is unambiguous and passes
-#          math:IllFramedPValue: a math:testStatistic, a math:nullHypothesis, a parameterized
-#          math:nullDistribution (a math:SamplingDistribution: normal family + mean/stddev
-#          parameterization), a math:alternativeSidedness that IS one of the six lawful
-#          math:Sidedness values (math:twoSidedAlternative), and math:pValue -> a framed
-#          math:ProbabilityValue (exact 3/100 = 0.03, in [0, 1]). It honours the process /
-#          result / claim spine: a math:InferenceRun produced it (gmeow:wasGeneratedBy) and a
-#          gmeow:Observation holds the claim about it from a gmeow:vantage.
-#
-# Doc-rendered on disk; the SAME chain also rides inside gmeow.gts through the native
-# gmeow_math::producers::pvalue_tri_slice producer (Design A). Conformance twin:
-# tests/conformance-fixtures/pvalue-tri-slice.ttl; the ill-framed foil that drops the tail /
-# sidedness is tests/counter-examples/pvalue-tri-slice-illframed.ttl.
+# Reported p-value in the source graph and the selected math producer graph.
+# The rational represents the reported magnitude. The sample and test parameters
+# needed to recompute the statistic are outside this example.
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix math:  <https://blackcatinformatics.ca/math/> .
 @prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
 @prefix logic: <https://blackcatinformatics.ca/logic/> .
 @prefix lang:  <https://blackcatinformatics.ca/lang/> .
-@prefix ex:    <https://blackcatinformatics.ca/gmeow/examples/math/statistics/> .
+@prefix ex:    <https://blackcatinformatics.ca/gmeow/examples/math/statistics/pvalue-tri-slice#> .
 
 # --- lang: the sentence as a surface realizing an analyzed composed form ------ #
 
@@ -43,10 +19,40 @@ ex:english a lang:SignSystem ;
 ex:latinScript a lang:Script .
 
 # The four word forms of "the p-value was 0.03".
-ex:wfThe       a lang:WordForm ; lang:inSignSystem ex:english .
-ex:wfPValue    a lang:WordForm ; lang:inSignSystem ex:english .
-ex:wfWas       a lang:WordForm ; lang:inSignSystem ex:english .
-ex:wfMagnitude a lang:WordForm ; lang:inSignSystem ex:english .
+ex:determiner a lang:PartOfSpeech .
+ex:numeral a lang:PartOfSpeech .
+
+ex:lexThe a lang:Lexeme ;
+    lang:inSignSystem ex:english ; lang:partOfSpeech ex:determiner ;
+    rdfs:label "the"@x-gmeow-english .
+ex:wfThe a lang:WordForm ;
+    rdfs:label "the"@x-gmeow-english ;
+    lang:inSignSystem ex:english ;
+    lang:lexemeOf ex:lexThe ; lang:inflectionOf ex:lexThe .
+
+ex:lexPValue a lang:Lexeme ;
+    lang:inSignSystem ex:english ; lang:partOfSpeech lang:noun ;
+    rdfs:label "p-value"@x-gmeow-english .
+ex:wfPValue a lang:WordForm ;
+    rdfs:label "p-value"@x-gmeow-english ;
+    lang:inSignSystem ex:english ;
+    lang:lexemeOf ex:lexPValue ; lang:inflectionOf ex:lexPValue .
+
+ex:lexWas a lang:Lexeme ;
+    lang:inSignSystem ex:english ; lang:partOfSpeech lang:verb ;
+    rdfs:label "be"@x-gmeow-english .
+ex:wfWas a lang:WordForm ;
+    rdfs:label "was"@x-gmeow-english ;
+    lang:inSignSystem ex:english ;
+    lang:lexemeOf ex:lexWas ; lang:inflectionOf ex:lexWas .
+
+ex:lexMagnitude a lang:Lexeme ;
+    lang:inSignSystem ex:english ; lang:partOfSpeech ex:numeral ;
+    rdfs:label "0.03"@x-gmeow-english .
+ex:wfMagnitude a lang:WordForm ;
+    rdfs:label "0.03"@x-gmeow-english ;
+    lang:inSignSystem ex:english ;
+    lang:lexemeOf ex:lexMagnitude ; lang:inflectionOf ex:lexMagnitude .
 
 # The analyzed composed form: one analysis over four zero-based contiguous slots.
 ex:pvalueAnalysis a lang:Analysis .
@@ -132,6 +138,7 @@ ex:stddevParam a math:DistributionParameter ; math:parameterRole ex:stddevRole .
 ex:pValueMagnitude a math:ProbabilityValue , math:RationalValue ;
     math:numerator 3 ;
     math:denominator 100 ;
+    math:hasDimension math:dimensionless ;
     gmeow:hasReferenceFrame ex:samplingFrame .
 ex:samplingFrame a gmeow:ReferenceFrame .
 
@@ -147,4 +154,3 @@ ex:pvalueObservation a gmeow:Observation ;
     gmeow:observationResult ex:tTestPValue ;
     gmeow:wasGeneratedBy ex:inferenceRun .
 ex:analystStandpoint a gmeow:Standpoint .
-<https://blackcatinformatics.ca/gmeow/examples/math/statistics/pValueMagnitude> <https://blackcatinformatics.ca/math/hasDimension> <https://blackcatinformatics.ca/math/dimensionless> .

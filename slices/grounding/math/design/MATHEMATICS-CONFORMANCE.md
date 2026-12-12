@@ -7,9 +7,8 @@
 > in the sibling charters into a specific, traceable gate with a named failure class, and it fixes
 > the preservation vocabulary the projection layer uses so mathematics loss is queryable alongside
 > every other GMEOW lowering. It is the mathematical peer of
-> `slices/grounding/logic/design/LOGIC-CONFORMANCE.md`. Where a sibling charter says "established by
-> shapes, competency queries, and the loss ledger", this document says *by which shape, which query,
-> which validator, and what failure is raised*.
+> `slices/grounding/logic/design/LOGIC-CONFORMANCE.md`. Each obligation identifies the
+> relevant shape, query, validator and failure class.
 >
 > **Reading this charter.** The declarative present tense is normative: "X is enforced by G" means a
 > conforming realization enforces X through gate G, and a violation raises the named failure class.
@@ -64,10 +63,10 @@ different violations that share a class.
 | Lowering an application or binding expression does not recurse past the native lowering's maximum supported expression-graph depth | Rust validator (native recursion-depth guard; the SAME "no flat relational join" reasoning as the cycle guard above) | `math:ExpressionDepthExceeded` |
 | A free variable declares type/domain context | SHACL Core | `math:UntypedFreeVariable` |
 | A `SymbolReference` resolves to exactly one local `math:MathematicalSymbol`; external identifiers align from that symbol | SHACL Core derived from the exact-one OWL restriction | `math:UnresolvedSymbolReference` |
-| A truth-valued expression lowered to `logic:` declares denotation kind and lowering preservation | SHACL-SPARQL (`math:LogicLoweringDeclaredConstraint`, a guarded-implication requiring `math:denotationKind` and `math:logicLoweringPreservation`) | `math:UndeclaredLogicLowering` |
+| A `math:compilesToLogicFormula` edge goes from a propositional expression to a `logic:Formula` and carries a typed preservation judgment on the expression | Required companion edges and `math:LogicLoweringDeclaredConstraint` | `math:UndeclaredLogicLowering` |
 | A theorem/lemma/… role is asserted under a theory context (not as unconditional truth) | SHACL-SPARQL | `math:UnscopedStatementRole` |
 | A `FormalVerificationResult` is grounded as an observation with a vantage | SHACL-SPARQL (`math:FormalVerificationResultVantageGroundingConstraint`, a conditional-existence rule over the grounding observation and its vantage) | `math:UngroundedVerificationResult` |
-| A `math:Theorem` (or a statement carrying `math:statementRole math:roleTheorem`) carries a theory context (`math:roleInTheory`) and is warranted by an in-graph `math:Proof` (`math:provesStatement`) or a declared `math:externalWarrant` — theorem-hood is a role held under a named, versioned theory with a proof or external warrant, never a fact read off the type | SHACL-SPARQL (`math:TheoremWarrantConstraint`, a disjunctive existence over the proof and warrant arms) | `math:UngroundedTheoremClaim` |
+| A `math:Theorem` or statement carrying `math:statementRole math:roleTheorem` has one named theory. An in-graph `math:Proof` targets that statement through `math:provesStatement`, or the statement declares a resource as its `math:externalWarrant` | Theory scope and `math:TheoremWarrantConstraint` | `math:UngroundedTheoremClaim` |
 | Every `math:ArithmeticOperation` carries its signature — a `math:operatorDomain` and a `math:operatorCodomain`, each a `math:NumberSystem` (the required-exactly-one restriction targets the class, so all eight operators are framed) | SHACL Core (OWL-axiom tier — paired `owl:maxQualifiedCardinality`/`owl:minQualifiedCardinality` exact-one restrictions on `math:ArithmeticOperation` in `module.ttl`) | `math:UnframedOperator` |
 | A `math:ClosedFormFunction` names both its body (`math:definingExpression`) and its formal argument (`math:formalArgument`); its `math:functionParameter`s are unconstrained (0..n), and its `math:domain`/`math:codomain` come from the inherited `math:Function` gate | SHACL Core (OWL-axiom tier — paired `owl:maxQualifiedCardinality`/`owl:minQualifiedCardinality` exact-one restrictions on `math:ClosedFormFunction` in `module.ttl`) | `math:UnboundClosedForm` |
 
@@ -260,7 +259,7 @@ silent prose.
 | Each `math:SymbolReference` resolves to exactly one local `math:MathematicalSymbol` | SHACL Core | `math:UnresolvedSymbolReference` |
 | A `math:VariableOccurrence` resolves to a declaration (bound or explicitly free) | SHACL Core | `math:UnscopedVariableOccurrence` |
 | A binder binds a variable over a body | SHACL Core | `math:MalformedBindingExpression` |
-| A truth-valued expression lowered into `logic:` (`math:compilesToLogicFormula`) declares its denotation kind and preservation | SHACL-SPARQL (`math:LogicLoweringDeclaredConstraint`, a guarded-implication requiring `math:denotationKind` and `math:logicLoweringPreservation`) | `math:UndeclaredLogicLowering` |
+| Formula lowering requires `math:denotesProposition`, a `logic:Formula` target and a declared `logic:PreservationKind` | Required companion edges and `math:LogicLoweringDeclaredConstraint` | `math:UndeclaredLogicLowering` |
 | A `math:Derivative` names what it differentiates, its variable, and its order | SHACL Core | `math:UnderspecifiedDerivative` |
 | A `math:Limit` names its expression and its limit point (mode optional) | SHACL Core | `math:UnderspecifiedLimit` |
 | A `math:Series`/`math:Sequence` carries a `math:Convergence` naming what it converges to and the mode | SHACL Core | `math:UnderspecifiedConvergence` |

@@ -11,8 +11,8 @@ use std::{fmt::Debug, path::Path};
 
 const IDENTITY: &str =
     r#"{"kind":"competency","path":"tiny/测试.ttl","action_key":"a","receipt_digest":"r"}"#;
-const TASK: &str = r#"{"schema_version":1,"kind":"competency","path":"tiny/测试.ttl"}"#;
-const VERDICT: &str = r#"{"schema_version":3,"input_files":7,"competency_files":1,"structural_files":0,"conformance_files":0,"flagship_manifests":2,"task_receipts":[{"kind":"competency","path":"tiny/测试.ttl","action_key":"a","receipt_digest":"r"}]}"#;
+const TASK: &str = r#"{"schema_version":2,"kind":"competency","path":"tiny/测试.ttl","competency_results":[{"question":"urn:q","corpus":"urn:tiny","lane":"https://blackcatinformatics.ca/gmeow/reasoningLogic","verdict":"supported","unsupported":[],"gaps":[]}]}"#;
+const VERDICT: &str = r#"{"schema_version":4,"input_files":7,"competency_files":1,"structural_files":0,"conformance_files":0,"flagship_manifests":2,"flagship_receipts":[],"task_receipts":[{"kind":"competency","path":"tiny/测试.ttl","action_key":"a","receipt_digest":"r"}]}"#;
 
 fn verdict() -> SliceSpecVerdict {
     from_slice(VERDICT.as_bytes()).unwrap()
@@ -119,7 +119,7 @@ fn json_spec_records_require_all_fields_and_refuse_known_duplicates() {
 #[test]
 fn json_spec_unsigned_syntax_widths_and_nested_field_pointers() {
     for (field, old) in [
-        ("schema_version", "3"),
+        ("schema_version", "4"),
         ("input_files", "7"),
         ("competency_files", "1"),
         ("structural_files", "0"),
@@ -154,7 +154,7 @@ fn json_spec_unsigned_syntax_widths_and_nested_field_pointers() {
     );
     for invalid in ["-0", "1.0", "1e0", "4294967296"] {
         let text = TASK.replace(
-            "\"schema_version\":1",
+            "\"schema_version\":2",
             &format!("\"schema_version\":{invalid}"),
         );
         assert!(
@@ -182,7 +182,7 @@ fn json_spec_unsigned_syntax_widths_and_nested_field_pointers() {
     assert!(
         from_slice::<SliceSpecVerdict>(
             VERDICT
-                .replace("\"schema_version\":3", "\"schema_version\":4294967296")
+                .replace("\"schema_version\":4", "\"schema_version\":4294967296")
                 .as_bytes()
         )
         .is_err()
@@ -191,8 +191,29 @@ fn json_spec_unsigned_syntax_widths_and_nested_field_pointers() {
 
 #[test]
 fn json_spec_actual_aggregate_replay_validates_payload_schema_census_and_digest() {
-    let accepted = outcome_from_entry(aggregate_entry(verdict()), false, 7).unwrap();
-    assert_eq!(accepted.verdict, verdict());
+    let mut complete = verdict();
+    complete.flagship_manifests = 3;
+    complete.flagship_receipts = gmeow_logic::flagship::CONTRACTS
+        .into_iter()
+        .map(|contract| gmeow_logic::flagship::Receipt {
+            scenario: contract.scenario.into(),
+            producer: contract.producer.into(),
+            failure: contract.failure.into(),
+            contract: contract.scope.into(),
+            engine_digest: gmeow_logic::runtime::EngineContract::current().descriptor_hash,
+            input_digest: format!("blake3:{}", "0".repeat(64)),
+            observation: "sample observation".into(),
+        })
+        .collect();
+    let accepted = outcome_from_entry(aggregate_entry(complete.clone()), false, 7).unwrap();
+    assert_eq!(accepted.verdict, complete);
+    complete.flagship_receipts[0].producer = complete.flagship_receipts[1].producer.clone();
+    assert!(
+        outcome_from_entry(aggregate_entry(complete), false, 7)
+            .unwrap_err()
+            .to_string()
+            .contains("flagship evidence")
+    );
     assert!(!accepted.built);
     assert_eq!(accepted.action_key.len(), 64);
     assert_eq!(accepted.receipt_digest.len(), 64);

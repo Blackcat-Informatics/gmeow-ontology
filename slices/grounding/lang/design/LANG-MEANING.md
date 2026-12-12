@@ -96,9 +96,10 @@ The mandatory fields, each load-bearing:
   theory, register, discourse. The same form denotes differently in different contexts, and a
   context-free denotation is ill-formed, not conveniently universal.
 
-`lang:viaSense` is required where the denoted form's head lexeme has more than one recorded sense —
-routing through the triangle is exactly what prevents the record from silently resolving an
-ambiguity it never examined.
+Resolve the denoted lexeme directly, through a word's `lang:lexemeOf` or `lang:inflectionOf`,
+or through a composed form's `lang:formHead` and the same word links. Where the head lexeme
+has multiple senses, `lang:viaSense` must name a sense whose `lang:senseOf` reaches that lexeme.
+Keep alternative readings as separate denotations with their own contexts.
 
 ### The one-way bridge into `logic:`
 
@@ -116,14 +117,36 @@ architecture the `math:` layer uses for its expression lowering:
   the form's surface stays honest `lang:UnanalyzedProse` — the unliftable remainder is marked,
   never approximated.
 
-The bridge runs **one way**: `lang:` → `logic:`. `logic:` never depends back on `lang:`; its own
-prose fields and labels remain ordinary annotations until and unless a `lang:` analysis lifts
-them. This is the denotation seam registered in the grounding contract
+Denotation runs from `lang:` to `logic:`. Prose fields and labels in logic remain ordinary
+annotations until language analysis lifts them. Logic checks the signs for its operators through
+a separate GMN verification seam. Both directions are registered in the grounding contract
 ([`docs/GROUNDING.md`](../../../../docs/GROUNDING.md)).
 
-Nothing here re-implements reasoning. Whether *cats chase mice* entails *some mouse is chased* is
-`logic:`'s question about the lowered formulas; `lang:` owns only the audited path from the
-sentence to the formula.
+The [quantified example](../tests/conformance-fixtures/meaning-cats-chase-mice.ttl) assigns
+*Every cat chases a mouse* the formula `∀x(cat(x) → ∃y(mouse(y) ∧ chase(x,y)))`. The producer
+checks the denotation's target and the lowered formula by structural key modulo bound-variable
+renaming. The ordered stages and key accompany the resolvable formula. This result covers the
+modeled quantified subject–verb–object fragment.
+
+Two cats chasing different mice satisfy this formula even if they share no witness. A cat with
+no mice in a fully specified finite domain falsifies it. Missing assertions in an open graph do
+not establish that condition. The [universal Horn fixture](../tests/conformance-fixtures/meaning-universal-horn.ttl)
+uses a different sentence and a different quantifier scope.
+
+### A shared mathematical proposition
+
+In the [strict-order example](../examples/shared-inequality.ttl), *Two is less than three*
+has an analysis with a subject, a multiword predicate and an object. Its denotation and the
+conclusion of the mathematical statement reach the same closed `logic:Formula`. The
+[competency query](../queries/competency/shared-inequality.rq) follows both paths and compares
+the number identities, dimension, predicate and argument order. The mathematical identity
+check compares three expression roots. Changing the typeface preserves identity. Reversing
+the two operands changes it.
+
+The example supplies an explicit content MathML request and participates in the GMN
+whole-graph round trip. The two views share an expression, while each codec supplies its
+own preservation evidence. This example records a controlled reading. It makes no claim
+that unrestricted prose can be parsed into comparisons.
 
 ## Interpretation — acts, readings, and honest ambiguity
 

@@ -486,11 +486,7 @@ impl Reader<'_> {
         }
         let mut unsupported_constructs = BTreeSet::new();
         for value in self.values(node, "unsupportedConstruct")? {
-            let value = self.string(value, "unsupportedConstruct")?;
-            if value.trim().is_empty() {
-                return Err(self.error(node, "unsupportedConstruct requires a nonempty xsd:string"));
-            }
-            unsupported_constructs.insert(value);
+            unsupported_constructs.insert(self.named(value)?);
         }
         self.data.evidence.insert(
             name.clone(),

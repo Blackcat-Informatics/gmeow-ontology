@@ -9,7 +9,7 @@
 # older claims and stays honestly weak; it is NOT the GMN-0 -> GMN-1 crossing). Alongside
 # it, the canonical lang:ProjectionEmission of the GMN-0 → GMN-1 crossing now mirrors
 # gmeow:gmnCorrNormalToGmn's section/retraction judgment: logic:ExactPreservation, an
-# EMPTY lang:unsupportedConstruct set (the prior alias/annotation/confidence drop list is
+# EMPTY logic:unsupportedConstruct set (the prior alias/annotation/confidence drop list is
 # eliminated, not merely reduced), and lang:roundTripHolds true — satisfying
 # lang:ProjectionEmissionDeclaredShape and the native lossy-emission gates (an
 # ExactPreservation emission is exempt from the undeclared-unsupported-construct check,

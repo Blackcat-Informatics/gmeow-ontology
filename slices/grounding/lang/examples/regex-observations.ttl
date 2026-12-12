@@ -1,0 +1,65 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix lang:  <https://blackcatinformatics.ca/lang/> .
+@prefix logic: <https://blackcatinformatics.ca/logic/> .
+@prefix math:  <https://blackcatinformatics.ca/math/> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix ex:    <https://blackcatinformatics.ca/gmeow/examples/lang/regex/> .
+
+# Order is part of the expression. Whole-string recognition ignores branch order.
+ex:dialect a lang:SignSystem ;
+    rdfs:label "linear regular expressions"@x-gmeow-english ;
+    lang:signSystemKind lang:formalLanguageKind ; lang:modality lang:writtenModality .
+ex:shortFirst a lang:Form ; lang:inSignSystem ex:dialect ; skos:notation "a|ab"^^gmeow:linearRegex .
+ex:longFirst a lang:Form ; lang:inSignSystem ex:dialect ; skos:notation "ab|a"^^gmeow:linearRegex .
+ex:wholeString rdfs:label "whole-string membership"@x-gmeow-english ;
+    logic:hasFormula ex:membershipEquivalence .
+ex:shortLanguage a lang:Denotation ;
+    lang:denotedForm ex:shortFirst ; lang:denotationKind lang:denotesEntity ;
+    lang:denotationContext ex:wholeString ; lang:denotationTarget ex:left ;
+    logic:preservationKind logic:ExactPreservation .
+ex:longLanguage a lang:Denotation ;
+    lang:denotedForm ex:longFirst ; lang:denotationKind lang:denotesEntity ;
+    lang:denotationContext ex:wholeString ; lang:denotationTarget ex:right ;
+    logic:preservationKind logic:ExactPreservation .
+
+# Both alternatives are literal strings. The two enumerations are complete.
+ex:a skos:notation "a" .
+ex:ab skos:notation "ab" .
+ex:left a math:FiniteSet ; math:hasElement ex:a , ex:ab ;
+    math:hasCardinality math:cardinalityFinite ; math:quantityValue 2 .
+ex:right a math:FiniteSet ; math:hasElement ex:a , ex:ab ;
+    math:hasCardinality math:cardinalityFinite ; math:quantityValue 2 .
+
+# For every word w, hasElement(left, w) iff hasElement(right, w).
+ex:membershipEquivalence a logic:Formula ;
+    logic:forall ex:iff ; logic:quantifiedVariable ex:word .
+ex:word logic:termIndex 0 ; logic:termVariable "w" .
+ex:iff a logic:Formula ; logic:iff ex:inLeft , ex:inRight .
+ex:inLeft a logic:Formula ; logic:relation math:hasElement ;
+    logic:argument ex:leftTerm , ex:wordArgument .
+ex:inRight a logic:Formula ; logic:relation math:hasElement ;
+    logic:argument ex:rightTerm , ex:wordArgument .
+ex:leftTerm logic:termIndex 0 ; logic:termIri ex:left .
+ex:rightTerm logic:termIndex 0 ; logic:termIri ex:right .
+ex:wordArgument logic:termIndex 1 ; logic:termVariable "w" .
+
+# The same rewrite changes the first returned span on the same input.
+ex:firstMatch rdfs:label "leftmost-first extraction on ab"@x-gmeow-english .
+ex:input a lang:SurfaceForm ; lang:inSignSystem ex:dialect ;
+    lang:surfaceText "ab" ; lang:inScript lang:latinScript ; lang:encoding "UTF-8" ;
+    lang:unicodeNormalization "NFC" ; lang:collationLocale "und" ;
+    lang:analysisLevel lang:rawLevel ; lang:surfaceAnchor ex:firstA , ex:firstAb .
+ex:firstA a lang:SurfaceAnchor ; lang:anchorSource ex:input ;
+    lang:offsetSpace lang:codepointOffset ; lang:anchorStart 0 ; lang:anchorEnd 1 .
+ex:firstAb a lang:SurfaceAnchor ; lang:anchorSource ex:input ;
+    lang:offsetSpace lang:codepointOffset ; lang:anchorStart 0 ; lang:anchorEnd 2 .
+ex:shortMatch a lang:Denotation ;
+    lang:denotedForm ex:shortFirst ; lang:denotationKind lang:denotesEntity ;
+    lang:denotationContext ex:firstMatch ; lang:denotationTarget ex:firstA .
+ex:longMatch a lang:Denotation ;
+    lang:denotedForm ex:longFirst ; lang:denotationKind lang:denotesEntity ;
+    lang:denotationContext ex:firstMatch ; lang:denotationTarget ex:firstAb .

@@ -291,6 +291,34 @@ fn peered_crossing_with_an_off_seam_term_fires_error() {
     assert!(findings[0].message.contains("Bar"));
     assert!(findings[0].message.contains(LANG));
     assert!(findings[0].message.contains(LOGIC));
+
+    let mut declared = report;
+    declared.edges[0].reconciliation = ReconciliationStatus::Matched;
+    declared.diagnostics.clear();
+    let matched = peerage_aware_ownership_findings(&declared, &catalog)
+        .expect("classify a declared peer edge");
+    assert_eq!(matched.len(), 1);
+    assert_eq!(matched[0].code, findings[0].code);
+}
+
+/// An unrelated use of a sanctioned source must fail in the same mapping.
+#[test]
+fn quantity_source_rejects_a_second_role_in_the_same_artifact() {
+    let bridge = r#"
+        @prefix logic: <https://blackcatinformatics.ca/logic/> .
+        @prefix math: <https://blackcatinformatics.ca/math/> .
+        math:Quantity <http://www.w3.org/2004/02/skos/core#broadMatch>
+            <https://www.ontologyportal.org/SUMO.owl#Quantity> {| logic:sourceEndpoint math:Quantity |} .
+    "#;
+    for (extra, valid) in [
+        ("", true),
+        ("<urn:other> logic:range math:Quantity .", false),
+    ] {
+        let graph =
+            purrdf::parse_dataset(format!("{bridge}{extra}").as_bytes(), "text/turtle", None)
+                .expect("native alignment cell");
+        assert_eq!(quantity_source_only(&graph), valid);
+    }
 }
 
 #[test]
@@ -1742,7 +1770,7 @@ fn a_domain_to_grounding_crossing_never_fires_the_doctrine_gate() {
 /// instead. Guards against a future `domain_of` that returns a synthetic
 /// record rather than `None`.
 #[test]
-fn a_marker_naming_an_undeclared_grounding_domain_does_not_fire() {
+fn a_marker_naming_an_undeclared_grounding_domain_is_rejected() {
     let tmp = tempfile::tempdir().unwrap();
     let root = tmp.path();
     write_manifest(
@@ -1798,13 +1826,9 @@ fn a_marker_naming_an_undeclared_grounding_domain_does_not_fire() {
         )],
     };
 
-    let findings = peerage_aware_ownership_findings(&report, &catalog).unwrap();
-    assert!(
-        !findings
-            .iter()
-            .any(|f| f.code == crate::codes::SLICE_OWNERSHIP_GROUNDING_DOWNWARD_DEPENDENCY),
-        "an unowned domain names no reconciliation direction: {findings:?}"
-    );
+    let error = peerage_aware_ownership_findings(&report, &catalog)
+        .expect_err("unregistered grounding domain");
+    assert!(error.to_string().contains("undeclared grounding domain"));
 }
 
 /// The real corpus's own promotion, asserted as data rather than as prose:

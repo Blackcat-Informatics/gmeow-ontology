@@ -42,17 +42,18 @@ status. Competing analyses of one surface are held co-resident and non-collapsin
 
 ## The design set
 
-| Document | Genre | Realized state | Contents |
-|---|---|---|---|
-| [`LANG.md`](design/LANG.md) | manifesto | realized | the third grounding layer, doctrine, and lineage |
-| [`LANG-FORMS.md`](design/LANG-FORMS.md) | charter | realized (**this slice** — canonical `module.ttl` + projected validation surfaces) | the sign-system reference layer and the typed form AST |
-| [`LANG-MEANING.md`](design/LANG-MEANING.md) | charter | realized | sense, reference, the denotation bridge into `logic:` |
-| [`LANG-TRANSLATION.md`](design/LANG-TRANSLATION.md) | charter | realized (`lang:Rendering` plus canonical closure/constraint authorities) | rendering, translation, and paraphrase |
-| [`LANG-GMN.md`](design/LANG-GMN.md) | charter | realized — graph-derived glyph/dictionary registries, a candidate audit closed over every executable target, scoped reader/writer resolution, Unicode security, measured cost, a single sentinel-to-generated grammar seam, and round-trip gates are executable | GMN — the token-compact model-notation dialect ladder and its contracts |
-| [`LANG-PROJECTIONS.md`](design/LANG-PROJECTIONS.md) | contract | realized (`crates/lang-bridge/src/{ontolex,nif,conllu}.rs`, loss-ledger counter-examples) | the generated lossy lowerings + loss ledger |
-| [`LANG-RUNTIME.md`](design/LANG-RUNTIME.md) | runtime | realized (`crates/lang-form/src/intern.rs`, `crates/lang-bridge/src/{conllu,plain_text,engine}.rs`) | ingestion, content-addressed interning, engine handoff |
-| [`LANG-CONFORMANCE.md`](design/LANG-CONFORMANCE.md) | contract | realized (41 conformance fixtures, 56 counter-examples) | the gate matrix and failure classes |
-| [`LANG-REFERENCES.md`](design/LANG-REFERENCES.md) | appendix | realized (`mappings/equivalences.ttl`) | the classified external survey |
+| Document | Evidence and scope |
+|---|---|
+| [LANG](design/LANG.md) | The [manifest](manifest.ttl) declares the slice, tier, peers and dependencies. |
+| [Forms](design/LANG-FORMS.md) | [Form examples](examples/forms-and-sign-systems.ttl) exercise sign systems, slots, morphology and coexisting analyses. |
+| [Meaning](design/LANG-MEANING.md) | The [quantified sentence](tests/conformance-fixtures/meaning-cats-chase-mice.ttl) fixes scope and argument order for the supported subject–verb–object fragment. |
+| [Translation](design/LANG-TRANSLATION.md) | Catalog crossings preserve review flags, surface identity and explicit gaps. The catalog alone gives no evidence of translator identity. |
+| [GMN](design/LANG-GMN.md) | The dialect specifies glyph and dictionary resolution, round trips and cost measurements on selected inputs. |
+| [Projections](design/LANG-PROJECTIONS.md) | The [bridge implementations](../../../crates/lang-bridge/src/) judge each emitted reading against its supported fragment. |
+| [Runtime](design/LANG-RUNTIME.md) | Ingestion, interning and engine handoff have separate contracts from the target projections. |
+| [Regex](design/LANG-REGEX.md) | The [observation example](examples/regex-observations.ttl) distinguishes membership from first-span extraction. A datatype declaration alone proves neither search nor equivalence. |
+| [Conformance](design/LANG-CONFORMANCE.md) | [Registered cases](tests/example-conformance.ttl) identify the acceptance and refusal boundaries. |
+| [References](design/LANG-REFERENCES.md) | [Mappings](mappings/equivalences.ttl) identify external correspondences. They carry no execution verdict by themselves. |
 
 ## Hard rules → gates → failure classes
 
@@ -103,7 +104,7 @@ the **Frege triangle**, the **reified denotation record**, the **one-way bridge 
   a query (`lang:denotesQuery`). Lowering is compositional where analysis reaches — a composed
   denotation names its `lang:CompositionRule` (`lang:composedBy`) and its constituent denotations
   (`lang:composedFrom`), each carrying a `logic:preservationKind`. The bridge runs `lang:` → `logic:`
-  and never reverses (Principle 19 acyclic grounding).
+  for denotation under Principle 19.
 - **Interpretation, ambiguity, deixis, force.** A `lang:InterpretationAct` (a `gmeow:Activity`, never
   an observation) produces `lang:Reading` results; the claim that a reading is correct is a
   `gmeow:Observation` held from a `gmeow:vantage` with `logic:confidence` (never a probability absent a

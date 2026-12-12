@@ -130,6 +130,17 @@ pub struct Cli {
 #[allow(clippy::large_unopt_stack_frames)]
 #[derive(Debug, Subcommand)]
 pub enum Commands {
+    /// Trace a claim's readings, arguments, measurements and evidence in each graph.
+    Trace {
+        /// Full IRI of the subject to trace.
+        iri: String,
+        /// Read this snapshot instead of the embedded bundle.
+        #[arg(long)]
+        gts: Option<PathBuf>,
+        /// Render text or JSON.
+        #[arg(long, short = 'f', value_enum, default_value_t = OutputFormat::Text)]
+        format: OutputFormat,
+    },
     /// Repository inspection and conversion commands.
     #[command(flatten)]
     Core(CoreCommands),
@@ -394,8 +405,8 @@ pub enum EngineCommands {
     },
     /// Decide whether an ontology has a model (OWL 2 Direct-Semantics consistency),
     /// natively over the purrdf DL reasoner. The input is read in OWL/RDFS spelling
-    /// only: canonical `logic:` axioms, formulas and rules are not read by this
-    /// command (use `gmeow prove` for a `logic:` selection). Prints the three-valued verdict
+    /// only. Asserted `logic:` predicates and types return unsupported. Use
+    /// `gmeow prove` for a canonical selection. Prints the three-valued verdict
     /// (`true` / `false` / `unknown`), the completeness of the run, its measured
     /// cost, and every construct boundary the reverse mapping could not turn into a
     /// DL clause. Syntax is inferred from the file's extension (`.ttl`, `.nt`,
@@ -927,9 +938,92 @@ pub enum CandidateCommands {
     },
 }
 
+/// Explicit location for the witness carried by a blood pressure projection.
+#[derive(Debug, clap::Args)]
+#[group(required = true, multiple = false)]
+pub struct WitnessLocation {
+    /// Store or read the witness in the composition.
+    #[arg(long)]
+    embedded: bool,
+    /// Store or read the bound witness in this separate JSON file.
+    #[arg(long)]
+    sidecar: Option<PathBuf>,
+}
+
+/// Operations on a Blutdruck composition and its RDF source.
+#[derive(Debug, Subcommand)]
+pub enum BloodPressureCommands {
+    /// Project source Turtle into the supplied composition and write a witness.
+    Get {
+        /// Original observation in Turtle.
+        source: PathBuf,
+        /// Input composition in JSON.
+        prior: PathBuf,
+        /// Destination composition.
+        output: PathBuf,
+        #[command(flatten)]
+        witness: WitnessLocation,
+    },
+    /// Recover the source Turtle from the witnessed JSON composition.
+    Recover {
+        /// Witnessed composition.
+        composition: PathBuf,
+        /// Destination Turtle.
+        output: PathBuf,
+        #[command(flatten)]
+        witness: WitnessLocation,
+    },
+    /// Apply permitted magnitude edits to the witnessed source.
+    Put {
+        /// Prior observation in Turtle.
+        source: PathBuf,
+        /// Original witnessed composition.
+        composition: PathBuf,
+        /// Edited JSON composition.
+        edited: PathBuf,
+        /// Destination Turtle.
+        output: PathBuf,
+        #[command(flatten)]
+        witness: WitnessLocation,
+    },
+}
+
 /// The `gmeow correspondence` repo-free calculus surface.
 #[derive(Debug, Subcommand)]
 pub enum CorrespondenceCommands {
+    /// Project, recover or edit a typed openEHR blood pressure observation.
+    BloodPressure {
+        /// Operational template for the selected composition.
+        #[arg(long)]
+        template: PathBuf,
+        #[command(subcommand)]
+        operation: BloodPressureCommands,
+    },
+    /// Acquire a view and check recovery and updates against independent inputs.
+    Cell {
+        /// Exact correspondence IRI.
+        correspondence: String,
+        /// Source RDF for acquisition.
+        source: PathBuf,
+        /// Independent prior state for updates.
+        #[arg(long)]
+        prior: Option<PathBuf>,
+        /// First edited view.
+        #[arg(long, requires = "prior")]
+        edit: Option<PathBuf>,
+        /// Successive edited view for PutPut.
+        #[arg(long, requires = "edit")]
+        second_edit: Option<PathBuf>,
+        /// Independently supplied residual for augmented recovery.
+        #[arg(long)]
+        complement: Option<PathBuf>,
+        /// Read this snapshot instead of the embedded bundle.
+        #[arg(long)]
+        gts: Option<PathBuf>,
+        /// Render text or JSON, including each output dataset as TriG.
+        #[arg(long, short = 'f', value_enum, default_value_t = OutputFormat::Text)]
+        format: OutputFormat,
+    },
     /// Inspect the complete typed program and every certified physical plan.
     Inspect {
         /// Read the correspondence program from this GTS snapshot instead of the embedded one.
@@ -1026,6 +1120,23 @@ pub enum CorrespondenceCommands {
 /// The `gmeow logic` nested subcommands (native `gmeow_logic` engine).
 #[derive(Debug, Subcommand)]
 pub enum LogicCommands {
+    /// Evaluate all graph-local goal requests and print their evidence as JSON.
+    Goals {
+        /// RDF containing goal expressions, requests and their observed paths.
+        input: PathBuf,
+        /// Shared judgment budget. Incomplete execution returns a nonzero status.
+        #[arg(long)]
+        max_steps: Option<u64>,
+    },
+    /// Project a protocol to one role and print the checked JSON report.
+    ProjectProtocol {
+        /// RDF source with a protocol scope.
+        input: PathBuf,
+        /// Exact protocol IRI.
+        protocol: String,
+        /// Exact role IRI.
+        role: String,
+    },
     /// Evaluate an attributed modal request in supplied RDF and emit its complete
     /// reasoning, proof, and diagnostic graphs as binary GTS on stdout. Redirect
     /// stdout to a .gts file. No checkout is required.
@@ -1681,6 +1792,9 @@ pub fn run() -> i32 {
     let reporter = reporter.as_ref();
     let lang = cli.lang;
     match cli.command {
+        Commands::Trace { iri, gts, format } => {
+            commands::trace(reporter, &iri, gts.as_deref(), format)
+        }
         Commands::Core(command) => run_core(reporter, lang.as_deref(), command),
         Commands::Engine(command) => run_engine(reporter, command),
     }
@@ -1905,6 +2019,32 @@ fn run_engine(reporter: &dyn gmeow_cli_core::Reporter, command: EngineCommands) 
             method,
         } => commands::module(reporter, &ontology, &seed, &method),
         EngineCommands::Correspondence { command } => match command {
+            CorrespondenceCommands::BloodPressure {
+                template,
+                operation,
+            } => commands::blood_pressure(reporter, &template, &operation),
+            CorrespondenceCommands::Cell {
+                correspondence,
+                source,
+                prior,
+                edit,
+                second_edit,
+                complement,
+                gts,
+                format,
+            } => commands::correspondence_cell(
+                reporter,
+                &correspondence,
+                &source,
+                [
+                    prior.as_deref(),
+                    edit.as_deref(),
+                    second_edit.as_deref(),
+                    complement.as_deref(),
+                ],
+                gts.as_deref(),
+                format,
+            ),
             CorrespondenceCommands::Inspect { gts, format } => {
                 commands::correspondence_inspect(reporter, gts.as_deref(), format)
             }
@@ -1967,6 +2107,14 @@ fn run_engine(reporter: &dyn gmeow_cli_core::Reporter, command: EngineCommands) 
             ),
         },
         EngineCommands::Logic { command } => match command {
+            LogicCommands::Goals { input, max_steps } => {
+                commands::logic_goals(reporter, &input, max_steps)
+            }
+            LogicCommands::ProjectProtocol {
+                input,
+                protocol,
+                role,
+            } => commands::project_protocol(reporter, &input, &protocol, &role),
             LogicCommands::Evaluate {
                 input,
                 request,

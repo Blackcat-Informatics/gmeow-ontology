@@ -1012,7 +1012,7 @@ fn projection_undeclared_unsupported_clean_when_enumerated() {
                lang:projectionTargetName \"EBNF\" ;\n\
                lang:projectsSource ex:grammarSrc ;\n\
                logic:preservationKind logic:SoundUnderApproximation ;\n\
-               lang:unsupportedConstruct \"left-recursion\" .\n"
+               logic:unsupportedConstruct ex:leftRecursion .\n"
     ));
     let report = structural_lint_dataset(&ds, &cfg());
     assert!(
@@ -1035,7 +1035,7 @@ fn projection_unrecorded_epistemic_loss_fires() {
                lang:projectionTargetName \"OntoLex-Lemon\" ;\n\
                lang:projectsSource ex:lexemeSrc ;\n\
                logic:preservationKind logic:SoundUnderApproximation ;\n\
-               lang:unsupportedConstruct \"inflection-tables\" .\n"
+               logic:unsupportedConstruct ex:vantage .\n"
     ));
     let report = structural_lint_dataset(&ds, &cfg());
     assert!(
@@ -1058,7 +1058,7 @@ fn projection_unrecorded_epistemic_loss_clean_when_stratum_named() {
                lang:projectionTargetName \"OntoLex-Lemon\" ;\n\
                lang:projectsSource ex:lexemeSrc ;\n\
                logic:preservationKind logic:SoundUnderApproximation ;\n\
-               lang:unsupportedConstruct \"vantage-held-readings\" .\n"
+               logic:unsupportedConstruct gmeow:vantage .\n"
     ));
     let report = structural_lint_dataset(&ds, &cfg());
     assert!(
@@ -1084,7 +1084,7 @@ fn projection_unrecorded_epistemic_loss_fires_when_only_one_of_many_strata_named
                lang:projectionTargetName \"OntoLex-Lemon\" ;\n\
                lang:projectsSource ex:lexemeSrc ;\n\
                logic:preservationKind logic:SoundUnderApproximation ;\n\
-               lang:unsupportedConstruct \"vantage-flattened\" .\n"
+               logic:unsupportedConstruct gmeow:vantage .\n"
     ));
     let report = structural_lint_dataset(&ds, &cfg());
     assert!(
@@ -1108,8 +1108,8 @@ fn projection_unrecorded_epistemic_loss_clean_when_all_strata_named() {
                lang:projectionTargetName \"OntoLex-Lemon\" ;\n\
                lang:projectsSource ex:lexemeSrc ;\n\
                logic:preservationKind logic:SoundUnderApproximation ;\n\
-               lang:unsupportedConstruct \"vantage-flattened\" ;\n\
-               lang:unsupportedConstruct \"interpretation-act-dropped\" .\n"
+               logic:unsupportedConstruct gmeow:vantage ;\n\
+               logic:unsupportedConstruct lang:InterpretationAct .\n"
     ));
     let report = structural_lint_dataset(&ds, &cfg());
     assert!(
@@ -1459,9 +1459,7 @@ fn math_projection_clean_fixtures_fire_no_projection_class() {
     }
 }
 
-/// Prefixes for inline math: projection-loss unit fixtures (tokenization regression: the
-/// discharge-by-mention check over `logic:unsupportedConstruct` must tokenize the
-/// literal, never `str::contains` it — "ast" is a substring of many ordinary words).
+/// Vocabulary used by mathematical projection cases.
 const MATH_PROJECTION_LOSS_PREFIXES: &str = "@prefix math: <https://blackcatinformatics.ca/math/> .\n\
          @prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .\n\
          @prefix logic: <https://blackcatinformatics.ca/logic/> .\n\
@@ -1529,9 +1527,9 @@ fn math_exact_projection_records_reject_conflicting_polarity_in_named_graphs() {
 fn math_projection_exact_and_explicit_loss_judgments_remain_admissible() {
     for declaration in [
         "logic:preservationKind logic:ExactPreservation",
-        "logic:preservationKind logic:SoundUnderApproximation ; logic:unsupportedConstruct \"provenance\"",
+        "logic:preservationKind logic:SoundUnderApproximation ; logic:unsupportedConstruct logic:provenance",
         "logic:preservationKind logic:CompleteOverApproximation ; logic:unsupportedConstruct ex:bindingMetadata",
-        "logic:preservationKind logic:Unsupported ; logic:unsupportedConstruct \"expression AST\"",
+        "logic:preservationKind logic:Unsupported ; logic:unsupportedConstruct math:MathematicalExpression",
     ] {
         let source = format!(
             "{MATH_PROJECTION_LOSS_PREFIXES} ex:projection a math:ProjectionRecord ; {declaration} ."
@@ -1548,108 +1546,41 @@ fn math_projection_exact_and_explicit_loss_judgments_remain_admissible() {
     }
 }
 
-/// A lossy `math:ProjectionRecord` whose `math:projectionSource` is a
-/// `math:MathematicalExpression`, with `unsupported_literal` as its ONLY
-/// `logic:unsupportedConstruct` entry.
-fn math_projection_loss_fixture(unsupported_literal: &str) -> String {
-    format!(
-        "{MATH_PROJECTION_LOSS_PREFIXES}\
-             ex:src a math:MathematicalExpression .\n\
-             ex:proj a math:ProjectionRecord ;\n\
-               math:projectionSource ex:src ;\n\
-               logic:preservationKind logic:Unsupported ;\n\
-               logic:unsupportedConstruct \"{unsupported_literal}\" .\n"
-    )
-}
-
+/// A prose mention and an IRI with the same local name cannot account for
+/// the loss of a specific mathematical object.
 #[test]
-fn unrecorded_projection_loss_not_discharged_by_last_writer_wins() {
-    let report = structural_lint_dataset(
-        &dataset_from(&math_projection_loss_fixture("last-writer-wins")),
-        &cfg(),
-    );
-    assert!(
-        report
-            .errors()
-            .iter()
-            .any(|e| e.contains("math:UnrecordedProjectionLoss")),
-        "\"last-writer-wins\" must NOT discharge the loss ledger via a bare \"ast\" \
-             substring match: {:?}",
-        report.errors()
-    );
-}
-
-#[test]
-fn unrecorded_projection_loss_not_discharged_by_broadcast_fanout() {
-    let report = structural_lint_dataset(
-        &dataset_from(&math_projection_loss_fixture("broadcast-fanout")),
-        &cfg(),
-    );
-    assert!(
-        report
-            .errors()
-            .iter()
-            .any(|e| e.contains("math:UnrecordedProjectionLoss")),
-        "\"broadcast-fanout\" must NOT discharge the loss ledger via a bare \"ast\" \
-             substring match: {:?}",
-        report.errors()
-    );
-}
-
-#[test]
-fn unrecorded_projection_loss_not_discharged_by_forecast_dropped() {
-    let report = structural_lint_dataset(
-        &dataset_from(&math_projection_loss_fixture("forecast-dropped")),
-        &cfg(),
-    );
-    assert!(
-        report
-            .errors()
-            .iter()
-            .any(|e| e.contains("math:UnrecordedProjectionLoss")),
-        "\"forecast-dropped\" must NOT discharge the loss ledger via a bare \"ast\" \
-             substring match: {:?}",
-        report.errors()
-    );
-}
-
-#[test]
-fn unrecorded_projection_loss_not_discharged_by_drastic_simplification() {
-    let report = structural_lint_dataset(
-        &dataset_from(&math_projection_loss_fixture("drastic-simplification")),
-        &cfg(),
-    );
-    assert!(
-        report
-            .errors()
-            .iter()
-            .any(|e| e.contains("math:UnrecordedProjectionLoss")),
-        "\"drastic-simplification\" must NOT discharge the loss ledger via a bare \"ast\" \
-             substring match: {:?}",
-        report.errors()
-    );
-}
-
-#[test]
-fn unrecorded_projection_loss_discharged_by_genuine_ast_mention() {
-    let report = structural_lint_dataset(
-        &dataset_from(&math_projection_loss_fixture(
-            "flattened the AST to a string",
-        )),
-        &cfg(),
-    );
-    assert!(
-        !report
-            .errors()
-            .iter()
-            .any(|e| e.contains("math:UnrecordedProjectionLoss")),
-        "a genuine whole-word AST mention must discharge the loss ledger: {:?}",
-        report.errors()
-    );
+fn projection_loss_requires_the_same_construct_iri() {
+    for (drop, recorded) in [
+        ("ex:src", true),
+        ("<http://other.example/src>", false),
+        ("\"flattened the AST of src\"", false),
+    ] {
+        let source = format!(
+            "{MATH_PROJECTION_LOSS_PREFIXES}
+            ex:src a math:MathematicalExpression .
+            ex:distribution a math:Distribution ; math:distributionParameterization ex:src .
+            ex:proj a math:ProjectionRecord ;
+                math:projectionSource ex:src, ex:distribution ;
+                logic:preservationKind logic:Unsupported ;
+                logic:unsupportedConstruct {drop} ."
+        );
+        let report = structural_lint_dataset(&dataset_from(&source), &cfg());
+        for code in [
+            "math:UnrecordedProjectionLoss",
+            "math:ProjectionDroppedParameterization",
+        ] {
+            assert_eq!(
+                report.errors().iter().any(|e| e.contains(code)),
+                !recorded,
+                "{drop} {code}"
+            );
+        }
+    }
 }
 
 /// Prefixes for inline math: probability unit fixtures.
 const MATH_PROB_PREFIXES: &str = "@prefix math: <https://blackcatinformatics.ca/math/> .\n\
+         @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\
          @prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .\n\
          @prefix logic: <https://blackcatinformatics.ca/logic/> .\n\
          @prefix ex: <http://example.org/math/> .\n";
@@ -1660,8 +1591,8 @@ fn probability_value_at_boundaries_is_clean() {
     // boundary — the gate is inclusive, so neither fires math:ProbabilityOutOfBounds.
     let ds = dataset_from(&format!(
         "{MATH_PROB_PREFIXES}\
-             ex:zero a math:ProbabilityValue ; math:quantityValue \"0\" .\n\
-             ex:one a math:ProbabilityValue ; math:quantityValue \"1.0\" .\n"
+             ex:zero a math:ProbabilityValue ; math:quantityValue 0 .\n\
+             ex:one a math:ProbabilityValue ; math:quantityValue 1.0 .\n"
     ));
     let report = structural_lint_dataset(&ds, &cfg());
     assert!(
@@ -1733,16 +1664,90 @@ fn joint_mass_zero_point_nine_fires_exact_preservation() {
     );
 }
 
+/// A valid value cannot mask a negative, mistyped or unreadable magnitude,
+/// even when its spelling needs an exponent or arbitrary precision.
 #[test]
-fn decimal_to_rational_parses_plain_decimals_and_rejects_scientific() {
-    assert_eq!(decimal_to_rational("1.5"), Rational::new(3, 2).ok());
-    assert_eq!(decimal_to_rational("-1"), Rational::new(-1, 1).ok());
-    assert_eq!(decimal_to_rational("0.72"), Rational::new(18, 25).ok());
-    assert_eq!(decimal_to_rational("0"), Rational::new(0, 1).ok());
-    assert_eq!(decimal_to_rational("1e3"), None);
-    assert_eq!(decimal_to_rational("1.2E4"), None);
-    assert_eq!(decimal_to_rational("abc"), None);
-    assert_eq!(decimal_to_rational(""), None);
+fn probability_constraints_grade_every_supplied_numeric_value() {
+    for value in [
+        r#""-1E0"^^xsd:double"#,
+        r#""-.5"^^xsd:decimal"#,
+        "-0.000000000000000000000000000000000000000001",
+        r#""2.5""#,
+        r#""NaN"^^xsd:double"#,
+        "ex:nonliteral",
+    ] {
+        let ds = dataset_from(&format!(
+            "{MATH_PROB_PREFIXES}
+             ex:p a math:DistributionParameter ; math:parameterRole ex:role ;
+                 math:parameterQuantity ex:q .
+             ex:role math:requiresPositiveValue true .
+             ex:q a math:ProbabilityValue ; math:quantityValue 0.5, {value} ."
+        ));
+        let errors = structural_lint_dataset(&ds, &cfg()).errors();
+        for class in [
+            "math:DistributionParameterConstraint",
+            "math:ProbabilityOutOfBounds",
+        ] {
+            assert!(
+                errors.iter().any(|e| e.contains(class)),
+                "{value}: {errors:?}"
+            );
+        }
+    }
+}
+
+/// A matching first distribution or random variable cannot hide a second
+/// owner's incompatible dimension.
+#[test]
+fn probability_parameter_dimension_checks_each_owner() {
+    for other in ["ex:first", "ex:second"] {
+        let ds = dataset_from(&format!(
+            "{MATH_PROB_PREFIXES}
+             ex:p a math:DistributionParameter ; math:parameterRole ex:role ;
+                 math:parameterQuantity ex:q .
+             ex:role math:quantityDimension math:sameAsRandomVariableDimension .
+             ex:q math:hasDimension math:lengthDimension .
+             ex:first math:hasDistributionParameter ex:p .
+             {other} math:hasDistributionParameter ex:p .
+             ex:a a math:RandomVariable ; math:hasDistribution ex:first ;
+                 math:hasDimension math:lengthDimension .
+             ex:z a math:RandomVariable ; math:hasDistribution {other} ;
+                 math:hasDimension math:timeDimension ."
+        ));
+        let errors = structural_lint_dataset(&ds, &cfg()).errors();
+        assert!(
+            errors
+                .iter()
+                .any(|e| e.contains("math:DistributionParameterConstraint") && e.contains("/z ")),
+            "{errors:?}"
+        );
+    }
+}
+
+/// Joint mass requires one in-range numeric literal per row and exact
+/// normalization, including when a short decimal would round the sum to one.
+#[test]
+fn probability_joint_mass_refuses_invalid_rows_and_near_misses() {
+    for (left, right) in [
+        ("0.5", "0.5000000000000000000000000000000000000001"),
+        ("0.5", "0.5, 0.4"),
+        ("-0.5", "1.5"),
+        ("0.5", "ex:unknown"),
+    ] {
+        let ds = dataset_from(&format!(
+            "{MATH_PROB_PREFIXES}
+             ex:t a math:JointProbabilityTable ; logic:jointOutcome ex:a, ex:b .
+             ex:a logic:jointProbability {left} .
+             ex:b logic:jointProbability {right} ."
+        ));
+        let errors = structural_lint_dataset(&ds, &cfg()).errors();
+        assert!(
+            errors
+                .iter()
+                .any(|e| e.contains("math:ExactPreservationViolated")),
+            "{left}, {right}: {errors:?}"
+        );
+    }
 }
 
 #[test]

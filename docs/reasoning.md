@@ -35,9 +35,9 @@ So GMEOW keeps two halves of every relator invariant:
 | **OWL 2 EL** (open-world) | `gmeow:GenderIdentity ⊑ ∃ gmeow:genderValue . gmeow:Gender` — *points at some Gender*; the reasoner uses it to **classify**. | — |
 | **SHACL** (closed-world) | — | `sh:minCount 1 ; sh:maxCount 1` on `gmeow:genderValue` — *points at **exactly** one*; `gmeow_shacl` uses it to **validate**. |
 
-The OWL existential lives in `ontology/modules/*.ttl`; the matching SHACL cardinality lives in
-`shapes/gmeow-shapes.ttl`. `ontology/modules/gender.ttl` even says so inline: *"'exactly one'
-lives in SHACL"*.
+Author the invariant in `logic:`. A closed-world requirement needs an explicit closure
+entry. See [the validation contract](../slices/grounding/logic/design/LOGIC-VALIDATION.md)
+for the conditions that produce the SHACL constraints.
 
 ## The three lanes
 
@@ -127,14 +127,13 @@ Two sub-lanes, both closed-world, for the constraints OWL deliberately cannot en
   is retained via the committed, frozen `dl_oracle_gold` corpus and the native gap-zero DL⊇EL
   crosscheck ledger.
 
-## The gUFO grounding reaches outward (foundational bridging)
+## Foundational views
 
-The meta-grounding above makes gUFO GMEOW's foundational spine. That spine is **bridged by
-reference** to the broader top-level world — gUFO's nature categories align (`skos:closeMatch`,
-never imported) to **BFO 2020** (ISO/IEC 21838-2), so GMEOW interoperates with the OBO-Foundry /
-ISO lineage without adding a single axiom to the reasoned core. This is the final phase of the
-reasoning-depth epic. Full rationale, the mapping table, the recorded gaps, and the maintenance /
-extension guide (incl. how to add DOLCE/SUMO): [`docs/foundational-bridging.md`](./foundational-bridging.md).
+Principle 17 assigns semantic authority to `logic:`. The gUFO view projects
+the supported categories and relations under each correspondence's preservation
+judgment. BFO and the other commitment-shifting views align terms by reference.
+Their target axioms stay outside object-level closure. See the
+[foundational bridging contract](./foundational-bridging.md) for coverage and losses.
 
 ## Suppression for revision; governed erasure (Principle 10)
 

@@ -410,6 +410,10 @@ fn classify_put_is_the_single_authority_for_the_three_polarities() {
     );
     assert_eq!(
         classify_put(true, MorphismClass::WellBehavedLens, &[]),
+        PutClass::Unsupported
+    );
+    assert_eq!(
+        classify_put(true, MorphismClass::SectionRetraction, &[]),
         PutClass::CompleteOver
     );
     assert_eq!(

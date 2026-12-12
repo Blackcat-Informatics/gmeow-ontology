@@ -201,7 +201,21 @@ gmeow:catalogFamily-bpmn a gmeow:CatalogFamily ;
     gmeow:catalogFamilyName "BPMN" ;
     gmeow:catalogNamespace "http://www.omg.org/spec/BPMN/20100524/MODEL#"^^xsd:anyURI ;
     gmeow:catalogOwner <https://blackcatinformatics.ca/gmeow/slices/logic> ;
-    gmeow:catalogTargetMinimum 3 .
+    gmeow:catalogTargetMinimum 4 .
+
+gmeow:catalogFamily-bspl a gmeow:CatalogFamily, gmeow:NativeKernelCatalogGuard ;
+    rdfs:label "catalog family — BSPL"@x-gmeow-english ;
+    gmeow:catalogFamilyName "BSPL" ;
+    gmeow:catalogNamespace "https://doi.org/10.65109/fzrh4519"^^xsd:anyURI ;
+    gmeow:catalogOwner <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    gmeow:catalogTargetMinimum 1 .
+
+gmeow:catalogFamily-ws-cdl a gmeow:CatalogFamily, gmeow:NativeKernelCatalogGuard ;
+    rdfs:label "catalog family — WS-CDL"@x-gmeow-english ;
+    gmeow:catalogFamilyName "WS-CDL" ;
+    gmeow:catalogNamespace "https://www.w3.org/TR/2005/CR-ws-cdl-10-20051109/#"^^xsd:anyURI ;
+    gmeow:catalogOwner <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    gmeow:catalogTargetMinimum 1 .
 
 gmeow:catalogFamily-ro-crate a gmeow:CatalogFamily ;
     rdfs:label "catalog family — RO-Crate"@x-gmeow-english ;

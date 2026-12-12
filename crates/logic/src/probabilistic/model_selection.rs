@@ -28,13 +28,14 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use purrdf::{QuadValues, TermValue};
 
-use super::{EPS, Fact, atom_to_fact, dependency_rows, probabilistic_err};
+use super::{
+    ExactRational, Fact, MAX_CHOICES, Probability, atom_to_fact, dependency_rows, probabilistic_err,
+};
 use crate::query_ir::{QAtom, QJointOutcome, QModelSelection, QProbModel, QTerm};
 use crate::store::WorldStore;
 
 const RDF_TYPE: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type";
 const RDF_REIFIES: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies";
-const XSD_NS: &str = "http://www.w3.org/2001/XMLSchema#";
 
 /// The artifact classes this path lowers: a tabulated joint law.
 const EVALUABLE_CLASSES: [(&str, &str); 2] = [
@@ -72,6 +73,8 @@ pub enum ModelSelectionFailureKind {
     DuplicateOutcome,
     /// The joint outcome masses do not sum to one.
     MassNotNormalized,
+    /// The selected table exceeds the declared choice or arithmetic budget.
+    ResourceLimit,
     /// A variable the query reads is outside the artifact's correlated scope.
     VariableNotCovered,
 }
@@ -89,6 +92,7 @@ impl ModelSelectionFailureKind {
             Self::MalformedOutcome => "MalformedOutcome",
             Self::DuplicateOutcome => "DuplicateOutcome",
             Self::MassNotNormalized => "MassNotNormalized",
+            Self::ResourceLimit => "ResourceLimit",
             Self::VariableNotCovered => "VariableNotCovered",
         }
     }
@@ -98,7 +102,7 @@ impl ModelSelectionFailureKind {
 ///
 /// This value is the downcastable source payload of the probabilistic diagnostic the
 /// evaluator returns when the selected artifact cannot be validated or lowered.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug)]
 pub struct ModelSelectionFailure {
     /// The named failure.
     pub kind: ModelSelectionFailureKind,
@@ -106,6 +110,7 @@ pub struct ModelSelectionFailure {
     pub artifact: String,
     /// What is wrong, naming the offending resource.
     pub detail: String,
+    cause: Option<gmeow_errors::PreservedDiagnostic>,
 }
 
 impl std::fmt::Display for ModelSelectionFailure {
@@ -120,7 +125,13 @@ impl std::fmt::Display for ModelSelectionFailure {
     }
 }
 
-impl std::error::Error for ModelSelectionFailure {}
+impl std::error::Error for ModelSelectionFailure {
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+        self.cause
+            .as_ref()
+            .map(|cause| cause as &dyn std::error::Error)
+    }
+}
 
 /// The identity of the model artifact a result was computed under.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -144,10 +155,20 @@ fn refusal(
     artifact: &str,
     detail: impl Into<String>,
 ) -> gmeow_errors::Diag {
+    refusal_with_cause(kind, artifact, detail, None)
+}
+
+fn refusal_with_cause(
+    kind: ModelSelectionFailureKind,
+    artifact: &str,
+    detail: impl Into<String>,
+    cause: Option<gmeow_errors::Diag>,
+) -> gmeow_errors::Diag {
     let failure = ModelSelectionFailure {
         kind,
         artifact: artifact.to_owned(),
         detail: detail.into(),
+        cause: cause.map(gmeow_errors::PreservedDiagnostic),
     };
     let mut diagnostic = probabilistic_err(failure.to_string());
     diagnostic.inner_mut().source = Some(Box::new(failure));
@@ -271,7 +292,7 @@ fn read_outcome(
     artifact: &str,
     support: &BTreeSet<Fact>,
     row: &TermValue,
-) -> gmeow_errors::Result<(BTreeSet<Fact>, f64, String)> {
+) -> gmeow_errors::Result<(BTreeSet<Fact>, Probability)> {
     use ModelSelectionFailureKind::MalformedOutcome;
     let shown = crate::provenance::term_display(row);
     let statements = statements_of(index, row);
@@ -297,24 +318,21 @@ fn read_outcome(
             ),
         ));
     };
-    let numeric = ["decimal", "double", "float", "integer"]
-        .iter()
-        .any(|local| is_term(datatype, XSD_NS, local));
-    let mass = lexical_form
-        .trim()
-        .parse::<f64>()
-        .ok()
-        .filter(|mass| numeric && mass.is_finite() && (0.0..=1.0).contains(mass));
-    let Some(mass) = mass else {
-        return Err(refusal(
-            MalformedOutcome,
-            artifact,
-            format!(
-                "outcome {shown} has logic:jointProbability {lexical_form:?}^^<{datatype}>, which \
-                 is not a number in [0, 1]"
-            ),
-        ));
-    };
+    let mass = ExactRational::from_literal(lexical_form, datatype)
+        .and_then(Probability::try_from)
+        .map_err(|cause| {
+            let kind = if cause.is::<gmeow_math::ExactResourceLimit>() {
+                ModelSelectionFailureKind::ResourceLimit
+            } else {
+                MalformedOutcome
+            };
+            refusal_with_cause(
+                kind,
+                artifact,
+                format!("outcome {shown} has invalid logic:jointProbability: {cause}"),
+                Some(cause),
+            )
+        })?;
     let mut true_facts = BTreeSet::new();
     for node in objects(statements, |p| {
         is_term(p, gmeow_ns::LOGIC_NS, "outcomeAssignment")
@@ -332,7 +350,7 @@ fn read_outcome(
         }
         true_facts.insert(fact);
     }
-    Ok((true_facts, mass, lexical_form.trim().to_owned()))
+    Ok((true_facts, mass))
 }
 
 /// Validate the selection against `world` and lower it to the joint table it denotes.
@@ -382,11 +400,17 @@ pub(super) fn resolve(
         ));
     }
 
-    let mut outcomes: BTreeMap<BTreeSet<Fact>, String> = BTreeMap::new();
-    let mut total = 0.0;
+    if rows.len() > MAX_CHOICES {
+        return Err(refusal(
+            ModelSelectionFailureKind::ResourceLimit,
+            artifact,
+            format!("joint outcome count exceeds {MAX_CHOICES}"),
+        ));
+    }
+    let mut outcomes = BTreeMap::new();
     for row in rows {
-        let (true_facts, mass, token) = read_outcome(&index, artifact, &support, row)?;
-        if outcomes.insert(true_facts, token).is_some() {
+        let (true_facts, mass) = read_outcome(&index, artifact, &support, row)?;
+        if outcomes.insert(true_facts, mass).is_some() {
             return Err(refusal(
                 DuplicateOutcome,
                 artifact,
@@ -397,7 +421,6 @@ pub(super) fn resolve(
                 ),
             ));
         }
-        total += mass;
     }
     if let Some(fact) = support
         .iter()
@@ -411,7 +434,20 @@ pub(super) fn resolve(
             ),
         ));
     }
-    if (total - 1.0).abs() > EPS {
+    let total = outcomes
+        .values()
+        .try_fold(ExactRational::zero(), |sum, mass| {
+            sum.checked_add(mass.value())
+        })
+        .map_err(|cause| {
+            refusal_with_cause(
+                ModelSelectionFailureKind::ResourceLimit,
+                artifact,
+                format!("cannot sum selected masses: {cause}"),
+                Some(cause),
+            )
+        })?;
+    if total != ExactRational::one() {
         return Err(refusal(
             MassNotNormalized,
             artifact,
@@ -438,7 +474,7 @@ pub(super) fn resolve(
         })
         .collect();
     let digest = crate::versioning::evaluator_contract_identity(
-        "probabilistic.model-artifact",
+        "probabilistic.model-artifact.exact-rational-v1",
         &[
             artifact.as_bytes(),
             class.as_bytes(),

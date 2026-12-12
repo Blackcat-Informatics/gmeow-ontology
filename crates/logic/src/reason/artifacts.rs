@@ -797,7 +797,7 @@ pub fn build_reasoning_result_ttl(result: &ReasoningResult) -> String {
     for construct in &result.preservation.unsupported_constructs {
         props.push((
             logic("unsupportedConstruct"),
-            RdfTerm::literal(RdfLiteral::simple(construct.as_str())),
+            RdfTerm::iri(crate::result::construct_iri(construct)),
         ));
     }
 

@@ -21,10 +21,9 @@
 //! 2. **World-scoped index** — keyed by `(graph, reifier)` so identical `(S, P, O)`
 //!    triples in different worlds never collide and antecedents resolve from the
 //!    correct world.
-//! 3. **DFS reconstruction** — antecedents are `sorted(src for src in source_quad_ids
-//!    if src != target_reifier)`, resolved within the same graph, with a cycle guard
-//!    on the `(graph, reifier)` visited set. Steps are returned in DFS order: current
-//!    step first, then each child subtree.
+//! 3. **DFS reconstruction** — ordinary reifiers resolve in the firing graph.
+//!    Modal premises and goal observation identifiers name their own graph.
+//!    The cycle guard tracks each `(graph, reifier)` on the current path.
 //! 4. **Sorted everywhere** — `term_iris`, `source_step_ids`, and `cited_iris` use the
 //!    same lexicographic sort the Python `sorted()` produces. `cited_iris` is a
 //!    [`BTreeSet`] (sorted by construction).
@@ -99,7 +98,7 @@ pub struct Row {
     pub derivation_id: String,
     /// The canonical public firing-rule IRI (`logic:assert` for asserted facts).
     pub rule_iri: String,
-    /// Reifier IRIs of the antecedent quads consumed by the firing.
+    /// Local antecedent reifiers or graph-qualified observation identifiers.
     pub source_quad_ids: Vec<String>,
 }
 
@@ -275,6 +274,11 @@ fn collect_term_iris(row: &Row) -> Vec<String> {
 
 /// If `n3` is an IRI N3 token `<iri>`, return the inner IRI; otherwise `None`.
 fn strip_iri_n3(n3: &str) -> Option<&str> {
+    // An RDF 1.2 triple term also has angle brackets. Keep the complete
+    // object on the step without citing its serialization as an IRI.
+    if n3.starts_with("<<") {
+        return None;
+    }
     n3.strip_prefix('<').and_then(|s| s.strip_suffix('>'))
 }
 
@@ -335,7 +339,7 @@ fn build_reifier_index(rows: &[Row], reifiers: &[String]) -> HashTable<usize> {
 /// golden-pinned [`ExplanationStep`] skeleton from the returned tree.
 ///
 /// The walk keys on borrowed `(context, reifier)` pairs. An ordinary firing
-/// stays in its world; a typed modal record names each selected premise world.
+/// stays in its world. Modal and goal evidence select specific premise worlds.
 fn reconstruct_tree<'a>(
     target_reifier: &'a str,
     graph_iri: &'a str,
@@ -459,6 +463,51 @@ fn build_cited_iris(steps: &[ExplanationStep], world_iri: &str) -> BTreeSet<Stri
 
 // ── Public API ───────────────────────────────────────────────────────────────
 
+/// Resolve only explicitly scoped goal observations. A matching triple in a
+/// different world has a different occurrence ID and cannot supply the proof.
+fn index_goal_observations(
+    rows: &[Row],
+    reifiers: &[String],
+    contextual: &mut BTreeMap<usize, Vec<(String, String)>>,
+) {
+    let goals = rows.iter().enumerate().filter(|(_, row)| {
+        row.rule_iri == crate::teleology::TELEOLOGY_RULE_IRI && row.modal_evaluation.is_none()
+    });
+    let selected: BTreeSet<_> = goals
+        .clone()
+        .flat_map(|(_, row)| &row.source_quad_ids)
+        .filter(|id| id.starts_with(crate::modal::EVIDENCE_PREFIX))
+        .collect();
+    if selected.is_empty() {
+        return;
+    }
+    let mut occurrences = BTreeMap::new();
+    for (index, row) in rows
+        .iter()
+        .enumerate()
+        .filter(|(_, row)| row.rule_iri == ASSERT_RULE_IRI)
+    {
+        let id = crate::modal::occurrence_id(&row.graph, &row.subject, &row.predicate, &row.obj);
+        if selected.contains(&id) {
+            occurrences.insert(id, index);
+        }
+    }
+    for (index, row) in goals {
+        if row.source_quad_ids.iter().any(|id| selected.contains(id)) {
+            // Leave a missing occurrence unresolved so only its own proof fails.
+            let premises = row
+                .source_quad_ids
+                .iter()
+                .map(|id| match occurrences.get(id) {
+                    Some(&i) => (rows[i].graph.clone(), reifiers[i].clone()),
+                    None => (row.graph.clone(), id.clone()),
+                })
+                .collect();
+            contextual.insert(index, premises);
+        }
+    }
+}
+
 /// Reusable lazy explanation index over one materialized result.
 ///
 /// Construction indexes row identity only; it does not construct any proof tree.
@@ -479,9 +528,7 @@ impl<'a> LazyExplanationIndex<'a> {
     pub fn new(rows: &'a [Row]) -> Self {
         let reifiers = precompute_reifiers(rows);
         let index = build_reifier_index(rows, &reifiers);
-        // Only a typed modal firing selects premises from a different world. Ordinary
-        // rules retain the same-world lookup; matching triple IRIs never create a bridge.
-        let contextual: BTreeMap<usize, Vec<(String, String)>> = rows
+        let mut contextual: BTreeMap<usize, Vec<(String, String)>> = rows
             .iter()
             .enumerate()
             .filter_map(|(i, row)| {
@@ -500,6 +547,7 @@ impl<'a> LazyExplanationIndex<'a> {
                 })
             })
             .collect();
+        index_goal_observations(rows, &reifiers, &mut contextual);
         Self {
             rows,
             reifiers,

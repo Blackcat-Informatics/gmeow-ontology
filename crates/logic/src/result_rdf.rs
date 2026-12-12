@@ -1331,11 +1331,20 @@ fn project_provenance(
         project_witness(sink, subject, witness);
     }
     match (prov.native_execution.as_ref(), receipt) {
-        (Some(_), Some(receipt)) => sink.push(
-            subject.clone(),
-            logic("resultNativeExecution"),
-            Node::string(receipt.address().as_str()),
-        ),
+        (Some(execution), Some(receipt)) => {
+            sink.push(
+                subject.clone(),
+                logic("resultNativeExecution"),
+                Node::string(receipt.address().as_str()),
+            );
+            for statement in &execution.goal_assessments {
+                sink.push(
+                    Node::Value(Box::new(statement.subject.clone())),
+                    &statement.predicate,
+                    Node::Value(Box::new(statement.object.clone())),
+                );
+            }
+        }
         (None, None) => {}
         _ => {
             return Err(result_err(

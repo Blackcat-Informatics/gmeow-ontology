@@ -33,6 +33,7 @@ pub(super) const CHANNEL: &str = "pipeline/expression-substrate-observations.jso
 pub(super) const MATH: &str = "slices/grounding/math/module.ttl";
 pub(super) const REFERENCE: &str = "slices/grounding/math/examples/reference-ast-act.ttl";
 pub(super) const TWINS: &str = "slices/grounding/math/examples/alpha-equivalent-twins.ttl";
+pub(super) const SHARED_ORDER: &str = "slices/grounding/lang/examples/shared-inequality.ttl";
 pub(super) const CLOSED_FORMS: &str = "slices/grounding/math/examples/closed-form-functions.ttl";
 pub(super) const WRAPPER_CONTROL: &str = "expression-substrate/independent-wrapper-twins";
 pub(super) const OPERATOR_CONTROL: &str = "expression-substrate/operator-less-root";
@@ -84,7 +85,7 @@ pub(super) struct Reasoned {
 }
 
 pub(super) fn input_files(root: &Path) -> Vec<PathBuf> {
-    [REFERENCE, TWINS, CLOSED_FORMS]
+    [REFERENCE, TWINS, SHARED_ORDER, CLOSED_FORMS]
         .into_iter()
         .chain(std::iter::once(MATH))
         .map(|path| root.join(path))
@@ -132,6 +133,7 @@ pub(super) fn record(
     for (path, profile, inline) in [
         (REFERENCE, Profile::Reference, None),
         (TWINS, Profile::Twins, None),
+        (SHARED_ORDER, Profile::Twins, None),
         (CLOSED_FORMS, Profile::MultiGraph, None),
         (WRAPPER_CONTROL, Profile::Control, Some(controls::TWINS)),
         (

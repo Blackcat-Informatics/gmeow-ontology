@@ -438,8 +438,23 @@ metadata as a probability model):
 > is an asserted (deterministic) fact whose annotation is metadata, so its marginal is `1.0`, not the
 > confidence value.
 
-Under this facet, each answer binding additionally carries its computed `probability`; under any
-other `Uncertainty` value no such field is produced.
+For this facet, retain each binding whose exact marginal is positive. The
+`probability` field is a reduced fraction with a positive denominator. JSON
+encodes both components as base-ten integer strings. Two independent facts of
+probability `0.000001` therefore yield the conjunction
+`{"numerator":"1","denominator":"1000000000000"}`. Other uncertainty facets
+omit this field.
+
+The positive binary Horn evaluator admits at most 20 independent facts and
+2²⁰ total choices, counting the product of independent assignments and joint
+rows before pruning zero mass. Each input token is at most 8,192 bytes. An
+inline decimal exponent has absolute value at most 4,096. RDF decimals denote
+exact decimal values. Finite RDF floats and doubles contribute their exact
+binary values. Refuse nonfinite masses, nonzero significands that underflow
+to zero, and reduced numerators or denominators exceeding 256 unsigned
+64-bit limbs in magnitude. Validate all joint rows and require an exact sum
+of one. Exceeding an arithmetic or enumeration bound fails the evaluation
+without publishing partial marginals.
 
 ## The reasoning result
 

@@ -261,6 +261,30 @@ fn declared_independence_is_owned_by_the_exact_composition() {
     );
 }
 
+/// A custom probability product still requires this chain's declared independence.
+#[test]
+fn independent_model_requires_evidence_even_when_the_rule_omits_the_guard() {
+    let mut text = source("probability", "Multiply", "", "; logic:probability 0.4");
+    for member in ["first", "second", "result"] {
+        text.push_str(&format!(
+            "ex:{member} logic:crossChainProbabilityModel logic:IndependentCorrespondenceProbabilities .\n"
+        ));
+    }
+    text.push_str("ex:other logic:probabilityIndependenceEvidence ex:review .\n");
+    assert!(
+        execute(compile(&text))
+            .expect_err("unrelated evidence")
+            .message()
+            .contains("composition-owned probability independence")
+    );
+    text.push_str("ex:chain logic:probabilityIndependenceEvidence ex:review .\n");
+    let checked = execute(compile(&text)).expect("model and assumption on this chain");
+    assert!(matches!(
+        checked.results()["urn:axes:chain"]["probability"],
+        AxisResult::Computed { claimed: true, .. }
+    ));
+}
+
 #[test]
 fn axis_claims_missing_rules_and_cross_context_inputs_fail_closed() {
     let text = source("weight", "Add", "", "; logic:weight 0.1");

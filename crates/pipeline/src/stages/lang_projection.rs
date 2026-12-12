@@ -210,6 +210,18 @@ fn enforce_invariants(
     emission: &LangEmission,
     derived: PreservationKind,
 ) -> Result<(), gmeow_errors::Diag> {
+    if (derived == PreservationKind::Exact) != emission.dropped_iris.is_empty() {
+        return Err(stage_err(format!(
+            "lang:UndeclaredUnsupportedConstruct: {target} preservation {derived:?} disagrees with dropped construct IRIs for <{}>",
+            emission.source_iri
+        )));
+    }
+    if derived == PreservationKind::Exact && !is_exact_correspondence(&emission.correspondence) {
+        return Err(stage_err(format!(
+            "lang:ExactPreservationViolated: {target} lacks a discharged section for <{}>",
+            emission.source_iri
+        )));
+    }
     // Invariant 1: an emission that DERIVES Exact must actually round-trip (measured), and
     // its carried leg pair must be the structural inverse.
     if derived == PreservationKind::Exact {
@@ -295,10 +307,17 @@ fn emit_projection_record(
         &iri(LOGIC_NS, "preservationKind"),
         &derived.iri(),
     ));
+    for construct in &emission.dropped_iris {
+        lines.push(triple(
+            &emission_iri,
+            &iri(LOGIC_NS, "unsupportedConstruct"),
+            construct,
+        ));
+    }
     for construct in &emission.unsupported {
         lines.push(triple_lit(
             &emission_iri,
-            &iri(LANG_NS, "unsupportedConstruct"),
+            "http://www.w3.org/2000/01/rdf-schema#comment",
             construct,
         ));
     }

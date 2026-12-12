@@ -2,14 +2,29 @@
 # bridge?"  This exercises the one-way lang: -> logic: bridge: a declarative sentence
 # denotes a full-FOL logic:Formula, kind-typed and target-typed. Over the cats-chase-mice
 # fixture the answer is exactly the one sentence form.
+PREFIX pred: <https://blackcatinformatics.ca/lang/predicate/>
 PREFIX lang: <https://blackcatinformatics.ca/lang/>
 PREFIX logic: <https://blackcatinformatics.ca/logic/>
 
 SELECT DISTINCT ?form WHERE {
     ?d lang:denotedForm ?form ;
        lang:denotationKind lang:denotesLogicFormula ;
-       lang:denotationTarget ?f .
-    ?f a logic:Formula .
+       lang:denotationTarget ?f ; logic:hasFormula ?f ;
+       lang:viaSense ?sense ; logic:preservationKind logic:ExactPreservation .
+    ?form lang:formHead/lang:lexemeOf ?verb .
+    ?sense lang:senseOf ?verb .
+    ?f a logic:Formula ; logic:forall ?body ; logic:quantifiedVariable ?subject .
+    ?subject logic:termIndex 0 ; logic:termVariable ?x .
+    ?body logic:antecedent ?cat ; logic:consequent ?object .
+    ?cat logic:relation pred:cat ; logic:argument [ logic:termIndex 0 ; logic:termVariable ?x ] .
+    ?object logic:exists ?conjunction ; logic:quantifiedVariable ?witness .
+    ?witness logic:termIndex 0 ; logic:termVariable ?y .
+    FILTER (?x != ?y)
+    ?conjunction logic:and ?mouse , ?chase .
+    ?mouse logic:relation pred:mouse ; logic:argument [ logic:termIndex 0 ; logic:termVariable ?y ] .
+    ?chase logic:relation pred:chase ;
+           logic:argument [ logic:termIndex 0 ; logic:termVariable ?x ] ,
+                          [ logic:termIndex 1 ; logic:termVariable ?y ] .
     FILTER(STRSTARTS(STR(?form), "http://example.org/lang/"))
 }
 ORDER BY ?form

@@ -22,15 +22,20 @@
 //! sibling `lang:` producers fold theirs.
 
 use gmeow_lang_bridge::lower::{flagship_svo_sentence, lower_svo};
+use gmeow_logic_compile::frontend::{Severity, parse_logic_dataset};
 use gmeow_logic_compile::ir::PreservationKind;
 use gmeow_logic_compile::loss_ledger::LossLedger;
 use gmeow_logic_compile::projections::ProjectionResult;
+use purrdf::{DatasetView, GraphMatch, TermValue};
 
 /// The stable, deterministic subject IRI the flagship lowering is rooted at. Content-free (a
 /// fixed authored example IRI under the `gmeow:` example base), so the emitted N-Triples are
 /// byte-reproducible run to run.
-pub const FLAGSHIP_LOWERING_IRI: &str =
-    "https://blackcatinformatics.ca/gmeow/examples/lang/flagship/sentence-to-formula";
+pub const FLAGSHIP_LOWERING_IRI: &str = "http://example.org/lang/denSent";
+
+/// The same source graph the quantified denotation competency reads.
+pub(super) const FLAGSHIP_SOURCE: &str =
+    "slices/grounding/lang/tests/conformance-fixtures/meaning-cats-chase-mice.ttl";
 
 /// The loss-ledger target focus the one honest corpus row is keyed under.
 const LEDGER_TARGET: &str = "lang-lowering:sentence-to-formula";
@@ -56,7 +61,7 @@ pub struct LangLoweringCorpus {
 ///
 /// Hard-fails (never a fallback) if the flagship sentence does not lower, or if the lowering
 /// records an undeclared stage — both are contract violations of the modeled fragment.
-pub fn build_corpus() -> Result<LangLoweringCorpus, gmeow_errors::Diag> {
+pub fn build_corpus(root: &std::path::Path) -> Result<LangLoweringCorpus, gmeow_errors::Diag> {
     let sentence = flagship_svo_sentence();
     let lowering = lower_svo(&sentence).map_err(|e| {
         stage_err(format!(
@@ -74,7 +79,43 @@ pub fn build_corpus() -> Result<LangLoweringCorpus, gmeow_errors::Diag> {
         ))
     })?;
 
-    let ntriples = lowering.to_ntriples(FLAGSHIP_LOWERING_IRI);
+    // The competency graph supplies the actual named AST. Refuse publication if its
+    // denotation and top-level assertion differ, or if the native IR disagrees.
+    let bytes = std::fs::read(root.join(FLAGSHIP_SOURCE)).map_err(gmeow_errors::Diag::from)?;
+    let graph =
+        purrdf::parse_dataset(&bytes, "text/turtle", None).map_err(gmeow_errors::Diag::from)?;
+    let object = |predicate: &str| {
+        let id = |iri: &str| graph.as_ref().term_id_by_value(&TermValue::iri(iri));
+        let mut edges = graph.quads_for_pattern(
+            Some(id(FLAGSHIP_LOWERING_IRI)?),
+            Some(id(predicate)?),
+            None,
+            GraphMatch::Any,
+        );
+        let target = edges.next()?.o;
+        edges.next().is_none().then_some(target)
+    };
+    let denoted = object(&format!("{}denotationTarget", gmeow_ns::LANG_NS));
+    if denoted.is_none() || denoted != object(&format!("{}hasFormula", gmeow_ns::LOGIC_NS)) {
+        return Err(stage_err(
+            "SVO denotation must target its unique asserted formula",
+        ));
+    }
+    let (program, diagnostics) = parse_logic_dataset(&graph, None)?;
+    if let Some(issue) = diagnostics.iter().find(|d| d.severity != Severity::Info) {
+        return Err(stage_err(format!(
+            "SVO formula {}: {}",
+            issue.code, issue.message
+        )));
+    }
+    if !matches!(program.formulas.as_slice(), [formula] if formula.content_key() == lowering.formula.content_key())
+    {
+        return Err(stage_err(
+            "SVO fixture and compositional lowering disagree on formula structure or quantifier scope",
+        ));
+    }
+    let mut ntriples = crate::stages::superset::canonical_ntriples(&graph)?;
+    ntriples.extend(lowering.to_ntriples(FLAGSHIP_LOWERING_IRI));
 
     // One honest ledger row: the modeled fragment lowers exactly, so the row is vacuously exact
     // (nothing projected away, nothing dropped) — the overclaim floor accepts it, mirroring how

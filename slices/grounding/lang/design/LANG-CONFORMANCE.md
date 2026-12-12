@@ -121,7 +121,7 @@ alone.
 | Rule | Primary gate | Failure class |
 |---|---|---|
 | Every glyph of the GMN script carries a canonical "U+XXXX"-style codepoint spelling | SHACL Core + SHACL-SPARQL (`tests/counter-examples/gmn-noncanonical-codepoint.ttl`) | `lang:GmnNonCanonicalCodepoint` |
-| No co-resident confusable pair in the glyph inventory (UTS #39 skeleton rule) | SHACL-SPARQL (`tests/counter-examples/gmn-confusable-glyph.ttl`) | `lang:GmnConfusableGlyph` |
+| No co-resident confusable pair in the glyph inventory (Unicode Technical Standard 39 skeleton rule) | SHACL-SPARQL (`tests/counter-examples/gmn-confusable-glyph.ttl`) | `lang:GmnConfusableGlyph` |
 | One codepoint sequence, one glyph identity per script, unless both readings are sigil-scoped | SHACL-SPARQL (`tests/counter-examples/gmn-glyph-collision.ttl`) | `lang:GmnGlyphCollision` |
 | Every envelope carries its full nine-field contract, each field cardinality-pinned (no field missing, none plural) | SHACL Core (`tests/counter-examples/gmn-envelope-missing-field.ttl`, `tests/counter-examples/gmn-envelope-dictionary-version-plural.ttl`) | `lang:GmnMissingEnvelopeField` |
 | No two entries of one `gmeow:GmnDictionary` alias two different terms with the same alias string (the alias table is a bijection over its covered term set, the witness `gmeow:gmnCorrNormalToGmn`'s mnemomorphic claim rests on) | SHACL-SPARQL (`tests/counter-examples/gmn-dictionary-alias-collision.ttl`) | `lang:GmnDictionaryAliasCollision` |
@@ -187,7 +187,7 @@ Conformance is demonstrated on a positive/negative fixture corpus in the establi
 bless-discipline (`gmeow-dev conformance-bless`, with `--init` for new cases), sized to the flagship
 scenarios of the manifesto:
 
-- **Positive**: the worked examples of each charter (the *cats chase mice* form and its lowering;
+- **Positive**: the worked examples of each charter (the *cats chase mice* form and the separate *Every cat chases a mouse* lowering,
   the *saw her duck* co-resident readings; a French/English docs-tree translation pair with unit
   judgments; the Turtle grammar round-trip; a code-switched composed form; a transliteration
   pair with declared loss).

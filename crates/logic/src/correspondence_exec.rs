@@ -35,19 +35,24 @@ use std::sync::Arc;
 
 pub mod atomic_lens;
 pub mod axes;
+mod cell;
+pub mod coverage;
+pub use cell::{
+    Acquisition, CellExecution, CellInputs, CellReport, LawReceipt, ProgramExecution, execute_cell,
+    program_execution,
+};
 pub mod physical_plan;
 pub mod plan_projection;
 pub mod presentation;
+pub mod protocol;
 mod stable_digest;
 
 use gmeow_logic_compile::ir::{
-    Correspondence, CorrespondenceLaw, DischargeCondition, DischargeVerdict, Formula, LawClaimIr,
-    LegPath, MorphismClass, RecoveryCaseIr, Term,
+    CorrespondenceLaw, DischargeCondition, DischargeVerdict, Formula, LawClaimIr, LegPath,
+    MorphismClass, RecoveryCaseIr, Term,
 };
 use gmeow_logic_compile::projections::correspondence::CorrespondenceProgram;
-use gmeow_logic_compile::projections::correspondence_gates::{
-    CorrespondenceVerdicts, ExecutedCorrespondenceLaws,
-};
+use gmeow_logic_compile::projections::correspondence_gates::CorrespondenceVerdicts;
 use gmeow_logic_compile::projections::paths::lower_leg_path;
 use purrdf::ir::import::DatasetImporter;
 use purrdf::rdfc12::{RDFC_V2_CORPUS_POLICY, canonical_relabel};
@@ -114,7 +119,7 @@ impl SeedGraph {
 }
 
 /// A concrete refutation of one correspondence law.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize)]
 pub struct Countermodel {
     /// Seed on which a concrete law difference was observed.
     pub seed_label: String,
@@ -131,7 +136,7 @@ pub struct Countermodel {
 }
 
 /// The three-valued result of executing a law over a seed corpus.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize)]
 pub struct DischargeOutcome {
     /// Discharged, violated, or unknown when no case was available.
     pub verdict: DischargeVerdict,
@@ -148,6 +153,21 @@ pub struct LawCaseFailure {
     pub case: String,
     pub diagnostic: gmeow_errors::RecordedDiag,
 }
+
+::purrdf_lex::json_record!(impl ToJson for Countermodel {
+    "seed_label" => seed_label,
+    "reason" => reason,
+    "spurious" => spurious,
+    "missing" => missing,
+    "spurious_graphs" => spurious_graphs,
+    "missing_graphs" => missing_graphs,
+});
+
+::purrdf_lex::json_record!(impl ToJson for DischargeOutcome {
+    "verdict" => verdict,
+    "countermodel" => countermodel,
+    "prior_failures" => prior_failures,
+});
 
 ::purrdf_lex::json_record!(impl ToJson for LawCaseFailure {
     "case" => case,
@@ -293,7 +313,7 @@ fn atom_set(dataset: &RdfDataset) -> BTreeSet<Atom> {
 }
 
 /// Complete native carrier comparison, including declaration-only named graphs.
-#[derive(PartialEq, Eq)]
+#[derive(Debug, PartialEq, Eq)]
 struct CarrierAtoms {
     assertions: BTreeSet<Atom>,
     graphs: BTreeSet<String>,
@@ -866,7 +886,7 @@ type EndpointRelation = BTreeSet<(String, String)>;
 
 /// Admit the same resolved path the text parser previously guarded, then use
 /// the shared compiler lowering. An empty composite is not an executable path.
-fn leg_relation_algebra(path: &LegPath) -> gmeow_errors::Result<Query> {
+fn validate_leg_path(path: &LegPath) -> gmeow_errors::Result<()> {
     let mut pending = vec![path];
     while let Some(part) = pending.pop() {
         match part {
@@ -884,6 +904,11 @@ fn leg_relation_algebra(path: &LegPath) -> gmeow_errors::Result<Query> {
             }
         }
     }
+    Ok(())
+}
+
+fn leg_relation_algebra(path: &LegPath) -> gmeow_errors::Result<Query> {
+    validate_leg_path(path)?;
     let subject = algebra_variable("s")?;
     let object = algebra_variable("o")?;
     Ok(Query::Select {
@@ -1015,44 +1040,69 @@ impl PreparedRecoveryLegs {
         Ok(Self { engine, get, put })
     }
 
-    /// Run a complete formula recovery and both already-prepared resolved legs.
+    /// Execute the declared bounded seed.
     fn discharge(&self, case: &RecoveryCaseIr) -> gmeow_errors::Result<DischargeOutcome> {
+        Ok(self.evaluate(case, None)?.outcome)
+    }
+
+    fn evaluate(
+        &self,
+        case: &RecoveryCaseIr,
+        supplied: Option<Arc<RdfDataset>>,
+    ) -> gmeow_errors::Result<FormulaObservation> {
         let execution = lower_recovery_case(case)
             .map_err(|error| error.with_context(format!("recovery case {}", case.iri)))?;
+        let source = match supplied {
+            Some(source) => source,
+            None => execution.seed.dataset()?,
+        };
+        let get = self
+            .engine
+            .prepare_algebra(execution.get, &QueryOptions::EMPTY)
+            .map_err(|error| {
+                gmeow_errors::Diag::from(error).with_context("prepare recovery get")
+            })?;
+        let put = self
+            .engine
+            .prepare_algebra(execution.put, &QueryOptions::EMPTY)
+            .map_err(|error| {
+                gmeow_errors::Diag::from(error).with_context("prepare recovery put")
+            })?;
+        let view = run_construct(&self.engine, &source, &get)?;
+        let recovered = run_construct(&self.engine, &view, &put)?;
+        let outcome = self.check(&execution.seed, &source, &view, &recovered)?;
+        Ok(FormulaObservation {
+            source,
+            view,
+            recovered,
+            outcome,
+        })
+    }
+
+    fn check(
+        &self,
+        seed: &SeedGraph,
+        source: &Arc<RdfDataset>,
+        formula_view: &RdfDataset,
+        recovered: &RdfDataset,
+    ) -> gmeow_errors::Result<DischargeOutcome> {
         let engine = &self.engine;
-        let graphs = execution.seed.dataset().and_then(|source| {
-            let get = engine
-                .prepare_algebra(execution.get, &QueryOptions::EMPTY)
-                .map_err(|error| {
-                    gmeow_errors::Diag::from(error).with_context("prepare recovery get")
-                })?;
-            let put = engine
-                .prepare_algebra(execution.put, &QueryOptions::EMPTY)
-                .map_err(|error| {
-                    gmeow_errors::Diag::from(error).with_context("prepare recovery put")
-                })?;
-            let view = run_construct(engine, &source, &get)?;
-            let recovered = run_construct(engine, &view, &put)?;
-            Ok((source, view, recovered))
-        });
-        let (source, formula_view, recovered) = graphs?;
-        let formula_outcome =
-            compare_graphs(&execution.seed, "put∘get = id_source", &recovered, &source)?;
+        let formula_outcome = compare_graphs(seed, "put∘get = id_source", recovered, source)?;
         if formula_outcome.verdict != DischargeVerdict::ObligationDischarged {
             return Ok(formula_outcome);
         }
-        let get_relation = execute_leg_relation(engine, &source, &self.get)?;
+        let get_relation = execute_leg_relation(engine, source, &self.get)?;
         if get_relation.is_empty() {
             return Ok(violated(
-                &execution.seed,
+                seed,
                 "resolved get leg body produced no relation on the recovery seed".to_owned(),
             ));
         }
 
-        let put_relation = execute_leg_relation(engine, &source, &self.put)?;
+        let put_relation = execute_leg_relation(engine, source, &self.put)?;
         if put_relation.is_empty() {
             return Ok(violated(
-                &execution.seed,
+                seed,
                 "resolved put leg body produced no relation on the recovery seed".to_owned(),
             ));
         }
@@ -1062,7 +1112,7 @@ impl PreparedRecoveryLegs {
             .collect();
         if recovered_get != get_relation {
             return Ok(relation_mismatch(
-                &execution.seed,
+                seed,
                 "resolved get and put leg bodies disagree under inversion on the recovery seed"
                     .to_owned(),
                 &get_relation,
@@ -1071,7 +1121,7 @@ impl PreparedRecoveryLegs {
         }
 
         let formula_view_terms: BTreeSet<String> =
-            purrdf::native_quads::flat_rdf_quads(&formula_view)
+            purrdf::native_quads::flat_rdf_quads(formula_view)
                 .flat_map(|quad| [term_key(&quad.subject), term_key(&quad.object)])
                 .collect();
         let unwitnessed_bindings: BTreeSet<String> = get_relation
@@ -1083,7 +1133,7 @@ impl PreparedRecoveryLegs {
             .collect();
         if !unwitnessed_bindings.is_empty() {
             return Ok(violated(
-                &execution.seed,
+                seed,
                 format!(
                     "resolved get leg binds recovery variables absent from the formula view: {}",
                     unwitnessed_bindings
@@ -1102,6 +1152,13 @@ impl PreparedRecoveryLegs {
     }
 }
 
+struct FormulaObservation {
+    source: Arc<RdfDataset>,
+    view: purrdf::backend::DatasetHandle,
+    recovered: purrdf::backend::DatasetHandle,
+    outcome: DischargeOutcome,
+}
+
 /// Execute one recovery case and cross-check it against the correspondence's actual resolved
 /// leg bodies. Invalid formulas and execution failures return diagnostics. A
 /// successfully evaluated empty relation or formula/body difference is a real
@@ -1112,26 +1169,6 @@ pub fn discharge_recovery_case(
     put: &LegPath,
 ) -> gmeow_errors::Result<DischargeOutcome> {
     PreparedRecoveryLegs::new(get, put)?.discharge(case)
-}
-
-/// Require each selected recovery case, retaining actual refutations even when
-/// an earlier case could not execute. Preparation never manufactures a verdict.
-fn discharge_recovery_cases(
-    correspondence: &Correspondence,
-    get: &LegPath,
-    put: &LegPath,
-) -> gmeow_errors::Result<DischargeOutcome> {
-    if correspondence.recovery_cases.is_empty() {
-        return Ok(unknown());
-    }
-    let legs = PreparedRecoveryLegs::new(get, put)?;
-    let mut ordered: Vec<_> = correspondence.recovery_cases.iter().collect();
-    ordered.sort_by(|left, right| left.iri.cmp(&right.iri));
-    discharge_cases(
-        ordered
-            .into_iter()
-            .map(|case| (case.iri.clone(), legs.discharge(case))),
-    )
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -1222,35 +1259,7 @@ pub fn leg_pair_verdict(get: &LegPath, put: &LegPath) -> gmeow_errors::Result<Di
 pub fn program_verdicts(
     program: &CorrespondenceProgram,
 ) -> gmeow_errors::Result<CorrespondenceVerdicts> {
-    let mut verdicts = BTreeMap::new();
-    for correspondence in &program.correspondences {
-        let get = correspondence
-            .get_leg
-            .as_deref()
-            .and_then(|iri| program.resolve_leg(iri));
-        let put = correspondence
-            .put_leg
-            .as_deref()
-            .and_then(|iri| program.resolve_leg(iri));
-        let verdict = match (correspondence.recovery_cases.is_empty(), get, put) {
-            (true, Some(get), Some(put)) => leg_pair_verdict(get, put)?,
-            (true, _, _) => DischargeVerdict::ObligationUnknown,
-            (false, Some(get), Some(put)) => {
-                discharge_recovery_cases(correspondence, get, put)?.verdict
-            }
-            (false, _, _) => {
-                return Err(
-                    exec_error("recovery evidence has no executable resolved leg pair")
-                        .with_focus(correspondence.iri.clone()),
-                );
-            }
-        };
-        verdicts.insert(
-            correspondence.iri.clone(),
-            ExecutedCorrespondenceLaws::section_only(verdict),
-        );
-    }
-    Ok(verdicts)
+    Ok(program_execution(program)?.verdicts)
 }
 
 // Mapping-cell branch-covering seed derivation.  The `get` leg is a SPARQL `CONSTRUCT`; its

@@ -1032,8 +1032,8 @@ fn html_rewrites_only_site_relative_markdown_links() {
     }
 }
 
-/// Localized fixture panels and the documentation graph use each registry
-/// cell's own reviewed translation and retain the complete authored literals.
+/// A registered slice example appears in the fixture panel and the documentation
+/// graph with each cell's reviewed translation and complete authored literals.
 #[test]
 fn fixture_rationales_localize_by_source_cell_in_pages_and_rdf() {
     use std::fs;
@@ -1042,11 +1042,7 @@ fn fixture_rationales_localize_by_source_cell_in_pages_and_rdf() {
 
     let tmp = tempfile::tempdir().expect("create synthetic slice");
     let slice = tmp.path().join("demo");
-    for dir in [
-        "tests/conformance-fixtures",
-        "tests/counter-examples",
-        "i18n",
-    ] {
+    for dir in ["examples", "tests/counter-examples", "i18n"] {
         fs::create_dir_all(slice.join(dir)).expect("create source directory");
     }
     fs::write(
@@ -1061,7 +1057,8 @@ fn fixture_rationales_localize_by_source_cell_in_pages_and_rdf() {
     .expect("write synthetic manifest");
     fs::write(slice.join("module.ttl"), "").expect("write inert module");
     for path in [
-        "tests/conformance-fixtures/number-ok.ttl",
+        "examples/number-ok.ttl",
+        "examples/unregistered.ttl",
         "tests/counter-examples/number-bad.ttl",
     ] {
         fs::write(slice.join(path), "<urn:number> a <urn:data:Kind> .")
@@ -1072,11 +1069,11 @@ fn fixture_rationales_localize_by_source_cell_in_pages_and_rdf() {
         r#"
 @prefix gm: <https://blackcatinformatics.ca/gmeow/> .
 <urn:control> a gm:ExampleConformance ;
-    gm:exampleFile "tests/conformance-fixtures/number-ok.ttl" ;
+    gm:exampleFile "examples/number-ok.ttl" ;
     gm:expectedOutcome gm:conforms ;
     gm:conformanceRationale "An authored control explanation"@x-gmeow-english .
 <urn:also> a gm:ExampleConformance ;
-    gm:exampleFile "tests/conformance-fixtures/number-ok.ttl" ;
+    gm:exampleFile "examples/number-ok.ttl" ;
     gm:expectedOutcome gm:conforms ;
     gm:conformanceRationale "An authored control explanation"@x-gmeow-english, "علة"@ar--rtl .
 <urn:counter> a gm:ExampleConformance ;
@@ -1108,6 +1105,11 @@ msgstr "Ancienne exigence"
     fs::write(slice.join("i18n/fr.po"), french).expect("write French catalog");
 
     let mut model = DocsModel::from_slice_dir(tmp.path()).expect("build docs from supplied slice");
+    assert_eq!(
+        model.fixtures.len(),
+        2,
+        "only registered examples join fixtures"
+    );
     let code = "shacl.MinCountConstraintComponent";
     let slug = gmeow_validate::rule_catalog::slugify(code);
     model

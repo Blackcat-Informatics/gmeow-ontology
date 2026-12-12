@@ -29,7 +29,7 @@ The grounding surface realized here includes:
   `math:eulerMascheroni`), and the exact/approximate seam (`math:ApproximateValue`,
   `math:approximates`, `math:approximationError`, `math:numericDatatype` subsuming IEEE-754
   `xsd:double`/`xsd:float`).
-- **Arithmetic** — `math:ArithmeticOperation` and the operator individuals `math:Addition`,
+- **Arithmetic** — `math:ArithmeticOperation` and the named operations `math:Addition`,
   `math:Multiplication`, `math:Exponentiation` and their inverses, applied inside a
   `math:ApplicationExpression`.
 - **Sets** — `math:Set` and its extensional (`math:FiniteSet`, `math:hasElement`) and intensional
@@ -71,7 +71,7 @@ The normative design is a set of charters under [`design/`](./design/):
 | [`design/MATHEMATICS-PROBABILITY.md`](./design/MATHEMATICS-PROBABILITY.md) | charter | realized | probability spaces, random variables, distributions with mandatory parameterization, dependency models, the `logic:probabilityModel` seam |
 | [`design/MATHEMATICS-STATISTICS.md`](./design/MATHEMATICS-STATISTICS.md) | charter | realized (external computational engines remain projections) | statistical models, estimation, inference, p-values, interval paradigms, diagnostics, and the process/result/claim split |
 | [`design/MATHEMATICS-BRIDGES.md`](./design/MATHEMATICS-BRIDGES.md) | charter | realized — the ingest-run spine, the native unliftable gate, and all three executable front-ends (`gmeow math lift-r` / `lift-onnx` / `lift-proof`, also folded into the bundle as producers) | executable-artifact ingestion: R, ONNX, and proof-assistant lifts |
-| [`design/MATHEMATICS-PROJECTIONS.md`](./design/MATHEMATICS-PROJECTIONS.md) | contract | partially realized — shipped grounding correspondences and projection-failure records are live; full document/codec emitters remain design | outbound lossy lowerings (MathML, OpenMath, Data Cube, STATO, QUDT) and inbound refusal contracts |
+| [`design/MATHEMATICS-PROJECTIONS.md`](./design/MATHEMATICS-PROJECTIONS.md) | contract | the native codecs handle the declared MathML and OpenMath fragments and record losses at the profile boundary. Full document coverage lies outside those profiles | outbound lossy lowerings (MathML, OpenMath, Data Cube, STATO, QUDT) and inbound refusal contracts |
 | [`design/MATHEMATICS-RUNTIME.md`](./design/MATHEMATICS-RUNTIME.md) | runtime | partially realized — exact Clifford kernel and producer shipped, the R/ONNX/proof ingestion front-ends lift real artifacts with content-addressed interning, and content-addressed expression interning (`math:structuralKey` / normalization identity) is realized; solver profiles remain design-only | ingestion as projection run backwards, expression interning, exact bounded calculation, the solver-profile handoff, acceptance gates |
 | [`design/MATHEMATICS-CONFORMANCE.md`](./design/MATHEMATICS-CONFORMANCE.md) | enforcement | realized across the canonical structural, probability, statistics, and grounding-correspondence surfaces; codec-only rows remain pending | the gate matrix — each hard rule, its gate kind, and the `math:` failure class it raises |
 | [`design/MATHEMATICS-REFERENCES.md`](./design/MATHEMATICS-REFERENCES.md) | references | realized (alignment lanes authored in `mappings/equivalences.ttl`) | the external-authority landscape (OpenMath, Wikidata, OEIS, DLMF, QUDT, xsd) and the anchoring posture |
@@ -98,6 +98,16 @@ exact, whether a set is extensional or intensional and its condition, a function
 domain/codomain/image and its injectivity/surjectivity/bijectivity, a set's cardinality, and which
 named constants appear with their external anchors. Further questions in the same registry exercise
 every realized charter, including the cross-corpus coverage frames described below.
+
+### Project a pair and recover its discarded coordinate
+
+The [pair example](examples/pair-lens.ttl) projects both `(1, 2)` and `(1, 3)`
+to `1`. GetPut, PutGet and PutPut hold for the two sampled sources and
+updates to `4` and `5`. The projection alone cannot distinguish the sources.
+An augmented view retains the second coordinate as a complement. This is
+the domain of the section claim checked by the math producer. The
+[competency query](../../../queries/competency/pair-lens.rq) joins the
+arrows and their bounded law records to the worked values.
 
 ## Number-system findings
 

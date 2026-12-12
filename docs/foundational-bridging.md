@@ -57,31 +57,33 @@ equivalence claim.
 
 | Target | Rows | Morphism policy | Preservation policy | Coverage contract |
 |---|---:|---|---|---|
-| **gUFO** | 69 | `AffineCorrespondence` + `InstitutionMorphism` | `ValidationOnly`; seven explicit `Unsupported` rows | Every class in the vendored gUFO surface has a row, and nineteen relation rows join the audited relations; the floor is measured per term kind below |
-| **BFO 2020** | 13 | `BridgeView` + `CommitmentShiftingBridge` | `ValidationOnly` | The category spine from entity/continuant/occurrent through material entity, disposition, quality, role, and process boundary |
-| **OBO / RO** | 6 | `BridgeView` + `CommitmentShiftingBridge` | `ValidationOnly` | BFO `part of`/`precedes` and RO overlap, causal, disjointness, and membership relations |
+| **gUFO** | 97 | `AffineCorrespondence` + `InstitutionMorphism` | `ValidationOnly`; seven explicit `Unsupported` rows | Every class in the vendored gUFO surface has a row, including explicit dispositions for the audited relations; the floor is measured per term kind below |
+| **BFO 2020** | 12 | `BridgeView` + `CommitmentShiftingBridge` | `ValidationOnly` | The category spine from entity/continuant/occurrent through material entity, disposition, quality, role, and process boundary |
+| **OBO / RO** | 5 | `BridgeView` + `CommitmentShiftingBridge` | `ValidationOnly` | BFO `part of`/`precedes` and RO overlap, causal, disjointness, and membership relations |
 | **SUMO** | 24 | `BridgeView` + `CommitmentShiftingBridge` | `ValidationOnly` | Foundational categories and structural relations used by the logic foundation |
-| **OWL / RDFS** | 33 | `WellBehavedLens` + `InstitutionMorphism` | `SoundUnderApproximation` | The complete adapter, restriction, property-characteristic, and projector construct surface |
+| **OWL / RDFS** | 34 | `WellBehavedLens` + `InstitutionMorphism` | `SoundUnderApproximation` | The complete adapter, restriction, property-characteristic, and projector construct surface |
 | **SHACL Core / AF** | 15 | `AffineCorrespondence` + `InstitutionMorphism` | `ValidationOnly` | Validation shapes, property paths, constraints, rules, targets, and logical constraint operators |
 
-The counts are pinned deliberately. Extending an adapter or target surface
+Count explicit `logic:GroundingCorrespondence` declarations per mapping file,
+excluding mapping set headers. Multiple cells may name one target. These counts
+measure authored rows independently of target coverage or executed recovery. Extending an adapter or target surface
 requires extending the catalog and its coverage test in the same change.
 
 ## The additive foundation catalog
 
-`foundation-bridges.ttl` adds 25 curated, by-reference rows without importing
+`foundation-bridges.ttl` adds 27 curated, by-reference rows without importing
 any target TBox:
 
 | Target | Rows | Disposition |
 |---|---:|---|
 | **DOLCE+DnS Ultralite (DUL)** | 6 | Entity, Object, Event, Quality, Situation, and InformationObject as commitment-shifting `BridgeView`s |
 | **IAO** | 1 | Information content entity as a close, validation-only bridge |
-| **OBI** | 2 | The planned-process backbone: `logic:Plan` → protocol and `logic:Enactment` → planned process, each with its explicit lossy drop |
+| **OBI** | 4 | Protocol and planned process are close matches. Assay and device narrow the enactment and functional complex categories. |
 | **PATO** | 1 | Biomedical quality root as a close, validation-only bridge |
 | **YAMATO 2021-08-08** | 9 | Version-pinned particular, independent entity, object, event, process, quality, amount-of-matter, quality-value, and role bridges |
 | **OpenCyc 2012-05-10** | 6 | Permanent identifiers for Individual, Collection, Event, Role, InformationBearingThing, and Microtheory |
 
-All 25 are `BridgeView` + `CommitmentShiftingBridge` + `ValidationOnly`.
+All 27 are `BridgeView` + `CommitmentShiftingBridge` + `ValidationOnly`.
 This is deliberate: shared labels do not erase differences in identity,
 participation, process/event, role, collection, or microtheory commitments.
 YAMATO uses the versioned
@@ -91,9 +93,8 @@ permanent `http://sw.opencyc.org/concept/` identifiers published by the
 
 ### gUFO is a projection floor, not the canon
 
-The gUFO catalog holds 69 rows: 50 class-side rows covering the complete vendored class
-surface from `logic:`, and 19 relation rows. 62 rows are validation-only affine
-correspondences. Seven rows are explicitly unsupported rather than silently flattened:
+The gUFO catalog has 97 authored correspondences. Of these, 90 support
+validation. The seven unsupported cases preserve the following distinctions.
 
 - `logic:Disposition` against gUFO's coarser `gufo:IntrinsicMode`;
 - the five temporary-situation reifiers, represented canonically by
@@ -254,7 +255,7 @@ object-level reasoned closure.
 
 ### OWL and SHACL are dialect boundaries
 
-OWL/RDFS is a sound-under down-projection of the richer `logic:` source. Its 33
+OWL/RDFS is a sound-under down-projection of the richer `logic:` source. Its 34
 rows cover the named constructs actually handled by the adapter, restriction
 frontend, and OWL projector; adding compiler support without a catalog row is a
 test failure.

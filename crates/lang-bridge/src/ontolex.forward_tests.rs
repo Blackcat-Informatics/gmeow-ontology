@@ -10,8 +10,10 @@ const LEXICON: &str = r#"
 @prefix ex:   <http://example.org/lang/> .
 
 ex:lexCat a lang:Lexeme ; rdfs:label "cat" ; lang:partOfSpeech lang:noun .
-ex:senseCat a lang:Sense ; rdfs:label "the animal sense of 'cat'" ; lang:senseOf ex:lexCat .
-ex:wfCats a lang:WordForm ; rdfs:label "cats" ; lang:inflectionOf ex:lexCat ;
+ex:senseCat a lang:Sense ; rdfs:label "the animal sense of 'cat'" ; lang:senseOf ex:lexCat ; lang:evokes ex:felid .
+ex:den a lang:Denotation ; lang:denotedForm ex:wfCats ;
+    lang:denotationKind lang:denotesEntity ; lang:denotationTarget ex:animal ; lang:viaSense ex:senseCat .
+ex:wfCats a lang:WordForm ; rdfs:label "cats" ; lang:lexemeOf ex:lexCat ;
     lang:morphFeature ex:featPlur .
 ex:featPlur a lang:MorphFeature ; lang:featureKey lang:featNumber ; lang:featureValue lang:valPlur .
 "#;
@@ -60,6 +62,32 @@ fn lexeme_inventory_projects_forward_to_ontolex() {
         ttl.contains(&format!("<{ONTOLEX_NS}LexicalSense>")),
         "{ttl}"
     );
+    assert!(ttl.contains("ontolex#isLexicalizedSenseOf> <http://example.org/lang/felid>"));
+    assert!(ttl.contains("ontolex#reference> <http://example.org/lang/animal>"));
+    assert!(ttl.contains("ontolex#denotes> <http://example.org/lang/animal>"));
+    let bridge = OntoLexBridge {
+        source_vantage: "urn:source".to_owned(),
+    };
+    let lifted = bridge
+        .lift(ttl.as_bytes())
+        .expect("forward projection is a valid lexicon");
+    let view = &lifted.ledger[0].content;
+    assert!(view.contains("/lang/evokes>") && view.contains("/lang/viaSense>"));
+    assert!(view.contains("/lang/denotationTarget> <http://example.org/lang/animal>"));
+    let replay = OntoLexTarget
+        .emit(&LangProjectionInput {
+            lang_models: vec![NamedSource {
+                name: "roundtrip".to_owned(),
+                bytes: view.as_bytes().to_vec(),
+            }],
+            ..Default::default()
+        })
+        .expect("reproject lifted lexical structure");
+    let replay = std::str::from_utf8(&replay[0].artifacts[0].bytes).expect("UTF-8 projection");
+    assert!(
+        replay.contains("ontolex#isLexicalizedSenseOf>") && replay.contains("ontolex#reference>")
+    );
+    assert!(replay.contains("lexinfo#plural>") && replay.contains("writtenRep> \"cats\""));
     // The gloss the ingest lift shed is carried FORWARD as skos:definition.
     assert!(
         ttl.contains(&format!(
@@ -115,6 +143,39 @@ ex:lexOnom a lang:Lexeme ; rdfs:label "meow" ; lang:partOfSpeech lang:onomatopoe
             .any(|r| r.contains("no lexinfo class mapping")),
         "{:?}",
         e.unsupported
+    );
+}
+
+/// Anonymous sense identities are local to their source, even for a single homograph.
+#[test]
+fn distinct_blank_senses_retain_all_concepts() {
+    let lexicon = br#"@prefix o: <http://www.w3.org/ns/lemon/ontolex#> .
+    <urn:lead> a o:LexicalEntry ; o:canonicalForm [ o:writtenRep "lead" ] ;
+        o:sense [o:isLexicalizedSenseOf <urn:metal>], [o:isLexicalizedSenseOf <urn:role>, <urn:direction>] ."#;
+    let bridge = OntoLexBridge {
+        source_vantage: "urn:source".to_owned(),
+    };
+    let graph = bridge.lift_to_ntriples(lexicon).expect("two blank senses");
+    let text = std::str::from_utf8(&graph).expect("N-Triples");
+    assert_eq!(text.matches("/lang/Sense> .").count(), 2);
+    assert_eq!(text.matches("/lang/evokes>").count(), 3);
+    let reordered = br#"@prefix o: <http://www.w3.org/ns/lemon/ontolex#> .
+    <urn:lead> o:sense [o:isLexicalizedSenseOf <urn:direction>, <urn:role>], [o:isLexicalizedSenseOf <urn:metal>] ;
+        o:canonicalForm [ o:writtenRep "lead" ] ; a o:LexicalEntry ."#;
+    assert_eq!(
+        graph,
+        bridge.lift_to_ntriples(reordered).expect("same graph")
+    );
+    let other = OntoLexBridge {
+        source_vantage: "urn:other".to_owned(),
+    }
+    .lift_to_ntriples(lexicon)
+    .expect("independent source");
+    let other = std::str::from_utf8(&other).expect("N-Triples");
+    assert!(
+        text.lines()
+            .filter(|line| line.contains("/lang/Sense> ."))
+            .all(|line| !other.contains(line))
     );
 }
 

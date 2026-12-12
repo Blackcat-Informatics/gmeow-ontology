@@ -467,6 +467,7 @@ fn compare_claim(
 /// Named scales and models are mandatory interpretation inputs even for a
 /// user-authored rule. A numeric output cannot invent an absent interpretation.
 fn check_interpretation(
+    composition: &CorrespondenceComposition,
     first: &Correspondence,
     second: &Correspondence,
     result: &Correspondence,
@@ -489,6 +490,18 @@ fn check_interpretation(
         return Err(error(format!(
             "{} requires an explicit shared interpretation on both members and the result",
             AXES[axis]
+        )));
+    }
+    // Custom formula roots can omit the guard in the canonical product.
+    // Enforce the assumption on the selected event model, independently
+    // of how a rule computes its result or what arithmetic it contains.
+    if axis == 3
+        && references[0].as_deref() == Some(iri("IndependentCorrespondenceProbabilities").as_str())
+        && composition.probability_independence.is_none()
+    {
+        return Err(error(format!(
+            "<{}> requires composition-owned probability independence evidence",
+            composition.iri
         )));
     }
     Ok(())
@@ -624,6 +637,7 @@ pub fn execute(source: Arc<CompiledTheory>) -> gmeow_errors::Result<SourceAxes> 
                 let claim = cells[c.composite.as_str()];
                 let result = if let Some(value) = values.remove(&(c.iri.clone(), axis)) {
                     check_interpretation(
+                        c,
                         cells[c.first.as_str()],
                         cells[c.second.as_str()],
                         claim,

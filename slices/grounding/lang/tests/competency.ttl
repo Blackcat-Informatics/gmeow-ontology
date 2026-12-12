@@ -13,6 +13,21 @@
 @prefix ex:    <https://blackcatinformatics.ca/gmeow/examples/lang/tests/> .
 @prefix exf:   <http://example.org/lang/> .
 
+ex:cqSharedInequality a gmeow:CompetencyQuestion ;
+    gmeow:cqQueryFile "slices/grounding/lang/queries/competency/shared-inequality.rq" ;
+    gmeow:cqExternalCorpus <https://blackcatinformatics.ca/gmeow/examples/lang/order/> ;
+    gmeow:cqDataFile "examples/shared-inequality.ttl" ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "A controlled comparison and its closed mathematical expression must preserve the same strict order, operands and formula across both rendering paths." ;
+    gmeow:cqExpectAsk true .
+
+ex:cqRegexObservations a gmeow:CompetencyQuestion ;
+    gmeow:cqQueryFile "slices/grounding/lang/queries/competency/regex-observations.rq" ;
+    gmeow:cqDataFile "examples/regex-observations.ttl" ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "The two finite languages have the same members and distinct leftmost-first extraction spans on one input." ;
+    gmeow:cqExpectAsk true .
+
 # === Q1 — explicitly unanalyzed surfaces =================================== #
 
 ex:cqUnanalyzedSurfaces a gmeow:CompetencyQuestion ;
@@ -107,7 +122,7 @@ ex:cqDenotationsToFormula a gmeow:CompetencyQuestion ;
     gmeow:cqQueryFile "slices/grounding/lang/queries/competency/denotations-to-formula.rq" ;
     gmeow:cqDataFile "tests/conformance-fixtures/meaning-cats-chase-mice.ttl" ;
     gmeow:cqReasoning gmeow:reasoningNone ;
-    gmeow:cqRationale "A declarative sentence denotes a full-FOL logic:Formula through the one-way bridge; over the cats-chase-mice fixture the denoting form is exactly {sentCatsChaseMice}." ;
+    gmeow:cqRationale "Each cat has an existential mouse witness in the scope of that cat. The chase relation takes the cat first and the mouse second." ;
     gmeow:cqExactRows true ;
     gmeow:cqResultShape ex:cqDenotationsToFormulaShape ;
     gmeow:cqExpectRow ex:rowDenotesFormula .
@@ -420,7 +435,7 @@ ex:rowGlossComposedFormProp a gmeow:ExpectedRow ;
 # their semiotic loss as first-class, queryable data. Both are lossy
 # sound-under-approximations, so each ships a lang:ProjectionEmission declaring its
 # logic:SoundUnderApproximation preservation kind and enumerating — as
-# lang:unsupportedConstruct — every construct it drops. This question reads that per-target
+# logic:unsupportedConstruct — every construct it drops. This question reads that per-target
 # loss ledger off the corpus; the expected rows are the drop lists the G4 producer
 # (crates/pipeline/src/stages/lang_glossary.rs `build_lowering_corpus`) actually emits.
 

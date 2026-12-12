@@ -32,6 +32,44 @@
 @prefix void: <http://rdfs.org/ns/void#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+<https://doi.org/10.65109/fzrh4519> a gmeow:CreativeWork ;
+    rdfs:label "Information-driven interaction-oriented programming: BSPL, the blindingly simple protocol language"@en ;
+    gmeow:sourceLocation "https://doi.org/10.65109/fzrh4519" .
+
+<https://www.w3.org/TR/2005/CR-ws-cdl-10-20051109/> a gmeow:CreativeWork ;
+    rdfs:label "Web Services Choreography Description Language Version 1.0"@en ;
+    gmeow:sourceLocation "https://www.w3.org/TR/2005/CR-ws-cdl-10-20051109/#Interaction-Syntax" .
+
+<https://blackcatinformatics.ca/gmeow/references/citation/protocol-bspl> a gmeow:CitationAct ;
+    rdfs:label "slices/grounding/logic/mappings/plan-enactment-bridges.ttl"@en ;
+    gmeow:citationIntent gmeow:intentBridgedByReference ;
+    gmeow:citedEntity <https://doi.org/10.65109/fzrh4519> ;
+    gmeow:citingEntity <https://blackcatinformatics.ca/gmeow/repo/slices/grounding/logic/mappings/plan-enactment-bridges.ttl> ;
+    gmeow:viaSelector <https://blackcatinformatics.ca/gmeow/references/selector/protocol-bspl> .
+
+<https://blackcatinformatics.ca/gmeow/references/selector/protocol-bspl> a gmeow:Selector ;
+    gmeow:selectorLocator "slices/grounding/logic/mappings/plan-enactment-bridges.ttl — BSPL message schema" .
+
+<https://blackcatinformatics.ca/gmeow/references/citation/protocol-ws-cdl> a gmeow:CitationAct ;
+    rdfs:label "slices/grounding/logic/mappings/plan-enactment-bridges.ttl"@en ;
+    gmeow:citationIntent gmeow:intentBridgedByReference ;
+    gmeow:citedEntity <https://www.w3.org/TR/2005/CR-ws-cdl-10-20051109/> ;
+    gmeow:citingEntity <https://blackcatinformatics.ca/gmeow/repo/slices/grounding/logic/mappings/plan-enactment-bridges.ttl> ;
+    gmeow:viaSelector <https://blackcatinformatics.ca/gmeow/references/selector/protocol-ws-cdl> .
+
+<https://blackcatinformatics.ca/gmeow/references/selector/protocol-ws-cdl> a gmeow:Selector ;
+    gmeow:selectorLocator "slices/grounding/logic/mappings/plan-enactment-bridges.ttl — WS-CDL interaction syntax" .
+
+<https://blackcatinformatics.ca/gmeow/references/citation/protocol-bpmn> a gmeow:CitationAct ;
+    rdfs:label "slices/grounding/logic/mappings/plan-enactment-bridges.ttl"@en ;
+    gmeow:citationIntent gmeow:intentBridgedByReference ;
+    gmeow:citedEntity <https://www.omg.org/spec/BPMN/2.0/> ;
+    gmeow:citingEntity <https://blackcatinformatics.ca/gmeow/repo/slices/grounding/logic/mappings/plan-enactment-bridges.ttl> ;
+    gmeow:viaSelector <https://blackcatinformatics.ca/gmeow/references/selector/protocol-bpmn> .
+
+<https://blackcatinformatics.ca/gmeow/references/selector/protocol-bpmn> a gmeow:Selector ;
+    gmeow:selectorLocator "slices/grounding/logic/mappings/plan-enactment-bridges.ttl — BPMN message flow" .
+
 <https://blackcatinformatics.ca/gmeow/references/citation/004d705330c96c69> a gmeow:CitationAct ;
     rdfs:label "GitHub issue or PR #212: EPIC: Deception, Untruth, Falsehood & Myth — graph-native epistemics of the lie"@en ;
     gmeow:citationIntent gmeow:intentBridgedByReference ;

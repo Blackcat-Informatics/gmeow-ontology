@@ -116,7 +116,7 @@ pub(super) fn emit(
             e.iri(node, "preservationKind", &kind.iri())?;
         }
         for residue in &evidence.unsupported_constructs {
-            e.literal(node, "unsupportedConstruct", RdfLiteral::simple(residue))?;
+            e.iri(node, "unsupportedConstruct", residue)?;
         }
     }
     for (name, sentence) in &data.sentences {

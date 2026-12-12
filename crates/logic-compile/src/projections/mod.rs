@@ -1089,16 +1089,9 @@ pub fn assert_no_overclaim(
 /// + completed `logic:GoalEvaluation`.
 pub const SATISFIED_BY_IRI: &str = "https://blackcatinformatics.ca/gmeow/satisfiedBy";
 
-/// The drop note appended to every LOSSY projection target when the teleology
-/// materialization emitted a `gmeow:satisfiedBy` edge.
-///
-/// The exact-preservation target (`canonical-rdf12`) carries the full
-/// `logic:GoalEvaluation` structure in its materialized output and is excluded.
-pub const GOAL_EVAL_COLLAPSE_DROP: &str = concat!(
-    "logic:GoalEvaluation factored axes (satisfaction/feasibility/lifecycle status, ",
-    "satisfaction degree, criterion, evaluator/standpoint vantage multiplicity) ",
-    "collapsed to flat binary gmeow:satisfiedBy edge"
-);
+/// The construct that a flat `gmeow:satisfiedBy` edge cannot preserve.
+/// The canonical RDF projection keeps the full evaluation and its axes.
+pub const GOAL_EVAL_COLLAPSE_DROP: &str = "https://blackcatinformatics.ca/logic/GoalEvaluation";
 
 /// Targets that lose the `logic:GoalEvaluation` structure when a `satisfiedBy`
 /// collapse is present. `canonical-rdf12` is exact-preservation and carries the

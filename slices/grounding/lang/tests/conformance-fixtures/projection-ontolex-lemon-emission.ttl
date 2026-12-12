@@ -3,7 +3,7 @@
 # A well-formed lang:ProjectionEmission: the OntoLex-Lemon lowering of a lang:Lexeme. It is
 # an honest lossy projection — the form/sense/reference view survives (SoundUnder), while the
 # epistemic strata the lexicon surface cannot carry (vantage, interpretation acts, co-resident
-# readings) are ENUMERATED as lang:unsupportedConstruct rather than silently dropped. The
+# readings) are ENUMERATED as logic:unsupportedConstruct rather than silently dropped. The
 # emission declares its logic:preservationKind (satisfying lang:ProjectionEmissionDeclaredShape:
 # projectionTargetName + preservationKind present), so it trips none of the projection contract
 # failure classes — not lang:MissingPreservationKind (preservationKind present), not
@@ -28,8 +28,6 @@ ex:ontolexEmission a lang:ProjectionEmission ;
     lang:projectionTargetName "ontolex-lemon" ;
     lang:projectsSource ex:catLexeme ;
     logic:preservationKind logic:SoundUnderApproximation ;
-    lang:unsupportedConstruct "vantage" ,
-        "interpretation acts" ,
-        "co-resident held-support readings" ,
-        "denotesLogicFormula" ;
+    logic:unsupportedConstruct <https://blackcatinformatics.ca/gmeow/vantage> ,
+        lang:InterpretationAct , lang:Reading , lang:denotesLogicFormula ;
     lang:roundTripHolds false .

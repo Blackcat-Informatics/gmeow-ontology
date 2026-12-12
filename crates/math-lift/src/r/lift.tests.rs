@@ -305,11 +305,10 @@ fn arithmetic_lifts_to_application_expressions() {
     assert!(ttl.contains("NumberLiteral"));
 }
 
+/// The statement's conclusion resolves a local symbol and exclusively owns
+/// the propositional lowering, including its preservation judgment.
 #[test]
 fn control_flow_routes_to_logic_with_both_co_required_declarations() {
-    // Every graph this crate can produce, checked subject by subject: a
-    // math:compilesToLogicFormula edge without BOTH declarations is
-    // math:UndeclaredLogicLowering.
     for src in [
         "fit <- lm(mpg ~ wt, data = mtcars)\nz <- log(wt)\nif (z > 0) {\n  z <- z\n}\n",
         "fit <- lm(mpg ~ wt, data = mtcars)\nz <- log(wt)\nfor (i in 1:3) print(i)\n",
@@ -321,6 +320,39 @@ fn control_flow_routes_to_logic_with_both_co_required_declarations() {
         let ttl = turtle(src);
         let lowered = subjects_with(&ttl, &math("compilesToLogicFormula"));
         assert!(!lowered.is_empty(), "`{src}` routed nothing to logic:");
+        let mut conclusions = BTreeSet::new();
+        for statement in subjects_with(&ttl, &math("hasConclusion")) {
+            assert!(ttl.contains(&format!(
+                "{statement} {RDF_TYPE_LINE} <{}> .",
+                math("MathematicalStatement")
+            )));
+            let terms = objects_of(&ttl, &statement, &math("hasConclusion"));
+            let [expression] = terms.as_slice() else {
+                panic!("expected one conclusion for {statement}")
+            };
+            assert!(ttl.contains(&format!(
+                "{expression} {RDF_TYPE_LINE} <{}> .",
+                math("SymbolReference")
+            )));
+            let symbols = objects_of(&ttl, expression, &math("hasMathematicalSymbol"));
+            let [symbol] = symbols.as_slice() else {
+                panic!("expected one symbol for {expression}")
+            };
+            assert!(ttl.contains(&format!(
+                "{symbol} {RDF_TYPE_LINE} <{}> .",
+                math("MathematicalSymbol")
+            )));
+            assert_eq!(
+                objects_of(&ttl, expression, &math("denotationKind")),
+                [format!("<{}>", math("denotesProposition"))]
+            );
+            assert_eq!(
+                objects_of(&ttl, expression, &math("logicLoweringPreservation")),
+                [format!("<{}>", logic("SoundUnderApproximation"))]
+            );
+            conclusions.insert(expression.clone());
+        }
+        assert_eq!(lowered, conclusions);
         assert_eq!(
             lowered,
             subjects_with(&ttl, &math("denotationKind")),
@@ -331,8 +363,6 @@ fn control_flow_routes_to_logic_with_both_co_required_declarations() {
             subjects_with(&ttl, &math("logicLoweringPreservation")),
             "a lowering with no math:logicLoweringPreservation: {src}"
         );
-        assert!(ttl.contains(&logic("SoundUnderApproximation")));
-        assert!(ttl.contains(&math("denotesProposition")));
     }
 }
 
@@ -889,10 +919,6 @@ fn the_mtcars_fixture_lifts_every_expected_codomain_class() {
         "Residual",
         "ApplicationExpression",
         "Operation",
-        // The lowered R statements are math:MathematicalStatement, not
-        // math:MathematicalExpression: they denote propositions and carry no structural
-        // child of their own, which as a math:MathematicalExpression is exactly
-        // math:StringOnlyComputableExpression.
         "MathematicalStatement",
         // The run-scoped math:Set every free-variable declaration is declared over.
         "Set",

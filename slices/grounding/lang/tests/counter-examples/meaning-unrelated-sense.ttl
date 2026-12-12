@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+
+@prefix lang: <https://blackcatinformatics.ca/lang/> .
+@prefix ex:   <http://example.org/lang/> .
+
+ex:english a lang:SignSystem .
+ex:chase a lang:Lexeme ; lang:inSignSystem ex:english .
+ex:mouse a lang:Lexeme ; lang:inSignSystem ex:english .
+ex:pursue a lang:Sense ; lang:senseOf ex:chase .
+ex:engrave a lang:Sense ; lang:senseOf ex:chase .
+ex:rodent a lang:Sense ; lang:senseOf ex:mouse .
+ex:verb a lang:WordForm ; lang:inSignSystem ex:english ;
+    lang:lexemeOf ex:chase ; lang:inflectionOf ex:chase .
+ex:clause a lang:ComposedForm ; lang:inSignSystem ex:english ; lang:formHead ex:verb .
+ex:d a lang:Denotation ;
+    lang:denotedForm ex:clause ; lang:viaSense ex:rodent ;
+    lang:denotationKind lang:denotesEntity ;
+    lang:denotationTarget ex:event ; lang:denotationContext ex:ctx .

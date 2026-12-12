@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+
+@prefix math: <https://blackcatinformatics.ca/math/> .
+@prefix ex:   <http://example.org/math/> .
+
+# A proof attached to one claim cannot discharge another theory's claim
+# about the same conclusion. A link from an untyped resource cannot either.
+ex:claim a math:SymbolReference ;
+    math:hasMathematicalSymbol ex:pythagoreanEquation .
+ex:pythagoreanEquation a math:MathematicalSymbol .
+ex:proved a math:MathematicalStatement ;
+    math:hasConclusion ex:claim ;
+    math:statementRole math:roleTheorem ;
+    math:roleInTheory ex:euclideanGeometryV2 .
+ex:proof a math:Proof ; math:provesStatement ex:proved .
+
+ex:unwarranted a math:MathematicalStatement ;
+    math:hasConclusion ex:claim ;
+    math:statementRole math:roleTheorem ;
+    math:roleInTheory ex:neutralGeometryV1 .
+ex:note math:provesStatement ex:unwarranted .

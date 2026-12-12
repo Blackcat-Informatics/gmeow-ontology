@@ -56,7 +56,10 @@ authority for the row.
 
 The primary lexical projection: `lang:Lexeme` → `ontolex:LexicalEntry`, `lang:WordForm` →
 `ontolex:Form` (with UD-aligned features lowered to lexinfo properties), `lang:Sense` →
-`ontolex:LexicalSense`, entity-kind denotation records → `ontolex:denotes`/`ontolex:reference`.
+`ontolex:LexicalSense`. A sense links to each concept through `ontolex:isLexicalizedSenseOf`.
+An entry uses `ontolex:evokes`. Entity references use `ontolex:reference` on a sense and
+`ontolex:denotes` on an entry. Canonical blank labels scoped to the document and source
+distinguish anonymous senses independently of Turtle statement order.
 
 **Declared loss.** Lemon has no vantage, no interpretation acts, no co-resident readings with
 held support, and no preservation-judged translation — the epistemic layer flattens. Denotation
@@ -74,24 +77,24 @@ never imported as sense identity.
 
 ### Universal Dependencies / CoNLL-U — the morphosyntax surface
 
-Analyzed composed forms lower to CoNLL-U: word forms to token rows, `lang:MorphFeature` pairs to
-the FEATS column, `lang:slotRole` individuals to UD relations, `lang:formHead` to HEAD. This is
-also the highest-traffic **ingestion** surface (backwards, in
-[`LANG-RUNTIME.md`](LANG-RUNTIME.md)).
+Each analysis yields a separate file. A measured section checks the ordered words, lemmas,
+parts of speech, feature pairs, dependency heads and roles recovered from the parsed rows.
+The [byte codec](LANG-RUNTIME.md) checks its own carrier including comments and extra columns.
+Neither check establishes an inverse on arbitrary target documents.
 
-**Declared loss.** CoNLL-U is per-sentence and tree-shaped: cross-sentence structure, readings
-beyond the single tree (ambiguity!), senses, denotations, and all provenance drop. The projection
-therefore emits one file per *reading*, never a silently chosen winner. Judgment: faithful for
-single-reading morphosyntax, lossy above it.
+Missing or unmapped values use the empty UD field and record the affected construct. Senses,
+denotations, provenance and competing analysis contexts require loss records. The supported
+single-reading fragment can earn exact preservation only when recovery agrees and no loss
+remains.
 
 ### ISO 24617 SemAF / AMR — the meaning-annotation surface
 
-Denotation records whose targets are `logic:` formulas lower to meaning-graph annotations: AMR
-graphs and SemAF (dialogue acts from `lang:communicativeForce`, semantic roles read off the
-lowered `logic:` predicates). **Declared loss.** AMR has no quantifier scope, no modality depth,
-and no vantage; role inventories are coarser than full-FOL structure. The lowering is
-program-dependent: disclosed, judged per emission, never treated
-as the meaning itself.
+A non-indexical `lang:denotesLogicFormula` record must point to a named, explicitly typed
+`logic:Formula`. The graph references the formula. It drops scope, modality, vantage and detailed
+argument structure. Each mapped speech act has its own identifier and dialogue-act header.
+A single explicit assertion permits an assertive body. Questions, competing acts and unknown
+forces retain a neutral proposition. The ledger reports the missing force and names any
+unmapped force. A non-formula target has no meaning-graph emission.
 
 ### NIF / Web Annotation — the stand-off anchoring surface
 

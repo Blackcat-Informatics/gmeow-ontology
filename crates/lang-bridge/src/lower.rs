@@ -184,8 +184,8 @@ impl Lowering {
                 escape_literal(&stage.name)
             ));
             lines.push(format!(
-                "<{stage_iri}> <{LANG_NS}stageOrder> \
-                 \"{order}\"^^<http://www.w3.org/2001/XMLSchema#integer> ."
+                "<{stage_iri}> <{LANG_NS}loweringIndex> \
+                 \"{order}\"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> ."
             ));
             lines.push(format!(
                 "<{stage_iri}> <{LOGIC_NAMESPACE}preservationKind> <{}> .",
@@ -291,16 +291,22 @@ fn noun_phrase_parts(form: &Form, role: &str) -> Result<(String, String), Loweri
             )));
         }
     };
-    let det = slots
-        .iter()
-        .find(|s| dep_is(s, "det") || pos_is(s, "DET"))
-        .ok_or_else(|| {
-            LoweringError::unmodeled(format!("{role} noun phrase has no determiner quantifier"))
-        })?;
-    let noun = slots
-        .iter()
-        .find(|s| pos_is(s, "NOUN") || dep_is(s, "head") || dep_is(s, "root"))
-        .ok_or_else(|| LoweringError::unmodeled(format!("{role} noun phrase has no head noun")))?;
+    let [det, noun] = slots.as_slice() else {
+        return Err(LoweringError::unmodeled(format!(
+            "{role} must contain exactly a determiner and noun"
+        )));
+    };
+    if !dep_is(det, "det")
+        || !pos_is(det, "DET")
+        || !(dep_is(noun, "head") || dep_is(noun, "root"))
+        || !pos_is(noun, "NOUN")
+        || det.index != 0
+        || noun.index != 1
+    {
+        return Err(LoweringError::unmodeled(format!(
+            "{role} requires an ordered determiner and nominal head"
+        )));
+    }
     let det_lemma = lexical_head(&det.form)
         .ok_or_else(|| {
             LoweringError::unmodeled(format!("{role} determiner is not a lexical form"))
@@ -355,23 +361,26 @@ pub fn lower_svo(sentence: &Form) -> Result<Lowering, LoweringError> {
             ));
         }
     };
-    let subject_slot = slots
-        .iter()
-        .find(|s| dep_is(s, "nsubj"))
-        .ok_or_else(|| LoweringError::unmodeled("sentence has no nsubj subject constituent"))?;
-    let object_slot = slots
-        .iter()
-        .find(|s| dep_is(s, "obj") || dep_is(s, "dobj"))
-        .ok_or_else(|| {
-            LoweringError::unmodeled(
-                "sentence has no obj/dobj object constituent — an intransitive clause is outside \
-                 the transitive-SVO fragment",
-            )
-        })?;
-    let verb_slot = slots
-        .iter()
-        .find(|s| pos_is(s, "VERB") || dep_is(s, "root"))
-        .ok_or_else(|| LoweringError::unmodeled("sentence has no verb (root/VERB) constituent"))?;
+    let [subject_slot, verb_slot, object_slot] = slots.as_slice() else {
+        return Err(LoweringError::unmodeled(
+            "expected exactly one subject, verb and object constituent",
+        ));
+    };
+    if !dep_is(subject_slot, "nsubj")
+        || !dep_is(verb_slot, "root")
+        || !pos_is(verb_slot, "VERB")
+        || !(dep_is(object_slot, "obj") || dep_is(object_slot, "dobj"))
+        || subject_slot.index != 0
+        || verb_slot.index != 1
+        || object_slot.index != 2
+        || subject_slot.depends_on != Some(1)
+        || object_slot.depends_on != Some(1)
+        || verb_slot.depends_on.is_some()
+    {
+        return Err(LoweringError::unmodeled(
+            "expected ordered SVO dependencies with a single verb root",
+        ));
+    }
     let verb_lemma = lexical_head(&verb_slot.form)
         .ok_or_else(|| LoweringError::unmodeled("verb constituent is not a lexical form"))?
         .0

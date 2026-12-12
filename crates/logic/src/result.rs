@@ -399,6 +399,24 @@ pub struct PreservationClaim {
     pub unsupported_constructs: BTreeSet<String>,
 }
 
+/// Resolve the construct identifiers carried by native reasoning diagnostics.
+/// Preserve the vocabulary IRI where known and encode an opaque engine label
+/// reversibly in the dedicated construct namespace.
+pub(crate) fn construct_iri(value: &str) -> String {
+    if let Some(local) = value.strip_prefix("owl:") {
+        return purrdf::turtle::rule_iri("http://www.w3.org/2002/07/owl#", local);
+    }
+    if let Some(local) = value.strip_prefix("logic:") {
+        return purrdf::turtle::rule_iri("https://blackcatinformatics.ca/logic/", local);
+    }
+    if (value.starts_with("https://") || value.starts_with("http://") || value.starts_with("urn:"))
+        && purrdf::slice::NamedNode::new(value).is_ok()
+    {
+        return value.to_owned();
+    }
+    purrdf::turtle::rule_iri("https://blackcatinformatics.ca/logic/construct/", value)
+}
+
 impl PreservationClaim {
     /// `{exact}` with no unsupported constructs: passed through no lowering
     /// (SEMANTICS:283).

@@ -283,4 +283,12 @@ fn from_observed_marks_sometimes_absent_columns_optional() {
     let shape = ResultShape::from_observed(&[vec![iri("a"), iri("b")], vec![iri("a")]]);
     assert_eq!(shape.column("a").unwrap().binding, ColumnBinding::Required);
     assert_eq!(shape.column("b").unwrap().binding, ColumnBinding::Optional);
+    let total = ResultShape::from_observed(&[vec![iri("a"), iri("b")]]);
+    assert_eq!(
+        total.is_satisfiable_by(&shape),
+        Err(Mismatch::OptionalColumn {
+            var: "b".to_owned()
+        })
+    );
+    assert!(shape.is_satisfiable_by(&total).is_ok());
 }

@@ -53,7 +53,11 @@ The realized grounding instance is
 Its `logic:GroundingCorrespondence` frontend marker requires explicit class/kind/preservation
 judgments and compiles to a `logic:Correspondence` that retains the marker plus named
 `logic:sourceEndpoint` and `logic:targetEndpoint`. Those records ship in the
-`graph/correspondence-laws` named graph of `gmeow.gts`; SSSOM remains only a generated lowering.
+`graph/correspondence-laws` named graph of `gmeow.gts`. The companion
+`graph/correspondence` graph carries executable source and worked programs.
+The installed consumer reads both inventories, refuses ambiguous identities
+and prepares path certificates from the executable program. A structural
+mapping declaration alone grants no execution authority.
 
 ## The ninth node kind
 
@@ -238,7 +242,7 @@ with the categorical subobject notion):
 | Rung | Categorical structure | Laws claimable | Reading |
 |---|---|---|---|
 | **Isomorphism** | iso (`get∘put = id`, `put∘get = id`) | full round-trip both directions | conf-1.0 equivalence |
-| **Section / retraction** | split mono (`put∘get = id_S`; `get∘put` idempotent on `V ⊕ complement`) | source embeds losslessly; augmentation = `S ∖ im(get)`, in the complement | **perfect subsumption** |
+| **Section / retraction** | split mono with a left inverse on the admitted image | recover the source from the augmented view and the declared initial state | **perfect subsumption** on that domain |
 | **Well-behaved lens** | asymmetric lens | GetPut + PutGet (PutPut optional) | structured→flat downcast with sound update |
 | **Lossy lens** | lens, non-injective `get` | one direction faithful; inverse needs witness/claim/defaults | most schema.org/FOAF downcasts |
 | **Prism** | partial map `S → V + S` on a sum/optional | match/build on the in-focus variant only | applies on one variant, passes through otherwise |
@@ -255,9 +259,8 @@ Two cross-cutting qualifiers:
   `logic:BridgeView` rung it typically accompanies). This is the distinction the foundation already
   draws between gUFO (a truth-preserving down-projection of UFO⁺) and BFO/DOLCE/SUMO/YAMATO (bridge
   views). The loss ledger **refuses** to emit `owl:equivalentClass` for a bridge.
-- **`mnemomorphic? ∈ {yes, no}`** — whether the forward leg retains a source witness. Orthogonal to
-  the rung; it is the property that lets a correspondence *climb* the spine, because a retained witness
-  is what discharges `put∘get = id`.
+- **`mnemomorphic? ∈ {yes, no}`** records whether the forward leg retains a source witness.
+  The declared rung stays fixed. Recovery evidence must exercise the witness.
 
 **Cyc as a bridge-view stress test.** Importing CycL microtheory content is a textbook **bridge
 view**: `logic:morphismKind logic:CommitmentShiftingBridge`, no satisfaction-preservation claim, and
@@ -277,11 +280,19 @@ Composition can only weaken the rung, never strengthen it (§ Composition).
 
 ## Mnemomorphism
 
-A correspondence is a **mnemomorphism** (μνήμη, *memory*, + -morphism) when its forward map `get`
-factors through the **graph of the correspondence** — the source-witness — so that `put` is obtained by
-*projecting along the retained witness* rather than synthesizing a plausible source. Equivalently:
-`get` carries, in its output, enough of its input that `put∘get = id` holds *because nothing the
-retraction needs was discarded*.
+An augmented forward map `get⁺(s) = (get(s), w(s))` carries a witness `w(s)` in a
+complement space `W`. For each `v ∈ V`, the witness must distinguish any two
+different sources in the fiber `{s ∈ S | get(s) = v}`. The image of `get` lies
+in `V`, so subtracting it from `S` cannot define the missing information.
+The correspondence is **mnemomorphic** when its actual reconstruction satisfies
+`put(get⁺(s), s₀) = s` under the declared initial-state policy. This makes
+`get⁺` a bijection onto its image. Surjectivity onto all admitted views
+requires independent evidence.
+
+For example, take `get(x, y) = x` and `put(v, (x, y)) = (v, y)`. All three
+update laws hold. From a fixed initial pair `(x₀, y₀)`, recovery yields
+`(x, y₀)`, which loses `y` whenever `y ≠ y₀`. Carrying `w(x, y) = y` and
+restoring that coordinate in the augmented put recovers each original pair.
 
 The witness is the alignment analogue of a paramorphism's access to the original substructure
 (generalized to a histomorphism's cofree-comonad annotation); of a delta/edit-lens trace; of database
@@ -381,7 +392,7 @@ initial source for recovery:
 | GetPut | `put(get(s), s) = s` | admitted sources, including nonempty prior state |
 | PutGet | `get(put(v, s)) = v` | admitted edited views paired with admitted prior sources |
 | PutPut | `put(v₂, put(v₁, s)) = put(v₂, s)` | independently selected successive edits and prior sources |
-| SectionLaw | `put(get(s), s₀) = s` | augmented forward views with their required recovery witnesses and declared initial-state policy |
+| SectionLaw | `put(get⁺(s), s₀) = s` | augmented forward views with their required recovery witnesses and declared initial-state policy |
 
 An augmented view includes its load-bearing complement. Every equality compares
 the complete declared carrier: graph scope, RDF 1.2 terms, standpoint, provenance,
@@ -439,10 +450,12 @@ evidence boundary. Persisting or exporting this augmented value must preserve
 the complement; the projected RDF view alone is not a recovery artifact.
 
 The native executor checks GetPut, PutGet, PutPut and SectionLaw separately.
-Atomic path recovery uses this executor with the independently resolved candidate
-put and an explicit empty initial state. Its existing synthesized one-triple
-domain still yields only bounded section evidence: it neither supplies the other
-three domains nor certifies unrestricted rewrites or composite-path recovery.
+For resolved atomic pairs, the synthetic domain includes a source assertion,
+an independent prior and two edits. Recovery starts with the fixed graph
+catalogue or the selected residual. Each execution uses the resolved candidate
+put. A formula case supplies only the source-recovery domain. The producer
+records these bounded observations in `generated/logic/correspondence-laws.json`.
+No observation on this finite domain certifies unrestricted rewriting.
 
 Native atomic composition executes get left to right and put right to left. Each
 intermediate view predicate must match the next source predicate. This is an
@@ -533,7 +546,7 @@ fail production admission; a missing member cannot become an empty inspection.
 
 The declaration gate requires explicit source and target endpoint references
 on both members and the result. The middle references must match, and the result
-must name the chain's outer endpoints. All three `logic:accordingTo` references
+must name the chain's outer endpoints. All three `gmeow:accordingTo` references
 must match exactly, including absence: an unspecified standpoint does not grant
 universal applicability. Cross-context composition requires an explicit context
 transport judgment. These reference checks prove neither theory equivalence nor
@@ -905,6 +918,22 @@ nodes retain their allocation scope across transformations. If bounded optimizer
 search yields no certified improvement, execution uses the original admitted
 program. Search limits cannot suppress an output or waive an obligation.
 
+The native pure-read planner computes a bounded equivalence class for each
+endpoint-set path. It checks associativity, converse distribution, duplicate
+alternative elimination and single-predicate projection within their declared
+domains. A fused join retains the source, middle witness and target. Certificate
+replay checks each transformation against the original logical stages and
+their shared reasoning contract before the prepared query runs. The execution
+receipt binds the selected certificate to the actual input.
+
+[Role projection](./LOGIC-AGENTIC-MODALITY.md#finite-role-projection) uses
+this join to recover protocol, message and role witnesses. The role checker
+also verifies causal visibility, authority and the observed prefix. The
+catalog's selected role correspondence carries its scoped judgment as
+`logic:roleProjectionEvidence` in `graph/correspondence-laws`. This record
+includes the input and law identities, physical plan, hidden messages and
+observed commitment positions. It grants no recovery or update law.
+
 ## Conformance
 
 A new **Correspondence** conformance category ([`LOGIC-CONFORMANCE.md`](LOGIC-CONFORMANCE.md))
@@ -915,27 +944,22 @@ section/retraction execute complete recovery cases and reproduce the declared so
 **Mnemomorphism gate** (a recoverability claim must actually recover the source), and the
 **Composition gate** (composing may only preserve or weaken claims).
 
-## OpenEHR — the worked subsumption (six layers)
+## openEHR data and process boundaries
 
-openEHR is the worked instance. It is a six-layer standard, and GMEOW subsumes each layer with the same
-projection doctrine — the **data axis** (`DV_QUANTITY` ↔ frame-relative quantity, reaching
-section/retraction via an in-band complement) and the **process axis** (openEHR PROC / Task-Planning ↔
-`logic:Plan`, a lossy lens for execution). The process axis joins this calculus to the canonical
-process model: openEHR Task Planning is one more by-reference projection
-target of `logic:Plan`, and the correspondence calculus is its projection mechanism. The YAMATO
-refinements that ground both axes (persistent `Quality`; action/event open-closed; causal-vs-temporal
-parts) are adopted by-reference (Principle 5; see
-[`foundational-bridging.md`](../../../../docs/foundational-bridging.md)). Worked end-to-end against real
-GECCO data in [`usecase_openehr_bloodpressure.md`](../../../../docs/APPLIED_CATEGORY_THEORY/usecase_openehr_bloodpressure.md)
-and [`usecase_openehr_taskplan_rchops21.md`](../../../../docs/APPLIED_CATEGORY_THEORY/usecase_openehr_taskplan_rchops21.md).
+The [blood-pressure profile](../../../../docs/APPLIED_CATEGORY_THEORY/usecase_openehr_bloodpressure.md)
+projects two `DV_QUANTITY` magnitudes into a supplied RM composition under the
+pinned Blutdruck template. Recovery requires the selected embedded or
+hash-bound sidecar complement. Updates require the original witnessed view
+and matching prior RDF source. Native path, unit and interval checks have
+narrower scope than external RM and template validation. Each external
+observation applies only to the tested composition, template and validator.
 
-These are target capabilities, not an unrestricted implementation certificate.
-The blood-pressure fixtures establish bounded reconstruction and query-class
-recovery; their external validator observation is specific to the committed
-compositions, template and validator version. The process fixture establishes
-authored plan structure and selected native capabilities. Full adoption requires
-native typed execution of both cases and independent GetPut, PutGet, PutPut and
-SectionLaw domains. An ISM plan/schema link is a recovery witness only when its
+The [process case](../../../../docs/APPLIED_CATEGORY_THEORY/usecase_openehr_taskplan_rchops21.md)
+connects openEHR Task Planning to `logic:Plan` by reference. Its authored plan
+and recorded occurrences remain distinct. The YAMATO refinements in
+[foundational bridging](../../../../docs/foundational-bridging.md) distinguish
+persistent qualities, open actions, closed events, causal parts and temporal
+parts. An ISM plan/schema link is a recovery witness only when its
 complete referenced content is available under an authenticated identity; missing
 or corrupt selected witnesses fail admission. Fixture agreement, by-reference
 mapping rows and interval-lowering tests do not establish general store

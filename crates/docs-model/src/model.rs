@@ -2260,7 +2260,16 @@ impl DocsModel {
                 bindings.extend(conformance::extract_bindings(&store)?);
             }
             for artifact in &record.artifacts {
+                let binding = bindings.get(&artifact.logical_path);
                 let kind = match artifact.role {
+                    // A registered example doubles as a fixture without a second copy.
+                    ArtifactRole::Example => {
+                        match binding.and_then(|cell| cell.expected_outcome.as_deref()) {
+                            Some("conforms") => DocFixtureKind::Wellformed,
+                            Some("violates") => DocFixtureKind::CounterExample,
+                            _ => continue,
+                        }
+                    }
                     ArtifactRole::TestDsl
                         if artifact
                             .logical_path
@@ -2271,7 +2280,6 @@ impl DocsModel {
                     ArtifactRole::CounterExample => DocFixtureKind::CounterExample,
                     _ => continue,
                 };
-                let binding = bindings.get(&artifact.logical_path);
                 fixtures.push(conformance::extract_fixture(artifact, owner, kind, binding));
             }
         }

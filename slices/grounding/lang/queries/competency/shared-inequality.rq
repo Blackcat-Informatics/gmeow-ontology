@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+PREFIX ex:    <https://blackcatinformatics.ca/gmeow/examples/lang/order/>
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX lang:  <https://blackcatinformatics.ca/lang/>
+PREFIX logic: <https://blackcatinformatics.ca/logic/>
+PREFIX math:  <https://blackcatinformatics.ca/math/>
+ASK {
+  ex:statement math:hasConclusion ?expression .
+  ?expression a math:ApplicationExpression ; math:operator ?relation ;
+      math:denotationKind math:denotesProposition ;
+      math:logicLoweringPreservation logic:ExactPreservation ;
+      math:compilesToLogicFormula ?formula ;
+      math:argumentSlot [ math:slotIndex 0 ; math:slotExpression [ math:literalValue ?first ] ] ,
+                        [ math:slotIndex 1 ; math:slotExpression [ math:literalValue ?second ] ] .
+  ?first math:hasDimension math:dimensionless ; math:numerator 2 ; math:denominator 1 .
+  ?second math:hasDimension math:dimensionless ; math:numerator 3 ; math:denominator 1 .
+  ex:sentence lang:inAnalysis ?scope ;
+      lang:formSlot [ lang:slotRole lang:subjectRole ; lang:slotForm ?subject ] ,
+                    [ lang:slotRole lang:predicateRole ; lang:slotForm ?predicate ] ,
+                    [ lang:slotRole lang:objectRole ; lang:slotForm ?object ] .
+  ?denotation a lang:Denotation ; lang:denotedForm ex:sentence ;
+      lang:denotationContext ?scope ; lang:denotationKind lang:denotesLogicFormula ;
+      lang:denotationTarget ?formula ;
+      lang:composedFrom ?subjectMeaning , ?predicateMeaning , ?objectMeaning .
+  ?subjectMeaning lang:denotedForm ?subject ; lang:denotationContext ?scope ; lang:denotationTarget ?first .
+  ?predicateMeaning lang:denotedForm ?predicate ; lang:denotationContext ?scope ; lang:denotationTarget ?relation .
+  ?objectMeaning lang:denotedForm ?object ; lang:denotationContext ?scope ; lang:denotationTarget ?second .
+  ?formula a logic:Formula ; logic:relation ?relation ;
+      logic:argument [ logic:termIndex 0 ; logic:termIri ?first ] , [ logic:termIndex 1 ; logic:termIri ?second ] .
+  FILTER (?relation = math:lessThanRel && ?expression != ?formula && ?scope != ?formula)
+  FILTER NOT EXISTS { ?formula logic:quantifiedVariable ?binding }
+  FILTER NOT EXISTS { ?formula logic:argument ?extra . ?extra logic:termIndex ?idx . FILTER (?idx NOT IN (0, 1)) }
+  ?gmn lang:renderedContent ?expression ; lang:renderingConvention gmeow:gmnGrammar ;
+      lang:renderingForm [ lang:inSignSystem gmeow:gmnModelNotation ] .
+  ?request a math:ProjectionRequest ; math:projectionTargetName "mathml" ; math:projectionSource ?view .
+  ?view a math:ExpressionRendering ; lang:renderedContent ?expression ;
+      lang:renderingConvention <http://www.w3.org/1998/Math/MathML> .
+}

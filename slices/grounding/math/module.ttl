@@ -9712,7 +9712,7 @@ math:functionValueRel
     skos:definition "The function-application relation the analytic laws quantify over: functionValue(f, x, v) holds exactly when the function f takes the value v at the point x, i.e. f(x) = v. A ternary HiLog relation individual so the laws can name a function's value at a point inside a logic:Formula atom; no first-class asserted property is minted, because application value is a derived construction over the function's graph, not authored data."@x-gmeow-english .
 
 math:lessThanRel
-    a logic:Type ;
+    a logic:Type , math:Operation ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "lessThan(x, y) ⟺ x < y"@x-gmeow-english ;
     skos:definition "The strict order relation the monotonicity laws quantify over: lessThan(x, y) holds exactly when x precedes y in the real order. A binary HiLog relation individual so the laws can compare two domain points inside a logic:Formula atom; no first-class asserted property is minted, because the real order is a derived construction, not authored data."@x-gmeow-english .
@@ -14480,7 +14480,7 @@ math:JointProbabilityTable
     rdfs:label "Joint Probability Table"@x-gmeow-english ;
     skos:definition "A joint probability table: an explicit tabulation of a joint distribution over a discrete set of facts or variables, whether dependent or independent. A subclass of math:MathematicalObject. It declares a lowering into logic:DependencyModel together with logic:JointOutcome rows through math:probabilityModelLowering, with logic:ExactPreservation conditional on preserving the complete table: mutually exclusive exhaustive outcomes with nonnegative masses summing to one. An incomplete table is math:IncompleteDependencyModel; row presence and a unit sum alone do not prove exhaustiveness or preserved assignments."@x-gmeow-english ;
     skos:scopeNote "Each row represents an outcome assignment in the declared joint scope. The outcomes must be disjoint and exhaustive, with nonnegative normalized mass. A named collection of rows can sum to one while omitting or duplicating assignments, so arithmetic normalization alone does not establish a complete joint model."@x-gmeow-english ;
-    skos:example "The probability scene gives ex:rainSprinklerJoint four logic:jointOutcome rows with logic:jointProbability values 0.3, 0.2, 0.4 and 0.1. They sum to one; row names and comments describe rain and sprinkler assignments, without structured assignment triples in those records."@x-gmeow-english ;
+    skos:example "The four outcomes of ex:rainSprinklerJoint carry exact masses 0.3, 0.2, 0.4 and 0.1. Each logic:outcomeAssignment names a fact true in that row. Neither fact holds in the last row."@x-gmeow-english ;
     gmeow:useWhen "Use for an explicitly tabulated discrete joint law whose outcome assignments, scope and masses are supplied, including a joint table for variables modeled as independent."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid requiring statistical correlation, multiplying marginal probabilities without an independence assumption, or interpreting row names as structured assignment evidence. A unit sum does not excuse negative masses, overlapping rows or missing outcomes."@x-gmeow-english ;
     gmeow:howToUse "Retain the table, its logic:jointOutcome resources, their logic:jointProbability values and the source's assignment and scope evidence. Validate disjointness, exhaustiveness, nonnegativity and normalization under the selected contract; distinguish a computed nonunit sum from an inability to read or sum masses, and retain the actual lowering and preservation evidence."@x-gmeow-english ;
@@ -14493,7 +14493,7 @@ math:BayesianNetwork
     rdfs:label "Bayesian Network"@x-gmeow-english ;
     skos:definition "A Bayesian network: a directed acyclic graph of random variables with local conditional probability laws that factor a joint distribution; finite discrete variables may use conditional probability tables. A subclass of math:MathematicalObject naming its graph through math:dependencyGraph. It declares a lowering into logic:DependencyModel through math:probabilityModelLowering. The declared logic:ExactPreservation requires a complete acyclic factorization and a target representation that preserves it; graph-link presence alone establishes neither. Incomplete declarations are math:IncompleteDependencyModel, and evidence contradicting a claimed exact lowering is math:ExactPreservationViolated."@x-gmeow-english ;
     skos:scopeNote "The graph and compatible local conditional laws jointly specify the model. Conditional tables are the finite discrete case; other variable spaces require appropriate conditional laws and a supported target. A dependencyGraph identifier supplies no edge inventory, acyclicity proof, complete conditionals or causal interpretation by itself."@x-gmeow-english ;
-    skos:example "The probability scene gives ex:sprinklerNet dependencyGraph ex:sprinklerDag and lets ex:forecastWorld reference the network through logic:probabilityModel. The graph label describes arrows, but its inspected record supplies neither structured edges nor conditional tables."@x-gmeow-english ;
+    skos:example "The declaration ex:sprinklerNet lacks conditional probability tables. The forecast world selects ex:rainSprinklerJoint through logic:probabilityModel."@x-gmeow-english ;
     gmeow:useWhen "Use for a supplied directed acyclic probabilistic factorization with its variable scope and local conditional laws, retaining the selected reasoning target and its representation limits."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid treating every directed graph as acyclic, every arrow as causal, or a graph label as complete conditional-law data. A class-level lowering declaration does not establish that an arbitrary continuous network is exactly representable in a discrete weighted-model-counting target."@x-gmeow-english ;
     gmeow:howToUse "Keep the network as subject of dependencyGraph and preserve the actual graph, variable domains and local conditional-law evidence in their supplied representation. Verify completeness and target preservation for the selected profile; a successful missing-link check alone cannot qualify inference or exactness."@x-gmeow-english ;
@@ -16012,19 +16012,45 @@ math:gpdFormPd a logic:Formula ; logic:relation math:definiteness ;
 math:gpdConsequent a logic:Formula ; logic:relation math:definiteness ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "g" ] , [ logic:termIndex 1 ; logic:termIri math:positiveDefinite ] .
 
-# math:LogicLoweringShape — any expression lowered to a logic:Formula through
-# math:compilesToLogicFormula must declare its math:denotationKind and its
-# math:logicLoweringPreservation; silent promotion is forbidden. A
-# predicate-presence guarded implication (no target class — the trigger
-# predicate is the range restriction, so the shape targets subjects of
-# math:compilesToLogicFormula).
+# The domain restrictions require both companion edges. Check each supplied
+# denotation, judgment and target, including mixed valid and invalid values.
 math:LogicLoweringDeclaredConstraint
-    a logic:GuardedImplicationConstraint ;
-    logic:trigger math:compilesToLogicFormula ;
-    logic:requires math:denotationKind , math:logicLoweringPreservation ;
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    rdfs:label "Formula lowering constraint"@x-gmeow-english ;
+    skos:definition "Every math:compilesToLogicFormula edge lowers a mathematical expression denoting a proposition to a logic:Formula. The expression records a preservation judgment for that lowering."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
     logic:formalizes math:LogicLoweringShape ;
     gmeow:enforcesFailureClass math:UndeclaredLogicLowering ;
-    logic:message "An expression lowered to a logic:Formula through math:compilesToLogicFormula must declare its math:denotationKind and its math:logicLoweringPreservation; silent promotion to a logical assertion is forbidden (math:UndeclaredLogicLowering)." .
+    logic:message "Lower a propositional math:MathematicalExpression to a logic:Formula and declare a logic:PreservationKind on the expression (math:UndeclaredLogicLowering)." ;
+    logic:integrity math:llForall .
+math:llForall a logic:Formula ;
+    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ,
+                             [ logic:termIndex 1 ; logic:termVariable "formula" ] ,
+                             [ logic:termIndex 2 ; logic:termVariable "kind" ] ,
+                             [ logic:termIndex 3 ; logic:termVariable "judgment" ] ;
+    logic:forall math:llImpl .
+math:llImpl a logic:Formula ; logic:antecedent math:llGuard ; logic:consequent math:llValid .
+math:llGuard a logic:Formula ; logic:and math:llFormula , math:llKind , math:llJudgment .
+math:llFormula a logic:Formula ; logic:relation math:compilesToLogicFormula ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "formula" ] .
+math:llKind a logic:Formula ; logic:relation math:denotationKind ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "kind" ] .
+math:llJudgment a logic:Formula ; logic:relation math:logicLoweringPreservation ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "judgment" ] .
+math:llValid a logic:Formula ;
+    logic:and math:llExpression , math:llNotStatement , math:llProposition , math:llTarget , math:llPreservation .
+math:llExpression a logic:Formula ; logic:relation rdf:type ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri math:MathematicalExpression ] .
+math:llNotStatement a logic:Formula ; logic:not math:llStatement .
+math:llStatement a logic:Formula ; logic:relation rdf:type ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri math:MathematicalStatement ] .
+math:llProposition a logic:Formula ; logic:relation logic:termIn ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "kind" ] , [ logic:termIndex 1 ; logic:termIri math:denotesProposition ] .
+math:llTarget a logic:Formula ; logic:relation rdf:type ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "formula" ] , [ logic:termIndex 1 ; logic:termIri logic:Formula ] .
+math:llPreservation a logic:Formula ; logic:relation rdf:type ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "judgment" ] , [ logic:termIndex 1 ; logic:termIri logic:PreservationKind ] .
 
 # math:AnalyticProperty — every analytic-property individual MUST resolve to a real
 # first-order logic:Formula or an honest logic:expressivenessBoundary through
@@ -16955,38 +16981,76 @@ math:PreservationLawNodeKindConstraint
 # keys onto the same domain source-term as the hand-authored SHACL it replaces. #
 # =========================================================================== #
 
-# A math:Theorem must be warranted by either an in-graph math:Proof (some
-# resource math:provesStatement it) or a declared math:externalWarrant; a
-# theorem asserted with neither is an unwarranted truth-bit claim. The proof arm
-# is an inverse existence and the warrant arm a direct one, joined by a
-# disjunction — beyond any single sugar, so authored as a raw formula.
+# Both the canonical role and its flat projection require evidence on the
+# scoped statement. A shared conclusion never identifies a proof target.
 math:TheoremWarrantConstraint
     a logic:Constraint ;
     rdfs:label "Theorem warrant constraint"@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     gmeow:graphBoxRole gmeow:boxTBox ;
-    skos:definition "A closed-world integrity constraint: a math:Theorem must be warranted by an in-graph math:Proof that math:provesStatement it, or by a declared math:externalWarrant; a theorem with neither is an ungrounded truth-bit claim."@x-gmeow-english ;
+    skos:definition "A statement with math:statementRole math:roleTheorem or the projected type math:Theorem requires a math:Proof targeting that statement or an external warrant on it. A theorem claim has one theory context. Sharing a conclusion across theories does not transfer the evidence."@x-gmeow-english ;
     logic:formalizes math:TheoremGroundingShape ;
     gmeow:enforcesFailureClass math:UngroundedTheoremClaim ;
-    logic:message "A math:Theorem must be warranted by either an in-graph math:Proof (some resource math:provesStatement it) or a declared math:externalWarrant; a theorem asserted with neither is an unwarranted truth-bit claim (math:UngroundedTheoremClaim)." ;
+    logic:message "Scope each theorem claim to one named theory and link a math:Proof through math:provesStatement or declare an external warrant on that claim (math:UngroundedTheoremClaim)." ;
     logic:integrity math:twForall .
 math:twForall a logic:Formula ;
     logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
     logic:forall math:twImpl .
-math:twImpl a logic:Formula ; logic:antecedent math:twGuard ; logic:consequent math:twOr .
-math:twGuard a logic:Formula ; logic:relation rdf:type ;
+math:twImpl a logic:Formula ; logic:antecedent math:twGuard ; logic:consequent math:twValid .
+math:twGuard a logic:Formula ; logic:and math:twStatement , math:twClaim .
+math:twStatement a logic:Formula ; logic:relation rdf:type ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri math:MathematicalStatement ] .
+math:twClaim a logic:Formula ; logic:or math:twFlat , math:twRole .
+math:twFlat a logic:Formula ; logic:relation rdf:type ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri math:Theorem ] .
+math:twRole a logic:Formula ; logic:relation math:statementRole ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri math:roleTheorem ] .
+math:twValid a logic:Formula ; logic:and math:twOr , math:twSingleTheory , math:twSingleRole .
 math:twOr a logic:Formula ; logic:or math:twProof , math:twWarrant .
 math:twProof a logic:Formula ;
     logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "p" ] ;
-    logic:exists math:twProofAtom .
+    logic:exists math:twProofBody .
+math:twProofBody a logic:Formula ; logic:and math:twProofAtom , math:twProofType .
+math:twProofType a logic:Formula ; logic:relation rdf:type ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "p" ] , [ logic:termIndex 1 ; logic:termIri math:Proof ] .
 math:twProofAtom a logic:Formula ; logic:relation math:provesStatement ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "p" ] , [ logic:termIndex 1 ; logic:termVariable "this" ] .
 math:twWarrant a logic:Formula ;
     logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "w" ] ;
-    logic:exists math:twWarrantAtom .
+    logic:exists math:twWarrantBody .
+math:twWarrantBody a logic:Formula ; logic:and math:twWarrantAtom , math:twWarrantResource .
+math:twWarrantResource a logic:Formula ; logic:relation logic:termIsBlankOrIri ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "w" ] .
 math:twWarrantAtom a logic:Formula ; logic:relation math:externalWarrant ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "w" ] .
+
+# The role constraint and flat class restriction require a theory. Reject
+# competing contexts on a single claim so that a proof cannot cover both.
+math:twSingleTheory a logic:Formula ; logic:not math:twInvalidContext .
+math:twInvalidContext a logic:Formula ;
+    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "t" ] ,
+                             [ logic:termIndex 1 ; logic:termVariable "u" ] ;
+    logic:exists math:twContextBody .
+math:twContextBody a logic:Formula ; logic:and math:twTheory , math:twOtherTheory , math:twContextConflict .
+math:twTheory a logic:Formula ; logic:relation math:roleInTheory ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "t" ] .
+math:twOtherTheory a logic:Formula ; logic:relation math:roleInTheory ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "u" ] .
+math:twContextConflict a logic:Formula ; logic:or math:twDistinct , math:twUnnamed .
+math:twDistinct a logic:Formula ; logic:relation logic:termDistinct ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "t" ] , [ logic:termIndex 1 ; logic:termVariable "u" ] .
+math:twUnnamed a logic:Formula ; logic:not math:twNamed .
+math:twNamed a logic:Formula ; logic:relation logic:termIsIri ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "t" ] .
+math:twSingleRole a logic:Formula ; logic:not math:twInvalidRole .
+math:twInvalidRole a logic:Formula ;
+    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "role" ] ;
+    logic:exists math:twRoleBody .
+math:twRoleBody a logic:Formula ; logic:and math:twGivenRole , math:twOtherRole .
+math:twGivenRole a logic:Formula ; logic:relation math:statementRole ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "role" ] .
+math:twOtherRole a logic:Formula ; logic:relation logic:termDistinct ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "role" ] , [ logic:termIndex 1 ; logic:termIri math:roleTheorem ] .
 
 # A math:Chart's math:targetCoordinateSpace has the same math:spaceDimension as
 # its manifold's math:manifoldDimension; a chart into a wrong-dimensional space is
@@ -18299,20 +18363,8 @@ math:pdnIri a logic:Formula ; logic:relation logic:termIsIri ;
 
 # --- Binder AST: the math->logic: lowering seam ------------------------------- #
 
-# The lowering declares its denotation and preservation (retires
-# math:LogicLoweringShape's declarative arm): the anonymous-restriction domains give
-# every subject of math:compilesToLogicFormula its two required companions, read
-# closed-world under the explicit opt-in below.
-#
-# The failure identity is bound on the PROPERTY, because the derived shape
-# (math:compilesToLogicFormula-domain-shape) is targeted by sh:targetSubjectsOf: its whole focus
-# set is "the subjects of math:compilesToLogicFormula", so the property is the only authored term
-# the shape belongs to, and the deriver reads it from exactly there (the class/property split in
-# crates/logic-compile/src/frontend.rs's derive_validation_shapes). Both minCount components on
-# that shape prove the SAME thing the procedural twin math:LogicLoweringDeclaredConstraint proves
-# and already names — a lowering with a missing companion is silent promotion — so the two arms
-# of the one law now agree on one class instead of the declarative arm reporting `<unmapped>`
-# and breaking ex:ecUndeclaredLogicLowering's single-class isolation.
+# Bind the failure class to the property whose subjects require both edges.
+# The procedural constraint checks the supplied values and their targets.
 math:compilesToLogicFormula gmeow:enforcesFailureClass math:UndeclaredLogicLowering .
 math:compilesToLogicFormula rdfs:domain [ a logic:Restriction ; logic:onProperty math:denotationKind ; logic:minCardinality "1"^^xsd:integer ] .
 math:compilesToLogicFormula rdfs:domain [ a logic:Restriction ; logic:onProperty math:logicLoweringPreservation ; logic:minCardinality "1"^^xsd:integer ] .

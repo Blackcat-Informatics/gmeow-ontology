@@ -29,7 +29,10 @@ use purrdf::gts::model::{Graph, RDF_LANG_STRING, Term, TermKind, XSD_STRING};
 
 pub mod clifford;
 pub mod dimension;
+pub mod exact;
 pub mod producers;
+
+pub use exact::{ExactRational, Probability};
 
 mod error;
 use error::{
@@ -41,7 +44,7 @@ use error::{
 // (`gmeow_logic::math_dimension`) distinguishes an out-of-range authored matrix index
 // from a shape-caught structural fault to surface it as a typed `math:MalformedDimension`
 // finding rather than silently skipping.
-pub use error::{IndexOutOfRange, MATH_DIAG_CODES, register_all};
+pub use error::{ExactResourceLimit, IndexOutOfRange, MATH_DIAG_CODES, register_all};
 
 /// Shared RDF emission primitives for the math producers and their domain ingesters.
 pub use gmeow_math_lift::sink::{Sink as RdfSink, f64_decimal_lexical};

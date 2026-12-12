@@ -36,6 +36,19 @@ unicode-segmentation 1.13.3 table constant. Phrase folding never silently alters
 regex input. Both preserve original literal identity and recover code-point
 offsets against the original text.
 
+## Two observations of ordered alternation
+
+In the [worked example](../examples/regex-observations.ttl), each of `a|ab` and `ab|a` accepts
+exactly the two literal words `a` and `ab` under whole-string matching. Each branch consists of
+one literal word, so the two `math:FiniteSet` enumerations are exhaustive. The `logic:Formula`
+quantifies equality of their membership predicates. This justifies reordering for that observation.
+
+On input `ab`, leftmost-first extraction returns `[0, 1)` for the first pattern and `[0, 2)` for
+the second. Both anchors use code-point offsets on the original input. The
+[competency query](../queries/competency/regex-observations.rq) checks the enumerations,
+formula linkage and recorded spans. It does not run a pattern engine or certify a general
+automaton transformation.
+
 External authorities and inspected software sources are recorded in the canonical
 [reference ledger](../../../../metadata/references.ttl). They are by-reference
 syntax/algorithm sources, not equivalent ontology classes or evidence that a

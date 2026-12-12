@@ -53,6 +53,16 @@ pub(crate) fn ir_diagnostic(detail: impl Into<String>) -> gmeow_errors::Diag {
 
 define_diag_kind! {
     native_cause;
+    /// A blood-pressure source, RM view or recovery witness violates the
+    /// selected two-measurement correspondence.
+    pub struct BloodPressure { detail: String }
+    code = "logic-compile.blood-pressure";
+    grade = compile_grade!();
+    message = "{}", detail;
+}
+
+define_diag_kind! {
+    native_cause;
     /// A validation-shape constructor or the shape normalizer rejected its input:
     /// a malformed constraint, an empty required field, or a normalization that
     /// could not close.

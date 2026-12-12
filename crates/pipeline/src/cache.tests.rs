@@ -2162,7 +2162,10 @@ fn cached_reasoning_preserves_full_answers_and_schema() {
         ResultPayload::Bindings(vec![bindings.clone()]),
         ResultPayload::Marginals(vec![ProbBinding {
             vars: bindings,
-            probability: 0.75,
+            probability: gmeow_math::Probability::try_from(
+                gmeow_math::ExactRational::parse_decimal("7e-80").expect("exact decimal"),
+            )
+            .expect("valid probability"),
         }]),
         ResultPayload::Inferred(vec![asserted, derived]),
     ];

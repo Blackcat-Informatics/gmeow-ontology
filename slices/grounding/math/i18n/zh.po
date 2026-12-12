@@ -15591,8 +15591,8 @@ msgid "Each row represents an outcome assignment in the declared joint scope. Th
 msgstr "每行表示已声明联合范围内的一个结果赋值。结果必须互斥且穷尽，并具有非负归一化质量。具名行集合可能在遗漏或重复赋值的同时总和为一，因此仅有算术归一化不确立完整联合模型。"
 
 msgctxt "https://blackcatinformatics.ca/math/JointProbabilityTable|http://www.w3.org/2004/02/skos/core#example"
-msgid "The probability scene gives ex:rainSprinklerJoint four logic:jointOutcome rows with logic:jointProbability values 0.3, 0.2, 0.4 and 0.1. They sum to one; row names and comments describe rain and sprinkler assignments, without structured assignment triples in those records."
-msgstr "概率场景为 ex:rainSprinklerJoint 给出四个 logic:jointOutcome 行，其 logic:jointProbability 值为 0.3、0.2、0.4 和 0.1。其总和为一；行名及注释描述降雨与喷洒器赋值，但这些记录中没有结构化赋值三元组。"
+msgid "The four outcomes of ex:rainSprinklerJoint carry exact masses 0.3, 0.2, 0.4 and 0.1. Each logic:outcomeAssignment names a fact true in that row. Neither fact holds in the last row."
+msgstr "ex:rainSprinklerJoint 的四个结果的精确概率分别为 0.3、0.2、0.4 和 0.1。每个 logic:outcomeAssignment 指明该行中成立的事实。最后一行中两个事实均不成立。"
 
 msgctxt "https://blackcatinformatics.ca/math/JointProbabilityTable|https://blackcatinformatics.ca/gmeow/useWhen"
 msgid "Use for an explicitly tabulated discrete joint law whose outcome assignments, scope and masses are supplied, including a joint table for variables modeled as independent."
@@ -15619,8 +15619,8 @@ msgid "The graph and compatible local conditional laws jointly specify the model
 msgstr "图与相容的局部条件分布律共同指定模型。条件表适用于有限离散情形；其他变量空间需要适当条件分布律及受支持目标。dependencyGraph 标识符本身不提供边清单、无环性证明、完整条件分布律或因果解释。"
 
 msgctxt "https://blackcatinformatics.ca/math/BayesianNetwork|http://www.w3.org/2004/02/skos/core#example"
-msgid "The probability scene gives ex:sprinklerNet dependencyGraph ex:sprinklerDag and lets ex:forecastWorld reference the network through logic:probabilityModel. The graph label describes arrows, but its inspected record supplies neither structured edges nor conditional tables."
-msgstr "概率场景为 ex:sprinklerNet 给出 dependencyGraph ex:sprinklerDag，并使 ex:forecastWorld 通过 logic:probabilityModel 引用该网络。图标签描述箭头，但所检查记录既不提供结构化边，也不提供条件表。"
+msgid "The declaration ex:sprinklerNet lacks conditional probability tables. The forecast world selects ex:rainSprinklerJoint through logic:probabilityModel."
+msgstr "声明 ex:sprinklerNet 缺少条件概率表。预测世界通过 logic:probabilityModel 选择 ex:rainSprinklerJoint。"
 
 msgctxt "https://blackcatinformatics.ca/math/BayesianNetwork|https://blackcatinformatics.ca/gmeow/useWhen"
 msgid "Use for a supplied directed acyclic probabilistic factorization with its variable scope and local conditional laws, retaining the selected reasoning target and its representation limits."
@@ -20134,6 +20134,10 @@ msgctxt "https://blackcatinformatics.ca/math/DegenerateZigzagDiagramConstraint|h
 msgid "Degenerate-zigzag-diagram constraint (a backward arrow must exist)"
 msgstr "退化之字形图约束（必须存在反向箭头）"
 
+msgctxt "https://blackcatinformatics.ca/math/LogicLoweringDeclaredConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Formula lowering constraint"
+msgstr "公式降阶约束"
+
 msgctxt "https://blackcatinformatics.ca/math/TheoremWarrantConstraint|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Theorem warrant constraint"
 msgstr "定理保证约束"
@@ -22150,9 +22154,13 @@ msgctxt "https://blackcatinformatics.ca/math/DegenerateZigzagDiagramConstraint|h
 msgid "A closed-world integrity constraint enforcing that a math:ZigzagDiagram is genuinely bidirectional: there MUST exist a math:zigzagArrow whose math:arrowDirection is math:backwardArrow. A diagram whose every arrow is a math:forwardArrow has collapsed to ordinary forward-only single-parameter persistence and is degenerate (math:DegenerateZigzagDiagram) — the backward arrow is exactly what distinguishes a zigzag from a filtration. A positive existential consequent modelled on math:BoundarySquareZeroConstraint."
 msgstr "封闭世界完整性约束，强制 math:ZigzagDiagram 确为双向：必须存在一个 math:arrowDirection 为 math:backwardArrow 的 math:zigzagArrow。每个箭头都是 math:forwardArrow 的图已坍缩为普通的、仅含正向箭头的单参数持续性，属于退化（math:DegenerateZigzagDiagram）——反向箭头恰是之字形图与滤过的区别所在。以 math:BoundarySquareZeroConstraint 为模型的肯定存在性后件。"
 
+msgctxt "https://blackcatinformatics.ca/math/LogicLoweringDeclaredConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Every math:compilesToLogicFormula edge lowers a mathematical expression denoting a proposition to a logic:Formula. The expression records a preservation judgment for that lowering."
+msgstr "每条 math:compilesToLogicFormula 边都将指称命题的数学表达式降阶为 logic:Formula。该表达式记录这次降阶的保留性判定。"
+
 msgctxt "https://blackcatinformatics.ca/math/TheoremWarrantConstraint|http://www.w3.org/2004/02/skos/core#definition"
-msgid "A closed-world integrity constraint: a math:Theorem must be warranted by an in-graph math:Proof that math:provesStatement it, or by a declared math:externalWarrant; a theorem with neither is an ungrounded truth-bit claim."
-msgstr "封闭世界完整性约束：math:Theorem 必须由图内一个 math:provesStatement 它的 math:Proof，或由一个已声明的 math:externalWarrant 作保证；二者皆无的定理是无依据的真值位主张。"
+msgid "A statement with math:statementRole math:roleTheorem or the projected type math:Theorem requires a math:Proof targeting that statement or an external warrant on it. A theorem claim has one theory context. Sharing a conclusion across theories does not transfer the evidence."
+msgstr "带有 math:statementRole math:roleTheorem 或投影类型 math:Theorem 的陈述需要有指向该陈述的 math:Proof，或在该陈述上声明外部依据。每个定理主张只属于一个理论。不同理论共享同一结论时，证据不会随之转移。"
 
 msgctxt "https://blackcatinformatics.ca/math/ChartDimensionMatchConstraint|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A closed-world integrity constraint: a math:Chart's target coordinate space dimension equals its manifold's dimension."

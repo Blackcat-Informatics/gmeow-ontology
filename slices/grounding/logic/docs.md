@@ -116,11 +116,11 @@ A document that mixes classes states each boundary in [Evidence boundaries](#evi
 | [`design/LOGIC-FOUNDATION.md`](./design/LOGIC-FOUNDATION.md) | charter | exercised bounded case (`conformance/logic/cases/foundation`); a few named engine-selection strategies are not engine-backed | the `gmeow:logic` upper-ontology charter — the gUFO ⊇ baseline, the criticism ledger, the greenfield feature map, the Ithkuil precision ethos, the descriptive graph-box roles |
 | [`design/LOGIC-CONTRACT.md`](./design/LOGIC-CONTRACT.md) | configuration | complete proof over the rule-participating facet cross-product (the exhaustive oracle sweep and rule-coverage guard in `crates/logic-compile/src/compat.tests.rs`); a facet no compatibility rule reads is not swept | the reasoning contract — the orthogonal facets a reasoning request selects; named profiles as presets; the compatibility matrix |
 | [`design/LOGIC-IR.md`](./design/LOGIC-IR.md) | intermediate representation | exercised bounded case (`crates/logic-compile`) | the typed, full first-order IR every source compiles into and every projection out of; the per-lowering preservation judgment |
-| [`design/LOGIC-CORRESPONDENCE.md`](./design/LOGIC-CORRESPONDENCE.md) | correspondence calculus | exercised bounded case for the atomic lens, the finite presentation merge and the quantitative composition axes; design-only commitment for the remaining composition axes and typed openEHR execution — see [Correspondence calculus](#correspondence-calculus) | cross-ontology alignment as the ninth IR node kind: the ordered law-spine, mnemomorphism and recovery cases, the four independent law domains, the separated axes, composition and finite merge, the generated lowerings, the openEHR worked subsumption |
+| [`design/LOGIC-CORRESPONDENCE.md`](./design/LOGIC-CORRESPONDENCE.md) | correspondence calculus | exercised bounded cases for the atomic lens, finite presentation merge, composition and openEHR magnitude projection. See [Correspondence calculus](#correspondence-calculus) | alignment, independent law domains, composition, preservation and recovery |
 | [`design/LOGIC-SEMANTICS.md`](./design/LOGIC-SEMANTICS.md) | formal semantics | exercised bounded case (the conformance corpus under `conformance/logic/cases`) | the unified core, triple-term/assertion rules, the reasoning result, modality, the typed context algebra, decidability |
-| [`design/LOGIC-AGENTIC-MODALITY.md`](./design/LOGIC-AGENTIC-MODALITY.md) | modal composition | exercised bounded case for the finite ground modal fragment and the finite temporal interpretation (`crates/logic/src/modal`); design-only commitment for norms, intentions, protocols and scheduler adoption — see [Agentic modality](#agentic-modality) | the attributed evaluation context, the finite ground modal fragment over typed accessibility, the information coordinates, `gmeow logic evaluate`, the finite journal temporal operators, and the norm, intention and protocol commitments |
+| [`design/LOGIC-AGENTIC-MODALITY.md`](./design/LOGIC-AGENTIC-MODALITY.md) | modal composition | exercised bounded cases for finite modal and temporal evaluation. Source inspection for finite role projection. See [Agentic modality](#agentic-modality) | attributed contexts, journal operators, message observation and authority, norms and intentions |
 | [`design/LOGIC-TRANSACTION.md`](./design/LOGIC-TRANSACTION.md) | state change | exercised bounded case (`crates/logic/src/transaction.rs`, `conformance/logic/cases/transaction`), including `logic:SerializationAnomaly` non-serializable-schedule findings | Transaction Logic — path semantics, serial conjunction, updates as supersession, the state-change facet |
-| [`design/LOGIC-TELEOLOGY.md`](./design/LOGIC-TELEOLOGY.md) | goal/action layer | exercised bounded case (`crates/logic/src/teleology.rs`, `conformance/logic/cases/teleology`); the goal kinds are evaluated by this module's own interpreters, not the finite-journal temporal evaluator | goals, intentional modes, structured goal expressions, reified goal evaluation, action schemas, goal decomposition and conflict; the intention → plan → action → transaction-path chain |
+| [`design/LOGIC-TELEOLOGY.md`](./design/LOGIC-TELEOLOGY.md) | goal/action layer | exercised bounded cases in `conformance/logic/cases/teleology`. The goal request compiler in `crates/logic/src/teleology/goals.rs` uses the finite path evaluator. | goals, intentions, structured assessments, action schemas, decomposition and conflict |
 | [`design/LOGIC-ENACTMENT.md`](./design/LOGIC-ENACTMENT.md) | charter | exercised bounded case for the integrity laws, the transition laws of axes 1–4 and 7, the observed-not-derived guard, knowledge-order monotonicity and means–end refinement; design-only commitment for liveness certificates and refinement depth — see [Enactment](#enactment) | the general prescription → enactment → commitment kernel over the existing `logic:Plan`: immutable versioned prescriptions, immutable journalled enactments, checkpoints and continuation kinds, the seven orthogonal lifecycle axes with their transition and liveness laws, the ⊑ₖ knowledge order over external-effect commitment, hierarchical refinement methods and the declared decidable search fragment, and the reuse ledger |
 | [`WORK-ORCHESTRATION.md`](../../core/work-orchestration/design/WORK-ORCHESTRATION.md) | binding charter (core slice, not this one) | exercised bounded case (that slice's `tests` and `conformance/logic/cases/enactment`); governed by the same enactment boundary | the domain binding of the kernel above — durable work clusters: the continuing-cluster thesis, guidance versioning, context assembly, recurrence non-identity, the decision-support bindings, and the review projection with its Principle-17 preservation judgment |
 | [`design/LOGIC-SESSION.md`](./design/LOGIC-SESSION.md) | operational façade | exercised bounded case (`crates/logic/tests/reasoning_session_*.rs`) — see [Session checkpoints](#session-checkpoints) | the stateful `ReasoningSession`: the seven-axis identity, the two delta anchors, the hash-linked journal, content-addressed checkpoints with replay restore, the six-way operation outcome, paged world-source composition, semver governance |
@@ -152,20 +152,17 @@ compile-logic stages, and the `gmeow correspondence` commands.
   independently edited views, PutPut on successive independent edits, and recovery from the augmented
   view with its residual complement under the `EmptyWithComplement` policy (exercised bounded case:
   `crates/logic/src/correspondence_exec/atomic_lens/tests.rs` and
-  `atomic_lens/composition/tests.rs`). The production correspondence program discharges only bounded
-  SectionLaw and PutGet evidence over declared seeds
-  (`crates/pipeline/src/correspondence_law.rs`), and atomic-path recovery runs against an explicit empty
-  initial state. PutPut is discharged for no correspondence. The `lang:` bridge declares GetPut discharged
-  for its mnemomorphic (exact) rungs under a syntactic-reachability condition
-  (`crates/lang-bridge/src/registry.rs`, `plain_text.rs`, `grammar.rs`, `conllu.rs`), and carries it as
-  `ObligationUnknown` for its lossy-lens fallbacks; the mapping program does not execute GetPut. A composite
-  path without an authored complete recovery case stays `ObligationUnknown`.
+  `atomic_lens/composition/tests.rs`). The compiler emits `generated/logic/correspondence-laws.json`
+  with separate bounded receipts for resolved atomic pairs and source-recovery observations for
+  authored formula cases. A composite path without an authored complete recovery case stays
+  `ObligationUnknown`. Exact language bridges require source recovery. A successful update on a
+  prior source cannot establish that property.
 - **Composition.** The four quantitative axes execute as authored `logic:Formula` rules on the native
-  engine (`crates/logic/src/correspondence_exec/axes.rs`). The Composition gate checks the rung join
-  and the per-law premise bound (`crates/logic-compile/src/projections/correspondence_gates.rs`) and
-  certifies no optic type. No rule executes determinacy, preservation polarity, loss and
-  unsupported-construct composition, or effect and complement composition; the calculus states them as
-  composition-rule obligations, and they are design-only commitments.
+  engine (`crates/logic/src/correspondence_exec/axes.rs`). The compiler checks endpoints, standpoint,
+  class, morphism kind, law premises, determinacy and preservation polarity. It retains loss evidence,
+  caveats and witness obligations with their originating cells in the program and mapping composition
+  reports. These bounds alone cannot certify an optic. A physical plan also requires a checked
+  derivation for its specific operations.
 - **Finite presentation merge.** `CheckedPushout`
   (`crates/logic/src/correspondence_exec/presentation/pushout.rs`, exercised by
   `presentation/tests.rs`) checks the supplied square, its injections and the factorization over finite
@@ -177,17 +174,17 @@ compile-logic stages, and the `gmeow correspondence` commands.
   `conformance/logic/cases/correspondence/openehr-bloodpressure-section-retraction` recovers the three
   declared source edges of one query class. The reconstruction test
   `crates/logic-compile/tests/openehr_bloodpressure_roundtrip.rs` rebuilds the committed fixture source
-  from the RM slice and its complement with a dedicated JSON reader; it is SectionLaw evidence with a
-  source-replacing initial state and executes no typed source/view/complement correspondence. The OPT
+  from the RM view and its selected witness through the typed
+  [Blutdruck profile](../../../docs/APPLIED_CATEGORY_THEORY/usecase_openehr_bloodpressure.md).
+  Its update domain is the two selected magnitudes with a matching prior source. The OPT
   reader is exercised on the vendored `Blutdruck.opt` and `TestAllDatatypes.opt`
   (`crates/logic-compile/src/openehr_opt.walker_tests.rs`), and the half-open interval projection is
   exercised on a constructed interval (`crates/logic-compile/src/opt_lift.tests.rs`). The external
   validator observation is a standalone lane the gate does not run, and holds for the two committed
   compositions, the template and the validator version. The `rchops21` process fixture is projected and
   recovered by the compile stage under an explicit loop bound, and `gmeow correspondence project-plan`
-  and `recover-plan` expose the same paths over caller-owned RDF. Typed execution of both cases with
-  edited views, nonempty prior state and independent GetPut, PutGet, PutPut and SectionLaw domains is not
-  implemented, and no fixture authorizes store replacement or unrestricted composition or fusion.
+  and `recover-plan` expose the same paths over caller-owned RDF. The process case recovers a
+  planned skeleton. Neither fixture authorizes store replacement or unrestricted composition or fusion.
 
 ### Enactment
 
@@ -229,12 +226,12 @@ and no-orphan-intent are vocabulary.
 The evaluation context, the finite ground modal fragment over typed accessibility, the four information
 states, `gmeow logic evaluate` and the finite temporal operators over a committed journal, including the
 append monitor, are exercised in `crates/logic/src/modal` (contextual, composite, journal and monitor
-tests). The norm, intention and protocol commitments have no vocabulary and no executor: step norms and
-contrary-to-duty activation, intent composition and revision, choreography role projection, and
-Hohfeldian powers are design-only commitments. The achievement, maintenance, avoidance and deadline goals
-are evaluated by `crates/logic/src/teleology.rs` and do not use the finite temporal evaluator the
-document requires of them. The production scheduler does not evaluate readiness through the modal
-kernel.
+tests). The [finite role projection](./design/LOGIC-AGENTIC-MODALITY.md#finite-role-projection)
+in `crates/logic/src/correspondence_exec/protocol.rs` checks observable prerequisites and
+authorized commitment moves. It records a commitment position only when the corresponding
+occurrence is present. The consumer command `gmeow logic project-protocol` uses the same
+projection and approval rules as the catalog. Contrary-to-duty activation, intention revision,
+delegation and scheduler adoption remain separate design commitments.
 
 ### Session checkpoints
 

@@ -248,8 +248,7 @@ ex:joDryOn   logic:outcomeAssignment ex:sprinklerFact .
 # neither a structured edge inventory nor conditional probability tables.
 ex:sprinklerNet a math:BayesianNetwork ;
     rdfs:label "sprinkler Bayesian network"@x-gmeow-english ;
-    math:dependencyGraph ex:sprinklerDag ;
-    logic:preservationKind logic:ExactPreservation .
+    math:dependencyGraph ex:sprinklerDag .
 
 ex:sprinklerDag a math:MathematicalObject ;
     rdfs:label "sprinkler DAG (season→rain, season→sprinkler, rain/sprinkler→wet grass)"@x-gmeow-english .
@@ -280,15 +279,12 @@ ex:dailyRainfallProcess a math:StochasticProcess ;
     rdfs:label "daily rainfall process {X_t}"@x-gmeow-english .
 
 # =========================================================================== #
-# 5. The LIVE logic: seam triple — a logic:World references its probability model  #
-#    through logic:probabilityModel. The Bayesian network's TYPE carries the      #
-#    declared lowering, so math:MissingProbabilityModelLowering does NOT fire.     #
-#    This is the in-bundle logic:probabilityModel reference.                       #
-# =========================================================================== #
+# 5. The forecast world selects the joint law with explicit assignments.
+# The network declaration has no conditional tables and cannot supply this law.
 
 ex:forecastWorld a logic:World ;
     rdfs:label "the forecast reasoning world"@x-gmeow-english ;
-    logic:probabilityModel ex:sprinklerNet .
+    logic:probabilityModel ex:rainSprinklerJoint .
 
 # =========================================================================== #
 # 6. Declared Bayesian update, sample and diagnostic roles.                     #

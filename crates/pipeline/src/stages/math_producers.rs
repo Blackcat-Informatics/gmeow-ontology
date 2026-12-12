@@ -1,55 +1,18 @@
 // SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 // SPDX-License-Identifier: AGPL-3.0-only
 
-//! The `math_producers` stage: fold the ten `math:` producers' output into the carrier
-//! (Design A).
-//!
-//! Each flagship-acceptance scenario in
-//! `slices/grounding/math/examples/flagship-acceptance.ttl` names a native producer entrypoint
-//! (`gmeow:demonstratedByProducer`). Those entrypoints are five deterministic functions in
-//! [`gmeow_math::producers`]; four build a byte-deterministic RDF graph fragment (Turtle) from
-//! constants + formatted exact integers/rationals, and the fifth — the `rBridge` flagship's
-//! [`gmeow_math::producers::r_lift`] — RUNS the shipped R front-end over a real committed
-//! script. [`gmeow_math::producers::probability_model_seam`] folds the same way but
-//! is NOT bound to a flagship scenario — it exists solely to carry the probability layer's
-//! live `logic:probabilityModel` A-box crossing triple inside `gmeow.gts`.
-//! [`gmeow_math::producers::pvalue_tri_slice`], likewise non-flagship, carries the signature
-//! `lang:` → `logic:` → `math:` p-value round-trip inside `gmeow.gts`, and
-//! [`gmeow_math::producers::clifford_twelve_thirteen`] calculates both
-//! exact `Cl(12)` → `Cl(13)` positive extensions without changing the five-flagship contract.
-//! [`gmeow_math::producers::r_lift`], [`onnx_lift`](gmeow_math::producers::onnx_lift), and
-//! [`proof_lift`](gmeow_math::producers::proof_lift) are the EXECUTABLE ingestion lifts:
-//! each runs the shipped `gmeow_math_lift` front-end (the same entrypoint the `gmeow` CLI
-//! calls) over a real committed artifact embedded in the binary at compile time, so the
-//! bundle carries the output of the actual R / ONNX / TSTP parsers rather than a hand-written
-//! imitation of them. Only `r_lift` is flagship-bound; the manifest stays at exactly five.
-//!
-//! This stage RUNS all ten and parses each producer's `.turtle` into its own named carrier
-//! graph ([`crate::stages::carrier::MATH_PRODUCER_GRAPHS`], in producer order). The snapshot
-//! presenter reads those graphs back via `producer_graph` and folds them into `gmeow.gts`, so
-//! the producer output ships in the bundle — the shippable deliverable, maximal dogfooding —
-//! rather than living only behind a test-side equality gate.
-//!
-//! The emitted graph content comes ONLY from the producers: no hand-typed fallback, clock, or
-//! randomness (the producers are pure), so those graphs are byte-deterministic. The stage reads
-//! seven committed producer fixtures only as parity witnesses and hard-fails unless each is
-//! graph-isomorphic to its named producer output; fixture bytes never enter the emitted graph.
-//! The three lift sources themselves remain `include_str!` / `include_bytes!` compile-time
-//! embeddings — those bytes ride the binary, never the machine that ran the build, and every IRI
-//! they mint is a content digest of those bytes.
-//! A producer/parse failure is a HARD FAIL — propagated, never swallowed (no-optionality).
-//!
-//! The ten attached producer graphs are computed. Target projections additionally consume
-//! explicit requests from the source product, mappings, and a declared unit reference. The authored
-//! `examples/*.ttl` ABox of every slice — the math slice's included — is loaded by
-//! `stage-source-load` into [`gmeow_logic::reasoning_graphs::GRAPH_EXAMPLES`], where an
-//! authored corpus belongs: with the loader that reads the slices, for every slice at once,
-//! rather than as one grounding slice's special case bolted onto a producer stage.
+//! Attach the computed mathematical graphs and the two slice-owned demonstrations.
+//! Reuse the admitted examples dataset so the report and probability model preserve
+//! the same identities, statement evidence and values as the authored corpus.
+//! The seven parity fixtures are independent witnesses for computed graphs.
 
+mod pair;
+
+use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
-use purrdf::RdfDataset;
+use purrdf::{RdfDataset, RdfDatasetBuilder, RdfTerm};
 
 use crate::node::{Stage, StageInput, StageOutput, StageProduct, measure_stage_phase};
 use crate::stages::carrier::{MATH_PRODUCER_GRAPHS, parse_into_graph};
@@ -74,17 +37,17 @@ const PRODUCER_PARITY_FIXTURES: [(usize, &str, &str); 7] = [
         "slices/grounding/math/tests/conformance-fixtures/verification-result-produced.ttl",
     ),
     (
-        7,
+        5,
         "R lift",
         "slices/grounding/math/tests/fixtures/lifted-r.ttl",
     ),
     (
-        8,
+        6,
         "ONNX lift",
         "slices/grounding/math/tests/fixtures/lifted-onnx.ttl",
     ),
     (
-        9,
+        7,
         "proof lift",
         "slices/grounding/math/tests/fixtures/lifted-proof.ttl",
     ),
@@ -95,10 +58,8 @@ const PRODUCER_PARITY_FIXTURES: [(usize, &str, &str); 7] = [
     ),
 ];
 
-/// Run the ten producers in the pinned [`MATH_PRODUCER_GRAPHS`] order and pair each with its
-/// target graph IRI. The order is the SINGLE source of the producer→graph mapping shared with
-/// the snapshot presenter (both index into `MATH_PRODUCER_GRAPHS`).
-fn producer_turtles() -> [(&'static str, String); 10] {
+/// Pair each computed graph with its carrier destination.
+fn producer_turtles() -> [(&'static str, String); 8] {
     [
         (
             MATH_PRODUCER_GRAPHS[0],
@@ -117,14 +78,6 @@ fn producer_turtles() -> [(&'static str, String); 10] {
             gmeow_math::producers::exact_pca_residual().turtle,
         ),
         (
-            MATH_PRODUCER_GRAPHS[4],
-            gmeow_math::producers::probability_model_seam().turtle,
-        ),
-        (
-            MATH_PRODUCER_GRAPHS[5],
-            gmeow_math::producers::pvalue_tri_slice().turtle,
-        ),
-        (
             MATH_PRODUCER_GRAPHS[6],
             gmeow_math::producers::clifford_twelve_thirteen().turtle,
         ),
@@ -141,6 +94,66 @@ fn producer_turtles() -> [(&'static str, String); 10] {
             gmeow_math::producers::proof_lift().turtle,
         ),
     ]
+}
+
+/// Follow the local individuals of a worked example from its public entry points.
+/// A reified fact belongs to the selection even when its triple is unasserted.
+fn select_example(
+    examples: &RdfDataset,
+    namespace: &str,
+    roots: &[&str],
+    destination: &str,
+) -> gmeow_errors::Result<Arc<RdfDataset>> {
+    let mut edges: HashMap<String, Vec<_>> = HashMap::new();
+    for quad in examples.owned_quads() {
+        if let RdfTerm::Iri(subject) = &quad.subject
+            && subject.starts_with(namespace)
+        {
+            edges.entry(subject.clone()).or_default().push(quad);
+        }
+    }
+    let graph = RdfTerm::iri(destination);
+    let mut builder = RdfDatasetBuilder::new();
+    let mut pending = Vec::new();
+    for root in roots {
+        let iri = format!("{namespace}{root}");
+        if !edges.contains_key(&iri) {
+            return Err(gmeow_errors::Diag::of_kind(crate::error::StageFailed {
+                cause: None,
+                stage: "stage-math-producers".to_owned(),
+                message: format!("missing example root <{iri}> for <{destination}>"),
+            }));
+        }
+        pending.push(iri);
+    }
+    let mut seen = HashSet::new();
+    while let Some(iri) = pending.pop() {
+        if !seen.insert(iri.clone()) {
+            continue;
+        }
+        for mut quad in edges.remove(&iri).into_iter().flatten() {
+            if let RdfTerm::Iri(object) = &quad.object
+                && object.starts_with(namespace)
+            {
+                pending.push(object.clone());
+            }
+            quad.graph_name = Some(graph.clone());
+            builder.push_owned_quad(&quad)?;
+        }
+    }
+    for mut reifier in examples.owned_reifiers() {
+        if matches!(&reifier.reifier, RdfTerm::Iri(iri) if seen.contains(iri)) {
+            reifier.graph = Some(graph.clone());
+            builder.push_owned_reifier(&reifier)?;
+        }
+    }
+    for mut annotation in examples.owned_annotations() {
+        if matches!(&annotation.reifier, RdfTerm::Iri(iri) if seen.contains(iri)) {
+            annotation.graph = Some(graph.clone());
+            builder.push_owned_annotation(&annotation)?;
+        }
+    }
+    Ok(builder.freeze()?)
 }
 
 /// Parse Turtle and freeze its flat quad stream, the input both canonical forms read.
@@ -174,7 +187,10 @@ fn canonicalization_failure(label: &str, error: impl std::fmt::Display) -> gmeow
 }
 
 /// The digest of the canonical line sequence; no document is built.
-fn canonical_digest(flat: &purrdf::RdfDataset, label: &str) -> Result<impl Eq, gmeow_errors::Diag> {
+fn canonical_digest(
+    flat: &purrdf::RdfDataset,
+    label: &str,
+) -> Result<impl Eq + use<>, gmeow_errors::Diag> {
     purrdf::try_canonical_digest_view(
         flat,
         &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
@@ -330,35 +346,10 @@ impl Stage for MathProducersStage {
         crate::stages::attach::blob_reps(self.id())
     }
     fn impl_version(&self) -> &str {
-        // v1: fold the five math flagship producers' graphs into the carrier.
-        // v2: additionally fold the probability-model seam producer's graph (a sixth,
-        // non-flagship producer carrying the live logic:probabilityModel crossing triple).
-        // v3: additionally fold the p-value tri-slice producer's graph (a seventh,
-        // non-flagship producer carrying the signature lang: -> logic: -> math: round-trip).
-        // v4: additionally fold the exact Cl(12) -> Cl(13) producer's graph (an eighth,
-        // non-flagship producer carrying both positive-extension calculations).
-        // v5: additionally fold the three EXECUTABLE lift producers' graphs (r_lift,
-        // onnx_lift, proof_lift) — the shipped gmeow_math_lift front-ends run over real
-        // committed artifacts embedded at compile time.
-        // v6: RETIRE the r_bridge_lift graph (graph/math-producers/r-bridge). That producer
-        // parsed nothing — it pushed a fixed Turtle string — and r_lift, which runs the real
-        // R front-end over a committed script and emits a strictly richer math:RIngestRun,
-        // fully subsumes it. Ten graphs now, and the rBridge flagship names r_lift.
-        // v7: RELEASE the examples-corpus read. An authored `examples/*.ttl` ABox is source,
-        // not a computed producer graph, and admitting only the math slice's made every other
-        // slice's demonstrators unreachable from the bundle. `stage-source-load` now loads
-        // EVERY slice's corpus into graph/examples; this stage is once more purely the ten
-        // native producers, with no disk read contributing to emitted graph content.
-        // v8: move the five flagship producer≡fixture parity laws out of a corpus-producing
-        // test and into this explicit producer boundary. The fixtures are read only as
-        // witnesses and never contribute output bytes.
-        // v9: retain ONNX/proof lift drift coverage at the same explicit boundary after
-        // deleting the last producer-running test. Seven fixture laws now share the one
-        // already-required producer execution.
-        "math_producers.v10-target-projections"
+        "math_producers.v12-slice-examples-pair"
     }
     fn input_files(&self, root: &Path) -> Result<Vec<PathBuf>, gmeow_errors::Diag> {
-        // The ten producers are self-contained native functions whose bytes ride the
+        // The computed producers are self-contained native functions whose bytes ride the
         // workspace-source BUILD_FINGERPRINT (any code change to `crates/math` yields fresh
         // cache keys), including the three lifts' `include_str!` / `include_bytes!`
         // compile-time embeddings. They need no additional input file. The seven committed producer fixtures are
@@ -434,7 +425,29 @@ impl Stage for MathProducersStage {
         measure_stage_phase(self.id(), "math-producer-parity", || {
             enforce_producer_fixture_parity(input.root, &turtles)
         })?;
-        let mut graphs: Vec<Arc<RdfDataset>> = Vec::with_capacity(turtles.len());
+        let examples = source.dataset().project_graph(Some(&RdfTerm::iri(
+            gmeow_logic::reasoning_graphs::GRAPH_EXAMPLES,
+        )))?;
+        pair::check(&examples)?;
+        let mut graphs = vec![
+            select_example(
+                &examples,
+                "https://blackcatinformatics.ca/gmeow/examples/math/",
+                &["forecastWorld"],
+                MATH_PRODUCER_GRAPHS[4],
+            )?,
+            select_example(
+                &examples,
+                "https://blackcatinformatics.ca/gmeow/examples/math/statistics/pvalue-tri-slice#",
+                &[
+                    "pvalueSurface",
+                    "pvalueDenotation",
+                    "pvalueAssertion",
+                    "pvalueObservation",
+                ],
+                MATH_PRODUCER_GRAPHS[5],
+            )?,
+        ];
         for (graph_iri, turtle) in &turtles {
             graphs.push(parse_into_graph(
                 turtle.as_bytes(),

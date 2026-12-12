@@ -66,18 +66,41 @@ An ASK pins `gmeow:cqExpectAsk`; a SELECT pins its rows by full enumeration
 form), by an enumerated **subset** (`gmeow:cqExpectRow` with `cqExactRows`
 omitted — a contains-check, for questions whose source asserted only that certain
 rows are present), or, as an escape hatch, a coarse `gmeow:cqExpectRowCount`
-(`0` pins an expected-empty result). Runs over the full **merged ontology** (see
-*Reasoning* below).
+(`0` pins an expected-empty result). The default input is the repository lane's selected ontology graph.
 
-A question that classifies **instance** data (e.g. "is this event a lie?") can
-overlay a slice-relative ABox fixture via `gmeow:cqDataFile`: the fixture is
-inserted onto the asserted merged graph for that one cell, the query runs, and the
-fixture is removed again (the same scoped-overlay idiom `gmeow:exampleFile` uses).
-Because the merged ontology is TBox-only, this is how instance-classifier
-competency questions get something to match against. The overlay is honoured only
-in the `gmeow:reasoningNone` lane — pairing `gmeow:cqDataFile` with
-`gmeow:reasoningRdfs` is rejected (the RDFS closure is computed before the overlay,
-so the fixture's entailments would be invisible).
+Add a slice-relative Turtle overlay with `gmeow:cqDataFile`. The producer loads it before
+computing the selected closure. To isolate an external corpus, name it with
+`gmeow:cqExternalCorpus` and supply exactly one data file. Each `gmeow:cqImportFile` names an
+additional required Turtle file relative to the slice. Use distinct files inside the selected
+repository. External cells have no implicit ontology, module or transitive import inputs.
+
+```turtle
+ex:membership a gmeow:CompetencyQuestion ;
+    gmeow:cqExternalCorpus <urn:example:taxonomy> ;
+    gmeow:cqDataFile "tests/fixtures/instances.ttl" ;
+    gmeow:cqImportFile "tests/fixtures/taxonomy.ttl" ;
+    gmeow:cqReasoning gmeow:reasoningLogic ;
+    gmeow:cqQuery "ASK { <urn:kitten> a <urn:Cat> }" ;
+    gmeow:cqRationale "The supplied taxonomy entails the kitten's membership." ;
+    gmeow:cqExpectAsk true .
+```
+
+Turtle contributes to the default logical world. On the external asserted and native lanes,
+use a TriG `cqDataFile` to keep named observation worlds separate from the request graph.
+The [goal fixture](../slices/grounding/logic/tests/fixtures/goal-request.trig) demonstrates
+this selection. Each file has a distinct blank node scope. Native reasoning retains
+the asserted graph, inferred rows and terminal goal receipts.
+
+A skipped compiler cell, incomplete closure or unsupported construct prevents a proof of
+absence, an exact row set or a count. A positive ASK or subset check may still demonstrate
+a witness through joins, unions, paths and local filters. The receipt retains every gap.
+Queries with negated existence, aggregation or a computed projection require complete coverage.
+Each spec groups cells with the same corpus, data, imports and lane. The producer reuses the
+immutable query graph for the group and retains prepared queries in the native engine's
+bounded cache. The task receipt binds the selected source and query bytes, and records the
+corpus, lane and coverage verdict for each successful question. A missing import fails the
+operation. A changed source changes the action identity. Verification only authenticates
+the selected verdict.
 
 ### `gmeow:StructuralAssertion` — `tests/structural.ttl`
 
@@ -125,18 +148,14 @@ omitting it means `gmeow:reasoningNone`.
   Opt in when the answer depends on entailment a property path can't express:
   domain/range typing (`rdfs2`/`rdfs3`), `rdf:type` propagation up the class
   hierarchy (`rdfs9`), and subclass/subproperty/property propagation
-  (`rdfs5`/`rdfs7`/`rdfs11`). The closure is computed **natively in oxigraph** as
-  SPARQL `CONSTRUCT` rules iterated to a fixpoint (`crates/slicetest/src/stores.rs`)
-  — seconds, not minutes. The producer builds it at most once per process, shared
-  by every spec file, and only if some question requests it.
+  (`rdfs5`/`rdfs7`/`rdfs11`). The native SPARQL engine applies the CONSTRUCT rules to a
+  fixed point after projecting the selected canonical axioms to the RDFS view.
 
-### Why not full OWL 2 RL
-
-The native OWL 2 RL closure (`gmeow_logic::reason::rl_closure`) takes minutes over
-the *whole* merged ontology — far too slow for a routine slice-test lane. RDFS
-captures the type-and-subsumption entailments competency questions actually need
-at a tiny fraction of the cost, and ordinary `crates/slicetest` questions avoid
-the full `gmeow-logic` dependency as a result.
+- **`gmeow:reasoningLogic`** compiles the selected canonical program and evaluates it against
+  the same input. Repository questions use the registered law and rule sources in
+  [stores.rs](../crates/slicetest/src/stores.rs). An external question uses its own inputs.
+  The producer retains the execution's information state, uncovered constructs and gap codes.
+  An incomplete native closure cannot establish a negative ASK or an expected empty result.
 
 ### The OWL 2 RL entailment harness (`crates/logic/tests/ontology_entailments.rs`)
 
@@ -152,18 +171,11 @@ reasoning cluster the ~45-min `python` lane was dominated by, now migrated to na
 The harness runs at the natural nextest CPU width via
 `cargo nextest run -p gmeow-logic`; the suite has no fixed test-group cap.
 
-### Why the default is safe
+### Choose the observation
 
-Reasoning is **monotonic** — the reasoned graph is a superset of the asserted
-graph. So for the positive enumeration/ASK questions competency tests use, the
-asserted default can only ever *under*-answer, never over-answer. An under-answer
-against an enumerated, `cqExactRows`, or `cqExpectRowCount` expectation is a
-set/count mismatch — a **loud test failure**, never a silent wrong-green. A
-question that genuinely needs RDFS entailment fails until it sets
-`gmeow:cqReasoning gmeow:reasoningRdfs`; a question that doesn't need it returns
-the same answer either way. If a future question needs entailment beyond RDFS
-(property chains, `someValuesFrom`, `sameAs`), that is a deliberate extension of
-the `gmeow:ReasoningProfile` axis, not an ad-hoc value.
+An asserted-graph ASK establishes whether the selected sources contain a match. Use a
+reasoned lane to check derivability. An absent match on a completed closure establishes
+non-derivation within that lane alone. It supplies no proof of explicit negation.
 
 ## Running the tests
 

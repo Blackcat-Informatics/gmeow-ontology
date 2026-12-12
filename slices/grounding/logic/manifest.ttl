@@ -18,7 +18,6 @@
     dcterms:creator "Blackcat Informatics® Inc." ;
     gmeow:sliceTier gmeow:tierCore ;
     gmeow:sliceDependsOn
-        <https://blackcatinformatics.ca/gmeow/slices/math> ,
         <https://blackcatinformatics.ca/gmeow/slices/cognition> ,
         <https://blackcatinformatics.ca/gmeow/slices/coreference> ,
         <https://blackcatinformatics.ca/gmeow/slices/creative-works> ,
@@ -42,7 +41,7 @@
 # --------------------------------------------------------------------------- #
 # The grounding seam registry.
 #
-# `logic:` is the neutral registrar that hosts the closed set of eight
+# `logic:` is the neutral registrar that hosts the closed set of eleven
 # sanctioned cross-grounding reference channels between `lang:`, `math:`, and
 # `logic:` as canonical gmeow:Seam individuals (docs/GROUNDING.md, "The seam
 # registry"). This registry is governance data, never object-level reasoned: a
@@ -50,15 +49,11 @@
 # gmeow:seamFromSlice/gmeow:seamToSlice is not a semantic dependency edge, so
 # naming `lang:`/`math:` term IRIs here does not trip the cross-slice grounding
 # gate. Every peered cross-slice reference among the grounding slices must land
-# on one of these nine seams rather than riding free on the
-# gmeow:sliceCoFoundationalWith peerage grant. Seven of the nine are outbound
-# from `lang:` or `math:`; `logic:` reaches into a peer on exactly TWO, and the
-# narrowness of each is the point. The quantity-boundary seam is one term wide
-# and structural: it lets a bridge row name the peer-owned quantity authority.
-# The GMN logical-plane verification seam is read-only and carries no meaning:
-# logic:'s own verify queries read the lang-owned sign inventory to GRADE the
-# @ℒ glyph plane against the operators it renders, so no logic: term's semantics
-# depend on it.
+# on one of these eleven seams rather than riding free on the
+# gmeow:sliceCoFoundationalWith peerage grant. Three seams allow references from logic:
+# the SUMO source and goal ranges use math:Quantity, source identities use
+# math-owned digest datatypes, and GMN verification checks language-owned
+# signs against the logical operators they render.
 # --------------------------------------------------------------------------- #
 
 <https://blackcatinformatics.ca/gmeow/seam/denotation>
@@ -69,7 +64,13 @@
         gmeow:seamFromSlice <https://blackcatinformatics.ca/gmeow/slices/lang> ;
         gmeow:seamToSlice <https://blackcatinformatics.ca/gmeow/slices/logic>
     ] ;
-    gmeow:seamCarryingTerm lang:denotationTarget , lang:denotationKind , lang:CompositionRule ;
+    gmeow:seamCarryingTerm lang:denotationTarget , lang:denotationKind , lang:CompositionRule ,
+        logic:BelnapBoth , logic:BelnapFalse , logic:BelnapNeither , logic:BelnapTrue ,
+        logic:Bottom , logic:Closed , logic:Crisp , logic:Formula , logic:InfoBoth ,
+        logic:InfoNeither , logic:InfoOpposed , logic:InfoSupported , logic:Open ,
+        logic:TermCarrier , logic:Top , logic:Vague , logic:candidateSourceHash , logic:derives ,
+        logic:entails , logic:evidenceStrength , logic:hasDeterminacy , logic:hasFormula , logic:necessarily ,
+        logic:possibly , logic:probability , logic:probabilityModel , logic:provenance ;
     gmeow:seamOwningDoc "LANG-MEANING.md" ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> .
 
@@ -82,19 +83,61 @@
         gmeow:seamToSlice <https://blackcatinformatics.ca/gmeow/slices/logic>
     ] ;
     gmeow:seamCarryingTerm math:compilesToLogicTerm , math:compilesToLogicFormula , math:compilesToLogicType ,
-        math:denotationKind , math:memberCondition ;
+        math:denotationKind , math:memberCondition ,
+        logic:DependencyModel , logic:Formula , logic:FullIndependence , logic:GenericDependence ,
+        logic:JointOutcome , logic:MetaLevelFormula , logic:SecondOrder , logic:confidence ,
+        logic:instantiatesPlan , logic:instantiatesSchema , logic:probabilityModel , gmeow:used ;
     gmeow:seamOwningDoc "MATHEMATICS-EXPRESSIONS.md" ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> .
 
 <https://blackcatinformatics.ca/gmeow/seam/laws-and-boundaries>
     a gmeow:Seam ;
     rdfs:label "Laws and boundaries seam"@x-gmeow-english ;
-    skos:definition "The math → logic seam through which mathematical laws (homogeneity, topology, algebra) are authored directly as logic:Formula, with logic:expressivenessBoundary the honest record of a defining statement that genuinely exceeds first-order logic rather than a fake first-order formula."@x-gmeow-english ;
+    skos:definition "Both peers use the canonical declaration, constraint and formula vocabulary to state their own laws. A mathematical law beyond the selected logic carries a named expressiveness boundary."@x-gmeow-english ;
     gmeow:seamDirection [
+        gmeow:seamFromSlice <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+        gmeow:seamToSlice <https://blackcatinformatics.ca/gmeow/slices/logic>
+    ] , [
         gmeow:seamFromSlice <https://blackcatinformatics.ca/gmeow/slices/math> ;
         gmeow:seamToSlice <https://blackcatinformatics.ca/gmeow/slices/logic>
     ] ;
-    gmeow:seamCarryingTerm logic:Formula , logic:expressivenessBoundary ;
+    gmeow:seamCarryingTerm logic:Formula , logic:expressivenessBoundary ,
+        logic:AbstractIndividualType , logic:AcyclicConstraint , logic:AggregateConstraint ,
+        logic:AllDisjointClasses , logic:AnnotationProperty , logic:Category ,
+        logic:ChoiceGroupConstraint , logic:Class , logic:ClosedWorldClosure , logic:ClosureEntry ,
+        logic:Constraint , logic:DatatypeProperty , logic:DisjunctiveRequirednessConstraint ,
+        logic:Event , logic:ForbiddenPatternConstraint , logic:GuardedImplicationConstraint ,
+        logic:Individual , logic:InverseExistenceConstraint , logic:JoinAggregateConstraint ,
+        logic:Kind , logic:NamedIndividual , logic:ObjectProperty , logic:Ontology ,
+        logic:PathNodeKindConstraint , logic:PathValueTypeConstraint ,
+        logic:PropertyCharacteristicAssertion , logic:QualityValue , logic:Relator ,
+        logic:Restriction , logic:Role , logic:Rule , logic:SelfJoinUniquenessConstraint ,
+        logic:Situation , logic:StringPatternConstraint , logic:SubKind , logic:Thing , logic:Type ,
+        logic:ValueRangeConstraint , logic:aggComparator , logic:aggCompareTo , logic:aggDistinct ,
+        logic:aggFunction , logic:aggPath , logic:aggThreshold , logic:allValuesFrom , logic:and ,
+        logic:antecedent , logic:anyOf , logic:argument , logic:body , logic:characteristicSort ,
+        logic:characterizes , logic:choiceMode , logic:choicePredicate , logic:closureKey ,
+        logic:closureValue , logic:conceptIntersection , logic:conceptUnion , logic:consequent ,
+        logic:disjointWith , logic:domain , logic:equivalentClass , logic:exists , logic:forall ,
+        logic:forbiddenPredicate , logic:forbiddenValue , logic:formalizes ,
+        logic:functionalProperty , logic:hasValue , logic:head , logic:iff , logic:instanceOf ,
+        logic:integrity , logic:inversePredicate , logic:joinPath , logic:maxCardinality ,
+        logic:maxInclusiveBound , logic:maxQualifiedCardinality , logic:mediates , logic:members ,
+        logic:message , logic:minCardinality , logic:minInclusiveBound ,
+        logic:minQualifiedCardinality , logic:naryArg0 , logic:naryArg1 , logic:naryArg2 ,
+        logic:negatedBody , logic:nodeKind , logic:not , logic:onClass , logic:onDataRange ,
+        logic:onProperty , logic:oneOf , logic:or , logic:pathPredicate , logic:quantifiedVariable ,
+        logic:range , logic:relation , logic:requires , logic:severity , logic:sharedPredicate ,
+        logic:siblingPredicate , logic:someValuesFrom , logic:stringOp , logic:stringPattern ,
+        logic:subClassOf , logic:subPropertyOf , logic:subjectClass , logic:termDistinct ,
+        logic:termEqual , logic:termGreater , logic:termGreaterEqual , logic:termIn ,
+        logic:termIndex , logic:termIri , logic:termIsFiniteNumeric , logic:termIsIri ,
+        logic:termIsLiteral , logic:termLess , logic:termLessEqual , logic:termLiteral ,
+        logic:termLiteralDatatype , logic:termStrStarts , logic:termSum , logic:termVariable ,
+        logic:transitiveProperty , logic:transitiveReach , logic:trigger , logic:triggerValue ,
+        logic:unionOf , logic:valueObject , logic:valuePath , logic:valuePredicate ,
+        logic:versionInfo , gmeow:graphBoxRole , gmeow:boxABox , gmeow:boxConfigBox ,
+        gmeow:boxRBox , gmeow:boxTBox , gmeow:enforcesFailureClass , gmeow:FlagshipScenario ;
     gmeow:seamOwningDoc "MATHEMATICS-ANALYSIS-AND-GEOMETRY.md" , "MATHEMATICS-MEASURE-AND-DIMENSION.md" ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> .
 
@@ -109,7 +152,20 @@
         gmeow:seamFromSlice <https://blackcatinformatics.ca/gmeow/slices/math> ;
         gmeow:seamToSlice <https://blackcatinformatics.ca/gmeow/slices/logic>
     ] ;
-    gmeow:seamCarryingTerm logic:Correspondence , logic:preservationKind ;
+    gmeow:seamCarryingTerm
+        logic:AffineCorrespondence , logic:BridgeView , logic:CommitmentShiftingBridge ,
+        logic:Correspondence , logic:DischargeBoundedCorpus , logic:Equiv ,
+        logic:ExactPreservation , logic:GroundingCorrespondence , logic:InstitutionMorphism ,
+        logic:GetPut , logic:PutGet , logic:PutPut , logic:Isomorphism , logic:LawClaim , logic:ObligationDischarged , logic:RelatedMatch ,
+        logic:PreservationKind , logic:SectionLaw , logic:SectionRetraction , logic:SoundUnderApproximation ,
+        logic:SubsumedBy , logic:Subsumes , logic:Unsupported , logic:ValidationOnly ,
+        logic:WellBehavedLens , logic:compose , logic:correspondenceRelation , logic:getLeg ,
+        logic:hasLawClaim , logic:lawClaimed , logic:lawDischargeCondition ,
+        logic:lawDischargeVerdict , logic:legRecordType , logic:legSource , logic:legTarget ,
+        logic:legValue , logic:linkVia , logic:mnemomorphic , logic:morphismClass ,
+        logic:morphismKind , logic:preservationKind , logic:putLeg , logic:qualityRole ,
+        logic:sourceEndpoint , logic:targetEndpoint ,
+        logic:unsupportedConstruct ;
     gmeow:seamOwningDoc "LANG-TRANSLATION.md" , "LOGIC-CORRESPONDENCE.md" ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> .
 
@@ -122,7 +178,8 @@
         gmeow:seamToSlice <https://blackcatinformatics.ca/gmeow/slices/lang>
     ] ;
     gmeow:seamCarryingTerm math:ExpressionRendering , lang:Rendering , lang:renderedContent ,
-        lang:renderingConvention , lang:renderingPreservation ;
+        lang:denotedForm , lang:denotationTarget ,
+        lang:renderingConvention , lang:renderingPreservation , gmeow:gmnCandidateMathCartesianProduct ;
     gmeow:seamOwningDoc "LANG-TRANSLATION.md" , "MATHEMATICS-EXPRESSIONS.md" ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> .
 
@@ -170,16 +227,47 @@
     gmeow:seamOwningDoc "LANG-GMN.md" ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> .
 
+<https://blackcatinformatics.ca/gmeow/seam/mathematical-readings>
+    a gmeow:Seam ;
+    rdfs:label "Mathematical readings seam"@x-gmeow-english ;
+    skos:definition "Language competency queries compare a sentence with the ordered arguments and formula of a mathematical expression, its rendering request or the finite set of observations for a regular expression."@x-gmeow-english ;
+    gmeow:seamDirection [
+        gmeow:seamFromSlice <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+        gmeow:seamToSlice <https://blackcatinformatics.ca/gmeow/slices/math>
+    ] ;
+    gmeow:seamCarryingTerm math:ApplicationExpression , math:ExpressionRendering ,
+        math:FiniteSet , math:ProjectionRequest , math:argumentSlot , math:compilesToLogicFormula ,
+        math:denominator , math:denotationKind , math:denotesProposition , math:hasConclusion ,
+        math:literalValue , math:logicLoweringPreservation , math:numerator , math:operator ,
+        math:projectionSource , math:projectionTargetName , math:slotExpression , math:slotIndex ;
+    gmeow:seamOwningDoc "LANG-MEANING.md" , "LANG-REGEX.md" , "MATHEMATICS-EXPRESSIONS.md" ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> .
+
+<https://blackcatinformatics.ca/gmeow/seam/digest-datatypes>
+    a gmeow:Seam ;
+    rdfs:label "Digest datatype seam"@x-gmeow-english ;
+    skos:definition "Logic source identities and language envelopes use math-owned digest datatypes in property ranges, datatype restrictions and comparisons of a literal’s datatype."@x-gmeow-english ;
+    gmeow:seamDirection [
+        gmeow:seamFromSlice <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+        gmeow:seamToSlice <https://blackcatinformatics.ca/gmeow/slices/math>
+    ] , [
+        gmeow:seamFromSlice <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+        gmeow:seamToSlice <https://blackcatinformatics.ca/gmeow/slices/math>
+    ] ;
+    gmeow:seamCarryingTerm gmeow:sha256Digest , gmeow:blake3_256Digest , gmeow:md5Digest ;
+    gmeow:seamOwningDoc "LANG-GMN.md" , "LOGIC-CORRESPONDENCE.md" ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> .
+
 <https://blackcatinformatics.ca/gmeow/seam/quantity-boundary>
     a gmeow:Seam ;
     rdfs:label "Quantity boundary seam"@x-gmeow-english ;
-    skos:definition "The logic → math seam through which the logic-owned upper-ontology boundary names the math-owned quantity authority as a bridge row's GMEOW-side source endpoint. SUMO is an upper ontology, so its catalog is logic:-owned, but SUMO carries a Quantity class and docs/GROUNDING.md's tier rule fixes math:Quantity as the sole class authority for dimensioned magnitude — logic: may not mint a rival, so the honest row is math:Quantity skos:broadMatch sumo:Quantity, a commitment-shifting logic:BridgeView at logic:ValidationOnly. The seam carries exactly one term on purpose: it sanctions naming the peer-owned quantity authority as a bridge endpoint, and nothing else. It is the only STRUCTURAL reference logic: makes into a grounding peer — the sibling GMN logical-plane verification seam is read-only grading traffic that no logic: term's meaning depends on."@x-gmeow-english ;
+    skos:definition "The logic → math quantity boundary permits math:Quantity as the source of the SUMO Quantity bridge and as the range of logic:objectiveQuantity and logic:attainmentThreshold. A goal compares framed quantities without redefining their units or magnitudes."@x-gmeow-english ;
     gmeow:seamDirection [
         gmeow:seamFromSlice <https://blackcatinformatics.ca/gmeow/slices/logic> ;
         gmeow:seamToSlice <https://blackcatinformatics.ca/gmeow/slices/math>
     ] ;
     gmeow:seamCarryingTerm math:Quantity ;
-    gmeow:seamOwningDoc "LOGIC-CORRESPONDENCE.md" ;
+    gmeow:seamOwningDoc "LOGIC-CORRESPONDENCE.md" , "LOGIC-TELEOLOGY.md" ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> .
 
 <https://blackcatinformatics.ca/gmeow/seam/gmn-logical-plane-verification>

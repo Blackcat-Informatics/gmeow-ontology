@@ -3760,6 +3760,78 @@ msgctxt "https://blackcatinformatics.ca/lang/renderingSnippet|rdfs:label"
 msgid "snippet"
 msgstr "extrait"
 
+msgctxt "https://blackcatinformatics.ca/lang/catalogFuzzy|rdfs:label"
+msgid "catalog fuzzy flag"
+msgstr "indicateur de révision du catalogue"
+
+msgctxt "https://blackcatinformatics.ca/lang/catalogFuzzy|skos:definition"
+msgid "Whether the source catalog marks this translation unit as fuzzy. A fuzzy unit retains this flag and withholds its unreviewed target text."
+msgstr "Indique si le catalogue source marque cette unité de traduction comme étant à réviser. Une telle unité conserve cet indicateur et masque le texte cible non révisé."
+
+msgctxt "https://blackcatinformatics.ca/lang/methodCatalog|rdfs:label"
+msgid "catalog import"
+msgstr "importation du catalogue"
+
+msgctxt "https://blackcatinformatics.ca/lang/methodCatalog|skos:definition"
+msgid "The crossing imports a reviewed catalog pair or assembles catalog units. Review status gives no evidence of human or machine authorship."
+msgstr "Le passage importe une paire révisée du catalogue ou assemble des unités du catalogue. La révision ne fournit aucune preuve d’une traduction humaine ou automatique."
+
+msgctxt "https://blackcatinformatics.ca/lang/methodUntranslated|rdfs:label"
+msgid "untranslated gap"
+msgstr "lacune de traduction"
+
+msgctxt "https://blackcatinformatics.ca/lang/methodUntranslated|skos:definition"
+msgid "No translation was produced. A unit with this status records a translation gap and an unsupported correspondence."
+msgstr "Aucune traduction n’a été produite. Une unité portant ce statut indique une lacune de traduction et une correspondance non prise en charge."
+
+msgctxt "https://blackcatinformatics.ca/lang/CompositionalLowering|rdfs:label"
+msgid "compositional lowering"
+msgstr "abaissement compositionnel"
+
+msgctxt "https://blackcatinformatics.ca/lang/CompositionalLowering|skos:definition"
+msgid "A denotation that derives a formula from a structured form through ordered stages with individual preservation judgments."
+msgstr "Une dénotation qui dérive une formule d’une forme structurée au fil d’étapes ordonnées, chacune assortie d’un jugement de préservation."
+
+msgctxt "https://blackcatinformatics.ca/lang/LoweringStage|rdfs:label"
+msgid "lowering stage"
+msgstr "étape d’abaissement"
+
+msgctxt "https://blackcatinformatics.ca/lang/LoweringStage|skos:definition"
+msgid "One step in the derivation of a formula from a form. Its preservation judgment covers that step alone."
+msgstr "Une étape de la dérivation d’une formule à partir d’une forme. Son jugement de préservation porte uniquement sur cette étape."
+
+msgctxt "https://blackcatinformatics.ca/lang/formulaKey|rdfs:label"
+msgid "formula content key"
+msgstr "clé de contenu de la formule"
+
+msgctxt "https://blackcatinformatics.ca/lang/formulaKey|skos:definition"
+msgid "The structural content key of the formula targeted by a compositional lowering."
+msgstr "La clé du contenu structurel de la formule visée par un abaissement compositionnel."
+
+msgctxt "https://blackcatinformatics.ca/lang/loweringStageOf|rdfs:label"
+msgid "stage of lowering"
+msgstr "étape de l’abaissement"
+
+msgctxt "https://blackcatinformatics.ca/lang/loweringStageOf|skos:definition"
+msgid "Links a lowering stage to the compositional lowering whose formula it helps derive."
+msgstr "Relie une étape à l’abaissement compositionnel dont elle contribue à dériver la formule."
+
+msgctxt "https://blackcatinformatics.ca/lang/stageName|rdfs:label"
+msgid "lowering stage name"
+msgstr "nom de l’étape d’abaissement"
+
+msgctxt "https://blackcatinformatics.ca/lang/stageName|skos:definition"
+msgid "The stable name of the operation performed by a lowering stage."
+msgstr "Le nom stable de l’opération effectuée par une étape d’abaissement."
+
+msgctxt "https://blackcatinformatics.ca/lang/loweringIndex|rdfs:label"
+msgid "lowering stage index"
+msgstr "indice de l’étape d’abaissement"
+
+msgctxt "https://blackcatinformatics.ca/lang/loweringIndex|skos:definition"
+msgid "The zero-based position of a stage within the ordered derivation of the denoted formula."
+msgstr "La position d’une étape, à partir de zéro, dans la dérivation ordonnée de la formule dénotée."
+
 msgctxt "https://blackcatinformatics.ca/lang/methodHuman|rdfs:label"
 msgid "human"
 msgstr "humaine"
@@ -3939,10 +4011,6 @@ msgstr "nom de la cible de projection"
 msgctxt "https://blackcatinformatics.ca/lang/projectsSource|rdfs:label"
 msgid "projects source"
 msgstr "projette la source"
-
-msgctxt "https://blackcatinformatics.ca/lang/unsupportedConstruct|rdfs:label"
-msgid "unsupported construct"
-msgstr "construction non prise en charge"
 
 msgctxt "https://blackcatinformatics.ca/lang/emittedReadingCount|rdfs:label"
 msgid "emitted reading count"
@@ -5197,8 +5265,8 @@ msgid "Relates a sense to the lexeme or composed form it is a way of meaning. Do
 msgstr "Relie un sens au lexème ou à la forme composée dont il est une manière de signifier. Domaine lang:Sense, portée lang:Lexeme ou lang:Form (énoncés en prose)."
 
 msgctxt "https://blackcatinformatics.ca/lang/evokes|skos:definition"
-msgid "Relates a sense to the lexical concept it evokes. Domain lang:Sense, range lang:LexicalConcept (stated in prose). Two senses evoking one concept are synonymous — synonymy derived, not asserted flat. The OntoLex ontolex:evokes peer."
-msgstr "Relie un sens au concept lexical qu’il évoque. Domaine lang:Sense, portée lang:LexicalConcept (énoncés en prose). Deux sens évoquant un même concept sont synonymes — la synonymie est dérivée, non affirmée à plat. Le pair de ontolex:evokes d’OntoLex."
+msgid "Relates a sense to the lexical concept it evokes. Domain lang:Sense, range lang:LexicalConcept (stated in prose). Two senses evoking one concept are synonymous — synonymy derived, not asserted flat. The OntoLex ontolex:isLexicalizedSenseOf peer."
+msgstr "Relie un sens au concept lexical qu’il évoque. Domaine lang:Sense, portée lang:LexicalConcept (énoncés en prose). Deux sens évoquant un même concept sont synonymes — la synonymie est dérivée, non affirmée à plat. Le pair de ontolex:isLexicalizedSenseOf d’OntoLex."
 
 msgctxt "https://blackcatinformatics.ca/lang/relatesSense|skos:definition"
 msgid "Relates a reified sense relation to a sense it holds between. Domain lang:SenseRelation, range lang:Sense (stated in prose). A sense relation names two."
@@ -5313,8 +5381,8 @@ msgid "A document-level translation: a crossing of content from a source sign sy
 msgstr "Une traduction au niveau du document : un passage de contenu d’un système de signes source vers un système de signes cible, agrégeant les appariements réifiés lang:TranslationUnit qui la composent. Elle nomme ses unités constituantes par lang:rollsUpFrom et la méthode qui l’a produite par lang:translationMethod (un individu lang:TranslationMethod). Une traduction est un tout assemblé à partir d’unités ; son adéquation est la jointure des jugements de préservation de ses unités, chacun porté par la logic:Correspondence de cette unité, jamais un indicateur de préservation au niveau du document frappé dans lang:. Le cumul au niveau du document est dérivé des unités, jamais affirmé indépendamment d’elles."
 
 msgctxt "https://blackcatinformatics.ca/lang/TranslationMethod|skos:definition"
-msgid "How a translation was produced — human, machine, or compositional. Its instances are the named individuals lang:methodHuman, lang:methodMachine, and lang:methodCompositional. A lang:Translation or lang:TranslationUnit points at one through lang:translationMethod; the method is provenance for the crossing, not a substitute for the preservation judgment carried by the logic:Correspondence."
-msgstr "La manière dont une traduction a été produite — humaine, automatique ou compositionnelle. Ses instances sont les individus nommés lang:methodHuman, lang:methodMachine et lang:methodCompositional. Une lang:Translation ou lang:TranslationUnit en désigne une par lang:translationMethod ; la méthode est de la provenance du passage, non un substitut au jugement de préservation porté par la logic:Correspondence."
+msgid "How a crossing was produced or recorded. The method distinguishes human, machine and compositional translation from catalog import and an untranslated gap. The correspondence records preservation."
+msgstr "Mode de production ou d’enregistrement du passage. La méthode distingue la traduction humaine, automatique ou compositionnelle de l’importation du catalogue et d’une lacune de traduction. La correspondance indique la préservation."
 
 msgctxt "https://blackcatinformatics.ca/lang/Paraphrase|skos:definition"
 msgid "A form-to-form crossing within one sign system under a declared sameness kind — a restatement, a plain-language rewrite, a definitional gloss. Names its source form through lang:paraphraseOf, its produced form through lang:paraphraseForm, the sameness it claims to preserve through lang:paraphraseSamenessKind (a lang:ParaphraseSamenessKind individual — same denotation, same sense, or same force and content), and, where the crossing is judged, a preservation kind through lang:paraphrasePreservation, which carries a logic:preservationKind. Sameness is never a bare assertion: a paraphrase claim is vantage-held, so that a paraphrase-correctness claim is a gmeow:Observation from a gmeow:vantage rather than a groundless equivalence. Unlike translation, both forms belong to one sign system; unlike rendering, both sides are forms rather than content and form."
@@ -5525,8 +5593,8 @@ msgid "Relates an editorial promotion act to the lang:Reading it elevates from a
 msgstr "Relie un acte de promotion éditoriale à la lang:Reading qu’il élève du statut de candidate revendiquée par un moteur à celui d’analyse affirmée par la slice. Domaine gmeow:Activity, portée lang:Reading (énoncés en prose). La promotion n’est licite QUE comme acte explicite porteur de provenance : le sujet promoteur est une gmeow:Activity portant un gmeow:vantage qui nomme l’éditeur se portant garant de la lecture ; une arête lang:promotedReading issue d’un sujet qui n’est ni une activité ni tenu depuis un point de vue a promu silencieusement la lecture (lang:SilentPromotion)."
 
 msgctxt "https://blackcatinformatics.ca/lang/ProjectionEmission|skos:definition"
-msgid "A recorded emission of a lang: structure to an external target — OntoLex-Lemon, CoNLL-U, EBNF, TEI, NIF, SemAF/AMR, BCP-47, and their siblings — carrying its honest per-emission preservation judgment. Every projection out of the canonical lang: core is lossy or exact, but never silent: an emission names the target it lowers to through lang:projectionTargetName, the lang: structure it projects through lang:projectsSource, its logic:preservationKind, and — where it drops anything — the constructs it cannot carry through lang:unsupportedConstruct. Instances live in the projection corpus graph (boxABox in that graph), so the loss ledger is queryable alongside every other GMEOW lowering rather than hidden in generator code."
-msgstr "Une émission enregistrée d’une structure lang: vers une cible externe — OntoLex-Lemon, CoNLL-U, EBNF, TEI, NIF, SemAF/AMR, BCP-47 et leurs semblables — portant son jugement de préservation honnête par émission. Toute projection hors du noyau canonique lang: est avec perte ou exacte, mais jamais silencieuse : une émission nomme la cible vers laquelle elle abaisse par lang:projectionTargetName, la structure lang: qu’elle projette par lang:projectsSource, sa logic:preservationKind et — lorsqu’elle abandonne quelque chose — les constructions qu’elle ne peut pas porter par lang:unsupportedConstruct. Les instances vivent dans le graphe du corpus de projection (boxABox dans ce graphe), de sorte que le registre des pertes est interrogeable à côté de tout autre abaissement GMEOW plutôt que caché dans le code du générateur."
+msgid "A recorded emission of a lang: structure to an external target — OntoLex-Lemon, CoNLL-U, EBNF, TEI, NIF, SemAF/AMR, BCP-47, and their siblings — carrying its honest per-emission preservation judgment. Every projection out of the canonical lang: core is lossy or exact, but never silent: an emission names the target it lowers to through lang:projectionTargetName, the lang: structure it projects through lang:projectsSource, its logic:preservationKind, and — where it drops anything — the constructs it cannot carry through logic:unsupportedConstruct. Instances live in the projection corpus graph (boxABox in that graph), so the loss ledger is queryable alongside every other GMEOW lowering rather than hidden in generator code."
+msgstr "Une émission enregistrée d’une structure lang: vers une cible externe — OntoLex-Lemon, CoNLL-U, EBNF, TEI, NIF, SemAF/AMR, BCP-47 et leurs semblables — portant son jugement de préservation honnête par émission. Toute projection hors du noyau canonique lang: est avec perte ou exacte, mais jamais silencieuse : une émission nomme la cible vers laquelle elle abaisse par lang:projectionTargetName, la structure lang: qu’elle projette par lang:projectsSource, sa logic:preservationKind et — lorsqu’elle abandonne quelque chose — les constructions qu’elle ne peut pas porter par logic:unsupportedConstruct. Les instances vivent dans le graphe du corpus de projection (boxABox dans ce graphe), de sorte que le registre des pertes est interrogeable à côté de tout autre abaissement GMEOW plutôt que caché dans le code du générateur."
 
 msgctxt "https://blackcatinformatics.ca/lang/projectionTargetName|skos:definition"
 msgid "Names the external target a lang:ProjectionEmission lowers to — OntoLex-Lemon, CoNLL-U, EBNF, TEI, NIF, SemAF/AMR, BCP-47, and the like. Domain lang:ProjectionEmission, range xsd:string (stated in prose). The target is the addressee of the loss judgment: what preservation kind and unsupported constructs mean is fixed relative to it."
@@ -5535,10 +5603,6 @@ msgstr "Nomme la cible externe vers laquelle une lang:ProjectionEmission abaisse
 msgctxt "https://blackcatinformatics.ca/lang/projectsSource|skos:definition"
 msgid "Relates a lang:ProjectionEmission to the source lang: structure it projects — a lang:Form, lang:ComposedForm, lang:Grammar, lang:Lexeme, or lang:Sense. Domain lang:ProjectionEmission, range a lang: structure (stated in prose). The emission's honesty is judged against what this source carries: an epistemic stratum on the source that the target cannot hold must be enumerated as dropped, and a per-reading emission must produce one emission per co-resident reading the source form holds."
 msgstr "Relie une lang:ProjectionEmission à la structure lang: source qu’elle projette — une lang:Form, lang:ComposedForm, lang:Grammar, lang:Lexeme ou lang:Sense. Domaine lang:ProjectionEmission, portée une structure lang: (énoncés en prose). L’honnêteté de l’émission est jugée à l’aune de ce que porte cette source : une strate épistémique de la source que la cible ne peut pas contenir doit être énumérée comme abandonnée, et une émission par lecture doit produire une émission par lecture coexistante que détient la forme source."
-
-msgctxt "https://blackcatinformatics.ca/lang/unsupportedConstruct|skos:definition"
-msgid "Names one enumerated construct a lang:ProjectionEmission cannot carry into its target — one entry of the emission's honest drop list. Domain lang:ProjectionEmission, range xsd:string (stated in prose), multi-valued. A lossy emission (any logic:preservationKind other than logic:ExactPreservation) enumerates every construct it drops; an undeclared unsupported construct is a conformance failure (lang:UndeclaredUnsupportedConstruct), the overclaim floor carried as bundle data rather than trusted to generator prose."
-msgstr "Nomme une construction énumérée qu’une lang:ProjectionEmission ne peut pas porter dans sa cible — une entrée de la liste honnête des abandons de l’émission. Domaine lang:ProjectionEmission, portée xsd:string (énoncés en prose), multivalué. Une émission avec perte (toute logic:preservationKind autre que logic:ExactPreservation) énumère chaque construction qu’elle abandonne ; une construction non prise en charge non déclarée est un échec de conformité (lang:UndeclaredUnsupportedConstruct), le plancher de surdéclaration porté comme donnée du bundle plutôt que confié à la prose du générateur."
 
 msgctxt "https://blackcatinformatics.ca/lang/emittedReadingCount|skos:definition"
 msgid "For a per-reading projection (CoNLL-U and its kin), the number of co-resident readings a lang:ProjectionEmission actually produced. Domain lang:ProjectionEmission, range xsd:nonNegativeInteger (stated in prose). It MUST equal the co-resident reading count of the source form (the distinct lang:Reading objects reading it, or the lang:Analysis nodes over it): a per-reading projection emits one row per reading and never silently picks a single winner (lang:ProjectionSilentDisambiguation)."
@@ -5553,12 +5617,12 @@ msgid "The failure raised when a lang:ProjectionEmission declares no logic:prese
 msgstr "L’échec levé lorsqu’une lang:ProjectionEmission ne déclare aucune logic:preservationKind. Toute projection hors du noyau canonique déclare son genre de préservation, en réutilisant tel quel le vocabulaire du registre des pertes logic: ; une émission qui n’en a aucun est entrée dans le registre des pertes avec un jugement de préservation non déclaré, de sorte que sa perte sémiotique est non interrogeable et que sa cible ne peut être sûre de savoir ce qu’elle a reçu."
 
 msgctxt "https://blackcatinformatics.ca/lang/UndeclaredUnsupportedConstruct|skos:definition"
-msgid "The failure raised when a lang:ProjectionEmission whose logic:preservationKind is NOT logic:ExactPreservation — an emission that admits dropping something — enumerates NO lang:unsupportedConstruct. A lossy projection that declares nothing dropped has claimed a completeness its own preservation kind denies: the overclaim floor, enforced over bundle data. A projection drops nothing (exact) or names everything it drops; it never drops silently."
-msgstr "L’échec levé lorsqu’une lang:ProjectionEmission dont la logic:preservationKind n’est PAS logic:ExactPreservation — une émission qui admet abandonner quelque chose — n’énumère AUCUNE lang:unsupportedConstruct. Une projection avec perte qui ne déclare rien d’abandonné a revendiqué une complétude que son propre genre de préservation dément : le plancher de surdéclaration, imposé sur les données du bundle. Une projection n’abandonne rien (exacte) ou nomme tout ce qu’elle abandonne ; elle n’abandonne jamais silencieusement."
+msgid "The failure raised when a lang:ProjectionEmission whose logic:preservationKind is NOT logic:ExactPreservation — an emission that admits dropping something — enumerates NO logic:unsupportedConstruct. A lossy projection that declares nothing dropped has claimed a completeness its own preservation kind denies: the overclaim floor, enforced over bundle data. A projection drops nothing (exact) or names everything it drops; it never drops silently."
+msgstr "L’échec levé lorsqu’une lang:ProjectionEmission dont la logic:preservationKind n’est PAS logic:ExactPreservation — une émission qui admet abandonner quelque chose — n’énumère AUCUNE logic:unsupportedConstruct. Une projection avec perte qui ne déclare rien d’abandonné a revendiqué une complétude que son propre genre de préservation dément : le plancher de surdéclaration, imposé sur les données du bundle. Une projection n’abandonne rien (exacte) ou nomme tout ce qu’elle abandonne ; elle n’abandonne jamais silencieusement."
 
 msgctxt "https://blackcatinformatics.ca/lang/UnrecordedEpistemicLoss|skos:definition"
-msgid "The failure raised when a form-view-flattening lang:ProjectionEmission — one whose lang:projectsSource carries epistemic structure (a gmeow:vantage, a lang:InterpretationAct, two or more co-resident readings, or a lang:Translation) — omits that flattened stratum from its lang:unsupportedConstruct set. Lemon-family and other form-view emissions flatten the epistemic layer, folding vantage-held readings into flat lexical structure; an emission that flattens the epistemic stratum yet names none of it as dropped has hidden the loss the reader most needs to see."
-msgstr "L’échec levé lorsqu’une lang:ProjectionEmission qui aplatit la vue de forme — dont la lang:projectsSource porte une structure épistémique (un gmeow:vantage, un lang:InterpretationAct, deux lectures coexistantes ou plus, ou une lang:Translation) — omet cette strate aplatie de son ensemble lang:unsupportedConstruct. Les émissions de la famille Lemon et les autres émissions de vue de forme aplatissent la couche épistémique, repliant les lectures tenues depuis un point de vue en structure lexicale plate ; une émission qui aplatit la strate épistémique sans en nommer aucune comme abandonnée a caché la perte que le lecteur a le plus besoin de voir."
+msgid "The failure raised when a form-view-flattening lang:ProjectionEmission — one whose lang:projectsSource carries epistemic structure (a gmeow:vantage, a lang:InterpretationAct, two or more co-resident readings, or a lang:Translation) — omits that flattened stratum from its logic:unsupportedConstruct set. Lemon-family and other form-view emissions flatten the epistemic layer, folding vantage-held readings into flat lexical structure; an emission that flattens the epistemic stratum yet names none of it as dropped has hidden the loss the reader most needs to see."
+msgstr "L’échec levé lorsqu’une lang:ProjectionEmission qui aplatit la vue de forme — dont la lang:projectsSource porte une structure épistémique (un gmeow:vantage, un lang:InterpretationAct, deux lectures coexistantes ou plus, ou une lang:Translation) — omet cette strate aplatie de son ensemble logic:unsupportedConstruct. Les émissions de la famille Lemon et les autres émissions de vue de forme aplatissent la couche épistémique, repliant les lectures tenues depuis un point de vue en structure lexicale plate ; une émission qui aplatit la strate épistémique sans en nommer aucune comme abandonnée a caché la perte que le lecteur a le plus besoin de voir."
 
 msgctxt "https://blackcatinformatics.ca/lang/ProjectionSilentDisambiguation|skos:definition"
 msgid "The failure raised when a per-reading lang:ProjectionEmission declares a lang:emittedReadingCount LESS than the number of co-resident readings its lang:projectsSource form holds — the distinct lang:Reading objects reading the form, or the lang:Analysis nodes over it. Distinct from the bundle-wide lang:SilentDisambiguation, which flags a structural collapse in the meaning layer, this failure is projection-scoped: a per-reading emission (CoNLL-U) that produced fewer rows than there are readings has collapsed co-resident readings to a silently-chosen winner at the projection seam, the projection-layer form of fabricating certainty."

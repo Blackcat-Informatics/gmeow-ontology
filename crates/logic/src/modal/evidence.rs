@@ -22,6 +22,7 @@ use super::{
 };
 
 const WIRE_PREFIX: &str = "gmeow-modal-evaluation-v1\0";
+pub(crate) const EVIDENCE_PREFIX: &str = "https://blackcatinformatics.ca/logic/evidence/";
 
 /// An exact positive fact occurrence. Context is part of its identity.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
@@ -55,10 +56,7 @@ fn digest(domain: &str, fields: &[&str]) -> String {
         hash.update((field.len() as u64).to_be_bytes());
         hash.update(field.as_bytes());
     }
-    format!(
-        "https://blackcatinformatics.ca/logic/evidence/{:x}",
-        hash.finalize()
-    )
+    format!("{EVIDENCE_PREFIX}{:x}", hash.finalize())
 }
 
 /// Presence or absence of the selected atom at an explicitly reached world.

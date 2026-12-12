@@ -14,7 +14,7 @@ const VOCABULARY: &str = r#"
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 g:CompetencyQuestion a logic:Class ; logic:subClassOf
  [ a logic:Restriction ; logic:onProperty g:cqRationale ; logic:allValuesFrom [ logic:unionOf (xsd:string rdf:langString rdf:dirLangString) ] ],
- [ a logic:Restriction ; logic:onProperty g:cqReasoning ; logic:allValuesFrom [ logic:oneOf (g:reasoningNone g:reasoningRdfs) ] ] .
+ [ a logic:Restriction ; logic:onProperty g:cqReasoning ; logic:allValuesFrom [ logic:oneOf (g:reasoningNone g:reasoningRdfs g:reasoningLogic) ] ] .
 g:cqRationale a logic:DatatypeProperty ; logic:range rdfs:Literal .
 g:ExampleConformance a logic:Class ; logic:subClassOf
  [ a logic:Restriction ; logic:onProperty g:conformanceRationale ; logic:allValuesFrom [ logic:unionOf (xsd:string rdf:langString rdf:dirLangString) ] ] .
@@ -35,7 +35,6 @@ const RESIDUAL: &str = r#"
 @prefix g: <https://blackcatinformatics.ca/gmeow/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 <urn:authored:legacy> a sh:NodeShape ; sh:targetClass g:CompetencyQuestion ;
- sh:property [ sh:path g:cqReasoning ; sh:in (g:reasoningNone g:reasoningRdfs) ] ;
  sh:property [ sh:path g:cqExpectAsk ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ;
  sh:sparql [ sh:message "Query required" ; sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://blackcatinformatics.ca/gmeow/cqQuery> ?query . } }" ] .
 "#;
@@ -92,10 +91,6 @@ fn cq_rationale_canonical_projection_refuses_numeric_iri_absence_and_mixed_bad_v
 fn cq_rationale_composition_preserves_untouched_legacy_failure_counts_without_duplicates() {
     let shapes = compose(VOCABULARY.as_bytes(), RESIDUAL).unwrap();
     for input in [
-        data(
-            r#"; g:cqRationale "valid" ; g:cqReasoning g:unsupported"#,
-            "",
-        ),
         data(r#"; g:cqRationale "valid" ; g:cqExpectAsk false"#, ""),
         data(r#"; g:cqRationale "valid""#, "").replace(r#"g:cqQuery "ASK { }" ; "#, ""),
     ] {
@@ -104,6 +99,22 @@ fn cq_rationale_composition_preserves_untouched_legacy_failure_counts_without_du
         assert!(!before.conforms);
         assert_eq!(after.conforms, before.conforms);
         assert_eq!(after.results.len(), before.results.len(), "{input}");
+    }
+}
+
+/// The canonical lane restriction admits native queries with data and rejects
+/// a lookalike profile, even without a residual shape on the same path.
+#[test]
+fn competency_reasoning_uses_the_canonical_lane_set() {
+    let shapes = compose(VOCABULARY.as_bytes(), RESIDUAL).expect("DSL projection");
+    for (lane, accepted) in [("g:reasoningLogic", true), ("<urn:reasoningLogic>", false)] {
+        let question = data(
+            &format!(
+                r#"; g:cqRationale "valid" ; g:cqReasoning {lane} ; g:cqDataFile "input.ttl""#
+            ),
+            "",
+        );
+        assert_eq!(results(&shapes, &question).conforms, accepted);
     }
 }
 

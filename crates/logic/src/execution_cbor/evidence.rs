@@ -16,7 +16,8 @@ impl ExecutionCbor for NativeExecutionEvidence {
         &'data self,
         out: &mut W,
     ) -> io::Result<()> {
-        head::write_head(out, head::MAP, 12)?;
+        let has_goals = !self.goal_assessments.is_empty();
+        head::write_head(out, head::MAP, if has_goals { 13 } else { 12 })?;
         head::write_text(out, "input_contract")?;
         ExecutionCbor::write_cbor(&self.input_contract, out)?;
         head::write_text(out, "reachability")?;
@@ -41,6 +42,10 @@ impl ExecutionCbor for NativeExecutionEvidence {
         ExecutionCbor::write_cbor(&self.chase_certificates, out)?;
         head::write_text(out, "witness_derivations")?;
         ExecutionCbor::write_cbor(&self.witness_derivations, out)?;
+        if has_goals {
+            head::write_text(out, "goal_assessments")?;
+            ExecutionCbor::write_cbor(&self.goal_assessments, out)?;
+        }
         Ok(())
     }
 
@@ -58,12 +63,13 @@ impl ExecutionCbor for NativeExecutionEvidence {
         ExecutionCbor::check_depth(&self.classes, remaining)?;
         ExecutionCbor::check_depth(&self.chase_certificates, remaining)?;
         ExecutionCbor::check_depth(&self.witness_derivations, remaining)?;
+        ExecutionCbor::check_depth(&self.goal_assessments, remaining)?;
         Ok(())
     }
 
     fn read_cbor(input: &mut Reader<'_>) -> Result<Self> {
         input.map(|input, count| {
-            if count != 12 {
+            if !matches!(count, 12 | 13) {
                 return Err(input.invalid("wrong native execution field count"));
             }
             input.field("input_contract")?;
@@ -90,6 +96,16 @@ impl ExecutionCbor for NativeExecutionEvidence {
             let chase_certificates = ExecutionCbor::read_cbor(input)?;
             input.field("witness_derivations")?;
             let witness_derivations = ExecutionCbor::read_cbor(input)?;
+            let goal_assessments = if count == 13 {
+                input.field("goal_assessments")?;
+                let records = Vec::read_cbor(input)?;
+                if records.is_empty() {
+                    return Err(input.invalid("empty native goal evidence field"));
+                }
+                records
+            } else {
+                Vec::new()
+            };
             Ok(Self {
                 input_contract,
                 reachability,
@@ -103,6 +119,7 @@ impl ExecutionCbor for NativeExecutionEvidence {
                 classes,
                 chase_certificates,
                 witness_derivations,
+                goal_assessments,
             })
         })
     }

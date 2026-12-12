@@ -94,6 +94,26 @@ fn deterministic_exhaustion_retains_the_original_plan() {
     assert_eq!(plan.certificate().selected, AtomicPhysicalPlan::Original);
     let state = plan.acquire(source()).unwrap();
     assert_eq!(state.receipt().mode, AtomicExecutionMode::Original);
+    let (_, receipt) = state
+        .cancel_unchanged_get_put()
+        .expect("the original update is admitted");
+    assert_eq!(receipt.applied_runtime_rule, None);
+}
+
+/// Acquisition retains a base and its delta. Restoring the focus requires
+/// a third source, even when the requested view is unchanged.
+#[test]
+fn cancellation_cannot_erase_first_stage_retention_refusal() {
+    let mut limited = stage(SOURCE, VIEW, false);
+    limited.limits.max_sources = 2;
+    let composition = AtomicComposition::new(vec![limited, stage(VIEW, FINAL, false)])
+        .expect("the view predicate matches");
+    let plan = composition
+        .optimize(scope(), AtomicOptimizerLimits::default())
+        .expect("the limits are bound to the plan");
+    let state = plan.acquire(source()).expect("base and delta fit");
+    assert!(state.put_shared_scopes(state.view()).is_err());
+    assert!(state.cancel_unchanged_get_put().is_err());
 }
 
 #[test]

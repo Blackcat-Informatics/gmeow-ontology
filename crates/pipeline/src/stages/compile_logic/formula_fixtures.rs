@@ -12,7 +12,7 @@ use gmeow_logic_compile::ir::{Formula, LogicProgram, Term};
 mod json;
 
 const CHANNEL: &str = "pipeline/formula-lowering-fixtures.json";
-const CATS: &str = "slices/grounding/lang/tests/conformance-fixtures/meaning-cats-chase-mice.ttl";
+const CATS: &str = "slices/grounding/lang/tests/conformance-fixtures/meaning-universal-horn.ttl";
 const TYPED: &str = "slices/grounding/logic/examples/typed-ir.ttl";
 const BETWEEN: &str = "https://blackcatinformatics.ca/gmeow/examples/logic/between";
 

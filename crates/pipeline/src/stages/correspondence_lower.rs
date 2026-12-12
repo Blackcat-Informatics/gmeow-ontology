@@ -69,6 +69,8 @@ pub(crate) fn record_worked_envelope(
 /// All four alignment dialects' outputs, keyed by bare file name within each
 /// generated directory.
 pub struct CorrespondenceArtifacts {
+    /// Checked role judgment for the protocol in the same source inventory.
+    pub projection: gmeow_logic::correspondence_exec::protocol::Projection,
     /// Same-read governance declarations for the selected native source program.
     pub catalog_registry: crate::catalog_families::CatalogRegistry,
     /// Physical source proofs for the source-scoped native catalog families.
@@ -137,8 +139,9 @@ pub struct CorrespondenceArtifacts {
 pub fn lower_all(
     root: &Path,
     catalog: Option<&SliceCatalog>,
+    gates: &gmeow_logic::verify::PreparedReasonedGates,
 ) -> gmeow_errors::Result<CorrespondenceArtifacts> {
-    let (onto, ownership) = merge_ontology(root, catalog)?;
+    let (onto, ownership, protocol) = merge_ontology(root, catalog)?;
     let onto_view = DslView::new(&onto);
     let (version, release_date) = read_self_metadata(root)?;
 
@@ -190,12 +193,43 @@ pub fn lower_all(
         gmeow_logic_compile::projections::get_leg::PROFILES,
     )
     .map_err(|e| crate::error::parse_diag(e.to_string()))?;
-    let correspondences = correspondences
+    let mut correspondences = correspondences
         .with_projection_bindings(sparql.bindings.clone())
         .and_then(|program| {
             program.with_projection_profiles(sparql.profiles.values().cloned().collect())
         })
         .map_err(|e| crate::error::parse_diag(e.to_string()))?;
+    let protocol = protocol.ok_or_else(|| {
+        crate::error::parse_diag("missing slices/grounding/logic/examples/protocol.ttl")
+    })?;
+    let projection = gmeow_logic::correspondence_exec::protocol::project_with_gates(
+        &protocol,
+        "http://example.org/protocol/delivery",
+        "http://example.org/protocol/provider",
+        gates,
+    )?;
+    let cell = projection.correspondence().ok_or_else(|| {
+        crate::error::parse_diag(format!(
+            "protocol projection failed: {:?}",
+            projection.refusal()
+        ))
+    })?;
+    if correspondences
+        .correspondences
+        .iter()
+        .any(|prior| prior.iri == cell.iri)
+    {
+        return Err(crate::error::parse_diag(format!(
+            "duplicate role correspondence <{}>",
+            cell.iri
+        )));
+    }
+    // Role judgments join the admitted catalog before law discharge, which
+    // must preserve every identity and can change only the set of claims.
+    correspondences.correspondences.push(cell.clone());
+    correspondences
+        .correspondences
+        .sort_by(|a, b| a.iri.cmp(&b.iri));
     // Required catalog reconstruction proves that transported native support
     // still agrees with the actual canonical ontology used by this lowering.
     let grounding_catalog =
@@ -242,6 +276,7 @@ pub fn lower_all(
         .map_err(|error| crate::error::parse_diag(error.to_string()))?;
 
     Ok(CorrespondenceArtifacts {
+        projection,
         catalog_registry,
         native_kernel_evidence,
         grounding_catalog,
@@ -495,6 +530,7 @@ fn merge_ontology(
 ) -> gmeow_errors::Result<(
     Arc<RdfDataset>,
     crate::catalog_families::native_kernel::SourceOwnership,
+    Option<Arc<RdfDataset>>,
 )> {
     let mut b = RdfDatasetBuilder::new();
     let mut ownership = crate::catalog_families::native_kernel::SourceOwnership::default();
@@ -518,6 +554,7 @@ fn merge_ontology(
         ownership.record_module(owner, &relative.to_string_lossy(), bytes, &ds);
         b.push_dataset(&ds)?;
     }
+    let mut protocol = None;
     for (path, owner, bytes) in slice_artifacts(catalog, ArtifactRole::Example) {
         if !crate::catalog_families::native_kernel::kernel_owner(owner) {
             continue;
@@ -527,11 +564,19 @@ fn merge_ontology(
             .map_err(|error| crate::error::parse_diag(error.to_string()))?;
         let ds = parse_turtle(bytes, &path.display().to_string())?;
         ownership.record_example(owner, &relative.to_string_lossy(), bytes, &ds)?;
+        if relative == Path::new("slices/grounding/logic/examples/protocol.ttl")
+            && protocol.replace(ds).is_some()
+        {
+            return Err(crate::error::parse_diag(
+                "duplicate role projection input".to_owned(),
+            ));
+        }
     }
     Ok((
         b.freeze()
             .map_err(|e| crate::error::parse_diag(e.to_string()))?,
         ownership,
+        protocol,
     ))
 }
 
