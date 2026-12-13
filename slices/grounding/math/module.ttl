@@ -11025,7 +11025,7 @@ math:MultiparameterFiltration
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Multiparameter Filtration"@x-gmeow-english ;
     rdfs:seeAlso math:MultiparameterPersistence , math:Filtration , math:multiparameterInvariantBoundary ;
-    skos:definition "A filtration indexed by a POSET of dimension ≥ 2: a monotone family of substructures of an ambient object indexed not by a single real threshold ε but by a partially ordered parameter space (a distance × density grid, a scale × codensity plane), named through math:filtrationIndexPoset. A subclass of math:MathematicalObject. Its stages are the EXISTING math:FiltrationStage cells reached through the EXISTING math:hasFiltrationStage, but each stage carries a math:multiIndex — a math:Vector giving the stage's coordinates in the parameter poset — RATHER than the single real math:filtrationThreshold that a one-parameter math:Filtration's stages carry. It is NOT the analysis activity math:MultiparameterPersistence (rdfs:seeAlso) that ranges over it — that is a gmeow:Activity, this is the mathematical object it filters. It is NOT a single-parameter math:Filtration: a multiparameter filtration whose stages carry only a real math:filtrationThreshold and no math:multiIndex has collapsed to one parameter (math:CollapsedMultiparameterFiltration), and one whose 2-index coordinates are functionally dependent — a diagonal (t, t) — is genuinely one-parametric despite the 2-tuple (math:DiagonalDegenerateFiltration). Carlsson–Zomorodian proved there is NO complete discrete invariant of multiparameter persistence (math:multiparameterInvariantBoundary), the principled reason it cannot be reduced to a family of one-parameter runs."@x-gmeow-english ;
+    skos:definition "A filtration indexed by a POSET of dimension ≥ 2: a monotone family of substructures of an ambient object indexed not by a single real threshold ε but by a partially ordered parameter space (a distance × density grid, a scale × codensity plane), named through math:filtrationIndexPoset. A subclass of math:MathematicalObject. Its stages are the EXISTING math:FiltrationStage cells reached through the EXISTING math:hasFiltrationStage, but each stage carries a math:multiIndex — a math:Vector giving the stage's coordinates in the parameter poset — RATHER than the single real math:filtrationThreshold that a one-parameter math:Filtration's stages carry. It is NOT the analysis activity math:MultiparameterPersistence (rdfs:seeAlso) that ranges over it — that is a gmeow:Activity, this is the mathematical object it filters. It is NOT a single-parameter math:Filtration: a multiparameter filtration whose stages carry only a real math:filtrationThreshold and no math:multiIndex has collapsed to one parameter (math:CollapsedMultiparameterFiltration), and a declaration with two or more stages must exhibit a pair of coordinate positions with a fixed-coordinate witness in each direction (math:MultiparameterFunctionalDependenceConstraint). Carlsson–Zomorodian proved there is NO complete discrete invariant of multiparameter persistence (math:multiparameterInvariantBoundary), the principled reason it cannot be reduced to a family of one-parameter runs."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:PersistenceModule
@@ -12575,7 +12575,7 @@ math:IncompleteMultiparameterFiltration
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Multiparameter Filtration"@x-gmeow-english ;
-    skos:definition "The failure raised when a math:MultiparameterFiltration lacks its frame — its math:filtrationIndexPoset (the parameter poset its stages index into) or any math:hasFiltrationStage cell. A multiparameter filtration is defined only relative to a declared poset and at least one stage; a bare token naming no poset or no stage says nothing about what it filters and is ill-formed. The declarative missing-frame gate: it is DISTINCT from math:CollapsedMultiparameterFiltration (stages present but carrying only a single real math:filtrationThreshold and no math:multiIndex, the cross-node SPARQL guard) and from math:DiagonalDegenerateFiltration (a functionally dependent 2-index)."@x-gmeow-english ;
+    skos:definition "The failure raised when a math:MultiparameterFiltration lacks its frame — its math:filtrationIndexPoset (the parameter poset its stages index into) or any math:hasFiltrationStage cell. A multiparameter filtration is defined only relative to a declared poset and at least one stage; a bare token naming no poset or no stage says nothing about what it filters and is ill-formed. The declarative missing-frame gate: it is DISTINCT from math:CollapsedMultiparameterFiltration (stages present but carrying only a single real math:filtrationThreshold and no math:multiIndex, the cross-node SPARQL guard) and from math:DiagonalDegenerateFiltration (missing fixed-coordinate evidence across declared stages)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:CollapsedMultiparameterFiltration
@@ -12590,10 +12590,10 @@ math:CollapsedMultiparameterFiltration
 math:DiagonalDegenerateFiltration
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
-    skos:scopeNote "Raised when one filtration index is a function of the other, so the two-index filtration is really one-parametric. Use a one-parameter filtration instead."@x-gmeow-english ;
-    skos:example "A bifiltration whose stage indices are always of the form (t, t) raises this failure."@x-gmeow-english ;
+    skos:scopeNote "Treat this as a finding about the declared stages. Supply stages that exhibit both witness directions for the same pair of coordinate positions when the filtration includes them."@x-gmeow-english ;
+    skos:example "A declaration with stages at (1, 1) and (2, 2) raises this failure because both positions change together."@x-gmeow-english ;
     rdfs:label "Diagonal Degenerate Filtration"@x-gmeow-english ;
-    skos:definition "The failure raised when a math:MultiparameterFiltration's coordinates are FUNCTIONALLY DEPENDENT — one index a function of the other — so the 2-index is genuinely one-parametric despite wearing a 2-tuple: the literal diagonal (t, t) is the simplest case, but (t, 2t), (t, t+1), and any other coordinate pair that never varies independently are equally degenerate. A stage that reindexes a single parameter along such a curve buys none of the extra discrimination a real two-parameter poset gives; it is a one-parameter run in multiparameter clothing. TWO cross-node logic:Constraints jointly enforce this, each lowered to a SHACL sh:sparql constraint (shacl.SPARQLConstraintComponent): math:DiagonalDegenerateFiltrationConstraint catches the literal per-stage diagonal (two components of ONE stage's math:multiIndex at distinct indices sharing the same math:componentValue node, checkable from a single stage), and math:MultiparameterFunctionalDependenceConstraint catches the general case (whenever at least two stages exist, it requires a genuine coordinate-independence WITNESS — two stages whose multi-index VARIES at one position while holding the OTHER position fixed — proving both parameters are actually live; when no such witness exists among the declared stages, the filtration is flagged degenerate, since no functionally-dependent family can ever exhibit one coordinate varying alone). It is subtler than math:CollapsedMultiparameterFiltration: there a multi-index is absent, here it is present but degenerate."@x-gmeow-english ;
+    skos:definition "The failure raised when a math:MultiparameterFiltration with two or more declared stages has no pair of coordinate positions with a fixed-coordinate witness in each direction. For positions i and j, one pair of stages must agree at i and differ at j, and a possibly different pair must agree at j and differ at i. The comparison uses math:componentValue node identity. Equal coordinates within a stage are allowed, extra coordinates may repeat another position, and a single stage supplies insufficient evidence to run this check. A sequence confined to the diagonal fails because neither coordinate changes while the other stays fixed."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IncompletePersistenceModule
@@ -16647,95 +16647,24 @@ math:sipHasMultiIndex a logic:Formula ;
 math:sipMultiIndexAtom a logic:Formula ; logic:relation math:multiIndex ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "mi" ] .
 
-# Diagonal degeneracy: a 2-index whose two coordinates are functionally
-# dependent — the diagonal (t, t) — is genuinely one-parametric despite the 2-tuple. A
-# cross-node "NOT EXISTS a bad witness" formula (in the style of math:ChartDimensionConstraint):
-# a stage's math:multiIndex must NOT carry two components at DISTINCT indices sharing the same
-# math:componentValue. A shared coordinate value across distinct positions witnesses the
-# diagonal collapse (math:DiagonalDegenerateFiltration). Projected to a sh:SPARQLConstraint
-# (shacl.SPARQLConstraintComponent).
-math:DiagonalDegenerateFiltrationConstraint
-    a logic:Constraint ;
-    rdfs:label "Diagonal-degenerate-filtration constraint (multi-index coordinates must not be functionally dependent)"@x-gmeow-english ;
-    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
-    gmeow:graphBoxRole gmeow:boxTBox ;
-    skos:definition "A closed-world integrity constraint forbidding a diagonal-degenerate math:MultiparameterFiltration: a stage's math:multiIndex math:Vector must NOT carry two math:hasComponent cells at DISTINCT math:atIndex positions whose math:componentValue is the SAME node — a (t, t) diagonal index that reindexes a single parameter and is genuinely one-parametric despite the 2-tuple (math:DiagonalDegenerateFiltration). A NOT-EXISTS cross-node equality modelled on math:ChartDimensionConstraint; subtler than math:CollapsedMultiparameterFiltration (there the multi-index is absent, here present but degenerate)."@x-gmeow-english ;
-    logic:formalizes math:MultiparameterFiltration ;
-    gmeow:enforcesFailureClass math:DiagonalDegenerateFiltration ;
-    logic:severity "Violation" ;
-    logic:message "A math:MultiparameterFiltration stage's math:multiIndex must not carry two components at distinct indices sharing the same math:componentValue; a diagonal (t, t) index is functionally dependent and genuinely one-parametric (math:DiagonalDegenerateFiltration)." ;
-    logic:integrity math:ddfForall .
-math:ddfForall a logic:Formula ;
-    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
-    logic:forall math:ddfImpl .
-math:ddfImpl a logic:Formula ; logic:antecedent math:ddfGuard ; logic:consequent math:ddfNot .
-math:ddfGuard a logic:Formula ; logic:relation rdf:type ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri math:MultiparameterFiltration ] .
-math:ddfNot a logic:Formula ; logic:not math:ddfExists .
-math:ddfExists a logic:Formula ;
-    logic:quantifiedVariable
-        [ logic:termIndex 0 ; logic:termVariable "stage" ] ,
-        [ logic:termIndex 1 ; logic:termVariable "mi" ] ,
-        [ logic:termIndex 2 ; logic:termVariable "c1" ] ,
-        [ logic:termIndex 3 ; logic:termVariable "c2" ] ,
-        [ logic:termIndex 4 ; logic:termVariable "i1" ] ,
-        [ logic:termIndex 5 ; logic:termVariable "i2" ] ,
-        [ logic:termIndex 6 ; logic:termVariable "val" ] ;
-    logic:exists math:ddfBody .
-math:ddfBody a logic:Formula ;
-    logic:and math:ddfStage , math:ddfMi , math:ddfC1 , math:ddfC2 , math:ddfI1 , math:ddfI2 , math:ddfDistinct , math:ddfV1 , math:ddfV2 .
-math:ddfStage a logic:Formula ; logic:relation math:hasFiltrationStage ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "stage" ] .
-math:ddfMi a logic:Formula ; logic:relation math:multiIndex ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "stage" ] , [ logic:termIndex 1 ; logic:termVariable "mi" ] .
-math:ddfC1 a logic:Formula ; logic:relation math:hasComponent ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "mi" ] , [ logic:termIndex 1 ; logic:termVariable "c1" ] .
-math:ddfC2 a logic:Formula ; logic:relation math:hasComponent ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "mi" ] , [ logic:termIndex 1 ; logic:termVariable "c2" ] .
-math:ddfI1 a logic:Formula ; logic:relation math:atIndex ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "c1" ] , [ logic:termIndex 1 ; logic:termVariable "i1" ] .
-math:ddfI2 a logic:Formula ; logic:relation math:atIndex ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "c2" ] , [ logic:termIndex 1 ; logic:termVariable "i2" ] .
-math:ddfDistinct a logic:Formula ; logic:relation logic:termDistinct ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "i1" ] , [ logic:termIndex 1 ; logic:termVariable "i2" ] .
-math:ddfV1 a logic:Formula ; logic:relation math:componentValue ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "c1" ] , [ logic:termIndex 1 ; logic:termVariable "val" ] .
-math:ddfV2 a logic:Formula ; logic:relation math:componentValue ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "c2" ] , [ logic:termIndex 1 ; logic:termVariable "val" ] .
-
-# General functional dependence: math:DiagonalDegenerateFiltrationConstraint above only
-# catches the LITERAL diagonal (t, t) — two components of ONE stage sharing the same
-# math:componentValue node. It is blind to (t, 2t), (t, t+1), or any other coordinate pair
-# that is a function of the other but never literally equal: two DISTINCT stages of such a
-# family always differ at BOTH positions together, never at one position alone. So the
-# general guard is a POSITIVE coordinate-independence WITNESS requirement (in the style of
-# math:CollapsedMultiparameterFiltrationConstraint's guarded existence): whenever a
-# math:MultiparameterFiltration has at least two DISTINCT math:hasFiltrationStage cells,
-# there MUST exist two stages whose math:multiIndex VARIES at one math:atIndex position
-# (distinct math:componentValue there) while holding the OTHER position FIXED (the SAME
-# math:componentValue node there) — an incomparability/antichain witness proving both
-# parameters are actually live. No functionally-dependent family can ever produce such a
-# witness (holding one coordinate fixed forces the other fixed too), so its absence among
-# ≥ 2 declared stages witnesses degeneracy (math:DiagonalDegenerateFiltration) exactly as
-# surely as the literal-diagonal case. A filtration with fewer than two stages cannot be
-# tested either way and stays inert (as does math:DiagonalDegenerateFiltrationConstraint's
-# own single-stage check, which remains the ONLY guard able to catch a one-stage diagonal).
-# Projected to a sh:SPARQLConstraint (shacl.SPARQLConstraintComponent).
+# Two witnesses for one pair of coordinates give evidence in both directions.
+# Each witness holds one coordinate fixed while the other changes. The two
+# witnesses may use different pairs of stages.
 math:MultiparameterFunctionalDependenceConstraint
     a logic:Constraint ;
-    rdfs:label "Multiparameter functional-dependence constraint (a coordinate-independence witness is required)"@x-gmeow-english ;
+    rdfs:label "Multiparameter functional-dependence constraint (two witness directions for one pair of positions)"@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     gmeow:graphBoxRole gmeow:boxTBox ;
-    skos:definition "A closed-world integrity constraint requiring a math:MultiparameterFiltration to DEMONSTRATE its coordinate independence through its declared stages, rather than only ruling out the literal (t, t) diagonal. Functional dependence t₂ = f(t₁) is not decidable from a finite set of stage samples — any two index points are consistent with some function through them — so this is authored honestly as a declaration-completeness check: whenever a filtration has at least two distinct math:hasFiltrationStage cells, there MUST exist two stages whose math:multiIndex vectors share the SAME math:componentValue node at one math:atIndex position (a coordinate held fixed) while carrying distinct math:componentValue nodes at another (a coordinate varied) — the fix-one-vary-another witness proving at least one coordinate moves free of another. A degenerate family sampled only along a curve t₂ = f(t₁) — e.g. (t, 2t) or (t, t+1) — never fixes one coordinate while moving the other, so it cannot exhibit the witness and fires math:DiagonalDegenerateFiltration; a genuine grid such as (1,2), (1,3), (2,3) exhibits it. The witness compares math:componentValue by NODE identity, so equal coordinates across stages must reuse the same value node (the convention the multiparameter fixtures already follow). The literal single-stage diagonal (t, t) is the separate math:DiagonalDegenerateFiltrationConstraint (checkable from one stage alone); this is its cross-stage complement, and general functional-dependence detection beyond the fixed-coordinate witness is the honest boundary math:multiparameterDependenceBoundary."@x-gmeow-english ;
+    skos:definition "A closed-world declaration check for a math:MultiparameterFiltration with two or more distinct declared stages. Choose two distinct math:atIndex positions. A pair of stages must agree at the first position and differ at the second. A pair must also agree at the second and differ at the first. Both comparisons use math:componentValue node identity, and the witnesses may use different stages. One qualifying pair of positions is sufficient, including in higher-dimensional declarations with redundant coordinates."@x-gmeow-english ;
     logic:formalizes math:MultiparameterFiltration ;
     gmeow:enforcesFailureClass math:DiagonalDegenerateFiltration ;
     logic:severity "Violation" ;
-    logic:message "A math:MultiparameterFiltration with two or more declared stages must exhibit a fix-one-vary-another witness — two stages sharing the same math:componentValue node at one math:atIndex position while differing at another; its absence means the declared stages are consistent with a functional dependence t₂ = f(t₁) and have not shown the filtration genuinely multi-parametric (math:DiagonalDegenerateFiltration)." ;
+    logic:message "A math:MultiparameterFiltration with two or more declared stages must exhibit a pair of coordinate positions with a fixed-coordinate witness in each direction (math:DiagonalDegenerateFiltration)." ;
     logic:integrity math:mfdForall .
 math:mfdForall a logic:Formula ;
     logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
     logic:forall math:mfdImpl .
-math:mfdImpl a logic:Formula ; logic:antecedent math:mfdGuard ; logic:consequent math:mfdWitness .
+math:mfdImpl a logic:Formula ; logic:antecedent math:mfdGuard ; logic:consequent math:mfdBidirectional .
 
 # Guard: this is a math:MultiparameterFiltration AND has at least two distinct stages —
 # without the stage-count gate, a legitimately single-stage filtration (which cannot possibly
@@ -16755,7 +16684,19 @@ math:mfdG2 a logic:Formula ; logic:relation math:hasFiltrationStage ;
 math:mfdGDistinct a logic:Formula ; logic:relation logic:termDistinct ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "gs1" ] , [ logic:termIndex 1 ; logic:termVariable "gs2" ] .
 
-# Consequent: the positive existential coordinate-independence witness itself.
+# Find a pair of distinct positions with a witness in each direction. Compare
+# position literals numerically and share the RDF value nodes held fixed.
+math:mfdBidirectional a logic:Formula ;
+    logic:quantifiedVariable
+        [ logic:termIndex 0 ; logic:termVariable "iVary" ] ,
+        [ logic:termIndex 1 ; logic:termVariable "iFixed" ] ;
+    logic:exists math:mfdBidirectionalBody .
+math:mfdBidirectionalBody a logic:Formula ;
+    logic:and math:mfdDistinctPositions , math:mfdWitness , math:mfdReverseWitness .
+math:mfdDistinctPositions a logic:Formula ; logic:relation logic:termDistinct ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "iVary" ] , [ logic:termIndex 1 ; logic:termVariable "iFixed" ] .
+
+# The first witness varies iVary while holding iFixed constant.
 math:mfdWitness a logic:Formula ;
     logic:quantifiedVariable
         [ logic:termIndex 0 ; logic:termVariable "stage1" ] ,
@@ -16766,16 +16707,17 @@ math:mfdWitness a logic:Formula ;
         [ logic:termIndex 5 ; logic:termVariable "cVary2" ] ,
         [ logic:termIndex 6 ; logic:termVariable "cFixed1" ] ,
         [ logic:termIndex 7 ; logic:termVariable "cFixed2" ] ,
-        [ logic:termIndex 8 ; logic:termVariable "iVary" ] ,
-        [ logic:termIndex 9 ; logic:termVariable "iFixed" ] ,
-        [ logic:termIndex 10 ; logic:termVariable "vVary1" ] ,
-        [ logic:termIndex 11 ; logic:termVariable "vVary2" ] ,
-        [ logic:termIndex 12 ; logic:termVariable "vFixed" ] ;
+        [ logic:termIndex 8 ; logic:termVariable "vVary1" ] ,
+        [ logic:termIndex 9 ; logic:termVariable "vVary2" ] ,
+        [ logic:termIndex 10 ; logic:termVariable "vFixed" ] ,
+        [ logic:termIndex 11 ; logic:termVariable "varyPosition2" ] ,
+        [ logic:termIndex 12 ; logic:termVariable "fixedPosition2" ] ;
     logic:exists math:mfdWitnessBody .
 math:mfdWitnessBody a logic:Formula ;
     logic:and math:mfdW01 , math:mfdW02 , math:mfdW03 , math:mfdW04 , math:mfdW05 , math:mfdW06 ,
         math:mfdW07 , math:mfdW08 , math:mfdW09 , math:mfdW10 , math:mfdW11 , math:mfdW12 ,
-        math:mfdW13 , math:mfdW14 , math:mfdW15 , math:mfdW16 , math:mfdW17 , math:mfdW18 , math:mfdW19 .
+        math:mfdW13 , math:mfdW14 , math:mfdW15 , math:mfdW16 , math:mfdW17 , math:mfdW18 ,
+        math:mfdWPosition1 , math:mfdWPosition2 .
 math:mfdW01 a logic:Formula ; logic:relation math:hasFiltrationStage ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "stage1" ] .
 math:mfdW02 a logic:Formula ; logic:relation math:hasFiltrationStage ;
@@ -16795,35 +16737,104 @@ math:mfdW08 a logic:Formula ; logic:relation math:componentValue ;
 math:mfdW09 a logic:Formula ; logic:relation math:hasComponent ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "mi2" ] , [ logic:termIndex 1 ; logic:termVariable "cVary2" ] .
 math:mfdW10 a logic:Formula ; logic:relation math:atIndex ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "cVary2" ] , [ logic:termIndex 1 ; logic:termVariable "iVary" ] .
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "cVary2" ] , [ logic:termIndex 1 ; logic:termVariable "varyPosition2" ] .
+math:mfdWPosition1 a logic:Formula ; logic:relation logic:termEqual ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "varyPosition2" ] , [ logic:termIndex 1 ; logic:termVariable "iVary" ] .
 math:mfdW11 a logic:Formula ; logic:relation math:componentValue ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "cVary2" ] , [ logic:termIndex 1 ; logic:termVariable "vVary2" ] .
 math:mfdW12 a logic:Formula ; logic:relation logic:termDistinct ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "vVary1" ] , [ logic:termIndex 1 ; logic:termVariable "vVary2" ] .
-math:mfdW13 a logic:Formula ; logic:relation logic:termDistinct ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "iVary" ] , [ logic:termIndex 1 ; logic:termVariable "iFixed" ] .
-math:mfdW14 a logic:Formula ; logic:relation math:hasComponent ;
+math:mfdW13 a logic:Formula ; logic:relation math:hasComponent ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "mi1" ] , [ logic:termIndex 1 ; logic:termVariable "cFixed1" ] .
-math:mfdW15 a logic:Formula ; logic:relation math:atIndex ;
+math:mfdW14 a logic:Formula ; logic:relation math:atIndex ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "cFixed1" ] , [ logic:termIndex 1 ; logic:termVariable "iFixed" ] .
-math:mfdW16 a logic:Formula ; logic:relation math:componentValue ;
+math:mfdW15 a logic:Formula ; logic:relation math:componentValue ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "cFixed1" ] , [ logic:termIndex 1 ; logic:termVariable "vFixed" ] .
-math:mfdW17 a logic:Formula ; logic:relation math:hasComponent ;
+math:mfdW16 a logic:Formula ; logic:relation math:hasComponent ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "mi2" ] , [ logic:termIndex 1 ; logic:termVariable "cFixed2" ] .
-math:mfdW18 a logic:Formula ; logic:relation math:atIndex ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "cFixed2" ] , [ logic:termIndex 1 ; logic:termVariable "iFixed" ] .
-math:mfdW19 a logic:Formula ; logic:relation math:componentValue ;
+math:mfdW17 a logic:Formula ; logic:relation math:atIndex ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "cFixed2" ] , [ logic:termIndex 1 ; logic:termVariable "fixedPosition2" ] .
+math:mfdWPosition2 a logic:Formula ; logic:relation logic:termEqual ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "fixedPosition2" ] , [ logic:termIndex 1 ; logic:termVariable "iFixed" ] .
+math:mfdW18 a logic:Formula ; logic:relation math:componentValue ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "cFixed2" ] , [ logic:termIndex 1 ; logic:termVariable "vFixed" ] .
 
-# The honest residue of the non-collapse guard: general functional-dependence detection
-# t₂ = f(t₁) is not decidable from finitely many stage samples, so it is recorded as a
-# boundary rather than faked as an unsound first-order predicate.
+# The reverse witness holds iVary constant while varying iFixed.
+math:mfdReverseWitness a logic:Formula ;
+    logic:quantifiedVariable
+        [ logic:termIndex 0 ; logic:termVariable "reverseStage1" ] ,
+        [ logic:termIndex 1 ; logic:termVariable "reverseStage2" ] ,
+        [ logic:termIndex 2 ; logic:termVariable "reverseMi1" ] ,
+        [ logic:termIndex 3 ; logic:termVariable "reverseMi2" ] ,
+        [ logic:termIndex 4 ; logic:termVariable "reverseCVary1" ] ,
+        [ logic:termIndex 5 ; logic:termVariable "reverseCVary2" ] ,
+        [ logic:termIndex 6 ; logic:termVariable "reverseCFixed1" ] ,
+        [ logic:termIndex 7 ; logic:termVariable "reverseCFixed2" ] ,
+        [ logic:termIndex 8 ; logic:termVariable "reverseVVary1" ] ,
+        [ logic:termIndex 9 ; logic:termVariable "reverseVVary2" ] ,
+        [ logic:termIndex 10 ; logic:termVariable "reverseVFixed" ] ,
+        [ logic:termIndex 11 ; logic:termVariable "reverseVaryPosition1" ] ,
+        [ logic:termIndex 12 ; logic:termVariable "reverseVaryPosition2" ] ,
+        [ logic:termIndex 13 ; logic:termVariable "reverseFixedPosition1" ] ,
+        [ logic:termIndex 14 ; logic:termVariable "reverseFixedPosition2" ] ;
+    logic:exists math:mfdReverseWitnessBody .
+math:mfdReverseWitnessBody a logic:Formula ;
+    logic:and math:mfdR01 , math:mfdR02 , math:mfdR03 , math:mfdR04 , math:mfdR05 , math:mfdR06 ,
+        math:mfdR07 , math:mfdR08 , math:mfdR09 , math:mfdR10 , math:mfdR11 , math:mfdR12 ,
+        math:mfdR13 , math:mfdR14 , math:mfdR15 , math:mfdR16 , math:mfdR17 , math:mfdR18 ,
+        math:mfdRPosition1 , math:mfdRPosition2 , math:mfdRPosition3 , math:mfdRPosition4 .
+math:mfdR01 a logic:Formula ; logic:relation math:hasFiltrationStage ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "reverseStage1" ] .
+math:mfdR02 a logic:Formula ; logic:relation math:hasFiltrationStage ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "reverseStage2" ] .
+math:mfdR03 a logic:Formula ; logic:relation logic:termDistinct ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseStage1" ] , [ logic:termIndex 1 ; logic:termVariable "reverseStage2" ] .
+math:mfdR04 a logic:Formula ; logic:relation math:multiIndex ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseStage1" ] , [ logic:termIndex 1 ; logic:termVariable "reverseMi1" ] .
+math:mfdR05 a logic:Formula ; logic:relation math:multiIndex ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseStage2" ] , [ logic:termIndex 1 ; logic:termVariable "reverseMi2" ] .
+math:mfdR06 a logic:Formula ; logic:relation math:hasComponent ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseMi1" ] , [ logic:termIndex 1 ; logic:termVariable "reverseCVary1" ] .
+math:mfdR07 a logic:Formula ; logic:relation math:atIndex ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseCVary1" ] , [ logic:termIndex 1 ; logic:termVariable "reverseVaryPosition1" ] .
+math:mfdRPosition1 a logic:Formula ; logic:relation logic:termEqual ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseVaryPosition1" ] , [ logic:termIndex 1 ; logic:termVariable "iFixed" ] .
+math:mfdR08 a logic:Formula ; logic:relation math:componentValue ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseCVary1" ] , [ logic:termIndex 1 ; logic:termVariable "reverseVVary1" ] .
+math:mfdR09 a logic:Formula ; logic:relation math:hasComponent ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseMi2" ] , [ logic:termIndex 1 ; logic:termVariable "reverseCVary2" ] .
+math:mfdR10 a logic:Formula ; logic:relation math:atIndex ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseCVary2" ] , [ logic:termIndex 1 ; logic:termVariable "reverseVaryPosition2" ] .
+math:mfdRPosition2 a logic:Formula ; logic:relation logic:termEqual ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseVaryPosition2" ] , [ logic:termIndex 1 ; logic:termVariable "iFixed" ] .
+math:mfdR11 a logic:Formula ; logic:relation math:componentValue ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseCVary2" ] , [ logic:termIndex 1 ; logic:termVariable "reverseVVary2" ] .
+math:mfdR12 a logic:Formula ; logic:relation logic:termDistinct ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseVVary1" ] , [ logic:termIndex 1 ; logic:termVariable "reverseVVary2" ] .
+math:mfdR13 a logic:Formula ; logic:relation math:hasComponent ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseMi1" ] , [ logic:termIndex 1 ; logic:termVariable "reverseCFixed1" ] .
+math:mfdR14 a logic:Formula ; logic:relation math:atIndex ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseCFixed1" ] , [ logic:termIndex 1 ; logic:termVariable "reverseFixedPosition1" ] .
+math:mfdRPosition3 a logic:Formula ; logic:relation logic:termEqual ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseFixedPosition1" ] , [ logic:termIndex 1 ; logic:termVariable "iVary" ] .
+math:mfdR15 a logic:Formula ; logic:relation math:componentValue ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseCFixed1" ] , [ logic:termIndex 1 ; logic:termVariable "reverseVFixed" ] .
+math:mfdR16 a logic:Formula ; logic:relation math:hasComponent ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseMi2" ] , [ logic:termIndex 1 ; logic:termVariable "reverseCFixed2" ] .
+math:mfdR17 a logic:Formula ; logic:relation math:atIndex ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseCFixed2" ] , [ logic:termIndex 1 ; logic:termVariable "reverseFixedPosition2" ] .
+math:mfdRPosition4 a logic:Formula ; logic:relation logic:termEqual ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseFixedPosition2" ] , [ logic:termIndex 1 ; logic:termVariable "iVary" ] .
+math:mfdR18 a logic:Formula ; logic:relation math:componentValue ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseCFixed2" ] , [ logic:termIndex 1 ; logic:termVariable "reverseVFixed" ] .
+
+# A finite declaration cannot establish a functional relationship at omitted stages.
 math:multiparameterDependenceBoundary
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
-    rdfs:label "general multiparameter functional-dependence detection (t₂ = f(t₁) from finite samples): an honest recorded boundary"@x-gmeow-english ;
+    rdfs:label "Functional dependence across the full multiparameter index domain"@x-gmeow-english ;
     logic:expressivenessBoundary logic:SecondOrder ;
     logic:preservationKind logic:Unsupported ;
-    skos:definition "The loss-ledger boundary record backing the non-collapse guard for math:MultiparameterFiltration. Deciding whether a filtration's second coordinate is a function of the first — t₂ = f(t₁) for an ARBITRARY f — from its finitely many declared math:hasFiltrationStage samples is not first-order decidable: any finite set of index points is consistent with some function through them, so no first-order witness separates a genuinely two-parameter family from one secretly sampled along a curve. Two executable checks cover the decidable cases: math:DiagonalDegenerateFiltrationConstraint catches the literal single-stage diagonal (t, t), and math:MultiparameterFunctionalDependenceConstraint requires the declared stages to DEMONSTRATE independence through a fix-one-vary-another witness (its absence flags samples consistent with a dependence). What stays here is only the undecidable general case — detecting an arbitrary latent f no declaration exposes — so this record is the honest mathematical residue, not a scope dodge. A sibling of math:cellBoundarySumBoundary and math:smoothnessBoundary."@x-gmeow-english .
+    skos:definition "A boundary of the finite witness check for math:MultiparameterFiltration. Two declared stages that agree at one position and differ at another refute the corresponding functional dependence on any index set containing both stages. When the declared stages provide no witness, additional stages may supply one."@x-gmeow-english .
 
 # Zigzag non-degeneracy: a math:ZigzagDiagram must declare at least one
 # math:backwardArrow, or it has collapsed to forward-only single-parameter persistence. A
