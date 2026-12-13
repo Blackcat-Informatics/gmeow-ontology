@@ -311,7 +311,9 @@ impl Source {
             quantities,
             get: Term::iri(get),
             put: Term::iri(put),
-            program_sha256: super::digest(program.content_key().as_bytes()),
+            program_sha256: purrdf_hash::hex::encode(&purrdf_hash::sha2::Sha256::digest(
+                program.content_key().as_bytes(),
+            )),
         })
     }
 

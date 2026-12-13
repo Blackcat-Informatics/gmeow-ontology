@@ -1159,9 +1159,7 @@ fn emit_accepted_transfers(transfers: &[gmeow_slice_quality::gate::AcceptedTrans
 
 /// The local name of an IRI (the tail after the last `/` or `#`) — used to match a
 /// rubric axis or tier IRI against the bare local name the gate reasons over.
-fn axis_local_name(iri: &str) -> &str {
-    iri.rsplit(['/', '#']).next().unwrap_or(iri)
-}
+use gmeow_ns::local_name as axis_local_name;
 
 /// Project the ontology-resident `gmeow:AxisFloorCommitment` set into the
 /// `(slice IRI, axis local name) → floor` map the per-axis floor pass and the
@@ -1924,31 +1922,9 @@ fn base_rubric_at(root: &Path, base: &str) -> gmeow_errors::Result<Option<Rubric
 /// exemption producer (staleness gate), so `crates/` is walked exactly once rather
 /// than once per symbol.
 fn resolvable_symbols(root: &Path) -> std::collections::HashSet<String> {
-    let mut names = std::collections::HashSet::new();
-    scan_rs(&root.join("crates"), &mut |text| {
-        names.extend(gmeow_validate::constitution::rust_item_names(text));
-    });
-    names
-}
-
-/// Walk `.rs` files under `dir`, calling `f` with each file's text.
-fn scan_rs(dir: &Path, f: &mut impl FnMut(&str)) {
-    let Ok(rd) = std::fs::read_dir(dir) else {
-        return;
-    };
-    for e in rd.flatten() {
-        let p = e.path();
-        if p.is_dir() {
-            if p.file_name().is_some_and(|n| n == "target") {
-                continue;
-            }
-            scan_rs(&p, f);
-        } else if p.extension().is_some_and(|x| x == "rs")
-            && let Ok(text) = std::fs::read_to_string(&p)
-        {
-            f(&text);
-        }
-    }
+    gmeow_validate::constitution::rust_item_names_under(&root.join("crates"))
+        .into_iter()
+        .collect()
 }
 
 /// Which axes the seeder targets: exactly one named rubric axis, or every rubric

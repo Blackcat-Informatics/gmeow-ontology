@@ -16,6 +16,16 @@
 #   [[job.variant]] {symbol, file, detector, criterion (a|b|c|layering), anchor, reason}
 # [[distinct]] sanctions exactly one census group by its exact member set.
 
+[[distinct]]
+members = [
+    "gmeow_cli::error::ProverFailed::source",
+    "gmeow_logic::probabilistic::model_selection::ModelSelectionFailure::source",
+]
+kind = "body"
+criterion = "a"
+anchor = "gmeow_logic::probabilistic::model_selection::ModelSelectionFailure"
+reason = "The CLI error borrows its boxed heterogeneous upstream error. The model selection error borrows its owned typed PreservedDiagnostic so callers can recover the exact probabilistic refusal and its evidence."
+
 [[job]]
 id = "iri-reference-resolution"
 summary = "RFC 3986 reference resolution: the base-precedence chain and the reference arithmetic"
@@ -298,7 +308,7 @@ vectors = []
 bench = []
 sites = []
 replaces_external = []
-enforced = false
+enforced = true
 
 [job.forbidden]
 constants = []

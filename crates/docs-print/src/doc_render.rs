@@ -203,16 +203,15 @@ fn page_label(map: &SourceToPageMap, page: &str) -> String {
 /// page-scoped, disambiguated heading slug. Globally unique (page injective, slug
 /// page-scoped unique).
 fn anchor_label(map: &SourceToPageMap, page: &str, slug: &str) -> String {
-    let suffix: String = slug
-        .bytes()
-        .map(|b| {
-            if b.is_ascii_alphanumeric() || b == b'-' {
-                char::from(b).to_string()
-            } else {
-                format!("_{b:02x}")
-            }
-        })
-        .collect();
+    let mut suffix = String::with_capacity(slug.len());
+    for byte in slug.bytes() {
+        if byte.is_ascii_alphanumeric() || byte == b'-' {
+            suffix.push(char::from(byte));
+        } else {
+            suffix.push('_');
+            purrdf_hash::hex::encode_into(&[byte], &mut suffix);
+        }
+    }
     format!("{}--{suffix}", page_label(map, page))
 }
 

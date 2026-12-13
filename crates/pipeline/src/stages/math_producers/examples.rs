@@ -81,14 +81,6 @@ pub(super) fn select(
 const MATH_EXAMPLE: &str = "https://blackcatinformatics.ca/gmeow/examples/math/";
 const FORECAST: &str = "forecastWorld";
 
-fn invalid(message: impl Into<String>) -> Diag {
-    Diag::of_kind(crate::error::StageFailed {
-        cause: None,
-        stage: "stage-math-producers".to_owned(),
-        message: format!("forecastWorld: {}", message.into()),
-    })
-}
-
 fn marginal(
     answer: &ProbAnswer,
     name: &str,
@@ -100,13 +92,18 @@ fn marginal(
         .bindings
         .iter()
         .find(|binding| binding.vars.len() == 1 && binding.vars.get("Event") == Some(&iri))
-        .ok_or_else(|| invalid(format!("missing marginal for {iri}")))?;
+        .ok_or_else(|| {
+            super::invalid_example("forecastWorld", format!("missing marginal for {iri}"))
+        })?;
     let expected = ExactRational::from_ratio(numerator, denominator)?;
     if binding.probability.value() != &expected {
-        return Err(invalid(format!(
-            "expected P({name}) = {expected}, got {}",
-            binding.probability
-        )));
+        return Err(super::invalid_example(
+            "forecastWorld",
+            format!(
+                "expected P({name}) = {expected}, got {}",
+                binding.probability
+            ),
+        ));
     }
     Ok(binding.probability.clone())
 }
@@ -128,13 +125,16 @@ fn infer(store: &WorldStore, graph: &str, program: &QProgram) -> Result<ProbAnsw
         || result.provenance.context.world != graph
         || answer.bindings.len() != 3
     {
-        return Err(invalid(format!(
-            "expected three exact marginals in <{graph}>, got {} with {} evaluation and {} completeness in <{}>",
-            answer.bindings.len(),
-            result.evaluation,
-            result.completeness,
-            result.provenance.context.world
-        )));
+        return Err(super::invalid_example(
+            "forecastWorld",
+            format!(
+                "expected three exact marginals in <{graph}>, got {} with {} evaluation and {} completeness in <{}>",
+                answer.bindings.len(),
+                result.evaluation,
+                result.completeness,
+                result.provenance.context.world
+            ),
+        ));
     }
     Ok(answer)
 }
@@ -154,7 +154,10 @@ pub(super) fn forecast(examples: &RdfDataset, graph: &str) -> Result<Arc<RdfData
         )
         .is_empty()
     {
-        return Err(invalid("expected a logic:World declaration"));
+        return Err(super::invalid_example(
+            "forecastWorld",
+            "expected a logic:World declaration",
+        ));
     }
     let links = store.quads_for_pattern_in_world(
         graph,
@@ -163,7 +166,10 @@ pub(super) fn forecast(examples: &RdfDataset, graph: &str) -> Result<Arc<RdfData
         None,
     );
     let [link] = links.as_slice() else {
-        return Err(invalid("expected exactly one logic:probabilityModel"));
+        return Err(super::invalid_example(
+            "forecastWorld",
+            "expected exactly one logic:probabilityModel",
+        ));
     };
     let mut program = parse_query_program(&format!(
         ":- prefix(ex, '{MATH_EXAMPLE}').
@@ -174,28 +180,43 @@ pub(super) fn forecast(examples: &RdfDataset, graph: &str) -> Result<Arc<RdfData
          ?- ex:forecastEvent(ex:forecastDay, Event)."
     ))?;
     let Some(QProbModel::Artifact(selection)) = &program.prob_model else {
-        return Err(invalid("expected a query selecting a joint table"));
+        return Err(super::invalid_example(
+            "forecastWorld",
+            "expected a query selecting a joint table",
+        ));
     };
     if link.o.as_iri() != Some(selection.artifact.as_str()) {
-        return Err(invalid(format!(
-            "expected logic:probabilityModel <{}>, got {:?}",
-            selection.artifact, link.o
-        )));
+        return Err(super::invalid_example(
+            "forecastWorld",
+            format!(
+                "expected logic:probabilityModel <{}>, got {:?}",
+                selection.artifact, link.o
+            ),
+        ));
     }
 
     let joint = infer(&store, graph, &program)
         .map_err(|error| error.with_context("evaluate the selected forecast joint table"))?;
     let Some(model) = &joint.selected_model else {
-        return Err(invalid("missing selected model identity"));
+        return Err(super::invalid_example(
+            "forecastWorld",
+            "missing selected model identity",
+        ));
     };
     if model.artifact != selection.artifact
         || model.kind != format!("{MATH_NS}JointProbabilityTable")
         || model.digest.is_empty()
     {
-        return Err(invalid(format!("unexpected selected model {model:?}")));
+        return Err(super::invalid_example(
+            "forecastWorld",
+            format!("unexpected selected model {model:?}"),
+        ));
     }
     let [rain, sprinkler] = selection.variables.as_slice() else {
-        return Err(invalid("expected both forecast facts"));
+        return Err(super::invalid_example(
+            "forecastWorld",
+            "expected both forecast facts",
+        ));
     };
     let [rain_mass, sprinkler_mass] = individual_marginals(&joint)?;
     marginal(&joint, "both", "3", "10")?;
@@ -213,7 +234,8 @@ pub(super) fn forecast(examples: &RdfDataset, graph: &str) -> Result<Arc<RdfData
     let independent = infer(&store, graph, &program)
         .map_err(|error| error.with_context("evaluate the independent forecast comparison"))?;
     if independent.selected_model.is_some() {
-        return Err(invalid(
+        return Err(super::invalid_example(
+            "forecastWorld",
             "independence unexpectedly selected a model artifact",
         ));
     }

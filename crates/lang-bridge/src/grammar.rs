@@ -1601,19 +1601,25 @@ impl EbnfBridge {
     }
 }
 
-impl Bridge for EbnfBridge {
-    fn lift(&self, bytes: &[u8]) -> Result<Lifted, IngestDiagnostic> {
-        lift_grammar(&parse_grammar(bytes, Formalism::Ebnf)?)
-    }
+macro_rules! grammar_bridge {
+    ($bridge:ty, $formalism:path) => {
+        impl Bridge for $bridge {
+            fn lift(&self, bytes: &[u8]) -> Result<Lifted, IngestDiagnostic> {
+                lift_grammar(&parse_grammar(bytes, $formalism)?)
+            }
 
-    fn emit(&self, lifted: &Lifted) -> Vec<u8> {
-        lifted
-            .surfaces
-            .first()
-            .map(|s| s.text.clone().into_bytes())
-            .unwrap_or_default()
-    }
+            fn emit(&self, lifted: &Lifted) -> Vec<u8> {
+                lifted
+                    .surfaces
+                    .first()
+                    .map(|surface| surface.text.as_bytes().to_vec())
+                    .unwrap_or_default()
+            }
+        }
+    };
 }
+
+grammar_bridge!(EbnfBridge, Formalism::Ebnf);
 
 /// The RFC-5234 ABNF grammar bridge: lift `name = elements` productions (with `/` alternation
 /// and prefix `n*m` repetition) into a [`Grammar`] under an exact round-trip
@@ -1637,16 +1643,4 @@ impl AbnfBridge {
     }
 }
 
-impl Bridge for AbnfBridge {
-    fn lift(&self, bytes: &[u8]) -> Result<Lifted, IngestDiagnostic> {
-        lift_grammar(&parse_grammar(bytes, Formalism::Abnf)?)
-    }
-
-    fn emit(&self, lifted: &Lifted) -> Vec<u8> {
-        lifted
-            .surfaces
-            .first()
-            .map(|s| s.text.clone().into_bytes())
-            .unwrap_or_default()
-    }
-}
+grammar_bridge!(AbnfBridge, Formalism::Abnf);

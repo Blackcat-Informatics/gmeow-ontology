@@ -62,10 +62,7 @@ pub fn prefixes() -> Vec<(String, String)> {
 }
 
 /// The local name of an IRI (the part after the last `#` or `/`).
-#[must_use]
-pub fn local_name(iri: &str) -> &str {
-    iri.rsplit(['#', '/']).next().unwrap_or(iri)
-}
+pub use gmeow_ns::local_name;
 
 /// True if `iri` is one of GMEOW's own (internal) namespaces — the test the
 /// external-grounding filter applies to a mapping's object.

@@ -463,6 +463,21 @@ impl StdError for PreservedDiagnostic {
 }
 
 impl Diag {
+    /// Build a binding-grade modeling error with a registered diagnostic code.
+    #[track_caller]
+    #[must_use]
+    pub fn modeling_error(code: &str, message: impl Into<String>) -> Self {
+        Self::new(
+            code::register_code(code),
+            Grade::new(
+                Severity::Error,
+                FindingCategory::ModelingDisciplineViolation,
+                Standpoint::Binding,
+            ),
+            message,
+        )
+    }
+
     /// Build a diagnostic from an explicit registered code, grade, and message.
     #[track_caller]
     pub fn new(code: Code, grade: Grade, message: impl Into<String>) -> Self {

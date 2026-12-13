@@ -14,7 +14,7 @@ use std::path::{Path, PathBuf};
 use std::sync::LazyLock;
 
 use gmeow_errors::{Finding, Report, Severity};
-use purrdf::{DatasetView, GraphMatch, RdfDataset, TermId, TermRef, TermValue};
+use purrdf::{DatasetView, GraphMatch, RdfDataset, TermId, TermRef};
 use regex::Regex;
 // YAML is read as the substrate JSON data model (`purrdf_lex::yaml`).
 use purrdf_lex::json::{Object as YamlMap, Value as Yaml};
@@ -453,20 +453,20 @@ impl ProjectionBacking {
     fn new(ds: &RdfDataset) -> Self {
         let mut shape_members = BTreeSet::new();
         let mut directly_backed: BTreeSet<TermId> = BTreeSet::new();
-        if let Some(fid) = iri_id_static(ds, PROJECTION_FORMALIZES_IRI) {
+        if let Some(fid) = ds.term_id_by_iri(PROJECTION_FORMALIZES_IRI) {
             for q in ds.quads_for_pattern(None, Some(fid), None, GraphMatch::Any) {
                 directly_backed.insert(q.s);
             }
         }
         let mut parents: BTreeMap<TermId, BTreeSet<TermId>> = BTreeMap::new();
         for local in ["rule", "js", "values", "sparql", "target"] {
-            if let Some(pid) = iri_id_static(ds, &format!("{SHACL_NS}{local}")) {
+            if let Some(pid) = ds.term_id_by_iri(&format!("{SHACL_NS}{local}")) {
                 for q in ds.quads_for_pattern(None, Some(pid), None, GraphMatch::Any) {
                     parents.entry(q.o).or_default().insert(q.s);
                 }
             }
         }
-        if let Some(pid) = iri_id_static(ds, &format!("{SHACL_NS}property")) {
+        if let Some(pid) = ds.term_id_by_iri(&format!("{SHACL_NS}property")) {
             for q in ds.quads_for_pattern(None, Some(pid), None, GraphMatch::Any) {
                 shape_members.insert(q.o);
                 parents.entry(q.o).or_default().insert(q.s);
@@ -477,9 +477,9 @@ impl ProjectionBacking {
         // semantics ("on it or its owning shape"): the shape is the migration-tracking unit and
         // its back-reference covers its whole logical structure, not only direct `sh:property`
         // children. `sh:and`/`sh:or`/`sh:xone` take an RDF list of shapes; `sh:not` a single shape.
-        let rdf_first = iri_id_static(ds, "http://www.w3.org/1999/02/22-rdf-syntax-ns#first");
-        let rdf_rest = iri_id_static(ds, "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest");
-        let rdf_nil = iri_id_static(ds, "http://www.w3.org/1999/02/22-rdf-syntax-ns#nil");
+        let rdf_first = ds.term_id_by_iri("http://www.w3.org/1999/02/22-rdf-syntax-ns#first");
+        let rdf_rest = ds.term_id_by_iri("http://www.w3.org/1999/02/22-rdf-syntax-ns#rest");
+        let rdf_nil = ds.term_id_by_iri("http://www.w3.org/1999/02/22-rdf-syntax-ns#nil");
         let list_members = |head: TermId| -> Vec<TermId> {
             let (Some(first), Some(rest)) = (rdf_first, rdf_rest) else {
                 return Vec::new();
@@ -505,7 +505,7 @@ impl ProjectionBacking {
             out
         };
         for comb in ["and", "or", "xone"] {
-            if let Some(cid) = iri_id_static(ds, &format!("{SHACL_NS}{comb}")) {
+            if let Some(cid) = ds.term_id_by_iri(&format!("{SHACL_NS}{comb}")) {
                 for q in ds.quads_for_pattern(None, Some(cid), None, GraphMatch::Any) {
                     for member in list_members(q.o) {
                         shape_members.insert(member);
@@ -514,7 +514,7 @@ impl ProjectionBacking {
                 }
             }
         }
-        if let Some(nid) = iri_id_static(ds, &format!("{SHACL_NS}not")) {
+        if let Some(nid) = ds.term_id_by_iri(&format!("{SHACL_NS}not")) {
             for q in ds.quads_for_pattern(None, Some(nid), None, GraphMatch::Any) {
                 shape_members.insert(q.o);
                 parents.entry(q.o).or_default().insert(q.s);
@@ -537,7 +537,7 @@ impl ProjectionBacking {
             "http://www.w3.org/2002/07/owl#propertyChainAxiom",
             "http://www.w3.org/2002/07/owl#onProperties",
         ] {
-            if let Some(id) = iri_id_static(ds, predicate) {
+            if let Some(id) = ds.term_id_by_iri(predicate) {
                 for quad in ds.quads_for_pattern(None, Some(id), None, GraphMatch::Any) {
                     for member in list_members(quad.o) {
                         if (!predicate.starts_with("http://ns.inria.org/")
@@ -575,7 +575,7 @@ impl ProjectionBacking {
             "http://www.w3.org/2002/07/owl#onClass",
             "http://www.w3.org/2002/07/owl#onDataRange",
         ] {
-            if let Some(id) = iri_id_static(ds, predicate) {
+            if let Some(id) = ds.term_id_by_iri(predicate) {
                 for quad in ds.quads_for_pattern(None, Some(id), None, GraphMatch::Any) {
                     if matches!(ds.resolve(quad.o), TermRef::Blank { .. }) {
                         parents.entry(quad.o).or_default().insert(quad.s);
@@ -606,7 +606,7 @@ fn check_compute_constructs(
     let mut construct_subjects: BTreeMap<TermId, BTreeSet<String>> = BTreeMap::new();
 
     for local in COMPUTE_PROPERTY_LOCALS {
-        let Some(pid) = iri_id_static(ds, &format!("{SHACL_NS}{local}")) else {
+        let Some(pid) = ds.term_id_by_iri(&format!("{SHACL_NS}{local}")) else {
             continue;
         };
         for q in ds.quads_for_pattern(None, Some(pid), None, GraphMatch::Any) {
@@ -616,9 +616,9 @@ fn check_compute_constructs(
                 .insert(format!("sh:{local}"));
         }
     }
-    if let Some(type_id) = iri_id_static(ds, rdf::TYPE) {
+    if let Some(type_id) = ds.term_id_by_iri(rdf::TYPE) {
         for local in COMPUTE_CLASS_LOCALS {
-            let Some(cid) = iri_id_static(ds, &format!("{SHACL_NS}{local}")) else {
+            let Some(cid) = ds.term_id_by_iri(&format!("{SHACL_NS}{local}")) else {
                 continue;
             };
             for q in ds.quads_for_pattern(None, Some(type_id), Some(cid), GraphMatch::Any) {
@@ -674,7 +674,7 @@ fn check_migrated_constraint_constructs(
     backing: &ProjectionBacking,
     report: &mut RepoStaticReport,
 ) {
-    let Some(sel_id) = iri_id_static(ds, &format!("{SHACL_NS}select")) else {
+    let Some(sel_id) = ds.term_id_by_iri(&format!("{SHACL_NS}select")) else {
         return;
     };
     for q in ds.quads_for_pattern(None, Some(sel_id), None, GraphMatch::Any) {
@@ -728,9 +728,9 @@ fn check_declarative_constructs(
     // object of an `sh:property` triple (an inline property shape). Resolve the class /
     // property IRIs (not source tokens), so an alternate prefix or a full IRI cannot bypass.
     let mut construct_subjects: BTreeSet<TermId> = BTreeSet::new();
-    if let Some(type_id) = iri_id_static(ds, rdf::TYPE) {
+    if let Some(type_id) = ds.term_id_by_iri(rdf::TYPE) {
         for local in ["NodeShape", "PropertyShape"] {
-            let Some(cid) = iri_id_static(ds, &format!("{SHACL_NS}{local}")) else {
+            let Some(cid) = ds.term_id_by_iri(&format!("{SHACL_NS}{local}")) else {
                 continue;
             };
             for q in ds.quads_for_pattern(None, Some(type_id), Some(cid), GraphMatch::Any) {
@@ -975,11 +975,6 @@ fn check_slice_ttl_trailing_newline(root: &Path, report: &mut RepoStaticReport) 
     }
 }
 
-/// Resolve an IRI to its interned [`TermId`] in `ds`, if present.
-fn iri_id_static(ds: &RdfDataset, iri: &str) -> Option<TermId> {
-    ds.term_id_by_value(&TermValue::iri(iri))
-}
-
 /// The predicate a `gmeow:StructuralAssertion` cell uses to name the fixture that DELIBERATELY
 /// commits the pattern its `mustNot` polarity bans — the fail-witness that proves the ban is
 /// non-vacuous (a ban over a module that, by construction, never contains the banned pattern
@@ -1037,7 +1032,7 @@ pub fn registered_fail_witnesses(slice_dir: &Path) -> BTreeSet<PathBuf> {
         let Ok(ds) = purrdf::parse_dataset(&bytes, "text/turtle", None) else {
             continue;
         };
-        let Some(p) = iri_id_static(&ds, GMEOW_SA_FAIL_WITNESS_IRI) else {
+        let Some(p) = ds.term_id_by_iri(GMEOW_SA_FAIL_WITNESS_IRI) else {
             continue;
         };
         for q in ds.quads_for_pattern(None, Some(p), None, GraphMatch::Any) {
@@ -3320,9 +3315,9 @@ fn declared_gts_producers(
             }
         };
         let (Some(call_site), Some(producer_medium), Some(source_kind)) = (
-            iri_id_static(&ds, CALL_SITE),
-            iri_id_static(&ds, PRODUCER_MEDIUM),
-            iri_id_static(&ds, MEDIUM_SOURCE_KIND),
+            ds.term_id_by_iri(CALL_SITE),
+            ds.term_id_by_iri(PRODUCER_MEDIUM),
+            ds.term_id_by_iri(MEDIUM_SOURCE_KIND),
         ) else {
             continue;
         };
@@ -3663,7 +3658,7 @@ fn ontology_failure_classes(root: &Path, report: &mut RepoStaticReport) -> BTree
                 continue;
             }
         };
-        let Some(pid) = iri_id_static(&ds, ENFORCES_FAILURE_CLASS) else {
+        let Some(pid) = ds.term_id_by_iri(ENFORCES_FAILURE_CLASS) else {
             continue;
         };
         for quad in ds.quads_for_pattern(None, Some(pid), None, GraphMatch::Any) {

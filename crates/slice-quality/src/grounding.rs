@@ -16,7 +16,7 @@ use gmeow_logic_compile::ingest::DslView;
 use gmeow_logic_compile::projections::correspondence_frontend::alignment_provenance_iri;
 use gmeow_logic_compile::projections::sssom::{EquivalenceCell, equivalence_cells};
 
-use crate::graph::{self, all_iris, all_lits, g, id, instances_of};
+use crate::graph::{self, all_iris, all_lits, g, instances_of};
 
 const LOGIC: &str = "https://blackcatinformatics.ca/logic/";
 // An authored identity correspondence names its predicate in the canonical
@@ -51,17 +51,17 @@ const PRESERVATION_KINDS: &[&str] = &[
 ];
 
 fn exactly_one_iri(ds: &RdfDataset, subject: TermId, predicate: &str) -> Option<String> {
-    let values = all_iris(ds, subject, id(ds, predicate)?);
+    let values = all_iris(ds, subject, ds.term_id_by_iri(predicate)?);
     (values.len() == 1).then(|| values[0].clone())
 }
 
 fn exactly_one_lit(ds: &RdfDataset, subject: TermId, predicate: &str) -> Option<String> {
-    let values = all_lits(ds, subject, id(ds, predicate)?);
+    let values = all_lits(ds, subject, ds.term_id_by_iri(predicate)?);
     (values.len() == 1).then(|| values[0].clone())
 }
 
 fn objects(ds: &RdfDataset, subject: TermId, predicate: &str) -> Vec<TermId> {
-    let Some(predicate) = id(ds, predicate) else {
+    let Some(predicate) = ds.term_id_by_iri(predicate) else {
         return Vec::new();
     };
     ds.quads_for_pattern(Some(subject), Some(predicate), None, GraphMatch::Any)
@@ -70,7 +70,9 @@ fn objects(ds: &RdfDataset, subject: TermId, predicate: &str) -> Vec<TermId> {
 }
 
 fn has_type(ds: &RdfDataset, subject: TermId, class: &str) -> bool {
-    let (Some(predicate), Some(object)) = (id(ds, graph::RDF_TYPE), id(ds, class)) else {
+    let (Some(predicate), Some(object)) =
+        (ds.term_id_by_iri(graph::RDF_TYPE), ds.term_id_by_iri(class))
+    else {
         return false;
     };
     graph::has(ds, subject, predicate, object)
@@ -89,7 +91,7 @@ fn exactly_one_logic_value(
 
 /// Whether `cell_iri` is a complete, internally consistent grounding frontend cell.
 pub(crate) fn is_validated_grounding_correspondence(ds: &RdfDataset, cell_iri: &str) -> bool {
-    let Some(cell) = id(ds, cell_iri) else {
+    let Some(cell) = ds.term_id_by_iri(cell_iri) else {
         return false;
     };
     if !has_type(ds, cell, &format!("{LOGIC}GroundingCorrespondence")) {
@@ -146,7 +148,7 @@ pub(crate) fn is_validated_grounding_correspondence(ds: &RdfDataset, cell_iri: &
     };
     let mut targets = Vec::new();
     for property in ["toPredicate", "toClass", "edoalTarget"] {
-        if let Some(predicate) = id(ds, &g(property)) {
+        if let Some(predicate) = ds.term_id_by_iri(&g(property)) {
             targets.extend(all_iris(ds, binding, predicate));
         }
     }
@@ -227,7 +229,7 @@ pub(crate) fn validated_grounding_cells(ds: &RdfDataset) -> BTreeSet<String> {
 
 /// The valid grounding `ProjectionMapping` whose sole binding is `binding`, if any.
 pub(crate) fn validated_projection_owner(ds: &RdfDataset, binding: TermId) -> Option<String> {
-    let has_binding = id(ds, &g("hasBinding"))?;
+    let has_binding = ds.term_id_by_iri(&g("hasBinding"))?;
     ds.quads_for_pattern(None, Some(has_binding), Some(binding), GraphMatch::Any)
         .filter_map(|q| match ds.resolve(q.s) {
             TermRef::Iri(iri) => Some(iri.to_owned()),
@@ -235,6 +237,8 @@ pub(crate) fn validated_projection_owner(ds: &RdfDataset, binding: TermId) -> Op
         })
         .find(|iri| {
             is_validated_grounding_correspondence(ds, iri)
-                && id(ds, iri).is_some_and(|cell| has_type(ds, cell, &g("ProjectionMapping")))
+                && ds
+                    .term_id_by_iri(iri)
+                    .is_some_and(|cell| has_type(ds, cell, &g("ProjectionMapping")))
         })
 }

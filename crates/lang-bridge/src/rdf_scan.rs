@@ -19,7 +19,7 @@ use gmeow_logic_compile::ir::{
     Correspondence, CorrespondenceLaw, CorrespondenceRelation, Determinacy, DischargeVerdict,
     LawClaimIr, MorphismClass, MorphismKind,
 };
-use purrdf::{DatasetView, GraphMatch, RdfDataset, TermId, TermRef, TermValue, parse_dataset};
+use purrdf::{DatasetView, GraphMatch, RdfDataset, TermId, TermRef, parse_dataset};
 
 use crate::bridge::{IngestDiagnostic, LangFailure};
 
@@ -81,11 +81,6 @@ pub(crate) fn term_label(ds: &RdfDataset, id: TermId) -> String {
     }
 }
 
-/// Resolve an IRI to its interned [`TermId`] in `ds`, if the IRI is present at all.
-pub(crate) fn iri_id(ds: &RdfDataset, iri: &str) -> Option<TermId> {
-    ds.term_id_by_value(&TermValue::iri(iri))
-}
-
 /// The IRI string of a term, or `None` if it is not an IRI.
 pub(crate) fn iri_of(ds: &RdfDataset, id: TermId) -> Option<String> {
     match ds.resolve(id) {
@@ -103,14 +98,14 @@ pub(crate) fn literal_of(ds: &RdfDataset, id: TermId) -> Option<String> {
 }
 
 /// The local name of an IRI (the segment after the last `#` or `/`).
-pub(crate) fn local_name(iri: &str) -> &str {
-    iri.rsplit(['#', '/']).next().unwrap_or(iri)
-}
+pub(crate) use gmeow_ns::local_name;
 
 /// Every subject typed `class_iri`, in a deterministic order (sorted by display string, so
 /// authoring/interning order is immaterial).
 pub(crate) fn subjects_of_type(ds: &RdfDataset, class_iri: &str) -> Vec<TermId> {
-    let (Some(type_id), Some(class_id)) = (iri_id(ds, RDF_TYPE), iri_id(ds, class_iri)) else {
+    let (Some(type_id), Some(class_id)) =
+        (ds.term_id_by_iri(RDF_TYPE), ds.term_id_by_iri(class_iri))
+    else {
         return Vec::new();
     };
     let mut out: Vec<TermId> = ds
@@ -133,7 +128,7 @@ pub(crate) fn has_type(ds: &RdfDataset, subject: TermId, class_iri: &str) -> boo
 
 /// The object [`TermId`]s of every `(subject, predicate)` quad, deterministically ordered.
 pub(crate) fn objects(ds: &RdfDataset, subject: TermId, predicate_iri: &str) -> Vec<TermId> {
-    let Some(pid) = iri_id(ds, predicate_iri) else {
+    let Some(pid) = ds.term_id_by_iri(predicate_iri) else {
         return Vec::new();
     };
     let mut out: Vec<TermId> = ds
@@ -152,7 +147,7 @@ pub(crate) fn subjects_with_object(
     predicate_iri: &str,
     object: TermId,
 ) -> Vec<TermId> {
-    let Some(pid) = iri_id(ds, predicate_iri) else {
+    let Some(pid) = ds.term_id_by_iri(predicate_iri) else {
         return Vec::new();
     };
     let mut out: Vec<TermId> = ds

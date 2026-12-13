@@ -10,7 +10,7 @@ use gmeow_cli_core::Reporter;
 use purrdf::{DatasetView, GraphMatch, RdfDataset, TermId, TermRef};
 use serde::Serialize;
 
-use super::{OutputFormat, error_diag, fail, scoped_dataset};
+use super::{OutputFormat, fail, scoped_dataset};
 
 const REIFIES: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies";
 const LIMIT: usize = 16_384;
@@ -188,7 +188,7 @@ struct Edge {
 
 fn collect(ds: &RdfDataset, root: &str) -> gmeow_errors::Result<BTreeSet<Edge>> {
     let missing = || {
-        error_diag(
+        gmeow_errors::Diag::modeling_error(
             "gmeow-cli.trace.missing",
             format!("no claim or evidence for <{root}>"),
         )
@@ -245,7 +245,7 @@ fn collect(ds: &RdfDataset, root: &str) -> gmeow_errors::Result<BTreeSet<Edge>> 
                     object: term(ds, o),
                 });
                 if rows.len() > LIMIT {
-                    return Err(error_diag(
+                    return Err(gmeow_errors::Diag::modeling_error(
                         "gmeow-cli.trace.limit",
                         format!("trace exceeds {LIMIT} statements for <{root}>"),
                     ));

@@ -41,7 +41,6 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use gmeow_errors::Diag;
 use gmeow_logic_compile::ir::PreservationKind;
 use gmeow_logic_compile::projections::lift::certify;
 use gmeow_logic_compile::projections::subsumption::residue_normal_form;
@@ -55,12 +54,6 @@ pub const LOGIC_FORMALIZES: &str = "https://blackcatinformatics.ca/logic/formali
 /// `gmeow:enforcesFailureClass` — the typed conformance-failure class a record raises.
 pub const GMEOW_ENFORCES_FAILURE_CLASS: &str =
     "https://blackcatinformatics.ca/gmeow/enforcesFailureClass";
-
-/// Build a `validate.parse` diagnostic (the same substrate the shape oracle hard-fails
-/// on) from a shape-grounding derivation failure.
-fn grounding_err(detail: String) -> Diag {
-    Diag::of_kind(crate::error::Parse::new(detail))
-}
 
 /// The document-level prefixes the projected constraint surfaces declare
 /// (`constraint-shapes.ttl` / `procedural-constraints.ttl`). A record's extracted
@@ -155,14 +148,14 @@ pub fn derive_grounding_certificates(
         let failure_classes = record_failure_classes(ds);
         for (record, formalized) in formalizes_records(ds) {
             if !seen.insert(record.clone()) {
-                return Err(grounding_err(format!(
+                return Err(crate::error::Parse::diagnostic(format!(
                     "shape-grounding: record <{record}> appears on more than one projected \
                      constraint surface; a certificate must have exactly one defining surface"
                 )));
             }
             // 1. Read the record's lowered shape through the oracle reader.
             let read = read_shacl_shape(ds, &record).map_err(|e| {
-                grounding_err(format!(
+                crate::error::Parse::diagnostic(format!(
                     "shape-grounding: record <{record}> is not a readable sh:NodeShape \
                      (judgment underivable): {e}"
                 ))
@@ -175,14 +168,14 @@ pub fn derive_grounding_certificates(
                 &format!("g{surface_idx}"),
             );
             if subgraph.trim().is_empty() {
-                return Err(grounding_err(format!(
+                return Err(crate::error::Parse::diagnostic(format!(
                     "shape-grounding: record <{record}> has an empty shape subgraph \
                      (judgment underivable)"
                 )));
             }
             purrdf::shapes::engine::parse_shapes(&format!("{SURFACE_PREFIXES}{subgraph}"), None)
                 .map_err(|e| {
-                    grounding_err(format!(
+                    crate::error::Parse::diagnostic(format!(
                         "shape-grounding: record <{record}> does not parse as an executable \
                      SHACL shape (judgment underivable): {e}"
                     ))
@@ -191,7 +184,7 @@ pub fn derive_grounding_certificates(
             //    derive_validation_shapes(lift(shape)) ≡ core(shape), against the REAL
             //    forward derive. This is the per-regenerate re-derivation, not a copy.
             certify(&read.ir).map_err(|e| {
-                grounding_err(format!(
+                crate::error::Parse::diagnostic(format!(
                     "shape-grounding: record <{record}> failed the lift/certify \
                      round-trip (judgment underivable): {e}"
                 ))
@@ -211,7 +204,7 @@ pub fn derive_grounding_certificates(
             let covered = !read.ir.properties.is_empty() || !read.ir.node_components.is_empty();
             let (preservation, basis) = if residue.is_empty() {
                 if !covered {
-                    return Err(grounding_err(format!(
+                    return Err(crate::error::Parse::diagnostic(format!(
                         "shape-grounding: record <{record}> carries no derivable \
                          enforcement (no covered components, no residue constructs); \
                          nothing to certify"

@@ -41,6 +41,7 @@
 //! row. All identities are content-addressed and the N-Triples are sorted + deduped, so the
 //! corpus is byte-reproducible (no clock, no randomness).
 
+use gmeow_docs_catalog::identity::triple_lit;
 use std::collections::{BTreeMap, BTreeSet};
 
 use purrdf::gts_compose::BlobRow;
@@ -676,10 +677,6 @@ fn example(segment: &str, id: &str) -> String {
 
 fn triple(subject: &str, predicate: &str, object: &str) -> String {
     format!("<{subject}> <{predicate}> <{object}> .")
-}
-
-fn triple_lit(subject: &str, predicate: &str, literal: &str) -> String {
-    format!("<{subject}> <{predicate}> {} .", nt_literal(literal))
 }
 
 fn triple_typed(subject: &str, predicate: &str, literal: &str, datatype: &str) -> String {

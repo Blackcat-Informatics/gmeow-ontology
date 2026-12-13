@@ -72,9 +72,7 @@ pub struct EmotionMlLowering {
 
 /// The IRI local segment (after the last `/` or `#`) — the fallback name when an
 /// individual carries no `rdfs:label`.
-fn local_name(iri: &str) -> &str {
-    iri.rsplit(['/', '#']).next().unwrap_or(iri)
-}
+use gmeow_ns::local_name;
 
 /// Escape the five XML metacharacters relevant to attribute values and element text.
 fn xml_escape(s: &str) -> String {

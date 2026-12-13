@@ -14,7 +14,7 @@ use std::path::{Path, PathBuf};
 use std::time::Instant;
 
 use gmeow_cli_core::{ConsoleMode, Reporter, report_diag};
-use gmeow_errors::{Diag, FindingCategory, Grade, Severity, Standpoint};
+use gmeow_errors::Diag;
 // The reporter factory is the shared cli-core surface both bins construct from
 // (no per-crate re-implementation) — re-exported here so the dev command modules
 // keep importing it from `gmeow_dev_support::dev_common`.
@@ -44,28 +44,15 @@ pub fn dev_reporter() -> Box<dyn Reporter> {
     reporter_for(mode)
 }
 
-/// An Error-grade dev diagnostic carrying a per-site stable code — the graded
-/// pre-carrier witness a handled `gmeow-dev` failure lowers to (never a bare
-/// string). The `code` is interned once (idempotently); the message carries the
-/// specifics.
-fn error_diag(code: &str, message: impl Into<String>) -> Diag {
-    Diag::new(
-        gmeow_errors::code::register_code(code),
-        Grade::new(
-            Severity::Error,
-            FindingCategory::ModelingDisciplineViolation,
-            Standpoint::Binding,
-        ),
-        message,
-    )
-}
-
 /// Emit an Error-grade dev diagnostic on the console sink (human text on stderr,
 /// an NDJSON `finding` line for agents, dropped by a silent sink) WITHOUT altering
 /// the exit code — the substrate replacement for a bare error stderr write at a
 /// site that already carries its own return value.
 pub fn emit_error(code: &str, message: impl Into<String>) {
-    dev_reporter().report(&report_diag(error_diag(code, message), "gmeow-dev"));
+    dev_reporter().report(&report_diag(
+        Diag::modeling_error(code, message),
+        "gmeow-dev",
+    ));
 }
 
 /// Emit a Transient status/progress witness (never gating) on the console sink —

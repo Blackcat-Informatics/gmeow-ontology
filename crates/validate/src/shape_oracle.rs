@@ -104,13 +104,6 @@ pub const TARGETLESS_SELECT: &str = "SELECT ?this WHERE { FILTER(false) }";
 pub const RAW_SPARQL_TARGET_RESIDUE: &str =
     "http://www.w3.org/ns/shacl#target (raw sh:SPARQLTarget select)";
 
-/// Build a `validate.parse` diagnostic from a preserved condition message. Every hard
-/// malformation the reader surfaces routes through this so the oracle reports on the shared
-/// diagnostic substrate rather than a bare string.
-fn parse_err(detail: String) -> Diag {
-    Diag::of_kind(crate::error::Parse::new(detail))
-}
-
 /// A presentation / annotation predicate the reader ABSORBS or SKIPS — never routes to the
 /// residue list, because it carries no enforcement (it is projected out of the enforcement
 /// key). `sh:message` / `sh:severity` are captured on a property shape and skipped at the
@@ -178,7 +171,7 @@ fn quads_of(ds: &RdfDataset, subject: TermId) -> Vec<(String, TermId)> {
 fn obj_iri(ds: &RdfDataset, id: TermId, ctx: &str) -> gmeow_errors::Result<String> {
     match ds.resolve(id) {
         TermRef::Iri(s) => Ok(s.to_owned()),
-        other => Err(parse_err(format!(
+        other => Err(crate::error::Parse::diagnostic(format!(
             "{ctx}: expected an IRI object, found {other:?}"
         ))),
     }
@@ -188,11 +181,11 @@ fn obj_iri(ds: &RdfDataset, id: TermId, ctx: &str) -> gmeow_errors::Result<Strin
 fn obj_u32(ds: &RdfDataset, id: TermId, ctx: &str) -> gmeow_errors::Result<u32> {
     match ds.resolve(id) {
         TermRef::Literal { lexical, .. } => lexical.parse::<u32>().map_err(|e| {
-            parse_err(format!(
+            crate::error::Parse::diagnostic(format!(
                 "{ctx}: expected a non-negative integer, found '{lexical}': {e}"
             ))
         }),
-        other => Err(parse_err(format!(
+        other => Err(crate::error::Parse::diagnostic(format!(
             "{ctx}: expected an integer literal, found {other:?}"
         ))),
     }
@@ -207,7 +200,7 @@ fn obj_bool(ds: &RdfDataset, id: TermId, ctx: &str) -> gmeow_errors::Result<bool
         TermRef::Literal {
             lexical: "false", ..
         } => Ok(false),
-        other => Err(parse_err(format!(
+        other => Err(crate::error::Parse::diagnostic(format!(
             "{ctx}: expected a boolean literal, found {other:?}"
         ))),
     }
@@ -217,7 +210,7 @@ fn obj_bool(ds: &RdfDataset, id: TermId, ctx: &str) -> gmeow_errors::Result<bool
 fn obj_lexical(ds: &RdfDataset, id: TermId, ctx: &str) -> gmeow_errors::Result<String> {
     match ds.resolve(id) {
         TermRef::Literal { lexical, .. } => Ok(lexical.to_owned()),
-        other => Err(parse_err(format!(
+        other => Err(crate::error::Parse::diagnostic(format!(
             "{ctx}: expected a string literal, found {other:?}"
         ))),
     }
@@ -243,12 +236,12 @@ fn parse_facet(ds: &RdfDataset, id: TermId, ctx: &str) -> gmeow_errors::Result<F
                 return Ok(Facet::DateTime(lexical.to_owned()));
             }
             lexical.parse::<f64>().map(Facet::Numeric).map_err(|e| {
-                parse_err(format!(
+                crate::error::Parse::diagnostic(format!(
                     "{ctx}: range facet has a non-numeric, non-dateTime literal '{lexical}': {e}"
                 ))
             })
         }
-        other => Err(parse_err(format!(
+        other => Err(crate::error::Parse::diagnostic(format!(
             "{ctx}: a range facet must be a literal, found {other:?}"
         ))),
     }
@@ -258,7 +251,7 @@ fn parse_facet(ds: &RdfDataset, id: TermId, ctx: &str) -> gmeow_errors::Result<F
 /// (`rdf:nil`) list yields the empty vector; a malformed node hard-fails.
 fn parse_rdf_list(ds: &RdfDataset, head: TermId, ctx: &str) -> gmeow_errors::Result<Vec<TermId>> {
     ds.rdf_list_strict(head, GraphMatch::Any)
-        .map_err(|error| parse_err(format!("{ctx}: {error}")))
+        .map_err(|error| crate::error::Parse::diagnostic(format!("{ctx}: {error}")))
 }
 
 /// A single value term (`sh:in` member or `sh:hasValue`) as a [`ShapeValue`]. A plain
@@ -281,7 +274,7 @@ fn shape_value(ds: &RdfDataset, id: TermId, ctx: &str) -> gmeow_errors::Result<S
                 direction,
             }))
         }
-        other => Err(parse_err(format!(
+        other => Err(crate::error::Parse::diagnostic(format!(
             "{ctx}: a value term must be an IRI or a literal, found {other:?}"
         ))),
     }
@@ -296,7 +289,7 @@ fn parse_node_kind(iri: &str, ctx: &str) -> gmeow_errors::Result<ShaclNodeKind> 
         Some("IRIOrLiteral") => Ok(ShaclNodeKind::IriOrLiteral),
         Some("BlankNodeOrIRI") => Ok(ShaclNodeKind::BlankNodeOrIri),
         Some("BlankNodeOrLiteral") => Ok(ShaclNodeKind::BlankNodeOrLiteral),
-        _ => Err(parse_err(format!(
+        _ => Err(crate::error::Parse::diagnostic(format!(
             "{ctx}: unsupported sh:nodeKind object <{iri}>"
         ))),
     }
@@ -440,7 +433,7 @@ impl CompAcc {
             "not" => {
                 let mut inner = collect_components(ds, obj, shape, unsupported)?;
                 if inner.len() != 1 {
-                    return Err(parse_err(format!(
+                    return Err(crate::error::Parse::diagnostic(format!(
                         "{ctx}: sh:not must wrap exactly one component, found {}",
                         inner.len()
                     )));
@@ -474,7 +467,7 @@ impl CompAcc {
                 .comps
                 .push(ConstraintComponent::Pattern { regex, flags }),
             (None, Some(_)) => {
-                return Err(parse_err(format!(
+                return Err(crate::error::Parse::diagnostic(format!(
                     "read_shacl_shape: <{shape}> carries sh:flags with no sh:pattern"
                 )));
             }
@@ -503,7 +496,7 @@ impl CompAcc {
                 max: self.qvs_max,
             });
         } else if self.qvs_min.is_some() || self.qvs_max.is_some() {
-            return Err(parse_err(format!(
+            return Err(crate::error::Parse::diagnostic(format!(
                 "read_shacl_shape: <{shape}> carries sh:qualifiedMinCount/MaxCount with no \
                  sh:qualifiedValueShape"
             )));
@@ -574,7 +567,7 @@ fn parse_property_shape(
                     }
                 }
                 other => {
-                    return Err(parse_err(format!(
+                    return Err(crate::error::Parse::diagnostic(format!(
                         "{ctx}: sh:path must be an IRI or an inverse-path blank, found {other:?}"
                     )));
                 }
@@ -604,14 +597,14 @@ fn parse_property_shape(
                         ))
                     })?;
                     if literal.lexical_form.trim().is_empty() {
-                        return Err(parse_err(format!(
+                        return Err(crate::error::Parse::diagnostic(format!(
                             "{ctx}: sh:message must have nonblank lexical text"
                         )));
                     }
                     messages.push(literal);
                 }
                 other => {
-                    return Err(parse_err(format!(
+                    return Err(crate::error::Parse::diagnostic(format!(
                         "{ctx}: sh:message must be a literal, found {other:?}"
                     )));
                 }
@@ -631,7 +624,9 @@ fn parse_property_shape(
         if complex_path {
             return Ok(None);
         }
-        return Err(parse_err(format!("{ctx}: a property shape has no sh:path")));
+        return Err(crate::error::Parse::diagnostic(format!(
+            "{ctx}: a property shape has no sh:path"
+        )));
     };
     // Provenance is emit-dropped (SHACL has no ledger polarity). The constructor requires
     // it Some iff a cardinality is present; the placeholder never changes the enforcement
@@ -1096,7 +1091,7 @@ pub fn read_shacl_shape(
     let subject = graph
         .term_id_by_value(&TermValue::iri(node_shape_iri))
         .ok_or_else(|| {
-            parse_err(format!(
+            crate::error::Parse::diagnostic(format!(
                 "read_shacl_shape: shape IRI <{node_shape_iri}> is not present in the graph"
             ))
         })?;
@@ -1189,12 +1184,12 @@ pub fn read_shacl_shape(
     }
 
     if !is_node_shape {
-        return Err(parse_err(format!(
+        return Err(crate::error::Parse::diagnostic(format!(
             "read_shacl_shape: <{node_shape_iri}> is not typed sh:NodeShape"
         )));
     }
     if failure_classes.len() > 1 {
-        return Err(parse_err(format!(
+        return Err(crate::error::Parse::diagnostic(format!(
             "read_shacl_shape: <{node_shape_iri}> carries distinct gmeow:enforcesFailureClass values: {failure_classes:?}"
         )));
     }
@@ -1220,7 +1215,7 @@ pub fn read_shacl_shape(
         } else if let Some(t) = target_via_owner(graph, subject) {
             t
         } else if unsupported.iter().any(|u| u.contains("shacl#target")) {
-            return Err(parse_err(format!(
+            return Err(crate::error::Parse::diagnostic(format!(
                 "read_shacl_shape: <{node_shape_iri}> has no sh:targetClass / \
                  sh:targetSubjectsOf / sh:targetObjectsOf and no owning sh:node/sh:property \
                  shape to adopt a target from"
@@ -1640,12 +1635,13 @@ pub fn cross_check(
 ) -> gmeow_errors::Result<()> {
     let projected =
         purrdf::shapes::engine::parse_shapes(projected_shacl_ttl, None).map_err(|e| {
-            parse_err(format!(
+            crate::error::Parse::diagnostic(format!(
                 "cross_check: projected shapes failed to parse: {e}"
             ))
         })?;
-    let legacy = purrdf::shapes::engine::parse_shapes(legacy_shacl_ttl, None)
-        .map_err(|e| parse_err(format!("cross_check: legacy shapes failed to parse: {e}")))?;
+    let legacy = purrdf::shapes::engine::parse_shapes(legacy_shacl_ttl, None).map_err(|e| {
+        crate::error::Parse::diagnostic(format!("cross_check: legacy shapes failed to parse: {e}"))
+    })?;
 
     let mut focus_nodes: BTreeSet<String> = BTreeSet::new();
 
@@ -1653,7 +1649,7 @@ pub fn cross_check(
     let base_p = finding_keys(data_graph, &projected)?;
     let base_l = finding_keys(data_graph, &legacy)?;
     if base_p != base_l {
-        return Err(parse_err(divergence_message(
+        return Err(crate::error::Parse::diagnostic(divergence_message(
             "the base data graph",
             &base_p,
             &base_l,
@@ -1665,7 +1661,7 @@ pub fn cross_check(
 
     for w in witnesses {
         let witness_ds = parse_dataset(w.triples.as_bytes(), "text/turtle", None).map_err(|e| {
-            parse_err(format!(
+            crate::error::Parse::diagnostic(format!(
                 "cross_check: witness '{}' failed to parse: {e}",
                 w.component
             ))
@@ -1678,7 +1674,7 @@ pub fn cross_check(
         let p = finding_keys(&dataset, &projected)?;
         let l = finding_keys(&dataset, &legacy)?;
         if p != l {
-            return Err(parse_err(divergence_message(
+            return Err(crate::error::Parse::diagnostic(divergence_message(
                 &format!("witness '{}'", w.component),
                 &p,
                 &l,
@@ -1691,7 +1687,7 @@ pub fn cross_check(
         // sufficient) — otherwise the witness is non-discriminating and the pass is vacuous.
         let expected_focus = format!("<{}>", w.focus);
         if !p.iter().any(|(focus, _, _)| *focus == expected_focus) {
-            return Err(parse_err(format!(
+            return Err(crate::error::Parse::diagnostic(format!(
                 "cross_check: vacuous — witness '{}' for focus {} produced no discriminating \
                  finding (the near-miss did not violate its component)",
                 w.component, w.focus
@@ -1700,7 +1696,7 @@ pub fn cross_check(
     }
 
     if focus_nodes.is_empty() {
-        return Err(parse_err(
+        return Err(crate::error::Parse::diagnostic(
             "cross_check: vacuous — the run exercised 0 focus nodes (no shape targeted any node \
              in the data graph or witnesses)"
                 .to_owned(),
@@ -1772,15 +1768,17 @@ impl FocusMembership {
     /// opaque).
     fn from_target(target: &ShapeTarget) -> gmeow_errors::Result<Self> {
         match target {
-            ShapeTarget::Sparql(select) if select == TARGETLESS_SELECT => Err(parse_err(
-                "semantic witnesses: a targetless shape has an EMPTY focus set — nothing to \
+            ShapeTarget::Sparql(select) if select == TARGETLESS_SELECT => {
+                Err(crate::error::Parse::diagnostic(
+                    "semantic witnesses: a targetless shape has an EMPTY focus set — nothing to \
                  witness"
-                    .to_owned(),
-            )),
+                        .to_owned(),
+                ))
+            }
             ShapeTarget::Sparql(select) => {
                 let (namespace, types, object_of) =
                     parse_target_skeleton(select).ok_or_else(|| {
-                        parse_err(format!(
+                        crate::error::Parse::diagnostic(format!(
                             "semantic witnesses: the sh:SPARQLTarget select is outside the \
                              machine-readable skeleton (type patterns + STRSTARTS namespace \
                              filter + object-of-property membership); cannot synthesize focus \
@@ -2087,7 +2085,7 @@ fn parse_branch(ds: &RdfDataset, member: TermId, shape: &str) -> gmeow_errors::R
         }
     }
     if out.is_empty() {
-        return Err(parse_err(format!(
+        return Err(crate::error::Parse::diagnostic(format!(
             "semantic witnesses: <{shape}> carries an sh:xone branch with no readable property \
              constraint"
         )));
@@ -2100,7 +2098,7 @@ fn residue_constructs(ds: &RdfDataset, shape_iri: &str) -> gmeow_errors::Result<
     let subject = ds
         .term_id_by_value(&TermValue::iri(shape_iri))
         .ok_or_else(|| {
-            parse_err(format!(
+            crate::error::Parse::diagnostic(format!(
                 "semantic witnesses: shape IRI <{shape_iri}> is not present in the graph"
             ))
         })?;
@@ -2131,7 +2129,7 @@ fn residue_constructs(ds: &RdfDataset, shape_iri: &str) -> gmeow_errors::Result<
                         _ => None,
                     })
                     .ok_or_else(|| {
-                        parse_err(format!(
+                        crate::error::Parse::diagnostic(format!(
                             "semantic witnesses: <{shape_iri}> carries sh:node on a property \
                              shape with no single-predicate sh:path"
                         ))
@@ -2388,13 +2386,13 @@ fn lang_tagged_witness_plan(
     namespace: &str,
 ) -> gmeow_errors::Result<SemanticWitnessPlan> {
     let pattern = lang_tag_gate_pattern(ds, shape_iri).ok_or_else(|| {
-        parse_err(format!(
+        crate::error::Parse::diagnostic(format!(
             "semantic witnesses: <{shape_iri}> is a language-tag gate but carries no \
              regex(lang(?value), …) sh:sparql body to derive witness tags from"
         ))
     })?;
     let (good, bad) = derive_lang_tags(&pattern).ok_or_else(|| {
-        parse_err(format!(
+        crate::error::Parse::diagnostic(format!(
             "semantic witnesses: <{shape_iri}> language-tag pattern '{pattern}' admits no verified \
              conforming/violating tag pair"
         ))
@@ -2510,7 +2508,7 @@ pub fn semantic_witness_plan(
     {
         let (focus, mut triples) = membership.mint(&mut idx);
         let body = base(&focus, None, None, default_branch, &mut tag).ok_or_else(|| {
-            parse_err(format!(
+            crate::error::Parse::diagnostic(format!(
                 "semantic witnesses: <{shape_iri}> has no constructible conforming baseline \
                  (a covered component admits no confident satisfying value)"
             ))
@@ -2890,26 +2888,26 @@ pub fn semantic_cross_check(
     witnesses: &[SemanticWitness],
 ) -> gmeow_errors::Result<()> {
     if !witnesses.iter().any(|w| w.expect_flagged) || !witnesses.iter().any(|w| !w.expect_flagged) {
-        return Err(parse_err(
+        return Err(crate::error::Parse::diagnostic(
             "semantic_cross_check: vacuous — the witness set must carry at least one violating \
              AND one conforming witness"
                 .to_owned(),
         ));
     }
     let legacy = purrdf::shapes::engine::parse_shapes(legacy_shacl_ttl, None).map_err(|e| {
-        parse_err(format!(
+        crate::error::Parse::diagnostic(format!(
             "semantic_cross_check: legacy shapes failed to parse: {e}"
         ))
     })?;
     let projected =
         purrdf::shapes::engine::parse_shapes(projected_shacl_ttl, None).map_err(|e| {
-            parse_err(format!(
+            crate::error::Parse::diagnostic(format!(
                 "semantic_cross_check: projected record shapes failed to parse: {e}"
             ))
         })?;
     for w in witnesses {
         let ds = parse_dataset(w.triples.as_bytes(), "text/turtle", None).map_err(|e| {
-            parse_err(format!(
+            crate::error::Parse::diagnostic(format!(
                 "semantic_cross_check: witness '{}' failed to parse: {e}",
                 w.label
             ))
@@ -2919,7 +2917,7 @@ pub fn semantic_cross_check(
             .iter()
             .any(|(f, _, _)| *f == focus);
         if legacy_flagged != w.expect_flagged {
-            return Err(parse_err(format!(
+            return Err(crate::error::Parse::diagnostic(format!(
                 "semantic_cross_check: witness '{}' is mis-modelled against the legacy shape \
                  itself (expected flagged={}, observed flagged={legacy_flagged}) — clearance \
                  denied",
@@ -2930,7 +2928,7 @@ pub fn semantic_cross_check(
             .iter()
             .any(|(f, _, _)| *f == focus);
         if projected_flagged != w.expect_flagged {
-            return Err(parse_err(format!(
+            return Err(crate::error::Parse::diagnostic(format!(
                 "semantic_cross_check: the projected record does not reproduce the residue \
                  semantics on witness '{}' (expected flagged={}, observed \
                  flagged={projected_flagged})",

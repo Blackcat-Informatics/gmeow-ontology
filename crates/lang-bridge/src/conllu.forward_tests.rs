@@ -82,7 +82,9 @@ fn composed_form_lowers_to_a_ud_tree() {
 #[test]
 fn inverse_rejects_changed_heads_and_missing_features() {
     let ds = crate::rdf_scan::parse_lang_turtle(SENTENCE.as_bytes(), "test").expect("reading");
-    let form = crate::rdf_scan::iri_id(&ds, "http://example.org/lang/sent").expect("sentence");
+    let form = ds
+        .term_id_by_iri("http://example.org/lang/sent")
+        .expect("sentence");
     let words = source_words(&ds, form, None, &mut ReadingLoss::default()).expect("declared slots");
     let input = LangProjectionInput {
         lang_models: vec![source()],
