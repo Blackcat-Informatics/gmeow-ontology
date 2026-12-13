@@ -53,7 +53,7 @@ use purrdf::shapes::pydantic::{PydanticVersionStamp, emit_pydantic};
 
 mod topology;
 
-use crate::node::{Stage, StageInput, StageOutput, StageProduct};
+use crate::node::{SERIALIZATION_BUFFER_RESOURCE, Stage, StageInput, StageOutput, StageProduct};
 
 /// The package directory prefix every artifact key carries.
 const PKG: &str = "gmeow_models";
@@ -253,6 +253,7 @@ pub fn render_models_python_package(
 /// `models-python` blob by the carrier.
 pub struct PydanticStage {
     consumes: Vec<String>,
+    resources: Vec<String>,
 }
 
 impl PydanticStage {
@@ -266,7 +267,10 @@ impl PydanticStage {
             "stage-term-manifest".into(),
         ]);
         consumes.sort();
-        Self { consumes }
+        Self {
+            consumes,
+            resources: vec![SERIALIZATION_BUFFER_RESOURCE.to_owned()],
+        }
     }
 }
 
@@ -285,6 +289,9 @@ impl Stage for PydanticStage {
     }
     fn consumes(&self) -> &[String] {
         &self.consumes
+    }
+    fn resources(&self) -> &[String] {
+        &self.resources
     }
     fn impl_version(&self) -> &str {
         "pydantic.v7-ontology-complete-surface"

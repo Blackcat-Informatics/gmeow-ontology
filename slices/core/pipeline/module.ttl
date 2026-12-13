@@ -2512,6 +2512,7 @@ gmeow:stage-export-json-schema
     logic:precondition gmeow:stageInputsAvailable ;
     logic:capability gmeow:stageExecutorCapability ;
     gmeow:stageImpl "json_schema" ;
+    gmeow:requiresResource gmeow:serializationBufferResource ;
     gmeow:dataflowConsumes
         gmeow:stage-compile-logic ,
         gmeow:stage-export-constraint-shapes ,
@@ -2528,6 +2529,7 @@ gmeow:stage-export-pydantic
     logic:precondition gmeow:stageInputsAvailable ;
     logic:capability gmeow:stageExecutorCapability ;
     gmeow:stageImpl "pydantic" ;
+    gmeow:requiresResource gmeow:serializationBufferResource ;
     gmeow:dataflowConsumes
         gmeow:stage-compile-logic ,
         gmeow:stage-constraint-catalog ,
@@ -2546,6 +2548,7 @@ gmeow:stage-export-schemas
     logic:precondition gmeow:stageInputsAvailable ;
     logic:capability gmeow:stageExecutorCapability ;
     gmeow:stageImpl "schemas" ;
+    gmeow:requiresResource gmeow:serializationBufferResource ;
     gmeow:dataflowConsumes
         gmeow:stage-compile-logic ,
         gmeow:stage-export-constraint-shapes ,
