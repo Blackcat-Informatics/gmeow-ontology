@@ -1826,6 +1826,14 @@ msgctxt "https://blackcatinformatics.ca/math/FisherInformation|skos:definition"
 msgid "The expected curvature or score variance of a parametric likelihood with respect to a declared parameter."
 msgstr "参数似然相对于已声明参数的期望曲率或得分方差。"
 
+msgctxt "https://blackcatinformatics.ca/math/FisherInformation|skos:scopeNote"
+msgid "The record names one sampling model and one parameter. For a regular model with a scalar parameter, take the expected squared derivative of the log-likelihood over outcomes under that model. Observed information uses the negative second derivative for particular observed data."
+msgstr "该记录指定一个抽样模型和一个参数。对于采用标量参数的正则模型，在该模型的结果分布下对对数似然的一阶导数平方后取期望。观测信息采用给定观测数据下对数似然二阶导数的相反数。"
+
+msgctxt "https://blackcatinformatics.ca/math/FisherInformation|skos:example"
+msgid "For one Bernoulli observation with success probability θ = 1/2, Fisher information in θ is 4 with natural logarithms. A math:FisherInformation record links the Bernoulli distribution through math:likelihoodModel and the success-probability parameter through math:scoreParameter."
+msgstr "对一次成功概率为 θ = 1/2 的伯努利观测，采用自然对数时，关于 θ 的 Fisher 信息为 4。math:FisherInformation 记录通过 math:likelihoodModel 关联伯努利分布，并通过 math:scoreParameter 关联成功概率参数。"
+
 msgctxt "https://blackcatinformatics.ca/math/Surprisal|rdfs:label"
 msgid "Surprisal"
 msgstr "自信息量"
@@ -1906,6 +1914,14 @@ msgctxt "https://blackcatinformatics.ca/math/likelihoodModel|skos:definition"
 msgid "Relates a Fisher information to the parametric likelihood model whose score-function curvature it measures. Domain math:FisherInformation, range math:Distribution (stated in prose)."
 msgstr "将 Fisher 信息关联到其度量得分函数曲率的参数似然模型。定义域 math:FisherInformation，值域 math:Distribution（以散文陈述）。"
 
+msgctxt "https://blackcatinformatics.ca/math/likelihoodModel|skos:scopeNote"
+msgid "The target is the parametric sampling distribution used to take the expectation over possible outcomes. A math:LikelihoodFunction for fixed observed data plays a different role in a Bayesian update."
+msgstr "目标是用于对可能结果取期望的参数化抽样分布。固定观测数据时，math:LikelihoodFunction 在贝叶斯更新中承担另一种作用。"
+
+msgctxt "https://blackcatinformatics.ca/math/likelihoodModel|skos:example"
+msgid "In the information-measure conformance fixture, ex:fisher uses math:likelihoodModel to name ex:likelihood. The object is a math:Distribution with math:distributionFamily ex:bernoulliFamily."
+msgstr "在信息测度一致性用例中，ex:fisher 通过 math:likelihoodModel 指定 ex:likelihood。该对象是一个 math:Distribution，其 math:distributionFamily 为 ex:bernoulliFamily。"
+
 msgctxt "https://blackcatinformatics.ca/math/scoreParameter|rdfs:label"
 msgid "score parameter"
 msgstr "得分参数"
@@ -1913,6 +1929,14 @@ msgstr "得分参数"
 msgctxt "https://blackcatinformatics.ca/math/scoreParameter|skos:definition"
 msgid "Relates a Fisher information to the model parameter with respect to which the log-likelihood score and its expected curvature are taken. Domain math:FisherInformation, range math:DistributionParameter (stated in prose)."
 msgstr "将 Fisher 信息关联到取对数似然得分及其期望曲率所依据的模型参数。定义域 math:FisherInformation，值域 math:DistributionParameter（以散文陈述）。"
+
+msgctxt "https://blackcatinformatics.ca/math/scoreParameter|skos:scopeNote"
+msgid "Name the parameter object with respect to which the log-likelihood is differentiated. The information depends on the parameterization, so retain the parameter used by the source."
+msgstr "指定对数似然进行求导时所针对的参数对象。信息量取决于参数化方式，因此应保留来源所用的参数。"
+
+msgctxt "https://blackcatinformatics.ca/math/scoreParameter|skos:example"
+msgid "For a Bernoulli model parameterized by the log odds η, math:scoreParameter points to the math:DistributionParameter for η. At success probability 1/2, Fisher information per observation in η is 1/4 with natural logarithms."
+msgstr "对于以对数胜算 η 为参数的伯努利模型，math:scoreParameter 指向 η 对应的 math:DistributionParameter。成功概率为 1/2 时，采用自然对数得到的关于 η 的 Fisher 信息为每次观测 1/4。"
 
 msgctxt "https://blackcatinformatics.ca/math/ofOutcome|rdfs:label"
 msgid "of outcome"
