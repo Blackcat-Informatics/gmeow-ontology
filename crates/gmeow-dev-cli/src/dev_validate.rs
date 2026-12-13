@@ -20,7 +20,7 @@ use gmeow_errors::Report;
 use gmeow_validate::lint::{LintConfig, default_annotation_predicates};
 use gmeow_validate::validate_all::{MergedShacl, SignatureConfig, ValidateOptions, ValidationRun};
 
-use crate::dev_common::{
+use gmeow_dev_support::dev_common::{
     NAMESPACE, ONTOLOGY_IRI, emit_report, fail, project_root, write_timings_json,
 };
 

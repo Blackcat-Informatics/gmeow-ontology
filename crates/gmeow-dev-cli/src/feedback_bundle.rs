@@ -42,10 +42,10 @@ pub fn build_feedback_bundle(
     let nquads = render::to_gmeow_rdf(report);
     if !nquads.trim().is_empty() {
         let dataset = parse_dataset(nquads.as_bytes(), "application/n-quads", None)
-            .map_err(|e| crate::error::feedback(format!("parse findings RDF: {e}")))?;
-        let _ingestion = builder
-            .add_view(&dataset)
-            .map_err(|e| crate::error::feedback(format!("add findings dataset: {e}")))?;
+            .map_err(|e| gmeow_dev_support::error::feedback(format!("parse findings RDF: {e}")))?;
+        let _ingestion = builder.add_view(&dataset).map_err(|e| {
+            gmeow_dev_support::error::feedback(format!("add findings dataset: {e}"))
+        })?;
     }
 
     let snapshot_id = builder.snapshot_content_id();
@@ -56,9 +56,9 @@ pub fn build_feedback_bundle(
         .insert(META_SNAPSHOT_ID.to_owned(), snapshot_id.into());
 
     let sarif = render::to_sarif(&stamped)
-        .map_err(|e| crate::error::feedback(format!("sarif render: {e}")))?;
+        .map_err(|e| gmeow_dev_support::error::feedback(format!("sarif render: {e}")))?;
     let flat = render::to_json(&stamped)
-        .map_err(|e| crate::error::feedback(format!("json render: {e}")))?;
+        .map_err(|e| gmeow_dev_support::error::feedback(format!("json render: {e}")))?;
 
     // The feedback bundle is authored GMEOW GTS output, so it goes through the
     // one mandated door: the SARIF and findings blobs are small and must NOT
@@ -81,7 +81,7 @@ pub fn build_feedback_bundle(
         None,
         &gmeow_gts_profile::baseline_medium_plan(),
     )
-    .map_err(|e| crate::error::feedback(format!("emit feedback bundle: {e}")))
+    .map_err(|e| gmeow_dev_support::error::feedback(format!("emit feedback bundle: {e}")))
 }
 
 /// Map each embedded report blob's `rep` to its decoded payload.
@@ -90,7 +90,7 @@ pub fn read_report_blobs(
 ) -> gmeow_errors::Result<BTreeMap<String, Vec<u8>>> {
     let decoded = graph
         .decoded_blobs()
-        .map_err(|e| crate::error::feedback(format!("decode blobs: {e}")))?;
+        .map_err(|e| gmeow_dev_support::error::feedback(format!("decode blobs: {e}")))?;
     let by_digest: BTreeMap<&str, &[u8]> = decoded
         .iter()
         .map(|(digest, bytes)| (digest.as_str(), bytes.as_slice()))

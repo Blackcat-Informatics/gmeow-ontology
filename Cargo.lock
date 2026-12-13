@@ -1515,6 +1515,8 @@ dependencies = [
  "gmeow-bundle-import",
  "gmeow-cli-core",
  "gmeow-conformance",
+ "gmeow-dev-slice-quality",
+ "gmeow-dev-support",
  "gmeow-docs",
  "gmeow-docs-model",
  "gmeow-errors",
@@ -1530,7 +1532,6 @@ dependencies = [
  "gmeow-ns",
  "gmeow-pipeline",
  "gmeow-select-rows",
- "gmeow-slice-quality",
  "gmeow-slicetest",
  "gmeow-toml-value",
  "gmeow-validate",
@@ -1545,6 +1546,36 @@ dependencies = [
  "tempfile",
  "trycmd",
  "ureq",
+]
+
+[[package]]
+name = "gmeow-dev-slice-quality"
+version = "0.4.0"
+dependencies = [
+ "gmeow-cli-core",
+ "gmeow-dev-support",
+ "gmeow-errors",
+ "gmeow-logic-compile",
+ "gmeow-pipeline",
+ "gmeow-slice-quality",
+ "gmeow-validate",
+ "purrdf",
+ "tempfile",
+]
+
+[[package]]
+name = "gmeow-dev-support"
+version = "0.4.0"
+dependencies = [
+ "gmeow-cli-core",
+ "gmeow-errors",
+ "gmeow-validate",
+ "purrdf",
+ "purrdf-hash",
+ "purrdf-lex",
+ "serde",
+ "serde_json",
+ "tempfile",
 ]
 
 [[package]]

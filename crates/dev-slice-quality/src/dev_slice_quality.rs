@@ -31,8 +31,8 @@ use gmeow_slice_quality::report::{SliceReport, score_slice_with_standard};
 // hints below.
 use gmeow_slice_quality::{RUBRIC_MODULE, resolve_min_tier, tier_gate_passes};
 
-use crate::dev_common::{emit_error, fail, note, project_root};
-use crate::dev_feedback::{diagnostics_env, write_artifacts};
+use gmeow_dev_support::dev_common::{emit_error, fail, note, project_root};
+use gmeow_dev_support::diagnostics_rail::{diagnostics_env, write_artifacts};
 
 /// The output rendering the caller asked for.
 #[derive(Clone, Copy)]
@@ -49,7 +49,7 @@ pub enum Format {
 
 /// Wrap a slice-quality-dev error message as a typed diagnostic on the substrate.
 fn sqe(detail: String) -> gmeow_errors::Diag {
-    gmeow_errors::Diag::of_kind(crate::error::SourceReadFailed { detail })
+    gmeow_errors::Diag::of_kind(gmeow_dev_support::error::SourceReadFailed { detail })
 }
 
 impl Format {
@@ -987,7 +987,7 @@ fn emit_axis_floor_advisories(
     if advisories.is_empty() {
         return;
     }
-    crate::dev_common::emit_report(&axis_floor_advisory_report(
+    gmeow_dev_support::dev_common::emit_report(&axis_floor_advisory_report(
         slice_iri, axis_local, advisories,
     ));
 }
@@ -1154,7 +1154,7 @@ fn emit_accepted_transfers(transfers: &[gmeow_slice_quality::gate::AcceptedTrans
         .with_antecedents(antecedents);
         ledger.attach(diag, stage.clone());
     }
-    crate::dev_common::emit_report(&ledger.project_report("gmeow-dev").normalized());
+    gmeow_dev_support::dev_common::emit_report(&ledger.project_report("gmeow-dev").normalized());
 }
 
 /// The local name of an IRI (the tail after the last `/` or `#`) — used to match a
