@@ -20,6 +20,7 @@ impl ToJson for SliceSpecVerdict {
             .with("structural_files", self.structural_files)
             .with("conformance_files", self.conformance_files)
             .with("flagship_manifests", self.flagship_manifests)
+            .with("flagship_receipts", self.flagship_receipts.to_json())
             .with("task_receipts", self.task_receipts.to_json())
             .into()
     }
@@ -37,6 +38,7 @@ impl FromJson for SliceSpecVerdict {
                 .required_with("conformance_files", |v| unsigned(v, "usize"))?,
             flagship_manifests: record
                 .required_with("flagship_manifests", |v| unsigned(v, "usize"))?,
+            flagship_receipts: record.required("flagship_receipts")?,
             task_receipts: record.required("task_receipts")?,
         })
     }
@@ -65,12 +67,40 @@ impl FromJson for SliceSpecTaskIdentity {
     }
 }
 
+impl ToJson for crate::exec::CompetencyResult {
+    fn to_json(&self) -> Value {
+        Object::new()
+            .with("question", self.question.to_json())
+            .with("corpus", self.corpus.to_json())
+            .with("lane", self.lane.to_json())
+            .with("verdict", self.verdict.to_json())
+            .with("unsupported", self.unsupported.to_json())
+            .with("gaps", self.gaps.to_json())
+            .into()
+    }
+}
+
+impl FromJson for crate::exec::CompetencyResult {
+    fn from_json(value: &Value) -> Result<Self, DecodeError> {
+        let mut record = Record::new(value, "struct CompetencyResult")?;
+        Ok(Self {
+            question: record.required("question")?,
+            corpus: record.required("corpus")?,
+            lane: record.required("lane")?,
+            verdict: record.required("verdict")?,
+            unsupported: record.required("unsupported")?,
+            gaps: record.required("gaps")?,
+        })
+    }
+}
+
 impl ToJson for SpecTaskVerdict {
     fn to_json(&self) -> Value {
         Object::new()
             .with("schema_version", self.schema_version)
             .with("kind", self.kind.to_json())
             .with("path", self.path.to_json())
+            .with("competency_results", self.competency_results.to_json())
             .into()
     }
 }
@@ -82,6 +112,7 @@ impl FromJson for SpecTaskVerdict {
             schema_version: record.required_with("schema_version", |v| unsigned(v, "u32"))?,
             kind: record.required("kind")?,
             path: record.required("path")?,
+            competency_results: record.required("competency_results")?,
         })
     }
 }

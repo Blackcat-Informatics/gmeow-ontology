@@ -1,75 +1,46 @@
 ---
 name: gmeow-developer-workflows
 description: >-
-  Helps run developer workflows in the gmeow-ontology repository.
-  Use when you need to sync dependencies, format code, run lints, run tests, or execute the quality gate check.
+  Select GMEOW build, lint, documentation publication and verification workflows.
+  Use for repository setup, targeted checks, documentation previews and the quality gate.
 ---
 
-# GMEOW Developer Workflows
+# GMEOW developer workflows
 
-This skill guides the agent in running common development task runner commands.
+Work in the assigned worktree. Consult [AGENTS.md](../../../AGENTS.md) and
+the [pipeline contract](../../../docs/GATE-AND-PIPELINE.md). Use `make help`
+to check current targets and `make install` for bootstrap.
 
-## Guidelines
+| Goal | Command |
+| --- | --- |
+| Format or lint the selected source | `make fmt` or `make lint` |
+| Check ontology sources | `make validate` |
+| Reason and verify with one closure | `make reason-verify` |
+| Exercise a crate against the selected test fixtures | `make nextest NEXTEST_FILTER='package(<crate>)'` |
+| Materialize and run the full gate | `make check` |
+| Render documentation independently | `make check-sync SYNC_MODE=update SYNC_OUTPUTS=docs` |
 
-- All commands must be executed using the `Makefile` targets.
-- Ensure `uv` is installed and environment is synchronized first.
+Use focused checks for affected behavior. Respect any explicitly narrowed
+validation scope. Tests consume authenticated fixtures and must never
+produce the corpus. Use the repository producer boundary for fixture
+preparation. Record the exact scope and failures. A full gate already runs
+the producer, so avoid a duplicate materialization.
 
-## Actionable Instructions
+## Documentation changes
 
-- **Synchronize Environment**:
+Follow the [authoring skill](../gmeow-ontology-authoring/SKILL.md#grounding-and-publication).
+Check relative links, fragments, citations and asset locations on GitHub.
+Compare the [grounding contract](../../../slices/grounding/README.md),
+[positions index](../../../docs/POSITIONS/README.md) and affected slice
+pages with their generated counterparts. Check navigation in both directions,
+seam links, page references, search and print targets.
 
-  ```bash
-  make install
-  ```
-
-- **Code Formatting ( Ruff )**:
-
-  ```bash
-  make fmt
-  ```
-
-- **Linting & Typing**:
-
-  ```bash
-  make lint
-  ```
-
-- **Run Unit and Competency Tests**:
-
-  ```bash
-  make test
-  ```
-
-- **Run Full Gate Check**:
-  Always run the full quality gate check before proposing a commit or submitting a pull request:
-
-  ```bash
-  make check
-  ```
-
-- **Refresh Generated Artifacts**:
-  `make check` above already materializes them (its DAG runs the single producer in
-  update mode before anything reads `generated/`), so refreshing is not a separate
-  step. When you want the artifacts WITHOUT the gate — a bootstrap, a docs render —
-  drive the producer directly; never do both, since they share one host-global lock:
-
-  ```bash
-  make check-sync SYNC_MODE=update                      # artifacts only
-  make check-sync SYNC_MODE=update SYNC_OUTPUTS=docs    # + external docs fanout
-  ```
-
-- **Commit with Auto-Refresh**:
-  Regenerate all checked-in generated artifacts, stage them, and commit in one step:
-
-  ```bash
-  make commit
-  make commit MESSAGE="feat: add foaf alignment"  # custom message
-  ```
-
-  `make commit` only stages the generated artifacts. If you also modified canonical source files, stage them with `git add` before running `make commit`, or amend the commit afterward.
-
-- **Clean Generated Artifacts**:
-
-  ```bash
-  make clean
-  ```
+For generator changes inspect `crates/docs-model`, `crates/docs`,
+`crates/docs-print` and the relevant pipeline stage. Bind changed inputs
+to the cache and preserve raw source digests. Exercise a synthetic document
+model when the behavior only needs Markdown and citation records.
+Keep standalone validation inputs with the validator when a test needs
+to parse them directly. Link them from the slice's [fixture guide](../../../slices/grounding/logic/design/correspondence/fixtures/README.md).
+Tests must never parse slice sources to reconstruct the corpus.
+Keep generated outputs out of the commit. Use the configured hooks and
+signing for the reviewed source changes.

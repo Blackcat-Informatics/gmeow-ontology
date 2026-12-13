@@ -156,6 +156,17 @@ fn slice_chapters(out: &mut String, model: &DocsModel) {
     let map = SourceToPageMap::build(model)
         .expect("SourceToPageMap: model documents were already validated at discovery");
 
+    for (dir, doc) in &model.publications.pages {
+        render_document(
+            out,
+            &doc.source,
+            &doc.iri,
+            &doc.path,
+            &format!("{dir}/"),
+            usize::from(dir.starts_with("positions/")),
+            &map,
+        );
+    }
     for slice in &model.slices {
         let terms: Vec<&DocTerm> = model
             .terms

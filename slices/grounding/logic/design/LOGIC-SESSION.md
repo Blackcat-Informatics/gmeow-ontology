@@ -3,6 +3,8 @@
 
 # GMEOW Logic — The Operational `ReasoningSession` Façade
 
+[Grounding](../../README.md) · [Logic](../docs.md) · [Math runtime](../../math/design/MATHEMATICS-RUNTIME.md) · [Language runtime](../../lang/design/LANG-RUNTIME.md)
+
 > The **session** member of the
 > [GMEOW Logic document set](LOGIC.md#the-document-set). It specifies the stable, stateful
 > operational surface an external runtime consumer pins against when it wants to *maintain* a
@@ -418,16 +420,20 @@ reasoning-result cross-check, so divergence fails the build rather than accumula
 
 ## Semver governance — `#[non_exhaustive]`, the `-v1` tags, and the git-tag pin
 
-The session surface follows the same consumer-side stability model as the `EngineContract`, with
-three mechanisms:
+The session has three distinct compatibility concerns. The
+[Semantic Versioning 2.0.0 specification](https://semver.org/spec/v2.0.0.html)<!-- cite:logic-session-semver -->
+relates releases to a declared public API. The
+[Cargo compatibility guide](https://doc.rust-lang.org/cargo/reference/semver.html)<!-- cite:logic-session-rustapi -->
+addresses source compatibility. GMEOW also checks persisted bytes and
+executable identity.
 
 - **Every public session type is `#[non_exhaustive]`.** `ReasoningSession`, `SessionIdentity`,
   `SessionDelta`, `Suppression`, `Checkpoint`, `TransitionEntry`, `OperationOutcome`,
   `FragmentDisposition`, `RebuildReason`, `UnsupportedFragment`, `IncompleteCause`, `IntegrityFault`,
   `OutcomeTag`, and `PagedCompositionMetrics` are all non-exhaustive, and construction is only via the
-  provided constructors (fields are private on the façade). Adding a variant, field, outcome, or
-  identity axis is therefore an **additive (minor)** change that cannot break a conforming consumer's
-  match arms or constructions.
+  provided constructors where fields are private. This leaves room for
+  additions to the source API. Review any change to behavior, identity,
+  construction requirements or wire encoding separately.
 - **The `-v1` domain tags are the semver-stable serialization contract.** Every framed digest and
   hash-link carries an explicit `…-v1` domain tag — the identity descriptor, the EDB generation, the
   program/slice hashes, the delta identity and its additions/suppression sub-digests, the checkpoint

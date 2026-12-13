@@ -22,8 +22,8 @@ use gmeow_errors::{
 };
 use purrdf::{DatasetView, GraphMatch, RdfDataset, TermRef};
 
-use gmeow_math::Rational;
 use gmeow_math::dimension::DimVector;
+use gmeow_math::{ExactRational, Probability, Rational};
 
 use crate::model::{logic, owl, rdf, rdfs, skos};
 
@@ -1411,14 +1411,14 @@ fn source_reading_count(ds: &RdfDataset, source: &str) -> usize {
 
 /// `lang:UndeclaredUnsupportedConstruct` — a lossy `lang:ProjectionEmission` (a declared
 /// `logic:preservationKind` that is not `logic:ExactPreservation`) enumerates every
-/// construct it drops through `lang:unsupportedConstruct`. A lossy emission naming none has
+/// construct it drops through `logic:unsupportedConstruct`. A lossy emission naming none has
 /// claimed a completeness its own preservation kind denies — the overclaim floor, over
 /// bundle data.
 fn check_undeclared_unsupported_construct(ds: &RdfDataset, report: &mut LintReport) {
-    let unsupported = lang_iri("unsupportedConstruct");
+    let unsupported = logic_iri("unsupportedConstruct");
     for emission in ds_subjects_of_type(ds, &lang_iri("ProjectionEmission")) {
         if emission_is_lossy(ds, &emission)
-            && ds_object_literals(ds, &emission, &unsupported).is_empty()
+            && ds_object_iris(ds, &emission, &unsupported).is_empty()
         {
             report.push_error(
                 codes::LANG_UNDECLARED_UNSUPPORTED_CONSTRUCT,
@@ -1426,7 +1426,7 @@ fn check_undeclared_unsupported_construct(ds: &RdfDataset, report: &mut LintRepo
                 format!(
                     "lang:UndeclaredUnsupportedConstruct: lossy projection emission {emission} (a \
                      logic:preservationKind other than logic:ExactPreservation) enumerates no \
-                     lang:unsupportedConstruct; a projection drops nothing or names everything it drops"
+                     logic:unsupportedConstruct; a projection drops nothing or names everything it drops"
                 ),
             );
         }
@@ -1436,53 +1436,40 @@ fn check_undeclared_unsupported_construct(ds: &RdfDataset, report: &mut LintRepo
 /// `lang:UnrecordedEpistemicLoss` — a form-view-flattening (lossy) `lang:ProjectionEmission`
 /// whose `lang:projectsSource` carries epistemic structure (a `gmeow:vantage`, a
 /// `lang:InterpretationAct`, two or more co-resident readings, or a `lang:Translation`) MUST
-/// name that flattened stratum among its `lang:unsupportedConstruct` entries. An emission
+/// name that flattened stratum among its `logic:unsupportedConstruct` entries. An emission
 /// that flattens the epistemic layer yet enumerates none of it has hidden the loss.
 fn check_unrecorded_epistemic_loss(ds: &RdfDataset, cfg: &LintConfig, report: &mut LintReport) {
     let projects_source = lang_iri("projectsSource");
-    let unsupported = lang_iri("unsupportedConstruct");
+    let unsupported = logic_iri("unsupportedConstruct");
     let vantage = format!("{}vantage", cfg.namespace);
     for emission in ds_subjects_of_type(ds, &lang_iri("ProjectionEmission")) {
         // Flattening is a loss; an exact emission preserves everything and flattens nothing.
         if !emission_is_lossy(ds, &emission) {
             continue;
         }
-        let drops: Vec<String> = ds_object_literals(ds, &emission, &unsupported)
-            .into_iter()
-            .map(|d| d.to_lowercase())
-            .collect();
+        let drops = ds_object_iris(ds, &emission, &unsupported);
         for source in ds_object_iris_sorted(ds, &emission, &projects_source) {
-            // The epistemic strata the source carries, each paired with the keyword the drop
-            // list must name to record having flattened it.
-            let mut strata: Vec<&str> = Vec::new();
+            let mut strata = Vec::new();
             if ds_has_predicate(ds, &source, &vantage) {
-                strata.push("vantage");
+                strata.push(vantage.clone());
             }
             if ds_has_type(ds, &source, &lang_iri("InterpretationAct")) {
-                strata.push("interpretation");
+                strata.push(lang_iri("InterpretationAct"));
             }
             if source_reading_count(ds, &source) >= 2 {
-                strata.push("reading");
+                strata.push(lang_iri("Reading"));
             }
             if ds_has_type(ds, &source, &lang_iri("Translation")) {
-                strata.push("translation");
+                strata.push(lang_iri("Translation"));
             }
-            if strata.is_empty() {
-                continue;
-            }
-            // EVERY flattened stratum must be recorded — not merely one of them. A source
-            // carrying `[vantage, reading, translation]` that enumerates only `vantage`
-            // silently flattens `reading` and `translation`, which is exactly the
-            // `lang:UnrecordedEpistemicLoss` this gate forbids; `all` (not `any`) enforces it.
-            let names_all_strata = strata.iter().all(|kw| drops.iter().any(|d| d.contains(kw)));
-            if !names_all_strata {
+            if !strata.iter().all(|term| drops.contains(term)) {
                 report.push_error(
                     codes::LANG_UNRECORDED_EPISTEMIC_LOSS,
                     format!("{emission}\t{source}"),
                     format!(
                         "lang:UnrecordedEpistemicLoss: form-view projection emission {emission} projects \
                          source {source} carrying epistemic structure ({strata:?}) but does not name all \
-                         of it among its lang:unsupportedConstruct entries; a form-view emission \
+                         of it among its logic:unsupportedConstruct entries; a form-view emission \
                          enumerates every epistemic stratum it flattens"
                     ),
                 );
@@ -1628,12 +1615,14 @@ fn dimension_vector(ds: &RdfDataset, dim_iri: &str) -> Option<DimVector> {
     Some(v)
 }
 
-/// The single dimension IRI a dimensioned node carries through `math:hasDimension`
-/// (lexically least if several — the shape forbids more than one).
-fn node_dimension_iri(ds: &RdfDataset, node_iri: &str) -> Option<String> {
-    ds_object_iris_sorted(ds, node_iri, &math_iri("hasDimension"))
-        .into_iter()
-        .next()
+/// A role constraint needs a unique resolvable dimension on each operand.
+fn declared_dimension(ds: &RdfDataset, node: &str) -> gmeow_errors::Result<DimVector> {
+    let dimensions = ds_object_iris_sorted(ds, node, &math_iri("hasDimension"));
+    let [dimension] = dimensions.as_slice() else {
+        return Err(numeric_error(format!("{node} requires one dimension")));
+    };
+    dimension_vector(ds, dimension)
+        .ok_or_else(|| numeric_error(format!("{node} has unresolved dimension {dimension}")))
 }
 
 /// The `math:` ingestion-bridge invariants the BRIDGES charter designates as native
@@ -1806,62 +1795,92 @@ fn check_ungrounded_result_claim(ds: &RdfDataset, cfg: &LintConfig, report: &mut
     }
 }
 
-/// Parse a plain decimal literal (optional leading `-`/`+`, an integer part, an
-/// optional `.frac`) into an EXACT [`Rational`]: the value is the digit string with
-/// the point removed over `10^(count of fractional digits)`. Scientific notation
-/// (`e`/`E`) and any otherwise-unparseable input yield `None` so an unreadable
-/// magnitude is SKIPPED (never a false positive), never coerced.
-fn decimal_to_rational(s: &str) -> Option<Rational> {
-    let s = s.trim();
-    if s.is_empty() || s.contains('e') || s.contains('E') {
-        return None;
-    }
-    let (neg, body) = match s.strip_prefix('-') {
-        Some(rest) => (true, rest),
-        None => (false, s.strip_prefix('+').unwrap_or(s)),
-    };
-    let (int_part, frac_part) = match body.split_once('.') {
-        Some((i, f)) => (i, f),
-        None => (body, ""),
-    };
-    if int_part.is_empty() || !int_part.bytes().all(|b| b.is_ascii_digit()) {
-        return None;
-    }
-    if !frac_part.bytes().all(|b| b.is_ascii_digit()) {
-        return None;
-    }
-    let digits: String = format!("{int_part}{frac_part}");
-    let mut num = digits.parse::<i128>().ok()?;
-    if neg {
-        num = num.checked_neg()?;
-    }
-    let den = 10i128.checked_pow(u32::try_from(frac_part.len()).ok()?)?;
-    Rational::new(num, den).ok()
+fn numeric_error(detail: String) -> Diag {
+    Diag::of_kind(crate::error::Parse::new(detail))
 }
 
-/// The exact-rational magnitude of a value node: if the node is a `math:RationalValue`,
-/// its `math:numerator`/`math:denominator` pair; otherwise the first readable decimal
-/// literal among `decimal_preds` (in order), parsed by [`decimal_to_rational`]. `None`
-/// when no magnitude is readable, so an unreadable node is SKIPPED, never false-flagged.
-fn read_magnitude(ds: &RdfDataset, node: &str, decimal_preds: &[String]) -> Option<Rational> {
+/// Keep each distinct RDF value and its datatype. Duplicate statements in
+/// different graphs still denote one value in the merged graph.
+fn supplied_literals<'a>(
+    ds: &'a RdfDataset,
+    node: &str,
+    predicate: &str,
+) -> gmeow_errors::Result<BTreeSet<(&'a str, &'a str)>> {
+    let mut values = BTreeSet::new();
+    let (Some(subject), Some(property)) = (ds_iri_id(ds, node), ds_iri_id(ds, predicate)) else {
+        return Ok(values);
+    };
+    for q in ds.quads_for_pattern(Some(subject), Some(property), None, GraphMatch::Any) {
+        let TermRef::Literal {
+            lexical, datatype, ..
+        } = ds.resolve(q.o)
+        else {
+            return Err(numeric_error(format!(
+                "{node} requires a literal for {predicate}"
+            )));
+        };
+        let TermRef::Iri(datatype) = ds.resolve(datatype) else {
+            return Err(numeric_error(format!(
+                "{node} requires a named datatype for {predicate}"
+            )));
+        };
+        values.insert((lexical, datatype));
+    }
+    Ok(values)
+}
+
+fn single_literal<'a>(
+    ds: &'a RdfDataset,
+    node: &str,
+    predicate: &str,
+) -> gmeow_errors::Result<(&'a str, &'a str)> {
+    let mut values = supplied_literals(ds, node, predicate)?;
+    if values.len() != 1 {
+        return Err(numeric_error(format!(
+            "{node} requires one literal for {predicate}, found {}",
+            values.len()
+        )));
+    }
+    Ok(values.pop_first().expect("exactly one distinct literal"))
+}
+
+/// A supplied rational and every supplied numeric literal must independently
+/// meet the range condition. No numeric value can be inferred from confidence.
+fn magnitudes(ds: &RdfDataset, node: &str) -> gmeow_errors::Result<Vec<ExactRational>> {
+    let mut values = Vec::new();
     if ds_has_type(ds, node, &math_iri("RationalValue")) {
-        let num = ds_object_literals(ds, node, &math_iri("numerator"))
-            .into_iter()
-            .find_map(|l| l.trim().parse::<i128>().ok())?;
-        let den = ds_object_literals(ds, node, &math_iri("denominator"))
-            .into_iter()
-            .find_map(|l| l.trim().parse::<i128>().ok())?;
-        return Rational::new(num, den).ok();
+        let component = |name| {
+            let (lexical, datatype) = single_literal(ds, node, &math_iri(name))?;
+            if datatype != purrdf::xsd::datatype::XSD_INTEGER {
+                return Err(numeric_error(format!(
+                    "{node} requires xsd:integer for math:{name}"
+                )));
+            }
+            Ok(lexical)
+        };
+        values.push(ExactRational::from_ratio(
+            component("numerator")?,
+            component("denominator")?,
+        )?);
     }
-    for pred in decimal_preds {
-        if let Some(r) = ds_object_literals(ds, node, pred)
-            .into_iter()
-            .find_map(|l| decimal_to_rational(&l))
-        {
-            return Some(r);
-        }
+    for (lexical, datatype) in supplied_literals(ds, node, &math_iri("quantityValue"))? {
+        values.push(ExactRational::from_literal(lexical, datatype)?);
     }
-    None
+    Ok(values)
+}
+
+/// Every joint row carries one mass, even when its assignment has zero probability.
+fn joint_mass(ds: &RdfDataset, outcomes: &[String]) -> gmeow_errors::Result<ExactRational> {
+    let predicate = logic_iri("jointProbability");
+    let mut total = ExactRational::zero();
+    for row in outcomes {
+        let (lexical, datatype) = single_literal(ds, row, &predicate)?;
+        let mass = ExactRational::from_literal(lexical, datatype)
+            .and_then(Probability::try_from)
+            .map_err(|error| error.with_context(format!("joint outcome {row}")))?;
+        total = total.checked_add(mass.value())?;
+    }
+    Ok(total)
 }
 
 /// All named-node objects of any `(?, predicate, object)` triple across the dataset,
@@ -1929,156 +1948,131 @@ fn declares_exact_preservation_directly(ds: &RdfDataset, node: &str) -> bool {
         .contains(&logic_iri("ExactPreservation"))
 }
 
-/// The `math:` probability-layer invariants the charter designates as native
-/// Rust-validator primary gates, computed from the exact-rational carrier (never
-/// asserted data). Runs over the merged dataset (`GraphMatch::Any`), so the invariants
-/// hold bundle-wide, not merely per fixture.
-fn check_math_probability_invariants(ds: &RdfDataset, report: &mut LintReport) {
-    let (Some(zero), Some(one)) = (Rational::new(0, 1).ok(), Rational::new(1, 1).ok()) else {
-        return;
-    };
+/// Validate all distributions and all random variables that share this parameter.
+/// Their identifiers affect diagnostic order only.
+fn require_dimension(
+    ds: &RdfDataset,
+    parameter: &str,
+    quantity: &str,
+    specification: &str,
+) -> gmeow_errors::Result<()> {
+    let actual = declared_dimension(ds, quantity)?;
+    let square = specification == math_iri("squareOfRandomVariableDimension");
+    if !square && specification != math_iri("sameAsRandomVariableDimension") {
+        let expected = dimension_vector(ds, specification)
+            .ok_or_else(|| numeric_error(format!("unresolved role dimension {specification}")))?;
+        if actual != expected {
+            return Err(numeric_error(format!(
+                "{quantity} must carry dimension {specification}"
+            )));
+        }
+        return Ok(());
+    }
+    let distributions =
+        ds_subjects_with_object(ds, &math_iri("hasDistributionParameter"), parameter);
+    if distributions.is_empty() {
+        return Err(numeric_error(format!(
+            "{parameter} has no distribution for {specification}"
+        )));
+    }
+    for distribution in distributions {
+        let mut found_variable = false;
+        for variable in ds_subjects_with_object(ds, &math_iri("hasDistribution"), &distribution) {
+            if !ds_has_type(ds, &variable, &math_iri("RandomVariable")) {
+                continue;
+            }
+            found_variable = true;
+            let vector = declared_dimension(ds, &variable)?;
+            let expected = if square { vector.add(&vector)? } else { vector };
+            if actual != expected {
+                return Err(numeric_error(format!(
+                    "{quantity} violates {specification} for {variable} under {distribution}"
+                )));
+            }
+        }
+        if !found_variable {
+            return Err(numeric_error(format!(
+                "{distribution} has no random variable for {specification}"
+            )));
+        }
+    }
+    Ok(())
+}
 
-    // Gate 1 — math:ProbabilityOutOfBounds: a math:ProbabilityValue is ALWAYS in the
-    // closed unit interval [0, 1]. Its magnitude is read exactly (a math:RationalValue
-    // numerator/denominator pair, else its math:quantityValue decimal) and compared by
-    // exact-rational order; an unreadable magnitude is skipped, never coerced.
-    for node in ds_subjects_of_type(ds, &math_iri("ProbabilityValue")) {
-        let Some(mag) = read_magnitude(ds, &node, &[math_iri("quantityValue")]) else {
-            continue;
+fn check_parameter_quantity(
+    ds: &RdfDataset,
+    parameter: &str,
+    role: &str,
+    quantity: &str,
+) -> gmeow_errors::Result<()> {
+    let positivity = math_iri("requiresPositiveValue");
+    if ds_has_predicate(ds, role, &positivity) {
+        let (lexical, datatype) = single_literal(ds, role, &positivity)?;
+        let flag = purrdf::xsd::parse_by_iri(lexical, datatype).map_err(|error| {
+            Diag::of_kind(crate::error::Parse::caused_by(error.to_string(), error))
+        })?;
+        let Some(purrdf::xsd::XsdValue::Boolean(positive)) = flag else {
+            return Err(numeric_error(format!(
+                "{role} requires a boolean positivity flag"
+            )));
         };
-        if mag < zero || mag > one {
+        if positive {
+            let values = magnitudes(ds, quantity)?;
+            if values.is_empty() {
+                return Err(numeric_error(format!(
+                    "{quantity} requires a positive magnitude"
+                )));
+            }
+            if let Some(value) = values.iter().find(|v| **v <= ExactRational::zero()) {
+                return Err(numeric_error(format!(
+                    "{quantity} has nonpositive magnitude {value}"
+                )));
+            }
+        }
+    }
+    for specification in ds_object_iris_sorted(ds, role, &math_iri("quantityDimension")) {
+        require_dimension(ds, parameter, quantity, &specification)?;
+    }
+    Ok(())
+}
+
+/// Validate every supplied probability magnitude and role-constrained quantity
+/// across the merged dataset.
+fn check_math_probability_invariants(ds: &RdfDataset, report: &mut LintReport) {
+    for node in ds_subjects_of_type(ds, &math_iri("ProbabilityValue")) {
+        let reason = match magnitudes(ds, &node) {
+            Ok(values) => values
+                .into_iter()
+                .find(|value| *value < ExactRational::zero() || *value > ExactRational::one())
+                .map(|value| {
+                    format!("has magnitude {value} outside the closed unit interval [0,1]")
+                }),
+            Err(error) => Some(format!("has invalid magnitude: {error}")),
+        };
+        if let Some(reason) = reason {
             report.push_error(
                 codes::MATH_PROBABILITY_OUT_OF_BOUNDS,
                 node.clone(),
-                format!(
-                    "math:ProbabilityOutOfBounds: probability value {node} has magnitude {}/{} \
-                     outside the closed unit interval [0,1]",
-                    mag.numerator(),
-                    mag.denominator()
-                ),
+                format!("math:ProbabilityOutOfBounds: probability value {node} {reason}"),
             );
         }
     }
 
-    // Gate 2 — math:DistributionParameterConstraint: a parameter's quantity must satisfy
-    // the positivity and dimension constraints CARRIED on the role it fills. Positivity is
-    // an exact `> 0` check; the dimension constraint is resolved by exact ℚ⁷ arithmetic
-    // (same-as / square-of the random variable's dimension, or an absolute dimension).
-    for p in ds_subjects_of_type(ds, &math_iri("DistributionParameter")) {
-        let Some(role) = ds_object_iris_sorted(ds, &p, &math_iri("parameterRole"))
-            .into_iter()
-            .next()
-        else {
-            continue;
-        };
-
-        // Positivity: a role declaring math:requiresPositiveValue true forbids a quantity
-        // whose exact magnitude is not strictly positive. xsd:boolean also serializes as
-        // "1" (canonical is "true"/"false", but "0"/"1" are valid lexical forms), so both
-        // are accepted.
-        let requires_positive = ds_object_literals(ds, &role, &math_iri("requiresPositiveValue"))
-            .iter()
-            .any(|l| {
-                let t = l.trim();
-                t == "true" || t == "1"
-            });
-        if requires_positive
-            && let Some(q) = ds_object_iris_sorted(ds, &p, &math_iri("parameterQuantity"))
-                .into_iter()
-                .next()
-            && let Some(mag) = read_magnitude(ds, &q, &[math_iri("quantityValue")])
-            && mag <= zero
-        {
-            report.push_error(
-                codes::MATH_PROBABILITY_PARAMETER_CONSTRAINT,
-                p.clone(),
-                format!(
-                    "math:DistributionParameterConstraint: parameter {p} fills a positive-required \
-                     role but its quantity magnitude {}/{} is not > 0",
-                    mag.numerator(),
-                    mag.denominator()
-                ),
-            );
-        }
-
-        // Dimension: the role names the dimension its parameter's quantity must carry,
-        // absolutely or by reference to the random variable's dimension.
-        let Some(dspec) = ds_object_iris_sorted(ds, &role, &math_iri("quantityDimension"))
-            .into_iter()
-            .next()
-        else {
-            continue;
-        };
-        let Some(q) = ds_object_iris_sorted(ds, &p, &math_iri("parameterQuantity"))
-            .into_iter()
-            .next()
-        else {
-            continue;
-        };
-        let Some(pd) = node_dimension_iri(ds, &q) else {
-            continue;
-        };
-        let Some(actual) = dimension_vector(ds, &pd) else {
-            continue;
-        };
-
-        let same = dspec == math_iri("sameAsRandomVariableDimension");
-        let square = dspec == math_iri("squareOfRandomVariableDimension");
-        if same || square {
-            // Resolve the random variable's dimension: parameter → owning distribution →
-            // random variable. Any missing link is a deliberate skip (no false positive).
-            let Some(dist) = ds_subjects_with_object(ds, &math_iri("hasDistributionParameter"), &p)
-                .into_iter()
-                .next()
-            else {
-                continue;
-            };
-            let Some(rv) = ds_subjects_with_object(ds, &math_iri("hasDistribution"), &dist)
-                .into_iter()
-                .find(|rv| ds_has_type(ds, rv, &math_iri("RandomVariable")))
-            else {
-                continue;
-            };
-            let Some(rvdim) = node_dimension_iri(ds, &rv) else {
-                continue;
-            };
-            let Some(rvec) = dimension_vector(ds, &rvdim) else {
-                continue;
-            };
-            let required = if square {
-                rvec.add(&rvec).ok()
-            } else {
-                Some(rvec)
-            };
-            let Some(required) = required else {
-                continue;
-            };
-            if required != actual {
-                let relation = if square {
-                    "the square"
-                } else {
-                    "the same dimension"
-                };
-                report.push_error(
-                    codes::MATH_PROBABILITY_PARAMETER_CONSTRAINT,
-                    p.clone(),
-                    format!(
-                        "math:DistributionParameterConstraint: parameter {p} must carry {relation} \
-                         of the random variable's dimension but carries a different dimension"
-                    ),
-                );
+    for parameter in ds_subjects_of_type(ds, &math_iri("DistributionParameter")) {
+        let quantities = ds_object_iris_sorted(ds, &parameter, &math_iri("parameterQuantity"));
+        for role in ds_object_iris_sorted(ds, &parameter, &math_iri("parameterRole")) {
+            for quantity in &quantities {
+                if let Err(error) = check_parameter_quantity(ds, &parameter, &role, quantity) {
+                    report.push_error(
+                        codes::MATH_PROBABILITY_PARAMETER_CONSTRAINT,
+                        format!("{parameter}\t{role}\t{quantity}"),
+                        format!(
+                            "math:DistributionParameterConstraint: parameter {parameter} \
+                            fails role {role} for {quantity}: {error}"
+                        ),
+                    );
+                }
             }
-        } else if let Some(required) = dimension_vector(ds, &dspec)
-            && required != actual
-        {
-            report.push_error(
-                codes::MATH_PROBABILITY_PARAMETER_CONSTRAINT,
-                p.clone(),
-                format!(
-                    "math:DistributionParameterConstraint: parameter {p} must carry dimension \
-                     {dspec} but its quantity carries a different dimension"
-                ),
-            );
         }
     }
 
@@ -2179,44 +2173,22 @@ fn check_math_probability_invariants(ds: &RdfDataset, report: &mut LintReport) {
         }
     }
 
-    // Gate 5 — math:ExactPreservationViolated: a math:JointProbabilityTable declares
-    // logic:ExactPreservation at the TBox level, so a tabulated instance whose outcome mass
-    // does not sum to exactly one overclaims. Only tables WITH at least one outcome are in
-    // scope here (the empty case is Gate 4's). An unreadable outcome probability skips the
-    // whole table (no false positive).
-    for t in ds_subjects_of_type(ds, &math_iri("JointProbabilityTable")) {
-        let outcomes = ds_object_iris_sorted(ds, &t, &logic_iri("jointOutcome"));
+    // Gate 5 — Every nonempty table needs a complete, normalized probability law.
+    for table in ds_subjects_of_type(ds, &math_iri("JointProbabilityTable")) {
+        let outcomes = ds_object_iris_sorted(ds, &table, &logic_iri("jointOutcome"));
         if outcomes.is_empty() {
             continue;
         }
-        let mut sum = zero;
-        let mut readable = true;
-        for outcome in &outcomes {
-            let prob = read_magnitude(ds, outcome, &[logic_iri("jointProbability")]);
-            let Some(prob) = prob else {
-                readable = false;
-                break;
-            };
-            match sum.checked_add(prob) {
-                Ok(s) => sum = s,
-                Err(_) => {
-                    readable = false;
-                    break;
-                }
-            }
-        }
-        if readable && sum != one {
-            report.push_error(
-                codes::MATH_PROBABILITY_EXACT_PRESERVATION_VIOLATED,
-                t.clone(),
-                format!(
-                    "math:ExactPreservationViolated: joint probability table {t} declares \
-                     logic:ExactPreservation but its outcome mass sums to {}/{} \u{2260} 1",
-                    sum.numerator(),
-                    sum.denominator()
-                ),
-            );
-        }
+        let reason = match joint_mass(ds, &outcomes) {
+            Ok(total) if total == ExactRational::one() => continue,
+            Ok(total) => format!("outcome mass sums to {total} instead of 1"),
+            Err(error) => format!("invalid outcome mass: {error:#}"),
+        };
+        report.push_error(
+            codes::MATH_PROBABILITY_EXACT_PRESERVATION_VIOLATED,
+            table.clone(),
+            format!("math:ExactPreservationViolated: joint probability table {table}: {reason}"),
+        );
     }
 
     // Gate 5 (continued) — the "conditional" dependency models: math:BayesianNetwork,
@@ -2367,7 +2339,10 @@ fn check_math_undeclared_unsupported_construct(ds: &RdfDataset, report: &mut Lin
     for r in ds_subjects_of_type(ds, &math_iri("ProjectionRecord")) {
         let kinds = ds_object_iris(ds, &r, &preservation_kind);
         let lossy = !kinds.is_empty() && !kinds.contains(&exact);
-        if lossy && !ds_has_predicate(ds, &r, &unsupported) {
+        if lossy
+            && (ds_object_iris(ds, &r, &unsupported).is_empty()
+                || !ds_object_literals(ds, &r, &unsupported).is_empty())
+        {
             report.push_error(
                 codes::MATH_UNDECLARED_UNSUPPORTED_CONSTRUCT,
                 r.clone(),
@@ -2398,30 +2373,12 @@ fn check_math_unrecorded_projection_loss(ds: &RdfDataset, report: &mut LintRepor
             continue;
         }
         let drop_iris = ds_object_iris(ds, &r, &unsupported);
-        let drop_literals: Vec<String> = ds_object_literals(ds, &r, &unsupported)
-            .into_iter()
-            .map(|d| d.to_lowercase())
-            .collect();
+
         for src in ds_object_iris_sorted(ds, &r, &projection_source) {
             if !ds_has_type(ds, &src, &math_iri("MathematicalExpression")) {
                 continue;
             }
-            let local = src
-                .rsplit(['/', '#'])
-                .next()
-                .unwrap_or(src.as_str())
-                .to_lowercase();
-            let recorded = drop_iris.contains(&src)
-                || (!local.is_empty()
-                    && drop_literals.iter().any(|d| {
-                        d.split(|c: char| !c.is_alphanumeric())
-                            .any(|tok| tok == local)
-                    }))
-                || drop_literals.iter().any(|d| {
-                    d.split(|c: char| !c.is_alphanumeric())
-                        .any(|tok| tok == "expression" || tok == "ast" || tok == "structural")
-                });
-            if !recorded {
+            if !drop_iris.contains(&src) {
                 report.push_error(
                     codes::MATH_UNRECORDED_PROJECTION_LOSS,
                     format!("{r}\t{src}"),
@@ -2473,8 +2430,7 @@ fn check_math_projection_confidence_as_probability(ds: &RdfDataset, report: &mut
 /// `logic:preservationKind` that is not `logic:ExactPreservation`) EACH of whose
 /// `math:projectionSource` values is a `math:Distribution` carrying a
 /// `math:distributionParameterization` MUST enumerate that parameterization among its
-/// `logic:unsupportedConstruct` drops — as the parameterization IRI, or a string literal
-/// naming it. A lossy projection that drops the parameterization without recording it has
+/// `logic:unsupportedConstruct` drops — by the full parameterization IRI. A lossy projection that drops the parameterization without recording it has
 /// performed the drop silently. Checked independently per `math:projectionSource` (a
 /// record may declare several; the gate is not satisfied merely because the
 /// alphabetically-first one is clean).
@@ -2496,33 +2452,14 @@ fn check_math_projection_dropped_parameterization(ds: &RdfDataset, report: &mut 
         if sources.is_empty() {
             continue;
         }
-        // The drop list: `logic:unsupportedConstruct` values, whether IRIs or string
-        // literals (the property is a DatatypeProperty, but a drop may be recorded either
-        // way, so the gate accepts both — the parameterization IRI, or a literal that
-        // names the parameterization's local name as a whole token, not merely a
-        // substring of some longer word).
         let drop_iris = ds_object_iris(ds, &r, &unsupported);
-        let drop_literals: Vec<String> = ds_object_literals(ds, &r, &unsupported)
-            .into_iter()
-            .map(|d| d.to_lowercase())
-            .collect();
+
         for src in &sources {
             if !ds_has_type(ds, src, &math_iri("Distribution")) {
                 continue;
             }
             for param in ds_object_iris_sorted(ds, src, &parameterization) {
-                let local = param
-                    .rsplit(['/', '#'])
-                    .next()
-                    .unwrap_or(param.as_str())
-                    .to_lowercase();
-                let recorded = drop_iris.contains(&param)
-                    || (!local.is_empty()
-                        && drop_literals.iter().any(|d| {
-                            d.split(|c: char| !c.is_alphanumeric())
-                                .any(|tok| tok == local)
-                        }));
-                if !recorded {
+                if !drop_iris.contains(&param) {
                     report.push_error(
                         codes::MATH_PROJECTION_DROPPED_PARAMETERIZATION,
                         format!("{r}\t{param}"),

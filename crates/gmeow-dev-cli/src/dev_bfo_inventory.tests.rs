@@ -56,7 +56,7 @@ fn pinned_source_reproduces_the_baseline_and_matches_the_committed_inventory() {
         std::fs::read_to_string(repo_root().join(INVENTORY_PATH)).expect("inventory is published");
     assert_eq!(
         committed,
-        crate::dev_common::pretty_json(&inventory, "inventory").expect("renders")
+        gmeow_dev_support::dev_common::pretty_json(&inventory, "inventory").expect("renders")
     );
 }
 

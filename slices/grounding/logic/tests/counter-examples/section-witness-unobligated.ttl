@@ -11,5 +11,4 @@
 @prefix ex:    <http://example.org/logic/> .
 
 ex:sectionWitness a logic:SectionAcceptanceWitness ;
-    ex:executesNativeProducer "logic::correspondence_exec::leg_pair_verdict" ;
-    ex:observesRuntimeFailure logic:SectionObligationViolated .
+    ex:getPredicate ex:measured ; ex:putPredicate ex:other .

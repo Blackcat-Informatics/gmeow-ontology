@@ -349,7 +349,7 @@ pub fn project_object_level_edb(
     snapshot: &RdfDataset,
 ) -> Result<Arc<RdfDataset>, gmeow_errors::Diag> {
     // Grounding correspondences are meta-level ontology content — shipped OUTSIDE object-level
-    // closure and re-projected into `graph/correspondence-laws` (docs/GROUNDING.md, CONSTITUTION
+    // closure and re-projected into `graph/correspondence-laws` (slices/grounding/README.md, CONSTITUTION
     // Principle 17). A `logic:GroundingCorrespondence` record authored in an object-level graph
     // (e.g. a slice `module.ttl` body) therefore must NOT enter the object-level reasoning EDB:
     // its `logic:sourceEndpoint`/`logic:targetEndpoint` referents (e.g. `logic:oneOf`,

@@ -36,16 +36,6 @@ imports = [
 declares = []
 
 [[document]]
-path = "docs/GROUNDING.md"
-imports = [
-    "https://blackcatinformatics.ca/gmeow/slice-dsl",
-    "https://blackcatinformatics.ca/gmeow/slices/documentation",
-    "https://blackcatinformatics.ca/gmeow/slices/observations",
-    "https://blackcatinformatics.ca/gmeow/mapping-dsl",
-]
-declares = []
-
-[[document]]
 path = "docs/MIGRATING-SHAPES-TO-LOGIC.md"
 imports = [
     "https://blackcatinformatics.ca/gmeow/slices/ai",
@@ -182,21 +172,6 @@ imports = [
 declares = []
 
 [[document]]
-path = "docs/foundational-bridging.md"
-imports = [
-    "https://blackcatinformatics.ca/gmeow/mapping-dsl",
-    "https://blackcatinformatics.ca/gmeow/slices/rights",
-    "https://blackcatinformatics.ca/gmeow/slices/observations",
-    "https://blackcatinformatics.ca/gmeow/slices/teleology",
-    "https://blackcatinformatics.ca/gmeow/slices/sources",
-    "https://blackcatinformatics.ca/gmeow/slices/events",
-    "https://blackcatinformatics.ca/gmeow/slices/logic",
-    "https://blackcatinformatics.ca/gmeow/slices/kernel",
-    "https://blackcatinformatics.ca/gmeow/slices/versions",
-]
-declares = []
-
-[[document]]
 path = "docs/four-boxes.md"
 imports = [
     "https://blackcatinformatics.ca/gmeow/slices/logic",
@@ -317,20 +292,6 @@ imports = [
 declares = []
 
 [[document]]
-path = "docs/reasoning.md"
-imports = [
-    "https://blackcatinformatics.ca/gmeow/slices/gender",
-    "https://blackcatinformatics.ca/gmeow/slices/genealogy",
-    "https://blackcatinformatics.ca/gmeow/slices/logic",
-    "https://blackcatinformatics.ca/gmeow/slices/names",
-    "https://blackcatinformatics.ca/gmeow/slices/temporal",
-]
-declares = [
-    "https://blackcatinformatics.ca/gmeow/DeadnameSuppressionShape",
-    "https://blackcatinformatics.ca/gmeow/SupersededFacetSuppressionShape",
-]
-
-[[document]]
 path = "docs/research-objects.md"
 imports = [
     "https://blackcatinformatics.ca/gmeow/slices/ai",
@@ -359,21 +320,6 @@ declares = [
     "https://blackcatinformatics.ca/gmeow/NoPreferredClaimShape",
 ]
 resolves = { "https://blackcatinformatics.ca/gmeow/confidence" = "https://blackcatinformatics.ca/gmeow/slices/provenance" }
-
-[[document]]
-path = "docs/standpoints.md"
-imports = [
-    "https://blackcatinformatics.ca/gmeow/slices/kernel",
-    "https://blackcatinformatics.ca/gmeow/slices/observations",
-    "https://blackcatinformatics.ca/gmeow/slices/places",
-    "https://blackcatinformatics.ca/gmeow/slices/provenance",
-    "https://blackcatinformatics.ca/gmeow/slices/standpoint",
-    "https://blackcatinformatics.ca/gmeow/slices/temporal",
-]
-declares = [
-    "https://blackcatinformatics.ca/gmeow/NoPreferredClaimShape",
-    "https://blackcatinformatics.ca/gmeow/StandpointCoexistenceShape",
-]
 
 [[document]]
 path = "docs/temporal-queries.md"

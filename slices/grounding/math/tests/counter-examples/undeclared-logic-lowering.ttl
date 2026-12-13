@@ -26,4 +26,6 @@ ex:promotedEqSymbol a math:MathematicalSymbol ;
     rdfs:label "the equation, as a named symbol"@x-gmeow-english .
 
 ex:promotedFormula a logic:Formula ;
+    logic:relation ex:holds ;
+    logic:argument [ logic:termIndex 0 ; logic:termIri ex:promotedEq ] ;
     rdfs:label "logic: formula target of the undeclared lowering"@x-gmeow-english .

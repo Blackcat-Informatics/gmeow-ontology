@@ -335,15 +335,9 @@ fn build_prose(text: &str, binding: &CarrierBinding) -> Result<Prose, gmeow_erro
     // The carrier binding (script individual + sign-system individual) is resolved ONCE
     // (data-driven, from the parsed ontology) by the caller and threaded in; frame the
     // surface with the material identity a stable hash needs.
-    let surface = SurfaceForm {
-        text: text.to_owned(),
-        script: binding.script_local.clone(),
-        encoding: "UTF-8".to_owned(),
-        normalization: normalization_label(text).to_owned(),
-        collation: "en".to_owned(),
-    };
+    let surface = material_surface(text, &binding.script_local, "en");
     let surface_key = surface.surface_key();
-    let correspondence = exact_surface_correspondence(&surface).map_err(|d| {
+    let correspondence = exact_surface_correspondence(&surface, text.as_bytes()).map_err(|d| {
         gmeow_errors::Diag::of_kind(crate::error::StageFailed {
             cause: None,
             stage: "stage-mappings".to_string(),
@@ -357,7 +351,7 @@ fn build_prose(text: &str, binding: &CarrierBinding) -> Result<Prose, gmeow_erro
 
     Ok(Prose {
         text: text.to_owned(),
-        surface_iri: example("lang-surface", &digest16("lang-surface", &surface_key)),
+        surface_iri: surface_iri(&surface_key),
         corr_iri: example(
             "lang-form-correspondence",
             &digest16("lang-form-corr", &surface_key),
@@ -370,6 +364,22 @@ fn build_prose(text: &str, binding: &CarrierBinding) -> Result<Prose, gmeow_erro
         source_hash: candidate_source_hash(text),
         correspondence,
     })
+}
+
+/// Frame the unchanged bytes for prose, catalog translations and page renderings.
+pub(super) fn material_surface(text: &str, script: &str, locale: &str) -> SurfaceForm {
+    SurfaceForm {
+        text: text.to_owned(),
+        script: script.to_owned(),
+        encoding: "UTF-8".to_owned(),
+        normalization: normalization_label(text).to_owned(),
+        collation: locale.to_owned(),
+    }
+}
+
+/// Surface identity depends on the material frame. The catalog context identifies the unit.
+pub(super) fn surface_iri(key: &str) -> String {
+    example("lang-surface", &digest16("lang-surface", key))
 }
 
 /// The data-driven resolution of one carrier tag: the `lang:Script` local name the surface

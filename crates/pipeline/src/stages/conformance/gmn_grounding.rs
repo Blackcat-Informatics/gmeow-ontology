@@ -17,6 +17,7 @@ use gmeow_lang_bridge::{
 use purrdf::{RdfDataset, parse_dataset};
 use serde::{Deserialize, Serialize};
 
+use super::regex_observations;
 use crate::stages::gmn1_gate::{
     Gmn1ConstructCoverageReport, Gmn1RoundTripFailure, Gmn1RoundTripReport,
     collect_grounding_sources,
@@ -41,6 +42,8 @@ pub(crate) struct SourceObservation {
     pub(super) migration:
         Option<Result<super::gmn_migration::Observation, gmeow_lang_bridge::GmnMigrateError>>,
     pub(super) consume: Option<super::gmn_consume::Observation>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub(super) regex: Option<regex_observations::Observation>,
     pub(super) native_scene: Option<Result<super::native_scene::Scene, gmeow_errors::RecordedDiag>>,
     pub(super) gufo_superset: Option<super::gufo_superset::SourceObservation>,
     pub(super) math_lowering: Option<super::math_lowering::SourceObservation>,
@@ -93,6 +96,15 @@ pub(super) fn input_files(root: &Path) -> gmeow_errors::Result<Vec<PathBuf>> {
                 "required GMN grounding source domain is incomplete for {slice}"
             )));
         }
+    }
+    if !sources
+        .iter()
+        .any(|path| path == regex_observations::SOURCE)
+    {
+        return Err(super::stage_err(&format!(
+            "required grounding example {} is absent",
+            regex_observations::SOURCE
+        )));
     }
     Ok(sources.into_iter().map(|path| root.join(path)).collect())
 }
@@ -165,38 +177,52 @@ pub(super) fn record(
                     operators.source_digest().to_owned(),
                 ));
             }
-            super::execution::cached_inputs(
-                &store,
-                "gmn-grounding-v5-datatype-inventory",
-                inputs,
-                || {
-                    let dataset = parse_dataset(&bytes, "text/turtle", None).map_err(|error| {
-                        gmeow_errors::Diag::from(error).with_context(format!("parse {relative}"))
-                    })?;
-                    let dictionary = dictionary()?;
-                    let model = Gmn0Model::from_dataset(&dataset);
-                    let mut observed = observe_model(&model, dictionary)?;
-                    observed.native_scene = super::native_scene::observe(relative, &dataset);
-                    observed.gufo_superset = super::gufo_superset::observe(relative, &dataset);
-                    observed.math_lowering = super::math_lowering::observe(relative, &dataset);
-                    if operator_selected {
-                        observed.operator_scene = Some(super::operator_scenes::observe(
-                            relative, &digest, &dataset, operators,
-                        )?);
-                    }
-                    if relative == super::gmn_migration::SOURCE {
-                        observed.migration = Some(super::gmn_migration::observe(
-                            &dataset,
-                            catalog.document(LANG)?,
-                            dictionary,
-                        ));
-                    }
-                    if relative == super::gmn_consume::SOURCE {
-                        observed.consume = Some(super::gmn_consume::observe(&model, catalog)?);
-                    }
-                    Ok(observed)
-                },
-            )?
+            let action = if relative == regex_observations::SOURCE {
+                "gmn-grounding-regex-v1"
+            } else {
+                "gmn-grounding-v5-datatype-inventory"
+            };
+            let observation = super::execution::cached_inputs(&store, action, inputs, || {
+                let dataset = parse_dataset(&bytes, "text/turtle", None).map_err(|error| {
+                    gmeow_errors::Diag::from(error).with_context(format!("parse {relative}"))
+                })?;
+                let dictionary = dictionary()?;
+                let model = Gmn0Model::from_dataset(&dataset);
+                let mut observed = observe_model(&model, dictionary)?;
+                observed.native_scene = super::native_scene::observe(relative, &dataset);
+                observed.gufo_superset = super::gufo_superset::observe(relative, &dataset);
+                observed.math_lowering = super::math_lowering::observe(relative, &dataset);
+                if operator_selected {
+                    observed.operator_scene = Some(super::operator_scenes::observe(
+                        relative, &digest, &dataset, operators,
+                    )?);
+                }
+                if relative == regex_observations::SOURCE {
+                    observed.regex = Some(regex_observations::observe(&dataset, &digest)?);
+                }
+                if relative == super::gmn_migration::SOURCE {
+                    observed.migration = Some(super::gmn_migration::observe(
+                        &dataset,
+                        catalog.document(LANG)?,
+                        dictionary,
+                    ));
+                }
+                if relative == super::gmn_consume::SOURCE {
+                    observed.consume = Some(super::gmn_consume::observe(&model, catalog)?);
+                }
+                Ok(observed)
+            })?;
+            if relative == regex_observations::SOURCE
+                && observation
+                    .regex
+                    .as_ref()
+                    .is_none_or(|record| record.source_digest != digest)
+            {
+                return Err(super::stage_err(&format!(
+                    "missing or stale regex observations for {relative}"
+                )));
+            }
+            observation
         };
         if let Some(scene) = observation.operator_scene.take() {
             operator_scenes.insert(relative.to_owned(), scene);
@@ -261,6 +287,7 @@ fn observe_model(
         retained_quads,
         migration: None,
         consume: None,
+        regex: None,
         native_scene: None,
         gufo_superset: None,
         math_lowering: None,

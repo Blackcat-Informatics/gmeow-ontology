@@ -32,7 +32,7 @@ use purrdf::RdfTerm;
 use purrdf::iri::vocab::{owl, rdf, rdfs, skos};
 use serde::Serialize;
 
-use crate::error;
+use gmeow_dev_support::error;
 
 /// Repository and revision the vendored bytes are pinned to.
 const REPOSITORY: &str = "https://github.com/Semantic-partners/loze";
@@ -945,7 +945,7 @@ pub(crate) fn execute(root: &Path, mode: Mode) -> Result<String, Diag> {
             lines.join("\n")
         )));
     }
-    let published = crate::dev_common::pretty_json(&inventory, "inventory")?;
+    let published = gmeow_dev_support::dev_common::pretty_json(&inventory, "inventory")?;
     let path = root.join(INVENTORY_PATH);
     if mode == Mode::Write {
         std::fs::write(&path, &published)

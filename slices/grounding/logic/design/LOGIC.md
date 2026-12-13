@@ -3,25 +3,27 @@
 
 # GMEOW Logic — Vision and Doctrine
 
-> The **manifesto** of the GMEOW Logic design set; it carries the vision, doctrine, and lineage.
-> The formal semantics, runtime, and conformance contract live in the sibling documents below.
-> Where this document states a thesis once, the siblings make it precise — repetition is replaced
-> by cross-reference on purpose. The cross-slice contract binding this slice to its co-foundational
-> peers (`lang:`, `math:`) — the seam registry, shared disciplines, and acceptance bar — is
-> [`docs/GROUNDING.md`](../../../../docs/GROUNDING.md).
+[Grounding](../../README.md) · [Logic](../docs.md) · [Mathematical expressions](../../math/design/MATHEMATICS-EXPRESSIONS.md) · [Meaning](../../lang/design/LANG-MEANING.md) · [Why three peers?](../../../../docs/POSITIONS/grounding.md)
+
+What can a consumer conclude from a statement? Start with its context, select a
+[reasoning contract](LOGIC-CONTRACT.md), then ask what the chosen target preserves.
+The [slice guide](../docs.md) maps that design to authored terms and examples.
 
 ## The document set
 
 | Document | Genre | Contents |
 |---|---|---|
 | `LOGIC.md` (this) | manifesto | vision, doctrine, lineage |
-| [`LOGIC-FOUNDATION.md`](LOGIC-FOUNDATION.md) | charter | the `gmeow:logic` upper-ontology charter — the gUFO ⊇ baseline, the criticism ledger, the greenfield feature map, the Ithkuil precision ethos, the four-box organization |
+| [Foundation](LOGIC-FOUNDATION.md) | charter | identity and dependence, the relationship to gUFO, factored distinctions and the graph boxes |
 | [`LOGIC-CONTRACT.md`](LOGIC-CONTRACT.md) | configuration | the reasoning contract — the orthogonal facets a reasoning request selects; named profiles as presets; the compatibility matrix |
 | [`LOGIC-IR.md`](LOGIC-IR.md) | intermediate representation | the typed, full first-order IR every source compiles into and every projection out of; the per-lowering preservation judgment; the three IR commitments (legalization, load-bearing annotations, the relational core) |
-| [`LOGIC-CORRESPONDENCE.md`](LOGIC-CORRESPONDENCE.md) | correspondence calculus | cross-ontology alignment as the **ninth** IR node kind; the ordered law-spine, the mnemomorphism keystone, the separated axes, the generated lowerings (SSSOM/EDOAL/FnO/SPARQL/up-lift), and the six-layer OpenEHR subsumption |
+| [Correspondence calculus](LOGIC-CORRESPONDENCE.md) | alignment | directed laws, witnesses, target views and round trips |
+| [Foundation bridges](LOGIC-BRIDGES.md) | catalog | commitments and preservation by vocabulary |
+| [Why keep the complement?](correspondence/rationale.md) | rationale | the source information needed to reconstruct an export |
+| [Blood pressure](correspondence/usecase_openehr_bloodpressure.md) and [task planning](correspondence/usecase_openehr_taskplan_rchops21.md) | worked examples | openEHR observation, prescription and enactment, with [fixtures](correspondence/fixtures/README.md) |
 | [`LOGIC-SEMANTICS.md`](LOGIC-SEMANTICS.md) | formal semantics | the unified core, triple-term/assertion rules, the reasoning result, modality, the typed context algebra, decidability |
 | [`LOGIC-TRANSACTION.md`](LOGIC-TRANSACTION.md) | state change | Transaction Logic — path semantics, serial conjunction, updates as supersession, the state-change facet |
-| [`LOGIC-PATHS.md`](LOGIC-PATHS.md) | traversal | named & parametric predicate paths — `logic:PathShape`, the predicate wildcard and bounded `{1,n}` depth that SPARQL §9 lacks, by-name parametric invocation, and the property-path / Datalog projections with their declared exit loss |
+| [Paths](LOGIC-PATHS.md) | traversal | named paths, parameter binding and bounded traversal, including SPARQL expansion and loss |
 | [`LOGIC-SHACL-AF.md`](LOGIC-SHACL-AF.md) | computation surface | derivation/aggregation (map/reduce) authored as canonical `logic:` rules and **projected** to a SHACL-AF `sh:SPARQLRule` surface — computation added to the canon and emitted, never bolted onto SHACL; the projectable fragment, the declared exit loss, and the placement/purity rule |
 | [`LOGIC-VALIDATION.md`](LOGIC-VALIDATION.md) | shape surface | closed-world data-shape validation authored as canonical `logic:` **validation shapes** and **projected** to a SHACL Core surface and a ShEx surface — shapes emitted from the canon, never hand-authored on the surface; the constraint peer of the SHACL-AF derivation surface, the per-target residue, and the shape half of the purity gate |
 | [`LOGIC-RDFQUERY.md`](LOGIC-RDFQUERY.md) | query surface | RDFQuery framed as a front-end that parses **into** `logic:` (which already projects out to SPARQL/SHACL/N3/OWL), not a stack bolted onto SPARQL; P15-gated, language not committed, with the named first consumer |
@@ -34,7 +36,7 @@
 | [`LOGIC-PERFORMANCE.md`](LOGIC-PERFORMANCE.md) | performance | how the native physical engine is made fast without weakening semantics — the deterministic-performance contract, data-shape/join/demand doctrines, the incremental algebra, the chase-termination ladder, deterministic parallelism, provenance cost bounds, the grounding-layer computability seam, the Rust mechanical-sympathy standard, and the measurement regime |
 | [`LOGIC-CONFORMANCE.md`](LOGIC-CONFORMANCE.md) | contract | the conformance corpus and the loss-ledger preservation contract |
 | [`LOGIC-META-SEMANTICS.md`](LOGIC-META-SEMANTICS.md) | meta-semantics | the projection doctrine turned inward; the catalog of orthogonal canonical axes against the simplified surfaces generated from them |
-| [`LOGIC-REFERENCES.md`](LOGIC-REFERENCES.md) | appendix | external standards, theory, and engines cited — staged for the `metadata/references.ttl` ledger |
+| [References](LOGIC-REFERENCES.md) | source guide | specifications, research, tools and the claims each supports |
 
 > **Reading this design set.** The declarative present tense is normative: "X is" means a conforming
 > realization implements X, established by the conformance corpus
@@ -43,38 +45,23 @@
 
 ## The thesis
 
-GMEOW must not be limited by the expressivity, serialization assumptions, or runtime cost of
-OWL-era tools. The current stack uses OWL 2 DL/EL, RDF 1.1 compatibility encodings, Jena, ROBOT,
-SHACL and `owlrl` and other mature external tools. That is a
-compatibility position, not the semantic ceiling.
+A record says that a witness reported a payment. Does the record establish that the
+payment took place? In the [RDF 1.2 model](LOGIC-SEMANTICS.md), the payment triple
+can occur as a term inside a statement about the report. That use alone does not
+assert the payment. The [RDF 1.2 Concepts draft, §§1.5 and 3.6](https://www.w3.org/TR/rdf12-concepts/)<!-- cite:logic-logic-rdf -->
+defines this distinction. GMEOW adds a separate decision about which reports count
+as evidence for which conclusion under a given standpoint.
 
-`logic:` is the canonical reasoning language for GMEOW. It is RDF 1.2-native, not an OWL syntax
-with a new namespace. It accepts **none of its predecessors' restraints** — not OWL's decidability
-ceiling, not the DL-safe rule restriction, not the tree-model property, not enforced monotonicity,
-not the forced choice between open-world and closed-world semantics. It subsumes those systems as
-fragments and exceeds all of them. Then, following the projection doctrine that governs the rest
-of the project, it generates lossy compatibility artifacts for the tools and ecosystems that
-cannot consume the canonical form.
+This is why the source of a rule lives in `logic:`. A view may carry the payment,
+the attribution or both. It must identify any dropped condition. A consumer who
+can only inspect reported payments must be able to distinguish that result from a
+list of verified payments. [Conformance](LOGIC-CONFORMANCE.md) defines the
+evidence required for a preservation claim.
 
-How much does OWL leave out? The exact fraction is **not asserted here as a slogan** — it is
-measured and emitted by `generated/logic/projection-report.ttl` across construct coverage,
-competency-question coverage, preserved entailments, validation constraints, explanation/
-provenance features, and modal/counterfactual features (see
-[LOGIC-CONFORMANCE.md](LOGIC-CONFORMANCE.md)). The durable, qualitative point is what OWL can
-*never* hold: logic programming, defeasible and non-monotonic inference, contextual/standpoint/
-temporal/modal/probabilistic scope, paraconsistent treatment of contradiction, metalevel
-reasoning over statements, and the modal and second-order content of a real foundational
-ontology. OWL deliberately trades expressivity for decidability; `logic:` does not.
-
-`logic:` is deliberately **Turing-complete** — a computational substrate, not merely a description
-language. It is meant to compute, generate, and search, not only to classify, which is the
-dividing line between OWL (sub-Turing by design) and the Prolog/N3 lineage `logic:` belongs to.
-Rejecting the decidability *ceiling* is a choice, not an oversight: it means refusing to let
-decidability cap the canonical model, then *recovering* termination and tractability where a
-consumer needs them — as a projection guarantee and a statically certified profile, never as a
-restriction on what can be said. The formal account — the halting problem, decidability-as-
-projection, and the certified profiles — is in
-[LOGIC-SEMANTICS.md](LOGIC-SEMANTICS.md#turing-completeness-decidability-and-termination).
+Some procedures can search without a finite bound. A consumer that requires a
+terminating answer selects an appropriate fragment and checks its conditions.
+[Decidability and termination](LOGIC-SEMANTICS.md#turing-completeness-decidability-and-termination)
+separates this guarantee from an execution budget.
 
 A reasoning request is a typed, compositional **reasoning contract** over orthogonal facets —
 consequence relation, negation kind, closure assumption, context indexing, state-change mode,
@@ -96,140 +83,53 @@ This is the same doctrine GMEOW already applies everywhere else:
 
 ## Why This Exists
 
-The current reasoning lane has three structural limits.
-
-First, **OWL is not RDF 1.2.** GMEOW's statement layer is already RDF 1.2-first, but OWL reasoners
-consume an RDF 1.1-compatible downcast. That downcast is useful, but it cannot be the whole
-semantic story for standpoint-indexed, attributed, temporal, confidence-weighted claims.
-
-Second, **OWL captures one fragment and forbids the rest.** OWL 2 DL and EL optimize for decidable
-classification. They cannot express logic programming, recursion with negation, value-inventing
-rules, defeasible defaults, modal necessity, second-order identity supply, weighted/probabilistic
-inference, or reasoning about statements as objects. SHACL adds closed-world validation but no
-inference; Datalog adds recursion but no open-world classification; Prolog adds computation but is
-not RDF-native and has no open-world reading. **No prior system unifies these, and none is RDF
-1.2-native.** GMEOW needs all of them, coherent, in one framework.
-
-Third, **the current Java/Docker reasoning path is expensive.** A classical DL reasoner's
-sound-and-complete consistency check over the merged ontology runs in the order of minutes and
-grows with the ontology. Such tools are valuable compatibility checkers, but they are too slow
-and too far from RDF 1.2 to be the canonical authority.
+The same graph supports different questions. An [inference](LOGIC-VALIDATION.md#inference-and-validation)
+can establish that some payment recipient exists. A [validation](LOGIC-VALIDATION.md)
+can still report that the submitted record omits a recipient. A [transaction](LOGIC-TRANSACTION.md)
+can correct the recipient while retaining the earlier report for an authorized audit.
+Recording the question, its inputs and its scope lets these results coexist.
 
 ## Lineage and Supersession
 
-`logic:` is a deliberate superset. Each predecessor contributes a fragment; each imposes a
-restraint we reject; `logic:` subsumes the contribution and discards the restraint.
+A comparison is meaningful at the level of a construct and its semantics. Use the
+following boundaries when choosing a view.
 
-| Predecessor | Contributes | Restraint we reject | How `logic:` exceeds it |
-|---|---|---|---|
-| RDFS | lightweight subsumption | almost no semantics | full taxonomy + everything below |
-| OWL 2 DL | decidable classification, rich class constructors | decidability ceiling, tree-model property | classification is one *mode*; no expressivity cap |
-| OWL 2 EL | tractable subset | even narrower | one projection profile, nothing more |
-| SWRL | rules over OWL | DL-safe restriction; rules bolted on, not native | rules are first-class and unrestricted |
-| RIF | rule interchange | never fully realized; interchange, not a logic | a single native logic, not an exchange format |
-| SHACL | closed-world validation, shapes | no inference; validation only | open- and closed-world co-resident |
-| Datalog (Soufflé, RDFox) | recursive monotonic rules, fast materialization | monotonic only; no open-world classification; no modality | monotonic *and* non-monotonic; with classification and modality |
-| Prolog (SWI, Trealla) | unification, SLD resolution, computation | not RDF-native; no open-world reading; no native probability | logic programming over RDF 1.2 triple terms |
-| ProbLog | probabilistic logic programming | a separate tool from one's ontology | probability/confidence scope is first-class (carefully typed — see semantics) |
-| F-logic (Flora-2, Ergo) | frame/object reasoning + LP | its own syntax, outside RDF | frame reasoning over native RDF frames |
-| N3 Logic (cwm, EYE) | RDF-native rules, **quoted graphs**, builtins, both chaining directions | pre-RDF-1.2 cited formulae; no contextual/modal scope as data | RDF 1.2 triple terms are the modern cited formula, with full contextual scope |
-| SPARQL | query, CONSTRUCT | a query language, not a logic | query is a *projection* of goal resolution |
-| Common Logic | first-order interchange | no RDF model, no contextual layer | FOL-grade expressivity, RDF 1.2-native, contextualized — and operationalized as generated *and* ingested CLIF, CGIF, and XCL dialects, and independently cross-checked by an external first-order reasoner over the CLIF export (an FOL oracle held to the *native ⊇ oracle* discipline) and by the external TPTP/SZS soundness corpus over the full-FOL IR (see [`LOGIC-CONFORMANCE.md`](LOGIC-CONFORMANCE.md)), not merely cited as an ancestor |
-| gUFO | OWL upper ontology, stereotypes | a *lossy OWL realization of UFO* — drops modality and higher-order types | the full foundational theory; gUFO becomes a projection |
-| Cyc (CycL, microtheories) | maximal common-sense axiomatization ambition; microtheories as context indexing (CycL contexts holding mutually-inconsistent assertions — prior art for standpoint/context indexing) | truth-as-a-bit + curated-monolith epistemology; hand-curation without statement-level provenance / confidence / revision-as-suppression | typed context algebra with accessibility; attributed, confidence-weighted defeasible claims; conformance-gated projection *as* curation |
-
-The closest living ancestor is **N3 Logic and the EYE reasoner**: RDF-native rules, quoted graphs
-(the direct precursor of RDF 1.2 triple terms), builtins, and both forward and backward chaining.
-`logic:` is N3's maximal successor — it keeps the RDF-native, quoted-formula, bidirectional core
-and adds contextual scope, defeasibility, modality, probability, paraconsistency, and a
-foundational ontology, all as first-class data.
+| Source | What a reviewer checks |
+|---|---|
+| [OWL 2 Profiles, §§2–5](https://www.w3.org/TR/owl2-profiles/)<!-- cite:logic-logic-owlprofile --> | Which profile admits the expression? Which reasoning problem and complexity measure does the claim concern? |
+| [SWRL Member Submission, §2](https://www.w3.org/submissions/SWRL/)<!-- cite:logic-logic-swrl --> | A rule consists of an antecedent and consequent. Identify any additional safety restriction imposed by the evaluator. |
+| [N3 Team Submission, Formulae](https://www.w3.org/TeamSubmission/n3/)<!-- cite:logic-logic-n3 --> | A formula can quote a graph with multiple statements and scoped variables. Mapping each triple individually needs a way to retain the grouping and scope. |
+| [ISO/IEC 24707:2018](https://www.iso.org/standard/66249.html)<!-- cite:35cf3ae20aad3156 --> | This identifies the Common Logic target family. State which input and output dialects a [conformance case](LOGIC-CONFORMANCE.md) actually exercises. |
+| [SHACL rules](LOGIC-SHACL-AF.md) and [validation](LOGIC-VALIDATION.md) | Distinguish producing triples from checking the supplied data graph. |
+| [Foundation](LOGIC-FOUNDATION.md) | Separate alignment of stereotype labels from preservation of identity and dependence conditions. |
 
 ### Design influences beyond formal logics — Ithkuil
 
-The ambition — maximal, explicit, factored precision — has a natural-language analog in Ithkuil
-(John Quijada), the engineered language built to make cognitive distinctions fully explicit. Four
-lessons carry directly into `logic:`:
+New Ithkuil gives two useful examples of how to separate distinctions.
+[Configuration, §3.1](https://ithkuil.net/newithkuil_03_morphology.htm)<!-- cite:logic-logic-ith1 -->
+concerns the arrangement or grouping of referents.
+[Validation, §6.1.2](https://ithkuil.net/newithkuil_06_more_verbs.htm)<!-- cite:logic-logic-ith3 -->
+marks the evidential basis of an assertion and applies to the assertive illocution.
+These grammatical categories suggest design questions. They do not establish that
+axes in an ontology are independent.
 
-- **Orthogonal factorization is the master principle.** Ithkuil composes meaning from
-  independently-varying categories (Configuration, Affiliation, Perspective, Extension, Essence,
-  Valence, Phase, Aspect, Context, Bias, Validation, …) rather than an enumerated lexicon. This is
-  GMEOW's orthogonality principle taken to its limit, and a proof that a vast semantic space is
-  reachable from a small set of composable primitives. The `logic:` foundational categories and
-  contextual scopes are therefore **factored axes you combine**, not a flat list of types — kept
-  genuinely orthogonal by the existing disjointness checks
-  (`queries/verify/class-in-two-disjoint-axes.rq`) and composed by the existing compound-term
-  machinery (`compound_expand`).
-- **Evidentiality is obligatory and structural.** Ithkuil's *Validation* category forces every
-  statement to mark its knowledge source — observed, inferred, reported, intuited, conjectured.
-  `logic:` makes epistemic/standpoint/provenance/confidence scope **obligatory and structural**,
-  not an optional annotation: no asserted triple without its epistemic frame.
-- **Essence — existential versus representational.** Ithkuil marks whether a referent is actual or
-  hypothetical/ideal/representational. `logic:` carries this as a modal/disclosure axis on every
-  entity, which is exactly what fiction, depiction, and hypothetical claims require.
-- **Factored aspect and configuration.** Ithkuil's dozens of aspects and its systematic part/whole–
-  membership system are a blueprint for a factored aspectual algebra (for events and temporal
-  reasoning) and a systematic mereology/plurality axis finer than a coarse collective/quantity
-  split.
-
-The decisive lesson is cautionary, and it becomes the project's strongest framing. Ithkuil achieves
-total precision but is **near-unspeakable** — maximal expressivity with no usable surface. That is
-precisely the failure mode a maximal logic risks, and exactly what the projection doctrine
-prevents: author once in the maximal canon, then project to speakable, tractable surfaces (OWL,
-Datalog, Prolog, SHACL, gUFO) for every consumer.
-
-> **GMEOW Logic is Ithkuil's precision with Ithkuil's fatal flaw engineered out — a maximal canon
-> that always carries a lossy, usable projection.**
-
-**The same lessons compact GMN-1, not only `logic:`.** The orthogonal-factorization,
-obligatory-evidentiality, and factored-aspect lessons above are applied a second time, downstream,
-to the token-compact GMN-1 dialect surface (`design/LANG-GMN.md`, "The factored qualifier slots"):
-a closed set of single-token qualifier markers in fixed record positions — a modality slot, an
-evidentiality-kind slot, and an `@p`-process-record boundary/iteration pair — each dealiasing to
-vocabulary `logic:` (or a `logic:`-adjacent grounding/core slice) already formalizes, never a
-GMN-local shadow axis. Where Ithkuil's own failure mode was engineered out of `logic:` by always
-carrying a lossy, speakable projection, it is engineered out of GMN-1's compaction by a narrower,
-executable razor: a marker is admitted only if it measurably reduces token cost or retires a
-named ambiguity class with a falsifiable fixture, and no marker is ever a private symbol — the
-same "precision without a usable surface" trap, closed the same way, one level further out on the
-projection ladder.
+For example, a report can concern a single payment or a series of payments.
+Changing what was reported leaves its status as a report intact. A compact notation
+may encode those distinctions separately. The [GMN design](../../lang/design/LANG-GMN.md)
+specifies the meaning and cost of its own markers.
 
 ## OWL, gUFO, and the upper ontologies as projections
 
-The canonical statement of the doctrine, made once here and referenced elsewhere: every prior
-formalism is a *generated, lossy compatibility target* — useful, documented, reproducible, and not
-canonical. OWL DL/EL, Datalog, SHACL, ShEx, SWRL, N3, Prolog, and SPARQL are projections of the logic;
-the artifact set, drift gates, and preservation contract are specified in
-[LOGIC-RUNTIME.md](LOGIC-RUNTIME.md#generated-artifacts-and-the-compilers-projection-role) and
-[LOGIC-CONFORMANCE.md](LOGIC-CONFORMANCE.md).
+RDF 1.2 supplies the graph model. The [view catalog](LOGIC-META-SEMANTICS.md#the-outward-face-of-the-design)
+groups targets by purpose. The [foundation design](LOGIC-FOUNDATION.md#foundation-projection-and-discipline)
+defines the intended relationship to gUFO. The [foundation bridges](LOGIC-BRIDGES.md)
+record distinct commitments for other targets. Sharing a lineage does not prove
+that a particular translation is exact.
 
-These formalisms do not all relate to `logic:` the same way, and the doctrine keeps the relations
-distinct: `logic:` **is built atop** RDF 1.2 (the substrate, never projected); it **is a superset of**
-the definitional formalisms (OWL, RDFS, SKOS, gUFO, UFO — lifted into the IR and projected back, the
-crisp fragment at `ExactPreservation`); it **down-projects lossily to** the closed-world validation
-surfaces (SHACL, ShEx); and it **derives, with the correspondence/mappings layer**, the alignment
-surfaces (SSSOM, EDOAL, FnO). The single lattice that places every formalism on these four relations —
-and the shared adapter-lift foundation they share — is in
-[LOGIC-META-SEMANTICS.md](LOGIC-META-SEMANTICS.md#the-outward-face-every-prior-formalism-placed-on-one-lattice).
-
-The foundation follows the same doctrine, with one careful distinction. **gUFO is the primary
-generated down-projection of UFO⁺** because it is the OWL realization of the same UFO lineage —
-truth-preserving for the fragment OWL can express. **BFO, DOLCE, and SUMO are generated
-alignment/bridge views, not truth-preserving projections**, unless a specific subfragment is
-certified as such in the loss ledger. They carry genuinely different ontological commitments, and
-the maximal-source doctrine respects that rather than overclaiming a shared foundation. The
-operational semantics of the foundation are in
-[LOGIC-SEMANTICS.md](LOGIC-SEMANTICS.md#the-logic-foundation-ufo); its projection discipline is in
-[LOGIC-FOUNDATION.md](LOGIC-FOUNDATION.md#foundation-projection-and-discipline).
-
-**Alignment is a projection too.** The cross-ontology alignment layer follows the identical doctrine,
-recursed one level further: a `logic:Correspondence` is the canonical alignment object (the **ninth**
-IR node kind), and SSSOM, EDOAL, FnO, SPARQL CONSTRUCT, OWL alignment axioms, and the up-projection
-lift map are its generated lossy lowerings, each carrying a preservation judgment in the same loss
-ledger. This makes "GMEOW perfectly subsumes vocabulary V" a CI-checkable section/retraction law
-rather than a slogan. The calculus is in [`LOGIC-CORRESPONDENCE.md`](LOGIC-CORRESPONDENCE.md); it is
-the third consolidation under this doctrine, peer to the canonical process model and the typed
-compositional meta-semantics, all three sharing the native execution engine
-([LOGIC-RUNTIME.md](LOGIC-RUNTIME.md#the-native-physical-engine--execution-and-optimization)).
+A [correspondence](LOGIC-CORRESPONDENCE.md#one-mapping-and-its-views) identifies
+the source and target, direction, preserved observations and remaining information.
+The test for reconstruction compares a source with the result of applying both
+legs of the mapping, under the equivalence declared for that source.
 
 ## Constitutional Alignment
 
@@ -242,29 +142,11 @@ projections — never second sources of truth.
 
 ## End State
 
-The end state is not "OWL, but faster." It is:
-
-- `logic:` is the canonical, maximally expressive logic — a Turing-complete computational substrate,
-  not merely a description language; a superset of description logic, logic programming, constraints,
-  and contextual/modal/temporal/probabilistic/paraconsistent reasoning, RDF 1.2-native;
-- the foundational ontology (UFO⁺) is authored in `logic:`, with its discipline expressed as axioms
-  rather than external lint;
-- a single canonical native solver is the normal development authority, running forward and backward
-  chaining; classical OWL tools (Jena, ROBOT) operate as secondary validators for
-  exported subsets;
-- OWL, Datalog, SHACL, ShEx, Prolog, N3, SPARQL, gUFO, and the Common Logic dialects (CLIF, CGIF,
-  XCL) are generated lossy projections — the SHACL Core and ShEx shape surfaces lowered from the
-  canonical `logic:` validation-shape node kind ([LOGIC-VALIDATION.md](LOGIC-VALIDATION.md)), the
-  SHACL-AF rule surface from its derivation rules; BFO, DOLCE, SUMO, and YAMATO are generated
-  bridge views;
-- cross-ontology alignment is the **ninth IR node kind** (`logic:Correspondence`): SSSOM, EDOAL, FnO,
-  SPARQL, OWL-alignment, and the up-lift are generated lowerings, and perfect subsumption is a
-  CI-checkable section/retraction law ([LOGIC-CORRESPONDENCE.md](LOGIC-CORRESPONDENCE.md));
-- projection loss is visible, machine-readable, and tested.
-
-This makes GMEOW's logic match the rest of the project: maximal model, maximal linking, explicit
-projection, and no compatibility format — not even OWL, not even gUFO — promoted above the canonical
-source.
+The design requires an explicit reasoning contract, a native evaluation path,
+and an account of every exported view. An exact result names its fragment, a
+lossy result identifies residue, and a bridge names any changed commitments.
+The [runtime](LOGIC-RUNTIME.md) describes execution. The
+[slice guide](../docs.md) identifies evidence for realized behavior.
 
 ### The goal/action and cognitive-assessment layers
 

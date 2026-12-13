@@ -224,7 +224,9 @@ fn graph_catalogue(dataset: &RdfDataset) -> BTreeSet<TermValue> {
         .collect()
 }
 
-fn graph_catalogue_dataset(source: &RdfDataset) -> gmeow_errors::Result<Arc<RdfDataset>> {
+pub(super) fn graph_catalogue_dataset(
+    source: &RdfDataset,
+) -> gmeow_errors::Result<Arc<RdfDataset>> {
     let mut builder = RdfDatasetBuilder::new();
     let mut importer = DatasetImporter::new(&mut builder, source)?;
     let graphs = source
@@ -286,6 +288,14 @@ fn rename_focus(
 }
 
 impl AugmentedAtomicView {
+    /// Materialize only the source residual, including the fixed graph catalogue.
+    /// Refuse any native retention or materialization failure.
+    pub fn residual(&self) -> gmeow_errors::Result<Arc<RdfDataset>> {
+        self.complement.residual.materialize().map_err(|error| {
+            gmeow_errors::Diag::from(error).with_context("materialize atomic complement")
+        })
+    }
+
     fn edited(view: Arc<RdfDataset>, complement: Arc<Complement>) -> gmeow_errors::Result<Self> {
         let predicate = view.term_id_by_iri(&complement.lens.view_predicate);
         if view.quads().any(|quad| Some(quad.p) != predicate)

@@ -22,7 +22,7 @@ fn source_presentation_merges_reach_the_production_executor() {
     const SOURCE: &str =
         include_str!("../../../logic-compile/tests/fixtures/presentation-merge.ttl");
     let theory = source_theory(SOURCE);
-    let (_, merges, _) = compile_source_projections(&theory, theory.program()).unwrap();
+    let (_, merges, _, _) = compile_source_projections(&theory, theory.program()).unwrap();
     let result = &merges.merges()["urn:presentation-example:merge"];
     assert_eq!(result.output().symbols().len(), 4);
     assert_eq!(result.output().sentences().len(), 3);
@@ -60,7 +60,13 @@ fn source_composition_obligations_reach_the_production_gate() {
     }
     source.push_str("ex:chain a logic:CorrespondenceComposition ; logic:compositionFirst ex:first ; logic:compositionSecond ex:second ; logic:compositionResult ex:result .");
     let theory = source_theory(&source);
-    let (artifacts, _, _) = compile_source_projections(&theory, theory.program()).unwrap();
+    let (artifacts, _, _, laws) = compile_source_projections(&theory, theory.program()).unwrap();
+    let laws = laws.expect("the compiled correspondence program supplies its own law report");
+    assert_eq!(laws.verdicts, artifacts.correspondence_verdicts);
+    assert!(
+        laws.receipts.values().all(Vec::is_empty),
+        "these declarations have no executable legs"
+    );
     assert_eq!(
         artifacts
             .correspondence_gates

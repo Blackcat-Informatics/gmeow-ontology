@@ -9,7 +9,7 @@
 //! grammar lift carries no [`Form`](gmeow_lang_form::Form)s: it carries the grammar object,
 //! the `logic:Correspondence` the round-trip is decided over, and the loss-ledger row of the
 //! RDF projection. Like every `lang:` bridge, the lift CARRIES a `logic:Correspondence` (an
-//! [`Isomorphism`](MorphismClass::Isomorphism) with a discharged `SectionLaw`) rather than a
+//! [`SectionRetraction`](MorphismClass::SectionRetraction) with a discharged `SectionLaw`) rather than a
 //! bespoke round-trip harness.
 //!
 //! The round-trip is **decidable** because a grammar has a canonical form
@@ -894,9 +894,8 @@ pub fn grammar_to_ntriples(g: &Grammar, grammar_iri: &str) -> Vec<u8> {
 
 // --- The carried correspondence --------------------------------------------- //
 
-/// The get/put [`LegPath`] pair the carried correspondence's round-trip is decided over: the
-/// put leg is the structural inverse of the get leg, so
-/// [`exact_round_trip_holds`](crate::exact_round_trip_holds) holds by construction.
+/// Candidate grammar leg pair. Structural inversion describes the route.
+/// The recovery check independently compares canonical trees.
 #[must_use]
 pub fn grammar_leg_pair() -> (LegPath, LegPath) {
     let get = LegPath::Seq(vec![
@@ -907,26 +906,24 @@ pub fn grammar_leg_pair() -> (LegPath, LegPath) {
     (get, put)
 }
 
-/// Build the EXACT round-trip `logic:Correspondence` a grammar lift carries for a grammar whose
-/// canonical serialization hashes to `source_key`: an
-/// [`Isomorphism`](MorphismClass::Isomorphism) on the satisfaction-preserving rung,
-/// `mnemomorphic` (the canonical grammar retains the whole structure), whose `GetPut`, `PutGet`,
-/// and `SectionLaw` claims are conclusively discharged — the canonical round-trip trivially
-/// satisfies them. The IRI is content-addressed on the canonical bytes.
-pub fn grammar_correspondence(source_key: &str) -> Correspondence {
+/// Bind a section to the selected grammar's canonical tree and its measured
+/// recovery. Refuse a grammar whose serialization changes the tree.
+pub fn grammar_correspondence(
+    source_key: &str,
+    expected: &Grammar,
+    recovered: &Result<Grammar, IngestDiagnostic>,
+) -> Result<Correspondence, IngestDiagnostic> {
+    if recovered.as_ref().map_err(Clone::clone)? != expected {
+        return Err(unmodeled("grammar recovery changed the canonical tree"));
+    }
     let iri = format!(
         "{GRAMMAR_CORR_BASE}{}",
         digest16("lang-grammar-corr", source_key)
     );
-    let discharged = |law: CorrespondenceLaw| LawClaimIr {
-        law,
-        verdict: DischargeVerdict::ObligationDischarged,
-        condition: Some(DischargeCondition::DischargeSyntacticReachability),
-    };
     Correspondence::new(
         iri,
         CorrespondenceRelation::Equiv,
-        MorphismClass::Isomorphism,
+        MorphismClass::SectionRetraction,
         MorphismKind::InstitutionMorphism,
         // The canonical grammar retains the whole structural witness — what lets the round-trip
         // claim SectionLaw.
@@ -934,11 +931,11 @@ pub fn grammar_correspondence(source_key: &str) -> Correspondence {
         Some(Determinacy::Crisp),
         Some(GRAMMAR_GET_LEG.to_owned()),
         Some(GRAMMAR_PUT_LEG.to_owned()),
-        vec![
-            discharged(CorrespondenceLaw::GetPut),
-            discharged(CorrespondenceLaw::PutGet),
-            discharged(CorrespondenceLaw::SectionLaw),
-        ],
+        vec![LawClaimIr {
+            law: CorrespondenceLaw::SectionLaw,
+            verdict: DischargeVerdict::ObligationDischarged,
+            condition: Some(DischargeCondition::DischargeBoundedCorpus),
+        }],
         None,
         None,
         None,
@@ -946,7 +943,7 @@ pub fn grammar_correspondence(source_key: &str) -> Correspondence {
         None,
         None,
     )
-    .expect("exact grammar correspondence is well-formed by construction")
+    .map_err(|error| unmodeled(error.to_string()))
 }
 
 // --- The parser ------------------------------------------------------------- //
@@ -1546,7 +1543,9 @@ fn lift_grammar(grammar: &Grammar) -> Result<Lifted, IngestDiagnostic> {
         normalization: normalization_label(&text).to_owned(),
         collation: "und".to_owned(),
     };
-    let correspondence = grammar_correspondence(&text);
+    let recovered =
+        parse_grammar(text.as_bytes(), canonical.formalism).map(|grammar| grammar.canonicalize());
+    let correspondence = grammar_correspondence(&text, &canonical, &recovered)?;
     let grammar_iri = format!(
         "{GRAMMAR_CORR_BASE}{}/grammar",
         digest16("lang-grammar", &text)

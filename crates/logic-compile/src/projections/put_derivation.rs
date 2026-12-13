@@ -11,13 +11,13 @@
 //! folds the result back so every up-lift leg is a projection of the *same* canonical
 //! object as its `get`.
 //!
-//! # The two lawful sources of `put` (take1 §6.1) — and the honest floor
+//! # The two lawful sources of `put` — and the honest floor
 //!
 //! Lawful `put` comes from exactly two sources, never from naive backward-execution (the
 //! amnesic anti-pattern):
 //!
-//! 1. **a declared mnemomorphic witness** — `mnemomorphic = true` on an injective-enough rung
-//!    (≤ [`crate::ir::MorphismClass::WellBehavedLens`]). The candidate requests recovery
+//! 1. **a declared mnemomorphic witness** on an isomorphism or section.
+//!    The candidate requests recovery
 //!    of `S` along that witness: a `CompleteOver` preservation claim carrying
 //!    an unverified [`CorrespondenceLaw::SectionLaw`] obligation — `put ∘ get
 //!    = id_S`. Only the native executor can discharge it under its actual evidence class.
@@ -126,10 +126,8 @@ pub(crate) enum PutClass {
 
 /// Classify one cell's `put` up-lift from the three inputs the derivation reads — the
 /// SINGLE authority for the polarity decision. The `CompleteOver` arm is the
-/// witness-retraction predicate: `mnemomorphic` on an injective-enough rung
-/// (`Isomorphism` / `SectionRetraction` / `WellBehavedLens`), decided by the explicit
-/// [`MorphismClass::is_injective_rung`] predicate rather than the fragile derived-`Ord`
-/// `≤ WellBehavedLens` comparison (a spine reorder must not silently reclassify recovery).
+/// witness-retraction predicate. A recovery candidate requires a retained witness
+/// on a rung that requires source injectivity under [`MorphismClass::is_injective_rung`].
 /// A non-empty `law_claims` without a witness is `ValidationOnly`; otherwise `Unsupported`.
 pub(crate) fn classify_put(
     mnemomorphic: bool,
@@ -214,7 +212,7 @@ pub fn derive_put(c: &Correspondence) -> gmeow_errors::Result<PutDerivation> {
             residue: vec![
                 "put minted-with-claim: a candidate preimage under a declared law status, \
                  NOT a lawful recovery — naive backward-execution is forbidden as the \
-                 architecture (take1 §6.1)"
+                 architecture"
                     .to_owned(),
             ],
         })),
@@ -224,7 +222,7 @@ pub fn derive_put(c: &Correspondence) -> gmeow_errors::Result<PutDerivation> {
         PutClass::Unsupported => Ok(PutDerivation::Unsupported {
             residue: vec![
                 "up-lift unsupported: get is non-injective and the cell carries neither a \
-                 mnemomorphic witness nor a co-authored put-with-claim (take1 §11)"
+                 mnemomorphic witness nor a co-authored put-with-claim"
                     .to_owned(),
             ],
         }),

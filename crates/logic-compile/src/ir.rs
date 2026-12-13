@@ -1723,16 +1723,11 @@ impl MorphismClass {
         format!("{LOGIC_NAMESPACE}{}", self.as_str())
     }
 
-    /// Whether the rung is injective enough to carry a full round-trip / section claim:
-    /// the top three rungs (iso, section/retraction, well-behaved lens). Matched
-    /// EXPLICITLY rather than via the derived `Ord` (`<= WellBehavedLens`) so a future
-    /// reordering of the spine variants cannot silently change injectivity classification —
-    /// the load-bearing predicate every correspondence gate keys on.
+    /// Whether the declared forward map must be injective on its source domain.
+    /// Update laws alone permit loss of an arbitrary component of the prior state.
+    #[must_use]
     pub fn is_injective_rung(self) -> bool {
-        matches!(
-            self,
-            Self::Isomorphism | Self::SectionRetraction | Self::WellBehavedLens
-        )
+        matches!(self, Self::Isomorphism | Self::SectionRetraction)
     }
 
     /// Parse a local name back to the enum (inverse of [`Self::as_str`]).

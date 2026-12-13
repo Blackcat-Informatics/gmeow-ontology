@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 use super::*;
-use crate::dsl::{CompetencyQuestion, ExpectedCell, ExpectedRow};
 use gmeow_logic_compile::result_shape::{ColumnKind, ResultColumn, ResultShape, RowCardinality};
 use purrdf::shapes::engine::validate_dataset;
 
@@ -86,6 +85,8 @@ fn cq_with(query: &str) -> CompetencyQuestion {
         expected_rows: Vec::new(),
         reasoning: ReasoningProfile::None,
         data_file: None,
+        external_corpus: None,
+        import_files: BTreeSet::new(),
         result_shape: None,
         input_shape: None,
         consumes: None,
@@ -249,7 +250,8 @@ fn result_shape_conforming_bindings_pass() {
         RowCardinality::Count(1),
     ));
     cq.expect_row_count = Some(1); // satisfy the row-comparison tier too
-    execute_competency_query(&store, &cq, Q_X).expect("conforming shape passes");
+    execute_competency_query(&NativeSparqlEngine::new(), &store, &cq, Q_X)
+        .expect("conforming shape passes");
 }
 
 #[test]
@@ -264,8 +266,8 @@ fn result_shape_term_kind_mismatch_hard_fails() {
         )],
         RowCardinality::Contains,
     ));
-    let err =
-        execute_competency_query(&store, &cq, Q_X).expect_err("term-kind mismatch must hard-fail");
+    let err = execute_competency_query(&NativeSparqlEngine::new(), &store, &cq, Q_X)
+        .expect_err("term-kind mismatch must hard-fail");
     assert!(
         err.message().contains("result-shape contract") && err.message().contains("term-kind"),
         "unexpected error: {err}"
@@ -301,63 +303,100 @@ fn is_satisfiable_by_surfaces_missing_required_column() {
     );
 }
 
-/// A `gmeow:cqDataFile` overlay must (a) make the fixture's instances visible to
-/// the query, (b) never leak into the shared base dataset (the frozen IR is
-/// immutable — the overlay is a UNION into a fresh dataset, so the base is
-/// untouched by construction), and (c) be rejected outright in the RDFS lane.
+/// The cell's explicit import supplies the only subclass axiom. Only a
+/// pre-closure overlay can derive the requested type, and a second cell
+/// selecting the data alone must not see the first cell's entailment.
 #[test]
 fn cq_data_file_overlay_applies_and_is_removed() {
-    let tmp = tempfile::tempdir().expect("temp slice dir");
+    let tmp = tempfile::tempdir().expect("synthetic slice");
     let dir = tmp.path();
-    let fixture = "@prefix ex: <https://example.org/test/> .\n\
-                       @prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .\n\
-                       ex:event1 a gmeow:Event .\n";
-    std::fs::write(dir.join("data.ttl"), fixture).expect("write fixture");
+    std::fs::write(dir.join("data.ttl"), "<urn:e> a <urn:Kitten> .").expect("overlay");
+    std::fs::write(
+        dir.join("terms.ttl"),
+        "<urn:Kitten> <https://blackcatinformatics.ca/logic/subClassOf> <urn:Cat> .",
+    )
+    .expect("schema");
+    let mut cq = cq_with("ASK { <urn:e> a <urn:Cat> }");
+    cq.external_corpus = Some("urn:isolated".to_owned());
+    cq.data_file = Some("data.ttl".to_owned());
+    cq.import_files.insert("terms.ttl".to_owned());
+    let engine = NativeSparqlEngine::new();
+    for profile in [
+        ReasoningProfile::None,
+        ReasoningProfile::Rdfs,
+        ReasoningProfile::Native,
+    ] {
+        cq.reasoning = profile;
+        cq.expect_ask = Some(profile != ReasoningProfile::None);
+        let selected = selected_store(&cq, dir).expect("selected sources");
+        run_competency_cell(&engine, &selected, &cq).expect("query against the selected lane");
+        let mut isolated = cq.clone();
+        isolated.import_files.clear();
+        isolated.expect_ask = Some(false);
+        let selected = selected_store(&isolated, dir).expect("data alone");
+        run_competency_cell(&engine, &selected, &isolated).expect("no imported entailment");
+    }
+    std::fs::write(
+        dir.join("terms.ttl"),
+        "<urn:Kitten> <https://blackcatinformatics.ca/logic/subClassOf> <urn:Animal> .",
+    )
+    .expect("change import");
+    cq.expect_ask = Some(false);
+    let changed = selected_store(&cq, dir).expect("new bytes");
+    run_competency_cell(&engine, &changed, &cq).expect("old entailment is unavailable");
+    cq.import_files.insert("missing.ttl".to_owned());
+    assert!(selected_store(&cq, dir).is_err());
+}
 
-    // Empty shared base: the only way the SELECT matches is via the overlay.
-    let store = store_from_turtle("@prefix ex: <https://example.org/> .\n");
-    let cq = CompetencyQuestion {
-        iri: "https://example.org/test/cqOverlay".to_owned(),
-        query_inline: Some(
-            "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> \
-                 SELECT ?e WHERE { ?e a gmeow:Event }"
-                .to_owned(),
-        ),
-        query_file: None,
-        project_query_file: None,
-        expect_ask: None,
-        expect_row_count: None,
-        exact_rows: false,
-        expected_rows: vec![ExpectedRow {
-            cells: vec![ExpectedCell {
-                var: "e".to_owned(),
-                value: TermValue::Iri("https://example.org/test/event1".to_owned()),
-            }],
-        }],
-        reasoning: ReasoningProfile::None,
-        data_file: Some("data.ttl".to_owned()),
-        result_shape: None,
-        input_shape: None,
-        consumes: None,
-        rationales: Vec::new(),
-    };
-
-    run_competency_cell(&store, &cq, dir).expect("overlay cell must pass");
-    assert_eq!(
-        store.quad_count(),
-        0,
-        "the overlay must not leak into the shared base dataset (the union builds a fresh one)"
-    );
-
-    // Same cell in the RDFS lane: hard-fail, never silently under-answer.
-    let mut rdfs_cq = cq.clone();
-    rdfs_cq.reasoning = ReasoningProfile::Rdfs;
-    let err = run_competency_cell(&store, &rdfs_cq, dir)
-        .expect_err("cqDataFile + reasoningRdfs must be rejected");
+/// A skipped correspondence leaves positive witnesses available but cannot certify an
+/// exact count, exact row set, absent triple or nested absence test.
+#[test]
+fn incomplete_competency_coverage_permits_only_positive_witnesses() {
+    let tmp = tempfile::tempdir().expect("synthetic slice");
+    std::fs::write(
+        tmp.path().join("skipped.ttl"),
+        r#"
+        <urn:item> a <urn:Thing> .
+        <urn:incomplete> a <https://blackcatinformatics.ca/logic/Correspondence> .
+    "#,
+    )
+    .expect("source with a recoverable diagnostic");
+    let engine = NativeSparqlEngine::new();
+    let mut cq = cq_with("ASK { <urn:item> a <urn:Thing> }");
+    cq.external_corpus = Some("urn:partial".into());
+    cq.data_file = Some("skipped.ttl".into());
+    cq.reasoning = ReasoningProfile::Native;
+    cq.expect_ask = Some(true);
+    let store = selected_store(&cq, tmp.path()).expect("selected input with compiler warning");
     assert!(
-        err.message().contains("reasoningNone"),
-        "unexpected error: {err}"
+        store
+            .gaps
+            .iter()
+            .any(|gap| gap.contains("MALFORMED_CORRESPONDENCE"))
     );
+    run_competency_cell(&engine, &store, &cq).expect("observed positive statement");
+    for (query, ask, count, exact) in [
+        ("ASK { <urn:item> a <urn:Other> }", Some(false), None, false),
+        (
+            "ASK { <urn:item> a <urn:Thing> FILTER NOT EXISTS { <urn:item> a <urn:Other> } }",
+            Some(true),
+            None,
+            false,
+        ),
+        ("SELECT ?x WHERE { ?x a <urn:Thing> }", None, Some(1), false),
+        ("SELECT ?x WHERE { ?x a <urn:Thing> }", None, None, true),
+    ] {
+        cq.query_inline = Some(query.into());
+        cq.expect_ask = ask;
+        cq.expect_row_count = count;
+        cq.exact_rows = exact;
+        let refusal =
+            run_competency_cell(&engine, &store, &cq).expect_err("requires complete coverage");
+        assert!(
+            refusal.message().contains("requires complete evidence"),
+            "{refusal}"
+        );
+    }
 }
 
 /// The actual conformance handler distinguishes a named sole law from a shared

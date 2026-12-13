@@ -3,6 +3,8 @@
 
 //! Explicit state-path admission over the same attributed evidence and calculus.
 
+use std::sync::{Arc, Mutex};
+
 use super::*;
 use crate::modal::composite::TemporalPoint;
 
@@ -74,6 +76,7 @@ pub fn evaluate_path(
 /// exact selected input; changing its evidence or membership needs new admission.
 pub struct PreparedPath<'a> {
     frame: PathFrame<'a>,
+    programs: Mutex<BTreeMap<(String, String), Arc<Program>>>,
 }
 
 impl<'a> PreparedPath<'a> {
@@ -88,7 +91,13 @@ impl<'a> PreparedPath<'a> {
     ) -> gmeow_errors::Result<Self> {
         Ok(Self {
             frame: PathFrame::admit(dataset, selection).map_err(diagnostic)?,
+            programs: Mutex::default(),
         })
+    }
+
+    /// Content identity of the admitted membership and attributed evidence.
+    pub(crate) fn observation_identity(&self) -> &str {
+        &self.frame.observation.identity
     }
 
     /// Lower one shared FOL formula against this admitted observation. Repeated
@@ -98,6 +107,16 @@ impl<'a> PreparedPath<'a> {
     /// Rejects invalid request/formula/anchor IRIs, an anchor outside the
     /// admitted membership, and unsupported formula structure.
     pub fn prepare(&self, query: PathQuery<'_>) -> gmeow_errors::Result<PreparedPathQuery<'_, 'a>> {
+        self.prepare_interval(query, None)
+    }
+
+    /// Restrict temporal traversal to an explicitly covered, contiguous interval.
+    /// Its proof retains the full admitted path and the selected end independently.
+    pub(crate) fn prepare_interval(
+        &self,
+        query: PathQuery<'_>,
+        interval: Option<(&str, bool)>,
+    ) -> gmeow_errors::Result<PreparedPathQuery<'_, 'a>> {
         for identity in [query.request, query.formula_identity, query.anchor] {
             Term::iri(identity)?;
         }
@@ -106,9 +125,39 @@ impl<'a> PreparedPath<'a> {
                 "the evaluation anchor is outside the admitted path membership",
             )));
         }
-        let program = Program::lower(query.formula, query.anchor).map_err(diagnostic)?;
+        let end = match interval {
+            Some((last, _)) => self
+                .frame
+                .positions
+                .get(last)
+                .copied()
+                .filter(|end| *end >= self.frame.positions[query.anchor])
+                .ok_or_else(|| diagnostic(malformed("invalid finite interval endpoint")))?,
+            None => self.frame.selection.states.len() - 1,
+        };
+        let key = (
+            query.formula.content_key().to_string(),
+            query.anchor.to_owned(),
+        );
+        let mut programs = self
+            .programs
+            .lock()
+            .map_err(|_| diagnostic(malformed("path program cache is poisoned")))?;
+        let program = if let Some(program) = programs.get(&key) {
+            Arc::clone(program)
+        } else {
+            let program =
+                Arc::new(Program::lower(query.formula, query.anchor).map_err(diagnostic)?);
+            if programs.len() >= 256 {
+                programs.pop_first();
+            }
+            programs.insert(key, Arc::clone(&program));
+            program
+        };
+        drop(programs);
         let basis = serde_json::to_vec(&(
-            "gmeow-finite-prepared-path-query-v1",
+            "gmeow-finite-prepared-path-query-v2",
+            interval,
             crate::runtime::EngineContract::current().descriptor_hash,
             query.request,
             query.formula_identity,
@@ -119,6 +168,8 @@ impl<'a> PreparedPath<'a> {
         .expect("admitted prepared path query serializes");
         Ok(PreparedPathQuery {
             path: self,
+            end,
+            finalized: interval.map(|(_, closed)| closed),
             request: query.request.into(),
             formula_identity: query.formula_identity.into(),
             anchor: query.anchor.into(),
@@ -137,7 +188,9 @@ pub struct PreparedPathQuery<'path, 'input> {
     formula_identity: String,
     anchor: String,
     identity: String,
-    program: Program,
+    program: Arc<Program>,
+    end: usize,
+    finalized: Option<bool>,
 }
 
 impl PreparedPathQuery<'_, '_> {
@@ -177,12 +230,23 @@ impl PreparedPathQuery<'_, '_> {
         provenance.context.standpoint = Some(selection.standpoint.clone());
         provenance.context.attributed = Some(selected.clone());
         provenance.context.path = Some(selection.path.clone());
+        let mut observation = frame.observation.clone();
+        if let Some(finalized) = self.finalized {
+            observation.finalized = finalized;
+            observation.identity = format!("urn:gmeow:path-interval:{}", self.identity);
+            observation.source_digest.clone_from(&self.identity);
+        }
+        let interval = Interval {
+            frame,
+            end: self.end,
+            observation,
+        };
         let mut evaluation = self
             .program
-            .evaluate(frame, selected, max_steps, stop)
+            .evaluate(&interval, selected, max_steps, stop)
             .map_err(diagnostic)?;
         // Atomic assessments bind the same observation as temporal operators.
-        if evaluation.temporal_prefixes.is_empty() {
+        if self.finalized.is_some() || evaluation.temporal_prefixes.is_empty() {
             evaluation
                 .temporal_prefixes
                 .push(TemporalBasis::Path(frame.observation.clone()));
@@ -232,6 +296,7 @@ impl<'a> PathFrame<'a> {
             return Err(malformed("a finite path cannot repeat a state identity"));
         }
         let world = iri_id(dataset, &selection.world)
+            .filter(|id| dataset.named_graphs().any(|graph| graph == *id))
             .ok_or_else(|| malformed("the selected path world is absent"))?;
         let metadata = Metadata {
             dataset,
@@ -319,14 +384,20 @@ impl<'a> PathFrame<'a> {
     }
 }
 
-impl Frame for PathFrame<'_> {
+struct Interval<'path, 'input> {
+    frame: &'path PathFrame<'input>,
+    end: usize,
+    observation: PathObservation,
+}
+
+impl Frame for Interval<'_, '_> {
     fn context(&self, identity: &str) -> Result<&Context, AdmissionError> {
-        if !self.positions.contains_key(identity) {
+        if !self.frame.positions.contains_key(identity) {
             return Err(malformed(
                 "a path formula selected a state outside its membership",
             ));
         }
-        self.rdf.context(&self.selection.path)
+        self.frame.rdf.context(&self.frame.selection.path)
     }
 
     fn atom(
@@ -337,8 +408,9 @@ impl Frame for PathFrame<'_> {
         object: &Term,
     ) -> Result<Evidence, AdmissionError> {
         self.context(context)?;
-        self.rdf
-            .atom(&self.selection.path, relation, subject, object)
+        self.frame
+            .rdf
+            .atom(&self.frame.selection.path, relation, subject, object)
     }
 
     fn successors(&self, _: &str, _: Accessibility) -> Result<Successors, AdmissionError> {
@@ -349,10 +421,8 @@ impl Frame for PathFrame<'_> {
 
     fn temporal(&self, context: &str) -> Result<TemporalTrace, AdmissionError> {
         self.context(context)?;
-        let position = self.positions[context];
-        let points = self
-            .selection
-            .states
+        let position = self.frame.positions[context];
+        let points = self.frame.selection.states[..=self.end]
             .iter()
             .enumerate()
             .skip(position)
@@ -360,7 +430,7 @@ impl Frame for PathFrame<'_> {
             .map(|(index, state)| {
                 let mut witnesses = vec![self.observation.identity.clone()];
                 if index > 0 {
-                    witnesses.push(self.order_witnesses[index - 1].clone());
+                    witnesses.push(self.frame.order_witnesses[index - 1].clone());
                 }
                 TemporalPoint {
                     context: state.clone(),

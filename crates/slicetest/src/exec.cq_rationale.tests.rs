@@ -66,11 +66,13 @@ fn cq_rationale_slicetest_actual_ask_and_select_results_are_unchanged_by_rationa
         None,
     )
     .unwrap();
+    let engine = NativeSparqlEngine::new();
+    let store = CompetencyStore::simple(dataset, "asserted");
     for question in &spec.competency {
-        run_competency_cell(&dataset, question, directory.path()).unwrap();
+        run_competency_cell(&engine, &store, question).unwrap();
         let mut without_prose = question.clone();
         without_prose.rationales.clear();
-        run_competency_cell(&dataset, &without_prose, directory.path()).unwrap();
+        run_competency_cell(&engine, &store, &without_prose).unwrap();
     }
     assert_eq!(
         spec.competency

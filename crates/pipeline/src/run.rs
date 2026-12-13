@@ -1358,7 +1358,7 @@ fn certify_build_plan(spec: &PipelineSpec) -> Result<ReasoningResult, gmeow_erro
             ),
         }));
     }
-    Ok(cert.into_reasoning_result(BUILD_DAG_CONTRACT, BUILD_DAG_WORLD))
+    cert.into_reasoning_result(BUILD_DAG_CONTRACT, BUILD_DAG_WORLD)
 }
 
 /// Compare file contents exactly with a fixed-size buffer.

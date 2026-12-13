@@ -19,7 +19,7 @@
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-FIXTURES="$HERE/../../docs/APPLIED_CATEGORY_THEORY/fixtures"
+FIXTURES="$HERE/fixtures"
 OPT="$HERE/Blutdruck.opt"
 RESULT="$HERE/result.txt"
 

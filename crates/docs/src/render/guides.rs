@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 // SPDX-License-Identifier: AGPL-3.0-only
 
-//! Recipes, learning paths, and the four-boxes guide.
+//! Recipes and learning paths.
 
 use crate::model::DocsModel;
 
@@ -10,7 +10,7 @@ use super::{
     rel, synthesize_composed_quickstart,
 };
 
-// ── Guides: recipes / learning paths / four boxes ──────────────────────────────
+// ── Guides: recipes / learning paths ──────────────────────────────
 
 pub(super) fn md_recipe_index(model: &DocsModel) -> String {
     let from = Page::RecipeIndex.dir();
@@ -239,29 +239,6 @@ pub(super) fn md_learning_path(model: &DocsModel, slug: &str) -> String {
             .map(|t| format!("`{}`", code_escape(t)))
             .collect();
         line(&mut out, &cells.join(", "));
-    }
-    out
-}
-
-pub(super) fn md_four_boxes(model: &DocsModel) -> String {
-    let mut out = String::new();
-    // The curated prose is authored Markdown; emit it verbatim (its SPDX comment
-    // header is an HTML comment and renders inertly). Fall back to a stub when
-    // absent so the page is never empty.
-    match &model.four_boxes {
-        Some(prose) => {
-            out.push_str(prose);
-            if !out.ends_with('\n') {
-                out.push('\n');
-            }
-        }
-        None => {
-            heading(&mut out, 1, model.ui("body_what_is_this"));
-            line(
-                &mut out,
-                "The four-boxes doctrine prose is not available in this build.",
-            );
-        }
     }
     out
 }

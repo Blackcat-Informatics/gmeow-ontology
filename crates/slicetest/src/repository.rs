@@ -32,9 +32,9 @@ use crate::{exec, paths};
 
 const ACTION: &str = "slice-spec-verdict";
 const CODEC: &str = "gmeow-slice-spec-verdict-json-v3";
-const TASK_CODEC: &str = "gmeow-slice-spec-task-verdict-json-v1";
-const VERDICT_SCHEMA_VERSION: u32 = 3;
-const TASK_VERDICT_SCHEMA_VERSION: u32 = 1;
+const TASK_CODEC: &str = "gmeow-slice-spec-task-verdict-json-v2";
+const VERDICT_SCHEMA_VERSION: u32 = 4;
+const TASK_VERDICT_SCHEMA_VERSION: u32 = 2;
 mod verdict_json;
 static WORKER_SNAPSHOT_SEQUENCE: AtomicU64 = AtomicU64::new(0);
 
@@ -47,6 +47,8 @@ pub struct SliceSpecVerdict {
     pub structural_files: usize,
     pub conformance_files: usize,
     pub flagship_manifests: usize,
+    /// Bounded negative observations under the authenticated producer and inputs.
+    pub flagship_receipts: Vec<gmeow_logic::flagship::Receipt>,
     /// Exact receipts for every independently cached declarative spec node.
     pub task_receipts: Vec<SliceSpecTaskIdentity>,
 }
@@ -118,6 +120,7 @@ struct SpecTaskVerdict {
     schema_version: u32,
     kind: String,
     path: String,
+    competency_results: Vec<exec::CompetencyResult>,
 }
 
 // Native SPARQL evaluation over the merged graph expands a compact Turtle source set
@@ -262,6 +265,20 @@ fn outcome_from_entry(
             "slice-spec receipt semantic product digest does not match its bytes",
         ));
     }
+    let contracts = gmeow_logic::flagship::CONTRACTS;
+    if decoded.flagship_manifests != MANIFEST_COUNT
+        || decoded.flagship_receipts.len() != contracts.len()
+        || contracts.iter().any(|contract| {
+            !decoded
+                .flagship_receipts
+                .iter()
+                .any(|receipt| contract.accepts(receipt))
+        })
+    {
+        return Err(fail(
+            "slice-spec verdict lacks the exact native flagship evidence",
+        ));
+    }
     Ok(SliceSpecOutcome {
         action_key: entry.receipt.action_key.as_str().to_owned(),
         receipt_digest: entry.receipt.digest(),
@@ -304,7 +321,8 @@ fn task_action_context(
         task_inputs(repo_root, task)?,
     )
     .with_dimension("kind", task.kind.name())
-    .with_dimension("spec", logical_path))
+    .with_dimension("spec", logical_path)
+    .with_dimension("logical-graph", "preserve-source-graphs-v1"))
 }
 
 fn task_inputs(repo_root: &Path, task: &SpecTask) -> Result<Vec<ActionInput>> {
@@ -314,39 +332,22 @@ fn task_inputs(repo_root: &Path, task: &SpecTask) -> Result<Vec<ActionInput>> {
 
     match task.kind {
         SliceSpecKind::Competency => {
-            files.push(required_file(repo_root, "ontology/gmeow.ttl")?);
-            collect_matching(&repo_root.join("slices"), &mut files, &|relative| {
-                relative.file_name().and_then(OsStr::to_str) == Some("module.ttl")
-            })?;
-            for question in &spec.competency {
-                if let Some(relative) = &question.query_file {
-                    files.push(repo_root.join(relative));
-                }
-                if let Some(relative) = &question.project_query_file {
-                    files.push(repo_root.join(relative));
-                }
-                if let Some(relative) = &question.data_file {
-                    files.push(slice_dir.join(relative));
-                }
+            let repository_lane = |native: bool| {
+                spec.competency.iter().any(|question| {
+                    question.external_corpus.is_none()
+                        && (question.reasoning == crate::dsl::ReasoningProfile::Native) == native
+                })
+            };
+            if repository_lane(false) {
+                files.push(required_file(repo_root, "ontology/gmeow.ttl")?);
+                collect_matching(&repo_root.join("slices"), &mut files, &|relative| {
+                    relative.file_name().and_then(OsStr::to_str) == Some("module.ttl")
+                })?;
             }
-            if spec
-                .competency
-                .iter()
-                .any(|question| question.reasoning == crate::dsl::ReasoningProfile::Native)
-            {
-                let math_examples = repo_root.join("slices/grounding/math/examples");
-                files.extend(
-                    [
-                        "algebra-axioms.ttl",
-                        "algebra-homomorphisms.ttl",
-                        "e8-symmetry.ttl",
-                        "homomorphic-encryption.ttl",
-                        "chain-complex.ttl",
-                    ]
-                    .into_iter()
-                    .map(|name| math_examples.join(name)),
-                );
+            if repository_lane(true) {
+                files.extend(crate::stores::native_reasoning_source_files(repo_root));
             }
+            files.extend(competency_sources(repo_root, &slice_dir, &spec)?);
         }
         SliceSpecKind::Structural => {
             files.push(paths::module_file(&slice_dir));
@@ -421,6 +422,45 @@ fn logical_path(repo_root: &Path, path: &Path) -> Result<String> {
         })
 }
 
+/// Inventory declared query and data paths even when a slice selects an input
+/// outside the conventional tests, examples and queries directories.
+fn competency_sources(
+    repo_root: &Path,
+    slice_dir: &Path,
+    spec: &crate::dsl::SpecFile,
+) -> Result<Vec<PathBuf>> {
+    let mut inputs = Vec::new();
+    for cq in &spec.competency {
+        let queries = cq
+            .query_file
+            .iter()
+            .chain(&cq.project_query_file)
+            .map(|file| repo_root.join(file));
+        let data = cq
+            .data_file
+            .iter()
+            .chain(&cq.import_files)
+            .map(|file| slice_dir.join(file));
+        for input in queries.chain(data) {
+            let selected = input.canonicalize().map_err(|error| {
+                fail(format!(
+                    "resolve selected competency input {} for <{}>: {error}",
+                    input.display(),
+                    cq.iri
+                ))
+            })?;
+            if !selected.starts_with(repo_root) || !selected.is_file() {
+                return Err(fail(format!(
+                    "{} is not a file within the selected repository",
+                    input.display()
+                )));
+            }
+            inputs.push(selected);
+        }
+    }
+    Ok(inputs)
+}
+
 fn repository_inputs(repo_root: &Path) -> Result<Vec<ActionInput>> {
     let mut paths = vec![
         required_file(repo_root, "ontology/gmeow.ttl")?,
@@ -445,6 +485,20 @@ fn repository_inputs(repo_root: &Path) -> Result<Vec<ActionInput>> {
             .extension()
             .is_some_and(|extension| extension == "rq")
     })?;
+    let mut declared = Vec::new();
+    for spec_path in paths.iter().filter(|path| {
+        path.file_name()
+            .is_some_and(|name| name == "competency.ttl")
+            && path.parent().is_some_and(|dir| dir.ends_with("tests"))
+    }) {
+        let spec = crate::dsl::load_spec(spec_path)?;
+        declared.extend(competency_sources(
+            repo_root,
+            &paths::slice_dir(spec_path),
+            &spec,
+        )?);
+    }
+    paths.extend(declared);
     paths.sort();
     paths.dedup();
     paths
@@ -702,7 +756,7 @@ fn execute_repository_specs(
         .map(|task| load_task_identity(repo_root, implementation_fingerprint, store, task))
         .collect::<Result<Vec<_>>>()?;
 
-    validate_flagship_manifests(repo_root)?;
+    let flagship_receipts = validate_flagship_manifests(repo_root)?;
 
     Ok(SliceSpecVerdict {
         schema_version: VERDICT_SCHEMA_VERSION,
@@ -710,7 +764,8 @@ fn execute_repository_specs(
         competency_files,
         structural_files,
         conformance_files,
-        flagship_manifests: 3,
+        flagship_manifests: MANIFEST_COUNT,
+        flagship_receipts,
         task_receipts,
     })
 }
@@ -904,12 +959,12 @@ fn task_identity_from_entry(
 ) -> Result<SliceSpecTaskIdentity> {
     let decoded: SpecTaskVerdict = purrdf_lex::json::record::from_slice(&entry.bytes)
         .map_err(|error| fail(format!("decode slice-spec task verdict: {error}")))?;
-    let expected = SpecTaskVerdict {
-        schema_version: TASK_VERDICT_SCHEMA_VERSION,
-        kind: task.kind.name().to_owned(),
-        path: logical_path(repo_root, &task.path)?,
-    };
-    if decoded != expected || decoded != entry.receipt.payload {
+    if decoded.schema_version != TASK_VERDICT_SCHEMA_VERSION
+        || decoded.kind != task.kind.name()
+        || decoded.path != logical_path(repo_root, &task.path)?
+        || (task.kind != SliceSpecKind::Competency && !decoded.competency_results.is_empty())
+        || decoded != entry.receipt.payload
+    {
         return Err(fail(format!(
             "slice-spec task verdict identity mismatch for {}",
             task.path.display()
@@ -1055,8 +1110,10 @@ fn worker_command(
     Ok(command)
 }
 
-fn validate_flagship_manifests(repo_root: &Path) -> Result<()> {
-    const MANIFESTS: [(&str, [&str; 5]); 3] = [
+const MANIFEST_COUNT: usize = 3;
+
+fn validate_flagship_manifests(repo_root: &Path) -> Result<Vec<gmeow_logic::flagship::Receipt>> {
+    let manifests: [(&str, [&str; 5]); MANIFEST_COUNT] = [
         (
             "lang",
             [
@@ -1069,13 +1126,7 @@ fn validate_flagship_manifests(repo_root: &Path) -> Result<()> {
         ),
         (
             "logic",
-            [
-                "https://blackcatinformatics.ca/gmeow/examples/logic/acceptance/elRlDlClosure",
-                "https://blackcatinformatics.ca/gmeow/examples/logic/acceptance/correspondenceSection",
-                "https://blackcatinformatics.ca/gmeow/examples/logic/acceptance/counterfactualStratumC",
-                "https://blackcatinformatics.ca/gmeow/examples/logic/acceptance/symmetricConjecture",
-                "https://blackcatinformatics.ca/gmeow/examples/logic/acceptance/chaseTerminationCertificate",
-            ],
+            gmeow_logic::flagship::CONTRACTS.map(|contract| contract.scenario),
         ),
         (
             "math",
@@ -1089,12 +1140,15 @@ fn validate_flagship_manifests(repo_root: &Path) -> Result<()> {
         ),
     ];
 
-    for (slice, canonical) in MANIFESTS {
+    let mut receipts = Vec::new();
+    for (slice, canonical) in manifests {
         let slice_dir = repo_root.join("slices/grounding").join(slice);
-        crate::flagship::validate_flagship_manifest(&slice_dir, &canonical)
-            .map_err(|detail| fail(format!("{slice} flagship manifest: {detail}")))?;
+        receipts.extend(
+            crate::flagship::validate_flagship_manifest(&slice_dir, &canonical)
+                .map_err(|detail| fail(format!("{slice} flagship manifest: {detail}")))?,
+        );
     }
-    Ok(())
+    Ok(receipts)
 }
 
 fn discover_specs(repo_root: &Path) -> Result<Vec<SpecTask>> {
@@ -1217,8 +1271,14 @@ pub fn execute_worker(
         let mut failures = Vec::new();
         for task in &misses {
             match run_task(task) {
-                Ok(()) => {
-                    publish_task_receipt(repo_root, implementation_fingerprint, &store, task)?;
+                Ok(results) => {
+                    publish_task_receipt(
+                        repo_root,
+                        implementation_fingerprint,
+                        &store,
+                        task,
+                        results,
+                    )?;
                 }
                 Err(error) => failures.push(format!("{}: {error}", task.path.display())),
             }
@@ -1234,7 +1294,8 @@ pub fn execute_worker(
         )));
     }
 
-    let (sender, receiver) = std::sync::mpsc::channel::<(usize, Result<()>)>();
+    let (sender, receiver) =
+        std::sync::mpsc::channel::<(usize, Result<Vec<exec::CompetencyResult>>)>();
     let failures = std::thread::scope(|scope| -> Result<Vec<String>> {
         let handles = (0..workers)
             .map(|worker| {
@@ -1258,9 +1319,13 @@ pub fn execute_worker(
         for (index, result) in receiver {
             let task = &misses[index];
             match result {
-                Ok(()) => {
-                    publish_task_receipt(repo_root, implementation_fingerprint, &store, task)?
-                }
+                Ok(results) => publish_task_receipt(
+                    repo_root,
+                    implementation_fingerprint,
+                    &store,
+                    task,
+                    results,
+                )?,
                 Err(error) => failures.push(format!("{}: {error}", task.path.display())),
             }
         }
@@ -1287,12 +1352,14 @@ fn publish_task_receipt(
     implementation_fingerprint: &str,
     store: &ActionStore,
     task: &SpecTask,
+    competency_results: Vec<exec::CompetencyResult>,
 ) -> Result<()> {
     let context = task_action_context(repo_root, implementation_fingerprint, task)?;
     let payload = SpecTaskVerdict {
         schema_version: TASK_VERDICT_SCHEMA_VERSION,
         kind: task.kind.name().to_owned(),
         path: logical_path(repo_root, &task.path)?,
+        competency_results,
     };
     let bytes = purrdf_lex::json::record::to_vec(&payload);
     let receipt = store
@@ -1397,12 +1464,13 @@ fn current_cgroup_available_bytes() -> Option<u64> {
     Some(maximum.saturating_sub(current))
 }
 
-fn run_task(task: &SpecTask) -> Result<()> {
+fn run_task(task: &SpecTask) -> Result<Vec<exec::CompetencyResult>> {
     match task.kind {
-        SliceSpecKind::Competency => exec::run_competency_file(&task.path),
+        SliceSpecKind::Competency => return exec::run_competency_file(&task.path),
         SliceSpecKind::Structural => exec::run_structural_file(&task.path),
         SliceSpecKind::Conformance => exec::run_conformance_file(&task.path),
-    }
+    }?;
+    Ok(Vec::new())
 }
 
 #[path = "repository.tests.rs"]

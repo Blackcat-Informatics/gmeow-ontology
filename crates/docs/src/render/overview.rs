@@ -172,12 +172,20 @@ pub(super) fn md_landing(model: &DocsModel) -> String {
             model.learning_paths.len()
         ),
     );
-    if model.four_boxes.is_some() {
+    for dir in ["grounding", "positions"] {
+        if let Some(doc) = model.publications.pages.get(dir) {
+            push_line(
+                &mut out,
+                &format!("- [{}]({}index.md)", doc.title, rel(&from, dir)),
+            );
+        }
+    }
+    if model.publications.pages.contains_key("four-boxes") {
         push_line(
             &mut out,
             &format!(
                 "- [What is this?]({}index.md) — the ABox/TBox/RBox/CBox/ConfigBox doctrine.",
-                rel(&from, &Page::FourBoxes.dir())
+                rel(&from, "four-boxes")
             ),
         );
     }

@@ -13,13 +13,11 @@
 > [`slices/grounding/math/design/`](../slices/grounding/math/design/MATHEMATICS.md),
 > [`slices/grounding/lang/design/`](../slices/grounding/lang/design/LANG.md)); the
 > correspondence calculus
-> ([`docs/APPLIED_CATEGORY_THEORY/take1.md`](APPLIED_CATEGORY_THEORY/take1.md)); and the
+> ([`slices/grounding/logic/design/correspondence/rationale.md`](../slices/grounding/logic/design/correspondence/rationale.md)); and the
 > pipeline spine ([`docs/PIPELINE_SPINE.md`](PIPELINE_SPINE.md)).
 >
 > **The living example.** The `slices/core/tags/` slice is this guide's worked instance —
-> small, useful, and re-authored to this recipe. Where a section says *"see the exhibit"*,
-> it names a real file in that slice. Read the guide once, then read the tags slice in the
-> order §13 gives, and you have seen every motion performed on real data.
+> with concrete files for each exhibit. Follow the reading order in §13.
 
 ---
 
@@ -34,7 +32,7 @@ kinds exist in its domain, which relators bind them, which facets they bear, and
 external vocabularies it corresponds to. Everything a slice emits — OWL, SHACL, ShEx,
 SSSOM, EDOAL, FnO, SPARQL, docs — is a **generated lossy projection** of the canonical
 authored source, each carrying a preservation judgment in the loss ledger (Principles 4,
-17; take1 §11). You author the canon once; the projections are not your problem, and
+17). You author the canon once; the projections are not your problem, and
 hand-editing one is a drift failure (Principle 7).
 
 **Richness is depth per term, never term count.** The optimal slice usually has *fewer*
@@ -68,9 +66,8 @@ The single highest-leverage habit: **write the questions before the terms.** The
 design sets define their depth by flagship scenarios, not adjectives; a slice does the
 same at domain scale.
 
-1. **Write the competency questions** your consumer needs answered, as prose. *"What did
-   this agent tag, under which scheme, during Q1?" "Which tags apply right now, honoring
-   suppression?" "Which broader topics does this tag roll up to?"*
+1. **Write the competency questions** your consumer needs answered, as prose. For example,
+   which tags apply now after suppression, and which broader topics include them?
 2. **Draft each as a SPARQL query** in `queries/competency/*.rq`. If you cannot phrase the
    question as a query, you do not yet know what you are modelling.
 3. **Mint the minimum vocabulary** that makes every query answerable (§5), grounding each
@@ -324,7 +321,7 @@ dimLossJudgmentSound   every preservation judgment on the term's loss rows is so
 design-set table lists an artifact with **no** realized-state marker misses the dimension,
 drops below its asserted tier, and the gate bites. The marker is a gated completeness fact,
 not authorial vigilance — see § 6.7's design-set table and
-[`GROUNDING.md`](GROUNDING.md) § coverage duty.
+[the grounding contract](../slices/grounding/README.md) § coverage duty.
 
 **Alignment, linkage, and loss are required WHERE APPLICABLE.** Four dimensions —
 `dimAlignment`, `dimLinkageCoverage`, `dimLossLedgerRow`, and `dimLossJudgmentSound` — are
@@ -379,36 +376,21 @@ diagnostic; only the per-slice roll-up of these three flips from ∀ to ∃. The
 
 ## 7. Alignment — correspondences at the honest rung
 
-Alignment is authored **once, in the slice, as ergonomic frontend records** in
-`mappings/equivalences.ttl`; the compiler lowers them into `logic:Correspondence` — the
-ninth IR node kind — and from there generates every dialect: SSSOM, EDOAL, FnO, OWL
-alignment axioms, SPARQL CONSTRUCT, and the up-lift (take1 §3, §11, §16). You never
-hand-author a dialect, and you never hand-write raw IR (take1 §3.2). What you *do* own is
-the honesty of each record:
+Author alignment cells under the owning slice's `mappings/` directory.
+Use [grounding ownership](../slices/grounding/README.md#external-grounding-ownership)
+to decide where an external formalism belongs. Consult the
+[correspondence calculus](../slices/grounding/logic/design/LOGIC-CORRESPONDENCE.md)
+for the admitted relations, laws and generated views.
 
-- **Pick the rung you can discharge** (take1 §5). The law-spine caps what a correspondence
-  may claim: isomorphism → section/retraction ("perfect subsumption") → well-behaved lens
-  → lossy lens → prism/affine → bridge view. An `exactMatch` is a round-trip claim CI will
-  check; if the semantics differ *at all*, say so and step down a rung — the **overclaim
-  gate reds the build** on a bridge emitting equivalence or a caveated overlap emitting
-  `exactMatch` (take1 §9, §15).
-- **Write the caveat into the record.** The comment field is where the rung choice is
-  justified — future curators inherit your reasoning or repeat your analysis. *Exhibit:
-  `eqTags003` — `broaderTag` is transitive, `skos:broader` is the direct link, therefore
-  `closeMatch`, therefore stated.*
-- **Keep the five axes apart** (take1 §7): confidence (are *you* sure?) ≠ determinacy (is
-  the *relationship* crisp?) ≠ evidence strength (what warrants it?) ≠ weight (solver
-  ranking) ≠ probability (only under a declared model). Conflating "the relationship is
-  fuzzy" with "I am unsure of the relationship" is the single most common alignment error.
-- **Standpoint-index where curations can differ**; unindexed means *unspecified, not
-  universal* (take1 §7).
-- **The honest rung is often not equivalence.** When two external terms co-project onto
-  one facet of your term, that is an affine correspondence onto a shared apex — the
-  canonical worked case is the FOAF/schema.org contact triangle (take1 §14), and forcing
-  it to `equiv` is exactly what the calculus exists to forbid.
-- **Authority links are alignments, not identity** (Principle 5): Wikidata QIDs and their
-  kin name correspondences; the GMEOW term stays the definition. Verify external IDs
-  against the live source before committing them.
+- Give each alignment a direction, a justification and the strongest
+  preservation judgment supported by evidence. Describe any caveat.
+- Separate confidence, determinacy, evidence, weight and probability.
+  Identify the standpoint when different curations can disagree.
+- Test a proposed equivalence against a counterexample. In the
+  [contact example](../slices/grounding/logic/design/correspondence/rationale.md#a-person-and-a-contact-point),
+  a shared telephone number cannot identify a person.
+- Check external identifiers in their primary sources. Cite the source and
+  pinpoint using the [citation guide](CITATIONS.md).
 
 ## 8. Epistemic shape — model the knowing, not just the known
 
@@ -621,9 +603,9 @@ advisor's term list as the specification of the uplift.
 | Domain twin of a grounding-layer term | re-derives what the triad owns; splits reasoning | design review; the dependency gate |
 | Subclass explosion for named values | TBox bloat; individuals were the right call | design review (§5) |
 | `primary*` / `preferred*` anything | schema-enacted hierarchy | the no-preferred-rank lint (Principle 9) |
-| Confidence used as probability | conflates epistemic state with measure | the axis-separation gates (take1 §7) |
+| Confidence used as probability | conflates epistemic state with measure | the axis-separation gates |
 | Vagueness recorded as low confidence | ontic/epistemic conflation | determinacy vocabulary (Principle 9) |
-| Forced `exactMatch` / equivalence on a partial overlap | overclaim; breaks round-trip law | the overclaim gate (take1 §15) |
+| Forced `exactMatch` / equivalence on a partial overlap | overclaim; breaks round-trip law | the overclaim gate |
 | String identity standing in for meaning | homonyms collapse, synonyms split | the Frege discipline (`LANG-MEANING.md`) |
 | Silent disambiguation of ambiguous input | fabricates certainty | co-resident readings (§8) |
 | Deleting a superseded value | destroys audit | suppression machinery (Principle 10) |
@@ -662,7 +644,7 @@ Before opening the PR, every box:
       isDefinedBy, graphBoxRole (P8, §6.2)
 - [ ] Every quantity framed; every probability framed or absent (P11; `math:` doctrine)
 - [ ] Every alignment at a dischargeable rung, caveat written, axes separate, external IDs
-      verified live (take1; P5)
+      verified live (Principle 5)
 - [ ] Contested / suppressed / ambiguous / time-scoped cases representable and exemplified
       (P9/10, §8)
 - [ ] Competency questions authored as queries and pinned as cells; structural cells carry

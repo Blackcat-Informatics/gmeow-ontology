@@ -66,7 +66,7 @@ fn pinned_source_derives_the_baseline_and_matches_the_committed_inventory() {
         .expect("the inventory is published");
     assert_eq!(
         committed,
-        crate::dev_common::pretty_json(&inventory, "inventory").expect("renders")
+        gmeow_dev_support::dev_common::pretty_json(&inventory, "inventory").expect("renders")
     );
 }
 

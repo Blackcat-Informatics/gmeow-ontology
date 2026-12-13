@@ -5,7 +5,7 @@
 //! documentation byte sizes and the three external-distribution design
 //! totals (`gmeow_pipeline::docs_measure::measure_docs_designs`).
 
-use crate::dev_common::{fail, project_root};
+use gmeow_dev_support::dev_common::{fail, project_root};
 
 /// `gmeow-dev docs-measure`.
 pub fn docs_measure() -> i32 {

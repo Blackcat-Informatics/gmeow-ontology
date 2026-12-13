@@ -11,5 +11,4 @@
 @prefix ex:    <http://example.org/logic/> .
 
 ex:chaseWitness a logic:ChaseAcceptanceWitness ;
-    ex:executesNativeProducer "logic::materialize::materialize_existential_rules" ;
-    ex:observesRuntimeFailure logic:UncertifiedChase .
+    ex:bodyPredicate ex:successor ; ex:headPredicate ex:successor .
