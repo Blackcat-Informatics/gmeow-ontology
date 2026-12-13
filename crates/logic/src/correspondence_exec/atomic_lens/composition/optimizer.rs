@@ -972,7 +972,8 @@ fn preflight_limits(
     while witness_iri.len() <= longest || terminal.term_id_by_iri(&witness_iri).is_some() {
         witness_iri.push('x');
     }
-    let witness = super::super::rename_focus(terminal, &last.view_predicate, &witness_iri, false)?;
+    let witness =
+        super::super::rename_focus(terminal, &last.view_predicate, &witness_iri, false, None)?;
     let graphs = super::super::graph_catalogue_dataset(terminal)?;
     for (index, stage) in composition.stages.iter().enumerate().skip(1) {
         let residual = purrdf::ir::MutableDataset::new(Arc::clone(&graphs))
