@@ -158,6 +158,37 @@ fn install_refuses_dirty_or_native_builds_without_consent() {
     assert!(admit_install(&native, true, false).is_err());
 }
 
+/// A staged copy with a mismatched digest leaves the previous installation usable.
+/// A copy that matches its receipt replaces it with exactly the staged bytes.
+#[test]
+fn install_replaces_the_destination_only_after_verifying_the_copy() {
+    let scratch = tempfile::tempdir().expect("isolated installation");
+    let staged = scratch.path().join("staged-gmeow");
+    let bin_dir = scratch.path().join("bin");
+    let destination = bin_dir.join("gmeow");
+    std::fs::create_dir(&bin_dir).expect("create installation directory");
+    std::fs::write(&destination, b"previous binary").expect("previous installation");
+    std::fs::write(&staged, b"candidate binary").expect("stage candidate");
+    let expected = sha256_file(&staged).expect("record candidate identity");
+    let receipt = json!({ "binary": { "sha256": expected } });
+
+    std::fs::write(&staged, b"modified binary").expect("alter staged candidate");
+    assert!(install(&staged, &bin_dir, &receipt).is_err());
+    assert_eq!(
+        std::fs::read(&destination).expect("previous installation survives"),
+        b"previous binary"
+    );
+
+    std::fs::write(&staged, b"candidate binary").expect("restore candidate");
+    let (installed, digest) = install(&staged, &bin_dir, &receipt).expect("install admitted copy");
+    assert_eq!(installed, destination);
+    assert_eq!(digest, expected);
+    assert_eq!(
+        std::fs::read(&destination).expect("read installed copy"),
+        b"candidate binary"
+    );
+}
+
 /// Protects the command surface: unknown or repeated flags are refused rather than
 /// ignored, and `run` requires the separator before the forwarded arguments.
 #[test]
