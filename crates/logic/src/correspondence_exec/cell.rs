@@ -655,15 +655,10 @@ impl<'a> FixedValueCase<'a> {
         inputs: &CellInputs,
         report: &mut CellReport,
     ) -> gmeow_errors::Result<Option<DatasetHandle>> {
-        let Some(prior) = inputs
+        let prior = inputs
             .prior
             .as_ref()
-            .filter(|prior| prior.rdf_row_count() > 0)
-        else {
-            return Err(exec_error(
-                "fixed-value edits require a nonempty prior source",
-            ));
-        };
+            .ok_or_else(|| exec_error("fixed-value edits require an explicit prior source"))?;
         let lens = AtomicPropertyLens::fixed_value(
             self.predicate,
             self.source_object,

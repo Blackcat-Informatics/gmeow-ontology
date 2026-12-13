@@ -817,6 +817,21 @@ fn fixed_value_formula_passes_round_trip_with_an_independent_edit() {
     for edit in [("urn:edit", old, false), ("urn:edit", new, true)] {
         assert!(execute_cell(&program, &name, inputs(edit)).is_err());
     }
+    let inserted = execute_cell(
+        &program,
+        &name,
+        CellInputs {
+            prior: Some(carrier(&[], true)),
+            ..inputs(("urn:edit", new, false))
+        },
+    )
+    .expect("an explicit prior may have no assertions")
+    .updated
+    .expect("edit inserts the selected source assertion");
+    assert_eq!(
+        CarrierAtoms::read(&inserted),
+        CarrierAtoms::read(&carrier(&[("urn:edit", old, false)], true))
+    );
 }
 
 /// Losing an unselected coordinate refutes recovery even when all three update
