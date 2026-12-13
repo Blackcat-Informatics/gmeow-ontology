@@ -3778,7 +3778,7 @@ msgstr "Le passage importe une paire révisée du catalogue ou assemble des unit
 
 msgctxt "https://blackcatinformatics.ca/lang/methodUntranslated|rdfs:label"
 msgid "untranslated gap"
-msgstr "lacune de traduction"
+msgstr "absence de traduction"
 
 msgctxt "https://blackcatinformatics.ca/lang/methodUntranslated|skos:definition"
 msgid "No translation was produced. A unit with this status records a translation gap and an unsupported correspondence."
@@ -5382,7 +5382,7 @@ msgstr "Une traduction au niveau du document : un passage de contenu d’un syst
 
 msgctxt "https://blackcatinformatics.ca/lang/TranslationMethod|skos:definition"
 msgid "How a crossing was produced or recorded. The method distinguishes human, machine and compositional translation from catalog import and an untranslated gap. The correspondence records preservation."
-msgstr "Mode de production ou d’enregistrement du passage. La méthode distingue la traduction humaine, automatique ou compositionnelle de l’importation du catalogue et d’une lacune de traduction. La correspondance indique la préservation."
+msgstr "Mode de production ou d’enregistrement du passage. La méthode distingue la traduction humaine, automatique ou compositionnelle de l’importation du catalogue et d’une absence de traduction. La correspondance indique la préservation."
 
 msgctxt "https://blackcatinformatics.ca/lang/Paraphrase|skos:definition"
 msgid "A form-to-form crossing within one sign system under a declared sameness kind — a restatement, a plain-language rewrite, a definitional gloss. Names its source form through lang:paraphraseOf, its produced form through lang:paraphraseForm, the sameness it claims to preserve through lang:paraphraseSamenessKind (a lang:ParaphraseSamenessKind individual — same denotation, same sense, or same force and content), and, where the crossing is judged, a preservation kind through lang:paraphrasePreservation, which carries a logic:preservationKind. Sameness is never a bare assertion: a paraphrase claim is vantage-held, so that a paraphrase-correctness claim is a gmeow:Observation from a gmeow:vantage rather than a groundless equivalence. Unlike translation, both forms belong to one sign system; unlike rendering, both sides are forms rather than content and form."
