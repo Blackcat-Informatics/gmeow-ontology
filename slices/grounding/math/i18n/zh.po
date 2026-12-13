@@ -1823,8 +1823,8 @@ msgid "Fisher Information"
 msgstr "Fisher 信息"
 
 msgctxt "https://blackcatinformatics.ca/math/FisherInformation|skos:definition"
-msgid "The expected curvature or score variance of a parametric likelihood with respect to a declared parameter."
-msgstr "参数似然相对于已声明参数的期望曲率或得分方差。"
+msgid "The expected square of the score for a declared scalar parameter, where the score is the derivative of the natural log-likelihood with respect to that parameter. The expectation is over outcomes under the sampling distribution. Under regularity conditions, this equals the negative expectation of the second derivative of the natural log-likelihood with respect to the same parameter."
+msgstr "关于所声明标量参数的得分平方的期望。得分是似然的自然对数对该参数的导数，期望按抽样分布对可能的结果求取。在满足正则条件时，该期望等于似然的自然对数对同一参数的二阶导数的期望取负。"
 
 msgctxt "https://blackcatinformatics.ca/math/FisherInformation|skos:scopeNote"
 msgid "The record names one sampling model and one parameter. For a regular model with a scalar parameter, take the expected squared derivative of the log-likelihood over outcomes under that model. Observed information uses the negative second derivative for particular observed data."
@@ -1911,8 +1911,8 @@ msgid "likelihood model"
 msgstr "似然模型"
 
 msgctxt "https://blackcatinformatics.ca/math/likelihoodModel|skos:definition"
-msgid "Relates a Fisher information to the parametric likelihood model whose score-function curvature it measures. Domain math:FisherInformation, range math:Distribution (stated in prose)."
-msgstr "将 Fisher 信息关联到其度量得分函数曲率的参数似然模型。定义域 math:FisherInformation，值域 math:Distribution（以散文陈述）。"
+msgid "Relates a math:FisherInformation record to the parametric sampling distribution (math:Distribution) that supplies the probability law for the expectation of the squared score."
+msgstr "将 math:FisherInformation 记录关联到参数化抽样分布（math:Distribution），即计算得分平方的期望所依据的概率分布。"
 
 msgctxt "https://blackcatinformatics.ca/math/likelihoodModel|skos:scopeNote"
 msgid "The target is the parametric sampling distribution used to take the expectation over possible outcomes. A math:LikelihoodFunction for fixed observed data plays a different role in a Bayesian update."
@@ -1927,8 +1927,8 @@ msgid "score parameter"
 msgstr "得分参数"
 
 msgctxt "https://blackcatinformatics.ca/math/scoreParameter|skos:definition"
-msgid "Relates a Fisher information to the model parameter with respect to which the log-likelihood score and its expected curvature are taken. Domain math:FisherInformation, range math:DistributionParameter (stated in prose)."
-msgstr "将 Fisher 信息关联到取对数似然得分及其期望曲率所依据的模型参数。定义域 math:FisherInformation，值域 math:DistributionParameter（以散文陈述）。"
+msgid "Relates a math:FisherInformation record to the math:DistributionParameter with respect to which the natural log-likelihood is differentiated to obtain the score."
+msgstr "将 math:FisherInformation 记录关联到 math:DistributionParameter。得分是似然的自然对数对该参数的导数。"
 
 msgctxt "https://blackcatinformatics.ca/math/scoreParameter|skos:scopeNote"
 msgid "Name the parameter object with respect to which the log-likelihood is differentiated. The information depends on the parameterization, so retain the parameter used by the source."
