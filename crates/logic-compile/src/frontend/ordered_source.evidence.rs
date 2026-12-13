@@ -434,6 +434,10 @@ impl OwnerPosition {
 }
 
 fn owner_count(program: &LogicProgram, family: OwnerFamily) -> usize {
+    let presentations = match &program.presentations {
+        PresentationProgramIr::Lowered(definitions) => Some(definitions),
+        PresentationProgramIr::Empty | PresentationProgramIr::Refused { .. } => None,
+    };
     match family {
         OwnerFamily::Rule => program.rules.len(),
         OwnerFamily::Contract => program.contracts.len(),
@@ -443,20 +447,12 @@ fn owner_count(program: &LogicProgram, family: OwnerFamily) -> usize {
         OwnerFamily::Correspondence => program.correspondences.len(),
         OwnerFamily::CorrespondenceComposition => program.correspondence_compositions.len(),
         OwnerFamily::TransactionProgram => program.transaction_programs.len(),
-        presentation => {
-            let PresentationProgramIr::Lowered(definitions) = &program.presentations else {
-                return 0;
-            };
-            match presentation {
-                OwnerFamily::PresentationMerge => definitions.merges.len(),
-                OwnerFamily::FinitePresentation => definitions.presentations.len(),
-                OwnerFamily::PresentationContext => definitions.contexts.len(),
-                OwnerFamily::PresentationSymbol => definitions.symbols.len(),
-                OwnerFamily::PresentationSentence => definitions.sentences.len(),
-                OwnerFamily::PresentationEvidence => definitions.evidence.len(),
-                OwnerFamily::PresentationMap => definitions.maps.len(),
-                _ => 0,
-            }
-        }
+        OwnerFamily::PresentationMerge => presentations.map_or(0, |defs| defs.merges.len()),
+        OwnerFamily::FinitePresentation => presentations.map_or(0, |defs| defs.presentations.len()),
+        OwnerFamily::PresentationContext => presentations.map_or(0, |defs| defs.contexts.len()),
+        OwnerFamily::PresentationSymbol => presentations.map_or(0, |defs| defs.symbols.len()),
+        OwnerFamily::PresentationSentence => presentations.map_or(0, |defs| defs.sentences.len()),
+        OwnerFamily::PresentationEvidence => presentations.map_or(0, |defs| defs.evidence.len()),
+        OwnerFamily::PresentationMap => presentations.map_or(0, |defs| defs.maps.len()),
     }
 }

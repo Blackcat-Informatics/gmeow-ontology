@@ -11,6 +11,7 @@ use gmeow_logic::reason::prepared_canon::{
 };
 use serde::Serialize;
 
+use super::super::reasoning_report::ReportDiagnostic;
 use super::{
     DecisionClass, FilePlan, InputIdentity, OpenedInput, OutputFormat, ProveReport, ProveRequest,
     Reporter, caused_failure, emit_error, failure, publish_failure, with_inputs, write_evidence,
@@ -27,6 +28,15 @@ struct Report {
     input: InputIdentity,
     #[serde(flatten)]
     result: CanonGoalResult,
+}
+
+#[derive(Serialize)]
+struct EvidenceFailure<'a> {
+    schema_version: u32,
+    verdict: &'static str,
+    decision: DecisionClass,
+    diagnostics: [ReportDiagnostic; 1],
+    completed: &'a Report,
 }
 
 pub(super) fn prove(
@@ -60,16 +70,28 @@ pub(super) fn prove(
         Ok(report) => report,
         Err(report) => return publish_failure(reporter, *report, options, files),
     };
-    if let Some(path) = options.evidence_out
-        && let Err(error) = write_evidence(files, &report)
-    {
+    let evidence_failure = options.evidence_out.and_then(|path| {
+        let error = write_evidence(files, &report).err()?;
+        let diagnostic = caused_failure(
+            "EVIDENCE_WRITE_FAILED",
+            error,
+            format!("write evidence report {}", path.display()),
+        );
         emit_error(
             reporter,
             "gmeow-cli.prove.evidence-write-failed",
-            format!("write {}: {error}", path.display()),
+            diagnostic.message().to_owned(),
         );
-        return 5;
-    }
+        let decision = DecisionClass::ExecutionFailure;
+        Some(EvidenceFailure {
+            schema_version: report.schema_version,
+            verdict: decision.as_str(),
+            decision,
+            diagnostics: [ReportDiagnostic::from_diag(&diagnostic)
+                .with_operation_code("EVIDENCE_WRITE_FAILED")],
+            completed: &report,
+        })
+    });
     let verdict = match report.result.verdict {
         CanonGoalVerdict::Proved => "proved",
         CanonGoalVerdict::Inconsistent => "inconsistent",
@@ -79,8 +101,11 @@ pub(super) fn prove(
         OutputFormat::Json => {
             let output = (|| {
                 let mut stdout = std::io::stdout().lock();
-                serde_json::to_writer_pretty(&mut stdout, &report)
-                    .map_err(std::io::Error::other)?;
+                match &evidence_failure {
+                    Some(failure) => serde_json::to_writer_pretty(&mut stdout, failure),
+                    None => serde_json::to_writer_pretty(&mut stdout, &report),
+                }
+                .map_err(std::io::Error::other)?;
                 stdout.write_all(b"\n")
             })();
             if let Err(error) = output {
@@ -93,7 +118,12 @@ pub(super) fn prove(
             }
         }
         OutputFormat::Text => {
-            println!("{verdict}");
+            if let Some(failure) = &evidence_failure {
+                println!("{}", failure.verdict);
+                println!("completed verdict {verdict}");
+            } else {
+                println!("{verdict}");
+            }
             println!("bundle {}", report.bundle_blake3);
             println!("prepared canon {}", report.prepared_blake3);
             if !report.result.drops.is_empty() {
@@ -104,7 +134,13 @@ pub(super) fn prove(
             }
         }
     }
-    if options.gate { 3 } else { 0 }
+    if evidence_failure.is_some() {
+        5
+    } else if options.gate {
+        3
+    } else {
+        0
+    }
 }
 
 fn run(input: &OpenedInput, max_steps: Option<u64>) -> Result<Report, Box<ProveReport<'static>>> {

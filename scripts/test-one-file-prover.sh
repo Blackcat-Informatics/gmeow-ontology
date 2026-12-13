@@ -70,6 +70,19 @@ if ! canon=$(run_blinded prove request.json --max-steps 1 --format json) ||
     exit 1
 fi
 
+canon_failure_status=0
+canon_failure=$(run_blinded prove request.json --max-steps 1 --format json --evidence-out /dev/null) ||
+    canon_failure_status=$?
+if [[ "$canon_failure_status" != 5 ]] ||
+    ! jq -e '
+        .verdict == "execution-failure" and .decision == "execution-failure" and
+        any(.diagnostics[]; .code == "EVIDENCE_WRITE_FAILED")
+    ' <<<"$canon_failure" >/dev/null ||
+    ! cmp -s <(jq -S .completed <<<"$canon_failure") <(jq -S . <<<"$canon"); then
+    printf 'The packaged prover did not retain its completed report after evidence output failed.\n%s\n' "$canon_failure" >&2
+    exit 1
+fi
+
 if ! digests=$(run_blinded gmn digest request.logic.ttl --format json) ||
     ! jq -e '[.codebook_digest, .content_digest] | all(.[]; test("^blake3:[a-f0-9]{64}$"))' <<<"$digests" >/dev/null; then
     printf 'The packaged GMN command did not report both digests.\n%s\n' "$digests" >&2

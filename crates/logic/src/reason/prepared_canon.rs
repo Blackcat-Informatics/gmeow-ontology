@@ -10,10 +10,13 @@ use gmeow_errors::DiagKind as _;
 use gmeow_gts_profile::archive::{
     MAX_PREPARED_CANON_BYTES, PREPARED_CANON_BUNDLE_LIMITS, read_prepared_canon,
 };
-use gmeow_logic_compile::frontend::{CompiledTheory, CompilerSourceSnapshot, SourceSelection};
+use gmeow_logic_compile::frontend::{
+    CompiledTheory, CompilerSourceSnapshot, MAX_FORMULA_SOURCE_DEPTH, SourceSelection,
+};
 use gmeow_logic_compile::ir::TheorySelection;
 use gmeow_logic_compile::source_inventory::{SourceInventory, TheorySelectionObservation};
 use purrdf_hash::hex::Digest32;
+use purrdf_lex::cbor::{Limits, StructuralItem};
 use serde::{Deserialize, Serialize};
 
 use crate::native_semantics::SourceAdmissionProfile;
@@ -31,7 +34,11 @@ pub use request::{CanonGoalResult, CanonGoalVerdict, CanonProofRequest};
 pub const CHANNEL: &str = "pipeline/prepared-native-canon.cbor";
 
 const VERSION: u32 = 2;
-const MAX_NESTING: usize = 128;
+// An until-left edge can introduce five nested formula constructors, each
+// encoded as an enum and a payload container. Reserve additional frames for
+// the record envelope and the terminal terms.
+const MAX_NESTING: usize = 10 * MAX_FORMULA_SOURCE_DEPTH + 64;
+const DECODER_STACK_BYTES: usize = 16 * 1024 * 1024;
 const SOURCE_OBLIGATIONS_DOMAIN: purrdf_hash::Domain =
     purrdf_hash::Domain::new(b"gmeow-prepared-canon-source-obligations-v1\0");
 
@@ -198,6 +205,15 @@ impl PreparedCanonProof {
         let mut output = BoundedOutput(Vec::new(), max_bytes);
         ciborium::ser::into_writer(&record, &mut output)
             .map_err(|cause| codec_error("encode prepared native canon", cause))?;
+        // A text unit variant costs the typed decoder one frame even though it
+        // opens no CBOR container. Leave that frame available.
+        StructuralItem::parse(
+            &output.0,
+            Limits {
+                max_depth: MAX_NESTING - 1,
+            },
+        )
+        .map_err(|cause| codec_error("check prepared native canon nesting", cause))?;
         Ok(output.0)
     }
 
@@ -211,6 +227,17 @@ impl PreparedCanonProof {
                 "prepared native canon exceeds {max_bytes} bytes"
             )));
         }
+        std::thread::scope(|scope| {
+            std::thread::Builder::new()
+                .stack_size(DECODER_STACK_BYTES)
+                .spawn_scoped(scope, || Self::decode_record(bytes))
+                .map_err(|cause| codec_error("start prepared native canon decoder", cause))?
+                .join()
+                .map_err(|_| super::reason_err("prepared native canon decoder panicked".into()))?
+        })
+    }
+
+    fn decode_record(bytes: &[u8]) -> gmeow_errors::Result<Self> {
         let mut remaining = bytes;
         let record: Record<'static, PreparedProgram, Denials, FormulaIndices, AuthoredFormulas> =
             ciborium::de::from_reader_with_recursion_limit(&mut remaining, MAX_NESTING)

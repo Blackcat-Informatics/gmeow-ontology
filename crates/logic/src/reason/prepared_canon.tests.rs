@@ -3,6 +3,54 @@
 
 use super::*;
 
+/// A source formula whose temporal lowering expands the wire nesting still
+/// survives prepared-canon publication and binds its original compiler trace.
+#[test]
+fn prepared_canon_restores_deep_compiler_admitted_formula() {
+    use std::fmt::Write as _;
+
+    let mut source = String::from(
+        r#"
+@prefix logic: <https://blackcatinformatics.ca/logic/> .
+@prefix ex: <urn:canon-depth:> .
+ex:right a logic:Formula ; logic:relation ex:q ; logic:argument ex:arg .
+ex:left a logic:Formula ; logic:relation ex:p ; logic:argument ex:arg .
+ex:arg a logic:TermCarrier ; logic:termIndex 0 ; logic:termIri ex:item .
+"#,
+    );
+    let depth = 65;
+    for level in 0..depth {
+        let child = if level + 1 == depth {
+            "ex:left".into()
+        } else {
+            format!("ex:node{}", level + 1)
+        };
+        writeln!(
+            source,
+            "ex:node{level} a logic:Formula ; logic:until ex:right ; logic:untilLeft {child} ."
+        )
+        .expect("append an authored temporal constructor");
+    }
+    let source = purrdf::parse_dataset(source.as_bytes(), "text/turtle", None)
+        .expect("authored temporal source parses");
+    let theory = gmeow_logic_compile::frontend::PreparedLogicSource::new(&source)
+        .expect("prepare authored temporal source")
+        .into_compiled(None)
+        .expect("compile the admitted temporal chain");
+    assert_eq!(theory.program().formulas.len(), 1);
+    let inventory = SourceInventory::new(&theory, SourceSelection::all_classical_roots(&theory));
+    let bytes = PreparedCanonProof::encode(&inventory, MAX_PREPARED_CANON_BYTES)
+        .expect("publish the original deep formula");
+    let (restored, lowering) = PreparedCanonProof::decode(&bytes, bytes.len())
+        .expect("read the compiler-admitted nesting")
+        .restore_compiler()
+        .expect("restore ordered compiler output");
+    let restored = SourceInventory::new(&restored, SourceSelection::all_classical_roots(&restored));
+    lowering
+        .bind(&restored)
+        .expect("the restored formula retains its source and preparation identities");
+}
+
 /// The selected payload keeps the denial owner and the disjunctive lowering
 /// boundary, and a reader cannot admit a truncated or oversize publication.
 #[test]

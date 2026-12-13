@@ -295,6 +295,8 @@ and prepared canon digests, the source account, and any matching derivation or
 contradiction witness. A missing derivation yields `not-decided`. Use typed assertions
 with named subjects and named or literal objects. An ordinary domain triple needs a
 correspondence that admits it to the proof profile.
+If writing the requested evidence file fails after evaluation, the JSON report
+returns `execution-failure` with the observed canon report under `completed`.
 
 ```sh
 cat > request.json <<'JSON'
