@@ -230,8 +230,8 @@ manifest accounts for every ontology property, including those excluded by names
 domain or an authoritative closed shape, and the stages report it under the
 `schema_coverage` tracing target.
 
-Schema export stages share the carrier serialization buffer resource. Each stage
-finishes rendering and publication before another stage can use the buffer.
+Schema export stages share the carrier serialization buffer resource. Within
+one pipeline run, the scheduler reserves it until the stage product is published.
 
 ---
 
