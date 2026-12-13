@@ -20,23 +20,24 @@
 //!
 //! [`CompiledSchema`]: purrdf::shapes::json_schema::CompiledSchema
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
 use purrdf::shapes::json_schema::{
-    SchemaCompileRequest, SchemaCoverageReport, SchemaCoverageStatus, SchemaSurfaceMode,
-    compile_schema,
+    CompiledSchema, SchemaCompileRequest, SchemaCoverageClass, SchemaCoverageStatus,
+    SchemaSparseCoverageReport, SchemaSurfaceMode, compile_schema_relation,
 };
 
 use crate::node::StageProduct;
 
-/// The enriched compiled schema together with the ontology coverage manifest that
-/// explains every ontology property's inclusion or exclusion.
+mod ontology;
+
+/// The enriched compiled schema and the eligible classes used for routing.
 pub(crate) struct EnrichedSchema {
     /// The shared compiled and enriched schema every emitter consumes.
-    pub(crate) compiled: purrdf::shapes::json_schema::CompiledSchema,
-    /// Per-property, per-class coverage decisions.
-    pub(crate) coverage: SchemaCoverageReport,
+    pub(crate) compiled: CompiledSchema,
+    /// Classes represented in the ontology coverage relation.
+    pub(crate) classes: Vec<SchemaCoverageClass>,
 }
 
 fn transform_err(message: String) -> gmeow_errors::Diag {
@@ -82,25 +83,24 @@ const fn status_name(status: SchemaCoverageStatus) -> &'static str {
 
 /// Record the coverage manifest: one event per decision status, naming example
 /// properties so no ontology property decision is silent.
-fn report_coverage(coverage: &SchemaCoverageReport) {
-    let mut by_status: BTreeMap<&'static str, Vec<&str>> = BTreeMap::new();
-    for property in &coverage.properties {
-        for class in &property.classes {
-            by_status
-                .entry(status_name(class.status))
-                .or_default()
-                .push(property.property_iri.as_str());
-        }
-        if property.classes.is_empty() {
+fn report_coverage(coverage: &SchemaSparseCoverageReport) {
+    let mut by_status: BTreeMap<&'static str, BTreeSet<&str>> = BTreeMap::new();
+    for property in coverage.properties() {
+        if property.default.is_none() && property.classes.is_empty() {
             by_status
                 .entry("no_eligible_class")
                 .or_default()
-                .push(property.property_iri.as_str());
+                .insert(property.property_iri.as_str());
+            continue;
+        }
+        for &status in &property.outcomes {
+            by_status
+                .entry(status_name(status))
+                .or_default()
+                .insert(property.property_iri.as_str());
         }
     }
-    for (status, mut properties) in by_status {
-        properties.sort_unstable();
-        properties.dedup();
+    for (status, properties) in by_status {
         let examples = properties
             .iter()
             .take(5)
@@ -121,7 +121,7 @@ fn report_coverage(coverage: &SchemaCoverageReport) {
 /// ontology-complete JSON Schema, enrich it with the ontology's open
 /// value-vocabulary enums, and return the reconstructed
 /// [`purrdf::shapes::json_schema::CompiledSchema`] every schema-surface emitter
-/// consumes, with its coverage manifest.
+/// consumes, with its eligible classes.
 ///
 /// `schema_json` is re-serialized via `serde_json::to_vec_pretty` plus a
 /// trailing newline (the same byte convention `purrdf`'s own compiler uses).
@@ -137,25 +137,39 @@ pub(crate) fn enriched_compiled_schema(
     owl_projection: &[u8],
 ) -> Result<EnrichedSchema, gmeow_errors::Diag> {
     let ns = gmeow_ns::gmeow_json_schema_namespaces();
-    let ontology = purrdf::parse_dataset(owl_projection, "text/turtle", None)
-        .map_err(|e| transform_err(format!("parse OWL projection: {e}")))?;
+    let modules = crate::stages::value_vocab::load_ontology_store(root)?;
+    let ontology = ontology::schema_ontology(owl_projection, &modules)?;
     let request =
         SchemaCompileRequest::new(shapes, &ns, &ontology, SchemaSurfaceMode::OntologyComplete);
     let mut control = crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None);
-    let compilation = compile_schema(&request, &mut control)
+    let classes = {
+        let coverage = request
+            .sparse_coverage_report()
+            .map_err(|e| transform_err(format!("derive ontology schema coverage: {e}")))?;
+        report_coverage(&coverage);
+        if coverage.properties().is_empty() {
+            Vec::new()
+        } else {
+            coverage.classes().to_vec()
+        }
+    };
+    let compilation = compile_schema_relation(&request, &mut control)
         .map_err(|e| transform_err(format!("compile ontology-complete JSON Schema: {e}")))?;
-    report_coverage(&compilation.coverage);
-    let coverage = compilation.coverage;
-    let compiled = compilation.compiled;
-    let mut schema: serde_json::Value =
-        serde_json::from_str(&compiled.schema_json).map_err(|e| {
-            gmeow_errors::Diag::of_kind(crate::error::Parse {
-                message: format!("parse compiled JSON Schema: {e}"),
-            })
-        })?;
-    let onto = crate::stages::value_vocab::load_ontology_store(root)?;
-    let onto_view = crate::stages::export::FoldView::new(&onto);
+    drop(ontology);
+    let CompiledSchema {
+        schema_json,
+        openapi_json,
+        losses,
+    } = compilation.compiled;
+    let mut schema: serde_json::Value = serde_json::from_str(&schema_json).map_err(|e| {
+        gmeow_errors::Diag::of_kind(crate::error::Parse {
+            message: format!("parse compiled JSON Schema: {e}"),
+        })
+    })?;
+    drop(schema_json);
+    let onto_view = crate::stages::export::FoldView::new(&modules);
     crate::stages::value_vocab::enrich_value_vocab_enums(&mut schema, &ns, &onto_view);
+    drop(modules);
     let mut bytes = serde_json::to_vec_pretty(&schema).map_err(|e| {
         gmeow_errors::Diag::of_kind(crate::error::Parse {
             message: format!("serialize enriched JSON Schema: {e}"),
@@ -168,11 +182,11 @@ pub(crate) fn enriched_compiled_schema(
         })
     })?;
     Ok(EnrichedSchema {
-        compiled: purrdf::shapes::json_schema::CompiledSchema {
+        compiled: CompiledSchema {
             schema_json,
-            openapi_json: compiled.openapi_json,
-            losses: compiled.losses,
+            openapi_json,
+            losses,
         },
-        coverage,
+        classes,
     })
 }

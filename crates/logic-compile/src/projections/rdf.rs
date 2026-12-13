@@ -38,7 +38,8 @@ fn logic(local: &str) -> String {
 
 /// Lower only the canonical top and bottom classes at an OWL class position.
 /// The same IRIs in individual, property, annotation or data roles retain their identity.
-fn owl_class_iri(iri: &str) -> &str {
+#[must_use]
+pub fn owl_class_iri(iri: &str) -> &str {
     match iri {
         gmeow_ns::LOGIC_THING | gmeow_ns::LOGIC_NOTHING => gmeow_ns::to_owl_view(iri),
         _ => iri,

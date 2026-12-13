@@ -53,7 +53,7 @@ use purrdf::shapes::pydantic::{PydanticVersionStamp, emit_pydantic};
 
 mod topology;
 
-use crate::node::{Stage, StageInput, StageOutput, StageProduct};
+use crate::node::{SERIALIZATION_BUFFER_RESOURCE, Stage, StageInput, StageOutput, StageProduct};
 
 /// The package directory prefix every artifact key carries.
 const PKG: &str = "gmeow_models";
@@ -212,9 +212,18 @@ fn render_pydantic_package(
     let enriched =
         crate::stages::schema_compile::enriched_compiled_schema(root, shapes, owl_projection)?;
     let compiled = enriched.compiled;
-    let config = topology::config(&compiled, shapes, model, &enriched.coverage)?
-        .with_version_stamp(ontology_version_stamp(root)?)
-        .map_err(|e| err(format!("stamp wheel version: {e}")))?;
+    let manifest = std::fs::read(root.join(topology::MANIFEST_VOCABULARY))
+        .map_err(|e| err(format!("read {}: {e}", topology::MANIFEST_VOCABULARY)))?;
+    let manifest_classes = topology::manifest_classes(&manifest)?;
+    let config = topology::config(
+        &compiled,
+        shapes,
+        model,
+        &enriched.classes,
+        &manifest_classes,
+    )?
+    .with_version_stamp(ontology_version_stamp(root)?)
+    .map_err(|e| err(format!("stamp wheel version: {e}")))?;
     let package =
         emit_pydantic(&compiled, &config).map_err(|e| err(format!("emit_pydantic: {e}")))?;
     report_losses(&package.losses);
@@ -253,6 +262,7 @@ pub fn render_models_python_package(
 /// `models-python` blob by the carrier.
 pub struct PydanticStage {
     consumes: Vec<String>,
+    resources: Vec<String>,
 }
 
 impl PydanticStage {
@@ -266,7 +276,10 @@ impl PydanticStage {
             "stage-term-manifest".into(),
         ]);
         consumes.sort();
-        Self { consumes }
+        Self {
+            consumes,
+            resources: vec![SERIALIZATION_BUFFER_RESOURCE.to_owned()],
+        }
     }
 }
 
@@ -286,8 +299,11 @@ impl Stage for PydanticStage {
     fn consumes(&self) -> &[String] {
         &self.consumes
     }
+    fn resources(&self) -> &[String] {
+        &self.resources
+    }
     fn impl_version(&self) -> &str {
-        "pydantic.v7-ontology-complete-surface"
+        "pydantic.v8-authored-class-surface"
     }
     fn input_files(&self, root: &Path) -> Result<Vec<std::path::PathBuf>, gmeow_errors::Diag> {
         // The AUTHORED half of the shape union (`shapes/*.ttl` minus lints +
@@ -309,6 +325,7 @@ impl Stage for PydanticStage {
             }
         }
         files.push(root.join("ontology").join("gmeow.ttl"));
+        files.push(root.join(topology::MANIFEST_VOCABULARY));
         files.sort();
         files.dedup();
         Ok(files)
@@ -318,8 +335,7 @@ impl Stage for PydanticStage {
             self.id(),
             input.upstream,
         )?;
-        let (_store, shapes) =
-            crate::stages::shape_union_fresh::load_shapes_fresh(input.root, &fresh)?;
+        let (_, shapes) = crate::stages::shape_union_fresh::load_shapes_fresh(input.root, &fresh)?;
         let artifact = |stage: &str, path: &str| {
             input
                 .upstream
