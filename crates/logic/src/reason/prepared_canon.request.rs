@@ -3,7 +3,7 @@
 
 //! Ground binary requests over the prepared native canon.
 
-use gmeow_errors::{Diag, Result};
+use gmeow_errors::{Diag, PreservedDiagnostic, Result};
 use gmeow_logic_compile::frontend::{SourceAssertion, SourceNode, SourceSelection};
 use gmeow_logic_compile::ir::{AtomicTerm, ContextualScope, LogicAxiom};
 use gmeow_logic_compile::source_inventory::SourceInventory;
@@ -88,7 +88,7 @@ impl PreparedCanonProof {
                             "invalid canon proof premise at index {index}: {}",
                             error.message()
                         ),
-                        error,
+                        PreservedDiagnostic(error),
                     ))
                 })
             })
@@ -96,7 +96,7 @@ impl PreparedCanonProof {
         let goal = asserted_fact(&request.goal).map_err(|error| {
             Diag::of_kind(crate::error::CanonProofRequest::caused_by(
                 format!("invalid canon proof goal: {}", error.message()),
-                error,
+                PreservedDiagnostic(error),
             ))
         })?;
         let (theory, lowering) = self.restore_compiler()?;
