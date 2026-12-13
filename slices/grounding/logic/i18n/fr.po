@@ -27287,7 +27287,7 @@ msgctxt "https://blackcatinformatics.ca/logic/contestedByAttribution|https://bla
 msgid "Read it to find claims that two vantages disagree about, so a recommendation resting on one of them can be presented as contested rather than as settled."
 msgstr "Lire pour trouver les affirmations sur lesquelles deux points de vue sont en désaccord, afin qu’une recommandation qui en repose sur une d’elles soit présentée comme contestée plutôt que comme établie."
 
-msgctxt "https://blackcatinformatics.ca/logic/ruleAttributionContestedByOpposingVantage|https://blackcatinformatics.ca/gmeow/useWhen"
+msgctxt "https://blackcatinformatics.ca/logic/rdf12-nested-triple-term|https://blackcatinformatics.ca/gmeow/useWhen"
 msgid "Cite it when reporting that a particular RDF 1.2 attribution was NOT reasoned over, so the withhold names its exact cause instead of arriving as a blanket disclaimer about statement metadata."
 msgstr "Citer lorsqu’on signale qu’une attribution RDF 1.2 particulière n’a PAS été raisonnée, afin que le retrait nomme sa cause exacte au lieu d’apparaître comme une clause générale sur les métadonnées d’énoncé."
 
@@ -29251,7 +29251,7 @@ msgctxt "https://blackcatinformatics.ca/logic/contestedByAttribution|https://bla
 msgid "Avoid asserting it: a hand-written contestation is an opinion about a disagreement rather than the disagreement itself, and it would survive the withdrawal of the objection that caused it."
 msgstr "Ne pas l’affirmer : une contestation rédigée à la main est une opinion sur un désaccord plutôt que le désaccord lui-même, et elle survivrait au retrait de l’objection qui l’a causée."
 
-msgctxt "https://blackcatinformatics.ca/logic/ruleAttributionContestedByOpposingVantage|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgctxt "https://blackcatinformatics.ca/logic/rdf12-nested-triple-term|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid citing it for a FLAT reified statement: those are lowered and reasoned over, and quoting this record there would report a withhold that did not happen — the failure mode the record was written to end."
 msgstr "Ne pas le citer pour un énoncé réifié PLAT : ceux-ci sont abaissés et raisonnés, et citer cet enregistrement y rapporterait une rétention qui n’a pas eu lieu — la défaillance que l’enregistrement a été écrit pour faire cesser."
 
@@ -31211,7 +31211,7 @@ msgctxt "https://blackcatinformatics.ca/logic/contestedByAttribution|https://bla
 msgid "Author the two attributions in canonical RDF 1.2 form with their support statuses; logic:ruleAttributionContestedByOpposingVantage derives the edge."
 msgstr "Rédiger les deux attributions en forme canonique RDF 1.2 avec leurs statuts de soutien ; logic:ruleAttributionContestedByOpposingVantage dérive l’arête."
 
-msgctxt "https://blackcatinformatics.ca/logic/ruleAttributionContestedByOpposingVantage|https://blackcatinformatics.ca/gmeow/howToUse"
+msgctxt "https://blackcatinformatics.ca/logic/rdf12-nested-triple-term|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Read it alongside logic:reifiedStatementSubject / logic:reifiedStatementPredicate / logic:reifiedStatementObject: those three are what the lowering DOES yield, and this is the residue beside them."
 msgstr "La lire avec logic:reifiedStatementSubject / logic:reifiedStatementPredicate / logic:reifiedStatementObject : ces trois sont ce que l’abaissement PRODUIT, et ceci est le résidu qui les accompagne."
 
@@ -32226,14 +32226,6 @@ msgstr "Type de valeur déclaré explicitement d’un emplacement appelable ; il
 msgctxt "https://blackcatinformatics.ca/logic/parameterRequired|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Whether a named callable input is required by its declared interface. Both truth values are explicit; omission is not false."
 msgstr "Indique si une entrée appelable nommée est requise par son interface déclarée. Les deux valeurs de vérité sont explicites ; l’omission n’est pas « faux »."
-
-msgctxt "https://blackcatinformatics.ca/logic/ruleAttributionContestedByOpposingVantage|http://www.w3.org/2004/02/skos/core#example"
-msgid "ex:nestedAttribution rdf:reifies <<( ex:a ex:p <<( ex:c ex:q ex:d )>> )>> ; logic:expressivenessBoundary logic:FirstOrder ."
-msgstr "ex:nestedAttribution rdf:reifies <<( ex:a ex:p <<( ex:c ex:q ex:d )>> )>> ; logic:expressivenessBoundary logic:FirstOrder ."
-
-msgctxt "https://blackcatinformatics.ca/logic/ruleAttributionContestedByOpposingVantage|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Two withholds, not one, and they fail for different reasons: a nested triple term has no non-term component to decompose into, while the statement's term identity is absent from every lowering however flat the statement is. Reporting either as the other would misdescribe what a rule may quantify over."
-msgstr "Deux rétentions, et non une, qui échouent pour des raisons différentes : un triplet imbriqué n’a aucune composante non terme en laquelle se décomposer, tandis que l’identité de terme de l’énoncé est absente de tout abaissement, aussi plat que soit l’énoncé. Rapporter l’une comme l’autre décrirait mal ce sur quoi une règle peut quantifier."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/logic|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "logic"
