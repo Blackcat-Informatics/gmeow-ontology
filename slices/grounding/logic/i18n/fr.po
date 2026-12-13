@@ -16628,7 +16628,7 @@ msgstr "Couture de frontière de quantité"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/seam/quantity-boundary|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The logic → math quantity boundary permits math:Quantity as the source of the SUMO Quantity bridge and as the range of logic:objectiveQuantity and logic:attainmentThreshold. A goal compares framed quantities without redefining their units or magnitudes."
-msgstr "À la frontière des quantités de logic vers math, math:Quantity peut servir de source au pont vers la classe Quantity de SUMO et de classe des valeurs pour logic:objectiveQuantity et logic:attainmentThreshold. Un objectif compare les quantités dans leur cadre, avec leurs unités et leurs grandeurs."
+msgstr "À la frontière des quantités de logic vers math, math:Quantity peut servir de source au pont vers la classe Quantity de SUMO et de classe des valeurs pour logic:objectiveQuantity et logic:attainmentThreshold. Un objectif compare les quantités dans leur cadre en conservant la définition de leurs unités et de leurs grandeurs."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/groundingDomainLogical|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "logical grounding domain"
