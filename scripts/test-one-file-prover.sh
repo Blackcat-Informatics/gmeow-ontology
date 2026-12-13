@@ -25,9 +25,9 @@ run_blinded() {
         --ro-bind /usr /usr --ro-bind /lib /lib --ro-bind /lib64 /lib64 \
         --dev /dev --proc /proc --dir /work --chdir /work \
         --ro-bind "$staged" /work/gmeow --ro-bind-data 3 /work/request.logic.ttl \
-        --ro-bind-data 4 /work/check-and-run.sh \
+        --ro-bind-data 4 /work/check-and-run.sh --ro-bind-data 5 /work/request.json \
         /usr/bin/bash --noprofile --norc /work/check-and-run.sh "$repo_root" "$@" \
-        3<<'REQUEST' 4<<'SANDBOX'
+        3<<'REQUEST' 4<<'SANDBOX' 5<<'GOAL'
 @prefix logic: <https://blackcatinformatics.ca/logic/> .
 @prefix ex: <https://example.org/prove/> .
 ex:A logic:disjointWith ex:B .
@@ -41,11 +41,31 @@ fi
 shift
 exec /work/gmeow "$@"
 SANDBOX
+{
+  "premises": [],
+  "goal": {
+    "subject": {"Iri": "urn:gmeow:packaged-prover:individual"},
+    "predicate": "https://blackcatinformatics.ca/logic/instanceOf",
+    "object": {"Iri": "urn:gmeow:packaged-prover:class"}
+  }
+}
+GOAL
 }
 
 if ! proof=$(run_blinded prove request.logic.ttl --format json) ||
     ! jq -e '.verdict == "inconsistent" and any(.refutations[]; .engine == "native" and (.premises | length) > 0)' <<<"$proof" >/dev/null; then
     printf 'The packaged prover did not report a native refutation.\n%s\n' "$proof" >&2
+    exit 1
+fi
+
+if ! canon=$(run_blinded prove request.json --max-steps 1 --format json) ||
+    ! jq -e '
+        .verdict == "not-decided" and .goal_evidence == null and
+        (.prepared_bytes > 0) and
+        ([.bundle_blake3, .prepared_blake3, .preparation_identity, .binding.selection.identity]
+            | all(.[]; test("^[a-f0-9]{64}$")))
+    ' <<<"$canon" >/dev/null; then
+    printf 'The packaged prover did not report an undecided goal against the embedded canon.\n%s\n' "$canon" >&2
     exit 1
 fi
 
