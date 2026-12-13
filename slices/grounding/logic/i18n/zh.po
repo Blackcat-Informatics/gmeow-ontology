@@ -16587,8 +16587,8 @@ msgid "Laws and boundaries seam"
 msgstr "定律与边界接缝"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/seam/laws-and-boundaries|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The math → logic seam through which mathematical laws (homogeneity, topology, algebra) are authored directly as logic:Formula, with logic:expressivenessBoundary the honest record of a defining statement that genuinely exceeds first-order logic rather than a fake first-order formula."
-msgstr "math → logic 接缝：数学定律（齐次性、拓扑、代数）借此直接写作 logic:Formula，而 logic:expressivenessBoundary 是对某个定义性陈述确实超出一阶逻辑的诚实记录，而不是伪造一个一阶公式。"
+msgid "Both peers use the canonical declaration, constraint and formula vocabulary to state their own laws. A mathematical law beyond the selected logic carries a named expressiveness boundary."
+msgstr "语言和数学两个对等切片使用规范的声明、约束和公式词汇陈述各自的定律。超出所选逻辑表达能力的数学定律带有具名的表达能力边界。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/seam/correspondence-and-preservation|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Correspondence and preservation seam"
@@ -16627,8 +16627,8 @@ msgid "Quantity boundary seam"
 msgstr "量边界接缝"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/seam/quantity-boundary|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The logic → math seam through which the logic-owned upper-ontology boundary names the math-owned quantity authority as a bridge row's GMEOW-side source endpoint. SUMO is an upper ontology, so its catalog is logic:-owned, but SUMO carries a Quantity class and slices/grounding/README.md's tier rule fixes math:Quantity as the sole class authority for dimensioned magnitude — logic: may not mint a rival, so the honest row is math:Quantity skos:broadMatch sumo:Quantity, a commitment-shifting logic:BridgeView at logic:ValidationOnly. The seam carries exactly one term on purpose: it sanctions naming the peer-owned quantity authority as a bridge endpoint, and nothing else. It is the only STRUCTURAL reference logic: makes into a grounding peer — the sibling GMN logical-plane verification seam is read-only grading traffic that no logic: term's meaning depends on."
-msgstr "logic → math 接缝，使 logic 所拥有的上层本体边界可以将 math 所拥有的数量权威命名为桥接行的 GMEOW 侧源端点。SUMO 是上层本体，其目录归 logic: 所有；但 SUMO 包含 Quantity 类，而 slices/grounding/README.md 的分层规则规定 math:Quantity 是有量纲数值的唯一类权威。logic: 不得另造竞争者，因此诚实的桥接行为 math:Quantity skos:broadMatch sumo:Quantity，即在 logic:ValidationOnly 层面改变承诺的 logic:BridgeView。此接缝刻意仅承载一个术语：只允许将同级数量权威命名为桥接端点。它是 logic: 对同级基础切片的唯一结构性引用；同级的 GMN 逻辑平面验证接缝只是只读评分流量，任何 logic: 术语的含义都不依赖它。"
+msgid "The logic → math quantity boundary permits math:Quantity as the source of the SUMO Quantity bridge and as the range of logic:objectiveQuantity and logic:attainmentThreshold. A goal compares framed quantities without redefining their units or magnitudes."
+msgstr "从 logic 到 math 的量边界允许 math:Quantity 作为通向 SUMO Quantity 类的桥接源，以及 logic:objectiveQuantity 和 logic:attainmentThreshold 的值域。目标比较带有参照框架的量，并沿用各量的单位和大小。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/groundingDomainLogical|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "logical grounding domain"
