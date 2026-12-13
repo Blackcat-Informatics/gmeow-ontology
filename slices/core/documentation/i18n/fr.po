@@ -138,7 +138,7 @@ msgstr "L’enregistrement généré pour une source Markdown publiée. Il assoc
 
 msgctxt "https://blackcatinformatics.ca/gmeow/DocumentedDocument|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:guide a gmeow:DocumentedDocument ; gmeow:documents <https://blackcatinformatics.ca/gmeow/repo/slices/grounding/README.md> ; gmeow:docSourcePath \"slices/grounding/README.md\" ; gmeow:docTitle \"Grounding in GMEOW\"@x-gmeow-english ; gmeow:docUrl \"grounding/\" ."
-msgstr "ex:guide a gmeow:DocumentedDocument ; gmeow:documents <https://blackcatinformatics.ca/gmeow/repo/slices/grounding/README.md> ; gmeow:docSourcePath \"slices/grounding/README.md\" ; gmeow:docTitle \"Grounding in GMEOW\"@x-gmeow-english ; gmeow:docUrl \"grounding/\" ."
+msgstr "L’enregistrement ex:guide est un gmeow:DocumentedDocument. La propriété gmeow:documents désigne le guide partagé <https://blackcatinformatics.ca/gmeow/repo/slices/grounding/README.md>. Le chemin gmeow:docSourcePath vaut \"slices/grounding/README.md\". Le titre gmeow:docTitle vaut \"Grounding in GMEOW\" et porte la balise de langue @x-gmeow-english. La page gmeow:docUrl se trouve à \"grounding/\"."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/DocumentedDocument|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Includes Markdown files discovered in a slice and the shared publications at slices/grounding/README.md, docs/POSITIONS/*.md and docs/four-boxes.md."
