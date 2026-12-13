@@ -49,6 +49,10 @@ pub(super) fn rewrite_doc_body(
     } else {
         &[]
     };
+    let source = map.body(
+        map.page_of(from_slice, from_path).unwrap_or_default(),
+        source,
+    );
     let mut anchor_idx = 0usize;
 
     let mut out = String::with_capacity(source.len() + 64);
@@ -240,12 +244,8 @@ fn atx_level(line: &str) -> Option<u8> {
 ///   and pass through verbatim.
 /// * A pure `#fragment` addresses a heading in THIS document; a missing anchor is
 ///   a hard failure (a broken same-document link must not render silently).
-/// * A relative `*.md` reference that stays WITHIN the slice is resolved to its
-///   generated page (relative href, with any `#anchor`); a dangling within-slice
-///   reference is a hard failure the slice's markdown must fix.
-/// * A reference that escapes the slice root (another slice, a repo `docs/` file)
-///   or targets a non-markdown asset is off-corpus and is absolutized to the
-///   published site, so the rendered page never dangles.
+/// * Links to published documents use their generated pages and heading anchors.
+/// * Other repository files link to GitHub. Unresolved references fail rendering.
 fn rewrite_doc_target(
     target: &str,
     map: &SourceToPageMap,
@@ -285,7 +285,7 @@ fn rewrite_doc_target(
     // its own (site-relative) output.
     match map.classify_doc_link(from_slice, from_path, target) {
         DocLinkResolution::External => Ok(target.to_string()),
-        DocLinkResolution::OffCorpus => Ok(absolutize_offsite(target)),
+        DocLinkResolution::Repository(url) => Ok(url),
         DocLinkResolution::Corpus(loc) => {
             let target_dir = loc.page.strip_suffix('/').unwrap_or(&loc.page);
             let href = rel(page_dir, target_dir);
@@ -304,23 +304,4 @@ fn rewrite_doc_target(
             }))
         }
     }
-}
-
-/// Absolutize an off-corpus relative reference to the published documentation site,
-/// so a rendered page never carries a dangling relative link into a document this
-/// render does not emit. Leading `./` / `../` segments are dropped and the
-/// remainder is appended to [`crate::mdbook::PUBLISHED_SITE_BASE`] — the SAME
-/// published-site base the mdbook renderer externalizes dropped surfaces to.
-fn absolutize_offsite(target: &str) -> String {
-    let mut rest = target;
-    loop {
-        if let Some(r) = rest.strip_prefix("../") {
-            rest = r;
-        } else if let Some(r) = rest.strip_prefix("./") {
-            rest = r;
-        } else {
-            break;
-        }
-    }
-    format!("{}{rest}", crate::mdbook::PUBLISHED_SITE_BASE)
 }

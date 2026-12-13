@@ -44,11 +44,11 @@ fn carried_correspondence_is_exact() {
     let lifted = ConlluBridge.lift(FIXTURE).expect("fixture lifts");
     assert!(
         is_exact_correspondence(&lifted.correspondence),
-        "the byte round-trip is an isomorphism with discharged laws"
+        "the byte round-trip is a measured section"
     );
     assert_eq!(
         lifted.correspondence.morphism_class,
-        MorphismClass::Isomorphism
+        MorphismClass::SectionRetraction
     );
     assert!(
         lifted.correspondence.mnemomorphic,
@@ -364,6 +364,10 @@ fn well_formed_edge_mutants() -> Vec<(&'static str, Vec<u8>)> {
 /// silent repair.
 fn ill_formed_edge_mutants() -> Vec<(&'static str, Vec<u8>)> {
     vec![
+        (
+            "noncanonical-id",
+            conllu_doc(&["01\tx\tx\tX\tX\t_\t0\troot\t_\t_"]),
+        ),
         // Nine columns instead of ten.
         (
             "nine-columns",
@@ -389,7 +393,7 @@ fn ill_formed_edge_mutants() -> Vec<(&'static str, Vec<u8>)> {
 
 /// Gate 2 — the section law grounded over grammar-edge CLASSES. For every well-formed mutant
 /// `serialize(parse(bytes)) == bytes` byte-exact AND the carried `logic:Correspondence` is an
-/// exact isomorphism with a discharged `SectionLaw` (`is_exact_correspondence`); for every
+/// exact section with a discharged `SectionLaw` (`is_exact_correspondence`); for every
 /// ill-formed mutant the bridge HARD-FAILS. This covers the grammar-edge classes regardless of
 /// which columns any single vendored treebank happens to exercise.
 #[test]
@@ -403,9 +407,9 @@ fn gate2_section_law_holds_over_grammar_edge_mutations() {
             "serialize∘parse must be the identity for mutant '{label}'"
         );
         // The carried correspondence discharges the SectionLaw the retraction rests on.
-        let key = String::from_utf8(bytes.clone()).expect("mutant is UTF-8");
+        let lifted = ConlluBridge.lift(&bytes).expect("valid mutant");
         assert!(
-            is_exact_correspondence(&conllu::conllu_correspondence(&key)),
+            is_exact_correspondence(&lifted.correspondence),
             "the retraction law (serialize∘parse = id) is discharged for mutant '{label}'"
         );
     }

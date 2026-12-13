@@ -6,7 +6,7 @@
 #     section/retraction rung (u ∘ d = id_GMEOW) — the round-trip + mnemomorphism
 #     gates PASS on the canonical IR.
 #
-# Grounds docs/APPLIED_CATEGORY_THEORY/usecase_openehr_bloodpressure.md against the
+# Grounds slices/grounding/logic/design/correspondence/usecase_openehr_bloodpressure.md against the
 # real GECCO Blutdruck data. The canonical GMEOW source object S is the YAMATO
 # quality ladder (a persistent logic:Quality per arterial role, dated standpoint-
 # indexed observations, a unit-independent true quantity); the down-projection get

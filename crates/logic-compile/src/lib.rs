@@ -71,6 +71,7 @@ pub mod tptp;
 pub mod loss_ledger;
 // Shared N-Triples term codecs (escape only, no bracket/quote wrapping) used by the
 // xcl/clif/cgif dialects' embedded canonical N-Triples RDF channel.
+pub mod blood_pressure;
 mod nt;
 pub mod openehr_opt;
 pub mod opt_lift;

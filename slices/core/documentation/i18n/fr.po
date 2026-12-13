@@ -117,9 +117,89 @@ msgid "GMEOW Documentation Module"
 msgstr "Module GMEOW Documentation"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/documentation|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The documentation slice of the GMEOW ontology (core tier): GMEOW Documentation Module. It owns — as TBox — the gmeow:doc* projection vocabulary that the self-hosting documentation projection (crates/docs) emits into the gmeow:graph/documentation named graph: the documentation-entry record classes (gmeow:DocumentedTerm / gmeow:DocumentedSlice / gmeow:DocumentedConcern / gmeow:DocumentedMappingSet), the uniform gmeow:DocEvidence justification node and its gmeow:DocEvidenceKind value vocabulary, and the doc-projection predicates. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
-msgstr "La tranche « documentation » de l’ontologie GMEOW (niveau cœur) : Module GMEOW Documentation. Elle possède, en tant que TBox, le vocabulaire de projection gmeow:doc* que la projection documentaire auto-hébergée (crates/docs) émet dans le graphe nommé gmeow:graph/documentation : les classes d’enregistrements d’entrées documentaires (gmeow:DocumentedTerm, gmeow:DocumentedSlice, gmeow:DocumentedConcern, gmeow:DocumentedMappingSet), le nœud de justification uniforme gmeow:DocEvidence et son vocabulaire de valeurs gmeow:DocEvidenceKind, ainsi que les prédicats de projection documentaire. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."
+msgid "The core documentation slice owns the vocabulary for describing published pages and their evidence as RDF. A gmeow:DocumentedDocument identifies the Markdown source of a slice page or a shared publication."
+msgstr "La tranche centrale de documentation possède le vocabulaire qui décrit les pages publiées et leurs éléments de preuve en RDF. Un enregistrement gmeow:DocumentedDocument identifie la source Markdown d’une page de tranche ou d’une publication commune."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/documentation|https://blackcatinformatics.ca/gmeow/sliceConsumer"
+msgid "The documentation model in crates/docs-model projects the records into the named graph https://blackcatinformatics.ca/gmeow/graph/documentation. The site generator in crates/docs renders the pages and their evidence from the same model."
+msgstr "Le modèle documentaire de crates/docs-model projette les enregistrements dans le graphe nommé https://blackcatinformatics.ca/gmeow/graph/documentation. Le générateur de site de crates/docs produit les pages et leurs éléments de preuve à partir du même modèle."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/documentation|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The GMEOW Documentation Module — classes, properties, and individuals of the GMEOW super-vocabulary."
 msgstr "Module GMEOW Documentation — classes, propriétés et individus du super-vocabulaire GMEOW."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentedTerm|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use this record to query a term’s documentation page and its evidence in the documentation graph."
+msgstr "Utilisez cet enregistrement pour interroger le graphe documentaire sur la page d’un terme et ses éléments de preuve."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentedDocument|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The generated record for one published Markdown source. It associates the owning slice or shared work with the source path, title, raw byte digest and rendered page."
+msgstr "L’enregistrement généré pour une source Markdown publiée. Il associe la tranche propriétaire ou l’œuvre commune au chemin de la source, au titre, au condensat des octets bruts et à la page produite."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentedDocument|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:guide a gmeow:DocumentedDocument ; gmeow:documents <https://blackcatinformatics.ca/gmeow/repo/slices/grounding/README.md> ; gmeow:docSourcePath \"slices/grounding/README.md\" ; gmeow:docTitle \"Grounding in GMEOW\"@x-gmeow-english ; gmeow:docUrl \"grounding/\" ."
+msgstr "ex:guide a gmeow:DocumentedDocument ; gmeow:documents <https://blackcatinformatics.ca/gmeow/repo/slices/grounding/README.md> ; gmeow:docSourcePath \"slices/grounding/README.md\" ; gmeow:docTitle \"Grounding in GMEOW\"@x-gmeow-english ; gmeow:docUrl \"grounding/\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentedDocument|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Includes Markdown files discovered in a slice and the shared publications at slices/grounding/README.md, docs/POSITIONS/*.md and docs/four-boxes.md."
+msgstr "Comprend les fichiers Markdown découverts dans une tranche et les publications communes sous slices/grounding/README.md, docs/POSITIONS/*.md et docs/four-boxes.md."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentedDocument|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Use gmeow:DocumentedSlice for the slice manifest and gmeow:DocumentedTerm for a vocabulary term. A slice and its docs.md have distinct records even when they share a page."
+msgstr "Utilisez gmeow:DocumentedSlice pour le manifeste de la tranche et gmeow:DocumentedTerm pour un terme du vocabulaire. Une tranche et son fichier docs.md ont des enregistrements distincts même s’ils partagent une page."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentedDocument|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Identify a source by the pair gmeow:documents and gmeow:docSourcePath. Follow gmeow:docUrl to the page and compare gmeow:docRawDigest with the SHA-256 digest of the file."
+msgstr "Identifiez une source par le couple gmeow:documents et gmeow:docSourcePath. Suivez gmeow:docUrl pour accéder à la page et comparez gmeow:docRawDigest au condensat SHA-256 du fichier."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DocumentedDocument|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use this record to find which Markdown source supplies a page or which pages belong to a slice."
+msgstr "Utilisez cet enregistrement pour retrouver la source Markdown d’une page ou les pages d’une tranche."
+
+msgctxt "https://blackcatinformatics.ca/logic/documentedDocumentSubsumption|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The axiom ∀x. DocumentedDocument(x) → InformationObject(x) classifies every record of a published Markdown source as an information object."
+msgstr "L’axiome ∀x. DocumentedDocument(x) → InformationObject(x) classe tout enregistrement d’une source Markdown publiée comme objet informationnel."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/documents|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Links a documentation record to the IRI of a subject it describes. The annotation can point directly to a class or property without treating it as an individual in the OWL view."
+msgstr "Relie un enregistrement documentaire à l’IRI d’un sujet qu’il décrit. L’annotation peut viser directement une classe ou une propriété sans en faire un individu dans la vue OWL."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/documents|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Each gmeow:DocumentedDocument points to one subject. For slice Markdown, follow the slice IRI. For a shared publication, follow the gmeow:CreativeWork IRI https://blackcatinformatics.ca/gmeow/repo/{path} with the repository-relative source path."
+msgstr "Chaque gmeow:DocumentedDocument vise un seul sujet. Pour un fichier Markdown de tranche, suivez l’IRI de la tranche. Pour une publication commune, suivez l’IRI de gmeow:CreativeWork https://blackcatinformatics.ca/gmeow/repo/{path} où le chemin de la source est relatif au dépôt."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/documents|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use this link to find documentation for a term, slice, concern, mapping set or shared work."
+msgstr "Utilisez ce lien pour trouver la documentation d’un terme, d’une tranche, d’une préoccupation, d’un ensemble de correspondances ou d’une œuvre commune."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/docSourcePath|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The normalized path to a published Markdown file, relative to its slice directory for a slice source or to the repository root for a shared work."
+msgstr "Le chemin normalisé d’un fichier Markdown publié, relatif au répertoire de la tranche pour une source de tranche ou à la racine du dépôt pour une œuvre commune."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/docSourcePath|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use forward slashes, preserve case and omit leading ./ or / and parent directory segments. For the shared grounding guide the path is slices/grounding/README.md."
+msgstr "Employez des barres obliques, respectez la casse et omettez les préfixes ./ ou / ainsi que les segments de remontée au répertoire parent. Le chemin du guide commun d’ancrage est slices/grounding/README.md."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/docSourcePath|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Exclude absolute filesystem paths. Use gmeow:docUrl for the site path of the rendered page."
+msgstr "Excluez les chemins absolus du système de fichiers. Utilisez gmeow:docUrl pour le chemin de la page produite dans le site."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/docSourcePath|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read gmeow:documents before resolving the path. Several slices can each have a source named docs.md."
+msgstr "Consultez gmeow:documents avant de résoudre le chemin. Plusieurs tranches peuvent chacune avoir une source nommée docs.md."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/docTitle|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The display title of a slice or shared Markdown document. The first nonempty ATX level-one heading supplies the title. Otherwise the projection forms a title from the filename stem."
+msgstr "Le titre affiché d’un document Markdown de tranche ou d’un document Markdown commun. Le premier titre ATX non vide de niveau un fournit ce titre. À défaut, la projection le forme à partir du nom de fichier sans extension."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/docTitle|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The title belongs to the source document. The slice and the documentation record have their own labels."
+msgstr "Le titre appartient au document source. La tranche et l’enregistrement documentaire ont chacun leur propre libellé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/docTitle|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Use the title as link text for the document and gmeow:docUrl as the destination."
+msgstr "Utilisez le titre comme texte du lien vers le document et gmeow:docUrl comme destination."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/documentation|http://www.w3.org/2000/01/rdf-schema#comment"
+msgid "This slice defines the vocabulary of the documentation graph. Generated records describe terms, slices, concerns, mapping sets and published Markdown from slices and shared works. Each gmeow:DocEvidence links a claim to its grounds. The versions slice owns the version and changelog terms."
+msgstr "Cette tranche définit le vocabulaire du graphe documentaire. Les enregistrements générés décrivent les termes, les tranches, les préoccupations, les ensembles de correspondances et les fichiers Markdown publiés des tranches et des œuvres communes. Chaque gmeow:DocEvidence relie une assertion à ses fondements. Les termes de version et de journal des modifications relèvent de la tranche versions."

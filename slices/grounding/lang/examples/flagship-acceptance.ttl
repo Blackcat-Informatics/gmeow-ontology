@@ -35,7 +35,7 @@
 # --- Flagship 1 — a sentence to a formula, compositionally ----------------- #
 exa:sentenceToFormula a gmeow:FlagshipScenario ;
     rdfs:label "Flagship: a sentence to a formula, compositionally"@x-gmeow-english ;
-    skos:definition "The declarative sentence \"cats chase mice\" denotes a full-FOL logic:Formula through a compositional lowering (form AST -> Montagovian composition -> logic: FOL), each step carrying a logic:preservationKind, pinned by the denotes-to-formula competency and produced by the native lang-bridge SVO lowering."@x-gmeow-english ;
+    skos:definition "The declarative sentence \"every cat chases a mouse\" denotes a full-FOL logic:Formula through a compositional lowering (form AST -> Montagovian composition -> logic: FOL), each step carrying a logic:preservationKind, pinned by the denotes-to-formula competency and produced by the native lang-bridge SVO lowering."@x-gmeow-english ;
     gmeow:demonstratedByExample "tests/conformance-fixtures/meaning-cats-chase-mice.ttl" ;
     gmeow:demonstratedByCompetency cq:cqDenotationsToFormula ;
     gmeow:demonstratedByProducer "pipeline::stages::lang_lowering::build_corpus" ;

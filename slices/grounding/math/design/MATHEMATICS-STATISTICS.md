@@ -3,6 +3,8 @@
 
 # GMEOW Mathematics — The Statistics Layer
 
+[Grounding](../../README.md) · [Mathematics](../docs.md) · [Logic](../../logic/docs.md) · [Language](../../lang/docs.md)
+
 > The **statistics charter** of the GMEOW Mathematics design set: statistical study objects,
 > procedures, model artifacts, and results, held apart from the processes that produce them and the
 > claims that assert them. It makes precise the manifesto's thesis
@@ -42,7 +44,7 @@ The study spine separates the *target of inference* from the *thing actually mea
 `math:StatisticalPopulation` is the population an estimate refers to; a `math:SamplingFrame` is
 the operational list the sample is drawn from; a `math:Sample` is drawn (`math:sampleOf`) from the
 frame; a `math:ObservationUnit` is what a row denotes; and a `math:DatasetMatrix` is the data
-matrix (held by reference, never inlined — [`MATHEMATICS-RUNTIME.md`](MATHEMATICS-RUNTIME.md)).
+matrix, which a source may identify by reference ([runtime](MATHEMATICS-RUNTIME.md)).
 Keeping population, frame, and sample distinct is what lets the layer evaluate coverage and
 selection bias rather than conflating "who we care about" with "who we measured".
 
@@ -124,7 +126,7 @@ intercurrent-event strategy, and different analysis policies may address the sam
 The worked scene supplies an illustrative treatment-discontinuation strategy but no analysis
 missing-data policy; no such policy is inferred from its treatment-policy strategy.
 
-[ICH E9(R1), final guideline adopted 20 November 2019](https://database.ich.org/sites/default/files/E9-R1_Step4_Guideline_2019_1203.pdf)
+[ICH E9(R1), final guideline adopted 20 November 2019](https://database.ich.org/sites/default/files/E9-R1_Step4_Guideline_2019_1203.pdf)<!-- cite:math-statistics-estimand-event-strategies -->
 distinguishes intercurrent-event target specification from missing-data analysis (A.1,
 printed page 3; A.3.1, pages 5–6; A.5.1, pages 15–17). Its event-specific strategies
 (A.3.2, pages 7–9) contribute to five estimand attributes: treatment conditions, population,
@@ -176,7 +178,8 @@ A `math:EffectSize` describes a quantitative effect or association on its stated
 It need not be standardized or nonnegative: raw differences retain outcome units, while
 standardized measures retain their actual denominator and convention. An odds ratio has
 no-effect reference one; a log odds ratio has reference zero. Naming a scale performs no
-conversion, and a p-value supplies no effect magnitude or universal zero-null interpretation.
+conversion. A p-value supplies neither effect magnitude nor the probability that
+the tested hypothesis is true. See [ASA principles 1, 2 and 5](https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf)<!-- cite:math-pvalue-meaning -->.
 
 `math:StatisticalContrast` is the shared vocabulary for a supplied comparison or association.
 An estimand's `math:targetContrast` and an effect's `math:effectSizeContrast` may reuse a
@@ -191,7 +194,7 @@ scale individual. The canonical effect-size restrictions and closure require a c
 scale and reference-frame link. Their presence does not certify numerical results,
 comparison or scale compatibility, or an executed analysis.
 
-For definitions of raw and standardized differences, comparison direction and ratio transformations, see [Cochrane Handbook, Chapter 6, Sections 6.1.2 and 6.5.1](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-06).
+For definitions of raw and standardized differences, comparison direction and ratio transformations, see [Cochrane Handbook, Chapter 6, Sections 6.1.2 and 6.5.1](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-06)<!-- cite:math-statistics-effect-measures -->.
 
 Uncertainty is not always a scalar interval: alongside `math:ConfidenceInterval` (with
 `math:confidenceLevel`) and `math:CredibleInterval` (with `math:credibleMass`), the layer carries
@@ -216,17 +219,16 @@ Comparing and calibrating models is first-class: `math:ModelComparison`,
 `math:CalibrationDiagnostic`, so "which model, and how well calibrated" is answerable rather than
 implicit.
 
-Two senses of "calibration" must not be conflated. `math:CalibrationDiagnostic` — designed in this
-charter, not yet minted in `module.ttl` — is the **statistical** sense: how well a fitted model's
-predicted probabilities match observed frequencies (reliability curves, Brier decomposition, expected
-calibration error) over held-out data. `math:StabilityCalibrationRecord`
-([`MATHEMATICS-LINEAR-ALGEBRA-AND-LEARNING.md`](MATHEMATICS-LINEAR-ALGEBRA-AND-LEARNING.md)) is the
-**topological** sense: the derivation record turning the persistence of a feature into a warranted
-`logic:confidence` on a latent-meaning claim, underwritten by the bottleneck stability theorem. The
-first calibrates a *model's probabilities against data*; the second calibrates a *credence against a
-stability bound*. They share the word and nothing else: one is a `gmeow:Activity`/diagnostic over a
-`math:FittedModel`, the other a `math:MathematicalObject` over a `math:PersistenceLifetime`, and a
-consumer must select on the specific class, never on the shared token "calibration".
+A `math:CalibrationDiagnostic` compares predicted probabilities with observed
+outcomes in a specified sample. For example, group classification predictions by
+confidence and compare the mean confidence in each bin to the fraction correct.
+State binning, weights and sampling policy. See
+[On Calibration of Modern Neural Networks, §2](https://arxiv.org/pdf/1706.04599)<!-- cite:math-calibration -->.
+
+By contrast, a [stability calibration record](MATHEMATICS-ANALYSIS-AND-GEOMETRY.md)
+identifies a persistence result, bound and interpretation policy. A stability
+bound alone gives no observed frequency or empirical probability. The
+[module](../module.ttl) declares these two record types disjoint.
 
 ## Design and integrity
 

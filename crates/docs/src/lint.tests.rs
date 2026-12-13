@@ -34,7 +34,7 @@ fn model_with_terms(terms: Vec<DocTerm>) -> DocsModel {
         learning_paths: Vec::new(),
         constraint_rules: Vec::new(),
         advice_entries: Vec::new(),
-        four_boxes: None,
+        publications: Default::default(),
         concept_doi: None,
         pipeline: None,
 
@@ -153,18 +153,25 @@ fn dangling_link_is_an_error() {
     assert!(report.legacy_errors()[0].contains("missing/index.html"));
 }
 
+/// The referring page and destination can have different anchors.
 #[test]
 fn broken_anchor_is_an_error() {
     let mut files: BTreeMap<String, Vec<u8>> = BTreeMap::new();
     files.insert(
         "index.html".to_string(),
-        br##"<a href="#nope">x</a><h2 id="real">y</h2>"##.to_vec(),
+        br##"<a href="#nope">x</a><h2 id="real">y</h2><a href="ref.html#real">bad</a><a href="ref.html#%C3%A9">ok</a>"##.to_vec(),
+    );
+    files.insert(
+        "ref.html".into(),
+        r#"<h2 id="é">y</h2>"#.as_bytes().to_vec(),
     );
     let site = Site { files };
     let model = model_with_terms(Vec::new());
     let report = lint(&model, &site);
-    assert_eq!(report.error_count(), 1);
-    assert!(report.legacy_errors()[0].contains("#nope"));
+    assert_eq!(report.error_count(), 2);
+    let errors = report.legacy_errors();
+    assert!(errors.iter().any(|msg| msg.contains("#nope")));
+    assert!(errors.iter().any(|msg| msg.contains("ref.html#real")));
 }
 
 #[test]

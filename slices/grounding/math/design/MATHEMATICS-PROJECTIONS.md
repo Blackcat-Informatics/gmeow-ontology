@@ -3,38 +3,28 @@
 
 # GMEOW Mathematics — The Projection and Alignment Contract
 
-> The **projection charter** of the GMEOW Mathematics design set: the generated lossy lowerings of
-> every mathematical, probabilistic, and statistical artifact, and the loss ledger that makes their
-> preservation checkable. It makes precise the manifesto's thesis ([`MATHEMATICS.md`](MATHEMATICS.md))
-> that external vocabularies are targets and reference surfaces, never canonical sources. It closes
-> the design set opened by the mathematical core
-> ([`MATHEMATICS-EXPRESSIONS.md`](MATHEMATICS-EXPRESSIONS.md)), the probability layer
-> ([`MATHEMATICS-PROBABILITY.md`](MATHEMATICS-PROBABILITY.md)), and the statistics layer
-> ([`MATHEMATICS-STATISTICS.md`](MATHEMATICS-STATISTICS.md)).
->
-> **Reading this charter.** The declarative present tense is normative: "X is" means a conforming
-> realization implements X, established by the slice's canonical `module.ttl` axioms and `logic:Constraint` records, competency queries, and the
-> projection loss ledger.
+[Grounding](../../README.md) · [Mathematics](../docs.md) · [Logic](../../logic/docs.md) · [Language](../../lang/docs.md)
 
 ## Purpose
 
-The mathematics slice preserves a hard distinction between *source fidelity* and *consumer
-projections*. GMEOW is the richer local source of truth; every external vocabulary is a generated,
-lossy view of it. This charter names each consumer, states what the GMEOW canonical source is for
-that consumer, states what the projection loses, and binds the whole to the same loss-ledger
-discipline `logic:` applies to OWL, Datalog, SHACL, and the correspondence lowerings
-(`slices/grounding/logic/design/LOGIC-CORRESPONDENCE.md`).
+Use a [grounding correspondence](../../logic/design/LOGIC-CORRESPONDENCE.md)
+to identify a target term and the exact claim made about it. Use an
+[executable codec profile](#executable-selection-and-codec-profiles) to transform a
+particular artifact. To compare the two, start with the
+[shared inequality](../../lang/examples/shared-inequality.ttl). A rendering and
+a projection request can refer to one expression while making distinct claims about
+the output. The [language projection contract](../../lang/design/LANG-PROJECTIONS.md)
+governs language-specific representations.
 
 ## Shipped grounding laws versus projections
 
-External term grounding is ontology content, not a disposable output view. The
-canonical `mappings/equivalences.ttl` catalog (including symbol-level OpenMath
-correspondences), the logic-owned SUMO catalog's broad Quantity bridge, the six-row
-`mappings/quantity-bridges.ttl` catalog, and the 13-row
-`mappings/statistical-bridges.ttl` catalog compile to content-addressed
-`logic:GroundingCorrespondence` records in the shipped
-`graph/correspondence-laws` graph. The quantity catalog owns the direct SOSA,
-OM 1.8, IVOA ObsCore, LOINC, and QUDT bridges for `math:Quantity` and
+The [identity and symbol catalog](../mappings/equivalences.ttl),
+[quantity bridges](../mappings/quantity-bridges.ttl),
+[statistical bridges](../mappings/statistical-bridges.ttl) and
+[logic-owned SUMO quantity bridge](../../logic/design/LOGIC-CORRESPONDENCE.md#the-quantity-boundary--a-peer-owned-source-endpoint)
+supply `logic:GroundingCorrespondence` records for the shipped
+`graph/correspondence-laws` graph. The quantity catalog owns the direct Schema.org,
+SOSA, OM 1.8, IVOA ObsCore, LOINC and QUDT bridges for `math:Quantity` and
 `math:quantityValue`; downstream observation slices retain their domain roles
 and qualifiers but do not re-author those terms. The observation-facing rows
 still fan out into `gmeow-observations.sssom.tsv` as a generated consumer-output
@@ -42,7 +32,8 @@ grouping; that derived grouping does not transfer canonical ownership out of
 `math:`. The statistical catalog covers
 RDF Data Cube, STATO, OBCS, SIO, and OBI terms and is validation-only; no target
 TBox enters the mathematical closure. The OBI data-transformation row is deliberately only
-`skos:relatedMatch`: OBI_0200000 denotes an executed planned process, whereas
+`skos:relatedMatch`. The [OBI data transformation entry](https://www.ebi.ac.uk/ols4/api/ontologies/obi/terms?obo_id=OBI:0200000)<!-- cite:math-obi-transformation -->
+requires an executed process, whereas
 `math:DataTransformation` may denote a mathematical transformation specification.
 That single OBI row is also the catalog's one off-owner cell: OBI's backbone is a
 planned-process upper ontology, so its catalog owner is `logic:`, and the row is
@@ -50,13 +41,14 @@ bounded by a projection ceiling of exactly one that may only fall. `math:` never
 authors a second OBI alignment — a new OBI target is authored on the `logic:` owner
 surface and consumed from there.
 
-By contrast, a cube document, MathML tree, OpenMath payload, D-SI certificate,
-or other consumer serialization is a generated codec/projection with an
-explicit loss judgment. A target may participate in both roles—one narrow
-term bridge and one lossy document projection—but the two records are never
-conflated.
+A cube document, MathML tree or OpenMath payload has its own loss judgment.
+A term correspondence cannot stand in for a document projection.
 
 ## The canonical/consumer table
+
+Losses describe the selected GMEOW outputs. Another application may carry more
+information through a different profile. The final row gives a requirement for
+simplified interfaces, independent of codec availability.
 
 | Consumer | GMEOW canonical source | Projection loss |
 |---|---|---|
@@ -74,22 +66,16 @@ The rule that governs every row:
 
 ## Alignment is by reference, not import
 
-External vocabularies are aligned by reference and projected to, never copied into the canon. The
-mechanism is the repository's established one, not a bespoke predicate: an external link is a
-native RDF-1.2 alignment cell — a reified `S skos:*Match O {| gmeow:sssomFile …; gmeow:justification
-…; gmeow:confidence … |}` statement — in a canonical file under the slice's `mappings/`,
-marked `logic:GroundingCorrespondence`, and lowered as a shipped
-`logic:Correspondence` — the ninth `logic:` IR node kind. There is **no**
-free-standing `authorityLink` property in the mathematics slice; a Wikidata QID, a QUDT unit IRI, or
-an OpenMath symbol is a `skos:exactMatch`/`skos:closeMatch` alignment carrying its preservation
-judgment in the loss ledger. This keeps the mathematics slice consistent with how every other GMEOW
-slice records external identity, and makes "GMEOW subsumes vocabulary V" a checkable
-section/retraction law rather than a claim.
+The RDF 1.2 alignment cell records a `skos:*Match` relation, its justification,
+both endpoints and the declared morphism and preservation judgment. A related
+match gives no authority to substitute terms. Even an exact match between
+concepts does not prove that encoding and decoding an entire document recovers
+its source. See [independent law domains and evidence](../../logic/design/LOGIC-CORRESPONDENCE.md#independent-law-domains-and-evidence).
 
-OpenMath targets use the official content-dictionary symbol IRIs (for example
-`http://www.openmath.org/cd/arith1#plus` and
-`http://www.openmath.org/cd/limit1#limit`), not an HTML dictionary page standing
-in for a symbol. A page-level `skos:relatedMatch` remains only where the GMEOW
+OpenMath targets use content-dictionary symbol IRIs. For example, the
+[arith1 dictionary](https://openmath.org/cd/arith1.html)<!-- cite:math-arithmetic-symbol -->
+identifies `http://www.openmath.org/cd/arith1#plus`. A dictionary page cannot
+stand in for a specific symbol. A page-level `skos:relatedMatch` remains only where the GMEOW
 class spans several symbols and no unique symbol target is honest (`math:Interval`
 and `math:SpecialFunction`).
 
@@ -97,50 +83,44 @@ and `math:SpecialFunction`).
 
 ### QUDT — units and quantity kinds
 
-QUDT is the reference for units, quantity kinds, dimensions, dimensional analysis, and unit
-conversion. GMEOW references QUDT IRIs from the quantities held in the observations spine and
-projects where useful; it does **not** import QUDT axioms unless the project's import policy
-explicitly permits it. The projection to a QUDT-shaped quantity loses the claim, provenance, and
-result context that the GMEOW observation carries.
+Use the [QUDT quantity kind definition](https://qudt.org/schema/qudt/QuantityKind)<!-- cite:math-qudt-quantity-kind -->
+when interpreting an external unit. The [dimension contract](MATHEMATICS-MEASURE-AND-DIMENSION.md)
+explains why compatible dimensions alone cannot establish a common quantity kind.
+The quantity profile omits the surrounding observation and provenance.
 
 ### STATO / OBCS — statistical methods
 
-STATO and adjacent OBO-family resources are the reference for statistical tests, methods, variables,
-model terms, and assumptions where mappings are clear. STATO is an alignment/reference target, not
-the canonical schema, and its expressivity ceiling is not GMEOW's: the export to a STATO-style
-method reference loses the GMEOW expression, probability, and dependency detail that STATO cannot
-carry.
+The [STATO description](https://www.ebi.ac.uk/ols4/api/ontologies/stato)<!-- cite:math-stato-scope -->
+and the [OBCS entry](https://obofoundry.org/ontology/obcs.html)<!-- cite:math-obcs-scope -->
+locate the two statistical vocabularies. Check each method against its actual
+alignment row. A STATO identifier alone carries no GMEOW fitting procedure,
+probability frame or dependency assumptions.
 
 ### RDF Data Cube / SDMX / DDI — statistical cubes
 
-RDF Data Cube and SDMX-like structures are projection targets for multidimensional statistical
-datasets and results. GMEOW retains the richer model, provenance, assumption, and probability
-structure and exports a declared-loss cube when a consumer needs one. The cube loses model
-assumptions, proof and provenance, inference method, and distribution/parameterization detail; the
-loss record names each dropped construct.
+The [RDF Data Cube vocabulary](https://www.w3.org/TR/vocab-data-cube/)<!-- cite:math-cube-structure -->
+defines dimensions, measures, attributes and their use in dataset observations.
+The matrix profile exports a selected structure and cells. Record omitted
+assumptions, proof, provenance, inference method and parameterization in the ledger.
+SDMX and DDI are comparison targets here, with no implicit codec selection.
 
 ### MathML — notation
 
-MathML (presentation and content) is a projection surface for notation. A MathML string or tree is
-**not** canonical identity unless a formula was ingested only at that fidelity and marked as such;
-canonical computable content is the GMEOW expression AST
-([`MATHEMATICS-EXPRESSIONS.md`](MATHEMATICS-EXPRESSIONS.md)). The projection loses provenance, theory
-context, binding metadata, and semantic type constraints.
+An incoming presentation without computable content remains a rendering.
+The [expression AST](MATHEMATICS-EXPRESSIONS.md) supplies operator identities
+and ordered operands for content projection. The profile below refuses
+binders and retains no complete theory or provenance context.
 
 ### OpenMath / OMDoc / MMT — symbols and theories
 
-OpenMath symbol/content dictionaries and OMDoc/MMT theory and module references are alignment and
-projection candidates. Their role is symbol-identity reference, theory/context reference, projection
-surface, and — only after licensing and semantic review — possible import source. The content
-export loses the GMEOW claim, provenance, and standpoint frame.
+The OpenMath profile uses explicit dictionary correspondences. The content
+export omits the GMEOW claim, provenance and standpoint frame. OMDoc and MMT
+are candidates for theory references, outside this codec profile.
 
 ### ProbOnto / Distributome — distribution catalogs
 
-Distribution catalogs are references for distribution families, parameters, relationships, and
-reparameterizations, adopted only after license and maintenance review. GMEOW stores its own local
-distribution-family individuals for high-value families with explicit external links; it does not
-let a catalog's parameter conventions become implicit defaults (the mandatory-parameterization gate
-in [`MATHEMATICS-PROBABILITY.md`](MATHEMATICS-PROBABILITY.md) forbids exactly that).
+Use a candidate catalog entry to locate a family or transform. Supply an explicit
+[parameterization](MATHEMATICS-PROBABILITY.md) even when a source package has a default.
 
 ### Wikidata — named-concept identity
 
@@ -159,25 +139,26 @@ projection declares its unsupported constructs and a `logic:preservationKind`:
 | Design-set prose | Canonical `logic:` term |
 |---|---|
 | "exact" | `logic:ExactPreservation` |
-| "sound but incomplete" | `logic:SoundUnderApproximation` |
-| "complete but unsound" | `logic:CompleteOverApproximation` |
+| "sound, completeness not guaranteed" | `logic:SoundUnderApproximation` |
+| "complete, soundness not guaranteed" | `logic:CompleteOverApproximation` |
+| "validation only" | `logic:ValidationOnly` |
+| "unsupported" | `logic:Unsupported` |
 | "lossy with named drops" | a non-exact preservation with enumerated `unsupportedConstruct` entries — **not** a distinct polarity |
 
 A mathematics projection is therefore a `logic:Correspondence` lowering carrying a
 `logic:preservationKind` and, where lossy, its unsupported constructs, exactly as the correspondence
-calculus specifies (`slices/grounding/logic/design/LOGIC-CORRESPONDENCE.md`). The full rule→gate→failure
+calculus specifies ([correspondence calculus](../../logic/design/LOGIC-CORRESPONDENCE.md)). The full rule→gate→failure
 mapping is in [`MATHEMATICS-CONFORMANCE.md`](MATHEMATICS-CONFORMANCE.md).
 
 ## Inbound contracts — lifting external artifacts
 
-Projection is not only outbound. `gmeow transpile` and the ingest lifters
-([`MATHEMATICS-RUNTIME.md`](MATHEMATICS-RUNTIME.md)) move external artifacts *into* the canon, and
-each target has an inbound contract that is deliberately conservative — a lift never pretends an
-external artifact carries more than it does, and it **refuses** rather than fabricating structure.
+Use `gmeow math lift` for the [selected codecs](#executable-selection-and-codec-profiles).
+The input determines the available evidence. Record missing context and reject
+inputs that cannot support the requested interpretation.
 
 | Target | Ingest result | Refusal condition |
 |---|---|---|
-| MathML presentation | `math:ExpressionRendering` only, unless the presentation is unambiguously parseable | no AST identity claim when content semantics are missing |
+| MathML presentation | `math:ExpressionRendering` only for presentation without computable content | no AST identity claim when content semantics are missing |
 | MathML content | AST draft with `math:parseSource` provenance | unsupported binders/operators |
 | OpenMath | symbol-aligned AST draft | unresolved content-dictionary symbol |
 | RDF Data Cube | statistical-dataset draft | lost model/provenance marked, not silently filled |
@@ -191,7 +172,7 @@ posture the runtime charter enforces on ingestion.
 
 ## Projection gates
 
-The projection gates, verbatim to the manifesto's doctrine:
+The [conformance matrix](MATHEMATICS-CONFORMANCE.md#projection-rules) identifies these checks.
 
 - Every projection declares its unsupported constructs.
 - Every projection declares its preservation polarity.
@@ -293,6 +274,6 @@ RDF targets and the combined loss ledger travel as named RDF fanout graphs under
 artifact channel. Both are reconstructed from the shipped bundle; neither is
 hand-edited or used as pipeline transport.
 
-The XML codec profiles follow [MathML content markup](https://www.w3.org/TR/MathML/chapter4-d.html)
-and the [OpenMath 2 standard](https://openmath.org/standard/om20-2019-07-01/omstd20.html).
-The small unit reference records the [QUDT metre classification](http://qudt.org/vocab/unit/M).
+The XML codec profiles follow [MathML content markup](https://www.w3.org/TR/MathML/chapter4-d.html)<!-- cite:mathml-content-profile -->
+and the [OpenMath 2 standard](https://openmath.org/standard/om20-2019-07-01/omstd20.html)<!-- cite:openmath-content-profile -->.
+The small unit reference records the [QUDT metre classification](https://qudt.org/vocab/unit/M)<!-- cite:qudt-metre-codec-reference -->.

@@ -6,8 +6,8 @@
 
 use gmeow_lang_bridge::{exact_round_trip_holds, is_exact_correspondence};
 use gmeow_logic_compile::ir::{
-    Correspondence, CorrespondenceLaw, CorrespondenceRelation, DischargeVerdict, LawClaimIr,
-    LegPath, MorphismClass, MorphismKind,
+    Correspondence, CorrespondenceLaw, CorrespondenceRelation, DischargeCondition,
+    DischargeVerdict, LawClaimIr, LegPath, MorphismClass, MorphismKind,
 };
 
 fn step(p: &str) -> LegPath {
@@ -18,8 +18,7 @@ fn inv(inner: LegPath) -> LegPath {
     LegPath::Inverse(Box::new(inner))
 }
 
-/// Build a minimal correspondence carrying the given rung and law claims; the axes and
-/// legs are left unset because the exactness helper reads only rung + claims.
+/// Build a minimal correspondence with named transfer directions.
 fn correspondence(class: MorphismClass, claims: Vec<LawClaimIr>) -> Correspondence {
     Correspondence::new(
         "https://blackcatinformatics.ca/lang/corr/test",
@@ -28,8 +27,8 @@ fn correspondence(class: MorphismClass, claims: Vec<LawClaimIr>) -> Corresponden
         MorphismKind::InstitutionMorphism,
         false,
         None,
-        None,
-        None,
+        Some("urn:test:get".into()),
+        Some("urn:test:put".into()),
         claims,
         None,
         None,
@@ -45,7 +44,7 @@ fn claim(law: CorrespondenceLaw, verdict: DischargeVerdict) -> LawClaimIr {
     LawClaimIr {
         law,
         verdict,
-        condition: None,
+        condition: Some(DischargeCondition::DischargeBoundedCorpus),
     }
 }
 
@@ -76,16 +75,24 @@ fn seq_inverts_to_reversed_inverted_branches() {
     assert!(!exact_round_trip_holds(&get, &wrong));
 }
 
+/// A valid update against retained state cannot certify recovery from an empty state.
 #[test]
-fn isomorphism_with_discharged_claim_is_exact() {
-    let c = correspondence(
+fn only_executed_section_claims_license_exactness() {
+    let mut c = correspondence(
         MorphismClass::Isomorphism,
         vec![claim(
             CorrespondenceLaw::GetPut,
             DischargeVerdict::ObligationDischarged,
         )],
     );
+    assert!(!is_exact_correspondence(&c));
+    c.law_claims[0].law = CorrespondenceLaw::SectionLaw;
     assert!(is_exact_correspondence(&c));
+    c.law_claims[0].condition = Some(DischargeCondition::DischargeSyntacticReachability);
+    assert!(!is_exact_correspondence(&c));
+    c.law_claims[0].condition = Some(DischargeCondition::DischargeCertifiedFragment);
+    c.morphism_class = MorphismClass::WellBehavedLens;
+    assert!(!is_exact_correspondence(&c));
 }
 
 #[test]

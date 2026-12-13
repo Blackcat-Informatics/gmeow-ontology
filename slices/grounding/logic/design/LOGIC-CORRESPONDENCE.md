@@ -3,17 +3,14 @@
 
 # GMEOW Logic — The Correspondence Calculus
 
-> Member of the GMEOW Logic design set ([`LOGIC.md`](LOGIC.md)). This document is the **normative
-> canon** for cross-ontology alignment as a first-class `logic:` construct. Its extended rationale
-> — the research synthesis, the optic/Galois/institution/GLAV derivations, and the worked
-> openEHR use cases — lives in [`docs/APPLIED_CATEGORY_THEORY/take1.md`](../../../../docs/APPLIED_CATEGORY_THEORY/take1.md)
-> and the sibling `usecase_*.md` + `fixtures/` there. Where this document and `take1.md` differ,
-> **this document governs**; `take1.md` is the cited rationale, not a second source of truth.
->
-> **Reading this document.** The declarative present tense is normative: "X is" means a conforming
-> realization implements X, established by the conformance corpus
-> ([`LOGIC-CONFORMANCE.md`](LOGIC-CONFORMANCE.md) § Correspondence). It is not a claim that any
-> implementation already realizes X except as the corpus demonstrates.
+[Grounding](../../README.md) · [Logic](../docs.md) · [Mathematical bridges](../../math/design/MATHEMATICS-BRIDGES.md) · [Translation](../../lang/design/LANG-TRANSLATION.md)
+
+This page defines correspondence laws and their evidence requirements.
+The [rationale](correspondence/rationale.md) explains the design choices.
+Try them on a [blood pressure record](correspondence/usecase_openehr_bloodpressure.md)
+or a [task plan](correspondence/usecase_openehr_taskplan_rchops21.md) using the
+[worked fixtures](correspondence/fixtures/README.md). The [slice guide](../docs.md#correspondence-calculus)
+distinguishes the cases exercised from the general laws.
 
 ## The document set
 
@@ -27,33 +24,61 @@
 
 ## The thesis
 
-SSSOM, EDOAL, FnO, SPARQL CONSTRUCT, OWL alignment axioms, and the up-projection lift map are **not
-alignment sources**. They are **generated target dialects** of one canonical object: a
-`logic:Correspondence`, a first-class, RDF 1.2-native, law-bearing node kind in the typed IR. A
-correspondence carries typed source/target theories, executable `get`/`put` legs, an algebraic kind
-on an ordered law-spine, its claimed laws with discharge status, the separated quantitative/contextual
-axes, FOL/SOL caveats, and a preservation judgment. "GMEOW perfectly subsumes vocabulary `V`" is a
-**CI-checkable section/retraction law** (`u ∘ d = id`), not a slogan.
+A single `logic:Correspondence` identifies the source and target theories,
+the direction, the available operations, the laws claimed for them and the
+evidence supporting each claim. A lawful update of a prior record may still
+depend on data missing from the target. Recovery from the export alone has
+its own [law and test domain](#independent-law-domains-and-evidence).
 
-This is the project's own doctrine applied to alignment. Principle 4 (one canonical source; everything
-else a generated lossy projection) and Principle 17 (the logic is canonical; OWL/Datalog/SHACL/gUFO
-are projections) already performed this move for facts and for axioms. The correspondence calculus
-performs the identical move for cross-ontology alignment: the alignment layer becomes a generated
-projection of `logic:`, peer to the OWL/Datalog/gUFO projections, never a second source of truth.
+## One mapping and its views
 
-The mapping DSL is the ergonomic frontend, not a competing semantic layer. A frontend cell may
-state its correspondence class, morphism kind, and preservation kind; the compiler folds those
-judgments into the typed IR, assigns content-addressed identity, derives the executable legs, and
-governs the result through the loss ledger. The up-projection was formerly an independent
-SSSOM-reading heuristic authored separately from the down CONSTRUCT; it is now the derived `put` leg
-executed natively by `crates/pipeline/src/put_executor.rs`.
+For a simple alignment, author a reified RDF 1.2 match statement. For a
+directional transformation, author a `gmeow:ProjectionMapping`. A grounding
+adds an explicit class, morphism kind, preservation judgment and endpoints
+to either form. The compiler retains the source identity across its views.
+
+| View | What it exposes | What a consumer still needs |
+|---|---|---|
+| [SSSOM](https://mapping-commons.github.io/sssom/dev/)<!-- cite:logic-correspondence-sssom --> | A subject, a predicate and an object with mapping metadata. | Conditions that justify the chosen direction and relation strength. |
+| [EDOAL](https://moex.gitlabpages.inria.fr/alignapi/edoal.html)<!-- cite:logic-correspondence-edoal --> | A correspondence between expressions that can describe more than a pair of names. | The admitted expression fragment and preservation judgment. |
+| [FnO draft](https://w3id.org/function/spec/20230512/)<!-- cite:logic-correspondence-fno --> | A function description with inputs and outputs, from a [callable signature](../mappings/callable-signatures.ttl). | The implementation and its preconditions. |
+| [SPARQL CONSTRUCT](https://www.w3.org/TR/sparql11-query/)<!-- cite:logic-correspondence-sparql --> | A graph instantiated from a template over matching solutions. | An independent argument for any inverse or update operation. |
+
+For example, exporting a measurement magnitude may omit the source unit.
+The generated query can produce the right number and still fail a recovery
+claim. To test recovery, retain the required complement, run the reverse
+operation from the declared initial state and compare the reconstructed
+source with the original under the declared equality.
 
 The realized grounding instance is
 [`slices/grounding/logic/mappings/grounding-bridges.ttl`](../mappings/grounding-bridges.ttl).
 Its `logic:GroundingCorrespondence` frontend marker requires explicit class/kind/preservation
 judgments and compiles to a `logic:Correspondence` that retains the marker plus named
 `logic:sourceEndpoint` and `logic:targetEndpoint`. Those records ship in the
-`graph/correspondence-laws` named graph of `gmeow.gts`; SSSOM remains only a generated lowering.
+`graph/correspondence-laws` named graph of `gmeow.gts`. The companion
+`graph/correspondence` graph carries executable source and worked programs.
+The installed consumer reads both inventories, refuses ambiguous identities
+and prepares path certificates from the executable program. A structural
+mapping declaration alone grants no execution authority.
+
+Use `gmeow correspondence inspect` to find the correspondence IRI of a
+realized projection binding. The `projection-binding-v2` identity covers
+`lowering_residue`, the list of source expressions omitted during lowering.
+An omitted filter can widen a match. Inspection flags any binding with
+residue, and individual cell execution refuses it. Regenerate archives
+that lack this field before use.
+
+`gmeow correspondence cell <iri> <source>`
+admits the owning profile from the selected bundle, checks the selected
+binding's matched values, and executes its own forward CONSTRUCT over the
+supplied default graph. Other bindings in the same profile contribute
+neither matches nor output. Named source graphs require an explicit graph
+selection before acquisition. The report binds the view to its source,
+mapping, profile, program identities, preservation judgment and declared losses.
+This operation produces no complement or law receipts and refuses prior
+states, edits and recovery inputs. A target IRI alone cannot supply a put
+program. For a resolved lens, the independent law domains below govern
+recovery and updates.
 
 ## The ninth node kind
 
@@ -162,18 +187,21 @@ the negative pole. The lattice supplies typed relation strength for projection o
 each lowering retains its documented preservation limits.
 
 Directional predicates describe the object relative to the subject. The
-[SKOS Reference, sections 8 and 10](https://www.w3.org/TR/skos-reference/)
-defines `broadMatch` as a specialization of `broader` and `narrowMatch` as a
-specialization of `narrower`. With the source in subject position, the directions are:
+[SKOS Reference, §§8 and 10](https://www.w3.org/TR/skos-reference/)<!-- cite:correspondence-skos-direction -->
+makes `broadMatch` a subproperty of `broader` and `narrowMatch` a subproperty
+of `narrower`. The mapping properties are inverses. With the source as subject,
+GMEOW encodes direction as follows.
 
 | Canonical relation | Inclusion | Directional SKOS row | Corresponding class edge | EDOAL |
 | --- | --- | --- | --- | --- |
 | `SubsumedBy` | source ⊆ view | source `skos:broadMatch` view | source `subClassOf` view | `<=` |
 | `Subsumes` | source ⊇ view | source `skos:narrowMatch` view | view `subClassOf` source | `>=` |
 
-These inclusions are non-strict: selecting one direction does not assert the
-converse or require that the extensions differ. RDFS subclass and subproperty
-statements likewise place the narrower term in subject position.
+These inclusions are non-strict. The
+[RDF 1.2 Schema draft, §§2.2.4–5](https://www.w3.org/TR/rdf12-schema/)<!-- cite:logic-correspondence-schema -->
+likewise places the subclass or subproperty in subject position. A SKOS link
+between concepts alone does not entail a class inclusion. A class-level
+export needs a separate warrant for that stronger interpretation.
 
 This table states semantic direction, not an unconditional export guarantee. The
 canonical correspondence graph retains `Subsumes` or `SubsumedBy`; its conservative
@@ -185,23 +213,23 @@ its directional predicate. The law-spine and its evidence obligations remain sep
 
 ### Frontend versus canonical form
 
-A correspondence *compiles into* the IR and *may carry* FOL/SOL caveats and laws, but authors do not
-hand-write raw FOL. The frontend stays ergonomic and slice-local (the existing
-`gmeow:ProjectionMapping` ergonomics are a starting frontend); the canonical, reasoned, law-bearing
-form is what the compiler produces. This is the standard language/IR separation, and it is what keeps
-maximal expressivity at the centre from becoming an unusable surface (the Ithkuil failure mode the
-projection doctrine exists to avoid — see [`LOGIC.md`](LOGIC.md)).
+The mapping source can express an alignment cell or a directional projection.
+The compiler resolves it to a correspondence with the available endpoints,
+relations, caveats and laws. A cell may have a meaningful alignment with no
+executable operation.
 
 ## Orientation convention
 
-A correspondence is an asymmetric lens between a rich **source** `S` and a derived **view** `V`, with
-`get : S → V` and `put : V × S → S`. This executable `get`/`put` core is the **`logic:Lens`** a
-`logic:Correspondence` wraps; the correspondence adds the relation, the quantitative axes, the law
-claims and the standpoint envelope around it. **GMEOW is the source `S`; the external vocabulary is the
-view `V`.** Therefore down-projection (GMEOW → external) is `get`, and up-projection (external → GMEOW)
-is `put`. The view is the smaller, derived thing; `put` folds a (possibly fresh) view back into the rich
-source. The ingest-with-no-prior-state case (`S` empty) is exactly where the view alone is insufficient
-and a **witness must travel in the view** — the mnemomorphism, below.
+For a grounding, GMEOW is the source `S` and the external vocabulary is the
+view `V`. A correspondence admitting an asymmetric lens can expose a forward
+operation `get : S → V` and an update `put : V × S → S`. In this notation
+`put` takes the edited view first and the prior source second. The type alone
+does not establish any law.
+
+If distinct sources share a view, recovering the source without a prior state
+requires enough additional information to distinguish them. That information
+can travel in the view or in a bound complement. An injective forward map
+can admit an inverse on its image without additional data.
 
 This orientation is also an ownership rule: grounding catalogs live in `lang:`, `math:`, or
 `logic:` according to their semantic domain, and their external vocabulary is always the target.
@@ -214,13 +242,14 @@ A catalog is selected by its **external** surface, but a row's GMEOW-side endpoi
 **which slice owns the concept**, and for one row the two land in different slices. SUMO is an
 upper ontology, so its boundary is `logic:`-owned and its rows live in
 [`mappings/grounding-bridges.ttl`](../mappings/grounding-bridges.ttl). SUMO nonetheless carries a
-`Quantity` class, and the [`GROUNDING.md`](../../../../docs/GROUNDING.md) tier rule fixes
-`math:Quantity` as the sole class authority for dimensioned magnitude: `logic:` may not mint a
-rival. The honest row is therefore `math:Quantity skos:broadMatch sumo:Quantity` — a
-`logic:BridgeView` / `logic:CommitmentShiftingBridge` at `logic:ValidationOnly`, because SUMO's
-`Quantity` broadly admits numbers and quantifiable entities while `math:Quantity` requires exactly
-one explicit `math:Dimension`. A `logic:Quantity → sumo:Quantity` row is the rejected alternative,
-and the foundational-bridging conformance suite pins that rejection so it cannot creep back.
+`Quantity` class. The [grounding contract](../../README.md) assigns
+dimensioned magnitude to [mathematics](../../math/design/MATHEMATICS-MEASURE-AND-DIMENSION.md).
+The row is `math:Quantity skos:broadMatch sumo:Quantity`, a
+`logic:BridgeView` / `logic:CommitmentShiftingBridge` at `logic:ValidationOnly`.
+The [SUMO declaration for Quantity](https://raw.githubusercontent.com/ontologyportal/sumo/master/Merge.kif)<!-- cite:logic-correspondence-sumo -->
+covers both numbers and physical quantities. The local `math:Quantity`
+requires one explicit `math:Dimension`. Keeping the mathematical endpoint
+avoids a competing `logic:Quantity` definition.
 
 This is the single place `logic:` names a grounding peer's term structurally, and it is registered
 as such: the **quantity-boundary seam** (`logic:` → `math:`, carrying exactly `math:Quantity`) in
@@ -231,14 +260,16 @@ belongs in the peer that owns the term.
 
 ## The ordered law-spine
 
-A correspondence is classified by **how much invertibility it can lawfully claim**, on one ordered
-spine; **each rung caps the laws the correspondence may assert** (the profunctor-optic lattice fused
-with the categorical subobject notion):
+The following order is a **local classification** of permissible claims.
+[Profunctor Optics, §2](https://arxiv.org/pdf/1703.10857)<!-- cite:logic-correspondence-optics -->
+motivates distinctions between forms of access. It does not establish a
+total order on invertibility. In particular, a non-injective `get` can occur
+in a well-behaved lens if `put` uses the prior source.
 
 | Rung | Categorical structure | Laws claimable | Reading |
 |---|---|---|---|
 | **Isomorphism** | iso (`get∘put = id`, `put∘get = id`) | full round-trip both directions | conf-1.0 equivalence |
-| **Section / retraction** | split mono (`put∘get = id_S`; `get∘put` idempotent on `V ⊕ complement`) | source embeds losslessly; augmentation = `S ∖ im(get)`, in the complement | **perfect subsumption** |
+| **Section / retraction** | split mono with a left inverse on the admitted image | recover the source from the augmented view and the declared initial state | **perfect subsumption** on that domain |
 | **Well-behaved lens** | asymmetric lens | GetPut + PutGet (PutPut optional) | structured→flat downcast with sound update |
 | **Lossy lens** | lens, non-injective `get` | one direction faithful; inverse needs witness/claim/defaults | most schema.org/FOAF downcasts |
 | **Prism** | partial map `S → V + S` on a sum/optional | match/build on the in-focus variant only | applies on one variant, passes through otherwise |
@@ -249,53 +280,46 @@ The two partial-alignment rungs are distinct: a **prism** focuses an optional/su
 
 Two cross-cutting qualifiers:
 
-- **`logic:morphismKind ∈ {logic:InstitutionMorphism, logic:CommitmentShiftingBridge}`** — the
-  institution-theoretic split between a satisfaction-preserving morphism and a commitment-shifting
-  bridge (the value is named `logic:CommitmentShiftingBridge` to keep it distinct from the
-  `logic:BridgeView` rung it typically accompanies). This is the distinction the foundation already
-  draws between gUFO (a truth-preserving down-projection of UFO⁺) and BFO/DOLCE/SUMO/YAMATO (bridge
-  views). The loss ledger **refuses** to emit `owl:equivalentClass` for a bridge.
-- **`mnemomorphic? ∈ {yes, no}`** — whether the forward leg retains a source witness. Orthogonal to
-  the rung; it is the property that lets a correspondence *climb* the spine, because a retained witness
-  is what discharges `put∘get = id`.
+- `logic:morphismKind` distinguishes `logic:InstitutionMorphism` from
+  `logic:CommitmentShiftingBridge`. Record any satisfaction-preservation
+  claim for a specified source and target theory. A bridge cannot authorize
+  `owl:equivalentClass` merely because two labels match. See the
+  [foundation catalog](LOGIC-BRIDGES.md) for individual judgments.
+- **`mnemomorphic? ∈ {yes, no}`** records whether the forward leg retains a source witness.
+  The declared rung stays fixed. Recovery evidence must exercise the witness.
 
-**Cyc as a bridge-view stress test.** Importing CycL microtheory content is a textbook **bridge
-view**: `logic:morphismKind logic:CommitmentShiftingBridge`, no satisfaction-preservation claim, and
-— per the refusal already stated above — the loss ledger refuses to emit `owl:equivalentClass` for
-it. Cyc is a good calculus stress test because its microtheories (`Mt`s) are not a flat bag of
-contexts: CycL's `genlMt` relation orders microtheories by generality, so the set of microtheories
-forms a **lattice** under `genlMt`, not merely a partition. The bridge from CycL microtheories into
-`logic:` standpoint/context indexing is therefore sharper than a plain commitment-shifting
-comorphism between two structureless context sets — it is a **monotone lattice comorphism**: the
-map from CycL `Mt`s into `logic:` standpoints preserves the `genlMt` order (more general Mt ↦ more
-general standpoint), but it is still *not* an institution morphism, because Cyc's own semantics does
-not guarantee satisfaction-preservation across that order (a specialization can locally contradict
-the generalization it specializes, which is exactly the "mutually-inconsistent assertions across
-contexts" Cyc is prior art for — see [`LOGIC.md`](LOGIC.md) § Lineage and Supersession).
+**Context order as a bridge example.** Suppose a mapping takes two comparable
+external contexts to two standpoints and preserves the order of generality.
+That establishes monotonicity on that pair. To claim a lattice map, establish
+the existence of the relevant meets and joins and show they are preserved.
+To claim truth preservation, also compare satisfaction of the relevant
+sentences in the related models. The [OpenCyc rows](LOGIC-BRIDGES.md)
+carry only the judgments stated for the named endpoints.
 
 Composition can only weaken the rung, never strengthen it (§ Composition).
 
 ## Mnemomorphism
 
-A correspondence is a **mnemomorphism** (μνήμη, *memory*, + -morphism) when its forward map `get`
-factors through the **graph of the correspondence** — the source-witness — so that `put` is obtained by
-*projecting along the retained witness* rather than synthesizing a plausible source. Equivalently:
-`get` carries, in its output, enough of its input that `put∘get = id` holds *because nothing the
-retraction needs was discarded*.
+An augmented forward map `get⁺(s) = (get(s), w(s))` carries a witness `w(s)` in a
+complement space `W`. For each `v ∈ V`, the witness must distinguish any two
+different sources in the fiber `{s ∈ S | get(s) = v}`. The image of `get` lies
+in `V`, so subtracting it from `S` cannot define the missing information.
+The correspondence is **mnemomorphic** when its actual reconstruction satisfies
+`put(get⁺(s), s₀) = s` under the declared initial-state policy. This makes
+`get⁺` a bijection onto its image. Surjectivity onto all admitted views
+requires independent evidence.
 
-The witness is the alignment analogue of a paramorphism's access to the original substructure
-(generalized to a histomorphism's cofree-comonad annotation); of a delta/edit-lens trace; of database
-provenance (semiring-annotated — see [`LOGIC-RUNTIME.md`](LOGIC-RUNTIME.md) § semiring); and of a TGG
-correspondence graph. Mnemomorphism is the dividing line between **subsumption** (recoverable, reaches
-the section rung) and **approximation** (reconstructed, falls to lossy-lens/prism and needs a
-co-authored `put`-with-claim).
+For example, take `get(x, y) = x` and `put(v, (x, y)) = (v, y)`. All three
+update laws hold. From a fixed initial pair `(x₀, y₀)`, recovery yields
+`(x, y₀)`, which loses `y` whenever `y ≠ y₀`. Carrying `w(x, y) = y` and
+restoring that coordinate in the augmented put recovers each original pair.
 
-**Backwards-execution is a candidate preimage, not a lawful `put`.** Running a relational leg backward
-yields *a* source consistent with the view, not *the* lawful `put`: no GetPut/PutGet guarantee, no loss
-tracking, no provenance, and it fails silently on non-injective `get`. It is the amnesic case. Lawful
-`put` comes only from (1) a mnemomorphic witness, or (2) a co-authored `put`-with-claim under explicit
-mode/tabling/minting declarations and a declared law status. Naive backward-execution is a named
-anti-pattern, never the architecture.
+**Reverse evaluation.** Solving `get(s) = v` can produce a candidate
+preimage. In the pair example every `(v, y)` is a candidate. Only an update
+that retains the old `y` satisfies GetPut on all admitted pairs. When there
+is no prior state, a direct test of the declared recovery policy must show
+how the missing coordinate is supplied. Record the law, the domain and the
+outcome separately.
 
 ### Genuine recovery cases
 
@@ -372,16 +396,18 @@ a failure.
 
 ## Independent law domains and evidence
 
-The four laws have separate input domains. Let `s` be an admitted rich source,
-`v`, `v₁` and `v₂` independently admitted views, and `s₀` the explicitly selected
-initial source for recovery:
+The [original asymmetric lens laws, §3](https://www.cis.upenn.edu/~bcpierce/papers/lenses-toplas-final.pdf)<!-- cite:logic-correspondence-lens -->
+distinguish GetPut and PutGet from the optional PutPut law. GMEOW tests
+each separately and adds a recovery obligation. Let `s` be an admitted
+rich source, `v`, `v₁` and `v₂` independently admitted views, and `s₀`
+the explicitly selected initial source for recovery.
 
 | Law | Executed equality | Required input domain |
 | --- | --- | --- |
 | GetPut | `put(get(s), s) = s` | admitted sources, including nonempty prior state |
 | PutGet | `get(put(v, s)) = v` | admitted edited views paired with admitted prior sources |
 | PutPut | `put(v₂, put(v₁, s)) = put(v₂, s)` | independently selected successive edits and prior sources |
-| SectionLaw | `put(get(s), s₀) = s` | augmented forward views with their required recovery witnesses and declared initial-state policy |
+| SectionLaw | `put(get⁺(s), s₀) = s` | augmented forward views with their required recovery witnesses and declared initial-state policy |
 
 An augmented view includes its load-bearing complement. Every equality compares
 the complete declared carrier: graph scope, RDF 1.2 terms, standpoint, provenance,
@@ -439,10 +465,12 @@ evidence boundary. Persisting or exporting this augmented value must preserve
 the complement; the projected RDF view alone is not a recovery artifact.
 
 The native executor checks GetPut, PutGet, PutPut and SectionLaw separately.
-Atomic path recovery uses this executor with the independently resolved candidate
-put and an explicit empty initial state. Its existing synthesized one-triple
-domain still yields only bounded section evidence: it neither supplies the other
-three domains nor certifies unrestricted rewrites or composite-path recovery.
+For resolved atomic pairs, the synthetic domain includes a source assertion,
+an independent prior and two edits. Recovery starts with the fixed graph
+catalogue or the selected residual. Each execution uses the resolved candidate
+put. A formula case supplies only the source-recovery domain. The producer
+records these bounded observations in `generated/logic/correspondence-laws.json`.
+No observation on this finite domain certifies unrestricted rewriting.
 
 Native atomic composition executes get left to right and put right to left. Each
 intermediate view predicate must match the next source predicate. This is an
@@ -533,20 +561,20 @@ fail production admission; a missing member cannot become an empty inspection.
 
 The declaration gate requires explicit source and target endpoint references
 on both members and the result. The middle references must match, and the result
-must name the chain's outer endpoints. All three `logic:accordingTo` references
+must name the chain's outer endpoints. All three `gmeow:accordingTo` references
 must match exactly, including absence: an unspecified standpoint does not grant
 universal applicability. Cross-context composition requires an explicit context
 transport judgment. These reference checks prove neither theory equivalence nor
 execution or fusion. The original source selection retains its annotations and
 provenance; the declaration's named identity remains visible in the gate report.
 
-**Composition (sequential, `C₁ ∘ C₂`)** computes each axis in its own algebra: class by optic-lattice
-join (monotone-downward — composition only weakens the rung); laws with weakest-status-dominates
-(`violated` dominates `unknown`, which dominates `discharged`); `confidence` by a declared t-norm
-(product requires declared independence); `evidenceStrength` by weakest-link/min; `weight` solver-additive; `probability` only under a
-declared cross-chain model (else `not-evaluated`); loss by Galois-connection composition with union of
-the unsupported-construct sets. All computed **by `logic:` rules over correspondence nodes** — dogfooded
-and conformance-checked, not buried in compiler arithmetic. The warrant is per-law,
+**Sequential composition.** State the execution order explicitly. If
+`C₁ : A → B` executes first and `C₂ : B → C` second, the forward function
+is `get₂ ∘ get₁`. The composite cannot claim a stronger rung than the checked
+premises support. Keep each law's status and union the unsupported constructs.
+Use the declared t-norm for confidence, the minimum for evidential strength,
+and the declared additive policy for weight. A probability requires an
+explicit cross-chain model. These are GMEOW composition rules. Each law is checked
 with its exact domains and premises. A refuted premise blocks a compositional
 certificate; its countermodel remains a premise witness and is not relabeled as
 a countermodel of the final composite without executing that composite.
@@ -594,8 +622,8 @@ operands and standpoint; it is not a proof of independence.
 `logic:evidenceSource` retains the full qualitative justification identity.
 The mapping frontend never invents numerical warrant bands from SEMAPV terms
 or their local names. An authored score and its warrant scale are separate
-claims. The qualitative `manualSemanticReview` example in `take1.md` is an
-evidence source, not a numeric `evidenceStrength` value. Observation provenance
+claims. In the [rationale](correspondence/rationale.md), `manualSemanticReview`
+identifies a kind of evidence. It supplies no numerical `evidenceStrength`. Observation provenance
 in the worked examples must likewise remain qualitative unless an explicit
 numerical interpretation is authored.
 
@@ -792,67 +820,48 @@ any downstream optimization still requires its complete execution judgment.
 
 ## A unifying lattice-graded reading
 
-*Design note only — names a vocabulary and a direction; builds nothing here.* Three structures
-already present in the calculus, and one from a sibling slice, are coordinates of a single
-**lattice-graded correspondence** shape, not three unrelated mechanisms:
+The [class of a correspondence](#the-ordered-law-spine), its
+[quantitative axes](#the-quantitative-and-contextual-axes) and a
+[GMN security label](../../lang/design/LANG-GMN.md) can all be tracked
+through a composition. Their combination rules differ. A confidence t-norm
+on the unit interval can only decrease or retain each operand. An additive
+weight can increase, and a disclosure restriction may have to become stricter.
 
-- the ordered preservation **law-spine** above (§ The ordered law-spine) — a poset a correspondence's
-  claimable laws sit on, weakened monotonically by composition;
-- the **confidence** (and sibling quantitative) axis (§ The quantitative and contextual axes) —
-  computed in its own algebra under composition (t-norm/min/solver-additive, § Composition and
-  merge);
-- the `lang:` GMN dialect's **security-ring flow lattice** (`gmeow:GmnSecurityRing`, a separate
-  slice — named here by reference, not imported or restructured: see `slices/grounding/lang/`) —
-  a level×compartment product order the GMN serialization boundary respects.
-
-Each axis is already computed in its own algebra — a semiring, a t-norm, or a `min` — and each
-already weakens monotonically down a poset as correspondences compose (the law-spine itself is that
-poset for the class axis; § Composition and merge is the general mechanism). Denning's
-information-flow lattice `⟨SC, ⊑, ⊕, ⊗⟩` (security classes, dominance order, join, meet) is
-recognizable as the **serialization-boundary instance** of this same shape: a lattice-graded
-quantity, monotone under composition, attached to a crossing.
-
-**Forward direction (named, not built here).** The unifying reading points toward two further
-extensions of the calculus:
-
-1. a `logic:` **flow-label axis** on the correspondence, alongside `confidence`/`evidenceStrength`/
-   `weight`/`probability`/`Determinacy`, so a crossing's information-flow classification composes by
-   the same rules as its other quantitative axes;
-2. a **parametric round-trip harness** generalizing the calculus's existing byte-teeth gates — the
-   narrow-waist superset gate, the RDFC-1.0 round-trip, and the GMN-1 round-trip gate are three
-   instances of one round-trip-over-a-crossing shape, and a single parametric harness could discharge
-   all three from one implementation.
-
-Naming this direction is the entire scope of this note. The engine itself — the flow-label
-vocabulary, its RDF terms, and the parametric harness — is **not** implemented here: `logic:` is
-canon, and expanding it with a new foundational axis or a generalized harness is a design decision
-that belongs to its own dedicated treatment, not a side effect of naming the direction.
+A common representation needs an order and a combination operation for each
+coordinate. The existence of an order alone does not establish a lattice,
+and an order-preserving map need not preserve a join. Any additional law
+requires explicit premises and a check on the declared domain.
 
 ## Preservation is the lens-law framework (reuse, do not reinvent)
 
-The existing preservation machinery *is* the lens-law / abstract-interpretation framework in entailment
-dress, and the calculus reuses it verbatim:
+Let `C` be the set of canonical answers visible to an agreed query class
+and `P` the projected answers interpreted in that same space. These
+relationships concern the answers, independently of the concrete data
+needed for reconstruction.
 
-| Lens / abstract-interpretation concept | Existing `logic:` machinery |
+| Claim | Required comparison |
 |---|---|
-| `get∘put = id` on the preserved fragment | `ExactPreservation` + the round-trip faithfulness gate |
-| under-approximation `α(γ(a)) ⊑ a` | `logic:SoundUnderApproximation` |
-| over-approximation `c ≤ γ(α(c))` | `logic:CompleteOverApproximation` |
-| law claimed but not machine-verified | `logic:LawClaim` + the `logic:DischargeVerdict` / `logic:DischargeCondition` vocabulary |
-| polarities co-holding | "preservation polarities are not mutually exclusive" |
-| round-trip is a decidable check | content-addressed canonical-IR identity (graph-iso) |
+| `logic:SoundUnderApproximation` | `P ⊆ C`, so a missing answer is possible |
+| `logic:CompleteOverApproximation` | `C ⊆ P`, so a spurious answer is possible |
+| Both inclusions on the same domain | `C = P` for the selected observations |
+| Source recovery | `put(get⁺(s), s₀) = s` for every admitted source under the declared equivalence |
+| [Update laws](#independent-law-domains-and-evidence) | Separate comparisons for original, edited and successively edited views |
 
-`logic:LawClaim` reuses these exact individuals via `logic:lawDischargeVerdict` /
-`logic:lawDischargeCondition`. The **overclaim gate** fires for alignment: marking a caveated overlap as
-`sssom exactMatch`, or a bridge view as `logic:InstitutionMorphism`, is a build failure — strictly
-stronger than the old `projection_lint` warning. The three former cross-layer
-invariants collapse into this: `fno-type` becomes the FnO back-end's soundness check; `spec-drift`
-*disappears* because EDOAL and SPARQL now lower from the same `get` leg.
+Two distinct records might have the same magnitude, so an exact magnitude
+query result leaves source recovery open. One successful round trip
+establishes agreement on that input. To generalize, provide either an
+exhaustive comparison on a finite domain or a proof.
+
+`logic:LawClaim` records a verdict and its conditions. Reject a lowering that
+upgrades a caveated overlap to exact equivalence or a commitment-shifting
+bridge to an institution morphism. Sharing an input correspondence does not
+remove the need to check each target's output.
 
 ## The lowerings (target dialects)
 
-Each former artifact is a registered lowering with its own preservation claim, in the *same*
-`generated/logic/projection-report.ttl` loss ledger that governs OWL/Datalog/gUFO:
+The following table describes design targets. Check the [realized
+operations](../docs.md#correspondence-calculus) and the preservation judgment
+of the selected cell before relying on a view.
 
 | Target | Lowers from | Typical preservation |
 |---|---|---|
@@ -860,10 +869,10 @@ Each former artifact is a registered lowering with its own preservation claim, i
 | EDOAL | the `get` leg + relation lattice + measure | under-approx; drops SOL caveats, the `put` leg, world/standpoint scope |
 | FnO | transform functions referenced by `get` | exact for signatures; validation-only for entailment |
 | SPARQL CONSTRUCT | `get` compiled to the closed algebra | the faithful executable down-projection; profile losses explicit |
-| up-lift (replaces the heuristic) | the `put` leg — *derived* for mnemomorphic cells | complete-over for invertible; validation-only (mint-with-claim) otherwise; `unsupported` where `get` is non-injective and no witness exists |
+| up-lift | the admitted `put` leg | updates use the prior source, recovery needs its own evidence, and missing witnesses remain unsupported |
 | OWL alignment axioms | the relation, DL-expressible band | under-approx; `unsupported` for caveated overlaps and bridges |
-| OAEI / Alignment-API XML | the whole correspondence set | under-approx; carries `align:measure` where SSSOM/OWL drop confidence |
-| GMN (`gmeow:gmnModelNotation`, the `lang:` dialect charter) | the GMN-0 narrow-waist normal form | section/retraction, exact preservation, `mnemomorphic true`: aliases invert through the version-pinned codebook bijection (injectivity-gated), confidence and annotations ride by reference (never inlined, never lost); discharged by the executed GMN-1 round-trip gate, total over the grounding slices' GMN-0 now and gated toward full coverage by the GMN-1-coverage quality axis elsewhere; the rate–fidelity contract rides the codebook |
+| OAEI / Alignment-API XML | the correspondence set | compare the selected `align:measure` with the source quantity, including its scale |
+| [GMN](../../lang/design/LANG-GMN.md) | GMN-0 normal form and a pinned codebook | test the alias inverse on the admitted image and require every linked annotation needed for recovery |
 
 Every lowering is a **legalization** (see [`LOGIC-IR.md`](LOGIC-IR.md) § IR commitments): a total
 function into `⟨ legal output ⊕ flagged residue ⟩`; the loss ledger is the residue set.
@@ -884,12 +893,12 @@ Three commitments are recorded in [`LOGIC-IR.md`](LOGIC-IR.md) and are load-bear
 
 ## Execution
 
-The correspondence calculus rides the native execution engine of
-[`LOGIC-RUNTIME.md`](LOGIC-RUNTIME.md): a `get` leg is a join plan; a `put`/chase is semi-naive fixpoint
-with existentials; a lens-law check is run-get-then-put + content-hash compare. The quantitative axes
-are **semiring annotations** computed in one evaluation pass, not N passes over a context cross-product
-— the semiring *is* the axis algebra (§ Composition). The `ReasoningContract`
-([`LOGIC-CONTRACT.md`](LOGIC-CONTRACT.md)) selects both correctness and the physical plan.
+The [reasoning contract](LOGIC-CONTRACT.md) selects the execution policy.
+The [runtime](LOGIC-RUNTIME.md) can evaluate a forward leg as a join plan.
+An update may need prior state, additional rules or a witness. A law check
+runs the operations in the order required by that law and compares the
+declared observations. A content digest can identify an exact result only
+under its declared canonicalization and digest domain.
 
 Static legs and shared type, effect, termination, signature and closure analyses
 are prepared once for their exact identities. Native datasets and typed results
@@ -905,6 +914,22 @@ nodes retain their allocation scope across transformations. If bounded optimizer
 search yields no certified improvement, execution uses the original admitted
 program. Search limits cannot suppress an output or waive an obligation.
 
+The native pure-read planner computes a bounded equivalence class for each
+endpoint-set path. It checks associativity, converse distribution, duplicate
+alternative elimination and single-predicate projection within their declared
+domains. A fused join retains the source, middle witness and target. Certificate
+replay checks each transformation against the original logical stages and
+their shared reasoning contract before the prepared query runs. The execution
+receipt binds the selected certificate to the actual input.
+
+[Role projection](./LOGIC-AGENTIC-MODALITY.md#finite-role-projection) uses
+this join to recover protocol, message and role witnesses. The role checker
+also verifies causal visibility, authority and the observed prefix. The
+catalog's selected role correspondence carries its scoped judgment as
+`logic:roleProjectionEvidence` in `graph/correspondence-laws`. This record
+includes the input and law identities, physical plan, hidden messages and
+observed commitment positions. It grants no recovery or update law.
+
 ## Conformance
 
 A new **Correspondence** conformance category ([`LOGIC-CONFORMANCE.md`](LOGIC-CONFORMANCE.md))
@@ -915,27 +940,23 @@ section/retraction execute complete recovery cases and reproduce the declared so
 **Mnemomorphism gate** (a recoverability claim must actually recover the source), and the
 **Composition gate** (composing may only preserve or weaken claims).
 
-## OpenEHR — the worked subsumption (six layers)
+## openEHR data and process boundaries
 
-openEHR is the worked instance. It is a six-layer standard, and GMEOW subsumes each layer with the same
-projection doctrine — the **data axis** (`DV_QUANTITY` ↔ frame-relative quantity, reaching
-section/retraction via an in-band complement) and the **process axis** (openEHR PROC / Task-Planning ↔
-`logic:Plan`, a lossy lens for execution). The process axis joins this calculus to the canonical
-process model: openEHR Task Planning is one more by-reference projection
-target of `logic:Plan`, and the correspondence calculus is its projection mechanism. The YAMATO
-refinements that ground both axes (persistent `Quality`; action/event open-closed; causal-vs-temporal
-parts) are adopted by-reference (Principle 5; see
-[`foundational-bridging.md`](../../../../docs/foundational-bridging.md)). Worked end-to-end against real
-GECCO data in [`usecase_openehr_bloodpressure.md`](../../../../docs/APPLIED_CATEGORY_THEORY/usecase_openehr_bloodpressure.md)
-and [`usecase_openehr_taskplan_rchops21.md`](../../../../docs/APPLIED_CATEGORY_THEORY/usecase_openehr_taskplan_rchops21.md).
+The [blood-pressure profile](correspondence/usecase_openehr_bloodpressure.md)
+projects two `DV_QUANTITY` magnitudes into a supplied RM composition under the
+pinned Blutdruck template. Recovery requires the selected embedded or
+hash-bound sidecar complement. Updates require the original witnessed view
+and matching prior RDF source. Native path, unit and interval checks have
+narrower scope than external RM and template validation. Each external
+observation applies only to the tested composition, template and validator.
 
-These are target capabilities, not an unrestricted implementation certificate.
-The blood-pressure fixtures establish bounded reconstruction and query-class
-recovery; their external validator observation is specific to the committed
-compositions, template and validator version. The process fixture establishes
-authored plan structure and selected native capabilities. Full adoption requires
-native typed execution of both cases and independent GetPut, PutGet, PutPut and
-SectionLaw domains. An ISM plan/schema link is a recovery witness only when its
+The [process case](correspondence/usecase_openehr_taskplan_rchops21.md)
+connects [openEHR Task Planning, §§4.6 and 8](https://specifications.openehr.org/releases/PROC/latest/task_planning.html)<!-- cite:logic-correspondence-openehr -->
+to `logic:Plan` by reference. The authored plan and recorded occurrences remain
+distinct. The YAMATO refinements in
+[foundational bridging](LOGIC-BRIDGES.md) distinguish
+persistent qualities, open actions, closed events, causal parts and temporal
+parts. An ISM plan/schema link is a recovery witness only when its
 complete referenced content is available under an authenticated identity; missing
 or corrupt selected witnesses fail admission. Fixture agreement, by-reference
 mapping rows and interval-lowering tests do not establish general store

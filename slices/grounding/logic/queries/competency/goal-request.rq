@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+
+PREFIX logic: <https://blackcatinformatics.ca/logic/>
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX ex: <urn:gmeow:goal-demo:>
+
+ASK {
+    ?evaluation a logic:GoalEvaluation ;
+        logic:goalRequest ex:request ;
+        logic:evaluationAnchor ex:first ;
+        logic:evaluatedAgainst ex:observations ;
+        logic:goalEvidence ex:arrival ;
+        logic:goalInformation logic:InfoSupported ;
+        logic:goalExecutionStatus logic:EvaluationCompleted ;
+        logic:goalTemporalPending true ;
+        logic:goalEvaluationStatus logic:GoalEvaluationCompleted ;
+        logic:satisfactionStatus logic:Satisfied .
+    GRAPH ex:observations { ex:arrival gmeow:accordingTo ex:observer }
+    GRAPH ex:independent { ex:dissent gmeow:standpointSupportStatus gmeow:supportOpposed }
+}

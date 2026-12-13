@@ -1460,15 +1460,9 @@ const REASONER_DRIVEN_DISCHARGE: &str = "reasonerDrivenDischarge";
 /// reasoning-runtime) rather than discharged by a structural/SHACL well-formedness
 /// proxy.
 ///
-/// The signal is read from the honest `gmeow:counterExampleDischarge` marker each
-/// scenario carries (authored in `examples/flagship-acceptance.ttl`):
-/// `gmeow:reasonerDrivenDischarge` counts toward the numerator;
-/// `gmeow:structuralDischarge` — and any scenario with no marker — does not. The
-/// measure is an intrinsically bounded fraction (`1.0` = definitionally maximal:
-/// every flagship counter-example reasoner-driven), so there is nothing to
-/// calibrate; the structural proxy is the floor and the reasoner-driven
-/// counter-example is the depth target (see `LOGIC-CONFORMANCE.md`, Tests as
-/// ontology data; Principle 17/18).
+/// A reasoner marker requests a bounded execution over the exact submitted
+/// counterexample. A missing operand, failed operation or wrong failure class
+/// earns no credit.
 ///
 /// Only the slice's OWN acceptance manifest is measured: `gmeow:`-namespaced
 /// `gmeow:FlagshipScenario` individuals (the manifest lives under
@@ -1501,13 +1495,39 @@ fn flagship_counterexample_depth_axis(ctx: &ScoreContext) -> AxisScore {
             (Some(p), Some(rd)) if graph::has(ds, sid, p, rd)
         );
         if is_reasoner_driven {
-            reasoner_backed += 1;
+            let observe = || {
+                let literal = |name: &str| {
+                    let values = id(ds, &g(name))
+                        .map(|p| all_lits(ds, sid, p))
+                        .unwrap_or_default();
+                    match values.as_slice() {
+                        [value] => Ok(value.clone()),
+                        _ => Err(format!("expected one {name}")),
+                    }
+                };
+                let producer = literal("demonstratedByProducer")?;
+                let path = literal("guardedByCounterExample")?;
+                let failures = id(ds, &g("enforcesFailureClass"))
+                    .map(|p| all_iris(ds, sid, p))
+                    .unwrap_or_default();
+                let [failure] = failures.as_slice() else {
+                    return Err("expected one failure class".to_owned());
+                };
+                let source = ctx.bytes(&path).ok_or_else(|| format!("missing {path}"))?;
+                gmeow_logic::flagship::discharge(scenario, &producer, failure, source)
+                    .map_err(|err| err.to_string())
+            };
+            match observe() {
+                Ok(_) => reasoner_backed += 1,
+                Err(reason) => findings.push(advisory(
+                    "slice-quality.flagship.counterexample-unverified",
+                    format!("Native counterexample for {scenario} lacks matching execution evidence. {reason}"),
+                )),
+            }
         } else {
             findings.push(advisory(
                 "slice-quality.flagship.counterexample-structural-only",
-                format!(
-                    "flagship scenario {scenario} discharges its guarding counter-example with a structural/SHACL well-formedness proxy, not a reasoner-driven counter-example — raise it so the native solver observes the missing entailment at reasoning-runtime, marking it gmeow:reasonerDrivenDischarge (LOGIC-CONFORMANCE.md, Tests as ontology data; Principle 17/18)."
-                ),
+                format!("The counterexample for {scenario} has structural evidence only."),
             ));
         }
     }

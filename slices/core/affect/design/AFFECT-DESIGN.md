@@ -172,7 +172,7 @@ existing machinery rather than minting a parallel copy.
   attribution, two-critics-coexist, and unspecified-≠-universal are the foundation's
   standpoint indexing (Principle 9), not new machinery.
 
-### On the correspondence calculus (`take1`)
+### On the correspondence calculus [rationale](../../../grounding/logic/design/correspondence/rationale.md)
 
 Every external link in this design is a `logic:Correspondence` (the ninth IR node
 kind), and every external surface is a **lowering** in the *same*
@@ -221,8 +221,7 @@ registers · affect — "no global ought, only ought-according-to"):
   episode (`gmeow:AffectiveExperience`) is a *perdurant*, so it subclasses
   mentation's `gmeow:Experience` / `gmeow:MentalProcess` (typed by a
   `gmeow:MentalProcessType`) and links to the mode it realizes via mentation's
-  `gmeow:realizesMentalMoment` — exactly the bridge decision #2's example already
-  uses. `gmeow:MentalMoment` *explicitly excludes* occurrents, so the
+  `gmeow:realizesMentalMoment`. `gmeow:MentalMoment` *explicitly excludes* occurrents, so the
   mode/experience cut is enforced by the foundation, not merely asserted here.
 - **The appraisal axes point *into* teleology.** `goal-relevance` and
   `goal-congruence` read against teleology's `gmeow:Goal` / `gmeow:Desire` /
@@ -380,9 +379,8 @@ hierarchy.
 ### 8. Suppression handles revision
 
 Affective memory changes. A subject may later reject a prior self-report, a model
-may retract an attribution, or a narrative analysis may be superseded by a better
-reading. The old claim is not deleted. It is closed, superseded, or suppressed
-using the project-wide revision/suppression machinery.
+may retract an attribution, or a new interpretation may replace an earlier one. Ordinary revision
+retains the earlier claim under the [lifecycle rules](../../../../docs/claim-lifecycle.md).
 
 Affect is especially privacy-sensitive. Projection layers must be able to
 withhold, coarsen, or suppress affective values without erasing canonical history.
@@ -431,7 +429,7 @@ orientation. **The direction of the vector is the quality; the labels ride along
 ### Magnitudes, intensity, and gradation
 
 Each axis carries a **magnitude** — a reading on a declared scale/profile
-(decision #6: range, midpoint, polarity, transform). Two derived quantities
+(range, midpoint, polarity and transform). Two derived quantities
 matter:
 
 - **Overall intensity is a derived view, computed under a declared
@@ -443,8 +441,7 @@ matter:
   weighted / metric-tensor form.
 - **Gradation within a quality** (annoyance → anger → rage; sadness → grief →
   despair) is **magnitude scaling along a roughly fixed direction** — exactly the
-  Stem 1→2→3 pattern in Ithkuil's affect roots. This is the razor for decision #3
-  and §7: intensity bands are *not* new `EmotionType` primitives.
+  Stem 1→2→3 pattern in Ithkuil's affect roots. Treat intensity bands as scale values (§7).
 
 ### The vector is a bundle of appraisal cells (no new heavy machinery)
 
@@ -584,7 +581,7 @@ Use these razors during implementation review.
 | "The model sounded frustrated." | expression/style observation plus model/classifier provenance; any `Emotion` attribution is a claim, not truth |
 | "The user has been anxious all week." | `Mood` or long-lived `Emotion` only when the source supports that distinction; preserve bearer and statement validity without a duration-based inference |
 | "This scene is tragic." | aesthetic/narrative `Appraisal`; tragedy is a frame-relative reading, not a global property |
-| "The classifier says joy=0.72." | model-output observation with scale/profile, confidence, evidence, and provenance; never self-report authority |
+| Classifier output `joy=0.72` | model-output observation with scale/profile, confidence, evidence, and provenance; never self-report authority |
 
 ## Sentiment and classifier tools are evidence, not ontologies
 

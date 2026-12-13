@@ -96,7 +96,7 @@ fn level_ranks_are_exactly_zero_through_five() {
 /// carriers are written in (`gmeow:awarenessScalarFunctionality`): a characteristic of one of
 /// THIS slice's properties is authored in THIS slice, so the slice consumes the `logic:`
 /// assertion vocabulary. Domain → grounding is the sanctioned direction; the reverse
-/// (a grounding slice carrying the record) is what `docs/GROUNDING.md`'s tier rule forbids.
+/// (a grounding slice carrying the record) is what `slices/grounding/README.md`'s tier rule forbids.
 #[gmeow_test_batch_macros::batch_test]
 fn slice_depends_on_is_exactly_kernel_logic_and_temporal() {
     let manifest = repo_root().join("slices/core/awareness/manifest.ttl");

@@ -99,7 +99,7 @@ into one.
 
 *Embodied in:* [`docs/RATIONALE.md`](./docs/RATIONALE.md) § The solution; `dsl/mappings/`,
 `generated/mappings/*.sssom.tsv`; the foundational bridge
-[`docs/foundational-bridging.md`](./docs/foundational-bridging.md).
+[`slices/grounding/logic/design/LOGIC-BRIDGES.md`](slices/grounding/logic/design/LOGIC-BRIDGES.md).
 
 ## 6. Greenfield — get it right, not compatible
 
@@ -185,9 +185,10 @@ recorded explicitly rather than assumed away — distinct from *how sure we are*
 *Embodied in:* [`slices/core/names/docs.md`](./slices/core/names/docs.md),
 [`slices/extensions/languages/docs.md`](./slices/extensions/languages/docs.md),
 [`docs/identity-mapping.md`](./docs/identity-mapping.md),
-[`docs/standpoints.md`](./docs/standpoints.md) (no preferred/primary claim — a contested fact is
+[self-asserted identity](docs/POSITIONS/identity.md), [language identity](docs/POSITIONS/languages.md),
+[standpoints](docs/POSITIONS/standpoints.md) (no preferred/primary claim — a contested fact is
 several coequal standpoint-indexed claims). *Tested by:* the 7-axis orthogonality matrix tests;
-`tests/test_standpoint.py` (coexistence + no-preferred-claim guards).
+[standpoint cases](crates/validate/tests/conformance_cases/conformance_standpoint.rs) (coexistence + no-preferred-claim guards).
 
 ## 10. Suppression for revision; governed erasure
 
@@ -218,7 +219,7 @@ stores. See [claim lifecycle](./docs/claim-lifecycle.md).
 the `gmeow:GranularityLevel` axis, `fnCoarsenToGranularity` (coarsen — aligned to
 `dpv:Generalisation`); [`docs/projections.md`](./docs/projections.md);
 [`docs/identity-mapping.md`](./docs/identity-mapping.md);
-[`docs/standpoints.md`](./docs/standpoints.md) (a standpoint tenure whose holder withdrew
+[revision and erasure](docs/POSITIONS/revision-and-erasure.md) (a standpoint tenure whose holder withdrew
 it is suppressed, not deleted; a tenure that merely closed is not). *Tested by:* the projection
 suppression tests.
 
@@ -393,8 +394,7 @@ becomes **actual axioms**; the lints survive as projection-conformance tests ove
 so nothing is lost in the move from lint to logic.
 
 The native `logic:` solver is the **reasoning authority** and the single reasoner on-gate; the OWL projection and the Datalog / SHACL
-engines become **secondary validators of their projected fragments**. This supersedes the
-OWL-2-DL-core framing of Principles 2, 8, and 12 (annotated there). Correctness is **verified by
+engines validate their projected fragments. Correctness is **verified by
 construction** (Principle 7): the **Rust core is canonical** (the native gmeow RDF 1.2,
 SPARQL, and relational logic engines — the Principle 13 tool pattern). Committed regression
 goldens and external corpora remain engine-independent evidence, never self-authored truth;
@@ -515,8 +515,8 @@ graph carries its own proof of correctness.
 *Embodied in:* the Rust-native release fold + sign + verify stage
 ([`crates/pipeline/src/stages/release.rs`](./crates/pipeline/src/stages/release.rs),
 `fold_release_bundle` + `verify_release_bundle`) over the snapshot composer's signing path
-([`crates/pipeline/src/gts_profile.rs`](./crates/pipeline/src/gts_profile.rs), the single production
-entry to `purrdf::gts_compose::emit_gts`) and the native verify
+([`crates/gts-profile/src/lib.rs`](./crates/gts-profile/src/lib.rs), the production entry
+`emit_gmeow_gts`) and the native verify
 path ([`gmeow_gts::verify`]), the thin `release-bundle` + `verify-release-bundle` CLI commands, the
 Rust `conformance-report` roll-up ([`crates/conformance`](./crates/conformance)), the `make
 full-release` / `make verify-release` / `make release-publish` lanes, and the release-evidence frame
@@ -571,17 +571,21 @@ measure.
 
 **The layers interlock through registered seams, and the three form one co-foundational
 kernel.** A `math:` expression denotes into a `logic:` term; a `lang:` form denotes into a
-`logic:` formula through a reified, kind-typed denotation record; `logic:` never depends back on
-either. Between `lang:` and `math:` the seams run both ways and are few: mathematical notation is
-realized on the general `lang:` rendering theory (`math:ExpressionRendering` ⊑ `lang:Rendering`),
-and `lang:`'s own declared and measured magnitudes ground in `math:Quantity` — because rendering
-is language and a dimensioned magnitude is mathematics, wherever each appears.
+`logic:` formula through a reified, kind-typed denotation record. Both peers use canonical
+logic declarations to state their laws. Logical meaning is independent of either peer.
+Logic refers to its peers for the SUMO quantity bridge source, the quantities compared
+by goal criteria, verification of logical notation and digest datatypes for source identity.
+Language envelopes use the same digest datatypes. Mathematical notation uses the general
+`lang:` rendering theory (`math:ExpressionRendering` ⊑ `lang:Rendering`), and language
+measurements use `math:Quantity`. Language competency queries may inspect mathematical
+expressions, rendering requests and finite sets of regular expression observations to
+check a reading. Mathematics owns the meaning of those records.
 Formal-language-theoretic facts about grammars (generated languages as sets, automaton
 equivalence) remain `math:` objects referencing `lang:` individuals, exactly as `logic:` keeps its
 quantitative facets abstract for `math:` objects to satisfy. The kernel is therefore a declared
 peerage (`gmeow:sliceCoFoundationalWith`), not an internal dependency ladder: `gmeow:sliceDependsOn`
 stays acyclic everywhere, every inter-layer reference must land on a seam registered in the
-grounding contract ([`docs/GROUNDING.md`](./docs/GROUNDING.md)), and a new seam is a
+[grounding contract](slices/grounding/README.md) for [the three peers](docs/POSITIONS/grounding.md), and a new seam is a
 constitutional change, never a convenience edit.
 
 **Each layer carries a signature never-conflate rule** — the Principle 1 never-overclaim
@@ -593,7 +597,7 @@ grounds GMEOW's own axioms and foundation, `math:` its own quantities, counts, a
 
 Domain slices stand **on** the layers, never beside them: `observations`, `notation`, `language`,
 `names`, and their peers graft onto the grounding substrate, and where a grounding-layer term
-strictly supersedes a domain term the inferior term is removed (Principle 6) — compatibility for
+fully expresses the meaning of a domain term the inferior term is removed (Principle 6) — compatibility for
 consumers lives in the generated projections (Principle 4), never in the canon.
 
 **Extends Principle 17.**

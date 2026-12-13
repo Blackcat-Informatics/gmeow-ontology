@@ -11,5 +11,9 @@
 @prefix ex:    <http://example.org/logic/> .
 
 ex:counterfactualWitness a logic:CounterfactualAcceptanceWitness ;
-    ex:executesNativeProducer "logic::counterfactual::construct_and_resolve" ;
-    ex:observesRuntimeFailure logic:UnentrenchedCounterfactual .
+    ex:query """:- prefix(ex, 'http://example.org/logic/').
+:- counterfactual('urn:example:revision', 'urn:example:base').
+:- assume(ex:flag(ex:x, ex:blue)).
+:- assume(ex:flag(ex:x, ex:green)).
+?- ex:flag(ex:x, Z).
+""" .

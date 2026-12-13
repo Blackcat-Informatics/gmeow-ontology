@@ -83,7 +83,8 @@ const SIMPLE: &str = r#"
 <urn:cell> a gm:ProjectionMapping;
   gm:hasMappingPattern [gm:anchor "s"; gm:value "v";
     gm:atom ([gm:subjectVar "s"; gm:predicate <urn:source>; gm:objectVar "v"])];
-  gm:hasBinding [gm:profile "test"; gm:toPredicate <urn:view>; gm:relation "="; gm:mnemomorphic true].
+  gm:hasBinding [gm:profile "test"; gm:toPredicate <urn:view>; gm:relation "=";
+    gm:morphismClass <https://blackcatinformatics.ca/logic/SectionRetraction>; gm:mnemomorphic true].
 "#;
 
 #[test]
@@ -250,6 +251,10 @@ fn unsupported_expression_has_loss_evidence_without_a_placeholder_binding() {
                 && drop.contains("unsupportedOperator"))
     );
     assert!(!lowered.queries["test.rq"].contains("unsupportedOperator"));
+    let error = lowered.bindings[0]
+        .forward_cell()
+        .expect_err("an omitted bind cannot authorize cell execution");
+    assert!(error.to_string().contains("unsupportedOperator"));
 }
 
 #[test]
@@ -481,7 +486,10 @@ fn complete_source_and_binding_identity_prevents_report_relation_and_law_aliases
             let typed = lookup.binding(cell, binding).unwrap();
             assert_eq!(typed.morphism_class, binding.lattice().1);
             let legs = &lowered.legs[&key];
-            assert_eq!(legs.put.is_some(), binding.mnemomorphic);
+            assert_eq!(
+                legs.put.is_some(),
+                binding.mnemomorphic && typed.morphism_class.is_injective_rung()
+            );
             let correspondence_iri = lookup
                 .binding_keys()
                 .iter()

@@ -411,6 +411,10 @@ fn summary_md(
         }
     }
 
+    let positions: Vec<_> = pages
+        .iter()
+        .filter(|p| matches!(p,Page::Project(dir) if dir.starts_with("positions/")))
+        .collect();
     let mut out = String::new();
     out.push_str("# Summary\n\n");
     // Landing is the prefix chapter (before the numbered list).
@@ -424,6 +428,7 @@ fn summary_md(
         // The prefix chapter and every nested child are emitted under their
         // parent, not at the top level.
         match page {
+            Page::Project(dir) if dir.starts_with("positions/") => continue,
             Page::Landing
             | Page::Slice(_)
             | Page::SliceDocument { .. }
@@ -442,6 +447,7 @@ fn summary_md(
 
         // Emit this parent's nested children (if it is a parent).
         let children: &[&Page] = match page {
+            Page::Project(dir) if dir == "positions" => &positions,
             Page::SliceIndex => &slices,
             Page::ConcernIndex => &concerns,
             Page::RecipeIndex => &recipes,

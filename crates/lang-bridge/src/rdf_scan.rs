@@ -172,6 +172,40 @@ pub(crate) fn label_of(ds: &RdfDataset, subject: TermId) -> Option<String> {
         .find_map(|o| literal_of(ds, o))
 }
 
+/// Read a functional source field without silently selecting among competing values.
+pub(crate) fn one_lang(
+    ds: &RdfDataset,
+    subject: TermId,
+    name: &str,
+) -> Result<Option<TermId>, IngestDiagnostic> {
+    match objects(ds, subject, &format!("{LANG_NS}{name}")).as_slice() {
+        [] => Ok(None),
+        [one] => Ok(Some(*one)),
+        _ => Err(unrepresentable(format!(
+            "{} has conflicting lang:{name} values",
+            term_label(ds, subject)
+        ))),
+    }
+}
+
+/// An inflection entails lexical membership even when reading an unmaterialized source.
+pub(crate) fn word_lexeme(
+    ds: &RdfDataset,
+    word: TermId,
+) -> Result<Option<TermId>, IngestDiagnostic> {
+    let member = one_lang(ds, word, "lexemeOf")?;
+    let inflection = one_lang(ds, word, "inflectionOf")?;
+    if let (Some(a), Some(b)) = (member, inflection)
+        && a != b
+    {
+        return Err(unrepresentable(format!(
+            "{} has conflicting lang:lexemeOf and lang:inflectionOf",
+            term_label(ds, word)
+        )));
+    }
+    Ok(member.or(inflection))
+}
+
 /// The single object IRI of `(subject, predicate)`, or `None` where the edge is absent; the
 /// FIRST in deterministic order where several are present (the caller decides whether that is
 /// a hard fail).

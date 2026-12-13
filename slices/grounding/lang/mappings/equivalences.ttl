@@ -280,15 +280,15 @@ lang:LexicalConcept skos:closeMatch ontolex:LexicalConcept {|
     logic:preservationKind logic:ValidationOnly
 |} .
 
-lang:evokes skos:closeMatch ontolex:evokes {|
+lang:evokes skos:closeMatch ontolex:isLexicalizedSenseOf {|
     a logic:GroundingCorrespondence ;
     gmeow:sssomFile "gmeow-ontolex.sssom.tsv" ;
     gmeow:justification semapv:ManualMappingCuration ;
     gmeow:confidence 0.9 ;
-    gmeow:objectLabel "ontolex:evokes" ;
-    gmeow:comment "lang:evokes relates a sense to the lexical concept it evokes — the OntoLex ontolex:evokes peer. closeMatch." ;
+    gmeow:objectLabel "ontolex:isLexicalizedSenseOf" ;
+    gmeow:comment "lang:evokes relates a sense to the lexical concept it evokes — the OntoLex ontolex:isLexicalizedSenseOf peer. closeMatch." ;
     logic:sourceEndpoint lang:evokes ;
-    logic:targetEndpoint ontolex:evokes ;
+    logic:targetEndpoint ontolex:isLexicalizedSenseOf ;
     logic:morphismClass logic:AffineCorrespondence ;
     logic:morphismKind logic:InstitutionMorphism ;
     logic:preservationKind logic:ValidationOnly

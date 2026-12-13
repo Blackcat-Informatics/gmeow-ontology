@@ -26,7 +26,7 @@ ex:cats_form a ontolex:Form ;
     lexinfo:number lexinfo:plural .
 
 ex:cat_sense a ontolex:LexicalSense ;
-    ontolex:evokes ex:feline_concept ;
+    ontolex:isLexicalizedSenseOf ex:feline_concept ;
     skos:definition "A small domesticated carnivorous mammal." .
 
 # "feline": an adjective whose single sense evokes the same shared concept as "cat" — so
@@ -40,7 +40,7 @@ ex:feline_form a ontolex:Form ;
     ontolex:writtenRep "feline" .
 
 ex:feline_sense a ontolex:LexicalSense ;
-    ontolex:evokes ex:feline_concept ;
+    ontolex:isLexicalizedSenseOf ex:feline_concept ;
     skos:definition "Of or relating to cats." .
 
 ex:feline_concept a ontolex:LexicalConcept .

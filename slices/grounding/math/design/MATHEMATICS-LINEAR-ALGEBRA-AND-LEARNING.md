@@ -3,18 +3,12 @@
 
 # GMEOW Mathematics — Linear Algebra, Learning, and Representation
 
-> The **linear-algebra-and-learning charter** of the GMEOW Mathematics design set: inner-product
-> spaces and subspaces, matrix decompositions and PCA, statistical and representation learning,
-> embeddings and latent spaces, and the tensor structure of AI systems. It carries two flagships —
-> the **KG-projection / PCA-of-residuals** case and **an AI describing its own structure** — and is
-> the most author-heavy charter, because the survey found almost no external ontology for
-> decompositions, latent spaces, or representation geometry
-> ([`MATHEMATICS-REFERENCES.md`](MATHEMATICS-REFERENCES.md)). It builds on the algebra and geometry
-> charters and gates through [`MATHEMATICS-CONFORMANCE.md`](MATHEMATICS-CONFORMANCE.md).
->
-> **Reading this charter.** The declarative present tense is normative: "X is" means a conforming
-> realization implements X, established by the slice's canonical `module.ttl` axioms and `logic:Constraint` records, competency queries, and the
-> projection loss ledger.
+[Grounding](../../README.md) · [Mathematics](../docs.md) · [Logic](../../logic/docs.md) · [Language](../../lang/docs.md)
+
+A declared space, a numerical factorization and an interpretation of a
+coordinate carry different obligations. Start with the [algebra](MATHEMATICS-ALGEBRA.md)
+and [geometry](MATHEMATICS-ANALYSIS-AND-GEOMETRY.md) of the operands. Use
+[conformance](MATHEMATICS-CONFORMANCE.md) to locate checks on the records.
 
 ## Purpose
 
@@ -42,7 +36,7 @@ ambiguous ([`MATHEMATICS-ANALYSIS-AND-GEOMETRY.md`](MATHEMATICS-ANALYSIS-AND-GEO
 Decompositions — `math:Eigendecomposition`, `math:SingularValueDecomposition` — are first-class
 objects with declared operands and outputs. The registered eigen grounding in
 [`mappings/equivalences.ttl`](../mappings/equivalences.ttl) is a `skos:closeMatch`
-from `math:Eigendecomposition` to Wikidata `wd:Q190524`, eigenvectors and eigenvalues,
+from `math:Eigendecomposition` to [Wikidata Q190524](https://www.wikidata.org/wiki/Q190524)<!-- cite:math-charter-q190524 -->, eigenvectors and eigenvalues,
 with `logic:AffineCorrespondence`, `logic:InstitutionMorphism` and
 `logic:ValidationOnly` preservation. It relates the decomposition to the broader
 eigenvalue/eigenvector concept; it asserts neither identity nor executable numerical
@@ -96,7 +90,7 @@ without a general cross-platform byte-identity claim for that output.
 These implementation boundaries describe inspected source, not fresh execution.
 
 The existing native grounding is `math:InnerProductSpace skos:exactMatch`
-to [Wikidata Q214159](https://www.wikidata.org/wiki/Q214159), inner product
+to [Wikidata Q214159](https://www.wikidata.org/wiki/Q214159)<!-- cite:math-charter-q214159 -->, inner product
 space, with `logic:WellBehavedLens`, `logic:InstitutionMorphism` and
 `logic:SoundUnderApproximation` preservation. The concept correspondence
 supplies neither a form-law proof nor a numerical execution certificate.
@@ -148,7 +142,7 @@ subspace classifier or complex orthogonal-complement construction.
 The native grounding in
 [`mappings/equivalences.ttl`](../mappings/equivalences.ttl) is a
 `skos:exactMatch` from `math:Subspace` to
-[Wikidata Q728435](https://www.wikidata.org/wiki/Q728435), linear subspace,
+[Wikidata Q728435](https://www.wikidata.org/wiki/Q728435)<!-- cite:math-charter-q728435 -->, linear subspace,
 with `logic:WellBehavedLens`, `logic:InstitutionMorphism` and
 `logic:SoundUnderApproximation` preservation. This concept correspondence
 supplies no individual closure proof, numerical construction or execution receipt.
@@ -192,7 +186,7 @@ scalars is explicit, never inferred from a number or vector label.
 
 In finite dimension, `A = QΛQ⁻¹` requires a complete eigenbasis. The columns of
 invertible `Q` are the eigenvectors, and diagonal `Λ` lists their eigenvalues in
-matching order. The operator `A` need not be invertible: in a supplied ordered
+matching order. Invertibility of `A` is unnecessary. In a supplied ordered
 real basis, `A = diag(0,3)` has `Q = I`, `Λ = diag(0,3)` and the nonzero
 eigenvector `(1,0)` for eigenvalue zero. General operators need not be
 diagonalizable. Orthonormality or a unitary `Q` requires the corresponding
@@ -230,7 +224,8 @@ The diagonal entries of `Σ` are real and nonnegative. Singular and rectangular
 maps admit this factorization without an inverse or an eigenbasis of `A`.
 Preserve both inner products: changing them may change the singular values. This
 finite matrix statement supplies no SVD for an arbitrary infinite-dimensional
-operator.
+operator. See the [LAPACK Users’ Guide](https://www.netlib.org/lapack/lug/node32.html)<!-- cite:math-svd-factors -->
+for the real and complex matrix conventions.
 
 For `m×n` matrix `A`, `k = min(m,n)` and exact rank `r`, the following conventions
 make factor dimensions and zero treatment explicit. Source names vary; preserve
@@ -264,7 +259,7 @@ distinct mathematical roles even when particular numbers coincide.
 
 The registered SVD grounding in
 [`mappings/equivalences.ttl`](../mappings/equivalences.ttl) is `skos:exactMatch`
-to Wikidata `wd:Q420904`, with `logic:WellBehavedLens`,
+to [Wikidata Q420904](https://www.wikidata.org/wiki/Q420904)<!-- cite:math-charter-q420904 -->, with `logic:WellBehavedLens`,
 `logic:InstitutionMorphism` and `logic:SoundUnderApproximation` preservation.
 This concept relation supplies no factor matrices, numerical algorithm or
 execution certificate. The ordinary scene and PCA fixtures name SVD descriptors
@@ -320,7 +315,7 @@ calculation.
 
 The registered LinearMap grounding in
 [`mappings/equivalences.ttl`](../mappings/equivalences.ttl) is `skos:exactMatch`
-to Wikidata `wd:Q207643`, with `logic:WellBehavedLens`,
+to [Wikidata Q207643](https://www.wikidata.org/wiki/Q207643)<!-- cite:math-charter-q207643 -->, with `logic:WellBehavedLens`,
 `logic:InstitutionMorphism` and `logic:SoundUnderApproximation` preservation.
 It relates the linear-map concept; it does not prove an individual map's laws,
 calculate its image or rank, or certify an executable implementation.
@@ -363,7 +358,7 @@ The pair carrier is distinct from the abstract `math:RationalNumber` and the
 decimal `0.25`; `(1,3)` retains a third without a finite decimal truncation.
 A terminating decimal or a mathematical infinite periodic expansion can be exact,
 while a rounded or truncated evaluation is an approximation. In
-[W3C XML Schema 1.1 Part 2](https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/),
+[W3C XML Schema 1.1 Part 2](https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/)<!-- cite:math-rational-carrier-charter-datatypes -->,
 section 3.3.3 defines decimal values through integers divided by powers of ten,
 and section 3.4.13 gives integer its unbounded mathematical value space. These
 datatype contracts supply neither an unlimited-integer implementation nor a
@@ -440,13 +435,13 @@ vector equally likely to be `(1,0)` or `(-1,0)` under the standard Euclidean inn
 product, `μ = 0` and `C = diag(1,0)`. Its zero eigenvalue is legitimate, and no
 inverse is needed. Missing covariance is distinct from zero covariance. Repeated
 eigenvalues do not choose unique eigenvectors; preserve supplied component and
-normalization evidence independently of the operator declaration.
+normalization evidence independently of the covariance declaration.
 
-The class is not limited to finite matrices. Infinite-dimensional use states its
-analytic assumptions; a strongly measurable Hilbert-valued random element with
-finite second moment supplies a standard sufficient setting for the bounded
-covariance construction. Do not transfer a finite-dimensional eigenbasis or
-spectral result to an arbitrary operator without its hypotheses.
+For a strongly measurable Hilbert-valued random element with finite second
+moment, Cauchy–Schwarz bounds the centered covariance form on u and v by
+`E[‖X−μ‖²] ‖u‖ ‖v‖`. This gives a bounded form. A finite-dimensional
+eigenbasis argument alone cannot establish a spectral result for an
+arbitrary operator.
 
 `math:covarianceOperator` points from the analysis to its declared covariance
 operand, distinct from its data input, solver and reported outputs. The current
@@ -467,14 +462,12 @@ retain and retrieve the declared operator role; they do not perform those
 statistical operations.
 
 The native grounding is a `skos:closeMatch` from `math:CovarianceOperator` to
-[Wikidata Q5178900](https://www.wikidata.org/wiki/Q5178900), with
+[Wikidata Q5178900](https://www.wikidata.org/wiki/Q5178900)<!-- cite:math-covariance-charter-grounding -->, with
 `logic:AffineCorrespondence`, `logic:InstitutionMorphism` and
-`logic:ValidationOnly` preservation. The target's linked
-[covariance-operator reference](https://en.wikipedia.org/wiki/Covariance_operator)
-discusses Hilbert operators and broader Banach covariance forms. It supplies
-conceptual context, not proof of this centered complex-adjoint convention or
-equivalence across analytic settings. The correspondence supplies no numerical
-construction, spectral result or execution certificate.
+`logic:ValidationOnly` preservation. The linked
+[covariance-operator overview](https://en.wikipedia.org/wiki/Covariance_operator)<!-- cite:math-covariance-charter-analytic-context -->
+is secondary context. The displayed formulas above fix the local convention.
+The correspondence supplies no numerical construction or execution certificate.
 
 ### Directions, loading coefficients and sample scores
 
@@ -483,7 +476,7 @@ eigenvector of the supplied covariance in the declared geometry.
 `math:LoadingVector` names its coefficient representation in the supplied
 ordered feature basis. These are distinct descriptive roles without a global
 disjointness or resource-inequality rule. In
-[Jolliffe and Cadima's PCA review](https://doi.org/10.1098/rsta.2015.0202),
+[the PCA review](https://doi.org/10.1098/rsta.2015.0202)<!-- cite:math-pca-outputs-charter-conventions -->,
 section 2(a), equation 2.1 and the following terminology discussion, the
 linear combinations of variables are called principal components and their
 coefficient eigenvectors supply the loadings. The review explicitly notes the
@@ -554,7 +547,7 @@ pairing or sort components by variance. These are inspected implementation
 boundaries, not fresh numerical execution claims.
 
 The native grounding for `math:PrincipalComponent` is `skos:relatedMatch`
-to [Wikidata Q3555174](https://www.wikidata.org/wiki/Q3555174), eigenvector,
+to [Wikidata Q3555174](https://www.wikidata.org/wiki/Q3555174)<!-- cite:math-pca-outputs-charter-grounding -->, eigenvector,
 with `logic:AffineCorrespondence`, `logic:InstitutionMorphism` and
 `logic:ValidationOnly` preservation. The generic concept omits the selected
 covariance/PCA-output specialization; this relation asserts neither identity,
@@ -568,10 +561,8 @@ share, distinct from an unnormalized variance amount. For a supplied
 positive-semidefinite covariance with positive finite total variance `t`,
 the share is `λ/t`, where `λ` is that component's nonnegative covariance
 eigenvalue and `t` is the covariance trace. This is the ratio described by
-[Jolliffe and Cadima's 2016 PCA review](https://doi.org/10.1098/rsta.2015.0202),
-section 2(a), equation 2.6. The
-[public full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC4792409/) also
-distinguishes individual shares from the proportion of a retained component set.
+[the PCA review, §2(a), equation 2.6](https://doi.org/10.1098/rsta.2015.0202)<!-- cite:math-explained-variance-charter-formula -->.
+Distinguish each component's share from the proportion for a retained set.
 
 For covariance `diag(3,1,0)`, total variance is `4` and the associated component
 ratios are `3/4`, `1/4` and `0`. Retaining the first direction retains `3/4`
@@ -607,14 +598,12 @@ belongs to. Repeated RDF assertions and resource counts add no association,
 order or mathematical multiplicity.
 
 The native `skos:relatedMatch` to
-[Wikidata Q2510752](https://www.wikidata.org/wiki/Q2510752), Explained variation,
+[Wikidata Q2510752](https://www.wikidata.org/wiki/Q2510752)<!-- cite:math-explained-variance-charter-grounding -->, Explained variation,
 has `logic:AffineCorrespondence`, `logic:InstitutionMorphism` and
-`logic:ValidationOnly` preservation. The target's linked
-[explained-variation reference](https://en.wikipedia.org/wiki/Explained_variation)
-spans modelling/dispersion contexts and mentions PCA. That broader context
-supplies neither identity with the canonical per-component ratio nor a universal
-R-squared interpretation, analytic equivalence, numeric conversion or execution
-certificate. The original GMEOW definition remains the local authority.
+`logic:ValidationOnly` preservation. The
+[explained-variation overview](https://en.wikipedia.org/wiki/Explained_variation)<!-- cite:math-explained-variance-charter-context -->
+is secondary context. The match supplies no universal R-squared interpretation,
+numerical conversion or execution certificate.
 
 Core classes: `math:PCAAnalysis`, `math:PrincipalComponent`, `math:LoadingVector`,
 `math:ScoreVector`, `math:ExplainedVariance`, `math:ProjectionResidual`, and
@@ -648,40 +637,28 @@ Core classes: `math:LearnedModel`, `math:LossFunction`, `math:OptimizationProble
 Core properties: `math:embeddingSource`, `math:targetSpace`, `math:embeddingFunction`,
 `math:embeddingModel`, `math:objectiveFunction`, `math:constraint`, and `math:latentDimensionOf`.
 
-A `math:Embedding` names its source object, target space, embedding function, and model; a
-`math:KnowledgeGraphEmbedding` maps a graph into a `math:LatentSpace`. Training is a
-`math:OptimizationProblem` (objective + constraints; optimization structure is largely authored,
-[`MATHEMATICS-REFERENCES.md`](MATHEMATICS-REFERENCES.md)) minimizing a `math:LossFunction`; the
-gradient machinery is the calculus charter's derivatives, and natural-gradient / Fisher-information
-geometry is the authored information-geometry material. Latent-space and dimension *semantics* are
-GMEOW-original — no external ontology exists.
+A `math:KnowledgeGraphEmbedding` identifies its source graph, latent space,
+embedding function and model. When training is represented as an
+optimization problem, specify the loss, variables and constraints.
 
-The *credence* a latent direction means something is itself first-class, and it has two sibling
-sources over the SAME `math:ResidualInterpretationClaim` surface. The status-quo signal is
-**similarity-derived** (`math:similarityDerivedCredence`): confidence read off embedding-space
-proximity — nearest-neighbour retrieval, cosine similarity, clustering density. Its topological sibling
-is **persistence-derived** (`math:persistenceDerivedCredence`): confidence read off how long the
-topological feature a direction realizes *survives* across a `math:Filtration` of the embedded image —
-the `math:PersistenceLifetime`'s death − birth
-([`MATHEMATICS-ANALYSIS-AND-GEOMETRY.md`](MATHEMATICS-ANALYSIS-AND-GEOMETRY.md)). The two are one axis,
-`math:CredenceDerivationKind`, minted with both members rather than a lone new individual, so which
-evidence a confidence rests on is queryable rather than implicit. A `math:StabilityCalibrationRecord`
-ties the persistence evidence (`math:calibrationEvidence`), the derivation kind
-(`math:credenceDerivationKind`), and the stability guarantee (`math:stabilityGuarantee`,
-`math:bottleneckStabilityTheorem`) to the produced confidence, which lands as `logic:confidence` on the
-held `math:ResidualInterpretationClaim` (never `logic:probability`, never `math:ProbabilityValue`). The
-claim references the record through `gmeow:wasDerivedFrom`, so a consumer can trace a confidence back to
-the filtration, the birth/death thresholds, and the bottleneck bound that calibrated it — the whole
-point of grounding the credence rather than emitting a bare number.
+Record what supports an interpretation in `math:CredenceDerivationKind`.
+A similarity-derived claim refers to a particular comparison in the embedding
+space. A persistence-derived claim refers to a filtration and lifetime.
+Neither a cosine score nor a lifetime is an event probability.
 
-> **Hard rule — a persistence-derived credence is warranted, not a heuristic.** A
-> `math:StabilityCalibrationRecord` must name its persistence evidence, its derivation kind, and the
-> stability theorem underwriting it, or it is ill-formed (`math:UngroundedStabilityCalibration`,
-> [`MATHEMATICS-CONFORMANCE.md`](MATHEMATICS-CONFORMANCE.md)); the filtration and the lifetime it rests
-> on must themselves be structurally complete (`math:UnderspecifiedFiltration`,
-> `math:UnderspecifiedPersistenceLifetime`). The stability theorem is why the calibration is sound: the
-> bottleneck bound guarantees that a small perturbation of the underlying function moves the persistence
-> — and hence the credence — by a bounded amount.
+For `math:persistenceDerivedCredence`, link the held
+`math:ResidualInterpretationClaim` to its `math:StabilityCalibrationRecord`
+via `gmeow:wasDerivedFrom`. Name the evidence, derivation kind and stability
+guarantee. Missing records or roles concern `math:UngroundedStabilityCalibration`,
+`math:UnderspecifiedFiltration` and `math:UnderspecifiedPersistenceLifetime`.
+
+The [bottleneck theorem](MATHEMATICS-ANALYSIS-AND-GEOMETRY.md#persistent-homology--filtrations-lifetimes-and-stability)
+bounds diagram changes under its hypotheses. A threshold rule for turning
+persistence into confidence can jump at the threshold even as the lifetime
+varies arbitrarily little. Justify the confidence policy separately and
+record `logic:confidence` on the claim. A
+[statistical calibration diagnostic](MATHEMATICS-STATISTICS.md#model-comparison-and-calibration)
+requires data about predicted and observed outcomes.
 
 ## Dimensional reduction, information measures, and vector-symbolic operations
 
@@ -690,12 +667,18 @@ its output. Every run names its input, exact target dimension, and output `math:
 `math:UMAPReduction`, `math:IsomapReduction`, initialization, reconstruction, intrinsic-dimension,
 and path records specialize or qualify that frame. A lower-dimensional coordinate array is never
 given semantic meaning by the reduction itself: interpretations remain observation claims with a
-vantage and evidence.
+vantage and evidence. For example, the neighborhood construction in
+[the UMAP paper](https://arxiv.org/pdf/1802.03426)<!-- cite:math-umap-neighborhood -->
+depends on the selected neighborhood size. Retain that parameter and the metric.
 
 The information family distinguishes `math:Entropy`, `math:MutualInformation`,
 `math:KullbackLeiblerDivergence`, `math:CrossEntropy`, `math:FisherInformation`, and
-`math:Surprisal` under `math:InformationMeasure`; their verified Wikidata links are identity anchors,
-not substitutes for GMEOW's explicit probability and operand frames. `math:VectorBinding`,
+`math:Surprisal` under `math:InformationMeasure`. State the probability model,
+operand order and logarithm base. For a finite distribution, the entropy
+`−Σ pᵢ log pᵢ` uses zero contribution at a zero probability. See
+[A Mathematical Theory of Communication, Theorem 2](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf)<!-- cite:math-entropy -->.
+
+`math:VectorBinding`,
 `math:VectorBundling`, and `math:VectorUnbinding` name reusable vector-symbolic operations, while
 recovery quality and semantic readings remain measured, framed results rather than properties of
 the vectors.
@@ -708,20 +691,17 @@ Core classes: `math:TensorComputationGraph`, `math:NeuralLayer`, `math:WeightTen
 Core properties: `math:computationNode`, `math:tensorOperation`, `math:weightOf`,
 `math:parameterSpaceOf`, and `math:architectureOf`.
 
-A neural network's forward pass **is** a `math:TensorComputationGraph` — an expression AST whose
-operators are tensor operations (matmul, contraction, `math:AttentionOperation` as a bilinear form),
-whose leaves are `math:WeightTensor`s living in a `math:ParameterSpace`, and whose structure is the
-architecture. This reuses the expression AST wholesale: the graph is `math:ApplicationExpression`s
-over tensor operators. The AI's *reflection* on that structure — "these dimensions encode X" — is
-carried at the `logic:` metalevel (statements-as-objects) and the metacognition slice, exactly the
-residual-meaning discipline above. This is the **dogfooding apex**: the grounding layer represents the
-structure of the system using it, lifted from any ONNX/model graph via the bridge
-([`MATHEMATICS-BRIDGES.md`](MATHEMATICS-BRIDGES.md)).
+A `math:TensorComputationGraph` describes operations and dependencies.
+An application may consume input tensors, constants or weights. A tensor's
+shape alone cannot identify which role it plays. The
+[ONNX bridge](MATHEMATICS-BRIDGES.md) records a source interpretation.
 
-> **Flagship — AI self-structure.** Answerable when a tensor computational graph is a `math:` object
-> (the expression AST over tensors), weights are matrices in a parameter space, embeddings are latent
-> geometry with residual meaning held as observations, and the reflection on it is `logic:`
-> metalevel + metacognition — self-reference without paradox, across the `math:` and `logic:` grounding layers.
+In scaled dot-product attention the query–key dot product is bilinear,
+but the operation also scales scores, applies softmax and combines values.
+See [Attention Is All You Need, §3.2.1](https://arxiv.org/pdf/1706.03762)<!-- cite:math-attention -->.
+Treating the full attention operation as a bilinear form would discard the
+normalization. A further interpretation of a learned coordinate belongs on
+a claim with a vantage and evidence.
 
 ## A worked example — the KG residual PCA
 

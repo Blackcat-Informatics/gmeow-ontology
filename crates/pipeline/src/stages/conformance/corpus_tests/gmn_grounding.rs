@@ -57,9 +57,24 @@ fn real_math_module_round_trips() {
     module_roundtrips("math", 500);
 }
 
+/// The optimized producer runs both ordered expressions against the same input
+/// and proves exact membership independently of their distinct first spans.
 #[test]
 fn real_lang_examples_round_trip() {
     examples_roundtrip("lang");
+    let example = &observations().sources[super::super::regex_observations::SOURCE];
+    let recorded = example.regex.as_ref().expect("executed regex observations");
+    assert_eq!(recorded.input, "ab");
+    assert_eq!(recorded.language, ["a".to_owned(), "ab".to_owned()].into());
+    assert_eq!(recorded.forms.len(), 2);
+    for (pattern, span) in [("a|ab", 0..1), ("ab|a", 0..2)] {
+        assert!(
+            recorded
+                .forms
+                .values()
+                .any(|record| record.pattern == pattern && record.span == span)
+        );
+    }
 }
 
 #[test]

@@ -14,7 +14,7 @@ pub(crate) mod native;
 pub use native::{NativeModalEvidence, NativeModalSupport};
 
 mod evidence;
-pub(crate) use evidence::occurrence_id;
+pub(crate) use evidence::{EVIDENCE_PREFIX, occurrence_id};
 pub use evidence::{ModalEvaluation, ModalFrontier, ModalPremise, ModalWorldEvidence};
 
 mod composite;

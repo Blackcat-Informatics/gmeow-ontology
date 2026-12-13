@@ -589,7 +589,7 @@ fn dialect_target(dialect: &str) -> &str {
 /// tagged with the closed [`FormulaShape`](crate::ir::FormulaShape) set naming *which*
 /// first-order constructs exceed the Horn+NAF fragment — carried-and-flagged in the
 /// canonical `logic:` layer (lossless under canonical-rdf12, reached for execution through
-/// the relational-core lowering), never silently dropped (take1 §10.1 legalization). The
+/// the relational-core lowering), never silently dropped. The
 /// per-instance, closed-tag form keeps the ledger informative and the goldens stable (no
 /// free text). Emitted only when the program carries formulas, so a formula-free program's
 /// ledger is byte-unchanged.
@@ -1089,16 +1089,9 @@ pub fn assert_no_overclaim(
 /// + completed `logic:GoalEvaluation`.
 pub const SATISFIED_BY_IRI: &str = "https://blackcatinformatics.ca/gmeow/satisfiedBy";
 
-/// The drop note appended to every LOSSY projection target when the teleology
-/// materialization emitted a `gmeow:satisfiedBy` edge.
-///
-/// The exact-preservation target (`canonical-rdf12`) carries the full
-/// `logic:GoalEvaluation` structure in its materialized output and is excluded.
-pub const GOAL_EVAL_COLLAPSE_DROP: &str = concat!(
-    "logic:GoalEvaluation factored axes (satisfaction/feasibility/lifecycle status, ",
-    "satisfaction degree, criterion, evaluator/standpoint vantage multiplicity) ",
-    "collapsed to flat binary gmeow:satisfiedBy edge"
-);
+/// The construct that a flat `gmeow:satisfiedBy` edge cannot preserve.
+/// The canonical RDF projection keeps the full evaluation and its axes.
+pub const GOAL_EVAL_COLLAPSE_DROP: &str = "https://blackcatinformatics.ca/logic/GoalEvaluation";
 
 /// Targets that lose the `logic:GoalEvaluation` structure when a `satisfiedBy`
 /// collapse is present. `canonical-rdf12` is exact-preservation and carries the
@@ -1146,7 +1139,7 @@ pub(crate) fn contract_drop_notes(
         })
         .collect();
     // The full-FOL formula layer is beyond every Horn-fragment target; disclose each formula
-    // as its own shape-tagged drop (take1 §10.1 legalization — carried+flagged, never
+    // as its own shape-tagged drop (carried+flagged, never
     // silent). A formula-free program adds nothing, so its ledger is byte-unchanged.
     notes.extend(formula_residue_notes(program, target_label, representable));
     match &program.presentations {

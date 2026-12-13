@@ -24,10 +24,6 @@ ex:unnormalizedFactorGraph a math:FactorGraph ;
     # factor product over-/under-approximates the unnormalized continuous model.
     math:probabilityModelLowering logic:DependencyModel ;
     logic:preservationKind logic:SoundUnderApproximation ;
-    # The constructs the lowering cannot carry, enumerated as recorded loss (multi-valued,
-    # string-typed loss-ledger property), never dropped silently.
-    logic:unsupportedConstruct
-        "partition-function normalizer Z (intractable, so the product is left unnormalized)" ,
-        "continuous factors (approximated by discrete weighted-model-counting factors)" .
+    logic:unsupportedConstruct ex:partitionFunctionNormalizer , ex:continuousFactors .
 
 ex:factorGraphStructure a math:MathematicalObject .

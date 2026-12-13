@@ -192,6 +192,14 @@ impl WorldStore {
         Ok(())
     }
 
+    /// Freeze the current world inventory, including attributed RDF 1.2 evidence.
+    pub(crate) fn snapshot(&self) -> gmeow_errors::Result<std::sync::Arc<RdfDataset>> {
+        self.inner
+            .borrow()
+            .freeze()
+            .map_err(gmeow_errors::Diag::from)
+    }
+
     /// Return all quads in the named graph `world`, in unspecified order.
     ///
     /// Returns `Vec<[String; 4]>` where each element is

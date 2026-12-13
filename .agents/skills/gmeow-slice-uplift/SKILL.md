@@ -11,7 +11,7 @@ This skill governs the standing, issue-less lane that continuously lifts slice
 quality one capping axis at a time. It is a behavioural contract: follow it in
 order, do not skip steps, and cite the [CONSTITUTION.md](../../../CONSTITUTION.md)
 principles that govern every decision. The advisor itself is documented by
-[`gmeow-ontology-authoring`](../../gmeow-ontology-authoring/SKILL.md) (how to read
+[`gmeow-ontology-authoring`](../gmeow-ontology-authoring/SKILL.md) (how to read
 one slice's findings and discharge them); this skill is the *loop* around it — how
 the lane chooses what to work, when it terminates, and how it stays out of the way
 of issue lanes.
@@ -56,8 +56,7 @@ re-baseline out-of-band by merging past the red.
 
 Per-slice **termination is a fixpoint of the advisory operator**: the slice is done
 when `advise(slice) = ∅` — the observable `advice=0` column in the prioritization
-view. Until then the operator still has work to surface, and the lane keeps the
-slice in play.
+view. Keep the slice in scope while advice remains.
 
 ---
 
@@ -111,8 +110,15 @@ authority for why the top row is the right next move.
    `ADVICE_KIND_TEMPLATE`). Read the axis-level recipe first — it tells you the
    general remediation — then discharge each per-site finding beneath it. Author the
    uplift in the slice's canonical sources (`module.ttl`, `examples/`, `tests/`,
-   `mappings/…`), per [`gmeow-ontology-authoring`](../../gmeow-ontology-authoring/SKILL.md);
+   `mappings/…`), per [`gmeow-ontology-authoring`](../gmeow-ontology-authoring/SKILL.md);
    never satisfy a projection finding with a new hand-authored shape (Principle 17).
+
+   For documentation findings, check the [publication rules](../gmeow-ontology-authoring/SKILL.md#grounding-and-publication)
+   and [slice guide](../../../docs/SLICE_GUIDE.md). A design table needs a
+   `Realized state` column. State `Built`, `Partial` or `Design only` for
+   every row and identify the evidence or limit. Check the linked example
+   and counterexample. A position essay explains rationale and cannot
+   supply a missing implementation or conformance check.
 
    > **Exception — `gmeow:axisAdviceCoverage` is uplifted CENTRALLY, not slice-locally.**
    > When the capping (or any deficient) axis is advice-harvest coverage, the advisor
@@ -331,7 +337,7 @@ Those deltas — not any single frozen number — are the evidence the loop is w
 
 - [`gmeow-developer-start-issue`](../gmeow-developer-start-issue/SKILL.md) — the issue
   lane this background lane yields to (§6)
-- [`gmeow-ontology-authoring`](../../gmeow-ontology-authoring/SKILL.md) — how to read
+- [`gmeow-ontology-authoring`](../gmeow-ontology-authoring/SKILL.md) — how to read
   one slice's advisor findings and discharge them (the per-slice work §3 invokes)
 - [`CONSTITUTION.md`](../../../CONSTITUTION.md) — the normative principles (16: manifest
   is the sole tier truth; 17: logic-first projection; 7: no-drift)

@@ -10,5 +10,5 @@
 @prefix ex:    <http://example.org/logic/> .
 
 ex:closureWitness a logic:ClosureAcceptanceWitness ;
-    ex:executesNativeProducer "logic::reason::reason_all" ;
-    ex:observesRuntimeFailure logic:IncompleteClosure .
+    ex:focus ex:sample .
+ex:sample a ex:Premise .

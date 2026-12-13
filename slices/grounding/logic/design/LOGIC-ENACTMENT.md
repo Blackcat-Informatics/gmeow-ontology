@@ -3,6 +3,8 @@
 
 # GMEOW Logic — Enactment: Prescription, Enactment, and Commitment
 
+[Grounding](../../README.md) · [Logic](../docs.md) · [Mathematical expressions](../../math/design/MATHEMATICS-EXPRESSIONS.md) · [Process notation](../../lang/design/LANG-GMN.md)
+
 > The **enactment** member of the GMEOW Logic design set ([`LOGIC.md`](LOGIC.md)). It gives the
 > meaning of *carrying a plan out durably* in `logic:`: the immutable versioned prescription, the
 > immutable occurrence that enacts it, the hash-linked journal and checkpoints that make the
@@ -487,16 +489,14 @@ enactment actually presents.
 The commitment layer has an explicit knowledge order. Its meaning comes from
 `logic:knowledgePrecedes`, independently of enumeration declaration order.
 
-### The trap, stated plainly
+### Evidence and ordering
 
-`logic:InformationState` (`crates/logic/src/result.rs:247`) is the Belnap four —
-`Supported`, `Opposed`, `Both`, `Neither` — **plus two explicit non-results**, `Undetermined` and
-`NotEvaluated`, which `result.rs:239-246` documents as *"never interchangeable with `Neither`"*. The
-enum derives `Ord`. That derived `Ord` is **declaration order** — `Supported < Opposed < Both <
-Neither < Undetermined < NotEvaluated` — and it is **not** ⊑ₖ. It is worse than merely unrelated: it
-places `NotEvaluated`, which carries the *least* information of any value, at the **top**, exactly
-inverting the order, while accidentally agreeing with ⊑ₖ on `Supported < Both`. A partially-correct
-order is the most dangerous kind, because a spot check passes.
+The [four-valued account of information](https://doi.org/10.1007/978-94-010-1161-7_2)<!-- cite:logic-enactment-belnap -->
+provides a comparison for `Supported`, `Opposed`, `Both` and `Neither`.
+GMEOW's `logic:InformationState` also distinguishes `Undetermined` and
+`NotEvaluated`. Sorting the enum by its declaration order would put
+`NotEvaluated` after `Both`, even though an unevaluated operation supplies
+no proof or counterproof.
 
 > **The derived `Ord` is for deterministic keying only** — `BTreeMap` ordering and canonical row sort,
 > the determinism contract's fourth clause. **No kernel law may read it.** Every monotonicity check,
@@ -536,7 +536,7 @@ different boundary situations an operator faces.
 
 ### Why `InfoNeither` is banned for effect knowledge
 
-`InformationState::classify` (`result.rs:335`) yields `Neither` **only when the run is conclusive** —
+`InformationState::classify` yields `Neither` **only when the run is conclusive** —
 `evaluation == Completed || completeness == CompleteForFragment`. That is a **closed-world reading**:
 "we looked exhaustively and there is neither proof nor counterproof". For an internal derivation over
 a declared closure that is correct and useful.
@@ -551,12 +551,11 @@ looks principled. The ban is enforced two ways: by a `logic:Constraint` + `logic
 the profile gate), and by a negative fixture asserting `InfoNeither` on an external effect and
 tripping exactly that gate and no other.
 
-The ban also explains why `InfoNeither` is not merely "unused but harmless" in the order above.
-Belnap's own knowledge order places `Neither` at ⊥ — *no information*. The repo's `Neither` is the
-opposite: a **conclusive** verdict, which under any honest reading sits *above* `Undetermined`.
-Importing the textbook lattice unexamined would have placed a conclusive closed-world verdict at the
-bottom of the knowledge order. Excluding the value from the admitted set removes the question rather
-than answering it wrongly.
+The information order answers how much evidence has accumulated. The
+evaluation status answers whether a search completed. A conclusive search
+with neither support nor opposition may lie at the bottom of an evidence
+order and still be conclusive. The local effect vocabulary excludes
+`InfoNeither` because the provider's state lies outside the local closure.
 
 ### Why `InfoBoth` is a reachable sink with a mandatory escape
 
@@ -749,17 +748,20 @@ it, so the authority behind a pin is checkable rather than merely cited.
 
 ### The declared decidable search fragment
 
-Hierarchical planning is undecidable in general: with arbitrary recursive methods, plan existence for
-an HTN problem is not decidable. The kernel does not pretend otherwise and does not hide behind a
-budget. `logic:SearchFragment` **declares** the fragment within which means–end search is decidable,
-by three admission conditions, all checkable statically over the method set:
+The [HTN planning results, §3.1](https://www.cs.umd.edu/~nau/papers/erol1996complexity.pdf)<!-- cite:logic-enactment-htn -->
+show that ordering each method's subtasks can still allow interleavings
+between tasks of an initial partially ordered network. Total order within
+methods alone cannot justify a decision procedure.
 
-1. **Total order within each method.** Every `logic:DecompositionMethod`'s subtask structure is
-   totally ordered. Partially-ordered HTN planning is where the undecidability bites hardest; total
-   order removes the interleaving that produces it.
-2. **Acyclic method dependency.** The graph whose nodes are abstract task types and whose edges run
-   from a task to the task types appearing in an applicable method's expansion is acyclic. No method
-   set may reintroduce recursion through a cycle.
+For a finite choice of ground tasks, bindings and methods, distinguish the
+following restrictions on `logic:SearchFragment`. Each applies to the
+fragment that selects it.
+
+1. **Total order within each method.** Every `logic:DecompositionMethod`
+   orders its own subtasks. State the initial task order separately.
+2. **Acyclic method dependency.** In the acyclic fragment, draw an edge
+   from each abstract task type to every type in an applicable expansion.
+   Reject any cycle.
 3. **Bounded decomposition depth.** A declared maximum depth, carried by the refinement episode
    that selects `logic:FragmentBoundedDepth` as `logic:fragmentMaxDepth` and counted in chained
    method applications along the longest chain below the refined step that repeats no task. Refinement
@@ -771,17 +773,16 @@ by three admission conditions, all checkable statically over the method set:
    cycle is reachable, the search looks only for a chain one application beyond the declared
    maximum; its cost is exponential in the worst case in the graph's simple paths within that bound.
 
-The three conditions together bound the decomposition tree, so search terminates and a **closed**
-candidate roster is a claim the engine can certify rather than assert.
+A finite branching factor and a bound on every expansion path suffice to bound
+the search tree. A bound on simple paths alone does not bound repeated visits
+around a cycle. A complete result requires evidence that all admitted candidates
+have been covered by the selected evaluation, including any recursive cases.
 
-The corresponding honesty requirement is that the two ways a search can fail to be closed are **not**
-collapsed. A method set violating any admission condition is **out of fragment** and yields a typed
-refusal — `logic:OperationOutcome` `OutcomeUnsupportedFragment` with its
-`logic:UnsupportedFragmentCondition`, mirroring the engine's existing typed unsupported disposition. A
-method set inside the fragment whose search exceeded its budget yields `OutcomeIncomplete` with a
-step-budget `logic:IncompleteCause`. These are different facts about the world with different
-remedies (restructure the methods versus raise the budget), and merging them into
-"incomplete-by-budget" would misdirect every operator who hit the first one.
+A request outside the selected fragment receives
+`OutcomeUnsupportedFragment` and a `logic:UnsupportedFragmentCondition`.
+If the request is admitted but spends its step budget, it receives
+`OutcomeIncomplete` and a `logic:IncompleteCause`. A larger budget
+cannot make an unsupported method admissible.
 
 Closedness itself is never asserted. It is certified from the engine's own
 `StrataProgress.saturated_preds` — the provably-final predicate set under a budget cut, carried
@@ -791,35 +792,18 @@ impossible rather than forbidden by convention.
 
 ## P12 and P17 — bounded search under a declared budget
 
-Principle 17 already licenses this layer's computation, in terms: *`logic:` is deliberately
-Turing-complete: a computational substrate, not merely a description language.* Bounded means–end
-search over a declared decidable fragment, under an explicit `logic:resourcePolicy` budget, returning
-a typed outcome that distinguishes complete, budget-cut, and out-of-fragment, is exactly the
-solver-side computation P17 contemplates. **No constitutional amendment is required and none is
-proposed.** Constitutional amendment is an owner-only act through the governance surface, and it is
-out of bounds for this work.
+The [teleology evaluator](LOGIC-TELEOLOGY.md) assesses a supplied plan.
+Means–end search selects a plan from candidates. Under Principles 12 and 17,
+the two operations have separate contracts. Search uses the selected
+`logic:resourcePolicy` and distinguishes completion, budget exhaustion and
+a request outside the declared fragment.
 
-The apparent tension is with `crates/logic/src/teleology.rs:13-19`, which states that the teleology
-evaluator does *no means–end search — it never finds a plan*, and that *every computation is a pure
-function over the given structure*. That block is a **module purity contract**, golden-pinned beside
-the determinism contract, and it is true and valuable exactly as written. It constrains
-`crate::teleology`; it does not constrain `logic:` the language, and it makes no claim about other
-modules.
-
-The resolution is placement, not amendment. Means–end search lives in
-`crates/logic/src/reason/enactment/`, a different module, under its own contract:
-
-- the teleology evaluator's four-clause determinism contract is **copied verbatim** — insertion-order
-  enumeration, first-wins dedup, reused provenance minting, canonical row sort — plus the
-  no-optionality clause, and golden-pinned, so the search lane cannot become the one
-  non-deterministic evaluator;
-- every search runs under a declared `logic:SearchFragment` and an explicit `logic:resourcePolicy`
-  budget, driven through the existing budget and step-governor chain, so there is no second budget;
-- the outcome is a `logic:OperationOutcome`, so an incomplete search is *labelled* incomplete rather
-  than presented as a closed answer.
-
-`teleology.rs` keeps its purity contract word for word: weakening it would destroy a real invariant
-that the conformance runner depends on, in exchange for nothing.
+The search contract in `crates/logic/src/reason/enactment/` applies
+deterministic enumeration, first-wins deduplication, shared provenance
+minting and canonical row ordering. Each search names its
+`logic:SearchFragment`, uses the existing step governor and returns a
+`logic:OperationOutcome`. An incomplete search cannot certify a closed
+roster.
 
 ## Generality obligations
 

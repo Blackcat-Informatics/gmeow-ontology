@@ -27,7 +27,7 @@
 //! FAIL naming the offending construct — never a silent repair.
 //!
 //! Like every `lang:` bridge, the lift CARRIES a `logic:Correspondence` (an
-//! [`Isomorphism`](MorphismClass::Isomorphism) with a discharged `SectionLaw`) rather than a
+//! [`SectionRetraction`](MorphismClass::SectionRetraction) with a discharged `SectionLaw`) rather than a
 //! bespoke round-trip harness. The trait stays honest: [`Bridge::emit`] renders only the
 //! best-effort surface off the lossy form view, while the byte-exact identity round-trip is
 //! the dedicated [`ConlluBridge::round_trip`] over the full-fidelity model.
@@ -301,6 +301,12 @@ pub fn parse(bytes: &[u8]) -> Result<ConlluDoc, IngestDiagnostic> {
             )));
         }
         let id = parse_token_id(cols[0])?;
+        if id.to_column() != cols[0] {
+            return Err(spec_violation(format!(
+                "noncanonical token ID '{}'",
+                cols[0]
+            )));
+        }
         // Validate FEATS now (raw string retained for byte-exact emit); a malformed FEATS
         // must hard-fail rather than surface a repaired or partial feature set.
         parse_feats(cols[5])?;
@@ -497,45 +503,33 @@ pub fn conllu_leg_pair() -> (LegPath, LegPath) {
     (get, put)
 }
 
-/// Build the EXACT round-trip `logic:Correspondence` a CoNLL-U lift carries for a document
-/// whose serialization hashes to `source_key`: an [`Isomorphism`](MorphismClass::Isomorphism)
-/// on the satisfaction-preserving rung, `mnemomorphic` (the full-fidelity model retains the
-/// whole source), whose `GetPut`, `PutGet`, and `SectionLaw` claims are conclusively
-/// discharged — the identity byte round-trip trivially satisfies them. The IRI is
-/// content-addressed on the serialized bytes, so the same document always carries the same
-/// correspondence.
-pub fn conllu_correspondence(source_key: &str) -> Correspondence {
+/// Record the measured section for the selected byte or morphosyntax carrier.
+fn measured_correspondence(source_key: &str, get: &str, put: &str) -> Correspondence {
     let iri = format!(
         "{CONLLU_CORR_BASE}{}",
-        digest16("lang-conllu-corr", source_key)
+        digest16("lang-conllu-corr", &format!("{get}\u{1f}{source_key}"))
     );
     let discharged = |law: CorrespondenceLaw| LawClaimIr {
         law,
         verdict: DischargeVerdict::ObligationDischarged,
-        condition: Some(DischargeCondition::DischargeSyntacticReachability),
+        condition: Some(DischargeCondition::DischargeBoundedCorpus),
     };
     Correspondence::new(
         iri,
         CorrespondenceRelation::Equiv,
-        MorphismClass::Isomorphism,
+        MorphismClass::SectionRetraction,
         MorphismKind::InstitutionMorphism,
-        // The full-fidelity ConlluDoc retains the whole source witness (the complement),
-        // which is exactly what lets the byte round-trip claim SectionLaw.
         true,
         Some(Determinacy::Crisp),
-        Some(CONLLU_GET_LEG.to_owned()),
-        Some(CONLLU_PUT_LEG.to_owned()),
-        vec![
-            discharged(CorrespondenceLaw::GetPut),
-            discharged(CorrespondenceLaw::PutGet),
-            discharged(CorrespondenceLaw::SectionLaw),
-        ],
+        Some(get.to_owned()),
+        Some(put.to_owned()),
+        vec![discharged(CorrespondenceLaw::SectionLaw)],
         None,
         None,
         None,
         None,
         None,
-        None,
+        Some(PreservationKind::Exact),
     )
     .expect("exact CoNLL-U correspondence is well-formed by construction")
 }
@@ -567,7 +561,10 @@ impl Bridge for ConlluBridge {
                 e.utf8_error().valid_up_to()
             ),
         })?;
-        let correspondence = conllu_correspondence(&source_key);
+        if source_key.as_bytes() != bytes {
+            return Err(spec_violation("CoNLL-U codec changed the source bytes"));
+        }
+        let correspondence = measured_correspondence(&source_key, CONLLU_GET_LEG, CONLLU_PUT_LEG);
 
         let forms: Vec<Form> = doc
             .sentences
@@ -673,8 +670,8 @@ fn sentence_text(sentence: &ConlluSentence) -> String {
 /// `lang:MorphFeature` pairs to the FEATS column, `lang:slotRole` to the UD deprel, the
 /// `lang:formHead` to the dependency root. A form with several co-resident `lang:Analysis`
 /// readings emits ONE CoNLL-U artifact per reading — never a silently chosen winner
-/// (`lang:ProjectionSilentDisambiguation`). Faithful (Exact) for single-reading morphosyntax:
-/// each emitted file byte-round-trips through [`ConlluBridge`].
+/// (`lang:ProjectionSilentDisambiguation`). Exact requires recovery of the source morphosyntax
+/// from the emitted bytes and an empty residue.
 ///
 /// This is the forward peer of [`ConlluBridge`] (which lifts CoNLL-U INTO the model for the
 /// ingestion/runtime surface); it reads the model through the shared [`crate::rdf_scan`]
@@ -750,21 +747,43 @@ fn emit_composed_form(
     };
 
     let mut artifacts = Vec::with_capacity(reading_keys.len());
-    let mut round_trip_holds = true;
-    let mut corr_key = String::new();
+    let mut residue = ReadingLoss::default();
+    if reading_keys.len() > 1 {
+        residue.add(
+            "Reading",
+            "distinct analysis contexts become separate files".to_owned(),
+        );
+    }
+    if !crate::rdf_scan::subjects_with_object(ds, &format!("{LANG_NS}denotedForm"), form).is_empty()
+    {
+        residue.add("Denotation", "denotation and context omitted".to_owned());
+    }
+    residue.inspect_context(ds, form);
+    let mut corr_key = source_iri.clone();
     for (i, analysis) in reading_keys.iter().enumerate() {
-        let sentence = build_sentence(ds, form, *analysis)?;
+        if let Some(id) = analysis {
+            residue.inspect_context(ds, *id);
+        }
+        let words = source_words(ds, form, *analysis, &mut residue)?;
+        let tokens = words
+            .iter()
+            .enumerate()
+            .map(|(n, word)| word.token((n + 1) as u32, &mut residue))
+            .collect();
         let doc = ConlluDoc {
-            sentences: vec![sentence],
+            sentences: vec![ConlluSentence {
+                comments: Vec::new(),
+                tokens,
+            }],
         };
         let bytes = serialize(&doc);
-        // Faithful-fragment discipline: the emitted CoNLL-U byte-round-trips through the bridge
-        // (parse ∘ serialize is the identity for a canonical document); a non-round-trip is a
-        // real defect, surfaced as round_trip_holds=false (never Exact-claimed dishonestly).
-        match (ConlluBridge).round_trip(&bytes) {
-            Ok(rt) if rt == bytes => {}
-            _ => round_trip_holds = false,
+        let parsed = parse(&bytes)?;
+        if parsed != doc {
+            return Err(spec_violation(format!(
+                "{source_iri}: CoNLL-U codec changed the emitted rows"
+            )));
         }
+        verify_recovered(&words, &parsed.sentences[0].tokens, &source_iri)?;
         corr_key.push_str(&String::from_utf8_lossy(&bytes));
         corr_key.push('\u{1f}');
         artifacts.push(EmittedArtifact {
@@ -774,42 +793,90 @@ fn emit_composed_form(
         });
     }
 
+    residue.notes.sort();
+    residue.notes.dedup();
+    let round_trip_holds = residue.terms.is_empty();
+    let project = format!("{LANG_NS}projectUdReading");
+    let recover = format!("{LANG_NS}recoverUdReading");
+    let (correspondence, kind, leg_pair) = if round_trip_holds {
+        let get = LegPath::Step(project.clone());
+        let put = get.invert();
+        (
+            measured_correspondence(&corr_key, &project, &recover),
+            PreservationKind::Exact,
+            Some((get, put)),
+        )
+    } else {
+        (
+            crate::rdf_scan::lossy_lens_correspondence(CONLLU_CORR_BASE, &corr_key, &project, None),
+            PreservationKind::SoundUnder,
+            None,
+        )
+    };
     let mut loss = crate::registry::LossLedger::new();
     Ok(LangEmission {
         artifacts,
-        correspondence: conllu_correspondence(&corr_key),
+        correspondence,
         ledger: vec![crate::registry::emit_ledger_row(
             &mut loss,
             format!("conllu:{}#{form_local}", source.name),
             String::new(),
             false,
-            PreservationKind::Exact,
+            kind,
             "n/a".to_owned(),
             Vec::new(),
-            Vec::new(),
+            residue.notes.clone(),
         )],
         loss,
-        leg_pair: Some(conllu_leg_pair()),
+        leg_pair,
         emitted_reading_count: Some(reading_keys.len() as u64),
         source_iri,
-        unsupported: Vec::new(),
+        dropped_iris: residue.terms.into_iter().collect(),
+        unsupported: residue.notes,
         grammar_reparse: None,
         round_trip_holds,
-        lossy_kind: PreservationKind::Exact,
+        lossy_kind: kind,
         source_rdf: Vec::new(),
     })
+}
+
+#[derive(Default)]
+struct ReadingLoss {
+    terms: std::collections::BTreeSet<String>,
+    notes: Vec<String>,
+}
+
+impl ReadingLoss {
+    fn inspect_context(&mut self, ds: &purrdf::RdfDataset, node: purrdf::TermId) {
+        for predicate in ["vantage", "wasGeneratedBy"] {
+            let iri = format!("{}{predicate}", gmeow_ns::GMEOW_NS);
+            if !crate::rdf_scan::objects(ds, node, &iri).is_empty() {
+                self.notes.push(format!(
+                    "{} omits <{iri}> in CoNLL-U",
+                    crate::rdf_scan::term_label(ds, node)
+                ));
+                self.terms.insert(iri);
+            }
+        }
+    }
+
+    fn add(&mut self, term: &str, note: String) {
+        self.terms.insert(format!("{LANG_NS}{term}"));
+        self.notes.push(note);
+    }
 }
 
 /// Build one CoNLL-U sentence from a composed form's slots scoped to `analysis` (all slots
 /// when `analysis` is `None`). Constituent order is the `lang:slotIndex` order — a missing or
 /// non-integer index is a HARD FAIL (word order cannot be inferred), never a silent reorder.
-fn build_sentence(
+fn source_words(
     ds: &purrdf::RdfDataset,
     form: purrdf::TermId,
     analysis: Option<purrdf::TermId>,
-) -> Result<ConlluSentence, IngestDiagnostic> {
+    residue: &mut ReadingLoss,
+) -> Result<Vec<Word>, IngestDiagnostic> {
     let in_analysis = format!("{LANG_NS}inAnalysis");
-    let head_wf = crate::rdf_scan::object_iri(ds, form, &format!("{LANG_NS}formHead"));
+    let head_wf = crate::rdf_scan::one_lang(ds, form, "formHead")?;
 
     // Collect (slotIndex, slotTermId) for the slots in this reading, in index order.
     let mut slots: Vec<(i64, purrdf::TermId)> = Vec::new();
@@ -822,7 +889,8 @@ fn build_sentence(
                 continue;
             }
         }
-        let idx_lex = crate::rdf_scan::object_literal(ds, slot, &format!("{LANG_NS}slotIndex"))
+        let idx_lex = crate::rdf_scan::one_lang(ds, slot, "slotIndex")?
+            .and_then(|id| crate::rdf_scan::literal_of(ds, id))
             .ok_or_else(|| {
                 crate::rdf_scan::unrepresentable(format!(
                     "lang:FormSlot {} has no lang:slotIndex; CoNLL-U token order is the \
@@ -850,203 +918,333 @@ fn build_sentence(
         )));
     }
 
-    // The index→ID map (CoNLL-U is 1-based) so a slot's HEAD points at the right token.
-    let id_of: std::collections::BTreeMap<i64, u32> = slots
-        .iter()
-        .enumerate()
-        .map(|(i, (idx, _))| (*idx, (i + 1) as u32))
-        .collect();
-    // The root token's 1-based ID: the slot whose word form is the form's lang:formHead.
-    let root_id: Option<u32> = slots.iter().find_map(|(idx, slot)| {
-        let wf = crate::rdf_scan::objects(ds, *slot, &format!("{LANG_NS}slotForm"))
-            .into_iter()
-            .next()?;
-        let wf_iri = crate::rdf_scan::iri_of(ds, wf)?;
-        (head_wf.as_deref() == Some(wf_iri.as_str())).then(|| id_of[idx])
-    });
-
-    let mut tokens = Vec::with_capacity(slots.len());
-    for (i, (idx, slot)) in slots.iter().enumerate() {
-        let token_id = (i + 1) as u32;
-        let wf = crate::rdf_scan::objects(ds, *slot, &format!("{LANG_NS}slotForm"))
-            .into_iter()
-            .next();
-        let form_text = wf
-            .and_then(|w| crate::rdf_scan::label_of(ds, w))
-            .unwrap_or_else(|| "_".to_owned());
-        // LEMMA: the lexeme the word form inflects; UPOS: that lexeme's part of speech.
-        let (lemma, upos) = match wf {
-            Some(w) => {
-                let lex = crate::rdf_scan::object_iri(ds, w, &format!("{LANG_NS}inflectionOf"))
-                    .and_then(|lex_iri| crate::rdf_scan::iri_id(ds, &lex_iri));
-                let lemma = lex
-                    .and_then(|l| crate::rdf_scan::label_of(ds, l))
-                    .unwrap_or_else(|| form_text.clone());
-                let upos = lex
-                    .and_then(|l| {
-                        crate::rdf_scan::object_iri(ds, l, &format!("{LANG_NS}partOfSpeech"))
-                    })
-                    .map(|pos| ud_upos(crate::rdf_scan::local_name(&pos)).to_owned())
-                    .unwrap_or_else(|| "X".to_owned());
-                (lemma, upos)
-            }
-            None => (form_text.clone(), "X".to_owned()),
-        };
-        let feats = wf
-            .map(|w| ud_feats(ds, w))
-            .unwrap_or_else(|| "_".to_owned());
-
-        // HEAD/DEPREL: the root is the formHead slot (HEAD 0, deprel root). A non-root slot
-        // attaches to the slot it lang:dependsOn (else to the root), with the UD deprel read
-        // off its lang:slotRole / lang:dependencyRelation.
-        let is_root = root_id == Some(token_id);
-        let (head, deprel) = if is_root {
-            ("0".to_owned(), "root".to_owned())
-        } else {
-            let dep_target = crate::rdf_scan::objects(ds, *slot, &format!("{LANG_NS}dependsOn"))
-                .into_iter()
-                .next()
-                .and_then(|dep_slot| {
-                    crate::rdf_scan::object_literal(ds, dep_slot, &format!("{LANG_NS}slotIndex"))
+    use crate::rdf_scan::{iri_of, label_of, objects, one_lang, term_label, word_lexeme};
+    let iri = |subject, field| -> Result<String, IngestDiagnostic> {
+        one_lang(ds, subject, field)?
+            .map(|id| {
+                iri_of(ds, id).ok_or_else(|| {
+                    spec_violation(format!(
+                        "{} has non-IRI lang:{field}",
+                        term_label(ds, subject)
+                    ))
                 })
-                .and_then(|l| l.trim().parse::<i64>().ok())
-                .and_then(|dep_idx| id_of.get(&dep_idx).copied());
-            let head = dep_target
-                .or(root_id)
-                .map(|h| h.to_string())
-                .unwrap_or_else(|| "0".to_owned());
-            let role = crate::rdf_scan::object_iri(ds, *slot, &format!("{LANG_NS}slotRole"))
-                .or_else(|| {
-                    crate::rdf_scan::object_iri(ds, *slot, &format!("{LANG_NS}dependencyRelation"))
-                });
-            let deprel = role
-                .map(|r| ud_deprel(crate::rdf_scan::local_name(&r)).to_owned())
-                .unwrap_or_else(|| "dep".to_owned());
-            (head, deprel)
+            })
+            .transpose()
+            .map(Option::unwrap_or_default)
+    };
+    if slots.is_empty() {
+        return Err(spec_violation(format!(
+            "{} has an empty reading",
+            term_label(ds, form)
+        )));
+    }
+    let mut words = Vec::with_capacity(slots.len());
+    for (i, (index, slot)) in slots.iter().enumerate() {
+        residue.inspect_context(ds, *slot);
+        let focus = term_label(ds, *slot);
+        if *index != i as i64 {
+            residue.add(
+                "slotIndex",
+                format!("{focus} slotIndex {index} renumbered within reading"),
+            );
+        }
+        let word = one_lang(ds, *slot, "slotForm")?
+            .ok_or_else(|| spec_violation(format!("{focus} has no lang:slotForm")))?;
+        let lexeme = word_lexeme(ds, word)?;
+        let surface = label_of(ds, word).unwrap_or_default();
+        let lemma = lexeme.and_then(|lex| label_of(ds, lex)).unwrap_or_default();
+        for (name, text) in [("FORM", &surface), ("LEMMA", &lemma)] {
+            if text.is_empty() || text == "_" {
+                residue.add(
+                    "loss/missing-lexical-label",
+                    format!("{focus} missing {name} or reserved underscore"),
+                );
+            }
+        }
+        for node in std::iter::once(word).chain(lexeme) {
+            residue.inspect_context(ds, node);
+            if !crate::rdf_scan::subjects_with_object(ds, &format!("{LANG_NS}denotedForm"), node)
+                .is_empty()
+            {
+                residue.add("Denotation", format!("{focus} lexical denotation omitted"));
+            }
+            if objects(ds, node, crate::rdf_scan::RDFS_LABEL).len() > 1 {
+                residue.add(
+                    "loss/alternative-lexical-label",
+                    format!("{focus} alternative lexical labels"),
+                );
+            }
+            if !crate::rdf_scan::subjects_with_object(ds, &format!("{LANG_NS}senseOf"), node)
+                .is_empty()
+            {
+                residue.add("Sense", format!("{focus} lexical senses omitted"));
+            }
+        }
+
+        let pos = match lexeme {
+            Some(lex) => iri(lex, "partOfSpeech")?,
+            None => String::new(),
         };
-        let _ = idx;
-        tokens.push(ConlluToken {
-            id: TokenId::Simple(token_id),
-            form: form_text,
+        let mut features = std::collections::BTreeSet::new();
+        for feat in objects(ds, word, &format!("{LANG_NS}morphFeature")) {
+            let pair = (iri(feat, "featureKey")?, iri(feat, "featureValue")?);
+            if !features.insert(pair) {
+                residue.add(
+                    "morphFeature",
+                    format!("{focus} repeated feature assignment"),
+                );
+            }
+        }
+
+        let role = iri(*slot, "slotRole")?;
+        let dependency = iri(*slot, "dependencyRelation")?;
+        let role =
+            if dependency.is_empty() {
+                role
+            } else {
+                if !role.is_empty() && role != dependency {
+                    residue.add("slotRole", format!(
+                    "{focus} slotRole <{role}> differs from dependencyRelation <{dependency}>"
+                ));
+                }
+                dependency
+            };
+        let governor = one_lang(ds, *slot, "dependsOn")?;
+        let is_root = head_wf == Some(word);
+        let head = match governor {
+            Some(parent) => {
+                if is_root || parent == *slot {
+                    return Err(spec_violation(format!(
+                        "{focus} conflicting dependency head"
+                    )));
+                }
+                let j = slots
+                    .iter()
+                    .position(|(_, s)| *s == parent)
+                    .ok_or_else(|| {
+                        spec_violation(format!("{focus} dependency head outside this reading"))
+                    })?;
+                (j + 1).to_string()
+            }
+            None if is_root => "0".to_owned(),
+            None => {
+                residue.add("dependsOn", format!("{focus} missing dependency head"));
+                String::new()
+            }
+        };
+        if is_root != (encode(ROLES, &role) == Some("root")) {
+            residue.add(
+                "formHead",
+                format!("{focus} root role and formHead disagree"),
+            );
+        }
+        words.push(Word {
+            surface,
             lemma,
-            upos,
-            xpos: "_".to_owned(),
-            feats,
+            pos,
+            features,
             head,
-            deprel,
-            deps: "_".to_owned(),
-            misc: "_".to_owned(),
+            role,
         });
     }
-
-    Ok(ConlluSentence {
-        comments: Vec::new(),
-        tokens,
-    })
-}
-
-/// Map a `lang:partOfSpeech` local name to its UD UPOS tag; `X` (the UD "other" tag, a valid
-/// faithful encoding) where no specific mapping exists.
-fn ud_upos(local: &str) -> &'static str {
-    match local {
-        "noun" => "NOUN",
-        "verb" => "VERB",
-        "adjective" => "ADJ",
-        "adverb" => "ADV",
-        "pronoun" => "PRON",
-        "adposition" => "ADP",
-        "determiner" => "DET",
-        "numeral" => "NUM",
-        "conjunction" => "CCONJ",
-        "interjection" => "INTJ",
-        "properNoun" => "PROPN",
-        _ => "X",
+    if words.iter().filter(|w| w.head == "0").count() != 1 {
+        residue.add(
+            "formHead",
+            format!(
+                "{} lacks a unique root in this reading",
+                term_label(ds, form)
+            ),
+        );
     }
+    Ok(words)
 }
 
-/// Map a `lang:slotRole` / `lang:dependencyRelation` local name to its UD dependency relation;
-/// `dep` (the UD unspecified-dependency label) where no specific mapping exists.
-fn ud_deprel(local: &str) -> &'static str {
-    match local {
-        "subjectRole" => "nsubj",
-        "objectRole" => "obj",
-        "predicateRole" => "root",
-        "obliqueRole" => "obl",
-        "modifierRole" => "advmod",
-        "determinerRole" => "det",
-        "complementRole" => "ccomp",
-        _ => "dep",
+/// One row in the supported source fragment. POS, role and feature terms retain
+/// their full source IRIs until the UD encoding boundary.
+#[derive(Debug, PartialEq, Eq)]
+struct Word {
+    surface: String,
+    lemma: String,
+    pos: String,
+    features: std::collections::BTreeSet<(String, String)>,
+    head: String,
+    role: String,
+}
+
+const POS: &[(&str, &str)] = &[
+    ("noun", "NOUN"),
+    ("verb", "VERB"),
+    ("adjective", "ADJ"),
+    ("adverb", "ADV"),
+    ("pronoun", "PRON"),
+    ("adposition", "ADP"),
+    ("determiner", "DET"),
+    ("numeral", "NUM"),
+    ("conjunction", "CCONJ"),
+    ("interjection", "INTJ"),
+    ("properNoun", "PROPN"),
+];
+const ROLES: &[(&str, &str)] = &[
+    ("subjectRole", "nsubj"),
+    ("objectRole", "obj"),
+    ("predicateRole", "root"),
+    ("obliqueRole", "obl"),
+    ("modifierRole", "advmod"),
+    ("determinerRole", "det"),
+    ("complementRole", "ccomp"),
+];
+const FEATURES: &[(&str, &str)] = &[
+    ("featNumber", "Number"),
+    ("featTense", "Tense"),
+    ("featGender", "Gender"),
+    ("featPerson", "Person"),
+    ("featCase", "Case"),
+];
+const VALUES: &[(&str, &str)] = &[
+    ("valPlur", "Plur"),
+    ("valSing", "Sing"),
+    ("valDual", "Dual"),
+    ("valPres", "Pres"),
+    ("valPast", "Past"),
+    ("valFut", "Fut"),
+    ("valMasc", "Masc"),
+    ("valFem", "Fem"),
+    ("valNeut", "Neut"),
+];
+
+fn encode<'a>(table: &[(&str, &'a str)], iri: &str) -> Option<&'a str> {
+    let name = iri.strip_prefix(LANG_NS)?;
+    table
+        .iter()
+        .find_map(|(term, code)| (*term == name).then_some(*code))
+}
+
+fn decode(table: &[(&str, &str)], code: &str) -> Result<String, IngestDiagnostic> {
+    if code == "_" {
+        return Ok(String::new());
     }
+    table
+        .iter()
+        .find_map(|(term, ud)| (*ud == code).then(|| format!("{LANG_NS}{term}")))
+        .ok_or_else(|| spec_violation(format!("unknown code '{code}' in projected UD fragment")))
 }
 
-/// Render a word form's `lang:MorphFeature` pairs as the sorted UD FEATS column
-/// (`Key=Val|Key2=Val2`), or `_` when the form carries none. Unmapped features are carried
-/// through with their model-local key/value so the morphology is never silently dropped.
-fn ud_feats(ds: &purrdf::RdfDataset, wf: purrdf::TermId) -> String {
-    let mut feats: Vec<String> = Vec::new();
-    for feat in crate::rdf_scan::objects(ds, wf, &format!("{LANG_NS}morphFeature")) {
-        let key = crate::rdf_scan::object_iri(ds, feat, &format!("{LANG_NS}featureKey"));
-        let val = crate::rdf_scan::object_iri(ds, feat, &format!("{LANG_NS}featureValue"));
-        if let (Some(k), Some(v)) = (key, val) {
-            let (uk, uv) = ud_feature(
-                crate::rdf_scan::local_name(&k),
-                crate::rdf_scan::local_name(&v),
-            );
-            feats.push(format!("{uk}={uv}"));
+/// Check every representable value, including those in a reading with other losses.
+fn verify_recovered(
+    words: &[Word],
+    tokens: &[ConlluToken],
+    source: &str,
+) -> Result<(), IngestDiagnostic> {
+    if words.len() != tokens.len() {
+        return Err(spec_violation(format!(
+            "{source}: CoNLL-U inverse changed reading length"
+        )));
+    }
+    for (idx, (word, token)) in words.iter().zip(tokens).enumerate() {
+        let recovered = Word::recover(token)?;
+        let field = |expected: &str, actual: &str| {
+            if expected.is_empty() {
+                actual == "_"
+            } else {
+                expected == actual
+            }
+        };
+        let mapped = |table: &[(&str, &str)], expected: &str, actual: &str| {
+            if encode(table, expected).is_some() {
+                actual == expected
+            } else {
+                actual.is_empty()
+            }
+        };
+        let features = word.features.iter().filter(|(key, value)| {
+            encode(FEATURES, key).is_some() && encode(VALUES, value).is_some()
+        });
+        if token.id != TokenId::Simple((idx + 1) as u32)
+            || !field(&word.surface, &recovered.surface)
+            || !field(&word.lemma, &recovered.lemma)
+            || !field(&word.head, &recovered.head)
+            || !mapped(POS, &word.pos, &recovered.pos)
+            || !mapped(ROLES, &word.role, &recovered.role)
+            || !features.eq(&recovered.features)
+        {
+            return Err(spec_violation(format!(
+                "{source}: CoNLL-U inverse changed supported morphosyntax at slot {idx}"
+            )));
         }
     }
-    feats.sort();
-    feats.dedup();
-    if feats.is_empty() {
-        "_".to_owned()
-    } else {
-        feats.join("|")
+    Ok(())
+}
+
+impl Word {
+    fn token(&self, id: u32, residue: &mut ReadingLoss) -> ConlluToken {
+        let field = |value: &str| {
+            if value.is_empty() {
+                "_".to_owned()
+            } else {
+                value.to_owned()
+            }
+        };
+        let mut feats = std::collections::BTreeMap::<&str, std::collections::BTreeSet<&str>>::new();
+        for (key, value) in &self.features {
+            if let (Some(k), Some(v)) = (encode(FEATURES, key), encode(VALUES, value)) {
+                feats.entry(k).or_default().insert(v);
+            } else {
+                residue.add(
+                    "morphFeature",
+                    format!("token {id} FEATS: unmapped pair <{key}> = <{value}>"),
+                );
+            }
+        }
+        let feats = feats
+            .into_iter()
+            .map(|(k, v)| format!("{k}={}", v.into_iter().collect::<Vec<_>>().join(",")))
+            .collect::<Vec<_>>()
+            .join("|");
+        let mut ud = |table: &'static [(&str, &str)], iri: &str, column: &str| {
+            encode(table, iri)
+                .unwrap_or_else(|| {
+                    residue.add(
+                        if column == "UPOS" {
+                            "partOfSpeech"
+                        } else {
+                            "dependencyRelation"
+                        },
+                        format!("token {id} {column}: missing or unmapped source <{iri}>"),
+                    );
+                    "_"
+                })
+                .to_owned()
+        };
+        ConlluToken {
+            id: TokenId::Simple(id),
+            form: field(&self.surface),
+            lemma: field(&self.lemma),
+            upos: ud(POS, &self.pos, "UPOS"),
+            xpos: "_".to_owned(),
+            feats: field(&feats),
+            head: field(&self.head),
+            deprel: ud(ROLES, &self.role, "DEPREL"),
+            deps: "_".to_owned(),
+            misc: "_".to_owned(),
+        }
     }
-}
 
-/// Map a `lang:MorphFeature` (`featureKey` / `featureValue` local names) to a UD (Feature,
-/// Value) pair; where no specific mapping exists, the model-local names are title-cased and
-/// carried through verbatim (the morphology is coarsened, never dropped).
-fn ud_feature(key: &str, value: &str) -> (String, String) {
-    let feature = match key {
-        "featNumber" => "Number",
-        "featTense" => "Tense",
-        "featGender" => "Gender",
-        "featPerson" => "Person",
-        "featCase" => "Case",
-        _ => return (title_case(strip_feat(key)), title_case(strip_val(value))),
-    };
-    let uv = match (key, value) {
-        ("featNumber", "valPlur") => "Plur",
-        ("featNumber", "valSing") => "Sing",
-        ("featNumber", "valDual") => "Dual",
-        ("featTense", "valPres") => "Pres",
-        ("featTense", "valPast") => "Past",
-        ("featTense", "valFut") => "Fut",
-        ("featGender", "valMasc") => "Masc",
-        ("featGender", "valFem") => "Fem",
-        ("featGender", "valNeut") => "Neut",
-        _ => return (feature.to_owned(), title_case(strip_val(value))),
-    };
-    (feature.to_owned(), uv.to_owned())
-}
-
-/// Strip a `feat` prefix from a feature-key local name (`featAspect` → `Aspect`).
-fn strip_feat(key: &str) -> &str {
-    key.strip_prefix("feat").unwrap_or(key)
-}
-
-/// Strip a `val` prefix from a feature-value local name (`valPerf` → `Perf`).
-fn strip_val(value: &str) -> &str {
-    value.strip_prefix("val").unwrap_or(value)
-}
-
-/// Title-case an ASCII identifier's first letter (a deterministic FEATS-column fallback).
-fn title_case(s: &str) -> String {
-    let mut chars = s.chars();
-    match chars.next() {
-        Some(first) => first.to_uppercase().chain(chars).collect(),
-        None => String::new(),
+    /// Invert the actual parsed columns into the vocabulary of the original reading.
+    fn recover(token: &ConlluToken) -> Result<Self, IngestDiagnostic> {
+        let mut features = std::collections::BTreeSet::new();
+        for f in parse_feats(&token.feats)? {
+            for value in f.values {
+                features.insert((decode(FEATURES, &f.key)?, decode(VALUES, &value)?));
+            }
+        }
+        Ok(Self {
+            surface: token.form.clone(),
+            lemma: token.lemma.clone(),
+            pos: decode(POS, &token.upos)?,
+            features,
+            head: token.head.clone(),
+            role: decode(ROLES, &token.deprel)?,
+        })
     }
 }
 

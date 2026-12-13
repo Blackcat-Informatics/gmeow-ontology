@@ -6,8 +6,10 @@
 //! → stdout, errors/diagnostics → stderr, and a `0`/`1` exit code.
 
 mod knowledge;
+mod trace;
 #[cfg(test)]
 use knowledge::collect_subclass_edges;
+pub(crate) use knowledge::logic_goals;
 pub use knowledge::{
     PurrembHybridQuery, build, candidate_list, candidate_submit, candidate_withdraw, classify,
     conjecture_test, consistency, describe, entails, hybrid_query, hybrid_query_purremb,
@@ -16,12 +18,16 @@ pub use knowledge::{
     profile, realize, validate,
 };
 use knowledge::{RDF_TYPE_IRI, parse_rdf_file};
+pub(crate) use trace::trace;
 mod prove;
 pub(crate) use prove::{ProveRequest, prove};
+mod blood_pressure;
+pub(crate) use blood_pressure::blood_pressure;
 mod correspondence;
 pub(crate) use correspondence::{
-    correspondence_compose, correspondence_execute, correspondence_explain, correspondence_inspect,
-    correspondence_merge, correspondence_project_plan, correspondence_recover_plan,
+    correspondence_cell, correspondence_compose, correspondence_execute, correspondence_explain,
+    correspondence_inspect, correspondence_merge, correspondence_project_plan,
+    correspondence_recover_plan, project_protocol,
 };
 mod reasoning_input;
 mod reasoning_report;
@@ -174,6 +180,20 @@ pub(crate) fn gts_bytes(
             )),
         },
     }
+}
+
+/// Read the statement layer with each graph's original scope.
+fn scoped_dataset(reporter: &dyn Reporter, gts: Option<&Path>) -> Result<Arc<RdfDataset>, i32> {
+    let bytes = gts_bytes(reporter, gts)?;
+    purrdf::gts::read_all_segments(&bytes)
+        .and_then(|graph| purrdf::gts::dataset_from_gts_graph(&graph))
+        .map_err(|error| {
+            fail(
+                reporter,
+                "gmeow-cli.bundle",
+                format!("cannot read snapshot: {error}"),
+            )
+        })
 }
 
 /// Read a file's bytes or fail with a clean CLI error.

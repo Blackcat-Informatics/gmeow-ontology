@@ -297,6 +297,18 @@ ex:value a math:RationalValue ; math:numerator 1 ; math:denominator 3 .";
     .unwrap();
     let bytes = String::from_utf8(emitted.bytes).unwrap();
     assert!(bytes.contains("DataStructureDefinition"));
+    let mut schema = Source::new(&data(&bytes));
+    for axis in ["atRow", "atColumn"] {
+        assert_eq!(
+            schema
+                .iri(
+                    &RdfTerm::iri(math(axis)),
+                    "http://www.w3.org/2000/01/rdf-schema#range"
+                )
+                .expect("each Data Cube dimension requires a range"),
+            "http://www.w3.org/2001/XMLSchema#nonNegativeInteger"
+        );
+    }
     assert!(!bytes.contains("0.333"));
     let lifted = lift(
         bytes.as_bytes(),
@@ -414,7 +426,12 @@ fn math_projection_external_content_refuses_unresolved_and_foreign_constructs() 
 fn math_projection_presentation_lift_records_notation_without_a_fabricated_ast() {
     let lifted = lift(b"<math xmlns='http://www.w3.org/1998/Math/MathML'><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></math>", Target::MathMl, "", &empty(), "urn:lift:/").unwrap();
     assert!(lifted.turtle.contains("ExpressionRendering"));
-    assert!(lifted.turtle.contains("presentation carries notation only"));
+    let index = Source::new(&data(&lifted.turtle));
+    assert!(index.rows.values().any(|predicates| {
+        predicates
+            .get(&format!("{LOGIC}unsupportedConstruct"))
+            .is_some_and(|values| values.contains(&RdfTerm::iri(math("MathematicalExpression"))))
+    }));
     assert!(!lifted.turtle.contains("ApplicationExpression"));
     assert!(!lifted.turtle.contains("NumberLiteral"));
 }

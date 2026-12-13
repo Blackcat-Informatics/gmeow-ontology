@@ -409,7 +409,7 @@ fn nquads_emits_unsupported_construct_and_projection_loss_as_separate_properties
     // logic:unsupportedConstruct carries the DL construct.
     assert!(
         nquads.contains(
-            "<https://blackcatinformatics.ca/logic/unsupportedConstruct> \"owl:NominalClass\""
+            "<https://blackcatinformatics.ca/logic/unsupportedConstruct> <http://www.w3.org/2002/07/owl#NominalClass>"
         ),
         "unsupportedConstruct must contain the DL construct: {nquads}"
     );

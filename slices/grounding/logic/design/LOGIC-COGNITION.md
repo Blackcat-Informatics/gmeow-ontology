@@ -3,6 +3,8 @@
 
 # GMEOW Logic — Cognitive Assessment
 
+[Grounding](../../README.md) · [Logic](../docs.md) · [Statistical assessment](../../math/design/MATHEMATICS-STATISTICS.md) · [Interpretation](../../lang/design/LANG-MEANING.md)
+
 > The cognitive-assessment member of the GMEOW Logic design set ([`LOGIC.md`](LOGIC.md)). It gives
 > the meaning of evaluating reasoning in `logic:`: a reified, factored assessment construct that
 > carries reasoning quality, reliability, calibration, and metacognitive posture across independent
@@ -158,13 +160,19 @@ again: it is the doxastic-commitment axis of the factored claim modality
 ([`LOGIC-FOUNDATION.md`](LOGIC-FOUNDATION.md#factored-claim-modality)), and the cognitive-assessment
 layer reads that factoring rather than restating it.
 
-A calibration assessment names an explicit **forecast protocol**, because "confidence matched against
-frequency" is underdetermined without one. It carries the forecast or credence being scored, the
-corresponding outcome, the mapping from the forecast value to a probability where the forecast is not
-already one, the reference class and observation window over which frequency is measured, the scoring
-rule (a Brier or logarithmic score), and the treatment of censored or unresolved outcomes. Solver
-`logic:weight` and `logic:evidenceStrength` values are not themselves calibratable probabilities;
-they enter a calibration only through a declared mapping to one, never directly.
+A calibration assessment names the forecast, the corresponding outcome,
+the reference class, the observation window and the treatment of censored or
+unresolved outcomes. A forecast that is not already a probability needs an
+explicit mapping to one. This applies to `logic:weight` and
+`logic:evidenceStrength` as well.
+
+Separate calibration from overall predictive performance. Suppose ten resolved
+forecasts each assign probability 0.8 to an event that occurs eight times. The
+empirical calibration gap for that group is zero. Its mean binary Brier loss is
+`(8 × 0.2² + 2 × 0.8²) / 10 = 0.16`. A nonzero score does not establish
+miscalibration. Record the score, sign and normalization as part of the
+forecast protocol. See [Strictly Proper Scoring Rules, Examples 1 and 3](https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf)<!-- cite:logic-cognition-scores -->
+for the quadratic and logarithmic scoring conventions.
 
 Metacognitive posture is the second-order content the metacognition vocabulary carries: a
 `gmeow:MetacognitiveState` aimed by `gmeow:metaTarget` at the agent's own reasoning,

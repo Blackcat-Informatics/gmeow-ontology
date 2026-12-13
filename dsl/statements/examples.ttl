@@ -70,7 +70,7 @@ ex:claim-alice-birthdate a gmeow:StatementMetadata ;
 # claims with NO privileged winner. The standpoint axis is gmeow:accordingTo
 # (whose frame), kept orthogonal to the source axis (gmeow:mappedFrom — which
 # carrier recorded it) and the certainty axis (gmeow:confidence — how sure we
-# are). See ontology/modules/standpoint.ttl and docs/standpoints.md.
+# are). See ontology/modules/standpoint.ttl and docs/POSITIONS/standpoints.md.
 # =============================================================================
 
 # 4 & 5. The Crimea coexistence pair — the centerpiece. Two contradictory

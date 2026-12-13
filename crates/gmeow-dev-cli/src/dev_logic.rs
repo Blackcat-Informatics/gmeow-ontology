@@ -17,7 +17,7 @@ use std::path::Path;
 use clap::builder::{StringValueParser, TypedValueParser};
 use gmeow_logic::counterfactual;
 use gmeow_logic::dispatch::dispatch_query;
-use gmeow_logic::probabilistic::{self, SelectedModel};
+use gmeow_logic::probabilistic::{self, Probability, SelectedModel};
 use gmeow_logic::profile_gate;
 use gmeow_logic::query_ir::{Budget, parse_query_program};
 use gmeow_logic::seam::WorldFactSnapshot;
@@ -35,7 +35,7 @@ use crate::error;
 /// One resolved answer binding, `var → canonical-value`, plus an optional weight.
 struct Answer {
     vars: Vec<(String, String)>,
-    probability: Option<f64>,
+    probability: Option<Probability>,
 }
 
 /// `gmeow-dev logic query WORLD QUERY_FILE …` — resolve a backward goal over a
@@ -114,19 +114,16 @@ fn resolve_query(
     if profile_gate::is_probabilistic_profile(profile) {
         let answer = probabilistic::evaluate(&store, &world, &program, profile, None)
             .map_err(error::logic)?;
+        let status = answer.status_str().to_owned();
         let answers = answer
             .bindings
-            .iter()
+            .into_iter()
             .map(|b| Answer {
-                vars: b.vars.clone().into_iter().collect(),
+                vars: b.vars.into_iter().collect(),
                 probability: Some(b.probability),
             })
             .collect();
-        return Ok((
-            answers,
-            answer.status_str().to_owned(),
-            answer.selected_model,
-        ));
+        return Ok((answers, status, answer.selected_model));
     }
 
     let budget = Budget {
@@ -171,7 +168,7 @@ fn query_json(
     status: &str,
     model: Option<&SelectedModel>,
 ) -> std::io::Result<String> {
-    use purrdf_lex::json::{self, Number, Object, Value};
+    use purrdf_lex::json::{self, Object, Value};
     let bindings = answers
         .iter()
         .map(|answer| {
@@ -179,10 +176,11 @@ fn query_json(
             for (name, value) in &answer.vars {
                 row.insert(name.clone(), value.as_str());
             }
-            // Preserve the existing response profile: only finite optional weights
-            // replace a binding named probability; nonfinite weights add no member.
-            if let Some(probability) = answer.probability.and_then(Number::from_f64) {
-                row.insert("probability", Value::Number(probability));
+            if let Some(probability) = &answer.probability {
+                let fraction = Object::new()
+                    .with("numerator", probability.value().numerator().to_string())
+                    .with("denominator", probability.value().denominator().to_string());
+                row.insert("probability", Value::Object(fraction));
             }
             Value::Object(row)
         })
@@ -228,7 +226,11 @@ fn render_query(
         for a in answers {
             let mut vars = a.vars.clone();
             vars.sort();
-            let rendered: Vec<String> = vars.iter().map(|(k, v)| format!("{k} = {v}")).collect();
+            let mut rendered: Vec<String> =
+                vars.iter().map(|(k, v)| format!("{k} = {v}")).collect();
+            if let Some(probability) = &a.probability {
+                rendered.push(format!("probability = {probability}"));
+            }
             if rendered.is_empty() {
                 println!("(true)");
             } else {
