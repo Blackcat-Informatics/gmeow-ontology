@@ -55,8 +55,6 @@ pub const LOGIC_FORMALIZES: &str = "https://blackcatinformatics.ca/logic/formali
 pub const GMEOW_ENFORCES_FAILURE_CLASS: &str =
     "https://blackcatinformatics.ca/gmeow/enforcesFailureClass";
 
-/// Build a `validate.parse` diagnostic (the same substrate the shape oracle hard-fails
-/// on) from a shape-grounding derivation failure.
 /// The document-level prefixes the projected constraint surfaces declare
 /// (`constraint-shapes.ttl` / `procedural-constraints.ttl`). A record's extracted
 /// subgraph ([`shape_subgraph_ttl`]) carries absolute IRIs only, but its `sh:select`

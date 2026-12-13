@@ -104,9 +104,6 @@ pub const TARGETLESS_SELECT: &str = "SELECT ?this WHERE { FILTER(false) }";
 pub const RAW_SPARQL_TARGET_RESIDUE: &str =
     "http://www.w3.org/ns/shacl#target (raw sh:SPARQLTarget select)";
 
-/// Build a `validate.parse` diagnostic from a preserved condition message. Every hard
-/// malformation the reader surfaces routes through this so the oracle reports on the shared
-/// diagnostic substrate rather than a bare string.
 /// A presentation / annotation predicate the reader ABSORBS or SKIPS — never routes to the
 /// residue list, because it carries no enforcement (it is projected out of the enforcement
 /// key). `sh:message` / `sh:severity` are captured on a property shape and skipped at the

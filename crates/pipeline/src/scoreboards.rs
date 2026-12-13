@@ -517,8 +517,11 @@ fn escape_literal(s: &str) -> String {
     out
 }
 
-/// The id of an IRI term in `ds`, or `None` if absent (an absent IRI matches no
-/// quad, exactly like the oxigraph pattern miss).
+/// Audit the given Turtle data against the ontology, claim queries, and shapes.
+///
+/// # Errors
+/// Returns a diagnostic when no data files are supplied or when inputs cannot
+/// be loaded, parsed, or evaluated.
 pub fn claim_audit(root: &Path, files: &[PathBuf]) -> gmeow_errors::Result<ClaimAuditReport> {
     if files.is_empty() {
         return Err(gmeow_errors::Diag::of_kind(crate::error::Scoreboard {
