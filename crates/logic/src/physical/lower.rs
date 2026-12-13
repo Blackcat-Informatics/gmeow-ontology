@@ -700,15 +700,13 @@ impl MathLoweringError {
 /// [`MathLoweringError`] algebra, never the shared string-only [`Diag`].
 pub(crate) type MathResult<T> = std::result::Result<T, MathLoweringError>;
 
-/// A read-only subject → predicate → objects index over the default graph of a parsed
-/// `math:` expression dataset — the substrate the `math:` lowering walks.
+/// A read-only index of expression predicates across all graphs in a parsed dataset.
 ///
 /// The `math:` expression tree has no typed Rust AST: it is RDF, so the lowering reads it
 /// straight out of a [`gmeow_math::TripleIndex`] (parsed from Turtle here, identical to
 /// how a shipped `.gts` bundle would present it, and shared with the `math:` dimension
-/// gate's own graph substrate). Blank nodes are keyed `_:`-prefixed by label (unique
-/// within one parsed default graph), so both IRI-named and blank-node expression nodes
-/// resolve.
+/// gate's own graph substrate). Scope-qualified blank node labels preserve the identity
+/// of anonymous expression nodes.
 pub(crate) struct MathGraph {
     index: gmeow_math::TripleIndex,
 }
@@ -730,7 +728,22 @@ impl MathGraph {
     /// redundant second parse of the same bytes.
     pub(crate) fn from_dataset(dataset: &purrdf::RdfDataset) -> Self {
         Self {
-            index: gmeow_math::index_dataset(dataset),
+            index: gmeow_math::index_dataset_where(dataset, |predicate| {
+                matches!(
+                    predicate,
+                    RDF_TYPE
+                        | M_HAS_MATHEMATICAL_SYMBOL
+                        | M_OPERATOR
+                        | M_ARGUMENT_SLOT
+                        | M_SLOT_INDEX
+                        | M_SLOT_EXPRESSION
+                        | M_BOUND_VARIABLE
+                        | M_VARIABLE_OCCURRENCE
+                        | M_DECLARED_VARIABLE
+                        | M_DOMAIN
+                        | M_LITERAL_VALUE
+                )
+            }),
         }
     }
 
