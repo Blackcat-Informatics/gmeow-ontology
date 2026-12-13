@@ -338,6 +338,98 @@ fn lint_valid_catalog_reports_no_errors() {
     assert_eq!(report.fuzzy_counts.get("x-gmeow-french"), Some(&0));
 }
 
+/// Native lint and merge resolve catalog entries against authored example and
+/// mapping literals in the owning slice.
+#[test]
+fn slice_examples_and_mappings_supply_english_translation_sources() {
+    let (_tmp, root) = test_root("slice-translation-sources");
+    let entries = [
+        (
+            "urn:example|rdfs:label",
+            "court ruling",
+            "décision judiciaire",
+            false,
+        ),
+        (
+            "urn:mapping|rdfs:label",
+            "payment mapping",
+            "association de paiements",
+            false,
+        ),
+    ];
+    write_test_po(&root, "fr.po", &po_body(&entries));
+    let slice = root.join("slices/core/test");
+    for (path, subject, english) in [
+        ("examples/authority.ttl", "urn:example", "court ruling"),
+        ("mappings/finance/payment", "urn:mapping", "payment mapping"),
+    ] {
+        let path = slice.join(path);
+        fs::create_dir_all(path.parent().expect("slice artifact directory"))
+            .expect("create artifact directory");
+        fs::write(
+            path,
+            format!("<{subject}> <{RDFS_NS}label> \"{english}\"@{ENGLISH_TAG} .\n"),
+        )
+        .expect("write authored translation source");
+    }
+
+    let lint = lint_po_files(&root, 100.0);
+    assert!(
+        lint.ledger().is_empty(),
+        "{:?}",
+        lint.ledger().emit_sorted()
+    );
+    let merge = merge_terms(&root, None, Some("fr")).expect("merge reviewed translations");
+    let merged =
+        parse_rdf_literals(merge.turtle.as_bytes(), "turtle").expect("parse multilingual result");
+    let translated: BTreeSet<_> = merged
+        .into_iter()
+        .map(|row| (row.subject, row.lexical, row.language))
+        .collect();
+    assert_eq!(
+        translated,
+        BTreeSet::from([
+            (
+                "urn:example".into(),
+                "décision judiciaire".into(),
+                Some("x-gmeow-french".into())
+            ),
+            (
+                "urn:mapping".into(),
+                "association de paiements".into(),
+                Some("x-gmeow-french".into())
+            ),
+        ])
+    );
+
+    fs::write(
+        slice.join("mappings/finance/module.ttl"),
+        format!("<urn:unselected> <{RDFS_NS}label> \"court remedy\"@{ENGLISH_TAG} .\n"),
+    )
+    .expect("write a nested module artifact");
+    write_test_po(
+        &root,
+        "fr.po",
+        &po_body(&[(
+            "urn:unselected|rdfs:label",
+            "court remedy",
+            "recours judiciaire",
+            false,
+        )]),
+    );
+    let lint = lint_po_files(&root, 100.0);
+    assert!(lint.ok(), "{:?}", lint.ledger().emit_sorted());
+    let warnings: Vec<_> = lint.ledger().messages(Severity::Warning).collect();
+    assert_eq!(warnings.len(), 1);
+    assert!(warnings[0].contains("orphaned entry \"urn:unselected|rdfs:label\""));
+    let error = merge_terms(&root, None, Some("fr")).expect_err("unselected translation source");
+    assert!(
+        error
+            .to_string()
+            .contains("unknown term/predicate urn:unselected")
+    );
+}
+
 /// The catalog commands admit only the exact tagged rationale of a named cell
 /// in the catalog's owning slice, and merge only reviewed translations.
 #[test]
