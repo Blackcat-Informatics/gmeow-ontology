@@ -7,7 +7,9 @@
 
 ## Audit boundary
 
-The public ledger classifies 95 anonymized topics by their treatment in GMEOW.
+The public ledger classifies 95 anonymized topics against the audited GMEOW
+revision. [fe7244a5bf6a202bbfb68a3b9212f31ac53e91dd](https://github.com/Blackcat-Informatics/gmeow-ontology/commit/fe7244a5bf6a202bbfb68a3b9212f31ac53e91dd)
+
 The comparison snapshot is private. The public can inspect each named target and
 acceptance condition, but cannot independently reconstruct coverage of the private
 source from these rows. Use the [conformance matrix](MATHEMATICS-CONFORMANCE.md)
