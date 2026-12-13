@@ -26,7 +26,7 @@
 use std::collections::BTreeMap;
 use std::path::Path;
 
-use crate::node::{Stage, StageInput, StageOutput, StageProduct};
+use crate::node::{SERIALIZATION_BUFFER_RESOURCE, Stage, StageInput, StageOutput, StageProduct};
 
 /// Committed logical path of the native JSON Schema (draft 2020-12).
 pub const JSON_SCHEMA_PATH: &str = "generated/schemas/gmeow.schema.json";
@@ -71,6 +71,7 @@ fn card_schema_bytes() -> Vec<u8> {
 pub struct JsonSchemaStage {
     consumes: Vec<String>,
     entities: Vec<(String, Vec<String>)>,
+    resources: Vec<String>,
 }
 
 impl JsonSchemaStage {
@@ -85,6 +86,7 @@ impl JsonSchemaStage {
                 "stage-compile-logic".to_owned(),
                 crate::stages::compile_logic::carrier_entity_list(),
             )],
+            resources: vec![SERIALIZATION_BUFFER_RESOURCE.to_owned()],
         }
     }
 }
@@ -107,6 +109,9 @@ impl Stage for JsonSchemaStage {
     }
     fn consumed_entities(&self) -> &[(String, Vec<String>)] {
         &self.entities
+    }
+    fn resources(&self) -> &[String] {
+        &self.resources
     }
     fn attaches_graphs(&self) -> &[String] {
         crate::stages::attach::graphs(self.id())
