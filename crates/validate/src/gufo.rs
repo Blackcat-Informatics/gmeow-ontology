@@ -52,8 +52,6 @@ fn constraint_source(role: &str, participants: impl IntoIterator<Item = String>)
     }
 }
 
-/// Resolve an IRI value to its dataset-local [`TermId`], if interned.
-#[inline]
 /// The OntoUML anti-pattern catalogue URL, cited in messages so failures
 /// self-document (mirrors `_CATALOGUE`).
 const CATALOGUE: &str = "https://ontouml.readthedocs.io/en/latest/anti-patterns/";
