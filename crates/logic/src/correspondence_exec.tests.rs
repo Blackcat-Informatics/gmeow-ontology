@@ -719,6 +719,121 @@ fn recovery_correspondence(case: RecoveryCaseIr) -> Correspondence {
     .expect("case")
 }
 
+/// An authored fixed-value isomorphism admits independent edits only within
+/// its default-graph focus and preserves the rest of the prior.
+#[test]
+fn fixed_value_formula_passes_round_trip_with_an_independent_edit() {
+    use gmeow_logic_compile::projections::correspondence_gates::{assert_gates, evaluate_gates};
+
+    let predicate = "urn:kind";
+    let old = "urn:old";
+    let new = "urn:new";
+    let subject = Term::var("subject").expect("subject variable");
+    let side = |object| {
+        atom(
+            predicate,
+            subject.clone(),
+            Term::iri(object).expect("fixed IRI"),
+        )
+    };
+    let case = RecoveryCaseIr::new(
+        "urn:recovery",
+        Formula::Forall {
+            vars: vec!["subject".into()],
+            body: Box::new(Formula::Implies(Box::new(side(old)), Box::new(side(new)))),
+        },
+    )
+    .expect("fixed-value recovery");
+    let mut cell = recovery_correspondence(case);
+    cell.relation = CorrespondenceRelation::Equiv;
+    cell.morphism_class = MorphismClass::Isomorphism;
+    cell.put_leg = None;
+    let name = cell.iri.clone();
+    let (program, _) = CorrespondenceProgram::new(vec![cell], PreservationKind::SoundUnder)
+        .with_leg_programs(vec![TransactionProgramIr {
+            iri: "https://example.org/get".into(),
+            body: step(predicate),
+        }])
+        .with_derived_puts()
+        .expect("derive the production put candidate");
+    let exec = program_execution(&program).expect("execute producer law domains");
+    assert_gates(&evaluate_gates(&program, &[], &exec.verdicts))
+        .expect("the producer accepts the independently checked isomorphism");
+
+    let carrier = |rows: &[(&str, &str, bool)], named: bool| {
+        let mut builder = purrdf::RdfDatasetBuilder::new();
+        let p = builder.intern_iri(predicate).expect("predicate");
+        let g = builder.intern_iri("urn:graph").expect("graph name");
+        if named {
+            builder.declare_named_graph(g).expect("named graph");
+        }
+        for &(subject, object, in_named) in rows {
+            let s = builder.intern_iri(subject).expect("subject");
+            let o = builder.intern_iri(object).expect("object");
+            builder
+                .push_quad(s, p, o, in_named.then_some(g))
+                .expect("quad");
+        }
+        builder.freeze().expect("valid carrier")
+    };
+    let inputs = |edit| CellInputs {
+        source: carrier(&[("urn:source", old, false)], false),
+        prior: Some(carrier(
+            &[
+                ("urn:prior", old, false),
+                ("urn:prior", "urn:unselected", false),
+                ("urn:prior", old, true),
+            ],
+            true,
+        )),
+        first_edit: Some(carrier(&[edit], true)),
+        second_edit: None,
+        complement: None,
+    };
+    let execution = execute_cell(&program, &name, inputs(("urn:edit", new, false)))
+        .expect("an independently edited view");
+    let put_get = execution
+        .report
+        .laws
+        .iter()
+        .find(|receipt| receipt.law == CorrespondenceLaw::PutGet)
+        .expect("stateful edit receipt");
+    assert_ne!(
+        put_get.carriers["prior-complement"], put_get.carriers["complement"],
+        "the edit residual covers assertions outside the formula recovery domain"
+    );
+    let updated = execution.updated.expect("updated prior");
+    assert_eq!(
+        CarrierAtoms::read(&updated),
+        CarrierAtoms::read(&carrier(
+            &[
+                ("urn:edit", old, false),
+                ("urn:prior", "urn:unselected", false),
+                ("urn:prior", old, true),
+            ],
+            true,
+        ))
+    );
+    for edit in [("urn:edit", old, false), ("urn:edit", new, true)] {
+        assert!(execute_cell(&program, &name, inputs(edit)).is_err());
+    }
+    let inserted = execute_cell(
+        &program,
+        &name,
+        CellInputs {
+            prior: Some(carrier(&[], true)),
+            ..inputs(("urn:edit", new, false))
+        },
+    )
+    .expect("an explicit prior may have no assertions")
+    .updated
+    .expect("edit inserts the selected source assertion");
+    assert_eq!(
+        CarrierAtoms::read(&inserted),
+        CarrierAtoms::read(&carrier(&[("urn:edit", old, false)], true))
+    );
+}
+
 /// Losing an unselected coordinate refutes recovery even when all three update
 /// laws hold. The augmented view must carry the exact acquired coordinate.
 #[test]

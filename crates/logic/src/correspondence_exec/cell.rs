@@ -8,8 +8,8 @@ use std::collections::BTreeMap;
 use std::sync::Arc;
 
 use gmeow_logic_compile::ir::{
-    Correspondence, CorrespondenceLaw, DischargeCondition, DischargeVerdict, LegPath,
-    MorphismClass, MorphismKind, ReasoningContract, SemanticProfileId,
+    Correspondence, CorrespondenceLaw, DischargeCondition, DischargeVerdict, Formula, LegPath,
+    MorphismClass, MorphismKind, ReasoningContract, RecoveryCaseIr, SemanticProfileId, Term,
 };
 use gmeow_logic_compile::projections::correspondence::CorrespondenceProgram;
 use gmeow_logic_compile::projections::correspondence_gates::{
@@ -20,7 +20,7 @@ use purrdf::{RdfDataset, ViewLimits};
 use purrdf_lex::json::{Object, Value, record::ToJson};
 use serde::Serialize;
 
-use super::atomic_lens::AtomicPropertyLens;
+use super::atomic_lens::{AtomicLensState, AtomicPropertyLens, RDF_REIFIES};
 use super::physical_plan::{program_digest, required_get, unique_correspondence};
 use super::stable_digest::StableDigest;
 use super::{
@@ -542,12 +542,21 @@ fn execute_formula(
             "a caller-supplied domain requires a single recovery transform",
         ));
     };
-    if inputs.prior.is_some() || inputs.first_edit.is_some() || inputs.complement.is_some() {
+    if inputs.complement.is_some() {
         return Err(exec_error(
-            "an in-band recovery transform has no external complement or stateful edit program",
+            "an in-band recovery transform has no external complement",
         ));
     }
     let put = put.ok_or_else(|| exec_error("recovery transform requires a resolved put"))?;
+    let fixed = inputs
+        .prior
+        .as_ref()
+        .map(|_| {
+            FixedValueCase::resolve(scope.cell, case, get, put).ok_or_else(|| {
+                exec_error("the recovery transform has no supported stateful edit program")
+            })
+        })
+        .transpose()?;
     let legs = PreparedRecoveryLegs::new(get, put)?;
     let observation = legs.evaluate(case, Some(Arc::clone(&inputs.source)))?;
     let complement = empty()?;
@@ -567,13 +576,207 @@ fn execute_formula(
         &report.carriers,
         observation.outcome,
     ));
+    let updated = match fixed {
+        Some(fixed) => fixed.execute_edits(scope, &inputs, &mut report)?,
+        None => None,
+    };
     Ok(CellExecution {
         report,
         view: observation.view,
         complement: complement.into(),
         recovered: Some(observation.recovered),
-        updated: None,
+        updated,
     })
+}
+
+struct FixedValueCase<'a> {
+    predicate: &'a str,
+    source_object: &'a str,
+    view_object: &'a str,
+}
+
+fn fixed_value_atom<'a>(formula: &'a Formula, subject: &str) -> Option<(&'a str, &'a str)> {
+    let Formula::Atom {
+        relation: Term::Iri(predicate),
+        args,
+    } = formula
+    else {
+        return None;
+    };
+    let [Term::Var(bound), Term::Iri(object)] = args.as_slice() else {
+        return None;
+    };
+    (bound == subject).then_some((predicate, object))
+}
+
+impl<'a> FixedValueCase<'a> {
+    fn resolve(
+        cell: &Correspondence,
+        case: &'a RecoveryCaseIr,
+        get: &LegPath,
+        put: &LegPath,
+    ) -> Option<Self> {
+        if cell.morphism_class != MorphismClass::Isomorphism
+            || cell.morphism_kind != MorphismKind::InstitutionMorphism
+        {
+            return None;
+        }
+        let Formula::Forall { vars, body } = &case.transform else {
+            return None;
+        };
+        let [subject] = vars.as_slice() else {
+            return None;
+        };
+        let Formula::Implies(source, view) = body.as_ref() else {
+            return None;
+        };
+        let (predicate, source_object) = fixed_value_atom(source, subject)?;
+        let (view_predicate, view_object) = fixed_value_atom(view, subject)?;
+        let get = atomic_path(get)?;
+        let put = atomic_path(put)?;
+        // The resolved relations witness the same source predicate in opposite
+        // directions. The formula supplies the source and view values.
+        (predicate != RDF_REIFIES
+            && predicate == view_predicate
+            && predicate == get.predicate
+            && predicate == put.predicate
+            && !get.inverse
+            && put.inverse)
+            .then_some(Self {
+                predicate,
+                source_object,
+                view_object,
+            })
+    }
+
+    fn execute_edits(
+        &self,
+        scope: &Scope<'_>,
+        inputs: &CellInputs,
+        report: &mut CellReport,
+    ) -> gmeow_errors::Result<Option<DatasetHandle>> {
+        let prior = inputs
+            .prior
+            .as_ref()
+            .ok_or_else(|| exec_error("fixed-value edits require an explicit prior source"))?;
+        let lens = AtomicPropertyLens::fixed_value(
+            self.predicate,
+            self.source_object,
+            self.view_object,
+            ViewLimits::default(),
+        )?;
+        let materialize = |state: &AtomicLensState| {
+            state
+                .carrier()
+                .materialize()
+                .map_err(gmeow_errors::Diag::from)
+        };
+        let state = lens.acquire(Arc::clone(prior))?;
+        let current = state.get();
+        report.carriers.insert(
+            "prior-complement".into(),
+            carrier_digest(current.residual()?.as_ref())?,
+        );
+        report
+            .carriers
+            .insert("prior-view".into(), carrier_digest(current.dataset())?);
+        let stable = materialize(&state.put_shared_scopes(Arc::clone(current.dataset()))?)?;
+        let law = CorrespondenceLaw::GetPut;
+        report.laws.push(scope.receipt(
+            law,
+            "prior",
+            &report.carriers,
+            compare("prior", law, &stable, prior)?,
+        ));
+        drop(stable);
+        let Some(first) = inputs.first_edit.as_ref() else {
+            return Ok(None);
+        };
+        let next = state.put_shared_scopes(Arc::clone(first))?;
+        let updated = materialize(&next)?;
+        let projected = lens.project(&updated)?;
+        report
+            .carriers
+            .insert("first-update".into(), carrier_digest(&updated)?);
+        let law = CorrespondenceLaw::PutGet;
+        report.laws.push(scope.receipt(
+            law,
+            "first-edit",
+            &report.carriers,
+            compare("first-edit", law, &projected, first)?,
+        ));
+        drop(projected);
+        let Some(second) = inputs.second_edit.as_ref() else {
+            return Ok(Some(updated.into()));
+        };
+        drop(updated);
+        let successive = materialize(&next.put_shared_scopes(Arc::clone(second))?)?;
+        let direct = materialize(&state.put_shared_scopes(Arc::clone(second))?)?;
+        report
+            .carriers
+            .insert("successive-update".into(), carrier_digest(&successive)?);
+        report
+            .carriers
+            .insert("direct-update".into(), carrier_digest(&direct)?);
+        let law = CorrespondenceLaw::PutPut;
+        report.laws.push(scope.receipt(
+            law,
+            "successive-edits",
+            &report.carriers,
+            compare("successive-edits", law, &successive, &direct)?,
+        ));
+        Ok(Some(successive.into()))
+    }
+
+    fn bounded_receipts(
+        &self,
+        scope: &Scope<'_>,
+        source: Arc<RdfDataset>,
+        view: &RdfDataset,
+    ) -> gmeow_errors::Result<Vec<LawReceipt>> {
+        let prior_subject = format!("{RECOVERY_SEED_NS}fixed/prior");
+        let prior = SeedGraph::from_iri_atoms(
+            "fixed-prior",
+            vec![
+                (
+                    prior_subject.clone(),
+                    self.predicate.to_owned(),
+                    self.source_object.to_owned(),
+                ),
+                (
+                    prior_subject,
+                    self.predicate.to_owned(),
+                    format!("{RECOVERY_SEED_NS}fixed/unselected"),
+                ),
+            ],
+        )
+        .dataset()?;
+        let edit = SeedGraph::from_iri_atoms(
+            "fixed-edit",
+            vec![(
+                format!("{RECOVERY_SEED_NS}fixed/edited"),
+                self.predicate.to_owned(),
+                self.view_object.to_owned(),
+            )],
+        )
+        .dataset()?;
+        let inputs = CellInputs {
+            source,
+            prior: Some(prior),
+            first_edit: Some(edit),
+            second_edit: None,
+            complement: None,
+        };
+        let mut report = report(
+            scope,
+            &inputs,
+            Acquisition::RecoveryFormula,
+            view,
+            empty()?.as_ref(),
+        )?;
+        self.execute_edits(scope, &inputs, &mut report)?;
+        Ok(report.laws)
+    }
 }
 
 fn synthetic(
@@ -629,7 +832,13 @@ fn formula_receipts(
     let legs = PreparedRecoveryLegs::new(get, put)?;
     let mut cases: Vec<_> = scope.cell.recovery_cases.iter().collect();
     cases.sort_by(|left, right| left.iri.cmp(&right.iri));
+    let fixed = if let [case] = cases.as_slice() {
+        FixedValueCase::resolve(scope.cell, case, get, put)
+    } else {
+        None
+    };
     let mut receipts = Vec::new();
+    let mut checked_inputs = None;
     let outcome = discharge_cases(cases.into_iter().map(|case| {
         let result = legs.evaluate(case, None).and_then(|observation| {
             let carriers = BTreeMap::from([
@@ -643,6 +852,11 @@ fn formula_receipts(
                 &carriers,
                 observation.outcome.clone(),
             ));
+            if fixed.is_some()
+                && observation.outcome.verdict == DischargeVerdict::ObligationDischarged
+            {
+                checked_inputs = Some((observation.source, observation.view));
+            }
             Ok(observation.outcome)
         });
         (case.iri.clone(), result)
@@ -651,6 +865,9 @@ fn formula_receipts(
         && let Some(last) = receipts.last_mut()
     {
         last.outcome = outcome;
+    }
+    if let (Some(fixed), Some((source, view))) = (fixed, checked_inputs) {
+        receipts.extend(fixed.bounded_receipts(scope, source, &view)?);
     }
     Ok(receipts)
 }
