@@ -2359,13 +2359,6 @@
   {
    "kind": "shim",
    "members": [
-    "gmeow_pipeline::stages::schemas::SchemasStage::new",
-    "gmeow_pipeline::stages::slice_brief::SliceBriefStage::new"
-   ]
-  },
-  {
-   "kind": "shim",
-   "members": [
     "gmeow_pipeline::test_crate::correspondence_laws_bundle::graph_triples",
     "gmeow_pipeline::test_crate::goal_directed_bundle::graph_triples",
     "gmeow_pipeline::test_crate::norm_claims_bundle::graph_triples"
