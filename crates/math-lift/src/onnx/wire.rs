@@ -455,7 +455,8 @@ impl<'a> Reader<'a> {
                 if byte > 1 {
                     return Err(self.fail(format!(
                         "a protobuf varint beginning at byte offset {start} overflows 64 bits: \
-                         its tenth byte is 0x{byte:02x}, which carries value bits above bit 63"
+                         its tenth byte is 0x{}, which carries value bits above bit 63",
+                        purrdf_hash::hex::Lower(&[byte])
                     )));
                 }
             }

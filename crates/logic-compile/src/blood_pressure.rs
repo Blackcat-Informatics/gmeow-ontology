@@ -11,7 +11,6 @@ mod rm;
 
 use gmeow_errors::{Diag, Result};
 use purrdf_lex::json::{self, Value};
-use sha2::{Digest, Sha256};
 
 use crate::error::BloodPressure;
 use crate::openehr_opt::{MagnitudeInterval, read_magnitude_interval};
@@ -20,10 +19,6 @@ use rm::Composition;
 
 const TEMPLATE: &str = "d693f52cb66f0914c198ed9a048cc34b2e4b8d48db1d020ecf7d633e8da21523";
 const VALIDATOR: &str = "gmeow:Blutdruck-rm-paths-and-magnitudes/v1";
-
-fn digest(bytes: &[u8]) -> String {
-    format!("{:x}", Sha256::digest(bytes))
-}
 
 fn invalid(detail: impl Into<String>) -> Diag {
     Diag::of_kind(BloodPressure::new(detail.into()))
@@ -116,7 +111,7 @@ impl Blutdruck {
     /// # Errors
     /// Refuses other templates, invalid XML or different magnitude intervals.
     pub fn from_opt(template: &[u8]) -> Result<Self> {
-        if digest(template) != TEMPLATE {
+        if purrdf_hash::hex::encode(&purrdf_hash::sha2::Sha256::digest(template)) != TEMPLATE {
             return Err(invalid(format!(
                 "expected Blutdruck OPT SHA-256 {TEMPLATE}"
             )));
@@ -172,8 +167,12 @@ impl Blutdruck {
             template_sha256: self.template_sha256,
             program_sha256,
             carrier,
-            composition_sha256: digest(&composition),
-            complement_sha256: digest(complement.as_bytes()),
+            composition_sha256: purrdf_hash::hex::encode(&purrdf_hash::sha2::Sha256::digest(
+                &composition,
+            )),
+            complement_sha256: purrdf_hash::hex::encode(&purrdf_hash::sha2::Sha256::digest(
+                complement.as_bytes(),
+            )),
         };
         Ok(Projection {
             composition,
@@ -218,15 +217,15 @@ impl Blutdruck {
     }
 
     fn binding(&self, rm: &[u8], turtle: &str) -> String {
-        digest(
+        purrdf_hash::hex::encode(&purrdf_hash::sha2::Sha256::digest(
             format!(
                 "{VALIDATOR}\n{}\n{}\n{}",
                 self.template_sha256,
-                digest(rm),
-                digest(turtle.as_bytes())
+                purrdf_hash::hex::encode(&purrdf_hash::sha2::Sha256::digest(rm)),
+                purrdf_hash::hex::encode(&purrdf_hash::sha2::Sha256::digest(turtle.as_bytes()))
             )
             .as_bytes(),
-        )
+        ))
     }
 
     fn open(&self, bytes: &[u8], witness: Witness<'_>) -> Result<(Source, Composition)> {

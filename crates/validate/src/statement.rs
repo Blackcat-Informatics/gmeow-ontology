@@ -33,7 +33,7 @@
 
 use std::collections::HashSet;
 
-use purrdf::{DatasetView, GraphMatch, RdfDataset, TermRef, TermValue};
+use purrdf::{DatasetView, GraphMatch, RdfDataset, TermRef};
 
 use crate::model::{owl, rdf};
 
@@ -207,11 +207,6 @@ fn py_str_repr(s: &str) -> String {
 // order is deterministic and reproducible (the production `compile_statements` path
 // already sorts cells by reifier before emitting the OWL, so the order is observable).
 
-/// Resolve an IRI value to its dataset-local [`TermId`], if interned.
-fn ds_iri_id(ds: &RdfDataset, iri: &str) -> Option<purrdf::TermId> {
-    ds.term_id_by_value(&TermValue::iri(iri))
-}
-
 /// An owned, dataset-independent rendering of one resolved object term — the native
 /// analogue of the `oxigraph::model::Term` arms the checks discriminate on.
 #[derive(Clone, PartialEq, Eq)]
@@ -271,7 +266,7 @@ struct NativeAnnotation {
 
 /// Whether `iri` is the subject of any default-graph triple (native `_is_declared`).
 fn ds_is_declared(ds: &RdfDataset, iri: &str) -> bool {
-    match ds_iri_id(ds, iri) {
+    match ds.term_id_by_iri(iri) {
         Some(id) => ds
             .quads_for_pattern(Some(id), None, None, GraphMatch::Default)
             .next()
@@ -283,7 +278,9 @@ fn ds_is_declared(ds: &RdfDataset, iri: &str) -> bool {
 /// All `rdf:type` object IRIs of `subject_iri` (native twin of [`rdf_types`]).
 fn ds_rdf_types(ds: &RdfDataset, subject_iri: &str) -> Vec<String> {
     let mut out = Vec::new();
-    let (Some(s_id), Some(type_id)) = (ds_iri_id(ds, subject_iri), ds_iri_id(ds, rdf::TYPE)) else {
+    let (Some(s_id), Some(type_id)) =
+        (ds.term_id_by_iri(subject_iri), ds.term_id_by_iri(rdf::TYPE))
+    else {
         return out;
     };
     for q in ds.quads_for_pattern(Some(s_id), Some(type_id), None, GraphMatch::Default) {
@@ -300,7 +297,7 @@ fn ds_first_object(
     subject_id: purrdf::TermId,
     predicate_iri: &str,
 ) -> Option<NativeObject> {
-    let p_id = ds_iri_id(ds, predicate_iri)?;
+    let p_id = ds.term_id_by_iri(predicate_iri)?;
     ds.quads_for_pattern(Some(subject_id), Some(p_id), None, GraphMatch::Default)
         .next()
         .map(|q| native_object(ds, ds.resolve(q.o)))
@@ -313,7 +310,8 @@ fn ds_first_object(
 /// oxigraph's iteration order; sorting makes the native output reproducible).
 fn ds_collect_cells(ds: &RdfDataset) -> Vec<NativeCell> {
     let mut cells: Vec<NativeCell> = Vec::new();
-    let (Some(type_id), Some(axiom_id)) = (ds_iri_id(ds, rdf::TYPE), ds_iri_id(ds, OWL_AXIOM))
+    let (Some(type_id), Some(axiom_id)) =
+        (ds.term_id_by_iri(rdf::TYPE), ds.term_id_by_iri(OWL_AXIOM))
     else {
         return cells;
     };
@@ -484,10 +482,10 @@ fn ds_annotation_property_soundness(
     confidence_iri: &str,
     out: &mut Vec<String>,
 ) {
-    let type_id = ds_iri_id(ds, rdf::TYPE);
-    let ann_prop_class = ds_iri_id(ds, owl::ANNOTATION_PROPERTY);
+    let type_id = ds.term_id_by_iri(rdf::TYPE);
+    let ann_prop_class = ds.term_id_by_iri(owl::ANNOTATION_PROPERTY);
     for ann in &cell.annotations {
-        let is_annotation_property = match (ds_iri_id(ds, &ann.prop), type_id, ann_prop_class) {
+        let is_annotation_property = match (ds.term_id_by_iri(&ann.prop), type_id, ann_prop_class) {
             (Some(p_id), Some(t_id), Some(c_id)) => ds
                 .quads_for_pattern(Some(p_id), Some(t_id), Some(c_id), GraphMatch::Default)
                 .next()

@@ -9,22 +9,23 @@ use gmeow_cli_core::Reporter;
 use gmeow_errors::Result;
 use gmeow_logic_compile::blood_pressure::{Blutdruck, Carrier, Witness};
 
-use super::{error_diag, fail};
+use super::fail;
 use crate::output::{resolve_path, write_bytes};
 use crate::{BloodPressureCommands, WitnessLocation};
 
 const CODE: &str = "gmeow-cli.correspondence.blood-pressure";
 
 fn read(path: &Path) -> Result<Vec<u8>> {
-    std::fs::read(path)
-        .map_err(|error| error_diag(CODE, format!("cannot read {}: {error}", path.display())))
+    std::fs::read(path).map_err(|error| {
+        gmeow_errors::Diag::modeling_error(CODE, format!("cannot read {}: {error}", path.display()))
+    })
 }
 
 fn destination(output: &Path, inputs: &[&Path]) -> Result<PathBuf> {
     let resolved = resolve_path(output)?;
     for input in inputs {
         if resolve_path(input)? == resolved {
-            return Err(error_diag(
+            return Err(gmeow_errors::Diag::modeling_error(
                 CODE,
                 format!("{} collides with another input or output", output.display()),
             ));
@@ -37,7 +38,10 @@ fn open_witness<'a>(location: &WitnessLocation, bytes: Option<&'a [u8]>) -> Resu
     match (location.embedded, bytes) {
         (true, None) => Ok(Witness::Embedded),
         (false, Some(bytes)) => Ok(Witness::Sidecar(bytes)),
-        _ => Err(error_diag(CODE, "select exactly one witness location")),
+        _ => Err(gmeow_errors::Diag::modeling_error(
+            CODE,
+            "select exactly one witness location",
+        )),
     }
 }
 
@@ -60,16 +64,22 @@ fn execute(template: &Path, operation: &BloodPressureCommands) -> Result<()> {
             let carrier = match (witness.embedded, sidecar.as_ref()) {
                 (true, None) => Carrier::Embedded,
                 (false, Some(_)) => Carrier::Sidecar,
-                _ => return Err(error_diag(CODE, "select exactly one witness location")),
+                _ => {
+                    return Err(gmeow_errors::Diag::modeling_error(
+                        CODE,
+                        "select exactly one witness location",
+                    ));
+                }
             };
             let result = projection.get(&read(source)?, &read(prior)?, carrier)?;
-            let evidence = serde_json::to_string_pretty(&result.evidence)
-                .map_err(|error| error_diag(CODE, format!("cannot render evidence: {error}")))?;
+            let evidence = serde_json::to_string_pretty(&result.evidence).map_err(|error| {
+                gmeow_errors::Diag::modeling_error(CODE, format!("cannot render evidence: {error}"))
+            })?;
             match (sidecar, result.sidecar) {
                 (Some(path), Some(bytes)) => write_bytes(&path, &bytes)?,
                 (None, None) => {}
                 _ => {
-                    return Err(error_diag(
+                    return Err(gmeow_errors::Diag::modeling_error(
                         CODE,
                         "projection changed the selected witness carrier",
                     ));

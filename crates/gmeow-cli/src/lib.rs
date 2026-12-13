@@ -1779,7 +1779,8 @@ pub(crate) fn resolve_console(flag: Option<ConsoleMode>) -> ConsoleMode {
 /// process exit code.
 pub fn report_stage_memory_log_failure(error: &gmeow_cli_core::StageMemoryLogError) -> i32 {
     let reporter = gmeow_cli_core::reporter_for(resolve_console(None));
-    let diag = commands::error_diag("gmeow.stage-memory-log.failed", error.to_string());
+    let diag =
+        gmeow_errors::Diag::modeling_error("gmeow.stage-memory-log.failed", error.to_string());
     gmeow_cli_core::emit_and_exit(reporter.as_ref(), diag, "gmeow")
 }
 

@@ -36,9 +36,7 @@ use purrdf::{DatasetView, GraphMatch, RdfDataset, TermId, TermRef, parse_dataset
 
 use crate::bridge::{Bridge, IngestDiagnostic, LangFailure, Lifted};
 use crate::emit::{digest16, ntriples_sorted};
-use crate::rdf_scan::{
-    iri_id, iri_of, literal_of, objects, subjects_with_object, term_label, word_lexeme,
-};
+use crate::rdf_scan::{iri_of, literal_of, objects, subjects_with_object, term_label, word_lexeme};
 use crate::registry::{
     EmittedArtifact, LangEmission, LangProjectionInput, LangProjectionTarget, NamedSource,
 };
@@ -620,8 +618,8 @@ fn parse_lexicon(bytes: &[u8]) -> Result<Vec<LiftedEntry>, IngestDiagnostic> {
         .map_err(|e| unrepresentable(format!("OntoLex lexicon does not parse as Turtle: {e}")))?;
 
     let (Some(type_id), Some(entry_class)) = (
-        iri_id(&ds, RDF_TYPE),
-        iri_id(&ds, &format!("{ONTOLEX_NS}LexicalEntry")),
+        ds.term_id_by_iri(RDF_TYPE),
+        ds.term_id_by_iri(&format!("{ONTOLEX_NS}LexicalEntry")),
     ) else {
         return Err(unrepresentable(
             "OntoLex lexicon declares no ontolex:LexicalEntry".to_owned(),

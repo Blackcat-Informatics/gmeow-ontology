@@ -31,7 +31,6 @@ use purrdf::{DatasetView, GraphMatch, RdfDataset, TermRef};
 #[cfg(test)]
 use purrdf::{RdfDatasetBuilder, RdfTerm};
 
-use crate::graph::id;
 use crate::model::GMEOW;
 use crate::score::{AxisScore, ScoreContext, advisory};
 
@@ -108,7 +107,7 @@ const RDF_TYPE: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type";
 fn authored_axioms(ds: &RdfDataset) -> Vec<(String, String, String)> {
     let mut out = Vec::new();
     for pred in INFERENTIAL_PREDS {
-        if let Some(pid) = id(ds, pred) {
+        if let Some(pid) = ds.term_id_by_iri(pred) {
             for q in ds.quads_for_pattern(None, Some(pid), None, GraphMatch::Any) {
                 if let (TermRef::Iri(s), TermRef::Iri(o)) = (ds.resolve(q.s), ds.resolve(q.o)) {
                     out.push((s.to_owned(), (*pred).to_owned(), o.to_owned()));
@@ -116,9 +115,9 @@ fn authored_axioms(ds: &RdfDataset) -> Vec<(String, String, String)> {
             }
         }
     }
-    if let Some(type_id) = id(ds, RDF_TYPE) {
+    if let Some(type_id) = ds.term_id_by_iri(RDF_TYPE) {
         for characteristic in CHARACTERISTICS {
-            if let Some(cid) = id(ds, characteristic) {
+            if let Some(cid) = ds.term_id_by_iri(characteristic) {
                 for q in ds.quads_for_pattern(None, Some(type_id), Some(cid), GraphMatch::Any) {
                     if let TermRef::Iri(s) = ds.resolve(q.s) {
                         out.push((
@@ -363,9 +362,9 @@ fn counterexample_clash_check(ctx: &ScoreContext) -> ClashTally {
 /// `(A,B)` and `(B,A)` coincide. Deterministic (a `BTreeSet`).
 fn shacl_declared_disjoint_pairs(shapes: &RdfDataset) -> BTreeSet<(String, String)> {
     let (Some(target_p), Some(not_p), Some(class_p)) = (
-        id(shapes, &format!("{SH_NS}targetClass")),
-        id(shapes, &format!("{SH_NS}not")),
-        id(shapes, &format!("{SH_NS}class")),
+        shapes.term_id_by_iri(&format!("{SH_NS}targetClass")),
+        shapes.term_id_by_iri(&format!("{SH_NS}not")),
+        shapes.term_id_by_iri(&format!("{SH_NS}class")),
     ) else {
         return BTreeSet::new();
     };
@@ -418,11 +417,11 @@ fn counterexample_fixture_keys<'a>(ctx: &'a ScoreContext<'a>) -> Vec<&'a str> {
     let ds = ctx.graph;
     let g = |local: &str| format!("{GMEOW}{local}");
     let (Some(type_p), Some(ec), Some(outcome_p), Some(violates), Some(file_p)) = (
-        id(ds, RDF_TYPE),
-        id(ds, &g("ExampleConformance")),
-        id(ds, &g("expectedOutcome")),
-        id(ds, &g("violates")),
-        id(ds, &g("exampleFile")),
+        ds.term_id_by_iri(RDF_TYPE),
+        ds.term_id_by_iri(&g("ExampleConformance")),
+        ds.term_id_by_iri(&g("expectedOutcome")),
+        ds.term_id_by_iri(&g("violates")),
+        ds.term_id_by_iri(&g("exampleFile")),
     ) else {
         return Vec::new();
     };
@@ -455,12 +454,13 @@ fn cotyped_disjoint(
     fixture: &RdfDataset,
     pairs: &BTreeSet<(String, String)>,
 ) -> Vec<(String, String, String)> {
-    let Some(type_p) = id(fixture, RDF_TYPE) else {
+    let Some(type_p) = fixture.term_id_by_iri(RDF_TYPE) else {
         return Vec::new();
     };
     let mut out = Vec::new();
     for (a, b) in pairs {
-        let (Some(a_id), Some(b_id)) = (id(fixture, a), id(fixture, b)) else {
+        let (Some(a_id), Some(b_id)) = (fixture.term_id_by_iri(a), fixture.term_id_by_iri(b))
+        else {
             continue;
         };
         for qa in fixture.quads_for_pattern(None, Some(type_p), Some(a_id), GraphMatch::Any) {

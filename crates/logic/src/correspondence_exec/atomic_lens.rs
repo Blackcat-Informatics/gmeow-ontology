@@ -15,12 +15,12 @@ use purrdf::ir::import::DatasetImporter;
 use purrdf::ir::{DeltaDatasetView, MutableDataset, QuadValues};
 use purrdf::{
     CompositeDatasetView, CompositeSource, DatasetMut, DatasetView, GraphMatch, QuadIds,
-    RdfDataset, RdfDatasetBuilder, TermRef, TermValue, ViewLimits,
+    RdfDataset, RdfDatasetBuilder, TermId, TermRef, TermValue, ViewLimits,
 };
 
 use super::{DischargeOutcome, SeedGraph, compare_graphs, exec_error};
 
-const RDF_REIFIES: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies";
+pub(super) const RDF_REIFIES: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies";
 
 #[cfg(test)]
 mod tests;
@@ -34,7 +34,24 @@ pub struct AtomicPropertyLens {
     source_predicate: String,
     view_predicate: String,
     inverse: bool,
+    fixed_objects: Option<FixedObjects>,
     limits: ViewLimits,
+}
+
+#[derive(Debug, Clone)]
+struct FixedObjects {
+    source: String,
+    view: String,
+}
+
+impl FixedObjects {
+    fn forward(&self) -> (&str, &str) {
+        (&self.source, &self.view)
+    }
+
+    fn reverse(&self) -> (&str, &str) {
+        (&self.view, &self.source)
+    }
 }
 
 #[derive(Debug)]
@@ -101,8 +118,25 @@ impl AtomicPropertyLens {
             source_predicate: source_predicate.to_owned(),
             view_predicate: view_predicate.to_owned(),
             inverse,
+            fixed_objects: None,
             limits,
         })
+    }
+
+    pub(super) fn fixed_value(
+        predicate: &str,
+        source_object: &str,
+        view_object: &str,
+        limits: ViewLimits,
+    ) -> gmeow_errors::Result<Self> {
+        super::algebra_iri(source_object)?;
+        super::algebra_iri(view_object)?;
+        let mut lens = Self::new(predicate, predicate, false, limits)?;
+        lens.fixed_objects = Some(FixedObjects {
+            source: source_object.to_owned(),
+            view: view_object.to_owned(),
+        });
+        Ok(lens)
     }
 
     /// Acquire an immutable source and retain the part outside this lens's focus.
@@ -123,8 +157,15 @@ impl AtomicPropertyLens {
             ));
         }
         let mut residual = MutableDataset::new(Arc::clone(&source));
-        if let Some(predicate) = source.term_id_by_iri(&self.source_predicate) {
-            for quad in source.quads_for_pattern(None, Some(predicate), None, GraphMatch::Any) {
+        let source_object = self
+            .fixed_objects
+            .as_ref()
+            .map(|fixed| fixed.source.as_str());
+        if let Some((predicate, object)) = focus_ids(&source, &self.source_predicate, source_object)
+        {
+            for quad in
+                source.quads_for_pattern(None, Some(predicate), object, focus_graphs(source_object))
+            {
                 residual.remove(&QuadValues {
                     s: source.as_ref().term_value(quad.s),
                     p: source.as_ref().term_value(quad.p),
@@ -178,12 +219,7 @@ impl AtomicPropertyLens {
         source_focus: Option<Arc<RdfDataset>>,
         origin: ComplementOrigin,
     ) -> gmeow_errors::Result<AtomicLensState> {
-        let view = rename_focus(
-            &source,
-            &self.source_predicate,
-            &self.view_predicate,
-            self.inverse,
-        )?;
+        let view = self.project(&source)?;
         let complement = Arc::new(Complement {
             lens: self.clone(),
             residual,
@@ -201,6 +237,16 @@ impl AtomicPropertyLens {
         })
     }
 
+    pub(super) fn project(&self, source: &RdfDataset) -> gmeow_errors::Result<Arc<RdfDataset>> {
+        rename_focus(
+            source,
+            &self.source_predicate,
+            &self.view_predicate,
+            self.inverse,
+            self.fixed_objects.as_ref().map(FixedObjects::forward),
+        )
+    }
+
     fn execution_identity(&self) -> (&str, &str, bool, [usize; 5]) {
         (
             &self.source_predicate,
@@ -214,6 +260,27 @@ impl AtomicPropertyLens {
                 self.limits.max_auxiliary_bytes,
             ],
         )
+    }
+}
+
+fn focus_ids(
+    dataset: &RdfDataset,
+    predicate: &str,
+    object: Option<&str>,
+) -> Option<(TermId, Option<TermId>)> {
+    let predicate = dataset.term_id_by_iri(predicate)?;
+    let object = match object {
+        Some(iri) => Some(dataset.term_id_by_iri(iri)?),
+        None => None,
+    };
+    Some((predicate, object))
+}
+
+fn focus_graphs(fixed_object: Option<&str>) -> GraphMatch {
+    if fixed_object.is_some() {
+        GraphMatch::Default
+    } else {
+        GraphMatch::Any
     }
 }
 
@@ -247,13 +314,20 @@ fn rename_focus(
     from: &str,
     to: &str,
     inverse: bool,
+    fixed_objects: Option<(&str, &str)>,
 ) -> gmeow_errors::Result<Arc<RdfDataset>> {
     let mut builder = RdfDatasetBuilder::new();
     let predicate = builder.intern_iri(to)?;
+    let target_object = fixed_objects
+        .map(|(_, object)| builder.intern_iri(object))
+        .transpose()?;
     let mut importer = DatasetImporter::new(&mut builder, source)?;
     let mut rows = Vec::new();
-    if let Some(selected) = source.term_id_by_iri(from) {
-        for quad in source.quads_for_pattern(None, Some(selected), None, GraphMatch::Any) {
+    let source_object = fixed_objects.map(|(object, _)| object);
+    if let Some((selected, object)) = focus_ids(source, from, source_object) {
+        for quad in
+            source.quads_for_pattern(None, Some(selected), object, focus_graphs(source_object))
+        {
             let (subject, object) = if inverse {
                 (quad.o, quad.s)
             } else {
@@ -267,7 +341,10 @@ fn rename_focus(
             rows.push(QuadIds {
                 s: importer.term(subject)?,
                 p: predicate,
-                o: importer.term(object)?,
+                o: match target_object {
+                    Some(object) => object,
+                    None => importer.term(object)?,
+                },
                 g: quad.g.map(|graph| importer.term(graph)).transpose()?,
             });
         }
@@ -297,14 +374,20 @@ impl AugmentedAtomicView {
     }
 
     fn edited(view: Arc<RdfDataset>, complement: Arc<Complement>) -> gmeow_errors::Result<Self> {
-        let predicate = view.term_id_by_iri(&complement.lens.view_predicate);
-        if view.quads().any(|quad| Some(quad.p) != predicate)
-            || view.reifier_quads().next().is_some()
+        let lens = &complement.lens;
+        let object = lens.fixed_objects.as_ref().map(|fixed| fixed.view.as_str());
+        let focus = focus_ids(&view, &lens.view_predicate, object);
+        if view.quads().any(|quad| {
+            focus.is_none_or(|(predicate, object)| {
+                quad.p != predicate
+                    || object.is_some_and(|object| quad.o != object || quad.g.is_some())
+            })
+        }) || view.reifier_quads().next().is_some()
             || view.annotation_quads().next().is_some()
             || graph_catalogue(&view) != complement.graphs
         {
             return Err(exec_error(
-                "atomic edit is outside its predicate or graph catalogue",
+                "atomic edit is outside its focus or graph catalogue",
             ));
         }
         Ok(Self { view, complement })
@@ -328,6 +411,7 @@ impl AugmentedAtomicView {
             &lens.view_predicate,
             &lens.source_predicate,
             lens.inverse,
+            lens.fixed_objects.as_ref().map(FixedObjects::reverse),
         )?;
         // An edit cannot move this ordinary-assertion focus into a residual
         // reifier's annotation table: that would change the selected operation.
@@ -413,12 +497,7 @@ impl AtomicLensState {
             .materialize()
             .map_err(gmeow_errors::Diag::from)?;
         let lens = &self.augmented.complement.lens;
-        let actual = rename_focus(
-            &source,
-            &lens.source_predicate,
-            &lens.view_predicate,
-            lens.inverse,
-        )?;
+        let actual = lens.project(&source)?;
         compare_graphs(&case(identity), "get(put(v, s)) = v", &actual, &view)
     }
 

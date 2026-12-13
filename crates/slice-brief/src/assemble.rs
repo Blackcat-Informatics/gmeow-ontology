@@ -620,15 +620,17 @@ pub fn exemplar_tiers(
         .map(purrdf::shapes::report::ValidationResult::focus_value)
         .collect();
 
-    let pred_ids: Vec<Option<purrdf::TermId>> =
-        COAT_PREDICATES.iter().map(|p| graph::id(&ds, p)).collect();
+    let pred_ids: Vec<Option<purrdf::TermId>> = COAT_PREDICATES
+        .iter()
+        .map(|p| ds.term_id_by_iri(p))
+        .collect();
     let mut tiers: BTreeMap<String, i64> = BTreeMap::new();
     for term in &terms {
         // A violating term is ineligible (rank 0) regardless of coat completeness; a
         // conforming term ranks by the count of coat predicates present.
         let rank = if violating.contains(term) {
             0
-        } else if let Some(tid) = graph::id(&ds, term) {
+        } else if let Some(tid) = ds.term_id_by_iri(term) {
             let mut count = 0i64;
             for pid in pred_ids.iter().flatten() {
                 if graph::has_any(&ds, tid, *pid) {
@@ -653,8 +655,8 @@ pub fn exemplar_tiers(
 #[must_use]
 pub fn defined_terms(ds: &RdfDataset, slice_iri: &str) -> Vec<String> {
     let (Some(pred), Some(slice_id)) = (
-        graph::id(ds, ns::RDFS_IS_DEFINED_BY),
-        graph::id(ds, slice_iri),
+        ds.term_id_by_iri(ns::RDFS_IS_DEFINED_BY),
+        ds.term_id_by_iri(slice_iri),
     ) else {
         return Vec::new();
     };
@@ -719,7 +721,7 @@ fn build_covered_term(ds: &RdfDataset, iri: &str) -> CoveredTerm {
     let mut axioms: BTreeSet<Triple> = BTreeSet::new();
     let mut blank_stack: Vec<purrdf::TermId> = Vec::new();
 
-    if let Some(tid) = graph::id(ds, iri) {
+    if let Some(tid) = ds.term_id_by_iri(iri) {
         for q in ds.quads_for_pattern(Some(tid), None, None, GraphMatch::Any) {
             let TermRef::Iri(pred) = ds.resolve(q.p) else {
                 continue;
@@ -804,11 +806,15 @@ fn build_covered_term(ds: &RdfDataset, iri: &str) -> CoveredTerm {
     }
     let mut closure: Vec<ClosureEntry> = Vec::new();
     for r in refs {
-        let Some(rid) = graph::id(ds, &r) else {
+        let Some(rid) = ds.term_id_by_iri(&r) else {
             continue;
         };
-        let rlabel = graph::id(ds, ns::RDFS_LABEL).and_then(|p| graph::one_lit(ds, rid, p));
-        let rdef = graph::id(ds, ns::SKOS_DEFINITION).and_then(|p| graph::one_lit(ds, rid, p));
+        let rlabel = ds
+            .term_id_by_iri(ns::RDFS_LABEL)
+            .and_then(|p| graph::one_lit(ds, rid, p));
+        let rdef = ds
+            .term_id_by_iri(ns::SKOS_DEFINITION)
+            .and_then(|p| graph::one_lit(ds, rid, p));
         if rlabel.is_some() || rdef.is_some() {
             closure.push(ClosureEntry {
                 iri: r,
@@ -818,8 +824,12 @@ fn build_covered_term(ds: &RdfDataset, iri: &str) -> CoveredTerm {
         }
     }
 
-    let definition_digest = graph::id(ds, ns::GMEOW_DEFINITION_DIGEST)
-        .and_then(|p| graph::id(ds, iri).and_then(|tid| graph::one_lit(ds, tid, p)));
+    let definition_digest = ds
+        .term_id_by_iri(ns::GMEOW_DEFINITION_DIGEST)
+        .and_then(|p| {
+            ds.term_id_by_iri(iri)
+                .and_then(|tid| graph::one_lit(ds, tid, p))
+        });
 
     let content_digest = digest::term_content_digest(&digest::TermDigestInput {
         iri,

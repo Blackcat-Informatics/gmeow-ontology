@@ -468,7 +468,14 @@ The native executor checks GetPut, PutGet, PutPut and SectionLaw separately.
 For resolved atomic pairs, the synthetic domain includes a source assertion,
 an independent prior and two edits. Recovery starts with the fixed graph
 catalogue or the selected residual. Each execution uses the resolved candidate
-put. A formula case supplies only the source-recovery domain. The producer
+put. A single formula case for an institution isomorphism also admits
+independent edits when its universally bound subject occurs in one ordinary
+atom per side, both atoms use the same predicate and fixed IRI objects, and
+the resolved legs are the direct and inverse paths for that predicate. Its
+focus consists of default-graph assertions with the selected object. Updates
+preserve other values of the predicate, named-graph assertions and graph
+declarations. The producer checks a separate prior and edit for this fragment.
+Other formula cases supply the source-recovery domain alone. The producer
 records these bounded observations in `generated/logic/correspondence-laws.json`.
 No observation on this finite domain certifies unrestricted rewriting.
 

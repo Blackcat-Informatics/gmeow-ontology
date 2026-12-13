@@ -102,26 +102,10 @@ fn render_term(term: &TermValue) -> String {
         .map_or_else(|| format!("{term:?}"), str::to_owned)
 }
 
-/// Build an Error-grade CLI diagnostic carrying a per-site stable code — the
-/// pre-carrier graded witness a handled `gmeow` failure lowers to (never a bare
-/// string). The `code` is interned once (idempotently) and the message carries
-/// the specifics.
-pub(crate) fn error_diag(code: &str, message: impl Into<String>) -> Diag {
-    Diag::new(
-        gmeow_errors::code::register_code(code),
-        Grade::new(
-            Severity::Error,
-            FindingCategory::ModelingDisciplineViolation,
-            Standpoint::Binding,
-        ),
-        message,
-    )
-}
-
 /// Emit an Error-grade CLI diagnostic on the reporter's channel (human text on
 /// stderr, an NDJSON `finding` line for agents, dropped by a silent sink).
 pub(crate) fn emit_error(reporter: &dyn Reporter, code: &str, message: impl Into<String>) {
-    reporter.report(&report_diag(error_diag(code, message), "gmeow"));
+    reporter.report(&report_diag(Diag::modeling_error(code, message), "gmeow"));
 }
 
 /// Emit a Warning-grade CLI diagnostic on the reporter's channel — a report the run

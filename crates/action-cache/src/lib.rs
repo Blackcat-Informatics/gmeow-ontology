@@ -1118,10 +1118,7 @@ pub fn content_digest(fields: &[&[u8]]) -> String {
 }
 
 /// SHA-256 of one blob.
-#[must_use]
-pub fn bytes_digest(bytes: &[u8]) -> String {
-    format!("{:x}", Sha256::digest(bytes))
-}
+pub use gmeow_build_inputs::digest as bytes_digest;
 
 fn receipt_key(path: &Path) -> Option<ActionKey> {
     if path.extension()?.to_str()? != "json" {
