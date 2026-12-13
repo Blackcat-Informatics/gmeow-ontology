@@ -1350,7 +1350,8 @@ pub fn run_sweep(root: &Path, jobs: usize) -> Result<MediumBaseline, gmeow_error
     let spec = sweep_spec()?;
     let graph = spec.validate()?;
     let bound = crate::bind(&spec, &graph, &crate::default_registry())?;
-    let mut ctx = crate::RunContext::open(root, jobs)?;
+    let ready_order = crate::scheduler::ReadyOrder::from_environment()?;
+    let mut ctx = crate::RunContext::open_producer(root, jobs, ready_order)?;
     // Everything EXCEPT the two stages that CONSUME this lane's own output.
     //
     // `stage-medium-dictionaries` reads the committed winner table as a gate — the
@@ -1374,7 +1375,6 @@ pub fn run_sweep(root: &Path, jobs: usize) -> Result<MediumBaseline, gmeow_error
     ]
     .into_iter()
     .collect();
-    ctx.carrier_retention = crate::scheduler::CarrierRetention::DropAfterLastConsumer;
     // The sweep measures the dictionaries and frames from the same inputs as
     // the skipped stages. Preserve their declared lanes until measurement.
     for stage in bound.iter().filter(|stage| skip.contains(stage.id())) {

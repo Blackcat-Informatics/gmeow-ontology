@@ -153,10 +153,9 @@ pub struct RunContext {
     pub provenance: DatasetProvenance,
     /// What happens to a stage's carrier once its last declared consumer has run.
     ///
-    /// [`CarrierRetention::RetainAll`] on every constructor — the conservative identity
-    /// — so a caller that reads an intermediate carrier post-run keeps working until it
-    /// explicitly opts in. Whole-repository callers select
-    /// [`CarrierRetention::DropAfterLastConsumer`] and declare their post-run inputs.
+    /// Public constructors default to [`CarrierRetention::RetainAll`]. Persistent
+    /// producer runs select [`CarrierRetention::DropAfterLastConsumer`] and declare
+    /// their post-run inputs.
     pub carrier_retention: CarrierRetention,
     /// Intermediate carriers an explicit out-of-band caller will read after the DAG.
     ///
@@ -219,6 +218,18 @@ impl RunContext {
             // temporary directory, so there is nothing to tear down.
             _ephemeral_cache_dir: None,
         })
+    }
+
+    /// Open a persistent producer with last-reader release and its selected dispatch order.
+    pub(crate) fn open_producer(
+        root: impl Into<PathBuf>,
+        jobs: usize,
+        ready_order: ReadyOrder,
+    ) -> Result<Self, gmeow_errors::Diag> {
+        let mut context = Self::open(root, jobs)?;
+        context.carrier_retention = CarrierRetention::DropAfterLastConsumer;
+        context.ready_order = ready_order;
+        Ok(context)
     }
 
     /// Construct a run context whose cache lives in a FRESH, run-unique temp
