@@ -32,6 +32,8 @@ pub const CHANNEL: &str = "pipeline/prepared-native-canon.cbor";
 
 const VERSION: u32 = 2;
 const MAX_NESTING: usize = 128;
+const SOURCE_OBLIGATIONS_DOMAIN: purrdf_hash::Domain =
+    purrdf_hash::Domain::new(b"gmeow-prepared-canon-source-obligations-v1\0");
 
 /// Portable identities for one lowering. These do not admit a source or a proof.
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -295,7 +297,7 @@ impl PreparedCanonProof {
 
 fn obligations_digest(inventory: &SourceInventory<'_>) -> Digest32 {
     let mut hash = purrdf_hash::blake3::Hasher::new();
-    hash.update(b"gmeow-prepared-canon-source-obligations-v1\0");
+    hash.update(SOURCE_OBLIGATIONS_DOMAIN.as_bytes());
     for obligation in inventory.obligations() {
         hash.update(obligation.identity().as_str().as_bytes());
     }
