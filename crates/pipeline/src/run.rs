@@ -39,9 +39,7 @@ use gmeow_logic::result::ReasoningResult;
 use crate::cache::StageReceipt;
 use crate::loader::{PipelineSpec, bind};
 use crate::node::{SINK_CAPABILITY, StageProduct};
-use crate::scheduler::{
-    CarrierRetention, LevelTiming, RunContext, StagePhaseTiming, StageTiming, run,
-};
+use crate::scheduler::{LevelTiming, RunContext, StagePhaseTiming, StageTiming, run};
 
 /// The stage id every drift/superset diagnostic is attributed to on the carrier
 /// ledger (pin-on-attach).
@@ -492,7 +490,6 @@ pub fn run_full_scoped_with_progress(
     // contributions to the structural cache while the four cumulative carrier
     // aggregates recompute from the live frontier. Cache misses still execute every
     // selected stage and all attach/receipt/provenance gates remain mandatory.
-    let mut ctx = RunContext::open(root, jobs)?;
     // Bound peak residency: release each stage's carrier once its last declared carrier
     // consumer has run and no artifact-only consumer is still reading it by reference
     // (after production when every later edge is artifact-only).
@@ -502,11 +499,10 @@ pub fn run_full_scoped_with_progress(
     // OOM-kills a 16 GB CI runner. Update mode reconciles expired fanout artifacts
     // from their paths and the terminal bundle. Check mode keeps the stage bytes for
     // comparison. Both preserve the published product digest.
-    ctx.carrier_retention = CarrierRetention::DropAfterLastConsumer;
+    let mut ctx = RunContext::open_producer(root, jobs, ready_order)?;
     if mode == RunMode::Update {
         ctx.fanout_paths = authored_pipeline().fanout_paths.clone();
     }
-    ctx.ready_order = ready_order;
     let gmn_observation_key = (
         "stage-conformance".to_owned(),
         crate::stages::conformance::gmn_grounding::CHANNEL.to_owned(),

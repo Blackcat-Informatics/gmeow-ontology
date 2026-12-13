@@ -3154,9 +3154,9 @@ fn a_declared_internal_read_survives_every_release_of_its_producer() {
     }
 }
 
-/// A skipped sink's declared internal input remains in the stage product
-/// after the scheduler releases the carrier. Its bytes and digest agree
-/// with a run that retains the entire carrier.
+/// In a memory-ordered producer run, a skipped sink's declared internal input
+/// stays available after carrier release with the same bytes and digest as
+/// the retain-all control.
 #[test]
 fn a_declared_post_run_artifact_stays_borrowable_after_carrier_release() {
     let ArtifactOnlyPair { graph, bound, .. } = artifact_only_pair(
@@ -3174,7 +3174,8 @@ fn a_declared_post_run_artifact_stays_borrowable_after_carrier_release() {
     let reference = crate::scheduler::run_without(&graph, &bound, &mut ctx, &skip)
         .expect("retain-all control completes");
 
-    ctx.carrier_retention = crate::scheduler::CarrierRetention::DropAfterLastConsumer;
+    let mut ctx = RunContext::open_producer(dir.path(), 2, crate::scheduler::ReadyOrder::Memory)
+        .expect("open memory-ordered producer");
     ctx.retain_post_run_inputs(sink.reads());
     let released = crate::scheduler::run_without(&graph, &bound, &mut ctx, &skip)
         .expect("the post-run input survives");
