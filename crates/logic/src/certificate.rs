@@ -546,7 +546,7 @@ impl CoherenceOutcome {
             triple(
                 &subject,
                 &format!("{LOGIC_NAMESPACE}unsupportedConstruct"),
-                &format!("\"{}\"", nq_escape(construct)),
+                &format!("<{}>", crate::result::construct_iri(construct)),
             );
         }
         // Disclosed permitted conflicts (sorted by their clash individual) point at

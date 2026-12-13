@@ -203,8 +203,7 @@ fn may_claim_equivalence(relation: CorrespondenceRelation, kind: MorphismKind) -
         && matches!(kind, MorphismKind::InstitutionMorphism)
 }
 
-/// Enforce the correspondence overclaim contract (LOGIC-CORRESPONDENCE §overclaim→red,
-/// take1 §14): a correspondence that is NOT a satisfaction-preserving true equivalence
+/// Enforce the correspondence overclaim contract. a correspondence that is NOT a satisfaction-preserving true equivalence
 /// may not emit a class equivalence. A caller asking to surface `owl:equivalentClass`
 /// or `skos:exactMatch` for a caveated overlap / affine / bridge correspondence is a
 /// BUILD FAILURE — never a silently over-aligned view.
@@ -504,7 +503,7 @@ impl CorrespondenceProgram {
             }
         }
         if !self.projection_bindings.is_empty() {
-            component("projection-bindings-v1");
+            component("projection-bindings-v2");
             for binding in &self.projection_bindings {
                 component(
                     &String::from_utf8(purrdf_lex::json::record::to_vec(binding))
@@ -628,8 +627,45 @@ pub fn project_correspondence(program: &CorrespondenceProgram) -> gmeow_errors::
 pub fn project_correspondence_dataset(
     program: &CorrespondenceProgram,
 ) -> gmeow_errors::Result<std::sync::Arc<purrdf::RdfDataset>> {
+    project_with_role_evidence(program, &[])
+}
+
+/// Attach endpoint observations to their owners during the same native projection.
+/// An observation is a report and grants no authority to execute or rewrite a plan.
+///
+/// # Errors
+/// Refuses an absent or ambiguous owner, duplicate evidence or a storage failure.
+pub fn project_with_role_evidence(
+    program: &CorrespondenceProgram,
+    reports: &[(&str, &purrdf_lex::json::Value)],
+) -> gmeow_errors::Result<std::sync::Arc<purrdf::RdfDataset>> {
     let prog = program_iri();
     let mut g = super::rdf::TripleSink::default();
+    let mut seen = std::collections::BTreeSet::new();
+    for &(owner, report) in reports {
+        if !seen.insert(owner)
+            || program
+                .correspondences
+                .iter()
+                .filter(|cell| cell.iri == owner)
+                .count()
+                != 1
+        {
+            return Err(field_error(
+                owner,
+                "roleProjectionEvidence",
+                "requires one report per declared owner",
+            ));
+        }
+        g.add_lit(
+            owner,
+            &format!("{LOGIC_NAMESPACE}roleProjectionEvidence"),
+            purrdf::RdfLiteral::typed(
+                purrdf_lex::json::write_pretty(report),
+                "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            ),
+        )?;
+    }
 
     g.add_iri(&prog, RDF_TYPE, &class_program())?;
     g.add_iri(&prog, &p_has_preservation(), &program.preservation.iri())?;

@@ -16,6 +16,8 @@ path = "src/lib.rs"
 
 [dependencies]
 purrdf.workspace = true
+# Exact probabilities travel as reduced decimal-string pairs in result payloads.
+serde.workspace = true
 # The diagnostic substrate: every exact-rational / graph-loading failure is a
 # typed `Diag` under the `math.*` code namespace, not a bare string. Non-optional —
 # the substrate is the standard error surface for this grounding crate.

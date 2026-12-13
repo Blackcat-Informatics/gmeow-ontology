@@ -483,7 +483,58 @@ fn pdf_text_layer_carries_guide_and_child_document_content() {
 /// make `compile_pdf` error; this asserts the source shape AND that it compiles.
 #[test]
 fn intra_corpus_links_lower_to_internal_references() {
-    let model = fixture_model();
+    let mut model = fixture_model();
+    // The same authored fragment must resolve in HTML, the book and the PDF.
+    for (dir, path, title, source) in [
+        (
+            "grounding",
+            "slices/grounding/README.md",
+            "Grounding",
+            "# Grounding\n\n[Essay](../../docs/POSITIONS/example.md#é_a--b)",
+        ),
+        (
+            "positions",
+            "docs/POSITIONS/README.md",
+            "Positions",
+            "# Positions\n\n[Essay](example.md)",
+        ),
+        (
+            "positions/example",
+            "docs/POSITIONS/example.md",
+            "Essay",
+            "# Essay\n\n## É_A — B\n\n[Grounding](../../slices/grounding/README.md)",
+        ),
+    ] {
+        model.publications.pages.insert(
+            dir.into(),
+            gmeow_docs::publications::ProjectDocument {
+                iri: format!("https://example.org/{path}"),
+                path: path.into(),
+                title: title.into(),
+                source: source.into(),
+                digest: "a".repeat(64),
+            },
+        );
+    }
+    let html = gmeow_docs::to_html(&model, &gmeow_docs::Page::Project("grounding".into()))
+        .expect("grounding HTML");
+    assert!(
+        html.contains("positions/example/index.html#%C3%A9_a--b"),
+        "{html}"
+    );
+    let book =
+        gmeow_docs::mdbook::render_book(&model, &Default::default()).expect("book with positions");
+    let summary = std::str::from_utf8(&book.files["src/SUMMARY.md"]).expect("Markdown");
+    assert!(
+        summary.contains("  - [Essay](positions/example/index.md)"),
+        "{summary}"
+    );
+    let chapter =
+        std::str::from_utf8(&book.files["src/grounding/index.md"]).expect("grounding chapter");
+    assert!(
+        chapter.contains("positions/example/index.md#é_a--b"),
+        "{chapter}"
+    );
     let typ = render_typ(&model, &fixture_axioms(), &fixture_bib(), &losses());
 
     // The guide links `design/DESIGN.md#rationale`; that lowers to an internal
@@ -491,8 +542,8 @@ fn intra_corpus_links_lower_to_internal_references() {
     // label — so the reference and its target are both present.
     let internal_refs = typ.matches("#link(<gdoc-").count();
     assert!(
-        internal_refs >= 2,
-        "expected the two intra-corpus cross-document links to lower to internal `#link(<gdoc-…>)` \
+        internal_refs >= 5,
+        "expected the guide and project cross-document links to lower to internal `#link(<gdoc-…>)` \
          references, found {internal_refs}"
     );
     // No intra-corpus document link may masquerade as a live absolute term/site

@@ -3,41 +3,63 @@
 
 # Pinned textual regex datatype
 
-`gmeow:linearRegex` is a lang-owned literal datatype for a declared external
-textual syntax, reusable by downstream applications without moving grounding
-ownership. The version-one contract fixes Rust regex 1.13.1 with regex-syntax
-0.8.11, string-regex defaults except explicit inline flags, Unicode 16.0.0
-property/simple-fold tables, and leftmost-first non-overlapping matches against
-original Unicode text. A pattern permitting any zero-width match is malformed.
+`gmeow:linearRegex` names a syntax grounded in the language slice.
+Version one uses [Rust regex 1.13.1](https://docs.rs/regex/1.13.1/regex/)<!-- cite:rust-regex-v1 -->
+with [regex-syntax 0.8.11](https://docs.rs/regex-syntax/0.8.11/regex_syntax/)<!-- cite:`rust-regex-syntax-unicode16` -->.
+Use string-regex defaults except for explicit inline flags. Search original
+Unicode text with leftmost-first, non-overlapping matches. A pattern that
+can yield a zero-width match is malformed. Testing an empty input alone
+cannot rule out an empty match in a nonempty context.
 
-The locally inspected regex-syntax general-category and simple-fold files
-declare Unicode 16.0.0. The fold relation uses C/S pairs, not full F expansions;
-comparison by simple folding is independent of locale. A caller must not
-substitute a host Unicode release, byte-regex dialect or SPARQL/SHACL pattern
-semantics while retaining this datatype.
+A single search has a worst-case bound of `O(m × n)` for pattern size
+`m` and input length `n`. Iteration can take `O(m × n²)`. The name of the
+datatype promises no stronger enumeration bound. Checking the RDF datatype
+alone establishes neither lexical validity nor a search result. Operations
+claiming either must perform the corresponding check or refuse the input.
 
-Regex's individual-search bound is O(m*n), linear in input length n for fixed
-pattern size m. Its leftmost-first iteration has an O(m*n*n) worst case. The
-datatype name promises no stronger total-enumeration bound. Checking only an
-empty input does not prove a pattern cannot match zero-width in a nonempty
-context.
+## Unicode versions
 
-This declaration adds neither lexical validation machinery nor a matcher.
-Canonical constraints can require the datatype of supplied values, but that is
-not proof of lexical membership, nonempty-match capability, runtime complexity
-or actual search. A selected operation requiring such checks must provide them
-and fail explicitly when they are unavailable. No placeholder formula using
-`logic:termRegex` claims to implement this dialect.
+The [general-category table](https://docs.rs/crate/regex-syntax/0.8.11/source/src/unicode_tables/general_category.rs)<!-- cite:lang-regex-regcat -->
+and [simple-fold table](https://docs.rs/crate/regex-syntax/0.8.11/source/src/unicode_tables/case_folding_simple.rs)<!-- cite:lang-regex-regfold -->
+both declare Unicode 16.0.0. Use the common and simple mappings (C and S)
+in [CaseFolding.txt](https://www.unicode.org/Public/16.0.0/ucd/CaseFolding.txt)<!-- cite:`unicode16-case-fold` -->.
+Full expansions and locale-specific substitutions change this comparison.
 
-The cue application's phrase comparison and sentence scope are separate
-contracts: its word categories/simple-fold pairs use Unicode 16.0.0; its default
-UAX 29 sentence segmentation uses Unicode 17.0.0, matching the inspected
-unicode-segmentation 1.13.3 table constant. Phrase folding never silently alters
-regex input. Both preserve original literal identity and recover code-point
-offsets against the original text.
+The [cue application](../../../core/refinement-cues/design/REFINEMENT-CUES.md)
+uses the same version for phrase categories and simple folding. Its default
+sentence boundaries follow [UAX 29, §5](https://www.unicode.org/reports/tr29/tr29-47.html)<!-- cite:lang-regex-uax29 -->
+for [Unicode 17.0.0](https://www.unicode.org/versions/Unicode17.0.0/)<!-- cite:`unicode17-segmentation` -->.
+See the sentence boundary iterators in
+[unicode-segmentation 1.13.3](https://docs.rs/unicode-segmentation/1.13.3/unicode_segmentation/)<!-- cite:rust-unicode-segmentation-17 -->
+and its [table version](https://docs.rs/crate/unicode-segmentation/1.13.3/source/src/tables.rs)<!-- cite:lang-regex-regseg -->.
+Phrase folding leaves the regex input unchanged. Report code-point spans
+against the [original surface](LANG-FORMS.md).
 
-External authorities and inspected software sources are recorded in the canonical
-[reference ledger](../../../../metadata/references.ttl). They are by-reference
-syntax/algorithm sources, not equivalent ontology classes or evidence that a
-runtime operation was executed. The downstream [cue design](../../../core/refinement-cues/design/REFINEMENT-CUES.md)
-consumes this contract without authoring a second external correspondence.
+## Two observations of ordered alternation
+
+In the [worked example](../examples/regex-observations.ttl), each of `a|ab` and `ab|a` accepts
+exactly the two literal words `a` and `ab` under whole-string matching. Each branch consists of
+one literal word, so the two `math:FiniteSet` enumerations are exhaustive. The `logic:Formula`
+quantifies equality of their membership predicates. This justifies reordering for that observation.
+
+On input `ab`, leftmost-first extraction returns `[0, 1)` for the first pattern and `[0, 2)` for
+the second. Both anchors use code-point offsets on the original input. The
+[competency query](../queries/competency/regex-observations.rq) checks the enumerations,
+formula linkage and recorded spans.
+
+The [conformance producer](../../../../crates/pipeline/src/stages/conformance/regex_observations.rs)
+reads both expressions and both denotation contexts from the example. It admits only an
+alternation of nonempty literal words. Every branch of the parsed expression contributes
+one word, so enumerating the branches rules out additional accepted words. The producer
+checks the declared cardinalities and member identities, reconstructs the membership
+formula and runs both whole-string recognizers against the complete enumeration.
+
+Each unanchored search uses the original input. The producer converts the returned UTF-8
+byte range to code-point offsets and checks the anchor source, offset space and both
+endpoints. The grounding observations record the source digest, input, accepted words,
+expressions and distinct first spans. This evidence applies to the selected example.
+It grants no general permission to reorder alternatives.
+
+See the [mathematical set model](../../math/design/MATHEMATICS-NUMBERS-AND-SETS.md),
+[logical semantics](../../logic/design/LOGIC-SEMANTICS.md) and the
+[grounding contract](../../README.md) for the three parts of this comparison.

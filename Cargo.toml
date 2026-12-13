@@ -293,6 +293,8 @@ pretty_assertions = "1"
 pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
 # Regular expressions for the text-shaped lints and renderers.
 regex = "1"
+# The lang slice fixes the syntax and Unicode tables for linearRegex.
+regex-syntax = "=0.8.11"
 # Rust source parsing for the build-input closure, the test-batch macros and the
 # dev-only helper census.
 syn = { version = "2", features = ["full", "visit", "extra-traits"] }

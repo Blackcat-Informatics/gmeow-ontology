@@ -3,6 +3,8 @@
 
 # GMEOW Mathematics — The Probability Layer
 
+[Grounding](../../README.md) · [Mathematics](../docs.md) · [Logic](../../logic/docs.md) · [Language](../../lang/docs.md)
+
 > The **probability charter** of the GMEOW Mathematics design set: probability spaces, events,
 > measures, random variables, distributions and their mandatory parameterization, the dependency
 > models a probabilistic reasoning request points at, and the formal lowering into the `logic:`
@@ -23,7 +25,7 @@ The probability layer models probability-domain **objects**. It does **not** red
 reasoning semantics. `logic:` owns `logic:ProbabilityModel`, `logic:probabilityModel`,
 `logic:FullIndependence`, `logic:DependencyModel`, `logic:JointOutcome`, `logic:jointProbability`,
 and the hard distinction between probability, confidence, solver weight, and evidential support
-(`slices/grounding/logic/design/LOGIC-SEMANTICS.md`). The mathematics slice names the probability spaces,
+([logical semantics](../../logic/design/LOGIC-SEMANTICS.md)). The mathematics slice names the probability spaces,
 σ-algebras, events, measures, random variables, distributions, parameterizations, and dependency
 models those reasoning semantics operate over, and it declares the lowering between the two (§ The
 `logic:` seam).
@@ -36,20 +38,17 @@ Core classes: `math:ProbabilitySpace`, `math:SampleSpace`, `math:SigmaAlgebra`,
 Core properties: `math:sampleSpace`, `math:eventSigmaAlgebra`, `math:probabilityMeasure`,
 `math:eventInSpace`, and `math:probabilityOfEvent`.
 
-A probability space is the Kolmogorov triple made explicit: a sample space Ω
-(`math:sampleSpace`), an event σ-algebra ℱ (`math:eventSigmaAlgebra`), and a probability measure
-P (`math:probabilityMeasure`). An event is a `math:ProbabilityEvent` situated in a space by
-`math:eventInSpace`; a probability *of* an event is a framed value, never a bare literal (§
-Probability value representation).
+A probability space consists of a sample space Ω (`math:sampleSpace`), an
+event σ-algebra ℱ (`math:eventSigmaAlgebra`) and a probability measure P
+(`math:probabilityMeasure`). The [probability of an event](#probability-value-representation)
+is a framed value. Require P(Ω) = 1, P(∅) = 0 and countable additivity on disjoint events.
+See [Probability: Theory and Examples](https://services.math.duke.edu/~rtd/PTE/PTE5_011119.pdf)<!-- cite:math-probability-space -->.
 
-**`ProbabilityEvent` is a set of outcomes, not an occurrent.** In GMEOW's broader vocabulary an
-"event" usually means an occurrent (something that happens in time, `logic:Event`). A
-`math:ProbabilityEvent` is the measure-theoretic sense — a measurable subset of the sample space —
-and the two are held **disjoint** by an OWL axiom and documented as such, so a rain *occurrence* and
-the rain *event-set* in a forecast space are never conflated. **`SigmaAlgebra` is the event
-algebra; there is no separate `EventSet` class** — a bare "set of events" without the closure
-properties of a σ-algebra is the inferior term and is removed under the greenfield rule; membership
-of an event in the algebra is `math:eventInSpace` against the space's `math:eventSigmaAlgebra`.
+A `math:ProbabilityEvent` names a measurable subset of outcomes. The link
+`math:eventInSpace` situates it in the space with that event σ-algebra.
+The [module](../module.ttl) separates this sense of event from `logic:Event`,
+an occurrence in time. A forecast's set of rainy outcomes and the occurrence
+of rain on a particular afternoon have different identities.
 
 ### Symbolic and generative spaces
 
@@ -72,7 +71,10 @@ Core properties: `math:conditionalOn`, `math:independenceSubject`, `math:indepen
 `math:independentGiven`, `math:mutuallyIndependentSet`, and `math:independenceHoldsInModel`.
 
 Conditional probability names *both* the event and the conditioning event or context
-(`math:conditionalOn`) — a conditional with an unnamed conditioning context is ill-formed.
+(`math:conditionalOn`). For an event B with P(B) > 0 the ratio
+`P(A | B) = P(A ∩ B) / P(B)` defines the conditional event probability.
+At P(B) = 0 that ratio is undefined. A conditional distribution given a random
+variable needs its own version and conditioning context.
 
 Independence is modeled explicitly and in three distinguishable states, because a reasoning engine
 behaves very differently across them and must never infer marginal or conditional independence
@@ -122,8 +124,9 @@ Distribution parameterization is **explicit and mandatory for a parametric law**
 families have several conventional forms and a bare family label silently hides which one is meant.
 The canonical declaration guard is triggered by supplied `math:hasDistributionParameter` links;
 a record with none does not thereby establish mathematical nonparametricity or complete
-specification. The parameter apparatus is factored across three distinct properties — the earlier
-single `parameterValue` overload is removed:
+specification. For example, [R’s gamma distribution interface](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/GammaDist.html)<!-- cite:math-gamma-parameters -->
+allows a rate or its reciprocal scale. Assigning the same positive number to
+both roles generally changes the law. Use these four properties.
 
 - `math:hasDistributionParameter` — Distribution → `math:DistributionParameter`.
 - `math:parameterQuantity` — `math:DistributionParameter` → `math:Quantity` (a numeric parameter).
@@ -272,7 +275,28 @@ presence, named table-row presence and readable exact mass sums. They do not est
 DAG or conditional-law completeness, kernel totality, exhaustive assignments or factor normalization.
 The class-level lowering query exposes declarations, and the worked scene names graph and endpoint
 resources without supplying complete edge, conditional-law or transition inventories. These are
-structural examples, not instance preservation certificates.
+structural declarations.
+
+### Exact forecast inference
+
+The [weather example](../examples/probability.ttl) supplies one executable
+forecast. The math producer follows `forecastWorld` into its named
+`graph/math-producers/probability-model` graph. It loads this graph as the
+evaluation world, including the two `rdf:reifies` statements, and requires a
+single `logic:probabilityModel` link to `rainSprinklerJoint`. The native query
+explicitly selects that table and both facts. The answer must retain the
+table IRI, its `math:JointProbabilityTable` class and a content digest.
+
+The [native evaluator](../../logic/design/LOGIC-SEMANTICS.md#marginals-by-weighted-model-counting)
+computes rain at `1/2`, sprinkler operation at `7/10` and their conjunction at
+`3/10`. A second execution uses the same rules and the two computed marginals
+with explicit full independence. Both individual marginals must stay unchanged
+and the conjunction must be `7/20`. The producer
+rejects an ambiguous selection, incomplete support, a failed evaluation or a
+different exact result. The network and factor graph declarations in the
+example supply no substitute for this table.
+
+### Bayesian updates and diagnostics
 
 The Bayesian update chain is first-class: `math:PriorDistribution`, `math:LikelihoodFunction`, and
 `math:PosteriorDistribution` carry distinct roles linked by
@@ -288,7 +312,10 @@ scene names these roles but supplies no realized likelihood expression, structur
 link, parameter values or executed update. Where sampling is declared, `math:PosteriorSample`,
 `math:MCMCRun` (a `gmeow:Activity`) and the chain diagnostics `math:ChainDiagnostic`,
 `math:EffectiveSampleSize`, `math:RHat` and `math:DivergenceDiagnostic` record sampling roles and
-evidence; diagnostic declarations alone do not certify a valid posterior or trustworthy inference.
+evidence. Record which diagnostic and estimator were used. Traditional and
+rank-normalized R-hat can behave differently for chains with unequal variances.
+See the [diagnostic study](https://arxiv.org/pdf/1903.08008)<!-- cite:math-mcmc-diagnostics -->.
+A diagnostic declaration alone cannot certify inference quality.
 
 > A probabilistic reasoning request that references probabilistic facts points at an explicit
 > probability-model object with a declared `logic:` lowering. If the model is absent, structurally

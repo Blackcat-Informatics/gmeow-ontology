@@ -336,6 +336,11 @@ fn emit_tag_set(derivations: &[Bcp47Derivation]) -> LangEmission {
         leg_pair: None,
         emitted_reading_count: None,
         source_iri,
+        dropped_iris: vec![
+            format!("{}LanguageVariety", gmeow_ns::LANG_NS),
+            format!("{}varietyOf", gmeow_ns::LANG_NS),
+            format!("{}Orthography", gmeow_ns::LANG_NS),
+        ],
         unsupported: residue,
         grammar_reparse: None,
         round_trip_holds: false,

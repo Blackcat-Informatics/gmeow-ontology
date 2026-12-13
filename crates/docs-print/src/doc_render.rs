@@ -15,11 +15,8 @@
 //!   lists / block-quotes / paragraphs render as their Typst equivalents.
 //! * Every inline `[text](target)` link is classified through
 //!   [`SourceToPageMap::classify_doc_link`] — the SAME authority the HTML site and
-//!   the mdbook use. An INTRA-CORPUS reference (another inlined document / heading
-//!   of the same slice) becomes a resolvable Typst INTERNAL reference
-//!   (`#link(<label>)`), so a click/anchor lands inside the PDF; an off-corpus or
-//!   external reference is absolutized to the published site (a declared cross-link
-//!   loss) — never a fabricated live internal link.
+//!   the mdbook use. Links across slices and shared works use internal Typst labels.
+//!   Repository assets use GitHub URLs. External links retain their destinations.
 //!
 //! Every interpolated fragment of authored text is emitted as the body of a Typst
 //! STRING literal (`#"…"`) or a `#raw("…")` node via the crate's single
@@ -28,7 +25,6 @@
 //! map, so it is byte-reproducible.
 
 use gmeow_docs::DocLinkResolution;
-use gmeow_docs::mdbook::PUBLISHED_SITE_BASE;
 use gmeow_docs::source_map::SourceToPageMap;
 
 use crate::render::escape_typ;
@@ -57,6 +53,7 @@ pub fn render_document(
     // not a heading.
     out.push_str(&format!("#metadata(none) <{}>\n\n", page_label(map, page)));
 
+    let source = map.body(page, source);
     let ctx = Ctx {
         slice_iri,
         source_path,
@@ -206,12 +203,21 @@ fn page_label(map: &SourceToPageMap, page: &str) -> String {
 /// page-scoped, disambiguated heading slug. Globally unique (page injective, slug
 /// page-scoped unique).
 fn anchor_label(map: &SourceToPageMap, page: &str, slug: &str) -> String {
-    format!("{}--{}", page_label(map, page), sanitize(slug))
+    let suffix: String = slug
+        .bytes()
+        .map(|b| {
+            if b.is_ascii_alphanumeric() || b == b'-' {
+                char::from(b).to_string()
+            } else {
+                format!("_{b:02x}")
+            }
+        })
+        .collect();
+    format!("{}--{suffix}", page_label(map, page))
 }
 
 /// Reduce an arbitrary string to a Typst-label-safe `[a-z0-9-]` slug (a collapsing
-/// fold; only used for the fallback page path and for anchor slugs, which are
-/// already `[a-z0-9-]`).
+/// fold used only for a fallback page path).
 fn sanitize(s: &str) -> String {
     let mut out = String::with_capacity(s.len());
     let mut prev_dash = false;
@@ -343,36 +349,13 @@ fn render_link(label_text: &str, target: &str, ctx: &Ctx) -> String {
                 format!("#link(\"{}\")[{body}]", escape_typ(target))
             }
         }
-        DocLinkResolution::OffCorpus => {
-            format!(
-                "#link(\"{}\")[{body}]",
-                escape_typ(&absolutize_offsite(target))
-            )
-        }
+        DocLinkResolution::Repository(url) => format!("#link(\"{}\")[{body}]", escape_typ(&url)),
         DocLinkResolution::Dangling { target, anchor } => panic!(
             "print inliner: authored markdown `{}` in slice {} has a dangling internal link \
              {target:?} (anchor {anchor:?}) — fix the link in the slice's markdown",
             ctx.source_path, ctx.slice_iri
         ),
     }
-}
-
-/// Absolutize an off-corpus relative reference to the published documentation site —
-/// the SAME base the HTML site and the mdbook externalize dropped surfaces to — so
-/// the PDF carries an honest absolute link, never a live internal one. Leading `./`
-/// / `../` segments are dropped.
-fn absolutize_offsite(target: &str) -> String {
-    let mut rest = target;
-    loop {
-        if let Some(r) = rest.strip_prefix("../") {
-            rest = r;
-        } else if let Some(r) = rest.strip_prefix("./") {
-            rest = r;
-        } else {
-            break;
-        }
-    }
-    format!("{PUBLISHED_SITE_BASE}{rest}")
 }
 
 // ── Blocks: code / tables ────────────────────────────────────────────────────

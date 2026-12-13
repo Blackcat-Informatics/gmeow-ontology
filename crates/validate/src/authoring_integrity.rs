@@ -1966,7 +1966,7 @@ fn detect_retired_authoring_prefixes(text: &str, source_label: &str) -> Vec<Find
 // The generated seam-registry page (`gmeow_docs::render::Page::SeamRegistry`,
 // rendered as `seams/index.md` and materialized at `ontology-docs/seams/index.md`
 // by `make check-sync SYNC_MODE=update SYNC_OUTPUTS=docs`) is a pure projection of the `gmeow:Seam`
-// individuals authored in the grounding slices' manifests (docs/GROUNDING.md,
+// individuals authored in the grounding slices' manifests (slices/grounding/README.md,
 // "The seam registry"). This gate is a SECOND, INDEPENDENT reader of that same
 // governance data — `gmeow-validate` cannot depend on `gmeow-docs` (which itself
 // depends on `gmeow-validate`), so drift is caught by comparing the canonical data

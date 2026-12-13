@@ -3,18 +3,26 @@
 
 # Mathematics — the `math:` grounding layer
 
+[Grounding](../README.md) · [Logic](../logic/docs.md) · [Language](../lang/docs.md) · [Why three peers?](../../../docs/POSITIONS/grounding.md)
+
 > **Slice:** `https://blackcatinformatics.ca/gmeow/slices/math` · **tier: core**
 > The grounding vocabulary for mathematical references, expression ASTs, category-theoretic
 > structure, quantities/dimensions, numbers, sets, functions, probability, and statistics. A peer of
 > the `logic:` reasoning layer and `lang:` realization layer.
 
-This slice is the home of **GMEOW Mathematics (`math:`)**. Its discipline is that mathematical
-identity and structure are explicit: a local concept is distinct from its symbol, notation,
-rendering, and external identifier; a computable expression is a typed AST with strict ordered
-slots; category-theoretic objects are first-class; a dimensioned quantity and its numeric value have
-one canonical authority; and numeric exactness is never implied by an approximate literal.
+Start with [two is less than three](../lang/examples/shared-inequality.ttl).
+The integer objects fill ordered operand slots. A
+[logical formula](../logic/design/LOGIC-SEMANTICS.md) retains the comparison,
+an English sentence denotes it and a [GMN form](../lang/design/LANG-GMN.md)
+renders the expression. These links preserve the difference between naming a
+proposition, stating it and displaying it.
 
-The grounding surface realized here includes:
+For a calculation where the choice of model matters, follow the
+[weather forecast](design/MATHEMATICS-PROBABILITY.md#exact-forecast-inference).
+Separate rain and sprinkler probabilities do not determine their conjunction.
+The worked joint table gives 3/10. Explicit independence gives 7/20.
+
+## Mathematical objects
 
 - **References, expressions, and ACT** — concepts, symbols, notations, theories, contexts, and
   definitions; literal/symbol/variable/application/binding AST nodes; strict zero-based contiguous
@@ -29,7 +37,7 @@ The grounding surface realized here includes:
   `math:eulerMascheroni`), and the exact/approximate seam (`math:ApproximateValue`,
   `math:approximates`, `math:approximationError`, `math:numericDatatype` subsuming IEEE-754
   `xsd:double`/`xsd:float`).
-- **Arithmetic** — `math:ArithmeticOperation` and the operator individuals `math:Addition`,
+- **Arithmetic** — `math:ArithmeticOperation` and the named operations `math:Addition`,
   `math:Multiplication`, `math:Exponentiation` and their inverses, applied inside a
   `math:ApplicationExpression`.
 - **Sets** — `math:Set` and its extensional (`math:FiniteSet`, `math:hasElement`) and intensional
@@ -50,37 +58,41 @@ factor their contracts without creating separate semantic owners.
 mathematical obligations. The applicable canonical axioms and constraints can
 associate a failure class through `gmeow:enforcesFailureClass`. A SHACL finding
 carries that association when the generated source shape declares it.
-The preservation-polarity vocabulary is reused verbatim from the `logic:` loss
-ledger, and each named constant and number system is anchored to Wikidata
-(with OEIS locators for the constants) as a native alignment cell.
+See the [identity catalog](mappings/equivalences.ttl) for the individual Wikidata
+alignments and OEIS sequence references. Use the [projection contract](design/MATHEMATICS-PROJECTIONS.md)
+to distinguish target references from executable exports.
 
 ## The design set
 
-The normative design is a set of charters under [`design/`](./design/):
+Use the table to distinguish source declarations, bounded calculations and
+design requirements. A declared formula alone supplies no proof of a theorem.
+For a claim of execution, identify the admitted inputs and the result or
+receipt for that run.
 
-| Document | Genre | Realized state | Contents |
-| --- | --- | --- | --- |
-| [`design/MATHEMATICS.md`](./design/MATHEMATICS.md) | manifesto | realized | vision, doctrine, the grounding-layer posture |
-| [`design/MATHEMATICS-EXTERNAL-CORPUS-CROSSWALK.md`](./design/MATHEMATICS-EXTERNAL-CORPUS-CROSSWALK.md) | coverage audit | realized | anonymized, mechanically gated dispositions for 95 topics from a private comparison corpus |
-| [`design/MATHEMATICS-NUMBERS-AND-SETS.md`](./design/MATHEMATICS-NUMBERS-AND-SETS.md) | charter | realized | the bedrock: number systems and exactness, arithmetic, sets, relations and functions |
-| [`design/MATHEMATICS-EXPRESSIONS.md`](./design/MATHEMATICS-EXPRESSIONS.md) | charter | realized (reference layer, typed AST, strict slot contiguity, ACT core, content-addressed `math:structuralKey` interning — realized on the ingest path via the shared term arena — and attributed normalization identity) | the mathematical core: the reference, expression-AST, object, ACT, and statement/proof layers |
-| [`design/MATHEMATICS-MEASURE-AND-DIMENSION.md`](./design/MATHEMATICS-MEASURE-AND-DIMENSION.md) | charter | realized (incl. the native ℚ⁷ homogeneity gate) | measurable spaces, measures, integration, dimensional analysis, units |
-| [`design/MATHEMATICS-ALGEBRA.md`](./design/MATHEMATICS-ALGEBRA.md) | charter | realized | the structure hierarchy, homomorphism laws, E8, exact Clifford algebras and extensions, homomorphic encryption, secret sharing |
-| [`design/MATHEMATICS-ANALYSIS-AND-GEOMETRY.md`](./design/MATHEMATICS-ANALYSIS-AND-GEOMETRY.md) | charter | realized | calculus binders, computational topology, cellular sheaves and Hodge structure, Hamiltonian systems, manifolds |
-| [`design/MATHEMATICS-LINEAR-ALGEBRA-AND-LEARNING.md`](./design/MATHEMATICS-LINEAR-ALGEBRA-AND-LEARNING.md) | charter | realized (exact-rational numeric core; general heavy computation design-only) | inner products, reduction/reconstruction, information measures, vector-symbolic operations, PCA, embeddings, tensor graphs, residual meaning |
-| [`design/MATHEMATICS-PROBABILITY.md`](./design/MATHEMATICS-PROBABILITY.md) | charter | realized | probability spaces, random variables, distributions with mandatory parameterization, dependency models, the `logic:probabilityModel` seam |
-| [`design/MATHEMATICS-STATISTICS.md`](./design/MATHEMATICS-STATISTICS.md) | charter | realized (external computational engines remain projections) | statistical models, estimation, inference, p-values, interval paradigms, diagnostics, and the process/result/claim split |
-| [`design/MATHEMATICS-BRIDGES.md`](./design/MATHEMATICS-BRIDGES.md) | charter | realized — the ingest-run spine, the native unliftable gate, and all three executable front-ends (`gmeow math lift-r` / `lift-onnx` / `lift-proof`, also folded into the bundle as producers) | executable-artifact ingestion: R, ONNX, and proof-assistant lifts |
-| [`design/MATHEMATICS-PROJECTIONS.md`](./design/MATHEMATICS-PROJECTIONS.md) | contract | partially realized — shipped grounding correspondences and projection-failure records are live; full document/codec emitters remain design | outbound lossy lowerings (MathML, OpenMath, Data Cube, STATO, QUDT) and inbound refusal contracts |
-| [`design/MATHEMATICS-RUNTIME.md`](./design/MATHEMATICS-RUNTIME.md) | runtime | partially realized — exact Clifford kernel and producer shipped, the R/ONNX/proof ingestion front-ends lift real artifacts with content-addressed interning, and content-addressed expression interning (`math:structuralKey` / normalization identity) is realized; solver profiles remain design-only | ingestion as projection run backwards, expression interning, exact bounded calculation, the solver-profile handoff, acceptance gates |
-| [`design/MATHEMATICS-CONFORMANCE.md`](./design/MATHEMATICS-CONFORMANCE.md) | enforcement | realized across the canonical structural, probability, statistics, and grounding-correspondence surfaces; codec-only rows remain pending | the gate matrix — each hard rule, its gate kind, and the `math:` failure class it raises |
-| [`design/MATHEMATICS-REFERENCES.md`](./design/MATHEMATICS-REFERENCES.md) | references | realized (alignment lanes authored in `mappings/equivalences.ttl`) | the external-authority landscape (OpenMath, Wikidata, OEIS, DLMF, QUDT, xsd) and the anchoring posture |
+| Document | Realized state | Evidence |
+|---| --- |---|
+| [Mathematical identity and structure](design/MATHEMATICS.md) | Built | Ownership, design requirements and examples across the three peers |
+| [Numbers and sets](design/MATHEMATICS-NUMBERS-AND-SETS.md) | Built | Declared systems, finite carriers, approximations, functions and interval conventions |
+| [Expressions](design/MATHEMATICS-EXPRESSIONS.md) | Built | Ordered slots, symbol resolution, structural identity, denotation and separately warranted normalization |
+| [Measure and dimension](design/MATHEMATICS-MEASURE-AND-DIMENSION.md) | Built | Measure records, selected exact dimension comparisons and limits of commensurability |
+| [Algebra](design/MATHEMATICS-ALGEBRA.md) | Built | Declared laws, E8 and A2 actor checks, bounded Clifford calculations and the encryption example |
+| [Analysis and geometry](design/MATHEMATICS-ANALYSIS-AND-GEOMETRY.md) | Partial | Structural frames and selected entailments, incidence sums and analytic profile limits |
+| [Linear algebra and learning](design/MATHEMATICS-LINEAR-ALGEBRA-AND-LEARNING.md) | Partial | Rational carriers, bounded Gram and decomposition results, distinctions between PCA descriptors and numerical outputs |
+| [Probability](design/MATHEMATICS-PROBABILITY.md) | Built | Model requirements and an exact forecast over a supplied joint table |
+| [Statistics](design/MATHEMATICS-STATISTICS.md) | Partial | Estimands, assumptions and result interpretation. A named estimator alone gives no fitted value. |
+| [Ingestion](design/MATHEMATICS-BRIDGES.md) | Partial | Selected R, ONNX and proof source structures, independently of execution or proof verification |
+| [Projections](design/MATHEMATICS-PROJECTIONS.md) | Partial | Correspondence catalogs and executable codec profiles with separate loss records |
+| [Runtime](design/MATHEMATICS-RUNTIME.md) | Partial | Bounded scalar and Clifford execution. The general solver interface is a design requirement. |
+| [Conformance](design/MATHEMATICS-CONFORMANCE.md) | Built | Rule matrix, named failure classes, fixture coverage and the limits of each check |
+| [References](design/MATHEMATICS-REFERENCES.md) | Built | External sources by purpose, comparison targets and digest contracts |
+| [Topic crosswalk](design/MATHEMATICS-EXTERNAL-CORPUS-CROSSWALK.md) | Built | 95 public classifications. The underlying comparison snapshot is private. |
 
 ## The gates
 
-Each bedrock hard rule is authored as an EL-safe axiom or `logic:Constraint` in
-[`module.ttl`](./module.ttl), projected to the applicable validation surface, and demonstrated by a
-positive fixture and a negative counter-example under the native slicetest harness:
+Consult the [module](module.ttl) for canonical axioms and constraints and the
+[conformance registry](tests/example-conformance.ttl) for specific examples.
+The table identifies the intended diagnostics. Read the sections below for
+the narrower conditions under which a particular finding can be attributed.
 
 | Rule | Shape | Failure class |
 | --- | --- | --- |
@@ -96,8 +108,20 @@ The bedrock competency questions in [`queries/competency/`](./queries/competency
 the term surface answers, over the fixtures, what number system a number is in and whether it is
 exact, whether a set is extensional or intensional and its condition, a function's
 domain/codomain/image and its injectivity/surjectivity/bijectivity, a set's cardinality, and which
-named constants appear with their external anchors. Further questions in the same registry exercise
-every realized charter, including the cross-corpus coverage frames described below.
+named constants appear with their external anchors. The
+[competency registry](tests/competency.ttl) identifies the expected answers.
+
+### Project a pair and recover its discarded coordinate
+
+The [pair example](examples/pair-lens.ttl) projects both `(1, 2)` and `(1, 3)`
+to `1`. GetPut, PutGet and PutPut hold for the two sampled sources and
+updates to `4` and `5`. The projection alone cannot distinguish the sources.
+An augmented view retains the second coordinate as a complement. This is
+the domain of the section claim checked by the math producer. The
+[competency query](../../../queries/competency/pair-lens.rq) joins the
+arrows and their bounded law records to the worked values. Compare the
+[recovery law](../logic/design/LOGIC-CORRESPONDENCE.md#mnemomorphism)
+with the [mathematical projection profiles](design/MATHEMATICS-PROJECTIONS.md#the-loss-ledger).
 
 ## Number-system findings
 
@@ -188,17 +212,11 @@ certify no numerical bound.
 
 ## Algebra — structures, symmetry, and homomorphisms
 
-The algebra charter ([`design/MATHEMATICS-ALGEBRA.md`](./design/MATHEMATICS-ALGEBRA.md)) deepens the
-object layer with four regions, on one discipline: **a structure declares its operations and laws, and
-a map between structures declares what it preserves.** `math:` expresses; `logic:` owns reasoning —
-every axiom and preservation law is a real `logic:Formula` first-order AST, not an opaque string. The
-canonical `logic:` layer carries these formulas exactly (`logic:ExactPreservation`) and the reasoner
-consumes the full quantifier tree; their lowering to the evaluable Datalog/relational engine is
-recorded as `logic:SoundUnderApproximation` in the logic projection report
-(`generated/logic/projection-report.ttl`), because the flagship laws are n-ary (the ternary
-`op(x,y,z)` predication) and the binary evaluable core carries the extra arity as flagged unsupported
-residue. The laws are thus preserved and reasoned over faithfully in the canonical layer; entailment
-over their n-ary predication is a relational-core capability, not an algebra-slice concern.
+The [algebra charter](design/MATHEMATICS-ALGEBRA.md) describes the operations
+and laws of a structure and what a map preserves. A full formula in the source
+and its execution under a selected reasoning profile are different evidence.
+Check the [logical projection](../logic/design/LOGIC-CORRESPONDENCE.md)
+before attributing an entailment to a target.
 
 - **The algebraic-structure hierarchy** — `math:AlgebraicStructure` ⊐ `math:Magma` ⊐ `math:Semigroup`
   ⊐ `math:Monoid` ⊐ `math:Group` ⊐ `math:AbelianGroup`; `math:Ring` ⊐ `math:CommutativeRing` ⊐
@@ -240,26 +258,24 @@ over their n-ary predication is a relational-core capability, not an algebra-sli
   different actor on `exa:e8WeylAction`, and a dropped law link; at module scope they ban a
   characteristic, a global domain or range, and any axiom or rule that would derive
   `math:actingGroup`. Each ban has a fail-witness fixture under `tests/counter-examples/`.
-- **Homomorphic encryption (flagship 2) and secret sharing** — `math:HomomorphicEncryptionScheme` (a
-  `math:RingHomomorphism`) with `math:homomorphicOver`, `math:securityAssumption` (LWE/RLWE), and
-  `math:noiseModel`; encrypt/evaluate/decrypt as `gmeow:Activity` processes. `Dec(E(a) ⊗ E(b)) = a ⊕ b`
-  is a `logic:Formula` over the declared ring structure — the purest exercise of the one-way
-  `math:` → `logic:` bridge. Shamir secret sharing reuses the field / polynomial-ring machinery.
+- **Homomorphic encryption and secret sharing** — The
+  [worked scheme](examples/homomorphic-encryption.ttl) records the supported
+  operation, hardness assumption, noise model and evaluation law. The local
+  ring-homomorphism classification needs a separate algebraic interpretation.
+  The law concerns the decrypted result of evaluation. The
+  [secret sharing example](examples/shamir-secret-sharing.ttl) uses field
+  and polynomial-ring structure.
 - **Clifford structure and exact extension calculation** — `math:QuadraticSpace`,
   `math:QuadraticForm`, `math:GradedAlgebra`, `math:ExteriorAlgebra`, and
   `math:CliffordAlgebra`; blades, multivectors, geometric/exterior/contraction products and the
   standard involutions; and `math:CliffordExtension` with an explicit module decomposition and
-  split/join witness. The native exact kernel and eighth producer calculate `Cl(12,0)`, `Cl(6,6)`,
+  split/join witness. The native exact kernel and producer calculate `Cl(12,0)`, `Cl(6,6)`,
   `Cl(13,0)`, and `Cl(7,6)`. Equal dimensions create no E8 relationship: any such relationship must
   arrive through a declared faithful representation and equivariant map.
 
-Algebra also **dogfoods** GMEOW: `math:Lattice math:formalizes gmeow:tuningSystemJustIntonation` (a
-prime-limit just-intonation tuning is a free abelian lattice), the one-way `math:formalizes` bridge
-(Principle 19) making algebra grounding for the ontology. The algebra classes align to Wikidata
-(`skos:exactMatch`, QIDs curl-validated) and to Lean **mathlib** by reference (a new
-`gmeow-mathlib.sssom.tsv` lane, `skos:relatedMatch`, URLs curl-validated).
-
-The algebra gates:
+The [correspondence catalog](mappings/equivalences.ttl) identifies the external
+targets and the preservation judgment for each row. Use the following rules
+to locate the algebra checks.
 
 | Rule | Shape | Failure class |
 | --- | --- | --- |
@@ -276,12 +292,10 @@ The algebra gates:
 
 ## Analysis, topology & geometry — the continuous
 
-The analysis-and-geometry charter ([`design/MATHEMATICS-ANALYSIS-AND-GEOMETRY.md`](./design/MATHEMATICS-ANALYSIS-AND-GEOMETRY.md))
-brings the objects of the continuous under the same discipline as the rest of `math:`: **the continuous
-is structured, not evocative.** A derivative is a binder over the expression AST, not the string "dy/dx";
-a manifold declares its dimension and structure kind, not merely the label "manifold"; a complement
-names its ambient space and its complement-semantics. It also lands the subset of the mathematical-core
-binder AST its operators consume, using the canonical reserved names (no near-synonyms).
+The [analysis and geometry charter](design/MATHEMATICS-ANALYSIS-AND-GEOMETRY.md)
+explains the evidence for each property. A declared bound on one interval,
+a signed boundary calculation over a supplied complex and a universal theorem
+have different domains.
 
 - **The binder AST** — `math:BindingExpression` over the indexed argument-slot AST (`math:ArgumentSlot`,
   `math:slotIndex`, `math:slotExpression`, `math:operator`), the declaration/occurrence split
@@ -308,8 +322,8 @@ binder AST its operators consume, using the canonical reserved names (no near-sy
 - **Cellular sheaves and Hodge structure** — stalks, restriction maps, sections, cohomology,
   sheaf/Hodge Laplacians, and exact/coexact/harmonic decomposition are explicit objects over a
   declared base complex. The sheaf and its local-to-global structure cannot be reduced to labels.
-- **Hamiltonian dynamics** — scalar/vector fields, flows, symplectic forms, Hamiltonian functions,
-  flows, and systems. A `math:HamiltonianSystem` declares its state space, symplectic form,
+- **Hamiltonian dynamics** — scalar and vector fields, symplectic forms, Hamiltonian functions,
+  flows and systems. A `math:HamiltonianSystem` declares its state space, symplectic form,
   Hamiltonian function, and generated flow; application-specific landscape readings remain
   evidence-bearing observations.
 - **Differential geometry** — the manifold tower `math:Manifold` ⊐ `math:SmoothManifold` ⊐
@@ -351,12 +365,10 @@ homogeneity.
 
 ## Linear algebra, learning & representation — the operational objects of AI
 
-The linear-algebra-and-learning charter ([`design/MATHEMATICS-LINEAR-ALGEBRA-AND-LEARNING.md`](./design/MATHEMATICS-LINEAR-ALGEBRA-AND-LEARNING.md))
-turns the algebraic and geometric primitives into the operational objects of data and AI: **a
-decomposition or embedding declares its inputs, its policy, and its outputs — and any *meaning* read
-off a residual or a latent dimension is a claim from a vantage, never a property of the vector.** It is
-the most author-heavy charter (the survey found almost no external ontology for decompositions, latent
-spaces, or representation geometry) and it carries two flagships.
+The [linear algebra and learning charter](design/MATHEMATICS-LINEAR-ALGEBRA-AND-LEARNING.md)
+separates source descriptions, numerical results and interpretations. A decomposition
+declares its inputs, policy and outputs. An interpretation of a residual or latent
+dimension names a vantage and evidence.
 
 `math:RationalValue` is the concrete integer-pair carrier, separate from the
 abstract `math:RationalNumber` and the `math:rationalNumbers` system. Its
@@ -365,7 +377,7 @@ numerators, negative denominators and unreduced pairs are allowed. Equal rationa
 values do not identify their RDF resources. Exact decimal `0.25` can denote the
 same value as `(1,4)`; an approximation depends on the represented target and
 rounding, not on decimal spelling alone. The datatype authority is
-[XML Schema 1.1 Part 2](https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/),
+[XML Schema 1.1 Part 2](https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/)<!-- cite:math-rational-carrier-guide-datatypes -->,
 sections 3.3.3 and 3.4.13.
 
 The [rational-carrier contract](./design/MATHEMATICS-LINEAR-ALGEBRA-AND-LEARNING.md#rational-carriers-validation-and-native-limits)
@@ -412,7 +424,7 @@ and explicit LDL certification. Fixed-precision decimal square-root output
 and floating `acos` angle output have separate approximation boundaries.
 
 The existing InnerProductSpace exact match to
-[Wikidata Q214159](https://www.wikidata.org/wiki/Q214159) carries
+[Wikidata Q214159](https://www.wikidata.org/wiki/Q214159)<!-- cite:math-guide-q214159 --> carries
 `logic:WellBehavedLens`, `logic:InstitutionMorphism` and
 `logic:SoundUnderApproximation` preservation. It grounds the concept without
 proving an individual form or certifying executed complex numerical geometry.
@@ -427,7 +439,7 @@ order and multiplicity evidence separately: unordered `math:eigenvalue` and
 distinguishes zero eigenvalues, nonzero vectors, algebraic and geometric
 multiplicities, normalization and scalar-field assumptions.
 
-The registered eigen grounding is a `skos:closeMatch` to Wikidata `wd:Q190524`
+The registered eigen grounding is a `skos:closeMatch` to [Wikidata Q190524](https://www.wikidata.org/wiki/Q190524)<!-- cite:math-guide-q190524 -->
 with `logic:AffineCorrespondence`, `logic:InstitutionMorphism` and
 `logic:ValidationOnly` preservation. It relates concepts without identifying the
 decomposition with the target or supplying an OpenMath eigen correspondence.
@@ -444,7 +456,7 @@ Exact rank counts positive singular-value occurrences with multiplicity, not
 distinct positive values or RDF resources. Unordered `math:singularValue` links
 supply neither occurrence counts nor factor order or completeness.
 
-The registered SVD `skos:exactMatch` to Wikidata `wd:Q420904` carries
+The registered SVD `skos:exactMatch` to [Wikidata Q420904](https://www.wikidata.org/wiki/Q420904)<!-- cite:math-guide-q420904 --> carries
 `logic:WellBehavedLens`, `logic:InstitutionMorphism` and
 `logic:SoundUnderApproximation` preservation. It supplies no numerical factors
 or execution certificate. The source scene and PCA fixtures name solver
@@ -460,7 +472,7 @@ or unknown rank, and exact rank from numerical policies. `math:rankValue`
 records a supplied finite nonnegative integer; omission is not zero, and the
 annotation supplies no rank computation or executed specialized validation.
 
-The registered LinearMap grounding is `skos:exactMatch` to Wikidata `wd:Q207643`
+The registered LinearMap grounding is `skos:exactMatch` to [Wikidata Q207643](https://www.wikidata.org/wiki/Q207643)<!-- cite:math-guide-q207643 -->
 with `logic:WellBehavedLens`, `logic:InstitutionMorphism` and
 `logic:SoundUnderApproximation` preservation. This concept relation proves no
 individual map's linearity, image or rank.
@@ -484,7 +496,7 @@ An asserted type, ambient link or retrieved competency answer supplies no
 subspace computation or proof of closure.
 
 The existing Subspace `skos:exactMatch` to
-[Wikidata Q728435](https://www.wikidata.org/wiki/Q728435), linear subspace,
+[Wikidata Q728435](https://www.wikidata.org/wiki/Q728435)<!-- cite:math-guide-q728435 -->, linear subspace,
 carries `logic:WellBehavedLens`, `logic:InstitutionMorphism` and
 `logic:SoundUnderApproximation` preservation. It grounds the concept without
 certifying an individual subspace or an executed construction. The ordinary
@@ -505,7 +517,7 @@ generic source minimum and closure do not establish exact-one or typed-target
 enforcement, covariance construction or a numerical spectral result. The fixed
 Gram/PCA producer supplies role records without observed-sample construction.
 The conservative `skos:closeMatch` to
-[Wikidata Q5178900](https://www.wikidata.org/wiki/Q5178900) carries
+[Wikidata Q5178900](https://www.wikidata.org/wiki/Q5178900)<!-- cite:math-covariance-guide-grounding --> carries
 `logic:AffineCorrespondence`, `logic:InstitutionMorphism` and
 `logic:ValidationOnly` preservation; conceptual overlap supplies no executable
 algorithm or analytic equivalence.
@@ -514,7 +526,7 @@ algorithm or analytic equivalence.
 coefficients, and `math:ScoreVector` one sample's coordinates across retained
 components. The [PCA-output contract](./design/MATHEMATICS-LINEAR-ALGEBRA-AND-LEARNING.md#directions-loading-coefficients-and-sample-scores)
 distinguishes GMEOW's direction convention from the score-variable usage in
-[Jolliffe and Cadima's review](https://doi.org/10.1098/rsta.2015.0202), section
+[the PCA review](https://doi.org/10.1098/rsta.2015.0202)<!-- cite:math-pca-outputs-guide-conventions -->, section
 2(a), equation 2.1 and the adjacent terminology and matrix-product discussion.
 With prepared real Euclidean observation rows `X` and ordered loading columns
 `A`, `T = X A` has sample score tuples in rows and one component's scores
@@ -542,7 +554,7 @@ or score payloads. The current competency query independently joins component
 and variance roles; it neither retrieves loadings/scores nor ranks variance.
 
 The native `math:PrincipalComponent skos:relatedMatch` to
-[Wikidata Q3555174](https://www.wikidata.org/wiki/Q3555174), eigenvector,
+[Wikidata Q3555174](https://www.wikidata.org/wiki/Q3555174)<!-- cite:math-pca-outputs-guide-grounding -->, eigenvector,
 carries `logic:AffineCorrespondence`, `logic:InstitutionMorphism` and
 `logic:ValidationOnly` preservation. The generic target omits the local
 PCA/covariance specialization. This conceptual relation supplies neither
@@ -555,7 +567,7 @@ ratio is its component eigenvalue divided by `t`, the covariance trace. A zero
 eigenvalue can give ratio zero when `t` is positive; zero total variance makes
 the normalization undefined. Missing data, a supplied zero ratio and an
 undefined ratio remain distinct. The formula is grounded in
-[Jolliffe and Cadima's PCA review](https://doi.org/10.1098/rsta.2015.0202),
+[the PCA review](https://doi.org/10.1098/rsta.2015.0202)<!-- cite:math-explained-variance-guide-formula -->,
 section 2(a), equation 2.6.
 
 The [explained-variance contract](./design/MATHEMATICS-LINEAR-ALGEBRA-AND-LEARNING.md#explained-variance-shares-and-declared-results)
@@ -572,7 +584,7 @@ without ratio values. The competency query joins component and variance roles
 independently; its rows do not establish their numeric association.
 
 The conservative `skos:relatedMatch` to
-[Wikidata Q2510752](https://www.wikidata.org/wiki/Q2510752), Explained variation,
+[Wikidata Q2510752](https://www.wikidata.org/wiki/Q2510752)<!-- cite:math-explained-variance-guide-grounding -->, Explained variation,
 carries `logic:AffineCorrespondence`, `logic:InstitutionMorphism` and
 `logic:ValidationOnly` preservation. It retains broader conceptual context
 without identifying every modelling measure with the canonical PCA ratio,
@@ -602,10 +614,10 @@ providing a conversion or certifying numerical execution.
   and analyses, while implementation policy and semantic interpretation remain profiles or claims.
 - **An AI describing its own structure** — `math:TensorComputationGraph`, `math:NeuralLayer`,
   `math:WeightTensor`, `math:ActivationFunction`, `math:AttentionOperation`, and `math:ParameterSpace`. A
-  neural network's forward pass **is** a `math:TensorComputationGraph` — a `math:ApplicationExpression` over
-  tensor operators reusing the expression AST wholesale, whose weights are tensors in a declared
-  `math:ParameterSpace`. Its reflection ("these dimensions encode X") is carried at the `logic:` metalevel
-  (`logic:MetaLevelFormula`), self-reference without paradox across the grounding layers — the dogfooding apex.
+  A graph describes the operations and dependencies in a forward pass.
+  The [ONNX bridge](design/MATHEMATICS-BRIDGES.md) distinguishes an initializer
+  from evidence of a learned weight. Claims about what an internal coordinate
+  represents need independent warrant.
 
 The distinguished hard rule is **residual meaning as an observation, not a property**: semantic meaning read
 off geometry is inference from a standpoint (Principle 9).
@@ -624,14 +636,12 @@ off geometry is inference from a standpoint (Principle 9).
 [`design/MATHEMATICS-EXTERNAL-CORPUS-CROSSWALK.md`](./design/MATHEMATICS-EXTERNAL-CORPUS-CROSSWALK.md)
 is the public, anonymized audit of a private comparison snapshot. Its 95 unique topics each receive
 exactly one reviewed disposition: `REUSE`, `COMPOSE`, `EXTEND`, `MINT`, or `PROFILE`. The ledger is
-pinned to the GMEOW base revision, names only reusable public mathematics, and deliberately excludes
-the source project's identity, paths, revision, and local vocabulary.
+public. It omits identifying project details and private vocabulary.
 
-Five positive fixtures and six minimal counterexamples exercise the newly shared frames for
-persistent homology, dimensional reduction, Hamiltonian systems, cellular sheaves, and Clifford
-algebras/extensions. Their competency queries prove the required structure is retrievable. The exact
-Clifford producer is additional runtime evidence, not a sixth flagship: the repository's five
-flagship acceptance scenarios remain unchanged.
+The [competency registry](tests/competency.ttl) identifies checks for persistent
+homology, dimensional reduction, Hamiltonian systems, cellular sheaves and
+Clifford extensions. The exact Clifford calculation provides separate numerical
+evidence.
 
 The crosswalk is a coverage decision ledger, not an imported ontology or dependency. Rows marked
 `PROFILE` stay downstream because they select workflows, storage, security, agent behavior, or
@@ -641,30 +651,20 @@ in the comparison corpus.
 
 ## The flagship acceptance manifest — the depth bar as a typed contract
 
-The layer's depth is defined by five flagship acceptance scenarios — the symmetry groups of E8, how
-homomorphic encryption works, complex proofs as process, a universal R → `math:` bridge, and an AI
-describing its own structure. Each has a worked example, a competency question that pins it, and a
-counter-example that proves its gate bites. The acceptance bar *itself* is reified as a typed,
-queryable object rather than left as prose: a `gmeow:FlagshipScenario` (authored in
-[`examples/flagship-acceptance.ttl`](./examples/flagship-acceptance.ttl)) binds each scenario to the
-five artifacts that realize and enforce it —
+The five scenarios cover E8, evaluation under encryption, proof processes,
+a selected R lift and a model describing its tensor structure. Each
+[`gmeow:FlagshipScenario`](examples/flagship-acceptance.ttl) names five roles.
 
-- `gmeow:demonstratedByExample` → the worked, self-contained fixture under `tests/conformance-fixtures/`,
+- `gmeow:demonstratedByExample` → the worked fixture named by that scenario,
 - `gmeow:demonstratedByCompetency` → the `gmeow:CompetencyQuestion` that pins it,
 - `gmeow:demonstratedByProducer` → the native producer entrypoint (`math::producers::*`) that emits it,
 - `gmeow:guardedByCounterExample` → the minimal violation under `tests/counter-examples/`,
 - `gmeow:enforcesFailureClass` → the `math:MathConformanceFailure` subclass its gate raises.
 
-The wiring is gated on three static surfaces (the module/examples vs. `tests/` dataset split forces
-the split) **plus execution**: the shared `gmeow:FlagshipScenarioShape` (SHACL cardinality, producer
-now required) and the thin slice `math:FlagshipScenarioShape` (failure-range) with `ex:saFlagshipCoverage`
-(structural) prove the five are present and fully linked to a real failure class. The explicit cached
-slice-spec producer resolves every competency reference into `tests/competency.ttl`, verifies the
-registered green (`cqExpectRow`) question and query file, and executes the declared positive and
-negative cells. The production `stage-math-producers` runs the native producers once and graph-compares
-their seven pinned fixtures; read-only authenticated-bundle conformance covers all ten emitted producer
-graphs. A scenario that is not fully wired is the typed failure `math:UnwiredFlagshipScenario` — the
-depth bar cannot silently regress, and no test rebuilds the corpus to prove it.
+The [scenario rules](design/MATHEMATICS-CONFORMANCE.md#flagship-acceptance-manifest-rules)
+distinguish registration from execution. Resolving a registered query does
+not establish that its answer follows. Successful execution over one fixture
+cannot establish coverage of arbitrary R scripts, proof libraries or models.
 
 | Rule | Gate | Failure class |
 | --- | --- | --- |
@@ -759,19 +759,13 @@ the laws themselves.
 
 ## Algorithm-tagged digest literals
 
-`gmeow:blake3_256Digest` names the plain unkeyed BLAKE3 hash mode with its
-32-byte default output. `gmeow:sha256Digest` names SHA-256 from NIST FIPS 180-4.
-Each value retains its algorithm identity and the ordered 32 digest bytes;
-the lexical form is exactly 64 lowercase hexadecimal digits, with no prefix,
-whitespace or language tag. The reference to `math:Sequence` records the
-ordered nature of the bytes; these datatype resources are not themselves
-sequence instances or function objects.
-
-RDF literal term equality preserves both the exact lexical form and datatype
-IRI. Use `sameTerm` for that comparison: equal hexadecimal spellings with
-different algorithm datatype IRIs remain distinct terms. Neither datatype is
-an alias of `xsd:string`, `xsd:hexBinary` or the other algorithm datatype
-(Principles 2, 4 and 17).
+The [digest definitions and sources](design/MATHEMATICS-REFERENCES.md#algorithm-tagged-digest-datatypes)
+specify the algorithms, byte order, RDF term identity and native interpretation.
+Use `gmeow:blake3_256Digest` or `gmeow:sha256Digest` for the corresponding
+32 bytes, represented by exactly 64 lowercase hexadecimal digits.
+Equal spellings under different algorithm datatype IRIs remain distinct RDF
+terms. See the [language and direction rules](../lang/design/LANG-FORMS.md#literal-language-and-direction)
+and [literal projection contract](../lang/design/LANG-PROJECTIONS.md#selected-literal-projection-contracts).
 
 The input is the exact supplied byte sequence. A scheme identifier or a digest
 of a canonical model must retain that meaning rather than be relabeled as a
@@ -780,13 +774,8 @@ bytes; the datatype does not prohibit input byte patterns. BLAKE3 keyed hashing,
 key derivation and other output lengths are separate operations. SHA-512/256,
 truncations and HMAC results are not SHA-256 digest values of the original input.
 
-These declarations define the values and lexical contracts without installing
-parsers, computing hashes or verifying artifacts. Native RDF transport can
-retain the literals opaquely. They do not claim intrinsic native datatype
-admission, custom value-space equality or executed lexical validation. The
-existing `contentDigest` contract and its producer representations are unchanged.
-The authoritative sources and precise specification sections are listed in
-[the mathematics references](design/MATHEMATICS-REFERENCES.md#algorithm-tagged-digest-datatypes).
+Native admission of an algorithm-tagged value checks a literal. It does not
+hash the input or verify artifact bytes.
 
 ### Preserve supplied MD5 identity
 
@@ -796,9 +785,6 @@ whitespace or language tag. The input is the exact supplied byte sequence;
 actual domain-tag bytes remain part of that input. Separate algorithm datatypes
 retain their own identities, even when they describe the same artifact.
 
-RFC 1321, published in April 1992, defines the algorithm and output order.
-It is informational and does not specify an Internet standard. This datatype
-supplies no cryptographic security or verification claim, parser, hash executor
-or custom value-equality implementation. The existing RDF term-identity and
-`math:Sequence` reference contracts apply. The declaration does not change
-`contentDigest` ranges or migrate a producer or reader (Principles 2, 4 and 17).
+The [MD5 source and security boundary](design/MATHEMATICS-REFERENCES.md#md5-digest-identity)
+explain when the identifier can be retained and why it supplies no claim
+of collision resistance.

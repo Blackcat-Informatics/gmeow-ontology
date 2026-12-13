@@ -3,37 +3,10 @@
 
 # Projections — exporting GMEOW to pure FOAF / schema.org / GeoSPARQL / vCard
 
-GMEOW's definitions are richer than the vocabularies people consume. **SSSOM**
-gives 1:1 term equivalence; projecting *down* to a target needs **structural
-transformations** SSSOM can't express. GMEOW's alignment stack has four standard
-artifacts — but they are **no longer hand-authored four ways**. A single
-GMEOW-grounded mapping frontend is the authoring source: slice-owned linkage and
-projection cells and callable signatures live beside the owning slice, while
-shared projection enrichment lives under `dsl/mappings/`. The registered mappings
-generator renders all four (see [Single-source compilation](#single-source-compilation)):
-
-| Layer | Expresses | Generated artifact |
-|---|---|---|
-| SSSOM | 1:1 term equivalence | `generated/mappings/*.sssom.tsv` |
-| **EDOAL** | complex alignments (value→class, compositions, conditions) + `edoal:measure` | `generated/projections/*.edoal.ttl` |
-| **FnO** | the transformation *functions* EDOAL invokes (+ the language conversion catalog) | `generated/projections/functions.fno.ttl` |
-| **SPARQL CONSTRUCT** | the executor → a pure-profile graph | `generated/queries/*.rq` |
-
-Operation identities are authored as `logic:Callable`; this alone declares no argument
-interface or executor. Complete interfaces are authored as `logic:CallableSignature` records in their
-owning slices, with ordered input/output lists and named parameter identities. They
-share the generated FnO catalog with projection functions; there is no authored FnO
-catalog or source-file fallback.
-
-FnO + EDOAL are the declarative, standards-consumable **spec**; the CONSTRUCT is
-the native Rust-rendered executable view. **None of this is imported into the reasoned
-core** — it is a consumable *view* layer. That separation is the whole point:
-SSSOM equivalence is a logical claim the reasoner enforces, so it must be honest;
-a **projection is deliberately lossy and directional** — it downgrades GMEOW into
-a target consumer's vocabulary without corrupting the canonical model. The OWL 2
-axiom-annotation encoding of GMEOW's RDF 1.2 statement metadata is a projection of
-exactly this kind — a *reasoning-lossless* downcast for tools that cannot yet consume
-RDF 1.2 ([Principles 3–4](../CONSTITUTION.md)) — not a competing source of truth.
+Choose a profile for the receiving application. Check its declared losses
+before using the result. The [correspondence calculus](../slices/grounding/logic/design/LOGIC-CORRESPONDENCE.md#one-mapping-and-its-views)
+explains how a single mapping supplies SSSOM, EDOAL, FnO and executable
+views. A term match alone supplies no guarantee of round-trip recovery.
 
 ## Run it
 
@@ -104,20 +77,12 @@ different use of FnO: it declares Hepburn / Pinyin / ISO 233 / IPA / translate a
 The names model has no "primary" name (anti-colonial co-equality) and a single
 display control, `gmeow:displayable`. The projection therefore:
 
-- emits **every** displayable `fullName` as the target name property — Patrick's
-  `"Patrick Colm Audley"@en` and `"欧德理"@zh-Hans` are **both** `schema:name`s,
-  neither privileged;
+- emits **every** displayable `fullName` as a target name property, so names
+  in two scripts can both appear as `schema:name` values,
 - **suppresses** any `displayable false` name — a recorded deadname is never
   emitted to any target. (`fnSelectDisplayName`.)
 
 ## Single-source compilation
-
-The four artifacts above are **generated**, not hand-authored. The same mapping
-used to live four ways and drift independently (an FnO param typed wrong, an EDOAL
-cell out of sync with its executor, a SSSOM row mapped to an inverse term). GMEOW's
-own doctrine — *one canonical source, everything else a generated lossy projection*
-([Principle 4](../CONSTITUTION.md)) — now applies to the mapping layer itself:
-**author each mapping once, generate the four.**
 
 The authoring source is a GMEOW-grounded Turtle frontend (vocabulary in
 `dsl/mappings/vocabulary.ttl`, all in the `gmeow:` namespace, a spec layer never
@@ -144,45 +109,10 @@ make check-sync SYNC_MODE=update   # render registered generated artifacts from 
 make check-sync                    # CI gate: fail if a materialized artifact is stale
 ```
 
-Two properties hold **by construction**, eliminating the bug classes review used
-to catch:
-
-- each FnO parameter's `fno:type` is **derived from the predicate's `rdfs:range`**
-  in the ontology — it can never disagree;
-- the EDOAL `entity2` set and the SPARQL-emitted term set come from the *same*
-  binding list — they cannot drift.
-
-The native `gmeow_slice.lint_projection` trio runs the three cross-layer
-invariants over the committed projection tree and surfaces any problem as a
-`mapping-compile.{fno-type,fno-ref,spec-drift}` finding (folded into the dev-gate
-report). `gmeow-dev sync --mode check --outputs generated` is wired into CI as the standing
-no-drift regression. Adding a new projection is now a **single DSL cell**, not four
-edits.
-
-### Maximal use of the four target languages
-
-The compiler uses each emitted standard to its full expressive extent (so the
-DSL is ready for a much richer future ontology, not just today's):
-
-- **EDOAL** — a multi-hop traversal sets `gmeow:edoalPath true` and its
-  `align:entity1` is **derived as a real relation path** with `edoal:compose` +
-  `edoal:inverse` (a birth-event date, reached through the principal
-  `gmeow:Participation`, becomes
-  `compose(inverse(participationParticipant), participationEvent, eventTime)`),
-  so the alignment is genuinely
-  declarative rather than a bare class + opaque transform. Each cell also carries
-  `edoal:measure` (confidence).
-- **FnO** — each function declares **how it executes**: an `fno:Implementation`
-  per profile `.rq` and an `fno:Mapping` (the `fnom` vocabulary) binding every
-  parameter and the output to the SPARQL variable that realises it.
-- **SSSOM** — files carry deterministic provenance (`mapping_tool`,
-  `mapping_tool_version`, `mapping_set_version`, `mapping_date`) and a `curie_map`
-  of the prefixes they use; `subject_label`/`object_label` columns appear when a
-  cell populates them (e.g. the Wikidata item labels).
-- **SPARQL** — the closed algebra spans the full property-path set (alt / seq /
-  `^` inverse / `*` / `+` / `?` / `!(…)` negated) and expression set (the string,
-  language, datatype, arithmetic, comparison and boolean operators, `IN`), all as
-  GMEOW operator individuals — still **no raw SPARQL** in the source.
+For a mapping that selects a literal correspondence, follow the
+[language projection contract](../slices/grounding/lang/design/LANG-PROJECTIONS.md#selected-literal-projection-contracts).
+Check the [preservation judgment](../slices/grounding/logic/design/LOGIC-CORRESPONDENCE.md)
+before promising consumers a reverse operation.
 
 ### Authoring a mapping
 
@@ -259,25 +189,7 @@ compiler runs the cross-layer invariants on its own output and refuses to emit o
 violation. Never hand-edit generated mapping artifacts under `generated/mappings/`,
 `generated/projections/`, or `generated/queries/` — `make check-sync` fails on drift.
 
-## GMN-1 — the token-compact model notation projection
+## Model notation
 
-Alongside the vocabulary downcasts above, the `lang:` grounding slice projects
-**GMN-1** (Grounded Model Notation), a token-compact serialization of the model
-authored for LLM producers and constrained decoding. Like every projection it is a
-lossy, directional **view of `gmeow.gts`** — graph-derived, never hand-authored —
-and it is version-keyed by the graph-resolved dialect major under
-`generated/projections/lang/gmn1/v<major>/**` (see
-[the pipeline spine § 6.1](./PIPELINE_SPINE.md)). The ecosystem projects to:
-
-| Layer | Expresses | Generated artifact |
-|---|---|---|
-| **EBNF / ABNF grammar** | the reference GMN grammar, per formalism | `generated/projections/lang/ebnf/gmn.ebnf`, `generated/projections/lang/abnf/gmn.abnf` |
-| **GBNF / Lark grammar** | the same graph-derived grammar as a real **constrained-decode** artifact | `generated/projections/lang/gmn1/v*/gbnf/gmn.gbnf`, `.../v*/lark/gmn.lark` |
-| **token-metrics** | a math-grounded `gmeow:Measurement` 7-vector (byte-fallback compression gate) | `generated/projections/lang/gmn1/v*/token-metrics.ttl` |
-| **verbalizations** | GMN↔controlled-NL `lang:translationCorrespondence` pairs | `generated/projections/lang/gmn1/v*/verbalizations.ttl` |
-| **primer card** | a ~500-token teachability card | folded into `llms.txt` / `llms-full.txt` + MCP `gmeow://ontology/gmn1-primer` |
-| **training corpus** | a rejection-sampled, proof-carrying corpus (`stage-gmn-training-corpus`) | bundle-internal graph `graph/gmn-training-corpus` |
-
-The verifier surface (`gmn_validate` / `gmn_expand` / `gmn_explain`) is documented in
-[the MCP server guide](./mcp-server.md). Never hand-edit these artifacts — they
-regenerate from the bundle and are drift-gated exactly like the mapping projections above.
+The [generated GMN projections](../slices/grounding/lang/design/LANG-GMN.md#generated-projections)
+describe the versioned grammars, metrics, verbalizations and training outputs.

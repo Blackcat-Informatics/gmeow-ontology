@@ -2,7 +2,10 @@
   "bindings": [
     {
       "X": "<https://example.org/profiles/probabilistic-confidence-guard/flu>",
-      "probability": 1.0
+      "probability": {
+        "denominator": "1",
+        "numerator": "1"
+      }
     }
   ],
   "preservation": {

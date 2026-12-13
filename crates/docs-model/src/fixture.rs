@@ -734,13 +734,10 @@ fn cache_key_for_paths(
     );
     // Runtime files discover() reads directly. Registry and Git dependencies are
     // already bound by selected lock records in the shared implementation inventory.
-    for file in [
-        "docs/four-boxes.md",
-        "metadata/gmeow-self.ttl",
-        "dsl/mappings/mapping-sets.ttl",
-    ]
-    .into_iter()
-    .chain(catalog_paths.iter().copied())
+    crate::publications::extend_publication_inputs(root, &mut files)?;
+    for file in ["metadata/gmeow-self.ttl", "dsl/mappings/mapping-sets.ttl"]
+        .into_iter()
+        .chain(catalog_paths.iter().copied())
     {
         let p = root.join(file);
         if p.is_file() {

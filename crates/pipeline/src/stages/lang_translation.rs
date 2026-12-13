@@ -40,12 +40,13 @@ use std::path::Path;
 
 use sha2::{Digest, Sha256};
 
-use gmeow_docs::i18n_compile::{language_from_po, live_translation_target, parse_po};
+use gmeow_docs::i18n_compile::{PoEntry, language_from_po, live_translation_target, parse_po};
 use gmeow_docs::ontology_catalogs::OntologyCatalogSource;
 use gmeow_logic_compile::ir::PreservationKind;
 use gmeow_logic_compile::loss_ledger::LossLedger;
 use gmeow_logic_compile::projections::ProjectionResult;
 
+use super::lang_form::{material_surface, surface_iri};
 use gmeow_ns::LANG_NS;
 use gmeow_ns::LOGIC_NS;
 const RDF_TYPE: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type";
@@ -87,6 +88,7 @@ struct Unit {
     key: String,
     /// `true` when the target is present (translated); `false` for an untranslated gap.
     present: bool,
+    catalog_fuzzy: bool,
 }
 
 /// Build the live translation corpus by typing every `.po` catalog pair under `root`.
@@ -141,18 +143,7 @@ pub fn build_corpus_from_sources(
             // Resolve the target surface's script now (fallible): an unknown catalog
             // language HARD-FAILS rather than minting a materially-underspecified surface.
             let tgt_script = script_for_lang(&lang)?;
-            // A machine-seeded `#, fuzzy` entry is not a reviewed translation: treat it as
-            // not-yet-live (untranslated / English fallback) so unreviewed content never
-            // surfaces as a live translation crossing in the gmeow.gts projection — the
-            // empty target makes it byte-identical to an untranslated entry. The
-            // fuzzy-gating lives in the shared `live_translation_target` policy.
-            units.push(build_unit(
-                &entry.msgctxt,
-                &entry.msgid,
-                live_translation_target(entry),
-                &lang,
-                tgt_script,
-            ));
+            units.push(build_unit(entry, &lang, tgt_script));
         }
     }
 
@@ -178,26 +169,27 @@ pub fn build_corpus_from_sources(
 /// Derive one typed crossing from a `.po` entry: content-addressed IRIs for the unit,
 /// its carried correspondence, and both surface forms. `tgt_script` is the pre-resolved
 /// `lang:Script` local name for the target surface; the English source is always Latin.
-fn build_unit(msgctxt: &str, msgid: &str, msgstr: &str, lang: &str, tgt_script: &str) -> Unit {
+fn build_unit(entry: &PoEntry, lang: &str, tgt_script: &str) -> Unit {
+    let msgctxt = entry.msgctxt.as_str();
+    let msgid = entry.msgid.as_str();
+    let msgstr = live_translation_target(entry);
     let present = !msgstr.is_empty();
     let unit_key = format!("{msgctxt}\u{1f}{lang}");
     Unit {
         unit_iri: unit_iri(msgctxt, lang),
         corr_iri: example("translation-correspondence", &digest16("corr", &unit_key)),
-        en_surface: example(
-            "surface-form",
-            &digest16("surface", &format!("english\u{1f}{msgctxt}\u{1f}{msgid}")),
-        ),
-        tgt_surface: target_surface_iri(msgctxt, msgstr, lang),
-        en_sign_system: example("sign-system", "english"),
+        en_surface: catalog_surface_iri(msgid, "en", "latinScript"),
+        tgt_surface: catalog_surface_iri(msgstr, lang, tgt_script),
+        en_sign_system: iri(LANG_NS, "gmeowEnglish"),
         tgt_sign_system: example("sign-system", lang),
-        en_script: iri(LANG_NS, "latinScript"),
-        tgt_script: iri(LANG_NS, tgt_script),
+        en_script: "latinScript".to_owned(),
+        tgt_script: tgt_script.to_owned(),
         msgid: msgid.to_string(),
         msgstr: msgstr.to_string(),
         lang: lang.to_string(),
         key: msgctxt.to_string(),
         present,
+        catalog_fuzzy: entry.fuzzy,
     }
 }
 
@@ -212,14 +204,45 @@ pub(crate) fn unit_iri(msgctxt: &str, lang: &str) -> String {
     )
 }
 
-/// The content-addressed target `lang:SurfaceForm` IRI for a `.po` entry — the produced form
-/// a docs-page rendering realizes. The SAME identity [`build_unit`] mints for `tgt_surface`,
-/// exposed so `lang_docs_rendering` can point `lang:renderingForm` at the real surfaces.
-pub(crate) fn target_surface_iri(msgctxt: &str, msgstr: &str, lang: &str) -> String {
-    example(
-        "surface-form",
-        &digest16("surface", &format!("{lang}\u{1f}{msgctxt}\u{1f}{msgstr}")),
-    )
+/// The page renderer and glossary units reference the same material surfaces as the prose lift.
+pub(super) fn catalog_surface_iri(text: &str, lang: &str, script: &str) -> String {
+    surface_iri(&material_surface(text, script, lang).surface_key())
+}
+
+/// A catalog entry records its review status and surface bytes. Its authoring method is unknown.
+pub(super) fn emit_surface(
+    lines: &mut Vec<String>,
+    surface: &str,
+    sign_system: &str,
+    script: &str,
+    locale: &str,
+    text: &str,
+) {
+    lines.push(triple(surface, RDF_TYPE, &iri(LANG_NS, "SurfaceForm")));
+    lines.push(triple(surface, RDF_TYPE, &iri(LANG_NS, "UnanalyzedProse")));
+    lines.push(triple(surface, &iri(LANG_NS, "inSignSystem"), sign_system));
+    lines.push(triple(
+        surface,
+        &iri(LANG_NS, "inScript"),
+        &iri(LANG_NS, script),
+    ));
+    lines.push(triple(
+        surface,
+        &iri(LANG_NS, "analysisLevel"),
+        &iri(LANG_NS, "rawLevel"),
+    ));
+    lines.push(triple_lit(surface, &iri(LANG_NS, "encoding"), "UTF-8"));
+    lines.push(triple_lit(
+        surface,
+        &iri(LANG_NS, "unicodeNormalization"),
+        gmeow_lang_bridge::normalization_label(text),
+    ));
+    lines.push(triple_lit(
+        surface,
+        &iri(LANG_NS, "collationLocale"),
+        locale,
+    ));
+    lines.push(triple_lit(surface, &iri(LANG_NS, "surfaceText"), text));
 }
 
 /// Resolve the `lang:Script` individual (local name) for a surface written in a BCP-47
@@ -276,7 +299,7 @@ fn emit_ntriples(units: &[Unit]) -> Vec<u8> {
         lines.push(triple(
             doc_iri,
             &iri(LANG_NS, "translationMethod"),
-            &iri(LANG_NS, "methodHuman"),
+            &iri(LANG_NS, "methodCatalog"),
         ));
     }
 
@@ -299,10 +322,23 @@ fn emit_ntriples(units: &[Unit]) -> Vec<u8> {
             &iri(LANG_NS, "translationTarget"),
             &unit.tgt_surface,
         ));
+        lines.push(triple_typed(
+            &unit.unit_iri,
+            &iri(LANG_NS, "catalogFuzzy"),
+            if unit.catalog_fuzzy { "true" } else { "false" },
+            XSD_BOOLEAN,
+        ));
         lines.push(triple(
             &unit.unit_iri,
             &iri(LANG_NS, "translationMethod"),
-            &iri(LANG_NS, "methodHuman"),
+            &iri(
+                LANG_NS,
+                if unit.present {
+                    "methodCatalog"
+                } else {
+                    "methodUntranslated"
+                },
+            ),
         ));
         lines.push(triple(
             &unit.unit_iri,
@@ -387,21 +423,7 @@ fn emit_ntriples(units: &[Unit]) -> Vec<u8> {
                 &unit.msgstr,
             ),
         ] {
-            lines.push(triple(surface, RDF_TYPE, &iri(LANG_NS, "SurfaceForm")));
-            lines.push(triple(surface, RDF_TYPE, &iri(LANG_NS, "UnanalyzedProse")));
-            lines.push(triple(surface, &iri(LANG_NS, "inSignSystem"), sign_system));
-            lines.push(triple(surface, &iri(LANG_NS, "inScript"), script));
-            lines.push(triple_lit(
-                surface,
-                &iri(LANG_NS, "unicodeNormalization"),
-                "NFC",
-            ));
-            lines.push(triple_lit(
-                surface,
-                &iri(LANG_NS, "collationLocale"),
-                locale,
-            ));
-            lines.push(triple_lit(surface, &iri(LANG_NS, "surfaceText"), text));
+            emit_surface(&mut lines, surface, sign_system, script, locale, text);
         }
 
         // ── the minted sign systems (typed, matching the fixture convention) ──

@@ -3,21 +3,13 @@
 
 # GMEOW → LPG Mapping Specification
 
-> **The load-bearing design document for the RDF → Property Graph projection.**
->
-> GMEOW is RDF 1.2 / RDF\*-first (CONSTITUTION Principles 2–3). The LPG export is
-> where that design pays off: statement metadata (confidence, provenance,
-> temporal scope) becomes **native edge properties**, and coexisting
-> standpoint-indexed claims become **parallel multi-edges** — both natively
-> expressible in property graphs, unlike plain RDF.
+## 1. Scope
 
----
-
-## 1. Philosophy & Scope
-
-The LPG export is a **deliberately lossy, directional projection** (Principle 4).
-It is a data view, not a reasoner. What drops is declared; what maps is
-information-preserving.
+This export maps selected statement metadata to edge properties and
+[standpoint-indexed claims](../slices/core/standpoint/docs.md) to parallel
+edges. Compare the [source assertion semantics](../slices/grounding/logic/design/LOGIC-SEMANTICS.md#triple-terms-reifiers-and-assertion)
+before reading a projected edge as an unconditional assertion. Inspect
+the [losses](#documented-drops) for the distinctions a view omits.
 
 - **Canonical source:** ontology slices + `dsl/statements/` (compiled natively to
   `statements/gmeow.rdf12.ttl`).
@@ -143,7 +135,7 @@ metadata to the relator node). It is a convenience, not the default.
 
 ---
 
-## 8. Documented Drops
+## Documented drops
 
 The following RDF constructs are **intentionally dropped** — the LPG is a data
 view, not a TBox reasoner:

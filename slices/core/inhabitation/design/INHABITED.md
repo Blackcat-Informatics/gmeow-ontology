@@ -37,7 +37,7 @@
 > implementation already realizes X except as the corpus demonstrates. This set specifies the
 > `slices/core/inhabitation` module; the `module.ttl`, `manifest.ttl`, and `examples/` are authored
 > *from* it, after it ratifies — exactly as the `logic:` implementation is authored from the
-> [GMEOW Logic design set](../../logic/design/LOGIC.md).
+> [GMEOW Logic design set](../../../grounding/logic/design/LOGIC.md).
 
 ## The thesis
 

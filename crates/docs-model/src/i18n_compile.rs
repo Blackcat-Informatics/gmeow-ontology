@@ -1248,6 +1248,22 @@ pub fn extract_catalog(
         fs::create_dir_all(&docs_output)?;
         let mut md_sources = Vec::new();
         collect_markdown_sources(root, &mut md_sources);
+        for record in catalog.records() {
+            md_sources.extend(
+                record
+                    .artifacts
+                    .iter()
+                    .filter(|a| a.media_type == "text/markdown")
+                    .map(|a| record.slice_dir.join(&a.logical_path)),
+            );
+        }
+        md_sources.extend(
+            crate::publications::project_sources(root)?
+                .into_iter()
+                .filter(|p| p.extension().is_some_and(|e| e == "md")),
+        );
+        md_sources.sort();
+        md_sources.dedup();
         for source in md_sources {
             let rel = source.strip_prefix(root).unwrap_or(&source);
             let text = fs::read_to_string(&source)?;
@@ -1301,18 +1317,6 @@ pub fn extract_catalog(
 }
 
 fn collect_markdown_sources(root: &Path, out: &mut Vec<PathBuf>) {
-    if let Ok(groups) = fs::read_dir(root.join("slices")) {
-        for group in groups.flatten() {
-            if let Ok(slices) = fs::read_dir(group.path()) {
-                for slice in slices.flatten() {
-                    let docs = slice.path().join("docs.md");
-                    if docs.is_file() {
-                        out.push(docs);
-                    }
-                }
-            }
-        }
-    }
     if let Ok(docs) = fs::read_dir(root.join("docs")) {
         for doc in docs.flatten() {
             let path = doc.path();

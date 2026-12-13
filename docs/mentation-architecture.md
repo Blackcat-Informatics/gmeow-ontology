@@ -54,7 +54,7 @@ must either comply or amend the Constitution explicitly; silent violation is not
 
 ## 2. Upper-ontology spine
 
-GMEOW already grounds everything in gUFO (see [`docs/foundational-bridging.md`](./foundational-bridging.md)).
+GMEOW already grounds everything in gUFO (see [`slices/grounding/logic/design/LOGIC-BRIDGES.md`](../slices/grounding/logic/design/LOGIC-BRIDGES.md)).
 The mentation architecture uses only two new top-level commitments:
 
 - `gmeow:MentalMoment ⊑ gufo:IntrinsicMode` — an endurant mental state inhering in an agent at
@@ -134,7 +134,7 @@ operating regime of the agent.
 These mechanisms apply to every moment and process, regardless of the other three axes:
 
 - **Standpoint** — every mental claim is indexed to a vantage (Principle 9; see
-  [`docs/standpoints.md`](./standpoints.md)).
+  [`docs/POSITIONS/standpoints.md`](POSITIONS/standpoints.md)).
 - **Confidence / credence / probability** — a graded attitude attached to a moment, not a content
   type of its own.
 - **Provenance** — source, derivation, evidence span, and temporal scope (Principle 14).
@@ -237,7 +237,7 @@ mapping compiler.
 | `dreaming` | Sleep clinical vocabularies, MFOEM, Cognitive Atlas |
 
 The foundational bridge is documented separately in
-[`docs/foundational-bridging.md`](./foundational-bridging.md). The mapping pattern is documented
+[`slices/grounding/logic/design/LOGIC-BRIDGES.md`](../slices/grounding/logic/design/LOGIC-BRIDGES.md). The mapping pattern is documented
 in [`docs/projections.md`](./projections.md).
 
 ---

@@ -79,3 +79,30 @@ fn canonical_github_comment_labels_require_one_exact_url_identity() {
         );
     }
 }
+
+/// Scholarly metadata and author order survive both machine exports.
+#[test]
+fn paper_exports_keep_venue_authors_and_doi() {
+    let ledger = parse_test_ledger(
+        r#"
+        @prefix dc: <http://purl.org/dc/elements/1.1/> .
+        <urn:cite> gmeow:citedEntity <urn:paper> .
+        <urn:paper> dc:type "article-journal" ; dc:creator "A and B Institute\nC. Reader" ;
+            dc:source "Evidence" ; dc:identifier "10.1000/123" ;
+            <http://purl.org/dc/terms/issued> "2007" ;
+            gmeow:sourceLocation "paper.pdf", "http://example.org/a", "https://example.org/b" ; rdfs:label "Example"@en ."#,
+    );
+    let csl: serde_json::Value = serde_json::from_str(&build_csl(&ledger)).expect("valid CSL JSON");
+    let paper = &csl[0];
+    assert_eq!(paper["type"], "article-journal");
+    assert_eq!(paper["author"][0]["literal"], "A and B Institute");
+    assert_eq!(paper["author"][1]["literal"], "C. Reader");
+    assert_eq!(paper["issued"]["date-parts"][0][0], 2007);
+    assert_eq!(paper["DOI"], "10.1000/123");
+    assert_eq!(paper["URL"], "https://example.org/b");
+    let bib = build_bibtex(&ledger);
+    assert!(bib.starts_with("@article{"));
+    assert!(bib.contains("journal = {Evidence}"));
+    assert!(bib.contains("{A and B Institute} and {C. Reader}"));
+    assert!(bib.contains("year = {2007}"));
+}

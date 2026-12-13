@@ -1,0 +1,95 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+
+@prefix ex:    <https://blackcatinformatics.ca/gmeow/examples/lang/order/> .
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix lang:  <https://blackcatinformatics.ca/lang/> .
+@prefix logic: <https://blackcatinformatics.ca/logic/> .
+@prefix math:  <https://blackcatinformatics.ca/math/> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+
+# A closed, ordered comparison of exact dimensionless integers.
+ex:two a math:Number , math:Integer , math:RationalValue ;
+    math:inNumberSystem math:integers ; math:isExact true ;
+    math:numerator 2 ; math:denominator 1 ; math:hasDimension math:dimensionless .
+ex:three a math:Number , math:Integer , math:RationalValue ;
+    math:inNumberSystem math:integers ; math:isExact true ;
+    math:numerator 3 ; math:denominator 1 ; math:hasDimension math:dimensionless .
+ex:n2 a math:NumberLiteral ; math:literalValue ex:two .
+ex:n3 a math:NumberLiteral ; math:literalValue ex:three .
+ex:statement a math:MathematicalStatement ; math:hasConclusion ex:comparison .
+ex:comparison a math:MathematicalExpression , math:ApplicationExpression ;
+    math:operator math:lessThanRel ;
+    math:argumentSlot ex:left , ex:right ;
+    math:denotationKind math:denotesProposition ;
+    math:compilesToLogicFormula ex:proposition ;
+    math:logicLoweringPreservation logic:ExactPreservation .
+ex:left a math:ArgumentSlot ; math:slotIndex 0 ; math:slotExpression ex:n2 .
+ex:right a math:ArgumentSlot ; math:slotIndex 1 ; math:slotExpression ex:n3 .
+ex:proposition a logic:Formula ;
+    logic:relation math:lessThanRel ; logic:argument ex:first , ex:second .
+ex:first logic:termIndex 0 ; logic:termIri ex:two .
+ex:second logic:termIndex 1 ; logic:termIri ex:three .
+
+# This analysis selects three constituents, with one multiword predicate.
+ex:reading a lang:Analysis ; rdfs:label "strict integer comparison"@x-gmeow-english .
+ex:sentence a lang:ComposedForm ; lang:inSignSystem lang:gmeowEnglish ;
+    rdfs:label "Two is less than three"@x-gmeow-english ;
+    lang:compositionLevel lang:sentenceLevel ; lang:inAnalysis ex:reading ;
+    lang:formHead ex:predicate ; lang:formSlot ex:subjectSlot , ex:predicateSlot , ex:objectSlot .
+ex:subject a lang:Form ; lang:inSignSystem lang:gmeowEnglish ; rdfs:label "Two"@x-gmeow-english .
+ex:predicate a lang:Form ; lang:inSignSystem lang:gmeowEnglish ; rdfs:label "is less than"@x-gmeow-english .
+ex:object a lang:Form ; lang:inSignSystem lang:gmeowEnglish ; rdfs:label "three"@x-gmeow-english .
+ex:subjectSlot a lang:FormSlot ; lang:inAnalysis ex:reading ;
+    lang:slotIndex 0 ; lang:slotForm ex:subject ; lang:slotRole lang:subjectRole ; lang:dependsOn ex:predicateSlot .
+ex:predicateSlot a lang:FormSlot ; lang:inAnalysis ex:reading ;
+    lang:slotIndex 1 ; lang:slotForm ex:predicate ; lang:slotRole lang:predicateRole .
+ex:objectSlot a lang:FormSlot ; lang:inAnalysis ex:reading ;
+    lang:slotIndex 2 ; lang:slotForm ex:object ; lang:slotRole lang:objectRole ; lang:dependsOn ex:predicateSlot .
+ex:subjectMeaning a lang:Denotation ; lang:denotedForm ex:subject ;
+    lang:denotationKind lang:denotesEntity ; lang:denotationContext ex:reading ; lang:denotationTarget ex:two .
+ex:objectMeaning a lang:Denotation ; lang:denotedForm ex:object ;
+    lang:denotationKind lang:denotesEntity ; lang:denotationContext ex:reading ; lang:denotationTarget ex:three .
+ex:predicateMeaning a lang:Denotation ; lang:denotedForm ex:predicate ;
+    lang:denotationKind lang:denotesLogicType ; lang:denotationContext ex:reading ;
+    lang:denotationTarget math:lessThanRel ; logic:preservationKind logic:ExactPreservation .
+ex:orderRule a lang:CompositionRule .
+ex:meaning a lang:Denotation ; lang:denotedForm ex:sentence ;
+    lang:denotationKind lang:denotesLogicFormula ; lang:denotationContext ex:reading ;
+    lang:denotationTarget ex:proposition ; logic:preservationKind logic:ExactPreservation ;
+    lang:composedBy ex:orderRule ;
+    lang:composedFrom ex:subjectMeaning , ex:predicateMeaning , ex:objectMeaning .
+
+# Both codecs receive the same mathematical content. The projection ledger
+# reports the limits of each transfer independently of the rendering claim.
+ex:mathmlSystem a lang:SignSystem ; lang:signSystemKind lang:formalLanguageKind ;
+    lang:modality lang:writtenModality ; rdfs:label "Content MathML"@x-gmeow-english .
+ex:mathmlForm a lang:Form ; lang:inSignSystem ex:mathmlSystem .
+ex:mathmlRendering a math:ExpressionRendering , lang:Rendering ;
+    lang:renderedContent ex:comparison ; lang:renderingForm ex:mathmlForm ;
+    lang:renderingConvention <http://www.w3.org/1998/Math/MathML> ;
+    lang:renderingKind lang:renderingNotation ; lang:renderingPreservation logic:ExactPreservation .
+ex:mathmlRequest a math:ProjectionRequest ;
+    math:projectionSource ex:mathmlRendering ; math:projectionTargetName "mathml" .
+ex:gmnForm a lang:Form ; lang:inSignSystem gmeow:gmnModelNotation .
+ex:gmnRendering a math:ExpressionRendering , lang:Rendering ;
+    lang:renderedContent ex:comparison ; lang:renderingForm ex:gmnForm ;
+    lang:renderingConvention gmeow:gmnGrammar ;
+    lang:renderingKind lang:renderingNotation ; lang:renderingPreservation logic:ExactPreservation .
+
+# Typeface is a presentation choice. Reversing a strict order changes the
+# expression. The reverse expression is a control without an asserted conclusion.
+ex:comparison math:rendersAs ex:serif .
+ex:serif a lang:Form ; lang:inSignSystem ex:mathmlSystem ;
+    skos:notation "2 < 3" ; rdfs:label "serif rendering"@x-gmeow-english .
+ex:otherTypeface a math:ApplicationExpression ; math:operator math:lessThanRel ;
+    math:argumentSlot ex:otherLeft , ex:otherRight ; math:rendersAs ex:sans .
+ex:otherLeft a math:ArgumentSlot ; math:slotIndex 0 ; math:slotExpression ex:n2 .
+ex:otherRight a math:ArgumentSlot ; math:slotIndex 1 ; math:slotExpression ex:n3 .
+ex:sans a lang:Form ; lang:inSignSystem ex:mathmlSystem ;
+    skos:notation "2 < 3" ; rdfs:label "sans serif rendering"@x-gmeow-english .
+ex:reverse a math:ApplicationExpression ; math:operator math:lessThanRel ;
+    math:argumentSlot ex:reverseLeft , ex:reverseRight .
+ex:reverseLeft a math:ArgumentSlot ; math:slotIndex 0 ; math:slotExpression ex:n3 .
+ex:reverseRight a math:ArgumentSlot ; math:slotIndex 1 ; math:slotExpression ex:n2 .

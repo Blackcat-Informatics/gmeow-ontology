@@ -339,7 +339,7 @@ gmeow:observedFeature skos:closeMatch oboe:Entity {|
 
 # OBI — Ontology for Biomedical Investigations
 #
-# OBI's catalog is owned by the logic: grounding slice (docs/GROUNDING.md,
+# OBI's catalog is owned by the logic: grounding slice (slices/grounding/README.md,
 # "External grounding ownership": its backbone — protocol, planned process, assay,
 # device — is an upper-ontology surface, and gmeow:projVocab-obi names logic: as
 # both gmeow:vocabularyOwner and gmeow:vocabularySubsumedBy). Every OBI branch this

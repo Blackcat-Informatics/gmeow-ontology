@@ -1,9 +1,10 @@
 # Up-projection gap triage
 
-Curated triage of the 100 distinct coverage-gap terms from
-`docs/up-projection-audit.md` (run `gmeow up-projection-audit --gaps` for the raw
-list). Categorization is judgment + verification against the merged vocabulary —
-"genuine gap" means the concept was confirmed **absent**, not heuristically guessed.
+Use the [audit](up-projection-audit.md) for the measured counts and
+`gmeow up-projection-audit --gaps` for the raw terms. The groups below
+describe different remedies. Check the [grounding ownership rule](../slices/grounding/README.md#external-grounding-ownership)
+before adding a cell. A missing mapping does not by itself prove that
+a concept is missing.
 
 | Bucket | response |
 |---|---|

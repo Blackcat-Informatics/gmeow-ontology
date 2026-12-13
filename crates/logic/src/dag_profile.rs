@@ -29,9 +29,12 @@ use crate::result::{
     ReasoningResult, ResultPayload, ResultProvenance,
 };
 
-/// The `logic:` namespace the DAG-workflow resource IRI is minted under (the same
-/// namespace `teleology::emit_dag_certification` writes the verdict's individuals in).
-const DAG_PROFILE_NAMESPACE: &str = LOGIC_NAMESPACE;
+/// The flow-edge relation whose cyclic instances fall outside the DAG profile.
+pub(crate) const PLAN_FLOW_EDGE: &str = "planFlowEdge";
+
+pub(crate) fn cycle_construct() -> String {
+    format!("{LOGIC_NAMESPACE}{PLAN_FLOW_EDGE}")
+}
 
 /// The certification verdict of the DAG-workflow profile
 /// (`logic:DagWorkflowResource`) over a directed process flow-graph.
@@ -98,52 +101,49 @@ impl DagCertification {
     ///   plan lies in the certified acyclic fragment; the certification verdict is
     ///   itself supported, conclusively (complete-for-fragment).
     /// - **SelfLoop / Cycle** ⇒ `(Unsupported, Unknown)` — the DAG profile has no
-    ///   defined evaluation for a looping plan. The offending cycle members
-    ///   ([`Self::witness`]) are disclosed as the preservation claim's
-    ///   `unsupported_constructs` (the typed "constructs the profile could not
-    ///   carry" set, with the `{unsupported}` polarity), never silently dropped,
-    ///   and the information axis is [`InformationState::NotEvaluated`] (the engine
-    ///   could not look — the `unsupported`-contract floor, mirroring
-    ///   [`ReasoningResult::invalid`]).
+    ///   defined evaluation for a looping plan. The preservation claim identifies
+    ///   `logic:planFlowEdge`, the payload retains the offending members, and the
+    ///   information axis is [`InformationState::NotEvaluated`].
     ///
-    /// `world` is the named-graph IRI the verdict holds in; `contract_hash`
-    /// identifies the DAG-workflow contract the plan executed under. The provenance
-    /// bundle is otherwise minimal (no proof/counterproof — a certification verdict
-    /// is a structural property, not a derived conclusion).
+    /// `world` is the named graph IRI where the verdict holds. `contract_hash`
+    /// identifies the DAG-workflow contract.
+    ///
+    /// # Errors
+    /// Rejects a cycle with no witnesses or a member with a blank name.
     pub fn into_reasoning_result(
         &self,
         contract_hash: impl Into<String>,
         world: impl Into<String>,
-    ) -> ReasoningResult {
+    ) -> gmeow_errors::Result<ReasoningResult> {
         let (evaluation, completeness) = self.result_status();
-        let witness = self.witness();
         let mut provenance = ResultProvenance::native(contract_hash, world);
-        let (preservation, information) = if self.is_certified() {
-            (PreservationClaim::exact(), InformationState::Supported)
-        } else {
-            // The legalization floor: the looping plan was refused as unsupported
-            // under the DAG profile and never evaluated. The offending cycle members
-            // are the unsupported constructs the lowering could not carry.
+        let (preservation, information, payload) = if self.is_certified() {
             (
-                PreservationClaim::unsupported_with(witness.iter().cloned()),
+                PreservationClaim::exact(),
+                InformationState::Supported,
+                ResultPayload::Empty,
+            )
+        } else {
+            (
+                PreservationClaim::unsupported_with([cycle_construct()]),
                 InformationState::NotEvaluated,
+                ResultPayload::DagCycleWitness(self.witness().into_iter().collect()),
             )
         };
         provenance.projection_class = preservation.clone();
         if self.is_certified() {
             // The certified fragment backing the complete-for-fragment claim is the
             // DAG-workflow resource itself (the profile the plan was certified under).
-            provenance.certified_fragment =
-                Some(format!("{}DagWorkflowResource", DAG_PROFILE_NAMESPACE));
+            provenance.certified_fragment = Some(format!("{LOGIC_NAMESPACE}DagWorkflowResource"));
         }
-        ReasoningResult::new(
+        ReasoningResult::from_summary(
             InputStatus::Valid,
             evaluation,
             completeness,
             preservation,
             information,
             provenance,
-            ResultPayload::Empty,
+            payload,
         )
     }
 }

@@ -879,6 +879,7 @@ fn result_from_closure(
         classes: closure.classes,
         chase_certificates: closure.certificates,
         witness_derivations: closure.witnesses,
+        goal_assessments: closure.goal_assessments,
     };
     let result = ReasoningResult::from_native_closure(
         closure.inferred,

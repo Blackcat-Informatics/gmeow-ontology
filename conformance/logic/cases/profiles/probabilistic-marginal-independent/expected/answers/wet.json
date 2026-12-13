@@ -2,7 +2,10 @@
   "bindings": [
     {
       "X": "<https://example.org/profiles/probabilistic-marginal-independent/yes>",
-      "probability": 0.75
+      "probability": {
+        "denominator": "4",
+        "numerator": "3"
+      }
     }
   ],
   "preservation": {

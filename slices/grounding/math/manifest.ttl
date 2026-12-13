@@ -19,6 +19,7 @@
         <https://blackcatinformatics.ca/gmeow/slices/kernel> ,
         <https://blackcatinformatics.ca/gmeow/slices/observations> ,
         <https://blackcatinformatics.ca/gmeow/slices/places> ,
+        <https://blackcatinformatics.ca/gmeow/slices/standpoint> ,
         <https://blackcatinformatics.ca/gmeow/slices/provenance> ;
     gmeow:sliceCoFoundationalWith <https://blackcatinformatics.ca/gmeow/slices/logic> ,
         <https://blackcatinformatics.ca/gmeow/slices/lang> ;
@@ -29,7 +30,7 @@
 # --------------------------------------------------------------------------- #
 # The mathematical grounding domain.
 #
-# One of the three subject-matter domains of docs/GROUNDING.md's "External
+# One of the three subject-matter domains of slices/grounding/README.md's "External
 # grounding ownership" table, declared here by the slice that owns it. A term
 # marked gmeow:groundingConceptDomain gmeow:groundingDomainMathematical is a
 # GROUNDING CONCEPT that `math:` must own; the tier rule fires when a grounding
@@ -39,6 +40,6 @@
 <https://blackcatinformatics.ca/gmeow/groundingDomainMathematical>
     a gmeow:GroundingDomain ;
     rdfs:label "mathematical grounding domain"@x-gmeow-english ;
-    skos:definition "Mathematical structures, quantities, and mathematical interchange languages — number systems, sets, relations, functions, algebraic and categorical structure, dimension and magnitude, probability and statistics, and the expression languages they are exchanged in. The `math:` slice is the sole owner of every grounding concept in this domain. Note the standing applied example of docs/GROUNDING.md's tier rule: math:Quantity and math:quantityValue carry dimension and magnitude and are in this domain, while the unit, frame, determinacy, uncertainty, and provenance qualifiers the observations slice adds to a quantity are NOT — they are consumer-side qualification, not mathematical structure."@x-gmeow-english ;
+    skos:definition "Mathematical structures, quantities, and mathematical interchange languages — number systems, sets, relations, functions, algebraic and categorical structure, dimension and magnitude, probability and statistics, and the expression languages they are exchanged in. The `math:` slice is the sole owner of every grounding concept in this domain. Note the standing applied example of slices/grounding/README.md's tier rule: math:Quantity and math:quantityValue carry dimension and magnitude and are in this domain, while the unit, frame, determinacy, uncertainty, and provenance qualifiers the observations slice adds to a quantity are NOT — they are consumer-side qualification, not mathematical structure."@x-gmeow-english ;
     gmeow:groundingDomainOwner <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> .
