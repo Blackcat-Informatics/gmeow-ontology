@@ -27287,7 +27287,7 @@ msgctxt "https://blackcatinformatics.ca/logic/contestedByAttribution|https://bla
 msgid "Read it to find claims that two vantages disagree about, so a recommendation resting on one of them can be presented as contested rather than as settled."
 msgstr "用于查找两个视点存在分歧的断言，使依赖其中一条的建议可以呈现为有争议，而非既定事实。"
 
-msgctxt "https://blackcatinformatics.ca/logic/ruleAttributionContestedByOpposingVantage|https://blackcatinformatics.ca/gmeow/useWhen"
+msgctxt "https://blackcatinformatics.ca/logic/rdf12-nested-triple-term|https://blackcatinformatics.ca/gmeow/useWhen"
 msgid "Cite it when reporting that a particular RDF 1.2 attribution was NOT reasoned over, so the withhold names its exact cause instead of arriving as a blanket disclaimer about statement metadata."
 msgstr "在报告某一特定 RDF 1.2 归属未经推理时引用，使撤回所指明的是其确切原因，而不是对语句元数据的笼统声明。"
 
@@ -29251,7 +29251,7 @@ msgctxt "https://blackcatinformatics.ca/logic/contestedByAttribution|https://bla
 msgid "Avoid asserting it: a hand-written contestation is an opinion about a disagreement rather than the disagreement itself, and it would survive the withdrawal of the objection that caused it."
 msgstr "不要断言它：手写的争议是对分歧的意见而不是分歧本身，并且在引发它的异议撤回之后仍会留存。"
 
-msgctxt "https://blackcatinformatics.ca/logic/ruleAttributionContestedByOpposingVantage|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgctxt "https://blackcatinformatics.ca/logic/rdf12-nested-triple-term|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid citing it for a FLAT reified statement: those are lowered and reasoned over, and quoting this record there would report a withhold that did not happen — the failure mode the record was written to end."
 msgstr "不要对扁平的具体化语句引用它：那些语句会被降级并参与推理，在此引用该记录会报告一次并未发生的搁置——而这正是该记录所要终结的失败模式。"
 
@@ -31211,7 +31211,7 @@ msgctxt "https://blackcatinformatics.ca/logic/contestedByAttribution|https://bla
 msgid "Author the two attributions in canonical RDF 1.2 form with their support statuses; logic:ruleAttributionContestedByOpposingVantage derives the edge."
 msgstr "以规范 RDF 1.2 形式撰写这两条归属及其支持状态；logic:ruleAttributionContestedByOpposingVantage 会推导出该边。"
 
-msgctxt "https://blackcatinformatics.ca/logic/ruleAttributionContestedByOpposingVantage|https://blackcatinformatics.ca/gmeow/howToUse"
+msgctxt "https://blackcatinformatics.ca/logic/rdf12-nested-triple-term|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Read it alongside logic:reifiedStatementSubject / logic:reifiedStatementPredicate / logic:reifiedStatementObject: those three are what the lowering DOES yield, and this is the residue beside them."
 msgstr "与 logic:reifiedStatementSubject / logic:reifiedStatementPredicate / logic:reifiedStatementObject 一起阅读：这三者是降级所产出的内容，而此项是与之并存的残余。"
 
@@ -32226,14 +32226,6 @@ msgstr "可调用槽位显式声明的值类型；它既不从位置顺序推断
 msgctxt "https://blackcatinformatics.ca/logic/parameterRequired|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Whether a named callable input is required by its declared interface. Both truth values are explicit; omission is not false."
 msgstr "表示某个具名可调用输入是否为其所声明接口所必需。两个真值都是显式的；省略并不等于假。"
-
-msgctxt "https://blackcatinformatics.ca/logic/ruleAttributionContestedByOpposingVantage|http://www.w3.org/2004/02/skos/core#example"
-msgid "ex:nestedAttribution rdf:reifies <<( ex:a ex:p <<( ex:c ex:q ex:d )>> )>> ; logic:expressivenessBoundary logic:FirstOrder ."
-msgstr "ex:nestedAttribution rdf:reifies <<( ex:a ex:p <<( ex:c ex:q ex:d )>> )>> ; logic:expressivenessBoundary logic:FirstOrder ."
-
-msgctxt "https://blackcatinformatics.ca/logic/ruleAttributionContestedByOpposingVantage|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Two withholds, not one, and they fail for different reasons: a nested triple term has no non-term component to decompose into, while the statement's term identity is absent from every lowering however flat the statement is. Reporting either as the other would misdescribe what a rule may quantify over."
-msgstr "有两处搁置而不是一处，并且失败的原因各不相同：嵌套的三元组没有可供分解的非项成分，而无论语句多么扁平，该语句的项标识都不会出现在任何降级之中。把其中一种报告为另一种，会错误描述规则可以对什么进行量化。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/logic|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "logic"
