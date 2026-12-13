@@ -450,8 +450,8 @@ reservations through publication. Other stages can publish while its worker
 hashes the snapshot. The action key, product digest, and receipt still bind the
 same inputs and outputs.
 
-The ordinary build ranks only dependency-ready stages whose resources are
-available. It compares the change in retained
+Synchronization, fixture production and the dictionary sweep rank dependency-ready
+stages whose resources are available. They compare the change in retained
 bytes after the candidate completes. Last-reader credit counts a shared
 dataset once. The final declared reader of an exclusively owned source
 catalog gets credit for its aggregate RDF payload even if a later reader

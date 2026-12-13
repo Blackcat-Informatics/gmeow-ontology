@@ -25,7 +25,8 @@ use crate::node::{CachePolicy, StageStability};
 use crate::registry::default_registry;
 use crate::run::full_spec;
 use crate::scheduler::{
-    RunContext, action_key_context_from_receipts_cached, dependency_closure, run_targets,
+    ReadyOrder, RunContext, action_key_context_from_receipts_cached, dependency_closure,
+    run_targets,
 };
 
 const STAGE_FIXTURE_MANIFEST_SCHEMA_VERSION: u32 =
@@ -1027,8 +1028,7 @@ pub fn prime_stage_fixtures(
     }
 
     let targets: BTreeSet<String> = stage_ids.iter().map(|stage| (*stage).to_string()).collect();
-    let mut context = RunContext::open(root, jobs)?;
-    context.carrier_retention = crate::scheduler::CarrierRetention::DropAfterLastConsumer;
+    let mut context = RunContext::open_producer(root, jobs, ReadyOrder::from_environment()?)?;
     run_targets(&graph, &bound, &mut context, &targets)
 }
 

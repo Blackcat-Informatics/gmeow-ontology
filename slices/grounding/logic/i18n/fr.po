@@ -16587,8 +16587,8 @@ msgid "Laws and boundaries seam"
 msgstr "Couture des lois et frontières"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/seam/laws-and-boundaries|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The math → logic seam through which mathematical laws (homogeneity, topology, algebra) are authored directly as logic:Formula, with logic:expressivenessBoundary the honest record of a defining statement that genuinely exceeds first-order logic rather than a fake first-order formula."
-msgstr "La couture math → logic par laquelle les lois mathématiques (homogénéité, topologie, algèbre) sont rédigées directement comme logic:Formula, logic:expressivenessBoundary étant le relevé honnête d'un énoncé définitoire qui dépasse véritablement la logique du premier ordre, plutôt qu'une fausse formule du premier ordre."
+msgid "Both peers use the canonical declaration, constraint and formula vocabulary to state their own laws. A mathematical law beyond the selected logic carries a named expressiveness boundary."
+msgstr "Les tranches de langue et de mathématiques emploient le vocabulaire canonique des déclarations, contraintes et formules pour énoncer leurs propres lois. Une loi mathématique qui dépasse la logique choisie porte une limite d’expressivité nommée."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/seam/correspondence-and-preservation|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Correspondence and preservation seam"
@@ -16627,8 +16627,8 @@ msgid "Quantity boundary seam"
 msgstr "Couture de frontière de quantité"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/seam/quantity-boundary|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The logic → math seam through which the logic-owned upper-ontology boundary names the math-owned quantity authority as a bridge row's GMEOW-side source endpoint. SUMO is an upper ontology, so its catalog is logic:-owned, but SUMO carries a Quantity class and slices/grounding/README.md's tier rule fixes math:Quantity as the sole class authority for dimensioned magnitude — logic: may not mint a rival, so the honest row is math:Quantity skos:broadMatch sumo:Quantity, a commitment-shifting logic:BridgeView at logic:ValidationOnly. The seam carries exactly one term on purpose: it sanctions naming the peer-owned quantity authority as a bridge endpoint, and nothing else. It is the only STRUCTURAL reference logic: makes into a grounding peer — the sibling GMN logical-plane verification seam is read-only grading traffic that no logic: term's meaning depends on."
-msgstr "La jonction logic → math par laquelle la frontière d’ontologie supérieure détenue par logic nomme l’autorité des quantités détenue par math comme extrémité source GMEOW d’une ligne de pont. SUMO est une ontologie supérieure : son catalogue appartient donc à logic:, mais SUMO porte une classe Quantity et la règle de niveaux de slices/grounding/README.md désigne math:Quantity comme seule autorité de classe pour les grandeurs dimensionnées. logic: ne peut créer de rivale : la ligne honnête est donc math:Quantity skos:broadMatch sumo:Quantity, une logic:BridgeView modifiant les engagements au niveau logic:ValidationOnly. La jonction porte intentionnellement un seul terme : elle autorise à nommer l’autorité des quantités du pair comme extrémité de pont, rien de plus. C’est l’unique référence STRUCTURELLE de logic: vers un pair de fondement ; la jonction sœur de vérification du plan logique GMN n’est qu’un flux d’évaluation en lecture seule dont aucun sens de terme logic: ne dépend."
+msgid "The logic → math quantity boundary permits math:Quantity as the source of the SUMO Quantity bridge and as the range of logic:objectiveQuantity and logic:attainmentThreshold. A goal compares framed quantities without redefining their units or magnitudes."
+msgstr "À la frontière des quantités de logic vers math, math:Quantity peut servir de source au pont vers la classe Quantity de SUMO et de classe des valeurs pour logic:objectiveQuantity et logic:attainmentThreshold. Un objectif compare les quantités dans leur cadre en conservant la définition de leurs unités et de leurs grandeurs."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/groundingDomainLogical|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "logical grounding domain"
@@ -27287,7 +27287,7 @@ msgctxt "https://blackcatinformatics.ca/logic/contestedByAttribution|https://bla
 msgid "Read it to find claims that two vantages disagree about, so a recommendation resting on one of them can be presented as contested rather than as settled."
 msgstr "Lire pour trouver les affirmations sur lesquelles deux points de vue sont en désaccord, afin qu’une recommandation qui en repose sur une d’elles soit présentée comme contestée plutôt que comme établie."
 
-msgctxt "https://blackcatinformatics.ca/logic/ruleAttributionContestedByOpposingVantage|https://blackcatinformatics.ca/gmeow/useWhen"
+msgctxt "https://blackcatinformatics.ca/logic/rdf12-nested-triple-term|https://blackcatinformatics.ca/gmeow/useWhen"
 msgid "Cite it when reporting that a particular RDF 1.2 attribution was NOT reasoned over, so the withhold names its exact cause instead of arriving as a blanket disclaimer about statement metadata."
 msgstr "Citer lorsqu’on signale qu’une attribution RDF 1.2 particulière n’a PAS été raisonnée, afin que le retrait nomme sa cause exacte au lieu d’apparaître comme une clause générale sur les métadonnées d’énoncé."
 
@@ -29251,7 +29251,7 @@ msgctxt "https://blackcatinformatics.ca/logic/contestedByAttribution|https://bla
 msgid "Avoid asserting it: a hand-written contestation is an opinion about a disagreement rather than the disagreement itself, and it would survive the withdrawal of the objection that caused it."
 msgstr "Ne pas l’affirmer : une contestation rédigée à la main est une opinion sur un désaccord plutôt que le désaccord lui-même, et elle survivrait au retrait de l’objection qui l’a causée."
 
-msgctxt "https://blackcatinformatics.ca/logic/ruleAttributionContestedByOpposingVantage|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgctxt "https://blackcatinformatics.ca/logic/rdf12-nested-triple-term|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid citing it for a FLAT reified statement: those are lowered and reasoned over, and quoting this record there would report a withhold that did not happen — the failure mode the record was written to end."
 msgstr "Ne pas le citer pour un énoncé réifié PLAT : ceux-ci sont abaissés et raisonnés, et citer cet enregistrement y rapporterait une rétention qui n’a pas eu lieu — la défaillance que l’enregistrement a été écrit pour faire cesser."
 
@@ -31211,7 +31211,7 @@ msgctxt "https://blackcatinformatics.ca/logic/contestedByAttribution|https://bla
 msgid "Author the two attributions in canonical RDF 1.2 form with their support statuses; logic:ruleAttributionContestedByOpposingVantage derives the edge."
 msgstr "Rédiger les deux attributions en forme canonique RDF 1.2 avec leurs statuts de soutien ; logic:ruleAttributionContestedByOpposingVantage dérive l’arête."
 
-msgctxt "https://blackcatinformatics.ca/logic/ruleAttributionContestedByOpposingVantage|https://blackcatinformatics.ca/gmeow/howToUse"
+msgctxt "https://blackcatinformatics.ca/logic/rdf12-nested-triple-term|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Read it alongside logic:reifiedStatementSubject / logic:reifiedStatementPredicate / logic:reifiedStatementObject: those three are what the lowering DOES yield, and this is the residue beside them."
 msgstr "La lire avec logic:reifiedStatementSubject / logic:reifiedStatementPredicate / logic:reifiedStatementObject : ces trois sont ce que l’abaissement PRODUIT, et ceci est le résidu qui les accompagne."
 
@@ -32226,14 +32226,6 @@ msgstr "Type de valeur déclaré explicitement d’un emplacement appelable ; il
 msgctxt "https://blackcatinformatics.ca/logic/parameterRequired|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Whether a named callable input is required by its declared interface. Both truth values are explicit; omission is not false."
 msgstr "Indique si une entrée appelable nommée est requise par son interface déclarée. Les deux valeurs de vérité sont explicites ; l’omission n’est pas « faux »."
-
-msgctxt "https://blackcatinformatics.ca/logic/ruleAttributionContestedByOpposingVantage|http://www.w3.org/2004/02/skos/core#example"
-msgid "ex:nestedAttribution rdf:reifies <<( ex:a ex:p <<( ex:c ex:q ex:d )>> )>> ; logic:expressivenessBoundary logic:FirstOrder ."
-msgstr "ex:nestedAttribution rdf:reifies <<( ex:a ex:p <<( ex:c ex:q ex:d )>> )>> ; logic:expressivenessBoundary logic:FirstOrder ."
-
-msgctxt "https://blackcatinformatics.ca/logic/ruleAttributionContestedByOpposingVantage|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Two withholds, not one, and they fail for different reasons: a nested triple term has no non-term component to decompose into, while the statement's term identity is absent from every lowering however flat the statement is. Reporting either as the other would misdescribe what a rule may quantify over."
-msgstr "Deux rétentions, et non une, qui échouent pour des raisons différentes : un triplet imbriqué n’a aucune composante non terme en laquelle se décomposer, tandis que l’identité de terme de l’énoncé est absente de tout abaissement, aussi plat que soit l’énoncé. Rapporter l’une comme l’autre décrirait mal ce sur quoi une règle peut quantifier."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/logic|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "logic"
