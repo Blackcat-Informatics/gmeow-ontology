@@ -5,7 +5,7 @@
 
 use std::sync::Arc;
 
-use gmeow_errors::{Diag, Result};
+use gmeow_errors::Result;
 use gmeow_logic::correspondence_exec::atomic_lens::{AtomicInitialState, AtomicPropertyLens};
 use gmeow_logic_compile::ir::DischargeVerdict;
 use purrdf::{DatasetView, GraphMatch, RdfDataset, RdfDatasetBuilder, TermId, TermRef, ViewLimits};
@@ -15,21 +15,13 @@ const LOGIC: &str = "https://blackcatinformatics.ca/logic/";
 const MATH: &str = "https://blackcatinformatics.ca/math/";
 const SEE: &str = "http://www.w3.org/2000/01/rdf-schema#seeAlso";
 
-fn invalid(message: impl Into<String>) -> Diag {
-    Diag::of_kind(crate::error::StageFailed {
-        cause: None,
-        stage: "stage-math-producers".to_owned(),
-        message: format!("pair projection: {}", message.into()),
-    })
-}
-
 struct Example<'a>(&'a RdfDataset);
 
 impl Example<'_> {
     fn id(&self, iri: &str) -> Result<TermId> {
         self.0
             .term_id_by_iri(iri)
-            .ok_or_else(|| invalid(format!("missing <{iri}>")))
+            .ok_or_else(|| super::invalid_example("pair projection", format!("missing <{iri}>")))
     }
 
     fn single(&self, subject: &str, predicate: &str) -> Result<TermId> {
@@ -39,7 +31,12 @@ impl Example<'_> {
             None,
             GraphMatch::Any,
         );
-        let missing = || invalid(format!("expected one {subject} <{predicate}>"));
+        let missing = || {
+            super::invalid_example(
+                "pair projection",
+                format!("expected one {subject} <{predicate}>"),
+            )
+        };
         let value = rows.next().ok_or_else(missing)?.o;
         if rows.next().is_some() {
             return Err(missing());
@@ -63,9 +60,10 @@ impl Example<'_> {
             self.single(subject, predicate)? == id
         };
         if !present {
-            return Err(invalid(format!(
-                "{subject} requires <{predicate}> <{object}>"
-            )));
+            return Err(super::invalid_example(
+                "pair projection",
+                format!("{subject} requires <{predicate}> <{object}>"),
+            ));
         }
         Ok(())
     }
@@ -78,10 +76,16 @@ impl Example<'_> {
             let iri = format!("{PAIR}{property}");
             let id = self.single(sample, &iri)?;
             let TermRef::Literal { datatype, .. } = self.0.resolve(id) else {
-                return Err(invalid("coordinates must be integers"));
+                return Err(super::invalid_example(
+                    "pair projection",
+                    "coordinates must be integers",
+                ));
             };
             if datatype != self.id("http://www.w3.org/2001/XMLSchema#integer")? {
-                return Err(invalid("coordinates must be integers"));
+                return Err(super::invalid_example(
+                    "pair projection",
+                    "coordinates must be integers",
+                ));
             }
             let p = builder.intern_iri(&iri)?;
             let o = builder.intern_owned_term(&self.0.to_owned_term(id))?;
@@ -140,7 +144,8 @@ pub(super) fn check(dataset: &RdfDataset) -> Result<()> {
         || digest(&first)? == digest(&second)?
         || digest(left.get().dataset())? == digest(&first)?
     {
-        return Err(invalid(
+        return Err(super::invalid_example(
+            "pair projection",
             "require a shared view, distinct complements and independent edits",
         ));
     }
@@ -167,7 +172,10 @@ pub(super) fn check(dataset: &RdfDataset) -> Result<()> {
             ),
         ] {
             if outcome.verdict != DischargeVerdict::ObligationDischarged {
-                return Err(invalid(format!("{law} failed: {outcome:?}")));
+                return Err(super::invalid_example(
+                    "pair projection",
+                    format!("{law} failed: {outcome:?}"),
+                ));
             }
             example.edge(arrow, SEE, &format!("{PAIR}{claim}"))?;
             for (field, value) in [

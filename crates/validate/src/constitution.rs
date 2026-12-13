@@ -14,7 +14,7 @@ use std::path::Path;
 use std::sync::OnceLock;
 
 use gmeow_errors::{Finding, Severity};
-use purrdf::{DatasetView, GraphMatch, RdfDataset, TermId, TermRef, TermValue};
+use purrdf::{DatasetView, GraphMatch, RdfDataset, TermId, TermRef};
 use regex::Regex;
 
 use crate::model::rdf;
@@ -26,12 +26,6 @@ const ENFORCEMENT_KINDS: &[&str] = &["Lint", "TestSuite", "Shape", "Gate", "Prac
 /// `rdfs:Class` — a node ALSO typed as this is a class declaration, not an
 /// enforcement instance (mirrors the Python `(node, RDF.type, RDFS.Class)` skip).
 const RDFS_CLASS: &str = "http://www.w3.org/2000/01/rdf-schema#Class";
-
-/// Resolve an IRI value to its dataset-local [`TermId`], if interned.
-#[inline]
-fn iri_id(ds: &RdfDataset, iri: &str) -> Option<TermId> {
-    ds.term_id_by_value(&TermValue::iri(iri))
-}
 
 /// Build a `<META><local>` IRI string.
 fn meta_iri(local: &str) -> String {
@@ -82,7 +76,9 @@ impl Enforcement {
 
 /// Whether `node_id` is also declared an `rdfs:Class` (a class definition to skip).
 fn is_rdfs_class(ds: &RdfDataset, node_id: TermId) -> bool {
-    let (Some(type_id), Some(class_id)) = (iri_id(ds, rdf::TYPE), iri_id(ds, RDFS_CLASS)) else {
+    let (Some(type_id), Some(class_id)) =
+        (ds.term_id_by_iri(rdf::TYPE), ds.term_id_by_iri(RDFS_CLASS))
+    else {
         return false;
     };
     ds.quads_for_pattern(
@@ -97,7 +93,7 @@ fn is_rdfs_class(ds: &RdfDataset, node_id: TermId) -> bool {
 
 /// Collect all string-object values for `subject predicate_local`.
 fn strings_for(ds: &RdfDataset, subject_id: TermId, predicate_local: &str) -> Vec<String> {
-    let Some(predicate_id) = iri_id(ds, &meta_iri(predicate_local)) else {
+    let Some(predicate_id) = ds.term_id_by_iri(&meta_iri(predicate_local)) else {
         return Vec::new();
     };
     let mut values: Vec<String> = ds
@@ -131,11 +127,11 @@ fn principle_numbers(
 /// Collect the declared enforcement instances keyed by full IRI.
 pub fn collect_enforcements(ds: &RdfDataset) -> BTreeMap<String, Enforcement> {
     let mut enforcements = BTreeMap::new();
-    let Some(type_id) = iri_id(ds, rdf::TYPE) else {
+    let Some(type_id) = ds.term_id_by_iri(rdf::TYPE) else {
         return enforcements;
     };
     for kind in ENFORCEMENT_KINDS {
-        let Some(kind_id) = iri_id(ds, &meta_iri(kind)) else {
+        let Some(kind_id) = ds.term_id_by_iri(&meta_iri(kind)) else {
             continue;
         };
         for q in ds.quads_for_pattern(None, Some(type_id), Some(kind_id), GraphMatch::Any) {
@@ -161,19 +157,19 @@ pub fn collect_enforcements(ds: &RdfDataset) -> BTreeMap<String, Enforcement> {
 
 /// Collect the principles (number, title, enforced_by edges, relations).
 pub fn collect_principles(ds: &RdfDataset) -> Vec<Principle> {
-    let Some(type_id) = iri_id(ds, rdf::TYPE) else {
+    let Some(type_id) = ds.term_id_by_iri(rdf::TYPE) else {
         return Vec::new();
     };
     let (number_p, title_p, enforced_p) = (
-        iri_id(ds, &meta_iri("number")),
-        iri_id(ds, &meta_iri("title")),
-        iri_id(ds, &meta_iri("enforcedBy")),
+        ds.term_id_by_iri(&meta_iri("number")),
+        ds.term_id_by_iri(&meta_iri("title")),
+        ds.term_id_by_iri(&meta_iri("enforcedBy")),
     );
 
     let mut principles: Vec<Principle> = Vec::new();
     let mut iri_to_number: BTreeMap<String, i64> = BTreeMap::new();
 
-    let Some(principle_type_id) = iri_id(ds, &meta_iri("Principle")) else {
+    let Some(principle_type_id) = ds.term_id_by_iri(&meta_iri("Principle")) else {
         return Vec::new();
     };
     for q in ds.quads_for_pattern(
@@ -222,10 +218,10 @@ pub fn collect_principles(ds: &RdfDataset) -> Vec<Principle> {
         });
     }
 
-    let superseded_p = iri_id(ds, &meta_iri("supersededInPartBy"));
-    let extends_p = iri_id(ds, &meta_iri("extends"));
+    let superseded_p = ds.term_id_by_iri(&meta_iri("supersededInPartBy"));
+    let extends_p = ds.term_id_by_iri(&meta_iri("extends"));
     for principle in &mut principles {
-        let Some(node_id) = iri_id(ds, &principle.iri) else {
+        let Some(node_id) = ds.term_id_by_iri(&principle.iri) else {
             continue;
         };
         if let Some(p_id) = superseded_p {
@@ -1332,6 +1328,20 @@ fn collect_rs_files(dir: &Path, out: &mut Vec<std::path::PathBuf>) {
             out.push(path);
         }
     }
+}
+
+/// Collect Rust item names from readable source files under a directory.
+///
+/// Skip build output and files the scanner cannot read.
+#[must_use]
+pub fn rust_item_names_under(dir: &Path) -> BTreeSet<String> {
+    let mut files = Vec::new();
+    collect_rs_files(dir, &mut files);
+    files
+        .into_iter()
+        .filter_map(|path| fs::read_to_string(path).ok())
+        .flat_map(|text| rust_item_names(&text))
+        .collect()
 }
 
 /// Every workspace package under `crates/*`, mapped `package-name → crate dir`.

@@ -18,7 +18,6 @@ use std::sync::Arc;
 
 use gmeow_action_cache::{ActionInput, ActionStore, FileKind, STORE_FORMAT_VERSION, StoreLimits};
 use purrdf_lex::json::{self, record::ToJson as _};
-use sha2::{Digest as _, Sha256};
 
 use crate::cache::{BUILD_FINGERPRINT, FixtureOutcome, PipelineCache, StageReceipt, stage_key};
 use crate::loader::bind;
@@ -164,10 +163,6 @@ fn warm_manifest_miss(reason: impl std::fmt::Display) -> Option<ReusedStageFixtu
 
 fn action_cache_error(error: gmeow_action_cache::ActionCacheError) -> gmeow_errors::Diag {
     fixture_manifest_error(format!("fixture action cache: {error}"))
-}
-
-fn sha256(bytes: &[u8]) -> String {
-    format!("{:x}", Sha256::digest(bytes))
 }
 
 /// Admit the full fixture target set against its selected producer receipts.
@@ -363,7 +358,7 @@ fn write_stage_fixture_record(
         .map(String::into_bytes)
         .map_err(|error| fixture_manifest_error(format!("encode fixture receipts: {error}")))?;
     bytes.push(b'\n');
-    let digest = sha256(&bytes);
+    let digest = gmeow_action_cache::bytes_digest(&bytes);
     let path = root.join(relative_path);
     let parent = path
         .parent()

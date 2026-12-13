@@ -56,7 +56,7 @@ pub(crate) fn fail(error: impl std::fmt::Display) -> InputError {
 }
 /// SHA-256 commitment used by input records and source-migration evidence.
 pub fn digest(bytes: &[u8]) -> String {
-    format!("{:x}", Sha256::digest(bytes))
+    purrdf_hash::hex::encode(&purrdf_hash::sha2::Sha256::digest(bytes))
 }
 
 /// Why a complete physical file belongs to this selected compilation.

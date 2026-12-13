@@ -409,13 +409,13 @@ fn detect_cross_file_collisions_labeled(
         std::collections::BTreeMap::new();
 
     for (label, ds) in sources {
-        let floor_slice_p = graph::id(ds, &graph::g("floorSlice"));
-        let floor_axis_p = graph::id(ds, &graph::g("floorAxis"));
-        let ceiling_slice_p = graph::id(ds, &graph::g("ceilingSlice"));
-        let ceiling_vocab_p = graph::id(ds, &graph::g("ceilingVocabulary"));
+        let floor_slice_p = ds.term_id_by_iri(&graph::g("floorSlice"));
+        let floor_axis_p = ds.term_id_by_iri(&graph::g("floorAxis"));
+        let ceiling_slice_p = ds.term_id_by_iri(&graph::g("ceilingSlice"));
+        let ceiling_vocab_p = ds.term_id_by_iri(&graph::g("ceilingVocabulary"));
 
         for iri in graph::instances_of(ds, &graph::g("AxisFloorCommitment")) {
-            let Some(sid) = graph::id(ds, &iri) else {
+            let Some(sid) = ds.term_id_by_iri(&iri) else {
                 continue;
             };
             let (Some(slice), Some(axis)) = (
@@ -442,7 +442,7 @@ fn detect_cross_file_collisions_labeled(
         }
 
         for iri in graph::instances_of(ds, &graph::g("SliceTierFloor")) {
-            let Some(sid) = graph::id(ds, &iri) else {
+            let Some(sid) = ds.term_id_by_iri(&iri) else {
                 continue;
             };
             let Some(slice) = floor_slice_p.and_then(|p| graph::one_iri(ds, sid, p)) else {
@@ -465,7 +465,7 @@ fn detect_cross_file_collisions_labeled(
         }
 
         for iri in graph::instances_of(ds, &graph::g("ProjectionCeilingCommitment")) {
-            let Some(sid) = graph::id(ds, &iri) else {
+            let Some(sid) = ds.term_id_by_iri(&iri) else {
                 continue;
             };
             let (Some(slice), Some(vocab)) = (

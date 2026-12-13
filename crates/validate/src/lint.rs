@@ -1619,10 +1619,13 @@ fn dimension_vector(ds: &RdfDataset, dim_iri: &str) -> Option<DimVector> {
 fn declared_dimension(ds: &RdfDataset, node: &str) -> gmeow_errors::Result<DimVector> {
     let dimensions = ds_object_iris_sorted(ds, node, &math_iri("hasDimension"));
     let [dimension] = dimensions.as_slice() else {
-        return Err(numeric_error(format!("{node} requires one dimension")));
+        return Err(crate::error::Parse::diagnostic(format!(
+            "{node} requires one dimension"
+        )));
     };
-    dimension_vector(ds, dimension)
-        .ok_or_else(|| numeric_error(format!("{node} has unresolved dimension {dimension}")))
+    dimension_vector(ds, dimension).ok_or_else(|| {
+        crate::error::Parse::diagnostic(format!("{node} has unresolved dimension {dimension}"))
+    })
 }
 
 /// The `math:` ingestion-bridge invariants the BRIDGES charter designates as native
@@ -1795,10 +1798,6 @@ fn check_ungrounded_result_claim(ds: &RdfDataset, cfg: &LintConfig, report: &mut
     }
 }
 
-fn numeric_error(detail: String) -> Diag {
-    Diag::of_kind(crate::error::Parse::new(detail))
-}
-
 /// Keep each distinct RDF value and its datatype. Duplicate statements in
 /// different graphs still denote one value in the merged graph.
 fn supplied_literals<'a>(
@@ -1815,12 +1814,12 @@ fn supplied_literals<'a>(
             lexical, datatype, ..
         } = ds.resolve(q.o)
         else {
-            return Err(numeric_error(format!(
+            return Err(crate::error::Parse::diagnostic(format!(
                 "{node} requires a literal for {predicate}"
             )));
         };
         let TermRef::Iri(datatype) = ds.resolve(datatype) else {
-            return Err(numeric_error(format!(
+            return Err(crate::error::Parse::diagnostic(format!(
                 "{node} requires a named datatype for {predicate}"
             )));
         };
@@ -1836,7 +1835,7 @@ fn single_literal<'a>(
 ) -> gmeow_errors::Result<(&'a str, &'a str)> {
     let mut values = supplied_literals(ds, node, predicate)?;
     if values.len() != 1 {
-        return Err(numeric_error(format!(
+        return Err(crate::error::Parse::diagnostic(format!(
             "{node} requires one literal for {predicate}, found {}",
             values.len()
         )));
@@ -1852,7 +1851,7 @@ fn magnitudes(ds: &RdfDataset, node: &str) -> gmeow_errors::Result<Vec<ExactRati
         let component = |name| {
             let (lexical, datatype) = single_literal(ds, node, &math_iri(name))?;
             if datatype != purrdf::xsd::datatype::XSD_INTEGER {
-                return Err(numeric_error(format!(
+                return Err(crate::error::Parse::diagnostic(format!(
                     "{node} requires xsd:integer for math:{name}"
                 )));
             }
@@ -1959,10 +1958,11 @@ fn require_dimension(
     let actual = declared_dimension(ds, quantity)?;
     let square = specification == math_iri("squareOfRandomVariableDimension");
     if !square && specification != math_iri("sameAsRandomVariableDimension") {
-        let expected = dimension_vector(ds, specification)
-            .ok_or_else(|| numeric_error(format!("unresolved role dimension {specification}")))?;
+        let expected = dimension_vector(ds, specification).ok_or_else(|| {
+            crate::error::Parse::diagnostic(format!("unresolved role dimension {specification}"))
+        })?;
         if actual != expected {
-            return Err(numeric_error(format!(
+            return Err(crate::error::Parse::diagnostic(format!(
                 "{quantity} must carry dimension {specification}"
             )));
         }
@@ -1971,7 +1971,7 @@ fn require_dimension(
     let distributions =
         ds_subjects_with_object(ds, &math_iri("hasDistributionParameter"), parameter);
     if distributions.is_empty() {
-        return Err(numeric_error(format!(
+        return Err(crate::error::Parse::diagnostic(format!(
             "{parameter} has no distribution for {specification}"
         )));
     }
@@ -1985,13 +1985,13 @@ fn require_dimension(
             let vector = declared_dimension(ds, &variable)?;
             let expected = if square { vector.add(&vector)? } else { vector };
             if actual != expected {
-                return Err(numeric_error(format!(
+                return Err(crate::error::Parse::diagnostic(format!(
                     "{quantity} violates {specification} for {variable} under {distribution}"
                 )));
             }
         }
         if !found_variable {
-            return Err(numeric_error(format!(
+            return Err(crate::error::Parse::diagnostic(format!(
                 "{distribution} has no random variable for {specification}"
             )));
         }
@@ -2012,19 +2012,19 @@ fn check_parameter_quantity(
             Diag::of_kind(crate::error::Parse::caused_by(error.to_string(), error))
         })?;
         let Some(purrdf::xsd::XsdValue::Boolean(positive)) = flag else {
-            return Err(numeric_error(format!(
+            return Err(crate::error::Parse::diagnostic(format!(
                 "{role} requires a boolean positivity flag"
             )));
         };
         if positive {
             let values = magnitudes(ds, quantity)?;
             if values.is_empty() {
-                return Err(numeric_error(format!(
+                return Err(crate::error::Parse::diagnostic(format!(
                     "{quantity} requires a positive magnitude"
                 )));
             }
             if let Some(value) = values.iter().find(|v| **v <= ExactRational::zero()) {
-                return Err(numeric_error(format!(
+                return Err(crate::error::Parse::diagnostic(format!(
                     "{quantity} has nonpositive magnitude {value}"
                 )));
             }

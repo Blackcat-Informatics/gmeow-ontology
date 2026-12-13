@@ -2460,9 +2460,7 @@ fn subject_span(text: &str, local: &str) -> Option<(usize, usize)> {
 }
 
 /// The local name of a GMEOW/authored IRI (the part after the last `/` or `#`).
-fn local_name(iri: &str) -> &str {
-    iri.rsplit(['/', '#']).next().unwrap_or(iri)
-}
+use gmeow_ns::local_name;
 
 /// Splice the given `[start, end)` statement spans out of `text`, longest-offset-first (so
 /// earlier spans stay valid), consuming each block's trailing newline run up to one blank line

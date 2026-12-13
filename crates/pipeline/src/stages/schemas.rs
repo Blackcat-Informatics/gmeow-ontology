@@ -295,7 +295,7 @@ fn sanitize_linkml_property_names(
                 // prefix keyed by the property's trailing local-name segment — safe
                 // whether `key` was an absolute IRI (`https://…#definition`), a CURIE
                 // under an unregistered prefix, or a bare non-identifier string.
-                let local = crate::stages::schema_ident::local_name(key);
+                let local = gmeow_ns::local_name(key);
                 format!("gmeow:{}", linkml_ncname_local(local))
             };
             while used.contains(&candidate) {

@@ -44,6 +44,7 @@
 //! A target whose individuals the composed model does not carry folds ONE honest no-source
 //! ledger row (as `lang_form` was empty until data appeared).
 
+use gmeow_docs_catalog::identity::triple_lit;
 use purrdf::slice::SliceCatalog;
 
 use gmeow_lang_bridge::registry::{
@@ -572,10 +573,6 @@ fn digest16(domain: &str, key: &str) -> String {
 
 fn triple(subject: &str, predicate: &str, object: &str) -> String {
     format!("<{subject}> <{predicate}> <{object}> .")
-}
-
-fn triple_lit(subject: &str, predicate: &str, literal: &str) -> String {
-    format!("<{subject}> <{predicate}> {} .", nt_literal(literal))
 }
 
 fn triple_typed(subject: &str, predicate: &str, literal: &str, datatype: &str) -> String {

@@ -17,7 +17,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
 use crate::axes;
-use crate::graph::{self, id, instances_of, one_iri};
+use crate::graph::{self, instances_of, one_iri};
 use crate::model::{Axis, AxisFloorCommitment, Rubric, Tier};
 
 /// The pipeline projection surfaces the rubric must account for — each must be
@@ -1418,8 +1418,10 @@ pub(crate) fn declared_tier_against(
     let Some(slice_iri) = instances_of(&ds, &graph::g("Slice")).into_iter().next() else {
         return Ok(None);
     };
-    let (Some(sid), Some(pred)) = (id(&ds, &slice_iri), id(&ds, &graph::g("sliceQualityTier")))
-    else {
+    let (Some(sid), Some(pred)) = (
+        ds.term_id_by_iri(&slice_iri),
+        ds.term_id_by_iri(&graph::g("sliceQualityTier")),
+    ) else {
         return Ok(None);
     };
     match one_iri(&ds, sid, pred) {
@@ -1449,9 +1451,7 @@ pub fn declared_tier(slice_dir: &Path, rubric: &Rubric) -> gmeow_errors::Result<
 
 /// The local name of an IRI (the tail after the last `/` or `#`) — used to name a
 /// slice or axis compactly in a coherence-violation message.
-fn local_name(iri: &str) -> &str {
-    iri.rsplit(['/', '#']).next().unwrap_or(iri)
-}
+use gmeow_ns::local_name;
 
 /// The tier a committed axis *floor* value implies: grade the floor decimal through
 /// THAT axis's rubric thresholds exactly as a measured score would be graded (the

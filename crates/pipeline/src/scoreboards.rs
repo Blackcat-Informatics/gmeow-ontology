@@ -519,10 +519,6 @@ fn escape_literal(s: &str) -> String {
 
 /// The id of an IRI term in `ds`, or `None` if absent (an absent IRI matches no
 /// quad, exactly like the oxigraph pattern miss).
-fn iri_id(ds: &RdfDataset, iri: &str) -> Option<purrdf::TermId> {
-    ds.term_id_by_value(&TermValue::iri(iri))
-}
-
 pub fn claim_audit(root: &Path, files: &[PathBuf]) -> gmeow_errors::Result<ClaimAuditReport> {
     if files.is_empty() {
         return Err(gmeow_errors::Diag::of_kind(crate::error::Scoreboard {
@@ -2101,7 +2097,7 @@ fn generate_range_shapes(root: &Path, prefix: &str) -> gmeow_errors::Result<Opti
     };
     let store = dataset_from_files(&[path])?;
     let mut body = Vec::new();
-    let range_id = iri_id(&store, RDFS_RANGE);
+    let range_id = store.term_id_by_iri(RDFS_RANGE);
     if let Some(range_id) = range_id {
         for quad in store.quads_for_pattern(None, Some(range_id), None, GraphMatch::Any) {
             let TermRef::Iri(prop) = store.as_ref().resolve(quad.s) else {
@@ -2223,9 +2219,7 @@ fn namespace_part(iri: &str) -> &str {
     }
 }
 
-fn local_name(iri: &str) -> &str {
-    iri.rsplit(['#', '/']).next().unwrap_or(iri)
-}
+use gmeow_ns::local_name;
 
 #[path = "scoreboards.tests.rs"]
 #[cfg(test)]

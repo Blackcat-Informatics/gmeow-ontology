@@ -580,7 +580,7 @@ const CANDIDATES_DIAG_CODE: &str = "gmeow-cli.hybrid-query.candidates";
 fn parse_candidate_line(line: &str, line_no: usize) -> Result<RelationTuple<i64>, Diag> {
     let fields: Vec<&str> = line.split_whitespace().collect();
     let [arg1, arg2, annotation, order_key] = fields.as_slice() else {
-        return Err(error_diag(
+        return Err(gmeow_errors::Diag::modeling_error(
             CANDIDATES_DIAG_CODE,
             format!(
                 "line {line_no}: expected 4 whitespace-separated fields \
@@ -592,7 +592,7 @@ fn parse_candidate_line(line: &str, line_no: usize) -> Result<RelationTuple<i64>
     let parse_iri = |field: &str| -> Result<String, Diag> {
         let trimmed = field.strip_prefix('<').and_then(|s| s.strip_suffix('>'));
         let Some(trimmed) = trimmed else {
-            return Err(error_diag(
+            return Err(gmeow_errors::Diag::modeling_error(
                 CANDIDATES_DIAG_CODE,
                 format!(
                     "line {line_no}: {field:?} must be a bracketed absolute IRI, \
@@ -601,7 +601,7 @@ fn parse_candidate_line(line: &str, line_no: usize) -> Result<RelationTuple<i64>
             ));
         };
         purrdf::iri::parse(trimmed).map_err(|e| {
-            error_diag(
+            gmeow_errors::Diag::modeling_error(
                 CANDIDATES_DIAG_CODE,
                 format!("line {line_no}: invalid IRI {trimmed:?}: {e}"),
             )
@@ -611,7 +611,7 @@ fn parse_candidate_line(line: &str, line_no: usize) -> Result<RelationTuple<i64>
     let arg1 = parse_iri(arg1)?;
     let arg2 = parse_iri(arg2)?;
     let annotation: i64 = annotation.parse().map_err(|e| {
-        error_diag(
+        gmeow_errors::Diag::modeling_error(
             CANDIDATES_DIAG_CODE,
             format!("line {line_no}: invalid annotation integer {annotation:?}: {e}"),
         )
@@ -2039,7 +2039,7 @@ pub fn consistency(
             "unsupported",
             "valid",
             vec![input.identity],
-            ReportDiagnostic::from_diag(&error_diag("gmeow-cli.consistency.canonical",
+            ReportDiagnostic::from_diag(&gmeow_errors::Diag::modeling_error("gmeow-cli.consistency.canonical",
                 "OWL Direct Semantics cannot certify the asserted logic: predicates or types. Use gmeow prove with an explicit canonical selection."))
                 .with_operation_code("CANONICAL_SOURCE_REQUIRES_SELECTION"),
             format,

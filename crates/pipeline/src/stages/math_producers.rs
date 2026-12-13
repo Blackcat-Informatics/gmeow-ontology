@@ -17,6 +17,18 @@ use purrdf::{RdfDataset, RdfTerm};
 use crate::node::{Stage, StageInput, StageOutput, StageProduct, measure_stage_phase};
 use crate::stages::carrier::{MATH_PRODUCER_GRAPHS, parse_into_graph};
 
+fn invalid_example(label: &str, message: impl std::fmt::Display) -> gmeow_errors::Diag {
+    stage_failure(format!("{label}: {message}"))
+}
+
+fn stage_failure(message: String) -> gmeow_errors::Diag {
+    gmeow_errors::Diag::of_kind(crate::error::StageFailed {
+        cause: None,
+        stage: "stage-math-producers".to_owned(),
+        message,
+    })
+}
+
 /// The committed producer fixtures paired with the exact producer result index they
 /// witness. This parity is enforced by the production stage itself; no test is
 /// permitted to call a producer to regenerate a comparison graph.
@@ -118,14 +130,6 @@ fn flat_dataset(
     })
 }
 
-fn canonicalization_failure(label: &str, error: impl std::fmt::Display) -> gmeow_errors::Diag {
-    gmeow_errors::Diag::of_kind(crate::error::StageFailed {
-        cause: None,
-        stage: "stage-math-producers".to_owned(),
-        message: format!("cannot canonicalize {label} graph for producer parity: {error}"),
-    })
-}
-
 /// The digest of the canonical line sequence; no document is built.
 fn canonical_digest(
     flat: &purrdf::RdfDataset,
@@ -135,7 +139,11 @@ fn canonical_digest(
         flat,
         &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
     )
-    .map_err(|error| canonicalization_failure(label, error))
+    .map_err(|error| {
+        stage_failure(format!(
+            "cannot canonicalize {label} graph for producer parity: {error}"
+        ))
+    })
 }
 
 /// The canonical document, built only to describe a parity mismatch line by line.
@@ -147,7 +155,11 @@ fn canonical_document(
         flat,
         &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
     )
-    .map_err(|error| canonicalization_failure(label, error))?;
+    .map_err(|error| {
+        stage_failure(format!(
+            "cannot canonicalize {label} graph for producer parity: {error}"
+        ))
+    })?;
     Ok(canonical.nquads().to_owned())
 }
 

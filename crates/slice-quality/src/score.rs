@@ -230,9 +230,9 @@ pub fn slice_terms(ds: &RdfDataset, slice_iri: &str) -> Vec<String> {
     use purrdf::{DatasetView, GraphMatch, TermRef};
 
     let (Some(type_p), Some(defined_by_p), Some(slice_id)) = (
-        graph::id(ds, graph::RDF_TYPE),
-        graph::id(ds, "http://www.w3.org/2000/01/rdf-schema#isDefinedBy"),
-        graph::id(ds, slice_iri),
+        ds.term_id_by_iri(graph::RDF_TYPE),
+        ds.term_id_by_iri("http://www.w3.org/2000/01/rdf-schema#isDefinedBy"),
+        ds.term_id_by_iri(slice_iri),
     ) else {
         return Vec::new();
     };

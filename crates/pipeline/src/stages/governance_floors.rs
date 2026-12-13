@@ -50,9 +50,7 @@ const AXIS_LOSS_TARGET: &str = "governance-floor:axis-floors";
 const TIER_LOSS_TARGET: &str = "governance-floor:tier-floors";
 
 /// The local name of a `gmeow:` IRI (the part after the last `/` or `#`).
-fn local(iri: &str) -> &str {
-    iri.rsplit(['/', '#']).next().unwrap_or(iri)
-}
+use gmeow_ns::local_name as local;
 
 /// Render one floor as its shortest round-tripping decimal, with a `.0` suffix on an
 /// integer-valued float so `1.0` reads as `1.0` (not the Display default `1`). The
