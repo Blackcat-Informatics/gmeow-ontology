@@ -16587,8 +16587,8 @@ msgid "Laws and boundaries seam"
 msgstr "定律与边界接缝"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/seam/laws-and-boundaries|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The math → logic seam through which mathematical laws (homogeneity, topology, algebra) are authored directly as logic:Formula, with logic:expressivenessBoundary the honest record of a defining statement that genuinely exceeds first-order logic rather than a fake first-order formula."
-msgstr "math → logic 接缝：数学定律（齐次性、拓扑、代数）借此直接写作 logic:Formula，而 logic:expressivenessBoundary 是对某个定义性陈述确实超出一阶逻辑的诚实记录，而不是伪造一个一阶公式。"
+msgid "Both peers use the canonical declaration, constraint and formula vocabulary to state their own laws. A mathematical law beyond the selected logic carries a named expressiveness boundary."
+msgstr "语言和数学两个对等切片使用规范的声明、约束和公式词汇陈述各自的定律。超出所选逻辑表达能力的数学定律带有具名的表达能力边界。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/seam/correspondence-and-preservation|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Correspondence and preservation seam"
@@ -16627,8 +16627,8 @@ msgid "Quantity boundary seam"
 msgstr "量边界接缝"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/seam/quantity-boundary|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The logic → math seam through which the logic-owned upper-ontology boundary names the math-owned quantity authority as a bridge row's GMEOW-side source endpoint. SUMO is an upper ontology, so its catalog is logic:-owned, but SUMO carries a Quantity class and slices/grounding/README.md's tier rule fixes math:Quantity as the sole class authority for dimensioned magnitude — logic: may not mint a rival, so the honest row is math:Quantity skos:broadMatch sumo:Quantity, a commitment-shifting logic:BridgeView at logic:ValidationOnly. The seam carries exactly one term on purpose: it sanctions naming the peer-owned quantity authority as a bridge endpoint, and nothing else. It is the only STRUCTURAL reference logic: makes into a grounding peer — the sibling GMN logical-plane verification seam is read-only grading traffic that no logic: term's meaning depends on."
-msgstr "logic → math 接缝，使 logic 所拥有的上层本体边界可以将 math 所拥有的数量权威命名为桥接行的 GMEOW 侧源端点。SUMO 是上层本体，其目录归 logic: 所有；但 SUMO 包含 Quantity 类，而 slices/grounding/README.md 的分层规则规定 math:Quantity 是有量纲数值的唯一类权威。logic: 不得另造竞争者，因此诚实的桥接行为 math:Quantity skos:broadMatch sumo:Quantity，即在 logic:ValidationOnly 层面改变承诺的 logic:BridgeView。此接缝刻意仅承载一个术语：只允许将同级数量权威命名为桥接端点。它是 logic: 对同级基础切片的唯一结构性引用；同级的 GMN 逻辑平面验证接缝只是只读评分流量，任何 logic: 术语的含义都不依赖它。"
+msgid "The logic → math quantity boundary permits math:Quantity as the source of the SUMO Quantity bridge and as the range of logic:objectiveQuantity and logic:attainmentThreshold. A goal compares framed quantities without redefining their units or magnitudes."
+msgstr "从 logic 到 math 的量边界允许 math:Quantity 作为通向 SUMO Quantity 类的桥接源，以及 logic:objectiveQuantity 和 logic:attainmentThreshold 的值域。目标比较带有参照框架的量，并沿用各量的单位和大小。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/groundingDomainLogical|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "logical grounding domain"
@@ -27287,7 +27287,7 @@ msgctxt "https://blackcatinformatics.ca/logic/contestedByAttribution|https://bla
 msgid "Read it to find claims that two vantages disagree about, so a recommendation resting on one of them can be presented as contested rather than as settled."
 msgstr "用于查找两个视点存在分歧的断言，使依赖其中一条的建议可以呈现为有争议，而非既定事实。"
 
-msgctxt "https://blackcatinformatics.ca/logic/ruleAttributionContestedByOpposingVantage|https://blackcatinformatics.ca/gmeow/useWhen"
+msgctxt "https://blackcatinformatics.ca/logic/rdf12-nested-triple-term|https://blackcatinformatics.ca/gmeow/useWhen"
 msgid "Cite it when reporting that a particular RDF 1.2 attribution was NOT reasoned over, so the withhold names its exact cause instead of arriving as a blanket disclaimer about statement metadata."
 msgstr "在报告某一特定 RDF 1.2 归属未经推理时引用，使撤回所指明的是其确切原因，而不是对语句元数据的笼统声明。"
 
@@ -29251,7 +29251,7 @@ msgctxt "https://blackcatinformatics.ca/logic/contestedByAttribution|https://bla
 msgid "Avoid asserting it: a hand-written contestation is an opinion about a disagreement rather than the disagreement itself, and it would survive the withdrawal of the objection that caused it."
 msgstr "不要断言它：手写的争议是对分歧的意见而不是分歧本身，并且在引发它的异议撤回之后仍会留存。"
 
-msgctxt "https://blackcatinformatics.ca/logic/ruleAttributionContestedByOpposingVantage|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgctxt "https://blackcatinformatics.ca/logic/rdf12-nested-triple-term|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid citing it for a FLAT reified statement: those are lowered and reasoned over, and quoting this record there would report a withhold that did not happen — the failure mode the record was written to end."
 msgstr "不要对扁平的具体化语句引用它：那些语句会被降级并参与推理，在此引用该记录会报告一次并未发生的搁置——而这正是该记录所要终结的失败模式。"
 
@@ -31211,7 +31211,7 @@ msgctxt "https://blackcatinformatics.ca/logic/contestedByAttribution|https://bla
 msgid "Author the two attributions in canonical RDF 1.2 form with their support statuses; logic:ruleAttributionContestedByOpposingVantage derives the edge."
 msgstr "以规范 RDF 1.2 形式撰写这两条归属及其支持状态；logic:ruleAttributionContestedByOpposingVantage 会推导出该边。"
 
-msgctxt "https://blackcatinformatics.ca/logic/ruleAttributionContestedByOpposingVantage|https://blackcatinformatics.ca/gmeow/howToUse"
+msgctxt "https://blackcatinformatics.ca/logic/rdf12-nested-triple-term|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Read it alongside logic:reifiedStatementSubject / logic:reifiedStatementPredicate / logic:reifiedStatementObject: those three are what the lowering DOES yield, and this is the residue beside them."
 msgstr "与 logic:reifiedStatementSubject / logic:reifiedStatementPredicate / logic:reifiedStatementObject 一起阅读：这三者是降级所产出的内容，而此项是与之并存的残余。"
 
@@ -32226,14 +32226,6 @@ msgstr "可调用槽位显式声明的值类型；它既不从位置顺序推断
 msgctxt "https://blackcatinformatics.ca/logic/parameterRequired|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Whether a named callable input is required by its declared interface. Both truth values are explicit; omission is not false."
 msgstr "表示某个具名可调用输入是否为其所声明接口所必需。两个真值都是显式的；省略并不等于假。"
-
-msgctxt "https://blackcatinformatics.ca/logic/ruleAttributionContestedByOpposingVantage|http://www.w3.org/2004/02/skos/core#example"
-msgid "ex:nestedAttribution rdf:reifies <<( ex:a ex:p <<( ex:c ex:q ex:d )>> )>> ; logic:expressivenessBoundary logic:FirstOrder ."
-msgstr "ex:nestedAttribution rdf:reifies <<( ex:a ex:p <<( ex:c ex:q ex:d )>> )>> ; logic:expressivenessBoundary logic:FirstOrder ."
-
-msgctxt "https://blackcatinformatics.ca/logic/ruleAttributionContestedByOpposingVantage|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Two withholds, not one, and they fail for different reasons: a nested triple term has no non-term component to decompose into, while the statement's term identity is absent from every lowering however flat the statement is. Reporting either as the other would misdescribe what a rule may quantify over."
-msgstr "有两处搁置而不是一处，并且失败的原因各不相同：嵌套的三元组没有可供分解的非项成分，而无论语句多么扁平，该语句的项标识都不会出现在任何降级之中。把其中一种报告为另一种，会错误描述规则可以对什么进行量化。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/logic|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "logic"
