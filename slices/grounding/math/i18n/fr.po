@@ -1826,6 +1826,14 @@ msgctxt "https://blackcatinformatics.ca/math/FisherInformation|skos:definition"
 msgid "The expected curvature or score variance of a parametric likelihood with respect to a declared parameter."
 msgstr "La courbure attendue ou variance du score d'une vraisemblance paramétrique par rapport à un paramètre déclaré."
 
+msgctxt "https://blackcatinformatics.ca/math/FisherInformation|skos:scopeNote"
+msgid "The record names one sampling model and one parameter. For a regular model with a scalar parameter, take the expected squared derivative of the log-likelihood over outcomes under that model. Observed information uses the negative second derivative for particular observed data."
+msgstr "L’enregistrement désigne un modèle d’échantillonnage et un paramètre. Pour un modèle régulier à paramètre scalaire, prendre l’espérance du carré de la dérivée de la log-vraisemblance sur les résultats possibles sous ce modèle. L’information observée utilise l’opposé de la dérivée seconde pour les données effectivement observées."
+
+msgctxt "https://blackcatinformatics.ca/math/FisherInformation|skos:example"
+msgid "For one Bernoulli observation with success probability θ = 1/2, Fisher information in θ is 4 with natural logarithms. A math:FisherInformation record links the Bernoulli distribution through math:likelihoodModel and the success-probability parameter through math:scoreParameter."
+msgstr "Pour une observation de Bernoulli dont la probabilité de succès vaut θ = 1/2, l’information de Fisher relative à θ vaut 4 avec le logarithme naturel. Un enregistrement math:FisherInformation désigne la loi de Bernoulli par math:likelihoodModel et le paramètre de probabilité de succès par math:scoreParameter."
+
 msgctxt "https://blackcatinformatics.ca/math/Surprisal|rdfs:label"
 msgid "Surprisal"
 msgstr "Surprise informationnelle"
@@ -1906,6 +1914,14 @@ msgctxt "https://blackcatinformatics.ca/math/likelihoodModel|skos:definition"
 msgid "Relates a Fisher information to the parametric likelihood model whose score-function curvature it measures. Domain math:FisherInformation, range math:Distribution (stated in prose)."
 msgstr "Relie une information de Fisher au modèle de vraisemblance paramétrique dont elle mesure la courbure de la fonction de score. Domaine math:FisherInformation, portée math:Distribution (énoncé en prose)."
 
+msgctxt "https://blackcatinformatics.ca/math/likelihoodModel|skos:scopeNote"
+msgid "The target is the parametric sampling distribution used to take the expectation over possible outcomes. A math:LikelihoodFunction for fixed observed data plays a different role in a Bayesian update."
+msgstr "La cible est la loi d’échantillonnage paramétrique selon laquelle on prend l’espérance sur les résultats possibles. Une math:LikelihoodFunction pour des données observées fixées joue un autre rôle dans une mise à jour bayésienne."
+
+msgctxt "https://blackcatinformatics.ca/math/likelihoodModel|skos:example"
+msgid "In the information-measure conformance fixture, ex:fisher uses math:likelihoodModel to name ex:likelihood. The object is a math:Distribution with math:distributionFamily ex:bernoulliFamily."
+msgstr "Dans le cas de conformité des mesures d’information, ex:fisher désigne ex:likelihood par math:likelihoodModel. Cet objet est une math:Distribution dont la propriété math:distributionFamily désigne ex:bernoulliFamily."
+
 msgctxt "https://blackcatinformatics.ca/math/scoreParameter|rdfs:label"
 msgid "score parameter"
 msgstr "paramètre de score"
@@ -1913,6 +1929,14 @@ msgstr "paramètre de score"
 msgctxt "https://blackcatinformatics.ca/math/scoreParameter|skos:definition"
 msgid "Relates a Fisher information to the model parameter with respect to which the log-likelihood score and its expected curvature are taken. Domain math:FisherInformation, range math:DistributionParameter (stated in prose)."
 msgstr "Relie une information de Fisher au paramètre du modèle par rapport auquel le score de la log-vraisemblance et sa courbure attendue sont pris. Domaine math:FisherInformation, portée math:DistributionParameter (énoncé en prose)."
+
+msgctxt "https://blackcatinformatics.ca/math/scoreParameter|skos:scopeNote"
+msgid "Name the parameter object with respect to which the log-likelihood is differentiated. The information depends on the parameterization, so retain the parameter used by the source."
+msgstr "Désigner l’objet paramètre par rapport auquel on dérive la log-vraisemblance. L’information dépend du paramétrage. Conserver le paramètre utilisé par la source."
+
+msgctxt "https://blackcatinformatics.ca/math/scoreParameter|skos:example"
+msgid "For a Bernoulli model parameterized by the log odds η, math:scoreParameter points to the math:DistributionParameter for η. At success probability 1/2, Fisher information per observation in η is 1/4 with natural logarithms."
+msgstr "Dans un modèle de Bernoulli paramétré par le logarithme du rapport de chances η, math:scoreParameter désigne le math:DistributionParameter associé à η. Pour une probabilité de succès de 1/2, l’information de Fisher par observation relative à η vaut 1/4 avec le logarithme naturel."
 
 msgctxt "https://blackcatinformatics.ca/math/ofOutcome|rdfs:label"
 msgid "of outcome"

@@ -11380,6 +11380,8 @@ math:FisherInformation
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Fisher Information"@x-gmeow-english ;
     skos:definition "The expected curvature or score variance of a parametric likelihood with respect to a declared parameter."@x-gmeow-english ;
+    skos:scopeNote "The record names one sampling model and one parameter. For a regular model with a scalar parameter, take the expected squared derivative of the log-likelihood over outcomes under that model. Observed information uses the negative second derivative for particular observed data."@x-gmeow-english ;
+    skos:example "For one Bernoulli observation with success probability θ = 1/2, Fisher information in θ is 4 with natural logarithms. A math:FisherInformation record links the Bernoulli distribution through math:likelihoodModel and the success-probability parameter through math:scoreParameter."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:Surprisal
@@ -11820,12 +11822,16 @@ math:likelihoodModel
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "likelihood model"@x-gmeow-english ;
     skos:definition "Relates a Fisher information to the parametric likelihood model whose score-function curvature it measures. Domain math:FisherInformation, range math:Distribution (stated in prose)."@x-gmeow-english ;
+    skos:scopeNote "The target is the parametric sampling distribution used to take the expectation over possible outcomes. A math:LikelihoodFunction for fixed observed data plays a different role in a Bayesian update."@x-gmeow-english ;
+    skos:example "In the information-measure conformance fixture, ex:fisher uses math:likelihoodModel to name ex:likelihood. The object is a math:Distribution with math:distributionFamily ex:bernoulliFamily."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:scoreParameter
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "score parameter"@x-gmeow-english ;
     skos:definition "Relates a Fisher information to the model parameter with respect to which the log-likelihood score and its expected curvature are taken. Domain math:FisherInformation, range math:DistributionParameter (stated in prose)."@x-gmeow-english ;
+    skos:scopeNote "Name the parameter object with respect to which the log-likelihood is differentiated. The information depends on the parameterization, so retain the parameter used by the source."@x-gmeow-english ;
+    skos:example "For a Bernoulli model parameterized by the log odds η, math:scoreParameter points to the math:DistributionParameter for η. At success probability 1/2, Fisher information per observation in η is 1/4 with natural logarithms."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:ofOutcome
