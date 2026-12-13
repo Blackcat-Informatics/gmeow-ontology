@@ -32,7 +32,7 @@ use purrdf::shapes::typescript::{
     emit_typescript,
 };
 
-use crate::node::{Stage, StageInput, StageOutput, StageProduct};
+use crate::node::{SERIALIZATION_BUFFER_RESOURCE, Stage, StageInput, StageOutput, StageProduct};
 
 /// The committed logical paths of the four schema artifacts owned by this stage.
 pub const LINKML_PATH: &str = "generated/schemas/gmeow.linkml.yaml";
@@ -451,6 +451,7 @@ fn render_schemas(
 /// The `stage-export-schemas` export-leaf stage.
 pub struct SchemasStage {
     consumes: Vec<String>,
+    resources: Vec<String>,
 }
 
 impl SchemasStage {
@@ -461,6 +462,7 @@ impl SchemasStage {
     pub fn new() -> Self {
         Self {
             consumes: crate::stages::shape_union_fresh::producer_consumes(),
+            resources: vec![SERIALIZATION_BUFFER_RESOURCE.to_owned()],
         }
     }
 }
@@ -480,6 +482,9 @@ impl Stage for SchemasStage {
     }
     fn consumes(&self) -> &[String] {
         &self.consumes
+    }
+    fn resources(&self) -> &[String] {
+        &self.resources
     }
     fn impl_version(&self) -> &str {
         // v4: cut over from the hand-rolled OWL→LinkML model (which read the composed

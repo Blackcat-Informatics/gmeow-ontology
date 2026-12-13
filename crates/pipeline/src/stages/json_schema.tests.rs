@@ -149,6 +149,27 @@ fn schema_publication_matches_authored_dataflow_and_attachments() {
     );
 }
 
+/// Schema exporters contend for one serialization buffer in the authored DAG
+/// and in the registry's implementations.
+#[test]
+fn schema_exporters_share_serialization_buffer() {
+    let spec = crate::loader::PipelineSpec::from_turtle(&[include_str!(
+        "../../../../slices/core/pipeline/module.ttl"
+    )])
+    .expect("authored pipeline is readable");
+    let json = JsonSchemaStage::new();
+    let pydantic = crate::stages::pydantic::PydanticStage::new();
+    let schemas = crate::stages::schemas::SchemasStage::new();
+    for stage in [&json as &dyn Stage, &pydantic, &schemas] {
+        let declared = spec.stage(stage.id()).expect("schema exporter is declared");
+        assert_eq!(
+            stage.resources(),
+            [crate::node::SERIALIZATION_BUFFER_RESOURCE]
+        );
+        assert_eq!(declared.resources.as_slice(), stage.resources());
+    }
+}
+
 #[test]
 fn schema_publication_preserves_distinct_loss_targets_in_rdf() {
     let mut losses = purrdf::LossLedger::new();
