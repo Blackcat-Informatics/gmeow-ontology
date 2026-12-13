@@ -60,9 +60,10 @@ fi
 
 if ! canon=$(run_blinded prove request.json --max-steps 1 --format json) ||
     ! jq -e '
-        .verdict == "not-decided" and .goal_evidence == null and
-        (.prepared_bytes > 0) and
-        ([.bundle_blake3, .prepared_blake3, .preparation_identity, .binding.selection.identity]
+        .profile == "gmeow-canon-positive-ground-binary-v1" and
+        .verdict == "not-decided" and has("goal_evidence") and .goal_evidence == null and
+        (.prepared_bytes | type == "number" and . > 0) and
+        ([.bundle_blake3, .prepared_blake3, .preparation_identity, .binding.selection.identity, .input_contract]
             | all(.[]; test("^[a-f0-9]{64}$")))
     ' <<<"$canon" >/dev/null; then
     printf 'The packaged prover did not report an undecided goal against the embedded canon.\n%s\n' "$canon" >&2
