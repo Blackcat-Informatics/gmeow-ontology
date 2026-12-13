@@ -305,24 +305,26 @@ cross-linked to their activities through `rdfs:seeAlso`:
   the open `math:ArrowDirection` vocabulary (`math:forwardArrow` / `math:backwardArrow`), minted like
   `math:CellOrientation`.
 
-Three conditions concern the declared shape of the input.
+The declared frames and index evidence have separate checks.
 
 - `math:CollapsedMultiparameterFiltration` addresses stages lacking a
   `math:multiIndex`. `math:DegenerateZigzagDiagram` addresses a missing
   `math:backwardArrow` in the selected profile.
-- `math:DiagonalDegenerateFiltrationConstraint` compares the value nodes of
-  two different positions within a stage. Reusing a value node can occur even
-  on an ordinary grid at (1,1). Treat this rejection as a profile restriction.
-- For two or more stages, `math:MultiparameterFunctionalDependenceConstraint`
-  requires two records that keep one component node fixed while varying another.
-  Both guards use `math:DiagonalDegenerateFiltration`. Check node identity
-  against the [grid example](../examples/multiparameter-filtration-grid-complete.ttl).
+- For two or more declared stages, `math:MultiparameterFunctionalDependenceConstraint`
+  requires one pair of coordinate positions with a fixed-coordinate witness
+  in each direction. A stage pair holding the first position fixed and varying
+  the second refutes dependence in that direction. A possibly different
+  stage pair must hold the second position fixed while varying the first.
+  The check compares position indices by integer value and component values
+  by node identity. Failure raises
+  `math:DiagonalDegenerateFiltration`.
 
-On a faithful encoding of values, (1,2) and (1,3) rule out y = f(x) on those
-samples. They are compatible with x = g(y). Conversely, a non-injective f can
-pass a test that holds y fixed and varies x. Distinct x values alone admit an
-interpolating function on any finite sample. These checks therefore prove
-neither independence nor general functional dependence.
+The [grid example](../examples/multiparameter-filtration-grid-complete.ttl)
+includes a stage at (2, 2), integer position indices with different lexical
+forms, and a filtration with an extra coordinate that duplicates an earlier
+one. Both filtrations supply a qualifying pair of positions.
+A single declared stage supplies no cross-stage evidence. When a witness is
+missing from a sample, more stages may supply it.
 `math:multiparameterDependenceBoundary` records the limit.
 
 `math:IncompleteMultiparameterFiltration`, `math:IncompletePersistenceModule`
