@@ -15,7 +15,7 @@ use gmeow_errors::{
     Diag, DiagLedger, FindingCategory, GateVerdict, Grade, Result, Severity, StageId, Standpoint,
 };
 use gmeow_validate::distinctiveness::{distinctiveness_violations, skeleton};
-use purrdf::slice::{ArtifactRole, SliceCatalog};
+use purrdf::slice::{ArtifactRole, SliceCatalog, SliceInventory};
 use purrdf_hash::sha1::Sha1;
 use purrdf_lex::json::{self, record::ToJson};
 use regex::Regex;
@@ -665,12 +665,14 @@ pub fn merge_markdown_text(source: &str, po_text: &str) -> Result<String> {
 fn authored_literal_rows(root: &Path) -> Result<Vec<RdfLiteralRow>> {
     let mut rows = Vec::new();
     for source in authored_turtle_files(root)? {
-        let bytes = fs::read(&source).map_err(|error| source_io_error(&source, "read", error))?;
-        let parsed =
-            parse_rdf_literals(&bytes, "turtle").map_err(|error| at_source(error, &source))?;
-        rows.extend(parsed);
+        rows.extend(read_literal_rows(&source)?);
     }
     Ok(rows)
+}
+
+fn read_literal_rows(source: &Path) -> Result<Vec<RdfLiteralRow>> {
+    let bytes = fs::read(source).map_err(|error| source_io_error(source, "read", error))?;
+    parse_rdf_literals(&bytes, "turtle").map_err(|error| at_source(error, source))
 }
 
 fn bcp47_to_internal_map_from_rows(rows: &[RdfLiteralRow]) -> BTreeMap<String, String> {
@@ -803,19 +805,56 @@ pub fn collect_po_paths(root: &Path) -> Result<Vec<PathBuf>> {
         .collect())
 }
 
-fn current_english_values_from_rows(
+fn current_english_values(
+    root: &Path,
     rows: &[RdfLiteralRow],
-) -> BTreeMap<(String, String), BTreeSet<String>> {
-    let mut values: BTreeMap<(String, String), BTreeSet<String>> = BTreeMap::new();
-    for row in rows {
-        if row.language.as_deref() == Some(ENGLISH_TAG) {
-            values
-                .entry((row.subject.clone(), row.predicate.clone()))
-                .or_default()
-                .insert(row.lexical.clone());
+) -> Result<BTreeMap<(String, String), BTreeSet<String>>> {
+    let mut values = BTreeMap::<_, BTreeSet<_>>::new();
+    let mut collect = |rows: &[RdfLiteralRow]| {
+        for row in rows {
+            if row.language.as_deref() == Some(ENGLISH_TAG) {
+                values
+                    .entry((row.subject.clone(), row.predicate.clone()))
+                    .or_default()
+                    .insert(row.lexical.clone());
+            }
+        }
+    };
+    collect(rows);
+    let vocabulary = gmeow_ns::gmeow_slice_vocab();
+    for slice in slice_directories(root)? {
+        let examples = slice.join("examples");
+        if optional_metadata(&examples)?.is_some() {
+            let mut paths = directory_entries(&examples)?;
+            paths.sort();
+            for source in paths
+                .iter()
+                .filter(|path| path.extension().is_some_and(|ext| ext == "ttl"))
+            {
+                collect(&read_literal_rows(source)?);
+            }
+        }
+        let mappings = slice.join("mappings");
+        let has_mappings = match mappings.symlink_metadata() {
+            Ok(metadata) => metadata.is_dir(),
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => false,
+            Err(error) => return Err(source_io_error(&mappings, "read metadata", error)),
+        };
+        if has_mappings && optional_metadata(&slice.join("manifest.ttl"))?.is_some() {
+            let input = SliceInventory::from_slice_dir(&slice, &vocabulary)?;
+            for artifact in input
+                .artifacts()
+                .iter()
+                .filter(|artifact| artifact.role() == &ArtifactRole::Mapping)
+            {
+                let source = slice.join(artifact.logical_path());
+                let rows = parse_rdf_literals(artifact.content(), "turtle")
+                    .map_err(|error| at_source(error, &source))?;
+                collect(&rows);
+            }
         }
     }
-    values
+    Ok(values)
 }
 
 type FixtureSourceValues = BTreeMap<PathBuf, BTreeMap<String, BTreeSet<String>>>;
@@ -869,7 +908,13 @@ pub fn lint_po_files(root: &Path, max_fuzzy_ratio: f64) -> I18nLintReport {
         }
     };
     let tag_map = bcp47_to_internal_map_from_rows(&authored);
-    let current = current_english_values_from_rows(&authored);
+    let current = match current_english_values(root, &authored) {
+        Ok(values) => values,
+        Err(error) => {
+            report.record(error);
+            return report;
+        }
+    };
     let fixtures = match fixture_source_values(root) {
         Ok(values) => values,
         Err(error) => {
@@ -1496,7 +1541,7 @@ pub fn merge_terms(root: &Path, output: Option<&Path>, lang: Option<&str>) -> Re
     // [`authored_literal_rows`]).
     let authored = authored_literal_rows(root)?;
     let tag_map = bcp47_to_internal_map_from_rows(&authored);
-    let base_values = current_english_values_from_rows(&authored);
+    let base_values = current_english_values(root, &authored)?;
     let fixtures = fixture_source_values(root)?;
     let mut fixture_targets = BTreeMap::new();
     let mut added = 0usize;
