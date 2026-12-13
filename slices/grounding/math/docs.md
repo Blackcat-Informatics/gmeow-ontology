@@ -260,9 +260,8 @@ before attributing an entailment to a target.
   `math:actingGroup`. Each ban has a fail-witness fixture under `tests/counter-examples/`.
 - **Homomorphic encryption and secret sharing** — The
   [worked scheme](examples/homomorphic-encryption.ttl) records the supported
-  operation, hardness assumption, noise model and evaluation law. The local
-  ring-homomorphism classification needs a separate algebraic interpretation.
-  The law concerns the decrypted result of evaluation. The
+  operation, hardness assumption, noise model and evaluation law. The law relates
+  the decrypted result of evaluation to the corresponding plaintext operation. The
   [secret sharing example](examples/shamir-secret-sharing.ttl) uses field
   and polynomial-ring structure.
 - **Clifford structure and exact extension calculation** — `math:QuadraticSpace`,

@@ -156,11 +156,10 @@ randomness. Here ⊗ denotes the selected ciphertext evaluation and ⊕ the corr
 plaintext operation. Keep the security assumption, noise model and activity records
 separate from this comparison.
 
-The [module](../module.ttl) classifies `math:HomomorphicEncryptionScheme` under both
-`math:EncryptionScheme` and `math:RingHomomorphism`. This is a modeling commitment of
-the slice. Applying it outside the example requires an explicit algebraic map, carriers
-and preservation laws. Correct decryption of one evaluated operation cannot supply these
-by itself.
+The [module](../module.ttl) classifies `math:HomomorphicEncryptionScheme` under
+`math:EncryptionScheme` and `math:Homomorphism`, with a law for the selected operation.
+Classify a map as a `math:RingHomomorphism` when its declared carriers are rings and it
+preserves both addition and multiplication.
 
 ## A worked example — a group homomorphism with its preserved law
 
