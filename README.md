@@ -231,6 +231,10 @@ first when it is not current). `build` and `run` accept a checkout with uncommit
 binary comes only from `cargo xtask cli build --native`, and `install` places one only with
 `--allow-native`.
 
+Run `bash scripts/test-one-file-prover.sh dist/bin/gmeow` after staging the portable
+Linux binary to verify native proof and GMN digest execution with checkout access
+denied. This test requires Bubblewrap and jq and reads the staged binary directly.
+
 A source build needs git, the nightly toolchain named in `rust-toolchain.toml`, a C compiler
 for the vendored native code, and network access to crates.io while it compiles. Besides the
 clone and the chosen directory, it writes the Cargo registry cache and the host lock file

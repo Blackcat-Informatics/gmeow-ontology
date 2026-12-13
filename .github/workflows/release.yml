@@ -78,6 +78,14 @@ jobs:
           GMEOW_BUNDLE_PATH: ${{ github.workspace }}/dist/gmeow.gts
         run: make consumer-cli-build-materialized
 
+      - name: Install the portable CLI test sandbox
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends bubblewrap
+
+      - name: Verify packaged proof and GMN with the checkout denied
+        run: bash scripts/test-one-file-prover.sh dist/bin/gmeow
+
       - name: Verify signed gmeow.gts
         run: dist/bin/gmeow verify dist/gmeow.gts
 
