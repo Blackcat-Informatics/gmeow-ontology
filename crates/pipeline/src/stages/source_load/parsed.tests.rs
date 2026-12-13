@@ -297,13 +297,17 @@ fn prepared_structural_units_retain_each_document_origin_and_exact_blank_mapping
                 && prepared
                     .source_graph()
                     .declares(binding.canonical, SourceUnitKind::Formula)
-                && matches!(
-                    original.resolve(binding.original.term),
-                    purrdf::TermRef::Blank { .. }
-                )
         }) {
+            let index = u32::try_from(binding.original.term).expect("native document term index");
+            let original_term = purrdf::TermId::from_index(index).expect("native document term");
+            if !matches!(
+                original.resolve(original_term),
+                purrdf::TermRef::Blank { .. }
+            ) {
+                continue;
+            }
             let selected = catalog
-                .materialized_term(&origins.document.path, binding.original.term)
+                .materialized_term(&origins.document.path, original_term)
                 .unwrap();
             assert_eq!(prepared.source_term(selected), Some(binding.canonical.term));
             blanks.insert(binding.canonical.term);

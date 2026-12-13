@@ -285,7 +285,35 @@ is a developer command.
 
 ### `gmeow prove`
 
-`gmeow prove` takes one theory, from the files named on the command line or from the
+`gmeow prove request.json --format json` evaluates a ground binary goal against the
+complete embedded canon and the request's premises. The report includes the bundle
+and prepared canon digests, the source account, and any matching derivation or
+contradiction witness. A missing derivation yields `not-decided`. Use typed assertions
+with named subjects and named or literal objects. An ordinary domain triple needs a
+correspondence that admits it to the proof profile.
+
+```sh
+cat > request.json <<'JSON'
+{
+  "premises": [{
+    "subject": {"Iri": "urn:example:individual"},
+    "predicate": "https://blackcatinformatics.ca/logic/instanceOf",
+    "object": {"Iri": "urn:example:Class"}
+  }],
+  "goal": {
+    "subject": {"Iri": "urn:example:individual"},
+    "predicate": "https://blackcatinformatics.ca/logic/instanceOf",
+    "object": {"Iri": "urn:example:Class"}
+  }
+}
+JSON
+gmeow prove request.json --format json
+```
+
+Library consumers open the bundle with `AuthenticatedPreparedCanon::open` and its trusted
+BLAKE3 digest, then pass a typed `CanonProofRequest` to `evaluate`.
+
+With RDF inputs, `gmeow prove` takes one theory from the files named on the command line or the
 `module.ttl` and `*.logic.ttl` files under `--dir`, and returns exactly one verdict.
 Repeat `--module IRI` to compose selected modules with their actual transitive
 `logic:imports` and the supplied top-level obligations. Roots and imported targets must

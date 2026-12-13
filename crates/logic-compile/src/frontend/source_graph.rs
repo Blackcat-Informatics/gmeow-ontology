@@ -48,7 +48,9 @@ pub struct SourceDocument {
 }
 
 /// Position in the original document's RDF statements, not an execution role.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(
+    Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, serde::Serialize, serde::Deserialize,
+)]
 pub enum SourceOccurrencePosition {
     Subject,
     Object,
@@ -58,11 +60,31 @@ pub enum SourceOccurrencePosition {
     QuotedStatement,
 }
 
-/// Exact original-to-prepared structural-node binding. Both sides remain native
-/// invocation-local anchors; portable documents are stored once in a separate pool.
+/// Ordinals in the original document inventory named by the enclosing receipt.
+/// They identify a recorded occurrence and cannot resolve against the aggregate.
+#[derive(
+    Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, serde::Serialize, serde::Deserialize,
+)]
+pub struct SourceDocumentNode {
+    /// Original term dictionary position.
+    pub term: usize,
+    /// Original graph term position, if named.
+    pub graph: Option<usize>,
+}
+
+impl From<SourceNode> for SourceDocumentNode {
+    fn from(node: SourceNode) -> Self {
+        Self {
+            term: node.term.index(),
+            graph: node.graph.map(TermId::index),
+        }
+    }
+}
+
+/// Bind an original document occurrence to a node in the live prepared dataset.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub struct SourceNodeBinding {
-    pub original: SourceNode,
+    pub original: SourceDocumentNode,
     pub canonical: SourceNode,
     pub position: SourceOccurrencePosition,
 }

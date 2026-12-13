@@ -128,6 +128,13 @@ pub(crate) fn definition_vocabulary() -> impl Iterator<Item = StatementPattern> 
         )))
 }
 
+/// Standpoint qualification fields read from original contextual source records.
+pub(crate) fn source_qualification_vocabulary() -> impl Iterator<Item = StatementPattern> {
+    [OWNER, STATUS]
+        .into_iter()
+        .map(|predicate| StatementPattern::relation(Some(predicate), None))
+}
+
 /// Gather just the declaration and observation worlds selected by goal requests.
 /// The contextual source view preserves statement scopes and blank identities.
 fn goal_input(
