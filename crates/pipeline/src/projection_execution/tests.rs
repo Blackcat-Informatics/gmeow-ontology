@@ -44,11 +44,18 @@ fn dataset(source: &str) -> Arc<RdfDataset> {
 }
 
 fn compile(source: &str) -> gmeow_errors::Result<(GroundingCatalog, ProjectionProfileProgram)> {
+    compile_profile(source, "schema-org")
+}
+
+fn compile_profile(
+    source: &str,
+    profile: &str,
+) -> gmeow_errors::Result<(GroundingCatalog, ProjectionProfileProgram)> {
     let owned = vec![owned_source(source)?];
     let source = purrdf::parse_dataset(source.as_bytes(), "text/turtle", None)?;
     let view = DslView::new(&source);
     let (program, analysis) = transpile_correspondences_indexed(&view, &view, &owned)?;
-    let lowered = lower_sparql(&view, &analysis, &["schema-org"])?;
+    let lowered = lower_sparql(&view, &analysis, &[profile])?;
     let profiles = lowered.profiles.values().cloned().collect::<Vec<_>>();
     let program = program
         .with_projection_bindings(lowered.bindings)?
@@ -72,18 +79,13 @@ fn owned_source(
 /// private test adapter exercises that executor/transform behavior only; selected
 /// product admission is exercised through the real public prepare path above.
 pub(crate) fn prepare_queries(queries: &[(String, String)]) -> Vec<PreparedProjectionProfile> {
-    let engine = NativeSparqlEngine::new();
     queries
         .iter()
-        .map(|(name, query)| PreparedProjectionProfile {
-            program: ProjectionProfileProgram::new(
-                name.clone(),
-                query.clone(),
-                Vec::new(),
-                "urn:fixture:unselected-query-control".to_owned(),
-            ),
-            forward: engine.prepare_query(query, None).unwrap(),
-            checks: Vec::new(),
+        .map(|(name, query)| {
+            let forward = NativeSparqlEngine::new()
+                .prepare_query(query, None)
+                .expect("valid control query");
+            PreparedProjectionProfile::compile(name, name, forward, []).expect("no checks")
         })
         .collect()
 }
@@ -112,6 +114,8 @@ fn projection_literal_preserves_complete_native_literals() {
     }
 }
 
+/// Individual acquisitions isolate same-profile templates and their required
+/// value checks, even when another branch fails on the same subject.
 #[test]
 fn projection_literal_same_profile_siblings_own_only_their_selected_occurrences() {
     let source = FIXTURE.replace("gm:objectVar \"v\" ] )", "gm:objectVar \"v\" ] [ gm:subjectVar \"s\" ; gm:predicate <urn:fixture:second> ; gm:objectVar \"w\" ] )");
@@ -189,6 +193,89 @@ lang:secondBridge rdf:reifies <<(lang:literalValue skos:relatedMatch <https://sc
     let failure = prepared.execute(&invalid).unwrap_err().to_string();
     assert!(failure.contains("urn:fixture:second"), "{failure}");
     assert!(failure.contains("urn:fixture:bad"), "{failure}");
+
+    let binding_for = |target: &str| {
+        catalog
+            .program()
+            .projection_bindings
+            .iter()
+            .find(|binding| {
+                binding
+                    .selected
+                    .iter()
+                    .any(|selected| selected.support.target_property == target)
+            })
+            .expect("fixture has this target")
+    };
+    let mut inputs = CellInputs {
+        source: invalid,
+        prior: None,
+        first_edit: None,
+        second_edit: None,
+        complement: None,
+    };
+    let first = binding_for("https://schema.org/value");
+    let second = binding_for("https://schema.org/valueReference");
+    let archive =
+        purrdf::ustar::write_archive(&[("schema-org.projection.json".into(), profile.to_bytes())])
+            .expect("valid profile member");
+    let (report, view) = execute_binding(&catalog, &first.correspondence, &archive, &inputs)
+        .expect("only the selected literal matters");
+    assert_eq!(report.correspondence, first.correspondence);
+    assert!(report.laws.is_empty());
+    let rows: Vec<_> = view.owned_quads().collect();
+    assert_eq!(rows.len(), 1);
+    assert_eq!(rows[0].predicate, "https://schema.org/value");
+    assert_eq!(rows[0].object.to_string(), "\"one\"");
+    let failure = execute_binding(&catalog, &second.correspondence, &archive, &inputs)
+        .expect_err("the selected invalid literal must abort acquisition");
+    assert!(failure.to_string().contains("urn:fixture:bad"));
+    inputs.prior = Some(input);
+    assert!(execute_binding(&catalog, &first.correspondence, &archive, &inputs).is_err());
+}
+
+/// A malformed member checksum blocks its own binding without suppressing
+/// an independent title acquisition from the same DCAT profile.
+#[test]
+fn dcat_digest_admission_is_scoped_to_the_selected_cell() {
+    let (catalog, profile) = compile_profile(r#"
+        @prefix gm: <https://blackcatinformatics.ca/gmeow/> .
+        gm:mapDcatTitle a gm:ProjectionMapping ;
+            gm:hasMappingPattern [ gm:anchor "s" ; gm:value "v" ;
+                gm:atom ( [ gm:subjectVar "s" ; gm:predicate gm:title ; gm:objectVar "v" ] ) ] ;
+            gm:hasBinding [ gm:profile "dcat" ; gm:toPredicate <urn:title> ; gm:relation "=" ] .
+        gm:mapDcatChecksum a gm:ProjectionMapping ;
+            gm:hasMappingPattern [ gm:anchor "s" ; gm:value "v" ;
+                gm:atom ( [ gm:subjectVar "s" ; gm:predicate gm:contentDigest ; gm:objectVar "v" ] ) ] ;
+            gm:hasBinding [ gm:profile "dcat" ; gm:toPredicate <urn:digest> ; gm:relation "<=" ] .
+    "#, "dcat").expect("two DCAT bindings");
+    let archive =
+        purrdf::ustar::write_archive(&[("dcat.projection.json".into(), profile.to_bytes())])
+            .expect("valid DCAT product");
+    let inputs = CellInputs {
+        source: dataset(
+            r#"@prefix gm: <https://blackcatinformatics.ca/gmeow/> .
+            <urn:corpus> gm:title "Words" ; gm:corpusMember <urn:doc> .
+            <urn:doc> gm:contentDigest "invalid" ."#,
+        ),
+        prior: None,
+        first_edit: None,
+        second_edit: None,
+        complement: None,
+    };
+    let acquire = |name: &str| {
+        let binding = catalog
+            .program()
+            .projection_bindings
+            .iter()
+            .find(|binding| binding.source_mapping.ends_with(name))
+            .expect("fixture binding");
+        execute_binding(&catalog, &binding.correspondence, &archive, &inputs)
+    };
+    let (_, title) = acquire("mapDcatTitle").expect("title is independent");
+    assert_eq!(title.quad_count(), 1);
+    let error = acquire("mapDcatChecksum").expect_err("malformed digest");
+    assert!(error.to_string().contains("contentDigest"));
 }
 
 #[test]

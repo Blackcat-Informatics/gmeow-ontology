@@ -332,6 +332,12 @@ fn emit_anchor(source: &NamedSource, a: &Anchor) -> LangEmission {
         leg_pair: None,
         emitted_reading_count: None,
         source_iri: a.iri.clone(),
+        dropped_iris: vec![
+            format!("{}Form", gmeow_ns::LANG_NS),
+            format!("{}Sense", gmeow_ns::LANG_NS),
+            format!("{}Denotation", gmeow_ns::LANG_NS),
+            format!("{}offsetSpace", gmeow_ns::LANG_NS),
+        ],
         unsupported: residue,
         grammar_reparse: None,
         round_trip_holds: false,

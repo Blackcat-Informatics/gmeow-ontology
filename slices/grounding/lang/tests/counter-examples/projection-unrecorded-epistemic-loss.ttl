@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: CC-BY-4.0
 # Counter-example: a lossy, form-view lang:ProjectionEmission (Lemon-family) over a
 # lang:Lexeme that carries a gmeow:vantage (an epistemic stratum) but whose sole
-# lang:unsupportedConstruct names an UNRELATED construct ("inflection-tables") — it
+# logic:unsupportedConstruct names an UNRELATED construct ("inflection-tables") — it
 # flattens the epistemic layer yet enumerates none of it (fires
 # lang:UnrecordedEpistemicLoss; the declared unsupported construct keeps
 # lang:UndeclaredUnsupportedConstruct from also firing).
@@ -20,4 +20,4 @@ ex:emEpistemic a lang:ProjectionEmission ;
     lang:projectionTargetName "OntoLex-Lemon" ;
     lang:projectsSource ex:lexemeSrc ;
     logic:preservationKind logic:SoundUnderApproximation ;
-    lang:unsupportedConstruct "inflection-tables" .
+    logic:unsupportedConstruct ex:inflection-tables .

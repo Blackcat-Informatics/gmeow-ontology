@@ -33,7 +33,7 @@ fn write_descriptor(root: &std::path::Path, crate_name: &str, corpus_name: &str,
 /// yields NO findings against the live tree.
 #[test]
 fn real_ewt_descriptor_is_import_ok_no_findings() {
-    let root = crate::dev_common::project_root();
+    let root = gmeow_dev_support::dev_common::project_root();
     let descriptor = root
         .join("crates")
         .join("lang-bridge")

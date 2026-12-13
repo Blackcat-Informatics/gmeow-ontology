@@ -3,49 +3,29 @@
 
 //! The graphs competency questions run over.
 //!
-//! Competency questions are ontology-wide ("what kinds of agent does GMEOW
-//! model?", "what contribution roles?"), so they run over the full merged
-//! ontology — `ontology/gmeow.ttl` plus every `slices/*/*/module.ttl` (imports
-//! excluded), the full merged-ontology source-set.
-//!
-//! ## Two lanes (the D+C design — see `docs/TESTING.md`)
-//!
-//! * [`merged_store`] — the **asserted** merged graph. The default lane. SPARQL
-//!   property paths (`rdfs:subClassOf*`, `rdfs:subPropertyOf*`) supply transitive
-//!   closure at query time, so the great majority of competency questions are
-//!   answered correctly with no materialization, in a sub-second graph build.
-//! * [`rdfs_closed_store`] — the merged graph closed under **RDFS** (rdfs2/3/5/
-//!   7/9/11: domain/range typing, `rdf:type` propagation up the class hierarchy,
-//!   and subclass/subproperty transitivity), computed via native `CONSTRUCT` rules
-//!   iterated to fixpoint (each round's derived graph is unioned back into the base
-//!   and re-frozen). A competency question opts into this with
-//!   `gmeow:cqReasoning gmeow:reasoningRdfs` when its expected answer is entailed,
-//!   not asserted (e.g. a type inferred from a property's domain).
-//!
-//! Why not full OWL 2 RL: the native RL chase (`gmeow_logic::reason::rl_closure`)
-//! is ~4 minutes over the merged
-//! ontology — unacceptable for a test lane. RDFS covers the entailments
-//! competency questions actually need (subsumption + type inference) for a tiny
-//! fraction of the cost, and reasoning is monotonic so the asserted default can
-//! only ever under-answer (a loud test failure), never silently mislead.
+//! A repository question selects its lane's shared source graph. An external
+//! question selects only the declared data and imports. For either selection,
+//! apply overlays before computing any closure. Turtle sources are distinct
+//! blank scopes in the default logical world. TriG retains its named worlds.
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::{Arc, OnceLock};
 
 use gmeow_errors::{Diag, Result};
 use purrdf::{RdfDataset, SparqlResult};
 
+use crate::dsl::{CompetencyQuestion, ReasoningProfile};
 use crate::error::{LogicReasoning, MergedGraph, RdfsClosure, UnexpectedResultForm};
 use crate::native_query::{self, merge_preserving_blanks};
 use crate::paths;
 
-enum CachedStore {
-    Ready(Arc<RdfDataset>),
+enum CachedStore<T = Arc<RdfDataset>> {
+    Ready(T),
     Failed(Box<str>),
 }
 
-impl CachedStore {
-    fn capture(result: Result<Arc<RdfDataset>>) -> Self {
+impl<T> CachedStore<T> {
+    fn capture(result: Result<T>) -> Self {
         match result {
             Ok(store) => Self::Ready(store),
             Err(error) => Self::Failed(error.to_string().into_boxed_str()),
@@ -58,7 +38,7 @@ impl CachedStore {
 // the same graph once per file (or, historically under nextest, once per process).
 static MERGED_STORE: OnceLock<CachedStore> = OnceLock::new();
 static RDFS_STORE: OnceLock<CachedStore> = OnceLock::new();
-static NATIVE_STORE: OnceLock<CachedStore> = OnceLock::new();
+static NATIVE_STORE: OnceLock<CachedStore<CompetencyStore>> = OnceLock::new();
 
 /// Build the **asserted** merged ontology dataset (no materialized entailment).
 ///
@@ -105,56 +85,95 @@ pub fn rdfs_closed_store() -> Result<Arc<RdfDataset>> {
     }
 }
 
-/// Build the native `logic:`-reasoned closure the `gmeow:reasoningLogic` lane queries.
-///
-/// The source graph is [`native_reasoning_source_files`]: the authored algebra-law example
-/// files — each carries one of the four `math:` laws (associativity, the determinant
-/// homomorphism, the E8 group action, and the homomorphic-encryption law) as a real
-/// first-order `logic:Formula` AST plus the minimal pre-reified operation-table witness EDB
-/// it fires over — plus the lang slice's `module.ttl`, which carries the GMN security-ring
-/// lattice's `gmeow:ruleGmnRingWithinDerive` / `gmeow:ruleGmnRingCompartmentGap` (Horn
-/// `logic:Rule`s, the `logic:ruleProjectIsAwareOf` idiom) and their EDB witness (the ring
-/// individuals' authored `gmeow:gmnRingLevel` / `gmeow:gmnRingCompartment` coordinates).
-/// That graph is compiled to a canonical [`gmeow_logic_compile::ir::LogicProgram`]
-/// ([`parse_logic_dataset`](gmeow_logic_compile::frontend::parse_logic_dataset)) and
-/// evaluated over the same graph as its EDB through
-/// [`reason_program_closure_dataset`](gmeow_logic::reason::reason_program_closure_dataset);
-/// the returned dataset is the full entailment closure (asserted + derived), so a competency
-/// question sees the consequents the laws and rules DERIVE — the reified n-ary tuples and the
-/// computed `gmeow:gmnRingWithin` edges included — not just the asserted data.
-///
-/// The lane is deliberately scoped to these law/rule-carrying sources rather than the whole
-/// merged ontology: nothing else fires, and reasoning the entire ontology would balloon the
-/// closure (a ~37k-quad DL closure of unrelated vocabulary) past the per-test time budget for
-/// no added entailment. A future `reasoningLogic` question extends the source set in
-/// [`native_reasoning_source_files`], exactly as a new module extends [`merged_store`]. This is
-/// the ONE lane that pays the full native chase; the default (`reasoningNone`) and
-/// `reasoningRdfs` lanes stay lightweight.
-///
-/// # Errors
-///
-/// Hard-fails if the source files cannot be built, if the program cannot be compiled
-/// (a parse error, or any `Severity::Error` diagnostic — never papered over), or if
-/// the native reasoner fails.
-pub fn native_closed_store() -> Result<Arc<RdfDataset>> {
+/// The exact query graph and observed verdict from its selected execution.
+#[derive(Clone)]
+pub(crate) struct CompetencyStore {
+    pub(crate) dataset: Arc<RdfDataset>,
+    pub(crate) verdict: &'static str,
+    pub(crate) unsupported: Vec<String>,
+    pub(crate) gaps: Vec<String>,
+}
+
+/// Select the repository graph lazily. An external corpus must never call into
+/// the repository graph builders, even when its import list is empty.
+pub(crate) fn selected_store(cq: &CompetencyQuestion, slice_dir: &Path) -> Result<CompetencyStore> {
+    let Some(data) = &cq.data_file else {
+        if cq.external_corpus.is_some() || !cq.import_files.is_empty() {
+            return Err(Diag::of_kind(MergedGraph {
+                detail: format!("{}: external corpus needs cqDataFile", cq.iri),
+            }));
+        }
+        return match cq.reasoning {
+            ReasoningProfile::None => Ok(CompetencyStore::simple(merged_store()?, "asserted")),
+            ReasoningProfile::Rdfs => Ok(CompetencyStore::simple(
+                rdfs_closed_store()?,
+                "rdfs-fixpoint",
+            )),
+            ReasoningProfile::Native => native_closed_store(),
+        };
+    };
+    let mut files = Vec::new();
+    let mut sources = Vec::new();
+    if cq.external_corpus.is_none() {
+        match cq.reasoning {
+            ReasoningProfile::Native => {
+                files.extend(native_reasoning_source_files(&paths::repo_root()))
+            }
+            ReasoningProfile::None | ReasoningProfile::Rdfs => sources.push(merged_store()?),
+        }
+    }
+    files.push(slice_dir.join(data));
+    files.extend(cq.import_files.iter().map(|file| slice_dir.join(file)));
+    for path in files {
+        sources.push(native_query::dataset_from_file(&path)?);
+    }
+    let dataset = if let [only] = sources.as_slice() {
+        Arc::clone(only)
+    } else {
+        native_query::union(&sources.iter().map(AsRef::as_ref).collect::<Vec<_>>())?
+    };
+    match cq.reasoning {
+        ReasoningProfile::None => Ok(CompetencyStore::simple(dataset, "asserted")),
+        ReasoningProfile::Rdfs => Ok(CompetencyStore::simple(
+            rdfs_close(native_query::with_owl_rdfs_projection(&dataset)?)?,
+            "rdfs-fixpoint",
+        )),
+        ReasoningProfile::Native => native_close(dataset),
+    }
+}
+
+impl CompetencyStore {
+    pub(crate) fn simple(dataset: Arc<RdfDataset>, verdict: &'static str) -> Self {
+        Self {
+            dataset,
+            verdict,
+            unsupported: Vec::new(),
+            gaps: Vec::new(),
+        }
+    }
+}
+
+fn native_closed_store() -> Result<CompetencyStore> {
     match NATIVE_STORE.get_or_init(|| CachedStore::capture(build_native_closed_store())) {
-        CachedStore::Ready(store) => Ok(Arc::clone(store)),
+        CachedStore::Ready(store) => Ok(store.clone()),
         CachedStore::Failed(detail) => Err(Diag::of_kind(LogicReasoning {
             detail: format!("shared native closure construction failed: {detail}"),
         })),
     }
 }
 
-fn build_native_closed_store() -> Result<Arc<RdfDataset>> {
-    let files = native_reasoning_source_files();
+fn build_native_closed_store() -> Result<CompetencyStore> {
+    let files = native_reasoning_source_files(&paths::repo_root());
     let store = native_query::dataset_from_files(&files).map_err(|e| {
         Diag::of_kind(LogicReasoning {
             detail: format!("loading the native-reasoning source files: {e}"),
         })
     })?;
-    // Compile the canonical default-graph sources once. The competency operation
-    // explicitly joins this selected source set into one default logical theory;
-    // a named graph alias of the native default world is invalid.
+    native_close(store)
+}
+
+fn native_close(store: Arc<RdfDataset>) -> Result<CompetencyStore> {
+    // The compiler and reasoner consume the same world-preserving dataset.
     let (program, diagnostics) =
         gmeow_logic_compile::frontend::parse_logic_dataset(store.as_ref(), None)
             .map_err(|error| error.with_context("compile selected native-reasoning sources"))?;
@@ -175,44 +194,90 @@ fn build_native_closed_store() -> Result<Arc<RdfDataset>> {
             ),
         }));
     }
-    let edb = world_scoped(&store)?;
-    let input = gmeow_logic::reason::prepare_reasoning_input(&edb)?;
-    let domains = gmeow_logic::reason::SelectedDomains::new([
-        gmeow_logic::reason::SelectedLogicalWorld::new(
-            gmeow_logic::reason::LogicalGraph::Default,
-            gmeow_logic::reason::DomainProfile::NonemptyObjectDomainV1,
-            "gmeow.slicetest.competency-theory.v1".to_owned(),
-            *input.ingress_contract(),
-        )?,
-    ])?;
-    let closure = gmeow_logic::reason::reason_program_closure_dataset(&program, input, &domains)
-        .map_err(|e| {
-            Diag::of_kind(LogicReasoning {
-                detail: format!("native logic reasoning over the native-reasoning sources: {e}"),
-            })
-        })?;
-    // Reasoning runs over the CANONICAL `logic:` EDB (the compiler and chase read the
-    // authored surface); the competency queries that consume the closure are authored
-    // against the OWL/RDFS surface. Project the closure AFTER reasoning so the reasoner
-    // is untouched and the query still sees the `owl:`/`rdfs:` view (dual-write keeps
-    // the canonical edges).
-    native_query::with_owl_rdfs_projection(&closure)
+    let input = world_scoped(&store)?;
+    let domains = input
+        .source_contexts()
+        .values()
+        .map(|graph| {
+            gmeow_logic::reason::SelectedLogicalWorld::new(
+                gmeow_logic::reason::LogicalGraph::from_graph(graph.clone()),
+                gmeow_logic::reason::DomainProfile::NonemptyObjectDomainV1,
+                "gmeow.slicetest.competency-theory.v2".to_owned(),
+                *input.ingress_contract(),
+            )
+        })
+        .collect::<Result<Vec<_>>>()?;
+    let domains = gmeow_logic::reason::SelectedDomains::new(domains)?;
+    let result = gmeow_logic::reason::reason_program(&program, input, &domains).map_err(|e| {
+        Diag::of_kind(LogicReasoning {
+            detail: format!("native logic reasoning over the native-reasoning sources: {e}"),
+        })
+    })?;
+    let verdict = result.native_verdict()?;
+    let closure = gmeow_logic::reason::native_closure_to_dataset(&result)?;
+    // Goal receipts are terminal observations, excluded from inference. Select
+    // their canonical RDF projection only after reasoning has completed.
+    let goals = if result.native_execution()?.goal_assessments.is_empty() {
+        None
+    } else {
+        Some(gmeow_logic::result_rdf::project_reasoning_dataset(&result)?.0)
+    };
+    let mut readers = vec![store.as_ref(), closure.as_ref()];
+    readers.extend(goals.as_deref());
+    let mut gaps: Vec<_> = verdict.gaps.iter().map(|gap| gap.code.clone()).collect();
+    gaps.extend(
+        diagnostics
+            .iter()
+            .filter(|entry| entry.severity == gmeow_logic_compile::frontend::Severity::Warning)
+            .map(|entry| {
+                format!(
+                    "compiler:{}:{}: {}",
+                    entry.code,
+                    entry.subject.as_deref().unwrap_or("dataset"),
+                    entry.message
+                )
+            }),
+    );
+    gaps.extend(
+        verdict
+            .coverage
+            .present
+            .iter()
+            .filter(|entry| !verdict.coverage.decided.contains(entry))
+            .map(|entry| format!("undecided:{entry}")),
+    );
+    if !matches!(
+        result.native_execution()?.status,
+        gmeow_logic::reason::refute::NativeClosureStatus::Completed
+    ) {
+        gaps.push("native-closure-incomplete".to_owned());
+    }
+    let mut unsupported = verdict.coverage.unsupported.clone();
+    unsupported.extend(result.preservation.unsupported_constructs.iter().cloned());
+    unsupported.sort();
+    unsupported.dedup();
+    gaps.sort();
+    gaps.dedup();
+    Ok(CompetencyStore {
+        // Inferred rows alone omit asserted blank subjects and RDF 1.2
+        // reifiers. The closure shares the input's blank scope.
+        dataset: native_query::with_owl_rdfs_projection(&native_query::merge_preserving_blanks(
+            &readers,
+        )?)?,
+        verdict: if verdict.consistent && (!unsupported.is_empty() || !gaps.is_empty()) {
+            "undetermined"
+        } else {
+            verdict.information_state().wire()
+        },
+        unsupported,
+        gaps,
+    })
 }
 
-/// Join every native record of the selected competency source set into one
-/// default logical theory. Reifiers and annotations follow their assertions;
-/// provenance graph IRIs remain values and scoped blank identities stay intact.
-/// The caller selects the default domain explicitly, including empty input.
-/// The reasoner ingress reads the routed view in place; no dataset is built.
-fn world_scoped(dataset: &Arc<RdfDataset>) -> Result<purrdf::CompositeDatasetView> {
-    let source = purrdf::CompositeSource::new(Arc::clone(dataset))
-        .with_graph_placement(purrdf::GraphPlacement::Default);
-    purrdf::CompositeDatasetView::from_shared_sources(vec![source], purrdf::ViewLimits::default())
-        .map_err(|e| {
-            Diag::of_kind(LogicReasoning {
-                detail: format!("constructing the merged graph's reasoner view: {e}"),
-            })
-        })
+/// Preserve every selected source context, including empty declared worlds,
+/// reifier and annotation sidecars, and scoped blank identities.
+fn world_scoped(dataset: &RdfDataset) -> Result<gmeow_logic::reason::PreparedReasoningInput> {
+    gmeow_logic::reason::prepare_reasoning_input(dataset)
 }
 
 #[cfg(test)]
@@ -226,8 +291,9 @@ mod world_routing_tests;
 /// `algebra-axioms.ttl` (associativity), `algebra-homomorphisms.ttl` (the determinant
 /// homomorphism), `e8-symmetry.ttl` (the E8 group action), and `homomorphic-encryption.ttl`
 /// (the homomorphic-encryption law).
-fn algebra_law_files() -> Vec<PathBuf> {
-    let examples = paths::slices_root()
+fn algebra_law_files(root: &Path) -> Vec<PathBuf> {
+    let examples = root
+        .join("slices")
         .join("grounding")
         .join("math")
         .join("examples");
@@ -251,10 +317,10 @@ fn algebra_law_files() -> Vec<PathBuf> {
 /// `gmeow:gmnRingLevel` / `gmeow:gmnRingCompartment` coordinates. The whole lang module
 /// is ~3k triples (small relative to the ~37k-quad full-ontology closure this lane
 /// avoids), so it stays within the per-test time budget.
-fn native_reasoning_source_files() -> Vec<PathBuf> {
-    let mut files = algebra_law_files();
+pub(crate) fn native_reasoning_source_files(root: &Path) -> Vec<PathBuf> {
+    let mut files = algebra_law_files(root);
     files.push(
-        paths::slices_root()
+        root.join("slices")
             .join("grounding")
             .join("lang")
             .join("module.ttl"),
@@ -266,7 +332,7 @@ fn native_reasoning_source_files() -> Vec<PathBuf> {
     // the boundary/coboundary-square-zero competency questions fire the real law and read
     // back the derived math:cancellingPairRel / math:coCancellingPairRel — exactly as the
     // algebra laws fire from their example files.
-    let math = paths::slices_root().join("grounding").join("math");
+    let math = root.join("slices/grounding/math");
     files.push(math.join("module.ttl"));
     files.push(math.join("examples").join("chain-complex.ttl"));
     files

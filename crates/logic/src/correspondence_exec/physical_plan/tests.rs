@@ -163,6 +163,48 @@ fn fused_witness_join_matches_original_without_intermediate_relations() {
     );
 }
 
+/// Repeated alternatives can disappear under endpoint-set projection while
+/// both distinct middle witnesses survive. Exhausted searches execute the
+/// original plan even when the original syntax fits inside the node budget.
+#[test]
+fn saturation_preserves_witnesses_and_rejects_unexplained_reductions() {
+    let mut program = program();
+    let step = LegPath::Step(P.into());
+    let redundant = LegPath::Alt(vec![step.clone(), step]);
+    for leg in &mut program.leg_programs {
+        if leg.iri.ends_with("first/get") {
+            leg.body = redundant.clone();
+        } else if leg.iri.ends_with("result/get") {
+            leg.body = LegPath::Seq(vec![redundant.clone(), LegPath::Step(Q.into())]);
+        }
+    }
+    let saturated = PreparedCompositionProgram::prepare(&program, CompositionPlanLimits::default())
+        .expect("duplicate alternatives are admitted in the set relation");
+    let original =
+        PreparedCompositionProgram::prepare(&program, CompositionPlanLimits { max_path_nodes: 5 })
+            .expect("the original remains admitted on extraction exhaustion");
+    let data = dataset();
+    let left = saturated
+        .execute(DECLARATION, &data)
+        .expect("optimized endpoint relation");
+    let right = original
+        .execute(DECLARATION, &data)
+        .expect("admitted original relation");
+    assert_eq!(left.rows, right.rows);
+    assert_eq!(left.rows.len(), 3);
+    assert!(matches!(
+        right.receipt.mode,
+        CompositionPhysicalPlan::Original {
+            reason: OriginalPlanReason::SearchLimit
+        }
+    ));
+    let mut forged = saturated.report().certificates[0].clone();
+    assert!(forged.selected_cost.path_nodes < forged.original_cost.path_nodes);
+    forged.applied_rules.remove(0);
+    forged.certificate_digest = certificate_digest(&forged);
+    assert!(verify_composition_certificate(&forged, &program).is_err());
+}
+
 #[test]
 fn certificate_recheck_rejects_context_and_program_rebinding() {
     let program = program();

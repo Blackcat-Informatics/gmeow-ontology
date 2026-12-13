@@ -3,7 +3,7 @@
 #
 # Conformance case: full-fol/disjunctive-residue
 # AC: a non-Horn full-FOL logic:Formula with a DISJUNCTIVE head does NOT lower to
-# an evaluable rule — it is partial-converted (take1 §10.1 legalization): the
+# an evaluable rule — it is partial-converted: the
 # legal part is carried, the disjunctive part is disclosed as flagged unsupported
 # residue in runtime-preservation.json (SoundUnder), and NEITHER disjunct is
 # silently materialized. The materialized graph therefore carries only the echoed

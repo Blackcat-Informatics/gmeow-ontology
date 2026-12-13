@@ -104,7 +104,7 @@ pub fn module_file(slice_dir: &Path) -> PathBuf {
 ///
 /// Ordinary slices remain strictly slice-local. The three grounding slices are
 /// different by contract: `logic:`, `lang:`, and `math:` form one interlocked,
-/// co-foundational kernel (`docs/GROUNDING.md`), so a grounding constraint may
+/// co-foundational kernel (`slices/grounding/README.md`), so a grounding constraint may
 /// legitimately need the asserted type of a peer-owned target. Give those
 /// cells the three grounding modules as data while [`crate::exec`] still scopes
 /// the enforcing shapes to the tested slice's authority.

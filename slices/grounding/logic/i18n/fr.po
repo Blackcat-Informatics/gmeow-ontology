@@ -13,6 +13,278 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgctxt "https://blackcatinformatics.ca/logic/GoalEvaluationRequest|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "goal evaluation request"
+msgstr "demande d’évaluation d’objectif"
+
+msgctxt "https://blackcatinformatics.ca/logic/GoalEvaluationRequest|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Selects a goal, evaluator, criterion, world, standpoint, path and anchor for a single judgment."
+msgstr "Choisit un objectif, un évaluateur, un critère, un monde, un point de vue, un chemin et un point de départ pour un seul jugement."
+
+msgctxt "https://blackcatinformatics.ca/logic/evaluationPath|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "evaluation path"
+msgstr "chemin d’évaluation"
+
+msgctxt "https://blackcatinformatics.ca/logic/evaluationPath|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Selects the finite state path that supplies the evidence for a goal request."
+msgstr "Désigne le chemin fini des états qui fournit les preuves pour l’évaluation demandée."
+
+msgctxt "https://blackcatinformatics.ca/logic/evaluationAnchor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "evaluation anchor"
+msgstr "état de départ de l’évaluation"
+
+msgctxt "https://blackcatinformatics.ca/logic/evaluationAnchor|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Selects the state at which the judgment begins within the admitted path."
+msgstr "Désigne l’état du chemin admis où commence le jugement."
+
+msgctxt "https://blackcatinformatics.ca/logic/pathMember|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "path member"
+msgstr "état du chemin"
+
+msgctxt "https://blackcatinformatics.ca/logic/pathMember|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Includes a state in the selected path. Temporal succession orders the members."
+msgstr "Inclut un état dans le chemin choisi. La succession temporelle ordonne les états."
+
+msgctxt "https://blackcatinformatics.ca/logic/pathFinalized|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "path finalized"
+msgstr "chemin terminé"
+
+msgctxt "https://blackcatinformatics.ca/logic/pathFinalized|http://www.w3.org/2004/02/skos/core#definition"
+msgid "States whether the path admits any further states. True closes its last position."
+msgstr "Indique si le chemin accepte encore des états. La valeur vraie clôt sa dernière position."
+
+msgctxt "https://blackcatinformatics.ca/logic/evidenceClosed|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "evidence inventory closed"
+msgstr "inventaire des preuves clos"
+
+msgctxt "https://blackcatinformatics.ca/logic/evidenceClosed|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Records whether the selected evidence inventory is complete. Missing claims supply no opposition."
+msgstr "Indique si l’inventaire des preuves est complet. Une affirmation absente ne vaut pas réfutation."
+
+msgctxt "https://blackcatinformatics.ca/logic/observationThrough|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "observation coverage through"
+msgstr "fin de la couverture d’observation"
+
+msgctxt "https://blackcatinformatics.ca/logic/observationThrough|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Gives the last instant covered by observation in the path’s declared time frame."
+msgstr "Donne le dernier instant couvert par l’observation dans le repère temporel du chemin."
+
+msgctxt "https://blackcatinformatics.ca/logic/stateTime|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "state time"
+msgstr "instant de l’état"
+
+msgctxt "https://blackcatinformatics.ca/logic/stateTime|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Locates the observed state in its declared time frame."
+msgstr "Situe l’état observé dans son repère temporel déclaré."
+
+msgctxt "https://blackcatinformatics.ca/logic/windowStart|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "window start"
+msgstr "début de la fenêtre"
+
+msgctxt "https://blackcatinformatics.ca/logic/windowStart|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Gives the lower temporal bound of a deadline window."
+msgstr "Donne la borne temporelle inférieure de la fenêtre d’échéance."
+
+msgctxt "https://blackcatinformatics.ca/logic/windowEnd|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "window end"
+msgstr "fin de la fenêtre"
+
+msgctxt "https://blackcatinformatics.ca/logic/windowEnd|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Gives the upper temporal bound of a deadline window."
+msgstr "Donne la borne temporelle supérieure de la fenêtre d’échéance."
+
+msgctxt "https://blackcatinformatics.ca/logic/startInclusive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "inclusive start"
+msgstr "début inclus"
+
+msgctxt "https://blackcatinformatics.ca/logic/startInclusive|http://www.w3.org/2004/02/skos/core#definition"
+msgid "States whether an observation at the lower bound belongs to the window."
+msgstr "Indique si une observation à la borne inférieure appartient à la fenêtre."
+
+msgctxt "https://blackcatinformatics.ca/logic/endInclusive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "inclusive end"
+msgstr "fin incluse"
+
+msgctxt "https://blackcatinformatics.ca/logic/endInclusive|http://www.w3.org/2004/02/skos/core#definition"
+msgid "States whether an observation at the upper bound belongs to the window."
+msgstr "Indique si une observation à la borne supérieure appartient à la fenêtre."
+
+msgctxt "https://blackcatinformatics.ca/logic/objectiveQuantity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "objective quantity"
+msgstr "grandeur à optimiser"
+
+msgctxt "https://blackcatinformatics.ca/logic/objectiveQuantity|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Identifies the measured quantity to optimize. The magnitude alone establishes neither goal satisfaction nor optimality."
+msgstr "Désigne la grandeur mesurée à optimiser. La valeur seule ne prouve ni la satisfaction de l’objectif ni l’optimalité."
+
+msgctxt "https://blackcatinformatics.ca/logic/goalInformation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "goal evidence state"
+msgstr "état des preuves de l’objectif"
+
+msgctxt "https://blackcatinformatics.ca/logic/goalInformation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Records support and opposition for the evaluated goal independently of applicability."
+msgstr "Consigne les preuves pour et contre l’objectif indépendamment de son applicabilité."
+
+msgctxt "https://blackcatinformatics.ca/logic/goalApplicability|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "goal applicability"
+msgstr "applicabilité de l’objectif"
+
+msgctxt "https://blackcatinformatics.ca/logic/goalApplicability|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Records evidence for and against applying the goal at the requested anchor."
+msgstr "Consigne les preuves pour et contre l’application de l’objectif à l’état choisi."
+
+msgctxt "https://blackcatinformatics.ca/logic/goalEvidence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "goal evidence"
+msgstr "preuve de l’objectif"
+
+msgctxt "https://blackcatinformatics.ca/logic/goalEvidence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Links an evaluation to a premise reifier that actually contributed to its assessment."
+msgstr "Relie une évaluation au réificateur d’une prémisse effectivement utilisée."
+
+msgctxt "https://blackcatinformatics.ca/logic/goalRequest|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "goal request"
+msgstr "demande relative à l’objectif"
+
+msgctxt "https://blackcatinformatics.ca/logic/goalRequest|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Identifies a goal request selected by a deontic context, the request answered by an evaluation, or the context that selects an aggregate judgment."
+msgstr "Identifie une demande choisie par un contexte déontique, la demande à laquelle répond une évaluation ou le contexte qui sélectionne un jugement agrégé."
+
+msgctxt "https://blackcatinformatics.ca/logic/ObjectiveDirection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "objective direction kind"
+msgstr "sens de l’optimisation"
+
+msgctxt "https://blackcatinformatics.ca/logic/ObjectiveDirection|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Specifies which way a quantity must move to attain a threshold."
+msgstr "Précise le sens dans lequel une grandeur doit évoluer pour atteindre un seuil."
+
+msgctxt "https://blackcatinformatics.ca/logic/Maximize|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "maximize"
+msgstr "maximiser"
+
+msgctxt "https://blackcatinformatics.ca/logic/Maximize|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An objective meets its threshold at or above the specified magnitude."
+msgstr "L’objectif atteint son seuil à partir de la valeur fixée, borne comprise."
+
+msgctxt "https://blackcatinformatics.ca/logic/Minimize|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "minimize"
+msgstr "minimiser"
+
+msgctxt "https://blackcatinformatics.ca/logic/Minimize|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An objective meets its threshold at or below the specified magnitude."
+msgstr "L’objectif atteint son seuil au plus à la valeur fixée, borne comprise."
+
+msgctxt "https://blackcatinformatics.ca/logic/attainmentThreshold|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "attainment threshold"
+msgstr "seuil à atteindre"
+
+msgctxt "https://blackcatinformatics.ca/logic/attainmentThreshold|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Gives the criterion’s comparison quantity in the same dimension, unit and reference frame as the objective."
+msgstr "Donne la grandeur de comparaison du critère dans la même dimension, unité et référence que l’objectif."
+
+msgctxt "https://blackcatinformatics.ca/logic/goalExecutionStatus|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "goal execution status"
+msgstr "état du calcul de l’objectif"
+
+msgctxt "https://blackcatinformatics.ca/logic/goalExecutionStatus|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Records whether execution completed, exhausted its budget or encountered an unsupported operation."
+msgstr "Indique si le calcul a abouti, épuisé son budget ou rencontré une opération non prise en charge."
+
+msgctxt "https://blackcatinformatics.ca/logic/goalTemporalPending|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "temporal judgment pending"
+msgstr "jugement temporel en attente"
+
+msgctxt "https://blackcatinformatics.ca/logic/goalTemporalPending|http://www.w3.org/2004/02/skos/core#definition"
+msgid "States whether a future observation can still settle the temporal judgment."
+msgstr "Indique si une observation ultérieure peut encore trancher le jugement temporel."
+
+msgctxt "https://blackcatinformatics.ca/logic/GoalSatisfactionEvidenceConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "goal satisfaction evidence"
+msgstr "preuve de satisfaction de l’objectif"
+
+msgctxt "https://blackcatinformatics.ca/logic/GoalSatisfactionEvidenceConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Requires a single satisfaction status for a determinate, applicable conclusion. Other requested assessments retain their evidence without projecting a status."
+msgstr "Exige un seul statut de satisfaction pour une conclusion déterminée et applicable. Les autres évaluations demandées conservent leurs preuves sans projeter de statut."
+
+msgctxt "https://blackcatinformatics.ca/logic/ProtocolMessage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "protocol message"
+msgstr "message de protocole"
+
+msgctxt "https://blackcatinformatics.ca/logic/ProtocolMessage|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An action schema for one communication between two scoped protocol roles. The schema specifies observable prerequisites and any authorized commitment transition."
+msgstr "Schéma d’action pour une communication entre deux rôles situés dans un protocole. Il précise les prérequis observables et toute transition d’engagement autorisée."
+
+msgctxt "https://blackcatinformatics.ca/logic/protocolMessage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "protocol message schema"
+msgstr "schéma de message du protocole"
+
+msgctxt "https://blackcatinformatics.ca/logic/protocolMessage|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Includes a named communication in the finite message inventory of an interaction plan."
+msgstr "Inscrit une communication nommée dans l’ensemble fini des messages d’un plan d’interaction."
+
+msgctxt "https://blackcatinformatics.ca/logic/protocolAgent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "protocol agent"
+msgstr "agent du protocole"
+
+msgctxt "https://blackcatinformatics.ca/logic/protocolAgent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Identifies the agent acting in a participant role within one protocol scope."
+msgstr "Identifie l’agent qui exerce un rôle de participant dans le cadre d’un protocole donné."
+
+msgctxt "https://blackcatinformatics.ca/logic/messageSender|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "message sender scope"
+msgstr "portée du rôle émetteur"
+
+msgctxt "https://blackcatinformatics.ca/logic/messageSender|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Selects the scope that binds the sending role to the message protocol."
+msgstr "Désigne la portée qui associe le rôle émetteur au protocole du message."
+
+msgctxt "https://blackcatinformatics.ca/logic/messageReceiver|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "message receiver scope"
+msgstr "portée du rôle destinataire"
+
+msgctxt "https://blackcatinformatics.ca/logic/messageReceiver|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Selects the scope that binds the receiving role to the message protocol."
+msgstr "Désigne la portée qui associe le rôle destinataire au protocole du message."
+
+msgctxt "https://blackcatinformatics.ca/logic/messagePrerequisite|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "message prerequisite"
+msgstr "message préalable"
+
+msgctxt "https://blackcatinformatics.ca/logic/messagePrerequisite|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names a message whose occurrence must precede an occurrence of the subject message in the same interaction plan."
+msgstr "Désigne un message dont la réalisation doit précéder celle du message sujet dans le même plan d’interaction."
+
+msgctxt "https://blackcatinformatics.ca/logic/messageMove|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "message transition"
+msgstr "transition associée au message"
+
+msgctxt "https://blackcatinformatics.ca/logic/messageMove|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the commitment transition prescribed by a message. Only an attributed occurrence can change the observed position."
+msgstr "Désigne la transition d’engagement prescrite par un message. Seule une occurrence attribuée peut modifier la position observée."
+
+msgctxt "https://blackcatinformatics.ca/logic/moveAuthority|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "transition authority"
+msgstr "habilitation à la transition"
+
+msgctxt "https://blackcatinformatics.ca/logic/moveAuthority|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Identifies the protocol scope authorized to trigger this move by sending the governing message."
+msgstr "Indique la portée de protocole habilitée à déclencher cette transition en envoyant le message prévu."
+
+msgctxt "https://blackcatinformatics.ca/logic/moveCommitment|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "affected commitment"
+msgstr "engagement concerné"
+
+msgctxt "https://blackcatinformatics.ca/logic/moveCommitment|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Identifies the commitment whose lifecycle position changes when the authorized message occurs."
+msgstr "Désigne l’engagement dont la position dans le cycle de vie change lors de la réalisation du message autorisé."
+
+msgctxt "https://blackcatinformatics.ca/logic/roleProjectionEvidence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "role projection evidence"
+msgstr "preuves de projection de rôle"
+
+msgctxt "https://blackcatinformatics.ca/logic/roleProjectionEvidence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Records the source identities, checked relational plan, role observations and commitment effects of a finite protocol projection."
+msgstr "Consigne les identités des sources, le plan relationnel vérifié, les observations du rôle et les effets sur les engagements d’une projection de protocole fini."
+
 msgctxt "https://blackcatinformatics.ca/logic/SchematicIndividual|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Schematic Individual"
 msgstr "Individu schématique"
@@ -8887,12 +9159,12 @@ msgid "The uncertainty-measure value carrying no graded belief: reasoning is cat
 msgstr "La valeur de mesure d'incertitude ne portant aucune croyance graduée : le raisonnement est catégorique. Le défaut de la facette d'ensemble d'incertitude (la sélection vide), à opposer à logic:ProbabilisticMeasure, logic:WeightedRankingMeasure et logic:FuzzyMeasure, dont toute combinaison peut être en vigueur à la fois."
 
 msgctxt "https://blackcatinformatics.ca/logic/objectiveDirection|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Relates an optimization-goal logic:GoalEvaluation to the direction and unit/frame against which its logic:objectiveValue is read — whether the measure is to be maximized or minimized, and in what units the value is stated. Domain logic:GoalEvaluation (stated in prose); the range is left open so the direction/unit-frame may be carried as a structured value. The companion of logic:objectiveValue: a value without its direction and frame is uninterpretable."
-msgstr "Relie une logic:GoalEvaluation d'objectif d'optimisation à la direction et à l'unité/cadre en regard desquels sa logic:objectiveValue est lue — si la mesure doit être maximisée ou minimisée, et dans quelles unités la valeur est énoncée. Domaine logic:GoalEvaluation (précisé en prose) ; l'image est laissée ouverte afin que la direction/le cadre-d'unité puisse être porté comme une valeur structurée. Le compagnon de logic:objectiveValue : une valeur sans sa direction et son cadre est ininterprétable."
+msgid "Identifies whether an optimization expression or its evaluation seeks to maximize or minimize the objective quantity. The quantity supplies its dimension, unit and reference frame."
+msgstr "Indique si une expression d’optimisation ou son évaluation vise à maximiser ou à minimiser la grandeur objectif. La grandeur précise sa dimension, son unité et son référentiel."
 
 msgctxt "https://blackcatinformatics.ca/logic/objectiveValue|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The measured quantity an optimization goal extremizes, carried on a logic:GoalEvaluation. Domain logic:GoalEvaluation (stated in prose). The range is intentionally left open (no rdfs:range), matching the module's quantitative axes; its direction and unit/frame are carried by logic:objectiveDirection. NEVER folded into a truth value and never into an uncertainty measure — DISTINCT from logic:confidence, logic:probability, logic:weight, logic:evidenceStrength, from logic:satisfactionDegree, and from logic:utility. A probability over outcomes is never the objective value being optimized."
-msgstr "La quantité mesurée qu'un objectif d'optimisation extrémise, portée sur une logic:GoalEvaluation. Domaine logic:GoalEvaluation (précisé en prose). L'image est intentionnellement laissée ouverte (pas de rdfs:range), conformément aux axes quantitatifs du module ; sa direction et son unité/cadre sont portées par logic:objectiveDirection. JAMAIS repliée en une valeur de vérité et jamais en une mesure d'incertitude — DISTINCTE de logic:confidence, logic:probability, logic:weight, logic:evidenceStrength, de logic:satisfactionDegree et de logic:utility. Une probabilité sur des résultats n'est jamais la valeur objective en cours d'optimisation."
+msgid "The observed magnitude of the objective quantity on an optimization evaluation. The magnitude alone establishes neither satisfaction nor optimality. It is independent of confidence, utility and satisfaction degree."
+msgstr "Valeur observée de la grandeur objectif dans une évaluation d’optimisation. À elle seule, cette valeur n’établit ni la satisfaction ni l’optimalité. Elle est indépendante de la confiance, de l’utilité et du degré de satisfaction."
 
 msgctxt "https://blackcatinformatics.ca/logic/ObjectLevelFormula|http://www.w3.org/2004/02/skos/core#definition"
 msgid "An ordinary first-order formula over the domain of discourse: the object-level node kind. Its quantifiers range over individuals in the domain, some of which may be reified predicates or types, so the object level stays first-order even where it expresses what reads as quantification over predicates or types."
@@ -10451,8 +10723,8 @@ msgid "The logic:SatisfactionStatus value for a goal not met, with no positive p
 msgstr "La valeur logic:SatisfactionStatus pour un objectif non atteint, sans progrès partiel positif enregistré. Distincte de logic:Violated (une infraction active à une cible de maintien ou d'évitement) et de logic:PartiallySatisfied (un certain progrès accompli)."
 
 msgctxt "https://blackcatinformatics.ca/logic/unsupportedConstruct|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Names a construct the lowering could not carry at all, carried on a logic:ReasoningResult's preservation field or on logic:PresentationEvidence — MULTI-valued. A query whose constructs intersect this set is loss-affected (a derived diagnostic, never a stored field). Domain logic:ReasoningResult or logic:PresentationEvidence (stated in prose)."
-msgstr "Nomme une construction que l’abaissement n’a pas pu transporter du tout, portée par le champ de préservation d’un logic:ReasoningResult ou par logic:PresentationEvidence. MULTIVALUÉE. Une requête dont les constructions rencontrent cet ensemble subit une perte, diagnostic dérivé, jamais champ stocké. Domaine logic:ReasoningResult ou logic:PresentationEvidence, énoncé en prose."
+msgid "Identifies a construct or occurrence omitted by a lowering using its full IRI. A result, projection, certificate or presentation may name several losses. The same local name in a different namespace identifies a different construct. Human explanations and diagnostic codes are separate."
+msgstr "Identifie par son IRI complet une construction ou une occurrence omise lors de la projection. Un résultat, une projection, un certificat ou une présentation peut indiquer plusieurs pertes. Le même nom local dans un autre espace de noms désigne une autre construction. Les explications et les codes de diagnostic sont distincts."
 
 msgctxt "https://blackcatinformatics.ca/logic/Unsupported|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The weakest preservation polarity: the construct cannot be expressed in the target at all. A formula that lowers to unsupported is carried and flagged in the loss ledger, never silently dropped, and every result downstream of the lowering discloses which formulas the target did not evaluate. The legalization floor — a lowering is a total function into legal output plus flagged residue, and an unsupported construct is residue, never loss in silence."
@@ -11367,8 +11639,8 @@ msgid "Asserts on the canonical carrier that logic:satisfactionDegree is functio
 msgstr "Affirme sur le porteur canonique que logic:satisfactionDegree est fonctionnelle : une évaluation de but porte exactement un degré de satisfaction — l'unique mesure sur l'intervalle unité de la part du but atteinte — distinct des mesures d'incertitude, de logic:objectiveValue et de logic:utility, auxquels il ne se substitue à aucun."
 
 msgctxt "https://blackcatinformatics.ca/logic/satisfactionStatusFunctionality|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Asserts on the canonical carrier that logic:satisfactionStatus is functional: a goal evaluation carries exactly one logic:SatisfactionStatus — the satisfaction axis of the factored outcome — a single value that varies independently of the feasibility, lifecycle, and goal-evaluation axes yet is itself one-valued per evaluation. This record is not a definition of that term and never a shape: the obligation is reasoned from the record, not restated elsewhere."
-msgstr "Affirme sur le porteur canonique que logic:satisfactionStatus est fonctionnelle : une évaluation de but porte exactement un logic:SatisfactionStatus — l'axe de satisfaction du résultat factorisé — une valeur unique qui varie indépendamment des axes de faisabilité, de cycle de vie et d'évaluation du but, mais qui est elle-même monovaluée par évaluation. Cet enregistrement n'est pas une définition de ce terme et jamais une forme : l'obligation est raisonnée à partir de l'enregistrement, non redite ailleurs."
+msgid "A goal evaluation carries at most one satisfaction status. The evidence constraint determines when a status is required."
+msgstr "Une évaluation d’objectif porte au plus un état de satisfaction. La contrainte sur les preuves détermine quand cet état est requis."
 
 msgctxt "https://blackcatinformatics.ca/logic/termApplicationFunctionality|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Asserts on the canonical carrier that logic:termApplication is functional: a term-carrier bears exactly one term value, so when that value is a compound function term the carrier points at a single logic:FunctionTerm sub-tree — the fifth of the five mutually exclusive term-value properties, exactly one of which is present on each carrier. This record is not a definition of that term and never a shape: the obligation is reasoned from the record, not restated elsewhere."
@@ -16355,8 +16627,8 @@ msgid "Quantity boundary seam"
 msgstr "Couture de frontière de quantité"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/seam/quantity-boundary|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The logic → math seam through which the logic-owned upper-ontology boundary names the math-owned quantity authority as a bridge row's GMEOW-side source endpoint. SUMO is an upper ontology, so its catalog is logic:-owned, but SUMO carries a Quantity class and docs/GROUNDING.md's tier rule fixes math:Quantity as the sole class authority for dimensioned magnitude — logic: may not mint a rival, so the honest row is math:Quantity skos:broadMatch sumo:Quantity, a commitment-shifting logic:BridgeView at logic:ValidationOnly. The seam carries exactly one term on purpose: it sanctions naming the peer-owned quantity authority as a bridge endpoint, and nothing else. It is the only STRUCTURAL reference logic: makes into a grounding peer — the sibling GMN logical-plane verification seam is read-only grading traffic that no logic: term's meaning depends on."
-msgstr "La jonction logic → math par laquelle la frontière d’ontologie supérieure détenue par logic nomme l’autorité des quantités détenue par math comme extrémité source GMEOW d’une ligne de pont. SUMO est une ontologie supérieure : son catalogue appartient donc à logic:, mais SUMO porte une classe Quantity et la règle de niveaux de docs/GROUNDING.md désigne math:Quantity comme seule autorité de classe pour les grandeurs dimensionnées. logic: ne peut créer de rivale : la ligne honnête est donc math:Quantity skos:broadMatch sumo:Quantity, une logic:BridgeView modifiant les engagements au niveau logic:ValidationOnly. La jonction porte intentionnellement un seul terme : elle autorise à nommer l’autorité des quantités du pair comme extrémité de pont, rien de plus. C’est l’unique référence STRUCTURELLE de logic: vers un pair de fondement ; la jonction sœur de vérification du plan logique GMN n’est qu’un flux d’évaluation en lecture seule dont aucun sens de terme logic: ne dépend."
+msgid "The logic → math seam through which the logic-owned upper-ontology boundary names the math-owned quantity authority as a bridge row's GMEOW-side source endpoint. SUMO is an upper ontology, so its catalog is logic:-owned, but SUMO carries a Quantity class and slices/grounding/README.md's tier rule fixes math:Quantity as the sole class authority for dimensioned magnitude — logic: may not mint a rival, so the honest row is math:Quantity skos:broadMatch sumo:Quantity, a commitment-shifting logic:BridgeView at logic:ValidationOnly. The seam carries exactly one term on purpose: it sanctions naming the peer-owned quantity authority as a bridge endpoint, and nothing else. It is the only STRUCTURAL reference logic: makes into a grounding peer — the sibling GMN logical-plane verification seam is read-only grading traffic that no logic: term's meaning depends on."
+msgstr "La jonction logic → math par laquelle la frontière d’ontologie supérieure détenue par logic nomme l’autorité des quantités détenue par math comme extrémité source GMEOW d’une ligne de pont. SUMO est une ontologie supérieure : son catalogue appartient donc à logic:, mais SUMO porte une classe Quantity et la règle de niveaux de slices/grounding/README.md désigne math:Quantity comme seule autorité de classe pour les grandeurs dimensionnées. logic: ne peut créer de rivale : la ligne honnête est donc math:Quantity skos:broadMatch sumo:Quantity, une logic:BridgeView modifiant les engagements au niveau logic:ValidationOnly. La jonction porte intentionnellement un seul terme : elle autorise à nommer l’autorité des quantités du pair comme extrémité de pont, rien de plus. C’est l’unique référence STRUCTURELLE de logic: vers un pair de fondement ; la jonction sœur de vérification du plan logique GMN n’est qu’un flux d’évaluation en lecture seule dont aucun sens de terme logic: ne dépend."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/groundingDomainLogical|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "logical grounding domain"
@@ -24827,6 +25099,90 @@ msgctxt "https://blackcatinformatics.ca/logic/termGreater|https://blackcatinform
 msgid "Supply exactly two ordered operands and bind every variable through positive stored relations. Native evaluation compares shared finite numeric values; procedural projection emits greater-than or its less-than-or-equal negation. Retain explicit numeric admission for equivalence within a finite numeric profile."
 msgstr "Fournir exactement deux opérandes ordonnées et lier chaque variable par des relations stockées positives. L’évaluation native compare les valeurs numériques finies partagées ; la projection procédurale émet une comparaison strictement supérieure ou sa négation inférieure ou égale. Conserver l’admission numérique explicite pour l’équivalence dans un profil numérique fini."
 
+msgctxt "https://blackcatinformatics.ca/logic/termTypedLess|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "term typed less than"
+msgstr "terme typé strictement inférieur à"
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedLess|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A bound integrity predicate that holds when the first time or digest value is strictly before the second under the typed comparison of their shared value family."
+msgstr "Un prédicat d’intégrité à opérandes liées qui est vrai lorsque la première valeur temporelle ou condensat est strictement antérieure à la seconde selon la comparaison typée de leur famille de valeurs commune."
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedLess|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The two ordered operands are original RDF terms. Time operands are xsd:dateTime or xsd:dateTimeStamp values that both carry a timezone; digest operands share one declared digest datatype. Any other pair is refused explicitly, and the refusal holds in both polarities: a refused comparison is never true and its negation is also refused. It creates no value or output binding and is never a stored tuple."
+msgstr "Les deux opérandes ordonnées sont les termes RDF d’origine. Les opérandes temporelles sont des valeurs xsd:dateTime ou xsd:dateTimeStamp portant toutes deux un fuseau horaire ; les opérandes de condensat partagent un même type de condensat déclaré. Toute autre paire est refusée explicitement, et le refus vaut dans les deux polarités : une comparaison refusée n’est jamais vraie et sa négation est aussi refusée. Il ne crée aucune valeur ni liaison de sortie et n’est jamais un tuple stocké."
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedLess|http://www.w3.org/2004/02/skos/core#example"
+msgid "A bound integrity atom termTypedLess(startedAt, endedAt) tests that a run began before it ended, both operands being timestamps with a timezone."
+msgstr "Un atome d’intégrité à opérandes liées termTypedLess(startedAt, endedAt) teste qu’une exécution a commencé avant de se terminer, les deux opérandes étant des horodatages avec fuseau horaire."
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedLess|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use in an integrity Formula to order bound time values or same-datatype digests without lexical ordering, numeric coercion or RDF term-identity comparison."
+msgstr "Utiliser dans une Formula d’intégrité pour ordonner des valeurs temporelles liées ou des condensats de même type sans ordre lexical, conversion numérique ni comparaison d’identité des termes RDF."
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedLess|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting this predicate as data, binding an operand with it, comparing a timezone-bearing time with a timezoneless one, ordering digests of different datatypes, or using the numeric termGreater for time or digest operands."
+msgstr "Éviter d’affirmer ce prédicat comme donnée, de l’utiliser pour lier une opérande, de comparer une heure avec fuseau horaire à une heure sans fuseau, d’ordonner des condensats de types différents, ou d’utiliser le termGreater numérique pour des opérandes temporelles ou de condensat."
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedLess|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Supply exactly two ordered operands and bind every variable through positive stored relations. State frame, profile and algorithm compatibility as a separate premise; this predicate does not establish it. Native evaluation uses the typed literal comparison with the declared digest profile."
+msgstr "Fournir exactement deux opérandes ordonnées et lier chaque variable par des relations stockées positives. Énoncer la compatibilité du cadre, du profil et de l’algorithme comme prémisse séparée ; ce prédicat ne l’établit pas. L’évaluation native utilise la comparaison littérale typée avec le profil de condensat déclaré."
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedAtMost|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "term typed at most"
+msgstr "terme typé au plus égal à"
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedAtMost|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A bound integrity predicate that holds when the first time or digest value is before or equal to the second under the typed comparison of their shared value family."
+msgstr "Un prédicat d’intégrité à opérandes liées qui est vrai lorsque la première valeur temporelle ou condensat est antérieure ou égale à la seconde selon la comparaison typée de leur famille de valeurs commune."
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedAtMost|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The two ordered operands are original RDF terms with the same value families and refusal behaviour as the typed less-than predicate. Equality is equality of the typed value, not of the lexical form. A refused comparison is never true and its negation is also refused."
+msgstr "Les deux opérandes ordonnées sont les termes RDF d’origine, avec les mêmes familles de valeurs et le même comportement de refus que le prédicat typé strictement inférieur. L’égalité est celle de la valeur typée, non de la forme lexicale. Une comparaison refusée n’est jamais vraie et sa négation est aussi refusée."
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedAtMost|http://www.w3.org/2004/02/skos/core#example"
+msgid "A bound integrity atom termTypedAtMost(observedAt, recordedAt) tests that a fact was recorded no earlier than it was observed."
+msgstr "Un atome d’intégrité à opérandes liées termTypedAtMost(observedAt, recordedAt) teste qu’un fait a été enregistré au plus tôt au moment de son observation."
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedAtMost|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use in an integrity Formula for a non-strict order over bound time values or same-datatype digests."
+msgstr "Utiliser dans une Formula d’intégrité pour un ordre non strict sur des valeurs temporelles liées ou des condensats de même type."
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedAtMost|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting this predicate as data, binding an operand with it, coercing operands of different families, or using it where the strict order is meant."
+msgstr "Éviter d’affirmer ce prédicat comme donnée, de l’utiliser pour lier une opérande, de contraindre des opérandes de familles différentes, ou de l’utiliser là où l’ordre strict est visé."
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedAtMost|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Supply exactly two ordered operands and bind every variable through positive stored relations. State frame, profile and algorithm compatibility as a separate premise."
+msgstr "Fournir exactement deux opérandes ordonnées et lier chaque variable par des relations stockées positives. Énoncer la compatibilité du cadre, du profil et de l’algorithme comme prémisse séparée."
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedEqual|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "term typed equal"
+msgstr "terme typé égal à"
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedEqual|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A bound integrity predicate that holds when the first time or digest value equals the second under the typed comparison of their shared value family."
+msgstr "Un prédicat d’intégrité à opérandes liées qui est vrai lorsque la première valeur temporelle ou condensat est égal à la seconde selon la comparaison typée de leur famille de valeurs commune."
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedEqual|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The two ordered operands are original RDF terms. Two time values with a timezone are equal when they denote one instant. Two digests are equal only within one declared digest datatype. Any other pair is refused in both polarities, so its negation is not true either; this differs from the RDF term-identity predicate termEqual."
+msgstr "Les deux opérandes ordonnées sont les termes RDF d’origine. Deux valeurs temporelles avec fuseau horaire sont égales lorsqu’elles désignent un même instant. Deux condensats ne sont égaux que dans un même type de condensat déclaré. Toute autre paire est refusée dans les deux polarités, de sorte que sa négation n’est pas vraie non plus ; ceci diffère du prédicat d’identité des termes RDF termEqual."
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedEqual|http://www.w3.org/2004/02/skos/core#example"
+msgid "A bound integrity atom termTypedEqual(sealedAt, closedAt) tests that two timestamps denote the same instant even when written in different timezones."
+msgstr "Un atome d’intégrité à opérandes liées termTypedEqual(sealedAt, closedAt) teste que deux horodatages désignent un même instant même lorsqu’ils sont écrits dans des fuseaux horaires différents."
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedEqual|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use in an integrity Formula to compare time instants or same-datatype digests by value."
+msgstr "Utiliser dans une Formula d’intégrité pour comparer par valeur des instants ou des condensats de même type."
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedEqual|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting this predicate as data, binding an operand with it, using it for RDF term identity (use termEqual) or relying on its negation to hold for operands that are refused."
+msgstr "Éviter d’affirmer ce prédicat comme donnée, de l’utiliser pour lier une opérande, de l’utiliser pour l’identité des termes RDF (utiliser termEqual) ou de compter sur la vérité de sa négation pour des opérandes refusées."
+
+msgctxt "https://blackcatinformatics.ca/logic/termTypedEqual|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Supply exactly two ordered operands and bind every variable through positive stored relations. State frame, profile and algorithm compatibility as a separate premise."
+msgstr "Fournir exactement deux opérandes ordonnées et lier chaque variable par des relations stockées positives. Énoncer la compatibilité du cadre, du profil et de l’algorithme comme prémisse séparée."
+
 msgctxt "https://blackcatinformatics.ca/logic/canonProfileId|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "canonical profile identifier"
 msgstr "identifiant du profil canonique"
@@ -31998,3 +32354,7 @@ msgstr "concerne le tout temporaire"
 msgctxt "https://blackcatinformatics.ca/logic/concernsTemporaryWhole|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Relates a logic:Fluent that records a temporary state of affairs to the whole, a logic:Endurant, of which the endurant standing in the fluent is a part. The counterpart of gufo:concernsTemporaryWhole; the temporary-situation class gUFO uses as its domain (gufo:TemporaryParthoodSituation) is replaced by logic:Fluent. It is functional: a fluent of this kind names at most one such value."
 msgstr "Relie un logic:Fluent qui consigne un état de choses temporaire à le tout, un logic:Endurant, dont l’endurant qui se tient dans le fluent est une partie. Le pendant de gufo:concernsTemporaryWhole ; la classe de situation temporaire qu’emploie gUFO comme domaine (gufo:TemporaryParthoodSituation) est remplacée par logic:Fluent. Elle est fonctionnelle : un fluent de ce type en désigne au plus un."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/logic|https://blackcatinformatics.ca/gmeow/sliceConsumer"
+msgid "The reasoning layer and every projection consumer: the native `logic:` solver is the production reasoning authority, and OWL/Datalog/SHACL/Prolog/N3 reasoners consume generated views of it (Principle 17). Foundational by Principle 15: it serves every consumer by construction, and it anchors the co-foundational grounding kernel (slices/grounding/README.md) as the semantic target of the `lang:` denotation seam and the `math:` compilation seam."
+msgstr "La couche de raisonnement et tous les consommateurs des projections utilisent le solveur natif `logic:` comme autorité en production. Les raisonneurs OWL, Datalog, SHACL, Prolog et N3 en consomment les vues générées (principe 17). Cette tranche fondamentale dessert tous les consommateurs (principe 15). Dans le noyau commun (slices/grounding/README.md), elle fournit la cible sémantique de la dénotation de `lang:` et de la compilation de `math:`."

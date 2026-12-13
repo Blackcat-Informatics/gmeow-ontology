@@ -6,12 +6,12 @@
 use std::io::Write;
 
 pub(crate) fn run() -> i32 {
-    let output = crate::dev_common::project_root()
+    let output = gmeow_dev_support::dev_common::project_root()
         .join("crates/logic/src/result_rdf/fixtures/native-receipt-v1.txt");
     let produce = || -> gmeow_errors::Result<usize> {
         let vectors = gmeow_logic::result_rdf::native_receipt_reference_vectors()?;
         let parent = output.parent().ok_or_else(|| {
-            crate::error::reasoning("native receipt reference path has no parent")
+            gmeow_dev_support::error::reasoning("native receipt reference path has no parent")
         })?;
         let mut staged = tempfile::NamedTempFile::new_in(parent)?;
         staged.write_all(vectors.as_bytes())?;
@@ -29,7 +29,7 @@ pub(crate) fn run() -> i32 {
             );
             0
         }
-        Err(cause) => crate::dev_common::fail(format!(
+        Err(cause) => gmeow_dev_support::dev_common::fail(format!(
             "native receipt reference {}: {cause}",
             output.display()
         )),

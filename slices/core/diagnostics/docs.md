@@ -253,4 +253,4 @@ text. Supplied public or private-use language tags remain part of the literal.
 The canonical value restrictions derive the validation view; they do not add a
 closed-world requirement for an explicitly asserted subject type. A machine key,
 source expression, or byte payload uses its own declared property and datatype.
-See [literal policy](../../../docs/LITERALS.md) for the shared contract.
+See [literal policy](../../grounding/lang/design/LANG-FORMS.md#literal-language-and-direction) for the shared contract.

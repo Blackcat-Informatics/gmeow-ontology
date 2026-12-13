@@ -39,11 +39,7 @@ fn mnemomorphic_get_only(class: MorphismClass) -> Correspondence {
 
 #[test]
 fn recovery_candidate_requires_execution_before_its_section_law_is_discharged() {
-    for class in [
-        MorphismClass::Isomorphism,
-        MorphismClass::SectionRetraction,
-        MorphismClass::WellBehavedLens,
-    ] {
+    for class in [MorphismClass::Isomorphism, MorphismClass::SectionRetraction] {
         let c = mnemomorphic_get_only(class);
         let get_leg = c.get_leg.clone().unwrap();
         let derived = derive_put(&c).expect("derivation succeeds");

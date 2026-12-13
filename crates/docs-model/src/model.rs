@@ -391,6 +391,8 @@ pub enum DocsError {
     /// `crates/slicetest/src/paths.rs::query_file` resolution), so a dangling
     /// reference is a data bug, never an honest absence to swallow as `None`.
     CompetencyQuery(String),
+    /// A publication source, internal link, or citation violates the document contract.
+    Publication(String),
     /// A `text/markdown` source under a slice carries invalid UTF-8, so it cannot be
     /// read into the strict-UTF-8 [`DocMarkdownDocument`] model. Carries the owning
     /// slice IRI and the offending slice-relative source path. There is no
@@ -466,6 +468,7 @@ impl std::fmt::Display for DocsError {
                  index): {detail}"
             ),
             DocsError::TermManifest(msg) => write!(f, "term content manifest error: {msg}"),
+            DocsError::Publication(msg) => write!(f, "documentation publication: {msg}"),
             DocsError::CompetencyQuery(msg) => write!(f, "competency query file error: {msg}"),
             DocsError::MarkdownUtf8 {
                 slice_iri,
@@ -1724,9 +1727,8 @@ pub struct DocsModel {
     /// tier peer of `constraint_rules`: drives the distinct "Advice" section of the
     /// "What GMEOW enforces" page. Empty when no realized advice carrier exists.
     pub advice_entries: Vec<AdviceEntry>,
-    /// The curated "four boxes" doctrine prose, read at build time from
-    /// `<root>/docs/four-boxes.md` if present (`None` when absent).
-    pub four_boxes: Option<String>,
+    /// Shared pages, repository source identities and citation navigation.
+    pub publications: crate::publications::Publications,
     /// The ontology's concept DOI (`dcterms:identifier` on the `gmeow:Work`
     /// subject of `<root>/metadata/gmeow-self.ttl`), read in `discover()`. Drives
     /// the per-term citation block's "cite the ontology" line. `None`
@@ -1977,7 +1979,7 @@ impl DocsModel {
     /// v22: slice creators retain their original complete source statements.
     /// v23: fixture rationales retain source cell identities and exact locale keys.
     /// v24: named property signatures reflect the canonical authored predicates.
-    pub const VERSION: &'static str = "24";
+    pub const VERSION: &'static str = "25";
 
     /// Build the documentation model from a discovered catalog and a computed
     /// ownership report. `central_mapping_sets` carries the cross-slice SSSOM
@@ -2260,7 +2262,16 @@ impl DocsModel {
                 bindings.extend(conformance::extract_bindings(&store)?);
             }
             for artifact in &record.artifacts {
+                let binding = bindings.get(&artifact.logical_path);
                 let kind = match artifact.role {
+                    // A registered example doubles as a fixture without a second copy.
+                    ArtifactRole::Example => {
+                        match binding.and_then(|cell| cell.expected_outcome.as_deref()) {
+                            Some("conforms") => DocFixtureKind::Wellformed,
+                            Some("violates") => DocFixtureKind::CounterExample,
+                            _ => continue,
+                        }
+                    }
                     ArtifactRole::TestDsl
                         if artifact
                             .logical_path
@@ -2271,7 +2282,6 @@ impl DocsModel {
                     ArtifactRole::CounterExample => DocFixtureKind::CounterExample,
                     _ => continue,
                 };
-                let binding = bindings.get(&artifact.logical_path);
                 fixtures.push(conformance::extract_fixture(artifact, owner, kind, binding));
             }
         }
@@ -2393,7 +2403,7 @@ impl DocsModel {
             learning_paths,
             constraint_rules: Vec::new(),
             advice_entries: Vec::new(),
-            four_boxes: None,
+            publications: Default::default(),
             concept_doi: None,
             pipeline,
             available_languages,
@@ -2416,27 +2426,14 @@ impl DocsModel {
         Ok(model)
     }
 
-    /// Discover the slice catalog under `root/slices`, run ownership analysis,
-    /// and build the model. Also reads the curated `<root>/docs/four-boxes.md`
-    /// prose at build time, if present.
+    /// Build repository documentation from the slice catalog, shared publications,
+    /// citation ledger and materialized constraint catalog. A materialized term
+    /// manifest supplies per-term provenance when available. The pipeline uses
+    /// [`Self::discover_with_manifest_and_catalog`] with in-memory catalogs.
     ///
-    /// The per-term content manifest AND the constraint catalog are sourced from the
-    /// materialized `<root>/generated/catalog/*.nq` files
-    /// ([`read_term_manifest`] / [`read_constraint_catalog`]) — the disk-sourced path
-    /// for the standalone `make docs` fanout, which runs post-pipeline against the
-    /// fanout-refreshed materialized files. The in-pipeline `stage-docs-render` run uses
-    /// [`discover_with_manifest_and_catalog`](Self::discover_with_manifest_and_catalog)
-    /// instead, so the model reflects THIS run's freshly-computed products rather than
-    /// lagging one regenerate behind (the stale-disk-fold class).
-    /// Reads the repo/catalog off disk, so it is meaningful only on a host that HAS a
-    /// checkout — but it is compiled on every target rather than `cfg`-gated away. The
-    /// distinction matters: a caller reaches these entries only by asking for the
-    /// repo-anchored environment (`gmeow_slice_quality::score::ScoringEnv::Repo`), which
-    /// names a surrounding checkout as its input. On a target with no filesystem that
-    /// request fails with the REAL I/O error, which is an honest hard failure of a
-    /// capability the caller explicitly selected — never a silent fallback to an empty
-    /// catalog, and never a compile-time hole that forces every consumer crate to
-    /// duplicate the same target gate.
+    /// # Errors
+    /// Returns a diagnostic for unreadable inputs, invalid slice ownership,
+    /// inconsistent citations, ambiguous routes or unresolved local links.
     pub fn discover(root: &Path) -> Result<Self, DocsError> {
         let manifest = read_term_manifest(root)?;
         Self::discover_with_manifest_map(root, manifest, CatalogSource::Disk)
@@ -2532,7 +2529,7 @@ impl DocsModel {
             &central_sets,
             &translation_sources,
         )?;
-        model.four_boxes = std::fs::read_to_string(root.join("docs/four-boxes.md")).ok();
+        model.load_publications(root, &catalog)?;
         // Concept DOI for the per-term citation block: the `dcterms:identifier` on
         // the `gmeow:Work` subject of the self-description.
         model.concept_doi = read_concept_doi(root);

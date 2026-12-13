@@ -25,7 +25,7 @@ gmeow:CompetencyQuestionShape
     a sh:NodeShape ;
     rdfs:label "Competency question shape"@en ;
     logic:formalizes gmeow:CompetencyQuestionRationaleRequiredConstraint, gmeow:CompetencyQuestionQueryChoiceConstraint,
-        gmeow:CompetencyQuestionDataFileReasoningConstraint, gmeow:CompetencyQuestionExpectationChoiceConstraint ;
+        gmeow:CompetencyQuestionExpectationChoiceConstraint ;
     sh:targetClass gmeow:CompetencyQuestion ;
     sh:property [
         sh:path gmeow:cqExpectAsk ;
@@ -71,28 +71,11 @@ gmeow:CompetencyQuestionShape
         sh:message "CompetencyQuestion may have at most one gmeow:cqConsumes (the upstream CompetencyQuestion IRI this question depends on)"
     ] ;
     sh:property [
-        sh:path gmeow:cqReasoning ;
-        sh:maxCount 1 ;
-        sh:in ( gmeow:reasoningNone gmeow:reasoningRdfs ) ;
-        sh:severity sh:Violation ;
-        sh:message "CompetencyQuestion gmeow:cqReasoning must be gmeow:reasoningNone or gmeow:reasoningRdfs (the closed ReasoningProfile pair)"
-    ] ;
-    sh:property [
         sh:path gmeow:cqDataFile ;
         sh:maxCount 1 ;
         sh:datatype xsd:string ;
         sh:severity sh:Violation ;
         sh:message "CompetencyQuestion may have at most one gmeow:cqDataFile (xsd:string, a slice-relative ABox overlay fixture path)"
-    ] ;
-    sh:sparql [
-        sh:severity sh:Violation ;
-        sh:message "CompetencyQuestion gmeow:cqDataFile is only honoured in the asserted (gmeow:reasoningNone) lane, not gmeow:reasoningRdfs" ;
-        sh:select """
-            SELECT $this WHERE {
-                $this gmeow:cqDataFile ?d .
-                $this gmeow:cqReasoning gmeow:reasoningRdfs .
-            }
-        """
     ] ;
     sh:sparql [
         sh:severity sh:Violation ;

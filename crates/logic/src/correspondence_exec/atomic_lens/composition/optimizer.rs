@@ -591,22 +591,46 @@ impl CertifiedAtomicState {
         }
     }
 
-    /// Certified cancellation of `put(get(s), s)` for the unchanged augmented
-    /// view. Runtime preflight still executes every original stage's admission.
-    /// The existing complete carrier is returned without a second publication.
+    /// Reuse an unchanged publication only when the same immutable residual
+    /// and focus already passed reverse admission under this exact plan.
+    /// Otherwise execute the complete put and return its own receipt.
+    ///
+    /// # Errors
+    /// Returns the actual admission error if the original operation fails.
     pub fn cancel_unchanged_get_put(
         &self,
     ) -> gmeow_errors::Result<(Arc<CompositeDatasetView>, AtomicExecutionReceipt)> {
         let view = self.view();
-        preflight_reverse(&self.plan.original, &view)?;
-        preflight_limits(&self.plan.original, &view, true)?;
-        let carrier = match &self.state {
+        if let AtomicPhysicalState::Fused(state) = &self.state
+            && let Some(focus) = &state.source_focus
+            && let [published_residual, published_focus] = state.carrier.sources()
+            && published_residual
+                .delta()
+                .is_some_and(|residual| Arc::ptr_eq(residual, &state.augmented.complement.residual))
+            && published_focus
+                .dataset()
+                .is_some_and(|published| Arc::ptr_eq(published, focus))
+            && self
+                .plan
+                .certificate
+                .applications
+                .iter()
+                .any(|application| {
+                    application.rule == AtomicRewriteRule::WitnessedGetPutCancellation
+                })
+        {
+            preflight_reverse(&self.plan.original, &view)?;
+            preflight_limits(&self.plan.original, &view, true)?;
+            let mut receipt = self.receipt.clone();
+            receipt.applied_runtime_rule = Some(AtomicRewriteRule::WitnessedGetPutCancellation);
+            return Ok((Arc::clone(&state.carrier), receipt));
+        }
+        let updated = self.put_shared_scopes(view)?;
+        let carrier = match &updated.state {
             AtomicPhysicalState::Original(state) => state.carrier_handle(),
             AtomicPhysicalState::Fused(state) => Arc::clone(&state.carrier),
         };
-        let mut receipt = self.receipt.clone();
-        receipt.applied_runtime_rule = Some(AtomicRewriteRule::WitnessedGetPutCancellation);
-        Ok((carrier, receipt))
+        Ok((carrier, updated.receipt))
     }
 }
 
@@ -642,6 +666,13 @@ pub fn verify_atomic_certificate(
         ));
     }
     verify_boundaries(&expected)?;
+    let mut expected_applications = applications(&expected);
+    expected_applications.truncate(certificate.limits.max_rule_applications);
+    if certificate.applications != expected_applications {
+        return Err(exec_error(
+            "atomic optimization certificate omits or reorders a scheduled rule",
+        ));
+    }
     for application in &certificate.applications {
         if application.theorem != application.rule.theorem()
             || !application_holds(application, &expected)

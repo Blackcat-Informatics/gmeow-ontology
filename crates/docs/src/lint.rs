@@ -14,7 +14,7 @@
 //!   emitted HTML page that does not resolve to a `Site.files` key. A dangling
 //!   link is always a render bug, so it MUST be zero on the current docs (the
 //!   gate stays green); if one ever appears, fix the renderer, not the lint.
-//! - **ERROR `docs/broken-anchor`** — an in-page `#fragment` link whose target
+//! - **ERROR `docs/broken-anchor`** — a `#fragment` link whose target
 //!   `id="…"`/`name="…"` is absent from the same page.
 //! - **WARNING `docs/missing-definition`** — a vocabulary term with an empty
 //!   `skos:definition`/`rdfs:comment` (coverage gap; warning so the gate stays
@@ -42,7 +42,7 @@
 //!   green) — a ratchet whose baseline burns down as source prose and alignments
 //!   land.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 use gmeow_errors::{Finding, Location, Report, Severity};
 
@@ -71,9 +71,18 @@ pub fn lint(model: &DocsModel, site: &Site) -> Report {
 
 /// ERROR `docs/dangling-link` + ERROR `docs/broken-anchor`: every internal href
 /// in every emitted HTML page must resolve to a site key (for `.html`/`.md`
-/// links) or to an `id`/`name` on the same page (for `#fragment` links).
+/// links) or to an `id`/`name` on the target page (for `#fragment` links).
 fn lint_links(site: &Site, report: &mut Report) {
-    let keys: BTreeSet<&String> = site.files.keys().collect();
+    let anchors: BTreeMap<_, _> = site
+        .files
+        .iter()
+        .filter(|(name, _)| name.ends_with(".html"))
+        .filter_map(|(name, bytes)| {
+            std::str::from_utf8(bytes)
+                .ok()
+                .map(|html| (name, collect_ids(html)))
+        })
+        .collect();
 
     // Iterate the BTreeMap in its sorted key order for deterministic findings.
     for (path, bytes) in &site.files {
@@ -84,7 +93,7 @@ fn lint_links(site: &Site, report: &mut Report) {
             continue;
         };
         let dir = path.rsplit_once('/').map(|(d, _)| d).unwrap_or("");
-        let ids = collect_ids(html);
+        let ids = &anchors[path];
 
         for href in extract_hrefs(html) {
             // Skip empties and external links (absolute schemes, mailto).
@@ -93,7 +102,10 @@ fn lint_links(site: &Site, report: &mut Report) {
             }
             if let Some(fragment) = href.strip_prefix('#') {
                 // An in-page anchor: its target id must exist on this page.
-                if !fragment.is_empty() && !ids.contains(fragment) {
+                if !fragment.is_empty()
+                    && !crate::rendered_book::percent_decode(fragment)
+                        .is_ok_and(|id| ids.contains(&id))
+                {
                     report.add_finding(broken_anchor(path, &href));
                 }
                 continue;
@@ -103,8 +115,14 @@ fn lint_links(site: &Site, report: &mut Report) {
             // relative href against the page's directory.
             let target = strip_fragment(&href);
             let resolved = resolve(dir, target);
-            if !keys.contains(&resolved) {
+            if !site.files.contains_key(&resolved) {
                 report.add_finding(dangling_link(path, &href));
+            } else if let Some((_, fragment)) = href.split_once('#')
+                && !fragment.is_empty()
+                && let Some(ids) = anchors.get(&resolved)
+                && !crate::rendered_book::percent_decode(fragment).is_ok_and(|id| ids.contains(&id))
+            {
+                report.add_finding(broken_anchor(path, &href));
             }
         }
     }
@@ -205,7 +223,7 @@ fn broken_anchor(page: &str, href: &str) -> Finding {
     let mut finding = Finding::new(
         Severity::Error,
         "docs/broken-anchor",
-        format!("in-page anchor `{href}` has no matching id on the page"),
+        format!("anchor `{href}` has no matching id on the destination page"),
     )
     .with_tool(TOOL);
     finding.add_location(Location::new(Some(page.to_string()), None, None, None));

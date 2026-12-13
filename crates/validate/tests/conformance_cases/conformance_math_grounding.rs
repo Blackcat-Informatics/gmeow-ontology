@@ -90,7 +90,7 @@ fn quantity_bridges_are_complete_math_owned_and_absent_from_observations() {
         ),
         (
             format!("{MATH}quantityValue"),
-            "http://qudt.org/schema/qudt/quantityValue".to_owned(),
+            "http://qudt.org/schema/qudt/numericValue".to_owned(),
             "gmeow-qudt.sssom.tsv".to_owned(),
         ),
     ]);

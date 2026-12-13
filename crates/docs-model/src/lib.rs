@@ -61,6 +61,7 @@ pub mod model;
 /// dimensions score against. They live beside the model rather than in the renderer
 /// because `coverage` is the only caller and both moved together.
 pub mod prose;
+pub mod publications;
 pub mod rdf;
 /// The pure naming layer (slugs, display names, alignment facets) the renderer
 /// re-exports at its original path.

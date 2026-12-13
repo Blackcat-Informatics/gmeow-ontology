@@ -224,10 +224,13 @@ fn ontology_with_native_fixture(fixture: &RdfDataset) -> Arc<RdfDataset> {
 }
 
 /// Validate an already-produced native fixture with the same complete shape set.
-pub fn validate_native_with_ontology(fixture: &RdfDataset) -> ValidationReport {
+pub fn validate_native_with_ontology(
+    fixture: &RdfDataset,
+    focus: impl Fn(&Term) -> bool + Sync,
+) -> ValidationReport {
     refuse_nested_statements(fixture);
     let dataset = ontology_with_native_fixture(fixture);
-    validate_dataset_sharded(&dataset, whole_shapes())
+    validate_dataset_sharded_focus(&dataset, whole_shapes(), focus)
 }
 
 /// Validate a dataset against a shape corpus with the FOCUS NODES sharded across

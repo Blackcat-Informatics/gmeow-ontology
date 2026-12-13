@@ -26,7 +26,7 @@ pub(crate) const CASES_DIR: &str = "slices/grounding/math/tests/moded-builtins";
 /// where an answer was expected, or answers differently from its frozen gold; and when no
 /// case is shipped, so an absent corpus can never pass.
 pub(crate) fn run(root: &Path) -> gmeow_errors::Result<usize> {
-    let refuse = |message: String| crate::error::reasoning(message);
+    let refuse = |message: String| gmeow_dev_support::error::reasoning(message);
     let dir = root.join(CASES_DIR);
     let mut files: Vec<_> = std::fs::read_dir(&dir)
         .map_err(|error| refuse(format!("cannot read {}: {error}", dir.display())))?

@@ -3,6 +3,10 @@
 
 # Names — modelling & interoperability guide
 
+See [self-asserted identity](../../../docs/POSITIONS/identity.md) for the badge
+example and [revision and erasure](../../../docs/POSITIONS/revision-and-erasure.md)
+for the distinction between changing a name and removing a record.
+
 Most data models treat a name as an *attribute of a thing*:
 `person.familyName = "Smith"`. That single assumption fails the moment a name
 **changes** (marriage, divorce, transition), is **context-dependent** (Aunt Genny
@@ -23,7 +27,7 @@ are, at best, parochial and, at worst, harmful.
 | Aunt Genny vs Mrs Smith | a name is not universal | **context / audience** |
 | names travel with pronouns & titles | a name is not just a string | **facets** |
 | `invoice.pdf` is actually a ZIP | names aren't only for people, and can be wrong | **scope + claim-vs-reality** |
-| Patrick Colm Audley **and** 欧德理 | a person has co-equal names in different scripts | **co-equality** |
+| A name in Latin script **and** a Chinese name | a person has co-equal names in different scripts | **co-equality** |
 
 Two classes carry the whole model:
 
@@ -44,10 +48,9 @@ The schema's **shape** can enact colonial hierarchy. A single canonical `name`
 slot plus a bag of `alternateName`s declares "one identity is the truth, the rest
 are deviations." GMEOW structurally refuses this.
 
-> The project owner is **Patrick Colm Audley** *and* **欧德理**. These are
-> **co-equal full names** of one person. 欧德理 is not an `alternateName`, not a
-> romanization of "Audley", not a footnote — it is a name, family-first (姓 欧 →
-> 名 德理), chosen and meaningful in its own right.
+One person can use a full name written in Latin script and a Chinese
+name such as 欧德理, with family name 欧 and given name 德理. The two names
+can be independently chosen. Neither has to transliterate the other.
 
 Binding rules, enforced by `tests/test_names.py`:
 
@@ -58,9 +61,8 @@ Binding rules, enforced by `tests/test_names.py`:
    sound-mapping another, origin ≠ subordination. `gmeow:romanization` relates a
    name only to a transliteration of *itself* — it never bridges two names.
 3. **Display selection is locale-relative and symmetric.** Match the name's
-   `gmeow:nameLanguage` / `gmeow:nameScript` to the audience's locale. For a
-   Sinophone audience 欧德理 is shown and "Patrick" is fallback; for an Anglophone
-   audience, the reverse. Neither is *the* name.
+   `gmeow:nameLanguage` / `gmeow:nameScript` to the audience's locale. A reader can select the
+   Chinese name or the Latin-script name for the current occasion.
 4. **Self-assertion is top authority.** A name the named person asserts
    (`gmeow:wasAttributedTo` the person) outranks registry/import assertions and
    must not be silently overwritten — the same root as deadname suppression.

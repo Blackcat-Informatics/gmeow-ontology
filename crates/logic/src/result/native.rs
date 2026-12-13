@@ -46,6 +46,96 @@ pub struct NativeExecutionEvidence {
     pub chase_certificates: Vec<ChaseCertificate>,
     /// Committed, decomposable native witness evidence from the same registry.
     pub witness_derivations: Vec<WitnessDerivation>,
+    /// Terminal judgments and their contextual evidence, scoped to this input.
+    pub goal_assessments: Vec<crate::physical::WitnessStatement>,
+}
+
+/// Verify each terminal judgment separately. A complete assessment cannot
+/// supply a missing coordinate or authorize a scalar on another assessment.
+fn validate_goal_evidence(
+    statements: &[crate::physical::WitnessStatement],
+) -> gmeow_errors::Result<()> {
+    use super::LOGIC_NAMESPACE;
+    let mut requests = BTreeSet::new();
+    let invalid = || result_err("invalid or ambiguous request-bound goal evidence".into());
+    if !statements.windows(2).all(|pair| pair[0] < pair[1]) {
+        return Err(invalid());
+    }
+    for group in statements.chunk_by(|left, right| left.subject == right.subject) {
+        let values = |property: &'static str| {
+            group
+                .iter()
+                .filter(move |row| row.predicate.strip_prefix(LOGIC_NAMESPACE) == Some(property))
+                .map(|row| &row.object)
+        };
+        let typed = group.iter().any(|row| {
+            row.predicate == "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+                && row.object.as_iri()
+                    == Some("https://blackcatinformatics.ca/logic/GoalEvaluation")
+        });
+        if !typed && values("goalRequest").next().is_none() {
+            continue;
+        }
+        let one = |property| {
+            let mut items = values(property);
+            let value = items
+                .next()
+                .and_then(purrdf::TermValue::as_iri)
+                .ok_or_else(invalid)?;
+            if items.next().is_some() {
+                return Err(invalid());
+            }
+            Ok(value)
+        };
+        if !typed
+            || !requests.insert(one("goalRequest")?)
+            || values("goalTemporalPending").count() != 1
+        {
+            return Err(invalid());
+        }
+        for field in [
+            "evaluatedAgainst",
+            "evaluatesGoal",
+            "evaluationPath",
+            "evaluationAnchor",
+            "evaluationCriterion",
+            "evaluationEvaluator",
+            "feasibilityStatus",
+            "lifecycleStatus",
+        ] {
+            one(field)?;
+        }
+        let local = |property| {
+            one(property)?
+                .strip_prefix(LOGIC_NAMESPACE)
+                .ok_or_else(invalid)
+        };
+        let information = local("goalInformation")?;
+        let applicability = local("goalApplicability")?;
+        let execution = local("goalExecutionStatus")?;
+        let status = local("goalEvaluationStatus")?;
+        let mut scalars = values("satisfactionStatus");
+        let projection_valid = match status {
+            "GoalEvaluationCompleted" => {
+                execution == "EvaluationCompleted"
+                    && applicability == "InfoSupported"
+                    && matches!(
+                        (information, local("satisfactionStatus")?),
+                        ("InfoSupported", "Satisfied")
+                            | ("InfoOpposed", "Violated" | "Unsatisfied")
+                    )
+            }
+            "GoalEvaluationUndetermined" => scalars.next().is_none(),
+            _ => false,
+        };
+        if !projection_valid {
+            return Err(invalid());
+        }
+    }
+    if !statements.is_empty() && requests.is_empty() {
+        return Err(invalid());
+    }
+    Ok(())
 }
 
 impl NativeExecutionEvidence {
@@ -86,6 +176,7 @@ impl NativeExecutionEvidence {
     /// completion frontier. Authorship is established by the producer receipt.
     pub fn validate_structure(&self) -> gmeow_errors::Result<()> {
         self.selected_domains.validate()?;
+        validate_goal_evidence(&self.goal_assessments)?;
         self.class_admission.validate()?;
         if let crate::obligations::ReachabilityEvidence::Program(analysis) = &self.reachability {
             analysis.validate(self.input_contract, &self.worlds)?;

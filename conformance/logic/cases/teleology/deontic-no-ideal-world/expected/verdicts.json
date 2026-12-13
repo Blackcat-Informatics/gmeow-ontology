@@ -1,14 +1,14 @@
 {
   "https://example.org/teleology/deontic-no-ideal-world/idealOK": {
-    "quads": 1,
+    "quads": 3,
     "status": "consistent"
   },
   "https://example.org/teleology/deontic-no-ideal-world/worldHolds": {
-    "quads": 10,
+    "quads": 63,
     "status": "consistent"
   },
   "https://example.org/teleology/deontic-no-ideal-world/worldNoIdeal": {
-    "quads": 10,
+    "quads": 23,
     "status": "consistent"
   }
 }

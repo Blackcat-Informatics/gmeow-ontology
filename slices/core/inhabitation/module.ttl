@@ -944,7 +944,7 @@ gmeow:InhabitationConfiguration logic:subClassOf
 # the condition, and the OWL grounding view projects OWL FunctionalProperty (and friends)
 # from it. Authored here rather than in the logic slice because the fact asserted is a
 # fact about this slice's own term, and a grounding slice never depends on a non-grounding
-# slice (docs/GROUNDING.md, the tier rule): the logic: assertion vocabulary is CONSUMED
+# slice (slices/grounding/README.md, the tier rule): the logic: assertion vocabulary is CONSUMED
 # here (gmeow:sliceDependsOn logic), never owned.
 #   logic:PropertyCharacteristicAssertion — logic:characterizes names the property, logic:characteristicSort its characteristic.
 #   logic:MediatedPropertyRequirementAssertion — the mediated value must itself carry the required property.

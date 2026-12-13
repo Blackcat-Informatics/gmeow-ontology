@@ -856,7 +856,7 @@ enum ReferenceResolution {
 }
 
 #[derive(Debug)]
-enum ReferenceError {
+pub(crate) enum ReferenceError {
     RootEscape(String),
     Malformed(String),
 }
@@ -933,7 +933,7 @@ fn is_external_reference(reference: &str) -> bool {
             .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'+' | b'-' | b'.'))
 }
 
-fn percent_decode(value: &str) -> Result<String, ReferenceError> {
+pub(crate) fn percent_decode(value: &str) -> Result<String, ReferenceError> {
     let bytes = value.as_bytes();
     let mut decoded = Vec::with_capacity(bytes.len());
     let mut cursor = 0usize;

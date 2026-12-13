@@ -3,50 +3,23 @@
 
 # GMEOW Logic — Computation as a Projection: the SHACL-AF map/reduce surface
 
-> The **computation-surface** chapter of the GMEOW Logic design set: how derivation
-> and aggregation — the "computation layer" others propose bolting *onto* SHACL — are
-> authored once as canonical `logic:` rules and **projected** to a SHACL Advanced
-> Features (SHACL-AF) rule surface, never added to the constraint language directly.
-> It is the inward case of the doctrine stated once in [`LOGIC.md`](LOGIC.md) and
-> generalized in [`LOGIC-META-SEMANTICS.md`](LOGIC-META-SEMANTICS.md): every prior
-> formalism — OWL, Datalog, N3, SPARQL, **and SHACL** — is a generated lossy
-> projection of the Turing-complete canon, so power is added to the canon and emitted
-> to the surface. It is the computation peer of the traversal projection in
-> [`LOGIC-PATHS.md`](LOGIC-PATHS.md) and the alignment projection in
-> [`LOGIC-CORRESPONDENCE.md`](LOGIC-CORRESPONDENCE.md).
->
-> **Reading this document.** The declarative present tense is normative: "X is" means a
-> conforming realization implements X, established by the loss ledger and the
-> conformance corpus ([`LOGIC-CONFORMANCE.md`](LOGIC-CONFORMANCE.md)). It is not a claim
-> that any implementation realizes more than the corpus demonstrates.
+[Grounding](../../README.md) · [Logic](../docs.md) · [Mathematical projections](../../math/design/MATHEMATICS-PROJECTIONS.md) · [Language projections](../../lang/design/LANG-PROJECTIONS.md)
 
-## The proposal this inverts
+A supplier reports the amounts of three invoices. A derivation rule can add
+their total to a report. A [validation shape](LOGIC-VALIDATION.md) can require
+the report to contain one total. Only the first operation computes a value.
 
-A recurring proposal — most recently the "RDF needs a computation layer" argument —
-is to make RDF compute by **extending SHACL** with a map/reduce pipeline: push
-aggregation operators into SHACL-AF, treat the constraint language as the place where
-derivation lives, and let a SHACL engine be the executor of record. The same move is
-proposed for query (see [`LOGIC-RDFQUERY.md`](LOGIC-RDFQUERY.md)).
+GMEOW authors derivation rules in `logic:` and projects supported rules to
+`sh:SPARQLRule`. The [SHACL Advanced Features Working Group Note, §§8.4 and 8.6](https://www.w3.org/TR/shacl-af/)<!-- cite:logic-shacl-af-shaclaf -->
+defines SPARQL rules and an execution procedure for one iteration, including
+when other rules can see inferred triples. It leaves repeated execution to
+implementations. A consumer requiring a fixed point must specify the iteration
+policy, rule order and termination conditions.
 
-GMEOW's position is the exact inverse, and it is not a matter of taste — it follows
-from Constitution **Principle 17** (the logic is canonical; OWL/Datalog/SHACL/SPARQL
-are projections of it), **Principle 4** (one canonical source; everything else a
-generated lossy projection), and **Principle 12** (compute outside the solver, but the
-*expressivity ceiling* is set by the canon, not by a downstream surface). Bolting
-computation onto SHACL would:
-
-- make a **constraint** language the home of **derivation**, conflating two notions the
-  logic set keeps distinct (a `constraint` is not a `derivation-rule`);
-- cap expressivity at what SHACL-AF's SPARQL fragment can say, rather than at what the
-  Turing-complete canon can say, and then have no honest account of what was lost;
-- create a **second source of truth** — computation authored on the SHACL surface that
-  no reasoner backs and no loss ledger governs.
-
-So GMEOW does not add map/reduce to SHACL. It authors derivation in `logic:` — which
-already has rules, recursion, stratified negation, and a reasoner behind them — and
-**projects** a SHACL-AF rule surface for any consumer that wants the computation
-expressed in standard SHACL. The projection is generated, drift-gated, and carries a
-preservation judgment at the boundary.
+For example, a sum computed before all invoices are visible can differ from
+the final sum. Adding the final total does not remove an earlier total from
+the graph. Share the graph snapshot and complete the inputs to an aggregate
+before comparing the projected result with native evaluation.
 
 ## What "map" and "reduce" are in the canon
 
@@ -62,31 +35,28 @@ The canon does not gain a new "map/reduce" construct; it already has the two hal
   ([`LOGIC-RUNTIME.md`](LOGIC-RUNTIME.md)); aggregation is a body form, not a separate
   paradigm, and it stays in the canon where a reasoner can evaluate it.
 
-The "pipeline" in the external proposal — a staged transform of one dataset into
-another — is, in GMEOW, the typed build DAG (`crates/pipeline`) whose stages each
-transform the in-memory carrier; that pipeline is itself governed by the canonical
-process model. The SHACL-AF surface is not where a pipeline *runs*; it is one of the
-forms a pipeline *step* can be **projected to** when a SHACL consumer needs it.
+In the [production pipeline](../../../../docs/PIPELINE_SPINE.md), one
+stage can prepare a projection of a rule for an external consumer. That
+consumer's execution protocol is a separate choice.
 
 ## The SHACL-AF projection
 
-A `logic:` derivation rule projects to a SHACL-AF **rule shape**, the standard SHACL
-construct for "derive new triples," distinct from the `sh:sparql` **constraint**
-shapes the result/frame projections emit (those validate; these derive):
+For the supported fragment, project a `logic:` derivation rule to a
+shape with a SHACL-AF rule. Keep the `sh:sparql` validation condition
+separate.
 
 - The rule's matched class (or a `sh:SPARQLTarget` when the trigger is value-keyed)
   becomes the shape's target.
 - The rule body + head become an `sh:rule` of kind `sh:SPARQLRule` carrying an
   `sh:construct`: the SPARQL `CONSTRUCT { head } WHERE { body }` lowering of the rule.
-  The body/head lowering is the **same** rule-to-relational lowering the Datalog and
-  N3 targets use ([`LOGIC-IR.md`](LOGIC-IR.md)); there is one lowering, reused, so the
-  surfaces cannot drift from each other.
+  Check its [intermediate representation](LOGIC-IR.md) against the
+  permitted body, head, context and binding scope of the target.
 - A rule's `logic:distinctBody` guard compares RDF term identity. Its two ordered
   variable arguments lower to `FILTER(!sameTerm(?A, ?B))`, preserving distinctions
   between RDF literals that have equal numeric values but different RDF terms.
-- A **reduce** rule lowers to an aggregating `CONSTRUCT` — `GROUP BY` over the group
-  key, the aggregate function in the projection — inside the same `sh:SPARQLRule`. The
-  map case is the non-aggregating special case of the same projector.
+- A **reduce** rule requires a grouped binding for the aggregate before the
+  `CONSTRUCT` template can use the value. The grouping key and multiplicity
+  of input bindings are part of the comparison.
 
 The projection is **not** the inverse of constraint validation and never re-expresses a
 `logic:` constraint as a rule: derivation and constraint are kept apart on the SHACL
@@ -103,18 +73,15 @@ The SHACL-AF surface is an **execution dialect of a fixed fragment**, so the pro
 declares its preservation in the loss ledger
 ([`LOGIC-CONFORMANCE.md`](LOGIC-CONFORMANCE.md), `target_meta`), never silently:
 
-- The faithfully projectable fragment is the **stratified Horn-with-aggregation**
-  fragment a SHACL-AF SPARQL rule can carry. Within it the projection is sound: every
-  triple the SHACL-AF rule derives is a triple the canonical rule derives.
-- **Full first-order** rule bodies (genuine quantifier/connective trees), **default
-  negation** beyond a stratified guard, **existential** (value-inventing) heads, and
-  the **modal / world / standpoint** context of a contextualized rule have no faithful
-  SHACL-AF rule form. They are **carried and flagged** in the canonical layer (lossless
-  under the canonical RDF-1.2 projection, reachable for execution through the
-  relational-core lowering), and recorded as ledgered drops on the SHACL-AF target —
-  never dropped in silence, exactly as the OWL/Datalog targets record their drops.
-- The preservation kind is therefore `SoundUnderApproximation`: the SHACL-AF rule
-  surface computes a sound subset, and the residue is disclosed, not lost.
+- A `SoundUnderApproximation` judgment requires every emitted triple to follow
+  from the canonical rule under the same bindings, graph visibility and
+  aggregation policy. For stratified guards, complete the lower strata first.
+- Quantifier structures outside the supported fragment, value invention and
+  contextual guards need explicit dispositions. Omitting an entire unsupported
+  rule and omitting its restrictive guard have different consequences. The
+  latter can add spurious conclusions and invalidate the soundness judgment.
+- Record each unsupported case in the loss ledger. A successful export by
+  itself establishes neither convergence nor completeness.
 
 The asymmetry is stated, not hidden, in the LOGIC-PATHS sense: the canon authors the
 rule; the SHACL-AF surface is **emit-only** today — there is no parse-back from

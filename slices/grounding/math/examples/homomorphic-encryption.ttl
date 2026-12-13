@@ -1,8 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# How homomorphic encryption works — flagship 2. A homomorphic-encryption scheme is a
-# ring homomorphism whose preservation law IS the property that makes it useful:
+# Homomorphic encryption preserves a selected operation through ciphertext evaluation.
 # Dec(E(a) ⊗ E(b)) = a · b — computation on ciphertexts corresponds to computation on
 # plaintexts. That law is authored as a real logic:Formula carried exactly in the canonical
 # logic: layer (the purest exercise of the one-way math: → logic: bridge). The scheme names

@@ -1,0 +1,71 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+
+@prefix logic: <https://blackcatinformatics.ca/logic/> .
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix ex: <http://example.org/protocol/> .
+
+ex:delivery a logic:Plan ;
+    gmeow:accordingTo ex:serviceAgreement ;
+    logic:planGoal ex:completedDelivery ;
+    logic:planSuccessMode logic:StrongPlanSuccess ;
+    logic:protocolMessage ex:offer, ex:accept, ex:deliver .
+
+ex:completedDelivery a gmeow:Goal .
+
+ex:clientScope a logic:ProtocolScope ;
+    logic:protocolIdentity ex:delivery ;
+    logic:protocolAgent ex:subscriber ;
+    logic:protocolRole ex:client .
+ex:providerScope a logic:ProtocolScope ;
+    logic:protocolIdentity ex:delivery ;
+    logic:protocolAgent ex:serviceOperator ;
+    logic:protocolRole ex:provider .
+
+ex:promise a gmeow:Commitment ;
+    gmeow:committedAgent ex:serviceOperator ;
+    gmeow:commitmentBeneficiary ex:subscriber ;
+    gmeow:intentionGoal ex:completedDelivery .
+
+ex:offer a logic:ProtocolMessage ;
+    logic:precondition ex:serviceAvailable ;
+    logic:capability ex:offerService ;
+    logic:messageSender ex:providerScope ;
+    logic:messageReceiver ex:clientScope ;
+    logic:messageMove ex:create .
+ex:create a logic:AxisMove ;
+    logic:moveAuthority ex:providerScope ;
+    logic:moveCommitment ex:promise ;
+    logic:moveFromPosition logic:ApprovalNull ;
+    logic:moveToPosition logic:ApprovalCreated .
+
+ex:accept a logic:ProtocolMessage ;
+    logic:precondition ex:offerOutstanding ;
+    logic:capability ex:acceptService ;
+    logic:messageSender ex:clientScope ;
+    logic:messageReceiver ex:providerScope ;
+    logic:messagePrerequisite ex:offer ;
+    logic:messageMove ex:detach .
+ex:detach a logic:AxisMove ;
+    logic:moveAuthority ex:clientScope ;
+    logic:moveCommitment ex:promise ;
+    logic:moveFromPosition logic:ApprovalCreated ;
+    logic:moveToPosition logic:ApprovalDetached .
+
+ex:deliver a logic:ProtocolMessage ;
+    logic:precondition ex:serviceAccepted ;
+    logic:capability ex:deliverService ;
+    logic:messageSender ex:providerScope ;
+    logic:messageReceiver ex:clientScope ;
+    logic:messagePrerequisite ex:accept ;
+    logic:messageMove ex:discharge .
+ex:discharge a logic:AxisMove ;
+    logic:moveAuthority ex:providerScope ;
+    logic:moveCommitment ex:promise ;
+    logic:moveFromPosition logic:ApprovalDetached ;
+    logic:moveToPosition logic:ApprovalDischarged .
+
+# The recorded prefix stops before acceptance.
+ex:offerOccurrence logic:instantiatesPlan ex:delivery ;
+    gmeow:wasAssociatedWith ex:serviceOperator ;
+    logic:instantiatesSchema ex:offer .

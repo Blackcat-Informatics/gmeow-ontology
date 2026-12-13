@@ -110,8 +110,8 @@ gUFO and other external formalisms are typed target views of the canonical kerne
   dialects in `slices/grounding/logic`. The grounding term is the source and the external vocabulary
   the target. A domain slice uses the grounding term and never authors a competing grounding.
   Correspondences ship in the meta-level `graph/correspondence-laws` graph of `gmeow.gts`; SSSOM,
-  EDOAL and FnO are generated views. Read [docs/GROUNDING.md](./docs/GROUNDING.md),
-  [docs/foundational-bridging.md](./docs/foundational-bridging.md) and the owning slice's design set
+  EDOAL and FnO are generated views. Read [slices/grounding/README.md](slices/grounding/README.md),
+  [slices/grounding/logic/design/LOGIC-BRIDGES.md](slices/grounding/logic/design/LOGIC-BRIDGES.md) and the owning slice's design set
   before editing these seams.
 * **Typed views.** OWL and RDFS, Datalog, SHACL, Prolog and gUFO are typed views of the `logic:`
   core. BFO, OBO and RO, SUMO, DUL, YAMATO and OpenCyc are commitment-shifting `BridgeView`s. `math:`
@@ -130,7 +130,7 @@ gUFO and other external formalisms are typed target views of the canonical kerne
   in exactly one slice.
 * **Canonical design sets.** [`slices/grounding/logic/design/`](./slices/grounding/logic/design/),
   [`slices/core/inhabitation/design/`](./slices/core/inhabitation/design/) and
-  [`docs/APPLIED_CATEGORY_THEORY/`](./docs/APPLIED_CATEGORY_THEORY/) are canonical. Read the relevant
+  [`slices/grounding/logic/design/correspondence/`](slices/grounding/logic/design/correspondence/) are canonical. Read the relevant
   ones in full before working in those areas.
 
 ### Validation is authored in `logic:`, never on a shape surface (Principle 17)

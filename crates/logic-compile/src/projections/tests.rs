@@ -1293,7 +1293,7 @@ fn down_projections_disclose_formula_residue_and_gate_passes() {
     let program = LogicProgram::new(vec![], vec![], vec![], None).with_formulas(sample_formulas());
 
     // The Horn-fragment targets disclose the full-FOL formula layer as a per-instance
-    // actual drop — carried+flagged, never silently dropped (take1 §10.1 legalization).
+    // actual drop — carried+flagged, never silently dropped.
     let mut loss = LossLedger::new();
     let owl = rdf::project_owl_dl(&program, &mut loss).expect("owl-dl ok");
     let owl_drops = actual_drops(&loss, "owl-dl");

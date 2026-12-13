@@ -597,8 +597,8 @@ fn term_academic_surface(
     if let Some(role) = &term.box_role {
         heading(&mut out, 2, model.ui("body_box_role"));
         let label = box_role_label(role);
-        if model.four_boxes.is_some() {
-            let href = rel(&from, &Page::FourBoxes.dir());
+        if model.publications.pages.contains_key("four-boxes") {
+            let href = rel(&from, "four-boxes");
             line(
                 &mut out,
                 &format!(

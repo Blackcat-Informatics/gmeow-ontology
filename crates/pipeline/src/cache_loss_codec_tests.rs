@@ -188,9 +188,9 @@ fn binary_handle_codecs_preserve_mixed_loss_vectors_and_following_fields() {
         selected_templates::SelectedTemplate,
     };
 
-    // Complete original packets pin the native wire and actual producer identities.
+    // Complete packets pin the native wire and actual producer identities.
     let check_reference = |case: &str, program: &CorrespondenceProgram| {
-        let reference = include_str!("cache/fixtures/correspondence-cbor-v1.txt")
+        let reference = include_str!("cache/fixtures/correspondence-cbor-v2.txt")
             .lines()
             .map(|line| line.split('|').collect::<Vec<_>>())
             .find(|fields| fields[0] == case)
@@ -493,6 +493,7 @@ fn binary_handle_codecs_preserve_mixed_loss_vectors_and_following_fields() {
             template: "synthetic template".into(),
             selected: vec![selected],
             lossy_drops: vec!["first λ\0".into(), "second".into()],
+            lowering_residue: vec!["missing filter".into()],
         }],
     };
     check_reference("rich", &rich);

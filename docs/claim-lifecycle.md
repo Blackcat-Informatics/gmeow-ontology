@@ -3,6 +3,9 @@
 
 # Claim lifecycle
 
+Read [revision and erasure](POSITIONS/revision-and-erasure.md) for a worked
+example of the differences between correction, withdrawal and removal.
+
 Ordinary revision retains history and suppresses a record its holder withdrew or
 superseded from display with `gmeow:displayable false` (Constitution Principle 10). Suppression
 does not establish whether the earlier claim was valid. Lifecycle relations carry
@@ -29,8 +32,8 @@ names the performing agent.
 
 ## Correction is not suppression
 
-Correction and suppression are two different acts. "It is blue" answered by "No, it
-is red, you are wrong, I checked" does not erase the evidence of blue.
+In the [door example](POSITIONS/standpoints.md), the inspection disputes the
+reported colour. The archive retains both accounts.
 
 - A correction derives no `gmeow:supersedes` and no `gmeow:supersededBy`, and it is
   no reason to set `gmeow:displayable false` on the corrected claim. The corrected
@@ -40,7 +43,7 @@ is red, you are wrong, I checked" does not erase the evidence of blue.
   projection. Principle 10 names the cases that do prompt suppression.
 - A succession or a retraction is a standpoint changing its own position. Neither
   is a dispute, and neither is weakened by the rule above.
-- Only the claim's own holder ends its liveness or supersedes it. A succession or a
+- Only the holder can end or replace a claim. A succession or a
   retraction asserted by another party is that party's claim about the target and
   neither ends the target's liveness for a reader nor prompts its suppression. The
   ranking constraints read a succession, correction or retraction only when it is made

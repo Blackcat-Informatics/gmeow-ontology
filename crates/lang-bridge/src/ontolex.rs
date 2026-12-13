@@ -32,10 +32,13 @@ use gmeow_logic_compile::ir::{
     Correspondence, CorrespondenceLaw, CorrespondenceRelation, Determinacy, DischargeVerdict,
     LawClaimIr, MorphismClass, MorphismKind, PreservationKind,
 };
-use purrdf::{DatasetView, GraphMatch, RdfDataset, TermId, TermRef, TermValue, parse_dataset};
+use purrdf::{DatasetView, GraphMatch, RdfDataset, TermId, TermRef, parse_dataset};
 
 use crate::bridge::{Bridge, IngestDiagnostic, LangFailure, Lifted};
 use crate::emit::{digest16, ntriples_sorted};
+use crate::rdf_scan::{
+    iri_id, iri_of, literal_of, objects, subjects_with_object, term_label, word_lexeme,
+};
 use crate::registry::{
     EmittedArtifact, LangEmission, LangProjectionInput, LangProjectionTarget, NamedSource,
 };
@@ -106,57 +109,19 @@ fn unrepresentable(construct: impl Into<String>) -> IngestDiagnostic {
     }
 }
 
-/// A short display string for a term (an IRI in angle brackets, else a blank-node marker) —
-/// used only to name the offending construct in a hard-fail diagnostic.
-fn term_label(ds: &RdfDataset, id: TermId) -> String {
-    match ds.resolve(id) {
-        TermRef::Iri(iri) => format!("<{iri}>"),
-        TermRef::Blank { label, .. } => format!("_:{label}"),
-        TermRef::Literal { lexical, .. } => format!("\"{lexical}\""),
-        TermRef::Triple { .. } => "<<triple term>>".to_owned(),
-    }
-}
-
-/// Resolve an IRI to its interned [`TermId`] in `ds`, if the IRI is present at all.
-fn iri_id(ds: &RdfDataset, iri: &str) -> Option<TermId> {
-    ds.term_id_by_value(&TermValue::iri(iri))
-}
-
-/// The object [`TermId`]s of every `(subject, predicate)` quad, in a deterministic order
-/// (sorted by their resolved display string, so authoring/interning order is immaterial).
-fn objects(ds: &RdfDataset, subject: TermId, predicate_iri: &str) -> Vec<TermId> {
-    let Some(pid) = iri_id(ds, predicate_iri) else {
-        return Vec::new();
-    };
-    let mut out: Vec<TermId> = ds
-        .quads_for_pattern(Some(subject), Some(pid), None, GraphMatch::Any)
-        .map(|q| q.o)
-        .collect();
-    out.sort_by_cached_key(|&o| term_label(ds, o));
-    out.dedup();
-    out
-}
-
-/// The IRI string of a term, or `None` if it is not an IRI.
-fn iri_of(ds: &RdfDataset, id: TermId) -> Option<String> {
-    match ds.resolve(id) {
-        TermRef::Iri(iri) => Some(iri.to_owned()),
-        _ => None,
-    }
-}
-
-/// The lexical text of a literal term, or `None` if it is not a literal.
-fn literal_of(ds: &RdfDataset, id: TermId) -> Option<String> {
-    match ds.resolve(id) {
-        TermRef::Literal { lexical, .. } => Some(lexical.to_owned()),
-        _ => None,
-    }
-}
-
-/// The local name of an IRI (the segment after the last `#` or `/`) — used to key a lexinfo
-/// morphological feature by its bare name (`number`, `gender`, `plural`).
-fn local_name(iri: &str) -> &str {
-    iri.rsplit(['#', '/']).next().unwrap_or(iri)
+/// Read named OntoLex endpoints without picking an arbitrary first value.
+fn named(ds: &RdfDataset, node: TermId, local: &str) -> Result<Vec<String>, IngestDiagnostic> {
+    objects(ds, node, &format!("{ONTOLEX_NS}{local}"))
+        .into_iter()
+        .map(|id| {
+            iri_of(ds, id).ok_or_else(|| {
+                unrepresentable(format!(
+                    "ontolex:{local} on {} requires a named endpoint",
+                    term_label(ds, node)
+                ))
+            })
+        })
+        .collect()
 }
 
 /// The single written representation of a form node (`ontolex:canonicalForm` /
@@ -187,39 +152,82 @@ fn written_rep(ds: &RdfDataset, form_node: TermId, role: &str) -> Result<String,
     }
 }
 
-/// Collect the typed morphological features an `ontolex:otherForm` node carries: every lexinfo
-/// predicate on the form node (other than `ontolex:writtenRep`) becomes a [`MorphFeature`]
-/// keyed by the predicate's local name, its value the object's local name (an IRI value such
-/// as `lexinfo:plural`) or lexical form (a literal value). Deterministic: features sort by
-/// key, values by value.
-fn morph_features(ds: &RdfDataset, form_node: TermId) -> Vec<MorphFeature> {
+/// Extract only names from LexInfo IRIs. A free literal or an IRI from another
+/// vocabulary cannot safely be reconstructed as a LexInfo individual.
+fn morph_features(
+    ds: &RdfDataset,
+    form_node: TermId,
+) -> Result<Vec<MorphFeature>, IngestDiagnostic> {
     let mut by_key: std::collections::BTreeMap<String, std::collections::BTreeSet<String>> =
         std::collections::BTreeMap::new();
     for q in ds.quads_for_pattern(Some(form_node), None, None, GraphMatch::Any) {
         let Some(pred_iri) = iri_of(ds, q.p) else {
             continue;
         };
-        if !pred_iri.starts_with(LEXINFO_NS) {
+        let Some(key) = pred_iri.strip_prefix(LEXINFO_NS) else {
             continue;
-        }
+        };
         let value = iri_of(ds, q.o)
-            .map(|iri| local_name(&iri).to_owned())
-            .or_else(|| literal_of(ds, q.o));
-        if let Some(value) = value {
-            by_key
-                .entry(local_name(&pred_iri).to_owned())
-                .or_default()
-                .insert(value);
-        }
+            .and_then(|iri| {
+                iri.strip_prefix(LEXINFO_NS)
+                    .filter(|v| !v.is_empty())
+                    .map(str::to_owned)
+            })
+            .ok_or_else(|| {
+                unrepresentable(format!(
+                    "LexInfo feature <{pred_iri}> has an unrepresentable value {}",
+                    term_label(ds, q.o)
+                ))
+            })?;
+        by_key.entry(key.to_owned()).or_default().insert(value);
     }
-    by_key
+    Ok(by_key
         .into_iter()
         .map(|(key, values)| MorphFeature {
             key,
             values: values.into_iter().collect(),
             layer: None,
         })
-        .collect()
+        .collect())
+}
+
+/// Source-scoped canonical labels make anonymous senses independent of both the
+/// Turtle statement order and the parser's allocation of blank identifiers.
+fn canonical_blanks(
+    ds: &RdfDataset,
+) -> Result<std::collections::BTreeMap<TermId, String>, IngestDiagnostic> {
+    let canonical = purrdf::try_canonicalize(
+        ds,
+        &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+    )
+    .map_err(|error| {
+        unrepresentable(format!(
+            "OntoLex canonicalization failed for anonymous resources: {error}"
+        ))
+    })?;
+    let scope = digest16("lang-ontolex-document", canonical.nquads());
+    Ok(canonical
+        .labels()
+        .map(|(id, label)| (id, format!("{scope}#_:{label}")))
+        .collect())
+}
+
+fn resource_identity(
+    ds: &RdfDataset,
+    id: TermId,
+    blanks: &std::collections::BTreeMap<TermId, String>,
+) -> Result<String, IngestDiagnostic> {
+    match ds.resolve(id) {
+        TermRef::Iri(iri) => Ok(iri.to_owned()),
+        TermRef::Blank { .. } => blanks
+            .get(&id)
+            .cloned()
+            .ok_or_else(|| unrepresentable("missing canonical blank label")),
+        _ => Err(unrepresentable(format!(
+            "expected a lexical resource, got {}",
+            term_label(ds, id)
+        ))),
+    }
 }
 
 /// A lifted lexical entry: its lexeme form, the inflected word forms, and the sense inventory
@@ -230,7 +238,9 @@ struct LiftedEntry {
     /// The part-of-speech IRI declared through `lexinfo:partOfSpeech`, where present.
     part_of_speech: Option<String>,
     /// The inflected forms (`ontolex:otherForm`), each a [`Form::WordForm`] over the lexeme.
-    word_forms: Vec<Form>,
+    word_forms: Vec<(Form, String)>,
+    denotes: Vec<String>,
+    entry_concepts: Vec<String>,
     /// The sense inventory: `(ontolex sense identity, optional evoked concept IRI, glosses)`.
     senses: Vec<LiftedSense>,
 }
@@ -240,15 +250,20 @@ struct LiftedEntry {
 struct LiftedSense {
     /// A stable identity string for the sense (its OntoLex IRI, or a content key for a blank).
     identity: String,
-    /// The `lang:LexicalConcept` this sense evokes (`ontolex:evokes`), where declared.
-    evokes: Option<String>,
+    /// All declared sense-to-concept links.
+    evokes: Vec<String>,
+    reference: Option<String>,
     /// The `skos:definition` gloss texts — dropped from the form view, flagged as residue.
     glosses: Vec<String>,
 }
 
 /// Lift one `ontolex:LexicalEntry` subject into its lexeme, word forms, and sense inventory,
 /// or HARD FAIL naming the construct the lift cannot represent.
-fn lift_entry(ds: &RdfDataset, entry: TermId) -> Result<LiftedEntry, IngestDiagnostic> {
+fn lift_entry(
+    ds: &RdfDataset,
+    entry: TermId,
+    blanks: &std::collections::BTreeMap<TermId, String>,
+) -> Result<LiftedEntry, IngestDiagnostic> {
     // The lemma: the single canonical form's single written representation.
     let canonical = objects(ds, entry, &format!("{ONTOLEX_NS}canonicalForm"));
     let canonical = match canonical.as_slice() {
@@ -301,32 +316,34 @@ fn lift_entry(ds: &RdfDataset, entry: TermId) -> Result<LiftedEntry, IngestDiagn
     // The inflected forms: each ontolex:otherForm's written representation + morph features.
     let mut word_forms = Vec::new();
     for other in objects(ds, entry, &format!("{ONTOLEX_NS}otherForm")) {
-        // The written rep is validated (single literal) even though it is not stored on the
-        // form: an otherForm with an ambiguous/missing surface is a hard fail, not a silent
-        // skip, and the surface itself lives on the SurfaceForm stratum, never on the form.
-        let _surface = written_rep(ds, other, "otherForm")?;
-        word_forms.push(Form::WordForm {
-            sign_system: ONTOLEX_SIGN_SYSTEM.to_owned(),
-            lexeme: Box::new(lexeme.clone()),
-            features: morph_features(ds, other),
-        });
+        let surface = written_rep(ds, other, "otherForm")?;
+        word_forms.push((
+            Form::WordForm {
+                sign_system: ONTOLEX_SIGN_SYSTEM.to_owned(),
+                lexeme: Box::new(lexeme.clone()),
+                features: morph_features(ds, other)?,
+            },
+            surface,
+        ));
     }
 
     // The sense inventory: each ontolex:sense, its evoked concept, and its glosses.
     let mut senses = Vec::new();
     for sense in objects(ds, entry, &format!("{ONTOLEX_NS}sense")) {
-        let identity = iri_of(ds, sense).unwrap_or_else(|| {
-            // A blank sense node keys on the entry + a content-address of its written lemma so
-            // it stays stable across runs of the same lexicon.
-            format!(
-                "{}#sense-{}",
-                term_label(ds, entry),
-                digest16("lang-ontolex-blank-sense", &lexeme.content_key())
-            )
-        });
-        let evokes = objects(ds, sense, &format!("{ONTOLEX_NS}evokes"))
-            .first()
-            .and_then(|&c| iri_of(ds, c));
+        let identity = resource_identity(ds, sense, blanks)?;
+        if !objects(ds, sense, &format!("{ONTOLEX_NS}evokes")).is_empty() {
+            return Err(unrepresentable(
+                "ontolex:evokes has entry domain. Use ontolex:isLexicalizedSenseOf on a sense",
+            ));
+        }
+        let evokes = named(ds, sense, "isLexicalizedSenseOf")?;
+        let mut references = named(ds, sense, "reference")?;
+        if references.len() > 1 {
+            return Err(unrepresentable(format!(
+                "multiple ontolex:reference values on {identity}"
+            )));
+        }
+        let reference = references.pop();
         let mut glosses: Vec<String> = objects(ds, sense, &format!("{SKOS_NS}definition"))
             .into_iter()
             .filter_map(|g| literal_of(ds, g))
@@ -336,11 +353,28 @@ fn lift_entry(ds: &RdfDataset, entry: TermId) -> Result<LiftedEntry, IngestDiagn
         senses.push(LiftedSense {
             identity,
             evokes,
+            reference,
             glosses,
         });
     }
 
+    let mut denotes = named(ds, entry, "denotes")?;
+    denotes.retain(|target| {
+        !senses
+            .iter()
+            .any(|sense| sense.reference.as_ref() == Some(target))
+    });
+    if !denotes.is_empty() && senses.len() > 1 {
+        return Err(unrepresentable(format!(
+            "ambiguous ontolex:denotes on {} requires sense-level ontolex:reference",
+            term_label(ds, entry)
+        )));
+    }
+    let mut entry_concepts = named(ds, entry, "evokes")?;
+    entry_concepts.retain(|concept| !senses.iter().any(|s| s.evokes.contains(concept)));
     Ok(LiftedEntry {
+        denotes,
+        entry_concepts,
         lexeme,
         part_of_speech,
         word_forms,
@@ -412,7 +446,7 @@ fn escape_literal(s: &str) -> String {
 /// identifier) is emitted as an IRI reference; anything else is a plain string literal, so a
 /// human-readable source label is still carried faithfully.
 fn vantage_object(source_vantage: &str) -> String {
-    if source_vantage.contains("://") {
+    if source_vantage.contains("://") || source_vantage.starts_with("urn:") {
         format!("<{source_vantage}>")
     } else {
         format!("\"{}\"", escape_literal(source_vantage))
@@ -444,21 +478,78 @@ fn lift_to_lines(entries: &[LiftedEntry], source_vantage: &str) -> Vec<String> {
             lines.push(format!("<{lexeme_iri}> <{LANG_NS}partOfSpeech> <{pos}> ."));
         }
 
-        for word_form in &entry.word_forms {
+        for (word_form, surface) in &entry.word_forms {
             let wf_iri = format!(
                 "{ONTOLEX_LIFT_BASE}wordform/{}",
-                digest16("lang-ontolex-wordform", &word_form.content_key())
+                digest16(
+                    "lang-ontolex-wordform",
+                    &format!("{}\u{1f}{surface}", word_form.content_key())
+                )
             );
             lines.push(format!("<{wf_iri}> <{RDF_TYPE}> <{LANG_NS}WordForm> ."));
             lines.push(format!("<{wf_iri}> <{LANG_NS}lexemeOf> <{lexeme_iri}> ."));
+            lines.push(format!(
+                "<{wf_iri}> <{RDFS_LABEL}> \"{}\" .",
+                escape_literal(surface)
+            ));
+            lines.push(format!(
+                "<{wf_iri}> <{LANG_NS}inSignSystem> <{ONTOLEX_SIGN_SYSTEM}> ."
+            ));
+            if let Form::WordForm { features, .. } = word_form {
+                for feat in features {
+                    for value in &feat.values {
+                        let feature = format!("{wf_iri}/feature/{}", digest16(&feat.key, value));
+                        lines.push(format!("<{wf_iri}> <{LANG_NS}morphFeature> <{feature}> ."));
+                        lines.push(format!(
+                            "<{feature}> <{RDF_TYPE}> <{LANG_NS}MorphFeature> ."
+                        ));
+                        lines.push(format!(
+                            "<{feature}> <{LANG_NS}featureKey> <{LEXINFO_NS}{}> .",
+                            feat.key
+                        ));
+                        lines.push(format!(
+                            "<{feature}> <{LANG_NS}featureValue> <{LEXINFO_NS}{value}> ."
+                        ));
+                    }
+                }
+            }
         }
 
+        lines.push(format!(
+            "<{lexeme_iri}> <{LANG_NS}inSignSystem> <{ONTOLEX_SIGN_SYSTEM}> ."
+        ));
+        let emit_reference = |lines: &mut Vec<String>, reference: &str, sense: Option<&str>| {
+            let context = digest16("lexicon", source_vantage);
+            let owner = sense.unwrap_or(&lexeme_iri);
+            let den = format!("{owner}/denotation/{}", digest16(&context, reference));
+            lines.push(format!("<{den}> <{RDF_TYPE}> <{LANG_NS}Denotation> ."));
+            lines.push(format!("<{den}> <{LANG_NS}denotedForm> <{lexeme_iri}> ."));
+            lines.push(format!(
+                "<{den}> <{LANG_NS}denotationTarget> <{reference}> ."
+            ));
+            lines.push(format!(
+                "<{den}> <{LANG_NS}denotationKind> <{LANG_NS}denotesEntity> ."
+            ));
+            lines.push(format!(
+                "<{den}> <{LANG_NS}denotationContext> <{ONTOLEX_LIFT_BASE}context/{context}> ."
+            ));
+            if let Some(sense) = sense {
+                lines.push(format!("<{den}> <{LANG_NS}viaSense> <{sense}> ."));
+            }
+        };
+        for target in &entry.denotes {
+            emit_reference(&mut lines, target, None);
+        }
         for sense in &entry.senses {
             let sense_iri = format!(
                 "{ONTOLEX_LIFT_BASE}sense/{}",
                 digest16(
                     "lang-ontolex-sense",
-                    &format!("{}\u{1f}{}", entry.lexeme.content_key(), sense.identity)
+                    &format!(
+                        "{source_vantage}\u{1f}{}\u{1f}{}",
+                        entry.lexeme.content_key(),
+                        sense.identity
+                    )
                 )
             );
             lines.push(format!("<{sense_iri}> <{RDF_TYPE}> <{LANG_NS}Sense> ."));
@@ -466,7 +557,10 @@ fn lift_to_lines(entries: &[LiftedEntry], source_vantage: &str) -> Vec<String> {
             // The sense is HELD FROM its source lexicon: the sense inventory is the lexicon's
             // vantage-held claim, never an unattributed fact.
             lines.push(format!("<{sense_iri}> <{GMEOW_VANTAGE}> {vantage} ."));
-            if let Some(concept_iri) = &sense.evokes {
+            if let Some(reference) = &sense.reference {
+                emit_reference(&mut lines, reference, Some(&sense_iri));
+            }
+            for concept_iri in &sense.evokes {
                 let concept_lift_iri = format!(
                     "{ONTOLEX_LIFT_BASE}concept/{}",
                     digest16("lang-ontolex-concept", concept_iri)
@@ -488,6 +582,11 @@ fn lift_to_lines(entries: &[LiftedEntry], source_vantage: &str) -> Vec<String> {
 fn gloss_drops(entries: &[LiftedEntry]) -> Vec<String> {
     let mut drops = Vec::new();
     for entry in entries {
+        for concept in &entry.entry_concepts {
+            drops.push(format!(
+                "entry-level ontolex:evokes <{concept}> lacks a sense assignment"
+            ));
+        }
         for sense in &entry.senses {
             for gloss in &sense.glosses {
                 drops.push(format!(
@@ -509,16 +608,14 @@ fn gloss_drops(entries: &[LiftedEntry]) -> Vec<String> {
 /// source with no `ontolex:LexicalEntry` at all is a hard fail (an empty "lexicon" is not one).
 fn parse_lexicon(bytes: &[u8]) -> Result<Vec<LiftedEntry>, IngestDiagnostic> {
     // A clean non-UTF-8 diagnostic before handing the bytes to the Turtle parser.
-    if let Err(e) = std::str::from_utf8(bytes) {
-        return Err(IngestDiagnostic {
-            failure_class: LangFailure::NonUtf8Surface,
-            construct: format!(
-                "non-UTF-8 OntoLex input: {} byte(s), first invalid byte at index {}",
-                bytes.len(),
-                e.valid_up_to()
-            ),
-        });
-    }
+    std::str::from_utf8(bytes).map_err(|e| IngestDiagnostic {
+        failure_class: LangFailure::NonUtf8Surface,
+        construct: format!(
+            "non-UTF-8 OntoLex input: {} byte(s), first invalid byte at index {}",
+            bytes.len(),
+            e.valid_up_to()
+        ),
+    })?;
     let ds = parse_dataset(bytes, "text/turtle", None)
         .map_err(|e| unrepresentable(format!("OntoLex lexicon does not parse as Turtle: {e}")))?;
 
@@ -543,9 +640,10 @@ fn parse_lexicon(bytes: &[u8]) -> Result<Vec<LiftedEntry>, IngestDiagnostic> {
         ));
     }
 
+    let blanks = canonical_blanks(&ds)?;
     entry_ids
         .into_iter()
-        .map(|entry| lift_entry(&ds, entry))
+        .map(|entry| lift_entry(&ds, entry, &blanks))
         .collect()
 }
 
@@ -581,7 +679,7 @@ impl Bridge for OntoLexBridge {
         let mut forms: Vec<Form> = Vec::new();
         for entry in &entries {
             forms.push(entry.lexeme.clone());
-            forms.extend(entry.word_forms.iter().cloned());
+            forms.extend(entry.word_forms.iter().map(|(form, _)| form.clone()));
         }
 
         // The surfaces: the lemma of each lexeme is its canonical written surface.
@@ -592,7 +690,7 @@ impl Bridge for OntoLexBridge {
                     text: lemma.clone(),
                     script: "Zyyy".to_owned(),
                     encoding: "UTF-8".to_owned(),
-                    normalization: "NFC".to_owned(),
+                    normalization: crate::normalization_label(lemma).to_owned(),
                     collation: "und".to_owned(),
                 }),
                 _ => None,
@@ -653,7 +751,7 @@ impl Bridge for OntoLexBridge {
 /// Every epistemic stratum OntoLex-Lemon has no slot for — enumerated per emission so the
 /// form-view flattening is carried and flagged, never hidden (charter §OntoLex declared loss).
 const ONTOLEX_FLATTENED_STRATA: &[&str] = &[
-    "lang:vantage / perspectival standpoint has no OntoLex-Lemon target: the sense inventory \
+    "gmeow:vantage / perspectival standpoint has no OntoLex-Lemon target: the sense inventory \
      flattens to unattributed lexical structure",
     "lang:InterpretationAct and co-resident lang:Reading alternatives with held support have no \
      OntoLex-Lemon form",
@@ -701,13 +799,9 @@ fn emit_lexicon(source: &NamedSource) -> Result<Option<LangEmission>, IngestDiag
     let mut lines: Vec<String> = Vec::new();
     let mut unmapped: Vec<String> = Vec::new();
 
+    let blanks = canonical_blanks(&ds)?;
     for lex in lexemes {
-        let lex_iri = crate::rdf_scan::iri_of(&ds, lex).unwrap_or_else(|| {
-            format!(
-                "{ONTOLEX_FORWARD_BASE}anon/{}",
-                digest16("lang-ontolex-anon", &crate::rdf_scan::term_label(&ds, lex))
-            )
-        });
+        let lex_iri = resource_identity(&ds, lex, &blanks)?;
         let entry_iri = format!(
             "{ONTOLEX_FORWARD_BASE}entry/{}",
             digest16("lang-ontolex-fwd-entry", &lex_iri)
@@ -761,17 +855,21 @@ fn emit_lexicon(source: &NamedSource) -> Result<Option<LangEmission>, IngestDiag
 
         // Inflected forms: every lang:WordForm whose lang:inflectionOf is this lexeme, with its
         // morphological features lowered to lexinfo properties where mapped.
-        for wf in crate::rdf_scan::subjects_with_object(&ds, &format!("{LANG_NS}inflectionOf"), lex)
-        {
-            let wf_iri = crate::rdf_scan::iri_of(&ds, wf).unwrap_or_else(|| {
-                format!(
-                    "{ONTOLEX_FORWARD_BASE}anon-wf/{}",
-                    digest16(
-                        "lang-ontolex-anon-wf",
-                        &crate::rdf_scan::term_label(&ds, wf)
-                    )
-                )
-            });
+        let mut words = subjects_with_object(&ds, &format!("{LANG_NS}lexemeOf"), lex);
+        for word in subjects_with_object(&ds, &format!("{LANG_NS}inflectionOf"), lex) {
+            if !words.contains(&word) {
+                words.push(word);
+            }
+        }
+        let mut denotations = subjects_with_object(&ds, &format!("{LANG_NS}denotedForm"), lex);
+        for wf in words {
+            word_lexeme(&ds, wf)?;
+            denotations.extend(subjects_with_object(
+                &ds,
+                &format!("{LANG_NS}denotedForm"),
+                wf,
+            ));
+            let wf_iri = resource_identity(&ds, wf, &blanks)?;
             let other_iri = format!(
                 "{ONTOLEX_FORWARD_BASE}form/{}",
                 digest16("lang-ontolex-fwd-other", &wf_iri)
@@ -792,6 +890,10 @@ fn emit_lexicon(source: &NamedSource) -> Result<Option<LangEmission>, IngestDiag
                 let val = crate::rdf_scan::object_iri(&ds, feat, &format!("{LANG_NS}featureValue"));
                 match (key.as_deref(), val.as_deref()) {
                     (Some(k), Some(v)) => {
+                        if k.starts_with(LEXINFO_NS) && v.starts_with(LEXINFO_NS) {
+                            lines.push(format!("<{other_iri}> <{k}> <{v}> ."));
+                            continue;
+                        }
                         let kl = crate::rdf_scan::local_name(k);
                         let vl = crate::rdf_scan::local_name(v);
                         match map_feature(kl, vl) {
@@ -812,18 +914,44 @@ fn emit_lexicon(source: &NamedSource) -> Result<Option<LangEmission>, IngestDiag
             }
         }
 
+        let mut references = std::collections::BTreeMap::new();
+        for den in denotations {
+            let kind = crate::rdf_scan::object_iri(&ds, den, &format!("{LANG_NS}denotationKind"));
+            if !["denotesEntity", "denotesClass"]
+                .iter()
+                .any(|k| kind.as_deref() == Some(&format!("{LANG_NS}{k}")))
+            {
+                continue;
+            }
+            let Some(target) =
+                crate::rdf_scan::object_iri(&ds, den, &format!("{LANG_NS}denotationTarget"))
+            else {
+                unmapped.push(format!("{} has no named reference", term_label(&ds, den)));
+                continue;
+            };
+            lines.push(format!("<{entry_iri}> <{ONTOLEX_NS}denotes> <{target}> ."));
+            if let Some(sense) = crate::rdf_scan::one_lang(&ds, den, "viaSense")? {
+                if crate::rdf_scan::one_lang(&ds, sense, "senseOf")? != Some(lex) {
+                    return Err(unrepresentable(format!(
+                        "{} routes through a sense of another lexeme",
+                        term_label(&ds, den)
+                    )));
+                }
+                if references
+                    .insert(sense, target.clone())
+                    .is_some_and(|old| old != target)
+                {
+                    return Err(unrepresentable(format!(
+                        "{} has competing references under functional ontolex:reference",
+                        term_label(&ds, sense)
+                    )));
+                }
+            }
+        }
         // Senses: every lang:Sense whose lang:senseOf is this lexeme, its gloss carried as
         // skos:definition (the forward projection DOES carry the gloss the ingest lift shed).
         for sense in crate::rdf_scan::subjects_with_object(&ds, &format!("{LANG_NS}senseOf"), lex) {
-            let sense_src = crate::rdf_scan::iri_of(&ds, sense).unwrap_or_else(|| {
-                format!(
-                    "{ONTOLEX_FORWARD_BASE}anon-sense/{}",
-                    digest16(
-                        "lang-ontolex-anon-sense",
-                        &crate::rdf_scan::term_label(&ds, sense)
-                    )
-                )
-            });
+            let sense_src = resource_identity(&ds, sense, &blanks)?;
             let sense_iri = format!(
                 "{ONTOLEX_FORWARD_BASE}sense/{}",
                 digest16("lang-ontolex-fwd-sense", &sense_src)
@@ -832,6 +960,23 @@ fn emit_lexicon(source: &NamedSource) -> Result<Option<LangEmission>, IngestDiag
             lines.push(format!(
                 "<{sense_iri}> <{RDF_TYPE}> <{ONTOLEX_NS}LexicalSense> ."
             ));
+            if let Some(reference) = references.get(&sense) {
+                lines.push(format!(
+                    "<{sense_iri}> <{ONTOLEX_NS}reference> <{reference}> ."
+                ));
+            }
+            for concept in objects(&ds, sense, &format!("{LANG_NS}evokes")) {
+                let concept = iri_of(&ds, concept).ok_or_else(|| {
+                    unrepresentable("lang:evokes requires a named concept for this projection")
+                })?;
+                lines.push(format!(
+                    "<{sense_iri}> <{ONTOLEX_NS}isLexicalizedSenseOf> <{concept}> ."
+                ));
+                lines.push(format!("<{entry_iri}> <{ONTOLEX_NS}evokes> <{concept}> ."));
+                lines.push(format!(
+                    "<{concept}> <{RDF_TYPE}> <{ONTOLEX_NS}LexicalConcept> ."
+                ));
+            }
             if let Some(gloss) = crate::rdf_scan::label_of(&ds, sense) {
                 lines.push(format!(
                     "<{sense_iri}> <{SKOS_NS}definition> \"{}\" .",
@@ -888,6 +1033,13 @@ fn emit_lexicon(source: &NamedSource) -> Result<Option<LangEmission>, IngestDiag
         leg_pair: None,
         emitted_reading_count: None,
         source_iri,
+        dropped_iris: vec![
+            format!("{}vantage", gmeow_ns::GMEOW_NS),
+            format!("{}InterpretationAct", gmeow_ns::LANG_NS),
+            format!("{}Reading", gmeow_ns::LANG_NS),
+            format!("{}Translation", gmeow_ns::LANG_NS),
+            format!("{}denotationKind", gmeow_ns::LANG_NS),
+        ],
         unsupported: residue,
         grammar_reparse: None,
         round_trip_holds: false,

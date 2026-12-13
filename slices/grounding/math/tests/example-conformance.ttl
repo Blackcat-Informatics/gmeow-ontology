@@ -584,7 +584,35 @@ ex:ecUndeclaredLogicLowering a gmeow:ExampleConformance ;
     gmeow:expectedOutcome gmeow:violates ;
     gmeow:expectedFailureClass math:UndeclaredLogicLowering ;
     gmeow:expectedViolationCode "shacl.MinCountConstraintComponent" ;
-    gmeow:conformanceRationale "The counter-example lowers a math:MathematicalExpression to a logic:Formula through math:compilesToLogicFormula while omitting both math:denotationKind and math:logicLoweringPreservation — the forbidden silent-promotion case. Two arms of the ONE law report it, and both name the same class: the declarative arm (the two anonymous-restriction rdfs:domain axioms on math:compilesToLogicFormula, derived to the sh:targetSubjectsOf shape math:compilesToLogicFormula-domain-shape, which carries the property-scoped gmeow:enforcesFailureClass) emits one shacl.MinCountConstraintComponent per missing companion, and the procedural twin math:LogicLoweringDeclaredConstraint emits its own finding. The fixture omits NOTHING else — it is a math:SymbolReference resolving to exactly one math:MathematicalSymbol — so pinning gmeow:expectedFailureClass asserts a real isolation: every finding across every channel is math:UndeclaredLogicLowering." .
+    gmeow:conformanceRationale "A symbol reference lowers to a logic:Formula without declaring math:denotationKind or math:logicLoweringPreservation. Each missing declaration produces a minimum-count violation on math:compilesToLogicFormula." .
+
+ex:ecLogicLoweringObject a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/logic-lowering-denotes-object.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedFailureClass math:UndeclaredLogicLowering ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape math:LogicLoweringDeclaredConstraintProceduralConstraintShape ;
+    gmeow:expectedSoleFinding true ;
+    gmeow:conformanceRationale "The expression declares math:denotesObject. A complete preservation field cannot make that expression propositional." .
+
+ex:ecLogicLoweringTarget a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/logic-lowering-untyped-target.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedFailureClass math:UndeclaredLogicLowering ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape math:LogicLoweringDeclaredConstraintProceduralConstraintShape ;
+    gmeow:expectedSoleFinding true ;
+    gmeow:conformanceRationale "A valid formula target cannot mask a second target without the required logic:Formula type." .
+
+ex:ecLogicLoweringStatement a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/logic-lowering-statement.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedFailureClass math:UndeclaredLogicLowering ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape math:LogicLoweringDeclaredConstraintProceduralConstraintShape ;
+    gmeow:expectedSoleFinding true ;
+    gmeow:conformanceRationale "A statement carries the lowering edges directly even though its conclusion is the mathematical expression that must lower." .
+
 
 # Calculus: derivative, limit, series framing.
 ex:ecDerivativeFramed a gmeow:ExampleConformance ;
@@ -1221,7 +1249,7 @@ ex:ecPValueHypothesisTestFramed a gmeow:ExampleConformance ;
 # === The signature lang: -> logic: -> math: p-value round-trip ============== #
 
 ex:ecPValueTriSlice a gmeow:ExampleConformance ;
-    gmeow:exampleFile "tests/conformance-fixtures/pvalue-tri-slice.ttl" ;
+    gmeow:exampleFile "examples/pvalue-tri-slice.ttl" ;
     gmeow:expectedOutcome gmeow:conforms ;
     gmeow:conformanceRationale "The signature round-trip as one grounded chain: the sentence 'the p-value was 0.03' as a lang:SurfaceForm realizing an analyzed lang:ComposedForm, a lang:Denotation (lang:denotesLogicFormula) whose lang:denotationTarget is a logic:Formula, and that formula's first argument (logic:termIri) being the math:PValue. The math:PValue carries its whole frame — a math:testStatistic, a math:nullHypothesis, a parameterized math:nullDistribution (a math:SamplingDistribution), and a math:alternativeSidedness that IS one of the six lawful math:Sidedness values (math:twoSidedAlternative) — with its magnitude a framed math:ProbabilityValue (exact 3/100 in [0, 1]). Every arm of math:IllFramedPValueShape is satisfied so its SPARQL stays silent, the lawful sidedness satisfies math:AlternativeSidednessValueShape's sh:in, the framed value satisfies math:ProbabilityValueRangeShape / math:ProbabilityValueFramedShape / math:ProbabilityScaleDisjointShape / math:RationalValueShape, and the null distribution satisfies the P6a/P6b/P7 gates, so validation emits no findings." .
 
@@ -1353,7 +1381,26 @@ ex:ecVerificationResultUngrounded a gmeow:ExampleConformance ;
 ex:ecTheoremGrounded a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/conformance-fixtures/theorem-grounded.ttl" ;
     gmeow:expectedOutcome gmeow:conforms ;
-    gmeow:conformanceRationale "A math:Theorem carrying a theory context (math:roleInTheory) and warranted by an in-graph math:Proof that math:provesStatement it satisfies math:TheoremGroundingShape and validates with no findings." .
+    gmeow:conformanceRationale "Two scoped statements share a conclusion. One holds the theorem role with an explicit proof and the other remains a conjecture. A flat theorem independently cites an external warrant." .
+
+ex:ecTheoremRoleUnwarranted a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/theorem-role-unwarranted.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedFailureClass math:UngroundedTheoremClaim ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape math:TheoremWarrantConstraintProceduralConstraintShape ;
+    gmeow:expectedSoleFinding true ;
+    gmeow:conformanceRationale "A proof for the same conclusion under another theory and a link from an untyped resource leave the second theorem role unwarranted." .
+
+ex:ecTheoremMergedTheories a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/theorem-merged-theories.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedFailureClass math:UngroundedTheoremClaim ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape math:TheoremWarrantConstraintProceduralConstraintShape ;
+    gmeow:expectedSoleFinding true ;
+    gmeow:conformanceRationale "One claim with two theory contexts leaves the scope of its proof ambiguous." .
+
 
 ex:ecTheoremMissingTheory a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/counter-examples/theorem-missing-theory.ttl" ;

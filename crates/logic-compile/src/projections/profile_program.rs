@@ -17,7 +17,7 @@ use super::selected_templates::SelectedTemplate;
 
 mod cbor;
 
-const BINDING_DOMAIN: purrdf_hash::Domain = purrdf_hash::Domain::new(b"projection-binding-v1");
+const BINDING_DOMAIN: purrdf_hash::Domain = purrdf_hash::Domain::new(b"projection-binding-v2");
 const INPUT_CHECK_DOMAIN: purrdf_hash::Domain =
     purrdf_hash::Domain::new(b"projection-input-check-v1");
 const PROFILE_DOMAIN: purrdf_hash::Domain = purrdf_hash::Domain::new(b"projection-profile-v1");
@@ -38,16 +38,18 @@ pub struct ProjectionBindingProgram {
     pub template: String,
     pub selected: Vec<SelectedTemplate>,
     pub lossy_drops: Vec<String>,
+    /// Source expressions the lowering could not preserve. A dropped filter
+    /// can widen a match, so such a binding cannot run as an individual cell.
+    pub lowering_residue: Vec<String>,
 }
 
 impl ProjectionBindingProgram {
-    pub(crate) fn new(
+    pub(super) fn new(
         cell: &super::get_leg::ProjectionCell,
         binding: &super::get_leg::ProjectionBinding,
         correspondence: String,
         order: usize,
-        pattern: &purrdf::sparql::GraphPattern,
-        template: &[purrdf::sparql::TriplePattern],
+        lowered: &super::sparql::LoweredLeg,
     ) -> gmeow_errors::Result<Self> {
         use purrdf::sparql::{GraphPattern, QuadPattern, Query, QueryDataset};
         let mut value = Self {
@@ -58,7 +60,7 @@ impl ProjectionBindingProgram {
             profile: binding.profile.clone(),
             order,
             source_pattern: purrdf::sparql::try_pattern_to_select_query_with_options(
-                pattern,
+                &lowered.pattern,
                 &purrdf::sparql::ParserOptions::default(),
             )
             .map_err(|why| {
@@ -67,7 +69,8 @@ impl ProjectionBindingProgram {
                 ))
             })?,
             template: super::sparql::native::emit(Query::Construct {
-                template: template
+                template: lowered
+                    .template
                     .iter()
                     .cloned()
                     .map(|triple| QuadPattern {
@@ -84,6 +87,7 @@ impl ProjectionBindingProgram {
             })?,
             selected: binding.selected_templates.clone(),
             lossy_drops: binding.lossy_drops.clone(),
+            lowering_residue: lowered.residue.clone(),
         };
         value.id = value.expected_id();
         Ok(value)
@@ -93,6 +97,29 @@ impl ProjectionBindingProgram {
         let mut value = self.clone();
         value.id.clear();
         identity(BINDING_DOMAIN, &value)
+    }
+
+    /// The individual CONSTRUCT for a completely lowered source pattern.
+    /// Callers must admit the owning profile and run this binding's input checks.
+    ///
+    /// # Errors
+    /// Refuses incomplete lowering, a changed identity, malformed body or inconsistent template.
+    pub fn forward_cell(&self) -> gmeow_errors::Result<purrdf::sparql::Query> {
+        if !self.lowering_residue.is_empty() {
+            return Err(error(format!(
+                "cannot execute <{}> with incomplete source lowering: {:?}",
+                self.correspondence, self.lowering_residue
+            )));
+        }
+        self.get_leg()
+    }
+
+    pub(super) fn get_leg(&self) -> gmeow_errors::Result<purrdf::sparql::Query> {
+        let (template, pattern) = self.body()?;
+        let mut leg = super::sparql::native::LegBuilder::default();
+        leg.push(&template, &pattern);
+        leg.finish()
+            .ok_or_else(|| error("binding lost its required get leg"))
     }
 
     /// Decode only the existing native grammar, with no execution or alternate
@@ -511,6 +538,7 @@ impl FromJson for ProjectionBindingProgram {
             template: fields.required("template")?,
             selected: fields.required("selected")?,
             lossy_drops: fields.required("lossy_drops")?,
+            lowering_residue: fields.required("lowering_residue")?,
         };
         fields.deny_unknown()?;
         Ok(result)
@@ -529,6 +557,7 @@ impl ToJson for ProjectionBindingProgram {
             .with("template", self.template.to_json())
             .with("selected", self.selected.to_json())
             .with("lossy_drops", self.lossy_drops.to_json())
+            .with("lowering_residue", self.lowering_residue.to_json())
             .into()
     }
 }

@@ -56,7 +56,7 @@ impl DocsModel {
             learning_paths: Vec::new(),
             advice_entries: Vec::new(),
             constraint_rules: Vec::new(),
-            four_boxes: None,
+            publications: Default::default(),
             concept_doi: None,
             pipeline: None,
             available_languages: vec!["english".to_string()],

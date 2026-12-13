@@ -4,7 +4,7 @@
 # Executable worked correspondence program.
 #
 # It contains both the §14 affine triangle and the blood-pressure path
-# composition from docs/APPLIED_CATEGORY_THEORY. The latter is a pure forward
+# composition from slices/grounding/logic/design/correspondence. The latter is a pure forward
 # relation plan: its certified path fusion does not claim that the bounded
 # blood-pressure recovery fixture proves unrestricted stateful lens laws.
 #

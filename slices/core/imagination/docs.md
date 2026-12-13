@@ -11,7 +11,7 @@ The **imagination** slice adds the third attitude-flavour of mind. Where the
 [inquiry](../inquiry/) slice relates it to a `gmeow:Question` held **open**,
 imagination relates an agent to content entertained **as-if** — quasi-perceptual or
 suppositional, decoupled from both belief and current perception. It is the faculty
-that actually *uses* the counterfactual worlds of the [logic](../logic/) slice, and
+that actually *uses* the counterfactual worlds of the [logic](../../grounding/logic/docs.md) slice, and
 it carries the slice's flagship deliverable: the **content-origin / reality-monitoring**
 vocabulary that lets agent memory tell a recalled fact from a confabulated or
 machine-generated one.
@@ -95,7 +95,7 @@ reference — whether it is true / untrue / licensed-false), and **attribution**
 
 Relates an imagining or supposition to the imagined / counterfactual **world** it
 explores. Both domain and range are **OPEN**: the target is a `logic:World` (the
-counterfactual-world machinery of the [logic](../logic/) slice), but the link is carried
+counterfactual-world machinery of the [logic](../../grounding/logic/docs.md) slice), but the link is carried
 **by reference** (Principle 5) — no triple is asserted into the `logic:` namespace and
 `logic` is **not** a declared dependency, exactly as the [inference](../inference/) slice
 references the `logic:` strength axes without importing logic. This is the seam at which

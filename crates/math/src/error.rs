@@ -25,6 +25,24 @@ define_diag_kind! {
 }
 
 define_diag_kind! {
+    native_cause;
+    /// An exact numeric component is malformed or outside its datatype domain.
+    pub struct ExactInput { detail: String }
+    code = "math.rational.input";
+    grade = Grade::new(Severity::Error, FindingCategory::DataShapeViolation, Standpoint::Binding);
+    message = "{}", detail;
+}
+
+define_diag_kind! {
+    native_cause;
+    /// An exact scalar exceeds the declared input or arithmetic resource budget.
+    pub struct ExactResourceLimit { detail: String }
+    code = "math.rational.resource-limit";
+    grade = Grade::new(Severity::Error, FindingCategory::DataShapeViolation, Standpoint::Binding);
+    message = "{}", detail;
+}
+
+define_diag_kind! {
     /// A grade projection lies outside the algebra's closed interval `0..=p+q`.
     pub struct CliffordGradeOutOfRange { detail: String }
     code = "math.clifford.grade-out-of-range";
@@ -182,6 +200,8 @@ define_diag_kind! {
 /// The complete math diagnostic-code catalog, in registration order.
 pub const MATH_DIAG_CODES: &[&str] = &[
     RationalDomain::CODE,
+    ExactInput::CODE,
+    ExactResourceLimit::CODE,
     ArithmeticOverflow::CODE,
     DecimalParse::CODE,
     IndexOutOfRange::CODE,
@@ -205,6 +225,8 @@ pub const MATH_DIAG_CODES: &[&str] = &[
 pub fn register_all() -> Vec<Code> {
     vec![
         RationalDomain::register(),
+        ExactInput::register(),
+        ExactResourceLimit::register(),
         ArithmeticOverflow::register(),
         DecimalParse::register(),
         IndexOutOfRange::register(),

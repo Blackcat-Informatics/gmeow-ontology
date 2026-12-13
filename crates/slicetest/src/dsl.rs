@@ -12,7 +12,7 @@
 //! shape of a SELECT competency question is pulled out declaratively in one join
 //! and grouped in Rust.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 use std::sync::Arc;
 
@@ -64,10 +64,12 @@ pub struct CompetencyQuestion {
     pub expected_rows: Vec<ExpectedRow>,
     /// `gmeow:cqReasoning` — the entailment lane (defaults to [`ReasoningProfile::None`]).
     pub reasoning: ReasoningProfile,
-    /// `gmeow:cqDataFile` — SLICE-relative ABox fixture overlaid onto the asserted
-    /// merged graph for this one question (instance-classifier questions only).
-    /// Honoured only in the [`ReasoningProfile::None`] lane.
+    /// Slice-relative Turtle or TriG dataset admitted before computing the selected closure.
     pub data_file: Option<String>,
+    /// A named external corpus selects only its required data file and explicit imports.
+    pub external_corpus: Option<String>,
+    /// Mandatory, slice-relative Turtle inputs of an external corpus, in stable order.
+    pub import_files: BTreeSet<String>,
     /// `gmeow:cqResultShape` — the typed [`ResultShape`] the SELECT result is
     /// contracted to (the OUTPUT contract). The actual bindings are validated
     /// against it after execution.
@@ -207,7 +209,7 @@ pub enum Outcome {
 /// [`Rdfs`](ReasoningProfile::Rdfs) (RDFS closure), and [`Native`](ReasoningProfile::Native)
 /// (the full native `logic:` reasoner — the lane the n-ary `math:` algebra laws entail
 /// their consequents through).
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Default)]
 pub enum ReasoningProfile {
     /// `gmeow:reasoningNone` (the default): the asserted merged graph; SPARQL
     /// property paths supply transitive subclass/subproperty closure.
@@ -231,7 +233,7 @@ pub enum ReasoningProfile {
 const PREFIX: &str = "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>\n";
 
 const Q_COMPETENCY: &str = "
-SELECT ?cq ?queryFile ?query ?project ?expectAsk ?rowCount ?exactRows ?reasoning ?dataFile ?resultShape ?inputShape ?consumes WHERE {
+SELECT ?cq ?queryFile ?query ?project ?expectAsk ?rowCount ?exactRows ?reasoning ?dataFile ?external ?resultShape ?inputShape ?consumes WHERE {
   ?cq a gmeow:CompetencyQuestion .
   OPTIONAL { ?cq gmeow:cqQueryFile ?queryFile }
   OPTIONAL { ?cq gmeow:cqQuery ?query }
@@ -241,6 +243,7 @@ SELECT ?cq ?queryFile ?query ?project ?expectAsk ?rowCount ?exactRows ?reasoning
   OPTIONAL { ?cq gmeow:cqExactRows ?exactRows }
   OPTIONAL { ?cq gmeow:cqReasoning ?reasoning }
   OPTIONAL { ?cq gmeow:cqDataFile ?dataFile }
+  OPTIONAL { ?cq gmeow:cqExternalCorpus ?external }
   OPTIONAL { ?cq gmeow:cqResultShape ?resultShape }
   OPTIONAL { ?cq gmeow:cqInputShape ?inputShape }
   OPTIONAL { ?cq gmeow:cqConsumes ?consumes }
@@ -299,6 +302,28 @@ pub fn load_spec(path: &Path) -> Result<SpecFile> {
 
 // ── Parsers ────────────────────────────────────────────────────────────────────
 
+/// The declared dataset consists of relative Turtle or TriG sources. Reject file
+/// system roots and non-string values before selecting any producer input.
+fn source_file(sol: &Sol, var: &str) -> Result<String> {
+    if let Some(TermValue::Literal {
+        lexical_form,
+        datatype,
+        ..
+    }) = sol.get(var)
+        && datatype == "http://www.w3.org/2001/XMLSchema#string"
+        && (lexical_form.ends_with(".ttl")
+            || (var == "dataFile" && lexical_form.ends_with(".trig")))
+        && Path::new(lexical_form).is_relative()
+    {
+        return Ok(lexical_form.clone());
+    }
+    Err(Diag::of_kind(SpecCell {
+        detail: format!(
+            "?{var} requires a relative Turtle path or a TriG data file for an external native or asserted corpus"
+        ),
+    }))
+}
+
 fn parse_competency(store: &Arc<RdfDataset>) -> Result<Vec<CompetencyQuestion>> {
     // 1. Scalars: one solution per CompetencyQuestion (all OPTIONALs single-valued).
     let mut by_iri: BTreeMap<String, CompetencyQuestion> = BTreeMap::new();
@@ -313,20 +338,32 @@ fn parse_competency(store: &Arc<RdfDataset>) -> Result<Vec<CompetencyQuestion>> 
             expect_row_count: opt_u64(sol, "rowCount")?,
             exact_rows: opt_bool(sol, "exactRows")?.unwrap_or(false),
             expected_rows: Vec::new(),
-            reasoning: match sol.get("reasoning").and_then(term_iri) {
-                None => ReasoningProfile::None, // default
-                Some(iri) => match local_name(&iri) {
-                    "reasoningNone" => ReasoningProfile::None,
-                    "reasoningRdfs" => ReasoningProfile::Rdfs,
-                    "reasoningLogic" => ReasoningProfile::Native,
-                    other => {
-                        return Err(Diag::of_kind(SpecCell {
-                            detail: format!("unknown cqReasoning gmeow:{other}"),
-                        }));
-                    }
-                },
+            reasoning: match sol.get("reasoning") {
+                None => ReasoningProfile::None,
+                Some(TermValue::Iri(name)) if name == &format!("{NS}reasoningNone") => {
+                    ReasoningProfile::None
+                }
+                Some(TermValue::Iri(name)) if name == &format!("{NS}reasoningRdfs") => {
+                    ReasoningProfile::Rdfs
+                }
+                Some(TermValue::Iri(name)) if name == &format!("{NS}reasoningLogic") => {
+                    ReasoningProfile::Native
+                }
+                Some(other) => {
+                    return Err(Diag::of_kind(SpecCell {
+                        detail: format!("unknown cqReasoning {}", render_term(other)),
+                    }));
+                }
             },
-            data_file: opt_string(sol, "dataFile"),
+            data_file: sol
+                .get("dataFile")
+                .map(|_| source_file(sol, "dataFile"))
+                .transpose()?,
+            external_corpus: sol
+                .get("external")
+                .map(|_| require_iri(sol, "external"))
+                .transpose()?,
+            import_files: BTreeSet::new(),
             result_shape: opt_shape(store, sol, "resultShape")?,
             input_shape: opt_shape(store, sol, "inputShape")?,
             consumes: opt_string(sol, "consumes"),
@@ -354,6 +391,52 @@ fn parse_competency(store: &Arc<RdfDataset>) -> Result<Vec<CompetencyQuestion>> 
         }
         Ok(())
     })?;
+
+    select(
+        store,
+        &with_prefix("SELECT ?cq ?file WHERE { ?cq gmeow:cqImportFile ?file }"),
+        |sol| {
+            let iri = require_iri(sol, "cq")?;
+            let question = by_iri.get_mut(&iri).ok_or_else(|| {
+                Diag::of_kind(SpecCell {
+                    detail: format!("cqImportFile subject <{iri}> has no competency definition"),
+                })
+            })?;
+            let file = source_file(sol, "file")?;
+            if question.external_corpus.is_none() || question.data_file.as_ref() == Some(&file) {
+                return Err(Diag::of_kind(SpecCell {
+                    detail: format!(
+                        "<{iri}> requires a cqExternalCorpus and distinct cqImportFile sources"
+                    ),
+                }));
+            }
+            question.import_files.insert(file);
+            Ok(())
+        },
+    )?;
+    for question in by_iri.values() {
+        if question
+            .data_file
+            .as_deref()
+            .is_some_and(|path| path.ends_with(".trig"))
+            && (question.external_corpus.is_none() || question.reasoning == ReasoningProfile::Rdfs)
+        {
+            return Err(Diag::of_kind(SpecCell {
+                detail: format!(
+                    "<{}> needs an external asserted or native lane for named TriG worlds",
+                    question.iri
+                ),
+            }));
+        }
+        if question.external_corpus.is_some() && question.data_file.is_none() {
+            return Err(Diag::of_kind(SpecCell {
+                detail: format!(
+                    "<{}> requires cqDataFile for its cqExternalCorpus",
+                    question.iri
+                ),
+            }));
+        }
+    }
 
     let rationales = rationale_literals(store, "CompetencyQuestion", "cqRationale")?;
     for (cq, values) in rationales {

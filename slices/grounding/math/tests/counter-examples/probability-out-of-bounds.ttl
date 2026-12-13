@@ -14,7 +14,7 @@
 @prefix ex:    <http://example.org/math/> .
 
 ex:outOfBoundsProbability a math:ProbabilityValue ;
-    math:quantityValue "1.5" ;
+    math:quantityValue 1.5 ;
     gmeow:hasReferenceFrame ex:outOfBoundsFrame .
 
 ex:outOfBoundsFrame a gmeow:ReferenceFrame .

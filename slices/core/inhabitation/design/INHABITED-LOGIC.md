@@ -12,7 +12,7 @@
 > (gUFO / OWL / flat shortcuts) are subordinate, lossy *exports* — never the level inhabitation reasons
 > at. The constructs are [`INHABITED-TOPOLOGY.md`](INHABITED-TOPOLOGY.md) /
 > [`INHABITED-IDENTITY.md`](INHABITED-IDENTITY.md); the logic design set is
-> [`../../logic/design/LOGIC.md`](../../logic/design/LOGIC.md).
+> [`../../../grounding/logic/design/LOGIC.md`](../../../grounding/logic/design/LOGIC.md).
 
 ## Why inhabitation is a ceiling domain
 
@@ -23,7 +23,7 @@ decidable description logic: it needs possible worlds, counterfactuals, and a pa
 of coexisting verdicts. A domain that required only the floor would be evidence the ceiling is
 unnecessary; inhabitation requires the ceiling, so it is where the ceiling earns its existence.
 
-This inverts the usual relationship to the [logic design set](../../logic/design/LOGIC.md): most
+This inverts the usual relationship to the [logic design set](../../../grounding/logic/design/LOGIC.md): most
 slices *consume* the foundation's stereotypes and gates; inhabitation additionally *drives* its most
 expressive layers, and so serves as the hard, worked domain the logic program validates against.
 
@@ -119,5 +119,5 @@ This document is the ceiling-exploration charter. The constructs it reasons over
 [`INHABITED-MANIFESTATION.md`](INHABITED-MANIFESTATION.md); the floor exports and the loss ledger are
 [`INHABITED-ALIGNMENT.md`](INHABITED-ALIGNMENT.md); the conformance fixtures are
 [`INHABITED-COMPETENCY.md`](INHABITED-COMPETENCY.md); the logic design set it draws on is
-[`../../logic/design/LOGIC.md`](../../logic/design/LOGIC.md) and its semantics / contract / transaction /
+[`../../../grounding/logic/design/LOGIC.md`](../../../grounding/logic/design/LOGIC.md) and its semantics / contract / transaction /
 teleology / runtime / conformance siblings.

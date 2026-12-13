@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+
+@prefix logic: <https://blackcatinformatics.ca/logic/> .
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix ex: <urn:gmeow:goal-demo:> .
+
+ex:request a logic:GoalEvaluationRequest ;
+    logic:evaluatesGoal ex:goal ;
+    logic:evaluatedAgainst ex:observations ;
+    gmeow:accordingTo ex:observer ;
+    logic:evaluationEvaluator ex:review ;
+    logic:evaluationCriterion ex:completion ;
+    logic:feasibilityStatus logic:FeasibilityUnknown ;
+    logic:lifecycleStatus logic:LifecycleActive ;
+    logic:evaluationPath ex:path ;
+    logic:evaluationAnchor ex:first .
+ex:goal logic:hasGoalCondition ex:condition .
+ex:condition a logic:GoalExpression ;
+    logic:goalExpressionKind logic:AchievementGoal ;
+    logic:boundSituationType ex:arrived .
+ex:path logic:pathMember ex:first , ex:last ;
+    logic:pathFinalized false ;
+    logic:evidenceClosed true .
+
+ex:observations {
+    ex:last logic:temporallySucceeds ex:first .
+    ex:arrival rdf:reifies <<( ex:last logic:situationObtains ex:arrived )>> ;
+        gmeow:accordingTo ex:observer ;
+        gmeow:standpointSupportStatus gmeow:supportSupported .
+}
+
+ex:independent {
+    ex:dissent rdf:reifies <<( ex:last logic:situationObtains ex:arrived )>> ;
+        gmeow:accordingTo ex:observer ;
+        gmeow:standpointSupportStatus gmeow:supportOpposed .
+}

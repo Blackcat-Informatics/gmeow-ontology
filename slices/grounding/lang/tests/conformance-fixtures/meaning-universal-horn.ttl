@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+# Every cat chases every mouse. The two universal memberships form the
+# antecedent of an exact Horn rule in the native relational adapter.
+
+@prefix logic: <https://blackcatinformatics.ca/logic/> .
+@prefix ex:    <http://example.org/lang/universal-horn/> .
+
+ex:typeCat a logic:Type .
+ex:typeMouse a logic:Type .
+ex:typeChase a logic:Type .
+ex:progCatsChaseMice logic:hasFormula ex:formulaCatsChaseMice .
+
+ex:formulaCatsChaseMice a logic:Formula ;
+    logic:forall ex:fBody ;
+    logic:quantifiedVariable ex:qvX , ex:qvY .
+ex:qvX logic:termIndex 0 ; logic:termVariable "x" .
+ex:qvY logic:termIndex 1 ; logic:termVariable "y" .
+
+# body: (cat(x) ∧ mouse(y)) → chase(x, y)
+ex:fBody a logic:Formula ;
+    logic:antecedent ex:fMemberships ;
+    logic:consequent ex:fChase .
+
+# antecedent: instanceOf(x, typeCat) ∧ instanceOf(y, typeMouse)
+ex:fMemberships a logic:Formula ;
+    logic:and ex:fCat , ex:fMouse .
+
+ex:fCat a logic:Formula ;
+    logic:relation logic:instanceOf ;
+    logic:argument ex:aCatX , ex:aCatT .
+ex:aCatX logic:termIndex 0 ; logic:termVariable "x" .
+ex:aCatT logic:termIndex 1 ; logic:termIri ex:typeCat .
+
+ex:fMouse a logic:Formula ;
+    logic:relation logic:instanceOf ;
+    logic:argument ex:aMouseY , ex:aMouseT .
+ex:aMouseY logic:termIndex 0 ; logic:termVariable "y" .
+ex:aMouseT logic:termIndex 1 ; logic:termIri ex:typeMouse .
+
+# consequent: chase(x, y)
+ex:fChase a logic:Formula ;
+    logic:relation ex:typeChase ;
+    logic:argument ex:aChaseX , ex:aChaseY .
+ex:aChaseX logic:termIndex 0 ; logic:termVariable "x" .
+ex:aChaseY logic:termIndex 1 ; logic:termVariable "y" .

@@ -47,11 +47,11 @@ const TOOL: &str = "medium-sweep";
 /// serialization, or write failure, or when a dictionary does not pay for itself.
 /// Measurement evidence is written before reporting a dictionary stop condition.
 pub(crate) fn run(out: &Path, jobs: Option<usize>) -> i32 {
-    let jobs = match crate::dev_common::resolve_jobs(jobs) {
+    let jobs = match gmeow_dev_support::dev_common::resolve_jobs(jobs) {
         Ok(jobs) => jobs,
         Err(code) => return code,
     };
-    let root = crate::dev_common::project_root();
+    let root = gmeow_dev_support::dev_common::project_root();
     let root = root.as_path();
     let baseline = match sweep::run_sweep(root, jobs) {
         Ok(baseline) => baseline,
@@ -97,7 +97,7 @@ pub(crate) fn run(out: &Path, jobs: Option<usize>) -> i32 {
 /// The CLI admits the producer first. Returns 0 after writing `out`, or 1 if
 /// source loading, declaration parsing, serialization, or writing fails.
 pub(crate) fn seed(out: &Path) -> i32 {
-    let root = crate::dev_common::project_root();
+    let root = gmeow_dev_support::dev_common::project_root();
     let module = root.join("slices/core/gts/module.ttl");
     let text = match std::fs::read_to_string(&module) {
         Ok(text) => text,

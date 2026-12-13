@@ -51,11 +51,9 @@ gmeow-docs = { path = "../docs" }
 # The ONE mandated GMEOW GTS authorship door: the feedback bundle is authored GMEOW GTS,
 # so it goes through the profile rather than purrdf's raw writer.
 gmeow-gts-profile = { path = "../gts-profile" }
-# Self-cleaning system temp dirs. A NORMAL (not dev-only) dependency: the slice-quality
-# ratchet materializes the merge-base authoring surfaces into one on the PRODUCTION gate
-# path, and the guard is what removes that tree on a hard-failing gate and while unwinding
-# from a panic. Hand-rolling a path under `std::env::temp_dir()` is banned by
-# `check_no_unmanaged_temp_dir` in crates/validate/src/repo_static.rs.
+# Self-cleaning system temp dirs: atomic writes stage into a managed temp file. Hand-rolling
+# a path under `std::env::temp_dir()` is banned by `check_no_unmanaged_temp_dir` in
+# crates/validate/src/repo_static.rs.
 tempfile.workspace = true
 # The docs MODEL, direct: `doc-lint` loads the model from the content-addressed
 # shared `.cache/gmeow-sync/actions/` store, whose model half + action key live in this crate
@@ -64,7 +62,9 @@ tempfile.workspace = true
 # site loader still comes from `gmeow-docs` above.
 gmeow-docs-model = { path = "../docs-model" }
 docs-print = { path = "../docs-print" }
-gmeow-slice-quality = { path = "../slice-quality" }
+gmeow-dev-support = { path = "../dev-support" }
+# The `slice-quality*` command bodies; the clap surface and dispatch stay here.
+gmeow-dev-slice-quality = { path = "../dev-slice-quality" }
 gmeow-foundation-corpus = { path = "../foundation-corpus" }
 # The RDF-1.2 umbrella: GTS read/fold, the slice ownership/fix-deps analyzer, and
 # the OpenPGP secret-key parse the signed release/compile-gts lanes need.

@@ -58,6 +58,10 @@ Looking at a single real person's public linked-data — which already touches
 
 ## The solution
 
+The [positions](POSITIONS/README.md) explain the trade-offs in individual
+cases. The [shared contract](../slices/grounding/README.md) defines how
+the three grounding slices divide responsibility.
+
 GMEOW answers each challenge with a deliberate architectural choice:
 
 - **A canonical superset, not yet-another-vocabulary.** GMEOW mints one canonical
@@ -92,7 +96,7 @@ GMEOW answers each challenge with a deliberate architectural choice:
   frame* (the standpoint) held apart from *which source* recorded it and *how sure* we are.
   There is no `preferredRank`/`primary*` — refused by a SHACL shape, a statement-DSL lint,
   and a term-absence test — so the reasoned graph stays consistent while the disagreement is
-  preserved. *(Addresses contested facts.)* See [`standpoints.md`](./standpoints.md).
+  preserved. *(Addresses contested facts.)* See [the door example](POSITIONS/standpoints.md).
 - **Reified, self-asserted identity with display safety.** Names and identity facets are
   co-equal and self-asserted — no `primaryName`/`preferredGender`; orthogonal axes
   (pronouns, honorifics, gender identity/expression, sex, sexual/romantic orientation) are
