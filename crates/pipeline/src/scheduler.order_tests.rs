@@ -9,7 +9,7 @@ use super::{PipelineSpec, StageSpec, registry_for, spec};
 use crate::memory_record::MemoryEvent;
 use crate::node::{CachePolicy, OutputFamily, Stage, StageInput, StageOutput, StageProduct};
 use crate::reads::Read;
-use crate::scheduler::{CarrierRetention, ReadyOrder, RunContext, run};
+use crate::scheduler::{ReadyOrder, RunContext, run};
 use crate::stages::parse_sources::{GRAPH_SOURCE_CATALOG, STAGE_ID as PARSE_SOURCES};
 
 struct FrontierStage(StageSpec, usize);
@@ -115,9 +115,8 @@ fn run_frontier(
             .collect(),
     );
     let bound = crate::loader::bind(pipeline, &graph, &registry).expect("bind frontier graph");
-    let mut ctx = RunContext::open_ephemeral(root, jobs).expect("cold run");
-    ctx.carrier_retention = CarrierRetention::DropAfterLastConsumer;
-    ctx.ready_order = order;
+    let checkout = tempfile::tempdir_in(root).expect("fresh synthetic producer checkout");
+    let mut ctx = RunContext::open_producer(checkout.path(), jobs, order).expect("cold producer");
     run(&graph, &bound, &mut ctx)
 }
 

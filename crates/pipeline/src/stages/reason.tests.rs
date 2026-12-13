@@ -855,11 +855,9 @@ fn demonstrator_worlds_must_publish_their_declared_certificate_class() {
     assert!(require_demonstrator_classes(&copied[..1]).is_err());
 }
 
-/// The stage hands reasoning its only owner of the assembled EDB, and the EDB's last
-/// reader is the `math:` expression-identity projection. That projection runs before
-/// the engine so the EDB is dropped before reasoning starts, not held through it; the
-/// edges it derives must still reach the shipped closure and dataset. The drop is
-/// observed through the owner's own `Drop`, ordered against the `reason-all` phase.
+/// Expression projection finishes before the canonical copy is built. The stage
+/// releases its asserted EDB before reasoning starts and publishes the projected edges
+/// in the closure and dataset.
 #[test]
 fn expression_identity_edges_reach_the_closure_from_an_owned_edb() {
     use crate::memory_record::{MemoryEvent, collecting_phases, phase};
@@ -913,6 +911,14 @@ fn expression_identity_edges_reach_the_closure_from_an_owned_edb() {
             })
             .unwrap_or_else(|| panic!("{stage}/{name} was crossed"))
     };
+    assert!(
+        position(
+            "stage-reason",
+            "project-expression-identities",
+            MemoryEvent::PhaseEnd,
+        ) < position("stage-reason", "canonicalize-edb", MemoryEvent::PhaseStart),
+        "expression projection finishes before the canonical copy is built"
+    );
     assert!(
         position("test-edb-owner", "dropped", MemoryEvent::PhaseEnd)
             < position("stage-reason", "reason-all", MemoryEvent::PhaseStart),
