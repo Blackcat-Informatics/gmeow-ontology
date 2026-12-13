@@ -633,6 +633,33 @@ fn g7_math_number_literal_preserves_typed_datatype() {
     );
 }
 
+/// Expression identity keeps the full index's first-value precedence across
+/// graphs, even among unrelated authored statements.
+#[test]
+fn projected_expression_index_preserves_cross_graph_object_precedence() {
+    let dataset = purrdf::parse_dataset(
+        br"
+            @prefix ex: <https://example.org/> .
+            @prefix math: <https://blackcatinformatics.ca/math/> .
+            ex:other ex:metadata 4 .
+            ex:first { ex:lit a math:NumberLiteral ; math:literalValue 7 . }
+            ex:second { ex:lit math:literalValue 7, 11 ; ex:metadata 12 . }
+        ",
+        "application/trig",
+        None,
+    )
+    .expect("parse the expression and metadata");
+    let root = "https://example.org/lit";
+    let full = MathGraph {
+        index: gmeow_math::index_dataset(dataset.as_ref()),
+    };
+    let expected = arena_structural_key(&full, root).expect("full index lowers the expression");
+    assert_eq!(
+        math_expression_structural_keys(dataset.as_ref()).get(root),
+        Some(&Ok(expected))
+    );
+}
+
 // ── math: a cyclic slotExpression graph hard-fails, never stack-overflows ──────────
 
 #[test]
