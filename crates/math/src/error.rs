@@ -31,6 +31,7 @@ define_diag_kind! {
     code = "math.rational.input";
     grade = Grade::new(Severity::Error, FindingCategory::DataShapeViolation, Standpoint::Binding);
     message = "{}", detail;
+    failure_class = "https://blackcatinformatics.ca/math/ExactNumericInputRefusal";
 }
 
 define_diag_kind! {
@@ -40,6 +41,7 @@ define_diag_kind! {
     code = "math.rational.resource-limit";
     grade = Grade::new(Severity::Error, FindingCategory::DataShapeViolation, Standpoint::Binding);
     message = "{}", detail;
+    failure_class = "https://blackcatinformatics.ca/math/ExactNumericResourceRefusal";
 }
 
 define_diag_kind! {

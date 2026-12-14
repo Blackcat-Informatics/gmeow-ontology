@@ -12,6 +12,118 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputRefusal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Exact Numeric Input Refusal"
+msgstr "精确数值输入拒绝"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputRefusal|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational refusal raised when parsing or converting an input for exact rational arithmetic fails because its syntax or value is outside the selected numeric domain."
+msgstr "为精确有理数运算解析或转换输入时，因其语法或数值超出所选数值域而产生的操作拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputRefusal|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The native diagnostic covers malformed integer components, decimal syntax or typed numeric values, and domain failures during conversion to a rational."
+msgstr "该原生诊断涵盖格式错误的整数分量、十进制语法或带类型的数值，以及转换为有理数时的域错误。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputRefusal|http://www.w3.org/2004/02/skos/core#example"
+msgid "A ratio supplied with a denominator of zero has no exact rational value and is refused during construction."
+msgstr "分母为零的比没有精确有理数值，其构造会被拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputRefusal|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a syntax or domain failure reported by math:ExactNumericInputBoundary."
+msgstr "用此类标识 math:ExactNumericInputBoundary 报告的语法或域错误。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputRefusal|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using this class for a correctly formed value that exceeds an operational resource limit."
+msgstr "避免用此类标识格式正确但超出操作资源限制的数值。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputRefusal|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Retain the selected numeric representation and the original parse or conversion cause."
+msgstr "保留所选数值表示和原始解析或转换错误原因。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Exact Numeric Input Boundary"
+msgstr "精确数值输入边界"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputBoundary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The native exact-rational input boundary that parses ratio components or decimal tokens and checks numeric literals under their declared datatypes before exact conversion."
+msgstr "原生精确有理数输入边界，在精确转换之前解析比的分量或十进制记号，并依据声明的数据类型检查数值字面量。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputBoundary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The boundary accepts finite floating-point values as exact binary fractions when conversion admits them. Input syntax and numeric domain checks accompany separate resource limits."
+msgstr "该边界在转换接纳有限浮点值时，将其作为精确二进制分数。输入语法和数值域检查与独立的资源限制一并适用。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputBoundary|http://www.w3.org/2004/02/skos/core#example"
+msgid "A finite typed double contributes its exact binary value. A nonfinite double is refused during exact conversion."
+msgstr "有限的带类型双精度值提供其精确二进制值。非有限双精度值在精确转换时被拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputBoundary|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to identify the parser and conversion checks that admit exact rational inputs."
+msgstr "用此边界标识接纳精确有理数输入的解析与转换检查。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputBoundary|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating rounded or substituted inputs as the exact values originally supplied."
+msgstr "避免将舍入或替换后的输入当作最初提供的精确值。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputBoundary|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Preserve each component or literal and its datatype when applicable, and retain any native refusal before evaluation."
+msgstr "保留每个分量或字面量及其适用的数据类型，并保留求值前产生的原生拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceRefusal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Exact Numeric Resource Refusal"
+msgstr "精确数值资源限制拒绝"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceRefusal|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational refusal raised when exact numeric admission or arithmetic exceeds the admitted token size, decimal exponent magnitude or normalized rational component size."
+msgstr "精确数值接纳或运算超出允许的记号长度、十进制指数绝对值或规范化有理数分量大小时产生的操作拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceRefusal|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A mathematically valid operand or result can exceed the admission envelope. The diagnostic records exhaustion of that envelope."
+msgstr "数学上有效的操作数或结果也可能超出接纳范围。该诊断记录超限。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceRefusal|http://www.w3.org/2004/02/skos/core#example"
+msgid "An inline decimal with an exponent above the admitted magnitude is refused before constructing the power of ten."
+msgstr "如果内联十进制数的指数绝对值超限，操作会在构造十的幂之前拒绝该数。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceRefusal|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when math:ExactNumericResourceBoundary refuses a token or an exact rational component on resource grounds."
+msgstr "当 math:ExactNumericResourceBoundary 因资源限制拒绝数值记号或精确有理数的分量时使用此类。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceRefusal|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid diagnosing malformed input or an invalid mathematical result from a resource refusal."
+msgstr "避免根据资源拒绝判定输入格式有误或数学结果无效。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceRefusal|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Retain the exceeded bound and the input or operation that reached it."
+msgstr "保留超出的限制，以及达到该限制的输入或操作。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Exact Numeric Resource Boundary"
+msgstr "精确数值资源边界"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceBoundary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The native resource envelope limiting numeric token length, decimal exponent magnitude and the number of limbs in each component retained by exact rational admission and arithmetic."
+msgstr "原生资源边界，限制数值记号的长度、十进制指数的绝对值，以及精确有理数接纳与运算为每个分量保留的机器字数量。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceBoundary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Token and exponent bounds apply to textual input. The component bound applies after normalization, including to arithmetic results."
+msgstr "记号长度和指数限制适用于文本输入。分量大小限制在规范化后适用，也适用于运算结果。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceBoundary|http://www.w3.org/2004/02/skos/core#example"
+msgid "Adding admitted exact rationals can produce a normalized component larger than the retained limb limit, so the operation refuses that result."
+msgstr "将已接纳的精确有理数相加可能产生机器字数量超限的规范化分量，此时操作会拒绝该结果。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceBoundary|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to identify the native limits that govern exact rational inputs and retained arithmetic results."
+msgstr "用此边界标识约束精确有理数输入及保留运算结果的原生限制。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceBoundary|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring a bound on the mathematical value space of integers or rationals from this execution envelope."
+msgstr "避免由此执行边界推断整数或有理数的数学值域受到限制。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceBoundary|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Check token and exponent bounds during admission and component size after normalization. Preserve the refusal when a bound is exceeded."
+msgstr "接纳时检查记号长度与指数限制，规范化后检查分量大小。超限时保留拒绝。"
+
 msgctxt "https://blackcatinformatics.ca/gmeow/md5Digest|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "MD5 digest"
 msgstr "MD5 摘要"

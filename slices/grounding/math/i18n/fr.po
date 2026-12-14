@@ -12,6 +12,118 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputRefusal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Exact Numeric Input Refusal"
+msgstr "Refus d’une entrée numérique exacte"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputRefusal|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational refusal raised when parsing or converting an input for exact rational arithmetic fails because its syntax or value is outside the selected numeric domain."
+msgstr "Le refus opérationnel émis lorsque l’analyse ou la conversion d’une entrée pour l’arithmétique rationnelle exacte échoue parce que sa syntaxe ou sa valeur sort du domaine numérique sélectionné."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputRefusal|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The native diagnostic covers malformed integer components, decimal syntax or typed numeric values, and domain failures during conversion to a rational."
+msgstr "Le diagnostic natif couvre les composantes entières, la syntaxe décimale ou les valeurs numériques typées mal formées, ainsi que les erreurs de domaine lors de la conversion en rationnel."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputRefusal|http://www.w3.org/2004/02/skos/core#example"
+msgid "A ratio supplied with a denominator of zero has no exact rational value and is refused during construction."
+msgstr "Un rapport dont le dénominateur est nul ne possède aucune valeur rationnelle exacte et sa construction est refusée."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputRefusal|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a syntax or domain failure reported by math:ExactNumericInputBoundary."
+msgstr "Utilisez cette classe pour une erreur de syntaxe ou de domaine signalée par math:ExactNumericInputBoundary."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputRefusal|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using this class for a correctly formed value that exceeds an operational resource limit."
+msgstr "Évitez cette classe pour une valeur bien formée qui dépasse une limite opérationnelle de ressources."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputRefusal|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Retain the selected numeric representation and the original parse or conversion cause."
+msgstr "Conservez la représentation numérique sélectionnée et la cause d’origine de l’échec d’analyse ou de conversion."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Exact Numeric Input Boundary"
+msgstr "Limite d’admission des entrées numériques exactes"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputBoundary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The native exact-rational input boundary that parses ratio components or decimal tokens and checks numeric literals under their declared datatypes before exact conversion."
+msgstr "La limite native d’admission qui analyse les composantes d’un rapport ou les chaînes décimales et vérifie les littéraux numériques d’après leurs types déclarés avant la conversion exacte en rationnel."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputBoundary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The boundary accepts finite floating-point values as exact binary fractions when conversion admits them. Input syntax and numeric domain checks accompany separate resource limits."
+msgstr "Cette limite accepte les valeurs finies à virgule flottante sous forme de fractions binaires exactes lorsque la conversion les admet. Les vérifications de syntaxe et de domaine s’accompagnent de limites de ressources distinctes."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputBoundary|http://www.w3.org/2004/02/skos/core#example"
+msgid "A finite typed double contributes its exact binary value. A nonfinite double is refused during exact conversion."
+msgstr "Un double fini et typé fournit sa valeur binaire exacte. Un double non fini est refusé lors de la conversion exacte."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputBoundary|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to identify the parser and conversion checks that admit exact rational inputs."
+msgstr "Utilisez cette limite pour identifier les vérifications d’analyse et de conversion qui admettent les entrées rationnelles exactes."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputBoundary|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating rounded or substituted inputs as the exact values originally supplied."
+msgstr "Évitez de traiter une entrée arrondie ou substituée comme la valeur exacte fournie à l’origine."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputBoundary|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Preserve each component or literal and its datatype when applicable, and retain any native refusal before evaluation."
+msgstr "Préservez chaque composante ou littéral et son type le cas échéant. Conservez tout refus natif avant l’évaluation."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceRefusal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Exact Numeric Resource Refusal"
+msgstr "Refus lié aux ressources du calcul numérique exact"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceRefusal|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational refusal raised when exact numeric admission or arithmetic exceeds the admitted token size, decimal exponent magnitude or normalized rational component size."
+msgstr "Le refus opérationnel émis lorsque l’admission ou l’arithmétique numérique exacte dépasse la taille admise d’une chaîne numérique, la valeur absolue de l’exposant décimal ou la taille d’une composante rationnelle normalisée."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceRefusal|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A mathematically valid operand or result can exceed the admission envelope. The diagnostic records exhaustion of that envelope."
+msgstr "Un opérande ou un résultat mathématiquement valide peut dépasser les limites admises. Le diagnostic signale le dépassement de ces limites."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceRefusal|http://www.w3.org/2004/02/skos/core#example"
+msgid "An inline decimal with an exponent above the admitted magnitude is refused before constructing the power of ten."
+msgstr "Un nombre décimal en ligne dont l’exposant excède la valeur absolue admise est refusé avant la construction de la puissance de dix."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceRefusal|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when math:ExactNumericResourceBoundary refuses a token or an exact rational component on resource grounds."
+msgstr "Utilisez cette classe lorsque math:ExactNumericResourceBoundary refuse une chaîne numérique ou une composante rationnelle exacte en raison des limites de ressources."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceRefusal|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid diagnosing malformed input or an invalid mathematical result from a resource refusal."
+msgstr "Évitez de conclure à une entrée mal formée ou à un résultat mathématique invalide à partir d’un refus lié aux ressources."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceRefusal|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Retain the exceeded bound and the input or operation that reached it."
+msgstr "Conservez la limite dépassée ainsi que l’entrée ou l’opération qui l’a atteinte."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Exact Numeric Resource Boundary"
+msgstr "Limite des ressources du calcul numérique exact"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceBoundary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The native resource envelope limiting numeric token length, decimal exponent magnitude and the number of limbs in each component retained by exact rational admission and arithmetic."
+msgstr "Les limites natives qui bornent la longueur des chaînes numériques, la valeur absolue des exposants décimaux et le nombre de mots machine conservés par composante lors de l’admission et du calcul rationnel exact."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceBoundary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Token and exponent bounds apply to textual input. The component bound applies after normalization, including to arithmetic results."
+msgstr "Les limites de longueur et d’exposant s’appliquent aux entrées textuelles. La limite des composantes s’applique après normalisation, y compris aux résultats arithmétiques."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceBoundary|http://www.w3.org/2004/02/skos/core#example"
+msgid "Adding admitted exact rationals can produce a normalized component larger than the retained limb limit, so the operation refuses that result."
+msgstr "La somme de rationnels exacts admis peut produire une composante normalisée dont le nombre de mots machine dépasse la limite, auquel cas l’opération refuse le résultat."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceBoundary|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to identify the native limits that govern exact rational inputs and retained arithmetic results."
+msgstr "Utilisez cette limite pour identifier les bornes natives qui régissent les entrées rationnelles exactes et les résultats arithmétiques conservés."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceBoundary|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring a bound on the mathematical value space of integers or rationals from this execution envelope."
+msgstr "Évitez de déduire de ces limites d’exécution une borne sur l’espace des valeurs mathématiques des entiers ou des rationnels."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceBoundary|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Check token and exponent bounds during admission and component size after normalization. Preserve the refusal when a bound is exceeded."
+msgstr "Vérifiez les limites des chaînes numériques et des exposants à l’admission, puis la taille des composantes après normalisation. Conservez le refus en cas de dépassement."
+
 msgctxt "https://blackcatinformatics.ca/gmeow/md5Digest|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "MD5 digest"
 msgstr "empreinte MD5"

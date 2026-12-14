@@ -6634,6 +6634,58 @@ math:Overflow
     skos:definition "The failure raised when an exact-numeric builtin computation exceeds the machine-integer range of its exact carrier: a checked integer `+ - *` or `//` that overflows i64, an exact-ℚ operation whose i128 numerator/denominator overflows, or an unrepresentable i64::MIN magnitude / sign-flip during rational normalization. The evaluator computes over checked arithmetic and raises this typed conformance failure rather than wrap or truncate — a declared gap the caller surfaces, never a silently wrong (wrapped) answer."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
+math:ExactNumericInputRefusal
+    a logic:Class ;
+    logic:subClassOf math:MathConformanceFailure ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    rdfs:label "Exact Numeric Input Refusal"@x-gmeow-english ;
+    skos:definition "The operational refusal raised when parsing or converting an input for exact rational arithmetic fails because its syntax or value is outside the selected numeric domain."@x-gmeow-english ;
+    skos:scopeNote "The native diagnostic covers malformed integer components, decimal syntax or typed numeric values, and domain failures during conversion to a rational."@x-gmeow-english ;
+    skos:example "A ratio supplied with a denominator of zero has no exact rational value and is refused during construction."@x-gmeow-english ;
+    gmeow:useWhen "Use for a syntax or domain failure reported by math:ExactNumericInputBoundary."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using this class for a correctly formed value that exceeds an operational resource limit."@x-gmeow-english ;
+    gmeow:howToUse "Retain the selected numeric representation and the original parse or conversion cause."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+math:ExactNumericInputBoundary
+    a logic:NamedIndividual ;
+    gmeow:enforcesFailureClass math:ExactNumericInputRefusal ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    rdfs:label "Exact Numeric Input Boundary"@x-gmeow-english ;
+    skos:definition "The native exact-rational input boundary that parses ratio components or decimal tokens and checks numeric literals under their declared datatypes before exact conversion."@x-gmeow-english ;
+    skos:scopeNote "The boundary accepts finite floating-point values as exact binary fractions when conversion admits them. Input syntax and numeric domain checks accompany separate resource limits."@x-gmeow-english ;
+    skos:example "A finite typed double contributes its exact binary value. A nonfinite double is refused during exact conversion."@x-gmeow-english ;
+    gmeow:useWhen "Use to identify the parser and conversion checks that admit exact rational inputs."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid treating rounded or substituted inputs as the exact values originally supplied."@x-gmeow-english ;
+    gmeow:howToUse "Preserve each component or literal and its datatype when applicable, and retain any native refusal before evaluation."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxABox .
+
+math:ExactNumericResourceRefusal
+    a logic:Class ;
+    logic:subClassOf math:MathConformanceFailure ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    rdfs:label "Exact Numeric Resource Refusal"@x-gmeow-english ;
+    skos:definition "The operational refusal raised when exact numeric admission or arithmetic exceeds the admitted token size, decimal exponent magnitude or normalized rational component size."@x-gmeow-english ;
+    skos:scopeNote "A mathematically valid operand or result can exceed the admission envelope. The diagnostic records exhaustion of that envelope."@x-gmeow-english ;
+    skos:example "An inline decimal with an exponent above the admitted magnitude is refused before constructing the power of ten."@x-gmeow-english ;
+    gmeow:useWhen "Use when math:ExactNumericResourceBoundary refuses a token or an exact rational component on resource grounds."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid diagnosing malformed input or an invalid mathematical result from a resource refusal."@x-gmeow-english ;
+    gmeow:howToUse "Retain the exceeded bound and the input or operation that reached it."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+math:ExactNumericResourceBoundary
+    a logic:NamedIndividual ;
+    gmeow:enforcesFailureClass math:ExactNumericResourceRefusal ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    rdfs:label "Exact Numeric Resource Boundary"@x-gmeow-english ;
+    skos:definition "The native resource envelope limiting numeric token length, decimal exponent magnitude and the number of limbs in each component retained by exact rational admission and arithmetic."@x-gmeow-english ;
+    skos:scopeNote "Token and exponent bounds apply to textual input. The component bound applies after normalization, including to arithmetic results."@x-gmeow-english ;
+    skos:example "Adding admitted exact rationals can produce a normalized component larger than the retained limb limit, so the operation refuses that result."@x-gmeow-english ;
+    gmeow:useWhen "Use to identify the native limits that govern exact rational inputs and retained arithmetic results."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid inferring a bound on the mathematical value space of integers or rationals from this execution envelope."@x-gmeow-english ;
+    gmeow:howToUse "Check token and exponent bounds during admission and component size after normalization. Preserve the refusal when a bound is exceeded."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxABox .
+
 math:NonPositiveDefiniteNorm
     a logic:Class ;
     rdfs:subClassOf math:MathConformanceFailure ;
